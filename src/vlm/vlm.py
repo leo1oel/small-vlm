@@ -434,6 +434,18 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             else None
         )
         config.visual_expert_init_from_text = bool(model_cfg.visual_expert.init_from_text)
+        # nepacap F1: vision-pathway routed LoRA — structural (the inner __init__
+        # installs the adapters), on the config BEFORE construction so reloads rebuild
+        # them. Image-token-routed low-rank delta on the SHARED weight (text pathway
+        # untouched); the clean parameter-efficient comparison to the full-untie MoT.
+        config.visual_expert_lora = bool(model_cfg.visual_lora.enabled)
+        config.visual_lora_rank = int(model_cfg.visual_lora.rank)
+        config.visual_lora_alpha = int(model_cfg.visual_lora.alpha)
+        config.visual_lora_targets = [str(t) for t in model_cfg.visual_lora.targets]
+        # nepacap F3: CapPa [MASK] token is a structural Parameter built in the causal
+        # __init__ from cappa_parallel_fraction; on the config BEFORE construction so a
+        # reload rebuilds it (learnable_query pattern). Serializes into config.json.
+        config.cappa_parallel_fraction = float(model_cfg.cappa.parallel_fraction)
         # Visual-prefix structural fields (spec 2026-06-14): on the config BEFORE
         # construction so the inner __init__/init_other_components build the stack
         # from them; serialized into checkpoint config.json so reloads rebuild it.
@@ -575,6 +587,19 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             from .models.modeling_vlm import init_learnable_query
 
             init_learnable_query(model)
+        # nepacap F1: fresh-build only — Kaiming-A / zero-B init the LoRA adapters
+        # (missing keys in the base checkpoint; to_empty garbage otherwise). Reloads
+        # carry trained A/B and skip this. No-op when the LoRA sibling is off.
+        if getattr(config, "visual_expert_lora", False):
+            from .models.modeling_vlm import init_visual_lora
+
+            init_visual_lora(model.model)
+        # nepacap F3: fresh-build only — set the CapPa [MASK] token to the mean input
+        # embedding (missing key otherwise). Reloads carry the trained token. No-op off.
+        if float(getattr(config, "cappa_parallel_fraction", 0.0) or 0.0) > 0.0:
+            from .models.modeling_vlm import init_cappa_mask_token
+
+            init_cappa_mask_token(model)
         # Fresh-build only: re-init the visual-distill head's anti-collapse EMA
         # buffers (debias_mean/var/inited, _ac_step). from_pretrained leaves these
         # buffers as `to_empty` garbage (missing keys; _init_weights never touches
@@ -722,6 +747,12 @@ def vlm(cfg: AppConfig) -> None:
             if bool(cfg.model.visual_distill.enabled)
             else 0.0
         )
+        # nepacap F3: CapPa parallel-decoding fraction — a training-behavior dial
+        # (read each step in _apply_cappa_parallel), refreshed here on both build
+        # paths like visual_distill_weight so a resume self-describes it. The
+        # mask-token Parameter itself is structural (built in __init__ from the
+        # load_model-set value); this only sets the per-step parallel rate.
+        model.config.cappa_parallel_fraction = float(cfg.model.cappa.parallel_fraction)
         # S1 caption-token (input word) dropout (exp10). A forward-time
         # regularizer with no module to build, so its dials flatten onto
         # model.config (grounding/cross_modal pattern) and serialize into

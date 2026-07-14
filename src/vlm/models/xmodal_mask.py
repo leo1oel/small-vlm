@@ -101,6 +101,37 @@ def build_cross_modal_mask(
     return base | extra.unsqueeze(1)
 
 
+def build_cappa_parallel_mask(
+    attn2d: Tensor,
+    labels: Tensor,
+    parallel_ex: Tensor,
+    ignore_index: int = IGNORE_INDEX_DEFAULT,
+) -> Tensor:
+    """(B, 1, L, L) bool, True = attend, for CapPa parallel decoding (nepacap F3,
+    arXiv:2306.07915). For samples flagged in `parallel_ex` (B,) bool, the supervised
+    caption region (labels != ignore_index) is made NON-causal: a caption query row
+    attends the CONTEXT keys (image + prompt = non-caption, non-pad) and ITSELF only,
+    never other caption tokens — so every caption token is predicted in parallel from
+    the image + prompt alone. Context (image/prompt) query rows stay causal. Samples
+    NOT flagged get the plain causal+padding base mask (normal autoregressive). Every
+    row keeps its diagonal so a padded/empty query row is never all-False (SDPA
+    returns NaN for an all-masked row)."""
+    keep = attn2d.bool()  # (B, L) non-pad
+    bsz, seq_len = keep.shape
+    causal = torch.ones(seq_len, seq_len, dtype=torch.bool, device=keep.device).tril()
+    base = causal.unsqueeze(0) & keep.unsqueeze(1)  # (B, L, L) causal + key-padding
+    answer = labels.ne(ignore_index) & keep  # (B, L) supervised caption region
+    context = keep & ~answer  # (B, L) image + prompt + delimiters (non-answer, non-pad)
+    eye = torch.eye(seq_len, dtype=torch.bool, device=keep.device)
+    # Caption query rows -> context keys + self (parallel; no answer<->answer edges).
+    ans_rows = answer.unsqueeze(2) & (context.unsqueeze(1) | eye.unsqueeze(0))  # (B,L,L)
+    # Context query rows -> base causal.
+    ctx_rows = context.unsqueeze(2) & base
+    cappa = ctx_rows | ans_rows | eye.unsqueeze(0)  # diagonal guards padded rows
+    out = torch.where(parallel_ex.view(bsz, 1, 1), cappa, base)  # per-example select
+    return out.unsqueeze(1)
+
+
 def build_generation_mask(prefix_mask: Tensor, image_mask: Tensor) -> Tensor:
     """(B, 1, L, L) bool, True = attend, for text->image flow-matching
     generation (spec 2026-06-20). NOT causal — denoising predicts all image

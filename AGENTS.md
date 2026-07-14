@@ -153,6 +153,50 @@ is the single source of truth for "this param is a visual-expert sibling/gate",
 shared by `set_trainable.py` + `grad_probe.py`. Smoke config:
 `config/model/qwen3-0.6b-unified-experts.yaml` (all three on).
 
+### Vision-pathway LoRA (`model.visual_lora`) + CapPa `[MASK]` (`model.cappa`)
+
+Two nepacap features (2026-07), both gated + no-op when off; both reuse the
+visual-expert routing infra above.
+
+- **`model.visual_lora.enabled`** (`VisualLoraConfig`, flattened to
+    `config.visual_expert_lora`/`visual_lora_rank`/`alpha`/`targets` in `vlm.py`) is a
+    parameter-efficient ALTERNATIVE to the full-untie MoT expert: for IMAGE tokens
+    the routed projection is `W + (alpha/rank)·B(A(x))` on the SHARED frozen base
+    weight; TEXT tokens use `W` unchanged (text pathway bit-identical to baseline).
+    `install_visual_lora` attaches `lora_A`/`lora_B` (no bias) to the target leaves
+    (default q/k/v/o + gate/up/down × every layer) and overrides their `forward`
+    with `_routed_lora_forward` (base + `_visual_mask`-gated delta), joining the SAME
+    `_visual_routed_modules` list the MoT untie uses — so `_set_visual_mask` feeds
+    the per-token image mask to the adapters too. Fresh-build init
+    (`init_visual_lora`) is Kaiming-A / **zero-B**, so at step 0 the delta is 0 and
+    the forward == frozen base. `is_visual_expert_param` matches `.lora_A.`/`.lora_B.`,
+    so the adapters are force-trained + grouped under `visual_expert` exactly like the
+    MoT siblings (frozen-LM S1 still trains them).
+- **`model.cappa.parallel_fraction > 0`** (`CappaConfig` →
+    `config.cappa_parallel_fraction`) is CapPa `[MASK]` parallel decoding
+    (arXiv:2306.07915): TRAIN-ONLY, for a per-example random fraction of samples it
+    replaces the supervised caption INPUT embeddings with a learned `cappa_mask_token`
+    Parameter (mean-embedding init via `init_cappa_mask_token`, learnable_query
+    pattern — NOT a vocab/tokenizer change) and installs a 4D non-causal caption mask
+    (`build_cappa_parallel_mask` in `xmodal_mask.py`: caption rows attend
+    image+prompt+self, never other caption tokens). Applied at the SAME chokepoint as
+    caption-token dropout (`_apply_cappa_parallel`, after splice/mask/route, before
+    both loss dispatches). The 4D mask bypasses FA2 → `train.py` requires
+    `attn_implementation=sdpa` when the fraction > 0. Inference stays plain AR
+    (`self.training` gated); the mask token is None (no extra param) when the fraction
+    is 0, so old checkpoints load unchanged.
+
+**GENERATION ROUTING FIX (DO NOT REGRESS).** `generate()` builds `image_block_ids`
+and stashes the prefill routing mask `_ve_gen_mask` for BOTH `visual_expert` (MoT)
+AND `visual_expert_lora`. The `visual_expert_lora` conditions were the nepacap
+inference bug: with them missing the forward saw `_visual_mask=None`, so
+`_routed_lora_forward` returned the FROZEN BASE LM and the LoRA was silently never
+applied at inference (degenerate captions), while TRAINING and the Δ_swap forward
+scorer were unaffected (they route through `forward`, not `generate`). A forward-path
+routing smoke does NOT catch this — the guard is a GENERATION round-trip:
+`tests/test_vision_lora.py::test_generate_applies_vision_lora` asserts a perturbed
+LoRA changes `generate()` output vs its zero-B baseline (byte-identical == bug back).
+
 ### Param-grouping trap (the most likely silent failure — DO NOT regress)
 
 **The unfreeze flags govern ONLY the base trunk.** `trainer/unfreeze/*.yaml`'s
@@ -168,7 +212,8 @@ exists to train (the build-item-8 silent-no-op trap). Three coupled facts
 
 1. `set_trainable_params` force-enables `learnable_query` / `visual_distill_head`
     (dedicated prefix groups) and any `is_visual_expert_param` (`.mlp_visual.` /
-    `.norm_visual.` / `.proj_visual.` / `expert_gate`) param, always, regardless of
+    `.norm_visual.` / `.proj_visual.` / `expert_gate` / the vision-LoRA `.lora_A.` /
+    `.lora_B.`) param, always, regardless of
     the LM freeze flag (the visual-aux/generation pattern). `apply_delta_tuning`'s
     keep-list includes them too (the visual attention expert `proj_visual` stays
     trainable even under `DELTA_TUNING=2`, which freezes the SHARED attention).

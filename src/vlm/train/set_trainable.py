@@ -69,6 +69,10 @@ def group_params_by_prefix(model: Any):
         # force-enabled in set_trainable_params.
         "learnable_query": ["learnable_query"],
         "visual_distill_head": ["visual_distill_head"],
+        # nepacap F3: CapPa [MASK] token embedding (top-level Parameter on the
+        # ForCausalLM). Own group so a frozen-LM S1 trains it instead of freezing it
+        # (learnable_query pattern). Always trained when present.
+        "cappa_mask_token": ["cappa_mask_token"],
     }
 
     all_params = list(model.named_parameters())
@@ -189,6 +193,10 @@ def set_trainable_params(model: Any, config: dict[str, bool]):
         param.requires_grad = True
     for _, param in grouped_params.get("visual_distill_head", []):
         param.requires_grad = True
+    # nepacap F3: the CapPa [MASK] token is the fresh param the parallel-decoding
+    # objective trains; force it on so a frozen-LM S1 never inherits the frozen flag.
+    for _, param in grouped_params.get("cappa_mask_token", []):
+        param.requires_grad = True
     for name, param in model.named_parameters():
         if is_visual_expert_param(name):
             param.requires_grad = True
@@ -245,6 +253,8 @@ def apply_delta_tuning(model: Any):
             # BREEN port: queries / distill head are visual pathway.
             or "learnable_query" in name
             or "visual_distill_head" in name
+            # nepacap F3: CapPa [MASK] token is the fresh visual-pathway param.
+            or "cappa_mask_token" in name
             or (not freeze_attn and ".self_attn." in name)
         )
         p.requires_grad = keep
