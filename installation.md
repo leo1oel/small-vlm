@@ -26,6 +26,19 @@ Now you can use uv to install a current Python environment:
 uv python install 3.13 # Or pick another version.
 ```
 
+## GPU launches need a CUDA toolkit (nvcc) on PATH
+
+A bare compute node often has the CUDA driver/runtime but no CUDA *toolkit*, and a
+GPU launch then crashes at Trainer init with `FileNotFoundError: .../nvcc` — **even
+when `trainer.deepspeed=null`**.
+The cause is that `accelerate` imports `deepspeed` whenever it is installed
+(independent of any `deepspeed=null` config), and deepspeed's import-time op-compat
+check shells out to `nvcc`, so a missing toolkit fails the whole `Trainer.__init__`.
+Put a toolkit on PATH before launching — `module load cuda`, or
+`export CUDA_HOME=/mmfs1/sw/cuda/12.9.1` and add `$CUDA_HOME/bin` to PATH.
+A minor toolkit-vs-torch version mismatch is fine here: no deepspeed ops are built
+when `deepspeed=null`, so the check only needs *an* nvcc to be present.
+
 ## Known venv patches (re-apply after reinstalling these packages)
 
 - `antlr4-python3-runtime==4.9.3` (pinned by omegaconf 2.3) is not Python 3.13

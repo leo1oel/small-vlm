@@ -28,7 +28,10 @@ data-access note):
       [-- hydra.overrides model=qwen3-0.6b-audio dataset.num_workers=1 ...]
 
 Dry run without the blob (mechanics only, synthetic clips):
-  python devtools/audio_swap_grounding.py --synthetic --n 8 --cpu
+  python devtools/audio_swap_grounding.py --synthetic --n 8 --k 3 --cpu
+
+--cpu automatically forces the SDPA attention backend (flash-attn is CUDA-only),
+so both examples above run out of the box — no manual attn_implementation override.
 """
 
 import argparse
@@ -60,7 +63,7 @@ def _target_nll(model, input_ids, labels, audio) -> float:
     return float(out.loss.detach())
 
 
-def _collect_samples(loader, n, audio_token_index):
+def _collect_samples(loader, n, audio_token_index, ignore_index):
     """Pull n audio-bearing samples: (input_ids, labels, audio) with padding
     stripped. Audio-only batches carry one audio tensor per row in `audios`."""
     samples = []
@@ -73,7 +76,12 @@ def _collect_samples(loader, n, audio_token_index):
             ids = _strip_pad(input_ids[b], attn[b])
             if int((ids == audio_token_index).sum()) != 1:
                 continue  # want exactly one clip per sample for a clean swap
-            labs = labels[b][: ids.shape[0]]
+            # Mask-strip labels exactly like ids: the collator LEFT-pads
+            # (energon_dataset.py padding_side="left"), so a positional slice
+            # would land on the pad prefix → n_supervised=0 → NaN cross-entropy.
+            labs = _strip_pad(labels[b], attn[b])
+            if int((labs != ignore_index).sum()) == 0:
+                continue  # no supervised target tokens → CE would be 0/0 = NaN
             samples.append((ids, labs, audios[b]))
             if len(samples) >= n:
                 return samples
@@ -129,7 +137,17 @@ def main():
     with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
         cfg = compose(config_name=args.config, overrides=overrides)
 
+    # The audio encode path requires the global conversation template to be set;
+    # without it every real sample drops (NotImplementedError, version='Unknown').
+    # Mirror train.py:289 so the devtool matches the training preprocessing.
+    from vlm.utils import conversation as conversation_lib
+
+    conversation_lib.default_conversation = conversation_lib.conv_templates[cfg.trainer.version]
+
     device = "cpu" if args.cpu else "cuda"
+    if args.cpu:
+        # flash-attn kernels are CUDA-only, so a CPU run must not build FA2.
+        cfg.trainer.attn_implementation = "sdpa"
     model, processor = load_model(cfg.model, cfg.trainer)
     model = model.to(device=device, dtype=torch.float32 if args.cpu else torch.bfloat16)
     model.eval()
@@ -143,7 +161,7 @@ def main():
         from vlm.data.energon_dataset import build_energon_train_loader
 
         loader = build_energon_train_loader(cfg.dataset, processor, data_args, batch_size=8)
-        samples = _collect_samples(loader, args.n, aud_tok)
+        samples = _collect_samples(loader, args.n, aud_tok, ign)
     n = len(samples)
     if n < 2:
         print(f"[swap-audio] only {n} usable samples — need >=2", flush=True)
