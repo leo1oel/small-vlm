@@ -179,11 +179,13 @@ def build_row(result_dir: str, arm: str, step: int, ckpt: str, lmms_eval_pin: st
 
     row: dict = {"arm": arm, "step": int(step), "ckpt": ckpt}
     # provenance / reproducibility. lmms_eval_version = the INSTALLED framework
-    # version (authoritative); fall back to the JSON field only when the package
+    # version (authoritative); fall back to the run's required pin when the package
     # is not importable (e.g. an analysis-only env). eval_code_ref/git_hash are
     # what lmms-eval actually records in the JSON — the small-vlm eval-code repo
     # (CWD git), useful to know which harness commit produced the row.
-    row["lmms_eval_version"] = installed_lmms_eval_version() or data.get("lmms_eval_version")
+    row["lmms_eval_version"] = installed_lmms_eval_version() or (
+        lmms_eval_pin.lstrip("v") if lmms_eval_pin else None
+    )
     row["lmms_eval_pin"] = lmms_eval_pin
     row["eval_code_ref"] = data.get("lmms_eval_version")  # small-vlm branch@scm (CWD git)
     row["git_hash"] = data.get("git_hash")  # small-vlm eval-code commit (CWD git)

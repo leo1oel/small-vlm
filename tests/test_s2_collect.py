@@ -44,7 +44,7 @@ def _write_result_dir(tmp_path: Path) -> Path:
             for t in ("vmcbench", "mmstar", "pope", "mmvp")
         },
         "n-samples": {"vmcbench": 1000, "pope": 9000, "mmvp": 300, "mmstar": 1500},
-        "lmms_eval_version": "0.7.2",
+        "lmms_eval_version": "fm/s2-harness-build-p9@v0.0.0-2",
         "git_hash": "deadbeef",
     }
     (d / "20260101_000000_results.json").write_text(json.dumps(results))
@@ -108,9 +108,10 @@ def _write_ckpt(tmp_path: Path, **cfg) -> Path:
     return ck
 
 
-def test_row_schema_and_metrics(tmp_path):
+def test_row_schema_and_metrics(tmp_path, monkeypatch):
     rd = _write_result_dir(tmp_path)
     ck = _write_ckpt(tmp_path)
+    monkeypatch.setattr(s2_collect, "installed_lmms_eval_version", lambda: None)
     row = s2_collect.build_row(str(rd), "sft-clip", 20000, str(ck), "0.7.2")
 
     assert row["arm"] == "sft-clip" and row["step"] == 20000
@@ -120,6 +121,7 @@ def test_row_schema_and_metrics(tmp_path):
     assert row["vmc_general"] == 0.44 and row["vmc_ocr"] == 0.40
     # provenance
     assert row["lmms_eval_version"] == "0.7.2" and row["lmms_eval_pin"] == "0.7.2"
+    assert row["eval_code_ref"] == "fm/s2-harness-build-p9@v0.0.0-2"
     assert row["n_samples"]["mmstar"] == 1500
     # manual/human columns held null
     assert row["captions_12"] is None and row["verdict"] is None
@@ -190,8 +192,9 @@ def test_clean_arm_has_no_leaks(tmp_path):
     assert row["leaks"] == []
 
 
-def test_lmms_eval_provenance_mismatch_flagged(tmp_path):
+def test_lmms_eval_provenance_mismatch_flagged(tmp_path, monkeypatch):
     rd = _write_result_dir(tmp_path)
     ck = _write_ckpt(tmp_path)
+    monkeypatch.setattr(s2_collect, "installed_lmms_eval_version", lambda: "0.7.2")
     row = s2_collect.build_row(str(rd), "mdv2-ce", 11905, str(ck), "0.9.9")
     assert any("provenance mismatch" in x for x in row["leaks"])
