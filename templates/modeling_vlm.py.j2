@@ -1552,7 +1552,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
 
         Reproducible under gradient-checkpoint recompute WITHOUT stashing: the choice
         is applied to inputs_embeds/attention_mask HERE (in the outer forward, before
-        the checkpointed backbone), so recompute re-uses the same tensors — the RNG is
+        the checkpointed backbone), so recompute reuses the same tensors — the RNG is
         never re-drawn inside the checkpointed region."""
         if not (self.training and inputs_embeds is not None and labels is not None):
             return inputs_embeds, attention_mask
