@@ -74,7 +74,7 @@ dev = [
 # Cluster / streaming training env: Azure streaming (dataset.type="energon")
 # plus fused attention. flash-attn is a prebuilt wheel pinned to the cluster
 # stack (linux, CPython 3.13, torch 2.12+cu130) — other platforms skip it via
-# the marker, so local (macOS) `uv sync` keeps working.
+# the marker, so flash-attn itself never blocks a non-Linux `uv sync`.
 # NOTE: bump the flash-attn URL below together with any torch/CUDA upgrade —
 # an ABI mismatch only surfaces at import time, not at lock time. Wheels:
 # https://github.com/mjun0812/flash-attention-prebuild-wheels
@@ -82,6 +82,37 @@ cluster = [
     "megatron-energon[azure-storage-blob]",
     "multi-storage-client[azure-storage-blob]",
     "flash-attn; sys_platform == 'linux' and python_full_version >= '3.13' and python_full_version < '3.14'",
+]
+# S2 real-benchmark eval harness (devtools/s2_bench_eval.slurm). lmms-eval is
+# PINNED to the exact release tag v0.7.2 — NOT floating `main` — so two campaign
+# arms measured weeks apart hit identical task YAMLs, prompts, metric code, and
+# dataset revisions (report data/s2-harness-inv-k7 §2 leak #1). The harness
+# hard-fails when the installed version != 0.7.2.
+#
+# It is installed EDITABLE from a source checkout (see [tool.uv.sources] below),
+# NOT the PyPI wheel, on purpose: lmms-eval's build config only ships
+# `**/*.{yaml,yml,json,txt}` as package data (pyproject [tool.setuptools.
+# package-data], no MANIFEST.in), so EVERY wheel build drops the 108 extensionless
+# `lmms_eval/tasks/**/_default_template_yaml` files that mmstar/mmvp `include:`.
+# A wheel install therefore crashes TaskManager() on the first such task. An
+# editable install runs from the source tree, where those files exist. This is
+# also how the arms already in the sheet were measured (their result JSONs record
+# a setuptools_scm source version, `main@v0.0.0-1`).
+#
+# Kept OUT of default-groups so `uv sync` never INSTALLS lmms-eval's large
+# GPU-eval tree (av, opencv, pycocoevalcap, scikit-learn, ...) off the eval box.
+# Caveat: a non-frozen `uv sync` still re-validates EVERY source in uv.lock —
+# including this editable path — and hard-fails ("Distribution not found")
+# anywhere the clone is absent, even though `eval` is not a default group. So
+# off-cluster / before the clone exists, install strictly from the committed lock
+# without re-resolving: `uv sync --frozen` (or export UV_FROZEN=1, as CI does —
+# see .github/workflows/ci.yml; uv has no `[tool.uv]` frozen config key). On the
+# eval box, after the clone exists, install the group explicitly:
+#   uv sync --group eval
+# Bump this pin only with a firstmate ruling — a version change breaks cross-arm
+# comparability, so every campaign arm must be re-measured on the new version.
+eval = [
+    "lmms-eval",
 ]
 
 [tool.uv]
@@ -92,6 +123,14 @@ flash-attn = { url = "https://github.com/mjun0812/flash-attention-prebuild-wheel
 # PyPI 7.3.2 lacks the filesystem+msc:// aux protocol our energon_dataset uses;
 # it landed on the develop branch (pinned to a known-good commit, 2026-05-28).
 megatron-energon = { git = "https://github.com/NVIDIA/Megatron-Energon", rev = "4a1d360dc84773aa5008cb27326fa87e3155c97b" }
+# lmms-eval (S2 eval harness, `eval` group): EDITABLE source install of the
+# v0.7.2 tag checkout, NOT the PyPI wheel — the wheel drops the extensionless
+# task-template files mmstar/mmvp need (see the `eval` group comment above).
+# Clone once on the eval box, at the tag, to this exact path:
+#   git clone --branch v0.7.2 https://github.com/EvolvingLMMs-Lab/lmms-eval.git \
+#     /gscratch/krishna/leoym/pkgs/lmms-eval
+# setuptools_scm resolves the checked-out tag to version 0.7.2 (the harness pin).
+lmms-eval = { path = "/gscratch/krishna/leoym/pkgs/lmms-eval", editable = true }
 
 [project.scripts]
 # Add script entry points here:
@@ -301,8 +340,9 @@ python_functions = ["test_*"]
 testpaths = ["src", "tests"]
 # testpaths includes `src` to import-smoke-test every shipped module. The lmms-eval
 # benchmark adapter is the one module that hard-requires an optional dependency
-# (lmms-eval, not in the default/dev/cluster groups) and raises ImportError at import
-# time, so it must be skipped during collection.
+# (lmms-eval lives in the opt-in `eval` group, not in the default dev/cluster
+# groups) and raises ImportError at import time, so it must be skipped during
+# collection.
 addopts = "--ignore=src/vlm/inference/lmms_eval.py"
 norecursedirs = []
 filterwarnings = []

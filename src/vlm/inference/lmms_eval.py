@@ -34,7 +34,7 @@ try:
     from lmms_eval.protocol import ChatMessages  # pyright: ignore[reportMissingImports]
 except ImportError as e:  # pragma: no cover - eval extra not installed
     raise ImportError(
-        "lmms-eval is required for the benchmark adapter: uv pip install lmms-eval"
+        "lmms-eval is required for the benchmark adapter: uv sync --group eval"
     ) from e
 
 

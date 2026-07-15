@@ -36,13 +36,17 @@ uv python install 3.13 # Or pick another version.
       | xargs sed -i 's/from typing.io import/from typing import/'
     ```
 
-- `lmms-eval==0.7.1` wheel ships without the extensionless
-    `_default_template_yaml` task includes (upstream packaging bug); copy them
-    from the source tarball of the same tag:
-
-    ```bash
-    curl -sL https://github.com/EvolvingLMMs-Lab/lmms-eval/archive/refs/tags/v0.7.1.tar.gz | tar xz -C /tmp
-    cd /tmp/lmms-eval-0.7.1/lmms_eval/tasks && find . -type f -exec sh -c \
-      'tgt="$VENV_TASKS/$1"; [ -f "$tgt" ] || { mkdir -p "$(dirname "$tgt")"; cp "$1" "$tgt"; }' _ {} \;
-    # with VENV_TASKS=<repo>/.venv/lib/python3.13/site-packages/lmms_eval/tasks
-    ```
+- `lmms-eval` (S2 benchmark eval harness) is no longer hand-copied into the venv.
+    It is now the opt-in `eval` dependency group, installed **editable from a
+    `v0.7.2` source clone** so the extensionless `_default_template_yaml` task
+    files that a wheel drops are present.
+    One-time setup (`git clone --branch v0.7.2 … && uv sync --group eval`) and the
+    full rationale live with the owner — see the `eval` group and
+    `[tool.uv.sources]` comments in `pyproject.toml`, and the "S2 real-benchmark
+    eval harness" section of `AGENTS.md`.
+    Because the committed `uv.lock` pins that clone as an editable path source, a
+    non-frozen `uv sync` re-validates it and fails ("Distribution not found")
+    anywhere the clone is absent — even for the base env, since uv checks every
+    lock source regardless of group.
+    So off-cluster, or before you clone lmms-eval, install the base env strictly
+    from the lock with `uv sync --frozen` (or export `UV_FROZEN=1`, as CI does).

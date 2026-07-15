@@ -11,6 +11,12 @@ jobs:
     permissions:
       id-token: write # Mandatory for OIDC.
       contents: read
+    # Install strictly from the committed uv.lock without re-resolving. A
+    # non-frozen `uv sync` re-resolves the whole lock including the opt-in `eval`
+    # group, whose `lmms-eval` is an editable install from a cluster-absolute
+    # path absent on CI runners, hard-failing the job. Frozen never touches it.
+    env:
+      UV_FROZEN: "1"
     steps:
       - name: Checkout (official GitHub action)
         uses: actions/checkout@v4

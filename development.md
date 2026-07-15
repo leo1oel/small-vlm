@@ -18,8 +18,8 @@ The `Makefile` simply offers shortcuts to `uv` commands for developer convenienc
 
 ```shell
 # First, install all dependencies and set up your virtual environment.
-# This simply runs `uv sync --all-extras --dev` to install all packages,
-# including dev dependencies and optional dependencies.
+# This simply runs `uv sync --all-extras --dev --frozen` to install all packages
+# (from the committed lock), including dev dependencies and optional dependencies.
 make install
 
 # Run uv sync, lint, and test:

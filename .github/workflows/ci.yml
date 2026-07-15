@@ -26,6 +26,13 @@ jobs:
     # Linux only by default. Use ${{ matrix.os }} for other OSes.
     runs-on: ${{ matrix.os }}
 
+    # Install strictly from the committed uv.lock without re-resolving. A
+    # non-frozen `uv sync` re-resolves the whole lock including the opt-in `eval`
+    # group, whose `lmms-eval` is an editable install from a cluster-absolute
+    # path absent on CI runners, hard-failing the job. Frozen never touches it.
+    env:
+      UV_FROZEN: "1"
+
     steps:
       # Generally following uv docs:
       # https://docs.astral.sh/uv/guides/integration/github/
