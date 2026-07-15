@@ -153,6 +153,18 @@ def test_im5_uses_samples_matching_latest_results_timestamp(tmp_path):
     assert row["im5_vmc_total"] == 0
 
 
+def test_latest_results_uses_timestamp_across_subdirectories(tmp_path):
+    rd = _write_result_dir(tmp_path)
+    current = rd / "sft-clip__checkpoint-20000" / "20260101_000000_results.json"
+    stale_dir = rd / "stale"
+    stale_dir.mkdir()
+    (stale_dir / "20250101_000000_results.json").write_text(current.read_text())
+
+    _, results_path = s2_collect.load_latest_results(str(rd))
+
+    assert Path(results_path) == current
+
+
 def test_im5_null_when_subset_empty(tmp_path):
     # A limited run that drew no IM5-category items -> im5 is null, not a crash.
     d = tmp_path / "out" / "arm__checkpoint-1"

@@ -66,10 +66,11 @@ IM5_CATEGORIES = {"MMStar", "ChartQA", "RealWorldQA", "VizWiz", "DocVQA"}
 
 def load_latest_results(result_dir: str) -> tuple[dict, str]:
     """Latest ``<ts>_results.json`` under result_dir (lmms-eval nests one level)."""
-    hits = sorted(glob.glob(str(Path(result_dir) / "**" / "*_results.json"), recursive=True))
+    hits = glob.glob(str(Path(result_dir) / "**" / "*_results.json"), recursive=True)
     if not hits:
         raise FileNotFoundError(f"no *_results.json under {result_dir}")
-    return json.loads(Path(hits[-1]).read_text()), hits[-1]
+    latest = max(hits, key=lambda path: Path(path).name)
+    return json.loads(Path(latest).read_text()), latest
 
 
 def installed_lmms_eval_version() -> str | None:
