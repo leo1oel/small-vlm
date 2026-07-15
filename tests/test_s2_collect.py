@@ -135,6 +135,22 @@ def test_im5_item_pooled(tmp_path):
     assert row["im5_vmc_total"] == 5
 
 
+def test_im5_uses_samples_matching_latest_results_timestamp(tmp_path):
+    rd = _write_result_dir(tmp_path)
+    ck = _write_ckpt(tmp_path)
+    result_dir = rd / "sft-clip__checkpoint-20000"
+    latest = json.loads((result_dir / "20260101_000000_results.json").read_text())
+    latest["results"]["vmcbench"]["average,none"] = 0.99
+    (result_dir / "20260102_000000_results.json").write_text(json.dumps(latest))
+
+    row = s2_collect.build_row(str(rd), "sft-clip", 20000, str(ck), "0.7.2")
+
+    assert row["S2_VMC"] == 0.99
+    assert row["im5"] is None
+    assert row["im5_n"] == 0
+    assert row["im5_vmc_total"] == 0
+
+
 def test_im5_null_when_subset_empty(tmp_path):
     # A limited run that drew no IM5-category items -> im5 is null, not a crash.
     d = tmp_path / "out" / "arm__checkpoint-1"

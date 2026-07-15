@@ -123,14 +123,15 @@ def flag_leaks(fp: dict) -> list[str]:
     return out
 
 
-def _load_vmcbench_samples(result_dir: str) -> list[dict]:
-    """Latest ``*_samples_vmcbench.jsonl`` per-item dump (one JSON obj / line)."""
-    hits = sorted(
-        glob.glob(str(Path(result_dir) / "**" / "*samples_vmcbench.jsonl"), recursive=True)
+def _load_vmcbench_samples(results_path: str) -> list[dict]:
+    """Per-item dump matching the selected ``*_results.json`` timestamp."""
+    path = Path(results_path)
+    samples_path = path.with_name(
+        f"{path.name.removesuffix('_results.json')}_samples_vmcbench.jsonl"
     )
-    if not hits:
+    if not samples_path.is_file():
         return []
-    return [json.loads(line) for line in Path(hits[-1]).read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in samples_path.read_text().splitlines() if line.strip()]
 
 
 def _item_category_score(sample: dict) -> tuple[str | None, float | None]:
@@ -155,12 +156,12 @@ def _item_category_score(sample: dict) -> tuple[str | None, float | None]:
     return (str(cat) if cat is not None else None, score)
 
 
-def compute_im5(result_dir: str) -> tuple[float | None, int, int]:
+def compute_im5(results_path: str) -> tuple[float | None, int, int]:
     """im5 = item-pooled accuracy over the VMCBench items whose SOURCE category
     is one of IM5_CATEGORIES. Returns (accuracy_or_None, n_in_subset, n_total).
     None when the subset is empty (e.g. a --limit smoke that drew no IM5 items)
     or when VMCBench was not in the task set."""
-    samples = _load_vmcbench_samples(result_dir)
+    samples = _load_vmcbench_samples(results_path)
     hit = 0.0
     n = 0
     for s in samples:
@@ -199,7 +200,7 @@ def build_row(result_dir: str, arm: str, step: int, ckpt: str, lmms_eval_pin: st
         row[f"vmc_{sub}"] = _metric(vmc, sub)
 
     # im5 — computed column (firstmate ruling: Option A). NULL only if empty.
-    im5_acc, im5_n, vmc_n = compute_im5(result_dir)
+    im5_acc, im5_n, vmc_n = compute_im5(results_path)
     row["im5"] = im5_acc
     row["im5_n"] = im5_n  # items pooled into im5 (250 on the full 1000-item dev set)
     row["im5_vmc_total"] = vmc_n  # vmcbench items seen (sanity vs --limit)
