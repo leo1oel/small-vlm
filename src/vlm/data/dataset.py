@@ -268,17 +268,66 @@ def inject_missing_media_tokens(
     raise ValueError("no human/user turn to inject media placeholders into")
 
 
-def load_audio_frames(audio_source: Any, data_args: DataArguments) -> torch.Tensor:
-    """Decode audio (a path or a file-like object) into model-ready frames:
-    mono float32 @ audio_sampling_rate, shaped (T, samples_per_token).
-    Longer than max_audio_tokens -> truncated (head kept); the tail partial
-    frame is zero-padded (= the audio feature extractor's padding_value).
+#: Cache of torchaudio MelSpectrogram transforms keyed by their fixed geometry,
+#: so the mel filterbank + STFT window are built once per worker, not per clip.
+_MEL_TRANSFORM_CACHE: dict[tuple, "torchaudio.transforms.MelSpectrogram"] = {}
+
+
+def _get_mel_transform(data_args: DataArguments) -> "torchaudio.transforms.MelSpectrogram":
+    sr = int(data_args.audio_sampling_rate)
+    n_fft = int(data_args.audio_n_fft or data_args.audio_win_length)
+    key = (
+        sr,
+        n_fft,
+        int(data_args.audio_win_length),
+        int(data_args.audio_hop_length),
+        int(data_args.audio_n_mels),
+        float(data_args.audio_f_min),
+        None if data_args.audio_f_max is None else float(data_args.audio_f_max),
+    )
+    transform = _MEL_TRANSFORM_CACHE.get(key)
+    if transform is None:
+        transform = torchaudio.transforms.MelSpectrogram(
+            sample_rate=sr,
+            n_fft=n_fft,
+            win_length=int(data_args.audio_win_length),
+            hop_length=int(data_args.audio_hop_length),
+            n_mels=int(data_args.audio_n_mels),
+            f_min=float(data_args.audio_f_min),
+            f_max=None if data_args.audio_f_max is None else float(data_args.audio_f_max),
+            power=2.0,
+        )
+        _MEL_TRANSFORM_CACHE[key] = transform
+    return transform
+
+
+def _load_waveform(audio_source: Any, data_args: DataArguments) -> torch.Tensor:
+    """Decode + downmix + resample to mono float32 @ audio_sampling_rate.
     Decode = soundfile (wav/flac/ogg/mp3 via libsndfile); resample =
     torchaudio.functional (pure torch sinc kernel, no torchcodec/ffmpeg)."""
     data, in_sr = sf.read(audio_source, dtype="float32", always_2d=True)  # (S, C)
     wav = torch.from_numpy(data).mean(dim=1)  # mono (S,)
     if in_sr != data_args.audio_sampling_rate:
         wav = torchaudio.functional.resample(wav, in_sr, data_args.audio_sampling_rate)
+    return wav
+
+
+def load_audio_frames(audio_source: Any, data_args: DataArguments) -> torch.Tensor:
+    """Decode audio (a path or a file-like object) into model-ready frames.
+
+    Two front-ends select on ``data_args.audio_type`` (mirrors the model's
+    audio connector type), so both arms stay available:
+
+      * "raw_waveform" -> (T, samples_per_token) raw 16kHz frames (gemma4-style).
+      * "mel_patch"    -> (T, n_mels) log-Mel + per-utterance MVN features
+                          (Mel-LLM, arXiv 2606.10231).
+
+    In both cases the returned tensor is one audio's frames; the model's
+    <audio> splice expands one sentinel into these rows (mel_patch's connector
+    additionally reduces T by the time-reduction factor before the splice)."""
+    if getattr(data_args, "audio_type", "raw_waveform") == "mel_patch":
+        return _load_log_mel_frames(audio_source, data_args)
+    wav = _load_waveform(audio_source, data_args)
     samples_per_token = data_args.audio_samples_per_token
     if data_args.max_audio_tokens is not None:
         wav = wav[: data_args.max_audio_tokens * samples_per_token]
@@ -288,6 +337,35 @@ def load_audio_frames(audio_source: Any, data_args: DataArguments) -> torch.Tens
     if remainder:
         wav = torch.cat([wav, wav.new_zeros(samples_per_token - remainder)])
     return wav.view(-1, samples_per_token)
+
+
+def _load_log_mel_frames(audio_source: Any, data_args: DataArguments) -> torch.Tensor:
+    """Mel-LLM fixed front-end: waveform -> log-Mel -> per-utterance MVN.
+
+    Returns (T, n_mels) float32, T = number of STFT frames. The mel transform
+    is FIXED (zero learned parameters) — an input parameterization, not an
+    encoder. Normalization is per-utterance mean-variance normalization (CMVN):
+    each clip is standardized by its own per-mel-channel mean/std over time.
+    That needs no global corpus stats, is deterministic per sample, and keeps
+    the connector free of running buffers (no DeepSpeed buffer-sync). After MVN
+    the mean is 0, so the connector's zero time-padding is mean-padding."""
+    wav = _load_waveform(audio_source, data_args)
+    # Head-truncate to the reduced-token cap: ~max_audio_tokens soft tokens after
+    # the connector's r-fold time reduction (hop_length samples per mel frame).
+    if data_args.max_audio_tokens is not None:
+        r = max(1, int(data_args.audio_time_reduction))
+        max_samples = data_args.max_audio_tokens * r * int(data_args.audio_hop_length)
+        wav = wav[:max_samples]
+    if wav.numel() == 0:
+        raise ValueError(f"empty audio: {audio_source}")
+    mel = _get_mel_transform(data_args)(wav)  # (n_mels, T)
+    logmel = torch.log(mel + float(data_args.audio_mel_log_eps))
+    # Per-utterance MVN over time (per mel channel). eps guards near-silent /
+    # single-frame clips where a channel's variance is ~0.
+    mean = logmel.mean(dim=1, keepdim=True)
+    std = logmel.std(dim=1, keepdim=True)
+    logmel = (logmel - mean) / (std + 1e-5)
+    return logmel.transpose(0, 1).contiguous()  # (T, n_mels)
 
 
 def process_raw_image(image: Image.Image, processor: RawImageProcessor) -> tuple:
@@ -348,7 +426,13 @@ def make_dummy_image_entry(image_processor: BaseImageProcessor) -> tuple:
 
 def make_dummy_audio_frames(data_args: DataArguments) -> torch.Tensor:
     """Audio counterpart of make_dummy_image_entry: one zero frame, consumed
-    zero-width by the splice."""
+    zero-width by the splice (so the audio connector still runs every step —
+    the DeepSpeed/DDP unused-parameter guard). Feature width matches the active
+    front-end: n_mels for mel_patch, samples_per_token for raw_waveform. The
+    mel_patch connector zero-pads a 1-frame clip up to the reduction factor, so
+    a single dummy frame is fine."""
+    if getattr(data_args, "audio_type", "raw_waveform") == "mel_patch":
+        return torch.zeros(1, data_args.audio_n_mels)
     return torch.zeros(1, data_args.audio_samples_per_token)
 
 

@@ -47,6 +47,74 @@ now feed the collator the same media contract:
     `.jsonl` one-object-per-line; other extensions rejected). JSONL is not just a
     YAML-mixture feature — a bare `dataset.path=foo.jsonl` is supported.
 
+## Audio front-ends: raw-waveform vs Mel-LLM log-Mel (`audio.type`)
+
+Two encoder-free audio front-ends select on the model yaml `audio.type` (the
+`connector_map` key); the data side mirrors it via `data_args.audio_type`. Both
+keep the one-`<audio>`-sentinel-per-clip splice contract — the sentinel expands
+to whatever row count the connector emits for that clip — so nothing in the
+sentinel/collator plumbing changes between them.
+
+- **`raw_waveform`** (gemma4-style): `load_audio_frames` chunks the 16kHz
+    waveform into `(T, samples_per_token)` raw frames; the connector is a pure
+    per-frame `RMSNorm -> Linear`. Because it never mixes frames, `encode_raw_audio`
+    **packs all clips into one matmul** and splits back (one output row per frame).
+- **`mel_patch`** (Mel-LLM, arXiv 2606.10231): `_load_log_mel_frames` produces
+    `(T, n_mels)` fixed log-Mel + **per-utterance MVN** (CMVN — each clip
+    standardized by its own per-channel mean/std over time; no global corpus stats,
+    deterministic per sample, keeps the connector free of running buffers so
+    DeepSpeed has nothing to sync). The mel transform is **fixed/zero-parameter**
+    (an input parameterization, not an encoder); only `MelPatchConnector`'s light
+    strided `Conv1d(kernel=stride=r)` time-reducer + `Linear` are learned, giving
+    one soft token per `r` mel frames (`ceil(T/r)` per clip).
+
+**The `per_audio` split matters and is load-bearing.** `MelPatchConnector.per_audio
+= True` makes `encode_raw_audio` call the connector **once per clip** (2D
+`(T, n_mels)`), NOT on the packed cross-clip batch — a strided conv window must
+never straddle two clips' frames, and each clip reduces to `ceil(T/r)` rows, so a
+packed conv + split-by-pre-reduction-sizes would silently misalign. The connector
+zero-pads its own time tail up to a multiple of `r` (zeros == the MVN mean), so
+any `T` including the 1-frame dummy is accepted; the dummy still flows through the
+connector every step, so its params stay in the autograd graph (zero-width splice
+-> exact-zero grad; the DeepSpeed/DDP unused-parameter guard).
+
+**Reduced-token accounting appears in TWO places** and both must use `ceil(T/r)`
+(r=1 for raw_waveform, unchanged): `energon_dataset.effective_sample_length`
+(length bucketing) and the model's `_effective_tokens`/`total_flos` counter
+(`modeling_vlm.py`, reads `config.audio_config.time_reduction`). Counting raw `T`
+overcounts by `r` and lands token-budget microbatches in the wrong bucket.
+
+## Audio-only model = NO vision pathway (`connector.enabled: false`)
+
+An audio LLM (`qwen3-{0.6b,1.7b}-audio.yaml`) is a plain text backbone + audio,
+with the vision pathway **genuinely removed**, not dummy-fed. `connector.enabled:
+false` makes `_build_connector` return `None` (no image connector built -> zero
+vision params -> DeepSpeed/DDP can't stall on unused vision params). This is
+paired with `visual_encoder.hf_name: null` (no tower) and, on the data side,
+`get_data_args` **forces `is_multimodal = data.is_multimodal AND
+connector.enabled`** — a single source of truth so a disabled connector can never
+coexist with `is_multimodal=true` (which would create dummy image entries that
+flow to the absent connector and crash). Don't set `is_multimodal` by hand on the
+audio configs; the derivation handles it. Both stages train through the standard
+freeze flags: S1 (`pretrain-audio`) freezes the LM and trains only the audio
+connector (`train_connector: true`, connector group covers `model.audio_connector`),
+S2 (`sft-audio`) unfreezes LM + connector. Use `version: qwen_2_5` for BOTH — the
+audio mix is instruction-bearing (the target depends on the per-sample
+instruction), so the 2-turn `plain` caption template would drop the instruction.
+
+## Audio corpus: skip empty-`messages` stubs at the loader (`data/audio`)
+
+~8.7% (221k) of the `data/audio` blob's `train.jsonl` lines are aborted-export
+stubs with `messages == []` (no audio, no target); they cluster contiguously by
+source (8 dead sources + partial `ears_dataset`). Left alone they raise
+`IndexError` deep in `preprocess`, which `@skip_corrupt_samples` COUNTS toward the
+`VLM_MAX_CONSECUTIVE_SKIPS` fatal threshold — a slice landing inside the 108k
+MSP-podcast block could trip `FatalSampleError` and kill the run. `encode_sample`
+raises `SkipSample` directly for `not sample.messages`, which is re-raised
+**un-counted** (a deliberate skip), dropping the stub cleanly. (Follow-up, out of
+scope: LibriSpeech in this corpus is mis-templated as "Describe" not "Transcribe";
+a data-side re-template is needed before leaning on it for ASR.)
+
 ## BREEN port (encoder-free CLIP-distilled learnable queries; arXiv:2503.12446)
 
 Spec: the `breen-plan-q9` report (code-grounded port plan). BREEN = learnable

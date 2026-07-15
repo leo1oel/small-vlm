@@ -934,6 +934,17 @@ class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass
     @stateless  # pyright: ignore[reportUntypedFunctionDecorator]
     @skip_corrupt_samples
     def encode_sample(self, sample: MMChatRawSample) -> dict:
+        # Filter aborted-export stubs (empty `messages`; ~8.7% / 221k lines of the
+        # audio corpus carry no audio and no target). Left alone, messages_to_
+        # conversations([]) -> [] -> preprocess raises IndexError, which @skip_
+        # corrupt_samples counts toward the consecutive-skip fatal threshold — and
+        # the stubs cluster contiguously by source, so a slice landing inside one
+        # (e.g. the 108k MSP-podcast block) could exceed VLM_MAX_CONSECUTIVE_SKIPS
+        # and trip a FatalSampleError that kills the run. Raise SkipSample directly:
+        # a deliberate skip is re-raised UN-counted (skip_corrupt_samples), so the
+        # stub drops cleanly with neither the fatal risk nor wasted encode work.
+        if not sample.messages:
+            raise SkipSample(f"empty-messages stub {sample.__key__} (aborted export; no audio/target)")
         # Decode AFTER the shuffle buffer (the buffer holds compressed bytes).
         images = self._process_images(sample.image_bytes)
         if sample.audio_bytes and not self.data_args.audio_enabled:
@@ -1021,7 +1032,13 @@ def effective_sample_length(data_dict: dict, data_args: DataArguments) -> int:
         elif entry[2] == "image":
             # classic 3-tuple (CLIP/SigLIP/DINO): fixed splice width per image
             image_rows += int(data_args.image_soft_tokens or 0)
-    audio_rows = sum(int(frames.shape[0]) for frames in data_dict.get("audio", []))
+    # mel_patch reduces each clip's T mel frames to ceil(T/r) soft tokens at the
+    # connector; count the reduced rows so bucketing matches the real spliced
+    # length (raw_waveform: r=1, i.e. one row per frame, unchanged).
+    r = 1
+    if getattr(data_args, "audio_type", "raw_waveform") == "mel_patch":
+        r = int(getattr(data_args, "audio_time_reduction", 1) or 1)
+    audio_rows = sum((int(frames.shape[0]) + r - 1) // r for frames in data_dict.get("audio", []))
     # BREEN learnable-query expansion (#4): subtract the 1-token query sentinels
     # and add the rows each expands to. Gated on learnable_query_enabled — when
     # off, no "<query>" sentinel is ever emitted, so this is a no-op.

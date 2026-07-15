@@ -268,6 +268,23 @@ def test_deliberate_skipsample_passes_through_uncounted():
     assert ed._consecutive_skipped == 7  # pyright: ignore[reportPrivateUsage]
 
 
+@needs_tokenizer
+def test_empty_messages_stub_skipped_uncounted():
+    """Aborted-export stubs (empty ``messages``; ~8.7% / 221k lines of the audio
+    corpus carry no audio and no target) must be dropped by the REAL
+    encode_sample as a DELIBERATE SkipSample — not the old IndexError-in-
+    preprocess path, which @skip_corrupt_samples COUNTS toward the fatal
+    consecutive-skip threshold. The stubs cluster contiguously by source, so a
+    counted run of them could trip FatalSampleError and kill the run; a
+    deliberate skip leaves the consecutive-skip counter untouched."""
+    enc = _raw_chat_encoder()
+    ed._consecutive_skipped = 5  # pyright: ignore[reportPrivateUsage]
+    with pytest.raises(SkipSample):
+        enc.encode_sample(_bare_sample(key="empty-stub"))
+    # deliberate skip -> re-raised un-counted (would be 6 on the old IndexError path)
+    assert ed._consecutive_skipped == 5  # pyright: ignore[reportPrivateUsage]
+
+
 def test_skip_logs_once_with_key_and_counts(caplog):
     @skip_corrupt_samples
     def encode(_self, _sample):

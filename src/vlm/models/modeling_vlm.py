@@ -219,8 +219,16 @@ def create_dynamic_vlm_class(
             visual_encoder = visual_encoder.vision_model  # pyright: ignore
         return visual_encoder
 
-    def _build_connector(self: Any, config: Any) -> Connector:
+    def _build_connector(self: Any, config: Any) -> Connector | None:
         connector_config = config.connector_config
+        # Vision pathway master switch (audio-only / text-only models): when the
+        # connector is disabled, build NO image connector at all — the model then
+        # carries zero vision params, so DeepSpeed/DDP never stall on unused
+        # vision parameters. Paired with visual_encoder.hf_name: null (no tower)
+        # this fully removes the vision pathway; get_data_args forces
+        # is_multimodal False so no dummy image entries reach the absent connector.
+        if not getattr(connector_config, "enabled", True):
+            return None
         connector_class = connector_map.get(connector_config.type)
         if not connector_class:
             raise ValueError(f"Unsupported connector type: {connector_config.type}")
@@ -240,11 +248,17 @@ def create_dynamic_vlm_class(
         connector_class = connector_map.get(audio_config.type)
         if not connector_class:
             raise ValueError(f"Unsupported audio connector type: {audio_config.type}")
-        # For raw_waveform the "image_hidden_size" slot carries the audio frame
-        # size (samples_per_token); derived from the audio config, never hand-set.
+        # The "image_hidden_size" slot carries the connector's input feature dim,
+        # derived from the audio config (never hand-set): the raw frame size
+        # (samples_per_token) for raw_waveform, or the log-Mel band count
+        # (n_mels) for mel_patch.
+        if audio_config.type == "mel_patch":
+            feature_dim = int(getattr(audio_config, "n_mels", 80))
+        else:
+            feature_dim = int(getattr(audio_config, "samples_per_token", 640))
         return connector_class(
             audio_config,
-            getattr(audio_config, "samples_per_token", 640),
+            feature_dim,
             config.hidden_size,
         )
 
@@ -2146,6 +2160,18 @@ def create_dynamic_causal_vlm_class(
             )
         if isinstance(audios, Tensor):
             audios = [audios]
+        # mel_patch declares per_audio: the conv time-reduction must see one
+        # clip's frames at a time (a conv window must never straddle two clips),
+        # and each clip's reduced token count is ceil(T/r), so packing +
+        # splitting by pre-reduction sizes would not line up. Call the connector
+        # once per clip. Every clip — including the zero-frame dummy — flows
+        # through the connector, so its params stay in the autograd graph each
+        # step (the dummy's output is later spliced zero-width -> exact-zero
+        # gradient, the DeepSpeed/DDP unused-parameter guard).
+        if getattr(self.model.audio_connector, "per_audio", False):
+            return [self.model.audio_connector(frames.to(self.device)) for frames in audios]
+        # raw_waveform: pure per-frame linear, so pack all clips into one matmul
+        # and split back (one output row per input frame).
         split_sizes = [frames.shape[0] for frames in audios]
         packed = torch.cat([frames.to(self.device) for frames in audios], dim=0)
         features = self.model.audio_connector(packed)
@@ -2907,7 +2933,14 @@ def create_dynamic_causal_vlm_class(
                     tokens += n_sentinels * (soft - 1)  # sentinel itself already counted
         audios = input_dict.get("audios")
         if audios:
-            tokens += sum(int(a.shape[0]) for a in audios)
+            # mel_patch splices ceil(T/r) reduced tokens per clip, not T raw
+            # frames — mirror the connector's time-reduction so total_flos
+            # reflects the real spliced length (raw_waveform: r=1, unchanged).
+            audio_config = getattr(self.config, "audio_config", None)
+            r = 1
+            if audio_config is not None and getattr(audio_config, "type", None) == "mel_patch":
+                r = int(getattr(audio_config, "time_reduction", 1) or 1)
+            tokens += sum((int(a.shape[0]) + r - 1) // r for a in audios)
             audio_token_index = getattr(self.config, "audio_token_index", -201)
             n_sentinels = int((input_ids == audio_token_index).sum().item())
             tokens -= n_sentinels
