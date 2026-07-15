@@ -590,7 +590,10 @@ git clone --branch v0.7.2 https://github.com/EvolvingLMMs-Lab/lmms-eval.git /gsc
 uv sync --group eval    # editable-installs from that clone; setuptools_scm resolves the tag to 0.7.2
 ```
 
-`lmms-eval` is in the opt-in `eval` group (NOT default-groups), so plain `uv sync` (CI/local) stays lean and never needs the clone; `pyproject.toml` + `uv.lock` carry the pin via `[tool.uv.sources] lmms-eval = { path = ..., editable = true }`.
+`lmms-eval` is in the opt-in `eval` group (NOT default-groups), so a plain `uv sync` never INSTALLS its heavy eval tree.
+But a non-frozen `uv sync` still re-validates EVERY source in `uv.lock` — including this editable path — and hard-fails ("Distribution not found") anywhere the clone is absent, even though `eval` is not a default group.
+So off the eval box (CI, laptops, a fresh checkout before the clone) sync strictly from the committed lock: `uv sync --frozen`, or `UV_FROZEN=1` which CI sets in `.github/workflows/ci.yml` (uv has no `[tool.uv]` frozen config key).
+`pyproject.toml` + `uv.lock` carry the pin via `[tool.uv.sources] lmms-eval = { path = ..., editable = true }`.
 The adapter (`vlm.inference.lmms_eval.SmallVLM`) only implements `generate_until`; all four campaign tasks are `generate_until` MCQ, so they are compatible.
 
 **MMStar** (new to this path): task `mmstar`, `test_split=val` (1500 items), overall-accuracy metric key `average` (verified from `mmstar_process_results`, NOT assumed).

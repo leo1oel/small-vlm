@@ -44,3 +44,9 @@ uv python install 3.13 # Or pick another version.
     full rationale live with the owner — see the `eval` group and
     `[tool.uv.sources]` comments in `pyproject.toml`, and the "S2 real-benchmark
     eval harness" section of `AGENTS.md`.
+    Because the committed `uv.lock` pins that clone as an editable path source, a
+    non-frozen `uv sync` re-validates it and fails ("Distribution not found")
+    anywhere the clone is absent — even for the base env, since uv checks every
+    lock source regardless of group.
+    So off-cluster, or before you clone lmms-eval, install the base env strictly
+    from the lock with `uv sync --frozen` (or export `UV_FROZEN=1`, as CI does).
