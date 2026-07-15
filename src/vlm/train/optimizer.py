@@ -43,13 +43,21 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         # stepped).
         "learnable_query": "connector",
         "visual_distill_head": "connector",
+        # nepacap F3: the CapPa [MASK] token is a fresh top-level visual-interface
+        # Parameter (caption input-embedding space), trained at the connector lr like
+        # learnable_query. MUST be mapped or it is trainable-but-never-stepped and the
+        # parallel-decoding objective never learns the mask token. No-op when CapPa is
+        # off (the group is empty).
+        "cappa_mask_token": "connector",
         # The per-layer visual experts (mlp_visual / norm_visual / proj_visual +
-        # gates) are in-stack capacity trained at the LM lr/wd ("model" config).
-        # They used to fall through into the "language_model" group (which also
-        # maps to "model"); set_trainable.group_params_by_prefix now gives them
-        # their own truthful "visual_expert" group, so map it to the SAME "model"
-        # config to keep the optimizer byte-identical. MUST be mapped here or
-        # configure_optimizers silently drops them (trainable but never stepped).
+        # gates) AND the vision-pathway LoRA adapters (lora_A/lora_B, nepacap F1) are
+        # in-stack capacity trained at the LM lr/wd ("model" config). They used to
+        # fall through into the "language_model" group (which also maps to "model");
+        # set_trainable.group_params_by_prefix now gives them their own truthful
+        # "visual_expert" group (is_visual_expert_param matches the LoRA adapters too),
+        # so map it to the SAME "model" config to keep the optimizer byte-identical.
+        # MUST be mapped here or configure_optimizers silently drops them (trainable
+        # but never stepped).
         "visual_expert": "model",
     }
 

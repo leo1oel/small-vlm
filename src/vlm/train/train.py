@@ -421,6 +421,17 @@ def train(
                 f"(4D generation masks bypass FA2); got {gen_attn!r}"
             )
 
+    # CapPa [MASK] parallel decoding (nepacap F3) installs a 4D non-causal caption
+    # mask, which FA2 silently ignores/corrupts — require sdpa-family (like the
+    # cross-modal / generation 4D-mask arms). fraction=0.0 is the baseline (no mask).
+    if float(getattr(model.config, "cappa_parallel_fraction", 0.0) or 0.0) > 0.0:
+        cappa_attn = str(getattr(model.config, "_attn_implementation", "") or "")
+        if cappa_attn not in ("sdpa", "sdpa_xmodal"):
+            raise ValueError(
+                "model.cappa.parallel_fraction>0 requires trainer.attn_implementation=sdpa "
+                f"(the 4D parallel caption mask bypasses FA2); got {cappa_attn!r}"
+            )
+
     model.config.use_cache = False
     set_trainable_params(model, training_args)
 

@@ -175,7 +175,15 @@ def is_visual_expert_param(name: str) -> bool:
     parameter path and never a prefix like `visual_aux`/`visual_distill`;
     `expert_gate` matches the gate Linears. (Markers are inlined, not a module
     constant, so the static hub-export mirror copies this helper self-contained.)"""
-    markers = (".mlp_visual.", ".norm_visual.", ".proj_visual.", "expert_gate")
+    markers = (
+        ".mlp_visual.",
+        ".norm_visual.",
+        ".proj_visual.",
+        "expert_gate",
+        # nepacap F1: vision-pathway LoRA adapters (routed like the MoT untie).
+        ".lora_A.",
+        ".lora_B.",
+    )
     return any(m in name for m in markers)
 
 
@@ -335,7 +343,11 @@ def init_visual_experts_from_text(model: Any) -> None:
     installed."""
     count = 0
     for module in getattr(model, "_visual_routed_modules", []):
-        sibling_attr = module._visual_sibling_attr
+        sibling_attr = getattr(module, "_visual_sibling_attr", None)
+        if sibling_attr is None:
+            # nepacap F1: a LoRA-routed module shares _visual_routed_modules but
+            # carries no MoT sibling (its adapter is init'd by init_visual_lora).
+            continue
         # Only the shared (text) sublayer weights — exclude the visual sibling
         # itself AND the per-expert sigmoid gates (expert_gate_*), which the plain
         # sibling does not have.
@@ -348,6 +360,156 @@ def init_visual_experts_from_text(model: Any) -> None:
         count += 1
     if count:
         log.info(f"Initialized {count} visual-expert siblings from their text weights.")
+
+
+def _resolve_target_submodule(layer: nn.Module, attr: str) -> nn.Module | None:
+    """Locate a LoRA target leaf (e.g. 'q_proj' under self_attn, 'gate_proj' under
+    mlp) inside a decoder layer. Returns None if not found."""
+    for parent_attr in ("self_attn", "mlp"):
+        parent = getattr(layer, parent_attr, None)
+        if parent is not None and hasattr(parent, attr):
+            return getattr(parent, attr)
+    return None
+
+
+def _routed_lora_forward(self: Any, hidden_states: Tensor) -> Tensor:
+    """Instance-level forward for a Linear carrying a vision-pathway LoRA adapter
+    (nepacap F1). The SHARED (frozen) base projection runs for EVERY token via the
+    original unbound class forward (`_lora_base_forward`); IMAGE tokens ALSO get the
+    low-rank delta (alpha/rank)*B(A(x)) added, blended by the per-token image mask
+    stashed on the module by the causal forward (`_visual_mask`, the SAME mask the
+    MoT untie uses). Text tokens (mask 0) are bit-identical to the frozen base; with
+    no mask set (eval / cached text-only decode) only the base runs. `lora_B` is
+    zero-initialized so at step 0 the delta is 0 and the forward == frozen base. The
+    mask persists on the module across forward+backward so gradient-checkpoint
+    recompute reproduces the routing (identical guarantee to _routed_expert_forward)."""
+    base_out = self._lora_base_forward(self, hidden_states)
+    mask = self._visual_mask
+    if mask is None:
+        return base_out
+    delta = self.lora_B(self.lora_A(hidden_states)) * self.lora_scaling
+    return base_out + delta * mask
+
+
+def _install_routed_lora(module: nn.Module, rank: int, alpha: int) -> None:
+    """Attach a routed LoRA adapter (lora_A / lora_B, no bias) to a Linear `module`
+    and override its forward to add the image-routed low-rank delta (see
+    _routed_lora_forward). The base weight keeps its original parameter name so the
+    HF backbone / checkpoint load unchanged; lora_A/lora_B are new keys the
+    checkpoint carries on reload and init_visual_lora materializes on a fresh build.
+    Idempotent via `_visual_lora_installed`."""
+    in_f = int(module.in_features)
+    out_f = int(module.out_features)
+    module.lora_A = nn.Linear(in_f, rank, bias=False)
+    module.lora_B = nn.Linear(rank, out_f, bias=False)
+    module.lora_scaling = float(alpha) / float(rank)
+    module._visual_mask = None
+    module._lora_base_forward = type(module).forward
+    module.forward = _routed_lora_forward.__get__(module, type(module))
+    module._visual_lora_installed = True
+
+
+def install_visual_lora(model: Any, config: Any) -> None:
+    """Attach vision-pathway LoRA adapters (nepacap F1) to the selected Linear
+    sublayers of every decoder layer, routed per token by the image mask — the same
+    routing point as install_visual_experts, but a low-rank W+(a/r)BA delta on the
+    SHARED weight instead of a full-untie sibling. Targets config.visual_lora_targets
+    (default q/k/v/o + gate/up/down, mirroring the MoT untie). Called from the
+    backbone __init__ on BOTH fresh-build and reload paths so the structure exists
+    when weights land; the A/B init is fresh-build-only (init_visual_lora). No-op
+    unless config.visual_expert_lora. Idempotent."""
+    if not bool(getattr(config, "visual_expert_lora", False)):
+        return
+    rank = int(getattr(config, "visual_lora_rank", 32) or 32)
+    alpha = int(getattr(config, "visual_lora_alpha", 64) or 64)
+    targets = list(
+        getattr(config, "visual_lora_targets", None)
+        or ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+    )
+    idxs = _visual_expert_layer_idxs(model, config)
+    routed: list[nn.Module] = []
+    for i in idxs:
+        layer = model.layers[i]
+        for attr in targets:
+            module = _resolve_target_submodule(layer, attr)
+            if module is None or not isinstance(module, nn.Linear):
+                continue
+            ffn_expert_owns_module = (
+                getattr(layer.mlp, "_visual_expert_installed", False)
+                and getattr(layer.mlp, attr, None) is module
+            )
+            if getattr(module, "_visual_expert_installed", False) or ffn_expert_owns_module:
+                raise ValueError(
+                    f"visual_expert_lora target {attr!r} on decoder layer {i} overlaps "
+                    "a MoT visual-expert route; installing the LoRA adapter would either "
+                    "replace that routed forward or put the adapter on a branch discarded "
+                    "for image tokens (no useful gradient, uneven ZeRO participation). "
+                    "The full-untie MoT expert and the vision-pathway LoRA are mutually "
+                    "exclusive on a projection — enable only one, or drop the overlapping "
+                    "leaf from visual_lora.targets."
+                )
+            if not getattr(module, "_visual_lora_installed", False):
+                _install_routed_lora(module, rank, alpha)
+            routed.append(module)
+    # Share the routed-modules list with the mask setter (_set_visual_mask reads
+    # model._visual_routed_modules) so each LoRA leaf receives the per-token image
+    # mask. Dedup by id (defensive; LoRA and MoT are mutually exclusive per arm).
+    existing = getattr(model, "_visual_routed_modules", [])
+    seen = {id(m) for m in existing}
+    model._visual_routed_modules = list(existing) + [m for m in routed if id(m) not in seen]
+    log.info(
+        f"Installed vision-pathway LoRA (rank={rank}, alpha={alpha}) on {len(routed)} "
+        f"Linear sublayers across {len(idxs)}/{len(model.layers)} decoder layers "
+        f"(targets={targets})."
+    )
+
+
+def init_visual_lora(model: Any) -> None:
+    """Fresh-build only: Kaiming-uniform init lora_A, ZERO init lora_B (standard
+    LoRA init) so at step 0 the delta B(A(x)) == 0 and the routed forward equals the
+    frozen base (near-identity). Materializes the adapters on a real device (they are
+    MISSING KEYS in the base-LM checkpoint -> to_empty garbage otherwise, same trap
+    as init_learnable_query). Reloads carry trained A/B and skip this."""
+    import math
+
+    count = 0
+    for module in getattr(model, "_visual_routed_modules", []):
+        if not getattr(module, "_visual_lora_installed", False):
+            continue
+        dev = next(
+            (p.device for p in module.parameters() if p.device.type != "meta"),
+            torch.device("cpu"),
+        )
+        a, b = module.lora_A, module.lora_B
+        a.weight = nn.Parameter(
+            torch.empty(tuple(a.weight.shape), dtype=a.weight.dtype, device=dev)
+        )
+        nn.init.kaiming_uniform_(a.weight, a=math.sqrt(5))
+        b.weight = nn.Parameter(
+            torch.zeros(tuple(b.weight.shape), dtype=b.weight.dtype, device=dev)
+        )
+        count += 1
+    if count:
+        log.info(f"Initialized {count} vision-pathway LoRA adapters (Kaiming-A, zero-B).")
+
+
+def init_cappa_mask_token(model: Any) -> None:
+    """Fresh-build only: initialize the CapPa [MASK] token embedding (nepacap F3) to
+    the MEAN of the input embedding matrix. A bare Parameter on the ForCausalLM is a
+    MISSING KEY in the base-LM checkpoint and post_init's _init_weights never touches
+    a top-level Parameter (same trap as init_learnable_query), so materialize it on a
+    real device here. Reloads carry the trained token. No-op when CapPa is off."""
+    tok = getattr(model, "cappa_mask_token", None)
+    if tok is None:
+        return
+    emb = model.get_input_embeddings().weight
+    dev = next(
+        (p.device for p in model.parameters() if p.device.type != "meta"),
+        torch.device("cpu"),
+    )
+    mean_emb = emb.detach().to(dev).float().mean(dim=0).to(tok.dtype)
+    model.cappa_mask_token = nn.Parameter(mean_emb)
+    log.info(f"Initialized CapPa [MASK] token {tuple(mean_emb.shape)} (mean input embedding).")
 
 
 def init_learnable_query(model: Any) -> None:
@@ -500,6 +662,9 @@ class VLM({{ parent_class }}):
         # config.visual_expert), so checkpoint shards have a module to load
         # into; the text->visual weight copy is fresh-build-only (vlm.py).
         install_visual_experts(self, config)
+        # nepacap F1: vision-pathway LoRA sibling (parameter-efficient alternative to
+        # the MoT untie), same routing point, no-op unless config.visual_expert_lora.
+        install_visual_lora(self, config)
         if not config.lazy_load:
             self.vision_model = self._build_vision_model(config)
             self.connector = self._build_connector(config)
@@ -631,6 +796,13 @@ class VLMForCausalLM({{ causal_parent_class }}):
         # post_init's _init_weights (which only re-inits known nn.Module types),
         # so this randn init survives; reloads overwrite it from the checkpoint.
         self.learnable_query = self._build_learnable_query(config)
+        # CapPa [MASK] parallel decoding (nepacap F3): a learned mask-token embedding
+        # spliced over the caption INPUT positions for the parallel fraction. None
+        # unless config.cappa_parallel_fraction > 0 — baseline carries no extra param,
+        # old checkpoints (no cappa_mask_token key) load unchanged. A bare Parameter is
+        # not touched by post_init's _init_weights, so init_cappa_mask_token (mean
+        # embedding) materializes it on the fresh-build path; reloads overwrite it.
+        self.cappa_mask_token = self._build_cappa_mask_token(config)
         self._build_generation_modules(config)
         # S1 caption-token dropout (exp10): rank-identical optimizer-step mirror
         # for the input-word-dropout ramp, re-synced every step by
@@ -1352,6 +1524,60 @@ class VLMForCausalLM({{ causal_parent_class }}):
             ignore_index=int(getattr(self.config, "ignore_index", -100)),
         )
 
+    def _build_cappa_mask_token(self: Any, config: Any) -> "nn.Parameter | None":
+        """CapPa [MASK] token embedding (nepacap F3). None unless
+        cappa_parallel_fraction > 0 (baseline carries no extra param; old checkpoints
+        load unchanged). Built as a zero Parameter here; init_cappa_mask_token sets it
+        to the mean input embedding on the fresh-build path (reloads overwrite it)."""
+        if float(getattr(config, "cappa_parallel_fraction", 0.0) or 0.0) <= 0.0:
+            return None
+        return nn.Parameter(torch.zeros(int(config.hidden_size)))
+
+    def _apply_cappa_parallel(
+        self: Any,
+        inputs_embeds: Tensor | None,
+        labels: Tensor | None,
+        attention_mask: Tensor | None,
+    ) -> "tuple[Tensor | None, Tensor | None]":
+        """CapPa parallel decoding (nepacap F3, arXiv:2306.07915). TRAIN-ONLY. For a
+        per-example random `cappa_parallel_fraction` of samples each step: (a) replace
+        the supervised caption INPUT embeddings (labels != ignore_index) with the
+        learned [MASK] token, and (b) install a 4D mask making the caption region
+        NON-causal (each caption token attends image+prompt context + itself, NOT other
+        caption tokens) so ALL caption tokens are predicted in parallel from the image.
+        The remaining (1-fraction) samples keep normal AR causal. Returns possibly
+        modified (inputs_embeds, attention_mask). Bit-identical no-op when disabled /
+        not training / no 2D padding mask to compose with. On a training step whose
+        random draw selects NO example the [MASK] token still enters the graph
+        (torch.where keeps it, contributing zero gradient) and the 4D mask reduces to
+        the plain causal+padding mask, so the token participates every step — the
+        DeepSpeed ZeRO uneven-participation guard the visual-expert routing also keeps.
+
+        Reproducible under gradient-checkpoint recompute WITHOUT stashing: the choice
+        is applied to inputs_embeds/attention_mask HERE (in the outer forward, before
+        the checkpointed backbone), so recompute reuses the same tensors — the RNG is
+        never re-drawn inside the checkpointed region."""
+        if not (self.training and inputs_embeds is not None and labels is not None):
+            return inputs_embeds, attention_mask
+        frac = float(getattr(self.config, "cappa_parallel_fraction", 0.0) or 0.0)
+        if frac <= 0.0 or getattr(self, "cappa_mask_token", None) is None:
+            return inputs_embeds, attention_mask
+        # Only compose with the standard 2D padding-mask path (baseline is causal/FA2);
+        # a pre-installed 4D mask (other cross-modal arms) is out of scope for CapPa.
+        if attention_mask is None or attention_mask.dim() != 2:
+            return inputs_embeds, attention_mask
+        ignore_index = int(getattr(self.config, "ignore_index", -100))
+        bsz = inputs_embeds.shape[0]
+        parallel_ex = torch.rand(bsz, device=inputs_embeds.device) < frac  # (B,)
+        supervised = labels.ne(ignore_index)  # (B, L)
+        replace = supervised & parallel_ex.unsqueeze(1)  # (B, L)
+        mask_emb = self.cappa_mask_token.to(inputs_embeds.dtype)
+        inputs_embeds = torch.where(replace.unsqueeze(-1), mask_emb, inputs_embeds)
+        mask4d = _xmodal_mask.build_cappa_parallel_mask(
+            attention_mask, labels, parallel_ex, ignore_index=ignore_index
+        )
+        return inputs_embeds, mask4d
+
     def forward(
         self: Any,
         input_ids: Tensor | None = None,
@@ -1418,7 +1644,11 @@ class VLMForCausalLM({{ causal_parent_class }}):
         # request image_block_ids whenever they are enabled (same source the
         # visual-aux / img2q_window paths use). Learnable queries (BREEN port)
         # need the parallel query_block_ids built in the same splice pass.
-        has_ve = bool(getattr(self.config, "visual_expert", False))
+        # nepacap F1: the LoRA sibling routes on the SAME per-token image mask, so it
+        # needs image_block_ids + the visual-mask stash exactly like the MoT untie.
+        has_ve = bool(getattr(self.config, "visual_expert", False)) or bool(
+            getattr(self.config, "visual_expert_lora", False)
+        )
         has_lq = getattr(self, "learnable_query", None) is not None
         image_block_ids = None
         query_block_ids = None
@@ -1513,6 +1743,15 @@ class VLMForCausalLM({{ causal_parent_class }}):
         # dispatches (chunked-CE and the parent forward), and a no-op outside
         # training / when disabled (bit-identical baseline).
         inputs_embeds = self._apply_caption_token_dropout(inputs_embeds, labels)
+        # CapPa [MASK] parallel decoding (nepacap F3): for the parallel fraction,
+        # replace caption input embeds with [MASK] and swap in the 4D non-causal
+        # caption mask. Applied at the same chokepoint as caption-token dropout —
+        # AFTER splice/mask/expert-routing setup, BEFORE both loss dispatches — so
+        # inputs_embeds + attention_mask carry the change into chunked_ce_forward and
+        # the parent forward alike. No-op / bit-identical when disabled.
+        inputs_embeds, attention_mask = self._apply_cappa_parallel(
+            inputs_embeds, labels, attention_mask
+        )
         loss_chunk_size = getattr(self.config, "loss_chunk_size", 0) or 0
         if (
             loss_chunk_size > 0
@@ -2057,6 +2296,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 audio_features,
                 with_image_block_ids=(xmodal_mode == "img2q_window")
                 or bool(getattr(self.config, "visual_expert", False))
+                or bool(getattr(self.config, "visual_expert_lora", False))
                 or getattr(self, "learnable_query", None) is not None,
             )
             if xmodal_mode != "none" and attention_mask is not None:
@@ -2073,10 +2313,16 @@ class VLMForCausalLM({{ causal_parent_class }}):
             # image mask so generation routes image tokens through the expert
             # (forward consumes it by shape-match, like _xmodal_gen_mask). Decode
             # steps emit text tokens -> text FFN, correct by construction.
-            if bool(getattr(self.config, "visual_expert", False)) and image_block_ids is not None:
+            if (
+                bool(getattr(self.config, "visual_expert", False))
+                or bool(getattr(self.config, "visual_expert_lora", False))
+            ) and image_block_ids is not None:
                 # Route image patches AND learnable-query positions through the
-                # visual expert at prefill (BREEN). query_block_ids is None unless
-                # learnable_query is on.
+                # visual expert / routed-LoRA at prefill (BREEN). query_block_ids
+                # is None unless learnable_query is on. NOTE: visual_expert_lora
+                # added here (nepacap fix 2026-07-13) — without it the routed LoRA
+                # delta is never applied at generation (vmask=None) so captions run
+                # the FROZEN BASE LM (silent inference-only bug; training unaffected).
                 routed = image_block_ids >= 0
                 if query_block_ids is not None:
                     routed = routed | (query_block_ids >= 0)

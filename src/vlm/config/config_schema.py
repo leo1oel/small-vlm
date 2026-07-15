@@ -434,6 +434,54 @@ class GenerationConfig:
 
 
 @dataclass
+class VisualLoraConfig:
+    """Vision-pathway LoRA sibling (nepacap F1, 2026-07-12). A parameter-efficient
+    alternative to the full-untie MoT visual expert: for IMAGE tokens the routed
+    projection is W + (alpha/rank)*B(A(x)) with W the SHARED (frozen) base weight
+    and only the low-rank A/B trainable; TEXT tokens use W unchanged (bit-identical
+    to baseline). Routed at the SAME per-token image mask as the MoT untie
+    (_routed_lora_forward). Structural — the adapters attach at build time (both
+    fresh + reload) and serialize into checkpoint config.json; the fresh-build init
+    is Kaiming-A / zero-B, so at init (B=0) the forward == frozen base.
+    enabled=False = bit-identical baseline. This is the clean single-variable
+    comparison to the full-untie MoT visual_expert."""
+
+    enabled: bool = False
+    rank: int = 32
+    alpha: int = 64
+    # LoRA target sublayer leaf names (mirror the MoT untie q/k/v/o + mlp set).
+    targets: list[str] = field(
+        default_factory=lambda: [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ]
+    )
+
+
+@dataclass
+class CappaConfig:
+    """CapPa [MASK] parallel decoding (nepacap F3, arXiv:2306.07915, 2026-07-12).
+    Suppress the language prior by predicting the caption from the image ALONE:
+    for a per-example random FRACTION of training samples each step, (a) replace
+    the supervised caption INPUT embeddings (labels != ignore_index) with a single
+    learned [MASK] token embedding, and (b) make attention over that caption region
+    NON-causal (parallel) — caption tokens attend to image + prompt context but NOT
+    autoregressively to each other. The remaining (1-fraction) run normal
+    autoregressive teacher-forced causal. NEPA aux + caption CE losses are
+    UNCHANGED; only the caption input embeddings + attention mask change for the
+    parallel fraction. TRAIN-ONLY (self.training gated); inference stays AR.
+    Requires trainer.attn_implementation=sdpa (the 4D parallel mask bypasses FA2).
+    parallel_fraction=0.0 = bit-identical baseline (mask token inert, no 4D mask)."""
+
+    parallel_fraction: float = 0.0
+
+
+@dataclass
 class ModelConfig:
     name: str = MISSING
     visual_encoder: VisualEncoderConfig = field(default_factory=VisualEncoderConfig)
@@ -442,6 +490,8 @@ class ModelConfig:
     audio: AudioConfig = field(default_factory=AudioConfig)
     visual_aux: VisualAuxConfig = field(default_factory=VisualAuxConfig)
     visual_expert: VisualExpertConfig = field(default_factory=VisualExpertConfig)
+    visual_lora: VisualLoraConfig = field(default_factory=VisualLoraConfig)
+    cappa: CappaConfig = field(default_factory=CappaConfig)
     learnable_query: LearnableQueryConfig = field(default_factory=LearnableQueryConfig)
     visual_prefix: VisualPrefixConfig = field(default_factory=VisualPrefixConfig)
     cross_modal_mask: CrossModalMaskConfig = field(default_factory=CrossModalMaskConfig)
