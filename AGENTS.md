@@ -547,6 +547,64 @@ ARMS="e1=/p/ck e2=/p/ck" PROBE=retest sbatch devtools/s1_eval_probe.slurm
 **Images:** both cross-image probes default to VMCBench-dev (`NIMG`, default 30), which must be HF-cached when offline — pre-cache once on a login node (`uv run python -c "from datasets import load_dataset; load_dataset('suyc21/VMCBench', split='dev')"`) or pass `IMAGES_DIR=.../breen-s2val-j8/qual_images` to run on local PNGs (also the way to get an identical cross-arm image set); the probe errors with this exact guidance if neither is available.
 **Query-placement (exp 9 only):** arm-9's representation eval is itself deferred to ST-3 — `breen_probe_xshape.py` does NOT cover it (its image-only sequence carries no `<query>`, so `compute_breen_distill_loss` anchors out without aligning anything). The `QUERY_PLACEMENT=after_text` override below is retained as a forward-looking defensive hook for when ST-3's query-aware probe lands. Context: the eval reads `learnable_query_placement` from the checkpoint `config.json`, and main-trained checkpoints already serialize the correct value (`vlm()` refreshes it on both build paths — see "Self-describing config fields" below), so no load-path fix is needed for arm-9 checkpoints trained on main; the override exists only for a stale/external query checkpoint whose config disagrees with how it trained.
 
+## S2 real-benchmark eval harness (`devtools/s2_bench_eval.slurm`)
+
+The campaign-standardized way to measure a finished S1→S2 checkpoint on real benchmarks (VMCBench, POPE, MMVP, MMStar).
+This is the S2 counterpart to the S1 representation-eval probes above: those read the distill/aux head at S1 training checkpoints; this reads benchmark accuracy on a finished chat model.
+Design + methodology rationale: `data/s2-harness-inv-k7/report.md` (§2 = the leaks it controls, §3 = the harness, §3.5 = the schema).
+
+**One entrypoint, checkpoint in, one normalized row out.** No per-arm flags — the only thing that varies between arms is `CKPT`:
+
+```bash
+CKPT=/gscratch/scrubbed/leoym/mdv2-runs/mdv2-ce-s2/checkpoint-11905 \
+ARM=mdv2-ce \
+  sbatch devtools/s2_bench_eval.slurm
+```
+
+`ARM` defaults to the checkpoint's parent-dir name.
+Pinned by default (override only with a firstmate ruling — changing any breaks cross-arm comparability): `TASKS=vmcbench,pope,mmvp,mmstar`, full sets (`LIMIT=` empty).
+For a smoke, set `LIMIT=8` and redirect the outputs off the canonical store: `OUT_ROOT=/scratch/...`, `CAMPAIGN_JSONL=/scratch/x.jsonl`, and `sbatch --output=/scratch/... --error=/scratch/...`.
+Runs `l40s` on `ckpt-all`, `HF_HUB_OFFLINE=1` (datasets served from `/gscratch/krishna/leoym/hf_cache/datasets`).
+`REPO` is derived from `SLURM_SUBMIT_DIR` (submit from the repo root), NOT `BASH_SOURCE` — under SLURM the script runs from a spooled `/var/spool/slurmd/` copy, so `BASH_SOURCE`-relative paths point at the wrong tree.
+
+**Fixed inference contract** (identical for every arm, `src/vlm/inference/{lmms_eval,eval}.py`):
+template from `config.conversation_version` (fails loud if absent — no path-name guessing);
+system prompt `"You are a helpful assistant."` owned by the template (task system messages dropped, `lmms_eval.py:119-131`);
+greedy task-pinned `generation_kwargs` (do NOT pass `--gen_kwargs`);
+`batch_size 1`, `sdpa`, `bf16`, and NO `image_aspect_ratio` (encoder-free; the legacy `sft-clip*` square-pad flag is intentionally dropped).
+Everything train-only (CapPa `[MASK]`, caption dropout, `visual_aux`/nepa, all `visual_distill` teachers, grounding) is already inert at `generate()` by the `self.training and labels is not None` gate, so a finished checkpoint infers in pure AR.
+The one graph fork: `cross_modal_mask_mode != "none"` installs a 4D mask at generation prefill (`modeling_vlm.py:1995`) and `img2q_window` auto-upgrades attn to `sdpa_xmodal` at load (`eval.py:250-254`); `visual_expert`/`visual_expert_lora`/`learnable_query` route at prefill — all recorded in the fingerprint (below), never normalized away (they ARE the arm).
+
+**Checkpoint conventions.**
+Finished checkpoints are single full-weight dirs (`model.safetensors` + `config.json` + processor/tokenizer/`chat_template.jinja`) — NO `adapter_*`, even the `vlora`/`peftlora` nepacap arms save merged weights, so there is no LoRA-merge step at eval.
+Older arms land under `/gscratch/scrubbed/leoym/small-vlm-outputs/<run>/checkpoint-<step>/`; campaign arms under `/gscratch/krishna/leoym/<arm>-runs/<run>/checkpoint-<step>/` (symlink into scrubbed).
+The self-describing `config.json` is what makes the harness arm-agnostic — a new arm "just works" unless it adds a model component the config doesn't already describe.
+
+**lmms-eval is PINNED to v0.7.2, installed EDITABLE from source — not the PyPI wheel.**
+The harness hard-fails when the installed version != `0.7.2` (`s2_bench_eval.slurm`).
+It must be editable because lmms-eval's build config only ships `**/*.{yaml,yml,json,txt}` as package data (no MANIFEST.in), so every wheel build (PyPI or uv-from-git) DROPS the 108 extensionless `lmms_eval/tasks/**/_default_template_yaml` files that mmstar/mmvp `include:` — a wheel install crashes `TaskManager()` on the first such task.
+Set up once on the eval box:
+
+```bash
+git clone --branch v0.7.2 https://github.com/EvolvingLMMs-Lab/lmms-eval.git /gscratch/krishna/leoym/pkgs/lmms-eval
+uv sync --group eval    # editable-installs from that clone; setuptools_scm resolves the tag to 0.7.2
+```
+
+`lmms-eval` is in the opt-in `eval` group (NOT default-groups), so plain `uv sync` (CI/local) stays lean and never needs the clone; `pyproject.toml` + `uv.lock` carry the pin via `[tool.uv.sources] lmms-eval = { path = ..., editable = true }`.
+The adapter (`vlm.inference.lmms_eval.SmallVLM`) only implements `generate_until`; all four campaign tasks are `generate_until` MCQ, so they are compatible.
+
+**MMStar** (new to this path): task `mmstar`, `test_split=val` (1500 items), overall-accuracy metric key `average` (verified from `mmstar_process_results`, NOT assumed).
+Datasets are pre-cached in the offline cache at fixed snapshots — MMStar `Lin-Chen/MMStar` @ `bc98d668…` (val), VMCBench `suyc21/VMCBench` @ `ac748b6f…` (dev-1000), POPE `lmms-lab/POPE` @ `4db12766…` (test-9000), MMVP `lmms-lab-eval/MMVP` @ `09a45a5d…` (train-300); with `HF_HUB_OFFLINE=1` the cached snapshot IS the revision pin.
+
+**`campaign.jsonl` schema + assembly fingerprint** (`devtools/s2_collect.py`, one row per arm×step appended to `logs/s2_bench/campaign.jsonl`).
+Metric columns: `S2_VMC` (=`results.vmcbench.average`) + `vmc_{general,reason,doc,ocr}`, `MMStar`, `POPE` (`pope_accuracy`), `MMVP` (`mmvp_accuracy`).
+`im5` is a COMPUTED column (firstmate ruling — Option A): item-pooled accuracy over the VMCBench-dev items whose fine-grained SOURCE category (`sample.average.category`) ∈ {MMStar, ChartQA, RealWorldQA, VizWiz, DocVQA}, scored from THIS run's own `generate_until` VMCBench per-item `score` — no new tasks, no calibration, no loglikelihood; null when the subset is empty (e.g. a `--limit` smoke).
+`captions_12` (the manual 12-image grounded-caption spot-check, S1-adjacent) and `verdict` (human ship/keep/kill) are held null.
+The **fingerprint** block (`conversation_version`, `cross_modal_mask_mode`(+window), `cappa_parallel_fraction`, `visual_expert`, `visual_expert_lora`, `learnable_query`, `visual_distill`(+method), `image_position`, `image_token_index`) is the anti-contamination device: two rows are a clean head-to-head only if these match.
+`leaks` is a human-readable list — non-`none` mask mode ("eval-time cross-modal mask ACTIVE"), `cappa_parallel_fraction>0`, each architectural router, and a lmms-eval version/pin mismatch.
+Render the sheet with `python devtools/s2_gen_md.py` → `logs/s2_bench/campaign.md` (headline S2 VMC / MMStar / im5 / captions·12 / verdict + a POPE/MMVP/vmc-subcat/fingerprint drill-down, ordered by the explicit `ARM_ORDER`).
+Offline-testable without a GPU: `tests/test_s2_collect.py` pins the schema, metric extraction, im5 pooling, fingerprint, and leak flags against synthetic fixtures.
+
 ## Energon train-loader layouts (`build_energon_train_loader`)
 
 Two mutually-exclusive layouts, selected by `DatasetConfig` (set exactly one of
