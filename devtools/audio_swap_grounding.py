@@ -173,8 +173,7 @@ def main():
         frac_pos = sum(d > 0 for d in deltas) / len(deltas)
         per_off[o] = (mean_d, frac_pos)
         print(
-            f"[swap-audio]   donor +{o:>3}: mean Δ_swap={mean_d:+.4f}  "
-            f"frac(Δ>0)={frac_pos:.2f}",
+            f"[swap-audio]   donor +{o:>3}: mean Δ_swap={mean_d:+.4f}  frac(Δ>0)={frac_pos:.2f}",
             flush=True,
         )
     all_delta = st.mean(m for m, _ in per_off.values())

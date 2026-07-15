@@ -944,7 +944,9 @@ class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass
         # a deliberate skip is re-raised UN-counted (skip_corrupt_samples), so the
         # stub drops cleanly with neither the fatal risk nor wasted encode work.
         if not sample.messages:
-            raise SkipSample(f"empty-messages stub {sample.__key__} (aborted export; no audio/target)")
+            raise SkipSample(
+                f"empty-messages stub {sample.__key__} (aborted export; no audio/target)"
+            )
         # Decode AFTER the shuffle buffer (the buffer holds compressed bytes).
         images = self._process_images(sample.image_bytes)
         if sample.audio_bytes and not self.data_args.audio_enabled:

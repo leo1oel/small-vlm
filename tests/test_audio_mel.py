@@ -16,7 +16,7 @@ the conv + linear are learned. This test pins:
     multimodal relies on; and the reduced-row bucketing count.
 
 Pure-CPU, no model download (the heavier end-to-end load_model + forward/backward
-proof lives in devtools/audio_mel_smoke.py)."""
+proof is the local CPU smoke train documented in src/vlm/config/pretrain-audio.yaml)."""
 
 import io
 import math
