@@ -46,7 +46,7 @@ CAMPAIGN_TASKS="vmcbench,pope,mmvp,mmstar"     # PIN: the standard set (§3.2)
 LMMS_EVAL_PIN="0.7.2"                           # PIN: exact tag, NOT floating main (§2 leak #1)
 # MMStar dataset revision is not pinned inside the lmms-eval task YAML; with
 # HF_HUB_OFFLINE=1 the run is pinned to the cached Lin-Chen/MMStar snapshot
-# (see AGENTS.md "S2 benchmark eval" for the cached commit).
+# (see AGENTS.md "S2 real-benchmark eval harness" for the cached commit).
 # ---------------------------------------------------------------------------
 
 # Resolve the repo root. Under SLURM, BASH_SOURCE points at the SPOOLED copy of
