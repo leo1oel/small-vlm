@@ -68,8 +68,7 @@ sentinel/collator plumbing changes between them.
     strided `Conv1d(kernel=stride=r)` time-reducer + `Linear` are learned, giving
     one soft token per `r` mel frames (`ceil(T/r)` per clip).
 
-**The `per_audio` split matters and is load-bearing.** `MelPatchConnector.per_audio
-= True` makes `encode_raw_audio` call the connector **once per clip** (2D
+**The `per_audio` split matters and is load-bearing.** `MelPatchConnector.per_audio = True` makes `encode_raw_audio` call the connector **once per clip** (2D
 `(T, n_mels)`), NOT on the packed cross-clip batch — a strided conv window must
 never straddle two clips' frames, and each clip reduces to `ceil(T/r)` rows, so a
 packed conv + split-by-pre-reduction-sizes would silently misalign. The connector
@@ -87,12 +86,10 @@ overcounts by `r` and lands token-budget microbatches in the wrong bucket.
 ## Audio-only model = NO vision pathway (`connector.enabled: false`)
 
 An audio LLM (`qwen3-{0.6b,1.7b}-audio.yaml`) is a plain text backbone + audio,
-with the vision pathway **genuinely removed**, not dummy-fed. `connector.enabled:
-false` makes `_build_connector` return `None` (no image connector built -> zero
+with the vision pathway **genuinely removed**, not dummy-fed. `connector.enabled: false` makes `_build_connector` return `None` (no image connector built -> zero
 vision params -> DeepSpeed/DDP can't stall on unused vision params). This is
 paired with `visual_encoder.hf_name: null` (no tower) and, on the data side,
-`get_data_args` **forces `is_multimodal = data.is_multimodal AND
-connector.enabled`** — a single source of truth so a disabled connector can never
+`get_data_args` **forces `is_multimodal = data.is_multimodal AND connector.enabled`** — a single source of truth so a disabled connector can never
 coexist with `is_multimodal=true` (which would create dummy image entries that
 flow to the absent connector and crash). Don't set `is_multimodal` by hand on the
 audio configs; the derivation handles it. Both stages train through the standard
