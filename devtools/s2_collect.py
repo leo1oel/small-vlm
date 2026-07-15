@@ -77,7 +77,7 @@ def load_latest_results(result_dir: str) -> tuple[dict, str]:
     for path in sorted(hits, key=lambda hit: Path(hit).name, reverse=True):
         data = json.loads(Path(path).read_text())
         has_vmcbench = "vmcbench" in (data.get("results") or {})
-        if not has_vmcbench or _vmcbench_samples_path(path).is_file():
+        if has_vmcbench and _vmcbench_samples_path(path).is_file():
             return data, path
     raise FileNotFoundError(f"no *_results.json with matching VMCBench samples under {result_dir}")
 

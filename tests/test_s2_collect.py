@@ -153,6 +153,18 @@ def test_latest_results_skips_run_missing_matching_samples(tmp_path):
     assert row["im5_vmc_total"] == 5
 
 
+def test_latest_results_skips_run_without_vmcbench(tmp_path):
+    rd = _write_result_dir(tmp_path)
+    result_dir = rd / "sft-clip__checkpoint-20000"
+    partial = {"results": {"pope": {"pope_accuracy,none": 0.99}}}
+    (result_dir / "20260102_000000_results.json").write_text(json.dumps(partial))
+
+    data, results_path = s2_collect.load_latest_results(str(rd))
+
+    assert data["results"]["vmcbench"]["average,none"] == 0.41
+    assert Path(results_path).name == "20260101_000000_results.json"
+
+
 def test_latest_results_uses_timestamp_across_subdirectories(tmp_path):
     rd = _write_result_dir(tmp_path)
     current = rd / "sft-clip__checkpoint-20000" / "20260101_000000_results.json"
