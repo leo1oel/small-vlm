@@ -591,6 +591,17 @@ def install_visual_lora(model: Any, config: Any) -> None:
             module = _resolve_target_submodule(layer, attr)
             if module is None or not isinstance(module, nn.Linear):
                 continue
+            if getattr(module, "_visual_expert_installed", False):
+                raise ValueError(
+                    f"visual_expert_lora target {attr!r} on decoder layer {i} already "
+                    "carries a MoT visual-expert sibling (visual_expert.attention routes "
+                    "the same projection); installing the LoRA adapter would replace that "
+                    "routed forward and silently drop the sibling from the graph (no "
+                    "gradient, uneven ZeRO participation). The full-untie MoT attention "
+                    "expert and the vision-pathway LoRA are mutually exclusive on a "
+                    "projection — enable only one, or drop the overlapping leaf from "
+                    "visual_lora.targets."
+                )
             if not getattr(module, "_visual_lora_installed", False):
                 _install_routed_lora(module, rank, alpha)
             routed.append(module)
@@ -1001,7 +1012,11 @@ def create_dynamic_causal_vlm_class(
         caption tokens) so ALL caption tokens are predicted in parallel from the image.
         The remaining (1-fraction) samples keep normal AR causal. Returns possibly
         modified (inputs_embeds, attention_mask). Bit-identical no-op when disabled /
-        not training / no example selected / no 2D padding mask to compose with.
+        not training / no 2D padding mask to compose with. On a training step whose
+        random draw selects NO example the [MASK] token still enters the graph
+        (torch.where keeps it, contributing zero gradient) and the 4D mask reduces to
+        the plain causal+padding mask, so the token participates every step — the
+        DeepSpeed ZeRO uneven-participation guard the visual-expert routing also keeps.
 
         Reproducible under gradient-checkpoint recompute WITHOUT stashing: the choice
         is applied to inputs_embeds/attention_mask HERE (in the outer forward, before
@@ -1019,8 +1034,6 @@ def create_dynamic_causal_vlm_class(
         ignore_index = int(getattr(self.config, "ignore_index", -100))
         bsz = inputs_embeds.shape[0]
         parallel_ex = torch.rand(bsz, device=inputs_embeds.device) < frac  # (B,)
-        if not bool(parallel_ex.any()):
-            return inputs_embeds, attention_mask
         supervised = labels.ne(ignore_index)  # (B, L)
         replace = supervised & parallel_ex.unsqueeze(1)  # (B, L)
         mask_emb = self.cappa_mask_token.to(inputs_embeds.dtype)

@@ -396,3 +396,60 @@ def test_apply_cappa_parallel_is_eval_noop():
     attn2d = torch.ones(2, 6, dtype=torch.long)
     out_ie, out_mask = model._apply_cappa_parallel(ie, labels, attn2d)
     assert out_ie is ie and out_mask is attn2d
+
+
+def test_apply_cappa_parallel_keeps_mask_token_in_graph_when_none_selected(monkeypatch):
+    """DeepSpeed ZeRO uneven-participation guard (mirrors the visual-expert routing):
+    on a training step whose random draw selects NO example, the [MASK] token must
+    STILL enter the autograd graph so it receives a (zero) gradient every rank/step.
+    If it were skipped, ranks that happen to select an example would diverge and ZeRO
+    asserts on uneven param participation."""
+    model = _build_vlm(cappa_parallel_fraction=0.5)
+    model.train()
+    # Force the per-example draw all-False: torch.rand -> 1.0, and 1.0 < 0.5 is False.
+    monkeypatch.setattr(torch, "rand", lambda *a, **k: torch.ones(*a, **k))
+    ie = torch.randn(2, 6, 32)
+    labels = torch.tensor([[-100, -100, 3, 4, 5, 6]] * 2)
+    attn2d = torch.ones(2, 6, dtype=torch.long)
+    out_ie, out_mask = model._apply_cappa_parallel(ie, labels, attn2d)
+    # Inputs are numerically unchanged (no example masked) ...
+    assert torch.equal(out_ie, ie)
+    # ... but the mask token is in the graph: backward gives it a (zero) gradient.
+    model.cappa_mask_token.grad = None
+    out_ie.sum().backward()
+    assert model.cappa_mask_token.grad is not None, (
+        "CapPa [MASK] token skipped the graph on an all-unselected batch (uneven ZeRO)"
+    )
+    assert torch.count_nonzero(model.cappa_mask_token.grad) == 0
+    # The 4D mask reduces to the plain causal+padding mask (behavior preserved).
+    assert out_mask.shape == (2, 1, 6, 6)
+    causal = torch.ones(6, 6, dtype=torch.bool).tril()
+    assert torch.equal(out_mask[0, 0], causal)
+
+
+def test_visual_lora_and_mot_attention_expert_are_mutually_exclusive():
+    """The full-untie MoT attention expert and the routed LoRA both override the
+    instance forward of the SAME q/k/v/o projections. Installing LoRA on a leaf that
+    already carries a MoT sibling would silently replace its routed forward (dropping
+    the sibling from the graph -> no gradient, uneven ZeRO participation), so
+    install_visual_lora must refuse rather than clobber it."""
+    from vlm.models.modeling_vlm import install_visual_experts
+
+    cfg = _tiny_qwen3_config()
+    torch.manual_seed(0)
+    model = M.Qwen3Model(cfg)
+    # MoT attention expert on q/k/v/o only (no ffn/norm sibling) so the overlap with
+    # the LoRA targets is exactly the attention projections.
+    cfg.visual_expert = True
+    cfg.visual_expert_ffn = False
+    cfg.visual_expert_norm = False
+    cfg.visual_expert_attention = True
+    cfg.visual_expert_layers = None
+    install_visual_experts(model, cfg)
+    # LoRA targeting the same projections must be rejected, not silently clobber them.
+    cfg.visual_expert_lora = True
+    cfg.visual_lora_rank = 4
+    cfg.visual_lora_alpha = 8
+    cfg.visual_lora_targets = ["q_proj", "k_proj", "v_proj", "o_proj"]
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        install_visual_lora(model, cfg)
