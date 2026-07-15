@@ -63,6 +63,14 @@ class LanguageModelConfig:
 class ConnectorConfig:
     name: str = MISSING
     type: str = MISSING
+    # Vision pathway master switch. False = the image connector is NOT built
+    # (modeling_vlm._build_connector returns None) — an audio-only / text-only
+    # model that carries no vision params at all. Paired with
+    # visual_encoder.hf_name: null (no tower) it fully removes the vision
+    # pathway, and get_data_args forces is_multimodal False so no dummy image
+    # entries are created (which would otherwise call the absent connector).
+    # True (default) preserves every existing vision/unified config byte-for-byte.
+    enabled: bool = True
     # --- raw_patch dials (ignored by other connector types) ---
     mm_embed_dim: int | None = None  # embedder internal width; None = LM hidden_size
     mm_posemb_size: int | None = None  # per-axis posemb rows; None = max_soft_tokens
@@ -92,18 +100,54 @@ class ConnectorConfig:
 @dataclass
 class AudioConfig:
     """Encoder-free audio pathway (gemma4_unified-style). Disabled by default —
-    vision-only configs need not mention this section at all."""
+    vision-only configs need not mention this section at all.
+
+    Two front-ends select on `type` (the connector_map key):
+      * "raw_waveform" — raw 16kHz frames -> RMSNorm -> Linear (gemma4-style);
+        the `samples_per_token` frame is the audio soft token.
+      * "mel_patch" — Mel-LLM-style fixed log-Mel front-end (arXiv 2606.10231):
+        waveform -> STFT+mel filterbank+log -> per-utterance MVN (data side) ->
+        light strided conv time-reduction (r) -> Linear to the LM hidden size.
+        The mel transform is fixed/zero-parameter (an input parameterization,
+        NOT an encoder); only the conv + linear are learned. The `n_mels`/
+        `mel_*`/`time_reduction` dials below configure it; `samples_per_token` is
+        unused on this path (the soft-token is a reduced mel frame, not a raw
+        waveform chunk)."""
 
     enabled: bool = False
-    # Connector (connector_map key + display name)
+    # Connector (connector_map key + display name): "raw_waveform" | "mel_patch"
     name: str = "raw_waveform"
     type: str = "raw_waveform"
     # Frame size: samples per audio soft token. 640 @ 16kHz = 40ms/token,
     # gemma4-compatible. Changing either requires retraining the audio connector.
+    # (raw_waveform only; ignored by mel_patch.)
     samples_per_token: int = 640
     sampling_rate: int = 16000
-    # Per-audio token cap for the dataset side (gemma4: 750 = 30s). None = no cap.
+    # Per-audio token cap for the dataset side. raw_waveform: 750 = 30s @ 640.
+    # mel_patch: max REDUCED mel tokens/clip (the waveform is head-truncated to
+    # ~max_audio_tokens * time_reduction * hop_length samples). None = no cap.
     max_audio_tokens: int | None = 750
+    # --- mel_patch log-Mel front-end dials (ignored by raw_waveform) ---
+    # Mel filterbank size = the log-Mel feature dim fed to the connector's conv.
+    n_mels: int = 80
+    # STFT analysis window / hop, in samples @ sampling_rate. Defaults are the
+    # standard ASR 25ms window / 10ms hop @ 16kHz (400 / 160 samples).
+    win_length: int = 400
+    hop_length: int = 160
+    # FFT size; None -> win_length (next-pow2 is not required by torchaudio).
+    n_fft: int | None = None
+    # Mel band edges (Hz). f_max None -> Nyquist (sampling_rate / 2).
+    f_min: float = 0.0
+    f_max: float | None = None
+    # log(mel + eps) floor, so silent bins map to a finite log value.
+    mel_log_eps: float = 1e-6
+    # Light conv time-reduction factor r: one audio soft token per r mel frames.
+    # r=4 over a 10ms hop -> 40ms/token (matches the raw path's token rate).
+    # 1 -> no conv (a plain per-frame linear on the mel features).
+    time_reduction: int = 4
+    # Conv output channels (the time-reducing Conv1d maps n_mels -> this, then a
+    # Linear maps it to the LM hidden size). 0 -> default 2 * n_mels.
+    mel_conv_channels: int = 0
 
 
 @dataclass

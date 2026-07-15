@@ -449,6 +449,111 @@ class RawWaveformConnector(Connector):
         )
 
 
+class _MelPatchEmbedder(nn.Module):
+    """The learned audio path of the Mel-LLM front-end (arXiv 2606.10231).
+
+    Input is a single clip's fixed log-Mel + MVN features (T, n_mels), produced
+    on the data side by ``load_audio_frames`` (torchaudio MelSpectrogram + log +
+    per-utterance mean-variance normalization). The mel transform itself is
+    fixed/zero-parameter — an input parameterization, not an encoder — so the
+    ONLY learned audio params live here:
+
+        (T, n_mels)
+          -> [r>1] Conv1d(n_mels -> conv_out, kernel=r, stride=r) over time -> GELU
+          -> Linear(conv_out -> text_hidden)                        (r>1)
+        or
+          -> Linear(n_mels -> text_hidden)                          (r==1)
+
+    Non-overlapping strided conv (kernel==stride==r) is a standard light ASR
+    subsampler: it reduces the frame rate by r and gives one continuous audio
+    soft token per reduced frame. It runs PER CLIP (2D input, not the packed
+    batch the raw-waveform path uses) so a conv window never straddles two
+    clips' frames; the time dim is zero-padded up to a multiple of r first, so
+    any T (including a 1-frame dummy) is accepted and yields ceil(T/r) tokens.
+    Zeros == the per-utterance MVN mean, so the tail pad is mean-padding."""
+
+    def __init__(
+        self,
+        n_mels: int,
+        text_hidden_size: int,
+        time_reduction: int,
+        conv_out_channels: int,
+    ) -> None:
+        super().__init__()
+        self.time_reduction: int = int(time_reduction)
+        if self.time_reduction < 1:
+            raise ValueError(f"MelPatch time_reduction must be >= 1, got {time_reduction}")
+        self.conv: nn.Conv1d | None = None
+        if self.time_reduction > 1:
+            conv_out = int(conv_out_channels) or (2 * n_mels)
+            self.conv = nn.Conv1d(
+                n_mels, conv_out, kernel_size=self.time_reduction, stride=self.time_reduction
+            )
+            self.act: nn.Module = nn.GELU()
+            proj_in = conv_out
+        else:
+            proj_in = n_mels
+        self.projection: nn.Linear = nn.Linear(proj_in, text_hidden_size)
+
+    @override
+    def forward(self, features: Tensor) -> Tensor:
+        """(T, n_mels) log-Mel+MVN frames for ONE clip -> (ceil(T/r), text_hidden)."""
+        dtype = self.projection.weight.dtype
+        features = features.to(dtype)
+        if self.conv is None:
+            return self.projection(features)
+        t = features.shape[0]
+        r = self.time_reduction
+        pad = (-t) % r  # zero-pad the time tail up to a multiple of r (== mean pad)
+        if pad:
+            features = nn.functional.pad(features, (0, 0, 0, pad))
+        # (T', n_mels) -> (1, n_mels, T') -> conv -> (1, conv_out, T'/r)
+        x = self.conv(features.transpose(0, 1).unsqueeze(0))
+        x = self.act(x.squeeze(0).transpose(0, 1))  # (T'/r, conv_out)
+        return self.projection(x)
+
+
+class MelPatchConnector(Connector):
+    """Mel-LLM-style continuous log-Mel audio front-end (arXiv 2606.10231).
+
+    Encoder-free audio 'tower' for the audio-LLM: a fixed log-Mel input
+    parameterization (data side) followed by a tiny learned conv+linear (here).
+    Registered as connector_map key "mel_patch"; selected via the model yaml
+    audio.type. Only the conv + linear are learned (the mel transform is fixed).
+
+    Interface note: `image_hidden_size` (base-class naming) carries n_mels here —
+    the log-Mel feature dim — derived from the audio config by _build_audio_
+    connector, never hand-set. Unlike raw_waveform, this connector is called
+    PER CLIP (see `per_audio`): the conv time-reduction must see one clip's
+    frames at a time so a conv window never mixes two clips. The splice contract
+    is unchanged — one <audio> sentinel per clip, expanded to the clip's reduced
+    frame count."""
+
+    #: encode_raw_audio calls this connector once per clip (2D (T, n_mels)),
+    #: not on the packed cross-clip batch the raw-waveform path uses.
+    per_audio: bool = True
+
+    def __init__(
+        self,
+        config: Any,
+        image_hidden_size: int,
+        text_hidden_size: int,
+    ) -> None:
+        # image_hidden_size == n_mels (the log-Mel feature dim).
+        self.time_reduction: int = int(getattr(config, "time_reduction", 4) or 4)
+        self.conv_out_channels: int = int(getattr(config, "mel_conv_channels", 0) or 0)
+        super().__init__(config, image_hidden_size, text_hidden_size)
+
+    @override
+    def _build_projection_layer(self) -> nn.Module:
+        return _MelPatchEmbedder(
+            n_mels=self.image_hidden_size,
+            text_hidden_size=self.text_hidden_size,
+            time_reduction=self.time_reduction,
+            conv_out_channels=self.conv_out_channels,
+        )
+
+
 class _VisualPrefixLayer(nn.Module):
     """One bidirectional pre-norm SwiGLU transformer block — a set-encoder over
     an image's connector tokens. No RoPE: 2D spatial position already lives in
@@ -542,4 +647,5 @@ connector_map: dict[str, type[Connector]] = {
     "mlp": MLPConnector,
     "raw_patch": RawPatchConnector,
     "raw_waveform": RawWaveformConnector,
+    "mel_patch": MelPatchConnector,
 }

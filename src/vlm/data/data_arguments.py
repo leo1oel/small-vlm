@@ -44,7 +44,7 @@ class DataArguments:
     # where the per-image patch count is variable and read off the entry).
     # Used by length bucketing's effective_sample_length.
     image_soft_tokens: int | None = None
-    # --- audio (encoder-free raw-waveform path; mirrors the image fields) ---
+    # --- audio (encoder-free; mirrors the image fields) ---
     audio_token: str = "<audio>"
     audio_token_index: int = -201
     audio_folder: str | None = None
@@ -52,6 +52,19 @@ class DataArguments:
     audio_sampling_rate: int = 16000
     audio_samples_per_token: int = 640
     max_audio_tokens: int | None = 750
+    # Front-end selector, mirrors the model connector_map key: "raw_waveform"
+    # (raw 16kHz frames) or "mel_patch" (fixed log-Mel + MVN -> reduced frames).
+    # load_audio_frames branches on this so both arms stay available.
+    audio_type: str = "raw_waveform"
+    # --- mel_patch log-Mel dials (ignored when audio_type == "raw_waveform") ---
+    audio_n_mels: int = 80
+    audio_win_length: int = 400
+    audio_hop_length: int = 160
+    audio_n_fft: int | None = None
+    audio_f_min: float = 0.0
+    audio_f_max: float | None = None
+    audio_mel_log_eps: float = 1e-6
+    audio_time_reduction: int = 4
 
 
 def _image_soft_tokens(model_config: ModelConfig) -> int | None:
@@ -70,11 +83,18 @@ def _image_soft_tokens(model_config: ModelConfig) -> int | None:
 
 
 def get_data_args(data_config: DatasetConfig, trainer_config: ModelConfig) -> DataArguments:
+    # Vision pathway master switch: when the model's image connector is disabled
+    # (audio-only / text-only), force is_multimodal off so the loader never
+    # creates dummy image entries — they would otherwise flow to the absent
+    # connector and crash. A single source of truth keeps the two configs from
+    # drifting out of sync (a disabled connector + is_multimodal=true footgun).
+    connector_enabled = bool(getattr(trainer_config.connector, "enabled", True))
+    is_multimodal = bool(data_config.is_multimodal) and connector_enabled
     return DataArguments(
         image_soft_tokens=_image_soft_tokens(trainer_config),
         data_path=data_config.path,
         lazy_preprocess=data_config.lazy_preprocess,
-        is_multimodal=data_config.is_multimodal,
+        is_multimodal=is_multimodal,
         image_folder=data_config.image_folder,
         image_token=trainer_config.language_model.image_token,
         early_mix_text=data_config.early_mix_text,
@@ -100,4 +120,13 @@ def get_data_args(data_config: DatasetConfig, trainer_config: ModelConfig) -> Da
         audio_sampling_rate=trainer_config.audio.sampling_rate,
         audio_samples_per_token=trainer_config.audio.samples_per_token,
         max_audio_tokens=trainer_config.audio.max_audio_tokens,
+        audio_type=trainer_config.audio.type,
+        audio_n_mels=trainer_config.audio.n_mels,
+        audio_win_length=trainer_config.audio.win_length,
+        audio_hop_length=trainer_config.audio.hop_length,
+        audio_n_fft=trainer_config.audio.n_fft,
+        audio_f_min=trainer_config.audio.f_min,
+        audio_f_max=trainer_config.audio.f_max,
+        audio_mel_log_eps=trainer_config.audio.mel_log_eps,
+        audio_time_reduction=trainer_config.audio.time_reduction,
     )
