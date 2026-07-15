@@ -591,16 +591,19 @@ def install_visual_lora(model: Any, config: Any) -> None:
             module = _resolve_target_submodule(layer, attr)
             if module is None or not isinstance(module, nn.Linear):
                 continue
-            if getattr(module, "_visual_expert_installed", False):
+            ffn_expert_owns_module = (
+                getattr(layer.mlp, "_visual_expert_installed", False)
+                and getattr(layer.mlp, attr, None) is module
+            )
+            if getattr(module, "_visual_expert_installed", False) or ffn_expert_owns_module:
                 raise ValueError(
-                    f"visual_expert_lora target {attr!r} on decoder layer {i} already "
-                    "carries a MoT visual-expert sibling (visual_expert.attention routes "
-                    "the same projection); installing the LoRA adapter would replace that "
-                    "routed forward and silently drop the sibling from the graph (no "
-                    "gradient, uneven ZeRO participation). The full-untie MoT attention "
-                    "expert and the vision-pathway LoRA are mutually exclusive on a "
-                    "projection — enable only one, or drop the overlapping leaf from "
-                    "visual_lora.targets."
+                    f"visual_expert_lora target {attr!r} on decoder layer {i} overlaps "
+                    "a MoT visual-expert route; installing the LoRA adapter would either "
+                    "replace that routed forward or put the adapter on a branch discarded "
+                    "for image tokens (no useful gradient, uneven ZeRO participation). "
+                    "The full-untie MoT expert and the vision-pathway LoRA are mutually "
+                    "exclusive on a projection — enable only one, or drop the overlapping "
+                    "leaf from visual_lora.targets."
                 )
             if not getattr(module, "_visual_lora_installed", False):
                 _install_routed_lora(module, rank, alpha)

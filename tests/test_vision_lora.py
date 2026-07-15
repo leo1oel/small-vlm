@@ -453,3 +453,25 @@ def test_visual_lora_and_mot_attention_expert_are_mutually_exclusive():
     cfg.visual_lora_targets = ["q_proj", "k_proj", "v_proj", "o_proj"]
     with pytest.raises(ValueError, match="mutually exclusive"):
         install_visual_lora(model, cfg)
+
+
+def test_visual_lora_and_mot_ffn_expert_are_mutually_exclusive():
+    """LoRA on a text-path FFN projection is discarded for image tokens when the
+    parent MLP routes them through its full-untie visual sibling."""
+    from vlm.models.modeling_vlm import install_visual_experts
+
+    cfg = _tiny_qwen3_config()
+    torch.manual_seed(0)
+    model = M.Qwen3Model(cfg)
+    cfg.visual_expert = True
+    cfg.visual_expert_ffn = True
+    cfg.visual_expert_norm = False
+    cfg.visual_expert_attention = False
+    cfg.visual_expert_layers = None
+    install_visual_experts(model, cfg)
+    cfg.visual_expert_lora = True
+    cfg.visual_lora_rank = 4
+    cfg.visual_lora_alpha = 8
+    cfg.visual_lora_targets = ["gate_proj", "up_proj", "down_proj"]
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        install_visual_lora(model, cfg)
