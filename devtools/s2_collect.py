@@ -64,13 +64,22 @@ CAMPAIGN_METRICS = {
 IM5_CATEGORIES = {"MMStar", "ChartQA", "RealWorldQA", "VizWiz", "DocVQA"}
 
 
+def _vmcbench_samples_path(results_path: str | Path) -> Path:
+    path = Path(results_path)
+    return path.with_name(f"{path.name.removesuffix('_results.json')}_samples_vmcbench.jsonl")
+
+
 def load_latest_results(result_dir: str) -> tuple[dict, str]:
-    """Latest ``<ts>_results.json`` under result_dir (lmms-eval nests one level)."""
+    """Latest complete ``<ts>_results.json`` run under result_dir."""
     hits = glob.glob(str(Path(result_dir) / "**" / "*_results.json"), recursive=True)
     if not hits:
         raise FileNotFoundError(f"no *_results.json under {result_dir}")
-    latest = max(hits, key=lambda path: Path(path).name)
-    return json.loads(Path(latest).read_text()), latest
+    for path in sorted(hits, key=lambda hit: Path(hit).name, reverse=True):
+        data = json.loads(Path(path).read_text())
+        has_vmcbench = "vmcbench" in (data.get("results") or {})
+        if not has_vmcbench or _vmcbench_samples_path(path).is_file():
+            return data, path
+    raise FileNotFoundError(f"no *_results.json with matching VMCBench samples under {result_dir}")
 
 
 def installed_lmms_eval_version() -> str | None:
@@ -126,10 +135,7 @@ def flag_leaks(fp: dict) -> list[str]:
 
 def _load_vmcbench_samples(results_path: str) -> list[dict]:
     """Per-item dump matching the selected ``*_results.json`` timestamp."""
-    path = Path(results_path)
-    samples_path = path.with_name(
-        f"{path.name.removesuffix('_results.json')}_samples_vmcbench.jsonl"
-    )
+    samples_path = _vmcbench_samples_path(results_path)
     if not samples_path.is_file():
         return []
     return [json.loads(line) for line in samples_path.read_text().splitlines() if line.strip()]

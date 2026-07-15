@@ -137,7 +137,7 @@ def test_im5_item_pooled(tmp_path):
     assert row["im5_vmc_total"] == 5
 
 
-def test_im5_uses_samples_matching_latest_results_timestamp(tmp_path):
+def test_latest_results_skips_run_missing_matching_samples(tmp_path):
     rd = _write_result_dir(tmp_path)
     ck = _write_ckpt(tmp_path)
     result_dir = rd / "sft-clip__checkpoint-20000"
@@ -147,10 +147,10 @@ def test_im5_uses_samples_matching_latest_results_timestamp(tmp_path):
 
     row = s2_collect.build_row(str(rd), "sft-clip", 20000, str(ck), "0.7.2")
 
-    assert row["S2_VMC"] == 0.99
-    assert row["im5"] is None
-    assert row["im5_n"] == 0
-    assert row["im5_vmc_total"] == 0
+    assert row["S2_VMC"] == 0.41
+    assert row["im5"] == 0.75
+    assert row["im5_n"] == 4
+    assert row["im5_vmc_total"] == 5
 
 
 def test_latest_results_uses_timestamp_across_subdirectories(tmp_path):
