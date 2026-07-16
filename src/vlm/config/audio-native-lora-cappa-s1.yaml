@@ -1,0 +1,24 @@
+defaults:
+  - pretrain-audio
+  - _self_
+
+# AUDIO LEVERS — native + routed audio-LoRA + CapPa, STAGE 1.
+# Base = pretrain-audio (native audio start: Qwen3-1.7B frozen, only the log-Mel
+# audio connector trains). Stacks BOTH grounding levers on the frozen-LM native
+# arm: the audio-pathway routed LoRA (audio port of nepacap F1; low-rank delta on
+# the audio soft tokens, active in forward + generate) AND CapPa [MASK] parallel
+# decoding (nepacap F3; 75% parallel answer decode from the audio). The two are
+# orthogonal — LoRA routes the AUDIO tokens, CapPa masks the ANSWER tokens — so
+# they compose cleanly. Both the LoRA adapters (LM lr) and the [MASK] token
+# (connector lr) are force-trained under the frozen-LM unfreeze.
+
+model:
+  audio_lora:
+    enabled: true
+  cappa:
+    parallel_fraction: 0.75
+
+trainer:
+  # CapPa's 4D parallel-caption mask bypasses FA2 -> SDPA required (train.py asserts).
+  attn_implementation: sdpa
+  run_name: audio-native-lora-cappa-s1

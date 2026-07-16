@@ -442,6 +442,19 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.visual_lora_rank = int(model_cfg.visual_lora.rank)
         config.visual_lora_alpha = int(model_cfg.visual_lora.alpha)
         config.visual_lora_targets = [str(t) for t in model_cfg.visual_lora.targets]
+        # Audio port of nepacap F1: routed LoRA on the AUDIO soft tokens. Same
+        # structural pattern (installed in the causal __init__, on the config BEFORE
+        # construction so reloads rebuild it), routed by the per-token audio mask via
+        # the shared _routed_lora_forward. No-op unless audio_lora.enabled.
+        config.audio_expert_lora = bool(model_cfg.audio_lora.enabled)
+        config.audio_lora_rank = int(model_cfg.audio_lora.rank)
+        config.audio_lora_alpha = int(model_cfg.audio_lora.alpha)
+        config.audio_lora_targets = [str(t) for t in model_cfg.audio_lora.targets]
+        config.audio_lora_layers = (
+            [int(x) for x in model_cfg.audio_lora.layers]
+            if model_cfg.audio_lora.layers is not None
+            else None
+        )
         # nepacap F3: CapPa [MASK] token is a structural Parameter built in the causal
         # __init__ from cappa_parallel_fraction; on the config BEFORE construction so a
         # reload rebuilds it (learnable_query pattern). Serializes into config.json.
@@ -587,10 +600,15 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             from .models.modeling_vlm import init_learnable_query
 
             init_learnable_query(model)
-        # nepacap F1: fresh-build only — Kaiming-A / zero-B init the LoRA adapters
-        # (missing keys in the base checkpoint; to_empty garbage otherwise). Reloads
-        # carry trained A/B and skip this. No-op when the LoRA sibling is off.
-        if getattr(config, "visual_expert_lora", False):
+        # nepacap F1 (+ audio port): fresh-build only — Kaiming-A / zero-B init the
+        # routed LoRA adapters (missing keys in the base checkpoint; to_empty garbage
+        # otherwise). Reloads carry trained A/B and skip this. init_visual_lora walks
+        # model._visual_routed_modules, which install_audio_lora appends its audio
+        # adapters onto too, so the SAME init covers both the vision and audio LoRA.
+        # No-op when neither routed LoRA is on.
+        if getattr(config, "visual_expert_lora", False) or getattr(
+            config, "audio_expert_lora", False
+        ):
             from .models.modeling_vlm import init_visual_lora
 
             init_visual_lora(model.model)

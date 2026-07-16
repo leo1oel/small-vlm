@@ -1,0 +1,23 @@
+defaults:
+  - pretrain-audio
+  - _self_
+
+# AUDIO LEVERS — native + CapPa [MASK] parallel decoding, STAGE 1.
+# Base = pretrain-audio (native audio start: Qwen3-1.7B frozen, only the log-Mel
+# audio connector trains). The ONLY delta vs base is CapPa (nepacap F3): for a
+# per-example 75% of steps the supervised ANSWER input embeddings are replaced by a
+# learned [MASK] token and the answer region is made NON-causal, so the answer is
+# predicted in PARALLEL from the audio + prompt context alone (language-prior
+# suppression). CapPa masks answer/target tokens, so it is modality-agnostic; here
+# it composes with the audio splice (audio soft tokens are non-answer CONTEXT the
+# parallel answer rows attend). TRAIN-ONLY; inference stays autoregressive. The
+# [MASK] token is force-trained at the connector lr even under the frozen-LM unfreeze.
+
+model:
+  cappa:
+    parallel_fraction: 0.75
+
+trainer:
+  # The 4D parallel-caption mask bypasses FA2 -> SDPA is required (train.py asserts).
+  attn_implementation: sdpa
+  run_name: audio-native-cappa-s1

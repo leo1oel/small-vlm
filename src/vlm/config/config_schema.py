@@ -508,6 +508,40 @@ class VisualLoraConfig:
 
 
 @dataclass
+class AudioLoraConfig:
+    """Audio-pathway routed LoRA (audio port of nepacap F1, 2026-07-15). The audio
+    analog of VisualLoraConfig: for AUDIO soft-token positions the routed projection
+    is ``W + (alpha/rank)*B(A(x))`` with W the SHARED (frozen) base weight and only
+    the low-rank A/B trainable; every other token (text prompt + answer) uses ``W``
+    unchanged (bit-identical to baseline). Routed at the per-token AUDIO mask (the
+    spliced ``audio_token_index`` frames) via the SAME instance-level
+    ``_routed_lora_forward`` the vision LoRA uses, so the adapters attach at build
+    time (both fresh + reload), serialize into checkpoint config.json, fire on BOTH
+    the training forward and generate(), and are Kaiming-A / zero-B initialized (at
+    init B=0, forward == frozen base). enabled=False = bit-identical baseline. Use
+    on the audio-only model (vision disabled); mutually exclusive with the vision
+    LoRA per projection is a non-issue there (no vision pathway to overlap)."""
+
+    enabled: bool = False
+    rank: int = 32
+    alpha: int = 64
+    # Decoder layers to attach to (0-based). None = every layer.
+    layers: list[int] | None = None
+    # LoRA target sublayer leaf names (mirror the vision LoRA q/k/v/o + mlp set).
+    targets: list[str] = field(
+        default_factory=lambda: [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ]
+    )
+
+
+@dataclass
 class CappaConfig:
     """CapPa [MASK] parallel decoding (nepacap F3, arXiv:2306.07915, 2026-07-12).
     Suppress the language prior by predicting the caption from the image ALONE:
@@ -535,6 +569,8 @@ class ModelConfig:
     visual_aux: VisualAuxConfig = field(default_factory=VisualAuxConfig)
     visual_expert: VisualExpertConfig = field(default_factory=VisualExpertConfig)
     visual_lora: VisualLoraConfig = field(default_factory=VisualLoraConfig)
+    # Audio port of the vision LoRA (nepacap F1): routed to the audio soft tokens.
+    audio_lora: AudioLoraConfig = field(default_factory=AudioLoraConfig)
     cappa: CappaConfig = field(default_factory=CappaConfig)
     learnable_query: LearnableQueryConfig = field(default_factory=LearnableQueryConfig)
     visual_prefix: VisualPrefixConfig = field(default_factory=VisualPrefixConfig)

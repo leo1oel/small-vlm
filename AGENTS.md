@@ -99,6 +99,57 @@ S2 (`sft-audio`) unfreezes LM + connector. Use `version: qwen_2_5` for BOTH — 
 audio mix is instruction-bearing (the target depends on the per-sample
 instruction), so the 2-turn `plain` caption template would drop the instruction.
 
+## Audio grounding levers: routed audio-LoRA + CapPa on the audio splice
+
+The audio pathway carries the two nepacap grounding levers, ported to operate on
+the AUDIO splice (they mirror the vision arms on `main`; the vision arms are
+untouched).
+Config-toggleable per audio arm; both are bit-identical no-ops when off.
+
+- **Routed audio-LoRA** (`model.audio_lora.enabled`, audio port of nepacap F1).
+    Reuses the SAME low-level routing as the vision LoRA — `_install_routed_lora` /
+    `_routed_lora_forward` reading `module._visual_mask`, and the shared
+    `model._visual_routed_modules` list — so `_set_visual_mask` and `init_visual_lora`
+    cover it unchanged.
+    `install_audio_lora` (`models/modeling_vlm.py`) is the only new install; it is
+    called in the backbone `__init__` right after `install_visual_lora`.
+    The ONLY audio-specific difference is the mask SOURCE: the routing mask comes from
+    `audio_block_ids >= 0` (the spliced `audio_token_index=-201` soft tokens), not
+    `image_block_ids`.
+    `audio_block_ids` is the 9th return value of `prepare_inputs_labels_for_multimodal`
+    (parallel to `image_block_ids`; built under the same `with_image_block_ids` gate),
+    threaded into the routing-mask stash in BOTH the training `forward` AND `generate()`
+    — the generate() wiring is load-bearing (without it the routed forward runs the
+    FROZEN base at inference, the exact vision bug the 2026-07-13 nepacap fix repaired).
+    The adapters use the `.lora_A.`/`.lora_B.` naming, so `is_visual_expert_param`
+    force-trains them at the LM lr even under the frozen-LM (native) unfreeze.
+- **CapPa [MASK]** (`model.cappa.parallel_fraction`, nepacap F3) is already
+    modality-agnostic — `_apply_cappa_parallel` masks ANSWER tokens (`labels !=
+    ignore_index`), so NO audio-specific code was needed.
+    It composes with the audio splice because the audio soft tokens are label-masked
+    (`ignore_index`), so `build_cappa_parallel_mask` treats them as non-answer CONTEXT
+    that the parallel answer rows attend — the answer is decoded in parallel from the
+    audio.
+    Requires `trainer.attn_implementation: sdpa` (the 4D parallel mask bypasses FA2;
+    `train.py` asserts this).
+    The `cappa_mask_token` is force-trained at the connector lr.
+- **The routing infra names are vision-flavored but modality-neutral.** In an
+    audio-only model the vision pathway is disabled, so `_visual_mask` /
+    `_visual_routed_modules` carry AUDIO routing; the shared `forward` / `generate`
+    routing block ORs in whichever of `has_ve` / `has_ae` is on (both never on together
+    here), keeping the vision path bit-identical.
+- **There is no global-PEFT (F2) LoRA arm in this repo** — `peft` is only a
+    transitive dependency, not wired as a training lever. The only parameter-efficient
+    lever is the hand-rolled routed F1 (now on audio). A global (non-routed) PEFT LoRA,
+    if added later, would be modality-agnostic and apply to the audio model unchanged.
+
+Arm configs (all inherit `pretrain-audio`, the frozen-LM native start, so they share
+data/schedule/seed and differ only in the levers + freeze): `audio-native-lora-s1`,
+`audio-native-cappa-s1`, `audio-native-lora-cappa-s1`, plus the constraint-vs-capacity
+control pair `audio-dense-{cappa,nocappa}-s1` (unfrozen LM via
+`trainer.unfreeze.train_language_model: true`).
+Colocated tests: `tests/test_audio_lora.py`.
+
 ## Audio corpus: skip empty-`messages` stubs at the loader (`data/audio`)
 
 ~8.7% (221k) of the `data/audio` blob's `train.jsonl` lines are aborted-export
