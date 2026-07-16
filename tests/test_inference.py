@@ -426,7 +426,7 @@ def test_generate_response_audio_without_pathway(tiny_processor: Any, wav_path: 
 
 
 def test_eval_model_save_load_roundtrip(
-    tiny_model: Any, tiny_processor: Any, tmp_path: Path
+    tiny_model: Any, tiny_processor: Any, tmp_path: Path, require_deepspeed: None
 ) -> None:
     """save_pretrained -> load_model -> eval_model end-to-end on CPU.
 
@@ -456,7 +456,9 @@ def test_eval_model_save_load_roundtrip(
     assert isinstance(out, str)
 
 
-def test_load_model_pins_bos_for_none_bos_qwen3(tiny_processor: Any, tmp_path: Path) -> None:
+def test_load_model_pins_bos_for_none_bos_qwen3(
+    tiny_processor: Any, tmp_path: Path, require_deepspeed: None
+) -> None:
     """#infer-audit Bug 2: Qwen3-backbone native checkpoints serialize
     bos_token_id=None (the base Qwen3 LM carries 151643, but the trained VLM
     config drops it). HF generate() needs a bos to seed its output-id bookkeeping

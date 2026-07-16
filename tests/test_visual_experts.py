@@ -318,7 +318,7 @@ def test_text_forward_bit_identical_when_initfromtext_gate_off():
     assert torch.allclose(lo_expert, lo_base, atol=1e-5)
 
 
-def test_generate_save_reload_parity(tmp_path: Path):
+def test_generate_save_reload_parity(tmp_path: Path, require_deepspeed: None):
     """Experts serialize into config.json + weights; a reloaded checkpoint rebuilds
     the same experts and generates identically (train/infer parity). The greedy
     image generation also drives the attention expert through KV-cache decode."""
