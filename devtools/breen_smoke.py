@@ -210,7 +210,7 @@ def main():
     # ---- (b) label-mask + expert routing via the splice -----------------
     iid, attn, lab, images, posl = batch(model, imgs, poss, q, ans, device)
     img_feats = model.encode_raw_patches(images, posl)
-    (_, _, _, _, _, new_labels, image_block_ids, query_block_ids) = (
+    (_, _, _, _, _, new_labels, image_block_ids, query_block_ids, _) = (
         model.prepare_inputs_labels_for_multimodal(
             iid, None, attn, None, lab, img_feats, None, with_image_block_ids=True
         )
