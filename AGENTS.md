@@ -124,8 +124,7 @@ Config-toggleable per audio arm; both are bit-identical no-ops when off.
     The adapters use the `.lora_A.`/`.lora_B.` naming, so `is_visual_expert_param`
     force-trains them at the LM lr even under the frozen-LM (native) unfreeze.
 - **CapPa [MASK]** (`model.cappa.parallel_fraction`, nepacap F3) is already
-    modality-agnostic — `_apply_cappa_parallel` masks ANSWER tokens (`labels !=
-    ignore_index`), so NO audio-specific code was needed.
+    modality-agnostic — `_apply_cappa_parallel` masks ANSWER tokens (`labels !=   ignore_index`), so NO audio-specific code was needed.
     It composes with the audio splice because the audio soft tokens are label-masked
     (`ignore_index`), so `build_cappa_parallel_mask` treats them as non-answer CONTEXT
     that the parallel answer rows attend — the answer is decoded in parallel from the
