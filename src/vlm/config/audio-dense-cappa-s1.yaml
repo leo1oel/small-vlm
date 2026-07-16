@@ -1,0 +1,24 @@
+defaults:
+  - pretrain-audio
+  - _self_
+
+# AUDIO LEVERS — dense (unfrozen-LM) + CapPa, STAGE 1 (constraint-vs-capacity control).
+# Base = pretrain-audio, but the Qwen3-1.7B backbone is UNFROZEN
+# (train_language_model: true) so the LM has full dense capacity, and CapPa [MASK]
+# parallel decoding is on (nepacap F3, 75%). Paired with audio-dense-nocappa-s1 (same
+# config, CapPa off) this isolates whether CapPa's grounding gain comes from the
+# CONSTRAINT it imposes or is redundant once the LM has capacity to fit the audio: if
+# CapPa helps the frozen native arm but not this dense arm, the gain is constraint,
+# not capacity. Everything else (data stream, schedule, seed) matches the native arms
+# so freeze is the only structural variable vs native + CapPa.
+
+model:
+  cappa:
+    parallel_fraction: 0.75
+
+trainer:
+  unfreeze:
+    train_language_model: true # dense: full LM capacity (vs the frozen native arms)
+  # CapPa's 4D parallel-caption mask bypasses FA2 -> SDPA required (train.py asserts).
+  attn_implementation: sdpa
+  run_name: audio-dense-cappa-s1

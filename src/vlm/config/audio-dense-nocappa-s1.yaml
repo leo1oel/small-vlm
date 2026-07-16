@@ -1,0 +1,17 @@
+defaults:
+  - pretrain-audio
+  - _self_
+
+# AUDIO LEVERS — dense (unfrozen-LM), NO CapPa, STAGE 1 (constraint-vs-capacity control).
+# Base = pretrain-audio with the Qwen3-1.7B backbone UNFROZEN
+# (train_language_model: true) and NO grounding lever — the pure dense baseline. This
+# is the CapPa-off half of the dense pair (see audio-dense-cappa-s1): the two differ
+# ONLY in cappa.parallel_fraction, so their gap measures CapPa's effect at full LM
+# capacity. Compared against the frozen native arms it also measures the plain
+# capacity gain of unfreezing the LM (no lever). Same data / schedule / seed as every
+# other audio arm; attn stays FA2 (no 4D CapPa mask here).
+
+trainer:
+  unfreeze:
+    train_language_model: true # dense: full LM capacity (vs the frozen native arms)
+  run_name: audio-dense-nocappa-s1

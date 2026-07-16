@@ -159,6 +159,10 @@ def create_dynamic_vlm_class(
         # nepacap F1: vision-pathway LoRA sibling (parameter-efficient alternative to
         # the MoT untie), same routing point, no-op unless config.visual_expert_lora.
         install_visual_lora(self, config)
+        # Audio port of nepacap F1: the same routed LoRA on the AUDIO soft tokens,
+        # no-op unless config.audio_expert_lora. Appends onto the shared
+        # _visual_routed_modules list so the mask setter / init cover it too.
+        install_audio_lora(self, config)
         if not config.lazy_load:
             self.vision_model = self._build_vision_model(config)
             self.connector = self._build_connector(config)
@@ -630,6 +634,68 @@ def install_visual_lora(model: Any, config: Any) -> None:
     model._visual_routed_modules = list(existing) + [m for m in routed if id(m) not in seen]
     log.info(
         f"Installed vision-pathway LoRA (rank={rank}, alpha={alpha}) on {len(routed)} "
+        f"Linear sublayers across {len(idxs)}/{len(model.layers)} decoder layers "
+        f"(targets={targets})."
+    )
+
+
+def install_audio_lora(model: Any, config: Any) -> None:
+    """Attach audio-pathway routed LoRA adapters (audio port of nepacap F1) to the
+    selected Linear sublayers of every decoder layer, routed per token by the AUDIO
+    mask — the audio analog of install_visual_lora. Structurally identical: it reuses
+    the SAME low-rank W+(a/r)BA delta and the SAME instance-level _routed_lora_forward
+    (which reads module._visual_mask), so the mask setter (_set_visual_mask) and the
+    fresh-build init (init_visual_lora) both cover these adapters via the shared
+    model._visual_routed_modules list — the only difference from the vision LoRA is
+    the source of the routing mask (audio_block_ids >= 0, wired in the causal forward
+    / generate). Targets config.audio_lora_targets; layers config.audio_lora_layers
+    (None = all). Called from the backbone __init__ on BOTH fresh-build and reload
+    paths so the structure exists when weights land. No-op unless config.audio_expert_
+    lora. Idempotent.
+
+    In the audio-only model the vision pathway is disabled, so there is no MoT visual
+    expert to overlap; the guard below is kept only for symmetry (it fires solely if
+    a module already carries a full-untie sibling, which never happens here)."""
+    if not bool(getattr(config, "audio_expert_lora", False)):
+        return
+    rank = int(getattr(config, "audio_lora_rank", 32) or 32)
+    alpha = int(getattr(config, "audio_lora_alpha", 64) or 64)
+    targets = list(
+        getattr(config, "audio_lora_targets", None)
+        or ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+    )
+    layers_cfg = getattr(config, "audio_lora_layers", None)
+    n = len(model.layers)
+    idxs = list(range(n)) if not layers_cfg else [int(i) for i in layers_cfg if 0 <= int(i) < n]
+    routed: list[nn.Module] = []
+    for i in idxs:
+        layer = model.layers[i]
+        for attr in targets:
+            module = _resolve_target_submodule(layer, attr)
+            if module is None or not isinstance(module, nn.Linear):
+                continue
+            ffn_expert_owns_module = (
+                getattr(layer.mlp, "_visual_expert_installed", False)
+                and getattr(layer.mlp, attr, None) is module
+            )
+            if getattr(module, "_visual_expert_installed", False) or ffn_expert_owns_module:
+                raise ValueError(
+                    f"audio_expert_lora target {attr!r} on decoder layer {i} overlaps a "
+                    "full-untie MoT visual-expert route; the routed LoRA and the MoT "
+                    "expert are mutually exclusive on a projection. Enable only one, or "
+                    "drop the overlapping leaf from audio_lora.targets."
+                )
+            if not getattr(module, "_visual_lora_installed", False):
+                _install_routed_lora(module, rank, alpha)
+            routed.append(module)
+    # Share the routed-modules list with the mask setter (_set_visual_mask reads
+    # model._visual_routed_modules) so each audio-LoRA leaf receives the per-token
+    # audio mask, exactly like the vision LoRA. Dedup by id.
+    existing = getattr(model, "_visual_routed_modules", [])
+    seen = {id(m) for m in existing}
+    model._visual_routed_modules = list(existing) + [m for m in routed if id(m) not in seen]
+    log.info(
+        f"Installed audio-pathway LoRA (rank={rank}, alpha={alpha}) on {len(routed)} "
         f"Linear sublayers across {len(idxs)}/{len(model.layers)} decoder layers "
         f"(targets={targets})."
     )
@@ -1132,9 +1198,14 @@ def create_dynamic_causal_vlm_class(
         has_ve = bool(getattr(self.config, "visual_expert", False)) or bool(
             getattr(self.config, "visual_expert_lora", False)
         )
+        # Audio port of nepacap F1: the routed audio LoRA needs the per-token AUDIO
+        # mask, so request audio_block_ids (built in the same splice pass) whenever it
+        # is on and stash the mask exactly like the vision LoRA (below).
+        has_ae = bool(getattr(self.config, "audio_expert_lora", False))
         has_lq = getattr(self, "learnable_query", None) is not None
         image_block_ids = None
         query_block_ids = None
+        audio_block_ids = None
         if inputs_embeds is None:
             (
                 input_ids,
@@ -1145,6 +1216,7 @@ def create_dynamic_causal_vlm_class(
                 labels,
                 image_block_ids,
                 query_block_ids,
+                audio_block_ids,
             ) = self.prepare_inputs_labels_for_multimodal(
                 input_ids,
                 position_ids,
@@ -1156,6 +1228,7 @@ def create_dynamic_causal_vlm_class(
                 with_image_block_ids=visual_aux_on
                 or xmodal_mode == "img2q_window"
                 or has_ve
+                or has_ae
                 or has_lq
                 or grounding_on
                 or distill_on,
@@ -1180,12 +1253,17 @@ def create_dynamic_causal_vlm_class(
         ):
             attention_mask = gen_mask
             self._xmodal_gen_mask = None
-        # Visual FFN expert routing (spec 2026-06-14): stash the per-token image
-        # mask on each expert layer's mlp before the backbone runs. Training
-        # always provides a mask (all-zero for text-only batches) so both
-        # experts get a gradient every step (DeepSpeed ZeRO uneven-participation
-        # guard); eval / cached-decode with no image leaves it None -> text only.
-        if has_ve:
+        # Routed-modality expert / LoRA routing (spec 2026-06-14; audio port
+        # 2026-07-15): stash the per-token routing mask on each routed sublayer
+        # before the backbone runs. Training always provides a mask (all-zero for
+        # modality-absent batches) so the routed capacity gets a gradient every step
+        # (DeepSpeed ZeRO uneven-participation guard); eval / cached-decode with no
+        # modality token leaves it None -> shared (text) path only. The vision arms
+        # route on image_block_ids (+ learnable-query positions); the audio LoRA
+        # routes on audio_block_ids. With only one of has_ve / has_ae on (the audio
+        # model has vision disabled), this reduces to that modality alone — the
+        # vision path stays bit-identical to before the audio port.
+        if has_ve or has_ae:
             ve_gen = getattr(self, "_ve_gen_mask", None)
             if (
                 ve_gen is not None
@@ -1193,18 +1271,23 @@ def create_dynamic_causal_vlm_class(
                 and inputs_embeds.shape[1] == ve_gen.shape[1]
             ):
                 # Generation prefill: consume the one-shot mask stashed by
-                # generate() (image_block_ids are unavailable here because
-                # inputs_embeds is already spliced). Decode steps don't match
-                # the prefill length -> fall through to text-only (mask=None).
+                # generate() (block_ids are unavailable here because inputs_embeds is
+                # already spliced). Decode steps don't match the prefill length ->
+                # fall through to text-only (mask=None).
                 vmask = ve_gen.to(inputs_embeds.dtype)
                 self._ve_gen_mask = None
-            elif image_block_ids is not None:
-                # Route BOTH image patches and learnable-query positions through
-                # the visual FFN expert (BREEN: image and query tokens -> image
-                # expert). query_block_ids is None unless learnable_query is on.
-                routed = image_block_ids >= 0
-                if query_block_ids is not None:
-                    routed = routed | (query_block_ids >= 0)
+            elif image_block_ids is not None or audio_block_ids is not None:
+                # Route the active modality's positions: image patches (+ learnable-
+                # query positions; query_block_ids is None unless learnable_query is
+                # on) for the vision arms, and/or audio soft tokens for the audio LoRA.
+                ref = image_block_ids if image_block_ids is not None else audio_block_ids
+                routed = torch.zeros_like(ref, dtype=torch.bool)
+                if has_ve and image_block_ids is not None:
+                    routed = routed | (image_block_ids >= 0)
+                    if query_block_ids is not None:
+                        routed = routed | (query_block_ids >= 0)
+                if has_ae and audio_block_ids is not None:
+                    routed = routed | (audio_block_ids >= 0)
                 vmask = routed.unsqueeze(-1).to(
                     inputs_embeds.dtype if inputs_embeds is not None else self.dtype
                 )
@@ -1993,6 +2076,7 @@ def create_dynamic_causal_vlm_class(
                 _,
                 image_block_ids,
                 query_block_ids,
+                audio_block_ids,
             ) = self.prepare_inputs_labels_for_multimodal(
                 inputs,
                 position_ids,
@@ -2004,6 +2088,7 @@ def create_dynamic_causal_vlm_class(
                 with_image_block_ids=(xmodal_mode == "img2q_window")
                 or bool(getattr(self.config, "visual_expert", False))
                 or bool(getattr(self.config, "visual_expert_lora", False))
+                or bool(getattr(self.config, "audio_expert_lora", False))
                 or getattr(self, "learnable_query", None) is not None,
             )
             if xmodal_mode != "none" and attention_mask is not None:
@@ -2016,23 +2101,33 @@ def create_dynamic_causal_vlm_class(
                 self._xmodal_gen_mask = self.install_xmodal_masks(
                     attention_mask, image_block_ids, None, query_block_ids
                 )
-            # Visual FFN experts (spec 2026-06-14): stash a one-shot prefill
-            # image mask so generation routes image tokens through the expert
-            # (forward consumes it by shape-match, like _xmodal_gen_mask). Decode
-            # steps emit text tokens -> text FFN, correct by construction.
-            if (
-                bool(getattr(self.config, "visual_expert", False))
-                or bool(getattr(self.config, "visual_expert_lora", False))
-            ) and image_block_ids is not None:
-                # Route image patches AND learnable-query positions through the
-                # visual expert / routed-LoRA at prefill (BREEN). query_block_ids
-                # is None unless learnable_query is on. NOTE: visual_expert_lora
-                # added here (nepacap fix 2026-07-13) — without it the routed LoRA
-                # delta is never applied at generation (vmask=None) so captions run
-                # the FROZEN BASE LM (silent inference-only bug; training unaffected).
-                routed = image_block_ids >= 0
-                if query_block_ids is not None:
-                    routed = routed | (query_block_ids >= 0)
+            # Routed expert / LoRA (spec 2026-06-14; audio port 2026-07-15): stash a
+            # one-shot prefill routing mask so generation routes the modality tokens
+            # through the routed capacity (forward consumes it by shape-match, like
+            # _xmodal_gen_mask). Decode steps emit text tokens -> shared path, correct
+            # by construction.
+            route_img = bool(getattr(self.config, "visual_expert", False)) or bool(
+                getattr(self.config, "visual_expert_lora", False)
+            )
+            route_aud = bool(getattr(self.config, "audio_expert_lora", False))
+            if (route_img and image_block_ids is not None) or (
+                route_aud and audio_block_ids is not None
+            ):
+                # Route the active modality's positions at prefill: image patches (+
+                # learnable-query positions; query_block_ids is None unless
+                # learnable_query is on) and/or audio soft tokens. NOTE: applying the
+                # routed LoRA at generation is load-bearing — without this mask the
+                # routed forward sees _visual_mask=None and runs the FROZEN BASE LM, so
+                # captions look degenerate (the nepacap 2026-07-13 vision fix; the audio
+                # LoRA is wired here from the start so it never hits that trap).
+                ref = image_block_ids if image_block_ids is not None else audio_block_ids
+                routed = torch.zeros_like(ref, dtype=torch.bool)
+                if route_img and image_block_ids is not None:
+                    routed = routed | (image_block_ids >= 0)
+                    if query_block_ids is not None:
+                        routed = routed | (query_block_ids >= 0)
+                if route_aud and audio_block_ids is not None:
+                    routed = routed | (audio_block_ids >= 0)
                 self._ve_gen_mask = routed.unsqueeze(-1).to(inputs_embeds.dtype)
         else:
             inputs_embeds = self.get_input_embeddings()(inputs)
@@ -2268,13 +2363,16 @@ def create_dynamic_causal_vlm_class(
         LongTensor | None,
         LongTensor | None,
         LongTensor | None,
+        LongTensor | None,
     ]:
         # The `past_key_values is not None` guard is load-bearing: a bare-<image>
         # prefill is [[-200]] (shape[1]==1) with past_key_values None, so without
         # the guard this branch fires at prefill too and drops the image, making
         # generate() run blind. Only genuine cached decode steps (shape[1]==1 AND
         # past_key_values present) should skip the re-splice — do NOT simplify
-        # back to `or input_ids.shape[1] == 1`.
+        # back to `or input_ids.shape[1] == 1`. The 9th return value is
+        # audio_block_ids (audio analog of image_block_ids; None here / when not
+        # requested), routing the audio LoRA to the spliced audio soft tokens.
         if (image_features is None and audio_features is None) or (
             input_ids.shape[1] == 1 and past_key_values is not None
         ):  # pyright: ignore
@@ -2285,6 +2383,7 @@ def create_dynamic_causal_vlm_class(
                 past_key_values,
                 None,
                 labels,
+                None,
                 None,
                 None,
             )
@@ -2364,6 +2463,11 @@ def create_dynamic_causal_vlm_class(
         # request gate; -1 everywhere that is not a query. Routed to the visual
         # expert and gathered by the breen distill loss.
         new_query_block_ids: list[Tensor] | None = [] if with_image_block_ids else None
+        # Audio block-id tracking (audio port of nepacap F1): which spliced positions
+        # are AUDIO soft tokens (feature-cursor index; -1 elsewhere), the audio analog
+        # of new_image_block_ids. Same request gate; routes the audio LoRA in the
+        # causal forward / generate (audio_block_ids >= 0). All -1 for vision-only rows.
+        new_audio_block_ids: list[Tensor] | None = [] if with_image_block_ids else None
         for batch_idx, cur_input_ids in enumerate(input_ids):
             is_mm_token = torch.zeros_like(cur_input_ids, dtype=torch.bool)
             for token_index in modality_features:
@@ -2390,6 +2494,10 @@ def create_dynamic_causal_vlm_class(
                     new_query_block_ids.append(
                         torch.full_like(labels[batch_idx], -1)  # pyright: ignore
                     )
+                if new_audio_block_ids is not None:
+                    new_audio_block_ids.append(
+                        torch.full_like(labels[batch_idx], -1)  # pyright: ignore
+                    )
                 continue
 
             # Split the row into text segments around the (interleaved) modality
@@ -2409,6 +2517,7 @@ def create_dynamic_causal_vlm_class(
             cur_new_labels = []
             cur_new_block_ids: list[Tensor] = []
             cur_new_query_ids: list[Tensor] = []
+            cur_new_audio_ids: list[Tensor] = []
 
             for i in range(len(mm_positions) + 1):
                 cur_new_input_embeds.append(text_segment_embeds[i])
@@ -2417,6 +2526,8 @@ def create_dynamic_causal_vlm_class(
                     cur_new_block_ids.append(torch.full_like(cur_labels_segments[i], -1))
                 if new_query_block_ids is not None:
                     cur_new_query_ids.append(torch.full_like(cur_labels_segments[i], -1))
+                if new_audio_block_ids is not None:
+                    cur_new_audio_ids.append(torch.full_like(cur_labels_segments[i], -1))
                 if i < len(mm_positions):
                     token_index = int(cur_input_ids[mm_positions[i]].item())
                     features, cursor = modality_features[token_index]
@@ -2452,6 +2563,16 @@ def create_dynamic_causal_vlm_class(
                                 dtype=cur_labels.dtype,
                             )
                         )
+                    if new_audio_block_ids is not None:
+                        audio_token_index = int(getattr(self.config, "audio_token_index", -201))
+                        cur_new_audio_ids.append(
+                            torch.full(
+                                (cur_features.shape[0],),
+                                feature_index if token_index == audio_token_index else -1,
+                                device=cur_labels.device,
+                                dtype=cur_labels.dtype,
+                            )
+                        )
 
             cur_new_input_embeds = [x.to(self.device) for x in cur_new_input_embeds]
             cur_new_input_embeds.extend(absent_dummies)
@@ -2465,6 +2586,8 @@ def create_dynamic_causal_vlm_class(
                 new_image_block_ids.append(torch.cat(cur_new_block_ids))
             if new_query_block_ids is not None:
                 new_query_block_ids.append(torch.cat(cur_new_query_ids))
+            if new_audio_block_ids is not None:
+                new_audio_block_ids.append(torch.cat(cur_new_audio_ids))
 
         # Truncate sequences to max length as image embeddings can make the sequence longer
         tokenizer_model_max_length = self.config.max_seq_length
@@ -2475,6 +2598,8 @@ def create_dynamic_causal_vlm_class(
                 new_image_block_ids = [x[:tokenizer_model_max_length] for x in new_image_block_ids]
             if new_query_block_ids is not None:
                 new_query_block_ids = [x[:tokenizer_model_max_length] for x in new_query_block_ids]
+            if new_audio_block_ids is not None:
+                new_audio_block_ids = [x[:tokenizer_model_max_length] for x in new_audio_block_ids]
 
         # Combine them
         max_len = max(x.shape[0] for x in new_input_embeds)
@@ -2505,6 +2630,16 @@ def create_dynamic_causal_vlm_class(
                 device=new_labels[0].device,
             )
             if new_query_block_ids is not None
+            else None
+        )
+        audio_block_ids_padded = (
+            torch.full(
+                (batch_size, max_len),
+                -1,
+                dtype=new_labels[0].dtype,
+                device=new_labels[0].device,
+            )
+            if new_audio_block_ids is not None
             else None
         )
         attention_mask = torch.zeros(
@@ -2540,6 +2675,8 @@ def create_dynamic_causal_vlm_class(
                         image_block_ids_padded[i, -cur_len:] = new_image_block_ids[i]
                     if query_block_ids_padded is not None:
                         query_block_ids_padded[i, -cur_len:] = new_query_block_ids[i]
+                    if audio_block_ids_padded is not None:
+                        audio_block_ids_padded[i, -cur_len:] = new_audio_block_ids[i]
                     attention_mask[i, -cur_len:] = True
                     position_ids[i, -cur_len:] = torch.arange(  # pyright: ignore
                         0,
@@ -2567,6 +2704,8 @@ def create_dynamic_causal_vlm_class(
                         image_block_ids_padded[i, :cur_len] = new_image_block_ids[i]
                     if query_block_ids_padded is not None:
                         query_block_ids_padded[i, :cur_len] = new_query_block_ids[i]
+                    if audio_block_ids_padded is not None:
+                        audio_block_ids_padded[i, :cur_len] = new_audio_block_ids[i]
                     attention_mask[i, :cur_len] = True
                     position_ids[i, :cur_len] = torch.arange(  # pyright: ignore
                         0,
@@ -2599,6 +2738,7 @@ def create_dynamic_causal_vlm_class(
             new_labels,
             image_block_ids_padded,
             query_block_ids_padded,
+            audio_block_ids_padded,
         )
 
     def _set_visual_mask(self: Any, mask: Tensor | None) -> None:
