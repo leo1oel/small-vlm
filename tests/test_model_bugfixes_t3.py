@@ -307,6 +307,54 @@ def test_generate_without_attention_mask_runs_xmodal_install():
 
 
 # ---------------------------------------------------------------------------
+# #20 — bidir_image generate() requests image_block_ids on its own, not via
+#       the MoT / LoRA / learnable-query routing flags
+# ---------------------------------------------------------------------------
+
+
+def test_generate_bidir_image_requests_block_ids_without_mot_routing():
+    """A bidir_image checkpoint with none of the routing flags (visual_expert /
+    visual_expert_lora / audio_expert_lora / learnable_query) must still hand
+    install_xmodal_masks real image_block_ids at the generation prefill:
+    install's image_block_ids=None fallback is plain causal, which would
+    silently drop the mode's masking effect."""
+    model = _build_tiny_model(cross_modal_mask_mode="bidir_image")
+    proc = RawImageProcessor(**VISION_DIALS)
+    try:
+        from PIL import Image
+    except ModuleNotFoundError:  # pragma: no cover
+        pytest.skip("PIL unavailable")
+    out = proc.preprocess(Image.new("RGB", (16, 8), (10, 20, 30)))
+    prompt_ids = tokenizer_multimodal_token(
+        "<image>\ndescribe", _TOKENIZER, _data_args(), return_tensors="pt"
+    ).unsqueeze(0)
+
+    seen = []
+    orig = model.install_xmodal_masks
+
+    def spy(attn2d, image_block_ids, labels, query_block_ids=None):
+        seen.append(image_block_ids)
+        return None  # don't apply a 4D mask; keep generation on the plain path
+
+    model.install_xmodal_masks = spy
+    try:
+        with torch.inference_mode():
+            model.generate(
+                inputs=prompt_ids,
+                images=out["pixel_values"],
+                image_position_ids=out["image_position_ids"],
+                max_new_tokens=2,
+                do_sample=False,
+                pad_token_id=_TOKENIZER.pad_token_id or _TOKENIZER.eos_token_id,
+            )
+    finally:
+        model.install_xmodal_masks = orig
+
+    assert seen and seen[0] is not None
+    assert bool(seen[0].ge(0).any())  # the spliced image positions are tagged
+
+
+# ---------------------------------------------------------------------------
 # #6 — cross_modal_prefix_skip_ids must cover EVERY template whose preprocessor
 #      blanket-unmasks delimiters (qwen AND llama3), not just qwen
 # ---------------------------------------------------------------------------

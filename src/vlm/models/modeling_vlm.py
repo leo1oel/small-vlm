@@ -1240,7 +1240,7 @@ def create_dynamic_causal_vlm_class(
                 image_features,
                 audio_features,
                 with_image_block_ids=visual_aux_on
-                or xmodal_mode == "img2q_window"
+                or xmodal_mode in ("img2q_window", "bidir_image")
                 or has_ve
                 or has_ae
                 or has_lq
@@ -2099,7 +2099,7 @@ def create_dynamic_causal_vlm_class(
                 None,
                 image_features,
                 audio_features,
-                with_image_block_ids=(xmodal_mode == "img2q_window")
+                with_image_block_ids=xmodal_mode in ("img2q_window", "bidir_image")
                 or bool(getattr(self.config, "visual_expert", False))
                 or bool(getattr(self.config, "visual_expert_lora", False))
                 or bool(getattr(self.config, "audio_expert_lora", False))
