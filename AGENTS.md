@@ -688,7 +688,7 @@ system prompt `"You are a helpful assistant."` owned by the template (task syste
 greedy task-pinned `generation_kwargs` (do NOT pass `--gen_kwargs`);
 `batch_size 1`, `sdpa`, `bf16`, and NO `image_aspect_ratio` (encoder-free; the legacy `sft-clip*` square-pad flag is intentionally dropped).
 Everything train-only (CapPa `[MASK]`, caption dropout, `visual_aux`/nepa, all `visual_distill` teachers, grounding) is already inert at `generate()` by the `self.training and labels is not None` gate, so a finished checkpoint infers in pure AR.
-The one graph fork: `cross_modal_mask_mode != "none"` installs a 4D mask at generation prefill (`modeling_vlm.py:1995`) and `img2q_window` auto-upgrades attn to `sdpa_xmodal` at load (`eval.py:250-254`); `visual_expert`/`visual_expert_lora`/`learnable_query` route at prefill — all recorded in the fingerprint (below), never normalized away (they ARE the arm).
+The one graph fork: `cross_modal_mask_mode != "none"` installs a 4D mask at generation prefill (`modeling_vlm.py:2115`) and `img2q_window` auto-upgrades attn to `sdpa_xmodal` at load (`eval.py:250-254`); `visual_expert`/`visual_expert_lora`/`learnable_query` route at prefill — all recorded in the fingerprint (below), never normalized away (they ARE the arm).
 
 **Checkpoint conventions.**
 Finished checkpoints are single full-weight dirs (`model.safetensors` + `config.json` + processor/tokenizer/`chat_template.jinja`) — NO `adapter_*`, even the `vlora`/`peftlora` nepacap arms save merged weights, so there is no LoRA-merge step at eval.

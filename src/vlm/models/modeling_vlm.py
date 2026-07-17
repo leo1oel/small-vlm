@@ -2064,9 +2064,9 @@ def create_dynamic_causal_vlm_class(
         # attention_mask. The multimodal splice restores it to None at the end,
         # so the xmodal generation-mask install below (gated on
         # `attention_mask is not None`) would be silently skipped and an
-        # img2q_window / prefix_lm checkpoint would generate WITHOUT its
-        # cross-modal mask. Materialize a default all-ones mask (no padding) so
-        # the splice keeps a real 2D mask and the install runs.
+        # img2q_window / prefix_lm / bidir_image checkpoint would generate
+        # WITHOUT its cross-modal mask. Materialize a default all-ones mask
+        # (no padding) so the splice keeps a real 2D mask and the install runs.
         if attention_mask is None and inputs is not None:
             attention_mask = torch.ones_like(inputs, dtype=torch.long)
 

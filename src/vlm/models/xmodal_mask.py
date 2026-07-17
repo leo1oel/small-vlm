@@ -4,10 +4,12 @@ docs/superpowers/plans/2026-06-10-early-fusion-access-arms.md).
 All builders return (B, 1, L, L) bool masks, True = "query row may attend
 key column". transformers 5.10 passes prepared 4D masks through
 create_causal_mask untouched (masking_utils.py:839), so these reach SDPA
-as-is. Added cross-modal edges always target PREFIX columns only (prefix =
-non-pad positions strictly before the sample's first supervised label;
-labels=None, i.e. generation prefill, makes the whole prompt the prefix) —
-answer keys are never exposed non-causally, so training matches inference.
+as-is. Shared invariant: answer keys are never exposed non-causally, so
+training matches inference. prefix_lm/img2q_window uphold it by targeting
+PREFIX columns only (prefix = non-pad positions strictly before the sample's
+first supervised label; labels=None, i.e. generation prefill, makes the whole
+prompt the prefix); bidir_image by adding edges only between positions of the
+SAME image block (labels unused — image keys are never answer keys).
 """
 
 import torch

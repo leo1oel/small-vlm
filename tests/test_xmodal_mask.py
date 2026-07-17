@@ -69,7 +69,7 @@ def test_bidir_image_bidirectional_within_same_image_block_only():
     base = build_base_mask(ATTN)
     diff = (m ^ base)[0, 0]
     rows, cols = diff.nonzero(as_tuple=True)
-    assert set(zip(rows.tolist(), cols.tolist())) == {(1, 2)}
+    assert set(zip(rows.tolist(), cols.tolist(), strict=False)) == {(1, 2)}
 
 
 def test_bidir_image_needs_block_ids():
@@ -308,7 +308,9 @@ def test_install_xmodal_masks_bidir_image_is_global_not_windowed():
     out = modeling_vlm.install_xmodal_masks(fake, ATTN, BLOCKS, LABELS)
     assert torch.equal(out, build_cross_modal_mask(ATTN, BLOCKS, LABELS, mode="bidir_image"))
     # global mask: no per-layer stash (unlike img2q_window's windowed install)
-    assert all(getattr(layer.self_attn, "_xmodal_mask", None) is None for layer in fake.model.layers)
+    assert all(
+        getattr(layer.self_attn, "_xmodal_mask", None) is None for layer in fake.model.layers
+    )
 
     # no-image microbatch (image_block_ids is None) -> plain causal base, no crash
     out_noimg = modeling_vlm.install_xmodal_masks(fake, ATTN, None, LABELS)
