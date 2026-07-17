@@ -324,6 +324,20 @@ def install_xmodal_masks(
         return _xmodal_mask.build_cross_modal_mask(
             attn2d, None, labels, mode, ignore_index=ignore_index, prefix_skip_ids=skip_ids
         )
+    if mode == "bidir_image":
+        # Global (all-layer) mask, like prefix_lm: causal everywhere plus
+        # bidirectional edges INSIDE each image block (NEO-style). A no-image
+        # microbatch has no block ids -> plain causal base.
+        if image_block_ids is None:
+            return _xmodal_mask.build_base_mask(attn2d)
+        return _xmodal_mask.build_cross_modal_mask(
+            attn2d,
+            image_block_ids,
+            labels,
+            mode,
+            ignore_index=ignore_index,
+            prefix_skip_ids=skip_ids,
+        )
     win = _xmodal_mask.build_cross_modal_mask(
         attn2d,
         image_block_ids,

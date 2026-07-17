@@ -54,6 +54,31 @@ def test_img2q_window_adds_only_img_to_question_edges():
     assert set(cols.tolist()) <= {3}
 
 
+def test_bidir_image_bidirectional_within_same_image_block_only():
+    """block: [-1, 0, 0, -1, -1, -1, -1] -> img rows 1,2 share block 0."""
+    m = build_cross_modal_mask(ATTN, BLOCKS, LABELS, mode="bidir_image")
+    assert allowed(m, 1, 2)  # img(1) -> img(2), same block, NON-causal (the added edge)
+    assert allowed(m, 2, 1)  # img(2) -> img(1), same block, causal anyway
+    assert allowed(m, 1, 0)  # img(1) -> sys(0): causal anyway
+    assert not allowed(m, 0, 1)  # sys(0) -> img(1): would need the edge, sys is not image
+    assert not allowed(m, 1, 3)  # img(1) -> q(3): not the same block, causal blocks forward
+    assert not allowed(m, 1, 4)  # img(1) -> ans(4): never expose an answer key
+    assert not allowed(m, 3, 6)  # pad key always blocked
+    # everything else identical to base: the only added edge is the single
+    # non-causal (1,2) cell (the (2,1) direction is already causal-allowed).
+    base = build_base_mask(ATTN)
+    diff = (m ^ base)[0, 0]
+    rows, cols = diff.nonzero(as_tuple=True)
+    assert set(zip(rows.tolist(), cols.tolist())) == {(1, 2)}
+
+
+def test_bidir_image_needs_block_ids():
+    import pytest
+
+    with pytest.raises(ValueError):
+        build_cross_modal_mask(ATTN, None, LABELS, mode="bidir_image")
+
+
 def test_labels_none_treats_whole_prompt_as_prefix():
     # generation prefill: [img][img][q][q] no labels
     attn = torch.tensor([[1, 1, 1, 1]], dtype=torch.bool)
@@ -250,6 +275,44 @@ def test_install_xmodal_masks_window_stash():
     assert out2.shape == (1, 1, 5, 5)
     assert bool(out2[0, 0, 0, 2])  # genuinely non-causal prefix edge: row 0 sees col 2
     assert not bool(out2[0, 0, 0, 3])  # prefix row does not see the supervised suffix
+
+
+def test_install_xmodal_masks_bidir_image_is_global_not_windowed():
+    """bidir_image returns the mask directly (like prefix_lm) instead of
+    falling into the img2q_window windowed-layer-stash fallback — it needs no
+    sdpa_xmodal attention upgrade. A no-image microbatch falls back to plain
+    causal (mirrors the stdmse-code training fork this was ported from)."""
+    import types
+
+    import torch
+
+    from vlm.models import modeling_vlm
+    from vlm.models.xmodal_mask import build_base_mask, build_cross_modal_mask
+
+    class Attn:
+        pass
+
+    class Layer:
+        def __init__(self):
+            self.self_attn = Attn()
+
+    fake = types.SimpleNamespace(
+        config=types.SimpleNamespace(
+            cross_modal_mask_mode="bidir_image",
+            cross_modal_mask_window=[1, 2],
+            ignore_index=-100,
+        ),
+        model=types.SimpleNamespace(layers=[Layer(), Layer(), Layer()]),
+    )
+
+    out = modeling_vlm.install_xmodal_masks(fake, ATTN, BLOCKS, LABELS)
+    assert torch.equal(out, build_cross_modal_mask(ATTN, BLOCKS, LABELS, mode="bidir_image"))
+    # global mask: no per-layer stash (unlike img2q_window's windowed install)
+    assert all(getattr(layer.self_attn, "_xmodal_mask", None) is None for layer in fake.model.layers)
+
+    # no-image microbatch (image_block_ids is None) -> plain causal base, no crash
+    out_noimg = modeling_vlm.install_xmodal_masks(fake, ATTN, None, LABELS)
+    assert torch.equal(out_noimg, build_base_mask(ATTN))
 
 
 def test_cross_modal_mask_config_defaults():
