@@ -8,7 +8,7 @@
 #
 # Runtime dependency: checkpoints serializing cross_modal_mask_mode=
 # bidir_image (e.g. the stdmse lineage) need that mode's implementation on
-# `main` (shipped in PR #37, src/vlm/models/xmodal_mask.py +
+# `main` (ships separately in PR #37, src/vlm/models/xmodal_mask.py +
 # modeling_vlm.py) — without it, generation on those checkpoints either
 # raises (generate(): ValueError, unknown cross_modal_mask mode) or silently
 # runs plain causal attention (bare forward(labels=None)), neither of which

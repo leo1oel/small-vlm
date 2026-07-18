@@ -30,7 +30,7 @@ prompt cannot serve both honestly:
 Runtime dependency (`cross_modal_mask_mode=bidir_image`): checkpoints in the
 stdmse lineage (and any future arm trained with this mode) serialize
 `cross_modal_mask_mode="bidir_image"` in their `config.json`. That mode's
-implementation shipped to `main` in PR #37
+implementation ships to `main` separately in PR #37
 (`src/vlm/models/xmodal_mask.py::build_cross_modal_mask`,
 `src/vlm/models/modeling_vlm.py::install_xmodal_masks`) -- this script has no
 special-casing of its own for it, it relies entirely on `generate_response`/
@@ -84,8 +84,11 @@ def main():
     model, processor, info = load_model(args.ckpt, bf16=True, attn_implementation="sdpa")
     conv = info["conversation_version"]
     query = build_query(conv, args.query_mode)
-    print(f"[caption-gen] arm={args.arm} conv={conv} query={query!r} n={len(images)} "
-          f"encoder_free={info['encoder_free']}", flush=True)
+    print(
+        f"[caption-gen] arm={args.arm} conv={conv} query={query!r} n={len(images)} "
+        f"encoder_free={info['encoder_free']}",
+        flush=True,
+    )
 
     records = []
     t0 = time.time()
@@ -93,19 +96,28 @@ def main():
         img = Image.open(item["path"]).convert("RGB")
         with torch.inference_mode():
             cap = generate_response(
-                model, processor, query=query, images=img,
-                temperature=0.0, do_sample=False, max_new_tokens=args.max_new_tokens,
+                model,
+                processor,
+                query=query,
+                images=img,
+                temperature=0.0,
+                do_sample=False,
+                max_new_tokens=args.max_new_tokens,
             )
-        records.append({
-            "coco_id": item["coco_id"],
-            "path": item["path"],
-            "generated_caption": cap,
-            "refs": item["refs"],
-        })
+        records.append(
+            {
+                "coco_id": item["coco_id"],
+                "path": item["path"],
+                "generated_caption": cap,
+                "refs": item["refs"],
+            }
+        )
         if (i + 1) % 25 == 0 or (i + 1) == len(images):
             dt = time.time() - t0
-            print(f"[caption-gen] {i + 1}/{len(images)}  ({dt:.0f}s, {dt / (i + 1):.2f}s/img)",
-                  flush=True)
+            print(
+                f"[caption-gen] {i + 1}/{len(images)}  ({dt:.0f}s, {dt / (i + 1):.2f}s/img)",
+                flush=True,
+            )
 
     out = {
         "arm": args.arm,

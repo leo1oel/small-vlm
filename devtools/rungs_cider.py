@@ -21,8 +21,11 @@ from pycocoevalcap.tokenizer.ptbtokenizer import PTBTokenizer
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--captions", required=True,
-                     help="output of rungs_generate_captions.py (--query-mode concise)")
+    ap.add_argument(
+        "--captions",
+        required=True,
+        help="output of rungs_generate_captions.py (--query-mode concise)",
+    )
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -68,8 +71,11 @@ def main():
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(out, open(args.out, "w"))
-    print(f"[cider] arm={data['arm']} n={len(records)} subsampled={out['subsampled']} "
-          f"CIDEr={mean_score:.4f}", flush=True)
+    print(
+        f"[cider] arm={data['arm']} n={len(records)} subsampled={out['subsampled']} "
+        f"CIDEr={mean_score:.4f}",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

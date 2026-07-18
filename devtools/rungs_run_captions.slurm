@@ -9,7 +9,7 @@
 #
 # Runtime dependency: checkpoints serializing cross_modal_mask_mode=
 # bidir_image (e.g. the stdmse lineage) need that mode's implementation on
-# `main` (shipped in PR #37) to generate correctly -- see
+# `main` (ships separately in PR #37) to generate correctly -- see
 # rungs_generate_captions.py's module docstring for detail.
 # ============================================================================
 #SBATCH --job-name=rungs-caption

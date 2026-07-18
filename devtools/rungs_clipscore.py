@@ -33,7 +33,9 @@ CLIP_MODEL_ID = "openai/clip-vit-base-patch16"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--captions", required=True, help="output of rungs_generate_captions.py")
-    ap.add_argument("--ckpt-config", required=True, help="checkpoint dir to read visual_distill from")
+    ap.add_argument(
+        "--ckpt-config", required=True, help="checkpoint dir to read visual_distill from"
+    )
     ap.add_argument("--out", required=True)
     ap.add_argument("--batch-size", type=int, default=32)
     args = ap.parse_args()
@@ -89,8 +91,11 @@ def main():
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(out, open(args.out, "w"))
-    print(f"[clipscore] arm={data['arm']} n={len(scores)} mean={mean_score:.4f} "
-          f"circularity={is_distill}", flush=True)
+    print(
+        f"[clipscore] arm={data['arm']} n={len(scores)} mean={mean_score:.4f} "
+        f"circularity={is_distill}",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -730,8 +730,10 @@ Both score a caption per image, generated via the checkpoint's own generative pa
 
 **Two separate generation passes, not one — this is load-bearing, not stylistic.**
 `devtools/rungs_generate_captions.py --query-mode {detailed,concise}` is the shared generator both rungs build on:
+
 - `detailed` ("Describe this image in detail." for chat/SFT templates) feeds **CLIPScore** (`devtools/rungs_run_captions.slurm`) — CLIPScore is cosine-similarity-based and length-robust.
 - `concise` ("Provide a one-sentence caption for this image.") feeds **CIDEr** (`devtools/rungs_run_cider.slurm`) — CIDEr's per-n-gram (1–4) TF-IDF cosine similarity collapses to near-zero when candidate captions are ~5x longer than COCO's ~10-word references (verified: a genuinely on-topic ~54-word candidate scored ~1e-8 CIDEr against a length-matched candidate's 1.1).
+
 `plain` (S1) conversation templates use `"<image>"` for both modes unchanged — S1 pretraining already elicits COCO-length continuations with no extra instruction, so S1 arms only need one generation pass either way.
 
 **CLIPScore circularity caveat is a first-class OUTPUT field, not just documentation.**

@@ -59,8 +59,10 @@ def main():
             continue
         resolved.append({"coco_id": coco_id, "path": jpg, "refs": e["caption"]})
 
-    print(f"resolved {len(resolved)}/{len(entries)} karpathy-test images on this cluster's "
-          f"COCO cache ({missing} missing)")
+    print(
+        f"resolved {len(resolved)}/{len(entries)} karpathy-test images on this cluster's "
+        f"COCO cache ({missing} missing)"
+    )
 
     rng = random.Random(args.seed)
     rng.shuffle(resolved)
