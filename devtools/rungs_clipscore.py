@@ -40,10 +40,24 @@ def main():
     ap.add_argument("--batch-size", type=int, default=32)
     args = ap.parse_args()
 
-    cfg = json.load(open(Path(args.ckpt_config) / "config.json"))
+    data = json.load(open(args.captions))
+    query_mode = data.get("query_mode")
+    if query_mode != "detailed":
+        raise SystemExit(
+            f"[clipscore] FATAL: {args.captions} has query_mode={query_mode!r}, but "
+            f"CLIPScore must be scored on the detailed-mode generation pass. "
+            f"Regenerate with --query-mode detailed (rungs_run_captions.slurm does this)."
+        )
+    captions_ckpt = Path(data["ckpt"]).resolve()
+    config_ckpt = Path(args.ckpt_config).resolve()
+    if config_ckpt != captions_ckpt:
+        raise SystemExit(
+            f"[clipscore] FATAL: --ckpt-config resolves to {config_ckpt}, but "
+            f"{args.captions} was generated from {captions_ckpt}."
+        )
+    cfg = json.load(open(config_ckpt / "config.json"))
     is_distill = bool(cfg.get("visual_distill", False))
 
-    data = json.load(open(args.captions))
     records = data["records"]
     if not records:
         raise SystemExit(f"[clipscore] FATAL: {args.captions} contains no caption records.")
