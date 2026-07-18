@@ -79,6 +79,8 @@ def main():
     images = manifest["images"]
     if args.limit > 0:
         images = images[: args.limit]
+    if not images:
+        raise SystemExit(f"[caption-gen] FATAL: {args.manifest} contains no images to caption.")
 
     print(f"[caption-gen] loading {args.ckpt}", flush=True)
     model, processor, info = load_model(args.ckpt, bf16=True, attn_implementation="sdpa")

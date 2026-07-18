@@ -45,6 +45,8 @@ def main():
 
     data = json.load(open(args.captions))
     records = data["records"]
+    if not records:
+        raise SystemExit(f"[clipscore] FATAL: {args.captions} contains no caption records.")
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[clipscore] loading {CLIP_MODEL_ID} on {device}", flush=True)
