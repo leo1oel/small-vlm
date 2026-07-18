@@ -1,3 +1,4 @@
+import os
 import subprocess
 
 from funlog import log_calls
@@ -23,6 +24,11 @@ def main():
     # project intentionally tolerates a large body of warning-level findings (missing
     # parameter/attribute annotations, implicit overrides, ... across research and model
     # code). The lint gate fails only on errors; warnings stay informational.
+    # basedpyright's Node process defaults to a ~2GB V8 heap, which the
+    # transformers/torch-heavy import graph overflows (observed as a fatal
+    # "JavaScript heap out of memory" crash, exit 250, on CI). Raise the ceiling;
+    # an explicitly set NODE_OPTIONS wins.
+    os.environ.setdefault("NODE_OPTIONS", "--max-old-space-size=6144")
     errcount += run(["basedpyright", "--level", "error", "--stats", *SRC_PATHS])
 
     rprint()
