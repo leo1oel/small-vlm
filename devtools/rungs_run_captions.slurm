@@ -47,16 +47,17 @@ export PYTHONPATH="${REPO}/src"
 
 CKPT="${CKPT:?set CKPT}"
 ARM="${ARM:?set ARM}"
+STEP="$(basename "${CKPT}" | sed 's/checkpoint-//')"
 MANIFEST="${MANIFEST:?set MANIFEST}"
 OUT_DIR="${OUT_DIR:-/mmfs1/gscratch/krishna/leoym/small-vlm/logs/eval_rungs/captions}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-64}"
 LIMIT="${LIMIT:-0}"
 
 mkdir -p "$OUT_DIR"
-CAPTIONS_OUT="${OUT_DIR}/${ARM}_captions.json"
-CLIPSCORE_OUT="${OUT_DIR}/${ARM}_clipscore.json"
+CAPTIONS_OUT="${OUT_DIR}/${ARM}__checkpoint-${STEP}_captions.json"
+CLIPSCORE_OUT="${OUT_DIR}/${ARM}__checkpoint-${STEP}_clipscore.json"
 
-echo "[rungs-caption] node=$(hostname) arm=${ARM} ckpt=${CKPT}"
+echo "[rungs-caption] node=$(hostname) arm=${ARM} step=${STEP} ckpt=${CKPT}"
 
 "$VENV_PY" devtools/rungs_generate_captions.py \
     --ckpt "${CKPT}" --arm "${ARM}" --manifest "${MANIFEST}" \

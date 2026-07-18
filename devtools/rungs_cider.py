@@ -27,6 +27,16 @@ def main():
     args = ap.parse_args()
 
     data = json.load(open(args.captions))
+    query_mode = data.get("query_mode")
+    if query_mode != "concise":
+        raise SystemExit(
+            f"[cider] FATAL: {args.captions} has query_mode={query_mode!r}, but "
+            f"CIDEr must be scored on the concise-mode generation pass: detailed "
+            f"~54-word captions collapse CIDEr's per-n-gram TF-IDF score to ~0 "
+            f"against COCO's ~10-word references regardless of caption quality "
+            f"(see rungs_generate_captions.py's module docstring). Regenerate "
+            f"with --query-mode concise (rungs_run_cider.slurm does this)."
+        )
     records = data["records"]
 
     gts = {}
@@ -54,6 +64,7 @@ def main():
         "cider_mean": float(mean_score),
         "cider_per_image": {k: float(s) for k, s in zip(keys, per_image_scores, strict=True)},
         "captions_source": args.captions,
+        "query_mode": query_mode,
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(out, open(args.out, "w"))
