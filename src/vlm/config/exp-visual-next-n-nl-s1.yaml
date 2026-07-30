@@ -1,0 +1,12 @@
+defaults:
+  - exp-visual-next-s1-4m
+  - _self_
+
+# N-NL: native raw-patch connector observations; d=1 residual NextLat SmoothL1.
+model:
+  visual_aux:
+    objective: nextlat
+    observation: native
+
+trainer:
+  run_name: visual-next-n-nl-s1-4m

@@ -1,0 +1,12 @@
+defaults:
+  - exp-visual-next-s1-4m
+  - _self_
+
+# C-NCE: frozen off-tree CLIP patch observations; same-image all-patch InfoNCE.
+model:
+  visual_aux:
+    objective: next_nce
+    observation: clip
+
+trainer:
+  run_name: visual-next-c-nce-s1-4m

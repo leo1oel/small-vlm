@@ -1,0 +1,87 @@
+defaults:
+  - cfg
+  - model: qwen3-0.6b-unified
+  - trainer: pretrain
+  - inference: default
+  - dataset: energon-bee-stage2-wds
+  - override hydra/job_logging: rich
+  - _self_
+
+# Common 2x2 visual-next campaign recipe. Qwen3-0.6B + native raw-patch
+# connector, ordinary caption CE, full trainable trunk, and approximately 4M
+# Bee image-caption samples. Arms inherit this file and change only observation
+# (clip|native), objective (next_nce|nextlat), and run_name.
+model:
+  audio:
+    enabled: false
+  visual_aux:
+    head_depth: 2
+    head_hidden: 512
+    temperature: 0.07
+    teacher_name: openai/clip-vit-base-patch16
+    teacher_out_size: 224
+  visual_expert:
+    enabled: false
+  visual_lora:
+    enabled: false
+  learnable_query:
+    enabled: false
+  visual_distill:
+    enabled: false
+  grounding:
+    enabled: false
+  generation:
+    enabled: false
+  cappa:
+    parallel_fraction: 0.0
+  caption_token_dropout:
+    enabled: false
+  cross_modal_mask:
+    mode: none
+
+dataset:
+  # Required absolute pre-staged Bee WDS directory; launchers must set this.
+  # No remote fallback is allowed for the formal campaign.
+  wds_path: ${oc.env:VLM_STAGE1_WDS}
+  # The measured 153.5k budget yields ~1260 samples/step on 4 GPUs. A 32k
+  # budget therefore yields ~263; 15,200 steps is approximately 4.0M samples.
+  batch_token_budget: 32000
+
+trainer:
+  deepspeed: null
+  bf16: true
+  tf32: true
+  gradient_checkpointing: false
+  attn_implementation: flash_attention_2
+  optim: adamw_torch_fused
+  loss_chunk_size: 1024
+  torch_compile: false
+  include_num_input_tokens_seen: non_padding
+  per_device_train_batch_size: 256
+  gradient_accumulation_steps: 1
+  unfreeze:
+    train_language_model: true
+    train_connector: true
+    train_vision_model: false
+  max_steps: 15200
+  warmup_steps: 152
+  # Sealed-panel learning-curve milestones plus periodic long-run retention.
+  milestone_save_steps: [0, 100, 250, 500, 1000]
+  # Deliberately not every 500 steps: full optimizer checkpoints are large.
+  save_steps: 2500
+  save_total_limit: null
+  save_only_model: false
+  from_pretrained: null # clean original Qwen3-0.6B initialization for every arm
+  seed: 43
+  visual_aux_weight: 0.1
+  learning_rate:
+    language_model_learning_rate: 4e-5
+    connector_learning_rate: 4e-5
+    visual_encoder_learning_rate: 4e-5
+    default_lr: 4e-5
+
+hydra:
+  job:
+    chdir: true
+  run:
+    dir: outputs/${model.name}/${trainer.name}/${dataset.name}/${now:%Y-%m-%d_%H-%M-%S}
