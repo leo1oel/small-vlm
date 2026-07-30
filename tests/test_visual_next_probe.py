@@ -18,6 +18,7 @@ class FakeBackend:
     }
 
     def __init__(self, objective="next_nce", observation="native"):
+        checkpoint_manifest = [{"path": "fake", "size_bytes": 1, "sha256": "a" * 64}]
         self.metadata = {
             "campaign": "visual-next-4m",
             "arm": "fake",
@@ -28,7 +29,8 @@ class FakeBackend:
             "seed": 7,
             "run_metadata_sha256": "c" * 64,
             "checkpoint": "fake",
-            "checkpoint_sha256": "a" * 64,
+            "checkpoint_sha256": sha256_json(checkpoint_manifest),
+            "checkpoint_manifest": checkpoint_manifest,
         }
 
     def preprocess(self, image: str):
@@ -66,7 +68,7 @@ class FakeBackend:
             str(depth): {
                 "rollout": [0.5, 0.6],
                 "identity": [1.0, 1.0],
-                "target_variance": [2.0, 2.0],
+                "targets": [[float(index), 1.0], [float(index + 1), 1.0]],
             }
             for depth in (1, 2, 4, 8)
         }
@@ -104,7 +106,7 @@ def test_runner_derives_exact_ids_counts_controls_and_atomic_output(
             }
         )
     panel = tmp_path / "panel.json"
-    panel.write_text(json.dumps({"examples": examples}))
+    panel.write_text(json.dumps({"campaign": "visual-next-4m", "examples": examples}))
     monkeypatch.setattr(probe, "validate_panel", lambda panel, verify_images: None)
     output = tmp_path / f"result-{objective}.json"
     result = probe.run_probe(
@@ -157,3 +159,40 @@ def test_real_interface_final_layer_selection_and_offtree_teacher_contract():
     model.register_module("registered_teacher", teacher)
     with pytest.raises(ValueError, match="frozen and off-tree"):
         probe._verify_offtree_teacher(model)
+
+
+def test_checkpoint_manifest_binds_all_inference_artifacts_and_run_metadata(tmp_path: Path):
+    checkpoint = tmp_path / "checkpoint-7"
+    checkpoint.mkdir()
+    run_metadata = {"campaign": "visual-next-4m", "arm": "n-nce", "stage": "s1", "seed": 7}
+    artifacts = {
+        "config.json": {"seed": 7},
+        "trainer_state.json": {"global_step": 7},
+        "tokenizer_config.json": {},
+        "generation_config.json": {},
+        "preprocessor_config.json": {},
+        "tokenizer.json": {"vocab": {"a": 0}},
+        "visual_next_run_metadata.json": run_metadata,
+        "model.safetensors.index.json": {
+            "weight_map": {"a": "model-00001.safetensors", "b": "model-00002.safetensors"}
+        },
+    }
+    for name, value in artifacts.items():
+        (checkpoint / name).write_text(json.dumps(value))
+    (checkpoint / "model-00001.safetensors").write_bytes(b"one")
+    (checkpoint / "model-00002.safetensors").write_bytes(b"two")
+    external = tmp_path / "run.json"
+    external.write_text(json.dumps(run_metadata))
+    # Exact bytes are sealed into the checkpoint; use the same canonical file.
+    (checkpoint / "visual_next_run_metadata.json").write_bytes(external.read_bytes())
+
+    digest, manifest = probe._checkpoint_hash(checkpoint)
+    assert digest == sha256_json(manifest)
+    assert [row["path"] for row in manifest] == sorted(row["path"] for row in manifest)
+    assert {"model-00001.safetensors", "model-00002.safetensors", "tokenizer.json"} <= {
+        row["path"] for row in manifest
+    }
+    assert probe._run_metadata(external, checkpoint)["arm"] == "n-nce"
+    external.write_text(json.dumps({**run_metadata, "arm": "wrong"}))
+    with pytest.raises(ValueError, match="differs from checkpoint-sealed"):
+        probe._run_metadata(external, checkpoint)

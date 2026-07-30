@@ -5,6 +5,7 @@ import io
 import json
 import sqlite3
 import tarfile
+from copy import deepcopy
 from pathlib import Path
 
 import numpy as np
@@ -42,7 +43,9 @@ def _wds(root: Path, *, honey: bool = False, residual_think: bool = False) -> Pa
     metadata = root / ".nv-meta"
     metadata.mkdir()
     (metadata / "index.uuid").write_text(FIXTURE_INDEX_UUID)
-    (metadata / ".info.json").write_text('{"energon_version":"fixture"}\n')
+    (metadata / ".info.json").write_text(
+        '{"energon_version":"fixture","shard_counts":{"00000.tar":2}}\n'
+    )
     shard = root / "00000.tar"
     with tarfile.open(shard, "w") as archive:
         for sample, seed in (("0000000000", 1), ("0000000001", 2)):
@@ -71,8 +74,13 @@ def _reference(root: Path, role: str) -> Path:
     metadata = source / ".nv-meta"
     metadata.mkdir()
     (metadata / "index.uuid").write_text(FIXTURE_INDEX_UUID)
-    (metadata / ".info.json").write_text('{"energon_version":"fixture"}\n')
+    shard_counts = {"00000.tar": 1}
+    (metadata / ".info.json").write_text(
+        json.dumps({"energon_version": "fixture", "shard_counts": shard_counts}) + "\n"
+    )
+    (source / "00000.tar").write_bytes(b"fixture")
     info_sha256 = file_sha256(metadata / ".info.json")
+    shard_manifest = json.dumps(shard_counts, sort_keys=True, separators=(",", ":"))
     database = root / "reference.sqlite"
     connection = sqlite3.connect(database)
     connection.execute(
@@ -93,6 +101,9 @@ def _reference(root: Path, role: str) -> Path:
         "source_wds_root": str(source),
         "source_index_uuid": FIXTURE_INDEX_UUID,
         "source_info_sha256": info_sha256,
+        "source_shard_manifest_sha256": hashlib.sha256(shard_manifest.encode()).hexdigest(),
+        "source_shard_count": 1,
+        "source_sample_count": 1,
         "cleanup_policy": "strip-empty-think-v1" if role == "clean_honey" else "none",
         "cleanup_summary": {
             "records_before": 1,
@@ -207,6 +218,17 @@ def test_panel_binds_audited_inventory_and_rejects_embedded_tampering(tmp_path: 
     )
     assert sum("quick-64" in row["splits"] for row in panel["examples"]) == 64
     validate_panel(panel)
+    reordered = deepcopy(panel)
+    reordered["examples"][0], reordered["examples"][1] = (
+        reordered["examples"][1],
+        reordered["examples"][0],
+    )
+    with pytest.raises(ValueError, match="stratified order"):
+        validate_panel(reordered)
+    bad_strata = deepcopy(panel)
+    bad_strata["quick_strata_counts"]["objects"] += 1
+    with pytest.raises(ValueError, match="stratum allocation"):
+        validate_panel(bad_strata)
     panel["examples"][0]["source_record"]["caption"] = "tampered human claim"
     panel["examples"][0]["caption"] = "tampered human claim"
     with pytest.raises(ValueError, match="differs from inventory"):
@@ -249,7 +271,9 @@ def test_wds_index_limited_resume_then_complete_descriptor(tmp_path: Path):
         ("00000.tar", "0000000000"),
         ("00000.tar", "0000000001"),
     ]
-    (root / ".nv-meta/.info.json").write_text('{"energon_version":"changed"}\n')
+    (root / ".nv-meta/.info.json").write_text(
+        '{"energon_version":"changed","shard_counts":{"00000.tar":2}}\n'
+    )
     with pytest.raises(ValueError, match="resume metadata differs"):
         build_index(
             root,
@@ -311,4 +335,31 @@ def test_wds_dry_run_and_honey_cleanup_policy_are_fail_closed(tmp_path: Path):
             dataset_name="Honey-Data-1M",
             cleanup_policy="none",
             dry_run=True,
+        )
+
+
+def test_wds_authoritative_manifest_rejects_missing_shard_and_count_mismatch(tmp_path: Path):
+    missing = _wds(tmp_path / "missing")
+    (missing / "00000.tar").rename(missing / "missing.tar.bak")
+    with pytest.raises(ValueError, match="tar set mismatch"):
+        build_index(
+            missing,
+            tmp_path / "missing-index",
+            role="bee",
+            dataset_name="bee-test",
+            cleanup_policy="none",
+            dry_run=True,
+        )
+
+    mismatch = _wds(tmp_path / "mismatch")
+    (mismatch / ".nv-meta/.info.json").write_text(
+        '{"energon_version":"fixture","shard_counts":{"00000.tar":3}}\n'
+    )
+    with pytest.raises(ValueError, match="sample count 2 != authoritative 3"):
+        build_index(
+            mismatch,
+            tmp_path / "mismatch-index",
+            role="bee",
+            dataset_name="bee-test",
+            cleanup_policy="none",
         )

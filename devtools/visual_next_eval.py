@@ -224,9 +224,8 @@ def nce_controls(
 
 
 def deranged_reverse_labels(true: torch.Tensor) -> torch.Tensor:
-    if len(true) < 2:
-        raise ValueError("NCE deranged-reverse control requires at least two pairs")
-    reverse = true.roll(1)
+    reverse = true.flip(0)
+    reverse = torch.where(reverse == true, torch.zeros_like(reverse), reverse)
     if bool((reverse == true).any()):
         raise AssertionError("NCE reverse control must be a derangement")
     return reverse
@@ -234,12 +233,12 @@ def deranged_reverse_labels(true: torch.Tensor) -> torch.Tensor:
 
 def nextlat_rollout_raw(
     transition: torch.nn.Module, hidden: torch.Tensor, observations: torch.Tensor
-) -> dict[str, dict[str, list[float]]]:
+) -> dict[str, dict[str, Any]]:
     step: Callable[[torch.Tensor, torch.Tensor], torch.Tensor] = transition.transition  # type: ignore[attr-defined]
     output = {}
     with torch.no_grad():
         for depth in ROLLOUT_DEPTHS:
-            rollout_errors, identity_errors, target_variances = [], [], []
+            rollout_errors, identity_errors, targets = [], [], []
             for start in range(hidden.shape[0] - depth):
                 state = hidden[start : start + 1]
                 for offset in range(1, depth + 1):
@@ -252,30 +251,29 @@ def nextlat_rollout_raw(
                 identity_errors.append(
                     float(F.smooth_l1_loss(hidden[start : start + 1].float(), target.float()))
                 )
-                target_variances.append(float(target.float().var(unbiased=False)))
+                targets.append(target.squeeze(0).float().cpu().tolist())
             output[str(depth)] = {
                 "rollout": rollout_errors,
                 "identity": identity_errors,
-                "target_variance": target_variances,
+                "targets": targets,
             }
     return output
 
 
-def summarize_rollouts(per_image: Sequence[dict[str, dict[str, list[float]]]]) -> dict[str, Any]:
+def summarize_rollouts(per_image: Sequence[dict[str, dict[str, Any]]]) -> dict[str, Any]:
     output = {}
     for offset, depth in enumerate(ROLLOUT_DEPTHS):
         rollout = [value for image in per_image for value in image[str(depth)]["rollout"]]
         identity = [value for image in per_image for value in image[str(depth)]["identity"]]
-        target_variance = [
-            value for image in per_image for value in image[str(depth)]["target_variance"]
-        ]
+        targets = np.asarray(
+            [value for image in per_image for value in image[str(depth)]["targets"]],
+            dtype=np.float64,
+        )
+        target_variance = float(np.var(targets, axis=0).mean())
         identity_normalized = [
             1 - left / max(right, 1e-12) for left, right in zip(rollout, identity, strict=True)
         ]
-        variance_normalized = [
-            left / max(variance, 1e-12)
-            for left, variance in zip(rollout, target_variance, strict=True)
-        ]
+        variance_normalized = [left / max(target_variance, 1e-12) for left in rollout]
         identity_ci, variance_ci = _clustered_rollout_cis(
             per_image, str(depth), seed=BOOTSTRAP_SEED + offset
         )
@@ -283,7 +281,7 @@ def summarize_rollouts(per_image: Sequence[dict[str, dict[str, list[float]]]]) -
             "n_pairs": len(rollout),
             "rollout_smooth_l1_mean": float(np.mean(rollout)),
             "identity_smooth_l1_mean": float(np.mean(identity)),
-            "target_state_variance_mean": float(np.mean(target_variance)),
+            "target_state_variance_mean": target_variance,
             "identity_normalized_improvement": float(np.mean(identity_normalized)),
             "target_variance_normalized_error": float(np.mean(variance_normalized)),
             "identity_normalized_bootstrap_ci": list(identity_ci),
@@ -293,30 +291,34 @@ def summarize_rollouts(per_image: Sequence[dict[str, dict[str, list[float]]]]) -
 
 
 def _clustered_rollout_cis(
-    per_image: Sequence[dict[str, dict[str, list[float]]]],
+    per_image: Sequence[dict[str, dict[str, Any]]],
     depth: str,
     *,
     seed: int,
     samples: int = BOOTSTRAP_SAMPLES,
 ) -> tuple[tuple[float, float], tuple[float, float]]:
     """Bootstrap panel images as clusters while retaining all within-image pairs."""
-    identity_sums, variance_sums, counts = [], [], []
+    identity_sums, rollout_sums, counts, target_rows = [], [], [], []
     for image in per_image:
         rollout = image[depth]["rollout"]
         identity = image[depth]["identity"]
-        variance = image[depth]["target_variance"]
+        targets = image[depth]["targets"]
         identity_sums.append(
             sum(1 - left / max(right, 1e-12) for left, right in zip(rollout, identity, strict=True))
         )
-        variance_sums.append(
-            sum(left / max(var, 1e-12) for left, var in zip(rollout, variance, strict=True))
-        )
+        rollout_sums.append(sum(rollout))
         counts.append(len(rollout))
+        target_rows.append(np.asarray(targets, dtype=np.float64))
     rng = np.random.default_rng(seed)
     selections = rng.integers(0, len(per_image), (samples, len(per_image)))
     selected_counts = np.asarray(counts)[selections].sum(1)
     identity_means = np.asarray(identity_sums)[selections].sum(1) / selected_counts
-    variance_means = np.asarray(variance_sums)[selections].sum(1) / selected_counts
+    variance_means = []
+    for selection, count in zip(selections, selected_counts, strict=True):
+        selected_targets = np.concatenate([target_rows[index] for index in selection])
+        between_target_variance = float(np.var(selected_targets, axis=0).mean())
+        rollout_mean = float(np.asarray(rollout_sums)[selection].sum() / count)
+        variance_means.append(rollout_mean / max(between_target_variance, 1e-12))
     quantiles = (0.025, 0.975)
     return (
         tuple(float(value) for value in np.quantile(identity_means, quantiles)),
@@ -444,10 +446,30 @@ def validate_result(result: dict[str, Any]) -> None:
         "run_metadata_sha256",
         "checkpoint",
         "checkpoint_sha256",
+        "checkpoint_manifest",
     }:
         raise ValueError("run provenance schema is incomplete")
     validate_sha256(result.get("panel_sha256"), "panel_sha256")
     validate_sha256(provenance.get("checkpoint_sha256"), "checkpoint_sha256")
+    checkpoint_manifest = provenance.get("checkpoint_manifest")
+    if (
+        not isinstance(checkpoint_manifest, list)
+        or not checkpoint_manifest
+        or any(not isinstance(artifact, dict) for artifact in checkpoint_manifest)
+        or checkpoint_manifest
+        != sorted(checkpoint_manifest, key=lambda artifact: artifact.get("path", ""))
+        or len({artifact.get("path") for artifact in checkpoint_manifest})
+        != len(checkpoint_manifest)
+        or any(
+            set(artifact) != {"path", "size_bytes", "sha256"}
+            or not isinstance(artifact["size_bytes"], int)
+            or artifact["size_bytes"] < 0
+            or validate_sha256(artifact["sha256"], "checkpoint artifact") != artifact["sha256"]
+            for artifact in checkpoint_manifest
+        )
+        or sha256_json(checkpoint_manifest) != provenance["checkpoint_sha256"]
+    ):
+        raise ValueError("checkpoint artifact manifest is invalid")
     validate_sha256(provenance.get("run_metadata_sha256"), "run_metadata_sha256")
     processor = result.get("processor_fingerprint", {})
     processor_sha = validate_sha256(processor.get("sha256"), "processor_sha256")

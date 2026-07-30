@@ -7,7 +7,6 @@ It emits nothing unless every requested panel ID succeeds.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -48,15 +47,66 @@ class ProbeBackend(Protocol):
     ) -> dict[str, Any]: ...
 
 
-def _checkpoint_hash(path: Path) -> str:
-    digest = hashlib.sha256()
-    files = [path / "config.json", *sorted(path.glob("*.safetensors"))]
-    if not files[0].is_file() or len(files) < 2:
-        raise FileNotFoundError("checkpoint requires config.json and safetensors weights")
-    for file in files:
-        digest.update(file.name.encode())
-        digest.update(bytes.fromhex(file_sha256(file)))
-    return digest.hexdigest()
+def _checkpoint_manifest(path: Path) -> list[dict[str, str | int]]:
+    required = {
+        "config.json",
+        "trainer_state.json",
+        "tokenizer_config.json",
+        "generation_config.json",
+        "visual_next_run_metadata.json",
+    }
+    files = {path / name for name in required}
+    processor = [path / name for name in ("processor_config.json", "preprocessor_config.json")]
+    if not any(item.is_file() for item in processor):
+        raise FileNotFoundError("checkpoint requires processor/preprocessor config")
+    files.update(item for item in processor if item.is_file())
+    tokenizer_content = [
+        path / name
+        for name in (
+            "tokenizer.json",
+            "tokenizer.model",
+            "vocab.json",
+            "spiece.model",
+            "sentencepiece.bpe.model",
+        )
+    ]
+    if not any(item.is_file() for item in tokenizer_content):
+        raise FileNotFoundError("checkpoint requires tokenizer model/vocab content")
+    files.update(item for item in tokenizer_content if item.is_file())
+    for pattern in ("merges.txt", "special_tokens_map.json", "added_tokens.json", "chat_template*"):
+        files.update(path.glob(pattern))
+    weight_index = path / "model.safetensors.index.json"
+    if weight_index.is_file():
+        files.add(weight_index)
+        weight_map = json.loads(weight_index.read_text()).get("weight_map", {})
+        if not isinstance(weight_map, dict) or not weight_map:
+            raise ValueError("safetensors weight index has no weight_map")
+        for relative in set(weight_map.values()):
+            candidate = (path / str(relative)).resolve()
+            if path.resolve() not in candidate.parents:
+                raise ValueError("weight index path escapes checkpoint")
+            files.add(candidate)
+    else:
+        weights = set(path.glob("*.safetensors"))
+        if not weights:
+            raise FileNotFoundError("checkpoint requires safetensors weights or index")
+        files.update(weights)
+    missing = sorted(file.name for file in files if not file.is_file())
+    if missing:
+        raise FileNotFoundError(f"checkpoint inference artifacts missing: {missing}")
+    return [
+        {
+            "path": str(file.relative_to(path)),
+            "size_bytes": file.stat().st_size,
+            "sha256": file_sha256(file),
+        }
+        for file in sorted(files, key=lambda item: str(item.relative_to(path)))
+    ]
+
+
+def _checkpoint_hash(path: Path) -> tuple[str, list[dict[str, str | int]]]:
+    manifest = _checkpoint_manifest(path)
+    return sha256_json(manifest), manifest
 
 
 def _run_metadata(path: Path, checkpoint: Path) -> dict[str, Any]:
@@ -67,7 +117,15 @@ def _run_metadata(path: Path, checkpoint: Path) -> dict[str, Any]:
         raise ValueError("campaign/arm/stage metadata must be non-empty")
     if not isinstance(value["seed"], int):
         raise ValueError("run metadata seed must be an integer")
+    checkpoint_metadata = checkpoint / "visual_next_run_metadata.json"
+    if file_sha256(path) != file_sha256(checkpoint_metadata):
+        raise ValueError("run metadata differs from checkpoint-sealed launch metadata")
     trainer_state = json.loads((checkpoint / "trainer_state.json").read_text())
+    config = json.loads((checkpoint / "config.json").read_text())
+    for source in (trainer_state, config):
+        for field in ("campaign", "arm", "stage", "seed"):
+            if field in source and source[field] != value[field]:
+                raise ValueError(f"sealed run metadata {field} disagrees with checkpoint evidence")
     step_match = re.fullmatch(r"checkpoint-(\d+)", checkpoint.name)
     if step_match is None or trainer_state.get("global_step") != int(step_match.group(1)):
         raise ValueError("checkpoint step and trainer_state global_step do not agree")
@@ -129,6 +187,15 @@ class SmallVLMBackend:
             else vars(self.processor.image_processor)
         )
         preprocessing_source = Path(__file__).parents[1] / "src/vlm/models/image_processing_raw.py"
+        checkpoint_sha256, checkpoint_manifest = _checkpoint_hash(checkpoint)
+        tokenizer_artifacts = [
+            artifact
+            for artifact in checkpoint_manifest
+            if any(
+                token in str(artifact["path"])
+                for token in ("tokenizer", "vocab", "merges", "special_tokens", "added_tokens")
+            )
+        ]
         processor_state = {
             "processor_class": (
                 f"{type(self.processor).__module__}.{type(self.processor).__qualname__}"
@@ -143,6 +210,9 @@ class SmallVLMBackend:
                 f"{type(self.processor.tokenizer).__qualname__}"
             ),
             "tokenizer_vocab_size": len(self.processor.tokenizer),
+            "tokenizer_special_tokens_map": self.processor.tokenizer.special_tokens_map,
+            "tokenizer_added_vocab": self.processor.tokenizer.get_added_vocab(),
+            "tokenizer_artifacts": tokenizer_artifacts,
             "preprocessing_code_sha256": file_sha256(preprocessing_source),
         }
         self.processor_fingerprint = {**processor_state, "sha256": sha256_json(processor_state)}
@@ -152,7 +222,8 @@ class SmallVLMBackend:
             "objective": self.objective,
             "observation": self.observation,
             "checkpoint": str(checkpoint.resolve()),
-            "checkpoint_sha256": _checkpoint_hash(checkpoint),
+            "checkpoint_sha256": checkpoint_sha256,
+            "checkpoint_manifest": checkpoint_manifest,
         }
 
     def preprocess(self, image: str) -> tuple[torch.Tensor, torch.Tensor]:
@@ -396,6 +467,10 @@ def run_probe(
     if backend is None and run_metadata is None:
         raise ValueError("real checkpoint probes require sealed --run-metadata")
     backend = backend or SmallVLMBackend(checkpoint, run_metadata)  # type: ignore[arg-type]
+    if panel.get("campaign") != "visual-next-4m" or backend.metadata.get("campaign") != panel.get(
+        "campaign"
+    ):
+        raise ValueError("backend campaign does not match sealed panel campaign")
     by_id = {example["id"]: example for example in panel["examples"]}
     records, failures = [], []
     for example in selected:

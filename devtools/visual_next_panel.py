@@ -17,7 +17,7 @@ from PIL import Image, ImageOps
 
 PANEL_SCHEMA = "small-vlm.visual-next-panel/v2"
 SOURCE_REGISTRY_SCHEMA = "small-vlm.visual-next-approved-sources/v1"
-REFERENCE_SCHEMA = "small-vlm.visual-next-reference-index/v2"
+REFERENCE_SCHEMA = "small-vlm.visual-next-reference-index/v3"
 PHASH_ALGORITHM = "phash-dct32-gray8-ac-median-strict-v1"
 DEDUP_ALGORITHM = "sha256+phash-hamming6-sqlite-mih7-v1"
 PANEL_SIZE = 256
@@ -240,6 +240,9 @@ def _load_reference_descriptor(path: Path, expected_role: str) -> dict[str, Any]
         "source_wds_root",
         "source_index_uuid",
         "source_info_sha256",
+        "source_shard_manifest_sha256",
+        "source_shard_count",
+        "source_sample_count",
         "cleanup_policy",
         "cleanup_summary",
         "row_count",
@@ -267,6 +270,16 @@ def _load_reference_descriptor(path: Path, expected_role: str) -> dict[str, Any]
     expected_version = f"energon-{source_uuid}-{descriptor['source_info_sha256']}"
     if descriptor["dataset_version"] != expected_version:
         raise ValueError(f"{path}: dataset version is not derived from WDS identity")
+    shard_counts = json.loads((source_root / ".nv-meta/.info.json").read_text()).get("shard_counts")
+    canonical_shards = json.dumps(shard_counts, sort_keys=True, separators=(",", ":"))
+    if (
+        set(shard_counts or {}) != {item.name for item in source_root.glob("*.tar")}
+        or descriptor["source_shard_manifest_sha256"]
+        != hashlib.sha256(canonical_shards.encode()).hexdigest()
+        or descriptor["source_shard_count"] != len(shard_counts or {})
+        or descriptor["source_sample_count"] != sum((shard_counts or {}).values())
+    ):
+        raise ValueError(f"{path}: authoritative WDS shard manifest mismatch")
     if expected_role == "clean_honey" and descriptor["cleanup_policy"] != "strip-empty-think-v1":
         raise ValueError("clean-Honey reference must pin strip-empty-think-v1 cleanup")
     if expected_role == "bee" and descriptor["cleanup_policy"] != "none":
@@ -400,6 +413,7 @@ def _donors(count: int, quick_count: int, seed: int) -> list[int]:
 def validate_panel(panel: dict[str, Any], *, verify_images: bool = True) -> None:
     if (
         panel.get("schema") != PANEL_SCHEMA
+        or panel.get("campaign") != "visual-next-4m"
         or panel.get("size") != PANEL_SIZE
         or panel.get("quick_size") != QUICK_SIZE
     ):
@@ -435,6 +449,25 @@ def validate_panel(panel: dict[str, Any], *, verify_images: bool = True) -> None
         if identifier in canonical_candidates:
             raise ValueError(f"candidate inventory has duplicate ID at line {line}")
         canonical_candidates[identifier] = candidate
+    if len(canonical_candidates) != PANEL_SIZE:
+        raise ValueError("sealed candidate inventory must contain exactly 256 rows")
+    canonical_rows: list[tuple[dict[str, Any], Path, str, str]] = []
+    for line, candidate in enumerate(canonical_candidates.values(), 1):
+        row, image = _validate_candidate(candidate, line, candidate_manifest, approved)
+        sha, phash = image_sha256(image), perceptual_hash(image)
+        if any(
+            sha == existing[2] or phash_distance(phash, existing[3]) <= 6
+            for existing in canonical_rows
+        ):
+            raise ValueError(f"candidate line {line}: duplicate within sealed panel")
+        canonical_rows.append((row, image, sha, phash))
+    canonical_order, canonical_quick_strata = _stratified_order(
+        canonical_rows, int(panel.get("seed"))
+    )
+    if [row[0]["id"] for row in canonical_order] != [row.get("id") for row in examples]:
+        raise ValueError("panel example order differs from sealed stratified order")
+    if panel.get("quick_strata_counts") != canonical_quick_strata:
+        raise ValueError("panel quick-64 stratum allocation differs from sealed order")
     references = panel.get("reference_indexes")
     if not isinstance(references, list) or [row.get("role") for row in references] != [
         "bee",
@@ -461,6 +494,18 @@ def validate_panel(panel: dict[str, Any], *, verify_images: bool = True) -> None
             "source_info_sha256"
         ):
             raise ValueError("pinned prepared-WDS identity is invalid")
+        shard_counts = json.loads((source_root / ".nv-meta/.info.json").read_text()).get(
+            "shard_counts", {}
+        )
+        canonical_shards = json.dumps(shard_counts, sort_keys=True, separators=(",", ":"))
+        if (
+            {item.name for item in source_root.glob("*.tar")} != set(shard_counts)
+            or hashlib.sha256(canonical_shards.encode()).hexdigest()
+            != reference.get("source_shard_manifest_sha256")
+            or len(shard_counts) != reference.get("source_shard_count")
+            or sum(shard_counts.values()) != reference.get("source_sample_count")
+        ):
+            raise ValueError("pinned authoritative WDS shard manifest is invalid")
         with sqlite3.connect(f"file:{index_path.as_posix()}?mode=ro", uri=True) as connection:
             actual_rows = int(connection.execute("SELECT COUNT(*) FROM refs").fetchone()[0])
         if actual_rows != reference["row_count"]:

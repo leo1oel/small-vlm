@@ -20,6 +20,7 @@ from devtools.visual_next_eval import (
     qa_estimands,
     representation_metrics,
     sha256_json,
+    summarize_rollouts,
 )
 from vlm.models.modeling_vlm import NextLatTransition
 
@@ -70,19 +71,20 @@ def test_nce_shortcut_and_caption_degeneration_metrics():
     assert metrics["next_top1"] == 1.0
     assert metrics["random_top1_baseline"] == 0.25
     assert "reverse_nll" in metrics
-    for pair_count in (3, 4):
+    for pair_count in (1, 3, 4):
         true = torch.arange(1, pair_count + 1)
         reverse = deranged_reverse_labels(true)
-        assert set(reverse.tolist()) == set(true.tolist())
         assert not torch.any(reverse == true)
+        expected = true.flip(0)
+        expected = torch.where(expected == true, torch.zeros_like(expected), expected)
+        assert torch.equal(reverse, expected)
     # Odd/even reversals must remain null controls, not retain a true label.
     for candidate_count in (4, 6):
         candidates = torch.eye(candidate_count)
         prediction = candidates[1:]
         metrics = nce_controls(prediction, candidates, 0.01)
         assert metrics["reverse_top1"] == 0.0
-    with pytest.raises(ValueError, match="at least two pairs"):
-        nce_controls(torch.eye(2)[1:], torch.eye(2), 0.01)
+    assert nce_controls(torch.eye(2)[1:], torch.eye(2), 0.01)["reverse_top1"] == 0.0
     captions = caption_degeneration(["red car", "red car", "blue boat", ""])
     assert captions["empty_fraction"] == 0.25
     assert captions["most_common_caption_fraction"] == 0.5
@@ -96,7 +98,7 @@ def test_rollout_bootstrap_resamples_images_as_clusters():
                 "1": {
                     "rollout": [rollout] * count,
                     "identity": [1.0] * count,
-                    "target_variance": [2.0] * count,
+                    "targets": [[float(len(per_image)), 1.0]] * count,
                 }
             }
         )
@@ -104,6 +106,23 @@ def test_rollout_bootstrap_resamples_images_as_clusters():
     second = _clustered_rollout_cis(per_image, "1", seed=17, samples=200)
     assert first == second
     assert first[0][0] < first[0][1]
+
+
+def test_rollout_target_variance_is_between_states_not_within_vectors():
+    per_image = []
+    for state in (0.0, 2.0):
+        per_image.append(
+            {
+                str(depth): {
+                    "rollout": [0.5, 0.5],
+                    "identity": [1.0, 1.0],
+                    "targets": [[state, state], [state, state]],
+                }
+                for depth in (1, 2, 4, 8)
+            }
+        )
+    summary = summarize_rollouts(per_image)
+    assert summary["1"]["target_state_variance_mean"] == 1.0
 
 
 def _result() -> dict:
@@ -129,6 +148,7 @@ def _result() -> dict:
         "content_minus_position_gap": 0.0,
         "content_to_position_gap_ratio": 0.0,
     }
+    checkpoint_manifest = [{"path": "fake", "size_bytes": 1, "sha256": "a" * 64}]
     return {
         "schema": RESULT_SCHEMA,
         "provenance": {
@@ -141,7 +161,8 @@ def _result() -> dict:
             "seed": 7,
             "run_metadata_sha256": "d" * 64,
             "checkpoint": "fixture",
-            "checkpoint_sha256": "a" * 64,
+            "checkpoint_sha256": sha256_json(checkpoint_manifest),
+            "checkpoint_manifest": checkpoint_manifest,
         },
         "split": "quick-64",
         "panel_sha256": "b" * 64,

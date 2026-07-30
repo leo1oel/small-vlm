@@ -31,7 +31,7 @@ from devtools.visual_next_panel import (
 )
 
 IMAGE_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif"})
-INDEX_FORMAT_VERSION = "sqlite-mih7-wds-v2"
+INDEX_FORMAT_VERSION = "sqlite-mih7-wds-v3"
 
 
 def _atomic_json(path: Path, value: dict) -> None:
@@ -105,12 +105,36 @@ def _metadata(
     if str(uuid.UUID(index_uuid)) != index_uuid:
         raise ValueError("prepared WDS index.uuid is not a canonical UUID")
     info_sha256 = file_sha256(info_path)
+    info = json.loads(info_path.read_text())
+    shard_counts = info.get("shard_counts")
+    if (
+        not isinstance(shard_counts, dict)
+        or not shard_counts
+        or any(
+            not isinstance(name, str)
+            or not name.endswith(".tar")
+            or not isinstance(count, int)
+            or count <= 0
+            for name, count in shard_counts.items()
+        )
+    ):
+        raise ValueError("prepared WDS .info.json requires positive per-tar shard_counts")
+    canonical_shards = json.dumps(shard_counts, sort_keys=True, separators=(",", ":"))
+    actual_shards = {path.name for path in wds_root.glob("*.tar")}
+    if actual_shards != set(shard_counts):
+        missing = sorted(set(shard_counts) - actual_shards)
+        extra = sorted(actual_shards - set(shard_counts))
+        raise ValueError(f"prepared WDS tar set mismatch; missing={missing[:3]} extra={extra[:3]}")
     return {
         "role": role,
         "dataset_name": dataset_name,
         "dataset_version": f"energon-{index_uuid}-{info_sha256}",
         "source_index_uuid": index_uuid,
         "source_info_sha256": info_sha256,
+        "source_shard_counts": canonical_shards,
+        "source_shard_manifest_sha256": hashlib.sha256(canonical_shards.encode()).hexdigest(),
+        "source_shard_count": str(len(shard_counts)),
+        "source_sample_count": str(sum(shard_counts.values())),
         "cleanup_policy": cleanup_policy,
         "wds_root": str(wds_root.resolve()),
         "phash_algorithm": PHASH_ALGORITHM,
@@ -213,6 +237,13 @@ def _index_shard(connection: sqlite3.Connection, shard: Path) -> int:
         return int(completed[3])
     role = dict(connection.execute("SELECT key,value FROM metadata"))["role"]
     rows, samples = _shard_rows(shard, role)
+    shard_counts = json.loads(
+        dict(connection.execute("SELECT key,value FROM metadata"))["source_shard_counts"]
+    )
+    if len(samples) != shard_counts[shard.name]:
+        raise ValueError(
+            f"{shard}: sample count {len(samples)} != authoritative {shard_counts[shard.name]}"
+        )
     with connection:
         connection.executemany(
             "INSERT INTO refs(sha256,phash,shard,sample_id,member,c0,c1,c2,c3,c4,c5,c6) "
@@ -241,6 +272,12 @@ def _finalize(
     completed = int(connection.execute("SELECT COUNT(*) FROM completed_shards").fetchone()[0])
     if completed != expected_shards:
         raise ValueError(f"cannot finalize partial index: {completed}/{expected_shards} shards")
+    shard_counts = json.loads(metadata["source_shard_counts"])
+    indexed_counts = dict(
+        connection.execute("SELECT shard,COUNT(*) FROM samples GROUP BY shard ORDER BY shard")
+    )
+    if indexed_counts != shard_counts:
+        raise ValueError("indexed per-shard sample counts differ from authoritative manifest")
     if connection.execute("PRAGMA quick_check").fetchone()[0] != "ok":
         raise ValueError("SQLite reference index failed quick_check")
     database = output_dir / "reference.sqlite"
@@ -268,6 +305,9 @@ def _finalize(
         "source_wds_root": metadata["wds_root"],
         "source_index_uuid": metadata["source_index_uuid"],
         "source_info_sha256": metadata["source_info_sha256"],
+        "source_shard_manifest_sha256": metadata["source_shard_manifest_sha256"],
+        "source_shard_count": int(metadata["source_shard_count"]),
+        "source_sample_count": int(metadata["source_sample_count"]),
         "cleanup_policy": metadata["cleanup_policy"],
         "cleanup_summary": {
             "records_before": records,
@@ -300,8 +340,6 @@ def build_index(
     dry_run: bool = False,
 ) -> dict[str, object]:
     shards = sorted(wds_root.glob("*.tar"))
-    if not shards:
-        raise FileNotFoundError(f"no *.tar shards under {wds_root}")
     metadata = _metadata(role, dataset_name, cleanup_policy, wds_root)
     selected = shards[:limit_shards] if limit_shards is not None else shards
     if dry_run:
