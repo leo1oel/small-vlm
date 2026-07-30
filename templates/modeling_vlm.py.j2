@@ -129,10 +129,10 @@ def build_visual_next_blocks(
 ) -> list[tuple[int, Tensor]]:
     """Return strict within-image blocks for next-observation objectives.
 
-    Each tensor indexes all valid surviving positions for image ``k``. Unlike
-    the legacy NEPA helper, a tail-truncated image never predicts an observation
-    outside the surviving block: only ``min(sequence rows, observation rows)``
-    positions participate, and blocks shorter than two rows are omitted.
+    Each tensor indexes all valid surviving positions for image ``k``. A
+    tail-truncated image may retain a strict prefix of its observations, but a
+    sequence block may never outgrow or lack its observation source. Blocks
+    shorter than two rows are omitted.
     """
     _, seq_len = image_block_ids.shape
     blocks: list[tuple[int, Tensor]] = []
@@ -141,12 +141,37 @@ def build_visual_next_blocks(
         for k_t in torch.unique(row[row >= 0]).tolist():
             k = int(k_t)
             if k >= len(num_observation_rows):
-                continue
+                raise ValueError(
+                    f"image block id {k} has no observation source "
+                    f"(num images={len(num_observation_rows)})"
+                )
             pos = (row == k).nonzero(as_tuple=True)[0]
-            n = min(int(pos.numel()), int(num_observation_rows[k]))
+            n = int(pos.numel())
+            if n > int(num_observation_rows[k]):
+                raise ValueError(
+                    f"image block {k} has {n} surviving rows but only "
+                    f"{num_observation_rows[k]} observation rows"
+                )
             if n >= 2:
                 blocks.append((k, batch_idx * seq_len + pos[:n]))
     return blocks
+
+
+def distributed_counted_mean(local_sum: Tensor, local_count: int) -> tuple[Tensor, Tensor]:
+    """DDP-correct global mean from a graph-connected local differentiable sum.
+
+    DDP averages gradients across ranks, so each rank scales its local sum by
+    ``world_size / global_count``. Counts are detached before all-reduce. With
+    no valid rows, the caller's graph-connected zero sum remains an anchor.
+    """
+    count = torch.tensor(float(local_count), dtype=torch.float64, device=local_sum.device)
+    world_size = 1
+    if torch.distributed.is_available() and torch.distributed.is_initialized():
+        torch.distributed.all_reduce(count)
+        world_size = torch.distributed.get_world_size()
+    if count.item() == 0.0:
+        return local_sum * 0.0, count
+    return local_sum * (world_size / count.to(local_sum.dtype)), count
 
 
 def visual_next_pair_metadata(blocks: list[tuple[int, Tensor]]) -> list[dict[str, Any]]:
@@ -310,14 +335,13 @@ def compute_visual_next_loss(
         totals["pred_norm"] += pred.norm(dim=-1).sum()
         totals["pred_std"] += pred.std(dim=-1, unbiased=False).sum()
         n_pairs += count
+    local_loss_sum = totals.pop("loss")
     if n_pairs == 0:
-        anchor = sum((p.float().sum() for p in head.parameters()), totals["loss"])
-        metrics = {k: v for k, v in totals.items() if k != "loss"}
-        metrics["valid_pairs"] = totals["loss"]
-        metrics["finite"] = totals["loss"] + 1.0
-        return anchor * 0.0, metrics
-    loss = totals.pop("loss") / n_pairs
-    metrics = {k: (v / n_pairs).detach() for k, v in totals.items()}
+        local_loss_sum = sum((p.float().sum() for p in head.parameters()), local_loss_sum) * 0.0
+    loss, _ = distributed_counted_mean(local_loss_sum, n_pairs)
+    metrics = {k: (v / n_pairs).detach() if n_pairs else v.detach() for k, v in totals.items()}
+    metrics.update({f"{k}_sum": v.detach() for k, v in totals.items()})
+    metrics["loss_sum"] = local_loss_sum.detach()
     metrics["valid_pairs"] = torch.tensor(float(n_pairs), device=device)
     metrics["finite"] = torch.isfinite(loss.detach()).float()
     return loss, metrics
@@ -2302,13 +2326,16 @@ class VLMForCausalLM({{ causal_parent_class }}):
         n_valid = int(valid.sum())
         components: dict[str, Tensor] = {}
         zero = torch.zeros((), dtype=torch.float32, device=flat_hidden.device)
+        total = zero
+        aux_sum = zero
         if n_valid == 0:
             # Degenerate batch with every target ignored (the reference path
             # would produce NaN): emit an exact-zero loss that still touches
             # lm_head so all trainable params keep grads under deepspeed.
             loss = self.lm_head(flat_hidden[:1]).float().sum() * 0.0
             if va_active:
-                components["caption_ce"] = zero
+                components["caption_ce_sum"] = zero
+                components["caption_valid_tokens"] = zero
                 components["caption_finite"] = zero + 1.0
             if aux_active:
                 # Keep the log-time component stash rank-symmetric even on
@@ -2328,8 +2355,10 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 )
             loss = total / n_valid
             if va_active:
-                components["caption_ce"] = loss.detach()
-                components["caption_finite"] = torch.isfinite(loss.detach()).float()
+                components["caption_ce_sum"] = total.detach()
+                components["caption_valid_tokens"] = torch.tensor(
+                    float(n_valid), device=flat_hidden.device
+                )
             if aux_active:
                 detach = bool(getattr(self.config, "aux_exit_detach", False))
                 final_norm = self.model.norm
@@ -2373,6 +2402,15 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 # VLMTrainer.log all-reduces and emits both components.
                 components["ce_final"] = loss.detach()
                 components["ce_aux"] = aux_sum.detach()
+                loss = loss + aux_weight * aux_sum
+
+        if va_active:
+            # Replace the rank-local caption mean with a true DDP-global valid-
+            # token mean. DDP later averages gradients, hence world/global_count.
+            local_ce_sum = loss if n_valid == 0 else total
+            loss, _ = distributed_counted_mean(local_ce_sum, n_valid)
+            components["caption_finite"] = torch.isfinite(loss.detach()).float()
+            if aux_active and n_valid > 0:
                 loss = loss + aux_weight * aux_sum
 
         if va_active:
@@ -2429,8 +2467,8 @@ class VLMForCausalLM({{ causal_parent_class }}):
                     float(getattr(self.config, "visual_aux_temperature", 0.07)),
                 )
                 loss = loss + va_weight * va_loss
-                components["visual_loss"] = va_loss.detach()
-                components["visual_loss_weighted"] = (va_weight * va_loss).detach()
+                components["visual_loss_sum"] = va_comps["loss_sum"]
+                components["visual_loss_weighted_sum"] = va_weight * va_comps["loss_sum"]
                 components["visual_valid_pairs"] = va_comps["valid_pairs"]
                 components["visual_finite"] = va_comps["finite"]
                 prefix = "nce" if va_objective == "next_nce" else "nextlat"
@@ -2448,11 +2486,11 @@ class VLMForCausalLM({{ causal_parent_class }}):
                     )
                 )
                 for key in wanted:
-                    components[f"{prefix}_{key}"] = va_comps[key]
+                    components[f"{prefix}_{key}_sum"] = va_comps[f"{key}_sum"]
                 if va_objective == "nextlat":
-                    components["nextlat_smoothl1"] = va_loss.detach()
+                    components["nextlat_smoothl1_sum"] = va_comps["loss_sum"]
                 for key in ("target_norm", "target_std", "pred_norm", "pred_std"):
-                    components[f"visual_{key}"] = va_comps[key]
+                    components[f"visual_{key}_sum"] = va_comps[f"{key}_sum"]
                 # The new family is complete here; do not also run legacy NEPA/AIM.
                 targets_src = None
             if va_objective not in ("next_nce", "nextlat"):

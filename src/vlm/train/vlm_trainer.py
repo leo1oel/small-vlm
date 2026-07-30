@@ -16,6 +16,39 @@ from .optimizer import configure_optimizers
 log = logging.getLogger(__name__)
 
 
+def reduce_counted_components(
+    components: dict[str, torch.Tensor], world_size: int
+) -> dict[str, torch.Tensor]:
+    """Reduce visual-next logs with count weighting; finite flags use MIN."""
+    reduced = {key: value.detach().clone() for key, value in components.items()}
+    sum_keys = [key for key in sorted(reduced) if not key.endswith("_finite")]
+    finite_keys = [key for key in sorted(reduced) if key.endswith("_finite")]
+    if torch.distributed.is_available() and torch.distributed.is_initialized():
+        if sum_keys:
+            values = torch.stack([reduced[key] for key in sum_keys])
+            torch.distributed.all_reduce(values)
+            reduced.update(zip(sum_keys, values, strict=True))
+        if finite_keys:
+            values = torch.stack([reduced[key] for key in finite_keys])
+            torch.distributed.all_reduce(values, op=torch.distributed.ReduceOp.MIN)
+            reduced.update(zip(finite_keys, values, strict=True))
+
+    output: dict[str, torch.Tensor] = {}
+    caption_count = reduced.get("caption_valid_tokens")
+    visual_count = reduced.get("visual_valid_pairs")
+    for key, value in reduced.items():
+        if key.endswith("_sum"):
+            count = caption_count if key.startswith("caption_") else visual_count
+            output[key.removesuffix("_sum")] = (
+                value / count.clamp_min(1.0) if count is not None else value / world_size
+            )
+        elif key in ("caption_valid_tokens", "visual_valid_pairs") or key.endswith("_finite"):
+            output[key] = value
+        else:
+            output[key] = value / world_size
+    return output
+
+
 def _energon_state_path(checkpoint_dir: str, process_index: int) -> str:
     return os.path.join(checkpoint_dir, f"energon_state_rank{process_index}.pt")
 
@@ -98,6 +131,9 @@ class VLMTrainer(Trainer):
         self._local_samples: int = 0
         # Run-cumulative companion persisted with the rank-local energon state.
         self._cumulative_local_samples: int = 0
+        # Detached component sums/counts accumulated across microbatches until
+        # the next Trainer log, so grad accumulation does not log only its last micro.
+        self._component_accumulator: dict[str, torch.Tensor] = {}
 
     @override
     def compute_loss(
@@ -113,9 +149,22 @@ class VLMTrainer(Trainer):
             self._cumulative_local_samples += batch_samples
         self._sync_distill_warmup_step(model)
         self._sync_caption_dropout_step(model)
-        return super().compute_loss(
+        result = super().compute_loss(
             model, inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch
         )
+        comps = getattr(self.accelerator.unwrap_model(model), "_last_ce_components", None)
+        if comps is not None:
+            for key, value in comps.items():
+                detached = value.detach()
+                if key.endswith("_finite") and key in self._component_accumulator:
+                    self._component_accumulator[key] = torch.minimum(
+                        self._component_accumulator[key], detached
+                    )
+                else:
+                    self._component_accumulator[key] = (
+                        self._component_accumulator.get(key, torch.zeros_like(detached)) + detached
+                    )
+        return result
 
     def _sync_distill_warmup_step(self, model: torch.nn.Module) -> None:
         """Mirror the rank-identical optimizer-step counter (HF Trainer
@@ -178,27 +227,25 @@ class VLMTrainer(Trainer):
                 torch.distributed.all_reduce(cumulative)
             logs["samples_seen"] = float(cumulative.item())
             # Loss components (aux-exit and/or visual-aux, stashed by
-            # chunked_ce_forward whenever either is active): last-micro-batch
-            # snapshot, cross-rank mean. The stash is written on every training
-            # step on every rank (zeros on degenerate batches), so the
-            # collective is as step-deterministic as the samples one above.
-            comps = getattr(self.model, "_last_ce_components", None)
+            # chunked_ce_forward whenever either is active): accumulated local
+            # sums/counts across every microbatch since the previous log. The
+            # differentiable accum=3 objective is an equal mean of independently
+            # global-normalized microbatch means; these diagnostics instead report
+            # the deliberately token/pair-pooled interval mean.
+            unwrapped = self.accelerator.unwrap_model(self.model)
+            comps = self._component_accumulator or getattr(unwrapped, "_last_ce_components", None)
             if comps is not None:
                 # Key set is config-determined (aux-exit and/or visual-aux),
                 # identical on every rank and stashed every step (zeros on
                 # degenerate batches) — sorted iteration keeps the collective
                 # rank-deterministic.
-                keys = sorted(comps)
-                vals = torch.stack([comps[k] for k in keys]).to(self.args.device)
-                if torch.distributed.is_available() and torch.distributed.is_initialized():
-                    torch.distributed.all_reduce(vals)
-                for i, key in enumerate(keys):
-                    # Counts are campaign-cumulative across ranks; scalar losses
-                    # and diagnostics retain the existing cross-rank mean.
-                    value = vals[i]
-                    if key != "visual_valid_pairs":
-                        value = value / self.args.world_size
+                reduced = reduce_counted_components(
+                    {key: value.to(self.args.device) for key, value in comps.items()},
+                    self.args.world_size,
+                )
+                for key, value in reduced.items():
                     logs[key] = float(value)
+                self._component_accumulator = {}
             now = time.time()
             if self._flops_baseline is None:
                 self._flops_baseline = (now, float(self.state.total_flos))

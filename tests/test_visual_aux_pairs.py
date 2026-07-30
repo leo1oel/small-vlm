@@ -118,13 +118,20 @@ def test_unknown_objective_raises():
 
 
 def test_visual_next_blocks_mask_truncation_and_cross_image_pairs():
-    ids = torch.tensor([[-1, 0, 0, 0, -1, 1, 1, -1], [2, 2, 2, 2, -1, -1, -1, -1]])
+    ids = torch.tensor([[-1, 0, 0, 0, -1, 1, 1, -1], [2, 2, 2, -1, -1, -1, -1, -1]])
     blocks = build_visual_next_blocks(ids, [5, 2, 3])
     assert [(k, pos.tolist()) for k, pos in blocks] == [
         (0, [1, 2, 3]),  # tail rows 3:5 are masked by sequence truncation
         (1, [5, 6]),
         (2, [8, 9, 10]),  # row two receives the flattened sequence offset
     ]
+
+
+def test_visual_next_blocks_reject_invalid_image_cursor_and_row_overrun():
+    with pytest.raises(ValueError, match="no observation source"):
+        build_visual_next_blocks(torch.tensor([[0, 0, 2, 2]]), [2, 2])
+    with pytest.raises(ValueError, match="3 surviving rows but only 2"):
+        build_visual_next_blocks(torch.tensor([[0, 0, 0]]), [2])
 
 
 def test_next_nce_uses_all_same_image_candidates_and_shifted_labels():
