@@ -124,6 +124,260 @@ def prepare_visual_aux_targets(
     raise ValueError(f"unknown visual_aux objective: {objective!r}")
 
 
+def build_visual_next_blocks(
+    image_block_ids: Tensor, num_observation_rows: list[int]
+) -> list[tuple[int, Tensor]]:
+    """Return strict within-image blocks for next-observation objectives.
+
+    Each tensor indexes all valid surviving positions for image ``k``. Unlike
+    the legacy NEPA helper, a tail-truncated image never predicts an observation
+    outside the surviving block: only ``min(sequence rows, observation rows)``
+    positions participate, and blocks shorter than two rows are omitted.
+    """
+    _, seq_len = image_block_ids.shape
+    blocks: list[tuple[int, Tensor]] = []
+    for batch_idx in range(image_block_ids.shape[0]):
+        row = image_block_ids[batch_idx]
+        for k_t in torch.unique(row[row >= 0]).tolist():
+            k = int(k_t)
+            if k >= len(num_observation_rows):
+                continue
+            pos = (row == k).nonzero(as_tuple=True)[0]
+            n = min(int(pos.numel()), int(num_observation_rows[k]))
+            if n >= 2:
+                blocks.append((k, batch_idx * seq_len + pos[:n]))
+    return blocks
+
+
+def visual_next_pair_metadata(blocks: list[tuple[int, Tensor]]) -> list[dict[str, Any]]:
+    """Expose causal pair/candidate metadata for evaluator controls and rollout."""
+    return [
+        {
+            "image_index": k,
+            "candidate_positions": pos,
+            "current_positions": pos[:-1],
+            "target_positions": pos[1:],
+            "candidate_labels": torch.arange(1, pos.numel(), device=pos.device),
+        }
+        for k, pos in blocks
+    ]
+
+
+class NextLatTransition(nn.Module):
+    """Weak train-only d=1 residual state transition."""
+
+    def __init__(self, hidden_dim: int, observation_dim: int, mlp_dim: int) -> None:
+        super().__init__()
+        self.mlp = nn.Sequential(
+            nn.LayerNorm(hidden_dim + observation_dim),
+            nn.Linear(hidden_dim + observation_dim, mlp_dim),
+            nn.GELU(),
+            nn.Linear(mlp_dim, mlp_dim),
+            nn.GELU(),
+            nn.Linear(mlp_dim, hidden_dim),
+        )
+
+    def forward(self, current_hidden: Tensor, next_observation: Tensor) -> Tensor:
+        return current_hidden + self.mlp(torch.cat((current_hidden, next_observation), dim=-1))
+
+    def transition(self, current_hidden: Tensor, next_observation: Tensor) -> Tensor:
+        """Reusable evaluator entrypoint; identical to the train-time call."""
+        return self(current_hidden, next_observation)
+
+
+def visual_next_representations(
+    head: nn.Module, objective: str, current_hidden: Tensor, next_observation: Tensor
+) -> tuple[Tensor, Tensor]:
+    """Return evaluator-facing pre-head and post-head representations.
+
+    This helper performs no detach, sampling, control, or loss construction, so
+    sealed evaluators can choose their own hooks without changing train semantics.
+    """
+    if objective == "next_nce":
+        return current_hidden, head(current_hidden)
+    if objective == "nextlat":
+        transition = getattr(head, "transition", head)
+        return torch.cat((current_hidden, next_observation), dim=-1), transition(
+            current_hidden, next_observation
+        )
+    raise ValueError(f"unknown visual next objective: {objective!r}")
+
+
+def compute_visual_next_loss(
+    head: nn.Module,
+    objective: str,
+    flat_hidden: Tensor,
+    observations: list[Tensor],
+    blocks: list[tuple[int, Tensor]],
+    temperature: float = 0.07,
+) -> tuple[Tensor, dict[str, Tensor]]:
+    """Compute same-image InfoNCE or d=1 NextLat over strict causal blocks.
+
+    NCE is a plain global valid-pair mean (not divided by log candidate count);
+    this reduction is fixed across all four campaign arms.
+    """
+    device = flat_hidden.device
+    totals: dict[str, Tensor] = {
+        key: torch.zeros((), dtype=torch.float32, device=device)
+        for key in (
+            "loss",
+            "top1",
+            "top5",
+            "entropy",
+            "margin",
+            "state_delta",
+            "prediction_error",
+            "pred_target_cosine",
+            "pred_delta",
+            "delta_ratio",
+            "true_relative_delta",
+            "pred_relative_delta",
+            "target_norm",
+            "target_std",
+            "pred_norm",
+            "pred_std",
+        )
+    }
+    n_pairs = 0
+    for k, flat_pos in blocks:
+        hidden = flat_hidden[flat_pos]
+        observation = observations[k][: flat_pos.numel()].to(device)
+        current = hidden[:-1]
+        count = int(current.shape[0])
+        if objective == "next_nce":
+            # Both positive targets and the same-image candidate vocabulary are
+            # targets: stop gradient into native/CLIP observations.
+            candidates = observation.detach().float()
+            target_obs = candidates[1:]
+            _, pred = visual_next_representations(head, objective, current, target_obs)
+            pred = pred.float()
+            logits = (
+                nn.functional.normalize(pred, dim=-1)
+                @ nn.functional.normalize(candidates, dim=-1).t()
+            )
+            logits = logits / temperature
+            labels = torch.arange(1, candidates.shape[0], device=device)
+            totals["loss"] += nn.functional.cross_entropy(logits, labels, reduction="sum")
+            probs = logits.softmax(dim=-1)
+            totals["top1"] += (logits.argmax(-1) == labels).float().sum()
+            totals["top5"] += (
+                (logits.topk(min(5, logits.shape[-1]), dim=-1).indices == labels[:, None])
+                .any(-1)
+                .float()
+                .sum()
+            )
+            totals["entropy"] += (-(probs * probs.clamp_min(1e-12).log()).sum(-1)).sum()
+            positive = logits.gather(1, labels[:, None]).squeeze(1)
+            negative = (
+                logits.masked_fill(
+                    nn.functional.one_hot(labels, logits.shape[-1]).bool(), float("-inf")
+                )
+                .max(-1)
+                .values
+            )
+            totals["margin"] += (positive - negative).sum()
+            target_metric = target_obs
+        elif objective == "nextlat":
+            # z_{i+1} is a realized transition INPUT, not a regression target.
+            # Native observations therefore remain graph-connected to the connector;
+            # frozen CLIP observations arrive detached from the no-grad teacher.
+            target_obs = observation[1:]
+            target_hidden = hidden[1:].detach().float()
+            _, pred = visual_next_representations(
+                head, objective, current, target_obs.to(current.dtype)
+            )
+            pred = pred.float()
+            totals["loss"] += (
+                nn.functional.smooth_l1_loss(pred, target_hidden, reduction="none").mean(-1).sum()
+            )
+            true_delta = (target_hidden - current.detach().float()).norm(dim=-1)
+            pred_delta = (pred - current.detach().float()).norm(dim=-1)
+            totals["state_delta"] += true_delta.sum()
+            totals["pred_delta"] += pred_delta.sum()
+            totals["delta_ratio"] += (pred_delta / true_delta.clamp_min(1e-12)).sum()
+            current_norm = current.detach().float().norm(dim=-1).clamp_min(1e-12)
+            totals["true_relative_delta"] += (true_delta / current_norm).sum()
+            totals["pred_relative_delta"] += (pred_delta / current_norm).sum()
+            totals["prediction_error"] += (pred - target_hidden).norm(dim=-1).sum()
+            totals["pred_target_cosine"] += nn.functional.cosine_similarity(
+                pred, target_hidden, dim=-1
+            ).sum()
+            target_metric = target_hidden
+        else:
+            raise ValueError(f"unknown visual next objective: {objective!r}")
+        totals["target_norm"] += target_metric.norm(dim=-1).sum()
+        totals["target_std"] += target_metric.std(dim=-1, unbiased=False).sum()
+        totals["pred_norm"] += pred.norm(dim=-1).sum()
+        totals["pred_std"] += pred.std(dim=-1, unbiased=False).sum()
+        n_pairs += count
+    if n_pairs == 0:
+        anchor = sum((p.float().sum() for p in head.parameters()), totals["loss"])
+        metrics = {k: v for k, v in totals.items() if k != "loss"}
+        metrics["valid_pairs"] = totals["loss"]
+        metrics["finite"] = totals["loss"] + 1.0
+        return anchor * 0.0, metrics
+    loss = totals.pop("loss") / n_pairs
+    metrics = {k: (v / n_pairs).detach() for k, v in totals.items()}
+    metrics["valid_pairs"] = torch.tensor(float(n_pairs), device=device)
+    metrics["finite"] = torch.isfinite(loss.detach()).float()
+    return loss, metrics
+
+
+def prepare_visual_aux_observations(
+    model: Any,
+    kind: str,
+    image_features: list[Tensor] | None,
+    images: list[Tensor] | None,
+    positions: list[Tensor] | None,
+    device: torch.device,
+    dtype: torch.dtype,
+) -> list[Tensor]:
+    """Build native or frozen-CLIP observations in native patch-row order."""
+    if kind == "native":
+        return list(image_features or [])
+    if kind != "clip":
+        raise ValueError(f"unknown visual_aux observation {kind!r}")
+    teacher_box = getattr(model, "_distill_teacher", None)
+    if not teacher_box or images is None or positions is None:
+        return []
+    from .visual_distill import reconstruct_image_from_patches
+
+    teacher = teacher_box[0]
+    teacher.to(device=device, dtype=dtype)
+    vc = model.config.vision_config
+    vc_get = (
+        vc.get if isinstance(vc, dict) else (lambda key, default=None: getattr(vc, key, default))
+    )
+    patch_px = int(vc_get("patch_size")) * int(vc_get("pooling_kernel_size"))
+    imgs01 = torch.stack(
+        [
+            reconstruct_image_from_patches(
+                patch.to(device),
+                pos.to(device),
+                patch_px,
+                teacher.out_size,
+                vc_get("image_mean", None),
+                vc_get("image_std", None),
+            )
+            for patch, pos in zip(images, positions, strict=True)
+        ]
+    ).to(dtype)
+    grids = teacher.encode(imgs01)["grid"]
+    observations: list[Tensor] = []
+    for grid, pos in zip(grids, positions, strict=True):
+        pos = pos.to(device)
+        gh = int(pos[:, 1].max().item()) + 1
+        gw = int(pos[:, 0].max().item()) + 1
+        resized = nn.functional.interpolate(
+            grid.permute(2, 0, 1).unsqueeze(0).float(),
+            size=(gh, gw),
+            mode="bilinear",
+            align_corners=False,
+        ).squeeze(0)
+        observations.append(resized[:, pos[:, 1], pos[:, 0]].t().detach())
+    return observations
+
+
 def install_xmodal_masks(
     self: Any,
     attn2d: Tensor,
@@ -903,7 +1157,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
         self.post_init()
         log.info(f"DynamicCausalVLM class {self.__class__.__name__} initialized.")
 
-    def _build_visual_aux_head(self: Any, config: Any) -> nn.Sequential | None:
+    def _build_visual_aux_head(self: Any, config: Any) -> nn.Module | None:
         """Visual-aux prediction head (spec 2026-06-06): a small MLP on trunk
         hidden states at image positions, predicting the NEXT patch's pixels
         (aim_pixel; out = vision_config.hidden_size = patch_dim) or connector
@@ -919,10 +1173,16 @@ class VLMForCausalLM({{ causal_parent_class }}):
             out_dim = int(config.vision_config.hidden_size)
         elif objective == "nepa":
             out_dim = int(config.hidden_size)
+        elif objective in ("next_nce", "nextlat"):
+            out_dim = int(getattr(config, "visual_aux_observation_dim", config.hidden_size))
         else:
-            raise ValueError(f"unknown visual_aux_objective {objective!r} (none|aim_pixel|nepa)")
+            raise ValueError(
+                f"unknown visual_aux_objective {objective!r} (none|aim_pixel|nepa|next_nce|nextlat)"
+            )
         depth = int(getattr(config, "visual_aux_head_depth", 2) or 2)
         hidden = int(getattr(config, "visual_aux_head_hidden", 0) or config.hidden_size)
+        if objective == "nextlat":
+            return NextLatTransition(int(config.hidden_size), out_dim, hidden)
         layers: list[nn.Module] = []
         in_dim = int(config.hidden_size)
         for _ in range(depth - 1):
@@ -1867,10 +2127,25 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 labels=labels,
                 use_cache=use_cache,
                 chunk_size=loss_chunk_size,
-                images=images if (visual_aux_on and va_objective == "aim_pixel") else None,
-                image_features=image_features
-                if (visual_aux_on and va_objective == "nepa")
+                images=images
+                if (
+                    visual_aux_on
+                    and (
+                        va_objective == "aim_pixel"
+                        or str(getattr(self.config, "visual_aux_observation", "native")) == "clip"
+                    )
+                )
                 else None,
+                image_features=image_features
+                if (
+                    visual_aux_on
+                    and (
+                        va_objective == "nepa"
+                        or str(getattr(self.config, "visual_aux_observation", "native")) == "native"
+                    )
+                )
+                else None,
+                visual_aux_positions=image_position_ids if visual_aux_on else None,
                 image_block_ids=image_block_ids,
                 distill_images=images if distill_on else None,
                 distill_positions=image_position_ids if distill_on else None,
@@ -1909,6 +2184,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
         # consumed by the visual-aux loss (wired in the loss body below)
         images: list[Tensor] | None = None,
         image_features: list[Tensor] | None = None,
+        visual_aux_positions: list[Tensor] | None = None,
         image_block_ids: LongTensor | None = None,
         # consumed by the visual-distill loss (raw patches + grid coords to
         # reconstruct the teacher's view and locate per-image patch positions)
@@ -1951,7 +2227,13 @@ class VLMForCausalLM({{ causal_parent_class }}):
         va_objective = str(getattr(self.config, "visual_aux_objective", "none") or "none")
         va_weight = float(getattr(self.config, "visual_aux_weight", 0.0) or 0.0)
         va_layer = getattr(self.config, "visual_aux_layer", None)
-        va_active = image_block_ids is not None and va_objective != "none" and va_weight > 0.0
+        # Config-gated rather than image-gated: image-free microbatches still
+        # anchor the train-only head and emit the same metric key set on every rank.
+        va_active = (
+            getattr(self, "visual_aux_head", None) is not None
+            and va_objective != "none"
+            and va_weight > 0.0
+        )
         # Visual-distill loss (spec 2026-06-21): align LLM hidden at image
         # positions to a frozen vision encoder. Active when the head exists, λ>0,
         # and the raw patches were threaded in. Its layers need capture hooks too
@@ -2025,6 +2307,9 @@ class VLMForCausalLM({{ causal_parent_class }}):
             # would produce NaN): emit an exact-zero loss that still touches
             # lm_head so all trainable params keep grads under deepspeed.
             loss = self.lm_head(flat_hidden[:1]).float().sum() * 0.0
+            if va_active:
+                components["caption_ce"] = zero
+                components["caption_finite"] = zero + 1.0
             if aux_active:
                 # Keep the log-time component stash rank-symmetric even on
                 # all-ignored batches (VLMTrainer.log all-reduces it).
@@ -2042,6 +2327,9 @@ class VLMForCausalLM({{ causal_parent_class }}):
                     chunk_logits, target_chunk, reduction="sum"
                 )
             loss = total / n_valid
+            if va_active:
+                components["caption_ce"] = loss.detach()
+                components["caption_finite"] = torch.isfinite(loss.detach()).float()
             if aux_active:
                 detach = bool(getattr(self.config, "aux_exit_detach", False))
                 final_norm = self.model.norm
@@ -2110,12 +2398,71 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 # Raw layer outputs are unnormed; decode through the shared
                 # final norm exactly like the aux-exit branch above.
                 h_for_va = self.model.norm(h_k)
-            targets_src = images if va_objective == "aim_pixel" else image_features
+            observation_kind = str(getattr(self.config, "visual_aux_observation", "native"))
+            if va_objective in ("next_nce", "nextlat"):
+                targets_src = prepare_visual_aux_observations(
+                    self,
+                    observation_kind,
+                    image_features,
+                    images,
+                    visual_aux_positions,
+                    flat_hidden.device,
+                    hidden_states.dtype,
+                )
+            else:
+                targets_src = images if va_objective == "aim_pixel" else image_features
             num_rows = [int(t.shape[0]) for t in (targets_src or [])]
-            flat_pos, segments = build_visual_aux_pairs(
-                image_block_ids.to(flat_hidden.device), num_rows
-            )
-            if not segments:
+            flat_pos = flat_hidden.new_zeros((0,), dtype=torch.long)
+            segments: list[tuple[int, int]] = []
+            if va_objective in ("next_nce", "nextlat"):
+                blocks = (
+                    build_visual_next_blocks(image_block_ids.to(flat_hidden.device), num_rows)
+                    if image_block_ids is not None
+                    else []
+                )
+                va_loss, va_comps = compute_visual_next_loss(
+                    self.visual_aux_head,
+                    va_objective,
+                    h_for_va.reshape(-1, h_for_va.shape[-1]),
+                    targets_src or [],
+                    blocks,
+                    float(getattr(self.config, "visual_aux_temperature", 0.07)),
+                )
+                loss = loss + va_weight * va_loss
+                components["visual_loss"] = va_loss.detach()
+                components["visual_loss_weighted"] = (va_weight * va_loss).detach()
+                components["visual_valid_pairs"] = va_comps["valid_pairs"]
+                components["visual_finite"] = va_comps["finite"]
+                prefix = "nce" if va_objective == "next_nce" else "nextlat"
+                wanted = (
+                    ("top1", "top5", "entropy", "margin")
+                    if va_objective == "next_nce"
+                    else (
+                        "state_delta",
+                        "prediction_error",
+                        "pred_target_cosine",
+                        "pred_delta",
+                        "delta_ratio",
+                        "true_relative_delta",
+                        "pred_relative_delta",
+                    )
+                )
+                for key in wanted:
+                    components[f"{prefix}_{key}"] = va_comps[key]
+                if va_objective == "nextlat":
+                    components["nextlat_smoothl1"] = va_loss.detach()
+                for key in ("target_norm", "target_std", "pred_norm", "pred_std"):
+                    components[f"visual_{key}"] = va_comps[key]
+                # The new family is complete here; do not also run legacy NEPA/AIM.
+                targets_src = None
+            if va_objective not in ("next_nce", "nextlat"):
+                if image_block_ids is None:
+                    pass
+                else:
+                    flat_pos, segments = build_visual_aux_pairs(
+                        image_block_ids.to(flat_hidden.device), num_rows
+                    )
+            if va_objective not in ("next_nce", "nextlat") and not segments:
                 # No prediction pairs in this microbatch (text-only / 1-patch
                 # images): exact-zero anchor keeps the head's params in the
                 # graph every step (deepspeed pattern, same as the n_valid==0
@@ -2125,7 +2472,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 if va_objective == "nepa":
                     components["visual_aux_cos"] = zero
                     components["visual_aux_tgt_std"] = zero
-            else:
+            elif va_objective not in ("next_nce", "nextlat"):
                 flat_va_hidden = h_for_va.reshape(-1, h_for_va.shape[-1])
                 preds_in = flat_va_hidden[flat_pos]
                 targets = prepare_visual_aux_targets(va_objective, targets_src, segments).to(

@@ -1,9 +1,22 @@
 """CPU unit tests for the visual-aux pair construction + target prep helpers
 (spec: docs/superpowers/specs/2026-06-06-visual-aux-loss-design.md §2-3)."""
 
+from types import SimpleNamespace
+
+import pytest
 import torch
 
-from vlm.models.modeling_vlm import build_visual_aux_pairs, prepare_visual_aux_targets
+from vlm.config.config_schema import ModelConfig, VisualAuxConfig
+from vlm.models.modeling_vlm import (
+    NextLatTransition,
+    build_visual_aux_pairs,
+    build_visual_next_blocks,
+    compute_visual_next_loss,
+    prepare_visual_aux_targets,
+    visual_next_pair_metadata,
+    visual_next_representations,
+)
+from vlm.vlm import validate_visual_aux_reload
 
 
 def _row(spec: list[tuple[int, int]], length: int) -> torch.Tensor:
@@ -100,7 +113,146 @@ def test_multi_image_target_concat_order():
 
 
 def test_unknown_objective_raises():
-    import pytest
-
     with pytest.raises(ValueError, match="unknown visual_aux objective"):
         prepare_visual_aux_targets("flow_matching", [torch.ones(2, 4)], [(0, 1)])
+
+
+def test_visual_next_blocks_mask_truncation_and_cross_image_pairs():
+    ids = torch.tensor([[-1, 0, 0, 0, -1, 1, 1, -1], [2, 2, 2, 2, -1, -1, -1, -1]])
+    blocks = build_visual_next_blocks(ids, [5, 2, 3])
+    assert [(k, pos.tolist()) for k, pos in blocks] == [
+        (0, [1, 2, 3]),  # tail rows 3:5 are masked by sequence truncation
+        (1, [5, 6]),
+        (2, [8, 9, 10]),  # row two receives the flattened sequence offset
+    ]
+
+
+def test_next_nce_uses_all_same_image_candidates_and_shifted_labels():
+    # Identity head and one-hot observations make the intended label i+1 exact.
+    head = torch.nn.Identity()
+    obs0 = torch.eye(4, requires_grad=True)
+    obs1 = torch.eye(3, 4).roll(1, dims=1).requires_grad_(True)
+    hidden = torch.cat((obs0.detach(), obs1.detach())).clone().requires_grad_(True)
+    blocks = [(0, torch.arange(4)), (1, torch.arange(4, 7))]
+    loss, metrics = compute_visual_next_loss(
+        head, "next_nce", hidden, [obs0, obs1], blocks, temperature=0.01
+    )
+    # Current h_i equals observation i, not i+1, so shifted labels are deliberately
+    # wrong here. This catches an accidental unshifted label arange(0, m-1).
+    assert metrics["top1"].item() == 0.0
+    assert metrics["valid_pairs"].item() == 5.0
+    assert loss.item() > 50.0
+    loss.backward()
+    assert hidden.grad is not None and hidden.grad.abs().sum() > 0
+    assert obs0.grad is None and obs1.grad is None  # candidate/target stop-gradient
+
+
+def test_nextlat_is_d1_state_transition_with_graph_connected_native_input():
+    torch.manual_seed(0)
+    hidden = torch.randn(4, 5, requires_grad=True)
+    observations = [torch.randn(4, 3, requires_grad=True)]
+    transition = NextLatTransition(hidden_dim=5, observation_dim=3, mlp_dim=7)
+    blocks = [(0, torch.arange(4))]
+    loss, metrics = compute_visual_next_loss(transition, "nextlat", hidden, observations, blocks)
+    assert loss.ndim == 0
+    assert metrics["state_delta"] > 0
+    assert metrics["prediction_error"] > 0
+    loss.backward()
+    assert hidden.grad is not None and hidden.grad[:-1].abs().sum() > 0
+    assert observations[0].grad is not None
+    assert torch.isfinite(observations[0].grad).all()
+    assert observations[0].grad[1:].abs().sum() > 0  # realized z_{i+1} transition input
+
+
+def test_nextlat_target_hidden_is_stopped_but_current_hidden_trains():
+    hidden = torch.randn(2, 5, requires_grad=True)
+    observation = torch.randn(2, 3, requires_grad=True)
+    transition = NextLatTransition(hidden_dim=5, observation_dim=3, mlp_dim=7)
+    loss, _ = compute_visual_next_loss(
+        transition, "nextlat", hidden, [observation], [(0, torch.arange(2))]
+    )
+    loss.backward()
+    assert hidden.grad is not None
+    assert hidden.grad[0].abs().sum() > 0  # current state input
+    assert hidden.grad[1].abs().sum() == 0  # stop-grad next-hidden target only
+
+
+def test_nextlat_transition_exact_architecture_and_residual_forward():
+    transition = NextLatTransition(hidden_dim=5, observation_dim=3, mlp_dim=7)
+    assert [type(layer) for layer in transition.mlp] == [
+        torch.nn.LayerNorm,
+        torch.nn.Linear,
+        torch.nn.GELU,
+        torch.nn.Linear,
+        torch.nn.GELU,
+        torch.nn.Linear,
+    ]
+    assert transition.mlp[0].normalized_shape == (8,)
+    assert transition.mlp[1].in_features == 8 and transition.mlp[1].out_features == 7
+    assert transition.mlp[3].in_features == 7 and transition.mlp[3].out_features == 7
+    assert transition.mlp[5].in_features == 7 and transition.mlp[5].out_features == 5
+    h = torch.randn(2, 5)
+    z = torch.randn(2, 3)
+    expected = h + transition.mlp(torch.cat((h, z), dim=-1))
+    assert torch.allclose(transition.transition(h, z), expected)
+
+
+def test_pair_metadata_and_future_patch_perturbation_are_causal():
+    blocks = [(3, torch.tensor([4, 5, 6, 7]))]
+    metadata = visual_next_pair_metadata(blocks)[0]
+    assert metadata["image_index"] == 3
+    assert metadata["current_positions"].tolist() == [4, 5, 6]
+    assert metadata["target_positions"].tolist() == [5, 6, 7]
+    assert metadata["candidate_labels"].tolist() == [1, 2, 3]
+
+    # The i=0 transition consumes only (h_0, z_1): perturbing future z_2/z_3
+    # cannot alter its post-head representation. (The NCE loss still correctly
+    # uses all same-image patches as its candidate vocabulary.)
+    transition = NextLatTransition(hidden_dim=5, observation_dim=3, mlp_dim=7)
+    h = torch.randn(1, 5)
+    obs = torch.randn(4, 3)
+    _, pred = visual_next_representations(transition, "nextlat", h, obs[1:2])
+    perturbed = obs.clone()
+    perturbed[2:] += 1000.0
+    _, pred_perturbed = visual_next_representations(transition, "nextlat", h, perturbed[1:2])
+    assert torch.equal(pred, pred_perturbed)
+
+
+def test_visual_next_no_image_anchor_touches_head_graph():
+    head = torch.nn.Linear(4, 3)
+    hidden = torch.randn(2, 4, requires_grad=True)
+    loss, metrics = compute_visual_next_loss(head, "next_nce", hidden, [], [])
+    assert loss.item() == 0.0
+    assert set(metrics) >= {"top1", "entropy", "margin", "target_norm", "pred_norm"}
+    loss.backward()
+    assert all(p.grad is not None for p in head.parameters())
+
+
+def test_visual_aux_reload_signature_rejects_arm_drift():
+    requested = ModelConfig(
+        name="test",
+        visual_aux=VisualAuxConfig(objective="nextlat", observation="clip", head_hidden=512),
+    )
+    loaded = SimpleNamespace(
+        visual_aux_objective="next_nce",
+        visual_aux_observation="native",
+        visual_aux_head_depth=2,
+        visual_aux_head_hidden=512,
+    )
+    with pytest.raises(ValueError, match="checkpoint/run-config mismatch"):
+        validate_visual_aux_reload(requested, loaded)
+
+
+def test_visual_aux_reload_signature_accepts_same_arm():
+    aux = VisualAuxConfig(objective="next_nce", observation="clip", head_hidden=512)
+    requested = ModelConfig(name="test", visual_aux=aux)
+    loaded = SimpleNamespace(
+        visual_aux_objective="next_nce",
+        visual_aux_observation="clip",
+        visual_aux_head_depth=2,
+        visual_aux_head_hidden=512,
+        visual_aux_temperature=0.07,
+        visual_aux_teacher_name="openai/clip-vit-base-patch16",
+        visual_aux_teacher_out_size=224,
+    )
+    validate_visual_aux_reload(requested, loaded)

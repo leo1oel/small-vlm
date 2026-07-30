@@ -25,9 +25,10 @@ class EnergonStateCallback(TrainerCallback):
     HF checkpoint (one file per rank — energon state is rank-local). The
     symmetric restore happens in train.py before trainer.train()."""
 
-    def __init__(self, loader: Any, num_workers: int):
+    def __init__(self, loader: Any, num_workers: int, trainer: Any = None):
         self.loader: Any = loader
         self.num_workers: int = num_workers
+        self.trainer: Any = trainer
 
     @override
     def on_save(self, args: Any, state: Any, control: Any, **kwargs: Any):
@@ -40,12 +41,28 @@ class EnergonStateCallback(TrainerCallback):
                 # the same world_size and num_workers
                 "world_size": args.world_size,
                 "num_workers": self.num_workers,
+                "cumulative_local_samples": int(
+                    getattr(self.trainer, "_cumulative_local_samples", 0)
+                ),
             },
             _energon_state_path(checkpoint_dir, args.process_index),
         )
 
 
-def restore_energon_state(loader: Any, checkpoint_dir: str, args: Any, num_workers: int) -> None:
+class MilestoneSaveCallback(TrainerCallback):
+    """Request normal Trainer checkpoints at configured non-periodic steps."""
+
+    def __init__(self, steps: list[int]):
+        self.steps = {int(step) for step in steps if int(step) > 0}
+
+    @override
+    def on_step_end(self, args: Any, state: Any, control: Any, **kwargs: Any):
+        if int(state.global_step) in self.steps:
+            control.should_save = True
+        return control
+
+
+def restore_energon_state(loader: Any, checkpoint_dir: str, args: Any, num_workers: int) -> int:
     """Restore the rank-local energon loader state saved by EnergonStateCallback,
     asserting the resume-topology invariants."""
     path = _energon_state_path(checkpoint_dir, args.process_index)
@@ -65,6 +82,7 @@ def restore_energon_state(loader: Any, checkpoint_dir: str, args: Any, num_worke
             )
     loader.restore_state_rank(payload["loader_state"])
     log.info(f"Restored energon loader state from {path}")
+    return int(payload.get("cumulative_local_samples", 0))
 
 
 class VLMTrainer(Trainer):
@@ -78,6 +96,8 @@ class VLMTrainer(Trainer):
         # across ranks at log time. Session-relative: resets on requeue
         # (num_input_tokens_seen is the run-cumulative ledger instead).
         self._local_samples: int = 0
+        # Run-cumulative companion persisted with the rank-local energon state.
+        self._cumulative_local_samples: int = 0
 
     @override
     def compute_loss(
@@ -88,7 +108,9 @@ class VLMTrainer(Trainer):
         num_items_in_batch: torch.Tensor | int | None = None,
     ):
         if model.training and isinstance(inputs.get("input_ids"), torch.Tensor):
-            self._local_samples += int(inputs["input_ids"].shape[0])
+            batch_samples = int(inputs["input_ids"].shape[0])
+            self._local_samples += batch_samples
+            self._cumulative_local_samples += batch_samples
         self._sync_distill_warmup_step(model)
         self._sync_caption_dropout_step(model)
         return super().compute_loss(
@@ -149,6 +171,12 @@ class VLMTrainer(Trainer):
             if torch.distributed.is_available() and torch.distributed.is_initialized():
                 torch.distributed.all_reduce(samples)
             logs["samples_seen_session"] = float(samples.item())
+            cumulative = torch.tensor(
+                float(self._cumulative_local_samples), device=self.args.device
+            )
+            if torch.distributed.is_available() and torch.distributed.is_initialized():
+                torch.distributed.all_reduce(cumulative)
+            logs["samples_seen"] = float(cumulative.item())
             # Loss components (aux-exit and/or visual-aux, stashed by
             # chunked_ce_forward whenever either is active): last-micro-batch
             # snapshot, cross-rank mean. The stash is written on every training
@@ -164,9 +192,13 @@ class VLMTrainer(Trainer):
                 vals = torch.stack([comps[k] for k in keys]).to(self.args.device)
                 if torch.distributed.is_available() and torch.distributed.is_initialized():
                     torch.distributed.all_reduce(vals)
-                    vals = vals / self.args.world_size
                 for i, key in enumerate(keys):
-                    logs[key] = float(vals[i])
+                    # Counts are campaign-cumulative across ranks; scalar losses
+                    # and diagnostics retain the existing cross-rank mean.
+                    value = vals[i]
+                    if key != "visual_valid_pairs":
+                        value = value / self.args.world_size
+                    logs[key] = float(value)
             now = time.time()
             if self._flops_baseline is None:
                 self._flops_baseline = (now, float(self.state.total_flos))

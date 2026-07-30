@@ -309,6 +309,28 @@ def test_generate_response_unified_plain(tiny_model: Any, tiny_processor: Any):
     assert isinstance(text, str)
 
 
+def test_visual_next_head_is_inert_at_inference(tiny_model: Any):
+    class FailIfCalled(torch.nn.Module):
+        def forward(self, *args: Any):
+            raise AssertionError("train-only visual head ran during inference")
+
+    old_head = tiny_model.visual_aux_head
+    old_objective = getattr(tiny_model.config, "visual_aux_objective", "none")
+    old_weight = getattr(tiny_model.config, "visual_aux_weight", 0.0)
+    try:
+        tiny_model.visual_aux_head = FailIfCalled()
+        tiny_model.config.visual_aux_objective = "next_nce"
+        tiny_model.config.visual_aux_weight = 1.0
+        tiny_model.eval()
+        with torch.no_grad():
+            out = tiny_model(input_ids=torch.tensor([[1, 2, 3]]), labels=None)
+        assert out.logits is not None
+    finally:
+        tiny_model.visual_aux_head = old_head
+        tiny_model.config.visual_aux_objective = old_objective
+        tiny_model.config.visual_aux_weight = old_weight
+
+
 def test_generate_response_missing_position_ids_error(tiny_model: Any):
     # the model-level guard for hand-rolled callers
     with pytest.raises(ValueError, match="image_position_ids"):

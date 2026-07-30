@@ -160,7 +160,15 @@ class VisualAuxConfig:
 
     # none | aim_pixel (next-patch z-scored pixel MSE, AIM/AIMv2-style)
     #      | nepa (next-patch connector-embedding cosine, stop-grad target)
+    #      | next_nce (same-image all-patch next-observation InfoNCE)
+    #      | nextlat (d=1 next-hidden residual transition, SmoothL1)
     objective: str = "none"
+    # Observation stream for next_nce / nextlat. "native" uses the raw-patch
+    # connector output; "clip" uses a frozen off-tree CLIP patch teacher.
+    observation: str = "native"
+    temperature: float = 0.07
+    teacher_name: str = "openai/clip-vit-base-patch16"
+    teacher_out_size: int = 224
     # Head MLP: depth 1 = single Linear; depth d = (d-1) x [Linear, GELU] + Linear.
     head_depth: int = 2
     # Internal width of the head MLP (input is always the LM hidden size).
@@ -805,6 +813,10 @@ class TrainerConfig:
     # padding too, "no" disables. Counts input_ids-level tokens — media
     # sentinels count as 1 (the FLOPs metric uses spliced length instead).
     include_num_input_tokens_seen: str = "no"
+    # Additional evaluator milestones, independent of the periodic save_steps.
+    # Step 0 is a model-only initialization snapshot; positive steps use the
+    # normal Trainer checkpoint path (optimizer/scheduler/stream state included).
+    milestone_save_steps: list[int] = field(default_factory=list)
     # Collective-op watchdog timeout (seconds). Streaming + token-budget
     # bucketing makes batch-to-batch latency fat-tailed (a rank can wait on a
     # slow bucket flush / Azure stall while peers sit in allreduce) — the

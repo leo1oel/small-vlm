@@ -282,9 +282,13 @@ def build_modeling_template(modeling_source: str | None = None) -> str:
     tree = ast.parse(src)
 
     # Module-level helpers: every top-level function except the dynamic-class
-    # factories. Emitted verbatim, in source order (dependency-respecting).
+    # factories, plus small helper modules/classes. Emitted verbatim, in source
+    # order (dependency-respecting).
     helpers = [
-        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name not in _FACTORY_FUNCS
+        n
+        for n in tree.body
+        if (isinstance(n, ast.FunctionDef) and n.name not in _FACTORY_FUNCS)
+        or isinstance(n, ast.ClassDef)
     ]
     module_helpers = {n.name for n in helpers}
     helper_text = "\n\n\n".join(_block_source(src_lines, n).rstrip() for n in helpers)

@@ -254,6 +254,7 @@ class TrainingArguments(transformers.TrainingArguments):
     visual_aux_layer: int | None = None
     visual_aux_head_lr: float | None = None
     visual_aux_head_wd: float | None = None
+    milestone_save_steps: list[int] = field(default_factory=list)
 
 
 _CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
@@ -321,6 +322,7 @@ def get_training_args(config: TrainerConfig) -> TrainingArguments:
         visual_aux_layer=config.visual_aux_layer,
         visual_aux_head_lr=config.visual_aux_head_lr,
         visual_aux_head_wd=config.visual_aux_head_wd,
+        milestone_save_steps=list(config.milestone_save_steps),
         include_num_input_tokens_seen=config.include_num_input_tokens_seen,
         torch_compile=config.torch_compile,
         gradient_checkpointing=config.gradient_checkpointing,

@@ -1,4 +1,6 @@
 import logging
+import math
+import os
 from typing import Any
 
 import torch
@@ -9,7 +11,12 @@ from ..models import VLMProcessor
 from ..utils import conversation as conversation_lib
 from .set_trainable import set_trainable_params
 from .training_arguments import TrainingArguments
-from .vlm_trainer import EnergonStateCallback, VLMTrainer, restore_energon_state
+from .vlm_trainer import (
+    EnergonStateCallback,
+    MilestoneSaveCallback,
+    VLMTrainer,
+    restore_energon_state,
+)
 
 log: logging.Logger = logging.getLogger(name=__name__)
 
@@ -67,8 +74,11 @@ def validate_visual_aux_config(
     objective = str(objective or "none")
     if objective == "none":
         return "none", None
-    if objective not in ("aim_pixel", "nepa"):
-        raise ValueError(f"model.visual_aux.objective {objective!r} not in (none, aim_pixel, nepa)")
+    if objective not in ("aim_pixel", "nepa", "next_nce", "nextlat"):
+        raise ValueError(
+            f"model.visual_aux.objective {objective!r} not in "
+            "(none, aim_pixel, nepa, next_nce, nextlat)"
+        )
     if loss_chunk_size <= 0:
         raise ValueError(
             "model.visual_aux.objective requires trainer.loss_chunk_size > 0 — the "
@@ -237,6 +247,10 @@ def _resolve_auto_resume_checkpoint(
     if not os.path.isdir(output_dir):
         return None
     last_ckpt = get_last_checkpoint(output_dir)
+    # checkpoint-0 is an evaluator-facing initialization snapshot written
+    # before Trainer creates optimizer/state. It is never a resume candidate.
+    if last_ckpt is not None and os.path.basename(last_ckpt) == "checkpoint-0":
+        last_ckpt = None
     resume_ckpt = _get_last_resumable_checkpoint(output_dir)
     if last_ckpt is not None and resume_ckpt != last_ckpt:
         if resume_ckpt is not None:
@@ -268,6 +282,16 @@ def _resolve_auto_resume_checkpoint(
                 "save_only_model=False so full checkpoints are written."
             )
     return resume_ckpt
+
+
+def _validate_explicit_resume_checkpoint(checkpoint: str) -> str:
+    if os.path.basename(os.path.normpath(checkpoint)) == "checkpoint-0":
+        raise ValueError(
+            "checkpoint-0 is an evaluation-only initialization snapshot and "
+            "has no trainer/optimizer/energon state; resume from a positive-step "
+            "full checkpoint or leave resume_from_checkpoint unset"
+        )
+    return checkpoint
 
 
 def train(
@@ -378,6 +402,35 @@ def train(
     )
     model.config.visual_aux_weight = float(training_args.visual_aux_weight)
     model.config.visual_aux_layer = va_layer
+    va_observation = str(getattr(model.config, "visual_aux_observation", "native"))
+    if va_objective in ("next_nce", "nextlat") and va_observation not in ("native", "clip"):
+        raise ValueError(
+            f"model.visual_aux.observation must be native|clip, got {va_observation!r}"
+        )
+    if va_objective == "nextlat" and va_layer is not None:
+        raise ValueError(
+            "trainer.visual_aux_layer must be null for nextlat: the transition target "
+            "is the stop-grad final post-norm hidden at position i+1"
+        )
+    if va_objective == "next_nce":
+        temperature = float(getattr(model.config, "visual_aux_temperature", 0.07))
+        if not math.isfinite(temperature) or temperature <= 0.0:
+            raise ValueError(
+                f"model.visual_aux.temperature must be finite and > 0, got {temperature}"
+            )
+    if (
+        va_objective in ("next_nce", "nextlat")
+        and str(getattr(model.config, "cross_modal_mask_mode", "none")) == "prefix_lm"
+    ):
+        raise ValueError(
+            "visual next objectives require a causal image block; "
+            "cross_modal_mask.mode=prefix_lm leaks future image rows"
+        )
+    if va_objective != "none" and bool(getattr(model.config, "visual_distill", False)):
+        raise ValueError(
+            "visual_aux and visual_distill cannot be enabled together: each campaign arm "
+            "must add exactly one visual objective to caption CE"
+        )
     if va_objective != "none" and getattr(model, "visual_aux_head", None) is None:
         raise ValueError(
             "visual_aux objective is set but the model has no visual_aux_head — "
@@ -458,8 +511,10 @@ def train(
         energon_train_loader=energon_loader,
         **data_module,
     )
+    if training_args.milestone_save_steps:
+        trainer.add_callback(MilestoneSaveCallback(training_args.milestone_save_steps))
     if energon_loader is not None:
-        trainer.add_callback(EnergonStateCallback(energon_loader, energon_num_workers))
+        trainer.add_callback(EnergonStateCallback(energon_loader, energon_num_workers, trainer))
 
     import os
 
@@ -474,7 +529,7 @@ def train(
         log.info("GRAD_PROBE enabled: logging visual-vs-language gradient RMS per step.")
 
     if training_args.resume_from_checkpoint:
-        resume_ckpt = training_args.resume_from_checkpoint
+        resume_ckpt = _validate_explicit_resume_checkpoint(training_args.resume_from_checkpoint)
         log.info(f"Resuming from checkpoint: {resume_ckpt}")
     else:
         # A weights-only (save_only_model) snapshot can be resumed via
@@ -492,6 +547,14 @@ def train(
             log.info(f"Auto-resuming from last checkpoint: {resume_ckpt} (requeued job?)")
         else:
             log.info("Training from scratch (no resumable checkpoint in output_dir)")
+
+    if resume_ckpt is None and 0 in training_args.milestone_save_steps:
+        # Evaluation-only initialization snapshot. Optimizer/scheduler state does
+        # not exist until Trainer enters train(); positive milestones remain full
+        # normal checkpoints through MilestoneSaveCallback.
+        init_checkpoint = os.path.join(training_args.output_dir, "checkpoint-0")
+        log.info(f"Saving initialization milestone: {init_checkpoint}")
+        trainer.save_model(init_checkpoint)
 
     if energon_loader is not None and resume_ckpt:
         # One-shot escape hatch for checkpoints whose LOADER state is
@@ -515,7 +578,9 @@ def train(
                 f"stream restarts fresh; model/optimizer still resume from {resume_ckpt}"
             )
         else:
-            restore_energon_state(energon_loader, resume_ckpt, training_args, energon_num_workers)
+            trainer._cumulative_local_samples = restore_energon_state(
+                energon_loader, resume_ckpt, training_args, energon_num_workers
+            )
 
     trainer.train(resume_from_checkpoint=resume_ckpt)
 

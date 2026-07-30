@@ -141,9 +141,14 @@ def attach_distill_teacher(model: Any) -> None:
     from_pretrained reload paths; the projection head itself is built by the
     causal __init__ from the (serialized) config fields. No-op when disabled.
     """
-    if not bool(getattr(model.config, "visual_distill", False)):
+    distill_on = bool(getattr(model.config, "visual_distill", False))
+    aux_clip_on = (
+        str(getattr(model.config, "visual_aux_objective", "none")) in ("next_nce", "nextlat")
+        and str(getattr(model.config, "visual_aux_observation", "native")) == "clip"
+    )
+    if not distill_on and not aux_clip_on:
         return
-    if getattr(model, "visual_distill_head", None) is None:
+    if distill_on and getattr(model, "visual_distill_head", None) is None:
         raise ValueError(
             "model.visual_distill.enabled is set but the loaded checkpoint has no "
             "visual_distill_head — retrofit from a non-distill checkpoint is not "
@@ -151,14 +156,25 @@ def attach_distill_teacher(model: Any) -> None:
         )
     from .models.visual_distill import VisualDistillTeacher
 
-    teacher = VisualDistillTeacher(
-        kind=str(getattr(model.config, "visual_distill_teacher_kind", "clip")),
-        name=str(
-            getattr(model.config, "visual_distill_teacher_name", "openai/clip-vit-base-patch16")
-        ),
-        out_size=int(getattr(model.config, "visual_distill_teacher_out_size", 224) or 224),
+    kind = (
+        str(getattr(model.config, "visual_distill_teacher_kind", "clip")) if distill_on else "clip"
     )
-    want_dim = int(getattr(model.config, "visual_distill_teacher_dim", 0) or 0)
+    name = str(
+        getattr(model.config, "visual_distill_teacher_name", "openai/clip-vit-base-patch16")
+        if distill_on
+        else getattr(model.config, "visual_aux_teacher_name", "openai/clip-vit-base-patch16")
+    )
+    out_size = int(
+        getattr(model.config, "visual_distill_teacher_out_size", 224)
+        if distill_on
+        else getattr(model.config, "visual_aux_teacher_out_size", 224)
+    )
+    teacher = VisualDistillTeacher(kind=kind, name=name, out_size=out_size)
+    want_dim = int(
+        getattr(model.config, "visual_distill_teacher_dim", 0)
+        if distill_on
+        else getattr(model.config, "visual_aux_observation_dim", 0)
+    )
     if want_dim and teacher.feature_dim != want_dim:
         raise ValueError(
             f"distill teacher feature_dim {teacher.feature_dim} != head output width "
@@ -275,6 +291,60 @@ def require_generation_modules(model: Any, requested: bool) -> None:
         )
 
 
+def validate_visual_aux_reload(model_cfg: ModelConfig, loaded_config: Any) -> None:
+    """Fail loud when a run config and checkpoint describe different aux arms."""
+    requested = model_cfg.visual_aux
+    objective = str(requested.objective)
+    loaded_objective = str(getattr(loaded_config, "visual_aux_objective", "none"))
+    mismatches: list[str] = []
+    if objective != loaded_objective:
+        mismatches.append(f"objective requested={objective!r} checkpoint={loaded_objective!r}")
+    if objective != "none" and objective == loaded_objective:
+        structural = {
+            "head_depth": (
+                int(requested.head_depth),
+                int(getattr(loaded_config, "visual_aux_head_depth", 2)),
+            ),
+            "head_hidden": (
+                int(requested.head_hidden),
+                int(getattr(loaded_config, "visual_aux_head_hidden", 2048)),
+            ),
+        }
+        if objective in ("next_nce", "nextlat"):
+            structural["observation"] = (
+                str(requested.observation),
+                str(getattr(loaded_config, "visual_aux_observation", "native")),
+            )
+        for name, (want, got) in structural.items():
+            if want != got:
+                mismatches.append(f"{name} requested={want!r} checkpoint={got!r}")
+        if objective == "next_nce":
+            want_temp = float(requested.temperature)
+            got_temp = float(getattr(loaded_config, "visual_aux_temperature", 0.07))
+            if want_temp != got_temp:
+                mismatches.append(f"temperature requested={want_temp!r} checkpoint={got_temp!r}")
+        if objective in ("next_nce", "nextlat") and str(requested.observation) == "clip":
+            for name, want, got in (
+                (
+                    "teacher_name",
+                    str(requested.teacher_name),
+                    str(getattr(loaded_config, "visual_aux_teacher_name", "")),
+                ),
+                (
+                    "teacher_out_size",
+                    int(requested.teacher_out_size),
+                    int(getattr(loaded_config, "visual_aux_teacher_out_size", 0)),
+                ),
+            ):
+                if want != got:
+                    mismatches.append(f"{name} requested={want!r} checkpoint={got!r}")
+    if mismatches:
+        raise ValueError(
+            "visual-aux checkpoint/run-config mismatch; refusing to change campaign arm: "
+            + "; ".join(mismatches)
+        )
+
+
 def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     log.info(
         f"Loading model: [bold red][link=file://{CONFIG_PATH / 'model' / f'{model_cfg.name}.yaml'}]{model_cfg.name}[/link][/bold red]"
@@ -304,6 +374,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             model.model.resize_token_embeddings(len(processor.tokenizer))
         # Audio pathway follows the checkpoint's model config on reload.
         attach_audio_feature_extractor(processor, getattr(model.config, "audio_config", None))
+        validate_visual_aux_reload(model_cfg, model.config)
         # Visual-aux retrofit guard: enabling the head on an understanding-only
         # checkpoint needs post-hoc init wiring that is deliberately out of v1
         # scope (spec §7) — fail loud instead of silently training without it.
@@ -415,8 +486,21 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         # them. Plain python types; they serialize into checkpoint config.json
         # (conversation_version pattern) so reloads rebuild the head.
         config.visual_aux_objective = str(model_cfg.visual_aux.objective)
+        config.visual_aux_observation = str(model_cfg.visual_aux.observation)
+        config.visual_aux_temperature = float(model_cfg.visual_aux.temperature)
+        config.visual_aux_teacher_name = str(model_cfg.visual_aux.teacher_name)
+        config.visual_aux_teacher_out_size = int(model_cfg.visual_aux.teacher_out_size)
         config.visual_aux_head_depth = int(model_cfg.visual_aux.head_depth)
         config.visual_aux_head_hidden = int(model_cfg.visual_aux.head_hidden)
+        if (
+            str(model_cfg.visual_aux.objective) in ("next_nce", "nextlat")
+            and str(model_cfg.visual_aux.observation) == "clip"
+        ):
+            tcfg = AutoConfig.from_pretrained(model_cfg.visual_aux.teacher_name)
+            tcfg = getattr(tcfg, "vision_config", tcfg)
+            config.visual_aux_observation_dim = int(tcfg.hidden_size)
+        else:
+            config.visual_aux_observation_dim = int(config.hidden_size)
         # Visual-expert structural fields (spec 2026-06-14) must be on the config
         # BEFORE construction — the inner __init__ attaches the per-layer experts
         # from them. Plain types; they serialize into checkpoint config.json so

@@ -473,3 +473,25 @@ def test_auto_resume_no_checkpoints_is_scratch(tmp_path):
         )
         is None
     )
+
+
+def test_checkpoint_zero_is_never_auto_resumed(tmp_path):
+    from vlm.train.train import _resolve_auto_resume_checkpoint
+
+    _make_ckpt(tmp_path, 0, resumable=False)
+    assert _resolve_auto_resume_checkpoint(str(tmp_path), True) is None
+
+
+def test_checkpoint_zero_does_not_hide_positive_full_checkpoint(tmp_path):
+    from vlm.train.train import _resolve_auto_resume_checkpoint
+
+    _make_ckpt(tmp_path, 0, resumable=False)
+    full = _make_ckpt(tmp_path, 100, resumable=True)
+    assert _resolve_auto_resume_checkpoint(str(tmp_path), True) == full
+
+
+def test_checkpoint_zero_explicit_resume_fails_loud():
+    from vlm.train.train import _validate_explicit_resume_checkpoint
+
+    with pytest.raises(ValueError, match="evaluation-only initialization snapshot"):
+        _validate_explicit_resume_checkpoint("/runs/campaign/checkpoint-0")
