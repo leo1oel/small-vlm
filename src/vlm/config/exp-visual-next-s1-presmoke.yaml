@@ -8,9 +8,10 @@ defaults:
   - _self_
 
 # Common 2x2 visual-next campaign recipe. Qwen3-0.6B + native raw-patch
-# connector, ordinary caption CE, full trainable trunk, and approximately 4M
-# Bee image-caption samples. Arms inherit this file and change only observation
-# (clip|native), objective (next_nce|nextlat), and run_name.
+# connector, ordinary caption CE, and full trainable trunk. This is a PRE-SMOKE
+# topology candidate, not yet a frozen exposure claim: max_steps must be
+# recalibrated once global samples/update is measured. Arms inherit this file and
+# change only observation (clip|native), objective (next_nce|nextlat), run_name.
 model:
   audio:
     enabled: false
@@ -43,12 +44,13 @@ dataset:
   # Required absolute pre-staged Bee WDS directory; launchers must set this.
   # No remote fallback is allowed for the formal campaign.
   wds_path: ${oc.env:VLM_STAGE1_WDS}
-  # The measured 153.5k budget yields ~1260 samples/step on 4 GPUs. A 32k
-  # budget therefore yields ~263; 15,200 steps is approximately 4.0M samples.
+  # Reviewed H200 candidate; measured samples/update will determine the final
+  # common step count rather than extrapolating from a different topology.
   batch_token_budget: 32000
+  num_workers: 8
 
 trainer:
-  deepspeed: null
+  deepspeed: zero2.json
   bf16: true
   tf32: true
   gradient_checkpointing: false
@@ -58,17 +60,26 @@ trainer:
   torch_compile: false
   include_num_input_tokens_seen: non_padding
   per_device_train_batch_size: 256
-  gradient_accumulation_steps: 1
+  # Prior H200-safe topology candidate. Each microbatch is independently a true
+  # DDP-global token/pair mean; an update is the equal-weight mean of 3 such
+  # microbatch means (not a pooled-count mean across all 3). Keep this exposure
+  # definition fixed if accum=3 survives smoke.
+  gradient_accumulation_steps: 3
   unfreeze:
     train_language_model: true
     train_connector: true
     train_vision_model: false
-  max_steps: 15200
-  warmup_steps: 152
-  # Sealed-panel learning-curve milestones plus periodic long-run retention.
-  milestone_save_steps: [0, 100, 250, 500, 1000]
-  # Deliberately not every 500 steps: full optimizer checkpoints are large.
-  save_steps: 2500
+  # Provisional only: inferred from prior H200 throughput, to be replaced by one
+  # common value frozen from measured global samples/update after smoke.
+  max_steps: 8580
+  warmup_steps: 86
+  # checkpoint-0 is eval-only. Positive milestones and periodic saves are full,
+  # resumable checkpoints; keep max_steps itself in this list whenever the
+  # smoke-calibrated final step changes.
+  milestone_save_steps: [0, 100, 250, 8580]
+  # Registered sealed retention contract. Approximately 1.12 TiB across four
+  # arms; formal launch is blocked until >=1.5 TiB quota is verified.
+  save_steps: 500
   save_total_limit: null
   save_only_model: false
   from_pretrained: null # clean original Qwen3-0.6B initialization for every arm

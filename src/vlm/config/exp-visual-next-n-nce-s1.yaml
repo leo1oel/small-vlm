@@ -1,5 +1,5 @@
 defaults:
-  - exp-visual-next-s1-4m
+  - exp-visual-next-s1-presmoke
   - _self_
 
 # N-NCE: native raw-patch connector observations; same-image all-patch InfoNCE.
@@ -9,4 +9,4 @@ model:
     observation: native
 
 trainer:
-  run_name: visual-next-n-nce-s1-4m
+  run_name: visual-next-n-nce-s1-presmoke
