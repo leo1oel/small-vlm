@@ -41,6 +41,7 @@ export TRANSFORMERS_OFFLINE=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export MASTER_ADDR="$(hostname)"
 export MASTER_PORT="${MASTER_PORT:-29517}"
+export SMOKE_STEPS="${SMOKE_STEPS:-}"
 
 echo "config=${CONFIG_NAME} run_dir=${RUN_DIR} wds=${VLM_STAGE1_WDS}"
 srun --ntasks=4 --gpus-per-task=1 --cpus-per-task=8 --cpu-bind=cores bash -c '
@@ -50,9 +51,14 @@ affinity = os.sched_getaffinity(0)
 print(f"rank={os.environ.get('"'"'SLURM_PROCID'"'"')} affinity={sorted(affinity)}", flush=True)
 assert len(affinity) >= 8, f"expected >=8 allocated CPUs, got {len(affinity)}"
 PY
+  extra=()
+  if [[ -n "${SMOKE_STEPS}" ]]; then
+    extra+=(trainer.max_steps="${SMOKE_STEPS}" trainer.save_strategy=no)
+    extra+=(trainer.milestone_save_steps="[]" trainer.report_to=none)
+  fi
   exec python -u -m torch.distributed.run \
     --nnodes=4 --nproc_per_node=1 --node_rank="${SLURM_PROCID}" \
     --rdzv_backend=c10d --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" \
     -m vlm -cn "${CONFIG_NAME}" \
-    trainer.output_dir="${RUN_DIR}" hydra.run.dir="${RUN_DIR}/hydra"
+    trainer.output_dir="${RUN_DIR}" hydra.run.dir="${RUN_DIR}/hydra" "${extra[@]}"
 '
