@@ -9,6 +9,7 @@ complete campaign reference.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import json
 import sqlite3
@@ -29,6 +30,7 @@ from devtools.visual_next_panel import (
 )
 
 IMAGE_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif"})
+INDEX_FORMAT_VERSION = "sqlite-mih7-wds-v2"
 
 
 def _atomic_json(path: Path, value: dict) -> None:
@@ -66,7 +68,14 @@ def _schema(connection: sqlite3.Connection) -> None:
             shard TEXT PRIMARY KEY,
             size_bytes INTEGER NOT NULL,
             mtime_ns INTEGER NOT NULL,
+            sha256 TEXT NOT NULL,
             image_rows INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS samples (
+            shard TEXT NOT NULL, sample_id TEXT NOT NULL,
+            annotation_sha256 TEXT NOT NULL, cleaned_sha256 TEXT NOT NULL,
+            empty_think_removed INTEGER NOT NULL, retained INTEGER NOT NULL,
+            PRIMARY KEY(shard, sample_id)
         );
         CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
         """
@@ -96,6 +105,7 @@ def _metadata(
         "wds_root": str(wds_root.resolve()),
         "phash_algorithm": PHASH_ALGORITHM,
         "dedup_algorithm": DEDUP_ALGORITHM,
+        "index_format_version": INDEX_FORMAT_VERSION,
     }
 
 
@@ -110,17 +120,53 @@ def _pin_metadata(connection: sqlite3.Connection, expected: dict[str, str]) -> N
         connection.commit()
 
 
-def _image_rows(shard: Path):
+def _clean_annotation(payload: bytes, role: str) -> tuple[str, str, int, int]:
+    original = hashlib.sha256(payload).hexdigest()
+    data = json.loads(payload)
+    if role == "clean_honey":
+        from vlm.data.data_arguments import DataArguments
+        from vlm.data.energon_dataset import messages_to_conversations
+
+        messages = data.get("messages")
+        if not isinstance(messages, list):
+            raise ValueError("clean-Honey record must contain a messages list")
+        raw = messages_to_conversations(messages, DataArguments(strip_empty_think=False))
+        cleaned = messages_to_conversations(messages, DataArguments(strip_empty_think=True))
+        removed = sum(
+            before["value"] != after["value"] and after["from"] == "gpt"
+            for before, after in zip(raw, cleaned, strict=True)
+        )
+        canonical_value = cleaned
+        retained = int(
+            not any("<think" in turn["value"] or "</think>" in turn["value"] for turn in cleaned)
+        )
+    else:
+        removed = 0
+        retained = 1
+        canonical_value = data
+    canonical = json.dumps(canonical_value, sort_keys=True, separators=(",", ":")).encode()
+    return original, hashlib.sha256(canonical).hexdigest(), removed, retained
+
+
+def _shard_rows(shard: Path, role: str):
+    samples: dict[str, dict[str, object]] = {}
     with tarfile.open(shard, mode="r:") as archive:
         for member in archive:
-            suffix = Path(member.name).suffix.casefold()
-            if not member.isfile() or suffix not in IMAGE_SUFFIXES:
+            if not member.isfile():
                 continue
             stream = archive.extractfile(member)
             if stream is None:
                 raise ValueError(f"{shard}:{member.name}: image member is unreadable")
             payload = stream.read()
-            sha = __import__("hashlib").sha256(payload).hexdigest()
+            sample_id = member.name.split(".", 1)[0]
+            sample = samples.setdefault(sample_id, {"images": []})
+            suffix = Path(member.name).suffix.casefold()
+            if suffix == ".json":
+                sample["annotation"] = _clean_annotation(payload, role)
+                continue
+            if suffix not in IMAGE_SUFFIXES:
+                continue
+            sha = hashlib.sha256(payload).hexdigest()
             try:
                 with Image.open(io.BytesIO(payload)) as image:
                     phash = _phash_image(image)
@@ -128,20 +174,35 @@ def _image_rows(shard: Path):
                 raise ValueError(f"{shard}:{member.name}: image decode failed") from error
             validate_sha256(sha, member.name)
             validate_phash(phash, member.name)
-            sample_id = member.name.split(".", 1)[0]
-            yield (sha, phash, shard.name, sample_id, member.name, *phash_chunks(int(phash, 16)))
+            sample["images"].append(
+                (sha, phash, shard.name, sample_id, member.name, *phash_chunks(int(phash, 16)))
+            )
+    image_rows, sample_rows = [], []
+    for sample_id in sorted(samples):
+        sample = samples[sample_id]
+        annotation = sample.get("annotation")
+        if annotation is None:
+            raise ValueError(f"{shard}:{sample_id}: image sample lacks annotation")
+        original, cleaned, removed, retained = annotation
+        sample_rows.append((shard.name, sample_id, original, cleaned, removed, retained))
+        if retained:
+            image_rows.extend(sample["images"])
+    return image_rows, sample_rows
 
 
 def _index_shard(connection: sqlite3.Connection, shard: Path) -> int:
     stat = shard.stat()
+    shard_sha256 = file_sha256(shard)
     completed = connection.execute(
-        "SELECT size_bytes,mtime_ns,image_rows FROM completed_shards WHERE shard=?", (shard.name,)
+        "SELECT size_bytes,mtime_ns,sha256,image_rows FROM completed_shards WHERE shard=?",
+        (shard.name,),
     ).fetchone()
     if completed:
-        if completed[:2] != (stat.st_size, stat.st_mtime_ns):
+        if completed[:2] != (stat.st_size, stat.st_mtime_ns) or completed[2] != shard_sha256:
             raise ValueError(f"completed shard changed on disk: {shard}")
-        return int(completed[2])
-    rows = list(_image_rows(shard))
+        return int(completed[3])
+    role = dict(connection.execute("SELECT key,value FROM metadata"))["role"]
+    rows, samples = _shard_rows(shard, role)
     with connection:
         connection.executemany(
             "INSERT INTO refs(sha256,phash,shard,sample_id,member,c0,c1,c2,c3,c4,c5,c6) "
@@ -149,8 +210,14 @@ def _index_shard(connection: sqlite3.Connection, shard: Path) -> int:
             rows,
         )
         connection.execute(
-            "INSERT INTO completed_shards(shard,size_bytes,mtime_ns,image_rows) VALUES (?,?,?,?)",
-            (shard.name, stat.st_size, stat.st_mtime_ns, len(rows)),
+            "INSERT INTO completed_shards(shard,size_bytes,mtime_ns,sha256,image_rows) "
+            "VALUES (?,?,?,?,?)",
+            (shard.name, stat.st_size, stat.st_mtime_ns, shard_sha256, len(rows)),
+        )
+        connection.executemany(
+            "INSERT INTO samples(shard,sample_id,annotation_sha256,cleaned_sha256,"
+            "empty_think_removed,retained) VALUES (?,?,?,?,?,?)",
+            samples,
         )
     return len(rows)
 
@@ -164,43 +231,44 @@ def _finalize(
     completed = int(connection.execute("SELECT COUNT(*) FROM completed_shards").fetchone()[0])
     if completed != expected_shards:
         raise ValueError(f"cannot finalize partial index: {completed}/{expected_shards} shards")
-    manifest = output_dir / "reference-images.jsonl"
-    temporary = manifest.with_suffix(".jsonl.tmp")
-    with temporary.open("w") as stream:
-        for sha, phash, shard, sample_id, member in connection.execute(
-            "SELECT sha256,phash,shard,sample_id,member FROM refs ORDER BY shard,member"
-        ):
-            stream.write(
-                json.dumps(
-                    {
-                        "image_sha256": sha,
-                        "perceptual_hash": phash,
-                        "shard": shard,
-                        "sample_id": sample_id,
-                        "member": member,
-                    },
-                    sort_keys=True,
-                )
-                + "\n"
-            )
-    temporary.replace(manifest)
+    if connection.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+        raise ValueError("SQLite reference index failed quick_check")
     database = output_dir / "reference.sqlite"
     connection.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-    connection.execute("VACUUM")
     row_count = int(connection.execute("SELECT COUNT(*) FROM refs").fetchone()[0])
+    records = int(connection.execute("SELECT COUNT(*) FROM samples").fetchone()[0])
+    retained = int(connection.execute("SELECT SUM(retained) FROM samples").fetchone()[0] or 0)
+    removed = int(
+        connection.execute("SELECT SUM(empty_think_removed) FROM samples").fetchone()[0] or 0
+    )
+    if metadata["role"] == "clean_honey" and removed == 0:
+        raise ValueError("no empty <think> cleanup evidence in clean-Honey reference")
+    if metadata["role"] == "clean_honey" and retained == 0:
+        raise ValueError("clean-Honey cleanup excluded every record")
+    cleaned_digest = hashlib.sha256()
+    for (digest,) in connection.execute(
+        "SELECT cleaned_sha256 FROM samples WHERE retained=1 ORDER BY shard,sample_id"
+    ):
+        cleaned_digest.update(bytes.fromhex(digest))
     descriptor = {
         "schema": REFERENCE_SCHEMA,
         "role": metadata["role"],
         "dataset_name": metadata["dataset_name"],
         "dataset_version": metadata["dataset_version"],
         "cleanup_policy": metadata["cleanup_policy"],
+        "cleanup_summary": {
+            "records_before": records,
+            "records_after": retained,
+            "empty_think_removed": removed,
+            # Ordered surviving subset only: exactly the annotations whose images
+            # populate refs after residual-<think> exclusion.
+            "cleaned_annotations_sha256": cleaned_digest.hexdigest(),
+        },
         "row_count": row_count,
         "phash_algorithm": PHASH_ALGORITHM,
         "dedup_algorithm": DEDUP_ALGORITHM,
-        "manifest_path": str(manifest.resolve()),
-        "manifest_sha256": file_sha256(manifest),
+        "manifest_sha256": file_sha256(database),
         "dedup_index_path": str(database.resolve()),
-        "dedup_index_sha256": file_sha256(database),
         "complete": True,
     }
     descriptor_path = output_dir / "reference-index.json"

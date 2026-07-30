@@ -237,13 +237,12 @@ def _load_reference_descriptor(path: Path, expected_role: str) -> dict[str, Any]
         "dataset_name",
         "dataset_version",
         "cleanup_policy",
+        "cleanup_summary",
         "row_count",
         "phash_algorithm",
         "dedup_algorithm",
-        "manifest_path",
         "manifest_sha256",
         "dedup_index_path",
-        "dedup_index_sha256",
         "complete",
     }
     if set(descriptor) != expected or descriptor["schema"] != REFERENCE_SCHEMA:
@@ -263,17 +262,27 @@ def _load_reference_descriptor(path: Path, expected_role: str) -> dict[str, Any]
         raise ValueError(f"{path}: dedup algorithm fingerprint mismatch")
     if not isinstance(descriptor["row_count"], int) or descriptor["row_count"] <= 0:
         raise ValueError(f"{path}: positive row_count required")
-    for field in ("manifest_path", "dedup_index_path"):
-        value = Path(descriptor[field])
-        descriptor[field] = str(value if value.is_absolute() else (path.parent / value).resolve())
-    for artifact, digest_field in (
-        ("manifest_path", "manifest_sha256"),
-        ("dedup_index_path", "dedup_index_sha256"),
+    value = Path(descriptor["dedup_index_path"])
+    descriptor["dedup_index_path"] = str(
+        value if value.is_absolute() else (path.parent / value).resolve()
+    )
+    expected_digest = validate_sha256(descriptor["manifest_sha256"], f"{path}:manifest_sha256")
+    if file_sha256(Path(descriptor["dedup_index_path"])) != expected_digest:
+        raise ValueError(f"{path}: dedup index/manifest hash mismatch")
+    with sqlite3.connect(
+        f"file:{Path(descriptor['dedup_index_path']).as_posix()}?mode=ro", uri=True
+    ) as connection:
+        actual_rows = int(connection.execute("SELECT COUNT(*) FROM refs").fetchone()[0])
+    if actual_rows != descriptor["row_count"]:
+        raise ValueError(f"{path}: declared reference row_count differs from SQLite index")
+    summary = descriptor["cleanup_summary"]
+    if expected_role == "clean_honey" and (
+        not isinstance(summary, dict)
+        or not 0 < summary.get("records_after", 0) <= summary.get("records_before", 0)
+        or not summary.get("empty_think_removed")
+        or not summary.get("cleaned_annotations_sha256")
     ):
-        artifact_path = Path(descriptor[artifact])
-        expected_digest = validate_sha256(descriptor[digest_field], f"{path}:{digest_field}")
-        if file_sha256(artifact_path) != expected_digest:
-            raise ValueError(f"{path}: {artifact} hash mismatch")
+        raise ValueError("clean-Honey cleanup evidence is incomplete")
     return descriptor
 
 
@@ -390,31 +399,105 @@ def validate_panel(panel: dict[str, Any], *, verify_images: bool = True) -> None
     approved = panel.get("approved_sources")
     if not isinstance(approved, dict) or not approved:
         raise ValueError("panel approved-source snapshot is missing")
+    candidate_manifest = Path(str(panel.get("candidate_manifest", "")))
+    if not candidate_manifest.is_file() or file_sha256(candidate_manifest) != panel.get(
+        "candidate_manifest_sha256"
+    ):
+        raise ValueError("candidate inventory fingerprint mismatch")
+    registry_record = panel.get("approved_source_registry", {})
+    registry_path = Path(str(registry_record.get("path", "")))
+    if not registry_path.is_file() or file_sha256(registry_path) != registry_record.get("sha256"):
+        raise ValueError("approved-source registry fingerprint mismatch")
+    registry, canonical_approved = _approved_sources(registry_path)
+    if canonical_approved != approved or registry["registry_id"] != registry_record.get(
+        "registry_id"
+    ):
+        raise ValueError("approved-source snapshot differs from its registry")
+    canonical_candidates: dict[str, dict[str, Any]] = {}
+    for line, candidate in _stream_jsonl(candidate_manifest):
+        identifier = str(candidate.get("id"))
+        if identifier in canonical_candidates:
+            raise ValueError(f"candidate inventory has duplicate ID at line {line}")
+        canonical_candidates[identifier] = candidate
+    references = panel.get("reference_indexes")
+    if not isinstance(references, list) or [row.get("role") for row in references] != [
+        "bee",
+        "clean_honey",
+    ]:
+        raise ValueError("pinned Bee/clean-Honey references are incomplete")
+    for reference in references:
+        index_path = Path(str(reference.get("dedup_index_path", "")))
+        if (
+            reference.get("schema") != REFERENCE_SCHEMA
+            or reference.get("complete") is not True
+            or reference.get("phash_algorithm") != PHASH_ALGORITHM
+            or reference.get("dedup_algorithm") != DEDUP_ALGORITHM
+            or not isinstance(reference.get("row_count"), int)
+            or reference["row_count"] <= 0
+            or not index_path.is_file()
+            or file_sha256(index_path) != reference.get("manifest_sha256")
+        ):
+            raise ValueError("pinned reference index fingerprint is invalid")
+        with sqlite3.connect(f"file:{index_path.as_posix()}?mode=ro", uri=True) as connection:
+            actual_rows = int(connection.execute("SELECT COUNT(*) FROM refs").fetchone()[0])
+        if actual_rows != reference["row_count"]:
+            raise ValueError("pinned reference row_count differs from SQLite index")
+    honey = references[1]
+    honey_summary = honey.get("cleanup_summary", {})
+    if (
+        honey.get("cleanup_policy") != "strip-empty-think-v1"
+        or not honey_summary.get("empty_think_removed")
+        or not 0 < honey_summary.get("records_after", 0) <= honey_summary.get("records_before", 0)
+    ):
+        raise ValueError("pinned clean-Honey cleanup evidence is incomplete")
     seen_ids: set[str] = set()
     quick_ids = {str(row.get("id")) for row in examples[:QUICK_SIZE]}
     answer_counts = Counter()
-    for index, row in enumerate(examples):
-        candidate, image = _validate_candidate(
-            row["source_record"], index + 1, Path(panel["candidate_manifest"]), approved
-        )
-        if candidate["id"] != row["id"] or row["id"] in seen_ids:
-            raise ValueError("panel source record identity is invalid")
-        seen_ids.add(row["id"])
-        sha = validate_sha256(row["image_sha256"], f"panel row {index}")
-        phash = validate_phash(row["perceptual_hash"], f"panel row {index}")
-        if verify_images and (image_sha256(image) != sha or perceptual_hash(image) != phash):
-            raise ValueError(f"panel row {index}: local image hash mismatch")
-        expected_splits = ["quick-64", "full-256"] if index < QUICK_SIZE else ["full-256"]
-        if row["splits"] != expected_splits or row["donor_id"] == row["id"]:
-            raise ValueError(f"panel row {index}: split/donor invariant failed")
-        if index < QUICK_SIZE and row["donor_id"] not in quick_ids:
-            raise ValueError("quick donor escapes quick-64")
-        if set(row["control_seeds"]) != {"content_shuffle", "position_shuffle"}:
-            raise ValueError("visual control seeds are incomplete")
-        for item in row["qa"]:
-            answer_counts[item["answer_index"]] += 1
+    expected_donors = _donors(PANEL_SIZE, QUICK_SIZE, int(panel.get("seed")))
+    indexes = [ReferenceIndex(reference) for reference in references]
+    try:
+        for index, row in enumerate(examples):
+            canonical = canonical_candidates.get(str(row.get("id")))
+            if canonical is None or canonical != row.get("source_record"):
+                raise ValueError(f"panel row {index}: source record differs from inventory")
+            candidate, image = _validate_candidate(
+                canonical, index + 1, candidate_manifest, approved
+            )
+            if candidate["id"] != row["id"] or row["id"] in seen_ids:
+                raise ValueError("panel source record identity is invalid")
+            seen_ids.add(row["id"])
+            if row["caption"] != candidate["caption"] or row["qa"] != _balanced_qa(
+                candidate["qa"], index, int(panel["seed"])
+            ):
+                raise ValueError(f"panel row {index}: caption/QA differs from audited source")
+            sha = validate_sha256(row["image_sha256"], f"panel row {index}")
+            phash = validate_phash(row["perceptual_hash"], f"panel row {index}")
+            if any(item.contains_sha(sha) or item.within_hamming6(phash) for item in indexes):
+                raise ValueError(f"panel row {index}: Bee/clean-Honey duplicate")
+            if verify_images and (image_sha256(image) != sha or perceptual_hash(image) != phash):
+                raise ValueError(f"panel row {index}: local image hash mismatch")
+            expected_splits = ["quick-64", "full-256"] if index < QUICK_SIZE else ["full-256"]
+            if row["splits"] != expected_splits or row["donor_id"] == row["id"]:
+                raise ValueError(f"panel row {index}: split/donor invariant failed")
+            if index < QUICK_SIZE and row["donor_id"] not in quick_ids:
+                raise ValueError("quick donor escapes quick-64")
+            expected_control_seeds = {
+                "content_shuffle": stable_seed(panel["seed"], row["id"], "content"),
+                "position_shuffle": stable_seed(panel["seed"], row["id"], "position"),
+            }
+            if row["control_seeds"] != expected_control_seeds:
+                raise ValueError("visual control seeds are incomplete")
+            for item in row["qa"]:
+                answer_counts[item["answer_index"]] += 1
+    finally:
+        for item in indexes:
+            item.close()
     if set(row["donor_id"] for row in examples) != seen_ids:
         raise ValueError("donors are not a full derangement")
+    if [row["donor_id"] for row in examples] != [
+        examples[index]["id"] for index in expected_donors
+    ]:
+        raise ValueError("donors differ from the sealed deterministic derangement")
     if set(answer_counts.values()) != {128}:
         raise ValueError("QA answer positions are not exactly balanced")
 
