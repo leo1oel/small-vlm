@@ -7,6 +7,7 @@ import hashlib
 import json
 import random
 import sqlite3
+import uuid
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -16,7 +17,7 @@ from PIL import Image, ImageOps
 
 PANEL_SCHEMA = "small-vlm.visual-next-panel/v2"
 SOURCE_REGISTRY_SCHEMA = "small-vlm.visual-next-approved-sources/v1"
-REFERENCE_SCHEMA = "small-vlm.visual-next-reference-index/v1"
+REFERENCE_SCHEMA = "small-vlm.visual-next-reference-index/v2"
 PHASH_ALGORITHM = "phash-dct32-gray8-ac-median-strict-v1"
 DEDUP_ALGORITHM = "sha256+phash-hamming6-sqlite-mih7-v1"
 PANEL_SIZE = 256
@@ -236,6 +237,9 @@ def _load_reference_descriptor(path: Path, expected_role: str) -> dict[str, Any]
         "role",
         "dataset_name",
         "dataset_version",
+        "source_wds_root",
+        "source_index_uuid",
+        "source_info_sha256",
         "cleanup_policy",
         "cleanup_summary",
         "row_count",
@@ -251,6 +255,18 @@ def _load_reference_descriptor(path: Path, expected_role: str) -> dict[str, Any]
         raise ValueError(f"{path}: expected complete role={expected_role!r} reference")
     if not descriptor["dataset_name"] or not descriptor["dataset_version"]:
         raise ValueError(f"{path}: dataset identity/version is required")
+    source_root = Path(descriptor["source_wds_root"])
+    source_uuid = str(descriptor["source_index_uuid"])
+    if (
+        str(uuid.UUID(source_uuid)) != source_uuid
+        or (source_root / ".nv-meta/index.uuid").read_text().strip() != source_uuid
+        or file_sha256(source_root / ".nv-meta/.info.json")
+        != validate_sha256(descriptor["source_info_sha256"], f"{path}:source_info_sha256")
+    ):
+        raise ValueError(f"{path}: prepared WDS identity mismatch")
+    expected_version = f"energon-{source_uuid}-{descriptor['source_info_sha256']}"
+    if descriptor["dataset_version"] != expected_version:
+        raise ValueError(f"{path}: dataset version is not derived from WDS identity")
     if expected_role == "clean_honey" and descriptor["cleanup_policy"] != "strip-empty-think-v1":
         raise ValueError("clean-Honey reference must pin strip-empty-think-v1 cleanup")
     if expected_role == "bee" and descriptor["cleanup_policy"] != "none":
@@ -438,6 +454,13 @@ def validate_panel(panel: dict[str, Any], *, verify_images: bool = True) -> None
             or file_sha256(index_path) != reference.get("manifest_sha256")
         ):
             raise ValueError("pinned reference index fingerprint is invalid")
+        source_root = Path(str(reference.get("source_wds_root", "")))
+        if (source_root / ".nv-meta/index.uuid").read_text().strip() != reference.get(
+            "source_index_uuid"
+        ) or file_sha256(source_root / ".nv-meta/.info.json") != reference.get(
+            "source_info_sha256"
+        ):
+            raise ValueError("pinned prepared-WDS identity is invalid")
         with sqlite3.connect(f"file:{index_path.as_posix()}?mode=ro", uri=True) as connection:
             actual_rows = int(connection.execute("SELECT COUNT(*) FROM refs").fetchone()[0])
         if actual_rows != reference["row_count"]:

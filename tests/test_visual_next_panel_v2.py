@@ -26,6 +26,8 @@ from devtools.visual_next_panel import (
 )
 from devtools.visual_next_wds_index import build_index
 
+FIXTURE_INDEX_UUID = "12345678-1234-4234-8234-123456789abc"
+
 
 def _png(seed: int) -> bytes:
     rng = np.random.default_rng(seed)
@@ -37,6 +39,10 @@ def _png(seed: int) -> bytes:
 
 def _wds(root: Path, *, honey: bool = False, residual_think: bool = False) -> Path:
     root.mkdir()
+    metadata = root / ".nv-meta"
+    metadata.mkdir()
+    (metadata / "index.uuid").write_text(FIXTURE_INDEX_UUID)
+    (metadata / ".info.json").write_text('{"energon_version":"fixture"}\n')
     shard = root / "00000.tar"
     with tarfile.open(shard, "w") as archive:
         for sample, seed in (("0000000000", 1), ("0000000001", 2)):
@@ -60,6 +66,13 @@ def _wds(root: Path, *, honey: bool = False, residual_think: bool = False) -> Pa
 
 def _reference(root: Path, role: str) -> Path:
     root.mkdir()
+    source = root / "source-wds"
+    source.mkdir()
+    metadata = source / ".nv-meta"
+    metadata.mkdir()
+    (metadata / "index.uuid").write_text(FIXTURE_INDEX_UUID)
+    (metadata / ".info.json").write_text('{"energon_version":"fixture"}\n')
+    info_sha256 = file_sha256(metadata / ".info.json")
     database = root / "reference.sqlite"
     connection = sqlite3.connect(database)
     connection.execute(
@@ -76,7 +89,10 @@ def _reference(root: Path, role: str) -> Path:
         "schema": REFERENCE_SCHEMA,
         "role": role,
         "dataset_name": f"fixture-{role}",
-        "dataset_version": "v1",
+        "dataset_version": f"energon-{FIXTURE_INDEX_UUID}-{info_sha256}",
+        "source_wds_root": str(source),
+        "source_index_uuid": FIXTURE_INDEX_UUID,
+        "source_info_sha256": info_sha256,
         "cleanup_policy": "strip-empty-think-v1" if role == "clean_honey" else "none",
         "cleanup_summary": {
             "records_before": 1,
@@ -205,7 +221,6 @@ def test_wds_index_limited_resume_then_complete_descriptor(tmp_path: Path):
         output,
         role="bee",
         dataset_name="bee-test",
-        dataset_version="fixture-v1",
         cleanup_policy="none",
         limit_shards=1,
     )
@@ -217,7 +232,6 @@ def test_wds_index_limited_resume_then_complete_descriptor(tmp_path: Path):
         output,
         role="bee",
         dataset_name="bee-test",
-        dataset_version="fixture-v1",
         cleanup_policy="none",
     )
     descriptor_path = Path(str(complete["descriptor"]))
@@ -225,6 +239,8 @@ def test_wds_index_limited_resume_then_complete_descriptor(tmp_path: Path):
     assert descriptor["complete"] is True
     assert descriptor["row_count"] == 2
     assert descriptor["role"] == "bee"
+    assert descriptor["source_index_uuid"] == FIXTURE_INDEX_UUID
+    assert descriptor["source_info_sha256"] == file_sha256(root / ".nv-meta/.info.json")
     assert file_sha256(Path(descriptor["dedup_index_path"])) == descriptor["manifest_sha256"]
     connection = sqlite3.connect(descriptor["dedup_index_path"])
     rows = connection.execute("SELECT shard,sample_id FROM refs ORDER BY shard,member").fetchall()
@@ -233,6 +249,16 @@ def test_wds_index_limited_resume_then_complete_descriptor(tmp_path: Path):
         ("00000.tar", "0000000000"),
         ("00000.tar", "0000000001"),
     ]
+    (root / ".nv-meta/.info.json").write_text('{"energon_version":"changed"}\n')
+    with pytest.raises(ValueError, match="resume metadata differs"):
+        build_index(
+            root,
+            output,
+            role="bee",
+            dataset_name="bee-test",
+            cleanup_policy="none",
+            limit_shards=1,
+        )
 
 
 def test_wds_dry_run_and_honey_cleanup_policy_are_fail_closed(tmp_path: Path):
@@ -242,7 +268,6 @@ def test_wds_dry_run_and_honey_cleanup_policy_are_fail_closed(tmp_path: Path):
         tmp_path / "unused",
         role="clean_honey",
         dataset_name="Honey-Data-1M",
-        dataset_version="fixture-clean-v1",
         cleanup_policy="strip-empty-think-v1",
         dry_run=True,
     )
@@ -252,7 +277,6 @@ def test_wds_dry_run_and_honey_cleanup_policy_are_fail_closed(tmp_path: Path):
         tmp_path / "clean-index",
         role="clean_honey",
         dataset_name="Honey-Data-1M",
-        dataset_version="fixture-clean-v1",
         cleanup_policy="strip-empty-think-v1",
     )
     descriptor = json.loads(Path(str(complete["descriptor"])).read_text())
@@ -277,7 +301,6 @@ def test_wds_dry_run_and_honey_cleanup_policy_are_fail_closed(tmp_path: Path):
             tmp_path / "metadata-only-index",
             role="clean_honey",
             dataset_name="Honey-Data-1M",
-            dataset_version="fixture-clean-v1",
             cleanup_policy="strip-empty-think-v1",
         )
     with pytest.raises(ValueError, match="strip-empty-think-v1"):
@@ -286,7 +309,6 @@ def test_wds_dry_run_and_honey_cleanup_policy_are_fail_closed(tmp_path: Path):
             tmp_path / "bad",
             role="clean_honey",
             dataset_name="Honey-Data-1M",
-            dataset_version="fixture-clean-v1",
             cleanup_policy="none",
             dry_run=True,
         )

@@ -14,6 +14,7 @@ import io
 import json
 import sqlite3
 import tarfile
+import uuid
 from pathlib import Path
 
 from PIL import Image
@@ -85,7 +86,6 @@ def _schema(connection: sqlite3.Connection) -> None:
 def _metadata(
     role: str,
     dataset_name: str,
-    dataset_version: str,
     cleanup_policy: str,
     wds_root: Path,
 ) -> dict[str, str]:
@@ -95,12 +95,22 @@ def _metadata(
         raise ValueError("clean_honey requires --cleanup-policy strip-empty-think-v1")
     if role == "bee" and cleanup_policy != "none":
         raise ValueError("bee requires --cleanup-policy none")
-    if not dataset_name or not dataset_version:
-        raise ValueError("explicit dataset name and immutable version are required")
+    if not dataset_name:
+        raise ValueError("explicit dataset name is required")
+    info_path = wds_root / ".nv-meta/.info.json"
+    uuid_path = wds_root / ".nv-meta/index.uuid"
+    if not info_path.is_file() or not uuid_path.is_file():
+        raise FileNotFoundError("prepared WDS requires .nv-meta/.info.json and index.uuid")
+    index_uuid = uuid_path.read_text().strip()
+    if str(uuid.UUID(index_uuid)) != index_uuid:
+        raise ValueError("prepared WDS index.uuid is not a canonical UUID")
+    info_sha256 = file_sha256(info_path)
     return {
         "role": role,
         "dataset_name": dataset_name,
-        "dataset_version": dataset_version,
+        "dataset_version": f"energon-{index_uuid}-{info_sha256}",
+        "source_index_uuid": index_uuid,
+        "source_info_sha256": info_sha256,
         "cleanup_policy": cleanup_policy,
         "wds_root": str(wds_root.resolve()),
         "phash_algorithm": PHASH_ALGORITHM,
@@ -255,6 +265,9 @@ def _finalize(
         "role": metadata["role"],
         "dataset_name": metadata["dataset_name"],
         "dataset_version": metadata["dataset_version"],
+        "source_wds_root": metadata["wds_root"],
+        "source_index_uuid": metadata["source_index_uuid"],
+        "source_info_sha256": metadata["source_info_sha256"],
         "cleanup_policy": metadata["cleanup_policy"],
         "cleanup_summary": {
             "records_before": records,
@@ -282,7 +295,6 @@ def build_index(
     *,
     role: str,
     dataset_name: str,
-    dataset_version: str,
     cleanup_policy: str,
     limit_shards: int | None = None,
     dry_run: bool = False,
@@ -290,7 +302,7 @@ def build_index(
     shards = sorted(wds_root.glob("*.tar"))
     if not shards:
         raise FileNotFoundError(f"no *.tar shards under {wds_root}")
-    metadata = _metadata(role, dataset_name, dataset_version, cleanup_policy, wds_root)
+    metadata = _metadata(role, dataset_name, cleanup_policy, wds_root)
     selected = shards[:limit_shards] if limit_shards is not None else shards
     if dry_run:
         return {
@@ -332,7 +344,6 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--role", choices=("bee", "clean_honey"), required=True)
     parser.add_argument("--dataset-name", required=True)
-    parser.add_argument("--dataset-version", required=True)
     parser.add_argument("--cleanup-policy", choices=("none", "strip-empty-think-v1"), required=True)
     parser.add_argument("--limit-shards", type=int)
     parser.add_argument("--dry-run", action="store_true")
@@ -342,7 +353,6 @@ def main() -> None:
         args.output_dir,
         role=args.role,
         dataset_name=args.dataset_name,
-        dataset_version=args.dataset_version,
         cleanup_policy=args.cleanup_policy,
         limit_shards=args.limit_shards,
         dry_run=args.dry_run,
