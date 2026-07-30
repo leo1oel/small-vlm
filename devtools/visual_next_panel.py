@@ -1,26 +1,4 @@
-"""Build and validate the sealed Visual-Next checkpoint-selection panel.
-
-The builder is deliberately local-only: it consumes an explicit JSONL inventory
-of licensed images and never downloads or invents examples.  Formal manifests
-contain exactly 256 single-image examples (quick-64 is a fixed subset), two
-balanced four-choice visual questions per image, deterministic corruption
-permutations, and a fixed deranged image donor.
-
-Input JSONL rows::
-
-    {"id": "...", "image": "relative/or/absolute.jpg",
-     "provenance": {"source": "...", "source_id": "...",
-                    "license": "CC-BY-4.0", "uri": "..."},
-     "caption": "...",
-     "qa": [{"question": "...", "choices": ["...", "...", "...", "..."],
-             "answer_index": 0}, ... exactly two ...]}
-
-Reference Bee/clean-Honey manifests are mandatory for a formal build. They may
-be JSONL, a JSON list, or a panel-shaped JSON object and must expose an image
-path or ``image_sha256`` plus ``perceptual_hash``. Exact SHA256 and pHash Hamming
-distance <= ``--near-distance`` are rejected, both against references and
-within the panel.
-"""
+"""Build the authenticated, sealed Visual-Next panel (local inputs only)."""
 
 from __future__ import annotations
 
@@ -28,22 +6,23 @@ import argparse
 import hashlib
 import json
 import random
-from collections.abc import Iterable
+import sqlite3
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from PIL import Image, ImageOps
 
-PANEL_SCHEMA = "small-vlm.visual-next-panel/v1"
+PANEL_SCHEMA = "small-vlm.visual-next-panel/v2"
+SOURCE_REGISTRY_SCHEMA = "small-vlm.visual-next-approved-sources/v1"
+REFERENCE_SCHEMA = "small-vlm.visual-next-reference-index/v1"
+PHASH_ALGORITHM = "phash-dct32-gray8-ac-median-strict-v1"
+DEDUP_ALGORITHM = "sha256+phash-hamming6-sqlite-mih7-v1"
 PANEL_SIZE = 256
 QUICK_SIZE = 64
-DEFAULT_SEED = 20260730
-DEFAULT_NEAR_DISTANCE = 6
-
-# These are selection/evaluation sources, never panel material. Several are
-# source datasets represented inside VMCBench and are rejected even when a
-# candidate inventory names the source rather than VMCBench itself.
+SEED = 20260730
+CONTROLLED_LICENSE_IDS = frozenset({"CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "PDM-1.0", "US-GOV-PD"})
 FORBIDDEN_SOURCES = frozenset(
     {
         "chartqa",
@@ -61,16 +40,7 @@ FORBIDDEN_SOURCES = frozenset(
 )
 
 
-def _source_key(value: str) -> str:
-    return "".join(ch for ch in value.casefold() if ch.isalnum())
-
-
-def _stable_seed(seed: int, *parts: object) -> int:
-    text = "\0".join((str(seed), *(str(part) for part in parts)))
-    return int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], "big")
-
-
-def image_sha256(path: Path) -> str:
+def file_sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
@@ -78,358 +48,473 @@ def image_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def perceptual_hash(path: Path) -> str:
-    """Return a deterministic 64-bit DCT pHash without an optional dependency."""
-    with Image.open(path) as raw:
-        image = ImageOps.exif_transpose(raw).convert("L").resize((32, 32), Image.Resampling.LANCZOS)
-        pixels = np.asarray(image, dtype=np.float64)
-    n = 32
-    x = np.arange(n, dtype=np.float64)
-    k = np.arange(n, dtype=np.float64)[:, None]
-    dct = np.cos(np.pi * (2 * x + 1) * k / (2 * n))
+def image_sha256(path: Path) -> str:
+    return file_sha256(path)
+
+
+def _phash_image(image: Image.Image) -> str:
+    gray = ImageOps.exif_transpose(image).convert("L").resize((32, 32), Image.Resampling.LANCZOS)
+    pixels = np.asarray(gray, dtype=np.float64)
+    axis = np.arange(32, dtype=np.float64)
+    frequencies = np.arange(32, dtype=np.float64)[:, None]
+    dct = np.cos(np.pi * (2 * axis + 1) * frequencies / 64)
     dct[0] *= 1 / np.sqrt(2)
     low = (dct @ pixels @ dct.T)[:8, :8]
     median = np.median(low.reshape(-1)[1:])
-    bits = (low >= median).reshape(-1)
-    value = sum(int(bit) << (63 - i) for i, bit in enumerate(bits))
+    bits = (low > median).reshape(-1)
+    value = sum(int(bit) << (63 - index) for index, bit in enumerate(bits))
     return f"{value:016x}"
+
+
+def perceptual_hash(path: Path) -> str:
+    with Image.open(path) as image:
+        return _phash_image(image)
+
+
+def validate_sha256(value: Any, label: str) -> str:
+    text = str(value)
+    if len(text) != 64:
+        raise ValueError(f"{label}: expected lowercase 64-hex SHA256")
+    try:
+        int(text, 16)
+    except ValueError as error:
+        raise ValueError(f"{label}: expected lowercase 64-hex SHA256") from error
+    if text != text.lower():
+        raise ValueError(f"{label}: expected lowercase 64-hex SHA256")
+    return text
+
+
+def validate_phash(value: Any, label: str) -> str:
+    text = str(value)
+    if len(text) != 16:
+        raise ValueError(f"{label}: expected lowercase uint64 pHash hex")
+    try:
+        int(text, 16)
+    except ValueError as error:
+        raise ValueError(f"{label}: expected lowercase uint64 pHash hex") from error
+    if text != text.lower():
+        raise ValueError(f"{label}: expected lowercase uint64 pHash hex")
+    return text
 
 
 def phash_distance(left: str, right: str) -> int:
     return (int(left, 16) ^ int(right, 16)).bit_count()
 
 
-def _load_rows(path: Path) -> list[dict[str, Any]]:
+def stable_seed(seed: int, *parts: object) -> int:
+    encoded = "\0".join((str(seed), *(str(part) for part in parts))).encode()
+    return int.from_bytes(hashlib.sha256(encoded).digest()[:8], "big")
+
+
+def fixed_patch_permutation(length: int, seed: int) -> list[int]:
+    """Permutation sealed by example seed, materialized for the native grid length."""
+    order = list(range(length))
+    random.Random(seed).shuffle(order)
+    if length > 1 and order == list(range(length)):
+        order = order[1:] + order[:1]
+    return order
+
+
+def _canonical_source(value: str) -> str:
+    return "".join(character for character in value.casefold() if character.isalnum())
+
+
+def _load_json(path: Path) -> dict[str, Any]:
     if not path.is_file():
-        raise FileNotFoundError(f"manifest does not exist: {path}")
-    if path.suffix.casefold() == ".jsonl":
-        return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-    data = json.loads(path.read_text())
-    if isinstance(data, list):
-        return data
-    if isinstance(data, dict) and isinstance(data.get("examples"), list):
-        return data["examples"]
-    raise ValueError(f"{path}: expected JSONL, JSON list, or object with examples")
+        raise FileNotFoundError(f"required file does not exist: {path}")
+    value = json.loads(path.read_text())
+    if not isinstance(value, dict):
+        raise ValueError(f"{path}: expected a JSON object")
+    return value
 
 
-def _resolve_image(row: dict[str, Any], manifest_path: Path) -> Path | None:
-    value = row.get("image") or row.get("image_path")
-    if value is None:
-        return None
-    path = Path(str(value)).expanduser()
-    return path if path.is_absolute() else manifest_path.parent / path
+def _stream_jsonl(path: Path):
+    if not path.is_file():
+        raise FileNotFoundError(f"required JSONL does not exist: {path}")
+    with path.open() as stream:
+        for line_number, line in enumerate(stream, 1):
+            if line.strip():
+                row = json.loads(line)
+                if not isinstance(row, dict):
+                    raise ValueError(f"{path}:{line_number}: expected object")
+                yield line_number, row
 
 
-def _reference_hashes(paths: Iterable[Path]) -> tuple[set[str], list[str], list[int]]:
-    exact: set[str] = set()
-    perceptual: list[str] = []
-    counts: list[int] = []
-    for manifest in paths:
-        rows = _load_rows(manifest)
-        counts.append(len(rows))
-        for index, row in enumerate(rows):
-            sha = row.get("image_sha256")
-            phash = row.get("perceptual_hash") or row.get("image_phash")
-            image = _resolve_image(row, manifest)
-            if (not sha or not phash) and image is not None:
-                if not image.is_file():
-                    raise FileNotFoundError(
-                        f"{manifest} row {index}: image does not exist: {image}"
-                    )
-                sha = sha or image_sha256(image)
-                phash = phash or perceptual_hash(image)
-            if not sha or not phash:
-                raise ValueError(
-                    f"{manifest} row {index}: reference needs image_sha256 and perceptual_hash, "
-                    "or a readable local image path"
-                )
-            exact.add(str(sha).casefold())
-            perceptual.append(str(phash).casefold())
-    return exact, perceptual, counts
+def _approved_sources(path: Path) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    registry = _load_json(path)
+    if (
+        set(registry) != {"schema", "registry_id", "sources"}
+        or registry["schema"] != SOURCE_REGISTRY_SCHEMA
+    ):
+        raise ValueError("approved-source registry schema is invalid")
+    sources = registry["sources"]
+    if not isinstance(sources, list) or not sources:
+        raise ValueError("approved-source registry must contain sources")
+    by_id: dict[str, dict[str, Any]] = {}
+    for source in sources:
+        if set(source) != {"id", "version", "allowed_license_ids", "strata"}:
+            raise ValueError("approved source entry has unstable schema")
+        licenses = set(source["allowed_license_ids"])
+        if not licenses or not licenses <= CONTROLLED_LICENSE_IDS:
+            raise ValueError(f"approved source {source['id']}: uncontrolled license ID")
+        if not source["strata"] or source["id"] in by_id:
+            raise ValueError("approved source IDs and strata must be non-empty/unique")
+        by_id[str(source["id"])] = source
+    return registry, by_id
 
 
-def _permutation(length: int, seed: int) -> list[int]:
-    values = list(range(length))
-    random.Random(seed).shuffle(values)
-    if length > 1 and values == list(range(length)):
-        values = values[1:] + values[:1]
-    return values
-
-
-def _validate_candidate(row: dict[str, Any], index: int) -> None:
-    required = {"id", "image", "provenance", "caption", "qa"}
-    missing = sorted(required - row.keys())
-    if missing:
-        raise ValueError(f"candidate row {index}: missing {missing}")
+def _validate_candidate(
+    row: dict[str, Any], line: int, inventory: Path, approved: dict[str, dict[str, Any]]
+) -> tuple[dict[str, Any], Path]:
+    if set(row) != {"id", "image", "provenance", "audit", "caption", "qa"}:
+        raise ValueError(f"candidate line {line}: unstable schema")
     provenance = row["provenance"]
-    if not isinstance(provenance, dict):
-        raise ValueError(f"candidate row {index}: provenance must be an object")
-    for field in ("source", "source_id", "license"):
-        if not str(provenance.get(field, "")).strip():
-            raise ValueError(f"candidate row {index}: provenance.{field} is required")
-    source_values = [
-        provenance.get("source", ""),
-        provenance.get("source_id", ""),
-        provenance.get("uri", ""),
-        row.get("source", ""),
-        row.get("dataset", ""),
-    ]
-    searchable = _source_key(" ".join(str(value) for value in source_values))
-    forbidden = sorted(source for source in FORBIDDEN_SOURCES if _source_key(source) in searchable)
-    if forbidden:
-        raise ValueError(f"candidate row {index}: forbidden final-benchmark source(s): {forbidden}")
-    if not str(row["caption"]).strip():
-        raise ValueError(f"candidate row {index}: caption is empty")
-    qa = row["qa"]
-    if not isinstance(qa, list) or len(qa) != 2:
-        raise ValueError(f"candidate row {index}: exactly two visual QA items are required")
-    for q_index, item in enumerate(qa):
-        choices = item.get("choices") if isinstance(item, dict) else None
-        answer = item.get("answer_index") if isinstance(item, dict) else None
-        if not str(item.get("question", "")).strip() or not isinstance(choices, list):
-            raise ValueError(f"candidate row {index} QA {q_index}: question/choices are required")
-        if len(choices) != 4 or len({str(choice) for choice in choices}) != 4:
-            raise ValueError(f"candidate row {index} QA {q_index}: need four distinct choices")
-        if not isinstance(answer, int) or not 0 <= answer < 4:
-            raise ValueError(f"candidate row {index} QA {q_index}: invalid answer_index")
+    if set(provenance) != {
+        "approved_source_id",
+        "source_version",
+        "source_record_id",
+        "source_stratum",
+        "license_id",
+        "uri",
+        "evidence_uri",
+    }:
+        raise ValueError(f"candidate line {line}: unstable provenance schema")
+    source_id = str(provenance["approved_source_id"])
+    source = approved.get(source_id)
+    if source is None:
+        raise ValueError(f"candidate line {line}: source is not explicitly approved")
+    searchable = _canonical_source(" ".join(str(value) for value in provenance.values()))
+    if any(_canonical_source(name) in searchable for name in FORBIDDEN_SOURCES):
+        raise ValueError(f"candidate line {line}: final-benchmark provenance is prohibited")
+    if provenance["source_version"] != source["version"]:
+        raise ValueError(f"candidate line {line}: source version is not approved")
+    if provenance["license_id"] not in source["allowed_license_ids"]:
+        raise ValueError(f"candidate line {line}: license is not approved for source")
+    if provenance["source_stratum"] not in source["strata"]:
+        raise ValueError(f"candidate line {line}: source stratum is not approved")
+    for field in ("source_record_id", "uri", "evidence_uri"):
+        if not str(provenance[field]).strip():
+            raise ValueError(f"candidate line {line}: provenance.{field} is required")
+    audit = row["audit"]
+    if set(audit) != {
+        "auditor_id",
+        "audited_at",
+        "approved",
+        "human_caption",
+        "human_qa",
+        "evidence_uri",
+    } or not all(audit[field] is True for field in ("approved", "human_caption", "human_qa")):
+        raise ValueError(f"candidate line {line}: explicit human audit attestation is required")
+    for field in ("auditor_id", "audited_at", "evidence_uri"):
+        if not str(audit[field]).strip():
+            raise ValueError(f"candidate line {line}: audit.{field} is required")
+    if not str(row["caption"]).strip() or not isinstance(row["qa"], list) or len(row["qa"]) != 2:
+        raise ValueError(f"candidate line {line}: human caption and exactly two QA items required")
+    for item in row["qa"]:
+        if set(item) != {"question", "choices", "answer_index"}:
+            raise ValueError(f"candidate line {line}: unstable QA schema")
+        if (
+            not str(item["question"]).strip()
+            or not isinstance(item["choices"], list)
+            or len(item["choices"]) != 4
+            or len(set(item["choices"])) != 4
+            or not isinstance(item["answer_index"], int)
+            or not 0 <= item["answer_index"] < 4
+        ):
+            raise ValueError(f"candidate line {line}: invalid QA item")
+    image = Path(str(row["image"])).expanduser()
+    image = image if image.is_absolute() else inventory.parent / image
+    if not image.is_file():
+        raise FileNotFoundError(f"candidate line {line}: image does not exist: {image}")
+    return row, image.resolve()
 
 
-def _balanced_qa(
-    items: list[dict[str, Any]], example_index: int, seed: int
-) -> list[dict[str, Any]]:
+def _load_reference_descriptor(path: Path, expected_role: str) -> dict[str, Any]:
+    descriptor = _load_json(path)
+    expected = {
+        "schema",
+        "role",
+        "dataset_name",
+        "dataset_version",
+        "cleanup_policy",
+        "row_count",
+        "phash_algorithm",
+        "dedup_algorithm",
+        "manifest_path",
+        "manifest_sha256",
+        "dedup_index_path",
+        "dedup_index_sha256",
+        "complete",
+    }
+    if set(descriptor) != expected or descriptor["schema"] != REFERENCE_SCHEMA:
+        raise ValueError(f"{path}: invalid reference descriptor schema")
+    if descriptor["role"] != expected_role or descriptor["complete"] is not True:
+        raise ValueError(f"{path}: expected complete role={expected_role!r} reference")
+    if not descriptor["dataset_name"] or not descriptor["dataset_version"]:
+        raise ValueError(f"{path}: dataset identity/version is required")
+    if expected_role == "clean_honey" and descriptor["cleanup_policy"] != "strip-empty-think-v1":
+        raise ValueError("clean-Honey reference must pin strip-empty-think-v1 cleanup")
+    if expected_role == "bee" and descriptor["cleanup_policy"] != "none":
+        raise ValueError("Bee reference cleanup policy must be none")
+    if (
+        descriptor["phash_algorithm"] != PHASH_ALGORITHM
+        or descriptor["dedup_algorithm"] != DEDUP_ALGORITHM
+    ):
+        raise ValueError(f"{path}: dedup algorithm fingerprint mismatch")
+    if not isinstance(descriptor["row_count"], int) or descriptor["row_count"] <= 0:
+        raise ValueError(f"{path}: positive row_count required")
+    for field in ("manifest_path", "dedup_index_path"):
+        value = Path(descriptor[field])
+        descriptor[field] = str(value if value.is_absolute() else (path.parent / value).resolve())
+    for artifact, digest_field in (
+        ("manifest_path", "manifest_sha256"),
+        ("dedup_index_path", "dedup_index_sha256"),
+    ):
+        artifact_path = Path(descriptor[artifact])
+        expected_digest = validate_sha256(descriptor[digest_field], f"{path}:{digest_field}")
+        if file_sha256(artifact_path) != expected_digest:
+            raise ValueError(f"{path}: {artifact} hash mismatch")
+    return descriptor
+
+
+class ReferenceIndex:
+    """Disk-backed 7-way MIH: Hamming<=6 guarantees one unchanged segment."""
+
+    def __init__(self, descriptor: dict[str, Any]) -> None:
+        uri = f"file:{Path(descriptor['dedup_index_path']).as_posix()}?mode=ro"
+        self.connection = sqlite3.connect(uri, uri=True)
+
+    def close(self) -> None:
+        self.connection.close()
+
+    def contains_sha(self, sha: str) -> bool:
+        return (
+            self.connection.execute("SELECT 1 FROM refs WHERE sha256=? LIMIT 1", (sha,)).fetchone()
+            is not None
+        )
+
+    def within_hamming6(self, phash: str) -> bool:
+        value = int(phash, 16)
+        chunks = phash_chunks(value)
+        clauses = " OR ".join(f"c{i}=?" for i in range(7))
+        for (candidate,) in self.connection.execute(
+            f"SELECT DISTINCT phash FROM refs WHERE {clauses}",
+            chunks,  # noqa: S608 - fixed columns
+        ):
+            if (int(candidate, 16) ^ value).bit_count() <= 6:
+                return True
+        return False
+
+
+def phash_chunks(value: int) -> tuple[int, ...]:
+    widths = (10, 9, 9, 9, 9, 9, 9)
     output = []
-    for q_index, item in enumerate(items):
-        choices = [str(choice) for choice in item["choices"]]
-        old_answer = int(item["answer_index"])
-        target_answer = (example_index * 2 + q_index) % 4
-        remainder = [i for i in range(4) if i != old_answer]
-        random.Random(_stable_seed(seed, example_index, q_index, "qa")).shuffle(remainder)
-        order = remainder[:]
-        order.insert(target_answer, old_answer)
+    shift = 0
+    for width in widths:
+        output.append((value >> shift) & ((1 << width) - 1))
+        shift += width
+    return tuple(output)
+
+
+def _stratified_order(rows: list[tuple[dict[str, Any], Path, str, str]], seed: int):
+    groups: dict[str, list[tuple[dict[str, Any], Path, str, str]]] = defaultdict(list)
+    for item in rows:
+        groups[str(item[0]["provenance"]["source_stratum"])].append(item)
+    for stratum, items in groups.items():
+        items.sort(
+            key=lambda item: hashlib.sha256(f"{seed}\0{stratum}\0{item[0]['id']}".encode()).digest()
+        )
+    quotas = {name: QUICK_SIZE * len(items) / len(rows) for name, items in groups.items()}
+    counts = {name: int(value) for name, value in quotas.items()}
+    for name in sorted(groups, key=lambda key: (-(quotas[key] - counts[key]), key))[
+        : QUICK_SIZE - sum(counts.values())
+    ]:
+        counts[name] += 1
+    quick = [item for name in sorted(groups) for item in groups[name][: counts[name]]]
+    quick.sort(key=lambda item: hashlib.sha256(f"{seed}\0quick\0{item[0]['id']}".encode()).digest())
+    remainder = [item for name in sorted(groups) for item in groups[name][counts[name] :]]
+    remainder.sort(
+        key=lambda item: hashlib.sha256(f"{seed}\0full\0{item[0]['id']}".encode()).digest()
+    )
+    return quick + remainder, counts
+
+
+def _balanced_qa(items: list[dict[str, Any]], index: int, seed: int) -> list[dict[str, Any]]:
+    output = []
+    for qa_index, item in enumerate(items):
+        old = int(item["answer_index"])
+        target = (index * 2 + qa_index) % 4
+        order = [choice for choice in range(4) if choice != old]
+        random.Random(stable_seed(seed, index, qa_index, "qa")).shuffle(order)
+        order.insert(target, old)
         output.append(
             {
-                "question": str(item["question"]).strip(),
-                "choices": [choices[i] for i in order],
-                "answer_index": target_answer,
+                "question": item["question"],
+                "choices": [item["choices"][choice] for choice in order],
+                "answer_index": target,
             }
         )
     return output
 
 
-def validate_panel(panel: dict[str, Any], expected_count: int = PANEL_SIZE) -> None:
-    top_level_keys = {
-        "schema",
-        "seed",
-        "size",
-        "quick_size",
-        "near_duplicate_hamming_threshold",
-        "forbidden_sources",
-        "candidate_manifest",
-        "reference_manifests",
-        "examples",
-    }
-    if set(panel) != top_level_keys or panel.get("schema") != PANEL_SCHEMA:
-        raise ValueError(f"unsupported panel schema: {panel.get('schema')!r}")
-    examples = panel.get("examples")
-    if not isinstance(examples, list) or len(examples) != expected_count:
-        raise ValueError(f"panel must contain exactly {expected_count} examples")
-    quick_expected = min(QUICK_SIZE, expected_count)
-    if panel["size"] != expected_count or panel["quick_size"] != quick_expected:
-        raise ValueError("panel size metadata is inconsistent")
-    if not 0 <= int(panel["near_duplicate_hamming_threshold"]) <= 64:
-        raise ValueError("near-duplicate Hamming threshold must be in [0, 64]")
-    example_keys = {
-        "id",
-        "image",
-        "image_sha256",
-        "perceptual_hash",
-        "provenance",
-        "caption",
-        "qa",
-        "splits",
-        "donor_id",
-        "content_permutation",
-        "position_permutation",
-    }
-    for index, row in enumerate(examples):
-        if not isinstance(row, dict) or set(row) != example_keys:
-            raise ValueError(f"panel row {index}: unstable example schema")
-        try:
-            int(row["image_sha256"], 16)
-            int(row["perceptual_hash"], 16)
-        except (TypeError, ValueError) as error:
-            raise ValueError(f"panel row {index}: invalid image hash") from error
-        if len(row["image_sha256"]) != 64 or len(row["perceptual_hash"]) != 16:
-            raise ValueError(f"panel row {index}: invalid image hash length")
-        if not Path(row["image"]).is_absolute() or not str(row["caption"]).strip():
-            raise ValueError(f"panel row {index}: image must be absolute and caption non-empty")
-        provenance = row["provenance"]
-        if not isinstance(provenance, dict) or any(
-            not str(provenance.get(field, "")).strip()
-            for field in ("source", "source_id", "license")
-        ):
-            raise ValueError(f"panel row {index}: incomplete provenance")
-        if not isinstance(row["qa"], list) or len(row["qa"]) != 2:
-            raise ValueError(f"panel row {index}: exactly two QA records are required")
-        for item in row["qa"]:
-            if set(item) != {"question", "choices", "answer_index"}:
-                raise ValueError(f"panel row {index}: unstable QA schema")
-            if (
-                not str(item["question"]).strip()
-                or len(item["choices"]) != 4
-                or len(set(item["choices"])) != 4
-                or not 0 <= item["answer_index"] < 4
-            ):
-                raise ValueError(f"panel row {index}: invalid QA record")
-        if sorted(row["content_permutation"]) != list(range(len(row["caption"].split()))):
-            raise ValueError(f"panel row {index}: invalid content permutation")
-        if sorted(row["position_permutation"]) != list(range(16)):
-            raise ValueError(f"panel row {index}: invalid position permutation")
-        expected_splits = ["full-256"]
-        if index < quick_expected:
-            expected_splits.insert(0, "quick-64")
-        if row["splits"] != expected_splits:
-            raise ValueError(f"panel row {index}: invalid split membership")
-    ids = [row.get("id") for row in examples]
-    if len(set(ids)) != len(ids):
-        raise ValueError("panel ids are not unique")
-    donors = [row.get("donor_id") for row in examples]
-    if set(donors) != set(ids) or any(
-        left == right for left, right in zip(ids, donors, strict=True)
+def _donors(count: int, quick_count: int, seed: int) -> list[int]:
+    result = []
+    for start, size, label in (
+        (0, quick_count, "quick"),
+        (quick_count, count - quick_count, "rest"),
     ):
-        raise ValueError("donors must be a fixed derangement of panel ids")
-    quick_ids = set(ids[:quick_expected])
-    if any(row["donor_id"] not in quick_ids for row in examples[:quick_expected]):
-        raise ValueError("quick-64 donors must remain inside quick-64")
-    counts = [0, 0, 0, 0]
-    for row in examples:
-        for item in row.get("qa", []):
-            counts[int(item["answer_index"])] += 1
-    if max(counts) - min(counts) > 1:
-        raise ValueError(f"QA answer positions are not balanced: {counts}")
+        if size == 0:
+            continue
+        if size == 1:
+            raise ValueError("cannot derange singleton split")
+        shift = 1 + stable_seed(seed, label) % (size - 1)
+        result.extend(start + (index + shift) % size for index in range(size))
+    return result
+
+
+def validate_panel(panel: dict[str, Any], *, verify_images: bool = True) -> None:
+    if (
+        panel.get("schema") != PANEL_SCHEMA
+        or panel.get("size") != PANEL_SIZE
+        or panel.get("quick_size") != QUICK_SIZE
+    ):
+        raise ValueError("formal panel schema/size is invalid")
+    if (
+        panel.get("phash_algorithm") != PHASH_ALGORITHM
+        or panel.get("dedup_algorithm") != DEDUP_ALGORITHM
+    ):
+        raise ValueError("panel algorithm fingerprint mismatch")
+    examples = panel.get("examples")
+    if not isinstance(examples, list) or len(examples) != PANEL_SIZE:
+        raise ValueError("formal panel requires exactly 256 examples")
+    approved = panel.get("approved_sources")
+    if not isinstance(approved, dict) or not approved:
+        raise ValueError("panel approved-source snapshot is missing")
+    seen_ids: set[str] = set()
+    quick_ids = {str(row.get("id")) for row in examples[:QUICK_SIZE]}
+    answer_counts = Counter()
+    for index, row in enumerate(examples):
+        candidate, image = _validate_candidate(
+            row["source_record"], index + 1, Path(panel["candidate_manifest"]), approved
+        )
+        if candidate["id"] != row["id"] or row["id"] in seen_ids:
+            raise ValueError("panel source record identity is invalid")
+        seen_ids.add(row["id"])
+        sha = validate_sha256(row["image_sha256"], f"panel row {index}")
+        phash = validate_phash(row["perceptual_hash"], f"panel row {index}")
+        if verify_images and (image_sha256(image) != sha or perceptual_hash(image) != phash):
+            raise ValueError(f"panel row {index}: local image hash mismatch")
+        expected_splits = ["quick-64", "full-256"] if index < QUICK_SIZE else ["full-256"]
+        if row["splits"] != expected_splits or row["donor_id"] == row["id"]:
+            raise ValueError(f"panel row {index}: split/donor invariant failed")
+        if index < QUICK_SIZE and row["donor_id"] not in quick_ids:
+            raise ValueError("quick donor escapes quick-64")
+        if set(row["control_seeds"]) != {"content_shuffle", "position_shuffle"}:
+            raise ValueError("visual control seeds are incomplete")
+        for item in row["qa"]:
+            answer_counts[item["answer_index"]] += 1
+    if set(row["donor_id"] for row in examples) != seen_ids:
+        raise ValueError("donors are not a full derangement")
+    if set(answer_counts.values()) != {128}:
+        raise ValueError("QA answer positions are not exactly balanced")
 
 
 def build_panel(
     candidates_path: Path,
-    reference_paths: list[Path],
+    approved_sources_path: Path,
+    bee_descriptor_path: Path,
+    honey_descriptor_path: Path,
     *,
-    seed: int = DEFAULT_SEED,
-    expected_count: int = PANEL_SIZE,
-    near_distance: int = DEFAULT_NEAR_DISTANCE,
+    seed: int = SEED,
 ) -> dict[str, Any]:
-    if expected_count < 2:
-        raise ValueError("panel requires at least two examples for donor derangement")
-    if not 0 <= near_distance <= 64:
-        raise ValueError("near_distance must be in [0, 64]")
-    formal = expected_count == PANEL_SIZE
-    resolved_references = [path.expanduser().resolve() for path in reference_paths]
-    if formal and (
-        len(resolved_references) != 2 or len(set(resolved_references)) != len(resolved_references)
-    ):
+    registry, approved = _approved_sources(approved_sources_path)
+    references = [
+        _load_reference_descriptor(bee_descriptor_path, "bee"),
+        _load_reference_descriptor(honey_descriptor_path, "clean_honey"),
+    ]
+    indexes = [ReferenceIndex(reference) for reference in references]
+    rows: list[tuple[dict[str, Any], Path, str, str]] = []
+    try:
+        for line, raw in _stream_jsonl(candidates_path):
+            row, image = _validate_candidate(raw, line, candidates_path, approved)
+            sha, phash = image_sha256(image), perceptual_hash(image)
+            if any(index.contains_sha(sha) for index in indexes):
+                raise ValueError(f"candidate line {line}: exact Bee/clean-Honey duplicate")
+            if any(index.within_hamming6(phash) for index in indexes):
+                raise ValueError(f"candidate line {line}: near Bee/clean-Honey duplicate")
+            if any(
+                sha == existing[2] or phash_distance(phash, existing[3]) <= 6 for existing in rows
+            ):
+                raise ValueError(f"candidate line {line}: duplicate within panel")
+            rows.append((row, image, sha, phash))
+    finally:
+        for index in indexes:
+            index.close()
+    if len(rows) != PANEL_SIZE:
         raise ValueError(
-            "formal 256-panel build requires two distinct provided Bee and clean-Honey manifests"
+            f"candidate inventory must contain exactly 256 audited rows; got {len(rows)}"
         )
-    candidates = _load_rows(candidates_path)
-    if len(candidates) != expected_count:
-        raise ValueError(
-            f"candidate inventory must contain exactly {expected_count} rows; got {len(candidates)}. "
-            "No sampling or synthetic fill is allowed."
-        )
-    ref_exact, ref_phash, reference_counts = _reference_hashes(resolved_references)
-    if formal and any(count == 0 for count in reference_counts):
-        raise ValueError("formal Bee and clean-Honey reference manifests must both be non-empty")
-    prepared = []
-    seen_exact: set[str] = set()
-    seen_phash: list[str] = []
-    for index, row in enumerate(candidates):
-        _validate_candidate(row, index)
-        image = _resolve_image(row, candidates_path)
-        if image is None or not image.is_file():
-            raise FileNotFoundError(f"candidate row {index}: local image does not exist: {image}")
-        sha = image_sha256(image)
-        phash = perceptual_hash(image)
-        if sha in ref_exact:
-            raise ValueError(f"candidate row {index}: exact duplicate of Bee/clean-Honey reference")
-        if any(phash_distance(phash, other) <= near_distance for other in ref_phash):
-            raise ValueError(f"candidate row {index}: near duplicate of Bee/clean-Honey reference")
-        if sha in seen_exact:
-            raise ValueError(f"candidate row {index}: exact duplicate within panel")
-        if any(phash_distance(phash, other) <= near_distance for other in seen_phash):
-            raise ValueError(f"candidate row {index}: near duplicate within panel")
-        seen_exact.add(sha)
-        seen_phash.append(phash)
-        prepared.append((row, image, sha, phash))
-
-    # Ordering is independent of source inventory order and Python hash state.
-    prepared.sort(key=lambda item: hashlib.sha256(f"{seed}\0{item[0]['id']}".encode()).hexdigest())
-    n = len(prepared)
-    quick_count = min(QUICK_SIZE, n)
-    donor_indices: list[int] = []
-    for start, count, label in (
-        (0, quick_count, "quick-donor-shift"),
-        (quick_count, n - quick_count, "remainder-donor-shift"),
-    ):
-        if count == 0:
-            continue
-        if count == 1:
-            raise ValueError(f"cannot derange singleton {label} partition")
-        shift = 1 + _stable_seed(seed, label) % (count - 1)
-        donor_indices.extend(start + (offset + shift) % count for offset in range(count))
+    ordered, quick_strata = _stratified_order(rows, seed)
+    donors = _donors(PANEL_SIZE, QUICK_SIZE, seed)
     examples = []
-    for index, (row, image, sha, phash) in enumerate(prepared):
-        caption_tokens = str(row["caption"]).split()
+    for index, (row, image, sha, phash) in enumerate(ordered):
         examples.append(
             {
-                "id": str(row["id"]),
-                "image": str(image.resolve()),
+                "id": row["id"],
+                "image": str(image),
                 "image_sha256": sha,
                 "perceptual_hash": phash,
-                "provenance": row["provenance"],
-                "caption": str(row["caption"]).strip(),
+                "source_record": row,
+                "caption": row["caption"],
                 "qa": _balanced_qa(row["qa"], index, seed),
-                "splits": ["quick-64", "full-256"] if index < quick_count else ["full-256"],
-                "donor_id": str(prepared[donor_indices[index]][0]["id"]),
-                "content_permutation": _permutation(
-                    len(caption_tokens), _stable_seed(seed, row["id"], "content")
-                ),
-                # Fixed 4x4 normalized patch-order control; the actual processor
-                # may map these cells to any native patch grid deterministically.
-                "position_permutation": _permutation(16, _stable_seed(seed, row["id"], "position")),
+                "splits": ["quick-64", "full-256"] if index < QUICK_SIZE else ["full-256"],
+                "donor_id": ordered[donors[index]][0]["id"],
+                "control_seeds": {
+                    "content_shuffle": stable_seed(seed, row["id"], "content"),
+                    "position_shuffle": stable_seed(seed, row["id"], "position"),
+                },
             }
         )
     panel = {
         "schema": PANEL_SCHEMA,
+        "campaign": "visual-next-4m",
         "seed": seed,
-        "size": n,
-        "quick_size": min(QUICK_SIZE, n),
-        "near_duplicate_hamming_threshold": near_distance,
-        "forbidden_sources": sorted(FORBIDDEN_SOURCES),
-        "candidate_manifest": str(candidates_path.expanduser().resolve()),
-        "reference_manifests": [str(path) for path in resolved_references],
+        "size": PANEL_SIZE,
+        "quick_size": QUICK_SIZE,
+        "phash_algorithm": PHASH_ALGORITHM,
+        "dedup_algorithm": DEDUP_ALGORITHM,
+        "candidate_manifest": str(candidates_path.resolve()),
+        "candidate_manifest_sha256": file_sha256(candidates_path),
+        "approved_source_registry": {
+            "path": str(approved_sources_path.resolve()),
+            "sha256": file_sha256(approved_sources_path),
+            "registry_id": registry["registry_id"],
+        },
+        "approved_sources": approved,
+        "reference_indexes": references,
+        "quick_strata_counts": quick_strata,
         "examples": examples,
     }
-    validate_panel(panel, expected_count)
+    validate_panel(panel)
     return panel
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidates", type=Path, required=True)
-    parser.add_argument("--bee-manifest", type=Path, required=True)
-    parser.add_argument("--clean-honey-manifest", type=Path, required=True)
+    parser.add_argument("--approved-sources", type=Path, required=True)
+    parser.add_argument("--bee-reference", type=Path, required=True)
+    parser.add_argument("--clean-honey-reference", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
-    parser.add_argument("--near-distance", type=int, default=DEFAULT_NEAR_DISTANCE)
     args = parser.parse_args()
     panel = build_panel(
         args.candidates,
-        [args.bee_manifest, args.clean_honey_manifest],
-        seed=args.seed,
-        near_distance=args.near_distance,
+        args.approved_sources,
+        args.bee_reference,
+        args.clean_honey_reference,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(panel, indent=2, sort_keys=True) + "\n")
-    print(f"wrote sealed panel: {args.output} ({PANEL_SIZE} examples; quick={QUICK_SIZE})")
 
 
 if __name__ == "__main__":
