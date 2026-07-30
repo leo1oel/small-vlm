@@ -86,47 +86,30 @@ case "${CAMPAIGN_MODE}" in
     ;;
   resume-continue)
     contains_config "${CONFIG_NAME}" || { echo "unsupported presmoke config" >&2; exit 2; }
+    [[ "${RESTART}" -eq 0 ]] || {
+      echo "resume-continue requeue/restart is blocked pending same-job recovery design" >&2
+      exit 2
+    }
     RUN_DIR="${VISUAL_NEXT_OUTPUT_ROOT}/resume/${CONFIG_NAME}"
     resume_checkpoint="${RUN_DIR}/checkpoint-10"
     validate_checkpoint "${resume_checkpoint}" 10
+    [[ ! -e "${RUN_DIR}/checkpoint-20" ]] || {
+      echo "refusing resume-continue: checkpoint-20 already exists or is partial" >&2
+      exit 2
+    }
+    transition_claim="${RUN_DIR}/.claim-checkpoint-10-to-20"
+    mkdir "${transition_claim}" || {
+      echo "refusing duplicate checkpoint-10 to checkpoint-20 transition" >&2
+      exit 2
+    }
+    printf '%s\n' "${SLURM_JOB_ID}" > "${transition_claim}/job-id.txt"
     overrides+=(trainer.max_steps=20 trainer.save_strategy=steps trainer.save_steps=10
       trainer.milestone_save_steps=[] trainer.save_total_limit=null trainer.save_only_model=false
       trainer.resume_from_checkpoint="${resume_checkpoint}" trainer.report_to=none)
     ;;
   formal)
-    [[ "${CONFIG_NAME}" == exp-visual-next-*-s1-sealed ]] || {
-      echo "formal mode requires a separately sealed *-s1-sealed config" >&2; exit 2
-    }
-    SEALED_CONFIG="src/vlm/config/${CONFIG_NAME}.yaml"
-    SEALED_SIGNATURE="devtools/visual_next_formal.sha256"
-    [[ -f "${SEALED_CONFIG}" && -f "${SEALED_SIGNATURE}" ]] || {
-      echo "formal launch blocked: sealed config/signature does not exist" >&2; exit 2
-    }
-    sha256sum --check --status "${SEALED_SIGNATURE}" || {
-      echo "formal launch blocked: sealed signature mismatch" >&2; exit 2
-    }
-    [[ -z "$(git status --porcelain)" ]] || {
-      echo "formal runs require a clean git tree" >&2; exit 2
-    }
-    : "${VISUAL_NEXT_QUOTA_VERIFIED_TIB:?formal mode requires verified quota in TiB}"
-    awk -v quota="${VISUAL_NEXT_QUOTA_VERIFIED_TIB}" 'BEGIN { exit !(quota + 0 >= 1.5) }' || {
-      echo "formal retention needs ~1.12 TiB; verified quota must be >=1.5 TiB" >&2; exit 2
-    }
-    RUN_DIR="${VISUAL_NEXT_OUTPUT_ROOT}/formal/${CONFIG_NAME}"
-    if [[ "${RESTART}" -gt 0 && -z "${RESUME_CHECKPOINT:-}" ]]; then
-      echo "formal automatic requeue is blocked pending sealed newest-complete selection; set an explicit validated RESUME_CHECKPOINT" >&2
-      exit 2
-    fi
-    if [[ -n "${RESUME_CHECKPOINT:-}" ]]; then
-      resume_checkpoint="${RESUME_CHECKPOINT}"
-      step="${resume_checkpoint##*/checkpoint-}"
-      [[ "${step}" =~ ^[1-9][0-9]*$ ]] || { echo "rejecting checkpoint-0/nonpositive resume" >&2; exit 2; }
-      validate_checkpoint "${resume_checkpoint}" "${step}"
-      overrides+=(trainer.resume_from_checkpoint="${resume_checkpoint}")
-    else
-      mkdir -p "$(dirname "${RUN_DIR}")"
-      mkdir "${RUN_DIR}" # atomic formal initial creation
-    fi
+    echo "formal launch disabled pending sealed config + launcher + panel/provenance + quota manifest" >&2
+    exit 2
     ;;
   *) echo "CAMPAIGN_MODE must be smoke|resume-create|resume-continue|formal" >&2; exit 2 ;;
 esac

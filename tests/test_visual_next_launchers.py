@@ -38,8 +38,8 @@ def test_campaign_modes_are_isolated_and_formal_is_fail_closed():
     assert "trainer.max_steps=10 trainer.save_strategy=steps trainer.save_steps=10" in CAMPAIGN
     assert 'resume_checkpoint="${RUN_DIR}/checkpoint-10"' in CAMPAIGN
     assert "trainer.max_steps=20 trainer.save_strategy=steps trainer.save_steps=10" in CAMPAIGN
-    assert "visual_next_formal.sha256" in CAMPAIGN
-    assert "formal launch blocked: sealed config/signature does not exist" in CAMPAIGN
+    assert "formal launch disabled pending sealed config + launcher + panel/provenance" in CAMPAIGN
+    assert "visual_next_formal.sha256" not in CAMPAIGN
     assert 'mkdir "${RUN_DIR}"' in CAMPAIGN
     assert 'mkdir "${ATTEMPT_DIR}"' in CAMPAIGN
     assert 'mkdir -p "${ATTEMPT_DIR}"' not in CAMPAIGN
@@ -48,7 +48,10 @@ def test_campaign_modes_are_isolated_and_formal_is_fail_closed():
 def test_resume_validation_rejects_checkpoint_zero_and_requires_complete_world4_state():
     assert "validate_visual_next_checkpoint.py" in CAMPAIGN
     assert "--world-size 4" in CAMPAIGN
-    assert "formal automatic requeue is blocked" in CAMPAIGN
+    assert "resume-continue requeue/restart is blocked" in CAMPAIGN
+    assert ".claim-checkpoint-10-to-20" in CAMPAIGN
+    assert "checkpoint-20 already exists or is partial" in CAMPAIGN
+    assert 'printf \'%s\\n\' "${SLURM_JOB_ID}" > "${transition_claim}/job-id.txt"' in CAMPAIGN
 
 
 def _synthetic_checkpoint(root: Path, step: int = 10) -> Path:
@@ -57,14 +60,36 @@ def _synthetic_checkpoint(root: Path, step: int = 10) -> Path:
     ds_state.mkdir(parents=True)
     (checkpoint / "config.json").write_text("{}")
     (checkpoint / "trainer_state.json").write_text(f'{{"global_step": {step}}}')
-    for name in ("training_args.bin", "model.safetensors"):
-        (checkpoint / name).touch()
+    (checkpoint / "training_args.bin").write_bytes(b"training-args")
+    (checkpoint / "model.safetensors").write_bytes(b"model-weights")
     (checkpoint / "latest").write_text(f"global_step{step}")
-    (ds_state / "mp_rank_00_model_states.pt").touch()
+    torch.save(
+        {
+            "module": {},
+            "global_steps": step,
+            "dp_world_size": 4,
+            "mp_world_size": 1,
+            "lr_scheduler": {"last_epoch": step},
+        },
+        ds_state / "mp_rank_00_model_states.pt",
+    )
     for rank in range(4):
-        (ds_state / f"bf16_zero_pp_rank_{rank}_mp_rank_00_optim_states.pt").touch()
-        (checkpoint / f"rng_state_{rank}.pth").touch()
-        (checkpoint / f"energon_state_rank{rank}.pt").touch()
+        (ds_state / f"bf16_zero_pp_rank_{rank}_mp_rank_00_optim_states.pt").write_bytes(
+            b"optimizer"
+        )
+        torch.save(
+            {"python": (3, (), None), "numpy": ("MT19937",), "cpu": torch.zeros(1)},
+            checkpoint / f"rng_state_{rank}.pth",
+        )
+        torch.save(
+            {
+                "loader_state": {"rank": rank},
+                "world_size": 4,
+                "num_workers": 8,
+                "cumulative_local_samples": 12,
+            },
+            checkpoint / f"energon_state_rank{rank}.pt",
+        )
     return checkpoint
 
 
@@ -96,6 +121,81 @@ def test_incomplete_zero2_checkpoint_rejected(tmp_path, missing):
 def test_checkpoint_zero_rejected(tmp_path):
     with pytest.raises(ValueError, match="positive"):
         validate_checkpoint(tmp_path / "checkpoint-0", expected_step=0)
+
+
+@pytest.mark.parametrize(
+    "artifact",
+    [
+        "config.json",
+        "trainer_state.json",
+        "training_args.bin",
+        "latest",
+        "model.safetensors",
+        "global_step10/mp_rank_00_model_states.pt",
+        "global_step10/bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt",
+        "rng_state_0.pth",
+        "energon_state_rank0.pt",
+    ],
+)
+def test_zero_byte_or_truncated_checkpoint_artifact_rejected(tmp_path, artifact):
+    checkpoint = _synthetic_checkpoint(tmp_path)
+    (checkpoint / artifact).write_bytes(b"")
+    with pytest.raises(ValueError, match="incomplete"):
+        validate_checkpoint(checkpoint, expected_step=10)
+
+
+def test_unreadable_small_payload_and_wrong_energon_topology_rejected(tmp_path):
+    checkpoint = _synthetic_checkpoint(tmp_path)
+    (checkpoint / "rng_state_2.pth").write_bytes(b"truncated")
+    with pytest.raises(ValueError, match="unreadable rank-2 RNG"):
+        validate_checkpoint(checkpoint, expected_step=10)
+
+    checkpoint = _synthetic_checkpoint(tmp_path / "other")
+    torch.save(
+        {
+            "loader_state": {},
+            "world_size": 2,
+            "num_workers": 8,
+            "cumulative_local_samples": 0,
+        },
+        checkpoint / "energon_state_rank1.pt",
+    )
+    with pytest.raises(ValueError, match="topology mismatch"):
+        validate_checkpoint(checkpoint, expected_step=10)
+
+
+@pytest.mark.parametrize(
+    ("key", "value", "match"),
+    [
+        ("global_steps", 9, "global_steps"),
+        ("dp_world_size", 2, "dp_world_size"),
+        ("mp_world_size", 2, "mp_world_size"),
+        ("lr_scheduler", None, "scheduler"),
+    ],
+)
+def test_model_state_metadata_must_match_step_world_and_scheduler(tmp_path, key, value, match):
+    checkpoint = _synthetic_checkpoint(tmp_path)
+    state_path = checkpoint / "global_step10/mp_rank_00_model_states.pt"
+    state = torch.load(state_path, weights_only=True)
+    state[key] = value
+    torch.save(state, state_path)
+    with pytest.raises(ValueError, match=match):
+        validate_checkpoint(checkpoint, expected_step=10)
+
+
+def test_model_index_requires_every_nonempty_referenced_shard(tmp_path):
+    checkpoint = _synthetic_checkpoint(tmp_path)
+    (checkpoint / "model.safetensors").unlink()
+    index = checkpoint / "model.safetensors.index.json"
+    index.write_text(
+        '{"weight_map":{"a":"model-00001-of-00002.safetensors",'
+        '"b":"model-00002-of-00002.safetensors"}}'
+    )
+    (checkpoint / "model-00001-of-00002.safetensors").write_bytes(b"shard-one")
+    with pytest.raises(ValueError, match="model shard referenced"):
+        validate_checkpoint(checkpoint, expected_step=10)
+    (checkpoint / "model-00002-of-00002.safetensors").write_bytes(b"shard-two")
+    validate_checkpoint(checkpoint, expected_step=10)
 
 
 def test_probe_is_one_gpu_no_zero_gradient_only():
