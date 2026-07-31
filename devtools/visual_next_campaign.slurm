@@ -124,7 +124,7 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export MASTER_ADDR="$(hostname)"
 export MASTER_PORT="$((20000 + SLURM_JOB_ID % 20000))"
 export RDZV_ID="visual-next-${SLURM_JOB_ID}-${RESTART}"
-export ATTEMPT_DIR
+export ATTEMPT_DIR RUN_DIR
 
 # Immutable per-attempt audit: metadata hashes plus tar name/size/mtime identity,
 # never a hash of the hundreds of GiB of tar payloads.

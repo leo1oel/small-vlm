@@ -218,6 +218,7 @@ def test_probe_is_one_gpu_no_zero_gradient_only():
 def test_campaign_audits_unique_gpus_and_dataset_identity():
     assert CAMPAIGN.count("--gpus-per-task=h200:1") == 2
     assert "--gpus-per-task=1" not in CAMPAIGN
+    assert "export ATTEMPT_DIR RUN_DIR" in CAMPAIGN
     assert "uuid-rank{rank}.txt" in CAMPAIGN
     assert "len(set(uuids)) == 4" in CAMPAIGN
     assert "tar-shards.tsv" in CAMPAIGN and "tar-shards.sha256" in CAMPAIGN
