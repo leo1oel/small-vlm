@@ -216,8 +216,12 @@ def test_probe_is_one_gpu_no_zero_gradient_only():
 
 
 def test_campaign_audits_unique_gpus_and_dataset_identity():
-    assert CAMPAIGN.count("--gpus-per-task=h200:1") == 2
-    assert "--gpus-per-task=1" not in CAMPAIGN
+    assert CAMPAIGN.count("--gpus=h200:4") >= 3
+    assert "--standalone --nproc_per_node=4" in CAMPAIGN
+    assert 'rank = int(os.environ["LOCAL_RANK"])' in CAMPAIGN
+    assert 'torch.cuda.set_device(rank)' in CAMPAIGN
+    assert 'taskset -pc "${cpus}" $$' in CAMPAIGN
+    assert 'HF_HOME must be an absolute cache outside HOME' in CAMPAIGN
     assert "export ATTEMPT_DIR RUN_DIR" in CAMPAIGN
     assert "uuid-rank{rank}.txt" in CAMPAIGN
     assert "len(set(uuids)) == 4" in CAMPAIGN

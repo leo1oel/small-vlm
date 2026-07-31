@@ -38,6 +38,11 @@ export MSC_CONFIG=/dev/null
 : "${CONFIG_NAME:?set one visual-next arm config name}"
 : "${VLM_STAGE1_WDS:?set the absolute local OneVision-1.5 Mid-Training WDS directory}"
 : "${VISUAL_NEXT_OUTPUT_ROOT:?set the campaign output root}"
+: "${HF_HOME:?set an absolute persistent Hugging Face cache outside HOME}"
+[[ "${HF_HOME}" = /* && "${HF_HOME}" != "${HOME}" && "${HF_HOME}" != "${HOME}"/* ]] || {
+  echo "HF_HOME must be an absolute cache outside HOME" >&2
+  exit 2
+}
 [[ "${VLM_STAGE1_WDS}" = /* && -d "${VLM_STAGE1_WDS}" ]] || {
   echo "VLM_STAGE1_WDS must be an existing absolute directory" >&2
   exit 2
@@ -151,10 +156,9 @@ else
   : > "${ATTEMPT_DIR}/nv-meta-sha256.txt"
 fi
 printf '%s\n' "${VLM_STAGE1_WDS}" > "${ATTEMPT_DIR}/data-path.txt"
-printf '%q ' srun --kill-on-bad-exit=1 --ntasks=4 --gpus-per-task=h200:1 --cpus-per-task=8 \
-  --cpu-bind=cores python -m torch.distributed.run --nnodes=4 --nproc_per_node=1 \
-  --rdzv_backend=c10d --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" \
-  --rdzv-id="${RDZV_ID}" -m vlm -cn "${CONFIG_NAME}" \
+printf '%q ' srun --kill-on-bad-exit=1 --ntasks=1 --gpus=h200:4 --cpus-per-task=32 \
+  --cpu-bind=cores python -m torch.distributed.run --standalone --nproc_per_node=4 \
+  -m vlm -cn "${CONFIG_NAME}" \
   trainer.output_dir="${RUN_DIR}" hydra.run.dir="${RUN_DIR}/hydra-${SLURM_JOB_ID}-${RESTART}" \
   "${overrides[@]}" > "${ATTEMPT_DIR}/command.txt"
 printf '\n' >> "${ATTEMPT_DIR}/command.txt"
@@ -163,20 +167,33 @@ python -m vlm -cn "${CONFIG_NAME}" --cfg job "${overrides[@]}" \
 
 echo "mode=${CAMPAIGN_MODE} config=${CONFIG_NAME} run=${RUN_DIR} attempt=${ATTEMPT_DIR}"
 echo "rdzv=${MASTER_ADDR}:${MASTER_PORT}/${RDZV_ID} data=${VLM_STAGE1_WDS}"
-srun --kill-on-bad-exit=1 --ntasks=4 --gpus-per-task=h200:1 --cpus-per-task=8 \
-  --cpu-bind=cores bash -c '
+srun --kill-on-bad-exit=1 --ntasks=1 --gpus=h200:4 --cpus-per-task=32 \
+  --cpu-bind=cores python -m torch.distributed.run --standalone --nproc_per_node=4 \
+  --no_python bash -c '
+  rank="${LOCAL_RANK}"
+  cpus="$(python - <<"PY"
+import os
+
+rank = int(os.environ["LOCAL_RANK"])
+affinity = sorted(os.sched_getaffinity(0))
+assert len(affinity) == 32, affinity
+print(",".join(map(str, affinity[rank * 8 : (rank + 1) * 8])))
+PY
+)"
+  taskset -pc "${cpus}" $$ >/dev/null
   python - <<"PY"
 import os
 import pathlib
 import time
 import torch
 
-rank = int(os.environ["SLURM_PROCID"])
+rank = int(os.environ["LOCAL_RANK"])
 affinity = sorted(os.sched_getaffinity(0))
 assert len(affinity) == 8, f"rank {rank}: expected 8 CPUs, got {affinity}"
 visible = os.environ.get("CUDA_VISIBLE_DEVICES", "")
-assert torch.cuda.device_count() == 1, f"rank {rank}: visible={visible!r} count={torch.cuda.device_count()}"
-device = torch.cuda.current_device()
+assert torch.cuda.device_count() == 4, f"rank {rank}: visible={visible!r} count={torch.cuda.device_count()}"
+torch.cuda.set_device(rank)
+device = rank
 props = torch.cuda.get_device_properties(device)
 host = os.uname().nodename
 print(f"preflight host={host} rank={rank} cpus={affinity} visible={visible} "
@@ -202,9 +219,6 @@ else:
     while not marker.exists() and time.time() < deadline: time.sleep(0.1)
     assert marker.exists(), "rank 0 did not verify CPU affinities"
 PY
-  exec python -u -m torch.distributed.run --nnodes=4 --nproc_per_node=1 \
-    --node_rank="${SLURM_PROCID}" --rdzv_backend=c10d \
-    --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" --rdzv-id="${RDZV_ID}" \
-    -m vlm -cn "${CONFIG_NAME}" trainer.output_dir="${RUN_DIR}" \
+  exec python -u -m vlm -cn "${CONFIG_NAME}" trainer.output_dir="${RUN_DIR}" \
     hydra.run.dir="${RUN_DIR}/hydra-${SLURM_JOB_ID}-${SLURM_RESTART_COUNT:-0}" "$@"
 ' _ "${overrides[@]}"
