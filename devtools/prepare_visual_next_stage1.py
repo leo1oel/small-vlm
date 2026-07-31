@@ -14,6 +14,7 @@ import os
 import subprocess
 import tarfile
 import tempfile
+import time
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -134,21 +135,31 @@ def source_identity(entry: dict[str, Any], manifest_sha: str) -> str:
 def download_source(entry: dict[str, Any], destination: Path) -> None:
     url = hf_hub_url(REPO_ID, entry["path"], repo_type="dataset", revision=REVISION)
     partial = destination.with_suffix(".part")
-    digest, size = hashlib.sha256(), 0
-    with requests.get(url, stream=True, timeout=(30, 300)) as response:
-        response.raise_for_status()
-        with partial.open("wb") as stream:
-            for block in response.iter_content(8 << 20):
-                if block:
-                    stream.write(block)
-                    digest.update(block)
-                    size += len(block)
-            stream.flush()
-            os.fsync(stream.fileno())
-    if size != entry["size"] or digest.hexdigest() != entry["sha256"]:
+    for attempt in range(3):
         partial.unlink(missing_ok=True)
-        raise RuntimeError(f"download size/hash mismatch for {entry['path']}")
-    partial.replace(destination)
+        digest, size = hashlib.sha256(), 0
+        try:
+            with requests.get(url, stream=True, timeout=(30, 300)) as response:
+                response.raise_for_status()
+                with partial.open("wb") as stream:
+                    for block in response.iter_content(8 << 20):
+                        if block:
+                            stream.write(block)
+                            digest.update(block)
+                            size += len(block)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+            if size != entry["size"] or digest.hexdigest() != entry["sha256"]:
+                raise RuntimeError(f"download size/hash mismatch for {entry['path']}")
+            partial.replace(destination)
+            return
+        except (RuntimeError, requests.RequestException) as error:
+            partial.unlink(missing_ok=True)
+            if attempt == 2:
+                raise RuntimeError(
+                    f"download failed after 3 attempts for {entry['path']}"
+                ) from error
+            time.sleep(2**attempt)
 
 
 def encode_row(row: dict[str, Any]) -> tuple[bytes, str] | None:

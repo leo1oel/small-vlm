@@ -5,6 +5,7 @@ import tarfile
 from pathlib import Path
 
 import pytest
+import requests
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
@@ -74,6 +75,42 @@ def test_resume_identity_binds_manifest_and_source():
     assert source_identity(entry, "b" * 64) == source_identity(dict(entry), "b" * 64)
     assert source_identity(entry, "b" * 64) != source_identity(entry, "c" * 64)
     assert source_identity(entry, "b" * 64) != source_identity({**entry, "size": 8}, "b" * 64)
+
+
+def test_download_retries_interrupted_stream_from_scratch(tmp_path: Path, monkeypatch):
+    payload = b"complete-payload"
+    entry = {
+        "path": "p/0.parquet",
+        "size": len(payload),
+        "sha256": prepare.hashlib.sha256(payload).hexdigest(),
+    }
+    calls = 0
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def raise_for_status(self):
+            return None
+
+        def iter_content(self, _size):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                yield b"partial"
+                raise requests.exceptions.ChunkedEncodingError("interrupted")
+            yield payload
+
+    monkeypatch.setattr(prepare.requests, "get", lambda *args, **kwargs: Response())
+    monkeypatch.setattr(prepare.time, "sleep", lambda _seconds: None)
+    destination = tmp_path / "source.parquet"
+    prepare.download_source(entry, destination)
+    assert calls == 2
+    assert destination.read_bytes() == payload
+    assert not destination.with_suffix(".part").exists()
 
 
 def _commit_segment(root: Path, entry: dict, manifest_sha: str, rows: list[str]) -> None:
