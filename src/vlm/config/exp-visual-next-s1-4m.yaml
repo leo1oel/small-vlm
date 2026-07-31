@@ -7,11 +7,12 @@ defaults:
   - override hydra/job_logging: rich
   - _self_
 
-# Common 2x2 visual-next campaign recipe. Qwen3-0.6B + native raw-patch
-# connector, ordinary caption CE, and full trainable trunk. This is a PRE-SMOKE
-# topology candidate, not yet a frozen exposure claim: max_steps must be
-# recalibrated once global samples/update is measured. Arms inherit this file and
-# change only observation (clip|native), objective (next_nce|nextlat), run_name.
+# Sealed common 2x2 visual-next campaign recipe. Qwen3-0.6B + native raw-patch
+# connector, ordinary caption CE, and full trainable trunk. The prepared corpus
+# is exactly 4M examples. The 11,676-update budget is an estimated one-pass
+# exposure from the shared 2-H200 smoke measurement (6,852 samples / 20 updates);
+# realized samples_seen is the authoritative exposure ledger. Arms change only
+# observation (clip|native), objective (next_nce|nextlat), and run_name.
 model:
   audio:
     enabled: false
@@ -44,8 +45,7 @@ dataset:
   # Required absolute pre-staged OneVision-1.5 Mid-Training WDS directory.
   # No Bee/Honey or remote fallback is allowed for this Stage-1 campaign.
   wds_path: ${oc.env:VLM_STAGE1_WDS}
-  # Reviewed H200 candidate; measured samples/update will determine the final
-  # common step count rather than extrapolating from a different topology.
+  # Frozen 2-H200 topology used by all four formal arms.
   batch_token_budget: 32000
   num_workers: 8
 
@@ -69,19 +69,19 @@ trainer:
     train_language_model: true
     train_connector: true
     train_vision_model: false
-  # Provisional only: inferred from prior H200 throughput, to be replaced by one
-  # common value frozen from measured global samples/update after smoke.
-  max_steps: 8580
-  warmup_steps: 86
+  # ceil(4,000,000 / (6,852 / 20)); exact prepared-corpus size, approximate
+  # one-pass exposure because token-budgeted batches have variable row counts.
+  max_steps: 11676
+  warmup_steps: 117
   # checkpoint-0 is eval-only. Positive milestones and periodic saves are full,
   # resumable checkpoints; keep max_steps itself in this list whenever the
   # smoke-calibrated final step changes.
-  milestone_save_steps: [0, 100, 250, 8580]
-  # Registered sealed retention contract. Approximately 1.12 TiB across four
-  # arms; formal launch is blocked until >=1.5 TiB quota is verified.
+  milestone_save_steps: [0, 100, 250, 11676]
+  # Full resumable retention at early milestones and every 500 updates.
   save_steps: 500
   save_total_limit: null
   save_only_model: false
+  report_to: none
   from_pretrained: null # clean original Qwen3-0.6B initialization for every arm
   seed: 43
   visual_aux_weight: 0.1

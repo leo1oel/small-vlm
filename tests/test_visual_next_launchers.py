@@ -12,6 +12,7 @@ from vlm.train.grad_probe import GradProbeCallback
 ROOT = Path(__file__).parents[1]
 CAMPAIGN = (ROOT / "devtools/visual_next_campaign.slurm").read_text()
 PROBE = (ROOT / "devtools/visual_next_grad_probe.slurm").read_text()
+FORMAL_CONFIG = (ROOT / "src/vlm/config/exp-visual-next-s1-4m.yaml").read_text()
 
 
 def test_campaign_pins_reviewed_h200_topology_and_runtime():
@@ -23,7 +24,7 @@ def test_campaign_pins_reviewed_h200_topology_and_runtime():
         "#SBATCH --gpus=h200:2",
         "#SBATCH --cpus-per-task=16",
         "#SBATCH --mem=400G",
-        "#SBATCH --time=12:00:00",
+        "#SBATCH --time=16:00:00",
         "module load gcc/13.4.0 cuda/13.0.0",
         "DS_SKIP_CUDA_CHECK=1",
         "srun --kill-on-bad-exit=1",
@@ -31,18 +32,38 @@ def test_campaign_pins_reviewed_h200_topology_and_runtime():
         assert text in CAMPAIGN
 
 
-def test_campaign_modes_are_isolated_and_formal_is_fail_closed():
+def test_campaign_modes_are_isolated_and_formal_is_data_sealed():
     for mode in ("smoke)", "resume-create)", "resume-continue)", "formal)"):
         assert mode in CAMPAIGN
     assert "trainer.max_steps=20 trainer.save_strategy=no" in CAMPAIGN
     assert "trainer.max_steps=10 trainer.save_strategy=steps trainer.save_steps=10" in CAMPAIGN
     assert 'resume_checkpoint="${RUN_DIR}/checkpoint-10"' in CAMPAIGN
     assert "trainer.max_steps=20 trainer.save_strategy=steps trainer.save_steps=10" in CAMPAIGN
-    assert "formal launch disabled pending sealed config + launcher + panel/provenance" in CAMPAIGN
-    assert "visual_next_formal.sha256" not in CAMPAIGN
+    assert 'RUN_DIR="${VISUAL_NEXT_OUTPUT_ROOT}/formal/${CONFIG_NAME}"' in CAMPAIGN
+    assert "validate_formal_data" in CAMPAIGN
+    assert "cd296adb0329920a77513406e98c67c8bc73365f36574a1c72decdd8e7a7518c" in CAMPAIGN
+    assert "8a632cbc1b5d53e1d08430f9919ffcdb6b9d442a49fec460376fd6516b165a88" in CAMPAIGN
+    assert "set(counts.values()) != {1000}" in CAMPAIGN
+    assert "sum(counts.values()) != 4_000_000" in CAMPAIGN
+    assert 'trainer.resume_from_checkpoint="${resume_checkpoint}"' in CAMPAIGN
     assert 'mkdir "${RUN_DIR}"' in CAMPAIGN
     assert 'mkdir "${ATTEMPT_DIR}"' in CAMPAIGN
     assert 'mkdir -p "${ATTEMPT_DIR}"' not in CAMPAIGN
+
+
+def test_formal_config_freezes_measured_one_pass_budget_and_full_saves():
+    for text in (
+        "max_steps: 11676",
+        "warmup_steps: 117",
+        "gradient_accumulation_steps: 3",
+        "milestone_save_steps: [0, 100, 250, 11676]",
+        "save_steps: 500",
+        "save_total_limit: null",
+        "save_only_model: false",
+        "report_to: none",
+    ):
+        assert text in FORMAL_CONFIG
+    assert not (ROOT / "src/vlm/config/exp-visual-next-s1-presmoke.yaml").exists()
 
 
 def test_resume_validation_rejects_checkpoint_zero_and_requires_complete_world2_state():
@@ -246,6 +267,10 @@ def test_campaign_audits_unique_gpus_and_dataset_identity():
     assert "os.sched_setaffinity(os.getppid(), target_cpus)" in CAMPAIGN
     assert "set -euo pipefail" in CAMPAIGN
     assert "HF_HOME must be an absolute cache outside HOME" in CAMPAIGN
+    assert 'XDG_CACHE_HOME="${HF_HOME}/xdg"' in CAMPAIGN
+    assert 'TORCH_HOME="${HF_HOME}/torch"' in CAMPAIGN
+    assert 'TRITON_CACHE_DIR="${HF_HOME}/triton/' in CAMPAIGN
+    assert 'WANDB_CACHE_DIR="${HF_HOME}/wandb"' in CAMPAIGN
     assert "export ATTEMPT_DIR RUN_DIR" in CAMPAIGN
     assert "uuid-rank{rank}.txt" in CAMPAIGN
     assert "len(set(uuids)) == 2" in CAMPAIGN

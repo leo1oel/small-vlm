@@ -8,16 +8,16 @@
 #SBATCH --gpus=h200:2
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=400G
-#SBATCH --time=12:00:00
+#SBATCH --time=16:00:00
 #SBATCH --requeue
 #SBATCH --output=logs/visual_next_%j.log
 #SBATCH --error=logs/visual_next_%j.log
 
-# Two-rank smoke/continuity launcher. CAMPAIGN_MODE is mandatory:
+# Two-rank smoke/continuity/formal launcher. CAMPAIGN_MODE is mandatory:
 #   smoke           isolated 20-step run, no saves
 #   resume-create   fresh isolated run ending with full checkpoint-10
 #   resume-continue validated checkpoint-10 -> checkpoint-20
-#   formal          fail-closed until a separate sealed config/signature exists
+#   formal          sealed 4M OneVision run, with validated requeue resume
 set -euo pipefail
 
 REPO="${SLURM_SUBMIT_DIR:?submit from the repository root}"
@@ -51,14 +51,22 @@ export MSC_CONFIG=/dev/null
   echo "VISUAL_NEXT_OUTPUT_ROOT must be absolute" >&2
   exit 2
 }
+[[ "${VISUAL_NEXT_OUTPUT_ROOT}" != "${HOME}" && "${VISUAL_NEXT_OUTPUT_ROOT}" != "${HOME}"/* ]] || {
+  echo "VISUAL_NEXT_OUTPUT_ROOT must be outside HOME" >&2
+  exit 2
+}
+export XDG_CACHE_HOME="${HF_HOME}/xdg"
+export TORCH_HOME="${HF_HOME}/torch"
+export TRITON_CACHE_DIR="${HF_HOME}/triton/${SLURM_JOB_ID}-${SLURM_RESTART_COUNT:-0}"
+export WANDB_CACHE_DIR="${HF_HOME}/wandb"
 
-PRESMOKE_CONFIGS=(
+CAMPAIGN_CONFIGS=(
   exp-visual-next-c-nce-s1 exp-visual-next-c-nl-s1
   exp-visual-next-n-nce-s1 exp-visual-next-n-nl-s1
 )
 contains_config() {
   local candidate
-  for candidate in "${PRESMOKE_CONFIGS[@]}"; do
+  for candidate in "${CAMPAIGN_CONFIGS[@]}"; do
     [[ "$1" == "${candidate}" ]] && return 0
   done
   return 1
@@ -69,6 +77,34 @@ validate_checkpoint() {
     echo "checkpoint must be inside ${RUN_DIR}" >&2; return 1
   }
   python devtools/validate_visual_next_checkpoint.py "${checkpoint}" "${expected_step}" --world-size 2
+}
+validate_formal_data() {
+  local data_root="/gpfs/scrubbed/jiawei/visual-next-onevision-stage1-4m"
+  local manifest_sha="cd296adb0329920a77513406e98c67c8bc73365f36574a1c72decdd8e7a7518c"
+  local complete_sha="8a632cbc1b5d53e1d08430f9919ffcdb6b9d442a49fec460376fd6516b165a88"
+  [[ "$(realpath "${VLM_STAGE1_WDS}")" == "$(realpath "${data_root}/train-wds")" ]] || {
+    echo "formal data must be the sealed OneVision 4M train-wds" >&2; return 1
+  }
+  [[ ! -e "${data_root}/.finalizing" ]] || {
+    echo "formal data finalizer is still active" >&2; return 1
+  }
+  echo "${manifest_sha}  ${data_root}/source-manifest.json" | sha256sum -c -
+  echo "${complete_sha}  ${data_root}/COMPLETE.json" | sha256sum -c -
+  python - "${VLM_STAGE1_WDS}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+wds = Path(sys.argv[1])
+expected = {f"{index:05d}.tar" for index in range(4000)}
+actual = {path.name for path in wds.glob("*.tar")}
+if actual != expected or list(wds.glob("*.tar.part")):
+    raise SystemExit("formal WDS must contain exactly 00000.tar through 03999.tar and no partials")
+info = json.loads((wds / ".nv-meta/.info.json").read_text())
+counts = info.get("shard_counts", {})
+if set(counts) != expected or set(counts.values()) != {1000} or sum(counts.values()) != 4_000_000:
+    raise SystemExit("formal Energon index is not exactly 4,000 shards / 4,000,000 samples")
+PY
 }
 
 RESTART="${SLURM_RESTART_COUNT:-0}"
@@ -116,8 +152,21 @@ case "${CAMPAIGN_MODE}" in
       trainer.resume_from_checkpoint="${resume_checkpoint}" trainer.report_to=none)
     ;;
   formal)
-    echo "formal launch disabled pending sealed config + launcher + panel/provenance + quota manifest" >&2
-    exit 2
+    contains_config "${CONFIG_NAME}" || { echo "unsupported formal config" >&2; exit 2; }
+    validate_formal_data
+    RUN_DIR="${VISUAL_NEXT_OUTPUT_ROOT}/formal/${CONFIG_NAME}"
+    if [[ "${RESTART}" -eq 0 ]]; then
+      mkdir -p "$(dirname "${RUN_DIR}")"
+      mkdir "${RUN_DIR}" # atomic initial claim for this arm
+    else
+      [[ -d "${RUN_DIR}" ]] || { echo "formal requeue has no run directory" >&2; exit 2; }
+      latest_step="$(find "${RUN_DIR}" -mindepth 1 -maxdepth 1 -type d -name 'checkpoint-[1-9]*' \
+        -printf '%f\n' | sed 's/^checkpoint-//' | sort -n | tail -1)"
+      [[ -n "${latest_step}" ]] || { echo "formal requeue has no positive checkpoint" >&2; exit 2; }
+      resume_checkpoint="${RUN_DIR}/checkpoint-${latest_step}"
+      validate_checkpoint "${resume_checkpoint}" "${latest_step}"
+      overrides+=(trainer.resume_from_checkpoint="${resume_checkpoint}")
+    fi
     ;;
   *) echo "CAMPAIGN_MODE must be smoke|resume-create|resume-continue|formal" >&2; exit 2 ;;
 esac
@@ -137,6 +186,13 @@ git rev-parse HEAD > "${ATTEMPT_DIR}/git-sha.txt"
 git status --porcelain=v1 > "${ATTEMPT_DIR}/git-status.txt"
 cp uv.lock "${ATTEMPT_DIR}/uv.lock"
 cp devtools/visual_next_campaign.slurm "${ATTEMPT_DIR}/launcher.slurm"
+if [[ "${CAMPAIGN_MODE}" == formal ]]; then
+  data_root="$(dirname "${VLM_STAGE1_WDS}")"
+  cp "${data_root}/COMPLETE.json" "${ATTEMPT_DIR}/COMPLETE.json"
+  cp "${data_root}/source-manifest.json" "${ATTEMPT_DIR}/source-manifest.json"
+  sha256sum "${ATTEMPT_DIR}/COMPLETE.json" "${ATTEMPT_DIR}/source-manifest.json" \
+    > "${ATTEMPT_DIR}/formal-data-sha256.txt"
+fi
 stat -L "${VLM_STAGE1_WDS}" > "${ATTEMPT_DIR}/data-stat.txt"
 find "${VLM_STAGE1_WDS}" -type f \
   \( -name '*.tar' -o -name '*.tar.gz' -o -name '*.tar.zst' \) \
