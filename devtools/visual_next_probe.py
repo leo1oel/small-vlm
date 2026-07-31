@@ -433,6 +433,7 @@ class CollapseBackend(SmallVLMBackend):
         self.checkpoint = checkpoint
         self.objective = str(getattr(self.model.config, "visual_aux_objective", "none"))
         self.observation = str(getattr(self.model.config, "visual_aux_observation", "native"))
+        self.nextlat_delta = bool(getattr(self.model.config, "visual_aux_nextlat_delta", False))
         if self.objective != "nextlat":
             raise ValueError("collapse probe requires a NextLat checkpoint")
         if getattr(self.model, "visual_aux_head", None) is None:
@@ -448,6 +449,9 @@ def transition_controls(
     transition: torch.nn.Module,
     hidden: torch.Tensor,
     observations: torch.Tensor,
+    *,
+    nextlat_delta: bool = False,
+    shuffled_observations: torch.Tensor | None = None,
 ) -> dict[str, float]:
     """Compare NextLat with identity and shuffled/zero-observation counterfactuals."""
     if hidden.ndim != 2 or observations.ndim != 2 or hidden.shape[0] != observations.shape[0]:
@@ -455,36 +459,73 @@ def transition_controls(
     if hidden.shape[0] < 3:
         raise ValueError("collapse controls require at least three image rows")
     current = hidden[:-1]
-    target = hidden[1:].float()
+    next_hidden = hidden[1:].float()
     next_observation = observations[1:].to(current.device, current.dtype)
-    step = getattr(transition, "transition", transition)
+    shuffled_observation = (
+        next_observation.roll(1, dims=0)
+        if shuffled_observations is None
+        else shuffled_observations[1:].to(current.device, current.dtype)
+    )
+    if shuffled_observation.shape != next_observation.shape:
+        raise ValueError("shuffled observations must match the positive observation shape")
+    step = transition.raw_delta if nextlat_delta else getattr(transition, "transition", transition)
     with torch.no_grad():
         prediction = step(current, next_observation).float()
-        shuffled_prediction = step(current, next_observation.roll(1, dims=0)).float()
+        shuffled_prediction = step(current, shuffled_observation).float()
         zero_prediction = step(current, torch.zeros_like(next_observation)).float()
     identity = current.float()
+    raw_target_delta = next_hidden - identity
+    if nextlat_delta:
+        target = raw_target_delta / raw_target_delta.square().mean(
+            -1, keepdim=True
+        ).sqrt().clamp_min(1e-6)
+        baseline = torch.zeros_like(target)
+    else:
+        target = next_hidden
+        baseline = identity
 
     def smooth(left: torch.Tensor) -> float:
         return float(F.smooth_l1_loss(left, target))
 
-    identity_error = smooth(identity)
+    baseline_error = smooth(baseline)
     true_error = smooth(prediction)
-    target_delta = (target - identity).norm(dim=-1)
-    return {
+    target_delta = raw_target_delta.norm(dim=-1)
+    result = {
         "pairs": float(current.shape[0]),
         "true_smooth_l1": true_error,
-        "identity_smooth_l1": identity_error,
         "shuffled_smooth_l1": smooth(shuffled_prediction),
         "zero_smooth_l1": smooth(zero_prediction),
-        "identity_normalized_improvement": 1 - true_error / max(identity_error, 1e-12),
         "target_delta": float(target_delta.mean()),
         "target_relative_delta": float(
             (target_delta / identity.norm(dim=-1).clamp_min(1e-12)).mean()
         ),
-        "predicted_delta": float((prediction - identity).norm(dim=-1).mean()),
+        "predicted_delta": float(
+            prediction.norm(dim=-1).mean()
+            if nextlat_delta
+            else (prediction - identity).norm(dim=-1).mean()
+        ),
         "shuffle_observation_effect": float((prediction - shuffled_prediction).norm(dim=-1).mean()),
         "zero_observation_effect": float((prediction - zero_prediction).norm(dim=-1).mean()),
     }
+    if nextlat_delta:
+        result.update(
+            {
+                "zero_delta_smooth_l1": baseline_error,
+                "normalized_delta_improvement": 1 - true_error / max(baseline_error, 1e-12),
+                "true_target_cosine": float(F.cosine_similarity(prediction, target).mean()),
+                "shuffled_target_cosine": float(
+                    F.cosine_similarity(shuffled_prediction, target).mean()
+                ),
+                "zero_target_cosine": float(F.cosine_similarity(zero_prediction, target).mean()),
+            }
+        )
+        result["true_shuffled_cosine_gap"] = (
+            result["true_target_cosine"] - result["shuffled_target_cosine"]
+        )
+    else:
+        result["identity_smooth_l1"] = baseline_error
+        result["identity_normalized_improvement"] = 1 - true_error / max(baseline_error, 1e-12)
+    return result
 
 
 def _collapse_images(wds_root: Path, count: int) -> list[Image.Image]:
@@ -506,8 +547,7 @@ def _collapse_images(wds_root: Path, count: int) -> list[Image.Image]:
 
 def run_collapse_probe(checkpoint: Path, wds_root: Path, samples: int) -> dict[str, Any]:
     backend = CollapseBackend(checkpoint)
-    controls, rollouts = [], []
-    prediction_means, target_means, hidden_means = [], [], []
+    representations = []
     for image in _collapse_images(wds_root, samples):
         output = backend.processor.image_processor.preprocess([image])
         device = backend.model.device
@@ -515,12 +555,40 @@ def run_collapse_probe(checkpoint: Path, wds_root: Path, samples: int) -> dict[s
         patches = output["pixel_values"][0].to(device, dtype)
         positions = output["image_position_ids"][0].to(device)
         with torch.no_grad():
-            representation = backend._representations(patches, positions)
+            representations.append(backend._representations(patches, positions))
+
+    controls, rollouts = [], []
+    prediction_means, target_means, hidden_means = [], [], []
+    for index, representation in enumerate(representations):
         hidden, observations = representation["hidden"], representation["observations"]
-        controls.append(transition_controls(backend.model.visual_aux_head, hidden, observations))
-        rollouts.append(nextlat_rollout_raw(backend.model.visual_aux_head, hidden, observations))
-        prediction_means.append(representation["prediction"].mean(0).cpu())
-        target_means.append(representation["target"].mean(0).cpu())
+        shuffled_observations = representations[(index + 1) % len(representations)]["observations"]
+        controls.append(
+            transition_controls(
+                backend.model.visual_aux_head,
+                hidden,
+                observations,
+                nextlat_delta=backend.nextlat_delta,
+                shuffled_observations=shuffled_observations,
+            )
+        )
+        if backend.nextlat_delta:
+            current = hidden[:-1]
+            raw_target_delta = hidden[1:].float() - current.float()
+            target = raw_target_delta / raw_target_delta.square().mean(
+                -1, keepdim=True
+            ).sqrt().clamp_min(1e-6)
+            with torch.no_grad():
+                prediction = backend.model.visual_aux_head.raw_delta(
+                    current, observations[1:].to(current.device, current.dtype)
+                ).float()
+        else:
+            rollouts.append(
+                nextlat_rollout_raw(backend.model.visual_aux_head, hidden, observations)
+            )
+            prediction = representation["prediction"]
+            target = representation["target"]
+        prediction_means.append(prediction.mean(0).cpu())
+        target_means.append(target.mean(0).cpu())
         hidden_means.append(hidden.float().mean(0).cpu())
     total_pairs = sum(row["pairs"] for row in controls)
 
@@ -529,14 +597,19 @@ def run_collapse_probe(checkpoint: Path, wds_root: Path, samples: int) -> dict[s
 
     predictions, targets = torch.stack(prediction_means), torch.stack(target_means)
     return {
-        "schema": "small-vlm.visual-next-collapse-probe/v1",
+        "schema": (
+            "small-vlm.visual-next-collapse-probe/v2"
+            if backend.nextlat_delta
+            else "small-vlm.visual-next-collapse-probe/v1"
+        ),
         "checkpoint": str(checkpoint.resolve()),
         "objective": backend.objective,
         "observation": backend.observation,
+        "nextlat_delta": backend.nextlat_delta,
         "images": samples,
         "pairs": int(total_pairs),
         "controls": {key: weighted(key) for key in controls[0] if key != "pairs"},
-        "rollouts": summarize_rollouts(rollouts),
+        "rollouts": {} if backend.nextlat_delta else summarize_rollouts(rollouts),
         "representations": {
             "target_image_means": representation_summary(targets),
             "hidden_image_means": representation_summary(torch.stack(hidden_means)),

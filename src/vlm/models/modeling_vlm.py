@@ -173,6 +173,22 @@ def visual_next_pair_metadata(blocks: list[tuple[int, Tensor]]) -> list[dict[str
     ]
 
 
+def cross_image_observation_derangement(
+    observations: list[Tensor], blocks: list[tuple[int, Tensor]]
+) -> dict[int, int]:
+    """Deterministic cyclic image shuffle within shape-compatible groups."""
+    shape_groups: dict[tuple[int, ...], list[int]] = {}
+    for k, flat_pos in blocks:
+        shape = tuple(observations[k][: flat_pos.numel()].shape)
+        shape_groups.setdefault(shape, []).append(k)
+    return {
+        k: group[(index + 1) % len(group)]
+        for group in shape_groups.values()
+        if len(group) >= 2
+        for index, k in enumerate(group)
+    }
+
+
 class NextLatTransition(nn.Module):
     """Weak train-only d=1 residual state transition."""
 
@@ -188,7 +204,11 @@ class NextLatTransition(nn.Module):
         )
 
     def forward(self, current_hidden: Tensor, next_observation: Tensor) -> Tensor:
-        return current_hidden + self.mlp(torch.cat((current_hidden, next_observation), dim=-1))
+        return current_hidden + self.raw_delta(current_hidden, next_observation)
+
+    def raw_delta(self, current_hidden: Tensor, next_observation: Tensor) -> Tensor:
+        """Predict the transition delta without the legacy residual addition."""
+        return self.mlp(torch.cat((current_hidden, next_observation), dim=-1))
 
     def transition(self, current_hidden: Tensor, next_observation: Tensor) -> Tensor:
         """Reusable evaluator entrypoint; identical to the train-time call."""
@@ -220,6 +240,7 @@ def compute_visual_next_loss(
     observations: list[Tensor],
     blocks: list[tuple[int, Tensor]],
     temperature: float = 0.07,
+    nextlat_delta: bool = False,
 ) -> tuple[Tensor, dict[str, Tensor]]:
     """Compute same-image InfoNCE or d=1 NextLat over strict causal blocks.
 
@@ -246,9 +267,22 @@ def compute_visual_next_loss(
             "target_std",
             "pred_norm",
             "pred_std",
+            "normalized_target_rms",
+            "negative_cosine",
+            "cosine_margin",
+            "regression_loss",
         )
     }
     n_pairs = 0
+    margin_pairs = 0
+    shuffled: dict[int, int] = {}
+    if objective == "nextlat" and nextlat_delta:
+        if not isinstance(head, NextLatTransition):
+            raise TypeError("nextlat_delta requires a NextLatTransition head")
+        # Cyclically derange only blocks whose observations have identical shape.
+        # The already-deterministic block order introduces no RNG or sample-stream
+        # changes, and groups of one simply have no margin term.
+        shuffled = cross_image_observation_derangement(observations, blocks)
     for k, flat_pos in blocks:
         hidden = flat_hidden[flat_pos]
         observation = observations[k][: flat_pos.numel()].to(device)
@@ -292,16 +326,42 @@ def compute_visual_next_loss(
             # Native observations therefore remain graph-connected to the connector;
             # frozen CLIP observations arrive detached from the no-grad teacher.
             target_obs = observation[1:]
-            target_hidden = hidden[1:].detach().float()
-            _, pred = visual_next_representations(
-                head, objective, current, target_obs.to(current.dtype)
-            )
-            pred = pred.float()
-            totals["loss"] += (
+            next_hidden = hidden[1:]
+            target_hidden = next_hidden.detach().float()
+            raw_target_delta = target_hidden - current.detach().float()
+            if nextlat_delta:
+                target_rms = raw_target_delta.square().mean(-1, keepdim=True).sqrt().clamp_min(1e-6)
+                target_hidden = raw_target_delta / target_rms
+                pred = head.raw_delta(current, target_obs.to(current.dtype)).float()
+                totals["normalized_target_rms"] += target_hidden.square().mean(-1).sqrt().sum()
+            else:
+                _, pred = visual_next_representations(
+                    head, objective, current, target_obs.to(current.dtype)
+                )
+                pred = pred.float()
+            regression = (
                 nn.functional.smooth_l1_loss(pred, target_hidden, reduction="none").mean(-1).sum()
             )
-            true_delta = (target_hidden - current.detach().float()).norm(dim=-1)
-            pred_delta = (pred - current.detach().float()).norm(dim=-1)
+            totals["loss"] += regression
+            totals["regression_loss"] += regression
+            if nextlat_delta and k in shuffled:
+                negative_obs = (
+                    observations[shuffled[k]][1 : 1 + count].to(device).detach().to(current.dtype)
+                )
+                negative = head.raw_delta(current.detach(), negative_obs).float()
+                pos_cos = nn.functional.cosine_similarity(pred, target_hidden, dim=-1)
+                neg_cos = nn.functional.cosine_similarity(negative, target_hidden, dim=-1)
+                margin = torch.relu(0.10 - pos_cos + neg_cos)
+                totals["loss"] += margin.sum()
+                totals["negative_cosine"] += neg_cos.sum()
+                totals["cosine_margin"] += margin.sum()
+                margin_pairs += count
+            true_delta = raw_target_delta.norm(dim=-1)
+            pred_delta = (
+                pred.norm(dim=-1)
+                if nextlat_delta
+                else (pred - current.detach().float()).norm(dim=-1)
+            )
             totals["state_delta"] += true_delta.sum()
             totals["pred_delta"] += pred_delta.sum()
             totals["delta_ratio"] += (pred_delta / true_delta.clamp_min(1e-12)).sum()
@@ -328,6 +388,7 @@ def compute_visual_next_loss(
     metrics.update({f"{k}_sum": v.detach() for k, v in totals.items()})
     metrics["loss_sum"] = local_loss_sum.detach()
     metrics["valid_pairs"] = torch.tensor(float(n_pairs), device=device)
+    metrics["margin_pairs"] = torch.tensor(float(margin_pairs), device=device)
     metrics["finite"] = torch.isfinite(loss.detach()).float()
     return loss, metrics
 
@@ -1933,6 +1994,7 @@ def create_dynamic_causal_vlm_class(
                     targets_src or [],
                     blocks,
                     float(getattr(self.config, "visual_aux_temperature", 0.07)),
+                    bool(getattr(self.config, "visual_aux_nextlat_delta", False)),
                 )
                 loss = loss + va_weight * va_loss
                 components["visual_loss_sum"] = va_comps["loss_sum"]
@@ -1951,12 +2013,16 @@ def create_dynamic_causal_vlm_class(
                         "delta_ratio",
                         "true_relative_delta",
                         "pred_relative_delta",
+                        "normalized_target_rms",
+                        "negative_cosine",
+                        "cosine_margin",
                     )
                 )
                 for key in wanted:
                     components[f"{prefix}_{key}_sum"] = va_comps[f"{key}_sum"]
                 if va_objective == "nextlat":
-                    components["nextlat_smoothl1_sum"] = va_comps["loss_sum"]
+                    components["nextlat_smoothl1_sum"] = va_comps["regression_loss_sum"]
+                    components["nextlat_margin_pairs"] = va_comps["margin_pairs"]
                 for key in ("target_norm", "target_std", "pred_norm", "pred_std"):
                     components[f"visual_{key}_sum"] = va_comps[f"{key}_sum"]
                 # The new family is complete here; do not also run legacy NEPA/AIM.

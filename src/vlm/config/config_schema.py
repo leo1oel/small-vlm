@@ -166,6 +166,10 @@ class VisualAuxConfig:
     # Observation stream for next_nce / nextlat. "native" uses the raw-patch
     # connector output; "clip" uses a frozen off-tree CLIP patch teacher.
     observation: str = "native"
+    # Opt-in corrected NextLat objective: regress a unit-RMS full hidden-state
+    # delta and add a deterministic cross-image observation-shuffle margin.
+    # False preserves the legacy residual-state SmoothL1 objective exactly.
+    nextlat_delta: bool = False
     temperature: float = 0.07
     teacher_name: str = "openai/clip-vit-base-patch16"
     teacher_out_size: int = 224

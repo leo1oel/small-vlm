@@ -88,6 +88,30 @@ def test_nextlat_collapse_controls_detect_identity_and_observation_use():
     assert predictive["shuffle_observation_effect"] > 0.0
 
 
+def test_nextlat_delta_collapse_controls_use_normalized_delta_and_cross_image_shuffle():
+    hidden = torch.tensor([[0.0], [1.0], [3.0], [6.0]])
+    observations = torch.tensor([[0.0], [1.0], [1.0], [1.0]])
+    shuffled = torch.tensor([[0.0], [-1.0], [-1.0], [-1.0]])
+
+    class PredictsDelta(torch.nn.Module):
+        def raw_delta(self, _current, observation):
+            return observation
+
+    metrics = transition_controls(
+        PredictsDelta(),
+        hidden,
+        observations,
+        nextlat_delta=True,
+        shuffled_observations=shuffled,
+    )
+    assert metrics["zero_delta_smooth_l1"] > metrics["true_smooth_l1"]
+    assert metrics["normalized_delta_improvement"] > 0
+    assert metrics["true_target_cosine"] == pytest.approx(1.0)
+    assert metrics["shuffled_target_cosine"] == pytest.approx(-1.0)
+    assert metrics["true_shuffled_cosine_gap"] == pytest.approx(2.0)
+    assert "identity_normalized_improvement" not in metrics
+
+
 def test_nce_shortcut_and_caption_degeneration_metrics():
     candidates = torch.eye(4)
     metrics = nce_controls(candidates[1:], candidates, 0.01)

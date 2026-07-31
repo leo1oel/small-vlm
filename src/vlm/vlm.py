@@ -315,6 +315,11 @@ def validate_visual_aux_reload(model_cfg: ModelConfig, loaded_config: Any) -> No
                 str(requested.observation),
                 str(getattr(loaded_config, "visual_aux_observation", "native")),
             )
+        if objective == "nextlat":
+            structural["nextlat_delta"] = (
+                bool(requested.nextlat_delta),
+                bool(getattr(loaded_config, "visual_aux_nextlat_delta", False)),
+            )
         for name, (want, got) in structural.items():
             if want != got:
                 mismatches.append(f"{name} requested={want!r} checkpoint={got!r}")
@@ -487,6 +492,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         # (conversation_version pattern) so reloads rebuild the head.
         config.visual_aux_objective = str(model_cfg.visual_aux.objective)
         config.visual_aux_observation = str(model_cfg.visual_aux.observation)
+        config.visual_aux_nextlat_delta = bool(model_cfg.visual_aux.nextlat_delta)
         config.visual_aux_temperature = float(model_cfg.visual_aux.temperature)
         config.visual_aux_teacher_name = str(model_cfg.visual_aux.teacher_name)
         config.visual_aux_teacher_out_size = int(model_cfg.visual_aux.teacher_out_size)

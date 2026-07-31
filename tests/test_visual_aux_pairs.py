@@ -12,6 +12,7 @@ from vlm.models.modeling_vlm import (
     build_visual_aux_pairs,
     build_visual_next_blocks,
     compute_visual_next_loss,
+    cross_image_observation_derangement,
     prepare_visual_aux_targets,
     visual_next_pair_metadata,
     visual_next_representations,
@@ -202,6 +203,100 @@ def test_nextlat_transition_exact_architecture_and_residual_forward():
     z = torch.randn(2, 3)
     expected = h + transition.mlp(torch.cat((h, z), dim=-1))
     assert torch.allclose(transition.transition(h, z), expected)
+
+
+def test_nextlat_delta_zero_head_predicts_zero_not_identity_and_normalizes_target():
+    head = NextLatTransition(4, 3, 6)
+    for parameter in head.mlp.parameters():
+        torch.nn.init.zeros_(parameter)
+    hidden = torch.tensor([[1.0, 2.0, 3.0, 4.0], [3.0, 6.0, 9.0, 12.0]], requires_grad=True)
+    observation = torch.randn(2, 3, requires_grad=True)
+    loss, metrics = compute_visual_next_loss(
+        head, "nextlat", hidden, [observation], [(0, torch.arange(2))], nextlat_delta=True
+    )
+    assert torch.equal(head.raw_delta(hidden[:1], observation[1:]), torch.zeros(1, 4))
+    assert not torch.equal(head.transition(hidden[:1], observation[1:]), torch.zeros(1, 4))
+    assert metrics["normalized_target_rms"].item() == pytest.approx(1.0)
+    assert torch.isfinite(loss)
+
+
+def test_nextlat_delta_gradient_contract_and_margin_head_gradient():
+    class RecordingTransition(NextLatTransition):
+        negative_inputs: list[tuple[bool, bool]]
+
+        def __init__(self):
+            super().__init__(4, 3, 6)
+            self.negative_inputs = []
+
+        def raw_delta(self, current_hidden, next_observation):
+            self.negative_inputs.append(
+                (current_hidden.requires_grad, next_observation.requires_grad)
+            )
+            return super().raw_delta(current_hidden, next_observation)
+
+    head = RecordingTransition()
+    hidden = torch.randn(6, 4, requires_grad=True)
+    observations = [torch.randn(3, 3, requires_grad=True) for _ in range(2)]
+    blocks = [(0, torch.arange(3)), (1, torch.arange(3, 6))]
+    loss, metrics = compute_visual_next_loss(
+        head, "nextlat", hidden, observations, blocks, nextlat_delta=True
+    )
+    loss.backward()
+    assert metrics["margin_pairs"].item() == 4
+    assert head.negative_inputs == [(True, True), (False, False), (True, True), (False, False)]
+    assert hidden.grad is not None
+    assert hidden.grad[[0, 1, 3, 4]].abs().sum() > 0  # positive current path
+    assert hidden.grad[[2, 5]].abs().sum() == 0  # entire next-state target detached
+    assert all(obs.grad is not None and obs.grad[1:].abs().sum() > 0 for obs in observations)
+    assert all(parameter.grad is not None for parameter in head.parameters())
+
+
+def test_nextlat_delta_scale_invariant_and_zero_delta_finite():
+    head = NextLatTransition(4, 3, 6)
+    hidden = torch.stack((torch.zeros(4), torch.tensor([1.0, -2.0, 3.0, -4.0])))
+    observation = torch.randn(2, 3)
+    _, base = compute_visual_next_loss(
+        head, "nextlat", hidden, [observation], [(0, torch.arange(2))], nextlat_delta=True
+    )
+    _, scaled = compute_visual_next_loss(
+        head,
+        "nextlat",
+        hidden * 7,
+        [observation],
+        [(0, torch.arange(2))],
+        nextlat_delta=True,
+    )
+    assert base["target_norm"] == pytest.approx(scaled["target_norm"])
+    zero_loss, zero = compute_visual_next_loss(
+        head,
+        "nextlat",
+        torch.zeros(2, 4),
+        [observation],
+        [(0, torch.arange(2))],
+        nextlat_delta=True,
+    )
+    assert torch.isfinite(zero_loss) and zero["finite"].item() == 1
+
+
+def test_cross_image_derangement_has_no_identity_and_omits_singleton_shapes():
+    observations = [torch.randn(3, 2), torch.randn(3, 2), torch.randn(4, 2)]
+    blocks = [
+        (0, torch.arange(3)),
+        (1, torch.arange(3, 6)),
+        (2, torch.arange(6, 10)),
+    ]
+    shuffled = cross_image_observation_derangement(observations, blocks)
+    assert shuffled == {0: 1, 1: 0}
+    assert all(source != target for source, target in shuffled.items())
+    _, metrics = compute_visual_next_loss(
+        NextLatTransition(4, 2, 6),
+        "nextlat",
+        torch.randn(4, 4),
+        [observations[2]],
+        [(0, torch.arange(4))],
+        nextlat_delta=True,
+    )
+    assert metrics["margin_pairs"].item() == 0
 
 
 def test_pair_metadata_and_future_patch_perturbation_are_causal():
