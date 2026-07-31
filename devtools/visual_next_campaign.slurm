@@ -33,7 +33,7 @@ export DS_SKIP_CUDA_CHECK=1
 }
 : "${CAMPAIGN_MODE:?smoke|resume-create|resume-continue|formal}"
 : "${CONFIG_NAME:?set one visual-next arm config name}"
-: "${VLM_STAGE1_WDS:?set the absolute local Bee WDS directory}"
+: "${VLM_STAGE1_WDS:?set the absolute local OneVision-1.5 Mid-Training WDS directory}"
 : "${VISUAL_NEXT_OUTPUT_ROOT:?set the campaign output root}"
 [[ "${VLM_STAGE1_WDS}" = /* && -d "${VLM_STAGE1_WDS}" ]] || {
   echo "VLM_STAGE1_WDS must be an existing absolute directory" >&2

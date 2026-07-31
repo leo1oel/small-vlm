@@ -28,7 +28,7 @@ case "${PROBE_FAMILY}" in
   nextlat) CONFIG_NAME=exp-visual-next-probe-nextlat ;;
   *) echo "PROBE_FAMILY must be nce|nextlat" >&2; exit 2 ;;
 esac
-: "${VLM_STAGE1_WDS:?set the absolute local Bee WDS directory}"
+: "${VLM_STAGE1_WDS:?set the absolute local OneVision-1.5 Mid-Training WDS directory}"
 [[ "${VLM_STAGE1_WDS}" = /* && -d "${VLM_STAGE1_WDS}" ]] || exit 2
 : "${VISUAL_NEXT_PROBE_ROOT:?set probe output root}"
 [[ "${VISUAL_NEXT_PROBE_ROOT}" = /* ]] || {

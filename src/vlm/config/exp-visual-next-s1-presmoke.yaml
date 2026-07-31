@@ -3,7 +3,7 @@ defaults:
   - model: qwen3-0.6b-unified
   - trainer: pretrain
   - inference: default
-  - dataset: energon-bee-stage2-wds
+  - dataset: energon-onevision15-mid-caption-wds
   - override hydra/job_logging: rich
   - _self_
 
@@ -41,8 +41,8 @@ model:
     mode: none
 
 dataset:
-  # Required absolute pre-staged Bee WDS directory; launchers must set this.
-  # No remote fallback is allowed for the formal campaign.
+  # Required absolute pre-staged OneVision-1.5 Mid-Training WDS directory.
+  # No Bee/Honey or remote fallback is allowed for this Stage-1 campaign.
   wds_path: ${oc.env:VLM_STAGE1_WDS}
   # Reviewed H200 candidate; measured samples/update will determine the final
   # common step count rather than extrapolating from a different topology.
