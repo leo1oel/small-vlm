@@ -4,9 +4,9 @@
 #SBATCH --account=video
 #SBATCH --qos=normal
 #SBATCH --nodes=1
-#SBATCH --ntasks=4
-#SBATCH --gpus-per-task=1
-#SBATCH --cpus-per-task=8
+#SBATCH --ntasks=1
+#SBATCH --gpus=h200:4
+#SBATCH --cpus-per-task=32
 #SBATCH --mem=700G
 #SBATCH --time=12:00:00
 #SBATCH --requeue
