@@ -5,15 +5,15 @@
 #SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gpus=h200:4
-#SBATCH --cpus-per-task=32
-#SBATCH --mem=700G
+#SBATCH --gpus=h200:2
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=400G
 #SBATCH --time=12:00:00
 #SBATCH --requeue
 #SBATCH --output=logs/visual_next_%j.log
 #SBATCH --error=logs/visual_next_%j.log
 
-# Four-rank smoke/continuity launcher. CAMPAIGN_MODE is mandatory:
+# Two-rank smoke/continuity launcher. CAMPAIGN_MODE is mandatory:
 #   smoke           isolated 20-step run, no saves
 #   resume-create   fresh isolated run ending with full checkpoint-10
 #   resume-continue validated checkpoint-10 -> checkpoint-20
@@ -68,7 +68,7 @@ validate_checkpoint() {
   [[ "${checkpoint}" == "${RUN_DIR}"/checkpoint-* ]] || {
     echo "checkpoint must be inside ${RUN_DIR}" >&2; return 1
   }
-  python devtools/validate_visual_next_checkpoint.py "${checkpoint}" "${expected_step}" --world-size 4
+  python devtools/validate_visual_next_checkpoint.py "${checkpoint}" "${expected_step}" --world-size 2
 }
 
 RESTART="${SLURM_RESTART_COUNT:-0}"
@@ -156,8 +156,8 @@ else
   : > "${ATTEMPT_DIR}/nv-meta-sha256.txt"
 fi
 printf '%s\n' "${VLM_STAGE1_WDS}" > "${ATTEMPT_DIR}/data-path.txt"
-printf '%q ' srun --kill-on-bad-exit=1 --ntasks=1 --gpus=h200:4 --cpus-per-task=32 \
-  --cpu-bind=cores python -m torch.distributed.run --standalone --nproc_per_node=4 \
+printf '%q ' srun --kill-on-bad-exit=1 --ntasks=1 --gpus=h200:2 --cpus-per-task=16 \
+  --cpu-bind=cores python -m torch.distributed.run --standalone --nproc_per_node=2 \
   -m vlm -cn "${CONFIG_NAME}" \
   trainer.output_dir="${RUN_DIR}" hydra.run.dir="${RUN_DIR}/hydra-${SLURM_JOB_ID}-${RESTART}" \
   "${overrides[@]}" > "${ATTEMPT_DIR}/command.txt"
@@ -167,8 +167,8 @@ python -m vlm -cn "${CONFIG_NAME}" --cfg job "${overrides[@]}" \
 
 echo "mode=${CAMPAIGN_MODE} config=${CONFIG_NAME} run=${RUN_DIR} attempt=${ATTEMPT_DIR}"
 echo "rdzv=${MASTER_ADDR}:${MASTER_PORT}/${RDZV_ID} data=${VLM_STAGE1_WDS}"
-srun --kill-on-bad-exit=1 --ntasks=1 --gpus=h200:4 --cpus-per-task=32 \
-  --cpu-bind=cores python -m torch.distributed.run --standalone --nproc_per_node=4 \
+srun --kill-on-bad-exit=1 --ntasks=1 --gpus=h200:2 --cpus-per-task=16 \
+  --cpu-bind=cores python -m torch.distributed.run --standalone --nproc_per_node=2 \
   --no_python bash -c '
   rank="${LOCAL_RANK}"
   cpus="$(python - <<"PY"
@@ -176,7 +176,7 @@ import os
 
 rank = int(os.environ["LOCAL_RANK"])
 affinity = sorted(os.sched_getaffinity(0))
-assert len(affinity) == 32, affinity
+assert len(affinity) == 16, affinity
 print(",".join(map(str, affinity[rank * 8 : (rank + 1) * 8])))
 PY
 )"
@@ -191,7 +191,7 @@ rank = int(os.environ["LOCAL_RANK"])
 affinity = sorted(os.sched_getaffinity(0))
 assert len(affinity) == 8, f"rank {rank}: expected 8 CPUs, got {affinity}"
 visible = os.environ.get("CUDA_VISIBLE_DEVICES", "")
-assert torch.cuda.device_count() == 4, f"rank {rank}: visible={visible!r} count={torch.cuda.device_count()}"
+assert torch.cuda.device_count() == 2, f"rank {rank}: visible={visible!r} count={torch.cuda.device_count()}"
 torch.cuda.set_device(rank)
 device = rank
 props = torch.cuda.get_device_properties(device)
@@ -203,17 +203,17 @@ root = pathlib.Path(os.environ["ATTEMPT_DIR"])
 (root / f"uuid-rank{rank}.txt").write_text(str(props.uuid))
 marker = root / "affinity-ok"
 if rank == 0:
-    affinity_paths = [root / f"affinity-rank{i}.txt" for i in range(4)]
-    uuid_paths = [root / f"uuid-rank{i}.txt" for i in range(4)]
+    affinity_paths = [root / f"affinity-rank{i}.txt" for i in range(2)]
+    uuid_paths = [root / f"uuid-rank{i}.txt" for i in range(2)]
     deadline = time.time() + 60
     paths = affinity_paths + uuid_paths
     while not all(path.exists() for path in paths) and time.time() < deadline: time.sleep(0.1)
     assert all(path.exists() for path in paths), "timed out collecting CPU/GPU identities"
     sets = [set(map(int, path.read_text().split(","))) for path in affinity_paths]
-    assert all(len(cpus) == 8 for cpus in sets) and len(set().union(*sets)) == 32, sets
+    assert all(len(cpus) == 8 for cpus in sets) and len(set().union(*sets)) == 16, sets
     uuids = [path.read_text() for path in uuid_paths]
-    assert len(set(uuids)) == 4, f"GPU UUIDs overlap: {uuids}"
-    marker.write_text("four disjoint 8-core sets and four unique GPU UUIDs verified\n")
+    assert len(set(uuids)) == 2, f"GPU UUIDs overlap: {uuids}"
+    marker.write_text("two disjoint 8-core sets and two unique GPU UUIDs verified\n")
 else:
     deadline = time.time() + 60
     while not marker.exists() and time.time() < deadline: time.sleep(0.1)

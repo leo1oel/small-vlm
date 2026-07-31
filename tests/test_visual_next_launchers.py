@@ -20,9 +20,9 @@ def test_campaign_pins_reviewed_h200_topology_and_runtime():
         "#SBATCH --account=video",
         "#SBATCH --qos=normal",
         "#SBATCH --ntasks=1",
-        "#SBATCH --gpus=h200:4",
-        "#SBATCH --cpus-per-task=32",
-        "#SBATCH --mem=700G",
+        "#SBATCH --gpus=h200:2",
+        "#SBATCH --cpus-per-task=16",
+        "#SBATCH --mem=400G",
         "#SBATCH --time=12:00:00",
         "module load gcc/13.4.0 cuda/13.0.0",
         "DS_SKIP_CUDA_CHECK=1",
@@ -45,9 +45,9 @@ def test_campaign_modes_are_isolated_and_formal_is_fail_closed():
     assert 'mkdir -p "${ATTEMPT_DIR}"' not in CAMPAIGN
 
 
-def test_resume_validation_rejects_checkpoint_zero_and_requires_complete_world4_state():
+def test_resume_validation_rejects_checkpoint_zero_and_requires_complete_world2_state():
     assert "validate_visual_next_checkpoint.py" in CAMPAIGN
-    assert "--world-size 4" in CAMPAIGN
+    assert "--world-size 2" in CAMPAIGN
     assert "resume-continue requeue/restart is blocked" in CAMPAIGN
     assert ".claim-checkpoint-10-to-20" in CAMPAIGN
     assert "checkpoint-20 already exists or is partial" in CAMPAIGN
@@ -216,15 +216,15 @@ def test_probe_is_one_gpu_no_zero_gradient_only():
 
 
 def test_campaign_audits_unique_gpus_and_dataset_identity():
-    assert CAMPAIGN.count("--gpus=h200:4") >= 3
-    assert "--standalone --nproc_per_node=4" in CAMPAIGN
+    assert CAMPAIGN.count("--gpus=h200:2") >= 3
+    assert "--standalone --nproc_per_node=2" in CAMPAIGN
     assert 'rank = int(os.environ["LOCAL_RANK"])' in CAMPAIGN
     assert 'torch.cuda.set_device(rank)' in CAMPAIGN
     assert 'taskset -pc "${cpus}" $$' in CAMPAIGN
     assert 'HF_HOME must be an absolute cache outside HOME' in CAMPAIGN
     assert "export ATTEMPT_DIR RUN_DIR" in CAMPAIGN
     assert "uuid-rank{rank}.txt" in CAMPAIGN
-    assert "len(set(uuids)) == 4" in CAMPAIGN
+    assert "len(set(uuids)) == 2" in CAMPAIGN
     assert "tar-shards.tsv" in CAMPAIGN and "tar-shards.sha256" in CAMPAIGN
     assert "tar-shard-count.txt" in CAMPAIGN
     assert "-printf '%P\\t%s\\t%T@\\n'" in CAMPAIGN
