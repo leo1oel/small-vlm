@@ -170,6 +170,9 @@ class VisualAuxConfig:
     # delta and add a deterministic cross-image observation-shuffle margin.
     # False preserves the legacy residual-state SmoothL1 objective exactly.
     nextlat_delta: bool = False
+    # Diagnostic for corrected NextLat only: stop the positive current-hidden
+    # predictor input while retaining the graph-connected positive observation.
+    nextlat_stop_current: bool = False
     temperature: float = 0.07
     teacher_name: str = "openai/clip-vit-base-patch16"
     teacher_out_size: int = 224

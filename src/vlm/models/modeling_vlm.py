@@ -241,12 +241,15 @@ def compute_visual_next_loss(
     blocks: list[tuple[int, Tensor]],
     temperature: float = 0.07,
     nextlat_delta: bool = False,
+    nextlat_stop_current: bool = False,
 ) -> tuple[Tensor, dict[str, Tensor]]:
     """Compute same-image InfoNCE or d=1 NextLat over strict causal blocks.
 
     NCE is a plain global valid-pair mean (not divided by log candidate count);
     this reduction is fixed across all four campaign arms.
     """
+    if nextlat_stop_current and (objective != "nextlat" or not nextlat_delta):
+        raise ValueError("nextlat_stop_current requires objective=nextlat and nextlat_delta=true")
     device = flat_hidden.device
     totals: dict[str, Tensor] = {
         key: torch.zeros((), dtype=torch.float32, device=device)
@@ -332,7 +335,8 @@ def compute_visual_next_loss(
             if nextlat_delta:
                 target_rms = raw_target_delta.square().mean(-1, keepdim=True).sqrt().clamp_min(1e-6)
                 target_hidden = raw_target_delta / target_rms
-                pred = head.raw_delta(current, target_obs.to(current.dtype)).float()
+                positive_current = current.detach() if nextlat_stop_current else current
+                pred = head.raw_delta(positive_current, target_obs.to(current.dtype)).float()
                 totals["normalized_target_rms"] += target_hidden.square().mean(-1).sqrt().sum()
             else:
                 _, pred = visual_next_representations(
@@ -1995,6 +1999,7 @@ def create_dynamic_causal_vlm_class(
                     blocks,
                     float(getattr(self.config, "visual_aux_temperature", 0.07)),
                     bool(getattr(self.config, "visual_aux_nextlat_delta", False)),
+                    bool(getattr(self.config, "visual_aux_nextlat_stop_current", False)),
                 )
                 loss = loss + va_weight * va_loss
                 components["visual_loss_sum"] = va_comps["loss_sum"]

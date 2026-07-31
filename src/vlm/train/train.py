@@ -415,6 +415,14 @@ def train(
             "trainer.visual_aux_layer must be null for nextlat: the transition target "
             "is the stop-grad final post-norm hidden at position i+1"
         )
+    if bool(getattr(model.config, "visual_aux_nextlat_stop_current", False)) and (
+        va_objective != "nextlat"
+        or not bool(getattr(model.config, "visual_aux_nextlat_delta", False))
+    ):
+        raise ValueError(
+            "model.visual_aux.nextlat_stop_current requires objective=nextlat "
+            "and nextlat_delta=true"
+        )
     if va_objective == "next_nce":
         temperature = float(getattr(model.config, "visual_aux_temperature", 0.07))
         if not math.isfinite(temperature) or temperature <= 0.0:

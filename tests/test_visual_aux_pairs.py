@@ -251,6 +251,42 @@ def test_nextlat_delta_gradient_contract_and_margin_head_gradient():
     assert all(parameter.grad is not None for parameter in head.parameters())
 
 
+def test_nextlat_stop_current_isolates_hidden_but_keeps_observation_and_head_gradients():
+    head = NextLatTransition(4, 3, 6)
+    hidden = torch.randn(6, 4, requires_grad=True)
+    observations = [torch.randn(3, 3, requires_grad=True) for _ in range(2)]
+    loss, metrics = compute_visual_next_loss(
+        head,
+        "nextlat",
+        hidden,
+        observations,
+        [(0, torch.arange(3)), (1, torch.arange(3, 6))],
+        nextlat_delta=True,
+        nextlat_stop_current=True,
+    )
+    loss.backward()
+    assert metrics["margin_pairs"].item() == 4
+    assert hidden.grad is None or hidden.grad.abs().sum() == 0
+    assert all(obs.grad is not None and obs.grad[1:].abs().sum() > 0 for obs in observations)
+    assert all(
+        parameter.grad is not None and parameter.grad.abs().sum() > 0
+        for parameter in head.parameters()
+    )
+
+
+@pytest.mark.parametrize("objective", ["nextlat", "next_nce"])
+def test_nextlat_stop_current_requires_corrected_delta_objective(objective):
+    with pytest.raises(ValueError, match="requires objective=nextlat and nextlat_delta=true"):
+        compute_visual_next_loss(
+            NextLatTransition(4, 3, 6),
+            objective,
+            torch.randn(2, 4),
+            [torch.randn(2, 3)],
+            [(0, torch.arange(2))],
+            nextlat_stop_current=True,
+        )
+
+
 def test_nextlat_delta_scale_invariant_and_zero_delta_finite():
     head = NextLatTransition(4, 3, 6)
     hidden = torch.stack((torch.zeros(4), torch.tensor([1.0, -2.0, 3.0, -4.0])))
@@ -358,3 +394,27 @@ def test_visual_aux_reload_signature_accepts_same_arm():
         visual_aux_teacher_out_size=224,
     )
     validate_visual_aux_reload(requested, loaded)
+
+
+def test_nextlat_stop_current_reload_defaults_false_and_detects_mismatch():
+    legacy = SimpleNamespace(
+        visual_aux_objective="nextlat",
+        visual_aux_observation="native",
+        visual_aux_nextlat_delta=True,
+        visual_aux_head_depth=2,
+        visual_aux_head_hidden=2048,
+    )
+    validate_visual_aux_reload(
+        ModelConfig(
+            name="test", visual_aux=VisualAuxConfig(objective="nextlat", nextlat_delta=True)
+        ),
+        legacy,
+    )
+    requested = ModelConfig(
+        name="test",
+        visual_aux=VisualAuxConfig(
+            objective="nextlat", nextlat_delta=True, nextlat_stop_current=True
+        ),
+    )
+    with pytest.raises(ValueError, match="nextlat_stop_current"):
+        validate_visual_aux_reload(requested, legacy)

@@ -320,6 +320,10 @@ def validate_visual_aux_reload(model_cfg: ModelConfig, loaded_config: Any) -> No
                 bool(requested.nextlat_delta),
                 bool(getattr(loaded_config, "visual_aux_nextlat_delta", False)),
             )
+            structural["nextlat_stop_current"] = (
+                bool(requested.nextlat_stop_current),
+                bool(getattr(loaded_config, "visual_aux_nextlat_stop_current", False)),
+            )
         for name, (want, got) in structural.items():
             if want != got:
                 mismatches.append(f"{name} requested={want!r} checkpoint={got!r}")
@@ -493,6 +497,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.visual_aux_objective = str(model_cfg.visual_aux.objective)
         config.visual_aux_observation = str(model_cfg.visual_aux.observation)
         config.visual_aux_nextlat_delta = bool(model_cfg.visual_aux.nextlat_delta)
+        config.visual_aux_nextlat_stop_current = bool(model_cfg.visual_aux.nextlat_stop_current)
         config.visual_aux_temperature = float(model_cfg.visual_aux.temperature)
         config.visual_aux_teacher_name = str(model_cfg.visual_aux.teacher_name)
         config.visual_aux_teacher_out_size = int(model_cfg.visual_aux.teacher_out_size)
