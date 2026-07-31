@@ -11,12 +11,11 @@
 # CLEANUP_POLICY=strip-empty-think-v1 WDS_ROOT=/gpfs/scrubbed/jiawei/breen06-real/local-data/Honey-Data-1M/train-wds \
 # OUT=/gpfs/scrubbed/$USER/visual-next-ref/clean-honey sbatch devtools/visual_next_wds_index.slurm
 #SBATCH --job-name=vn-ref-index
-#SBATCH --partition=gpu-h200-mig
+#SBATCH --partition=gpu-h200
 #SBATCH --account=video
 #SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gpus=h200_1g.18gb:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=1-00:00:00
