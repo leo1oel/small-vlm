@@ -151,7 +151,7 @@ else
   : > "${ATTEMPT_DIR}/nv-meta-sha256.txt"
 fi
 printf '%s\n' "${VLM_STAGE1_WDS}" > "${ATTEMPT_DIR}/data-path.txt"
-printf '%q ' srun --kill-on-bad-exit=1 --ntasks=4 --gpus-per-task=1 --cpus-per-task=8 \
+printf '%q ' srun --kill-on-bad-exit=1 --ntasks=4 --gpus-per-task=h200:1 --cpus-per-task=8 \
   --cpu-bind=cores python -m torch.distributed.run --nnodes=4 --nproc_per_node=1 \
   --rdzv_backend=c10d --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" \
   --rdzv-id="${RDZV_ID}" -m vlm -cn "${CONFIG_NAME}" \
@@ -163,7 +163,7 @@ python -m vlm -cn "${CONFIG_NAME}" --cfg job "${overrides[@]}" \
 
 echo "mode=${CAMPAIGN_MODE} config=${CONFIG_NAME} run=${RUN_DIR} attempt=${ATTEMPT_DIR}"
 echo "rdzv=${MASTER_ADDR}:${MASTER_PORT}/${RDZV_ID} data=${VLM_STAGE1_WDS}"
-srun --kill-on-bad-exit=1 --ntasks=4 --gpus-per-task=1 --cpus-per-task=8 \
+srun --kill-on-bad-exit=1 --ntasks=4 --gpus-per-task=h200:1 --cpus-per-task=8 \
   --cpu-bind=cores bash -c '
   python - <<"PY"
 import os
