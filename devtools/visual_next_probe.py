@@ -7,14 +7,20 @@ It emits nothing unless every requested panel ID succeeds.
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
+import sys
+import tarfile
 from pathlib import Path
 from typing import Any, Protocol
 
 import torch
+import torch.nn.functional as F
+from PIL import Image
 
+from devtools.breen_probe_common import discrimination_metrics
 from devtools.visual_next_eval import (
     BOOTSTRAP_SAMPLES,
     BOOTSTRAP_SEED,
@@ -29,6 +35,7 @@ from devtools.visual_next_eval import (
     processed_patch_conditions,
     qa_estimands,
     representation_metrics,
+    representation_summary,
     sha256_json,
     summarize_rollouts,
 )
@@ -413,6 +420,150 @@ class SmallVLMBackend:
         }
 
 
+class CollapseBackend(SmallVLMBackend):
+    """Load checkpoint representations without requiring a sealed eval panel."""
+
+    def __init__(self, checkpoint: Path) -> None:
+        os.environ["HF_HUB_OFFLINE"] = "1"
+        os.environ["TRANSFORMERS_OFFLINE"] = "1"
+        from vlm.inference.eval import load_model
+
+        self.model, self.processor, _ = load_model(str(checkpoint), device="cuda")
+        self.model.eval()
+        self.checkpoint = checkpoint
+        self.objective = str(getattr(self.model.config, "visual_aux_objective", "none"))
+        self.observation = str(getattr(self.model.config, "visual_aux_observation", "native"))
+        if self.objective != "nextlat":
+            raise ValueError("collapse probe requires a NextLat checkpoint")
+        if getattr(self.model, "visual_aux_head", None) is None:
+            raise ValueError("checkpoint has no visual_aux_head")
+        if self.observation == "clip":
+            from vlm.vlm import attach_distill_teacher
+
+            attach_distill_teacher(self.model)
+            _verify_offtree_teacher(self.model)
+
+
+def transition_controls(
+    transition: torch.nn.Module,
+    hidden: torch.Tensor,
+    observations: torch.Tensor,
+) -> dict[str, float]:
+    """Compare NextLat with identity and shuffled/zero-observation counterfactuals."""
+    if hidden.ndim != 2 or observations.ndim != 2 or hidden.shape[0] != observations.shape[0]:
+        raise ValueError("hidden and observations must be aligned row matrices")
+    if hidden.shape[0] < 3:
+        raise ValueError("collapse controls require at least three image rows")
+    current = hidden[:-1]
+    target = hidden[1:].float()
+    next_observation = observations[1:].to(current.device, current.dtype)
+    step = getattr(transition, "transition", transition)
+    with torch.no_grad():
+        prediction = step(current, next_observation).float()
+        shuffled_prediction = step(current, next_observation.roll(1, dims=0)).float()
+        zero_prediction = step(current, torch.zeros_like(next_observation)).float()
+    identity = current.float()
+
+    def smooth(left: torch.Tensor) -> float:
+        return float(F.smooth_l1_loss(left, target))
+
+    identity_error = smooth(identity)
+    true_error = smooth(prediction)
+    target_delta = (target - identity).norm(dim=-1)
+    return {
+        "pairs": float(current.shape[0]),
+        "true_smooth_l1": true_error,
+        "identity_smooth_l1": identity_error,
+        "shuffled_smooth_l1": smooth(shuffled_prediction),
+        "zero_smooth_l1": smooth(zero_prediction),
+        "identity_normalized_improvement": 1 - true_error / max(identity_error, 1e-12),
+        "target_delta": float(target_delta.mean()),
+        "target_relative_delta": float(
+            (target_delta / identity.norm(dim=-1).clamp_min(1e-12)).mean()
+        ),
+        "predicted_delta": float((prediction - identity).norm(dim=-1).mean()),
+        "shuffle_observation_effect": float((prediction - shuffled_prediction).norm(dim=-1).mean()),
+        "zero_observation_effect": float((prediction - zero_prediction).norm(dim=-1).mean()),
+    }
+
+
+def _collapse_images(wds_root: Path, count: int) -> list[Image.Image]:
+    shards = sorted(wds_root.glob("*.tar"))
+    if len(shards) < count:
+        raise ValueError(f"need {count} WDS shards, found {len(shards)}")
+    selected = [shards[index * len(shards) // count] for index in range(count)]
+    images = []
+    for shard in selected:
+        with tarfile.open(shard, "r:") as archive:
+            member = next(item for item in archive if item.name.endswith(".img0.png"))
+            stream = archive.extractfile(member)
+            if stream is None:
+                raise ValueError(f"cannot read {member.name} from {shard}")
+            with Image.open(io.BytesIO(stream.read())) as image:
+                images.append(image.convert("RGB").copy())
+    return images
+
+
+def run_collapse_probe(checkpoint: Path, wds_root: Path, samples: int) -> dict[str, Any]:
+    backend = CollapseBackend(checkpoint)
+    controls, rollouts = [], []
+    prediction_means, target_means, hidden_means = [], [], []
+    for image in _collapse_images(wds_root, samples):
+        output = backend.processor.image_processor.preprocess([image])
+        device = backend.model.device
+        dtype = next(backend.model.parameters()).dtype
+        patches = output["pixel_values"][0].to(device, dtype)
+        positions = output["image_position_ids"][0].to(device)
+        with torch.no_grad():
+            representation = backend._representations(patches, positions)
+        hidden, observations = representation["hidden"], representation["observations"]
+        controls.append(transition_controls(backend.model.visual_aux_head, hidden, observations))
+        rollouts.append(nextlat_rollout_raw(backend.model.visual_aux_head, hidden, observations))
+        prediction_means.append(representation["prediction"].mean(0).cpu())
+        target_means.append(representation["target"].mean(0).cpu())
+        hidden_means.append(hidden.float().mean(0).cpu())
+    total_pairs = sum(row["pairs"] for row in controls)
+
+    def weighted(key: str) -> float:
+        return sum(row[key] * row["pairs"] for row in controls) / total_pairs
+
+    predictions, targets = torch.stack(prediction_means), torch.stack(target_means)
+    return {
+        "schema": "small-vlm.visual-next-collapse-probe/v1",
+        "checkpoint": str(checkpoint.resolve()),
+        "objective": backend.objective,
+        "observation": backend.observation,
+        "images": samples,
+        "pairs": int(total_pairs),
+        "controls": {key: weighted(key) for key in controls[0] if key != "pairs"},
+        "rollouts": summarize_rollouts(rollouts),
+        "representations": {
+            "target_image_means": representation_summary(targets),
+            "hidden_image_means": representation_summary(torch.stack(hidden_means)),
+            "prediction_target_discrimination": discrimination_metrics(
+                F.normalize(predictions, dim=-1), F.normalize(targets, dim=-1)
+            ),
+        },
+    }
+
+
+def collapse_main(arguments: list[str]) -> None:
+    parser = argparse.ArgumentParser(description="NextLat checkpoint collapse probe")
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--wds-root", type=Path, required=True)
+    parser.add_argument("--samples", type=int, default=32)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(arguments)
+    if args.samples < 2:
+        raise ValueError("samples must be at least two")
+    result = run_collapse_probe(args.checkpoint, args.wds_root, args.samples)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = args.output.with_suffix(args.output.suffix + ".tmp")
+    temporary.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    temporary.replace(args.output)
+    print(json.dumps(result, indent=2, sort_keys=True), flush=True)
+
+
 def _aggregate_nce(rows: list[dict[str, float]]) -> dict[str, float | int]:
     total = int(sum(row["n_pairs"] for row in rows))
     if total <= 0:
@@ -584,4 +735,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "collapse":
+        collapse_main(sys.argv[2:])
+    else:
+        main()

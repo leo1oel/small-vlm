@@ -22,6 +22,7 @@ from devtools.visual_next_eval import (
     sha256_json,
     summarize_rollouts,
 )
+from devtools.visual_next_probe import transition_controls
 from vlm.models.modeling_vlm import NextLatTransition
 
 
@@ -63,6 +64,28 @@ def test_hook_casts_observation_before_transition_and_checks_head_dtype():
     assert pre.dtype == torch.float32 and post.dtype == torch.float32
     with pytest.raises(ValueError, match="dtype/device"):
         checkpoint_representation_hook(transition.float(), "nextlat", hidden, observation)
+
+
+def test_nextlat_collapse_controls_detect_identity_and_observation_use():
+    hidden = torch.tensor([[0.0], [1.0], [3.0], [6.0]])
+    observations = torch.tensor([[0.0], [1.0], [2.0], [3.0]])
+
+    class Identity(torch.nn.Module):
+        def transition(self, current, _observation):
+            return current
+
+    class UsesObservation(torch.nn.Module):
+        def transition(self, current, observation):
+            return current + observation
+
+    collapsed = transition_controls(Identity(), hidden, observations)
+    predictive = transition_controls(UsesObservation(), hidden, observations)
+    assert collapsed["identity_normalized_improvement"] == 0.0
+    assert collapsed["shuffle_observation_effect"] == 0.0
+    assert predictive["true_smooth_l1"] == 0.0
+    assert predictive["identity_normalized_improvement"] == 1.0
+    assert predictive["shuffled_smooth_l1"] > predictive["true_smooth_l1"]
+    assert predictive["shuffle_observation_effect"] > 0.0
 
 
 def test_nce_shortcut_and_caption_degeneration_metrics():
