@@ -26,6 +26,9 @@ type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
 module load gcc/13.4.0 cuda/13.0.0
 source .venv/bin/activate
 export DS_SKIP_CUDA_CHECK=1
+# This launcher requires an absolute local WDS path. Avoid parsing the Azure MSC
+# profile (and therefore requiring unrelated Azure credentials) for local EPath.
+export MSC_CONFIG=/dev/null
 
 [[ "${GRAD_PROBE:-0}" != 1 ]] || {
   echo "GRAD_PROBE=1 is forbidden here; use visual_next_grad_probe.slurm" >&2

@@ -21,6 +21,9 @@ type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
 module load gcc/13.4.0 cuda/13.0.0
 source .venv/bin/activate
 export DS_SKIP_CUDA_CHECK=1
+# This launcher requires an absolute local WDS path. Avoid parsing the Azure MSC
+# profile (and therefore requiring unrelated Azure credentials) for local EPath.
+export MSC_CONFIG=/dev/null
 
 PROBE_FAMILY="${PROBE_FAMILY:?nce or nextlat}"
 case "${PROBE_FAMILY}" in
