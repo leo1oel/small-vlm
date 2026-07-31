@@ -29,6 +29,9 @@ def safe_save_model_for_hf_trainer(trainer: transformers.Trainer, output_dir: st
         trainer.save_model(output_dir)
         return
 
+    if not trainer.args.should_save:
+        return
+
     state_dict = trainer.model.state_dict()
     cpu_state_dict = {key: value.cpu() for key, value in state_dict.items()}
     del state_dict
@@ -554,7 +557,12 @@ def train(
         # normal checkpoints through MilestoneSaveCallback.
         init_checkpoint = os.path.join(training_args.output_dir, "checkpoint-0")
         log.info(f"Saving initialization milestone: {init_checkpoint}")
-        trainer.save_model(init_checkpoint)
+        # DeepSpeed is configured but its engine does not exist until train().
+        # Trainer.save_model() sees the configured plugin and incorrectly calls
+        # save_checkpoint() on the still-unwrapped model at this point.
+        safe_save_model_for_hf_trainer(trainer, init_checkpoint)
+        if torch.distributed.is_available() and torch.distributed.is_initialized():
+            torch.distributed.barrier()
 
     if energon_loader is not None and resume_ckpt:
         # One-shot escape hatch for checkpoints whose LOADER state is

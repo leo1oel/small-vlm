@@ -495,3 +495,45 @@ def test_checkpoint_zero_explicit_resume_fails_loud():
 
     with pytest.raises(ValueError, match="evaluation-only initialization snapshot"):
         _validate_explicit_resume_checkpoint("/runs/campaign/checkpoint-0")
+
+
+def test_initial_model_save_bypasses_uninitialized_deepspeed_engine(tmp_path):
+    from types import SimpleNamespace
+
+    import torch
+
+    from vlm.train.train import safe_save_model_for_hf_trainer
+
+    saved = []
+    trainer = SimpleNamespace(
+        # This is the pre-train state that made Trainer.save_model() try to call
+        # save_checkpoint() on the still-unwrapped model.
+        is_deepspeed_enabled=True,
+        deepspeed=None,
+        args=SimpleNamespace(should_save=True),
+        model=SimpleNamespace(state_dict=lambda: {"weight": torch.tensor([1.0])}),
+        _save=lambda output, state_dict: saved.append((output, state_dict)),
+    )
+
+    safe_save_model_for_hf_trainer(trainer, str(tmp_path / "checkpoint-0"))
+
+    assert len(saved) == 1
+    assert saved[0][0] == str(tmp_path / "checkpoint-0")
+    assert saved[0][1]["weight"].device.type == "cpu"
+
+
+def test_initial_model_save_is_rank_zero_only(tmp_path):
+    from types import SimpleNamespace
+
+    from vlm.train.train import safe_save_model_for_hf_trainer
+
+    trainer = SimpleNamespace(
+        deepspeed=None,
+        args=SimpleNamespace(should_save=False),
+        model=SimpleNamespace(
+            state_dict=lambda: (_ for _ in ()).throw(AssertionError("nonzero rank saved"))
+        ),
+        _save=lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("nonzero rank saved")),
+    )
+
+    safe_save_model_for_hf_trainer(trainer, str(tmp_path / "checkpoint-0"))
