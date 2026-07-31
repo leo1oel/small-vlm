@@ -559,18 +559,27 @@ def run_collapse_probe(checkpoint: Path, wds_root: Path, samples: int) -> dict[s
 
     controls, rollouts = [], []
     prediction_means, target_means, hidden_means = [], [], []
+    shape_groups: dict[tuple[int, ...], list[int]] = {}
+    for index, representation in enumerate(representations):
+        shape_groups.setdefault(tuple(representation["observations"].shape), []).append(index)
+    shuffled_images = {
+        index: group[(offset + 1) % len(group)]
+        for group in shape_groups.values()
+        if len(group) >= 2
+        for offset, index in enumerate(group)
+    }
     for index, representation in enumerate(representations):
         hidden, observations = representation["hidden"], representation["observations"]
-        shuffled_observations = representations[(index + 1) % len(representations)]["observations"]
-        controls.append(
-            transition_controls(
-                backend.model.visual_aux_head,
-                hidden,
-                observations,
-                nextlat_delta=backend.nextlat_delta,
-                shuffled_observations=shuffled_observations,
+        if index in shuffled_images:
+            controls.append(
+                transition_controls(
+                    backend.model.visual_aux_head,
+                    hidden,
+                    observations,
+                    nextlat_delta=backend.nextlat_delta,
+                    shuffled_observations=representations[shuffled_images[index]]["observations"],
+                )
             )
-        )
         if backend.nextlat_delta:
             current = hidden[:-1]
             raw_target_delta = hidden[1:].float() - current.float()
@@ -590,6 +599,8 @@ def run_collapse_probe(checkpoint: Path, wds_root: Path, samples: int) -> dict[s
         prediction_means.append(prediction.mean(0).cpu())
         target_means.append(target.mean(0).cpu())
         hidden_means.append(hidden.float().mean(0).cpu())
+    if not controls:
+        raise ValueError("collapse probe found no shape-compatible cross-image controls")
     total_pairs = sum(row["pairs"] for row in controls)
 
     def weighted(key: str) -> float:
