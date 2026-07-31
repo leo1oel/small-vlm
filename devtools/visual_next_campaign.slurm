@@ -170,6 +170,7 @@ echo "rdzv=${MASTER_ADDR}:${MASTER_PORT}/${RDZV_ID} data=${VLM_STAGE1_WDS}"
 srun --kill-on-bad-exit=1 --ntasks=1 --gpus=h200:2 --cpus-per-task=16 \
   --cpu-bind=cores python -m torch.distributed.run --standalone --nproc_per_node=2 \
   --no_python bash -c '
+  set -euo pipefail
   rank="${LOCAL_RANK}"
   cpus="$(python - <<"PY"
 import os
@@ -180,14 +181,16 @@ assert len(affinity) == 16, affinity
 print(",".join(map(str, affinity[rank * 8 : (rank + 1) * 8])))
 PY
 )"
-  taskset -pc "${cpus}" $$ >/dev/null
-  python - <<"PY"
+  TARGET_CPUS="${cpus}" python - <<"PY"
 import os
 import pathlib
 import time
 import torch
 
 rank = int(os.environ["LOCAL_RANK"])
+target_cpus = {int(cpu) for cpu in os.environ["TARGET_CPUS"].split(",")}
+os.sched_setaffinity(0, target_cpus)
+os.sched_setaffinity(os.getppid(), target_cpus)
 affinity = sorted(os.sched_getaffinity(0))
 assert len(affinity) == 8, f"rank {rank}: expected 8 CPUs, got {affinity}"
 visible = os.environ.get("CUDA_VISIBLE_DEVICES", "")

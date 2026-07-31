@@ -98,7 +98,14 @@ def validate_checkpoint(checkpoint: Path, expected_step: int, world_size: int = 
             )
     scheduler = metadata.get("lr_scheduler")
     if not isinstance(scheduler, Mapping) or not scheduler:
-        raise ValueError("incomplete ZeRO checkpoint: missing embedded scheduler state")
+        scheduler = _load_small_torch_payload(checkpoint / "scheduler.pt", "scheduler state")
+    if not isinstance(scheduler, Mapping) or not scheduler:
+        raise ValueError("incomplete checkpoint: invalid scheduler state")
+    if int(scheduler.get("last_epoch", -1)) != expected_step:
+        raise ValueError(
+            f"incomplete checkpoint: scheduler last_epoch={scheduler.get('last_epoch')} "
+            f"!= {expected_step}"
+        )
 
     optimizer_shards = list(ds_state.glob("*optim_states.pt"))
     if len(optimizer_shards) != world_size:

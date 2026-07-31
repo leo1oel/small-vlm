@@ -97,6 +97,16 @@ def test_complete_zero2_checkpoint_validation(tmp_path):
     validate_checkpoint(_synthetic_checkpoint(tmp_path), expected_step=10)
 
 
+def test_external_scheduler_checkpoint_validation(tmp_path):
+    checkpoint = _synthetic_checkpoint(tmp_path)
+    state_path = checkpoint / "global_step10/mp_rank_00_model_states.pt"
+    state = torch.load(state_path, weights_only=True)
+    state["lr_scheduler"] = None
+    torch.save(state, state_path)
+    torch.save({"last_epoch": 10}, checkpoint / "scheduler.pt")
+    validate_checkpoint(checkpoint, expected_step=10)
+
+
 @pytest.mark.parametrize(
     "missing",
     [
@@ -170,7 +180,6 @@ def test_unreadable_small_payload_and_wrong_energon_topology_rejected(tmp_path):
         ("global_steps", 9, "global_steps"),
         ("dp_world_size", 2, "dp_world_size"),
         ("mp_world_size", 2, "mp_world_size"),
-        ("lr_scheduler", None, "scheduler"),
     ],
 )
 def test_model_state_metadata_must_match_step_world_and_scheduler(tmp_path, key, value, match):
@@ -180,6 +189,19 @@ def test_model_state_metadata_must_match_step_world_and_scheduler(tmp_path, key,
     state[key] = value
     torch.save(state, state_path)
     with pytest.raises(ValueError, match=match):
+        validate_checkpoint(checkpoint, expected_step=10)
+
+
+@pytest.mark.parametrize("scheduler", [None, {}, {"last_epoch": 9}])
+def test_missing_or_invalid_external_scheduler_rejected(tmp_path, scheduler):
+    checkpoint = _synthetic_checkpoint(tmp_path)
+    state_path = checkpoint / "global_step10/mp_rank_00_model_states.pt"
+    state = torch.load(state_path, weights_only=True)
+    state["lr_scheduler"] = None
+    torch.save(state, state_path)
+    if scheduler is not None:
+        torch.save(scheduler, checkpoint / "scheduler.pt")
+    with pytest.raises(ValueError, match="scheduler"):
         validate_checkpoint(checkpoint, expected_step=10)
 
 
@@ -219,9 +241,11 @@ def test_campaign_audits_unique_gpus_and_dataset_identity():
     assert CAMPAIGN.count("--gpus=h200:2") >= 3
     assert "--standalone --nproc_per_node=2" in CAMPAIGN
     assert 'rank = int(os.environ["LOCAL_RANK"])' in CAMPAIGN
-    assert 'torch.cuda.set_device(rank)' in CAMPAIGN
-    assert 'taskset -pc "${cpus}" $$' in CAMPAIGN
-    assert 'HF_HOME must be an absolute cache outside HOME' in CAMPAIGN
+    assert "torch.cuda.set_device(rank)" in CAMPAIGN
+    assert "os.sched_setaffinity(0, target_cpus)" in CAMPAIGN
+    assert "os.sched_setaffinity(os.getppid(), target_cpus)" in CAMPAIGN
+    assert "set -euo pipefail" in CAMPAIGN
+    assert "HF_HOME must be an absolute cache outside HOME" in CAMPAIGN
     assert "export ATTEMPT_DIR RUN_DIR" in CAMPAIGN
     assert "uuid-rank{rank}.txt" in CAMPAIGN
     assert "len(set(uuids)) == 2" in CAMPAIGN
