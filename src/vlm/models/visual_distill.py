@@ -145,11 +145,18 @@ class VisualDistillTeacher(nn.Module):
     Always eval + no_grad: targets are detached.
     """
 
-    def __init__(self, kind: str, name: str, out_size: int = 224) -> None:
+    def __init__(
+        self,
+        kind: str,
+        name: str,
+        out_size: int = 224,
+        output_layer: int = -1,
+    ) -> None:
         super().__init__()
         self.kind: str = kind
         self.name: str = name
         self.out_size: int = out_size
+        self.output_layer: int = output_layer
         if kind == "clip":
             from transformers import CLIPVisionModel
 
@@ -183,6 +190,13 @@ class VisualDistillTeacher(nn.Module):
         for p in self.model.parameters():
             p.requires_grad = False
 
+    def align_to(self, device: torch.device, dtype: torch.dtype) -> None:
+        """Move the off-registry teacher only when its placement actually differs."""
+        reference = next(self.parameters(), self.norm_mean)
+        if reference.device != device or reference.dtype != dtype:
+            self.to(device=device, dtype=dtype)
+        self.eval()
+
     @torch.no_grad()
     def encode(self, images01: Tensor, want_blocks: bool = False) -> dict[str, Any]:
         """images01: (B, 3, out_size, out_size) in [0,1]. Returns a dict with
@@ -194,8 +208,14 @@ class VisualDistillTeacher(nn.Module):
             # CLIP prepends a CLS token (drop it); SigLIP has none — all rows are
             # patch tokens. cls = 1 for clip, 0 for siglip.
             cls = 1 if self.kind == "clip" else 0
-            out = self.model(pixel_values=x, output_hidden_states=want_blocks)
-            tok = out.last_hidden_state[:, cls:, :]
+            need_hidden = want_blocks or self.output_layer != -1
+            out = self.model(pixel_values=x, output_hidden_states=need_hidden)
+            source = (
+                out.hidden_states[self.output_layer]
+                if self.output_layer != -1
+                else out.last_hidden_state
+            )
+            tok = source[:, cls:, :]
             side = int(round(tok.shape[1] ** 0.5))
             grid = tok.reshape(tok.shape[0], side, side, tok.shape[-1])
             result: dict[str, Any] = {"grid": grid}

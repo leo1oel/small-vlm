@@ -283,6 +283,22 @@ class VisualDistillConfig:
     dial. enabled=False = no head built, bit-identical baseline."""
 
     enabled: bool = False
+    # Dedicated image-only Stage-1 settings. ``model.norm`` is retained only as
+    # the feature readout; transplant exports map decoder layers separately.
+    num_source_layers: int = 12
+    amplitude_weight: float = 1.0
+    direction_weight: float = 1.0
+    smooth_l1_beta: float = 0.001
+    # Optional fixed per-channel teacher feature statistics. When set, the
+    # dedicated image-only Stage-1 predicts (teacher - mean) / std. The file is
+    # produced by devtools/estimate_vision_teacher_stats.py; null preserves the
+    # original raw-feature objective exactly.
+    teacher_stats: str | None = None
+    # Dedicated Stage-1 W&B diagnostics. Rank 0 keeps the first N images as a
+    # fixed probe set and periodically logs student/teacher feature maps.
+    # 0 disables visualization without changing the training graph.
+    visualization_steps: int = 0
+    visualization_images: int = 4
     # repa | eve | vora | softdepth | relational | vae | breen
     # (see models/visual_distill.py). "breen" distills the learnable queries
     # (not image patches) to a dual-granularity avg-pooled CLIP grid.
@@ -290,6 +306,7 @@ class VisualDistillConfig:
     # Teacher: "clip" loads a CLIPVisionModel, "vae" a diffusers AutoencoderKL.
     teacher_kind: str = "clip"
     teacher_name: str = "openai/clip-vit-base-patch16"
+    teacher_output_layer: int = -1
     # Square edge (px) the reconstructed RGB is resized to before the teacher.
     # 224 (default) -> a 16x16 CLIP-B/16 grid; BREEN uses 336 with
     # clip-vit-large-patch14-336 -> a 24x24 grid (= 8x8 fine + 6x6 coarse pools).
@@ -674,7 +691,8 @@ class DatasetConfig:
     # --- generation task (text->image flow matching; spec 2026-06-20) ---
     # "understanding" (default) = image->text chat encoder; "generation" =
     # caption->image: each record yields (caption prompt, target image patches
-    # at a fixed canvas). Selects VLMGenTaskEncoder in build_energon_train_loader.
+    # at a fixed canvas); "vision_distill" is image-only native Stage-1 and
+    # never initializes or tokenizes captions.
     task: str = "understanding"
     # Generation target canvas edge (px); must be a multiple of the connector
     # model patch (visual_encoder.patch_size * pooling_kernel_size, default 48).

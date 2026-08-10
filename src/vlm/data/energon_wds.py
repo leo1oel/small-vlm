@@ -41,6 +41,7 @@ from .data_arguments import DataArguments
 from .energon_dataset import (
     Cooker,
     MMChatRawSample,
+    VisionDistillTaskEncoder,
     VLMBucketedChatTaskEncoder,
     VLMChatTaskEncoder,
     VLMGenTaskEncoder,
@@ -155,6 +156,10 @@ class WDSGenTaskEncoder(VLMGenTaskEncoder):  # pyright: ignore[reportUntypedBase
     cookers = [Cooker(cook_mm_chat_wds)]
 
 
+class WDSVisionDistillTaskEncoder(VisionDistillTaskEncoder):  # pyright: ignore[reportUntypedBaseClass]
+    cookers = [Cooker(cook_mm_chat_wds)]
+
+
 def resolve_wds_path(wds_path: str) -> str:
     """A full ``msc://…`` / ``s3://…`` URL or an ABSOLUTE local path (``/...``,
     e.g. a pre-staged copy on ``/gscratch`` or ``/scr``) is used verbatim; a bare
@@ -171,7 +176,10 @@ def resolve_wds_path(wds_path: str) -> str:
 def select_wds_task_encoder(dataset_config: Any, processor: Any, data_args: DataArguments) -> Any:
     """Pick the WDS task encoder mirroring the jsonl branch: generation ->
     bucketed -> plain."""
-    if str(getattr(dataset_config, "task", "understanding")) == "generation":
+    task = str(getattr(dataset_config, "task", "understanding"))
+    if task == "vision_distill":
+        return WDSVisionDistillTaskEncoder()
+    if task == "generation":
         gen_psz = getattr(dataset_config, "gen_patch_size", None)
         return WDSGenTaskEncoder(
             processor,

@@ -791,6 +791,178 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     return model, processor
 
 
+def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
+    """Build the isolated Stage-1 graph before any tokenizer/full-VLM loading."""
+    vd = cfg.model.visual_distill
+    source = str(cfg.model.language_model.hf_name)
+    errors = []
+    if not vd.enabled:
+        errors.append("model.visual_distill.enabled must be true")
+    if vd.teacher_kind not in ("clip", "siglip"):
+        errors.append("teacher_kind must be clip or siglip")
+    if int(vd.teacher_out_size) != 224:
+        errors.append("teacher_out_size must be 224 (14x14 for a patch16 teacher)")
+    if source != "Qwen/Qwen3-0.6B":
+        errors.append("language_model.hf_name must be Qwen/Qwen3-0.6B")
+    if int(training_args.max_steps) <= 0:
+        errors.append("trainer.max_steps must be > 0")
+    if cfg.dataset.type not in ("energon", "imagenet"):
+        errors.append("dataset.type must be energon or imagenet")
+    if cfg.dataset.type == "imagenet" and not cfg.dataset.path:
+        errors.append("dataset.path must point to the ImageNet root")
+    if cfg.model.generation.enabled or cfg.model.visual_aux.objective != "none":
+        errors.append("text/behavior/generation objectives are incompatible")
+    if errors:
+        raise ValueError("invalid vision_distill configuration: " + "; ".join(errors))
+
+    from transformers.trainer_utils import get_last_checkpoint
+
+    from .data.energon_dataset import build_energon_train_loader
+    from .data.imagenet_distill import ImageNetVisionDistillDataset
+    from .models.vision_distill_student import VisionDistillStudent
+    from .models.visual_distill import VisualDistillTeacher
+    from .train.vision_distill_trainer import (
+        VisionDistillTrainer,
+        validate_vision_distill_manifest,
+    )
+    from .train.vlm_trainer import (
+        EnergonStateCallback,
+        MilestoneSaveCallback,
+        restore_energon_state,
+    )
+
+    teacher = VisualDistillTeacher(
+        kind=str(vd.teacher_kind),
+        name=str(vd.teacher_name),
+        out_size=int(vd.teacher_out_size),
+        output_layer=int(vd.teacher_output_layer),
+    )
+    teacher_config = teacher.model.config
+    teacher_side = int(teacher_config.image_size) // int(teacher_config.patch_size)
+    if teacher_side != 14:
+        raise ValueError(
+            "vision_distill teacher must produce a 14x14 patch grid, got "
+            f"image_size={teacher_config.image_size}, patch_size={teacher_config.patch_size}"
+        )
+    teacher_mean = teacher_std = None
+    teacher_stats_sha256 = None
+    teacher_stats_path = str(vd.teacher_stats) if vd.teacher_stats else None
+    if teacher_stats_path is not None:
+        import hashlib
+        import json
+
+        stats = torch.load(teacher_stats_path, map_location="cpu", weights_only=True)
+        if not isinstance(stats, dict) or not {"mean", "std", "metadata"} <= set(stats):
+            raise ValueError("teacher_stats must contain mean, std, and metadata")
+        teacher_mean, teacher_std = stats["mean"], stats["std"]
+        metadata = stats["metadata"]
+        expected_metadata = {
+            "teacher_kind": str(vd.teacher_kind),
+            "teacher_name": str(vd.teacher_name),
+            "teacher_output_layer": int(vd.teacher_output_layer),
+            "teacher_out_size": int(vd.teacher_out_size),
+            "drop_cls": str(vd.teacher_kind) == "clip",
+            "patch_grid": [teacher_side, teacher_side],
+            "feature_dim": int(teacher.feature_dim),
+        }
+        changed = sorted(
+            key for key, value in expected_metadata.items() if metadata.get(key) != value
+        )
+        if changed:
+            raise ValueError(f"teacher_stats metadata mismatch at: {changed}")
+        if teacher_mean.shape != (teacher.feature_dim,) or teacher_std.shape != (
+            teacher.feature_dim,
+        ):
+            raise ValueError(f"teacher_stats mean/std must have shape ({teacher.feature_dim},)")
+        digest = hashlib.sha256()
+        digest.update(teacher_mean.float().contiguous().numpy().tobytes())
+        digest.update(teacher_std.float().contiguous().numpy().tobytes())
+        digest.update(json.dumps(metadata, sort_keys=True).encode())
+        teacher_stats_sha256 = digest.hexdigest()
+        log.info(
+            "Using fixed teacher feature normalization from %s (sha256=%s)",
+            teacher_stats_path,
+            teacher_stats_sha256,
+        )
+    attn = str(cfg.trainer.attn_implementation or "flash_attention_2")
+    if attn not in ("flash_attention_2", "sdpa", "eager"):
+        raise ValueError(
+            f"vision_distill attention must be flash_attention_2|sdpa|eager, got {attn}"
+        )
+    if attn == "flash_attention_2":
+        from transformers.utils import is_flash_attn_2_available
+
+        if not is_flash_attn_2_available():
+            log.warning("FlashAttention 2 is unavailable; vision_distill is falling back to SDPA")
+            attn = "sdpa"
+    model = VisionDistillStudent.from_qwen_pretrained(
+        source,
+        teacher=teacher,
+        num_source_layers=int(vd.num_source_layers),
+        random_init=bool(cfg.model.language_model.random_init),
+        amplitude_weight=float(vd.amplitude_weight),
+        direction_weight=float(vd.direction_weight),
+        smooth_l1_beta=float(vd.smooth_l1_beta),
+        teacher_mean=teacher_mean,
+        teacher_std=teacher_std,
+        visualization_steps=int(vd.visualization_steps),
+        visualization_images=int(vd.visualization_images),
+        attn_implementation=attn,
+    )
+    model.vision_distill_manifest = {
+        "source": source,
+        "random_init": bool(cfg.model.language_model.random_init),
+        "num_source_layers": int(vd.num_source_layers),
+        "teacher_kind": str(vd.teacher_kind),
+        "teacher_name": str(vd.teacher_name),
+        "teacher_output_layer": int(vd.teacher_output_layer),
+        "teacher_out_size": int(vd.teacher_out_size),
+        "teacher_dim": int(teacher.feature_dim),
+        "amplitude_weight": float(vd.amplitude_weight),
+        "direction_weight": float(vd.direction_weight),
+        "smooth_l1_beta": float(vd.smooth_l1_beta),
+        "attention": attn,
+        "mrope_section": [24, 20, 20],
+    }
+    if teacher_stats_path is not None:
+        model.vision_distill_manifest.update(
+            teacher_stats=teacher_stats_path,
+            teacher_stats_sha256=teacher_stats_sha256,
+        )
+    model.to(training_args.device)
+    if training_args.gradient_checkpointing:
+        model.gradient_checkpointing_enable()
+    is_energon = cfg.dataset.type == "energon"
+    loader = (
+        build_energon_train_loader(
+            cfg.dataset, None, None, batch_size=cfg.trainer.per_device_train_batch_size
+        )
+        if is_energon
+        else None
+    )
+    train_dataset = None if is_energon else ImageNetVisionDistillDataset(cfg.dataset.path)
+    trainer = VisionDistillTrainer(
+        model=model,
+        args=training_args,
+        train_dataset=train_dataset,
+        processing_class=None,
+        energon_train_loader=loader,
+    )
+    if is_energon:
+        trainer.add_callback(EnergonStateCallback(loader, cfg.dataset.num_workers, trainer))
+    if training_args.milestone_save_steps:
+        trainer.add_callback(MilestoneSaveCallback(training_args.milestone_save_steps))
+    resume = training_args.resume_from_checkpoint or get_last_checkpoint(training_args.output_dir)
+    if resume:
+        validate_vision_distill_manifest(resume, model.vision_distill_manifest)
+        if is_energon:
+            trainer._cumulative_local_samples = restore_energon_state(
+                loader, resume, training_args, cfg.dataset.num_workers
+            )
+    trainer.train(resume_from_checkpoint=resume)
+    trainer.save_model(training_args.output_dir)
+
+
 def vlm(cfg: AppConfig) -> None:
     set_seed(cfg.trainer.seed)
     if cfg.is_training:
@@ -804,6 +976,9 @@ def vlm(cfg: AppConfig) -> None:
             # Fail fast (seconds, not minutes): these checks would otherwise
             # only fire in train(), after the slow model load.
             validate_energon_args(training_args)
+        if cfg.dataset.task == "vision_distill":
+            _train_vision_distill(cfg, training_args)
+            return
         model, processor = load_model(cfg.model, cfg.trainer)
         model.to(training_args.device)
         data_args = get_data_args(cfg.dataset, cfg.model)

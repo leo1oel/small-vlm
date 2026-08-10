@@ -1,0 +1,34 @@
+defaults:
+  - exp-native-qwen3-clip-distill-s1
+  - _self_
+
+dataset:
+  name: imagenet-1k-vision-distill
+  type: imagenet
+  path: /gpfs/datasets/imagenet
+  folders: null
+  wds_path: null
+  task: vision_distill
+
+model:
+  visual_distill:
+    # Theia-style relative weighting with Penguin's token-wise cosine and
+    # beta=0.001 Smooth-L1 retained.
+    amplitude_weight: 0.1
+    direction_weight: 0.9
+    teacher_stats: /gpfs/scrubbed/jiawei/vision-distill-stage1/teacher-stats/clip-vit-base-patch16-imagenet-full.pt
+    visualization_steps: 313
+
+trainer:
+  per_device_train_batch_size: 1024
+  # Two H200s: 1024/GPU x 2 GPUs x 2 accumulation = global batch 4096,
+  # preserving ~19.2 ImageNet passes over 6000 optimizer steps.
+  gradient_accumulation_steps: 2
+  max_steps: 6000
+  save_steps: 313
+  milestone_save_steps: [6000]
+  save_total_limit: 20
+  save_only_model: false
+  dataloader_num_workers: 8
+  dataloader_prefetch_factor: 4
+  run_name: native-qwen3-clip-distill-imagenet-20ep

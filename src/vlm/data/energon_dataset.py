@@ -1006,6 +1006,68 @@ class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass
         return self.collator(samples)
 
 
+class VisionDistillTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass]
+    """Image-only Stage-1 encoder; it never reads or tokenizes captions.
+
+    Each source image is an independent batch row, including multiple images
+    from one record. Text-only records are deliberately skipped.
+    """
+
+    decoder: Any = None
+    cookers: list = [Cooker(cook_mm_chat, has_subflavors={"crude_type": CRUDE_TYPE})]
+
+    @stateless  # pyright: ignore[reportUntypedFunctionDecorator]
+    @skip_corrupt_samples
+    def encode_sample(self, sample: MMChatRawSample) -> dict:
+        if not sample.image_bytes:
+            raise SkipSample(f"vision_distill ignores image-free sample {sample.__key__}")
+        rows = []
+        for raw in sample.image_bytes:
+            image = Image.open(io.BytesIO(raw)).convert("RGB")
+            prepared = prepare_vision_distill_image(image)
+            rows.append(
+                (
+                    prepared["pixel_patches"],
+                    prepared["teacher_images"],
+                    prepared["image_position_ids"],
+                )
+            )
+        return {
+            "rows": rows,
+            "id": sample.__key__,
+            "__restore_key__": getattr(sample, "__restore_key__", ()),
+        }
+
+    def batch(self, samples: list[dict]) -> dict:
+        rows = [row for sample in samples for row in sample["rows"]]
+        if not rows:
+            raise ValueError("vision_distill batch contains no images")
+        return {
+            "pixel_patches": torch.stack([row[0] for row in rows]),
+            "teacher_images": torch.stack([row[1] for row in rows]),
+            "image_position_ids": torch.stack([row[2] for row in rows]),
+        }
+
+
+def prepare_vision_distill_image(image: Image.Image) -> dict[str, torch.Tensor]:
+    """Apply the shared deterministic native16 Stage-1 image contract."""
+    image = image.convert("RGB")
+    side = min(image.size)
+    left = (image.width - side) // 2
+    top = (image.height - side) // 2
+    image = image.crop((left, top, left + side, top + side)).resize(
+        (224, 224), Image.Resampling.BICUBIC
+    )
+    pixels = torch.from_numpy(np.asarray(image, dtype=np.float32).copy()).div_(255.0)
+    patches = pixels.reshape(14, 16, 14, 16, 3).permute(0, 2, 1, 3, 4).reshape(196, 768)
+    xy = torch.stack((torch.arange(196) % 14, torch.arange(196) // 14), dim=-1)
+    return {
+        "pixel_patches": patches,
+        "teacher_images": pixels.permute(2, 0, 1),
+        "image_position_ids": xy,
+    }
+
+
 def effective_sample_length(data_dict: dict, data_args: DataArguments) -> int:
     """Post-splice sequence length the GPU will see for one encoded sample:
     input_ids minus media/query sentinels, plus each real image's patch rows,
@@ -1405,6 +1467,11 @@ def build_energon_train_loader(
 
     metadataset_yaml = _metadataset_yaml(specs)
     wc = worker_config or WorkerConfig.default_worker_config(num_workers=dataset_config.num_workers)
+    if (
+        task_encoder is None
+        and getattr(dataset_config, "task", "understanding") == "vision_distill"
+    ):
+        task_encoder = VisionDistillTaskEncoder()
     if task_encoder is None and getattr(dataset_config, "task", "understanding") == "generation":
         _gen_psz = getattr(dataset_config, "gen_patch_size", None)
         task_encoder = VLMGenTaskEncoder(

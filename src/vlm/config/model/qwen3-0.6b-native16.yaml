@@ -1,0 +1,11 @@
+defaults:
+  - qwen3-0.6b-unified
+  - _self_
+
+# Native 16px rows give one-to-one spatial correspondence with CLIP-B/16.
+visual_encoder:
+  patch_size: 16
+  pooling_kernel_size: 1
+  max_soft_tokens: 196
+
+name: qwen3-0.6b-native16
