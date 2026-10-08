@@ -1,0 +1,53 @@
+defaults:
+  - qwen3-1.7b-native16
+  - _self_
+
+# Strict-native Qwen3-1.7B Arm-E transplant. Image and text rows remain in one
+# 28-layer decoder stack; only image rows use the Stage-1 Visual Q/K/V/O
+# siblings. There is no external vision tower or Visual FFN/norm expert.
+connector:
+  name: vision_distill_patch
+  type: vision_distill_patch
+
+language_model:
+  # The local 1.7B snapshot contains weights/config only. Qwen3-0.6B carries
+  # the identical 151,669-token Qwen3 vocabulary and complete tokenizer files.
+  tokenizer_hf_name: Qwen/Qwen3-0.6B
+
+audio:
+  enabled: false
+
+visual_expert:
+  enabled: true
+  ffn: false
+  shared_down_projection: false
+  dual_ffn: false
+  norm: false
+  attention: true
+  attention_shared_text_k: false
+  attention_shared_text_o: false
+  role_separated_attention: false
+  init_from_text: false
+  write_before_read: false
+  serialized_write_read: false
+  message_only: false
+  layers: null
+
+vision_distill_transplant:
+  enabled: true
+  checkpoint: ${oc.env:VISION_DISTILL_CHECKPOINT,/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b/checkpoint-12520}
+  num_layers: 28
+  mrope_section: [24, 20, 20]
+  continue_distillation: false
+  continue_distillation_all_layers: false
+  continue_distillation_exact_readout: false
+  freeze_visual_ffn: false
+  distillation_weight: 1.0
+
+# Reproduce Stage-1's bidirectional image construction while caption rows stay
+# causal. This is the same strict-native mask contract as the 0.6B Arm-E runs.
+cross_modal_mask:
+  mode: image_encoder
+  window: [1, 28]
+
+name: qwen3-1.7b-siglip2-naflex-arm-e-attn-copy-transplant

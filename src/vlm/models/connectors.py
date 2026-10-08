@@ -209,6 +209,14 @@ class _RawPatchEmbedder(nn.Module):
         patch_stem: str | None = None,
         patch_stem_kernel: int = 16,
         patch_mlp_hidden: int | None = None,
+        pre_context_depth: int = 0,
+        pre_context_repeats: int = 1,
+        pre_context_step_embedding: bool = False,
+        pre_context_step_adapter_rank: int = 0,
+        pre_context_heads: int = 12,
+        pre_context_intermediate: int = 3072,
+        pre_context_grid_size: int = 14,
+        pre_context_clip_init: bool = False,
     ) -> None:
         super().__init__()
         # Optional pretrained-conv patch stem (encoder-free "warm tokenizer",
@@ -293,10 +301,70 @@ class _RawPatchEmbedder(nn.Module):
         nn.init.normal_(self.pos_embedding, std=0.02)
         self.pos_norm: nn.LayerNorm = nn.LayerNorm(mm_embed_dim)
         self.pre_projection_norm: RMSNormNoScale = RMSNormNoScale(mm_embed_dim)
-        self.projection: nn.Linear = nn.Linear(mm_embed_dim, text_hidden_size, bias=False)
+        self.pre_context_depth: int = int(pre_context_depth)
+        self.pre_context_grid_size: int = int(pre_context_grid_size)
+        if self.pre_context_depth > 0:
+            if self.patch_stem is None or self._stem_side != patch_stem_kernel:
+                raise ValueError(
+                    "pre_context requires one transplanted patch-conv token per native patch "
+                    "(patch_stem enabled and native patch size == patch_stem_kernel)"
+                )
+            if patch_dim != mm_embed_dim:
+                raise ValueError(
+                    f"pre_context requires patch_dim == mm_embed_dim, got {patch_dim} != "
+                    f"{mm_embed_dim}"
+                )
+            # Match CLIP's embedding-level contract exactly at initialization:
+            # one CLS row plus a learned absolute 2D position table and pre-LN.
+            # init_patch_stem_from_encoder transplants these three tensors from
+            # CLIP-B/16 alongside the patch conv on fresh builds.
+            n_positions = self.pre_context_grid_size * self.pre_context_grid_size + 1
+            self.pre_context_class = nn.Parameter(torch.empty(mm_embed_dim))
+            self.pre_context_position = nn.Embedding(n_positions, mm_embed_dim)
+            self.pre_context_norm = nn.LayerNorm(mm_embed_dim, eps=1e-5)
+            nn.init.normal_(self.pre_context_class, std=0.02)
+            nn.init.normal_(self.pre_context_position.weight, std=0.02)
+            if pre_context_clip_init:
+                self.pre_context = CLIPNativePrefix(
+                    dim=mm_embed_dim,
+                    depth=self.pre_context_depth,
+                    n_heads=int(pre_context_heads),
+                    intermediate=int(pre_context_intermediate),
+                    repeats=int(pre_context_repeats),
+                    step_embedding=bool(pre_context_step_embedding),
+                    step_adapter_rank=int(pre_context_step_adapter_rank),
+                )
+            else:
+                self.pre_context = VisualPrefix(
+                    dim=mm_embed_dim,
+                    depth=self.pre_context_depth,
+                    n_heads=int(pre_context_heads),
+                    intermediate=int(pre_context_intermediate),
+                    repeats=int(pre_context_repeats),
+                    step_embedding=bool(pre_context_step_embedding),
+                    step_adapter_rank=int(pre_context_step_adapter_rank),
+                )
+            self.pre_context_clip_init: bool = bool(pre_context_clip_init)
+            # Structural shape of the known-readable control connector. Its
+            # weights are transplanted from the control checkpoint after build.
+            self.projection = nn.Sequential(
+                nn.Linear(mm_embed_dim, text_hidden_size),
+                nn.GELU(),
+                nn.Linear(text_hidden_size, text_hidden_size),
+            )
+            self.register_buffer(
+                "_interface_projection_frozen", torch.ones((), dtype=torch.bool), persistent=True
+            )
+        else:
+            self.projection = nn.Linear(mm_embed_dim, text_hidden_size, bias=False)
 
     @override
-    def forward(self, patches: Tensor, position_ids: Tensor) -> Tensor:
+    def forward(
+        self,
+        patches: Tensor,
+        position_ids: Tensor,
+        split_sizes: list[int] | None = None,
+    ) -> Tensor:
         """patches (N, patch_dim) + position_ids (N, 2) int XY -> (N, text_hidden).
 
         N may be the concatenation of several images' patches (the caller packs
@@ -325,6 +393,46 @@ class _RawPatchEmbedder(nn.Module):
                 b = b.detach() if b is not None else None
             feat = nn.functional.conv2d(img, w, b, stride=self.patch_stem.stride)  # (N,C,sub,sub)
             patches = feat.flatten(1).to(self.patch_ln1.weight.dtype)  # (N, patch_dim)
+        if self.pre_context_depth > 0:
+            if split_sizes is None or sum(split_sizes) != int(patches.shape[0]):
+                raise ValueError("pre_context requires exact per-image split_sizes")
+            grid = self.pre_context_grid_size
+            if position_ids.numel() and int(position_ids.max()) >= grid:
+                raise ValueError(
+                    f"pre_context fixed grid is {grid}x{grid}, got coordinate "
+                    f"{int(position_ids.max())}"
+                )
+            rows: list[Tensor] = []
+            offset = 0
+            for size in split_sizes:
+                patch = patches[offset : offset + size]
+                pos = position_ids[offset : offset + size]
+                absolute = 1 + pos[:, 1] * grid + pos[:, 0]
+                patch = patch + self.pre_context_position(absolute).to(patch.dtype)
+                cls = self.pre_context_class.to(patch.dtype) + self.pre_context_position.weight[0].to(
+                    patch.dtype
+                )
+                rows.append(self.pre_context_norm(torch.cat((cls[None], patch), dim=0)))
+                offset += size
+            contextual = self.pre_context(rows)
+            native_rows = torch.cat([row[1:] for row in contextual], dim=0)
+            # Training-only graph handle used by preinterface distillation. It
+            # is a plain attribute (not a buffer/parameter), overwritten every
+            # forward and never serialized.
+            self._last_pre_context_rows = native_rows
+            hidden_steps = getattr(self.pre_context, "_last_hidden_steps", None)
+            if hidden_steps is not None:
+                self._last_pre_context_steps = [
+                    torch.cat([row[1:] for row in step], dim=0) for step in hidden_steps
+                ]
+            # set_trainable_params intentionally enables the connector group;
+            # detach here so the known-readable control connector cannot drift.
+            first, second = self.projection[0], self.projection[2]
+            hidden = nn.functional.linear(
+                native_rows, first.weight.detach(), first.bias.detach()
+            )
+            hidden = nn.functional.gelu(hidden)
+            return nn.functional.linear(hidden, second.weight.detach(), second.bias.detach())
         hidden = self.patch_ln2(self.patch_dense(self.patch_ln1(patches)))
         pos = self.pos_embedding[position_ids[:, 0], 0] + self.pos_embedding[position_ids[:, 1], 1]
         hidden = self.pos_norm(hidden + pos.to(hidden.dtype))
@@ -378,6 +486,27 @@ class RawPatchConnector(Connector):
         self.patch_stem: str | None = getattr(config, "patch_stem", None) or None
         self.patch_stem_kernel: int = int(getattr(config, "patch_stem_kernel", 16) or 16)
         self.patch_mlp_hidden: int = int(getattr(config, "patch_mlp_hidden", 0) or 0)
+        self.pre_context_depth: int = int(getattr(config, "pre_context_depth", 0) or 0)
+        self.pre_context_repeats: int = int(getattr(config, "pre_context_repeats", 1) or 1)
+        self.pre_context_step_embedding: bool = bool(
+            getattr(config, "pre_context_step_embedding", False)
+        )
+        self.pre_context_step_adapter_rank: int = int(
+            getattr(config, "pre_context_step_adapter_rank", 0) or 0
+        )
+        self.pre_context_core_freeze: bool = bool(
+            getattr(config, "pre_context_core_freeze", False)
+        )
+        self.pre_context_heads: int = int(getattr(config, "pre_context_heads", 12) or 12)
+        self.pre_context_intermediate: int = int(
+            getattr(config, "pre_context_intermediate", 3072) or 3072
+        )
+        self.pre_context_grid_size: int = int(
+            getattr(config, "pre_context_grid_size", 14) or 14
+        )
+        self.pre_context_clip_init: bool = bool(
+            getattr(config, "pre_context_clip_init", False)
+        )
         super().__init__(config, image_hidden_size, text_hidden_size)
 
     @override
@@ -391,11 +520,42 @@ class RawPatchConnector(Connector):
             patch_stem=self.patch_stem,
             patch_stem_kernel=self.patch_stem_kernel,
             patch_mlp_hidden=self.patch_mlp_hidden if self.patch_mlp_hidden > 0 else None,
+            pre_context_depth=self.pre_context_depth,
+            pre_context_repeats=self.pre_context_repeats,
+            pre_context_step_embedding=self.pre_context_step_embedding,
+            pre_context_step_adapter_rank=self.pre_context_step_adapter_rank,
+            pre_context_heads=self.pre_context_heads,
+            pre_context_intermediate=self.pre_context_intermediate,
+            pre_context_grid_size=self.pre_context_grid_size,
+            pre_context_clip_init=self.pre_context_clip_init,
         )
 
     @override
-    def forward(self, visual_features: Tensor, position_ids: Tensor) -> Tensor:  # pyright: ignore[reportIncompatibleMethodOverride]
-        return self.projection_layer(visual_features, position_ids)
+    def forward(  # pyright: ignore[reportIncompatibleMethodOverride]
+        self,
+        visual_features: Tensor,
+        position_ids: Tensor,
+        split_sizes: list[int] | None = None,
+    ) -> Tensor:
+        return self.projection_layer(visual_features, position_ids, split_sizes)
+
+
+class VisionDistillPatchConnector(Connector):
+    """Exact linear patch stem from the native Qwen distillation student."""
+
+    @override
+    def _build_projection_layer(self) -> nn.Module:
+        return nn.Linear(self.image_hidden_size, self.text_hidden_size, bias=True)
+
+    @override
+    def forward(  # pyright: ignore[reportIncompatibleMethodOverride]
+        self,
+        visual_features: Tensor,
+        position_ids: Tensor | None = None,
+        split_sizes: list[int] | None = None,
+    ) -> Tensor:
+        del position_ids, split_sizes
+        return self.projection_layer(visual_features.to(self.projection_layer.weight.dtype))
 
 
 class _RawWaveformEmbedder(nn.Module):
@@ -586,6 +746,12 @@ class _VisualPrefixLayer(nn.Module):
             self.down_proj,
         ):
             nn.init.normal_(lin.weight, std=0.02)
+        # Fresh contextual capacity should not destroy the patch interface at
+        # step zero. Zero residual outputs (standard transformer residual init)
+        # make each block an exact identity while leaving its attention/MLP
+        # pathways able to grow as soon as the output projections update.
+        nn.init.zeros_(self.o_proj.weight)
+        nn.init.zeros_(self.down_proj.weight)
 
     @override
     def forward(self, x: Tensor, attn_mask: Tensor) -> Tensor:
@@ -603,6 +769,18 @@ class _VisualPrefixLayer(nn.Module):
         return x
 
 
+class _StepAdapter(nn.Module):
+    def __init__(self, dim: int, rank: int) -> None:
+        super().__init__()
+        self.down = nn.Linear(dim, rank, bias=False)
+        self.up = nn.Linear(rank, dim, bias=False)
+        nn.init.zeros_(self.up.weight)
+
+    @override
+    def forward(self, hidden: Tensor) -> Tensor:
+        return hidden + self.up(nn.functional.gelu(self.down(hidden)))
+
+
 class VisualPrefix(nn.Module):
     """K bidirectional layers applied to each image's connector tokens BEFORE
     they enter the shared LLM (NEO pre-Buffer / spec 2026-06-14 "early-capacity"
@@ -610,10 +788,32 @@ class VisualPrefix(nn.Module):
     params, instead of importing a ViT. Operates per-image (tokens of one image
     attend only among themselves), batched via padding + a key-padding mask."""
 
-    def __init__(self, dim: int, depth: int, n_heads: int, intermediate: int) -> None:
+    def __init__(
+        self,
+        dim: int,
+        depth: int,
+        n_heads: int,
+        intermediate: int,
+        repeats: int = 1,
+        step_embedding: bool = False,
+        step_adapter_rank: int = 0,
+    ) -> None:
         super().__init__()
+        if repeats < 1:
+            raise ValueError(f"VisualPrefix repeats must be positive, got {repeats}")
+        self.repeats: int = repeats
+        self.step_embedding = (
+            nn.Parameter(torch.zeros(repeats, dim)) if step_embedding else None
+        )
         self.layers: nn.ModuleList = nn.ModuleList(
             [_VisualPrefixLayer(dim, n_heads, intermediate) for _ in range(depth)]
+        )
+        self.step_adapters = (
+            nn.ModuleList(
+                [_StepAdapter(dim, step_adapter_rank) for _ in range(repeats * depth)]
+            )
+            if step_adapter_rank > 0
+            else None
         )
 
     @override
@@ -632,9 +832,94 @@ class VisualPrefix(nn.Module):
         # own image, never to padding; padded query rows are computed then dropped.
         attn_mask = torch.zeros((m, 1, 1, maxn), dtype=x.dtype, device=x.device)
         attn_mask = attn_mask.masked_fill(~keep[:, None, None, :], float("-inf"))
-        for layer in self.layers:
-            x = layer(x, attn_mask)
+        hidden_steps: list[list[Tensor]] = []
+        for repeat in range(self.repeats):
+            if self.step_embedding is not None:
+                x = x + self.step_embedding[repeat].to(x.dtype)
+            for layer_index, layer in enumerate(self.layers):
+                x = layer(x, attn_mask)
+                if self.step_adapters is not None:
+                    x = self.step_adapters[repeat * len(self.layers) + layer_index](x)
+                hidden_steps.append([x[i, : sizes[i]] for i in range(m)])
+        self._last_hidden_steps = hidden_steps
         return [x[i, : sizes[i]] for i in range(m)]
+
+
+class CLIPNativePrefix(nn.Module):
+    """A deliberately partial CLIP-shaped contextualizer over native patch
+    embeddings. It retains only K encoder layers (never the tower wrapper or
+    image preprocessing) so exact low-block initialization can be separated
+    from the fresh Qwen-shaped VisualPrefix architecture."""
+
+    def __init__(
+        self,
+        dim: int,
+        depth: int,
+        n_heads: int,
+        intermediate: int,
+        repeats: int = 1,
+        step_embedding: bool = False,
+        step_adapter_rank: int = 0,
+    ) -> None:
+        super().__init__()
+        from transformers import CLIPVisionConfig
+        from transformers.models.clip.modeling_clip import CLIPEncoderLayer
+
+        config = CLIPVisionConfig(
+            hidden_size=dim,
+            intermediate_size=intermediate,
+            num_attention_heads=n_heads,
+            num_hidden_layers=depth,
+            hidden_act="quick_gelu",
+            layer_norm_eps=1e-5,
+            attention_dropout=0.0,
+        )
+        # Match the source CLIPVisionModel's pinned inference implementation.
+        # A standalone CLIPEncoderLayer otherwise sees implementation=None and
+        # falls back to eager attention; the source tower loads with SDPA. That
+        # tiny kernel mismatch compounds across depth and defeats a tight exact-
+        # transplant activation check even when every tensor is identical.
+        config._attn_implementation = "sdpa"
+        self.layers = nn.ModuleList([CLIPEncoderLayer(config) for _ in range(depth)])
+        if repeats < 1:
+            raise ValueError(f"CLIPNativePrefix repeats must be positive, got {repeats}")
+        self.repeats: int = repeats
+        self.step_embedding = (
+            nn.Parameter(torch.zeros(repeats, dim)) if step_embedding else None
+        )
+        self.step_adapters = (
+            nn.ModuleList(
+                [_StepAdapter(dim, step_adapter_rank) for _ in range(repeats * depth)]
+            )
+            if step_adapter_rank > 0
+            else None
+        )
+
+    @override
+    def forward(self, features: list[Tensor]) -> list[Tensor]:
+        if not features:
+            return features
+        sizes = [int(feature.shape[0]) for feature in features]
+        batch, max_rows, dim = len(features), max(sizes), int(features[0].shape[-1])
+        hidden = features[0].new_zeros((batch, max_rows, dim))
+        keep = torch.zeros((batch, max_rows), dtype=torch.bool, device=hidden.device)
+        for index, feature in enumerate(features):
+            hidden[index, : sizes[index]] = feature
+            keep[index, : sizes[index]] = True
+        attention_mask = torch.zeros(
+            (batch, 1, 1, max_rows), dtype=hidden.dtype, device=hidden.device
+        ).masked_fill(~keep[:, None, None, :], float("-inf"))
+        hidden_steps: list[list[Tensor]] = []
+        for repeat in range(self.repeats):
+            if self.step_embedding is not None:
+                hidden = hidden + self.step_embedding[repeat].to(hidden.dtype)
+            for layer_index, layer in enumerate(self.layers):
+                hidden = layer(hidden, attention_mask=attention_mask)
+                if self.step_adapters is not None:
+                    hidden = self.step_adapters[repeat * len(self.layers) + layer_index](hidden)
+                hidden_steps.append([hidden[index, : sizes[index]] for index in range(batch)])
+        self._last_hidden_steps = hidden_steps
+        return [hidden[index, : sizes[index]] for index in range(batch)]
 
 
 # --- Connector Mapping and Exports ---
@@ -646,6 +931,7 @@ connector_map: dict[str, type[Connector]] = {
     "linear": LinearConnector,
     "mlp": MLPConnector,
     "raw_patch": RawPatchConnector,
+    "vision_distill_patch": VisionDistillPatchConnector,
     "raw_waveform": RawWaveformConnector,
     "mel_patch": MelPatchConnector,
 }

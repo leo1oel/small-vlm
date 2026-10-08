@@ -1,0 +1,12 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader
+  - _self_
+
+# Keep the all-layer conditional image message and its independent O. A dense
+# per-query/per-head gate learns when each text token needs that message. The
+# gate begins at exactly one, so initialization is identical to the ungated
+# Conditional Reader; no heads are dropped and no router auxiliary loss exists.
+source_routed_attention:
+  conditional_query_gate: true
+
+name: qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader-query-gated

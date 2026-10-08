@@ -1,0 +1,27 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-r64-mass-evidence-caption-ce
+  - _self_
+
+# Strict condition-fit phase: first establish that the shared readout interface
+# can reproduce the successful teacher's complete vocabulary distribution at
+# image-sensitive caption positions. Remove competing CE/evidence objectives;
+# retain the all-layer image-mass constraint. The outer routing weight of 10
+# makes both mass and weighted KL effective weight 10.
+model:
+  attention_routing_distill:
+    visual_evidence_weight: 0.0
+    visual_target_weight: 0.0
+    visual_weighted_kl_weight: 1.0
+    caption_ce_weight: 0.0
+
+trainer:
+  from_pretrained: ${oc.env:VLM_VISUAL_WEIGHTED_KL_PREALIGN_BASE_CKPT}
+  max_steps: 100
+  save_steps: 25
+  milestone_save_steps: [25, 50, 75, 100]
+  run_name: native-qwen3-arm-c-read-token-r64-visual-weighted-kl-prealign-100
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-visual-weighted-kl-prealign-100
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-visual-weighted-kl-prealign-100/hydra

@@ -1,0 +1,27 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-r64-intervention-kl-prealign
+  - _self_
+
+# Offline student-prefix continuation (snapshot DAgger). The generated prefix
+# replaces the GPT target token suffix, then the same real+gray teacher KL is
+# optimized at those on-policy query positions. No caption CE and no additional
+# inference-time module: only the existing all-layer 5.8M readout remains
+# trainable.
+dataset:
+  caption_token_override_path: ${oc.env:VLM_CAPTION_PREFIX_SNAPSHOT}
+  caption_token_override_required: true
+  # Match snapshot generation's deterministic raw WDS prefix. This removes
+  # model-load RNG state as a confound from the on-policy-prefix hypothesis.
+  shuffle_buffer_size: 1
+
+trainer:
+  from_pretrained: ${oc.env:VLM_SNAPSHOT_DAGGER_BASE_CKPT}
+  max_steps: 50
+  save_steps: 25
+  milestone_save_steps: [25, 50]
+  run_name: native-qwen3-arm-c-read-token-r64-snapshot-dagger-50
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-snapshot-dagger-50
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-snapshot-dagger-50/hydra

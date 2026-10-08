@@ -1,0 +1,16 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-imagenet-s1
+  - _self_
+
+# Coefficient sweep: final loss + 0.1 x mean of the 27 mapped layer losses.
+model:
+  visual_distill:
+    layerwise_weight: 0.1
+
+trainer:
+  run_name: visual-attention-copy-layerwise-w01/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-w01
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-w01/hydra

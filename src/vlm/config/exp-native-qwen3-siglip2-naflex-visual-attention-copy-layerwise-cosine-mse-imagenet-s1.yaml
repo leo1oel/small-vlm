@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-imagenet-s1
+  - _self_
+
+# The 0.9 cosine + 0.1 raw-MSE objective for final and mapped layer targets.
+model:
+  visual_distill:
+    amplitude_loss: mse
+    amplitude_weight: 0.1
+    direction_weight: 0.9
+
+trainer:
+  run_name: visual-attention-copy-layerwise-cosine-mse/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-cosine-mse
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-cosine-mse/hydra

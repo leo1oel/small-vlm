@@ -1,0 +1,12 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
+  - override model: qwen3-0.6b-siglip2-naflex-arm-e-balanced-mot
+  - _self_
+
+trainer:
+  run_name: native-arm-e-balanced-mot-caption-full-20260830
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-source-routed-mot-20260830/balanced-full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-source-routed-mot-20260830/balanced-full/hydra

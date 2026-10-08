@@ -31,6 +31,8 @@ differ at the last decimal but the embedder is trained from scratch.
 
 import logging
 import math
+from collections.abc import Sequence
+from functools import lru_cache
 from typing import Any, override
 
 import numpy as np
@@ -41,6 +43,77 @@ from transformers.image_processing_base import BatchFeature
 from transformers.image_processing_utils import BaseImageProcessor
 
 log: logging.Logger = logging.getLogger(__name__)
+
+
+@lru_cache(maxsize=4)
+def _siglip2_naflex_processor(max_num_patches: int):
+    """Cached processor whose resize/patch selection is the NaFlex source of truth."""
+    from transformers import Siglip2ImageProcessor
+
+    return Siglip2ImageProcessor(
+        patch_size=16,
+        max_num_patches=max_num_patches,
+        do_resize=True,
+        do_rescale=True,
+        do_normalize=True,
+        image_mean=[0.5, 0.5, 0.5],
+        image_std=[0.5, 0.5, 0.5],
+    )
+
+
+def prepare_siglip2_naflex_image(
+    image: Image.Image, max_num_patches: int = 256
+) -> dict[str, Tensor]:
+    """Patch one RGB image once for both the native student and SigLIP2 teacher.
+
+    SigLIP2 owns resize, aspect-ratio selection, patch order, and padding. The
+    student view is the exact algebraic inverse of the teacher's ``.5/.5``
+    normalization, so no second resize or patchification can drift the grids.
+    """
+    batch = prepare_siglip2_naflex_batch([image], max_num_patches)
+    return {key: value[0] for key, value in batch.items()}
+
+
+def prepare_siglip2_naflex_batch(
+    images: Sequence[Image.Image | Tensor] | Tensor, max_num_patches: int = 256
+) -> dict[str, Tensor]:
+    """Batch form of :func:`prepare_siglip2_naflex_image` for frozen probes.
+
+    All rows are padded to ``max_num_patches`` by the SigLIP2 processor. Float
+    tensors must therefore already use the processor's expected [0,255] input
+    range; callers holding [0,1] tensors should losslessly round them to uint8.
+    """
+    if isinstance(images, Tensor):
+        if images.ndim != 4:
+            raise ValueError(f"batched images must be (B,C,H,W), got {tuple(images.shape)}")
+        image_list: list[Image.Image | Tensor] = list(images)
+    else:
+        image_list = list(images)
+    if not image_list:
+        raise ValueError("at least one image is required")
+    image_list = [
+        image.convert("RGB") if isinstance(image, Image.Image) else image for image in image_list
+    ]
+    encoded = _siglip2_naflex_processor(max_num_patches)(images=image_list, return_tensors="pt")
+    teacher = encoded["pixel_values"].float()
+    mask = encoded["pixel_attention_mask"].bool()
+    spatial_shape = encoded["spatial_shapes"].long()
+    raw = teacher.mul(0.5).add(0.5)
+    raw.masked_fill_(~mask[..., None], 0.0)
+    teacher.masked_fill_(~mask[..., None], 0.0)
+
+    width = spatial_shape[:, 1, None]
+    index = torch.arange(teacher.shape[1], dtype=torch.long).expand(teacher.shape[0], -1)
+    mrope_coords = torch.stack((torch.zeros_like(index), index // width, index % width), dim=-1)
+    mrope_coords.masked_fill_(~mask[..., None], 0)
+    return {
+        "pixel_patches": raw,
+        "teacher_patches": teacher,
+        "pixel_attention_mask": mask,
+        "spatial_shapes": spatial_shape,
+        "mrope_coords": mrope_coords,
+        "image_position_ids": mrope_coords[..., (2, 1)],
+    }
 
 
 def get_aspect_ratio_preserving_size(
@@ -128,13 +201,21 @@ class RawImageProcessor(BaseImageProcessor):
 
     model_input_names: list[str] = ["pixel_values", "image_position_ids"]
 
+    SIGLIP2_NAFLEX_RESIZE = "siglip2_naflex_patch16_pool1"
+    LEGACY_RESIZE = "legacy_bicubic_floor_grid"
+
     def __init__(
         self,
         patch_size: int = 16,
         pooling_kernel_size: int = 3,
         max_soft_tokens: int = 280,
+        fixed_grid_size: int | None = None,
+        pad_to_square: bool = False,
+        crop_to_square: bool = False,
+        square_pad_value: list[float] | None = None,
         image_mean: list[float] | None = None,
         image_std: list[float] | None = None,
+        resize_protocol: str | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(**kwargs)
@@ -146,8 +227,38 @@ class RawImageProcessor(BaseImageProcessor):
         self.patch_size: int = patch_size
         self.pooling_kernel_size: int = pooling_kernel_size
         self.max_soft_tokens: int = max_soft_tokens
+        if fixed_grid_size is not None and fixed_grid_size < 1:
+            raise ValueError("RawImageProcessor: fixed_grid_size must be >= 1")
+        self.fixed_grid_size: int | None = fixed_grid_size
+        self.pad_to_square: bool = pad_to_square
+        self.crop_to_square: bool = crop_to_square
+        self.square_pad_value: list[float] = square_pad_value or [0.0, 0.0, 0.0]
         self.image_mean: list[float] | None = image_mean
         self.image_std: list[float] | None = image_std
+        dynamic_naflex_compatible = (
+            patch_size == 16
+            and pooling_kernel_size == 1
+            and fixed_grid_size is None
+            and not pad_to_square
+            and not crop_to_square
+        )
+        # Missing metadata means "use current behavior", not "this is an old
+        # checkpoint": never infer a historical protocol from checkpoint age.
+        if resize_protocol is None:
+            resize_protocol = (
+                self.SIGLIP2_NAFLEX_RESIZE
+                if dynamic_naflex_compatible
+                else self.LEGACY_RESIZE
+            )
+        if resize_protocol not in {self.SIGLIP2_NAFLEX_RESIZE, self.LEGACY_RESIZE}:
+            raise ValueError(f"RawImageProcessor: unknown resize_protocol {resize_protocol!r}")
+        if resize_protocol == self.SIGLIP2_NAFLEX_RESIZE and not dynamic_naflex_compatible:
+            raise ValueError(
+                "RawImageProcessor: siglip2_naflex_patch16_pool1 requires dynamic "
+                "patch_size=16, pooling_kernel_size=1 without square pad/crop or fixed grid"
+            )
+        # A concrete value is serialized by save_pretrained on every new save.
+        self.resize_protocol: str = resize_protocol
         # Compatibility attribute: dataset.py's text-only branch reads
         # image_processor.crop_size (or .size) to build a dummy input. The raw
         # path uses get_dummy_inputs() instead, but keep the attribute so any
@@ -169,6 +280,20 @@ class RawImageProcessor(BaseImageProcessor):
 
     def get_target_size(self, height: int, width: int) -> tuple[int, int]:
         """Resize target for an image of (height, width), per the patch budget."""
+        if self.fixed_grid_size is not None:
+            edge = self.fixed_grid_size * self.model_patch_size
+            return edge, edge
+        if self.resize_protocol == self.SIGLIP2_NAFLEX_RESIZE:
+            from transformers.models.siglip2.image_processing_siglip2 import (
+                get_image_size_for_max_num_patches,
+            )
+
+            return get_image_size_for_max_num_patches(
+                image_height=height,
+                image_width=width,
+                patch_size=16,
+                max_num_patches=self.max_soft_tokens,
+            )
         return get_aspect_ratio_preserving_size(
             height=height,
             width=width,
@@ -208,6 +333,34 @@ class RawImageProcessor(BaseImageProcessor):
                 array = (array.clip(0.0, 1.0) * 255.0).astype(np.uint8)
             image = Image.fromarray(array)
         image = image.convert("RGB")
+
+        if self.pad_to_square and self.crop_to_square:
+            raise ValueError("RawImageProcessor cannot both pad_to_square and crop_to_square")
+        if self.pad_to_square and image.width != image.height:
+            side = max(image.width, image.height)
+            fill = tuple(int(round(value * 255)) for value in self.square_pad_value)
+            square = Image.new("RGB", (side, side), fill)
+            square.paste(image, ((side - image.width) // 2, (side - image.height) // 2))
+            image = square
+        elif self.crop_to_square and image.width != image.height:
+            side = min(image.width, image.height)
+            left = (image.width - side) // 2
+            top = (image.height - side) // 2
+            image = image.crop((left, top, left + side, top + side))
+
+        # The patch16/pool1 dynamic path is shared with dedicated SigLIP2
+        # Stage-1. Keep fixed-grid and merged-patch models on their historical
+        # Gemma-derived geometry.
+        if self.resize_protocol == self.SIGLIP2_NAFLEX_RESIZE:
+            prepared = prepare_siglip2_naflex_image(image, self.max_soft_tokens)
+            patches = prepared["pixel_patches"][prepared["pixel_attention_mask"]]
+            if self.image_mean is not None and self.image_std is not None:
+                patches = patches.reshape(-1, 16, 16, 3)
+                mean = torch.tensor(self.image_mean, dtype=patches.dtype).view(1, 1, 1, 3)
+                std = torch.tensor(self.image_std, dtype=patches.dtype).view(1, 1, 1, 3)
+                patches = ((patches - mean) / std).reshape(-1, 16 * 16 * 3)
+            positions = prepared["image_position_ids"][prepared["pixel_attention_mask"]]
+            return patches, positions
 
         width, height = image.size  # PIL convention: (W, H)
         target_h, target_w = self.get_target_size(height, width)
@@ -274,4 +427,9 @@ class RawImageProcessor(BaseImageProcessor):
         )
 
 
-__all__ = ["RawImageProcessor", "get_aspect_ratio_preserving_size", "convert_image_to_patches"]
+__all__ = [
+    "RawImageProcessor",
+    "get_aspect_ratio_preserving_size",
+    "convert_image_to_patches",
+    "prepare_siglip2_naflex_image",
+]

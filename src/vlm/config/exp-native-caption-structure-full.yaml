@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-caption-full
+  - _self_
+
+# Full caption training from the SAME Stage1 source as the original Conditional
+# baseline. No finished caption checkpoint, pilot weights, or pilot scheduler.
+model:
+  caption_block_fraction: 0.0
+  shared_image_preparation: false
+
+trainer:
+  from_pretrained: null
+  resume_from_checkpoint: null
+  max_steps: 22667
+  run_name: native-caption-structure-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-structure-20260905/control/full
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

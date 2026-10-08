@@ -1,0 +1,35 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - override model: qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant
+  - _self_
+
+model:
+  language_model:
+    plain_caption_terminal: eos
+  vision_distill_transplant:
+    continue_distillation: true
+    continue_distillation_all_layers: false
+    continue_distillation_exact_readout: false
+    freeze_visual_ffn: false
+    distillation_weight: 1.0
+
+dataset:
+  batch_token_budget: 8000
+
+trainer:
+  gradient_accumulation_steps: 2
+  loss_chunk_size: 256
+  max_steps: 22667
+  save_steps: 1000
+  milestone_save_steps: [100, 500, 1000, 5000, 10000, 15000, 20000, 22667]
+  save_total_limit: 12
+  save_only_model: false
+  from_pretrained: null
+  resume_from_checkpoint: null
+  logging_steps: 1
+  run_name: native-qwen3-arm-e-attn-copy-continued-distill-caption-full-20260828
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-attn-copy-continued-distill-20260828/full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-attn-copy-continued-distill-20260828/full/hydra

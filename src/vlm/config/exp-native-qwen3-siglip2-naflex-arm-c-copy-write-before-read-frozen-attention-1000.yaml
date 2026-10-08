@@ -1,0 +1,17 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-write-before-read-vlm-s1
+  - _self_
+
+# Zero-new-parameter channel-stability test. Stage-1 learned both the image
+# writer and WBR representation around frozen pretrained Q/K/V/O. During
+# captioning, preserve that exact shared channel while the existing text FFNs,
+# Visual FFNs/norms, patch stem, embeddings, final norm, and LM head co-adapt.
+# Inference architecture and FLOPs are identical to the ordinary WBR model.
+trainer:
+  freeze_shared_attention: true
+  run_name: arm-c-copy-write-before-read-frozen-attention-1000
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-copy-write-before-read-frozen-attention-1k
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-copy-write-before-read-frozen-attention-1k/hydra

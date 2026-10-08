@@ -1,0 +1,30 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# Exact equal-image scheduling is implemented by vision_distill_mix; the
+# indivisible 128-row remainder rotates across sources every microbatch.
+dataset:
+  name: e4-imagenet-dcvlm-cc12m-equal-image-vision-distill
+  type: vision_distill_mix
+  path: null
+  folders: null
+  wds_path: null
+  sources:
+    imagenet: /gpfs/datasets/imagenet
+    dcvlm: /gpfs/scrubbed/jiawei/datasets/dcvlm-baseline-200b/shards/000
+    cc12m: /gpfs/scrubbed/jiawei/datasets/cc12m-wds
+  task: vision_distill
+  conversation_kind: auto
+  shuffle_buffer_size: 1000
+  num_workers: 8
+
+trainer:
+  dataloader_num_workers: 0
+  dataloader_prefetch_factor: null
+  run_name: e4-data-arm-e-final-only-equal-mixture-12520
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e4-data-equal-mixture-arm-e-final-only-12520
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e4-data-equal-mixture-arm-e-final-only-12520/hydra

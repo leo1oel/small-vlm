@@ -1,0 +1,13 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant
+  - _self_
+
+# Arm-E writer plus a trainable per-layer/per-head source-count prior. The
+# coefficient is zero-initialized, so this starts at the exact Arm-E reader and
+# keeps one native attention execution and one KV cache.
+source_routed_attention:
+  mode: balanced
+  top_k: 4
+  router_init_std: 1.0e-4
+
+name: qwen3-0.6b-siglip2-naflex-arm-e-balanced-mot

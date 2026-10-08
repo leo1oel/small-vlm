@@ -26,7 +26,11 @@ try:
     from vlm.data.dataset import preprocess_qwen, tokenizer_multimodal_token
     from vlm.models import get_dynamic_vlm
     from vlm.models.image_processing_raw import RawImageProcessor
-    from vlm.vlm import _cross_modal_prefix_skip_ids, require_generation_modules
+    from vlm.vlm import (
+        _cross_modal_prefix_skip_ids,
+        _resize_token_embeddings,
+        require_generation_modules,
+    )
 except ModuleNotFoundError as e:  # pragma: no cover - slim envs
     pytest.skip(f"vlm package not importable here: {e}", allow_module_level=True)
 
@@ -107,6 +111,21 @@ def _build_tiny_model(breen: bool = False, **config_overrides):
 
 def _data_args() -> DataArguments:
     return DataArguments(audio_enabled=False)
+
+
+def test_token_resize_updates_outer_causal_lm_head():
+    model = _build_tiny_model()
+    target_size = int(model.config.vocab_size) + 3
+
+    class _LargerTokenizer:
+        def __len__(self):
+            return target_size
+
+    _resize_token_embeddings(model, _LargerTokenizer())
+
+    assert model.config.vocab_size == target_size
+    assert model.get_input_embeddings().num_embeddings == target_size
+    assert model.get_output_embeddings().out_features == target_size
 
 
 # ---------------------------------------------------------------------------
@@ -261,6 +280,30 @@ def test_generate_clears_stale_xmodal_layer_state():
         assert getattr(layer.self_attn, "_xmodal_mask", None) is None
     assert model._xmodal_gen_mask is None
     assert model._ve_gen_mask is None
+
+
+def test_generate_clears_stale_visual_routed_state():
+    import types
+
+    model = _build_tiny_model()
+    routed = types.SimpleNamespace(
+        _visual_mask=torch.ones(1, 4, 1),
+        _visual_source=torch.ones(1, 4, model.config.hidden_size),
+        _visual_lora_input_conditioned=True,
+    )
+    model.model._visual_routed_modules = [routed]
+
+    ids = _TOKENIZER("hello", return_tensors="pt").input_ids
+    with torch.inference_mode():
+        model.generate(
+            inputs=ids,
+            max_new_tokens=1,
+            do_sample=False,
+            pad_token_id=_TOKENIZER.pad_token_id or _TOKENIZER.eos_token_id,
+        )
+
+    assert routed._visual_mask is None
+    assert routed._visual_source is None
 
 
 # ---------------------------------------------------------------------------

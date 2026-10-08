@@ -1,0 +1,15 @@
+defaults:
+  - exp-interface-native-precontext2-s1
+  - _self_
+
+# Supervise the representation at the newly validated causal cut rather than
+# only after the nonlinear connector. The frozen connector and LM still supply
+# caption CE, while one raw MSE directly matches contextualized 768-wide rows.
+model:
+  visual_distill:
+    method: preinterface
+    interface_stats: null
+    loss: mse
+
+trainer:
+  run_name: interface-native-precontext2-premse-s1

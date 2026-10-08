@@ -1,0 +1,15 @@
+defaults:
+  - exp-native-qwen3-1.7b-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
+  - override model: qwen3-1.7b-siglip2-naflex-arm-e-conditional-image-reader
+  - _self_
+
+# Best completed 0.6B native reader scaled without modification to 1.7B:
+# normalized image contribution from the same mixed softmax, one independent O
+# per layer, caption CE, and the same final-layer retention objective.
+trainer:
+  run_name: qwen3-1.7b-native-arm-e-conditional-reader-20260904
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-1.7b-arm-e-four-arm-20260904/native-conditional-reader/full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-1.7b-arm-e-four-arm-20260904/native-conditional-reader/full/hydra

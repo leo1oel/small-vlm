@@ -1,0 +1,13 @@
+defaults:
+  - exp-read-aware-stage2
+  - _self_
+
+model:
+  visual_distill:
+    native_stage1_recipe: true
+    layerwise_weight: 0.0
+
+trainer:
+  from_pretrained: /gpfs/scrubbed/jiawei/vision-distill-stage1/joint-read-aware-20260907/stage1/checkpoint-20000
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/joint-read-aware-20260907/stage2
+  run_name: joint-read-aware-stage2

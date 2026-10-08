@@ -1,0 +1,12 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-caption-full
+  - override model: qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader-mass-preserving
+  - _self_
+
+trainer:
+  run_name: native-arm-e-conditional-image-reader-mass-preserving-caption-full-20260902
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-mass-preserving-reader-20260902/conditional-image-reader-mass-preserving-full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-mass-preserving-reader-20260902/conditional-image-reader-mass-preserving-full/hydra

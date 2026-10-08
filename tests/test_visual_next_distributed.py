@@ -9,7 +9,12 @@ import torch.multiprocessing as mp
 import torch.nn.functional as F
 from torch.nn.parallel import DistributedDataParallel
 
-from vlm.models.modeling_vlm import distributed_counted_mean
+from vlm.models.modeling_vlm import (
+    distributed_active_rank_mean,
+    distributed_counted_mean,
+    distributed_counted_mean_from_mean,
+)
+from vlm.models.visual_distill import VisualDistillHead
 from vlm.train.vlm_trainer import reduce_counted_components
 
 
@@ -29,6 +34,24 @@ def test_zero_counted_mean_preserves_graph_anchor():
     assert global_count.item() == 0.0
     loss.backward()
     assert parameter.grad is not None and parameter.grad.item() == 0.0
+
+
+def test_retention_metrics_use_their_stage1_denominators():
+    reduced = reduce_counted_components(
+        {
+            "retention_amplitude_sum": torch.tensor(12.0),
+            "retention_amplitude_count": torch.tensor(6.0),
+            "retention_direction_sum": torch.tensor(0.5),
+            "retention_direction_count": torch.tensor(2.0),
+            "retention_valid_images": torch.tensor(2.0),
+            "retention_finite": torch.tensor(1.0),
+        },
+        world_size=1,
+    )
+    assert reduced["retention_amplitude"].item() == 2.0
+    assert reduced["retention_direction"].item() == 0.25
+    assert reduced["retention_token_cosine"].item() == 0.75
+    assert reduced["retention_valid_images"].item() == 2.0
 
 
 def _rank_data(rank: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
@@ -55,8 +78,12 @@ def _distributed_worker(rank: int, init_file: str) -> None:
         caption_logits, pair_logits = logits.split((caption_x.shape[0], pair_x.shape[0]))
         caption_sum = F.cross_entropy(caption_logits, caption_y, reduction="sum")
         pair_sum = F.cross_entropy(pair_logits, pair_y, reduction="sum")
-        caption_loss, _ = distributed_counted_mean(caption_sum, caption_y.numel())
-        visual_loss, _ = distributed_counted_mean(pair_sum, pair_y.numel())
+        caption_loss, _ = distributed_counted_mean_from_mean(
+            caption_sum / caption_y.numel(), caption_y.numel()
+        )
+        pair_count = pair_y.numel()
+        pair_mean = pair_sum / pair_count if pair_count else pair_sum * 0.0
+        visual_loss, _ = distributed_counted_mean_from_mean(pair_mean, pair_count)
         (caption_loss + 0.3 * visual_loss).backward()
 
         # DDP gradient must equal a single concatenated global-token/global-pair reference.
@@ -81,6 +108,14 @@ def _distributed_worker(rank: int, init_file: str) -> None:
             "visual_loss_sum": pair_sum.detach(),
             "visual_valid_pairs": torch.tensor(float(pair_y.numel())),
             "caption_finite": torch.tensor(1.0 if rank == 0 else 0.0),
+            "distill_sum": torch.tensor(0.0 if rank == 0 else 6.0),
+            "distill_cos_sum": torch.tensor(0.0 if rank == 0 else 1.5),
+            "distill_valid_tokens": torch.tensor(0.0 if rank == 0 else 2.0),
+            "distill_student_rms_sum": torch.tensor(0.0 if rank == 0 else 8.0),
+            "distill_pool_cos_sum": torch.tensor(0.0 if rank == 0 else 1.2),
+            "distill_valid_images": torch.tensor(0.0 if rank == 0 else 3.0),
+            "distill_rkd_d_sum": torch.tensor(0.0 if rank == 0 else 4.0),
+            "distill_active_batches": torch.tensor(0.0 if rank == 0 else 1.0),
         }
         reduced = reduce_counted_components(local, world_size=2)
         assert torch.allclose(reduced["caption_ce"], F.cross_entropy(reference(cap_x), cap_y))
@@ -90,6 +125,47 @@ def _distributed_worker(rank: int, init_file: str) -> None:
         assert reduced["caption_valid_tokens"].item() == 4
         assert reduced["visual_valid_pairs"].item() == 2
         assert reduced["caption_finite"].item() == 0
+        assert reduced["distill"].item() == 3.0
+        assert reduced["distill_cos"].item() == 0.75
+        assert reduced["distill_student_rms"].item() == 4.0
+        assert reduced["distill_pool_cos"].item() == pytest.approx(0.4)
+        assert reduced["distill_rkd_d"].item() == 4.0
+        assert reduced["distill_valid_tokens"].item() == 2.0
+        assert reduced["distill_valid_images"].item() == 3.0
+        assert reduced["distill_active_batches"].item() == 1.0
+
+        local_aux = logits.sum() * 0.0 if rank == 0 else logits.sum() * 0.0 + 4.0
+        scaled_aux, active_ranks = distributed_active_rank_mean(local_aux, rank == 1)
+        reduced_aux = scaled_aux.detach().clone()
+        dist.all_reduce(reduced_aux)
+        assert active_ranks.item() == 1.0
+        assert (reduced_aux / 2).item() == 4.0
+
+        # Debias EMA uses the same global sufficient statistics on every rank,
+        # including a rank with no visual targets. Before the fix rank 0 kept an
+        # uninitialized EMA while rank 1 centered against only its local rows.
+        head = VisualDistillHead(
+            method="eve",
+            llm_dim=2,
+            teacher_dim=2,
+            layers=[],
+            head_hidden=0,
+            loss_type="cosine",
+            debias_target=True,
+        )
+        head.train()
+        target = torch.tensor([[1.0, 2.0], [3.0, 4.0], [5.0, 9.0]])
+        local_targets = [] if rank == 0 else [target]
+        centered = head._apply_debias(local_targets)
+        expected_mean = target.mean(dim=0)
+        expected_var = target.var(dim=0, unbiased=False)
+        assert torch.allclose(head.debias_mean, expected_mean)
+        assert torch.allclose(head.debias_var, expected_var)
+        assert bool(head.debias_inited)
+        if rank == 0:
+            assert centered == []
+        else:
+            assert torch.allclose(centered[0], target - expected_mean)
     finally:
         dist.destroy_process_group()
 

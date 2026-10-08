@@ -1,0 +1,57 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Test the token-selection diagnosis directly. Start from the completed gated
+# rank-8 image-message checkpoint, preserve its value adapter and 28 scalar
+# gates, and add one rank-4 content matcher per layer only to text-query x
+# image-key attention logits. Image states, native Q/K/V/O, and text-to-text
+# attention remain exact.
+model:
+  cross_modal_value_adapter:
+    enabled: true
+    rank: 8
+    alpha: 8
+    gated: true
+    logit_adapter: true
+    logit_rank: 4
+    logit_alpha: 4
+  vision_distill_transplant:
+    continue_distillation: true
+    distillation_weight: 0.0
+  language_anchor:
+    enabled: false
+  attention_routing_distill:
+    enabled: true
+    teacher_checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-arm-c-encoder-1m/checkpoint-22667
+    weight: 10.0
+    max_queries_per_sample: 16
+    huber_delta: 1.0
+    message_weight: 1.0
+    message_amplitude_weight: 1.0
+    logit_weight: 0.0
+
+dataset:
+  caption_text_mode: full
+
+trainer:
+  from_pretrained: ${oc.env:VLM_CROSS_MODAL_LOGIT_BASE_CKPT}
+  cross_modal_value_adapter_only: true
+  max_steps: 300
+  save_steps: 50
+  milestone_save_steps: [50, 100, 200, 300]
+  warmup_steps: 10
+  lr_scheduler_type: constant_with_warmup
+  learning_rate:
+    language_model_learning_rate: 1e-4
+    connector_learning_rate: 1e-4
+    visual_encoder_learning_rate: 1e-4
+    cross_modal_value_gate_learning_rate: 1e-2
+    cross_modal_logit_learning_rate: 1e-3
+    default_lr: 1e-4
+  run_name: native-qwen3-arm-c-cross-modal-logit-r4-gated-message-distill-300
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-cross-modal-logit-r4-gated-message-distill-300
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-cross-modal-logit-r4-gated-message-distill-300/hydra

@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-online-standardized-imagenet-s1
+  - _self_
+
+# Variance-normalized feature regression: use the same online teacher
+# per-channel statistics for prediction and target, then apply pure MSE. The
+# projector output remains in raw SigLIP2 coordinates outside the loss.
+model:
+  visual_distill:
+    amplitude_loss: mse
+    amplitude_weight: 1.0
+    direction_weight: 0.0
+
+trainer:
+  run_name: arm-c-copy-online-standardized-mse/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-online-standardized-mse
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-online-standardized-mse/hydra

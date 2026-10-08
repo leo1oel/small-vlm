@@ -1,0 +1,17 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-shared-text-k-imagenet-s1
+  - _self_
+
+# The same shared-text-K ARM-E variant with the strongest fixed-weight
+# layerwise feature-distillation contract: final + 0.2 x mean(layers 1..27).
+model:
+  visual_distill:
+    layerwise_weight: 0.2
+
+trainer:
+  run_name: visual-attention-copy-shared-text-k-layerwise/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-shared-text-k-layerwise
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-shared-text-k-layerwise/hydra

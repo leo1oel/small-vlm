@@ -21,7 +21,9 @@ try:
     from vlm.data.energon_wds import (
         WDSChatTaskEncoder,
         cook_mm_chat_wds,
+        manifest_shard_layout,
         resolve_wds_path,
+        wds_dataset_provenance,
     )
     from vlm.models.image_processing_raw import RawImageProcessor
 except ModuleNotFoundError as e:  # pragma: no cover - slim envs
@@ -81,6 +83,72 @@ def test_cooker_json_can_be_str_or_bytes():
     s["json"] = json.dumps(rec)  # str, not bytes
     out = cook_mm_chat_wds(s)
     assert out.image_bytes == [img]
+
+
+def test_cooker_converts_encoder_recap_record_to_caption_pair():
+    img = _jpeg_bytes()
+    rec = {
+        "key": "000000000001",
+        "caption": "short legacy caption",
+        "dense_caption": "older dense caption",
+        "gpt_caption": "The cleaned, detailed visual caption used for SFT.",
+        "gpt_usable": True,
+    }
+    out = cook_mm_chat_wds(_crude_sample(rec, {"000000000001.jpg": img}))
+    assert out.image_bytes == [img]
+    assert out.source == "encoder-recap-clean-v1"
+    assert out.messages == [
+        {
+            "role": "user",
+            "content": [{"type": "image", "path": "000000000001.jpg"}],
+        },
+        {
+            "role": "assistant",
+            "content": "The cleaned, detailed visual caption used for SFT.",
+        },
+    ]
+
+
+def test_cooker_accepts_suffix_only_crude_fields_from_energon():
+    img = _jpeg_bytes()
+    sample = _crude_sample({"gpt_caption": "A real remote-layout caption."}, {"jpg": img})
+    out = cook_mm_chat_wds(sample)
+    assert out.image_bytes == [img]
+    assert out.messages[0]["content"] == [{"type": "image", "path": "jpg"}]
+    assert out.messages[1]["content"] == "A real remote-layout caption."
+
+
+def test_cooker_uses_txt_not_metadata_caption_and_preserves_recaps():
+    img = _jpeg_bytes()
+    sample = _crude_sample(
+        {"caption": "metadata is not the target"},
+        {"jpg": img, "txt": "  A café beside a red bus.\n".encode()},
+    )
+    out = cook_mm_chat_wds(sample)
+    assert out.image_bytes == [img]
+    assert out.source == "wds-txt"
+    assert out.messages[1]["content"] == "A café beside a red bus."
+    sample["json"] = json.dumps({"gpt_caption": "Existing recap wins."}).encode()
+    assert cook_mm_chat_wds(sample).messages[1]["content"] == "Existing recap wins."
+
+
+@pytest.mark.parametrize("caption", [b" \n", b"\xff", None])
+def test_cooker_rejects_invalid_txt_targets(caption):
+    sample = _crude_sample({}, {"jpg": _jpeg_bytes(), "txt": caption})
+    with pytest.raises(ValueError):
+        cook_mm_chat_wds(sample)
+
+
+def test_cooker_recap_requires_one_image_and_caption():
+    with pytest.raises(ValueError, match="usable gpt_caption"):
+        cook_mm_chat_wds(_crude_sample({"caption": "legacy only"}, {"a.jpg": _jpeg_bytes()}))
+    with pytest.raises(ValueError, match="exactly one"):
+        cook_mm_chat_wds(
+            _crude_sample(
+                {"gpt_caption": "caption"},
+                {"a.jpg": _jpeg_bytes(), "b.jpg": _jpeg_bytes()},
+            )
+        )
 
 
 def test_cooker_positional_fallback_for_mismatched_field_names():
@@ -159,6 +227,91 @@ def test_resolve_wds_path():
     # container-relative -> resolved through the MSC default profile/container
     assert resolve_wds_path("yiming/bee_stage2/train-wds").startswith("msc://")
     assert resolve_wds_path("yiming/bee_stage2/train-wds").endswith("yiming/bee_stage2/train-wds")
+
+
+def test_manifest_shard_layout(tmp_path):
+    root = tmp_path / "recap"
+    (root / "manifests" / "shards").mkdir(parents=True)
+    (root / "shards").mkdir()
+    (root / "manifests" / "pipeline-state.json").write_text(
+        json.dumps(
+            {
+                "filter_version": "recap-v1",
+                "published_sample_count": 23,
+                "next_shard_index": 3,
+            }
+        )
+    )
+    (root / "manifests" / "shards" / "recap-v1-000000.tar.manifest.json").write_text(
+        json.dumps({"sample_count": 10})
+    )
+    (root / "shards" / "recap-v1-000002.tar.idx").write_bytes(b"\0" * (4 * 8))
+
+    layout = manifest_shard_layout(str(root))
+    assert layout is not None
+    shard_root, shards = layout
+    assert str(shard_root).endswith("/recap/shards")
+    assert [shard.count for shard in shards] == [10, 10, 3]
+    assert [shard.name for shard in shards] == [
+        "recap-v1-000000.tar",
+        "recap-v1-000001.tar",
+        "recap-v1-000002.tar",
+    ]
+
+
+def test_wds_dataset_provenance_hashes_publication_contract(tmp_path):
+    root = tmp_path / "recap"
+    (root / "manifests" / "shards").mkdir(parents=True)
+    (root / ".nv-meta").mkdir()
+    state = {
+        "filter_version": "recap-v1",
+        "published_sample_count": 23,
+        "next_shard_index": 3,
+    }
+    (root / "manifests" / "pipeline-state.json").write_text(json.dumps(state))
+    (root / "manifests" / "shards" / "recap-v1-000000.tar.manifest.json").write_text(
+        json.dumps({"sample_count": 10})
+    )
+    (root / "manifests" / "shards" / "recap-v1-000002.tar.manifest.json").write_text(
+        json.dumps({"sample_count": 3})
+    )
+    (root / ".nv-meta" / ".info.json").write_text(
+        json.dumps({"shard_counts": {"a.tar": 10, "b.tar": 10, "c.tar": 3}})
+    )
+    (root / ".nv-meta" / "split.yaml").write_text("split_parts: {train: [a.tar]}\n")
+    provenance = wds_dataset_provenance(str(root))
+    assert provenance["resolved_path"] == str(root)
+    assert provenance["filter_version"] == "recap-v1"
+    assert provenance["published_sample_count"] == 23
+    assert provenance["shard_count"] == 3
+    assert all(
+        len(value) == 64 for key, value in provenance.items() if key.endswith("_sha256")
+    )
+
+
+def test_wds_dataset_provenance_accepts_downloaded_manifest_layout(tmp_path):
+    root = tmp_path / "recap"
+    manifests = root / "manifests" / "shards"
+    manifests.mkdir(parents=True)
+    state = {
+        "filter_version": "recap-v1",
+        "published_sample_count": 23,
+        "next_shard_index": 3,
+    }
+    (root / "manifests" / "pipeline-state.json").write_text(json.dumps(state))
+    for index, count in enumerate((10, 10, 3)):
+        (manifests / f"recap-v1-{index:06d}.tar.manifest.json").write_text(
+            json.dumps({"sample_count": count})
+        )
+
+    provenance = wds_dataset_provenance(str(root))
+
+    assert provenance["layout"] == "manifest_indexed"
+    assert provenance["published_sample_count"] == 23
+    assert provenance["shard_count"] == 3
+    assert "nv_meta_info_sha256" not in provenance
+    assert len(provenance["first_shard_manifest_sha256"]) == 64
+    assert len(provenance["last_shard_manifest_sha256"]) == 64
 
 
 def test_build_loader_errors_when_no_source_configured():

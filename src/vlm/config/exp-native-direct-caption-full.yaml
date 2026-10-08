@@ -1,0 +1,52 @@
+defaults:
+  - exp-native-caption-structure-full
+  - override model: qwen3-0.6b-unified
+  - _self_
+
+# Matched pair starts from the original text LM, never a Stage1 or caption
+# checkpoint. Only visual_distill.enabled differs between the two full arms.
+model:
+  native_image_rope: true
+  language_model:
+    plain_caption_terminal: eos
+    plain_caption_read_token: true
+  visual_encoder:
+    patch_size: 16
+    pooling_kernel_size: 1
+    max_soft_tokens: 256
+    fixed_grid_size: null
+    pad_to_square: false
+    crop_to_square: false
+  audio:
+    enabled: false
+  connector:
+    name: vision_distill_patch
+    type: vision_distill_patch
+  visual_expert:
+    enabled: false
+    ffn: false
+    norm: false
+    attention: false
+  source_routed_attention:
+    mode: none
+  vision_distill_transplant:
+    enabled: false
+    checkpoint: null
+    continue_distillation: false
+  cross_modal_mask:
+    mode: image_encoder
+    window: [1, 28]
+    text_fusion_start_layer: 1
+  visual_distill:
+    enabled: false
+    method: siglip2_final
+    teacher_kind: siglip2
+    teacher_name: google/siglip2-so400m-patch16-naflex
+    teacher_revision: cc24074f717b612951c2dead130904ab9b65a81e
+    teacher_output_layer: -1
+    layers: null
+
+trainer:
+  visual_distill_weight: 1.0
+  run_name: native-direct-caption-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-20260906/ce/full

@@ -9,7 +9,12 @@ block:    -1    0     0    -1    -1    -1    -1
 
 import torch
 
-from vlm.models.xmodal_mask import build_base_mask, build_cross_modal_mask
+from vlm.models.xmodal_mask import (
+    build_base_mask,
+    build_cross_modal_mask,
+    build_delayed_vision_mask,
+    build_image_encoder_mask,
+)
 
 ATTN = torch.tensor([[1, 1, 1, 1, 1, 1, 0]], dtype=torch.bool)
 LABELS = torch.tensor([[-100, -100, -100, -100, 7, 8, -100]])
@@ -52,6 +57,66 @@ def test_img2q_window_adds_only_img_to_question_edges():
     rows, cols = diff.nonzero(as_tuple=True)
     assert set(rows.tolist()) <= {1, 2}
     assert set(cols.tolist()) <= {3}
+
+
+def test_image_bidir_is_confined_to_each_image_block():
+    # [text, image0, image0, text, image1, image1, answer]
+    attn = torch.ones(1, 7, dtype=torch.bool)
+    labels = torch.tensor([[-100, -100, -100, -100, -100, -100, 7]])
+    blocks = torch.tensor([[-1, 0, 0, -1, 1, 1, -1]])
+    mask = build_cross_modal_mask(attn, blocks, labels, mode="image_bidir")
+    base = build_base_mask(attn)
+
+    assert allowed(mask, 1, 2)  # future patch in the same first image
+    assert allowed(mask, 4, 5)  # future patch in the same second image
+    assert not allowed(mask, 1, 4)  # never crosses image blocks
+    assert not allowed(mask, 0, 1)  # text query stays causal
+    assert not allowed(mask, 3, 4)  # later prompt text stays causal
+    assert allowed(mask, 6, 1) and allowed(mask, 6, 5)  # answer sees preceding images
+    diff = (mask ^ base)[0, 0]
+    assert set(map(tuple, diff.nonzero().tolist())) == {(1, 2), (4, 5)}
+
+
+def test_image_encoder_isolates_image_queries_but_keeps_text_causal():
+    # [text, image0, image0, text, image1, image1, answer]
+    attn = torch.ones(1, 7, dtype=torch.bool)
+    labels = torch.tensor([[-100, -100, -100, -100, -100, -100, 7]])
+    blocks = torch.tensor([[-1, 0, 0, -1, 1, 1, -1]])
+    mask = build_cross_modal_mask(attn, blocks, labels, mode="image_encoder")
+
+    assert allowed(mask, 1, 2)  # same-image future patch
+    assert not allowed(mask, 1, 0)  # image query cannot read preceding text
+    assert not allowed(mask, 4, 3)  # nor text immediately before another image
+    assert not allowed(mask, 4, 1)  # never reads another image block
+    assert allowed(mask, 3, 1)  # ordinary prompt text reads preceding image
+    assert allowed(mask, 6, 5)  # answer remains causal and can read both images
+    assert not allowed(mask, 3, 4)  # ordinary text never gets a future edge
+
+
+def test_delayed_image_encoder_isolates_text_queries_from_image_keys():
+    # [text, image, image, read-token, caption]
+    attn = torch.ones(1, 5, dtype=torch.bool)
+    blocks = torch.tensor([[-1, 0, 0, -1, -1]])
+    mask = build_image_encoder_mask(attn, blocks, text_reads_image=False)
+
+    assert allowed(mask, 1, 2)  # image representation building is unchanged
+    assert not allowed(mask, 1, 0)  # image cannot read text
+    assert not allowed(mask, 3, 1) and not allowed(mask, 3, 2)  # read token isolated
+    assert allowed(mask, 3, 0) and allowed(mask, 3, 3)  # causal text path remains
+    assert not allowed(mask, 4, 1) and not allowed(mask, 4, 2)  # caption isolated too
+    assert allowed(mask, 4, 3)  # caption can read the text-path read token
+
+
+def test_delayed_vision_mask_keeps_stock_image_causality():
+    # [image, image, prompt, caption]
+    attn = torch.ones(1, 4, dtype=torch.bool)
+    blocks = torch.tensor([[0, 0, -1, -1]])
+    mask = build_delayed_vision_mask(attn, blocks)
+
+    assert not allowed(mask, 0, 1)  # no new bidirectional image edge
+    assert allowed(mask, 1, 0)  # ordinary causal image edge remains
+    assert not allowed(mask, 2, 0) and not allowed(mask, 2, 1)  # text cannot read image
+    assert allowed(mask, 2, 2) and allowed(mask, 3, 2)  # text-to-text stays causal
 
 
 def test_labels_none_treats_whole_prompt_as_prefix():
@@ -188,6 +253,30 @@ def test_sdpa_xmodal_registered_and_swaps_per_module_mask():
     assert out_dec.shape[1] == 1
 
 
+def test_sdpa_xmodal_cached_decode_blocks_stashed_image_keys(monkeypatch):
+    import vlm.models.xmodal_mask as xmodal
+
+    captured = {}
+
+    def fake_sdpa(module, query, key, value, attention_mask, **kwargs):
+        captured["mask"] = attention_mask
+        return query.transpose(1, 2), None
+
+    monkeypatch.setattr(xmodal, "sdpa_attention_forward", fake_sdpa)
+    module = type("Attn", (), {})()
+    module._xmodal_mask = torch.ones(1, 1, 4, 4, dtype=torch.bool)
+    module._xmodal_blocked_image_keys = torch.tensor([[True, True, False, False]])
+    q = torch.zeros(1, 1, 1, 2)
+    kv = torch.zeros(1, 1, 5, 2)  # four prefill rows + one generated row
+    decode_mask = torch.ones(1, 1, 1, 5, dtype=torch.bool)
+
+    xmodal.sdpa_xmodal_forward(module, q, kv, kv, decode_mask)
+
+    assert captured["mask"].tolist() == [[[[False, False, True, True, True]]]]
+    xmodal.sdpa_xmodal_forward(module, q, kv, kv, None)
+    assert captured["mask"].tolist() == [[[[False, False, True, True, True]]]]
+
+
 def test_sdpa_xmodal_mask_builder_registered():
     """The non-4D decode path goes through ALL_MASK_ATTENTION_FUNCTIONS;
     sdpa_xmodal must resolve to the same builder as stock sdpa so batched
@@ -252,14 +341,160 @@ def test_install_xmodal_masks_window_stash():
     assert not bool(out2[0, 0, 0, 3])  # prefix row does not see the supervised suffix
 
 
+def test_install_image_encoder_mask_only_on_transplanted_prefix():
+    import types
+
+    from vlm.models import modeling_vlm
+
+    class Layer:
+        def __init__(self):
+            self.self_attn = types.SimpleNamespace()
+
+    fake = types.SimpleNamespace(
+        config=types.SimpleNamespace(
+            cross_modal_mask_mode="image_encoder",
+            cross_modal_mask_window=[1, 2],
+            vision_distill_transplant_num_layers=2,
+            ignore_index=-100,
+        ),
+        model=types.SimpleNamespace(layers=[Layer(), Layer(), Layer()]),
+    )
+    attn = torch.ones(1, 4, dtype=torch.bool)
+    blocks = torch.tensor([[-1, 0, 0, -1]])
+    out = modeling_vlm.install_xmodal_masks(fake, attn, blocks, None)
+
+    assert torch.equal(out, build_base_mask(attn))
+    assert fake.model.layers[0].self_attn._xmodal_mask is not None
+    assert fake.model.layers[1].self_attn._xmodal_mask is not None
+    assert fake.model.layers[2].self_attn._xmodal_mask is None
+
+
+def test_install_image_encoder_delays_text_fusion_by_layer():
+    import types
+
+    from vlm.models import modeling_vlm
+
+    class Layer:
+        def __init__(self):
+            self.self_attn = types.SimpleNamespace()
+
+    fake = types.SimpleNamespace(
+        config=types.SimpleNamespace(
+            cross_modal_mask_mode="image_encoder",
+            cross_modal_mask_window=[1, 3],
+            cross_modal_text_fusion_start_layer=3,
+            vision_distill_transplant_num_layers=3,
+            ignore_index=-100,
+        ),
+        model=types.SimpleNamespace(layers=[Layer(), Layer(), Layer()]),
+    )
+    attn = torch.ones(1, 4, dtype=torch.bool)
+    blocks = torch.tensor([[0, 0, -1, -1]])
+    modeling_vlm.install_xmodal_masks(fake, attn, blocks, None)
+
+    early = fake.model.layers[0].self_attn._xmodal_mask
+    late = fake.model.layers[2].self_attn._xmodal_mask
+    assert not bool(early[0, 0, 2, 0])  # layer 1 text cannot read image
+    assert bool(late[0, 0, 2, 0])  # layer 3 text fusion starts
+    assert fake.model.layers[0].self_attn._xmodal_blocked_image_keys.tolist() == [
+        [True, True, False, False]
+    ]
+    assert fake.model.layers[2].self_attn._xmodal_blocked_image_keys is None
+
+
+def test_reader_bottleneck_isolates_native_attention_at_every_layer():
+    import types
+
+    from vlm.models import modeling_vlm
+
+    class Layer:
+        def __init__(self):
+            self.self_attn = types.SimpleNamespace()
+
+    fake = types.SimpleNamespace(
+        config=types.SimpleNamespace(
+            cross_modal_mask_mode="reader_bottleneck",
+            cross_modal_mask_window=[2, 3],
+            ignore_index=-100,
+        ),
+        model=types.SimpleNamespace(layers=[Layer(), Layer(), Layer(), Layer()]),
+    )
+    attn = torch.ones(1, 5, dtype=torch.bool)
+    blocks = torch.tensor([[-1, 0, 0, -1, -1]])
+    out = modeling_vlm.install_xmodal_masks(fake, attn, blocks, None)
+
+    assert torch.equal(out, build_base_mask(attn))
+    for layer in fake.model.layers:
+        native_mask = layer.self_attn._xmodal_mask
+        assert not bool(native_mask[0, 0, 3, 1])  # text cannot read image
+        assert not bool(native_mask[0, 0, 3, 2])
+        assert bool(native_mask[0, 0, 1, 2])  # same-image patches remain bidirectional
+        assert not bool(native_mask[0, 0, 1, 0])  # image cannot read text
+        assert layer.self_attn._xmodal_blocked_image_keys.tolist() == [
+            [False, True, True, False, False]
+        ]
+
+
+def test_delayed_vision_identity_holds_image_rows_until_entry():
+    import types
+
+    from vlm.models import modeling_vlm
+
+    class Layer(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.bias = torch.nn.Parameter(torch.tensor(1.0))
+            self.self_attn = types.SimpleNamespace()
+
+        def forward(self, hidden_states):
+            return hidden_states + self.bias
+
+    layers = torch.nn.ModuleList([Layer(), Layer()])
+    fake = types.SimpleNamespace(
+        config=types.SimpleNamespace(
+            cross_modal_mask_mode="delayed_vision",
+            cross_modal_mask_window=[1, 2],
+            cross_modal_text_fusion_start_layer=2,
+            ignore_index=-100,
+        ),
+        model=types.SimpleNamespace(layers=layers),
+    )
+    attn = torch.ones(1, 4, dtype=torch.bool)
+    blocks = torch.tensor([[0, 0, -1, -1]])
+    modeling_vlm.install_xmodal_masks(fake, attn, blocks, None)
+
+    hidden = torch.arange(4, dtype=torch.float32).view(1, 4, 1).requires_grad_()
+    after_l1 = layers[0](hidden)
+    after_l2 = layers[1](after_l1)
+
+    torch.testing.assert_close(after_l1[:, :2], hidden[:, :2])
+    torch.testing.assert_close(after_l1[:, 2:], hidden[:, 2:] + 1)
+    torch.testing.assert_close(after_l2[:, :2], hidden[:, :2] + 1)
+    assert not bool(layers[0].self_attn._xmodal_mask[0, 0, 2, 0])
+    assert layers[1].self_attn._xmodal_mask is None
+
+    after_l2[:, :2].sum().backward()
+    torch.testing.assert_close(hidden.grad[:, :2], torch.ones_like(hidden.grad[:, :2]))
+    torch.testing.assert_close(layers[0].bias.grad, torch.zeros_like(layers[0].bias.grad))
+    torch.testing.assert_close(layers[1].bias.grad, torch.tensor(2.0))
+
+
 def test_cross_modal_mask_config_defaults():
     from vlm.config.config_schema import CrossModalMaskConfig
 
     c = CrossModalMaskConfig()
     assert c.mode == "none" and c.window == [1, 9] and c.bidirectional is False
+    assert c.text_fusion_start_layer == 1
 
 
-def _validate(mode, attn, window=(1, 9), bidirectional=False, n_layers=28):
+def _validate(
+    mode,
+    attn,
+    window=(1, 9),
+    bidirectional=False,
+    n_layers=28,
+    text_fusion_start_layer=1,
+):
     from vlm.train.train import validate_cross_modal_mask_config
 
     return validate_cross_modal_mask_config(
@@ -268,6 +503,7 @@ def _validate(mode, attn, window=(1, 9), bidirectional=False, n_layers=28):
         bidirectional,
         attn_implementation=attn,
         num_hidden_layers=n_layers,
+        text_fusion_start_layer=text_fusion_start_layer,
     )
 
 
@@ -291,6 +527,55 @@ def test_cross_modal_mask_validation():
         _validate("prefix_lm", "flash_attention_2")
     assert _validate("prefix_lm", "sdpa") == ("prefix_lm", [1, 9])
     assert _validate("prefix_lm", "sdpa_xmodal") == ("prefix_lm", [1, 9])
+    assert _validate("image_bidir", "sdpa") == ("image_bidir", [1, 9])
+    with pytest.raises(ValueError, match="image_bidir needs"):
+        _validate("image_bidir", "flash_attention_2")
+    assert _validate("image_encoder", "sdpa_xmodal", window=(1, 12)) == (
+        "image_encoder",
+        [1, 12],
+    )
+    with pytest.raises(ValueError, match="image_encoder needs"):
+        _validate("image_encoder", "sdpa", window=(1, 12))
+    with pytest.raises(ValueError, match="must start"):
+        _validate("image_encoder", "sdpa_xmodal", window=(2, 12))
+    assert _validate(
+        "image_encoder",
+        "sdpa_xmodal",
+        window=(1, 28),
+        text_fusion_start_layer=16,
+    ) == ("image_encoder", [1, 28])
+    with pytest.raises(ValueError, match="text_fusion_start_layer"):
+        _validate(
+            "image_encoder",
+            "sdpa_xmodal",
+            window=(1, 28),
+            text_fusion_start_layer=29,
+        )
+    with pytest.raises(ValueError, match="only meaningful"):
+        _validate("none", "sdpa", text_fusion_start_layer=16)
+
+    assert _validate(
+        "delayed_vision",
+        "sdpa_xmodal",
+        window=(1, 28),
+        text_fusion_start_layer=16,
+    ) == ("delayed_vision", [1, 28])
+    with pytest.raises(ValueError, match="complete decoder stack"):
+        _validate(
+            "delayed_vision",
+            "sdpa_xmodal",
+            window=(1, 16),
+            text_fusion_start_layer=16,
+        )
+    with pytest.raises(ValueError, match="delayed_vision needs"):
+        _validate("delayed_vision", "sdpa", window=(1, 28))
+
+    assert _validate("reader_bottleneck", "sdpa_xmodal", window=(15, 20)) == (
+        "reader_bottleneck",
+        [15, 20],
+    )
+    with pytest.raises(ValueError, match="reader_bottleneck needs"):
+        _validate("reader_bottleneck", "sdpa", window=(15, 20))
 
     # img2q_window needs sdpa_xmodal specifically — plain sdpa raises
     with pytest.raises(ValueError, match="img2q_window needs"):
@@ -311,6 +596,37 @@ def test_cross_modal_mask_validation():
         "img2q_window",
         [1, 28],
     )
+
+
+def test_reader_bottleneck_live_contract_is_strict():
+    import types
+
+    import pytest
+
+    from vlm.train.train import validate_reader_bottleneck_contract
+
+    config = types.SimpleNamespace(
+        vision_distill_transplant_applied=True,
+        visual_expert_attention=True,
+        separate_image_reader=True,
+        separate_image_reader_reuse_native_kv=True,
+        separate_image_reader_reuse_native_o=False,
+        separate_image_reader_start_layer=2,
+        separate_image_reader_end_layer=3,
+    )
+    backbone = types.SimpleNamespace(
+        layers=[object(), object(), object(), object()],
+        vision_model=None,
+        _separate_image_reader_modules=[object(), object()],
+    )
+    model = types.SimpleNamespace(config=config, model=backbone)
+    validate_reader_bottleneck_contract(model, [2, 3])
+
+    with pytest.raises(ValueError, match="exactly match"):
+        validate_reader_bottleneck_contract(model, [1, 4])
+    config.separate_image_reader_reuse_native_o = True
+    with pytest.raises(ValueError, match="independent O"):
+        validate_reader_bottleneck_contract(model, [2, 3])
 
 
 # ---------------------------------------------------------------------------

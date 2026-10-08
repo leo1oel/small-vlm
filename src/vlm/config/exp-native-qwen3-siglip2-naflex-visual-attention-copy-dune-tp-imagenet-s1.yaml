@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# DUNE Transformer Projector: one training-only pre-LN bidirectional transformer
+# block with 1e-4 LayerScale and an output linear predicts the final teacher
+# patch features from the final copied-Visual-Attention trunk state.
+model:
+  visual_distill:
+    stage1_projector: dune_tp
+
+trainer:
+  run_name: visual-attention-copy-dune-tp/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-dune-tp
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-dune-tp/hydra

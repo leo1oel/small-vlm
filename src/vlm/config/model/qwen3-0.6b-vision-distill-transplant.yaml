@@ -1,0 +1,26 @@
+defaults:
+  - qwen3-0.6b-native16
+  - _self_
+
+# Full Qwen3-0.6B with Stage-1's patch projection and real decoder layers 0..11
+# transplanted in place. There is no external vision encoder or extra prefix stack.
+connector:
+  name: vision_distill_patch
+  type: vision_distill_patch
+
+audio:
+  enabled: false
+
+vision_distill_transplant:
+  enabled: true
+  checkpoint: ${oc.env:VISION_DISTILL_CHECKPOINT,/gpfs/scrubbed/jiawei/vision-distill-stage1/runs/native-qwen3-clip-distill-imagenet-20ep/checkpoint-12500}
+  num_layers: 12
+  mrope_section: [24, 20, 20]
+
+# Only the transplanted image-encoder layers receive Stage-1's image-only,
+# bidirectional patch mask. Layers 12..27 retain ordinary causal attention.
+cross_modal_mask:
+  mode: image_encoder
+  window: [1, 12]
+
+name: qwen3-0.6b-vision-distill-transplant

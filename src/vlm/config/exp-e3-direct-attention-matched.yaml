@@ -1,0 +1,11 @@
+defaults:
+  - exp-e1-joint-attention-matched
+  - _self_
+
+model:
+  visual_distill:
+    enabled: false
+
+trainer:
+  run_name: e3-direct-attention-ce
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e1234-completion-20260923/e3-ce

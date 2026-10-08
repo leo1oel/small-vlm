@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-edge-read-r64-caption
+  - _self_
+
+# Close the causal reachability hole in the edge-reader gate: without this
+# masked text row, the first caption token is predicted by the final image row
+# and cannot depend on an adapter that only changes text-query -> image-K/V
+# edges. This keeps the same 28-layer writer and rank-64 reader; it adds no
+# parameters and remains one multimodal pass.
+model:
+  language_model:
+    plain_caption_read_token: true
+
+trainer:
+  run_name: native-qwen3-arm-c-edge-read-r64-read-token-caption-500
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-edge-read-r64-read-token-caption-500
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-edge-read-r64-read-token-caption-500/hydra

@@ -1,0 +1,39 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Same C_COPY Stage1 source; use the current EOS caption recipe as requested.
+# The historical newline baseline is a reference, not a strict matched control.
+model:
+  language_model:
+    plain_caption_read_token: true
+    plain_caption_terminal: eos
+  vision_distill_transplant:
+    checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy/checkpoint-12520
+    continue_distillation: true
+    continue_distillation_all_layers: false
+    continue_distillation_exact_readout: false
+    distillation_weight: 1.0
+    freeze_visual_ffn: false
+  source_routed_attention:
+    mode: conditional_image_reader
+    conditional_separate_sources: true
+
+dataset:
+  batch_token_budget: 8000
+
+trainer:
+  max_steps: 22667
+  gradient_accumulation_steps: 2
+  # Smaller CE chunks only change memory use, not the objective/token budget.
+  loss_chunk_size: 256
+  from_pretrained: null
+  resume_from_checkpoint: null
+  save_total_limit: 12
+  milestone_save_steps: [100, 1000, 5000, 10000, 15000, 20000, 22667]
+  run_name: visual-ffn-reader-o-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-visual-ffn-reader-o-20260906/full
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

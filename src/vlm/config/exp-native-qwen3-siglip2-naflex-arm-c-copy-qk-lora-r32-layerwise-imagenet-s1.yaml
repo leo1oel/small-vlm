@@ -1,0 +1,21 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-layerwise-imagenet-s1
+  - _self_
+
+# Full-capacity comparison: preserve the C_COPY visual FFN/norm path and fixed
+# 1..27 layerwise objective, adding only image-routed rank-32 rsLoRA on Q and K.
+model:
+  visual_distill:
+    arm: C_COPY_LORA
+    lora_rank: 32
+    lora_alpha: 8
+    lora_use_rslora: true
+    lora_targets: [q_proj, k_proj]
+
+trainer:
+  run_name: arm-c-copy-qk-lora-r32-layerwise-10ep/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-qk-lora-r32-layerwise
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-qk-lora-r32-layerwise/hydra

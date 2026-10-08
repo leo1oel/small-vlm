@@ -1,0 +1,46 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Minimal causal test of the external-vs-native difference. Start from the exact
+# same Stage-1 ARM-C checkpoint as the integrated and external controls. The
+# existing shared attention becomes the text reader; an identical full-rank copy
+# becomes the image writer. Text queries project image K/V with reader weights,
+# while image queries use writer Q/K/V/O. This adds no QCM, LoRA, gate, alpha,
+# extra loss, data change, or second decoder stack.
+model:
+  visual_expert:
+    attention: true
+    role_separated_attention: true
+    gate: false
+    layers: null
+  vision_distill_transplant:
+    checkpoint: ${oc.env:VISION_DISTILL_CHECKPOINT,/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c/checkpoint-12520}
+    continue_distillation: true
+    distillation_weight: 1.0
+    freeze_visual_ffn: false
+
+dataset:
+  # Match the completed integrated baseline's effective caption-token budget.
+  batch_token_budget: 14500
+  num_workers: 8
+
+trainer:
+  max_steps: 1000
+  save_steps: 100
+  save_only_model: true
+  # Step 735 should match external-step1000's ~44k training images; step 1000
+  # matches integrated-step1000's ~60k. Keep both exposure-matched controls.
+  milestone_save_steps: [100, 300, 500, 735, 1000]
+  # The completed external/integrated controls used a 681-step linear warmup
+  # inside a 22,667-step cosine schedule. Over the first 1k steps, constant
+  # after that same warmup differs from their LR by at most 0.052%, while a
+  # naive 1k cosine run would incorrectly decay all the way to zero.
+  warmup_steps: 681
+  lr_scheduler_type: constant_with_warmup
+  run_name: native-qwen3-arm-c-role-separated-attention-1000
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-role-separated-attention-1k
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-role-separated-attention-1k/hydra

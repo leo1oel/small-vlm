@@ -12,23 +12,24 @@ dataset:
 
 model:
   visual_distill:
-    # Theia-style relative weighting with Penguin's token-wise cosine and
-    # beta=0.001 Smooth-L1 retained.
+    arm: C
+    # Shared Stage-1 objective: 0.9 token-wise cosine + 0.1 Smooth L1.
     amplitude_weight: 0.1
     direction_weight: 0.9
-    teacher_stats: /gpfs/scrubbed/jiawei/vision-distill-stage1/teacher-stats/clip-vit-base-patch16-imagenet-full.pt
-    visualization_steps: 313
+    teacher_stats: null
+    visualization_steps: 1252
 
 trainer:
-  per_device_train_batch_size: 1024
-  # Two H200s: 1024/GPU x 2 GPUs x 2 accumulation = global batch 4096,
-  # preserving ~19.2 ImageNet passes over 6000 optimizer steps.
+  per_device_train_batch_size: 128
+  # Four H200s: 128/GPU x 4 GPUs x 2 accumulation = global batch 1024.
+  # DistributedSampler pads one row and yields 1,252 steps/epoch; 12,520 is
+  # exactly 10 DataLoader epochs over the 1,281,167-image train split.
   gradient_accumulation_steps: 2
-  max_steps: 6000
-  save_steps: 313
-  milestone_save_steps: [6000]
+  max_steps: 12520
+  save_steps: 1252
+  milestone_save_steps: [12520]
   save_total_limit: 20
   save_only_model: false
   dataloader_num_workers: 8
   dataloader_prefetch_factor: 4
-  run_name: native-qwen3-clip-distill-imagenet-20ep
+  run_name: native-qwen3-siglip2-naflex-arm-c-imagenet-10ep

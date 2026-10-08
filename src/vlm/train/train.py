@@ -14,11 +14,32 @@ from .training_arguments import TrainingArguments
 from .vlm_trainer import (
     EnergonStateCallback,
     MilestoneSaveCallback,
+    TrainingSegmentCallback,
     VLMTrainer,
+    parse_training_segment_steps,
     restore_energon_state,
 )
 
 log: logging.Logger = logging.getLogger(name=__name__)
+
+
+def prepare_trainable_parameter_precision(model: nn.Module, args: TrainingArguments) -> int:
+    """Keep FP32 master parameters for ordinary AMP, before wrapping/optimizing.
+
+    Autocast changes compute precision, not parameter or Adam-state storage.
+    DeepSpeed and FSDP own their mixed-precision parameter lifecycle.
+    """
+    if not (args.bf16 or args.fp16) or args.deepspeed or args.fsdp:
+        return 0
+    promoted = 0
+    for parameter in model.parameters():
+        if parameter.requires_grad and parameter.dtype in (torch.bfloat16, torch.float16):
+            if parameter.grad is not None:
+                raise RuntimeError("prepare training precision before computing gradients")
+            parameter.data = parameter.data.float()
+            promoted += parameter.numel()
+    log.info("AMP parameter storage: promoted %d trainable elements to FP32", promoted)
+    return promoted
 
 
 def safe_save_model_for_hf_trainer(trainer: transformers.Trainer, output_dir: str):
@@ -77,10 +98,10 @@ def validate_visual_aux_config(
     objective = str(objective or "none")
     if objective == "none":
         return "none", None
-    if objective not in ("aim_pixel", "nepa", "next_nce", "nextlat"):
+    if objective not in ("aim_pixel", "nepa", "next_nce", "nextlat", "read_nce"):
         raise ValueError(
             f"model.visual_aux.objective {objective!r} not in "
-            "(none, aim_pixel, nepa, next_nce, nextlat)"
+            "(none, aim_pixel, nepa, next_nce, nextlat, read_nce)"
         )
     if loss_chunk_size <= 0:
         raise ValueError(
@@ -110,6 +131,7 @@ def validate_cross_modal_mask_config(
     bidirectional: Any,
     attn_implementation: Any,
     num_hidden_layers: int,
+    text_fusion_start_layer: Any = 1,
 ) -> tuple[str, list[int]]:
     """Validate the cross-modal 4D mask dials for the early-fusion access arms
     (plan docs/superpowers/plans/2026-06-10-early-fusion-access-arms.md).
@@ -122,26 +144,112 @@ def validate_cross_modal_mask_config(
     cfg, so it can run in train() against the real backbone layer count, with
     persistence flowing through model.config like visual_aux_objective."""
     mode = str(mode or "none")
+    fusion_start = int(text_fusion_start_layer or 1)
     if mode == "none":
+        if fusion_start != 1:
+            raise ValueError(
+                "cross_modal_mask.text_fusion_start_layer is only meaningful for "
+                "image_encoder or delayed_vision mode"
+            )
         return "none", [int(x) for x in (window or [1, 9])]
-    if mode not in ("prefix_lm", "img2q_window"):
-        raise ValueError(f"cross_modal_mask.mode must be none|prefix_lm|img2q_window, got {mode!r}")
+    if mode not in (
+        "prefix_lm",
+        "img2q_window",
+        "image_bidir",
+        "image_encoder",
+        "delayed_vision",
+        "reader_bottleneck",
+        "internal_query",
+    ):
+        raise ValueError(
+            "cross_modal_mask.mode must be none|prefix_lm|img2q_window|image_bidir|"
+            "image_encoder|delayed_vision|reader_bottleneck|internal_query, "
+            f"got {mode!r}"
+        )
     if bool(bidirectional):
         raise ValueError(
             "cross_modal_mask.bidirectional=true is not implemented in v1 "
             "(mutual windowing needs per-layer decode masking)"
         )
+    if mode not in ("image_encoder", "delayed_vision") and fusion_start != 1:
+        raise ValueError(
+            "cross_modal_mask.text_fusion_start_layer is only meaningful for "
+            "image_encoder or delayed_vision mode"
+        )
     attn = str(attn_implementation or "")
     if mode == "prefix_lm" and attn not in ("sdpa", "sdpa_xmodal"):
         raise ValueError("prefix_lm needs trainer.attn_implementation=sdpa (4D masks bypass FA2)")
+    if mode == "image_bidir" and attn not in ("sdpa", "sdpa_xmodal"):
+        raise ValueError("image_bidir needs trainer.attn_implementation=sdpa (4D masks bypass FA2)")
     win = [int(x) for x in (window or [1, 9])]
-    if mode == "img2q_window":
+    if mode in (
+        "img2q_window",
+        "image_encoder",
+        "delayed_vision",
+        "reader_bottleneck",
+        "internal_query",
+    ):
         if attn != "sdpa_xmodal":
-            raise ValueError("img2q_window needs trainer.attn_implementation=sdpa_xmodal")
+            raise ValueError(f"{mode} needs trainer.attn_implementation=sdpa_xmodal")
         lo, hi = int(win[0]), int(win[1])
         if not (1 <= lo <= hi <= num_hidden_layers):
             raise ValueError(f"cross_modal_mask.window {win} out of range 1..{num_hidden_layers}")
+        if mode == "internal_query" and win != [1, num_hidden_layers]:
+            raise ValueError("internal_query requires all decoder layers")
+        if mode == "image_encoder" and lo != 1:
+            raise ValueError("image_encoder window must start at decoder layer 1")
+        if mode == "image_encoder" and not 1 <= fusion_start <= hi:
+            raise ValueError(
+                f"image_encoder text_fusion_start_layer must be in [1, {hi}], got {fusion_start}"
+            )
+        if mode == "delayed_vision" and win != [1, num_hidden_layers]:
+            raise ValueError(
+                "delayed_vision window must cover the complete decoder stack: "
+                f"expected [1, {num_hidden_layers}], got {win}"
+            )
+        if mode == "delayed_vision" and not 1 <= fusion_start <= num_hidden_layers:
+            raise ValueError(
+                "delayed_vision text_fusion_start_layer must be in "
+                f"[1, {num_hidden_layers}], got {fusion_start}"
+            )
     return mode, win
+
+
+def validate_reader_bottleneck_contract(model: Any, window: list[int]) -> None:
+    """Fail loud unless the native stack has exactly one depth-local read path."""
+    config = model.config
+    if not bool(getattr(config, "vision_distill_transplant_applied", False)):
+        raise ValueError("reader_bottleneck requires an applied vision-distill transplant")
+    if not bool(getattr(config, "visual_expert_attention", False)):
+        raise ValueError("reader_bottleneck requires transplanted native visual attention")
+    if getattr(model.model, "vision_model", None) is not None:
+        raise ValueError(
+            "reader_bottleneck is strict-native and forbids an external vision encoder"
+        )
+    if not bool(getattr(config, "separate_image_reader", False)):
+        raise ValueError("reader_bottleneck requires separate_image_reader.enabled=true")
+    reuse_kv = bool(getattr(config, "separate_image_reader_reuse_native_kv", False))
+    reuse_o = bool(getattr(config, "separate_image_reader_reuse_native_o", False))
+    if (reuse_kv, reuse_o) != (True, False):
+        raise ValueError(
+            "reader_bottleneck requires shared native K/V and an independent O "
+            "(reuse_native_kv=true, reuse_native_o=false)"
+        )
+    reader_start = int(getattr(config, "separate_image_reader_start_layer", 1) or 1)
+    configured_end = getattr(config, "separate_image_reader_end_layer", None)
+    reader_end = len(model.model.layers) if configured_end is None else int(configured_end)
+    if window != [reader_start, reader_end]:
+        raise ValueError(
+            "reader_bottleneck cross_modal_mask.window must exactly match the "
+            f"separate reader window: mask={window}, reader={[reader_start, reader_end]}"
+        )
+    expected_modules = reader_end - reader_start + 1
+    modules = getattr(model.model, "_separate_image_reader_modules", [])
+    if len(modules) != expected_modules:
+        raise ValueError(
+            "reader_bottleneck reader installation does not match its configured window: "
+            f"expected {expected_modules}, found {len(modules)}"
+        )
 
 
 def validate_energon_args(training_args: TrainingArguments) -> None:
@@ -320,6 +428,28 @@ def train(
     model.config.conversation_version = training_args.version
     # Training-only chunked CE switch; the model's forward reads it (0 = off).
     model.config.loss_chunk_size = training_args.loss_chunk_size
+    spectral_decoupling_weight = float(training_args.spectral_decoupling_weight)
+    if spectral_decoupling_weight < 0.0:
+        raise ValueError("trainer.spectral_decoupling_weight must be non-negative")
+    if spectral_decoupling_weight > 0.0 and int(training_args.loss_chunk_size) <= 0:
+        raise ValueError(
+            "trainer.spectral_decoupling_weight > 0 requires trainer.loss_chunk_size > 0"
+        )
+    model.config.spectral_decoupling_weight = spectral_decoupling_weight
+    counterfactual_gradient_weight = float(training_args.counterfactual_gradient_weight)
+    if not 0.0 <= counterfactual_gradient_weight <= 1.0:
+        raise ValueError("trainer.counterfactual_gradient_weight must be in [0, 1]")
+    if counterfactual_gradient_weight > 0.0:
+        if int(training_args.loss_chunk_size) <= 0:
+            raise ValueError(
+                "trainer.counterfactual_gradient_weight > 0 requires trainer.loss_chunk_size > 0"
+            )
+        if model.model.vision_model is not None:
+            raise ValueError(
+                "trainer.counterfactual_gradient_weight > 0 currently requires "
+                "an encoder-free raw-patch model"
+            )
+    model.config.counterfactual_gradient_weight = counterfactual_gradient_weight
     # Visual-distill (incl. breen) is computed ONLY on the chunked-CE path; with
     # loss_chunk_size<=0 forward() falls through to the plain path and the distill
     # objective is silently dropped (the learnable queries would train with no
@@ -334,6 +464,15 @@ def train(
             "model.visual_distill.enabled requires trainer.loss_chunk_size > 0 — the "
             "visual-distill loss (incl. breen) is implemented only in the chunked-CE "
             "training path and would otherwise be SILENTLY DROPPED"
+        )
+    if (
+        bool(getattr(model.config, "vision_distill_continue", False))
+        and int(training_args.loss_chunk_size) <= 0
+    ):
+        raise ValueError(
+            "vision_distill_transplant.continue_distillation requires "
+            "trainer.loss_chunk_size > 0 — its SigLIP2 retention loss is implemented "
+            "only in the chunked-CE path and would otherwise be silently dropped"
         )
     # The image-grounding margin loss lives on the same chunked-CE path; with
     # loss_chunk_size<=0 forward() falls through to the plain path and grounding
@@ -410,6 +549,13 @@ def train(
         raise ValueError(
             f"model.visual_aux.observation must be native|clip, got {va_observation!r}"
         )
+    if va_objective == "read_nce" and va_observation != "native":
+        raise ValueError("model.visual_aux.observation must be native for read_nce")
+    if va_objective == "read_nce" and va_layer is not None:
+        raise ValueError(
+            "trainer.visual_aux_layer must be null for read_nce: its contract uses "
+            "the final caption-query and image-memory states"
+        )
     if va_objective == "nextlat" and va_layer is not None:
         raise ValueError(
             "trainer.visual_aux_layer must be null for nextlat: the transition target "
@@ -423,7 +569,7 @@ def train(
             "model.visual_aux.nextlat_stop_current requires objective=nextlat "
             "and nextlat_delta=true"
         )
-    if va_objective == "next_nce":
+    if va_objective in ("next_nce", "read_nce"):
         temperature = float(getattr(model.config, "visual_aux_temperature", 0.07))
         if not math.isfinite(temperature) or temperature <= 0.0:
             raise ValueError(
@@ -470,9 +616,29 @@ def train(
         # training_args: HF TrainingArguments never carries this field.
         attn_implementation=str(getattr(model.config, "_attn_implementation", "") or ""),
         num_hidden_layers=len(model.model.layers),
+        text_fusion_start_layer=getattr(model.config, "cross_modal_text_fusion_start_layer", 1),
     )
     model.config.cross_modal_mask_mode = cmm_mode
     model.config.cross_modal_mask_window = cmm_window
+    if cmm_mode == "image_encoder":
+        depth = int(getattr(model.config, "vision_distill_transplant_num_layers", 0) or 0)
+        direct_native = bool(getattr(model.config, "native_image_rope", False)) and not bool(
+            getattr(model.config, "vision_distill_transplant", False)
+        )
+        if direct_native:
+            if getattr(model.model, "vision_model", None) is not None:
+                raise ValueError("direct native image_encoder requires raw patches")
+            depth = len(model.model.layers)
+        elif not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError("image_encoder mask requires an applied vision-distill transplant")
+        if cmm_window != [1, depth]:
+            raise ValueError(
+                f"image_encoder window {cmm_window} must equal visual depth [1, {depth}]"
+            )
+    if cmm_mode == "delayed_vision" and getattr(model.model, "vision_model", None) is None:
+        raise ValueError("delayed_vision requires an external vision encoder")
+    if cmm_mode == "reader_bottleneck":
+        validate_reader_bottleneck_contract(model, cmm_window)
 
     # Generation 4D mask (spec 2026-06-20) also bypasses FA2: forward_generation
     # / sample_images pass a bidirectional prefix-LM bool mask straight to SDPA.
@@ -499,12 +665,213 @@ def train(
     model.config.use_cache = False
     set_trainable_params(model, training_args)
 
+    constrained_modes = {
+        "visual_alignment_only": training_args.visual_alignment_only,
+        "text_reader_only": training_args.text_reader_only,
+        "attention_interface_only": training_args.attention_interface_only,
+        "freeze_shared_attention": training_args.freeze_shared_attention,
+        "visual_residual_bridge_only": training_args.visual_residual_bridge_only,
+        "visual_lora_only": training_args.visual_lora_only,
+        "text_query_lora_only": training_args.text_query_lora_only,
+        "cross_modal_value_adapter_only": training_args.cross_modal_value_adapter_only,
+        "cross_modal_logit_adapter_only": training_args.cross_modal_logit_adapter_only,
+        "cross_modal_value_map_only": training_args.cross_modal_value_map_only,
+        "cross_modal_correction_only": training_args.cross_modal_correction_only,
+        "edge_read_adapter_only": training_args.edge_read_adapter_only,
+        "separate_image_reader_only": training_args.separate_image_reader_only,
+    }
+    enabled_constrained_modes = [name for name, enabled in constrained_modes.items() if enabled]
+    if len(enabled_constrained_modes) > 1:
+        raise ValueError(
+            "constrained training modes are mutually exclusive: "
+            + ", ".join(enabled_constrained_modes)
+        )
+    if (
+        training_args.attention_interface_train_visual_ffn
+        and not training_args.attention_interface_only
+    ):
+        raise ValueError(
+            "attention_interface_train_visual_ffn requires attention_interface_only=true"
+        )
+
+    # Mechanistic ARM-C alignment phase: keep the complete pretrained language
+    # interface immutable. Caption CE must shape the existing visual writer
+    # (patch projection + visual FFNs/norms) into states the frozen Q/K/V/O and
+    # LM output basis can already consume; this adds no inference-time parameters.
+    if training_args.visual_alignment_only:
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError("trainer.visual_alignment_only requires an applied ARM-C transplant")
+        preserve_layers = int(training_args.visual_alignment_preserve_layers)
+        if preserve_layers > 0 and bool(getattr(model.config, "vision_distill_continue", False)):
+            raise ValueError(
+                "visual_alignment_preserve_layers > 0 preserves the lower visual encoder "
+                "exactly and requires continued distillation to be disabled; constraining "
+                "the final layer would defeat the depth-split interface"
+            )
+        from .set_trainable import apply_visual_alignment_only
+
+        apply_visual_alignment_only(model, preserve_layers=preserve_layers)
+
+    if training_args.attention_interface_only:
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError(
+                "trainer.attention_interface_only requires an applied ARM-C transplant"
+            )
+        from .set_trainable import apply_attention_interface_only
+
+        apply_attention_interface_only(
+            model,
+            train_visual_ffn=training_args.attention_interface_train_visual_ffn,
+        )
+
+    if training_args.freeze_shared_attention:
+        arm = str(getattr(model.config, "vision_distill_transplant_arm", "")).upper()
+        if arm not in {"C", "C_COPY"}:
+            raise ValueError(
+                "trainer.freeze_shared_attention requires an applied ARM-C/C_COPY transplant"
+            )
+        from .set_trainable import apply_freeze_shared_attention
+
+        apply_freeze_shared_attention(model)
+
+    if training_args.text_reader_only:
+        if (
+            training_args.visual_alignment_only
+            or training_args.visual_residual_bridge_only
+            or training_args.visual_lora_only
+            or training_args.text_query_lora_only
+            or training_args.cross_modal_value_adapter_only
+            or training_args.cross_modal_logit_adapter_only
+            or training_args.cross_modal_value_map_only
+            or training_args.cross_modal_correction_only
+        ):
+            raise ValueError(
+                "text_reader_only, visual_alignment_only, visual_residual_bridge_only, "
+                "visual_lora_only, text_query_lora_only, and "
+                "cross_modal_value_adapter_only are mutually exclusive"
+            )
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError("trainer.text_reader_only requires an applied ARM-C transplant")
+        from .set_trainable import apply_text_reader_only
+
+        apply_text_reader_only(model)
+
+    if training_args.visual_residual_bridge_only:
+        if (
+            training_args.visual_alignment_only
+            or training_args.text_query_lora_only
+            or training_args.cross_modal_value_adapter_only
+            or training_args.cross_modal_logit_adapter_only
+            or training_args.cross_modal_value_map_only
+            or training_args.cross_modal_correction_only
+        ):
+            raise ValueError(
+                "visual_residual_bridge_only, visual_alignment_only, and "
+                "text_query_lora_only/cross_modal_value_adapter_only are mutually exclusive"
+            )
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError("visual_residual_bridge_only requires an applied ARM-C transplant")
+        from .set_trainable import apply_visual_residual_bridge_only
+
+        apply_visual_residual_bridge_only(model)
+
+    if training_args.visual_lora_only:
+        if (
+            training_args.visual_alignment_only
+            or training_args.visual_residual_bridge_only
+            or training_args.text_query_lora_only
+            or training_args.cross_modal_value_adapter_only
+            or training_args.cross_modal_logit_adapter_only
+            or training_args.cross_modal_value_map_only
+            or training_args.cross_modal_correction_only
+        ):
+            raise ValueError(
+                "visual_lora_only, visual_alignment_only, and "
+                "visual_residual_bridge_only, text_query_lora_only, and "
+                "cross_modal_value_adapter_only are mutually exclusive"
+            )
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError("visual_lora_only requires an applied ARM-C transplant")
+        from .set_trainable import apply_visual_lora_only
+
+        apply_visual_lora_only(model)
+
+    if training_args.text_query_lora_only:
+        if (
+            training_args.visual_alignment_only
+            or training_args.cross_modal_value_adapter_only
+            or training_args.cross_modal_logit_adapter_only
+            or training_args.cross_modal_value_map_only
+            or training_args.cross_modal_correction_only
+        ):
+            raise ValueError(
+                "text_query_lora_only, visual_alignment_only, and "
+                "cross_modal_value_adapter_only are mutually exclusive"
+            )
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError("text_query_lora_only requires an applied ARM-C transplant")
+        from .set_trainable import apply_text_query_lora_only
+
+        apply_text_query_lora_only(model)
+
+    if (
+        training_args.cross_modal_value_adapter_only
+        or training_args.cross_modal_logit_adapter_only
+        or training_args.cross_modal_value_map_only
+        or training_args.cross_modal_correction_only
+    ):
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError(
+                "cross-modal adapter-only training requires an applied ARM-C transplant"
+            )
+        from .set_trainable import apply_cross_modal_value_adapter_only
+
+        apply_cross_modal_value_adapter_only(
+            model,
+            logit_only=training_args.cross_modal_logit_adapter_only,
+            value_map_only=training_args.cross_modal_value_map_only,
+            correction_only=training_args.cross_modal_correction_only,
+        )
+
+    if training_args.edge_read_adapter_only:
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError("edge-read adapter-only training requires an applied ARM-C transplant")
+        from .set_trainable import apply_edge_read_adapter_only
+
+        apply_edge_read_adapter_only(model)
+
+    if training_args.separate_image_reader_only:
+        if not bool(getattr(model.config, "vision_distill_transplant_applied", False)):
+            raise ValueError(
+                "separate image-reader-only training requires an applied native transplant"
+            )
+        from .set_trainable import apply_separate_image_reader_only
+
+        apply_separate_image_reader_only(model)
+
     # End-to-end delta tuning: env-gated, off by default. Freezes pure-language
     # params (text FFN/embed/lm_head/norm), keeps visual pathway + attention
     # trainable — single-run cure for gradient starvation (Mono-InternVL EViP
     # equivalent without staging). Applied after set_trainable_params to override.
     import os as _os_dt
 
+    if (
+        training_args.visual_alignment_only
+        or training_args.text_reader_only
+        or training_args.freeze_shared_attention
+        or training_args.visual_residual_bridge_only
+        or training_args.visual_lora_only
+        or training_args.text_query_lora_only
+        or training_args.cross_modal_value_adapter_only
+        or training_args.cross_modal_logit_adapter_only
+        or training_args.cross_modal_value_map_only
+        or training_args.cross_modal_correction_only
+        or training_args.edge_read_adapter_only
+        or training_args.separate_image_reader_only
+    ) and _os_dt.environ.get("DELTA_TUNING") in ("1", "2"):
+        raise ValueError(
+            "constrained bridge/alignment training and DELTA_TUNING are mutually exclusive"
+        )
     if _os_dt.environ.get("DELTA_TUNING") in ("1", "2"):
         from .set_trainable import apply_delta_tuning
 
@@ -513,6 +880,8 @@ def train(
 
     if energon_loader is not None:
         validate_energon_args(training_args)
+
+    prepare_trainable_parameter_precision(model, training_args)
 
     log.info("Creating trainer")
     trainer = VLMTrainer(
@@ -524,10 +893,17 @@ def train(
     )
     if training_args.milestone_save_steps:
         trainer.add_callback(MilestoneSaveCallback(training_args.milestone_save_steps))
+    segment_steps = parse_training_segment_steps(
+        os.environ.get("VLM_SEGMENT_STEPS"), training_args.save_only_model
+    )
+    if segment_steps is not None:
+        trainer.add_callback(TrainingSegmentCallback(segment_steps))
+        log.info(
+            f"VLM_SEGMENT_STEPS={segment_steps}: this invocation will save and stop "
+            "after that many optimizer steps"
+        )
     if energon_loader is not None:
         trainer.add_callback(EnergonStateCallback(energon_loader, energon_num_workers, trainer))
-
-    import os
 
     # Gradient-starvation probe: env-gated, off by default (zero effect on normal
     # runs). Single-GPU / no-ZeRO only — reads complete local p.grad pre-step.

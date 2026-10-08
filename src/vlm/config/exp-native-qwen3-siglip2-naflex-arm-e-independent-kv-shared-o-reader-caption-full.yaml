@@ -1,0 +1,21 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-separate-image-reader-caption-full
+  - _self_
+
+# Factorized Full-vs-Light attribution: learn the image-memory coordinate
+# system (reader norm/K/V/K-norm), but reuse the native text O through a
+# zero-init per-head gain. If this recovers Full, K/V construction is sufficient.
+model:
+  separate_image_reader:
+    enabled: true
+    reuse_native_projections: false
+    reuse_native_kv: false
+    reuse_native_o: true
+
+trainer:
+  run_name: native-arm-e-independent-kv-shared-o-reader-full-20260830
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-factorized-reader-20260830/independent-kv-shared-o-full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-factorized-reader-20260830/independent-kv-shared-o-full/hydra

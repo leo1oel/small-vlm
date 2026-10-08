@@ -7,9 +7,11 @@ benchmark or a reproduction of Penguin-VL's evaluation protocol.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import csv
 import hashlib
 import json
+import math
 import os
 import time
 from pathlib import Path
@@ -123,11 +125,19 @@ class AttentionPoolingClassifier(torch.nn.Module):
         self.classifier = torch.nn.Linear(dimension, classes, bias=False)
         torch.nn.init.normal_(self.query, std=0.02)
 
-    def forward(self, tokens):
+    def forward(self, tokens, valid_mask=None):
         import torch.nn.functional as F
 
-        tokens = self.norm(tokens.float().transpose(1, 2)).transpose(1, 2)
         batch, length, dimension = tokens.shape
+        if valid_mask is None:
+            valid_mask = torch.ones((batch, length), dtype=torch.bool, device=tokens.device)
+        if valid_mask.shape != (batch, length):
+            raise ValueError("valid_mask must match the token sequence")
+        flat = tokens.float().reshape(-1, dimension)
+        flat_mask = valid_mask.reshape(-1)
+        normalized = torch.zeros_like(flat)
+        normalized[flat_mask] = self.norm(flat[flat_mask])
+        tokens = normalized.reshape(batch, length, dimension)
         query = self.query.expand(batch, -1, -1)
         query = query.reshape(batch, 1, self.heads, dimension // self.heads).transpose(1, 2)
         key = (
@@ -140,32 +150,233 @@ class AttentionPoolingClassifier(torch.nn.Module):
             .reshape(batch, length, self.heads, dimension // self.heads)
             .transpose(1, 2)
         )
-        pooled = F.scaled_dot_product_attention(query, key, value)
+        pooled = F.scaled_dot_product_attention(
+            query, key, value, attn_mask=valid_mask[:, None, None, :]
+        )
         return self.classifier(pooled.transpose(1, 2).reshape(batch, dimension))
 
 
 class AttentiveProbeHeads(torch.nn.Module):
-    """The two paired probes in one DDP forward for bucketed synchronization."""
+    """Paired probes in one DDP forward for bucketed synchronization."""
 
-    def __init__(self, representations: tuple[str, ...], seed: int, classes: int = 1000):
+    def __init__(
+        self,
+        representations: tuple[str, ...],
+        seed: int,
+        classes: int = 1000,
+        dimensions: dict[str, int] | None = None,
+    ):
         super().__init__()
         self.probes = torch.nn.ModuleDict()
+        dimensions = dimensions or {name: 768 for name in representations}
         for representation in representations:
             # Teacher/student probes start identically while retaining independent
             # parameters and BatchNorm running statistics.
             with torch.random.fork_rng():
                 torch.manual_seed(seed)
-                self.probes[representation] = AttentionPoolingClassifier(classes=classes)
+                dimension = dimensions[representation]
+                self.probes[representation] = AttentionPoolingClassifier(
+                    dimension=dimension,
+                    classes=classes,
+                    heads=dimension // 64,
+                )
 
-    def forward(self, representations, labels=None):
+    def forward(self, representations, labels=None, valid_masks=None):
         import torch.nn.functional as F
 
+        valid_masks = valid_masks or {}
         logits = {
-            name: self.probes[name](value.detach()) for name, value in representations.items()
+            name: self.probes[name](value.detach(), valid_masks.get(name))
+            for name, value in representations.items()
         }
         if labels is None:
             return logits
         return sum(F.cross_entropy(candidate, labels) for candidate in logits.values())
+
+
+def native_layer_representations(student, patches, coords, valid):
+    """Return post-block 1..L image tokens under one shared early-exit norm.
+
+    The final entry is exactly ``_encode``'s normal post-norm output. Earlier
+    block outputs pass through that same frozen/checkpointed final RMSNorm before
+    probing, so the curve measures semantic content rather than residual-stream
+    scale and layer L stays directly comparable with the existing native-hidden
+    probe.
+    """
+    encoded = student._encode(patches, coords, valid, return_intermediates=True)
+    if not isinstance(encoded, tuple) or len(encoded) != 2:
+        raise RuntimeError("layerwise probing requires final and intermediate image states")
+    final, intermediates = encoded
+    num_layers = len(student.model.layers)
+    if len(intermediates) != num_layers:
+        raise RuntimeError(
+            f"expected {num_layers} intermediate image states, got {len(intermediates)}"
+        )
+    representations = {}
+    for layer, hidden in enumerate(intermediates, 1):
+        representation = final if layer == num_layers else student.model.norm(hidden)
+        if valid is not None:
+            representation = representation.masked_fill(~valid[..., None], 0)
+        representations[f"native_layer_{layer:02d}"] = representation
+    return representations
+
+
+class LMPostBlockCapture:
+    """Capture each decoder block's raw post-block residual state."""
+
+    def __init__(self, model):
+        self.layers = [None] * len(model.model.layers)
+        self.handles = [
+            layer.register_forward_hook(self._hook(index))
+            for index, layer in enumerate(model.model.layers)
+        ]
+
+    def _hook(self, index):
+        def hook(_module, _args, output):
+            hidden = output[0] if isinstance(output, tuple) else output
+            if not isinstance(hidden, torch.Tensor):
+                raise RuntimeError("decoder block did not return a hidden-state tensor")
+            self.layers[index] = hidden
+
+        return hook
+
+    def begin(self, _batch):
+        self.layers = [None] * len(self.layers)
+
+    def close(self):
+        for handle in self.handles:
+            handle.remove()
+        self.handles.clear()
+
+
+def _padded_image_rows(state, image_mask):
+    """Gather spliced image rows, padding only if token counts differ."""
+    counts = image_mask.sum(1)
+    if bool((counts == 0).any()):
+        raise ValueError("every attentive-probe sample must contain image rows")
+    batch, _, dimension = state.shape
+    maximum = int(counts.max())
+    valid = torch.arange(maximum, device=state.device)[None] < counts[:, None]
+    if bool((counts == maximum).all()):
+        return state[image_mask].reshape(batch, maximum, dimension), valid
+    packed = state.new_zeros(batch, maximum, dimension)
+    for row, count in enumerate(counts.tolist()):
+        packed[row, :count] = state[row, image_mask[row]]
+    return packed, valid
+
+
+def lm_image_layer_representations(model, prompt_ids, shared, capture):
+    """Return actual post-block image rows from the caption VLM's LM decoder.
+
+    External-encoder checkpoints first run their trained vision tower and
+    connector, splice those rows into the Qwen sequence, and only then enter
+    this captured stream. Integrated checkpoints use their raw-patch splice.
+    Thus layer numbers always refer to the language model, never to an external
+    vision tower.
+    """
+    from attention_bridge_common import prepare_backbone_batch, run_prepared_backbone
+
+    valid = shared["pixel_attention_mask"].bool()
+    if model.model.vision_model is None:
+        media = {
+            "images": [
+                row[mask]
+                for row, mask in zip(shared["pixel_patches"], valid, strict=True)
+            ],
+            "image_position_ids": [
+                row[mask]
+                for row, mask in zip(shared["image_position_ids"], valid, strict=True)
+            ],
+        }
+    else:
+        # ArmCVisionEncoder receives SigLIP2-normalized patch rows and performs
+        # the exact inverse normalization used by the caption model.
+        media = {
+            "images": shared["teacher_patches"],
+            "pixel_attention_mask": valid,
+            "spatial_shapes": shared["spatial_shapes"],
+        }
+    input_ids = prompt_ids.unsqueeze(0).expand(valid.shape[0], -1)
+    prepared = prepare_backbone_batch(
+        model,
+        input_ids,
+        torch.ones_like(input_ids),
+        None,
+        media,
+    )
+    output = run_prepared_backbone(model, prepared, capture)
+    if len(capture.layers) != len(model.model.layers) or any(
+        hidden is None for hidden in capture.layers
+    ):
+        raise RuntimeError("failed to capture every LM decoder block")
+    representations = {}
+    common_valid = None
+    for layer, raw in enumerate(capture.layers, 1):
+        assert raw is not None
+        normalized = (
+            output.last_hidden_state
+            if layer == len(capture.layers)
+            else model.model.norm(raw)
+        )
+        tokens, token_valid = _padded_image_rows(normalized, prepared.image_mask)
+        if common_valid is None:
+            common_valid = token_valid
+        elif not torch.equal(common_valid, token_valid):
+            raise RuntimeError("spliced image-token geometry changed across LM depth")
+        representations[f"lm_image_layer_{layer:02d}"] = tokens
+    assert common_valid is not None
+    return representations, common_valid
+
+
+def resolve_probe_checkpoint(checkpoint: Path):
+    """Resolve Stage-1, integrated-native, or external ARM-C probe provenance."""
+    stage1_manifest = checkpoint / "vision_distill_config.json"
+    if stage1_manifest.is_file():
+        return "stage1_distill", stage1_manifest, None
+
+    config_path = checkpoint / "config.json"
+    if not config_path.is_file():
+        raise FileNotFoundError(f"checkpoint has no probe-compatible manifest or config: {checkpoint}")
+    vlm_config = json.loads(config_path.read_text())
+    if bool(vlm_config.get("native_image_rope")) and not bool(
+        vlm_config.get("vision_distill_transplant_applied")
+    ):
+        # CE-only direct native checkpoints have no distillation head. Their
+        # real full-VLM image route is the same probe source, not a transplant.
+        return "direct_native_vlm", None, vlm_config
+    if bool(vlm_config.get("vision_distill_transplant_applied")):
+        transplant_checkpoint = Path(vlm_config["vision_distill_transplant_checkpoint"])
+        manifest_path = transplant_checkpoint / "vision_distill_config.json"
+        kind = "integrated_caption_vlm"
+    else:
+        armc_checkpoint = (vlm_config.get("vision_config") or {}).get("armc_checkpoint")
+        if not armc_checkpoint:
+            raise ValueError("caption VLM is neither integrated-native nor backed by an ARM-C encoder")
+        manifest_path = Path(armc_checkpoint) / "vision_distill_config.json"
+        kind = "external_armc_caption_vlm"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"missing Stage-1 manifest for {kind}: {manifest_path}")
+    return kind, manifest_path, vlm_config
+
+
+def load_external_armc_vlm_checkpoint(student, checkpoint: Path):
+    """Strictly load only the trained external ARM-C tower from a caption VLM."""
+    from safetensors import safe_open
+
+    weights_path = checkpoint / "model.safetensors"
+    prefix = "model.vision_model.student."
+    expected = set(student.state_dict())
+    with safe_open(weights_path, framework="pt", device="cpu") as handle:
+        available = {name.removeprefix(prefix) for name in handle.keys() if name.startswith(prefix)}
+        missing = expected - available
+        unexpected = available - expected
+        if missing or unexpected:
+            raise RuntimeError(
+                "external ARM-C checkpoint does not match its Stage-1 tower: "
+                f"missing={sorted(missing)}, unexpected={sorted(unexpected)}"
+            )
+        state = {name: handle.get_tensor(prefix + name) for name in expected}
+    student.load_state_dict(state, strict=True)
 
 
 def _atomic_save(path: Path, value, torch_format: bool = False):
@@ -202,22 +413,48 @@ def main():
     parser.add_argument("--epoch-length", type=int, help="optional per-rank batch limit")
     parser.add_argument("--batch-size", type=int, default=512, help="per-rank train batch")
     parser.add_argument("--val-batch-size", type=int, default=512, help="per-rank val batch")
+    parser.add_argument("--gradient-accumulation-steps", type=int, default=1)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--weight-decay", type=float, default=0.01)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--wandb-project")
+    parser.add_argument(
+        "--representations",
+        nargs="+",
+        choices=("teacher_dense", "student_projected", "native_hidden"),
+        default=None,
+    )
+    parser.add_argument(
+        "--all-native-layers",
+        action="store_true",
+        help="train one native-hidden probe after each Qwen block",
+    )
+    parser.add_argument(
+        "--all-lm-image-layers",
+        action="store_true",
+        help=(
+            "train one probe on actual spliced image rows after each caption-VLM LM block; "
+            "for external checkpoints this is downstream of vision encoder + connector"
+        ),
+    )
+    parser.add_argument("--results-name", default="results.json")
+    parser.add_argument("--state-name", default="attentive_state.pt")
     args = parser.parse_args()
 
     import torch.distributed as dist
     from safetensors.torch import load_file
     from torch.nn.parallel import DistributedDataParallel
     from torch.utils.data import DataLoader, DistributedSampler
-    from transformers import AutoConfig, CLIPVisionModelWithProjection
+    from transformers import AutoConfig
 
+    from vlm.models.image_processing_raw import prepare_siglip2_naflex_batch
     from vlm.models.vision_distill_student import (
         VisionDistillStudent,
+        encode_stage1_features,
         load_vision_distill_checkpoint,
+        load_vision_distill_vlm_checkpoint,
+        stage1_objective_kwargs,
     )
 
     if not torch.cuda.is_available():
@@ -225,13 +462,34 @@ def main():
     rank, world, device = _distributed()
     torch.manual_seed(args.seed + rank)
     checkpoint = args.run_dir / f"checkpoint-{args.step}"
-    manifest_path = checkpoint / "vision_distill_config.json"
     weights_path = checkpoint / "model.safetensors"
-    if not manifest_path.is_file() or not weights_path.is_file():
-        raise FileNotFoundError(f"incomplete checkpoint: {checkpoint}")
-    manifest = json.loads(manifest_path.read_text())
-    if manifest.get("teacher_kind") != "clip":
-        raise ValueError("this benchmark requires the checkpoint manifest's CLIP teacher")
+    checkpoint_kind, manifest_path, vlm_config = resolve_probe_checkpoint(checkpoint)
+    integrated_vlm = checkpoint_kind == "integrated_caption_vlm"
+    external_armc_vlm = checkpoint_kind == "external_armc_caption_vlm"
+    direct_native_vlm = checkpoint_kind == "direct_native_vlm"
+    if (manifest_path is not None and not manifest_path.is_file()) or not weights_path.is_file():
+        raise FileNotFoundError(f"incomplete Stage-1 or integrated VLM checkpoint: {checkpoint}")
+    manifest = (
+        {
+            "teacher_kind": vlm_config["visual_distill_teacher_kind"],
+            "teacher_name": vlm_config["visual_distill_teacher_name"],
+            "teacher_revision": vlm_config.get("visual_distill_teacher_revision"),
+            "teacher_dim": int(vlm_config["visual_distill_teacher_dim"]),
+            "max_num_patches": 256,
+            "num_source_layers": int(vlm_config["num_hidden_layers"]),
+        }
+        if direct_native_vlm
+        else json.loads(manifest_path.read_text())
+    )
+    if integrated_vlm:
+        assert vlm_config is not None
+        expected_manifest_hash = vlm_config.get("vision_distill_transplant_manifest_sha256")
+        actual_manifest_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        if actual_manifest_hash != expected_manifest_hash:
+            raise ValueError("integrated VLM provenance does not match its Stage-1 manifest")
+    teacher_kind = manifest.get("teacher_kind")
+    if teacher_kind not in {"clip", "siglip2"}:
+        raise ValueError(f"unsupported attentive-probe teacher kind: {teacher_kind!r}")
 
     train_rows, val_rows, synsets = imagenet_layout(args.imagenet_root)
     train_ds = ImageNetDataset(train_rows, build_transform(True))
@@ -248,49 +506,206 @@ def main():
         val_ds, args.val_batch_size, sampler=val_sampler, drop_last=False, **loader_args
     )
 
-    teacher = (
-        CLIPVisionModelWithProjection.from_pretrained(manifest["teacher_name"]).to(device).eval()
+    selected_modes = sum(
+        (args.all_native_layers, args.all_lm_image_layers, args.representations is not None)
     )
-    config = AutoConfig.from_pretrained(manifest["source"])
-    config._attn_implementation = manifest["attention"]
-    student = (
-        VisionDistillStudent(
+    if selected_modes > 1:
+        parser.error(
+            "--all-native-layers, --all-lm-image-layers, and --representations are mutually "
+            "exclusive"
+        )
+    if args.all_lm_image_layers and checkpoint_kind == "stage1_distill":
+        parser.error("--all-lm-image-layers requires a complete caption-VLM checkpoint")
+    num_source_layers = (
+        int(vlm_config["num_hidden_layers"])
+        if args.all_lm_image_layers and vlm_config is not None
+        else int(manifest["num_source_layers"])
+    )
+    native_layerwise_representations = (
+        tuple(f"native_layer_{layer:02d}" for layer in range(1, num_source_layers + 1))
+        if args.all_native_layers
+        else ()
+    )
+    lm_layerwise_representations = (
+        tuple(f"lm_image_layer_{layer:02d}" for layer in range(1, num_source_layers + 1))
+        if args.all_lm_image_layers
+        else ()
+    )
+    layerwise_representations = (
+        native_layerwise_representations or lm_layerwise_representations
+    )
+    representations = (
+        layerwise_representations
+        if layerwise_representations
+        else tuple(args.representations or ("teacher_dense", "student_projected"))
+    )
+    if integrated_vlm and "student_projected" in representations:
+        raise ValueError("an integrated VLM has no Stage-1 distill_projection; use native_hidden")
+    teacher = None
+    if "teacher_dense" in representations:
+        if teacher_kind == "siglip2":
+            from transformers import Siglip2VisionModel
+
+            teacher = (
+                Siglip2VisionModel.from_pretrained(
+                    manifest["teacher_name"], revision=manifest.get("teacher_revision")
+                )
+                .to(device)
+                .eval()
+            )
+        else:
+            from transformers import CLIPVisionModelWithProjection
+
+            teacher = (
+                CLIPVisionModelWithProjection.from_pretrained(
+                    manifest["teacher_name"], revision=manifest.get("teacher_revision")
+                )
+                .to(device)
+                .eval()
+            )
+    config = None
+    if not direct_native_vlm:
+        config = AutoConfig.from_pretrained(
+            manifest["source"], revision=manifest.get("source_revision")
+        )
+        config._attn_implementation = manifest["attention"]
+    standardization = manifest.get("teacher_feature_standardization", {})
+    layerwise = manifest.get("layerwise_distillation", {})
+    visual_lora = manifest.get("visual_lora") or {}
+    lm_capture = None
+    prompt_ids = None
+    if direct_native_vlm:
+        if set(representations) != {"native_hidden"}:
+            parser.error("a direct native VLM currently supports only --representations native_hidden")
+        from attention_bridge_common import load_direct_native_vlm
+
+        student, prompt_ids = load_direct_native_vlm(str(checkpoint), device)
+    elif args.all_lm_image_layers:
+        from vlm.data.dataset import tokenizer_multimodal_token
+        from vlm.inference.eval import _data_args_from_config, load_model
+
+        student, processor, _ = load_model(str(checkpoint), bf16=True, device=device)
+        student = student.to(device).eval()
+        data_args = _data_args_from_config(student.config)
+        prompt_ids = tokenizer_multimodal_token(
+            data_args.image_token + "A photo of",
+            processor.tokenizer,
+            data_args,
+            return_tensors="pt",
+        ).to(device)
+        lm_capture = LMPostBlockCapture(student)
+        if len(student.model.layers) != num_source_layers:
+            raise RuntimeError(
+                f"VLM config declares {num_source_layers} LM layers but loaded "
+                f"{len(student.model.layers)}"
+            )
+    elif external_armc_vlm:
+        from vlm.models.vision_distill_student import ArmCVisionEncoder
+
+        student = ArmCVisionEncoder.from_stage1_checkpoint(
+            manifest_path.parent, load_weights=False
+        ).student
+    else:
+        student = VisionDistillStudent(
             config,
             teacher_dim=manifest["teacher_dim"],
             num_source_layers=manifest["num_source_layers"],
+            arm=manifest.get("arm", "A"),
+            visual_attention_initialization=manifest.get(
+                "visual_attention_initialization", "copy"
+            ),
+            visual_attention_train_norms=bool(
+                manifest.get("visual_attention_train_norms", False)
+            ),
+            visual_attention_shared_text_q=bool(
+                manifest.get("visual_attention_shared_text_q", False)
+            ),
+            visual_attention_shared_text_k=bool(
+                manifest.get("visual_attention_shared_text_k", False)
+            ),
+            visual_attention_shared_text_o=bool(
+                manifest.get("visual_attention_shared_text_o", False)
+            ),
+            shared_down_projection=bool(
+                manifest.get("visual_expert_shared_down_projection", False)
+            ),
+            write_before_read=bool(manifest.get("visual_expert_write_before_read", False)),
+            message_only=bool(manifest.get("visual_expert_message_only", False)),
+            # Stage-1 layerwise checkpoints contain the shared auxiliary
+            # projector even though final-feature probing does not execute it.
+            # Integrated VLM transplants deliberately omit that training-only head.
+            layerwise_weight=(0.0 if integrated_vlm else float(layerwise.get("weight", 0.0))),
+            layerwise_alignment=(
+                "fixed" if integrated_vlm else str(layerwise.get("alignment", "fixed"))
+            ),
+            lora_rank=int(visual_lora.get("rank", 64)),
+            lora_alpha=int(visual_lora.get("alpha", 8)),
+            lora_use_rslora=bool(visual_lora.get("use_rslora", True)),
+            lora_targets=visual_lora.get("targets"),
+            teacher_stats_mode=standardization.get("mode", "none"),
+            teacher_stats_momentum=standardization.get("momentum", 0.99),
+            teacher_stats_eps=standardization.get("eps", 1e-6),
+            **({} if integrated_vlm else stage1_objective_kwargs(manifest)),
         )
-        .to(device)
-        .eval()
-    )
-    load_vision_distill_checkpoint(student, load_file(weights_path))
+    student = student.to(device).eval()
+    if direct_native_vlm:
+        pass
+    elif args.all_lm_image_layers:
+        pass
+    elif external_armc_vlm:
+        load_external_armc_vlm_checkpoint(student, checkpoint)
+    elif integrated_vlm:
+        load_vision_distill_vlm_checkpoint(student, checkpoint)
+    else:
+        load_vision_distill_checkpoint(student, load_file(weights_path))
     for model in (teacher, student):
+        if model is None:
+            continue
         for parameter in model.parameters():
             parameter.requires_grad_(False)
 
-    if int(teacher.config.hidden_size) != 768 or int(manifest["teacher_dim"]) != 768:
-        raise ValueError("attentive probe requires exact 768-dimensional distillation targets")
-    representations = ("teacher_dense", "student_projected")
-    raw_heads = AttentiveProbeHeads(representations, args.seed).to(device)
+    representation_dims = {
+        "teacher_dense": int(manifest["teacher_dim"]),
+        "student_projected": int(manifest["teacher_dim"]),
+        "native_hidden": int(vlm_config["hidden_size"] if direct_native_vlm else config.hidden_size),
+        **{name: int(config.hidden_size) for name in native_layerwise_representations},
+        **{
+            name: int(vlm_config["hidden_size"])
+            for name in lm_layerwise_representations
+        },
+    }
+    raw_heads = AttentiveProbeHeads(representations, args.seed, dimensions=representation_dims).to(
+        device
+    )
     if world > 1:
         raw_heads = torch.nn.SyncBatchNorm.convert_sync_batchnorm(raw_heads)
     heads = (
         DistributedDataParallel(raw_heads, device_ids=[device.index]) if world > 1 else raw_heads
     )
-    global_batch = args.batch_size * world
+    if args.gradient_accumulation_steps <= 0:
+        raise ValueError("gradient_accumulation_steps must be positive")
+    global_batch = args.batch_size * world * args.gradient_accumulation_steps
     probe_parameters = list(raw_heads.parameters())
     optimizer = torch.optim.AdamW(probe_parameters, lr=args.lr, weight_decay=args.weight_decay)
     epoch_length = len(train_loader) if args.epoch_length is None else args.epoch_length
     if epoch_length <= 0 or epoch_length > len(train_loader):
         raise ValueError(f"epoch_length must be in [1, {len(train_loader)}], got {epoch_length}")
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
-        optimizer, T_max=args.epochs * epoch_length, eta_min=0
+        optimizer,
+        T_max=args.epochs * math.ceil(epoch_length / args.gradient_accumulation_steps),
+        eta_min=0,
     )
+    weights_sha256 = hashlib.sha256(weights_path.read_bytes()).hexdigest() if rank == 0 else None
+    if world > 1:
+        digests = [weights_sha256]
+        dist.broadcast_object_list(digests, src=0)
+        weights_sha256 = digests[0]
     protocol = {
         "name": "quick_full_imagenet_aim_style_attentive_intermediate_metric",
         "architecture": (
             "Apple AIMv1 AttentionPoolingClassifier: non-affine BatchNorm1d(eps=1e-6), "
-            "learned query N(0,.02), bias-free K/V, 12-head SDPA, no output projection/MLP, "
-            "bias-free 768-to-1000 classifier"
+            "learned query N(0,.02), bias-free K/V, 64-dim attention heads, no output "
+            "projection/MLP, bias-free representation-to-1000 classifier"
         ),
         "training_recipe": "quick full-ImageNet AIM-style attentive intermediate metric",
         "provenance": (
@@ -298,11 +713,36 @@ def main():
             "as a fast intermediate representation diagnostic"
         ),
         "representations": {
-            "teacher_dense": "CLIP final last_hidden_state[:,1:,:], pre-post-LN, 196x768",
-            "student_projected": "final Qwen trunk tokens through distill_projection, 196x768",
+            "teacher_dense": "manifest teacher final dense patch tokens on the shared geometry",
+            "student_projected": (
+                "Qwen image tokens through the checkpoint's trained Stage-1 readout "
+                "(linear, UNIC ladder, or DUNE transformer projector)"
+            ),
+            "native_hidden": (
+                "final normalized external ARM-C student tokens before distill_projection and "
+                "connector"
+                if external_armc_vlm
+                else "final normalized Qwen trunk tokens before distill_projection"
+            ),
+            **{
+                name: (
+                    f"post-block {layer} native Qwen image tokens through the shared final RMSNorm"
+                )
+                for layer, name in enumerate(native_layerwise_representations, 1)
+            },
+            **{
+                name: (
+                    f"post-block {layer} image-token rows inside the caption VLM's Qwen LM, "
+                    "after the external vision encoder + connector when present, through the "
+                    "LM's shared final RMSNorm"
+                )
+                for layer, name in enumerate(lm_layerwise_representations, 1)
+            },
         },
         "checkpoint": str(checkpoint.resolve()),
-        "weights_sha256": hashlib.sha256(weights_path.read_bytes()).hexdigest(),
+        "weights_sha256": weights_sha256,
+        "checkpoint_kind": checkpoint_kind,
+        "stage1_manifest": str(manifest_path.resolve()) if manifest_path is not None else None,
         "dataset": str(args.imagenet_root.resolve()),
         "train_samples": len(train_rows),
         "val_samples": len(val_rows),
@@ -310,6 +750,7 @@ def main():
         "epochs": args.epochs,
         "epoch_length": epoch_length,
         "per_rank_batch": args.batch_size,
+        "gradient_accumulation_steps": args.gradient_accumulation_steps,
         "global_batch": global_batch,
         "seed": args.seed,
         "lr": args.lr,
@@ -322,10 +763,19 @@ def main():
         "paired_initialization": "teacher/student probes identically seeded with independent BN",
         "train_transform": "RandomResizedCrop(224,bicubic), RandomHorizontalFlip(.5), float [0,1]",
         "val_transform": "Resize(shorter=256,bicubic), CenterCrop(224), float [0,1]",
+        "patch_geometry": (
+            "SigLIP2ImageProcessor patch16/max256 shared teacher-student grid with padded "
+            "rows masked"
+            if teacher_kind == "siglip2"
+            else "fixed 224 CLIP 14x14"
+        ),
         "selection": "none; one probe per representation, reported on official val",
     }
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    state_path = args.output_dir / "attentive_state.pt"
+    protocol["representations"] = {
+        name: protocol["representations"][name] for name in representations
+    }
+    state_path = args.output_dir / args.state_name
     payload = None
     if rank == 0 and state_path.exists():
         payload = torch.load(state_path, map_location="cpu", weights_only=False)
@@ -346,30 +796,82 @@ def main():
         epoch_started = time.monotonic()
         train_sampler.set_epoch(epoch)
         heads.train()
+        optimizer.zero_grad(set_to_none=True)
         for batch_index, (images, labels) in enumerate(train_loader):
             if batch_index == epoch_length:
                 break
-            images, labels = (
-                images.to(device, non_blocking=True),
-                labels.to(device, non_blocking=True),
-            )
+            labels = labels.to(device, non_blocking=True)
+            shared = None
+            if teacher_kind == "siglip2":
+                shared = prepare_siglip2_naflex_batch(
+                    images.mul(255).round().to(torch.uint8), int(manifest["max_num_patches"])
+                )
+                shared = {key: value.to(device, non_blocking=True) for key, value in shared.items()}
+            else:
+                images = images.to(device, non_blocking=True)
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
-                teacher_tokens = teacher_representations(teacher, images)
-                hidden = student._encode(pixels_to_patches(images), None)
-                reps = {
-                    "teacher_dense": teacher_tokens,
-                    "student_projected": student.distill_projection(hidden),
-                }
-                if any(value.shape[1:] != (196, 768) for value in reps.values()):
-                    shapes = {name: tuple(value.shape) for name, value in reps.items()}
-                    raise ValueError(
-                        f"unexpected exact distillation representation shapes: {shapes}"
+                if shared is None:
+                    patches, coords, valid = pixels_to_patches(images), None, None
+                else:
+                    patches = shared["pixel_patches"]
+                    coords = shared["mrope_coords"]
+                    valid = shared["pixel_attention_mask"]
+                if direct_native_vlm:
+                    from attention_bridge_common import direct_native_vlm_image_rows
+
+                    assert prompt_ids is not None and shared is not None
+                    hidden, valid = direct_native_vlm_image_rows(student, prompt_ids, shared)
+                    available = {"native_hidden": hidden}
+                elif lm_layerwise_representations:
+                    assert prompt_ids is not None and lm_capture is not None and shared is not None
+                    available, valid = lm_image_layer_representations(
+                        student, prompt_ids, shared, lm_capture
                     )
-            optimizer.zero_grad(set_to_none=True)
-            loss = heads(reps, labels)
-            loss.backward()
-            optimizer.step()
-            scheduler.step()
+                elif native_layerwise_representations:
+                    available = native_layer_representations(student, patches, coords, valid)
+                else:
+                    if "student_projected" in representations:
+                        hidden, projected = encode_stage1_features(student, patches, coords, valid)
+                        available = {
+                            "native_hidden": hidden,
+                            "student_projected": projected,
+                        }
+                    else:
+                        available = {"native_hidden": student._encode(patches, coords, valid)}
+                if teacher is not None:
+                    available["teacher_dense"] = (
+                        teacher_representations(teacher, images)
+                        if shared is None
+                        else teacher(
+                            pixel_values=shared["teacher_patches"],
+                            pixel_attention_mask=valid,
+                            spatial_shapes=shared["spatial_shapes"],
+                        ).last_hidden_state
+                    )
+                reps = {name: available[name] for name in representations}
+                if any(
+                    value.shape[-1] != representation_dims[name] for name, value in reps.items()
+                ):
+                    shapes = {name: tuple(value.shape) for name, value in reps.items()}
+                    raise ValueError(f"unexpected representation shapes: {shapes}")
+                valid_masks = (
+                    {name: valid for name in representations} if valid is not None else None
+                )
+            window_start = (
+                batch_index // args.gradient_accumulation_steps
+            ) * args.gradient_accumulation_steps
+            window_size = min(args.gradient_accumulation_steps, epoch_length - window_start)
+            window_end = batch_index + 1 == window_start + window_size
+            sync_context = (
+                heads.no_sync() if world > 1 and not window_end else contextlib.nullcontext()
+            )
+            with sync_context:
+                loss = heads(reps, labels, valid_masks) / window_size
+                loss.backward()
+            if window_end:
+                optimizer.step()
+                scheduler.step()
+                optimizer.zero_grad(set_to_none=True)
         if rank == 0:
             _atomic_save(
                 state_path,
@@ -395,18 +897,59 @@ def main():
     counts = {name: torch.zeros(3, device=device, dtype=torch.long) for name in representations}
     with torch.inference_mode():
         for images, labels in val_loader:
-            images, labels = (
-                images.to(device, non_blocking=True),
-                labels.to(device, non_blocking=True),
-            )
+            labels = labels.to(device, non_blocking=True)
+            shared = None
+            if teacher_kind == "siglip2":
+                shared = prepare_siglip2_naflex_batch(
+                    images.mul(255).round().to(torch.uint8), int(manifest["max_num_patches"])
+                )
+                shared = {key: value.to(device, non_blocking=True) for key, value in shared.items()}
+            else:
+                images = images.to(device, non_blocking=True)
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                teacher_tokens = teacher_representations(teacher, images)
-                hidden = student._encode(pixels_to_patches(images), None)
-                reps = {
-                    "teacher_dense": teacher_tokens,
-                    "student_projected": student.distill_projection(hidden),
-                }
-            logits = raw_heads(reps)
+                if shared is None:
+                    patches, coords, valid = pixels_to_patches(images), None, None
+                else:
+                    patches = shared["pixel_patches"]
+                    coords = shared["mrope_coords"]
+                    valid = shared["pixel_attention_mask"]
+                if direct_native_vlm:
+                    from attention_bridge_common import direct_native_vlm_image_rows
+
+                    assert prompt_ids is not None and shared is not None
+                    hidden, valid = direct_native_vlm_image_rows(student, prompt_ids, shared)
+                    available = {"native_hidden": hidden}
+                elif lm_layerwise_representations:
+                    assert prompt_ids is not None and lm_capture is not None and shared is not None
+                    available, valid = lm_image_layer_representations(
+                        student, prompt_ids, shared, lm_capture
+                    )
+                elif native_layerwise_representations:
+                    available = native_layer_representations(student, patches, coords, valid)
+                else:
+                    if "student_projected" in representations:
+                        hidden, projected = encode_stage1_features(student, patches, coords, valid)
+                        available = {
+                            "native_hidden": hidden,
+                            "student_projected": projected,
+                        }
+                    else:
+                        available = {"native_hidden": student._encode(patches, coords, valid)}
+                if teacher is not None:
+                    available["teacher_dense"] = (
+                        teacher_representations(teacher, images)
+                        if shared is None
+                        else teacher(
+                            pixel_values=shared["teacher_patches"],
+                            pixel_attention_mask=valid,
+                            spatial_shapes=shared["spatial_shapes"],
+                        ).last_hidden_state
+                    )
+                reps = {name: available[name] for name in representations}
+                valid_masks = (
+                    {name: valid for name in representations} if valid is not None else None
+                )
+            logits = raw_heads(reps, valid_masks=valid_masks)
             for name, candidate in logits.items():
                 counts[name][0] += (candidate.argmax(1) == labels).sum()
                 counts[name][1] += (
@@ -429,7 +972,7 @@ def main():
     }
     if rank == 0:
         output = {"protocol": protocol, "representations": results}
-        _atomic_save(args.output_dir / "results.json", output)
+        _atomic_save(args.output_dir / args.results_name, output)
         if args.wandb_project:
             import wandb
 

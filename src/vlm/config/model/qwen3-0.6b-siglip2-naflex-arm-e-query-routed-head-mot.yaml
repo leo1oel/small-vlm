@@ -1,0 +1,14 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant
+  - _self_
+
+# Arm-E writer plus standard sparse top-k source routing. For each text query,
+# exactly four of sixteen heads read image keys only; the remaining heads retain
+# ordinary causal attention. A continuous selected gate supplies router
+# gradients without an auxiliary loss, extra attention call, or second KV cache.
+source_routed_attention:
+  mode: query_router
+  top_k: 4
+  router_init_std: 1.0e-4
+
+name: qwen3-0.6b-siglip2-naflex-arm-e-query-routed-head-mot

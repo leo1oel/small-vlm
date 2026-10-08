@@ -1,0 +1,63 @@
+defaults:
+  - exp-e1234-caption-matched
+  - override model: qwen3-0.6b-unified
+  - _self_
+
+# Original LM plus copied visual Q/K/V/O, no Stage1 and no reader.
+# Final-only loss exactly .9 direction + .1 amplitude, as in the ARM-E
+# Stage1 source. Fresh trainable distill projector; not a transplanted head.
+model:
+  native_image_rope: true
+  language_model:
+    plain_caption_terminal: eos
+    plain_caption_read_token: false
+  visual_encoder:
+    patch_size: 16
+    pooling_kernel_size: 1
+    max_soft_tokens: 256
+    fixed_grid_size: null
+    pad_to_square: false
+    crop_to_square: false
+  audio:
+    enabled: false
+  connector:
+    name: vision_distill_patch
+    type: vision_distill_patch
+  visual_expert:
+    enabled: true
+    attention: true
+    ffn: false
+    norm: false
+    init_from_text: true
+  source_routed_attention:
+    mode: none
+  vision_distill_transplant:
+    enabled: false
+    checkpoint: null
+    continue_distillation: false
+  cross_modal_mask:
+    mode: image_encoder
+    window: [1, 28]
+    text_fusion_start_layer: 1
+  visual_distill:
+    enabled: true
+    method: siglip2_final
+    native_stage1_recipe: true
+    layerwise_weight: 0.0
+    teacher_kind: siglip2
+    teacher_name: google/siglip2-so400m-patch16-naflex
+    teacher_revision: cc24074f717b612951c2dead130904ab9b65a81e
+    teacher_output_layer: -1
+    layers: null
+
+trainer:
+  # 12,520 x 1,024 Stage1 images + 1,324,800 caption images = 14,145,280.
+  # This matches total exposures, NOT source distribution or FLOPs: all
+  # these images have caption CE, whereas Stage1 uses ImageNet images only.
+  max_steps: 221020
+  visual_distill_weight: 1.0
+  save_steps: 40000
+  milestone_save_steps: [0, 1000, 5000, 10000, 20700, 60000, 120000, 180000, 221020]
+  save_total_limit: 14
+  run_name: e1-joint-attention-lambda1
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e1234-completion-20260923/e1-lambda1

@@ -1,0 +1,12 @@
+defaults:
+  - exp-native-reuse-visual-q-full
+  - _self_
+
+# Clone the actual transplanted visual O, without tying its storage/gradients.
+model:
+  source_routed_attention:
+    conditional_o_init_from_visual: true
+
+trainer:
+  run_name: independent-o-visual-init-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/reader-o-initialization-20260907/independent-visual/full

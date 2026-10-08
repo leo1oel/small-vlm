@@ -20,10 +20,18 @@ class DataArguments:
     image_patch_token: str = "<im_patch>"
     ignore_index: int = -100
     image_token_index: int = -200
+    plain_caption_read_token: bool = False
+    plain_caption_terminal: str = "eos"
     image_aspect_ratio: str = "square"
     # Drop the empty `<think>...</think>` prefix from assistant turns
     # (energon path; see dataset config strip_empty_think).
     strip_empty_think: bool = False
+    caption_text_mode: str = "full"
+    caption_max_words: int = 32
+    # Offline student-generated target tokens keyed by the original target.
+    # Energon-only; null preserves the historical data path exactly.
+    caption_token_override_path: str | None = None
+    caption_token_override_required: bool = False
     # Image-placeholder layout inside human turns (see DatasetConfig.image_position).
     image_position: str = "keep"
     # Learnable-query injection (BREEN port, spec 2026-06-24): when enabled, one
@@ -76,7 +84,17 @@ def _image_soft_tokens(model_config: ModelConfig) -> int | None:
         return None
     config = AutoConfig.from_pretrained(hf_name)
     config = getattr(config, "vision_config", None) or config
-    tokens = (config.image_size // config.patch_size) ** 2
+    if getattr(config, "image_size", None) is not None:
+        tokens = (config.image_size // config.patch_size) ** 2
+    elif getattr(config, "num_patches", None) is not None:
+        # SigLIP2 NaFlex: this is the padded upper bound. The energon length
+        # estimator reads each image's actual valid count from its 5-tuple.
+        tokens = int(config.num_patches)
+    else:
+        raise ValueError(
+            f"cannot infer image token count from vision config for {hf_name}: "
+            "expected image_size/patch_size or num_patches"
+        )
     if model_config.visual_encoder.use_cls_token:
         tokens += 1
     return tokens
@@ -105,8 +123,14 @@ def get_data_args(data_config: DatasetConfig, trainer_config: ModelConfig) -> Da
         image_patch_token=trainer_config.language_model.image_patch_token,
         ignore_index=trainer_config.language_model.ignore_index,
         image_token_index=trainer_config.language_model.image_token_index,
+        plain_caption_read_token=trainer_config.language_model.plain_caption_read_token,
+        plain_caption_terminal=trainer_config.language_model.plain_caption_terminal,
         image_aspect_ratio=data_config.image_aspect_ratio,
         strip_empty_think=data_config.strip_empty_think,
+        caption_text_mode=data_config.caption_text_mode,
+        caption_max_words=data_config.caption_max_words,
+        caption_token_override_path=data_config.caption_token_override_path,
+        caption_token_override_required=data_config.caption_token_override_required,
         image_position=data_config.image_position,
         learnable_query_enabled=bool(trainer_config.learnable_query.enabled),
         query_token=trainer_config.language_model.query_token,

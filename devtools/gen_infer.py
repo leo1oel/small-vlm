@@ -40,7 +40,13 @@ def main():
     assert bool(getattr(cfg, "generation", False)), "checkpoint has no generation pathway"
 
     res = int(cfg.generation_resolution)
-    psz = int(cfg.generation_patch_size)
+    psz = int(
+        cfg.generation_embed_patch_size
+        if bool(getattr(cfg, "generation_independent_embed", False))
+        else cfg.generation_patch_size
+    )
+    if res % psz:
+        raise ValueError(f"generation resolution {res} is not divisible by patch size {psz}")
     grid = res // psz
     n_patch = grid * grid
     cfg_scale = float(args.cfg if args.cfg is not None else cfg.generation_cfg_scale)

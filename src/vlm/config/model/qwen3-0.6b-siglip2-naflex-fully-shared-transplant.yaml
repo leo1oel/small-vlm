@@ -1,0 +1,41 @@
+defaults:
+  - qwen3-0.6b-unified
+  - _self_
+
+# Encoder-free raw patches and caption text share every ordinary Qwen decoder
+# norm, attention projection, and FFN. The Stage-1 transplant contract rejects
+# this config unless the source is ARM A/B, whose state contains no routed
+# visual expert. The continued-distillation readout is training-only.
+visual_encoder:
+  patch_size: 16
+  pooling_kernel_size: 1
+  max_soft_tokens: 256
+  fixed_grid_size: null
+  pad_to_square: false
+  crop_to_square: false
+
+connector:
+  name: vision_distill_patch
+  type: vision_distill_patch
+
+audio:
+  enabled: false
+
+visual_expert:
+  enabled: false
+  ffn: false
+  norm: false
+  attention: false
+
+vision_distill_transplant:
+  enabled: true
+  checkpoint: ${oc.env:VISION_DISTILL_CHECKPOINT,/gpfs/scrubbed/jiawei/vision-distill-stage1/fully-shared-all-layer-primary-20260825/stage1-pilot/checkpoint-1252}
+  num_layers: 28
+  mrope_section: [24, 20, 20]
+
+cross_modal_mask:
+  mode: image_encoder
+  window: [1, 28]
+  text_fusion_start_layer: 1
+
+name: qwen3-0.6b-siglip2-naflex-fully-shared-transplant

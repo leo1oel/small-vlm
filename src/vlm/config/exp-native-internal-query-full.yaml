@@ -1,0 +1,34 @@
+defaults:
+  - exp-native-caption-structure-full
+  - _self_
+
+# Persistent text-routed query memory; no external encoder or extra Transformer.
+# Both arms use separate normalization. The launcher changes only reuse_text_o.
+model:
+  language_model:
+    plain_caption_read_token: true
+  learnable_query:
+    enabled: true
+    num_query: 64
+    placement: after_image
+  cross_modal_mask:
+    mode: internal_query
+    window: [1, 28]
+  source_routed_attention:
+    conditional_separate_sources: true
+    conditional_reuse_text_o: true
+
+dataset:
+  # A single image gains exactly 64 query rows. Shift the original bucket
+  # edges, preserving assignments; 8640//new_edges == 8000//old_edges
+  # == [15,10,7,5]. Thus microbatch membership/exposures remain comparable.
+  length_buckets: [576, 832, 1088, 1600]
+  batch_token_budget: 8640
+
+trainer:
+  run_name: native-internal-query-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/internal-query-20260919/text-o/full
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

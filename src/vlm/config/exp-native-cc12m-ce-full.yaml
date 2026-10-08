@@ -1,0 +1,45 @@
+defaults:
+  - exp-native-direct-caption-full
+  - _self_
+
+# No visual pretraining, teacher, auxiliary loss, or reader. Fixed image-count
+# batches match exposure across dense and full-visual-expert arms.
+model:
+  language_model:
+    max_seq_length: 512
+
+dataset:
+  name: cc12m-original-caption
+  wds_path: /gpfs/scrubbed/jiawei/vision-distill-stage1/cc12m-ce-20260916/dataset
+  length_buckets: null
+  batch_token_budget: null
+  num_workers: 4
+  shuffle_buffer_size: 2000
+
+trainer:
+  seed: 42
+  per_device_train_batch_size: 32
+  gradient_accumulation_steps: 4
+  # 21423 * 4 ranks * 32 images * 4 accumulation = 10,968,576 exposures.
+  # Streaming exposure count, not a claim that each unique image appears once.
+  max_steps: 21423
+  gradient_checkpointing: true
+  learning_rate:
+    language_model_learning_rate: 1e-4
+    connector_learning_rate: 1e-3
+    visual_encoder_learning_rate: 1e-4
+    default_lr: 1e-4
+  weight_decay:
+    language_model_weight_decay: 0.01
+    connector_weight_decay: 0.01
+    visual_encoder_weight_decay: 0.01
+    default_wd: 0.01
+  save_steps: 2000
+  save_total_limit: 3
+  milestone_save_steps: [21423]
+  run_name: cc12m-dense-ce-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/cc12m-ce-20260916/dense/full
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

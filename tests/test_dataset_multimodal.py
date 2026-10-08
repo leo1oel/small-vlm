@@ -27,8 +27,10 @@ try:
         _load_local_records,  # pyright: ignore[reportPrivateUsage]
         inject_missing_media_tokens,
         load_audio_frames,
+        make_dummy_image_entry,
         make_supervised_data_module,
         preprocess_qwen,
+        process_classic_image,
         tokenizer_image_token,
         tokenizer_multimodal_token,
     )
@@ -365,6 +367,38 @@ def test_legacy_clip_path_unchanged(media_dir: Path):
     ]
     assert batch["images"][0].shape == (3, 224, 224)
     assert batch["image_sizes"] == [(200, 150)]
+
+
+def test_siglip2_naflex_collator_preserves_geometry_and_mask():
+    from transformers import Siglip2ImageProcessor
+
+    processor = Siglip2ImageProcessor(
+        patch_size=16,
+        max_num_patches=256,
+        image_mean=[0.5, 0.5, 0.5],
+        image_std=[0.5, 0.5, 0.5],
+    )
+    entry = process_classic_image(PIL_Image.new("RGB", (640, 360), (12, 34, 56)), processor, "pad")
+    assert len(entry) == 5
+    patches, mask, shape, size, modality = entry
+    assert patches.shape == (256, 768)
+    assert mask.shape == (256,) and mask.dtype == torch.bool
+    assert shape.tolist() == [12, 21]
+    assert int(mask.sum()) == 252
+    assert size == (640, 360) and modality == "image"
+
+    dummy = make_dummy_image_entry(processor)
+    assert len(dummy) == 5 and dummy[-1] == "text"
+    assert int(dummy[1].sum()) == 1
+
+    ids = torch.tensor([-200, 1, 2])
+    batch = DataCollatorForSupervisedDataset(tokenizer=_TOKENIZER)(
+        [{"input_ids": ids, "labels": ids.clone(), "image": [entry]}]
+    )
+    assert batch["images"][0].shape == (256, 768)
+    assert torch.equal(batch["pixel_attention_mask"][0], mask)
+    assert torch.equal(batch["spatial_shapes"][0], shape)
+    assert batch["image_sizes"] == [(640, 360)]
 
 
 # ---------------------------------------------------------------------------

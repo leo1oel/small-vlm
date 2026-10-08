@@ -9,8 +9,10 @@ import torch
 from vlm.config.config_schema import ModelConfig, VisualAuxConfig
 from vlm.models.modeling_vlm import (
     NextLatTransition,
+    build_text_image_read_pairs,
     build_visual_aux_pairs,
     build_visual_next_blocks,
+    compute_text_image_read_nce,
     compute_visual_next_loss,
     cross_image_observation_derangement,
     prepare_visual_aux_targets,
@@ -364,6 +366,58 @@ def test_visual_next_no_image_anchor_touches_head_graph():
     assert set(metrics) >= {"top1", "entropy", "margin", "target_norm", "pred_norm"}
     loss.backward()
     assert all(p.grad is not None for p in head.parameters())
+
+
+def test_read_nce_selects_first_text_query_and_preceding_image_in_packed_rows():
+    hidden = torch.arange(18, dtype=torch.float32).reshape(1, 9, 2)
+    shift_targets = torch.tensor([[-100, 10, 11, -100, -100, 20, 21, 22, -100]])
+    block_ids = torch.tensor([[0, 0, -1, -1, 1, 1, -1, -1, -1]])
+
+    queries, targets = build_text_image_read_pairs(hidden, shift_targets, block_ids)
+
+    assert torch.equal(queries, hidden[0, [2, 6]])
+    assert torch.equal(targets[0], hidden[0, [0, 1]].mean(0))
+    assert torch.equal(targets[1], hidden[0, [4, 5]].mean(0))
+    assert targets.requires_grad is False
+
+
+def test_read_nce_gradients_enter_text_queries_not_stopped_image_targets():
+    hidden = torch.zeros(2, 5, 3)
+    hidden[0, 0] = torch.tensor([1.0, 0.0, 0.0])
+    hidden[1, 0] = torch.tensor([0.0, 1.0, 0.0])
+    hidden[0, 2] = torch.tensor([0.0, 1.0, 0.0])
+    hidden[1, 2] = torch.tensor([1.0, 0.0, 0.0])
+    hidden.requires_grad_(True)
+    shift_targets = torch.tensor([[-100, 10, 11, -100, -100], [-100, 20, 21, -100, -100]])
+    block_ids = torch.tensor([[0, 0, -1, -1, -1], [1, 1, -1, -1, -1]])
+    head = torch.nn.Linear(3, 3, bias=False)
+    with torch.no_grad():
+        head.weight.copy_(torch.eye(3))
+
+    loss, metrics = compute_text_image_read_nce(
+        head, hidden, shift_targets, block_ids, temperature=0.07
+    )
+
+    assert metrics["valid_pairs"].item() == 2
+    assert metrics["top1_sum"].item() == 0
+    loss.backward()
+    assert hidden.grad is not None
+    assert hidden.grad[:, 2].abs().sum() > 0
+    assert hidden.grad[:, :2].abs().sum() == 0
+    assert head.weight.grad is not None and head.weight.grad.abs().sum() > 0
+
+
+def test_read_nce_empty_batch_is_finite_and_anchors_head():
+    head = torch.nn.Linear(4, 4)
+    hidden = torch.randn(2, 3, 4, requires_grad=True)
+    labels = torch.full((2, 3), -100)
+
+    loss, metrics = compute_text_image_read_nce(head, hidden, labels, None)
+
+    assert loss.item() == 0 and metrics["valid_pairs"].item() == 0
+    assert metrics["finite"].item() == 1
+    loss.backward()
+    assert all(parameter.grad is not None for parameter in head.parameters())
 
 
 def test_visual_aux_reload_signature_rejects_arm_drift():

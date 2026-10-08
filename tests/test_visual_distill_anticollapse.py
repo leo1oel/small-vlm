@@ -24,6 +24,7 @@ import pytest
 import torch
 import torch.nn as nn
 
+from vlm.models.connectors import RawPatchConnector
 from vlm.models.modeling_vlm import init_visual_distill_buffers
 from vlm.models.visual_distill import VisualDistillHead
 
@@ -64,6 +65,58 @@ class _StubModel(nn.Module):
     def __init__(self, head: VisualDistillHead) -> None:
         super().__init__()
         self.visual_distill_head = head
+
+
+def test_interface_method_matches_actual_rows_without_projector() -> None:
+    head = VisualDistillHead(
+        method="interface",
+        llm_dim=LLM_DIM,
+        teacher_dim=LLM_DIM,
+        layers=[],
+        head_hidden=0,
+        loss_type="mse",
+    )
+    assert head.proj is None
+    native = torch.randn(M_TOK, LLM_DIM, requires_grad=True)
+    target = torch.randn_like(native)
+    loss, _ = head.compute([{"native": {0: native}, "target": target}])
+    assert torch.allclose(loss, torch.nn.functional.mse_loss(native, target))
+    loss.backward()
+    assert native.grad is not None and torch.isfinite(native.grad).all()
+
+
+def test_native_precontext_runs_before_frozen_interface_connector() -> None:
+    config = type(
+        "Config",
+        (),
+        {
+            "name": "raw_patch",
+            "mm_embed_dim": 12,
+            "mm_posemb_size": 16,
+            "bottleneck_dim": 0,
+            "patch_stem": "clip",
+            "patch_stem_kernel": 2,
+            "patch_mlp_hidden": 0,
+            "pre_context_depth": 1,
+            "pre_context_heads": 3,
+            "pre_context_intermediate": 24,
+            "pre_context_grid_size": 2,
+        },
+    )()
+    connector = RawPatchConnector(config, image_hidden_size=12, text_hidden_size=16)
+    patches = torch.randn(8, 12)
+    positions = torch.tensor([[0, 0], [1, 0], [0, 1], [1, 1]] * 2)
+
+    output = connector(patches, positions, [4, 4])
+    assert output.shape == (8, 16)
+    output.square().mean().backward()
+
+    embedder = connector.projection_layer
+    assert embedder.pre_context.layers[0].o_proj.weight.grad is not None
+    # The known-readable connector is a fixed causal cut, not another trainable
+    # degree of freedom that can absorb the interface objective.
+    assert embedder.projection[0].weight.grad is None
+    assert embedder.projection[2].weight.grad is None
 
 
 # ---------------------------------------------------------------------------
@@ -211,6 +264,19 @@ def test_relational_gram_bounded_and_finite() -> None:
     assert "distill_rkd_d" in comps and torch.isfinite(comps["distill_rkd_d"])
 
 
+def test_anticollapse_reduction_parts_recompose_total() -> None:
+    """Token-additive alignment and rank-local batch regularizers stay separable."""
+    head = _build_head("eve", rkd_dist_weight=1.0)
+    head.eval()
+    samples = _samples("eve", seed=4)
+    total, total_comps = head.compute(samples)
+    token_loss, batch_aux, split_comps = head.compute(samples, return_parts=True)
+    assert torch.allclose(total, token_loss + batch_aux)
+    assert total_comps.keys() == split_comps.keys()
+    assert torch.isfinite(token_loss)
+    assert torch.isfinite(batch_aux)
+
+
 # ---------------------------------------------------------------------------
 # Invariant 3: cross-rank component-key set — the no-image anchor in
 # compute_distill_loss must emit the SAME keys an image-bearing forward does,
@@ -221,12 +287,29 @@ def _anchor_keyset(head: VisualDistillHead) -> set[str]:
     """Reconstruct the no-image anchor's component-key set exactly as
     modeling_vlm.compute_distill_loss builds it (shared source of truth =
     head.anticollapse_keys())."""
-    keys = ["distill", "distill_cos"]
+    keys = ["distill", "distill_cos", *head.feature_monitor_keys()]
     if head.method == "softdepth":
         keys += ["distill_sel_depth", "distill_sel_max"]
     if head._anticollapse_on() and head.method in ("eve", "repa", "softdepth", "vae"):
         keys += head.anticollapse_keys()
     return set(keys)
+
+
+def test_feature_monitors_are_finite_and_detect_token_collapse() -> None:
+    head = _build_head("eve")
+    varied = _samples("eve", seed=17)
+    _, varied_comps = head.compute(varied)
+    for key in head.feature_monitor_keys():
+        assert key in varied_comps
+        assert torch.isfinite(varied_comps[key])
+
+    collapsed = _samples("eve", seed=18)
+    for sample in collapsed:
+        row = sample["native"][0][0].clone()
+        sample["native"][0] = row.expand_as(sample["native"][0]).clone()
+    _, collapsed_comps = head.compute(collapsed)
+    assert collapsed_comps["distill_student_diversity"] < varied_comps["distill_student_diversity"]
+    assert collapsed_comps["distill_student_spread"] < varied_comps["distill_student_spread"]
 
 
 @pytest.mark.parametrize("method", ["eve", "repa", "softdepth"])

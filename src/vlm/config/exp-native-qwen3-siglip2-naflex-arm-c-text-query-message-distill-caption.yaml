@@ -1,0 +1,31 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-text-query-lora-strong-caption
+  - _self_
+
+# Causal read-interface test: the integrated ARM-C image pathway is immutable,
+# and only the rank-8 text-row q_proj delta is trainable in every decoder layer.
+# Unlike the earlier scalar routing-margin run, this objective matches the exact
+# image-only attention update after softmax, head mixing, and o_proj from the
+# successful external ARM-C encoder VLM. A 10x outer weight makes establishing
+# the semantic read condition dominate the teacher-forced CE shortcut.
+model:
+  attention_routing_distill:
+    enabled: true
+    teacher_checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-arm-c-encoder-1m/checkpoint-22667
+    weight: 10.0
+    max_queries_per_sample: 16
+    huber_delta: 1.0
+    message_weight: 1.0
+    message_amplitude_weight: 0.25
+    logit_weight: 0.0
+
+trainer:
+  max_steps: 200
+  save_steps: 50
+  milestone_save_steps: [50, 100, 200]
+  run_name: native-qwen3-arm-c-text-query-message-distill-caption-200
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-text-query-message-distill-200
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-text-query-message-distill-200/hydra

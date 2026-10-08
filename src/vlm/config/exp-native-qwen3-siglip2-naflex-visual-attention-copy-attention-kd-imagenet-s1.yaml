@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# Replace the 0.2 layerwise feature term with 0.2 x teacher-to-student KL over
+# head-averaged QK attention distributions at blocks 1..27. The ordinary final
+# 0.9 cosine + 0.1 Smooth-L1 feature anchor remains unchanged.
+model:
+  visual_distill:
+    attention_distill_weight: 0.2
+
+trainer:
+  run_name: visual-attention-copy-attention-kd/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-attention-kd
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-attention-kd/hydra

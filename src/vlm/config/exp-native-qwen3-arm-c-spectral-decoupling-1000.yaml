@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-arm-c-early-full-3000
+  - _self_
+
+# Zero-parameter optimization intervention. Keep the original ARM-C forward,
+# full trainability, caption data, and continued visual retention unchanged;
+# only prevent raw caption logits from growing without bound after the language
+# shortcut becomes predictive. The weight uses a vocabulary-mean reduction.
+trainer:
+  spectral_decoupling_weight: 0.03
+  max_steps: 1000
+  save_steps: 500
+  save_total_limit: null
+  milestone_save_steps: [100, 500, 1000]
+  run_name: arm-c-spectral-decoupling-1000
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-spectral-decoupling-w003-1000
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-spectral-decoupling-w003-1000/hydra

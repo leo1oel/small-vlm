@@ -1,0 +1,14 @@
+defaults:
+  - exp-read-aware-stage1
+  - _self_
+
+model:
+  visual_distill:
+    freeze_head: true
+
+trainer:
+  unfreeze:
+    train_language_model: true
+  from_pretrained: /gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907/read-aware/stage1/checkpoint-22667
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907/read-aware/stage2
+  run_name: read-aware-stage2

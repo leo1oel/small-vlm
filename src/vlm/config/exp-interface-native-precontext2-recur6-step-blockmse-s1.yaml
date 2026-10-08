@@ -1,0 +1,13 @@
+defaults:
+  - exp-interface-native-precontext2-recur6-blockmse-s1
+  - _self_
+
+# A learned 768-wide code conditions each recurrent pass, allowing the two
+# shared blocks to implement depth-specific transformations while adding only
+# 6*768 parameters and retaining no teacher encoder at inference.
+model:
+  connector:
+    pre_context_step_embedding: true
+
+trainer:
+  run_name: interface-native-precontext2-recur6-step-blockmse-s1

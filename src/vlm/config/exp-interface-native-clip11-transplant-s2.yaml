@@ -1,0 +1,16 @@
+defaults:
+  - exp-encabl-native-s2
+  - override model: qwen3-0.6b-native16
+  - _self_
+
+# Stage 2 for the exact Phase-5 transplant checkpoint. The serialized checkpoint
+# owns and rebuilds the full native visual route; this run instruction-tunes only
+# the Qwen reader so the exact CLIP embedding/blocks and known-readable connector
+# remain an immutable working interface.
+trainer:
+  run_name: interface-native-clip11-transplant-s2
+  report_to: none
+  unfreeze:
+    train_language_model: true
+    train_connector: false
+    train_vision_model: false

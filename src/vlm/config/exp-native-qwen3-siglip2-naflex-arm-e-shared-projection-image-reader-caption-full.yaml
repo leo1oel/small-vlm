@@ -1,0 +1,21 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-separate-image-reader-caption-full
+  - _self_
+
+# Efficiency-matched reader ablation: retain the all-layer image-only softmax,
+# but reuse Arm-E's routed text Q/O and visual image K/V. The reader adds only
+# one zero-initialized scalar per attention head (16 x 28 = 448 parameters) and
+# performs no additional Q/K/V/O projection matmuls.
+model:
+  separate_image_reader:
+    enabled: true
+    reuse_native_projections: true
+
+trainer:
+  separate_image_reader_only: false
+  run_name: native-arm-e-shared-projection-image-reader-caption-full-20260829
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-shared-projection-image-reader-20260829/full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-shared-projection-image-reader-20260829/full/hydra

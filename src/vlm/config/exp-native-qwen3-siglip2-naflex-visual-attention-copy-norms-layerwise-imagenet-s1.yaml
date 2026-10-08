@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-imagenet-s1
+  - _self_
+
+# Single-variable control for the text-copy Visual Attention layerwise run:
+# add independent trainable image-token input/post-attention RMSNorms in every
+# decoder block, initialized from the corresponding frozen text norms.
+model:
+  visual_distill:
+    visual_attention_train_norms: true
+
+trainer:
+  run_name: visual-attention-copy-norms-layerwise/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-norms-layerwise
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-norms-layerwise/hydra

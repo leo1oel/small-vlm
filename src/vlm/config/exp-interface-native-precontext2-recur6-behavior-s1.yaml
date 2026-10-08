@@ -1,0 +1,15 @@
+defaults:
+  - exp-interface-native-precontext2-behavior-s1
+  - _self_
+
+# H3.4: compact recurrent native computation. The same two fresh blocks are
+# applied six times (12 contextual steps, two parameter sets total) and trained
+# only on the fixed counterfactual behavior target. No CLIP block or tower is
+# retained; this tests computation depth without a renamed unique-block encoder.
+model:
+  connector:
+    pre_context_depth: 2
+    pre_context_repeats: 6
+
+trainer:
+  run_name: interface-native-precontext2-recur6-behavior-s1

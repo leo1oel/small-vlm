@@ -1,0 +1,17 @@
+defaults:
+  - exp-native-caption-structure-full
+  - _self_
+
+# Same Stage1/EOS/CE+final-retention baseline. L1-14 unchanged; L15-28
+# read post-L14 image rows through their own input norm and visual K/V.
+model:
+  language_model:
+    plain_caption_read_token: true
+  source_routed_attention:
+    conditional_separate_sources: true
+    conditional_cross_layer_source: 14
+
+trainer:
+  gradient_checkpointing: false
+  run_name: native-cross-layer-reader-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/reader-architecture-20260911/cross-layer/full

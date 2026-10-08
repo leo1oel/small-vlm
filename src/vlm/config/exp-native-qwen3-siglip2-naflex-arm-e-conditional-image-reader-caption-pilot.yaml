@@ -1,0 +1,17 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
+  - override model: qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader
+  - _self_
+
+trainer:
+  max_steps: 1000
+  warmup_steps: 681
+  lr_scheduler_type: constant_with_warmup
+  save_steps: 500
+  milestone_save_steps: [100, 500, 1000]
+  run_name: native-arm-e-conditional-image-reader-caption-pilot-20260831
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-single-pass-output-readers-20260831/conditional-image-reader-pilot
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-single-pass-output-readers-20260831/conditional-image-reader-pilot/hydra

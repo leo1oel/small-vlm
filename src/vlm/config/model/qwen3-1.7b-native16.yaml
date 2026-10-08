@@ -1,0 +1,14 @@
+defaults:
+  - qwen3-1.7b-unified
+  - _self_
+
+# Native 16px rows preserve the one-to-one SigLIP2 NaFlex patch geometry used
+# by the image-only Stage-1 distillation contract.
+visual_encoder:
+  patch_size: 16
+  pooling_kernel_size: 1
+  max_soft_tokens: 256
+  fixed_grid_size: null
+  crop_to_square: false
+
+name: qwen3-1.7b-native16

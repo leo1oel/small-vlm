@@ -1,0 +1,30 @@
+defaults:
+  - exp-native-qwen3-arm-c-stage1b-attention-interface
+  - _self_
+
+# The 100-step pilot showed that the frozen-reference term kept gray/common
+# messages close, but the unrelated teacher attention-mass objective competed
+# with the causal message condition. This run optimizes only the two conditions
+# demonstrated by intervention: preserve the initial student gray message and
+# rotate real-minus-gray toward 0.25x the external teacher message.
+model:
+  attention_routing_distill:
+    margin_weight: 0.0
+    message_content_weight: 10.0
+    message_null_reference_weight: 100.0
+
+trainer:
+  max_steps: 500
+  learning_rate:
+    language_model_learning_rate: 3e-5
+    connector_learning_rate: 3e-5
+    visual_encoder_learning_rate: 3e-5
+    default_lr: 3e-5
+  save_steps: 100
+  milestone_save_steps: [25, 50, 100, 250, 500]
+  run_name: arm-c-stage1b-message-only-500
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-stage1b-message-only-500
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-stage1b-message-only-500/hydra

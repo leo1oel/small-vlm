@@ -1,0 +1,37 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Falsifiable query-interface intervention. Start from the checkpoint whose
+# frozen image states already match the successful external ARM-C encoder's
+# language-residual retrieval, then train only a rank-8 q_proj delta on text
+# rows in every decoder layer. Image Q/K/V/O, Visual FFN/norm, connector, text
+# FFN, embeddings, and LM head remain exact.
+model:
+  text_query_lora:
+    enabled: true
+    rank: 8
+    alpha: 8
+  vision_distill_transplant:
+    # Keep the checkpoint's frozen readout structure loadable, but do not train
+    # a retention objective: the entire image pathway is immutable by design.
+    continue_distillation: true
+    distillation_weight: 0.0
+  language_anchor:
+    enabled: false
+
+dataset:
+  caption_text_mode: full
+
+trainer:
+  from_pretrained: ${oc.env:VLM_TEXT_QUERY_BASE_CKPT}
+  text_query_lora_only: true
+  max_steps: 200
+  save_steps: 100
+  milestone_save_steps: [100, 200]
+  run_name: native-qwen3-arm-c-text-query-lora-caption-probe200
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-text-query-lora-caption-probe200
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-text-query-lora-caption-probe200/hydra

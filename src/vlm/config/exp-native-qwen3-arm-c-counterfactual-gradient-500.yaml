@@ -1,0 +1,23 @@
+defaults:
+  - exp-native-qwen3-arm-c-early-full-3000
+  - _self_
+
+# Zero-parameter training intervention: real-image logits and caption CE remain
+# exactly unchanged in the forward pass. Backward subtracts the same model's
+# gray-image Jacobian, suppressing image-independent teacher-forcing shortcuts
+# while preserving the image-specific correction path. No inference change.
+trainer:
+  # Two matched-batch gradient-norm triplets at λ={0,.5,1} put the
+  # least-squares null-direction projection coefficient at 0.15–0.18. Use the
+  # conservative endpoint rather than over-subtracting the larger gray Jacobian.
+  counterfactual_gradient_weight: 0.15
+  max_steps: 500
+  save_steps: 500
+  save_total_limit: null
+  milestone_save_steps: [100, 500]
+  run_name: arm-c-counterfactual-gradient-500
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-counterfactual-gradient-w015-s2504-500
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-counterfactual-gradient-w015-s2504-500/hydra

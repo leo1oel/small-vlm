@@ -1,0 +1,122 @@
+"""Matched full-training precision control; legacy bypass is experiment-only."""
+
+import argparse
+import importlib
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--parameter-storage", choices=("fp32", "bf16_legacy"), required=True)
+    args, remaining = parser.parse_known_args()
+    sys.argv = [sys.argv[0], *remaining]
+    from run_vlm_with_sdpa_backend import configure_sdpa_backends
+
+    configure_sdpa_backends()
+    train_module = importlib.import_module("vlm.train.train")
+    prepare = train_module.prepare_trainable_parameter_precision
+
+    def prepare_control(model, training_args):
+        if training_args.deepspeed or training_args.fsdp or not training_args.bf16:
+            raise ValueError("precision control requires ordinary DDP with BF16 autocast")
+        promoted = prepare(model, training_args) if args.parameter_storage == "fp32" else 0
+        if training_args.process_index == 0:
+            counts = Counter()
+            for parameter in model.parameters():
+                if parameter.requires_grad:
+                    counts[str(parameter.dtype)] += parameter.numel()
+            payload = {
+                "parameter_storage": args.parameter_storage,
+                "trainable_elements_by_dtype": dict(counts),
+                "promoted_elements": promoted,
+                "compute": "BF16 autocast in both arms",
+                "note": "legacy arm deliberately reproduces old direct BF16 AdamW updates",
+            }
+            path = Path(training_args.output_dir) / "precision-contract.json"
+            if (
+                path.exists()
+                and json.loads(path.read_text())["parameter_storage"] != args.parameter_storage
+            ):
+                raise ValueError("refusing to change parameter storage in an existing run")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(payload, indent=2) + "\n")
+        return promoted
+
+    train_module.prepare_trainable_parameter_precision = prepare_control
+    from vlm.train.vlm_trainer import VLMTrainer
+
+    create_optimizer = VLMTrainer.create_optimizer
+
+    def create_audited_optimizer(self, model=None):
+        result = create_optimizer(self, model)
+        if getattr(self, "_precision_hooks_installed", False):
+            return result
+        self._precision_hooks_installed = True
+        names = {id(p): n for n, p in self.model.named_parameters()}
+        captured = []
+        selected_steps = {0, 1, 10, 100, 1000, 5000, 10000, 20000, 22666}
+
+        def before(opt, positional, named):
+            captured.clear()
+            if (
+                int(self.state.global_step) not in selected_steps
+                or not self.is_world_process_zero()
+            ):
+                return
+            for group in opt.param_groups:
+                for p in group["params"]:
+                    if p.grad is None:
+                        continue
+                    stride = max(1, p.numel() // 1024)
+                    sample = p.detach().flatten()[::stride][:1024]
+                    active = p.grad.detach().flatten()[::stride][:1024].ne(0)
+                    captured.append(
+                        (p, stride, sample.float().cpu().clone(), active.cpu(), group["lr"])
+                    )
+
+        def after(opt, positional, named):
+            if not captured:
+                return
+            rows = []
+            for p, stride, old, active, lr in captured:
+                delta = p.detach().flatten()[::stride][:1024].float().cpu() - old
+                rows.append(
+                    {
+                        "parameter": names[id(p)],
+                        "dtype": str(p.dtype),
+                        "lr": lr,
+                        "sampled_elements": old.numel(),
+                        "nonzero_gradient_elements": int(active.sum()),
+                        "unchanged_nonzero_gradient_elements": int((active & delta.eq(0)).sum()),
+                        "sampled_update_l2": float(delta.norm()),
+                    }
+                )
+            path = Path(self.args.output_dir) / "actual-update-audit.jsonl"
+            with path.open("a") as handle:
+                handle.write(
+                    json.dumps(
+                        {
+                            "step_before_update": int(self.state.global_step),
+                            "scope": "rank0, at most 1024 strided coordinates per parameter; actual clipped gradients and optimizer state",
+                            "rows": rows,
+                        }
+                    )
+                    + "\n"
+                )
+            captured.clear()
+
+        self.optimizer.register_step_pre_hook(before)
+        self.optimizer.register_step_post_hook(after)
+        return result
+
+    VLMTrainer.create_optimizer = create_audited_optimizer
+    from vlm.vlm import main_cli
+
+    main_cli()
+
+
+if __name__ == "__main__":
+    main()

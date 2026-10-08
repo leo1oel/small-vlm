@@ -378,6 +378,11 @@ def process_raw_image(image: Image.Image, processor: RawImageProcessor) -> tuple
     return out["pixel_values"][0], out["image_position_ids"][0], image.size, "image"
 
 
+def is_siglip2_image_processor(processor: BaseImageProcessor) -> bool:
+    """Whether ``processor`` emits SigLIP2's packed NaFlex patch contract."""
+    return type(processor).__name__.startswith("Siglip2ImageProcessor")
+
+
 def expand2square(pil_img: Image.Image, background_color: tuple[int, int, int]) -> Image.Image:
     width, height = pil_img.size
     if width == height:
@@ -395,15 +400,28 @@ def expand2square(pil_img: Image.Image, background_color: tuple[int, int, int]) 
 def process_classic_image(
     image: Image.Image, processor: BaseImageProcessor, image_aspect_ratio: str
 ) -> tuple:
-    """Encoder-path (CLIP/SigLIP/DINO) image entry: fixed-resolution pixel
-    grid via the HF image processor, optional square-padding first. Returns
-    the classic 3-tuple (pixel_values, size, modality). Shared by the
-    local-json dataset and the energon task encoder so both produce the
-    exact same model inputs."""
+    """Prepare one encoder-backed image, including SigLIP2 NaFlex metadata.
+
+    Ordinary CLIP/SigLIP/DINO processors retain the classic 3-tuple
+    ``(pixel_values, size, modality)``. SigLIP2 emits a 5-tuple containing its
+    packed-patch attention mask and spatial shape; both are mandatory inputs to
+    ``Siglip2VisionModel`` and identify the padding rows removed before splice.
+    """
     image_size = image.size
-    if image_aspect_ratio == "pad":
+    # NaFlex chooses an aspect-preserving grid itself. Square-padding before
+    # the processor would silently turn it back into a fixed square encoder.
+    if image_aspect_ratio == "pad" and not is_siglip2_image_processor(processor):
         image = expand2square(image, tuple(int(x * 255) for x in processor.image_mean))
-    pixel_values = processor.preprocess(image, return_tensors="pt")["pixel_values"][0]
+    encoded = processor.preprocess(image, return_tensors="pt")
+    pixel_values = encoded["pixel_values"][0]
+    if "pixel_attention_mask" in encoded and "spatial_shapes" in encoded:
+        return (
+            pixel_values,
+            encoded["pixel_attention_mask"][0].bool(),
+            encoded["spatial_shapes"][0].long(),
+            image_size,
+            "image",
+        )
     return pixel_values, image_size, "image"
 
 
@@ -414,6 +432,20 @@ def make_dummy_image_entry(image_processor: BaseImageProcessor) -> tuple:
     if isinstance(image_processor, RawImageProcessor):
         patches, position_ids = image_processor.get_dummy_inputs()
         return patches, position_ids, (1, 1), "text"
+    if is_siglip2_image_processor(image_processor):
+        entry = process_classic_image(
+            Image.new("RGB", (16, 16), tuple(int(x * 255) for x in image_processor.image_mean)),
+            image_processor,
+            "square",
+        )
+        patches, mask, shape, size, _ = entry
+        # Keep one valid patch so the complete tower+connector graph runs, but
+        # avoid spending a full 256-patch NaFlex image on a zero-width dummy.
+        patches.zero_()
+        mask.zero_()
+        mask[0] = True
+        shape.copy_(torch.tensor([1, 1]))
+        return patches, mask, shape, size, "text"
     crop_size = image_processor.crop_size
     if crop_size is None:
         crop_size = image_processor.size
@@ -1241,25 +1273,50 @@ def preprocess_plain(
     tokenizer: transformers.PreTrainedTokenizer,
     data_args: DataArguments,
 ) -> dict:
-    # add end signal and concatenate together. The human side is reduced to
-    # just the media placeholders (in their original order) — the plain
-    # pretrain recipe drops the human text entirely. Image-only samples
-    # produce exactly the legacy "<image>" behavior.
+    # Concatenate each media-only prefix and caption. The human side is reduced
+    # to just the media placeholders (in their original order) — the plain
+    # pretrain recipe drops the human text entirely.
+    terminal = str(data_args.plain_caption_terminal)
+    if terminal not in ("eos", "newline"):
+        raise ValueError(
+            "plain_caption_terminal must be 'eos' or 'newline', "
+            f"got {terminal!r}"
+        )
+    eos_token_id = tokenizer.eos_token_id
+    if terminal == "eos" and eos_token_id is None:
+        raise ValueError("plain caption EOS supervision requires tokenizer.eos_token_id")
+
     conversations = []
     for source in sources:
         assert len(source) == 2
         placeholders = re.findall(_media_pattern(data_args), source[0]["value"])
         assert placeholders, "plain preprocessing expects at least one media placeholder"
         source[0]["value"] = "".join(placeholders)
-        conversation = (
-            source[0]["value"] + source[1]["value"] + conversation_lib.default_conversation.sep
-        )
+        if data_args.plain_caption_read_token:
+            # Existing tokenizer newline, label-masked with the human prefix.
+            # This creates one TEXT-path row after the media block so the final
+            # image row never has to predict the first caption token directly.
+            source[0]["value"] += "\n"
+        conversation = source[0]["value"] + source[1]["value"]
+        if terminal == "newline":
+            conversation += conversation_lib.default_conversation.sep
         conversations.append(conversation)
     # tokenize conversations
     input_ids = [
         tokenizer_multimodal_token(prompt, tokenizer, return_tensors="pt", data_args=data_args)
         for prompt in conversations
     ]
+    if terminal == "eos":
+        eos = torch.tensor([eos_token_id], dtype=torch.long)
+        max_length = int(tokenizer.model_max_length)
+        for i, ids in enumerate(input_ids):
+            # Reserve the final position for EOS when a long caption reaches the
+            # tokenizer limit; otherwise the collator's right-truncation would
+            # silently remove the very supervision this protocol introduces.
+            if len(ids) >= max_length:
+                input_ids[i] = torch.cat((ids[: max_length - 1], eos))
+            else:
+                input_ids[i] = torch.cat((ids, eos))
     targets = copy.deepcopy(input_ids)
     for target, source in zip(targets, sources, strict=False):
         tokenized_len = len(
@@ -1544,9 +1601,12 @@ class LazySupervisedDataset(Dataset):
                 # Handling multi images
                 # overwrite to process with simple pad
                 # (CLIP path only: the raw processor is natively variable-size)
-                if len(image_file) > 1 and not isinstance(self.image_processor, RawImageProcessor):
+                if (
+                    len(image_file) > 1
+                    and not isinstance(self.image_processor, RawImageProcessor)
+                    and not is_siglip2_image_processor(self.image_processor)
+                ):
                     image = [self.process_image(f, "pad") for f in image_file]
-                    image = [[im[0], im[1], "image"] for im in image]
             else:
                 image = [self.process_image(image_file)]
 
@@ -1808,6 +1868,13 @@ class DataCollatorForSupervisedDataset:
                 batch["images"] = [im[0] for im in flat]
                 batch["image_position_ids"] = [im[1] for im in flat]
                 batch["image_sizes"] = [im[2] for im in flat]
+            elif len(flat[0]) == 5:
+                # SigLIP2 NaFlex entries: packed patch rows plus the mandatory
+                # mask/grid metadata expected by Siglip2VisionModel.forward.
+                batch["images"] = [im[0] for im in flat]
+                batch["pixel_attention_mask"] = [im[1] for im in flat]
+                batch["spatial_shapes"] = [im[2] for im in flat]
+                batch["image_sizes"] = [im[3] for im in flat]
             else:
                 # classic 3-tuple entries: (pixel_values, size, modality)
                 batch["image_sizes"] = [im[1] for im in flat]

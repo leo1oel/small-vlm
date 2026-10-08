@@ -1,0 +1,38 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Minimal timing control: start ordinary full-parameter ARM-C caption training
+# from an early Stage-1 checkpoint while retaining the Stage-1 visual target.
+# The forward graph, parameterization, data, and inference path are unchanged.
+model:
+  vision_distill_transplant:
+    continue_distillation: true
+    distillation_weight: 1.0
+    freeze_visual_ffn: false
+  attention_routing_distill:
+    enabled: false
+
+dataset:
+  batch_token_budget: 8000
+
+trainer:
+  max_steps: 3000
+  warmup_steps: 25
+  lr_scheduler_type: constant_with_warmup
+  learning_rate:
+    language_model_learning_rate: 2e-5
+    connector_learning_rate: 2e-5
+    visual_encoder_learning_rate: 2e-5
+    default_lr: 2e-5
+  save_steps: 1000
+  save_total_limit: null
+  milestone_save_steps: [1000, 2000, 3000]
+  logging_steps: 1
+  report_to: none
+  run_name: arm-c-early-full-3000
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-early-full-s2504-3000
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-early-full-s2504-3000/hydra

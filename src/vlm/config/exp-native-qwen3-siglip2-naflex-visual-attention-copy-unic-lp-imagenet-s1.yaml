@@ -1,0 +1,19 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# UNIC Ladder of Projectors: every post-block student state has an independent
+# Linear-GELU-Linear readout; their unnormalized sum predicts the final teacher
+# patch features. The ladder is training-only and the Visual Attention trunk is
+# still the copied-text ARM-E contract.
+model:
+  visual_distill:
+    stage1_projector: unic_lp
+
+trainer:
+  run_name: visual-attention-copy-unic-lp/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-unic-lp
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-unic-lp/hydra

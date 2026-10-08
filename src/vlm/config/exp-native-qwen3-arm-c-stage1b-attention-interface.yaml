@@ -1,0 +1,63 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Zero-new-parameter Stage-1b. The clean C_COPY visual path and complete LM are
+# frozen; only the shared pretrained Q/K/V/O projections are co-adapted at all
+# 28 layers. The external ARM-C encoder supplies the desired semantic
+# real-minus-gray message, while a frozen snapshot of the initial integrated
+# ARM-C student locks the gray/common message. Caption CE is deliberately off:
+# this phase first has to satisfy the communication condition itself.
+model:
+  vision_distill_transplant:
+    continue_distillation: true
+    distillation_weight: 1.0
+    freeze_visual_ffn: true
+  attention_routing_distill:
+    enabled: true
+    teacher_checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-arm-c-encoder-1m/checkpoint-22667
+    weight: 1.0
+    max_queries_per_sample: 8
+    huber_delta: 1.0
+    message_weight: 0.0
+    message_content_weight: 1.0
+    message_content_centered: false
+    message_content_vector_weight: 1.0
+    message_content_target_scale: 0.25
+    message_null_preservation_weight: 0.0
+    message_null_reference_checkpoint: null
+    message_null_reference_weight: 10.0
+    distribution_weight: 0.0
+    logit_weight: 0.0
+    visual_evidence_weight: 0.0
+    visual_target_weight: 0.0
+    visual_weighted_kl_weight: 0.0
+    visual_intervention_kl_weight: 0.0
+    caption_ce_weight: 0.0
+    message_amplitude_weight: 0.25
+
+dataset:
+  batch_token_budget: 4000
+  num_workers: 8
+
+trainer:
+  attention_interface_only: true
+  max_steps: 100
+  warmup_steps: 5
+  lr_scheduler_type: constant_with_warmup
+  learning_rate:
+    language_model_learning_rate: 1e-5
+    connector_learning_rate: 1e-5
+    visual_encoder_learning_rate: 1e-5
+    default_lr: 1e-5
+  save_steps: 25
+  save_total_limit: null
+  milestone_save_steps: [10, 25, 50, 100]
+  logging_steps: 1
+  report_to: none
+  run_name: arm-c-stage1b-attention-interface-100
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-stage1b-attention-interface-100
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-stage1b-attention-interface-100/hydra

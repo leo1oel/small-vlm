@@ -5,6 +5,7 @@ the ~90s `import vlm`). Verifies BIT-IDENTITY with stock Qwen3RotaryEmbedding on
 import importlib.util
 from pathlib import Path
 
+import pytest
 import torch
 
 _REPO = Path(__file__).resolve().parents[1]
@@ -21,10 +22,17 @@ gen_rope = _load("gen_rope", "src/vlm/models/gen_rope.py")
 
 
 def _qwen3_rotary():
-    from transformers import AutoConfig
+    from transformers import Qwen3Config
     from transformers.models.qwen3.modeling_qwen3 import Qwen3RotaryEmbedding
 
-    cfg = AutoConfig.from_pretrained("Qwen/Qwen3-1.7B")
+    cfg = Qwen3Config(
+        hidden_size=128,
+        intermediate_size=256,
+        num_hidden_layers=2,
+        num_attention_heads=2,
+        num_key_value_heads=2,
+        head_dim=64,
+    )
     return Qwen3RotaryEmbedding(cfg), cfg
 
 
@@ -37,6 +45,72 @@ def test_1d_bit_identical_to_stock_qwen3():
     cos_m, sin_m = mrope(x, pos)
     assert torch.equal(cos_b, cos_m), (cos_b - cos_m).abs().max()
     assert torch.equal(sin_b, sin_m), (sin_b - sin_m).abs().max()
+
+
+def test_meta_materialization_rebuilds_stock_frequencies_deterministically():
+    _, cfg = _qwen3_rotary()
+    expected, _ = _qwen3_rotary()
+    materialized = []
+
+    for _ in range(3):
+        from transformers.models.qwen3.modeling_qwen3 import Qwen3RotaryEmbedding
+
+        with torch.device("meta"):
+            mrope = gen_rope.Gen2DRotaryEmbedding(Qwen3RotaryEmbedding(cfg))
+        mrope.to_empty(device="cpu")
+        # Before the regression fix this buffer was uninitialized memory here.
+        assert gen_rope.initialize_mrope_frequencies(mrope) == 1
+        assert gen_rope.initialize_mrope_frequencies(mrope) == 0
+        materialized.append(mrope.inv_freq.clone())
+
+    for inv_freq in materialized:
+        assert torch.equal(inv_freq, expected.inv_freq)
+    assert torch.equal(materialized[0], materialized[1])
+    assert torch.equal(materialized[1], materialized[2])
+
+
+def test_inv_freq_is_persistent_and_round_trips(tmp_path):
+    base, _ = _qwen3_rotary()
+    mrope = gen_rope.Gen2DRotaryEmbedding(base)
+    state = mrope.state_dict()
+    assert "inv_freq" in state
+
+    path = tmp_path / "rope.pt"
+    torch.save(state, path)
+    reloaded = gen_rope.Gen2DRotaryEmbedding(base)
+    reloaded.load_state_dict(torch.load(path, weights_only=True))
+    assert torch.equal(reloaded.inv_freq, mrope.inv_freq)
+
+
+def test_saving_meta_materialized_module_cannot_persist_uninitialized_memory():
+    from transformers.models.qwen3.modeling_qwen3 import Qwen3RotaryEmbedding
+
+    expected, cfg = _qwen3_rotary()
+    with torch.device("meta"):
+        mrope = gen_rope.Gen2DRotaryEmbedding(Qwen3RotaryEmbedding(cfg))
+    mrope.to_empty(device="cpu")
+
+    assert torch.equal(mrope.state_dict()["inv_freq"], expected.inv_freq)
+
+
+@pytest.mark.parametrize("rope_type", ["linear", "yarn"])
+def test_meta_reconstruction_respects_rope_scaling(rope_type):
+    from transformers.models.qwen3.modeling_qwen3 import Qwen3RotaryEmbedding
+
+    _, cfg = _qwen3_rotary()
+    cfg.rope_parameters = {
+        "rope_type": rope_type,
+        "rope_theta": cfg.rope_parameters["rope_theta"],
+        "factor": 2.0,
+    }
+    expected = Qwen3RotaryEmbedding(cfg)
+    with torch.device("meta"):
+        mrope = gen_rope.Gen2DRotaryEmbedding(Qwen3RotaryEmbedding(cfg))
+    mrope.to_empty(device="cpu")
+    mrope(torch.zeros(1, 2, 8), torch.arange(2).unsqueeze(0))
+
+    assert torch.equal(mrope.inv_freq, expected.inv_freq)
+    assert mrope.attention_scaling == expected.attention_scaling
 
 
 def test_equal_axes_reduces_to_1d():
@@ -79,6 +153,21 @@ def test_build_mrope_position_ids_shape_and_values():
     assert torch.equal(pos[0, 0, 3:], torch.tensor([3, 3, 3, 3]))  # t
     assert torch.equal(pos[1, 0, 3:], torch.tensor([3, 3, 4, 4]))  # h = 3 + k//2
     assert torch.equal(pos[2, 0, 3:], torch.tensor([3, 4, 3, 4]))  # w = 3 + k%2
+
+
+def test_build_mixed_mrope_preserves_text_and_uses_xy_image_grid():
+    scalar = torch.tensor([[0, 1, 2, 3, 4, 5]])
+    blocks = torch.tensor([[-1, 0, 0, 0, 0, -1]])
+    xy = [torch.tensor([[0, 0], [1, 0], [0, 1], [1, 1]])]
+    pos = gen_rope.build_mixed_mrope_position_ids(scalar, blocks, xy)
+
+    assert pos.shape == (3, 1, 6)
+    assert torch.equal(pos[:, 0, 0], torch.tensor([0, 0, 0]))
+    assert torch.equal(pos[:, 0, 5], torch.tensor([5, 5, 5]))
+    # Image starts at scalar position 1: t is constant, h/w follow (y, x).
+    assert torch.equal(pos[0, 0, 1:5], torch.tensor([1, 1, 1, 1]))
+    assert torch.equal(pos[1, 0, 1:5], torch.tensor([1, 1, 2, 2]))
+    assert torch.equal(pos[2, 0, 1:5], torch.tensor([1, 2, 1, 2]))
 
 
 def test_mrope_section_sums_to_d2():

@@ -1,0 +1,29 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-visual-evidence-r64-caption
+  - _self_
+
+# Second half of the factored interface test. Keep the all-layer selector from
+# routing prealignment immutable and fit only the rank-64 image-value maps and
+# scalar gates to the teacher's gray-null visual evidence. This distinguishes a
+# failed causal-interface hypothesis from a run that never satisfied routing.
+model:
+  attention_routing_distill:
+    weight: 1.0
+    distribution_weight: 0.0
+    visual_evidence_weight: 1.0
+    caption_ce_weight: 0.0
+
+trainer:
+  from_pretrained: ${oc.env:VLM_FROZEN_ROUTE_BASE_CKPT}
+  cross_modal_logit_adapter_only: false
+  cross_modal_value_adapter_only: false
+  cross_modal_value_map_only: true
+  max_steps: 100
+  save_steps: 25
+  milestone_save_steps: [25, 50, 75, 100]
+  run_name: native-qwen3-arm-c-read-token-r64-frozen-route-visual-evidence-100
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-frozen-route-visual-evidence-100
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-frozen-route-visual-evidence-100/hydra

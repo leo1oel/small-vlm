@@ -1,0 +1,27 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-shared-kv-independent-o-reader-caption-full
+  - _self_
+
+# True native Fusion-Bottleneck MoT. Native self-attention is modality-isolated
+# through all 28 layers; the six L15-L20 image-only readers are the sole
+# text-query -> image-memory route. Training remains caption CE plus the existing
+# final-layer Stage-1 retention objective inherited from the Arm-E recipe.
+model:
+  cross_modal_mask:
+    mode: reader_bottleneck
+    window: [15, 20]
+  separate_image_reader:
+    enabled: true
+    reuse_native_projections: false
+    reuse_native_kv: true
+    reuse_native_o: false
+    start_layer: 15
+    end_layer: 20
+
+trainer:
+  run_name: native-arm-e-fusion-bottleneck-l15-l20-caption-full-20260830
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-fusion-bottleneck-20260830/l15-l20-full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-fusion-bottleneck-20260830/l15-l20-full/hydra

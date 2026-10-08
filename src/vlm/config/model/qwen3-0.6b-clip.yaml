@@ -1,0 +1,23 @@
+defaults:
+  - _self_
+
+# Diagnostic CLIP upper bound matched to the Visual-Next Qwen3-0.6B trunk.
+# The frozen tower is training-only evidence for native-interface experiments;
+# native candidates must not retain it at inference.
+language_model:
+  hf_name: Qwen/Qwen3-0.6B
+  max_seq_length: 4096
+
+visual_encoder:
+  hf_name: openai/clip-vit-base-patch16
+  output_layer: -2
+  use_cls_token: false
+
+connector:
+  name: mlp_2_gelu
+  type: mlp
+
+audio:
+  enabled: false
+
+name: qwen3-0.6b-clip

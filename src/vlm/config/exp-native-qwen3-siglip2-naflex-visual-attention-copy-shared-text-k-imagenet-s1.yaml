@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# ARM-E address/content separation: image Q/V/O are trainable copies of their
+# text projections, while image keys use the original frozen text K projection.
+model:
+  visual_distill:
+    visual_attention_initialization: copy
+    visual_attention_shared_text_k: true
+
+trainer:
+  run_name: visual-attention-copy-shared-text-k/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-shared-text-k
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-shared-text-k/hydra

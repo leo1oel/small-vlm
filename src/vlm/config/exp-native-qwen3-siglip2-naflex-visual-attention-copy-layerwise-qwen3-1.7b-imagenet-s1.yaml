@@ -1,0 +1,19 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-imagenet-s1
+  - override /model: qwen3-1.7b-native16
+  - _self_
+
+# Width-scaling control for the strongest copied Visual Attention recipe. Qwen3
+# 1.7B preserves the 28-layer depth, so the 27 one-to-one intermediate targets
+# and their fixed 0.2 weight are unchanged from the Qwen3-0.6B baseline.
+trainer:
+  # Keep global batch 1024 while using a conservative 1.7B H200 microbatch.
+  per_device_train_batch_size: 16
+  gradient_accumulation_steps: 16
+  gradient_checkpointing: false
+  run_name: visual-attention-copy-layerwise-qwen3-1.7b/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b/hydra

@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# Train Qwen-random-initialized image-token q/k/v/o projections with the
+# standard final objective plus fixed 0.2 x mean(student blocks 1..27 -> teacher 1..27).
+model:
+  visual_distill:
+    visual_attention_initialization: random
+    layerwise_weight: 0.2
+
+trainer:
+  run_name: visual-attention-random-layerwise/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-random-layerwise
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-random-layerwise/hydra

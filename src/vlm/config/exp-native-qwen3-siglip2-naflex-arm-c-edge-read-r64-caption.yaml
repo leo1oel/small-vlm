@@ -1,0 +1,44 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Role-separation test: preserve ARM-C's complete visual writer and expose a
+# second content-dependent K/V view only on text-query -> image-token edges.
+# The zero-init rank-64 residual MLP has one instance per layer (~3.70M params)
+# and is the native single-pass counterpart of the held-out 4096-image replay.
+model:
+  edge_read_adapter:
+    enabled: true
+    rank: 64
+    initial_checkpoint: null
+  vision_distill_transplant:
+    # The image pathway is immutable in this branch-only gate, so the frozen
+    # Stage-1 readout remains loadable without an active retention loss.
+    continue_distillation: true
+    distillation_weight: 0.0
+  language_anchor:
+    enabled: false
+
+dataset:
+  caption_text_mode: full
+
+trainer:
+  from_pretrained: ${oc.env:VLM_EDGE_READ_BASE_CKPT}
+  edge_read_adapter_only: true
+  max_steps: 500
+  save_steps: 100
+  save_only_model: true
+  milestone_save_steps: [100, 300, 500]
+  warmup_steps: 10
+  lr_scheduler_type: constant_with_warmup
+  learning_rate:
+    language_model_learning_rate: 3e-4
+    connector_learning_rate: 2e-5
+    visual_encoder_learning_rate: 2e-5
+    default_lr: 3e-4
+  run_name: native-qwen3-arm-c-edge-read-r64-caption-500
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-edge-read-r64-caption-500
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-edge-read-r64-caption-500/hydra

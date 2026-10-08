@@ -1,0 +1,19 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# MiniLM-style relation KD: split the same 0.2 auxiliary coefficient budget
+# equally between head-averaged QK attention KL and head-averaged VV relation KL
+# at blocks 1..27. The ordinary final feature anchor remains unchanged.
+model:
+  visual_distill:
+    attention_distill_weight: 0.1
+    value_relation_distill_weight: 0.1
+
+trainer:
+  run_name: visual-attention-copy-attention-value-kd/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-attention-value-kd
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-attention-value-kd/hydra

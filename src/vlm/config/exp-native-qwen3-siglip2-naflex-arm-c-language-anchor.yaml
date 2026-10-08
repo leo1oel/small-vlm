@@ -1,0 +1,37 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Kill-test the residual-basis hypothesis before ordinary caption training.
+# Frozen Qwen encodes a concise caption at every normalized layer depth; the
+# same parameter-free token-set objective aligns each corresponding ARM-C image
+# boundary. Only the existing raw-patch connector and Visual FFNs train. The
+# frozen SigLIP2 readout simultaneously constrains visual-feature retention.
+model:
+  language_anchor:
+    enabled: true
+    weight: 1.0
+    temperature: 0.07
+    caption_ce_weight: 0.0
+    max_tokens: 64
+    teacher_name: Qwen/Qwen3-0.6B
+  vision_distill_transplant:
+    continue_distillation: true
+    distillation_weight: 1.0
+
+dataset:
+  caption_text_mode: first_sentence
+  caption_max_words: 24
+
+trainer:
+  visual_alignment_only: true
+  visual_alignment_preserve_layers: 0
+  max_steps: 500
+  save_steps: 500
+  milestone_save_steps: [100, 200, 500]
+  run_name: native-qwen3-arm-c-language-anchor-prealign-500
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-language-anchor-prealign-500
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-language-anchor-prealign-500/hydra

@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-shared-text-o-caption-plain-full
+  - _self_
+
+# Recover a normalized image-only message from the same routed Q/K/V using one
+# extra softmax. The only reader parameters are 16 zero-init head gains/layer;
+# both native and reader messages pass through the shared pretrained text O.
+model:
+  separate_image_reader:
+    enabled: true
+    reuse_native_projections: true
+
+trainer:
+  separate_image_reader_only: false
+  run_name: native-arm-e-shared-text-o-normalized-reader-caption-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-shared-text-o/normalized-reader-full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-shared-text-o/normalized-reader-full/hydra

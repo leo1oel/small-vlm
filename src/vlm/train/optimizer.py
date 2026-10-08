@@ -43,6 +43,18 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         # stepped).
         "learnable_query": "connector",
         "visual_distill_head": "connector",
+        # Dedicated image-token contextual layers are in-stack visual capacity;
+        # use the LM schedule, matching the routed visual experts. Without this
+        # explicit mapping they are trainable but silently omitted here.
+        "visual_prefix": "model",
+        "visual_residual_bridge": "model",
+        # The 28 scalar image-message gates need to traverse O(1) log-scale in
+        # a short mechanistic run, while the rank-8 direction adapters retain
+        # their ordinary LM learning rate.
+        "cross_modal_value_gate": "cross_modal_value_gate",
+        "cross_modal_logit": "cross_modal_logit",
+        "edge_read_adapter": "model",
+        "separate_image_reader": "model",
         # nepacap F3: the CapPa [MASK] token is a fresh top-level visual-interface
         # Parameter (caption input-embedding space), trained at the connector lr like
         # learnable_query. MUST be mapped or it is trainable-but-never-stepped and the
@@ -60,6 +72,20 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         # but never stepped).
         "visual_expert": "model",
     }
+
+    config = getattr(model, "config", None)
+    if bool(getattr(config, "visual_distill_native_stage1_recipe", False)) and not bool(
+        getattr(config, "visual_distill_freeze_head", False)
+    ):
+        component_to_config["visual_expert"] = "vision_model"
+        component_to_config["visual_distill_head"] = "vision_model"
+        # Reader learns caption consumption at LM LR; writer retains Stage1 LR.
+        experts = grouped_params.get("visual_expert", [])
+        readers = [(n, p) for n, p in experts if ".conditional_image_o_proj." in n]
+        grouped_params["visual_expert"] = [
+            (n, p) for n, p in experts if ".conditional_image_o_proj." not in n
+        ]
+        grouped_params["language_model"].extend(readers)
 
     for component, params_list in grouped_params.items():
         if not params_list:
@@ -95,7 +121,59 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         else:
             log.info(f"{group_name}: No trainable parameters found for this group, skipping")
 
-    return build_optimizer_params(trainer_config, filtered_param_groups)
+    groups = build_optimizer_params(trainer_config, filtered_param_groups)
+    if trainer_config.exclude_rmsnorm_from_weight_decay:
+        # HF's registry may contain only LayerNorm. Recognize the concrete
+        # backbone RMSNorm classes without treating all bare Parameters or
+        # embeddings as norms. Keep zero-decay groups byte-for-byte compatible.
+        rmsnorm_ids = {
+            id(parameter)
+            for module in model.modules()
+            if isinstance(module, nn.RMSNorm) or type(module).__name__.endswith("RMSNorm")
+            for parameter in module.parameters(recurse=False)
+        }
+        norm_safe_groups = []
+        for group in groups:
+            if not group["weight_decay"] or not any(
+                id(p) in rmsnorm_ids for p in group["params"]
+            ):
+                norm_safe_groups.append(group)
+                continue
+            regular = [p for p in group["params"] if id(p) not in rmsnorm_ids]
+            norms = [p for p in group["params"] if id(p) in rmsnorm_ids]
+            if regular:
+                norm_safe_groups.append({**group, "params": regular})
+            norm_safe_groups.append({**group, "params": norms, "weight_decay": 0.0})
+        groups = norm_safe_groups
+    reader_scale = float(getattr(config, "separate_image_reader_lr_multiplier", 1.0))
+    visual_scale = float(getattr(config, "visual_parameter_lr_multiplier", 1.0))
+    bias_scale = float(getattr(config, "source_image_bias_lr_multiplier", 1.0))
+    if min(reader_scale, visual_scale, bias_scale) <= 0:
+        raise ValueError("visual/reader learning-rate multipliers must be positive")
+    if (reader_scale, visual_scale, bias_scale) == (1.0, 1.0, 1.0):
+        return groups
+    from ..models.modeling_vlm import is_visual_expert_param
+
+    scales = {}
+    for name, parameter in model.named_parameters():
+        if name.endswith(".source_balance") and getattr(config, "source_routed_attention_mode", "none") == "image_bias":
+            scale = bias_scale
+        elif ".image_reader_" in name:
+            scale = reader_scale
+        elif is_visual_expert_param(name):
+            scale = visual_scale
+        else:
+            scale = 1.0
+        scales[id(parameter)] = scale
+    split_groups = []
+    for group in groups:
+        for scale in sorted({scales[id(p)] for p in group["params"]}):
+            split_groups.append({
+                **group,
+                "params": [p for p in group["params"] if scales[id(p)] == scale],
+                "lr": group["lr"] * scale,
+            })
+    return split_groups
 
 
 def build_optimizer_params(
@@ -126,6 +204,16 @@ def build_optimizer_params(
             "learning_rate": trainer_config.visual_aux_head_lr
             if trainer_config.visual_aux_head_lr is not None
             else trainer_config.learning_rate,
+        },
+        "cross_modal_value_gate": {
+            "weight_decay": 0.0,
+            "learning_rate": getattr(trainer_config, "cross_modal_value_gate_lr", None)
+            or trainer_config.language_model_lr,
+        },
+        "cross_modal_logit": {
+            "weight_decay": 0.0,
+            "learning_rate": getattr(trainer_config, "cross_modal_logit_lr", None)
+            or trainer_config.language_model_lr,
         },
     }
 

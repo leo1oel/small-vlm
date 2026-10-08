@@ -1,0 +1,36 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - override model: qwen3-0.6b-siglip2-naflex-fully-shared-transplant
+  - _self_
+
+# Primary caption pilot. Caption inference is an ordinary all-shared Qwen VLM.
+# During training only, the frozen exact Stage-1 RMSNorm + projector decodes all
+# 28 image-state depths against the same final SigLIP2 patch target.
+model:
+  language_model:
+    plain_caption_terminal: eos
+  vision_distill_transplant:
+    checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/fully-shared-all-layer-primary-20260825/stage1-pilot/checkpoint-1252
+    continue_distillation: true
+    continue_distillation_all_layers: true
+    continue_distillation_exact_readout: true
+    distillation_weight: 1.0
+    freeze_visual_ffn: false
+
+dataset:
+  batch_token_budget: 14500
+
+trainer:
+  max_steps: 1000
+  save_steps: 1000
+  milestone_save_steps: [100, 250, 500, 1000]
+  save_total_limit: 8
+  save_only_model: false
+  from_pretrained: null
+  resume_from_checkpoint: null
+  run_name: fully-shared-all-layer-primary-20260825/caption-pilot
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/fully-shared-all-layer-primary-20260825/caption-pilot
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/fully-shared-all-layer-primary-20260825/caption-pilot/hydra

@@ -1,0 +1,11 @@
+defaults:
+  - exp-encabl-native-s2
+  - override model: qwen3-0.6b-siglip2-naflex-arm-c-transplant
+  - _self_
+
+# Reload the self-contained caption-stage VLM checkpoint. Its config already
+# carries the canonical visual-expert modules and transplant provenance.
+trainer:
+  from_pretrained: ${oc.env:VLM_S1_CKPT}
+  attn_implementation: sdpa_xmodal
+  run_name: native-qwen3-siglip2-naflex-arm-c-vlm-s2

@@ -43,6 +43,7 @@ try:
     from vlm.inference.generator import process_images
     from vlm.models import VLMProcessor, get_dynamic_vlm
     from vlm.models.image_processing_raw import RawImageProcessor
+    from vlm.utils import conversation as conversation_lib
 except ModuleNotFoundError as e:  # pragma: no cover - slim envs
     pytest.skip(f"vlm package not importable here: {e}", allow_module_level=True)
 
@@ -76,7 +77,7 @@ def test_plain_prompt_matches_training_masked_prefix():
     sources = [
         [
             {"from": "human", "value": "<image>\n<audio>\nignored text"},
-            {"from": "gpt", "value": "a red square"},
+            {"from": "gpt", "value": "a red square\n\non a table"},
         ]
     ]
     out = preprocess_plain(copy.deepcopy(sources), _TOKENIZER, data_args)
@@ -88,6 +89,61 @@ def test_plain_prompt_matches_training_masked_prefix():
     assert prompt == "<image><audio>"
     prompt_ids = tokenizer_multimodal_token(prompt, _TOKENIZER, data_args, return_tensors="pt")
     assert prompt_ids.tolist() == train_ids[:masked_len].tolist()
+    assert "a red square\n\non a table" in _TOKENIZER.decode(train_ids[masked_len:])
+    assert train_ids[-1].item() == _TOKENIZER.eos_token_id
+    assert labels[-1].item() == _TOKENIZER.eos_token_id
+
+
+def test_plain_legacy_newline_terminal_remains_available(monkeypatch: pytest.MonkeyPatch):
+    data_args = _data_args()
+    data_args.plain_caption_terminal = "newline"
+    monkeypatch.setattr(
+        conversation_lib, "default_conversation", conversation_lib.conv_templates["plain"]
+    )
+    sources = [
+        [
+            {"from": "human", "value": "<image>"},
+            {"from": "gpt", "value": "first paragraph\n\nsecond paragraph"},
+        ]
+    ]
+    out = preprocess_plain(copy.deepcopy(sources), _TOKENIZER, data_args)
+    assert _TOKENIZER.decode(out["input_ids"][0][1:]).endswith("\n")
+    assert out["labels"][0][-1].item() != _TOKENIZER.eos_token_id
+
+
+def test_plain_eos_survives_right_truncation(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(_TOKENIZER, "model_max_length", 8)
+    sources = [
+        [
+            {"from": "human", "value": "<image>"},
+            {"from": "gpt", "value": "one two three four five six seven eight nine"},
+        ]
+    ]
+    out = preprocess_plain(copy.deepcopy(sources), _TOKENIZER, _data_args())
+    assert len(out["input_ids"][0]) == 8
+    assert out["input_ids"][0][-1].item() == _TOKENIZER.eos_token_id
+    assert out["labels"][0][-1].item() == _TOKENIZER.eos_token_id
+
+
+def test_plain_read_token_is_masked_and_matches_inference_prefix():
+    data_args = _data_args()
+    data_args.plain_caption_read_token = True
+    sources = [
+        [
+            {"from": "human", "value": "<image>"},
+            {"from": "gpt", "value": "a green beetle"},
+        ]
+    ]
+    out = preprocess_plain(copy.deepcopy(sources), _TOKENIZER, data_args)
+    train_ids = out["input_ids"][0]
+    labels = out["labels"][0]
+    prompt = build_prompt("plain", "<image>", data_args)
+    assert prompt == "<image>\n"
+    prompt_ids = tokenizer_multimodal_token(prompt, _TOKENIZER, data_args, return_tensors="pt")
+    assert prompt_ids.tolist() == train_ids[: len(prompt_ids)].tolist()
+    assert labels[: len(prompt_ids)].eq(data_args.ignore_index).all()
+    assert len(prompt_ids) == 2  # image sentinel + one existing newline token
+    assert labels[len(prompt_ids)].item() != data_args.ignore_index
 
 
 def test_qwen_prompt_matches_training_prefix():
@@ -309,6 +365,35 @@ def test_generate_response_unified_plain(tiny_model: Any, tiny_processor: Any):
     assert isinstance(text, str)
 
 
+def test_plain_terminal_controls_default_generation_stop(
+    tiny_model: Any, tiny_processor: Any, monkeypatch: pytest.MonkeyPatch
+):
+    captured: dict[str, Any] = {}
+
+    def fake_generate(input_ids: Any, **kwargs: Any) -> Any:
+        captured.clear()
+        captured.update(kwargs)
+        return torch.zeros((1, 1), dtype=torch.long)
+
+    monkeypatch.setattr(tiny_model, "generate", fake_generate)
+    monkeypatch.setattr(tiny_model.config, "conversation_version", "plain")
+    image = PIL_Image.new("RGB", (20, 10), (0, 255, 0))
+
+    # No serialized terminal field means this is a legacy newline-trained
+    # checkpoint, so generation retains its historical first-newline stop.
+    assert not hasattr(tiny_model.config, "plain_caption_terminal")
+    generate_response(tiny_model, tiny_processor, images=image, max_new_tokens=1)
+    assert captured["stop_strings"] == ["\n"]
+    assert "eos_token_id" not in captured
+
+    # New checkpoints explicitly record EOS training. Internal paragraph
+    # newlines must not stop decoding; only the tokenizer EOS does.
+    monkeypatch.setattr(tiny_model.config, "plain_caption_terminal", "eos", raising=False)
+    generate_response(tiny_model, tiny_processor, images=image, max_new_tokens=1)
+    assert "stop_strings" not in captured
+    assert captured["eos_token_id"] == _TOKENIZER.eos_token_id
+
+
 def test_visual_next_head_is_inert_at_inference(tiny_model: Any):
     class FailIfCalled(torch.nn.Module):
         def forward(self, *args: Any):
@@ -331,10 +416,135 @@ def test_visual_next_head_is_inert_at_inference(tiny_model: Any):
         tiny_model.config.visual_aux_weight = old_weight
 
 
+def test_reverse_native_alignment_is_caption_only_and_trains_shared_text_path(
+    tiny_model: Any,
+):
+    """The reverse task must never expose image rows to the student encoder."""
+
+    class FakeNativeTeacher(torch.nn.Module):
+        def __init__(self, hidden_size: int) -> None:
+            super().__init__()
+            torch.manual_seed(17)
+            self.register_buffer("projection", torch.randn(PATCH_DIM, hidden_size))
+
+        @torch.no_grad()
+        def encode_raw_native_pooled(self, images: list[torch.Tensor], positions: Any):
+            assert len(images) == len(positions)
+            pooled = torch.stack([image.float().mean(0) for image in images])
+            return torch.nn.functional.normalize(pooled @ self.projection.float(), dim=-1)
+
+    model = tiny_model
+    old_enabled = getattr(model.config, "reverse_native_alignment", False)
+    old_teacher = getattr(model, "_reverse_native_teacher", None)
+    old_mode = model.training
+    try:
+        model.config.reverse_native_alignment = True
+        teacher = FakeNativeTeacher(model.config.hidden_size)
+        teacher.requires_grad_(False)
+        model._reverse_native_teacher = [teacher]
+        model.train()
+        model.zero_grad(set_to_none=True)
+
+        eos = int(model.config.eos_token_id)
+        labels = torch.tensor([[-100, -100, 7, 8, eos], [-100, 11, 12, 13, eos]], dtype=torch.long)
+        input_ids = torch.tensor(
+            [
+                [model.config.image_token_index, 1, 2, 3, 4],
+                [1, model.config.image_token_index, 2, 3, 4],
+            ]
+        )
+        images_a = [torch.randn(3, PATCH_DIM), torch.randn(5, PATCH_DIM)]
+        images_b = [image + 3.0 for image in images_a]
+        positions = [torch.zeros(len(image), 2, dtype=torch.long) for image in images_a]
+
+        output_a = model.reverse_native_alignment_forward(input_ids, labels, images_a, positions)
+        student_a = model._last_reverse_native_debug["student_eos"].clone()
+        target_a = model._last_reverse_native_debug["teacher_native"].clone()
+        output_b = model.reverse_native_alignment_forward(input_ids, labels, images_b, positions)
+        student_b = model._last_reverse_native_debug["student_eos"].clone()
+        target_b = model._last_reverse_native_debug["teacher_native"].clone()
+
+        assert output_a.logits is None and torch.isfinite(output_a.loss)
+        assert torch.isfinite(output_b.loss) and output_b.loss.item() > 0
+        torch.testing.assert_close(student_a, student_b)
+        assert not torch.allclose(target_a, target_b)
+
+        output_b.loss.backward()
+        assert model.model.embed_tokens.weight.grad is not None
+        assert model.model.embed_tokens.weight.grad.abs().sum() > 0
+        assert all(parameter.grad is None for parameter in teacher.parameters())
+        assert not any("reverse_native" in name for name in model.state_dict())
+    finally:
+        model.zero_grad(set_to_none=True)
+        model.config.reverse_native_alignment = old_enabled
+        if old_teacher is None:
+            delattr(model, "_reverse_native_teacher")
+        else:
+            model._reverse_native_teacher = old_teacher
+        model.train(old_mode)
+
+
 def test_generate_response_missing_position_ids_error(tiny_model: Any):
     # the model-level guard for hand-rolled callers
     with pytest.raises(ValueError, match="image_position_ids"):
         tiny_model.encode_raw_patches([torch.zeros(4, PATCH_DIM)], None)
+
+
+def test_siglip2_naflex_metadata_reaches_tower_and_padding_is_not_spliced(
+    tiny_model: Any,
+):
+    class FakeSiglip2(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.seen = None
+
+        def forward(
+            self,
+            pixel_values,
+            pixel_attention_mask,
+            spatial_shapes,
+            output_hidden_states,
+        ):
+            self.seen = (
+                pixel_values.clone(),
+                pixel_attention_mask.clone(),
+                spatial_shapes.clone(),
+                output_hidden_states,
+            )
+            return type("Out", (), {"last_hidden_state": pixel_values + 1})()
+
+    vision = FakeSiglip2()
+    old_vision = tiny_model.model.vision_model
+    old_connector = tiny_model.model.connector
+    old_config = tiny_model.config.vision_config
+    try:
+        tiny_model.model.vision_model = vision
+        tiny_model.model.connector = torch.nn.Identity()
+        tiny_model.config.vision_config = type(
+            "VisionCfg",
+            (),
+            {
+                "output_layer": -1,
+                "use_all_tokens": True,
+                "use_cls_token": False,
+                "hf_name": "google/siglip2-so400m-patch16-naflex",
+            },
+        )()
+        images = [torch.arange(12, dtype=torch.float32).reshape(4, 3), torch.ones(4, 3)]
+        masks = [torch.tensor([1, 1, 1, 0], dtype=torch.bool), torch.tensor([1, 1, 0, 0])]
+        shapes = [torch.tensor([1, 3]), torch.tensor([1, 2])]
+        features, _ = tiny_model.encode_images(images, masks, shapes)
+        assert [feature.shape[0] for feature in features] == [3, 2]
+        assert torch.equal(features[0], images[0][:3] + 1)
+        assert vision.seen is not None
+        assert vision.seen[0].shape == (2, 4, 3)
+        assert torch.equal(vision.seen[1], torch.stack(masks))
+        assert torch.equal(vision.seen[2], torch.stack(shapes))
+        assert vision.seen[3] is False
+    finally:
+        tiny_model.model.vision_model = old_vision
+        tiny_model.model.connector = old_connector
+        tiny_model.config.vision_config = old_config
 
 
 def test_multi_image_splice_consumes_every_feature(tiny_model: Any):
@@ -623,7 +833,12 @@ def test_exported_template_text_only_generate(exported_pkg: Any):
 def test_exported_config_roundtrip(exported_pkg: Any, tmp_path: Path):
     """audio_config and the encoder-free vision dials must survive a
     save_pretrained/from_pretrained round trip of the exported config."""
-    config = exported_pkg.VLMConfig(**_tiny_vlm_config_kwargs())
+    config = exported_pkg.VLMConfig(
+        **_tiny_vlm_config_kwargs(),
+        plain_caption_read_token=True,
+        plain_caption_terminal="eos",
+        cross_modal_text_fusion_start_layer=2,
+    )
     config.save_pretrained(tmp_path)
     cfg_module = importlib.import_module("vlm_export_under_test.configuration_vlm")
     reloaded = cfg_module.VLMConfig.from_pretrained(tmp_path)
@@ -632,6 +847,9 @@ def test_exported_config_roundtrip(exported_pkg: Any, tmp_path: Path):
     assert getattr(reloaded.vision_config, "hf_name", None) is None
     assert reloaded.connector_config.type == "raw_patch"
     assert reloaded.conversation_version == "qwen_2_5"
+    assert reloaded.plain_caption_read_token is True
+    assert reloaded.plain_caption_terminal == "eos"
+    assert reloaded.cross_modal_text_fusion_start_layer == 2
 
 
 # ---------------------------------------------------------------------------
@@ -643,6 +861,15 @@ def test_exported_config_roundtrip(exported_pkg: Any, tmp_path: Path):
 
 _EXPORT_ARMS: dict[str, dict] = {
     "visual_expert": {"visual_expert": True},
+    "cross_modal_value_adapter": {
+        "cross_modal_value_adapter": True,
+        "cross_modal_value_adapter_rank": 4,
+        "cross_modal_value_adapter_alpha": 4,
+        "cross_modal_value_gate": True,
+        "cross_modal_logit_adapter": True,
+        "cross_modal_logit_rank": 4,
+        "cross_modal_logit_alpha": 4,
+    },
     "visual_prefix": {
         "visual_prefix": True,
         "visual_prefix_depth": 2,

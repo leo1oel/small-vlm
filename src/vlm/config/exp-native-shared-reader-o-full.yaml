@@ -1,0 +1,16 @@
+defaults:
+  - exp-native-caption-structure-full
+  - _self_
+
+# One zero-initialized independent O for all readers; visual O stays separate.
+model:
+  language_model:
+    plain_caption_read_token: true
+  source_routed_attention:
+    conditional_separate_sources: true
+    conditional_shared_reader_o: true
+
+trainer:
+  gradient_checkpointing: false
+  run_name: native-shared-reader-o-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/reader-architecture-20260911/shared-o/full

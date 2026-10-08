@@ -1,0 +1,12 @@
+defaults:
+  - exp-interface-native-precontext6-recur2-clipadapter-blockmse-s1
+  - _self_
+
+# Preserve exact CLIP blocks 0-5. Only the six depth codes and twelve rank-64
+# adapters learn the compressed second-pass approximation to blocks 6-10.
+model:
+  connector:
+    pre_context_core_freeze: true
+
+trainer:
+  run_name: interface-native-precontext6-recur2-frozenclipadapter-blockmse-s1

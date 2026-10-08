@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
+  - _self_
+
+# Causal follow-up to the Stage-1 key-gauge audit. Image rows retain independent
+# Q/V/O, while image and text rows share the same K projection in every layer.
+# Caption data, optimizer, schedule, and final-layer retention match ARM-E.
+model:
+  visual_expert:
+    attention_shared_text_k: true
+  vision_distill_transplant:
+    checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-shared-text-k-layerwise/checkpoint-12520
+
+trainer:
+  run_name: native-arm-e-shared-text-k-layerwise-continued-distill-caption-full-20260904
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-shared-text-k-20260904/full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-shared-text-k-20260904/full/hydra

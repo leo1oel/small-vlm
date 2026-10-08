@@ -1,0 +1,23 @@
+defaults:
+  - exp-native-cc12m-ce-full
+  - _self_
+
+# MoT-style modality-routed copies. Text reads image K/V in ordinary joint
+# attention; no extra reader O and no serialized image-then-text layer pass.
+# Explicit trainability freezes all text parameters, leaving stem and copies.
+# Existing Qwen q/k head norms and final norm stay shared and frozen.
+model:
+  visual_expert:
+    enabled: true
+    ffn: true
+    norm: true
+    attention: true
+    gate: false
+
+trainer:
+  unfreeze:
+    train_language_model: false
+    train_vision_model: false
+    train_connector: true
+  run_name: cc12m-visual-expert-ce-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/cc12m-ce-20260916/visual-expert/full

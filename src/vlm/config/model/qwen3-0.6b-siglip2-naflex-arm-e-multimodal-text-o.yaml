@@ -1,0 +1,12 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant
+  - _self_
+
+# Image-conditioned text queries keep Arm-E's Q/K/V, mixed softmax and KV
+# cache, but write through a dedicated O initialized exactly from the language
+# O. Text-only calls retain the original language O; image rows retain Arm-E's
+# visual O. There is still one attention and one O matmul per decode layer.
+source_routed_attention:
+  mode: multimodal_text_o
+
+name: qwen3-0.6b-siglip2-naflex-arm-e-multimodal-text-o

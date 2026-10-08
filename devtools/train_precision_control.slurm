@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=precision-control
+#SBATCH --partition=gpu-h200
+#SBATCH --account=video
+#SBATCH --qos=normal
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gpus=h200:4
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=500G
+#SBATCH --time=24:00:00
+#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/logs/%j.out
+set -euo pipefail
+REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006
+ARM=${1:?control or conditional}
+PRECISION=${2:?fp32 or bf16_legacy}
+MODE=${3:?smoke, resume-check or full}
+case "$ARM" in
+  control) CONFIG=exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full ;;
+  conditional) CONFIG=exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-caption-full ;;
+  *) exit 2 ;;
+esac
+case "$PRECISION" in fp32|bf16_legacy) ;; *) exit 2 ;; esac
+# Smoke retains the full schedule horizon and stops after four updates. Its
+# artifacts are separate from full training, which always starts afresh.
+case "$MODE" in
+  smoke|resume-check) export VLM_SEGMENT_STEPS=4; MILESTONES='[0]'; SAVE=1000 ;;
+  full) MILESTONES='[0,1000,5000,10000,20000,22667]'; SAVE=1000 ;;
+  *) exit 2 ;;
+esac
+OUT="$ROOT/$ARM/$PRECISION/$MODE"
+mkdir -p "$OUT" "$ROOT/logs"
+cd "$REPO"
+type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
+module load gcc/13.4.0 cuda/13.0.0
+source .venv/bin/activate
+export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
+export WANDB_MODE=offline WANDB_DIR="$OUT" WANDB_PROJECT=small-vlm
+sha256sum src/vlm/models/modeling_vlm.py src/vlm/models/image_processing_raw.py \
+  src/vlm/train/train.py src/vlm/train/optimizer.py src/vlm/train/vlm_trainer.py \
+  devtools/train_precision_control.py > "$OUT/source-sha256-${SLURM_JOB_ID}.txt"
+torchrun --standalone --nproc_per_node=4 devtools/train_precision_control.py \
+  --parameter-storage "$PRECISION" -cn "$CONFIG" \
+  trainer.output_dir="$OUT" trainer.run_name="precision-$ARM-$PRECISION-$MODE" \
+  trainer.max_steps=22667 trainer.save_steps="$SAVE" "trainer.milestone_save_steps=$MILESTONES" \
+  trainer.save_total_limit=3 hydra.run.dir="$OUT/hydra"

@@ -1,0 +1,12 @@
+defaults:
+  - exp-native-reuse-visual-qo-full
+  - _self_
+
+# Same visual-Q/O route; only add a zero-init learned scalar to each read output.
+model:
+  source_routed_attention:
+    conditional_zero_output_scale: true
+
+trainer:
+  run_name: shared-o-zero-scale-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/reader-o-initialization-20260907/shared-zero/full

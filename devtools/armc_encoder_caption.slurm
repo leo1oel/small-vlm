@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=armc-encoder-caption
+#SBATCH --partition=gpu-h200
+#SBATCH --account=video
+#SBATCH --qos=normal
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gpus=h200:2
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=200G
+#SBATCH --time=23:45:00
+#SBATCH --requeue
+#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-arm-c-encoder-1m/slurm-%j.out
+#SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-arm-c-encoder-1m/slurm-%j.out
+
+set -euo pipefail
+
+REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+RUN_DIR="${ARMC_ENCODER_RUN_DIR:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-arm-c-encoder-1m}"
+MODE="${ARMC_ENCODER_RUN_MODE:-train}"
+TOKEN_BUDGET="${ARMC_ENCODER_TOKEN_BUDGET:-12000}"
+MAX_STEPS="${ARMC_ENCODER_MAX_STEPS:-22667}"
+FROM_PRETRAINED="${ARMC_ENCODER_FROM_PRETRAINED:-null}"
+GPUS_PER_NODE="${ARMC_ENCODER_GPUS_PER_NODE:-${SLURM_GPUS_ON_NODE:-2}}"
+if ((GPUS_PER_NODE < 1 || 4 % GPUS_PER_NODE != 0)); then
+  echo "GPUS_PER_NODE must be a positive divisor of the 4-GPU reference world size, got $GPUS_PER_NODE" >&2
+  exit 2
+fi
+GRAD_ACCUM="${ARMC_ENCODER_GRAD_ACCUM:-$((4 / GPUS_PER_NODE))}"
+EXTRA_OVERRIDES=("$@")
+
+cd "$REPO"
+type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
+module load gcc/13.4.0 cuda/13.0.0
+source .venv/bin/activate
+set -a
+source .env
+set +a
+
+export PYTHONPATH="$REPO/src"
+export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export MSC_CACHE_DIR=/gpfs/scrubbed/jiawei/msc-cache
+mkdir -p "$RUN_DIR" "$MSC_CACHE_DIR"
+
+export WANDB_ENTITY="${WANDB_ENTITY:-leonardo666-tsinghua-university}"
+export WANDB_PROJECT="${WANDB_PROJECT:-small-vlm}"
+export WANDB_MODE="${WANDB_MODE:-online}"
+export WANDB_RUN_GROUP="${WANDB_RUN_GROUP:-arm-c-encoder-caption-baseline}"
+export WANDB_JOB_TYPE="${WANDB_JOB_TYPE:-caption-sft}"
+export WANDB_NAME="${WANDB_NAME:-baseline/arm-c-encoder-recap-1m}"
+export WANDB_TAGS="${WANDB_TAGS:-baseline,vision-encoder,arm-c,stage1-distill,naflex,caption-sft,encoder-recap-clean-v1,1m-images}"
+export WANDB_DIR="${WANDB_DIR:-$RUN_DIR/wandb}"
+export WANDB_RUN_ID="${WANDB_RUN_ID:-qwen3-0.6b-arm-c-encoder-recap-1m}"
+export WANDB_RESUME="${WANDB_RESUME:-allow}"
+mkdir -p "$WANDB_DIR"
+
+run_train() {
+  local budget="$1"
+  shift
+  python -u -m torch.distributed.run \
+    --standalone \
+    --nproc_per_node "$GPUS_PER_NODE" \
+    -m vlm -cn exp-qwen3-arm-c-encoder-recap-caption \
+    dataset.batch_token_budget="$budget" \
+    dataset.num_workers=8 \
+    trainer.gradient_accumulation_steps="$GRAD_ACCUM" \
+    trainer.resume_from_checkpoint=null \
+    trainer.from_pretrained="$FROM_PRETRAINED" \
+    "$@"
+}
+
+echo "node=$(hostname) job=${SLURM_JOB_ID} mode=$MODE gpus=$GPUS_PER_NODE grad_accum=$GRAD_ACCUM start=$(date --iso-8601=seconds)"
+nvidia-smi --query-gpu=index,name,memory.total --format=csv,noheader
+
+if [[ "$MODE" == probe ]]; then
+  export WANDB_MODE=disabled
+  probe_dir="$RUN_DIR/memory-probe-${SLURM_JOB_ID}-${TOKEN_BUDGET}"
+  mkdir -p "$probe_dir"
+  run_train "$TOKEN_BUDGET" \
+    trainer.max_steps=3 \
+    trainer.report_to=none \
+    trainer.save_strategy=no \
+    trainer.milestone_save_steps=[] \
+    trainer.output_dir="$probe_dir" \
+    hydra.run.dir="$probe_dir/hydra" \
+    "${EXTRA_OVERRIDES[@]}"
+  echo "ARMC_ENCODER_CAPTION_PROBE_SUCCESS token_budget=$TOKEN_BUDGET" | tee "$probe_dir/result.txt"
+  exit 0
+fi
+
+echo "[train] token_budget=$TOKEN_BUDGET max_steps=$MAX_STEPS output=$RUN_DIR"
+run_train "$TOKEN_BUDGET" \
+  trainer.max_steps="$MAX_STEPS" \
+  trainer.output_dir="$RUN_DIR" \
+  hydra.run.dir="$RUN_DIR/hydra" \
+  "${EXTRA_OVERRIDES[@]}"
+echo "end=$(date --iso-8601=seconds)"

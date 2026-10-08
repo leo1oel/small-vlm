@@ -1,0 +1,21 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-separate-image-reader-caption-full
+  - _self_
+
+# Complementary attribution arm: reuse Arm-E's routed image K/V but learn an
+# independent zero-init O that converts the image-only message into the text
+# residual coordinates. If this recovers Full, the write projection is sufficient.
+model:
+  separate_image_reader:
+    enabled: true
+    reuse_native_projections: false
+    reuse_native_kv: true
+    reuse_native_o: false
+
+trainer:
+  run_name: native-arm-e-shared-kv-independent-o-reader-full-20260830
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-factorized-reader-20260830/shared-kv-independent-o-full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-factorized-reader-20260830/shared-kv-independent-o-full/hydra

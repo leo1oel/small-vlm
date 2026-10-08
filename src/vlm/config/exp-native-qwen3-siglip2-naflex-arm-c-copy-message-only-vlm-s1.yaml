@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-write-before-read-vlm-s1
+  - _self_
+
+# Match the Stage-1 message-only execution contract at caption training and
+# inference. Parameter count, Visual FFN count, shared Attention, data, and CE
+# remain unchanged from WBR.
+model:
+  visual_expert:
+    message_only: true
+
+trainer:
+  run_name: arm-c-copy-message-only-caption-1k
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-copy-message-only-1k
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-copy-message-only-1k/hydra

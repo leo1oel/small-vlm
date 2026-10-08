@@ -1,0 +1,15 @@
+defaults:
+  - exp-interface-native-precontext2-recur6-step-blockmse-s1
+  - _self_
+
+# Two retained blocks start from CLIP blocks 0/1. Twelve zero-init rank-64
+# residual adapters provide depth-specific corrections under trajectory MSE.
+# This is ~1.2M depth-specific parameters, not 11 unique transformer blocks.
+model:
+  connector:
+    pre_context_clip_init: true
+    pre_context_clip_layers: [0, 1]
+    pre_context_step_adapter_rank: 64
+
+trainer:
+  run_name: interface-native-precontext2-recur6-clipadapter-blockmse-s1

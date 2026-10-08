@@ -1,0 +1,19 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-write-before-read-imagenet-s1
+  - _self_
+
+# Same Visual FFN, shared Qwen Attention, data, and objective as WBR. The only
+# change is causal: each Visual FFN delta is exposed to same-layer Attention but
+# omitted from the direct residual, so it can persist only through the existing
+# Attention interface. No new parameter, gate, coefficient, or extra FFN call.
+model:
+  visual_distill:
+    message_only: true
+
+trainer:
+  run_name: arm-c-copy-message-only/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-message-only
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-message-only/hydra

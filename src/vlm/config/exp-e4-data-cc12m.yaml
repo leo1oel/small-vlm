@@ -1,0 +1,28 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# E4 data-source control: only the image source differs from the completed
+# ImageNet ARM-E attention-copy reference.
+dataset:
+  name: e4-cc12m-vision-distill
+  type: vision_distill_mix
+  path: null
+  folders: null
+  wds_path: null
+  sources:
+    cc12m: /gpfs/scrubbed/jiawei/datasets/cc12m-wds
+  task: vision_distill
+  conversation_kind: auto
+  shuffle_buffer_size: 1000
+  num_workers: 8
+
+trainer:
+  dataloader_num_workers: 0
+  dataloader_prefetch_factor: null
+  run_name: e4-data-arm-e-final-only-cc12m-12520
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e4-data-cc12m-arm-e-final-only-12520
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e4-data-cc12m-arm-e-final-only-12520/hydra

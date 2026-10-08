@@ -1,0 +1,40 @@
+defaults:
+  - sft-transplant-recap-caption
+  - override model: qwen3-0.6b-arm-e-encoder
+  - _self_
+
+# Same external-tower caption contract as the completed ARM-C reference. The
+# only representation change is the exact Stage-1 Arm-E source, giving the
+# native Arm-E/reader experiments a same-source external-interface control.
+dataset:
+  wds_path: /gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1
+  num_workers: 8
+  image_aspect_ratio: square
+  batch_token_budget: 12000
+
+trainer:
+  attn_implementation: sdpa
+  deepspeed: null
+  gradient_checkpointing: false
+  unfreeze:
+    train_vision_model: true
+    train_language_model: true
+    train_connector: true
+  per_device_train_batch_size: 256
+  gradient_accumulation_steps: 1
+  max_steps: 22667
+  learning_rate:
+    language_model_learning_rate: 2e-5
+    connector_learning_rate: 2e-5
+    visual_encoder_learning_rate: 2e-5
+    default_lr: 2e-5
+  save_steps: 1000
+  save_total_limit: null
+  save_only_model: false
+  milestone_save_steps: [100, 250, 500, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 22667]
+  run_name: external-arm-e-encoder-recap-full-20260830
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/hydra

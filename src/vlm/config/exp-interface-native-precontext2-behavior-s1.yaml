@@ -1,0 +1,24 @@
+defaults:
+  - exp-interface-native-precontext2-s1
+  - _self_
+
+model:
+  visual_distill:
+    enabled: false
+  behavior_distill:
+    enabled: true
+    teacher_kind: clip
+    teacher_name: openai/clip-vit-base-patch16
+    teacher_out_size: 224
+    teacher_output_layer: -2
+    interface_checkpoint: /gpfs/scrubbed/jiawei/native-interface-caption-r1/clip-control/checkpoint-250
+    corruption: shuffle
+    eps: 1.0e-6
+
+trainer:
+  run_name: interface-native-precontext2-behavior-s1
+  max_steps: 250
+  milestone_save_steps: [0, 25, 50, 100, 250]
+  save_steps: 50
+  visual_distill_weight: 0.0
+  behavior_distill_weight: 1.0

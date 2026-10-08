@@ -1,0 +1,23 @@
+defaults:
+  - exp-native-caption-structure-full
+  - _self_
+
+model:
+  language_model:
+    plain_caption_read_token: true
+    plain_caption_terminal: eos
+  visual_expert:
+    attention_shared_text_q: true
+  vision_distill_transplant:
+    checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907/q-reallocation/stage1/checkpoint-12520
+  source_routed_attention:
+    conditional_separate_sources: true
+    conditional_image_q_full: true
+
+trainer:
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907/q-reallocation/stage2
+  run_name: q-reallocation-stage2
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

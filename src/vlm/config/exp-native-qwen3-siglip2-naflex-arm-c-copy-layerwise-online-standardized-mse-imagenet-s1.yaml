@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-layerwise-mse-imagenet-s1
+  - _self_
+
+# Final and 27 mapped intermediate targets each use their own online teacher
+# per-channel statistics. Student and teacher are standardized symmetrically
+# inside pure MSE; both projectors continue to emit raw SigLIP2 coordinates.
+model:
+  visual_distill:
+    teacher_stats_mode: online_symmetric
+
+trainer:
+  run_name: arm-c-copy-layerwise-online-standardized-mse-w02/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-online-standardized-mse
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-online-standardized-mse/hydra

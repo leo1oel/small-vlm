@@ -74,11 +74,13 @@ visual-FFN expert, visual-prefix and text->image generation arms.
 
 import copy
 import logging
+import os
 from typing import Any
 
 import torch
 import torch.nn as nn
 from torch import FloatTensor, LongTensor, Tensor
+from torch.utils.checkpoint import checkpoint as activation_checkpoint
 from transformers import (
     AutoConfig,
     AutoModel,
@@ -87,8 +89,20 @@ from transformers import (
     {{ causal_parent_class }},
     {{ parent_class }},
 )
+from transformers.integrations.sdpa_attention import sdpa_attention_forward
 from transformers.modeling_outputs import CausalLMOutputWithPast
+from transformers.models.qwen3.modeling_qwen3 import (
+    ALL_ATTENTION_FUNCTIONS,
+    apply_rotary_pos_emb,
+    eager_attention_forward,
+    repeat_kv,
+)
 
+# transformers' dynamic-module dependency scanner does not recognize
+# `from . import xmodal_mask`; keep one explicit symbol import so local/Hub
+# AutoModel export copies xmodal_mask.py into its module cache before the module
+# alias below is resolved.
+from .xmodal_mask import build_cappa_parallel_mask as _xmodal_export_dependency
 from . import xmodal_mask as _xmodal_mask
 from .configuration_vlm import VLMConfig
 from .connectors import Connector, VisualPrefix, _RawPatchEmbedder, connector_map
@@ -101,7 +115,7 @@ from .gen_diffusion import (
     to_velocity,
 )
 from .gen_image import assemble_generation_inputs, patches_to_pixels
-from .gen_rope import Gen2DRotaryEmbedding, build_mrope_position_ids
+from .gen_rope import Gen2DRotaryEmbedding, build_mixed_mrope_position_ids, build_mrope_position_ids
 
 log: logging.Logger = logging.getLogger(name=__name__)
 '''

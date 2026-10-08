@@ -16,18 +16,39 @@ from .optimizer import configure_optimizers
 log = logging.getLogger(__name__)
 
 
+def reverse_native_task(global_step: int) -> bool:
+    """Odd optimizer steps are reverse; even steps retain caption CE."""
+    if global_step < 0:
+        raise ValueError("global_step must be non-negative")
+    return global_step % 2 == 1
+
+
+def alternating_update_counts(completed_steps: int) -> tuple[int, int]:
+    """Return completed (caption CE, reverse) updates for a 0-based alternation."""
+    if completed_steps < 0:
+        raise ValueError("completed_steps must be non-negative")
+    return (completed_steps + 1) // 2, completed_steps // 2
+
+
 def reduce_counted_components(
     components: dict[str, torch.Tensor], world_size: int
 ) -> dict[str, torch.Tensor]:
     """Reduce visual-next logs with count weighting; finite flags use MIN."""
     reduced = {key: value.detach().clone() for key, value in components.items()}
-    sum_keys = [key for key in sorted(reduced) if not key.endswith("_finite")]
+    sum_keys = [
+        key for key in sorted(reduced) if not key.endswith("_finite") and key != "visual_credit_max"
+    ]
+    max_keys = [key for key in sorted(reduced) if key == "visual_credit_max"]
     finite_keys = [key for key in sorted(reduced) if key.endswith("_finite")]
     if torch.distributed.is_available() and torch.distributed.is_initialized():
         if sum_keys:
             values = torch.stack([reduced[key] for key in sum_keys])
             torch.distributed.all_reduce(values)
             reduced.update(zip(sum_keys, values, strict=True))
+        if max_keys:
+            values = torch.stack([reduced[key] for key in max_keys])
+            torch.distributed.all_reduce(values, op=torch.distributed.ReduceOp.MAX)
+            reduced.update(zip(max_keys, values, strict=True))
         if finite_keys:
             values = torch.stack([reduced[key] for key in finite_keys])
             torch.distributed.all_reduce(values, op=torch.distributed.ReduceOp.MIN)
@@ -36,16 +57,123 @@ def reduce_counted_components(
     output: dict[str, torch.Tensor] = {}
     caption_count = reduced.get("caption_valid_tokens")
     visual_count = reduced.get("visual_valid_pairs")
+    distill_count = reduced.get("distill_valid_tokens")
+    distill_images = reduced.get("distill_valid_images")
+    distill_batches = reduced.get("distill_active_batches")
+    retention_amplitude_count = reduced.get("retention_amplitude_count")
+    retention_direction_count = reduced.get("retention_direction_count")
+    kv_interface_rows = reduced.get("kv_interface_rows")
+    attention_routing_queries = reduced.get("attention_routing_queries")
+    reverse_samples = reduced.get("reverse_valid_samples")
+    visual_effect_tokens = reduced.get("visual_effect_valid_tokens")
+    visual_credit_keys = {key for key in reduced if key.startswith("visual_credit_")}
     for key, value in reduced.items():
-        if key.endswith("_sum"):
-            count = caption_count if key.startswith("caption_") else visual_count
+        if key in visual_credit_keys:
+            continue
+        if key in ("ce_final_microbatches", "ce_aux_microbatches"):
+            continue
+        if key in ("ce_final", "ce_aux"):
+            count = reduced.get(f"{key}_microbatches")
+            output[key] = value / count.clamp_min(1) if count is not None else value / world_size
+        elif key.endswith("_sum"):
+            if key.startswith("caption_"):
+                count = caption_count
+            elif key.startswith("pair_"):
+                count = reduced.get("pair_valid_samples")
+            elif key.startswith("reverse_"):
+                count = reverse_samples
+            elif key.startswith("visual_effect_"):
+                count = visual_effect_tokens
+            elif key.startswith("final_token_"):
+                count = reduced.get("final_token_valid_tokens")
+            elif key == "retention_amplitude_sum":
+                count = retention_amplitude_count
+            elif key == "retention_direction_sum":
+                count = retention_direction_count
+            elif key.startswith("distill_"):
+                if key in (
+                    "distill_sum",
+                    "distill_cos_sum",
+                    "distill_mgd_sum",
+                    "distill_student_rms_sum",
+                    "distill_teacher_rms_sum",
+                ):
+                    count = distill_count
+                elif key in (
+                    "distill_pool_cos_sum",
+                    "distill_student_spread_sum",
+                    "distill_teacher_spread_sum",
+                    "distill_student_diversity_sum",
+                    "distill_teacher_diversity_sum",
+                ):
+                    count = distill_images
+                else:
+                    count = distill_batches
+            elif key.startswith("kv_interface_"):
+                parts = key.split("_")
+                count = (
+                    reduced.get(f"kv_interface_{parts[2]}_rows")
+                    if len(parts) >= 5 and parts[2].startswith("l")
+                    else kv_interface_rows
+                )
+            elif key.startswith("attention_routing_"):
+                parts = key.split("_")
+                count = (
+                    reduced.get(f"attention_routing_{parts[2]}_queries")
+                    if len(parts) >= 5 and parts[2].startswith("l") and parts[2][1:].isdigit()
+                    else attention_routing_queries
+                )
+            else:
+                count = visual_count
             output[key.removesuffix("_sum")] = (
                 value / count.clamp_min(1.0) if count is not None else value / world_size
             )
-        elif key in ("caption_valid_tokens", "visual_valid_pairs") or key.endswith("_finite"):
+        elif (
+            key
+            in (
+                "caption_valid_tokens",
+                "visual_valid_pairs",
+                "distill_valid_tokens",
+                "distill_valid_images",
+                "distill_active_batches",
+                "retention_amplitude_count",
+                "retention_direction_count",
+                "retention_valid_images",
+                "reverse_valid_samples",
+                "visual_effect_valid_tokens",
+                "final_token_valid_tokens",
+                "pair_valid_samples",
+            )
+            or (key.startswith("kv_interface_") and key.endswith("_rows"))
+            or (key.startswith("attention_routing_") and key.endswith("_queries"))
+            or key.endswith("_finite")
+        ):
             output[key] = value
         else:
             output[key] = value / world_size
+    if visual_credit_keys:
+        tokens = reduced["visual_credit_tokens"]
+        positive_tokens = reduced["visual_credit_positive_tokens"]
+        weight_sum = reduced["visual_credit_weight_sum"]
+        weight_sq_sum = reduced["visual_credit_weight_sq_sum"]
+        output.update(
+            {
+                "visual_credit_weighted_ce": reduced["visual_credit_loss_weighted_sum"]
+                / weight_sum.clamp_min(1e-12),
+                "visual_credit_raw_mean": reduced["visual_credit_raw_sum"] / tokens.clamp_min(1.0),
+                "visual_credit_positive_mean": reduced["visual_credit_positive_sum"]
+                / positive_tokens.clamp_min(1.0),
+                "visual_credit_positive_fraction": positive_tokens / tokens.clamp_min(1.0),
+                "visual_credit_effective_tokens": weight_sum.square()
+                / weight_sq_sum.clamp_min(1e-12),
+                "visual_credit_weight_sum": weight_sum,
+                "visual_credit_tokens": tokens,
+                "visual_credit_max": reduced["visual_credit_max"],
+                "visual_credit_finite": reduced["visual_credit_finite"],
+            }
+        )
+    if "retention_direction" in output:
+        output["retention_token_cosine"] = 1.0 - output["retention_direction"]
     return output
 
 
@@ -92,6 +220,56 @@ class MilestoneSaveCallback(TrainerCallback):
     def on_step_end(self, args: Any, state: Any, control: Any, **kwargs: Any):
         if int(state.global_step) in self.steps:
             control.should_save = True
+        return control
+
+
+def parse_training_segment_steps(value: str | None, save_only_model: bool) -> int | None:
+    """Validate the optional per-invocation segment environment value."""
+    if value is None:
+        return None
+    try:
+        segment_steps = int(value)
+    except ValueError as exc:
+        raise ValueError("VLM_SEGMENT_STEPS must be a positive integer") from exc
+    if segment_steps <= 0:
+        raise ValueError("VLM_SEGMENT_STEPS must be a positive integer")
+    if save_only_model:
+        raise ValueError(
+            "VLM_SEGMENT_STEPS requires trainer.save_only_model=false so the "
+            "segment checkpoint can resume optimizer and scheduler state"
+        )
+    return segment_steps
+
+
+class TrainingSegmentCallback(TrainerCallback):
+    """Save and stop after a fixed number of optimizer steps in this invocation.
+
+    The target is relative to the state loaded by Trainer, rather than to step
+    zero, so every resumed Slurm invocation receives a complete segment while
+    ``args.max_steps`` (and therefore the scheduler horizon) remains untouched.
+    """
+
+    def __init__(self, segment_steps: int):
+        if segment_steps <= 0:
+            raise ValueError("segment_steps must be a positive integer")
+        self.segment_steps = int(segment_steps)
+        self.start_step: int | None = None
+
+    @override
+    def on_train_begin(self, args: Any, state: Any, control: Any, **kwargs: Any):
+        self.start_step = int(state.global_step)
+        return control
+
+    @override
+    def on_step_end(self, args: Any, state: Any, control: Any, **kwargs: Any):
+        if self.start_step is None:
+            raise RuntimeError("TrainingSegmentCallback did not receive on_train_begin")
+        if int(state.global_step) >= self.start_step + self.segment_steps:
+            # Trainer calls _maybe_log_save_evaluate immediately after
+            # on_step_end and before honoring should_training_stop. Thus this is
+            # a normal full checkpoint, including EnergonStateCallback.on_save.
+            control.should_save = True
+            control.should_training_stop = True
         return control
 
 
@@ -149,15 +327,35 @@ class VLMTrainer(Trainer):
             self._cumulative_local_samples += batch_samples
         self._sync_distill_warmup_step(model)
         self._sync_caption_dropout_step(model)
-        result = super().compute_loss(
-            model, inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch
-        )
-        comps = getattr(self.accelerator.unwrap_model(model), "_last_ce_components", None)
+        unwrapped = self.accelerator.unwrap_model(model)
+        reverse_on = bool(getattr(unwrapped.config, "reverse_native_alignment", False))
+        if reverse_on and reverse_native_task(int(self.state.global_step)):
+            outputs = model(**inputs, reverse_native_alignment=True)
+            if outputs.loss is None:
+                raise RuntimeError("reverse-native forward returned no loss")
+            result = (outputs.loss, outputs) if return_outputs else outputs.loss
+        else:
+            result = super().compute_loss(
+                model,
+                inputs,
+                return_outputs=return_outputs,
+                num_items_in_batch=num_items_in_batch,
+            )
+        comps = getattr(unwrapped, "_last_ce_components", None)
         if comps is not None:
             for key, value in comps.items():
                 detached = value.detach()
+                if key in ("ce_final", "ce_aux"):
+                    count_key = f"{key}_microbatches"
+                    self._component_accumulator[count_key] = (
+                        self._component_accumulator.get(count_key, torch.zeros_like(detached)) + 1
+                    )
                 if key.endswith("_finite") and key in self._component_accumulator:
                     self._component_accumulator[key] = torch.minimum(
+                        self._component_accumulator[key], detached
+                    )
+                elif key == "visual_credit_max" and key in self._component_accumulator:
+                    self._component_accumulator[key] = torch.maximum(
                         self._component_accumulator[key], detached
                     )
                 else:
@@ -226,6 +424,10 @@ class VLMTrainer(Trainer):
             if torch.distributed.is_available() and torch.distributed.is_initialized():
                 torch.distributed.all_reduce(cumulative)
             logs["samples_seen"] = float(cumulative.item())
+            if bool(getattr(self.model.config, "reverse_native_alignment", False)):
+                ce_updates, reverse_updates = alternating_update_counts(int(self.state.global_step))
+                logs["alternating_ce_updates"] = float(ce_updates)
+                logs["alternating_reverse_updates"] = float(reverse_updates)
             # Loss components (aux-exit and/or visual-aux, stashed by
             # chunked_ce_forward whenever either is active): accumulated local
             # sums/counts across every microbatch since the previous log. The

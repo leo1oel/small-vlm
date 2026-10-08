@@ -29,6 +29,7 @@ task encoders and overriding only ``cookers``.
 Wired by ``build_energon_train_loader`` when ``dataset.wds_path`` is set.
 """
 
+import hashlib
 import json
 import logging
 from typing import Any
@@ -56,10 +57,58 @@ from .energon_dataset import (
     stateless,
 )
 
+if _streaming_import_error is None:
+    from megatron.energon import CrudeWebdataset
+    from megatron.energon.epathlib import EPath
+    from megatron.energon.flavors.webdataset.structs import ShardInfo
+    from megatron.energon.metadataset.loader_interface import LoadedDataset
+else:  # pragma: no cover - the public builder raises before using these stand-ins
+    CrudeWebdataset = object
+    EPath = ShardInfo = LoadedDataset = object
+
 log: logging.Logger = logging.getLogger(name=__name__)
 
-#: Tar-member extensions energon hands the cooker as raw image bytes.
-_IMG_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif")
+#: Tar-member extensions energon hands the cooker as raw image bytes. Depending
+#: on how the crude factory is constructed, keys are either the full member name
+#: (``0001.jpg``) or only its suffix (``jpg``).
+_IMG_EXTS = ("jpg", "jpeg", "png", "webp", "bmp", "gif")
+
+
+def _is_image_field(field: Any) -> bool:
+    if not isinstance(field, str):
+        return False
+    lower = field.lower()
+    return lower in _IMG_EXTS or lower.rsplit(".", 1)[-1] in _IMG_EXTS
+
+
+def _recap_messages(rec: dict, media_fields: list[str]) -> list[dict]:
+    """Return chat messages for either native message records or encoder-recap.
+
+    ``yiming/encoder-recap-clean-v1`` stores one image plus several caption
+    variants directly in each JSON member rather than under ``messages``. Its
+    cleaned GPT recaption is the SFT target. Convert that record at the cooker
+    boundary so the existing image decode, caption preprocessing, bucketing,
+    and model contract remain shared with every other WDS dataset.
+    """
+    messages = rec.get("messages")
+    if isinstance(messages, list):
+        return messages
+
+    caption = rec.get("gpt_caption")
+    if not isinstance(caption, str) or not caption.strip():
+        raise ValueError("WDS record has neither messages nor a usable gpt_caption")
+    if len(media_fields) != 1:
+        raise ValueError(
+            "encoder-recap record must carry exactly one in-tar image, got "
+            f"{len(media_fields)} fields: {media_fields}"
+        )
+    return [
+        {
+            "role": "user",
+            "content": [{"type": "image", "path": media_fields[0]}],
+        },
+        {"role": "assistant", "content": caption.strip()},
+    ]
 
 
 @stateless  # pyright: ignore[reportUntypedFunctionDecorator]
@@ -74,17 +123,28 @@ def cook_mm_chat_wds(sample: dict) -> MMChatRawSample:
     elif isinstance(rec, str):
         rec = json.loads(rec)
 
+    # Standard image-caption WDS (e.g. CC12M) stores the target in .txt.
+    # Existing messages/recaption records keep their original precedence.
+    if "messages" not in rec and "gpt_caption" not in rec and "txt" in sample:
+        caption = sample["txt"]
+        if isinstance(caption, bytes | bytearray):
+            caption = bytes(caption).decode("utf-8")
+        if not isinstance(caption, str) or not caption.strip():
+            raise ValueError("WDS txt caption must be non-empty UTF-8 text")
+        rec = {**rec, "gpt_caption": caption, "source": rec.get("source") or "wds-txt"}
+
     # In-tar media fields (everything energon decoded as raw image bytes), in a
     # deterministic order so multi-image positional fallback is stable.
-    media_fields = sorted(k for k in sample if isinstance(k, str) and k.lower().endswith(_IMG_EXTS))
+    media_fields = sorted(k for k in sample if _is_image_field(k))
     media_set = set(media_fields)
+    messages = _recap_messages(rec, media_fields)
 
     # Collect image items in placeholder order; fail loud on audio. A prepared
     # WDS sample carries NO in-tar audio bytes, so an audio content item would
     # still emit an <audio> placeholder downstream with no backing feature and
     # silently mis-splice the batch — surface it instead of dropping it.
     image_bases: list[str] = []
-    for msg in rec.get("messages", ()):
+    for msg in messages:
         content = msg.get("content")
         if not isinstance(content, list):
             continue  # plain-string content => text-only message
@@ -133,10 +193,10 @@ def cook_mm_chat_wds(sample: dict) -> MMChatRawSample:
 
     return MMChatRawSample(
         **basic_sample_keys(sample),
-        messages=rec.get("messages", []),
+        messages=messages,
         image_bytes=image_bytes,
         audio_bytes=[],  # prepared WDS bee_stage2 carries no in-tar audio
-        source=rec.get("source"),
+        source=rec.get("source") or ("encoder-recap-clean-v1" if "gpt_caption" in rec else None),
     )
 
 
@@ -160,6 +220,100 @@ class WDSVisionDistillTaskEncoder(VisionDistillTaskEncoder):  # pyright: ignore[
     cookers = [Cooker(cook_mm_chat_wds)]
 
 
+def _identity_crude_sample(sample: dict) -> dict:
+    """CrudeWebdataset's identity loader, kept module-level for worker safety."""
+    return {
+        "__key__": sample["__key__"],
+        **sample,
+        "__restore_key__": sample["__restore_key__"],
+        "__subflavors__": {},
+        "__sources__": sample["__sources__"],
+    }
+
+
+def _accept_all_parts(_part: str) -> bool:
+    return True
+
+
+class ManifestCrudeWebdataset(CrudeWebdataset):  # pyright: ignore[reportUntypedBaseClass]
+    """Crude WDS factory for an already-indexed shard directory without .nv-meta.
+
+    Encoder-recap already ships valid energon ``.tar.idx`` sidecars and a
+    transactional pipeline manifest, so running ``energon prepare`` would only
+    rescan ~560 GB of immutable remote tars to recreate information the producer
+    already published. Build the same factory directly from those trusted counts.
+    """
+
+    def __init__(
+        self,
+        path: Any,
+        shards: list[Any],
+        *,
+        worker_config: Any,
+        max_samples_per_sequence: int | None,
+    ) -> None:
+        self._decoder = None
+        self._sample_loader = _identity_crude_sample
+        self.path = path
+        self.paths = [path]
+        self.name = path.name
+        self.shards = shards
+        self.sample_excludes = set()
+        self.split_part_files = [shard.name for shard in shards]
+        self.training = True
+        self.worker_config = worker_config
+        self.shuffle_over_epochs = 1
+        self.parallel_shard_iters = None
+        self.max_samples_per_sequence = max_samples_per_sequence
+        self.subset = None
+        self.part_filter = _accept_all_parts
+        self.subflavors = {}
+
+
+def manifest_shard_layout(path: str) -> tuple[Any, list[Any]] | None:
+    """Resolve encoder-recap's pipeline manifest into remote shard pointers."""
+    root = EPath(path)
+    state_path = root / "manifests" / "pipeline-state.json"
+    if not state_path.is_file():
+        return None
+    state = json.loads(state_path.read_bytes())
+    prefix = str(state.get("filter_version", "")).strip()
+    total = int(state.get("published_sample_count", 0))
+    num_shards = int(state.get("next_shard_index", 0))
+    if not prefix or total <= 0 or num_shards <= 0:
+        raise ValueError(f"invalid indexed-WDS pipeline state at {state_path}: {state}")
+
+    first_manifest = root / "manifests" / "shards" / f"{prefix}-000000.tar.manifest.json"
+    first = json.loads(first_manifest.read_bytes())
+    shard_size = int(first.get("sample_count", 0))
+    if shard_size <= 0:
+        raise ValueError(f"invalid first-shard manifest at {first_manifest}")
+    last_count = total - shard_size * (num_shards - 1)
+    if not 0 < last_count <= shard_size:
+        raise ValueError(
+            f"pipeline state is inconsistent: total={total}, shards={num_shards}, "
+            f"full_shard_size={shard_size}"
+        )
+
+    shard_root = root / "shards"
+    shards = []
+    for index in range(num_shards):
+        name = f"{prefix}-{index:06d}.tar"
+        count = last_count if index == num_shards - 1 else shard_size
+        shards.append(ShardInfo(name=name, path=shard_root / name, count=count))
+
+    # One cheap integrity check catches a stale/incomplete publication without
+    # issuing 1,410 HEAD requests on every distributed startup.
+    last_index = shards[-1].path.with_suffix(".tar.idx")
+    expected_index_bytes = (last_count + 1) * 8
+    if not last_index.is_file() or last_index.size() != expected_index_bytes:
+        raise ValueError(
+            f"last shard index {last_index} is missing or stale: expected "
+            f"{expected_index_bytes} bytes"
+        )
+    return shard_root, shards
+
+
 def resolve_wds_path(wds_path: str) -> str:
     """A full ``msc://…`` / ``s3://…`` URL or an ABSOLUTE local path (``/...``,
     e.g. a pre-staged copy on ``/gscratch`` or ``/scr``) is used verbatim; a bare
@@ -171,6 +325,72 @@ def resolve_wds_path(wds_path: str) -> str:
     if "://" in p or p.startswith("/"):
         return p
     return remote_url(p)
+
+
+def wds_dataset_provenance(wds_path: str) -> dict[str, Any]:
+    """Return immutable publication evidence for manifest/resume equality."""
+    resolved = resolve_wds_path(wds_path)
+    root = EPath(resolved)
+    state_bytes = (root / "manifests" / "pipeline-state.json").read_bytes()
+    state = json.loads(state_bytes)
+    prefix = str(state.get("filter_version", ""))
+    shard_count = int(state.get("next_shard_index", 0))
+    sample_count = int(state.get("published_sample_count", 0))
+    first_manifest_path = (
+        root / "manifests" / "shards" / f"{prefix}-000000.tar.manifest.json"
+    )
+    first_manifest = first_manifest_path.read_bytes()
+    first_count = int(json.loads(first_manifest).get("sample_count", 0))
+    last_manifest = (
+        root
+        / "manifests"
+        / "shards"
+        / f"{prefix}-{shard_count - 1:06d}.tar.manifest.json"
+    ).read_bytes()
+    last_count = int(json.loads(last_manifest).get("sample_count", 0))
+    if (
+        not prefix
+        or shard_count <= 0
+        or sample_count <= 0
+        or first_count <= 0
+        or last_count <= 0
+        or first_count * (shard_count - 1) + last_count != sample_count
+    ):
+        raise ValueError("encoder-recap pipeline-state and shard manifests disagree")
+
+    def digest(content: bytes) -> str:
+        return hashlib.sha256(content).hexdigest()
+
+    provenance = {
+        "resolved_path": resolved,
+        "filter_version": prefix,
+        "published_sample_count": sample_count,
+        "shard_count": shard_count,
+        "pipeline_state_sha256": digest(state_bytes),
+        "first_shard_manifest_sha256": digest(first_manifest),
+        "last_shard_manifest_sha256": digest(last_manifest),
+    }
+    info_path = root / ".nv-meta" / ".info.json"
+    split_path = root / ".nv-meta" / "split.yaml"
+    if info_path.is_file() and split_path.is_file():
+        info_bytes = info_path.read_bytes()
+        split_bytes = split_path.read_bytes()
+        counts = json.loads(info_bytes).get("shard_counts", {})
+        if len(counts) != shard_count or sum(int(value) for value in counts.values()) != sample_count:
+            raise ValueError("encoder-recap pipeline-state and .nv-meta/.info.json disagree")
+        provenance.update(
+            {
+                "layout": "prepared_nv_meta",
+                "nv_meta_info_sha256": digest(info_bytes),
+                "split_sha256": digest(split_bytes),
+            }
+        )
+    else:
+        # The downloadable publication bundle carries producer manifests and
+        # tar indexes instead of .nv-meta. ManifestCrudeWebdataset consumes this
+        # layout directly, so provenance must not require Azure-only metadata.
+        provenance["layout"] = "manifest_indexed"
+    return provenance
 
 
 def select_wds_task_encoder(dataset_config: Any, processor: Any, data_args: DataArguments) -> Any:
@@ -236,6 +456,30 @@ def build_wds_train_loader(
     # loader-wide batch_size to be None ("one of the two should be None").
     if getattr(task_encoder, "batch_token_budget", None):
         batch_size = None
+
+    manifest_layout = manifest_shard_layout(path)
+    if manifest_layout is not None:
+        shard_root, shards = manifest_layout
+        factory = ManifestCrudeWebdataset(
+            shard_root,
+            shards,
+            worker_config=wc,
+            max_samples_per_sequence=dataset_config.max_samples_per_sequence,
+        )
+        log.info(
+            "building manifest-indexed WDS loader on %s (%d shards, %d samples)",
+            shard_root,
+            len(shards),
+            sum(shard.count for shard in shards),
+        )
+        dataset = task_encoder.build_train_datasets(
+            datasets=[LoadedDataset(dataset=factory)],
+            worker_config=wc,
+            batch_size=batch_size,
+            shuffle_buffer_size=dataset_config.shuffle_buffer_size,
+        )
+        savable_loader_kwargs.setdefault("checkpoint_every_sec", 900)
+        return get_savable_loader(dataset, **savable_loader_kwargs)
 
     log.info("building prepared-WDS loader on %s", path)
     dataset = get_train_dataset(

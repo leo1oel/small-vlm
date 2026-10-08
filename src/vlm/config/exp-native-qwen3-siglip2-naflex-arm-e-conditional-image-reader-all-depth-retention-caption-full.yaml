@@ -1,0 +1,21 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-caption-full
+  - _self_
+
+# The causal audits show that native image semantics mature only near L22 while
+# External enters the LM ready at L1. Keep the proven one-pass Conditional
+# Reader unchanged, but decode every post-block image state through the same
+# frozen Stage-1 readout toward the same final SigLIP2 patch target. This is the
+# existing parameter-free all-layer retention contract: no new loss family,
+# model parameter, attention pass, KV cache, or inference-time operation.
+model:
+  vision_distill_transplant:
+    continue_distillation_all_layers: true
+
+trainer:
+  run_name: native-arm-e-conditional-reader-all-depth-retention-20260902
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-conditional-reader-all-depth-retention-20260902/full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-conditional-reader-all-depth-retention-20260902/full/hydra

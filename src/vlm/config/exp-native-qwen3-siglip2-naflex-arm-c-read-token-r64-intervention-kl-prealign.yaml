@@ -1,0 +1,28 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-r64-mass-evidence-caption-ce
+  - _self_
+
+# Strict causal condition-fit phase. Match the successful teacher's complete
+# vocabulary distribution under both real-image and gray-image interventions,
+# with gradients through both student paths. This blocks the image-independent
+# shortcut observed with real-only sensitivity-weighted KL. No inference-time
+# parameters are added; only the existing all-layer shared readout is trained.
+model:
+  attention_routing_distill:
+    visual_evidence_weight: 0.0
+    visual_target_weight: 0.0
+    visual_weighted_kl_weight: 0.0
+    visual_intervention_kl_weight: 1.0
+    caption_ce_weight: 0.0
+
+trainer:
+  from_pretrained: ${oc.env:VLM_INTERVENTION_KL_PREALIGN_BASE_CKPT}
+  max_steps: 100
+  save_steps: 25
+  milestone_save_steps: [25, 50, 75, 100]
+  run_name: native-qwen3-arm-c-read-token-r64-intervention-kl-prealign-100
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-intervention-kl-prealign-100
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-intervention-kl-prealign-100/hydra

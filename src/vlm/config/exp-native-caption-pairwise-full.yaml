@@ -1,0 +1,22 @@
+defaults:
+  - exp-native-caption-structure-full
+  - _self_
+
+# Source-separated baseline, same Stage1 source and full EOS/retention recipe.
+# Only objective change: per-caption softplus(mean logp_negative - mean logp_real).
+# Both branches backpropagate. No external VLM teacher, new parameters or margin.
+model:
+  language_model:
+    plain_caption_read_token: true
+  source_routed_attention:
+    conditional_separate_sources: true
+  grounding:
+    enabled: true
+    weight: 1.0
+    corruption: shuffle
+    pairwise_softplus: true
+
+trainer:
+  gradient_checkpointing: true
+  run_name: native-caption-pairwise-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-pairwise-20260911/full

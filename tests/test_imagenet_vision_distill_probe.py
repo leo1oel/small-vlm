@@ -70,6 +70,16 @@ def test_aim_attention_probe_architecture_and_fp32_forward():
     assert output.dtype == torch.float32
 
 
+def test_attention_probe_ignores_padded_tokens():
+    head = probe.AttentionPoolingClassifier(dimension=64, classes=3, heads=1).eval()
+    valid = torch.randn(2, 3, 64)
+    mask = torch.tensor([[1, 1, 0], [1, 1, 1]], dtype=torch.bool)
+    first = head(valid, mask)
+    changed = valid.clone()
+    changed[0, 2] = 1_000
+    torch.testing.assert_close(first, head(changed, mask))
+
+
 def test_exactly_two_probes_have_identical_initialization_but_independent_bn():
     heads = probe.AttentiveProbeHeads(("teacher_dense", "student_projected"), seed=11)
     assert tuple(heads.probes) == ("teacher_dense", "student_projected")
@@ -80,6 +90,78 @@ def test_exactly_two_probes_have_identical_initialization_but_independent_bn():
         torch.testing.assert_close(left, right)
         assert left is not right
     assert teacher.norm.running_mean is not student.norm.running_mean
+
+
+def test_native_hidden_probe_uses_qwen_width_and_heads():
+    heads = probe.AttentiveProbeHeads(
+        ("native_hidden",), seed=11, dimensions={"native_hidden": 1024}
+    )
+    native = heads.probes["native_hidden"]
+    assert native.query.shape == (1, 1, 1024)
+    assert native.heads == 16
+    assert native(torch.randn(2, 196, 1024, dtype=torch.bfloat16)).shape == (2, 1000)
+
+
+def test_native_layer_representations_normalizes_each_exit_and_keeps_exact_final():
+    class Student:
+        class Model:
+            layers = [object(), object(), object()]
+
+            @staticmethod
+            def norm(value):
+                return value * 10
+
+        model = Model()
+
+        @staticmethod
+        def _encode(_patches, _coords, _valid, return_intermediates=False):
+            assert return_intermediates
+            intermediates = tuple(torch.full((1, 2, 4), value) for value in (1.0, 2.0, 3.0))
+            final = torch.full((1, 2, 4), 99.0)
+            return final, intermediates
+
+    valid = torch.tensor([[True, False]])
+    result = probe.native_layer_representations(Student(), None, None, valid)
+
+    assert tuple(result) == ("native_layer_01", "native_layer_02", "native_layer_03")
+    torch.testing.assert_close(result["native_layer_01"][0, 0], torch.full((4,), 10.0))
+    torch.testing.assert_close(result["native_layer_02"][0, 0], torch.full((4,), 20.0))
+    torch.testing.assert_close(result["native_layer_03"][0, 0], torch.full((4,), 99.0))
+    assert torch.count_nonzero(result["native_layer_01"][0, 1]) == 0
+    assert torch.count_nonzero(result["native_layer_03"][0, 1]) == 0
+
+
+@pytest.mark.parametrize("distill", [True, False])
+def test_direct_probe_does_not_require_a_distillation_head(tmp_path, distill):
+    config_path = tmp_path / "config.json"
+    config_path.write_text(
+        __import__("json").dumps({"native_image_rope": True, "visual_distill": distill})
+    )
+    kind, manifest, _ = probe.resolve_probe_checkpoint(tmp_path)
+    assert kind == "direct_native_vlm" and manifest is None
+
+
+def test_resolve_probe_checkpoint_distinguishes_external_armc(tmp_path):
+    stage1 = tmp_path / "stage1"
+    stage1.mkdir()
+    manifest = stage1 / "vision_distill_config.json"
+    manifest.write_text("{}")
+    checkpoint = tmp_path / "external" / "checkpoint-10"
+    checkpoint.mkdir(parents=True)
+    (checkpoint / "config.json").write_text(
+        __import__("json").dumps(
+            {
+                "vision_distill_transplant_applied": False,
+                "vision_config": {"armc_checkpoint": str(stage1)},
+            }
+        )
+    )
+
+    kind, resolved_manifest, config = probe.resolve_probe_checkpoint(checkpoint)
+
+    assert kind == "external_armc_caption_vlm"
+    assert resolved_manifest == manifest
+    assert config["vision_config"]["armc_checkpoint"] == str(stage1)
 
 
 def test_transforms_emit_float_224_without_clip_normalization():

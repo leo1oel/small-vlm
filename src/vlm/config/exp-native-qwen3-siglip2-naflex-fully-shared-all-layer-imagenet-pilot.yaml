@@ -1,0 +1,26 @@
+defaults:
+  - exp-native-qwen3-clip-distill-imagenet-s1
+  - _self_
+
+# Primary Stage 1: all 28 pretrained Qwen blocks are shared, with no visual
+# FFN/norm/attention expert. Every post-block image state is decoded by one
+# shared final RMSNorm + projector against the same final SigLIP2 target.
+model:
+  visual_distill:
+    arm: A
+    shared_readout_deep_supervision: true
+    layerwise_weight: 0.0
+    visualization_steps: 0
+
+trainer:
+  max_steps: 1252
+  save_steps: 1252
+  milestone_save_steps: [100, 250, 500, 1252]
+  save_total_limit: 8
+  save_only_model: false
+  run_name: fully-shared-all-layer-primary-20260825/stage1-pilot
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/fully-shared-all-layer-primary-20260825/stage1-pilot
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/fully-shared-all-layer-primary-20260825/stage1-pilot/hydra

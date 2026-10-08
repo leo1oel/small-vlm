@@ -1,0 +1,21 @@
+defaults:
+  - exp-native-qwen3-1.7b-siglip2-naflex-arm-e-attn-copy-ce-only-caption-full
+  - _self_
+
+# Same native architecture, data, optimizer, and CE exposure as the CE-only
+# arm. The sole change is final-layer continued Stage-1 retention.
+model:
+  vision_distill_transplant:
+    continue_distillation: true
+    continue_distillation_all_layers: false
+    continue_distillation_exact_readout: false
+    freeze_visual_ffn: false
+    distillation_weight: 1.0
+
+trainer:
+  run_name: qwen3-1.7b-native-arm-e-caption-retention-20260904
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-1.7b-arm-e-four-arm-20260904/native-retention/full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-1.7b-arm-e-four-arm-20260904/native-retention/full/hydra

@@ -24,30 +24,51 @@ def render_feature_visualizations(
     center: torch.Tensor,
     basis: torch.Tensor,
     scale: torch.Tensor,
+    pixel_attention_mask: torch.Tensor | None = None,
+    spatial_shapes: torch.Tensor | None = None,
 ) -> dict[str, torch.Tensor]:
-    """Render fixed-probe 14x14 features as W&B-ready uint8 images.
+    """Render padded NaFlex features as W&B-ready 224px images.
 
     Student and teacher share the teacher-derived PCA center/basis/scale, so
     matching colors mean matching features; independently normalized maps would
     look deceptively similar even when the representations differ.
     """
-    if student.shape != teacher.shape or student.ndim != 3 or student.shape[1] != 196:
-        raise ValueError("student and teacher visualization features must match (N,196,D)")
+    if student.shape != teacher.shape or student.ndim != 3:
+        raise ValueError("student and teacher visualization features must match (B,N,D)")
     if images.shape[:2] != (student.shape[0], 3):
         raise ValueError("visualization images must be (N,3,H,W)")
+    if pixel_attention_mask is None:
+        pixel_attention_mask = torch.ones(student.shape[:2], dtype=torch.bool)
+    if spatial_shapes is None:
+        side = int(student.shape[1] ** 0.5)
+        if side * side != student.shape[1]:
+            raise ValueError("spatial_shapes are required for non-square feature grids")
+        spatial_shapes = torch.tensor([[side, side]]).expand(student.shape[0], -1)
 
-    def enlarge(grid: torch.Tensor) -> torch.Tensor:
-        return grid.repeat_interleave(16, dim=1).repeat_interleave(16, dim=2)
+    def resize_rgb(grid: torch.Tensor) -> torch.Tensor:
+        resized = F.interpolate(
+            grid.permute(2, 0, 1).unsqueeze(0),
+            size=(224, 224),
+            mode="nearest",
+        )[0].permute(1, 2, 0)
+        return resized.mul(255).round().to(torch.uint8)
 
-    def feature_rgb(features: torch.Tensor) -> torch.Tensor:
-        projected = (features.float() - center) @ basis
-        rgb = (0.5 + projected / (6.0 * scale)).clamp(0, 1).reshape(-1, 14, 14, 3)
-        return enlarge(rgb).mul(255).round().to(torch.uint8)
-
-    def signed_heatmap(value: torch.Tensor) -> torch.Tensor:
-        x = value.reshape(-1, 14, 14).clamp(-1, 1).add(1).mul(0.5)
-        rgb = torch.stack((x, 1.0 - (2.0 * x - 1.0).abs(), 1.0 - x), dim=-1)
-        return enlarge(rgb).mul(255).round().to(torch.uint8)
+    def render_rows(values: torch.Tensor, kind: str) -> torch.Tensor:
+        rendered = []
+        for row, mask, shape in zip(values, pixel_attention_mask, spatial_shapes, strict=True):
+            height, width = (int(shape[0]), int(shape[1]))
+            valid = row[mask].reshape(height, width, -1)
+            if kind == "feature":
+                projected = (valid.float() - center) @ basis
+                rgb = (0.5 + projected / (6.0 * scale)).clamp(0, 1)
+            elif kind == "signed":
+                x = valid[..., 0].clamp(-1, 1).add(1).mul(0.5)
+                rgb = torch.stack((x, 1.0 - (2.0 * x - 1.0).abs(), 1.0 - x), dim=-1)
+            else:
+                x = valid[..., 0].div(2.0).clamp(0, 1)
+                rgb = torch.stack((x, x, x), dim=-1)
+            rendered.append(resize_rgb(rgb))
+        return torch.stack(rendered)
 
     student_float = student.float()
     teacher_float = teacher.float()
@@ -58,17 +79,15 @@ def render_feature_visualizations(
     relative_error = (student_float - teacher_float).norm(dim=-1) / teacher_float.norm(
         dim=-1
     ).clamp_min(1.0e-3)
-    error_gray = relative_error.reshape(-1, 14, 14).div(2.0).clamp(0, 1)
-    error_rgb = enlarge(torch.stack((error_gray, error_gray, error_gray), dim=-1)).mul(255)
     return {
         "input": images.float().clamp(0, 1).permute(0, 2, 3, 1).mul(255).round().to(torch.uint8),
-        "student_rgb": feature_rgb(student_float),
-        "teacher_rgb": feature_rgb(teacher_float),
-        "patch_cosine": signed_heatmap(cosine),
-        "norm_log_ratio": signed_heatmap(norm_log_ratio),
-        "relative_error": error_rgb.round().to(torch.uint8),
-        "cosine_values": cosine,
-        "relative_error_values": relative_error,
+        "student_rgb": render_rows(student_float, "feature"),
+        "teacher_rgb": render_rows(teacher_float, "feature"),
+        "patch_cosine": render_rows(cosine[..., None], "signed"),
+        "norm_log_ratio": render_rows(norm_log_ratio[..., None], "signed"),
+        "relative_error": render_rows(relative_error[..., None], "error"),
+        "cosine_values": cosine.masked_fill(~pixel_attention_mask, 0),
+        "relative_error_values": relative_error.masked_fill(~pixel_attention_mask, 0),
     }
 
 
@@ -117,10 +136,21 @@ def vision_distill_optimizer_groups(model: torch.nn.Module, args: Any) -> list[d
         seen.add(ident)
         component = (
             "connector"
-            if name.startswith(("patch_projection.", "distill_projection."))
+            if name.startswith(
+                (
+                    "patch_projection.",
+                    "distill_projection.",
+                    "layerwise_projection.",
+                    "layerwise_alignment_logits",
+                    "unic_lp_projectors.",
+                    "dune_tp_projector.",
+                )
+            )
             else "model"
         )
-        use_decay = name in decay and not name.endswith("bias")
+        use_decay = (
+            name in decay and not name.endswith("bias") and name != "layerwise_alignment_logits"
+        )
         groups.setdefault((component, use_decay), []).append(parameter)
     expected = {id(p) for p in model.parameters() if p.requires_grad}
     if seen != expected:
@@ -151,6 +181,7 @@ class VisionDistillTrainer(VLMTrainer):
         self._feature_probe: dict[str, torch.Tensor] | None = None
         self._feature_snapshot: dict[str, Any] | None = None
         self._last_feature_step = -1
+        self._global_images_in_accumulation: torch.Tensor | None = None
 
     def _maybe_capture_feature_snapshot(self, model, inputs, outputs) -> None:
         unwrapped = self.accelerator.unwrap_model(model)
@@ -173,18 +204,41 @@ class VisionDistillTrainer(VLMTrainer):
                 int(outputs.hidden_states.shape[0]),
             )
             teacher = outputs.teacher_hidden_states[:count].detach().float()
-            flattened = teacher.flatten(0, 1)
+            masks = inputs["pixel_attention_mask"][:count].detach().bool()
+            shapes = inputs["spatial_shapes"][:count].detach().long()
+            flattened = torch.cat(
+                [row[mask] for row, mask in zip(teacher, masks, strict=True)], dim=0
+            )
             center = flattened.mean(0)
-            # This runs once on at most 4x196 teacher tokens. The fixed teacher
-            # PCA frame makes colors comparable across every subsequent step.
+            # The fixed teacher PCA frame makes colors comparable across every
+            # subsequent step while excluding all padded rows.
             _, _, vh = torch.linalg.svd(flattened - center, full_matrices=False)
             basis = vh[:3].T.contiguous()
             projected = (flattened - center) @ basis
             scale = projected.std(0).clamp_min(1.0e-6)
+            images = []
+            for patches, mask, shape in zip(
+                inputs["pixel_patches"][:count], masks, shapes, strict=True
+            ):
+                height, width = int(shape[0]), int(shape[1])
+                image = (
+                    patches[mask]
+                    .reshape(height, width, 16, 16, 3)
+                    .permute(0, 2, 1, 3, 4)
+                    .reshape(height * 16, width * 16, 3)
+                    .permute(2, 0, 1)
+                )
+                images.append(
+                    F.interpolate(
+                        image[None].float(), size=(224, 224), mode="bilinear", align_corners=False
+                    )[0]
+                )
             self._feature_probe = {
                 "pixel_patches": inputs["pixel_patches"][:count].detach().cpu(),
-                "image_position_ids": inputs["image_position_ids"][:count].detach().cpu(),
-                "images": inputs["teacher_images"][:count].detach().cpu(),
+                "pixel_attention_mask": masks.cpu(),
+                "spatial_shapes": shapes.cpu(),
+                "mrope_coords": inputs["mrope_coords"][:count].detach().cpu(),
+                "images": torch.stack(images).cpu(),
                 "teacher": teacher.cpu(),
                 "center": center.cpu(),
                 "basis": basis.cpu(),
@@ -198,8 +252,9 @@ class VisionDistillTrainer(VLMTrainer):
             with torch.inference_mode():
                 probe_output = unwrapped(
                     pixel_patches=probe["pixel_patches"].to(self.args.device),
-                    image_position_ids=probe["image_position_ids"].to(self.args.device),
-                    teacher_targets=probe["teacher"].to(self.args.device),
+                    pixel_attention_mask=probe["pixel_attention_mask"].to(self.args.device),
+                    spatial_shapes=probe["spatial_shapes"].to(self.args.device),
+                    mrope_coords=probe["mrope_coords"].to(self.args.device),
                 )
             unwrapped.train(was_training)
             student = probe_output.hidden_states.detach().float().cpu()
@@ -214,15 +269,26 @@ class VisionDistillTrainer(VLMTrainer):
             probe["center"],
             probe["basis"],
             probe["scale"],
+            probe["pixel_attention_mask"],
+            probe["spatial_shapes"],
         )
-        pooled_student = F.normalize(student.mean(1), dim=-1)
-        pooled_teacher = F.normalize(probe["teacher"].mean(1), dim=-1)
+        counts = probe["pixel_attention_mask"].sum(1, keepdim=True).clamp_min(1)
+        pooled_student = F.normalize(
+            (student * probe["pixel_attention_mask"][..., None]).sum(1) / counts, dim=-1
+        )
+        pooled_teacher = F.normalize(
+            (probe["teacher"] * probe["pixel_attention_mask"][..., None]).sum(1) / counts,
+            dim=-1,
+        )
         retrieval = pooled_student @ pooled_teacher.T
+        valid = probe["pixel_attention_mask"]
         rendered.update(
             {
                 "step": next_step,
-                "student_values": student,
-                "teacher_values": probe["teacher"],
+                "student_values": student[valid],
+                "teacher_values": probe["teacher"][valid],
+                "cosine_values": rendered["cosine_values"][valid],
+                "relative_error_values": rendered["relative_error_values"][valid],
                 "pooled_cosine": (pooled_student * pooled_teacher).sum(-1).mean(),
                 "retrieval_top1": (retrieval.argmax(-1) == torch.arange(len(retrieval)))
                 .float()
@@ -239,6 +305,7 @@ class VisionDistillTrainer(VLMTrainer):
             return
         try:
             import numpy as np
+
             import wandb
 
             if wandb.run is None:
@@ -314,47 +381,125 @@ class VisionDistillTrainer(VLMTrainer):
     def _get_num_items_in_batch(
         self, batch_samples: list[dict[str, Any]], device: torch.device
     ) -> torch.Tensor:
-        """Global image count over the complete gradient-accumulation window."""
-        images = torch.tensor(
-            sum(int(batch["pixel_patches"].shape[0]) for batch in batch_samples),
+        """Global valid-token count over the gradient-accumulation window."""
+        counts = torch.tensor(
+            [
+                sum(
+                    int(batch["pixel_attention_mask"].sum())
+                    if "pixel_attention_mask" in batch
+                    else int(batch["pixel_patches"].shape[0] * batch["pixel_patches"].shape[1])
+                    for batch in batch_samples
+                ),
+                sum(int(batch["pixel_patches"].shape[0]) for batch in batch_samples),
+            ],
             dtype=torch.float32,
             device=device,
         )
         if torch.distributed.is_available() and torch.distributed.is_initialized():
-            torch.distributed.all_reduce(images)
-        return images
+            torch.distributed.all_reduce(counts)
+        self._global_images_in_accumulation = counts[1]
+        return counts[0]
 
     @override
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        unwrapped = self.accelerator.unwrap_model(model)
+        unwrapped._layerwise_step = int(self.state.global_step)
         outputs = model(**inputs)
         self._maybe_capture_feature_snapshot(model, inputs, outputs)
-        metrics = outputs.metrics
-        if metrics is None:
+        output_metrics = outputs.metrics
+        if output_metrics is None:
             raise RuntimeError("vision-distill model did not return loss components")
+        metrics = dict(output_metrics)
         world = int(self.args.world_size)
-        unwrapped = self.accelerator.unwrap_model(model)
         if num_items_in_batch is None:
             # Direct compute_loss callers outside Trainer's prefetch loop.
             global_counts = torch.stack((metrics["amplitude_count"], metrics["direction_count"]))
             if torch.distributed.is_available() and torch.distributed.is_initialized():
                 torch.distributed.all_reduce(global_counts)
         else:
-            global_images = torch.as_tensor(
+            global_tokens = torch.as_tensor(
                 num_items_in_batch, device=metrics["direction_sum"].device
             )
-            tokens_per_image = int(inputs["pixel_patches"].shape[1])
-            teacher_dim = int(unwrapped.distill_projection.out_features)
+            teacher_dim = int(
+                getattr(unwrapped, "teacher_dim", unwrapped.distill_projection.out_features)
+            )
             global_counts = torch.stack(
                 (
-                    global_images * tokens_per_image * teacher_dim,
-                    global_images * tokens_per_image,
+                    global_tokens * teacher_dim,
+                    global_tokens,
                 )
             )
+            if getattr(unwrapped, "shared_readout_deep_supervision", False):
+                global_counts = global_counts * len(unwrapped.model.layers)
         loss = unwrapped.amplitude_weight * ddp_counted_loss(
             metrics["amplitude_sum"], global_counts[0], world
         ) + unwrapped.direction_weight * ddp_counted_loss(
             metrics["direction_sum"], global_counts[1], world
         )
+        final_weight = float(getattr(unwrapped, "final_loss_weight", 1.0))
+        loss = final_weight * loss if final_weight > 0 else loss.new_zeros(())
+        if "layerwise_candidate_amplitude_sum" in metrics:
+            if unwrapped.layerwise_alignment_logits is None:
+                raise RuntimeError("candidate layerwise losses require learned alignment logits")
+            layer_count = int(unwrapped.layerwise_num_layers)
+            layerwise_counts = global_counts * layer_count
+            candidate_amplitudes = ddp_counted_loss(
+                metrics.pop("layerwise_candidate_amplitude_sum"), layerwise_counts[0], world
+            )
+            candidate_directions = ddp_counted_loss(
+                metrics.pop("layerwise_candidate_direction_sum"), layerwise_counts[1], world
+            )
+            alignment = unwrapped.layerwise_alignment_logits.softmax(0)
+            candidate_totals = (
+                unwrapped.amplitude_weight * candidate_amplitudes
+                + unwrapped.direction_weight * candidate_directions
+            )
+            loss = loss + unwrapped.effective_layerwise_weight() * torch.dot(
+                alignment, candidate_totals
+            )
+            detached_alignment = alignment.detach()
+            metrics["layerwise_amplitude_sum"] = torch.dot(
+                detached_alignment, output_metrics["layerwise_candidate_amplitude_sum"]
+            )
+            metrics["layerwise_direction_sum"] = torch.dot(
+                detached_alignment, output_metrics["layerwise_candidate_direction_sum"]
+            )
+            metrics["layerwise_alignment_blank_layer_sum"] = (
+                detached_alignment.argmax().to(dtype=loss.dtype) + 1
+            )
+            metrics["layerwise_alignment_entropy_sum"] = -torch.sum(
+                detached_alignment * detached_alignment.clamp_min(1.0e-12).log()
+            )
+            metrics["layerwise_alignment_max_probability_sum"] = detached_alignment.max()
+            metrics["layerwise_alignment_count"] = loss.new_ones(())
+        elif "layerwise_amplitude_sum" in metrics:
+            layer_count = int(unwrapped.layerwise_num_layers)
+            layerwise_counts = global_counts * layer_count
+            layerwise_loss = unwrapped.amplitude_weight * ddp_counted_loss(
+                metrics["layerwise_amplitude_sum"], layerwise_counts[0], world
+            ) + unwrapped.direction_weight * ddp_counted_loss(
+                metrics["layerwise_direction_sum"], layerwise_counts[1], world
+            )
+            loss = loss + unwrapped.effective_layerwise_weight() * layerwise_loss
+        if "attention_kl_sum" in metrics:
+            relation_count = global_counts[1] * 27
+            loss = loss + unwrapped.attention_distill_weight * ddp_counted_loss(
+                metrics["attention_kl_sum"], relation_count, world
+            )
+        if "value_relation_kl_sum" in metrics:
+            relation_count = global_counts[1] * 27
+            loss = loss + unwrapped.value_relation_distill_weight * ddp_counted_loss(
+                metrics["value_relation_kl_sum"], relation_count, world
+            )
+        if "patch_relation_sum" in metrics:
+            relation_count = self._global_images_in_accumulation
+            if num_items_in_batch is None or relation_count is None:
+                relation_count = metrics["patch_relation_count"].detach().clone()
+                if torch.distributed.is_available() and torch.distributed.is_initialized():
+                    torch.distributed.all_reduce(relation_count)
+            loss = loss + unwrapped.patch_relation_weight * ddp_counted_loss(
+                metrics["patch_relation_sum"], relation_count, world
+            )
         if model.training:
             batch_images = int(inputs["pixel_patches"].shape[0])
             self._local_samples += batch_images
@@ -392,6 +537,19 @@ class VisionDistillTrainer(VLMTrainer):
                 name = group.get("group_name")
                 if name is not None:
                     logs[f"distill_{name}_lr"] = float(group["lr"])
+        source_counts = getattr(self.energon_train_loader, "source_counts", None)
+        if "loss" in logs and source_counts:
+            source_names = sorted(source_counts)
+            counts = torch.tensor(
+                [float(source_counts[name]) for name in source_names],
+                device=self.args.device,
+            )
+            if torch.distributed.is_available() and torch.distributed.is_initialized():
+                torch.distributed.all_reduce(counts)
+            total = counts.sum().clamp_min(1)
+            for name, count in zip(source_names, counts, strict=True):
+                logs[f"distill_source_{name}_images_session"] = float(count)
+                logs[f"distill_source_{name}_fraction_session"] = float(count / total)
         if "loss" in logs and self._component_accumulator:
             keys = sorted(self._component_accumulator)
             packed = torch.stack(
@@ -426,6 +584,59 @@ class VisionDistillTrainer(VLMTrainer):
                     "distill_valid_images": float(values["valid_images"]),
                 }
             )
+            if "layerwise_amplitude_sum" in values:
+                layerwise_amplitude = mean("layerwise_amplitude")
+                layerwise_direction = mean("layerwise_direction")
+                layerwise_total = (
+                    self.accelerator.unwrap_model(self.model).amplitude_weight * layerwise_amplitude
+                    + self.accelerator.unwrap_model(self.model).direction_weight
+                    * layerwise_direction
+                )
+                logs.update(
+                    {
+                        "distill_layerwise_amplitude": layerwise_amplitude,
+                        "distill_layerwise_direction": layerwise_direction,
+                        "distill_layerwise_total": layerwise_total,
+                        "distill_layerwise_token_cosine": 1.0 - layerwise_direction,
+                        "distill_layerwise_weight": self.accelerator.unwrap_model(
+                            self.model
+                        ).effective_layerwise_weight(),
+                    }
+                )
+                if "layerwise_alignment_count" in values:
+                    logs.update(
+                        {
+                            "distill_layerwise_alignment_blank_layer": mean(
+                                "layerwise_alignment_blank_layer", "layerwise_alignment"
+                            ),
+                            "distill_layerwise_alignment_entropy": mean(
+                                "layerwise_alignment_entropy", "layerwise_alignment"
+                            ),
+                            "distill_layerwise_alignment_max_probability": mean(
+                                "layerwise_alignment_max_probability", "layerwise_alignment"
+                            ),
+                        }
+                    )
+            if "patch_relation_sum" in values:
+                relation = mean("patch_relation")
+                logs["distill_patch_relation"] = relation
+                logs["distill_total"] += (
+                    self.accelerator.unwrap_model(self.model).patch_relation_weight * relation
+                )
+            if "attention_kl_sum" in values:
+                attention_kl = mean("attention_kl")
+                logs["distill_attention_kl"] = attention_kl
+                logs["distill_total"] += (
+                    self.accelerator.unwrap_model(self.model).attention_distill_weight
+                    * attention_kl
+                )
+            if "value_relation_kl_sum" in values:
+                value_relation_kl = mean("value_relation_kl")
+                logs["distill_value_relation_kl"] = value_relation_kl
+                logs["distill_total"] += (
+                    self.accelerator.unwrap_model(self.model).value_relation_distill_weight
+                    * value_relation_kl
+                )
             self._component_accumulator = {}
         self._log_feature_snapshot_to_wandb()
         # Skip VLMTrainer's caption-specific reducer; retain standard Trainer logging.

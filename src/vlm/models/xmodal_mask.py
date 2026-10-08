@@ -57,6 +57,74 @@ def build_base_mask(attn2d: Tensor) -> Tensor:
     return (causal.unsqueeze(0) & keep.unsqueeze(1)).unsqueeze(1)
 
 
+def build_image_encoder_mask(
+    attn2d: Tensor,
+    image_block_ids: Tensor,
+    *,
+    text_reads_image: bool,
+) -> Tensor:
+    """Image rows read only their own image; optionally isolate text from image.
+
+    ``text_reads_image=True`` is the original image_encoder behavior. False is
+    its delayed-fusion prefix: ordinary text rows retain causal text-to-text
+    edges but every text-query -> image-key edge is removed. Image rows are
+    unchanged, so ARM-C representation building is identical in both phases.
+    """
+    base = build_base_mask(attn2d)
+    query_blocks = image_block_ids.unsqueeze(2)
+    key_blocks = image_block_ids.unsqueeze(1)
+    image_queries = query_blocks.ge(0)
+    image_keys = key_blocks.ge(0)
+    same_image = image_queries & image_keys & query_blocks.eq(key_blocks)
+    text_mask = base
+    if not text_reads_image:
+        text_to_image = ~image_queries & image_keys
+        text_mask = base & ~text_to_image.unsqueeze(1)
+    return torch.where(image_queries.unsqueeze(1), same_image.unsqueeze(1), text_mask)
+
+
+def build_delayed_vision_mask(attn2d: Tensor, image_block_ids: Tensor) -> Tensor:
+    """Keep stock causal edges except text-query -> image-key reads.
+
+    This is the pre-entry mask for an external encoder feature whose sequence
+    slots are reserved from layer 1 but whose rows remain identity-held until a
+    later decoder layer. Unlike ``image_encoder`` it adds no bidirectional image
+    edges, so layers at and after the entry boundary retain the ordinary external
+    VLM attention contract.
+    """
+    base = build_base_mask(attn2d)
+    query_blocks = image_block_ids.unsqueeze(2)
+    key_blocks = image_block_ids.unsqueeze(1)
+    text_to_image = query_blocks.lt(0) & key_blocks.ge(0)
+    return base & ~text_to_image.unsqueeze(1)
+
+
+def build_internal_query_mask(
+    attn2d: Tensor, image_block_ids: Tensor, query_block_ids: Tensor
+) -> Tensor:
+    """Image-local writer, persistent query memory, causal query-only reader.
+
+    Queries read only their own image and query block, never caption/prompt
+    text. Text reads preceding query/text rows but never raw image rows. Thus
+    neither bidirectional query mixing nor cached decoding leaks future text.
+    """
+    base = build_base_mask(attn2d)
+    image = image_block_ids.ge(0)
+    query = query_block_ids.ge(0)
+    same_image = image_block_ids[:, :, None].eq(image_block_ids[:, None, :])
+    query_image = query_block_ids[:, :, None].eq(image_block_ids[:, None, :])
+    same_query = query_block_ids[:, :, None].eq(query_block_ids[:, None, :])
+    image_edges = image[:, None, :] & same_image
+    query_edges = (image[:, None, :] & query_image) | (query[:, None, :] & same_query)
+    text_edges = base[:, 0] & ~image[:, None, :]
+    allowed = torch.where(
+        image[:, :, None],
+        image_edges,
+        torch.where(query[:, :, None], query_edges, text_edges),
+    )
+    return (allowed & attn2d.bool()[:, None, :]).unsqueeze(1)
+
+
 def build_cross_modal_mask(
     attn2d: Tensor,
     image_block_ids: Tensor | None,
@@ -75,6 +143,10 @@ def build_cross_modal_mask(
                     question-text key columns (prefix & not image). The
                     LAYER windowing happens at install time (the windowed
                     layers get this mask, the rest get build_base_mask).
+    image_bidir   - patch query rows attend every patch key carrying the same
+                    non-negative image-block id. All other edges remain causal.
+    image_encoder - image query rows attend only patch keys from the same image,
+                    bidirectionally; ordinary text rows remain causal.
 
     `query_block_ids` (>=0 at BREEN learnable-query rows) excludes those rows
     from the img2q_window question-text key set — they are learnable queries,
@@ -96,40 +168,114 @@ def build_cross_modal_mask(
             # so prefix & ~is_img would wrongly count them as question text.
             q_text = q_text & ~query_block_ids.ge(0)
         extra = is_img.unsqueeze(2) & q_text.unsqueeze(1)
+    elif mode == "image_bidir":
+        if image_block_ids is None:
+            raise ValueError("image_bidir needs image_block_ids")
+        query_blocks = image_block_ids.unsqueeze(2)
+        key_blocks = image_block_ids.unsqueeze(1)
+        extra = query_blocks.ge(0) & key_blocks.ge(0) & query_blocks.eq(key_blocks)
+    elif mode == "image_encoder":
+        if image_block_ids is None:
+            raise ValueError("image_encoder needs image_block_ids")
+        return build_image_encoder_mask(attn2d, image_block_ids, text_reads_image=True)
     else:
         raise ValueError(f"unknown cross_modal_mask mode: {mode!r}")
     return base | extra.unsqueeze(1)
 
 
+def cappa_predictor_mask(labels: Tensor, ignore_index: int = -100) -> Tensor:
+    """Rows predicting supervised NEXT tokens, including the caption read token."""
+    predictors = torch.zeros_like(labels, dtype=torch.bool)
+    predictors[:, :-1] = labels[:, 1:].ne(ignore_index)
+    return predictors
+
+
 def build_cappa_parallel_mask(
-    attn2d: Tensor,
+    attention_mask: Tensor,
     labels: Tensor,
     parallel_ex: Tensor,
     ignore_index: int = IGNORE_INDEX_DEFAULT,
+    *,
+    full_attention: bool = False,
 ) -> Tensor:
-    """(B, 1, L, L) bool, True = attend, for CapPa parallel decoding (nepacap F3,
-    arXiv:2306.07915). For samples flagged in `parallel_ex` (B,) bool, the supervised
-    caption region (labels != ignore_index) is made NON-causal: a caption query row
-    attends the CONTEXT keys (image + prompt = non-caption, non-pad) and ITSELF only,
-    never other caption tokens — so every caption token is predicted in parallel from
-    the image + prompt alone. Context (image/prompt) query rows stay causal. Samples
-    NOT flagged get the plain causal+padding base mask (normal autoregressive). Every
-    row keeps its diagonal so a padded/empty query row is never all-False (SDPA
-    returns NaN for an all-masked row)."""
-    keep = attn2d.bool()  # (B, L) non-pad
+    """Compose CapPa parallel caption decoding with a 2D or existing 4D mask.
+
+    With full_attention=True, use shifted predictor rows and full masked-text
+    attention. Otherwise preserve the historical self-only behavior below.
+
+    ``attention_mask`` may be a standard (B, L) padding mask or an already-built
+    (B, 1, L, L) bool mask such as ``image_encoder``. For selected examples,
+    supervised caption query rows retain only the CONTEXT edges already permitted by
+    the base mask plus their diagonal; caption-to-caption edges are removed. This is
+    important for native ARM-C: CapPa must not erase either bidirectional image-image
+    attention or a layer's text-to-image isolation policy. Non-caption query rows and
+    unselected examples remain byte-identical to the supplied base mask.
+    """
+    if attention_mask.dim() == 2:
+        keep = attention_mask.bool()
+        base = build_base_mask(attention_mask)
+    elif attention_mask.dim() == 4:
+        if attention_mask.dtype != torch.bool or attention_mask.shape[1] != 1:
+            raise ValueError("CapPa requires a (B, 1, L, L) bool 4D attention mask")
+        base = attention_mask
+        # A key is valid iff at least one query row can read it. All local 4D mask
+        # builders remove padded key columns, so this exactly recovers key padding.
+        keep = base.any(dim=-2).squeeze(1)
+    else:
+        raise ValueError("CapPa requires a 2D padding mask or 4D bool attention mask")
+
     bsz, seq_len = keep.shape
-    causal = torch.ones(seq_len, seq_len, dtype=torch.bool, device=keep.device).tril()
-    base = causal.unsqueeze(0) & keep.unsqueeze(1)  # (B, L, L) causal + key-padding
-    answer = labels.ne(ignore_index) & keep  # (B, L) supervised caption region
-    context = keep & ~answer  # (B, L) image + prompt + delimiters (non-answer, non-pad)
-    eye = torch.eye(seq_len, dtype=torch.bool, device=keep.device)
-    # Caption query rows -> context keys + self (parallel; no answer<->answer edges).
-    ans_rows = answer.unsqueeze(2) & (context.unsqueeze(1) | eye.unsqueeze(0))  # (B,L,L)
-    # Context query rows -> base causal.
-    ctx_rows = context.unsqueeze(2) & base
-    cappa = ctx_rows | ans_rows | eye.unsqueeze(0)  # diagonal guards padded rows
-    out = torch.where(parallel_ex.view(bsz, 1, 1), cappa, base)  # per-example select
-    return out.unsqueeze(1)
+    answer = labels.ne(ignore_index) & keep
+    if full_attention:
+        # Masked predictor positions communicate bidirectionally, as in the
+        # paper. No ground-truth caption key (including the unused terminal
+        # input) is exposed. Keep image/prompt policies and unselected AR intact.
+        predictors = cappa_predictor_mask(labels, ignore_index) & keep
+        context = keep & ~answer & ~predictors
+        queries = predictors[:, None, :, None]
+        keys = predictors[:, None, None, :]
+        parallel = torch.where(queries, (base & context[:, None, None, :]) | keys, base)
+        return torch.where(parallel_ex[:, None, None, None], parallel, base)
+    context_keys = (~answer & keep).unsqueeze(1).unsqueeze(1)
+    answer_rows = answer.unsqueeze(1).unsqueeze(-1)
+    eye = torch.eye(seq_len, dtype=torch.bool, device=keep.device).view(1, 1, seq_len, seq_len)
+    # Preserve the base mask's cross-modal policy while removing answer-key edges.
+    parallel_mask = torch.where(answer_rows, (base & context_keys) | eye, base) | eye
+    return torch.where(parallel_ex.view(bsz, 1, 1, 1), parallel_mask, base)
+
+
+def caption_block_layout(
+    labels: Tensor, end_token_ids: list[int], selected: Tensor, ignore_index: int = -100
+) -> tuple[Tensor, Tensor]:
+    """Group PREDICTOR rows, not target rows; restart at each boundary input.
+
+    A punctuation label at t is predicted by h[t-1]. Its own input at t is
+    replaced by a constant newline and starts the next block, predicting t+1.
+    Merely masking from t+1 leaks the previous block through h[t].
+    """
+    supervised = labels.ne(ignore_index)
+    ends = torch.isin(labels, labels.new_tensor(end_token_ids)) & supervised
+    starts = torch.zeros_like(supervised)
+    starts[:, :-1] = ends[:, :-1] & supervised[:, 1:]
+    starts &= selected[:, None]
+    groups = starts.long().cumsum(-1).masked_fill(~supervised, -1)
+    return groups, starts
+
+
+def build_caption_block_mask(base: Tensor, groups: Tensor, selected: Tensor) -> Tensor:
+    """Intersect every layer's causal/image policy with isolated text blocks.
+
+    Prefix/image queries never read caption keys, so they cannot become an
+    indirect communication channel. Unselected full-caption rows are untouched.
+    """
+    if base.ndim == 2:
+        base = build_base_mask(base)
+    if base.ndim != 4 or base.dtype != torch.bool:
+        raise ValueError("caption blocks require a 2D padding or 4D bool mask")
+    query = groups[:, :, None]
+    key = groups[:, None, :]
+    allowed = key.lt(0) | (query.ge(0) & query.eq(key))
+    return torch.where(selected[:, None, None, None], base & allowed[:, None], base)
 
 
 def build_generation_mask(prefix_mask: Tensor, image_mask: Tensor) -> Tensor:
@@ -164,11 +310,9 @@ from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 
 
 def sdpa_xmodal_forward(module, query, key, value, attention_mask, **kwargs):
-    """Stock SDPA, but a layer can carry its own 4D mask override
-    (module._xmodal_mask, stashed by the model before the decoder runs). The
-    shape guard makes decode steps (q_len 1) fall back to the passed-in
-    causal row automatically, so generation needs no per-step bookkeeping."""
+    """Stock SDPA plus per-layer prefill and delayed-fusion decode masks."""
     override = getattr(module, "_xmodal_mask", None)
+    used_override = False
     if (
         override is not None
         and attention_mask is not None
@@ -176,6 +320,41 @@ def sdpa_xmodal_forward(module, query, key, value, attention_mask, **kwargs):
         and override.shape[-1] == attention_mask.shape[-1]
     ):
         attention_mask = override
+        used_override = True
+    # On cached decode the full prefill override no longer shape-matches, but
+    # early-layer text rows must remain unable to read the cached image keys.
+    # Extend the stashed prefill image columns with False for newly decoded text.
+    blocked = getattr(module, "_xmodal_blocked_image_keys", None)
+    if not used_override and blocked is not None:
+        batch = int(query.shape[0])
+        if blocked.shape[0] != batch:
+            if batch % blocked.shape[0] != 0:
+                raise ValueError(
+                    "delayed-fusion image-key mask batch does not divide attention batch"
+                )
+            blocked = blocked.repeat_interleave(batch // blocked.shape[0], dim=0)
+        key_len = int(key.shape[-2])
+        if blocked.shape[-1] > key_len:
+            raise ValueError("delayed-fusion image-key mask is longer than the KV cache")
+        blocked = torch.nn.functional.pad(blocked, (0, key_len - blocked.shape[-1])).view(
+            batch, 1, 1, key_len
+        )
+        if attention_mask is None:
+            # Stock SDPA elides the explicit causal mask for unpadded decode.
+            # Recreate it before removing image columns; for the usual q_len=1
+            # step this is an all-True row over the complete KV cache.
+            query_len = int(query.shape[-2])
+            past_len = key_len - query_len
+            query_pos = torch.arange(query_len, device=query.device) + past_len
+            key_pos = torch.arange(key_len, device=query.device)
+            causal = (key_pos[None, :] <= query_pos[:, None])[None, None]
+            attention_mask = causal.expand(batch, 1, query_len, key_len) & ~blocked
+        elif attention_mask.dtype == torch.bool:
+            attention_mask = attention_mask & ~blocked
+        else:
+            attention_mask = attention_mask.masked_fill(
+                blocked, torch.finfo(attention_mask.dtype).min
+            )
     return sdpa_attention_forward(module, query, key, value, attention_mask, **kwargs)
 
 

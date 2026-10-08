@@ -1,0 +1,31 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-c-transplant
+  - _self_
+
+# One-time reader entry at 1-based layer K=16. Image rows use the trained
+# Stage-1 writer through layers 1..15; layer 16 onward is ordinary shared Qwen.
+# A zero-init residual map after layer 15 supplies one explicit, trainable
+# coordinate handoff without retaining visual experts in the reader stack.
+visual_expert:
+  enabled: true
+  ffn: true
+  dual_ffn: false
+  norm: true
+  attention: false
+  layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  init_from_text: false
+  gate: false
+
+visual_residual_bridge:
+  enabled: true
+  layer: 15
+
+vision_distill_transplant:
+  checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-w02-fixed/checkpoint-12520
+
+cross_modal_mask:
+  mode: image_encoder
+  window: [1, 28]
+  text_fusion_start_layer: 16
+
+name: qwen3-0.6b-siglip2-naflex-arm-c-copy-k16-handoff

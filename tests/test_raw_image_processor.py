@@ -6,6 +6,7 @@ gemma4_unified's reference behavior.
 """
 
 import importlib.util
+import json
 import pathlib
 
 import pytest
@@ -43,6 +44,7 @@ _m = _load_module()
 RawImageProcessor = _m.RawImageProcessor
 convert_image_to_patches = _m.convert_image_to_patches
 get_aspect_ratio_preserving_size = _m.get_aspect_ratio_preserving_size
+prepare_siglip2_naflex_image = _m.prepare_siglip2_naflex_image
 
 
 # (width, height, budget) -> (target_w, target_h, expected_tokens)
@@ -120,6 +122,126 @@ def test_variable_aspect_batch():
     out = proc.preprocess(images)
     assert out["num_patches_per_image"] == [266, 264]
     assert out["pixel_values"][0].shape[0] != out["pixel_values"][1].shape[0]
+
+
+@pytest.mark.parametrize(
+    "size,expected_shape", [((1200, 800), [13, 19]), ((300, 400), [18, 14])]
+)
+def test_patch16_dynamic_raw_processor_matches_siglip2_naflex_geometry_and_order(
+    size, expected_shape
+):
+    image = PIL_Image.new("RGB", size, color=(12, 34, 56))
+    shared = prepare_siglip2_naflex_image(image, 256)
+    proc = RawImageProcessor(patch_size=16, pooling_kernel_size=1, max_soft_tokens=256)
+    output = proc.preprocess(image)
+    valid = shared["pixel_attention_mask"]
+    assert shared["spatial_shapes"].tolist() == expected_shape
+    assert proc.get_target_size(size[1], size[0]) == (
+        expected_shape[0] * 16,
+        expected_shape[1] * 16,
+    )
+    assert proc.get_num_patches(size[1], size[0]) == int(valid.sum())
+    assert torch.equal(output["pixel_values"][0], shared["pixel_patches"][valid])
+    assert torch.equal(output["image_position_ids"][0], shared["image_position_ids"][valid])
+
+
+@pytest.mark.parametrize("size", [(100, 100), (160, 80), (80, 160)])
+def test_explicit_resize_protocols_have_pinned_dynamic_geometry(size):
+    naflex = RawImageProcessor(
+        patch_size=16, pooling_kernel_size=1, max_soft_tokens=196
+    )
+    legacy = RawImageProcessor(
+        patch_size=16,
+        pooling_kernel_size=1,
+        max_soft_tokens=196,
+        resize_protocol=RawImageProcessor.LEGACY_RESIZE,
+    )
+    h, w = size[1], size[0]
+    if size == (100, 100):
+        assert legacy.get_num_patches(h, w) == 169
+        assert naflex.get_num_patches(h, w) == 196
+    else:
+        assert naflex.get_target_size(h, w) != legacy.get_target_size(h, w)
+        assert naflex.get_num_patches(h, w) <= 196
+        assert legacy.get_num_patches(h, w) <= 196
+
+
+def test_resize_protocol_is_saved_and_reloaded(tmp_path):
+    proc = RawImageProcessor(
+        patch_size=16,
+        pooling_kernel_size=1,
+        max_soft_tokens=196,
+        resize_protocol=RawImageProcessor.LEGACY_RESIZE,
+    )
+    proc.save_pretrained(tmp_path)
+    saved = json.loads((tmp_path / "preprocessor_config.json").read_text())
+    assert saved["resize_protocol"] == RawImageProcessor.LEGACY_RESIZE
+    loaded = RawImageProcessor.from_pretrained(tmp_path)
+    assert loaded.resize_protocol == RawImageProcessor.LEGACY_RESIZE
+    assert loaded.get_num_patches(100, 100) == 169
+
+
+def test_naflex_override_rejects_incompatible_geometry():
+    with pytest.raises(ValueError, match="requires dynamic"):
+        RawImageProcessor(
+            patch_size=16,
+            pooling_kernel_size=2,
+            resize_protocol=RawImageProcessor.SIGLIP2_NAFLEX_RESIZE,
+        )
+
+
+def test_square_padding_gives_fixed_grid_and_preserves_mean_colored_bars():
+    mean = [0.48145466, 0.4578275, 0.40821073]
+    proc = RawImageProcessor(
+        patch_size=16,
+        pooling_kernel_size=1,
+        max_soft_tokens=196,
+        pad_to_square=True,
+        square_pad_value=mean,
+    )
+    out = proc.preprocess(PIL_Image.new("RGB", (320, 160), color=(255, 0, 0)))
+    patches = out["pixel_values"][0]
+    positions = out["image_position_ids"][0]
+
+    assert patches.shape == (196, 16 * 16 * 3)
+    assert positions[-1].tolist() == [13, 13]
+    # Top-left lies wholly in the square-padding bar (allow uint8 rounding).
+    pixel = patches[0].reshape(16, 16, 3)[0, 0]
+    assert torch.allclose(pixel, torch.tensor(mean), atol=1 / 255)
+
+
+def test_square_crop_gives_fixed_grid_and_removes_outer_content():
+    proc = RawImageProcessor(
+        patch_size=16, pooling_kernel_size=1, max_soft_tokens=196, crop_to_square=True
+    )
+    image = PIL_Image.new("RGB", (320, 160), color=(0, 255, 0))
+    # Outer quarters are red and should be excluded by the centered 160x160 crop.
+    array = np.asarray(image).copy()
+    array[:, :80] = [255, 0, 0]
+    array[:, 240:] = [255, 0, 0]
+    out = proc.preprocess(PIL_Image.fromarray(array))
+    patches = out["pixel_values"][0]
+
+    assert patches.shape == (196, 16 * 16 * 3)
+    assert patches[:, 0::3].max().item() < 0.01
+    assert patches[:, 1::3].min().item() > 0.99
+
+
+def test_explicit_fixed_grid_avoids_budget_rounding_to_13():
+    proc = RawImageProcessor(
+        patch_size=16,
+        pooling_kernel_size=1,
+        max_soft_tokens=196,
+        fixed_grid_size=14,
+        crop_to_square=True,
+    )
+    # This size historically rounded the nominal sqrt(196) budget to 208px.
+    out = proc.preprocess(PIL_Image.new("RGB", (300, 200), color=(1, 2, 3)))
+    assert out["pixel_values"][0].shape == (196, 16 * 16 * 3)
+    positions = out["image_position_ids"][0]
+    assert positions.shape == (196, 2)
+    assert positions[0].tolist() == [0, 0]
+    assert positions[-1].tolist() == [13, 13]
 
 
 def test_arbitrary_budget_allowed():

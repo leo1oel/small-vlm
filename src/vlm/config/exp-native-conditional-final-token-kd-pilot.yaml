@@ -1,0 +1,33 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-caption-full
+  - _self_
+
+# Same finished native source for CE+retention control and CE+retention+KL.
+# Fresh optimizer/data schedule, not resume of the finished cosine schedule.
+model:
+  final_token_distill:
+    enabled: true
+    teacher_checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667
+    weight: 1.0
+    loss_chunk_size: 64
+
+trainer:
+  from_pretrained: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-single-pass-output-readers-20260831/conditional-image-reader-full/checkpoint-22667
+  resume_from_checkpoint: null
+  max_steps: 1000
+  warmup_steps: 30
+  lr_scheduler_type: cosine
+  learning_rate:
+    language_model_learning_rate: 1e-5
+    connector_learning_rate: 1e-5
+    visual_encoder_learning_rate: 1e-5
+    default_lr: 1e-5
+  save_steps: 500
+  milestone_save_steps: [2, 3, 100, 500, 1000]
+  save_total_limit: 5
+  run_name: native-conditional-final-token-kd-pilot
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-final-token-kd-20260905/kd/pilot
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

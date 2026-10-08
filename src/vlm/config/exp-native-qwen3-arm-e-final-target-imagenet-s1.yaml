@@ -1,0 +1,15 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-imagenet-s1
+  - _self_
+
+model:
+  visual_distill:
+    layerwise_target: final
+
+trainer:
+  run_name: arm-e-final-target-stage1
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/stage1-layer-target-20260916/final-target/full
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

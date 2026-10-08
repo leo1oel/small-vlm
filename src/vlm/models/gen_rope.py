@@ -10,12 +10,15 @@ spatial neighbours are close in rotary space.
 Design (minimal-intrusion): this module REPLACES `model.rotary_emb`. When called
 with a plain (B,L) position_ids — text / understanding / any non-generation
 forward — it is BIT-IDENTICAL to the stock Qwen3RotaryEmbedding (it reuses the
-base module's inv_freq + attention_scaling, and equal-axis MRoPE reduces exactly
-to 1D). For generation, `forward_generation` stashes a (3,B,L) position tensor
-(t,h,w axes) on `_mrope_positions`; the prefix tokens get equal axes (1D) and the
-image block gets distinct h/w coordinates, giving them true 2D spatial RoPE.
-The interleaving (apply_interleaved_mrope) spreads each axis across the frequency
-spectrum so h and w are isotropic. mrope_section sums to head_dim//2.
+base module's inv_freq + attention_scaling when they are materialized, and
+equal-axis MRoPE reduces exactly to 1D). Under Transformers' meta-device loading,
+the stock buffer is not materialized yet; in that case this module deterministically
+rebuilds it from the stock rotary class/config before first use. For generation,
+`forward_generation` stashes a (3,B,L) position tensor (t,h,w axes) on
+`_mrope_positions`; the prefix tokens get equal axes (1D) and the image block gets
+distinct h/w coordinates, giving them true 2D spatial RoPE. The interleaving
+(apply_interleaved_mrope) spreads each axis across the frequency spectrum so h
+and w are isotropic. mrope_section sums to head_dim//2.
 """
 
 from __future__ import annotations
@@ -35,10 +38,24 @@ def default_mrope_section(d2: int) -> list[int]:
 
 
 class Gen2DRotaryEmbedding(nn.Module):
+    inv_freq: Tensor
+
     def __init__(self, base_rotary: nn.Module, mrope_section: list[int] | None = None) -> None:
         super().__init__()
-        # Reuse the stock module's exact frequencies -> guaranteed 1D identity.
-        self.register_buffer("inv_freq", base_rotary.inv_freq.clone(), persistent=False)
+        # Keep enough non-tensor construction state to recover from Transformers'
+        # meta-device loading path. Cloning a meta inv_freq and then calling
+        # to_empty() produces uninitialized memory; the old implementation did
+        # exactly that, so every load used different garbage frequencies.
+        self._base_rotary_cls = type(base_rotary)
+        self._base_rotary_config = getattr(base_rotary, "config", None)
+        inv_freq = base_rotary.inv_freq.clone()
+        self._inv_freq_needs_initialization = inv_freq.device.type == "meta"
+        # Unlike stock Qwen's derivable non-persistent cache, this replacement is
+        # part of the VLM's forward state. Persist it so future checkpoints are
+        # self-contained and auditable; old checkpoints fall back to the
+        # deterministic config reconstruction below.
+        self.register_buffer("inv_freq", inv_freq, persistent=True)
+        self.inv_freq = inv_freq
         self.attention_scaling: float = float(getattr(base_rotary, "attention_scaling", 1.0))
         d2 = int(self.inv_freq.shape[0])
         self.mrope_section = list(mrope_section) if mrope_section else default_mrope_section(d2)
@@ -46,6 +63,47 @@ class Gen2DRotaryEmbedding(nn.Module):
             raise ValueError(f"mrope_section {self.mrope_section} must sum to head_dim//2={d2}")
         # Set by forward_generation (try/finally) to inject (3,B,L) positions.
         self._mrope_positions: Tensor | None = None
+
+    def _initialize_inv_freq(self, device: torch.device) -> None:
+        """Materialize the stock RoPE frequencies deterministically on ``device``.
+
+        This intentionally reconstructs through the original rotary class rather
+        than duplicating Qwen's formula, so configured linear/dynamic/YaRN/etc.
+        rope variants keep the same initialization contract as Transformers.
+        """
+        if self._base_rotary_config is None:
+            raise RuntimeError(
+                "cannot initialize 2D RoPE after meta-device loading because the "
+                "base rotary module did not expose its config"
+            )
+        reference = self._base_rotary_cls(self._base_rotary_config, device=device)
+        inv_freq = reference.inv_freq.detach().clone()
+        if inv_freq.shape != self.inv_freq.shape:
+            raise RuntimeError(
+                "reconstructed RoPE frequency shape changed from "
+                f"{tuple(self.inv_freq.shape)} to {tuple(inv_freq.shape)}"
+            )
+        self.inv_freq = inv_freq
+        self.attention_scaling = float(getattr(reference, "attention_scaling", 1.0))
+        self._inv_freq_needs_initialization = False
+
+    def _ensure_inv_freq_initialized(self, x: Tensor) -> None:
+        if not self._inv_freq_needs_initialization:
+            return
+        device = self.inv_freq.device if self.inv_freq.device.type != "meta" else x.device
+        self._initialize_inv_freq(device)
+
+    def _save_to_state_dict(
+        self, destination: dict[str, Tensor], prefix: str, keep_vars: bool
+    ) -> None:
+        # A direct Transformers caller may save an old checkpoint immediately
+        # after loading it, before either our load entry point or forward runs.
+        # Never serialize the to_empty allocation in that case.
+        # Transformers also calls state_dict() while constructing the model on
+        # meta to enumerate expected keys; leave that shape-only tensor alone.
+        if self._inv_freq_needs_initialization and self.inv_freq.device.type != "meta":
+            self._initialize_inv_freq(self.inv_freq.device)
+        super()._save_to_state_dict(destination, prefix, keep_vars)
 
     def apply_interleaved_mrope(self, freqs: Tensor) -> Tensor:
         """freqs (3, B, L, d2) -> (B, L, d2). Interleave t/h/w across bands
@@ -61,6 +119,7 @@ class Gen2DRotaryEmbedding(nn.Module):
 
     @torch.no_grad()
     def forward(self, x: Tensor, position_ids: Tensor) -> tuple[Tensor, Tensor]:
+        self._ensure_inv_freq_initialized(x)
         pos = self._mrope_positions if self._mrope_positions is not None else position_ids
         if pos.ndim == 2:  # (B,L) -> equal axes -> exactly 1D
             pos = pos[None, ...].expand(3, pos.shape[0], -1)
@@ -75,6 +134,26 @@ class Gen2DRotaryEmbedding(nn.Module):
             cos = emb.cos() * self.attention_scaling
             sin = emb.sin() * self.attention_scaling
         return cos.to(dtype=x.dtype), sin.to(dtype=x.dtype)
+
+
+def initialize_mrope_frequencies(model: nn.Module) -> int:
+    """Materialize every meta-constructed 2D RoPE in a loaded model.
+
+    ``forward`` also performs this check as a safety net for direct Transformers
+    callers. Load entry points should call this helper so a model is already in a
+    valid, saveable state before its first forward.
+    """
+    initialized = 0
+    for module in model.modules():
+        if not isinstance(module, Gen2DRotaryEmbedding):
+            continue
+        if not module._inv_freq_needs_initialization:
+            continue
+        if module.inv_freq.device.type == "meta":
+            raise RuntimeError("cannot initialize 2D RoPE while the model is still on meta device")
+        module._initialize_inv_freq(module.inv_freq.device)
+        initialized += 1
+    return initialized
 
 
 def build_mrope_position_ids(
@@ -97,3 +176,67 @@ def build_mrope_position_ids(
     pos[1, 0, prefix_len:] = prefix_len + (k // grid_w)
     pos[2, 0, prefix_len:] = prefix_len + (k % grid_w)
     return pos.expand(3, batch, total).contiguous()
+
+
+def build_mixed_mrope_position_ids(
+    position_ids: Tensor | None,
+    image_block_ids: Tensor,
+    image_position_ids: list[Tensor],
+) -> Tensor:
+    """Overlay raw-patch 2D coordinates on ordinary text position IDs.
+
+    ``image_position_ids`` contains one ``(num_patches, 2)`` coordinate tensor
+    per global image ID. ``image_block_ids`` maps each spliced sequence position
+    to that image ID (or ``-1`` for text/padding).
+    """
+    if image_block_ids.ndim != 2:
+        raise ValueError(
+            "image_block_ids must have shape (batch, sequence), got "
+            f"{tuple(image_block_ids.shape)}"
+        )
+    batch_size, seq_len = image_block_ids.shape
+    device = image_block_ids.device
+    if position_ids is None:
+        scalar = torch.arange(seq_len, device=device, dtype=torch.long).expand(batch_size, -1)
+    else:
+        scalar = position_ids.to(device=device, dtype=torch.long)
+        if scalar.ndim == 1:
+            scalar = scalar.unsqueeze(0).expand(batch_size, -1)
+        if scalar.shape != image_block_ids.shape:
+            raise ValueError(
+                "position_ids and image_block_ids must have the same shape, got "
+                f"{tuple(scalar.shape)} and {tuple(image_block_ids.shape)}"
+            )
+
+    mixed = scalar.unsqueeze(0).expand(3, -1, -1).clone()
+    for batch_idx in range(batch_size):
+        for image_id in image_block_ids[batch_idx].unique().tolist():
+            if image_id < 0:
+                continue
+            if image_id >= len(image_position_ids):
+                raise ValueError(
+                    f"image block ID {image_id} has no coordinate tensor "
+                    f"(only {len(image_position_ids)} provided)"
+                )
+            sequence_positions = torch.nonzero(
+                image_block_ids[batch_idx] == image_id, as_tuple=False
+            ).flatten()
+            coords = torch.as_tensor(
+                image_position_ids[image_id], device=device, dtype=torch.long
+            )
+            if coords.ndim != 2 or coords.shape[1] != 2:
+                raise ValueError(
+                    "each image_position_ids tensor must have shape (num_patches, 2), got "
+                    f"{tuple(coords.shape)} for image {image_id}"
+                )
+            if coords.shape[0] != sequence_positions.numel():
+                raise ValueError(
+                    f"image {image_id} has {sequence_positions.numel()} spliced tokens but "
+                    f"{coords.shape[0]} coordinates"
+                )
+            anchor = scalar[batch_idx, sequence_positions[0]]
+            mixed[0, batch_idx, sequence_positions] = anchor
+            # RawImageProcessor coordinates are (x, y); MRoPE axes are (t, h, w).
+            mixed[1, batch_idx, sequence_positions] = anchor + coords[:, 1]
+            mixed[2, batch_idx, sequence_positions] = anchor + coords[:, 0]
+    return mixed

@@ -1,0 +1,14 @@
+defaults:
+  - exp-native-caption-structure-full
+  - _self_
+
+model:
+  language_model:
+    plain_caption_read_token: true
+  source_routed_attention:
+    conditional_separate_sources: true
+    conditional_reuse_visual_q: true
+
+trainer:
+  run_name: reuse-visual-q-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/reuse-visual-reader-20260907/q/full

@@ -1,0 +1,27 @@
+defaults:
+  - _self_
+
+# Encoder-backed control using the Stage-1 Arm-E image transformer as a
+# standalone tower. Image rows use the learned visual Q/K/V/O siblings inside
+# the tower; its projected patch tokens then enter an ordinary Qwen reader.
+language_model:
+  hf_name: Qwen/Qwen3-0.6B
+  max_seq_length: 4096
+
+visual_encoder:
+  # SigLIP2 remains the processor/geometry source. ``armc_checkpoint`` is the
+  # historical generic Stage-1-tower field retained for config compatibility.
+  hf_name: google/siglip2-so400m-patch16-naflex
+  armc_checkpoint: ${oc.env:ARME_ENCODER_CHECKPOINT,/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520}
+  output_layer: -1
+  use_cls_token: false
+  use_all_tokens: true
+
+connector:
+  name: mlp_2_gelu
+  type: mlp
+
+audio:
+  enabled: false
+
+name: qwen3-0.6b-arm-e-encoder

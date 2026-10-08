@@ -1,0 +1,19 @@
+defaults:
+  - exp-e1234-caption-matched
+  - override model: qwen3-0.6b-siglip2-naflex-fully-shared-transplant
+  - _self_
+
+model:
+  language_model:
+    plain_caption_terminal: eos
+  vision_distill_transplant:
+    checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-a/checkpoint-12520
+    continue_distillation: true
+    continue_distillation_all_layers: false
+    continue_distillation_exact_readout: false
+    distillation_weight: 1.0
+    freeze_visual_ffn: false
+
+trainer:
+  run_name: e2-full-trunk-caption-matched
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e1234-completion-20260923/e2-full-trunk

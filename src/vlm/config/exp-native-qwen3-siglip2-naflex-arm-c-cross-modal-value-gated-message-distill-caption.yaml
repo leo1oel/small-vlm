@@ -1,0 +1,53 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Follow-up to the strict rank-8 image-message readout. Preserve the complete
+# Stage-1 image pathway exactly, but add one positive scalar per decoder layer
+# around the full text-query <- image-value message. The 28 log-gates use a
+# dedicated LR so amplitude can traverse the observed 0.2x--20x mismatch while
+# the existing low-rank adapters continue learning message direction slowly.
+model:
+  cross_modal_value_adapter:
+    enabled: true
+    rank: 8
+    alpha: 8
+    gated: true
+  vision_distill_transplant:
+    continue_distillation: true
+    distillation_weight: 0.0
+  language_anchor:
+    enabled: false
+  attention_routing_distill:
+    enabled: true
+    teacher_checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-arm-c-encoder-1m/checkpoint-22667
+    weight: 10.0
+    max_queries_per_sample: 16
+    huber_delta: 1.0
+    message_weight: 1.0
+    message_amplitude_weight: 1.0
+    logit_weight: 0.0
+
+dataset:
+  caption_text_mode: full
+
+trainer:
+  from_pretrained: ${oc.env:VLM_CROSS_MODAL_VALUE_GATED_BASE_CKPT}
+  cross_modal_value_adapter_only: true
+  max_steps: 300
+  save_steps: 50
+  milestone_save_steps: [50, 100, 200, 300]
+  warmup_steps: 10
+  lr_scheduler_type: constant_with_warmup
+  learning_rate:
+    language_model_learning_rate: 1e-4
+    connector_learning_rate: 1e-4
+    visual_encoder_learning_rate: 1e-4
+    cross_modal_value_gate_learning_rate: 1e-2
+    default_lr: 1e-4
+  run_name: native-qwen3-arm-c-cross-modal-value-gated-message-distill-300
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-cross-modal-value-gated-message-distill-300
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-cross-modal-value-gated-message-distill-300/hydra

@@ -10,10 +10,9 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p "${OUT_ROOT}" "${LOG_ROOT}"
 
 steps=()
-for ((step = 313; step <= 6000; step += 313)); do
+for ((step = 625; step <= 12500; step += 625)); do
   steps+=("${step}")
 done
-steps+=(6000)
 
 for step in "${steps[@]}"; do
   checkpoint="${RUN_DIR}/checkpoint-${step}"

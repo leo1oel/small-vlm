@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-imagenet-s1
+  - _self_
+
+# Dataset-adaptive valid-patch statistics: standardize prediction and target
+# symmetrically inside the 0.9 cosine + 0.1 Smooth-L1 loss while retaining the
+# projector output in raw SigLIP2 coordinates for fidelity metrics and reuse.
+model:
+  visual_distill:
+    teacher_stats_mode: online_symmetric
+    teacher_stats_momentum: 0.99
+    teacher_stats_eps: 1e-6
+
+trainer:
+  run_name: arm-c-copy-online-standardized/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-online-standardized
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-online-standardized/hydra

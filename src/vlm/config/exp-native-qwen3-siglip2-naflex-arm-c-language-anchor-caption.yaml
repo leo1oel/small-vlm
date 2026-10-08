@@ -1,0 +1,32 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Phase 2 of the falsifiable residual-basis experiment. Start from the proven
+# language-anchor checkpoint, remove the anchor loss entirely, and run the same
+# ordinary full-finetune caption CE + continued SigLIP2 retention objective as
+# the integrated baseline. Any grounding gain is therefore attributable to the
+# prealigned initialization rather than an inference-time adapter.
+model:
+  language_anchor:
+    enabled: false
+  vision_distill_transplant:
+    continue_distillation: true
+    distillation_weight: 1.0
+
+dataset:
+  caption_text_mode: full
+
+trainer:
+  from_pretrained: ${oc.env:VLM_LANGUAGE_ANCHOR_CKPT}
+  visual_alignment_only: false
+  visual_alignment_preserve_layers: 0
+  max_steps: 1000
+  save_steps: 1000
+  milestone_save_steps: [100, 200, 500, 1000]
+  run_name: native-qwen3-arm-c-language-anchor-then-caption-1000
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-language-anchor-then-caption-1000
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-language-anchor-then-caption-1000/hydra

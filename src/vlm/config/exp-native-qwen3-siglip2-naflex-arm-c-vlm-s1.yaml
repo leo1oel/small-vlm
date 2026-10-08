@@ -1,0 +1,29 @@
+defaults:
+  - sft-transplant-recap-caption
+  - override model: qwen3-0.6b-siglip2-naflex-arm-c-transplant
+  - _self_
+
+# Caption-only continuation after pure Stage-1 distillation, using the same
+# encoder-recap-clean-v1 records and gpt_caption field as the agreed +CE arm.
+# This is full VLM adaptation: text trunk, patch projection, and C visual
+# FFN/norm train; there is no teacher, distillation loss, or external encoder.
+dataset:
+  # Local manifest-indexed copy: 705 tar shards / 7,046,382 image-caption
+  # records. Avoids Azure reads while preserving the publication shard order.
+  wds_path: /gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1
+  num_workers: 8
+  # 24k passed a short probe but a rare long-sequence bucket reached 139 GiB
+  # at production step 175. 16k is the full-distribution-safe budget.
+  batch_token_budget: 16000
+
+trainer:
+  attn_implementation: sdpa_xmodal
+  # Dynamic 16k batches measured ~59 images/global step; 17k steps therefore
+  # target ~1.00M images. W&B samples_seen remains the exact exposure ledger.
+  max_steps: 17000
+  run_name: native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-siglip2-naflex-arm-c-1m
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-siglip2-naflex-arm-c-1m/hydra

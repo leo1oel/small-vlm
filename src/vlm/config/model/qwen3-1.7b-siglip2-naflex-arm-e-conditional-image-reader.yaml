@@ -1,0 +1,13 @@
+defaults:
+  - qwen3-1.7b-siglip2-naflex-arm-e-attn-copy-transplant
+  - _self_
+
+# One mixed softmax accumulates [V, I_image*V, I_image]. The normalized image
+# message receives one zero-initialized independent O per layer and is added
+# only to text-query rows. No query gate and no second QK/softmax are used.
+source_routed_attention:
+  mode: conditional_image_reader
+  conditional_query_gate: false
+  conditional_preserve_image_mass: false
+
+name: qwen3-1.7b-siglip2-naflex-arm-e-conditional-image-reader

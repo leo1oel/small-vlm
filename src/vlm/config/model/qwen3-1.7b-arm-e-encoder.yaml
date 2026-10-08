@@ -1,0 +1,27 @@
+defaults:
+  - _self_
+
+# Same-source external control: the completed Qwen3-1.7B Arm-E Stage-1 image
+# transformer remains a standalone trainable tower. Its output patch tokens go
+# through an MLP connector into an ordinary Qwen3-1.7B language model.
+language_model:
+  hf_name: Qwen/Qwen3-1.7B
+  # The 1.7B cache is weight-only; all Qwen3 sizes share this tokenizer.
+  tokenizer_hf_name: Qwen/Qwen3-0.6B
+  max_seq_length: 4096
+
+visual_encoder:
+  hf_name: google/siglip2-so400m-patch16-naflex
+  armc_checkpoint: ${oc.env:ARME_ENCODER_CHECKPOINT,/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b/checkpoint-12520}
+  output_layer: -1
+  use_cls_token: false
+  use_all_tokens: true
+
+connector:
+  name: mlp_2_gelu
+  type: mlp
+
+audio:
+  enabled: false
+
+name: qwen3-1.7b-arm-e-encoder

@@ -1,0 +1,12 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader
+  - _self_
+
+# Keep the image contribution under the original mixed-softmax mass. QK decides
+# whether/how strongly each text query reads the image; the zero-init independent
+# O learns only how to write that evidence into the language residual stream.
+source_routed_attention:
+  conditional_query_gate: false
+  conditional_preserve_image_mass: true
+
+name: qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader-mass-preserving

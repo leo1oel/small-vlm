@@ -1,0 +1,86 @@
+defaults:
+  - cfg
+  - model: qwen3-0.6b-vision-distill-transplant
+  - trainer: finetune
+  - inference: default
+  - dataset: energon-bee-stage2-wds
+  - override hydra/job_logging: rich
+  - _self_
+
+# Functionality test for the pretrained LLM-as-vision-encoder transplant. This
+# is full-parameter caption SFT, not another visual-distillation run: Qwen3's
+# pretrained arm supplies decoder layers 0..11 + the raw-patch projection, then
+# all 28 LM layers and the connector are optimized on the cleaned Azure recaps.
+
+dataset:
+  name: encoder-recap-clean-v1-caption
+  wds_path: yiming/encoder-recap-clean-v1
+  conversation_kind: caption
+  strip_empty_think: false
+  image_position: keep
+  shuffle_buffer_size: 2000
+  # Effective post-splice length: 196 native image rows + GPT caption tokens.
+  # The observed caption p50/p95/p99 are 362/576/662 Qwen tokens.
+  length_buckets: [512, 768, 1024, 1536]
+  # 128k and 64k OOMed immediately; 32k passed a three-step probe but a rare
+  # long-sequence bucket OOMed at production step 822. Halve once more so the
+  # production default is safe across the full bucket distribution.
+  batch_token_budget: 16000
+  max_samples_per_sequence: 100
+  num_workers: 8
+
+trainer:
+  # Plain caption preprocessing emits only <image> -> gpt_caption and masks all
+  # image rows. It deliberately avoids supervising Qwen role delimiters.
+  version: plain
+  # Qwen3-0.6B fits comfortably without parameter sharding. DDP avoids ZeRO
+  # overhead and lets the token-budget probe spend H200 memory on useful batch.
+  deepspeed: null
+  attn_implementation: sdpa_xmodal
+  bf16: true
+  fp16: false
+  tf32: true
+  gradient_checkpointing: false
+  optim: adamw_torch_fused
+  loss_chunk_size: 1024
+  torch_compile: false
+  ddp_timeout: 7200
+  # Energon owns rank sharding, shuffling, and token-bucket batching; the
+  # map-style HF modality sampler inherited from trainer/finetune is invalid.
+  group_by_modality_length: false
+
+  per_device_train_batch_size: 256 # nominal; token-budget bucketing owns this
+  gradient_accumulation_steps: 1
+  max_steps: 10000
+  warmup_steps: 0.03
+  lr_scheduler_type: cosine
+  learning_rate:
+    language_model_learning_rate: 2e-5
+    connector_learning_rate: 2e-5
+    visual_encoder_learning_rate: 2e-5
+    default_lr: 2e-5
+  weight_decay:
+    language_model_weight_decay: 0.0
+    connector_weight_decay: 0.0
+    visual_encoder_weight_decay: 0.0
+    default_wd: 0.0
+
+  # Full resumable checkpoints, retained at every requested 1k-step milestone.
+  save_steps: 1000
+  save_total_limit: null
+  save_only_model: false
+  milestone_save_steps: [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
+  logging_steps: 1
+  include_num_input_tokens_seen: non_padding
+  report_to: wandb
+  run_name: pretrained/caption-sft
+  output_dir: /gpfs/scrubbed/jiawei/vision-transplant-caption/encoder-recap-clean-v1
+
+hydra:
+  job:
+    chdir: true
+  job_logging:
+    root:
+      level: INFO
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-transplant-caption/encoder-recap-clean-v1/hydra

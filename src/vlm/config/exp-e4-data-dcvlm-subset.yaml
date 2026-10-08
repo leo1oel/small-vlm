@@ -1,0 +1,25 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# The pinned local 1,000-shard subset used by the existing source controls.
+dataset:
+  name: e4-dcvlm-subset-vision-distill
+  type: dcvlm_wds
+  path: null
+  folders: null
+  wds_path: /gpfs/scrubbed/jiawei/datasets/dcvlm-baseline-200b/shards/000
+  task: vision_distill
+  conversation_kind: auto
+  shuffle_buffer_size: 1000
+  num_workers: 8
+
+trainer:
+  dataloader_num_workers: 0
+  dataloader_prefetch_factor: null
+  run_name: e4-data-arm-e-final-only-dcvlm-subset-12520
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e4-data-dcvlm-subset-arm-e-final-only-12520
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e4-data-dcvlm-subset-arm-e-final-only-12520/hydra

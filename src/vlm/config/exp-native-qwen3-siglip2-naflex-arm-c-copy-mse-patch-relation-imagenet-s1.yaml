@@ -1,0 +1,17 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-mse-imagenet-s1
+  - _self_
+
+# Raw-coordinate per-patch MSE remains the anchor. The auxiliary compares the
+# student/teacher cosine Gram matrices within each image over valid NaFlex rows.
+model:
+  visual_distill:
+    patch_relation_weight: 0.05
+
+trainer:
+  run_name: arm-c-copy-mse-patch-relation-w005/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-mse-patch-relation
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-mse-patch-relation/hydra

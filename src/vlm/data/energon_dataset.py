@@ -52,6 +52,7 @@ import fcntl
 import functools
 import hashlib
 import io
+import json
 import logging
 import os
 import re
@@ -69,7 +70,7 @@ from PIL import Image
 
 from ..config import validate_dataset_config
 from ..models.gen_image import make_position_ids, pixels_to_patches
-from ..models.image_processing_raw import RawImageProcessor
+from ..models.image_processing_raw import RawImageProcessor, prepare_siglip2_naflex_image
 from .data_arguments import DataArguments
 from .dataset import (
     MEDIA_PLACEHOLDER_MARK_L,
@@ -79,6 +80,7 @@ from .dataset import (
     check_audio_template_supported,
     inject_missing_media_tokens,
     inject_query_placeholders,
+    is_siglip2_image_processor,
     load_audio_frames,
     make_dummy_audio_frames,
     make_dummy_image_entry,
@@ -192,7 +194,11 @@ def _bootstrap_env() -> None:
     # multi-line log records through the rich formatter onto a shared FS,
     # measurable overhead on the media-fetch hot path. Errors still raise
     # (and log at WARNING+), so nothing actionable is lost.
-    logging.getLogger("azure").setLevel(logging.WARNING)
+    # Some MSC/Azure dependencies install their own DEBUG levels, bypassing
+    # the root INFO policy. urllib3 request lines include the SAS query string,
+    # so suppress them both for throughput and to keep credentials out of logs.
+    for logger_name in ("azure", "urllib3", "filelock", "multistorageclient"):
+        logging.getLogger(logger_name).setLevel(logging.WARNING)
     _patch_msc_poisoned_file_hang()
     _patch_msc_cold_lock_path()
     cache_dir = os.environ.setdefault(
@@ -819,6 +825,23 @@ _ROLE_MAP = {"user": "human", "human": "human", "assistant": "gpt", "gpt": "gpt"
 # to every assistant turn. Only a whitespace-bodied block is boilerplate —
 # real reasoning content must never be stripped.
 _EMPTY_THINK_RE = re.compile(r"^<think>\s*</think>\s*")
+_FIRST_SENTENCE_RE = re.compile(r"^.*?[.!?](?=\s|$)", re.DOTALL)
+
+
+def concise_caption(text: str, max_words: int = 32) -> str:
+    """Keep one visually dense leading sentence, deterministically word-capped."""
+    if max_words <= 0:
+        raise ValueError(f"caption_max_words must be positive, got {max_words}")
+    normalized = " ".join(text.split())
+    if not normalized:
+        return normalized
+    match = _FIRST_SENTENCE_RE.match(normalized)
+    sentence = match.group(0) if match is not None else normalized
+    words = sentence.split()
+    if len(words) <= max_words:
+        return sentence
+    shortened = " ".join(words[:max_words]).rstrip(".,;:!?-")
+    return shortened + "."
 
 
 def _marked_media_placeholder(token: str) -> str:
@@ -838,6 +861,11 @@ def messages_to_conversations(messages: list[dict], data_args: DataArguments) ->
     literal '<image>'/'<audio>' QUOTED inside user text cannot be mistaken for a
     real media position; inject_missing_media_tokens unwraps the marks back to a
     plain token (and neutralizes the quoted literals)."""
+    caption_mode = str(data_args.caption_text_mode)
+    if caption_mode not in ("full", "first_sentence"):
+        raise ValueError(
+            f"caption_text_mode must be 'full' or 'first_sentence', got {caption_mode!r}"
+        )
     conversations = []
     for msg in messages:
         role = msg.get("role") or msg.get("from")
@@ -863,6 +891,8 @@ def messages_to_conversations(messages: list[dict], data_args: DataArguments) ->
         mapped_role = _ROLE_MAP.get(role, role)
         if data_args.strip_empty_think and mapped_role == "gpt":
             text = _EMPTY_THINK_RE.sub("", text)
+        if mapped_role == "gpt" and caption_mode == "first_sentence":
+            text = concise_caption(text, int(data_args.caption_max_words))
         conversations.append({"from": mapped_role, "value": text})
     return conversations
 
@@ -893,6 +923,95 @@ def _media_feature_token_ids(data_args: DataArguments) -> dict[str, int]:
     return tokens
 
 
+def caption_target_key(
+    labels: torch.Tensor,
+    ignore_index: int = -100,
+    images: list[tuple] | list[torch.Tensor] | None = None,
+) -> str:
+    """Content-address one caption target exactly as seen by the loss.
+
+    The key deliberately uses token IDs and preprocessed image tensors rather
+    than sample IDs: the snapshot generator consumes ordinary collated batches
+    (which do not expose IDs), and the training encoder can reproduce the same
+    key before replacing the target.
+    """
+    target = labels[labels.ne(ignore_index)].detach().to(device="cpu", dtype=torch.int64)
+    if target.numel() == 0:
+        raise ValueError("cannot key a caption with no supervised target tokens")
+    digest = hashlib.sha256(target.numpy().tobytes())
+    for image in images or []:
+        tensor = image[0] if isinstance(image, tuple) else image
+        tensor = tensor.detach().to(device="cpu").contiguous()
+        digest.update(str(tuple(tensor.shape)).encode())
+        digest.update(str(tensor.dtype).encode())
+        digest.update(tensor.numpy().tobytes())
+    return digest.hexdigest()
+
+
+def load_caption_token_overrides(path: str | None) -> dict[str, list[int]]:
+    """Load a fixed student-prefix snapshot, rejecting ambiguous duplicates."""
+    if path is None:
+        return {}
+    source = Path(path)
+    if not source.is_file():
+        raise FileNotFoundError(f"caption token override snapshot not found: {source}")
+    overrides: dict[str, list[int]] = {}
+    with source.open(encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            token_ids = [int(token_id) for token_id in row["token_ids"]]
+            if not token_ids or any(token_id < 0 for token_id in token_ids):
+                raise ValueError(
+                    f"{source}:{line_number} has invalid generated token_ids: {token_ids!r}"
+                )
+            keys = []
+            if row.get("sample_id") is not None:
+                keys.append(f"id:{row['sample_id']}")
+            if row.get("target_key") is not None:
+                keys.append(f"target:{row['target_key']}")
+            if not keys:
+                raise ValueError(
+                    f"{source}:{line_number} has neither sample_id nor target_key"
+                )
+            for key in keys:
+                previous = overrides.get(key)
+                if previous is not None and previous != token_ids:
+                    raise ValueError(
+                        f"{source}:{line_number} maps {key} to conflicting snapshots"
+                    )
+                overrides[key] = token_ids
+    if not overrides:
+        raise ValueError(f"caption token override snapshot is empty: {source}")
+    return overrides
+
+
+def apply_caption_token_override(
+    input_ids: torch.Tensor,
+    labels: torch.Tensor,
+    token_ids: list[int],
+    ignore_index: int = -100,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Replace the supervised caption while preserving the exact prompt prefix."""
+    supervised = labels.ne(ignore_index).nonzero(as_tuple=True)[0]
+    if supervised.numel() == 0:
+        raise ValueError("cannot override a sample with no supervised caption")
+    first = int(supervised[0])
+    # Caption targets are one contiguous suffix in the plain-caption template.
+    if not bool(labels[first:].ne(ignore_index).all()):
+        raise ValueError("caption token override requires a contiguous supervised suffix")
+    replacement = torch.tensor(token_ids, dtype=input_ids.dtype, device=input_ids.device)
+    new_input_ids = torch.cat((input_ids[:first], replacement))
+    new_labels = torch.cat(
+        (
+            torch.full_like(labels[:first], ignore_index),
+            replacement.to(dtype=labels.dtype, device=labels.device),
+        )
+    )
+    return new_input_ids, new_labels
+
+
 class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass]
     """Runs the full per-sample preprocessing in the DataLoader workers and
     collates with the SAME collator as the local-json path, so the loader
@@ -908,6 +1027,9 @@ class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass
         self.tokenizer: Any = processor.tokenizer
         self.image_processor: Any = processor.image_processor
         self.data_args: DataArguments = data_args
+        self.caption_token_overrides = load_caption_token_overrides(
+            data_args.caption_token_override_path
+        )
         self.collator: Any = DataCollatorForSupervisedDataset(
             tokenizer=self.tokenizer,
             ignore_index=data_args.ignore_index,
@@ -927,7 +1049,7 @@ class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass
         if isinstance(self.image_processor, RawImageProcessor):
             return [process_raw_image(im, self.image_processor) for im in pil_images]
         aspect = self.data_args.image_aspect_ratio
-        if len(pil_images) > 1:
+        if len(pil_images) > 1 and not is_siglip2_image_processor(self.image_processor):
             aspect = "pad"
         return [process_classic_image(im, self.image_processor, aspect) for im in pil_images]
 
@@ -978,6 +1100,22 @@ class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass
 
         has_media = bool(images) or bool(audios)
         out = preprocess([conversations], self.tokenizer, self.data_args, has_image=has_media)
+        if self.caption_token_overrides:
+            key = caption_target_key(out["labels"][0], self.data_args.ignore_index, images)
+            replacement = self.caption_token_overrides.get(f"id:{sample.__key__}")
+            if replacement is None:
+                replacement = self.caption_token_overrides.get(f"target:{key}")
+            if replacement is None and self.data_args.caption_token_override_required:
+                raise ValueError(
+                    f"sample {sample.__key__} is absent from the required caption prefix snapshot"
+                )
+            if replacement is not None:
+                out["input_ids"][0], out["labels"][0] = apply_caption_token_override(
+                    out["input_ids"][0],
+                    out["labels"][0],
+                    replacement,
+                    self.data_args.ignore_index,
+                )
         data_dict = {
             "input_ids": out["input_ids"][0],
             "labels": out["labels"][0],
@@ -1028,8 +1166,10 @@ class VisionDistillTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBas
             rows.append(
                 (
                     prepared["pixel_patches"],
-                    prepared["teacher_images"],
-                    prepared["image_position_ids"],
+                    prepared["teacher_patches"],
+                    prepared["pixel_attention_mask"],
+                    prepared["spatial_shapes"],
+                    prepared["mrope_coords"],
                 )
             )
         return {
@@ -1044,28 +1184,18 @@ class VisionDistillTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBas
             raise ValueError("vision_distill batch contains no images")
         return {
             "pixel_patches": torch.stack([row[0] for row in rows]),
-            "teacher_images": torch.stack([row[1] for row in rows]),
-            "image_position_ids": torch.stack([row[2] for row in rows]),
+            "teacher_patches": torch.stack([row[1] for row in rows]),
+            "pixel_attention_mask": torch.stack([row[2] for row in rows]),
+            "spatial_shapes": torch.stack([row[3] for row in rows]),
+            "mrope_coords": torch.stack([row[4] for row in rows]),
         }
 
 
-def prepare_vision_distill_image(image: Image.Image) -> dict[str, torch.Tensor]:
-    """Apply the shared deterministic native16 Stage-1 image contract."""
-    image = image.convert("RGB")
-    side = min(image.size)
-    left = (image.width - side) // 2
-    top = (image.height - side) // 2
-    image = image.crop((left, top, left + side, top + side)).resize(
-        (224, 224), Image.Resampling.BICUBIC
-    )
-    pixels = torch.from_numpy(np.asarray(image, dtype=np.float32).copy()).div_(255.0)
-    patches = pixels.reshape(14, 16, 14, 16, 3).permute(0, 2, 1, 3, 4).reshape(196, 768)
-    xy = torch.stack((torch.arange(196) % 14, torch.arange(196) // 14), dim=-1)
-    return {
-        "pixel_patches": patches,
-        "teacher_images": pixels.permute(2, 0, 1),
-        "image_position_ids": xy,
-    }
+def prepare_vision_distill_image(
+    image: Image.Image, max_num_patches: int = 256
+) -> dict[str, torch.Tensor]:
+    """Compatibility entrypoint for the shared SigLIP2 NaFlex contract."""
+    return prepare_siglip2_naflex_image(image, max_num_patches)
 
 
 def effective_sample_length(data_dict: dict, data_args: DataArguments) -> int:
@@ -1093,6 +1223,11 @@ def effective_sample_length(data_dict: dict, data_args: DataArguments) -> int:
             # encoder-free 4-tuple: per-image patch rows are in the entry
             if entry[3] == "image":
                 image_rows += int(entry[0].shape[0])
+        elif len(entry) == 5:
+            # SigLIP2 NaFlex 5-tuple: count only real packed patches, not the
+            # right-padding up to max_num_patches.
+            if entry[4] == "image":
+                image_rows += int(entry[1].sum())
         elif entry[2] == "image":
             # classic 3-tuple (CLIP/SigLIP/DINO): fixed splice width per image
             image_rows += int(data_args.image_soft_tokens or 0)

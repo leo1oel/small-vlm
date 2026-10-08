@@ -1,0 +1,16 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-mse-imagenet-s1
+  - _self_
+
+# Per-target online symmetric standardization for final and mapped layerwise MSE.
+model:
+  visual_distill:
+    teacher_stats_mode: online_symmetric
+
+trainer:
+  run_name: visual-attention-copy-layerwise-online-standardized-mse/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-online-standardized-mse
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-online-standardized-mse/hydra

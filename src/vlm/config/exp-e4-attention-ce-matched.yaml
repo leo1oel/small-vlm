@@ -1,0 +1,11 @@
+defaults:
+  - exp-e1234-caption-matched
+  - _self_
+
+model:
+  vision_distill_transplant:
+    continue_distillation: false
+
+trainer:
+  run_name: e4-attention-ce-matched
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e1234-completion-20260923/e4-ce

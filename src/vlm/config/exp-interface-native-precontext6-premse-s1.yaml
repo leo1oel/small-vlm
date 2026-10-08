@@ -1,0 +1,12 @@
+defaults:
+  - exp-interface-native-precontext2-premse-s1
+  - _self_
+
+# Joint capacity/objective-placement arm: six fresh native blocks directly match
+# the validated 768-wide teacher cut. No deeper CLIP blocks are retained.
+model:
+  connector:
+    pre_context_depth: 6
+
+trainer:
+  run_name: interface-native-precontext6-premse-s1

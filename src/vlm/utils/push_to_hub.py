@@ -230,6 +230,7 @@ def _copy_from_models(pretrained_path: Path) -> list[Path]:
         "gen_rope.py": models_dir / "gen_rope.py",
         "visual_distill.py": models_dir / "visual_distill.py",
         "gen_perceptual.py": models_dir / "gen_perceptual.py",
+        "final_token_distill.py": models_dir / "final_token_distill.py",
     }
 
     console.print(

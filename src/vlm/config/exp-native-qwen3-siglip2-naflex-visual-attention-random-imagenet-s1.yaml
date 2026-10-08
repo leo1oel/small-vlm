@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# Freeze the pretrained Qwen text path and train independent image-token
+# q/k/v/o projections initialized with Qwen's N(0, initializer_range) rule.
+# All other settings inherit the standard final-only 10-epoch ImageNet contract.
+model:
+  visual_distill:
+    visual_attention_initialization: random
+
+trainer:
+  run_name: visual-attention-random-final/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-random-final
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-random-final/hydra

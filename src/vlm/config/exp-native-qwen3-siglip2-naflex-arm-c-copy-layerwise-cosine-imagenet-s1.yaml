@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-layerwise-imagenet-s1
+  - _self_
+
+# Match the successful 27-layer, weight-0.2 control exactly, changing only the
+# final and intermediate feature objective from 0.9 cosine + 0.1 Smooth-L1 to
+# pure cosine. Together with the final-only arm, this isolates whether the
+# amplitude term matters specifically under deep supervision.
+model:
+  visual_distill:
+    amplitude_weight: 0.0
+    direction_weight: 1.0
+
+trainer:
+  run_name: arm-c-copy-layerwise-cosine-w02/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-cosine
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-cosine/hydra

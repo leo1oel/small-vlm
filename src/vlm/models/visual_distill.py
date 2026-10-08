@@ -62,6 +62,7 @@ CLIP_IMAGE_MEAN: tuple[float, float, float] = (0.48145466, 0.4578275, 0.40821073
 CLIP_IMAGE_STD: tuple[float, float, float] = (0.26862954, 0.26130258, 0.27577711)
 
 DISTILL_METHODS: tuple[str, ...] = (
+    "siglip2_final",
     "repa",
     "eve",
     "vora",
@@ -69,7 +70,47 @@ DISTILL_METHODS: tuple[str, ...] = (
     "relational",
     "vae",
     "breen",
+    "interface",
+    "preinterface",
+    "preinterface_blocks",
 )
+
+
+def siglip2_distill_loss_sums(
+    student: Tensor,
+    teacher: Tensor,
+    *,
+    beta: float = 0.001,
+    amplitude_loss: str = "smooth_l1",
+    valid_mask: Tensor | None = None,
+    cosine_eps: float = 1.0e-3,
+) -> dict[str, Tensor]:
+    """Unreduced Stage-1 SigLIP2 objective components.
+
+    This is shared by the image-only Stage-1 trainer and caption-time continued
+    distillation so the retention arm cannot silently change the objective's
+    normalization, cosine floor, or padding policy.
+    """
+    student_float = student.float()
+    teacher_float = teacher.float()
+    if valid_mask is None:
+        valid_mask = torch.ones(student.shape[:2], dtype=torch.bool, device=student.device)
+    valid = valid_mask.bool()
+    student_valid = student_float[valid]
+    teacher_valid = teacher_float[valid]
+    cosine = F.cosine_similarity(student_valid, teacher_valid, dim=-1, eps=cosine_eps)
+    if amplitude_loss == "smooth_l1":
+        amplitude_sum = F.smooth_l1_loss(student_valid, teacher_valid, beta=beta, reduction="sum")
+    elif amplitude_loss == "mse":
+        amplitude_sum = F.mse_loss(student_valid, teacher_valid, reduction="sum")
+    else:
+        raise ValueError("amplitude_loss must be smooth_l1 or mse")
+    return {
+        "amplitude_sum": amplitude_sum,
+        "amplitude_count": student_float.new_tensor(student_valid.numel()),
+        "direction_sum": (1.0 - cosine).sum(),
+        "direction_count": student_float.new_tensor(cosine.numel()),
+    }
 
 
 def resolve_distill_layers(method: str, layers_cfg: list[int] | None, num_layers: int) -> list[int]:
@@ -81,7 +122,14 @@ def resolve_distill_layers(method: str, layers_cfg: list[int] | None, num_layers
     ~0.3-depth layer; vora the first half (block-wise); softdepth every
     intermediate layer as the selection pool.
     """
-    if method in ("eve", "breen"):
+    if method in (
+        "siglip2_final",
+        "eve",
+        "breen",
+        "interface",
+        "preinterface",
+        "preinterface_blocks",
+    ):
         return []
     if layers_cfg:
         layers = sorted({int(k) for k in layers_cfg})
@@ -108,6 +156,7 @@ def reconstruct_image_from_patches(
     out_size: int,
     src_mean: list[float] | None,
     src_std: list[float] | None,
+    square_pad_value: tuple[float, float, float] | None = None,
 ) -> Tensor:
     """Lossless inverse of RawImageProcessor: raw patches -> (3, out_size,
     out_size) RGB in [0,1], resized for the teacher.
@@ -130,6 +179,15 @@ def reconstruct_image_from_patches(
         std = torch.tensor(src_std, device=img.device).view(3, 1, 1)
         img = img * std + mean
     img = img.clamp(0.0, 1.0)
+    if square_pad_value is not None and img.shape[-2] != img.shape[-1]:
+        height, width = img.shape[-2:]
+        side = max(height, width)
+        padded = torch.tensor(square_pad_value, device=img.device, dtype=img.dtype).view(3, 1, 1)
+        padded = padded.expand(3, side, side).clone()
+        top = (side - height) // 2
+        left = (side - width) // 2
+        padded[:, top : top + height, left : left + width] = img
+        img = padded
     img = F.interpolate(
         img.unsqueeze(0), size=(out_size, out_size), mode="bicubic", align_corners=False
     ).squeeze(0)
@@ -150,13 +208,17 @@ class VisualDistillTeacher(nn.Module):
         kind: str,
         name: str,
         out_size: int = 224,
+        interface_checkpoint: str | None = None,
         output_layer: int = -1,
+        revision: str | None = None,
+        model: nn.Module | None = None,
     ) -> None:
         super().__init__()
         self.kind: str = kind
         self.name: str = name
         self.out_size: int = out_size
         self.output_layer: int = output_layer
+        self.interface_connector: nn.Module | None = None
         if kind == "clip":
             from transformers import CLIPVisionModel
 
@@ -164,14 +226,19 @@ class VisualDistillTeacher(nn.Module):
             self.feature_dim: int = int(self.model.config.hidden_size)
             self.num_blocks: int = int(self.model.config.num_hidden_layers)
             mean, std = CLIP_IMAGE_MEAN, CLIP_IMAGE_STD
-        elif kind == "siglip":
+        elif kind in ("siglip", "siglip2"):
             # SigLIP: the native models' MOST-predictable target per the
             # predictivity probe (R² ~0.5-0.65 vs CLIP ~0.31-0.47) — the
             # data-optimal dense teacher. No CLS token (mean-pool head), so all
             # last_hidden_state rows are patch tokens. Norm = [-1, 1] (mean/std .5).
-            from transformers import SiglipVisionModel
+            if kind == "siglip2":
+                from transformers import Siglip2VisionModel
 
-            self.model = SiglipVisionModel.from_pretrained(name)
+                self.model = model or Siglip2VisionModel.from_pretrained(name, revision=revision)
+            else:
+                from transformers import SiglipVisionModel
+
+                self.model = model or SiglipVisionModel.from_pretrained(name, revision=revision)
             self.feature_dim = int(self.model.config.hidden_size)
             self.num_blocks = int(self.model.config.num_hidden_layers)
             mean, std = (0.5, 0.5, 0.5), (0.5, 0.5, 0.5)
@@ -189,6 +256,35 @@ class VisualDistillTeacher(nn.Module):
         self.model.eval()
         for p in self.model.parameters():
             p.requires_grad = False
+        if interface_checkpoint is not None:
+            if kind != "clip":
+                raise ValueError("interface_checkpoint requires a CLIP teacher")
+            from pathlib import Path
+
+            from safetensors import safe_open
+
+            weights = Path(interface_checkpoint) / "model.safetensors"
+            if not weights.is_file():
+                raise FileNotFoundError(f"interface teacher weights missing: {weights}")
+            prefix = "model.connector.projection_layer."
+            with safe_open(weights, framework="pt", device="cpu") as handle:
+                state = {
+                    key.removeprefix(prefix): handle.get_tensor(key)
+                    for key in handle.keys()
+                    if key.startswith(prefix)
+                }
+            if set(state) != {"0.weight", "0.bias", "2.weight", "2.bias"}:
+                raise ValueError(
+                    f"interface checkpoint has unexpected connector keys: {sorted(state)}"
+                )
+            hidden = int(state["0.weight"].shape[0])
+            connector = nn.Sequential(
+                nn.Linear(self.feature_dim, hidden), nn.GELU(), nn.Linear(hidden, hidden)
+            )
+            connector.load_state_dict(state)
+            connector.requires_grad_(False).eval()
+            self.interface_connector = connector
+            self.feature_dim = hidden
 
     def align_to(self, device: torch.device, dtype: torch.dtype) -> None:
         """Move the off-registry teacher only when its placement actually differs."""
@@ -208,14 +304,20 @@ class VisualDistillTeacher(nn.Module):
             # CLIP prepends a CLS token (drop it); SigLIP has none — all rows are
             # patch tokens. cls = 1 for clip, 0 for siglip.
             cls = 1 if self.kind == "clip" else 0
-            need_hidden = want_blocks or self.output_layer != -1
+            need_hidden = (
+                want_blocks or self.interface_connector is not None or self.output_layer != -1
+            )
             out = self.model(pixel_values=x, output_hidden_states=need_hidden)
             source = (
                 out.hidden_states[self.output_layer]
-                if self.output_layer != -1
+                if self.interface_connector is not None or self.output_layer != -1
                 else out.last_hidden_state
             )
             tok = source[:, cls:, :]
+            if self.interface_connector is not None:
+                tok = self.interface_connector(
+                    tok.to(next(self.interface_connector.parameters()).dtype)
+                )
             side = int(round(tok.shape[1] ** 0.5))
             grid = tok.reshape(tok.shape[0], side, side, tok.shape[-1])
             result: dict[str, Any] = {"grid": grid}
@@ -230,6 +332,103 @@ class VisualDistillTeacher(nn.Module):
         latent = self.model.encode(x).latent_dist.mean
         grid = latent.permute(0, 2, 3, 1).contiguous()
         return {"grid": grid}
+
+    @torch.no_grad()
+    def encode_naflex(
+        self, pixel_values: Tensor, pixel_attention_mask: Tensor, spatial_shapes: Tensor
+    ) -> Tensor:
+        """SigLIP2 NaFlex API: target is last_hidden_state, with no reshaping."""
+        if self.kind != "siglip2":
+            raise ValueError("encode_naflex requires kind='siglip2'")
+        out = self.model(
+            pixel_values=pixel_values,
+            pixel_attention_mask=pixel_attention_mask,
+            spatial_shapes=spatial_shapes,
+        )
+        return out.last_hidden_state
+
+    @torch.no_grad()
+    def encode_naflex_with_blocks(
+        self, pixel_values: Tensor, pixel_attention_mask: Tensor, spatial_shapes: Tensor
+    ) -> tuple[Tensor, tuple[Tensor, ...]]:
+        """Return the final post-LN target and all post-block, pre-final-LN states."""
+        if self.kind != "siglip2":
+            raise ValueError("encode_naflex_with_blocks requires kind='siglip2'")
+        out = self.model(
+            pixel_values=pixel_values,
+            pixel_attention_mask=pixel_attention_mask,
+            spatial_shapes=spatial_shapes,
+            output_hidden_states=True,
+        )
+        # hidden_states[0] is the embedding output; 1..N are post-block states.
+        blocks = tuple(out.hidden_states[1:])
+        if len(blocks) != int(self.model.config.num_hidden_layers):
+            raise RuntimeError("SigLIP2 hidden-state count disagrees with its configured depth")
+        return out.last_hidden_state, blocks
+
+    @staticmethod
+    def _head_averaged_relation(
+        left: Tensor,
+        right: Tensor,
+        valid: Tensor,
+        scale: float,
+    ) -> Tensor:
+        scores = torch.matmul(left, right.transpose(-2, -1)) * scale
+        scores = scores.masked_fill(~valid[:, None, None, :], torch.finfo(scores.dtype).min)
+        relation = scores.float().softmax(dim=-1).mean(dim=1).to(dtype=left.dtype)
+        return relation.masked_fill(~valid[..., None], 0)
+
+    @torch.no_grad()
+    def encode_naflex_with_relations(
+        self,
+        pixel_values: Tensor,
+        pixel_attention_mask: Tensor,
+        spatial_shapes: Tensor,
+        *,
+        include_values: bool,
+    ) -> tuple[Tensor, tuple[Tensor, ...], tuple[Tensor, ...] | None]:
+        """Return final features and per-block head-averaged QK/V relations.
+
+        Relations are probability distributions over key patches. Computing
+        them from saved block inputs leaves the teacher's ordinary SDPA forward
+        and immutable final-feature target unchanged.
+        """
+        if self.kind != "siglip2":
+            raise ValueError("encode_naflex_with_relations requires kind='siglip2'")
+        out = self.model(
+            pixel_values=pixel_values,
+            pixel_attention_mask=pixel_attention_mask,
+            spatial_shapes=spatial_shapes,
+            output_hidden_states=True,
+        )
+        inputs = out.hidden_states[:-1]
+        layers = tuple(self.model.encoder.layers)
+        if len(inputs) != len(layers):
+            raise RuntimeError("SigLIP2 hidden-state count disagrees with its configured depth")
+        valid = pixel_attention_mask.bool()
+        attention_relations = []
+        value_relations = []
+        for hidden, layer in zip(inputs, layers, strict=True):
+            attention = layer.self_attn
+            normalized = layer.layer_norm1(hidden)
+            shape = (*normalized.shape[:2], -1, int(attention.head_dim))
+            queries = attention.q_proj(normalized).view(shape).transpose(1, 2)
+            keys = attention.k_proj(normalized).view(shape).transpose(1, 2)
+            attention_relations.append(
+                self._head_averaged_relation(queries, keys, valid, float(attention.scale))
+            )
+            if include_values:
+                values = attention.v_proj(normalized).view(shape).transpose(1, 2)
+                value_relations.append(
+                    self._head_averaged_relation(
+                        values, values, valid, float(attention.head_dim) ** -0.5
+                    )
+                )
+        return (
+            out.last_hidden_state,
+            tuple(attention_relations),
+            tuple(value_relations) if include_values else None,
+        )
 
 
 def _proj_head(in_dim: int, out_dim: int, hidden: int, kind: str) -> nn.Module:
@@ -281,6 +480,7 @@ class VisualDistillHead(nn.Module):
         sigreg_dirs: int = 256,
         sigreg_knots: int = 17,
         sigreg_warmup_steps: int = 0,
+        interface_stats: str | None = None,
     ) -> None:
         super().__init__()
         self.method: str = method
@@ -315,7 +515,14 @@ class VisualDistillHead(nn.Module):
             # non-warmup checkpoints are unchanged.
             self.register_buffer("_ac_step", torch.zeros((), dtype=torch.long))
         hidden = head_hidden if head_hidden > 0 else llm_dim
-        if method == "breen":
+        if method == "interface" and interface_stats is not None:
+            self.interface_stats_path = interface_stats
+            self._load_interface_stats(llm_dim)
+        if method == "siglip2_final":
+            # Direct caption training, no Stage1: final post-norm image states
+            # predict the exact NaFlex teacher patches through a fresh readout.
+            self.proj = nn.Linear(llm_dim, teacher_dim)
+        elif method == "breen":
             # BREEN `norm_layer`: project the CLIP target UP to LLM-hidden
             # (LayerNorm(1024) -> Linear(1024 -> hidden, bias=False)); cosine is
             # taken in LLM-hidden space. No projection on the LLM (query) side —
@@ -324,7 +531,7 @@ class VisualDistillHead(nn.Module):
             self.norm_layer = nn.Sequential(
                 nn.LayerNorm(teacher_dim), nn.Linear(teacher_dim, llm_dim, bias=False)
             )
-        elif method == "relational":
+        elif method in ("relational", "interface", "preinterface", "preinterface_blocks"):
             self.proj = None  # dimension-free: align Gram matrices, no projection
         elif method == "vora":
             # One RMSNorm+Linear AuxHead per aligned block (VoRA: each early
@@ -362,6 +569,25 @@ class VisualDistillHead(nn.Module):
                 nn.Linear(teacher_dim, teacher_dim, bias=False),
             )
 
+    def _load_interface_stats(self, llm_dim: int) -> None:
+        stats = torch.load(self.interface_stats_path, map_location="cpu", weights_only=True)
+        mean, whitener = stats["mean"].float(), stats["whitener"].float()
+        if mean.shape != (llm_dim,) or whitener.shape[0] != llm_dim:
+            raise ValueError(
+                f"interface stats mismatch: mean={mean.shape}, whitener={whitener.shape}, "
+                f"expected input width {llm_dim}"
+            )
+        self.register_buffer("interface_mean", mean, persistent=True)
+        self.register_buffer("interface_whitener", whitener, persistent=True)
+
+    def init_interface_stats(self, device: torch.device) -> None:
+        """Fresh-build repair for base-checkpoint ``to_empty`` buffer garbage."""
+        if not hasattr(self, "interface_stats_path"):
+            return
+        self._load_interface_stats(int(self.interface_mean.shape[0]))
+        self.interface_mean = self.interface_mean.to(device)
+        self.interface_whitener = self.interface_whitener.to(device)
+
     def _align(self, pred: Tensor, target: Tensor) -> tuple[Tensor, Tensor]:
         """Per-token alignment loss + the bare cosine (for logging). pred/target
         are (M, C). cosine: 1 - cos; smoothl1: huber on raw vectors (vae)."""
@@ -389,7 +615,65 @@ class VisualDistillHead(nn.Module):
         cos = (p * t).sum(dim=-1)
         return (1.0 - cos).mean(), cos.mean()
 
-    def compute(self, samples: list[dict[str, Any]]) -> tuple[Tensor, dict[str, Tensor]]:
+    def feature_monitor_keys(self) -> list[str]:
+        """Cheap diagnostics computed from features already used by the loss."""
+        if self.method in ("relational", "vora", "preinterface_blocks", "breen"):
+            return []
+        return [
+            "distill_student_rms",
+            "distill_teacher_rms",
+            "distill_pool_cos",
+            "distill_student_spread",
+            "distill_teacher_spread",
+            "distill_student_diversity",
+            "distill_teacher_diversity",
+        ]
+
+    @torch.no_grad()
+    def _feature_monitors(self, preds: list[Tensor], targets: list[Tensor]) -> dict[str, Tensor]:
+        """Representation-health metrics with no extra model/teacher forward.
+
+        RMS is token-weighted. The remaining metrics are image-weighted: pooled
+        semantic agreement, centered feature spread, and a scale-free diversity
+        score ``1 - ||mean(unit_tokens)||²`` (zero for fully collapsed tokens).
+        """
+        if not preds:
+            return {}
+        device = preds[0].device
+        token_count = sum(int(pred.shape[0]) for pred in preds)
+        student_rms_sum = torch.zeros((), dtype=torch.float32, device=device)
+        teacher_rms_sum = torch.zeros_like(student_rms_sum)
+        pool_cos = torch.zeros_like(student_rms_sum)
+        student_spread = torch.zeros_like(student_rms_sum)
+        teacher_spread = torch.zeros_like(student_rms_sum)
+        student_diversity = torch.zeros_like(student_rms_sum)
+        teacher_diversity = torch.zeros_like(student_rms_sum)
+        for pred, target in zip(preds, targets, strict=True):
+            pred = torch.nan_to_num(pred.detach().float(), nan=0.0, posinf=0.0, neginf=0.0)
+            target = torch.nan_to_num(target.detach().float(), nan=0.0, posinf=0.0, neginf=0.0)
+            student_rms_sum += pred.square().mean(dim=-1).sqrt().sum()
+            teacher_rms_sum += target.square().mean(dim=-1).sqrt().sum()
+            pred_mean = pred.mean(dim=0)
+            target_mean = target.mean(dim=0)
+            pool_cos += F.cosine_similarity(pred_mean, target_mean, dim=0)
+            student_spread += (pred - pred_mean).square().mean().sqrt()
+            teacher_spread += (target - target_mean).square().mean().sqrt()
+            pred_unit = pred * torch.rsqrt(pred.square().sum(dim=-1, keepdim=True) + 1e-12)
+            target_unit = target * torch.rsqrt(target.square().sum(dim=-1, keepdim=True) + 1e-12)
+            student_diversity += 1.0 - pred_unit.mean(dim=0).square().sum()
+            teacher_diversity += 1.0 - target_unit.mean(dim=0).square().sum()
+        image_count = len(preds)
+        return {
+            "distill_student_rms": student_rms_sum / max(token_count, 1),
+            "distill_teacher_rms": teacher_rms_sum / max(token_count, 1),
+            "distill_pool_cos": pool_cos / image_count,
+            "distill_student_spread": student_spread / image_count,
+            "distill_teacher_spread": teacher_spread / image_count,
+            "distill_student_diversity": student_diversity / image_count,
+            "distill_teacher_diversity": teacher_diversity / image_count,
+        }
+
+    def compute(self, samples: list[dict[str, Any]], *, return_parts: bool = False) -> Any:
         """samples: per-image dicts. Each carries:
             'native': dict[layer_idx -> (m, d)] gathered LLM hidden at this
                       image's surviving patch positions (layer 0 key = final
@@ -399,11 +683,13 @@ class VisualDistillHead(nn.Module):
         Returns (loss, components). Token-weighted mean across images.
         """
         if self._anticollapse_on() and self.method in ("eve", "repa", "softdepth", "vae"):
-            return self._compute_anticollapse(samples)
+            return self._compute_anticollapse(samples, return_parts=return_parts)
         device = samples[0]["target"].device
         loss_sum = torch.zeros((), dtype=torch.float32, device=device)
         cos_sum = torch.zeros((), dtype=torch.float32, device=device)
         n_tok = 0
+        monitor_preds: list[Tensor] = []
+        monitor_targets: list[Tensor] = []
         for s in samples:
             m = s["target"].shape[0]
             if self.method == "relational":
@@ -411,11 +697,43 @@ class VisualDistillHead(nn.Module):
             elif self.method == "vora":
                 loss_i, cos_i = self._vora(s)
             elif self.method == "softdepth":
-                loss_i, cos_i = self._softdepth(s)
+                pred, target = self._pred_for(s), s["target"]
+                loss_i, cos_i = self._align(pred, target)
+                monitor_preds.append(pred)
+                monitor_targets.append(target)
+            elif self.method in ("interface", "preinterface"):
+                pred, target = s["native"][0], s["target"]
+                if not torch.isfinite(pred).all() or not torch.isfinite(target).all():
+                    raise FloatingPointError(
+                        "nonfinite exact-interface rows: "
+                        f"student={int(torch.isfinite(pred).sum())}/{pred.numel()} "
+                        f"teacher={int(torch.isfinite(target).sum())}/{target.numel()}"
+                    )
+                if hasattr(self, "interface_whitener"):
+                    mean = self.interface_mean.to(pred.device).float()
+                    whitener = self.interface_whitener.to(pred.device).float()
+                    pred = (pred.float() - mean) @ whitener
+                    target = (target.float() - mean) @ whitener
+                loss_i, cos_i = self._align(pred, target)
+                monitor_preds.append(pred)
+                monitor_targets.append(target)
+            elif self.method == "preinterface_blocks":
+                losses, cosines = zip(
+                    *(
+                        self._align(pred, target)
+                        for pred, target in zip(s["native_blocks"], s["target_blocks"], strict=True)
+                    ),
+                    strict=True,
+                )
+                loss_i = torch.stack(losses).mean()
+                cos_i = torch.stack(cosines).mean()
             else:  # repa / eve / vae : single projector on a single layer
                 lyr = self.layers[0] if self.method != "eve" else 0
                 pred = self.proj(s["native"][lyr])
-                loss_i, cos_i = self._align(pred, s["target"])
+                target = s["target"]
+                loss_i, cos_i = self._align(pred, target)
+                monitor_preds.append(pred)
+                monitor_targets.append(target)
             loss_sum = loss_sum + loss_i * m
             cos_sum = cos_sum + cos_i * m
             n_tok += m
@@ -424,6 +742,7 @@ class VisualDistillHead(nn.Module):
             "distill": loss.detach(),
             "distill_cos": (cos_sum / max(n_tok, 1)).detach(),
         }
+        components.update(self._feature_monitors(monitor_preds, monitor_targets))
         if self.method == "softdepth":
             w = torch.softmax(self.depth_logits.detach().float(), dim=0)
             # Effective selected depth = sum_l w_l * layer_l (a single readable
@@ -432,6 +751,8 @@ class VisualDistillHead(nn.Module):
             sel = float((w * layer_idx).sum())
             components["distill_sel_depth"] = torch.tensor(sel, device=device)
             components["distill_sel_max"] = w.max().to(device)
+        if return_parts:
+            return loss, loss * 0.0, components
         return loss, components
 
     def compute_breen(self, samples: list[dict[str, Any]]) -> tuple[Tensor, dict[str, Tensor]]:
@@ -581,23 +902,41 @@ class VisualDistillHead(nn.Module):
         (nan_to_num) first — an inf target would poison the running mean."""
         if not self.debias_target:
             return targets
-        allt = torch.cat(targets, dim=0)  # (N, d)
-        device = allt.device
+        device = targets[0].device if targets else self.debias_mean.device
         if self.training:
-            bmean = allt.mean(dim=0).detach()
-            bvar = allt.var(dim=0, unbiased=False).detach()
-            # Re-init on first step OR if the running stats are non-finite
-            # (defense-in-depth against an uninitialized `to_empty` buffer that
-            # init_visual_distill_buffers somehow missed: a garbage-Inf mean
-            # would subtract to NaN and skip every microbatch forever).
-            if not bool(self.debias_inited) or not torch.isfinite(self.debias_mean).all():
-                self.debias_mean.copy_(bmean)
-                self.debias_var.copy_(bvar)
-                self.debias_inited.fill_(True)  # type: ignore[arg-type]
+            # Use global sufficient statistics so every DDP rank updates and
+            # applies exactly the same persistent EMA. This also supports an
+            # image-free rank: it contributes count=0 but still participates in
+            # the collective, avoiding both stale rank-local buffers and NCCL
+            # deadlocks when another rank has images.
+            if targets:
+                allt = torch.cat(targets, dim=0).detach().float()
+                count = torch.tensor(float(allt.shape[0]), device=device, dtype=torch.float64)
+                total = allt.sum(dim=0, dtype=torch.float64)
+                total_sq = allt.square().sum(dim=0, dtype=torch.float64)
             else:
-                m = self.debias_momentum
-                self.debias_mean.mul_(m).add_(bmean * (1.0 - m))
-                self.debias_var.mul_(m).add_(bvar * (1.0 - m))
+                count = torch.zeros((), device=device, dtype=torch.float64)
+                total = torch.zeros(self.teacher_dim, device=device, dtype=torch.float64)
+                total_sq = torch.zeros_like(total)
+            if torch.distributed.is_available() and torch.distributed.is_initialized():
+                torch.distributed.all_reduce(count)
+                torch.distributed.all_reduce(total)
+                torch.distributed.all_reduce(total_sq)
+            if count.item() > 0.0:
+                bmean = (total / count).to(self.debias_mean.dtype)
+                bvar = (total_sq / count - (total / count).square()).clamp_min_(0.0)
+                bvar = bvar.to(self.debias_var.dtype)
+                # Re-init on first step OR if the running stats are non-finite
+                # (defense-in-depth against an uninitialized `to_empty` buffer
+                # that init_visual_distill_buffers somehow missed).
+                if not bool(self.debias_inited) or not torch.isfinite(self.debias_mean).all():
+                    self.debias_mean.copy_(bmean)
+                    self.debias_var.copy_(bvar)
+                    self.debias_inited.fill_(True)  # type: ignore[arg-type]
+                else:
+                    m = self.debias_momentum
+                    self.debias_mean.mul_(m).add_(bmean * (1.0 - m))
+                    self.debias_var.mul_(m).add_(bvar * (1.0 - m))
         c = self.debias_mean.to(device=device, dtype=torch.float32)
         out = [t - c for t in targets]
         if self.debias_std:
@@ -606,8 +945,8 @@ class VisualDistillHead(nn.Module):
         return out
 
     def _compute_anticollapse(
-        self, samples: list[dict[str, Any]]
-    ) -> tuple[Tensor, dict[str, Tensor]]:
+        self, samples: list[dict[str, Any]], *, return_parts: bool = False
+    ) -> Any:
         """Per-patch cosine on a (optionally) DE-MEANED target [A], plus an
         inter-image RKD relational term over per-image POOLED features [B], plus a
         VICReg variance/covariance floor on the student patches [C]. Each term is
@@ -646,11 +985,13 @@ class VisualDistillHead(nn.Module):
             cos_sum = cos_sum + ci * m
             n_tok += m
         cos_loss = loss_sum / max(n_tok, 1)
-        total = cos_loss
+        token_total = cos_loss
+        batch_aux = z.clone()
         comps: dict[str, Tensor] = {
             "distill": cos_loss.detach(),
             "distill_cos": (cos_sum / max(n_tok, 1)).detach(),
         }
+        comps.update(self._feature_monitors(preds, targets))
         # Initialize the weight-gated anti-collapse keys to 0 (cross-rank key set
         # must be step-deterministic; the no-image anchor in compute_distill_loss
         # zeros this SAME key list via anticollapse_keys()).
@@ -690,11 +1031,11 @@ class VisualDistillHead(nn.Module):
                 # that diverge the connector — see _relational_gram).
                 ld = _safe(self._relational_gram(sp, tp))
                 comps["distill_rkd_d"] = ld.detach()
-                total = total + (wf * self.rkd_dist_weight) * ld
+                batch_aux = batch_aux + (wf * self.rkd_dist_weight) * ld
             if self.rkd_angle_weight > 0.0:
                 la = _safe(self._rkd_angle(sp, tp))
                 comps["distill_rkd_a"] = la.detach()
-                total = total + (wf * self.rkd_angle_weight) * la
+                batch_aux = batch_aux + (wf * self.rkd_angle_weight) * la
 
         # (C) VICReg variance + covariance on the student projected patches.
         if self.vicreg_var_weight > 0.0 or self.vicreg_cov_weight > 0.0:
@@ -703,11 +1044,11 @@ class VisualDistillHead(nn.Module):
             if self.vicreg_var_weight > 0.0:
                 lv = _safe(lv)
                 comps["distill_vic_var"] = lv.detach()
-                total = total + (wf * self.vicreg_var_weight) * lv
+                batch_aux = batch_aux + (wf * self.vicreg_var_weight) * lv
             if self.vicreg_cov_weight > 0.0:
                 lc = _safe(lc)
                 comps["distill_vic_cov"] = lc.detach()
-                total = total + (wf * self.vicreg_cov_weight) * lc
+                batch_aux = batch_aux + (wf * self.vicreg_cov_weight) * lc
 
         # Round-2 MGD (masked generative): channel-mask each projected-student
         # patch, regenerate the DEBIASED target through the train-only decoder,
@@ -729,7 +1070,7 @@ class VisualDistillHead(nn.Module):
                 mtok += mm
             l_mgd = _safe(mgd_sum / max(mtok, 1))
             comps["distill_mgd"] = l_mgd.detach()
-            total = total + self.mgd_weight * l_mgd
+            token_total = token_total + self.mgd_weight * l_mgd
 
         # Round-2 SIGReg (sliced Epps-Pulley isotropy): push the student per-patch
         # features toward N(0, I). Bounded gradient + small weight + long warmup so
@@ -737,14 +1078,16 @@ class VisualDistillHead(nn.Module):
         if self.sigreg_weight > 0.0:
             ls = _safe(self._sigreg(torch.cat(preds, dim=0)))
             comps["distill_sigreg"] = ls.detach()
-            total = total + (wf_sig * self.sigreg_weight) * ls
+            batch_aux = batch_aux + (wf_sig * self.sigreg_weight) * ls
 
         if self.method == "softdepth":
             w = torch.softmax(self.depth_logits.detach().float(), dim=0)
             layer_idx = torch.tensor([float(x) for x in self.layers], device=w.device)
             comps["distill_sel_depth"] = torch.tensor(float((w * layer_idx).sum()), device=device)
             comps["distill_sel_max"] = w.max().to(device)
-        return total, comps
+        if return_parts:
+            return token_total, batch_aux, comps
+        return token_total + batch_aux, comps
 
     def _relational_gram(self, s: Tensor, t: Tensor) -> Tensor:
         """Inter-image relational via the Manifold/Gram (2107.01378) cosine-

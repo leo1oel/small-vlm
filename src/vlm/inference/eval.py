@@ -47,10 +47,13 @@ from ..data.data_arguments import DataArguments
 from ..data.dataset import (
     apply_image_position,
     inject_query_placeholders,
+    is_siglip2_image_processor,
     load_audio_frames,
+    process_classic_image,
     tokenizer_multimodal_token,
 )
 from ..models import VLMProcessor, get_dynamic_vlm
+from ..models.gen_rope import initialize_mrope_frequencies
 from ..models.image_processing_raw import RawImageProcessor
 from ..utils import conversation as conversation_lib
 from ..utils.conversation import conv_templates
@@ -184,6 +187,11 @@ def _data_args_from_config(config: Any) -> DataArguments:
         image_start_token=getattr(config, "image_start_token", "<im_start>"),
         image_end_token=getattr(config, "image_end_token", "<im_end>"),
         ignore_index=getattr(config, "ignore_index", -100),
+        plain_caption_read_token=bool(getattr(config, "plain_caption_read_token", False)),
+        # A missing field identifies a legacy checkpoint whose plain captions
+        # were trained with a trailing newline. New checkpoints serialize
+        # "eos" explicitly; do not silently reinterpret old weights.
+        plain_caption_terminal=str(getattr(config, "plain_caption_terminal", "newline")),
         audio_token=getattr(config, "audio_token", "<audio>"),
         audio_token_index=getattr(config, "audio_token_index", -201),
         audio_enabled=audio_enabled,
@@ -241,14 +249,21 @@ def load_model(
             )
     processor = VLMProcessor.from_pretrained(pretrained)
     VLMForCausalLM, VLMConfig = get_dynamic_vlm(pretrained)
-    # Self-describing mask arms (plan 2026-06-10): the img2q_window arm's
+    # Self-describing mask arms (plan 2026-06-10): windowed arms'
     # per-layer masks are consumed only by the registered "sdpa_xmodal"
     # attention function — plain sdpa would silently drop them and evaluate
     # the model as text-blind causal. _attn_implementation never serializes
     # into config.json, so auto-upgrade from the persisted mask mode instead.
     ckpt_config = VLMConfig.from_pretrained(pretrained)
     if (
-        str(getattr(ckpt_config, "cross_modal_mask_mode", "none") or "none") == "img2q_window"
+        str(getattr(ckpt_config, "cross_modal_mask_mode", "none") or "none")
+        in (
+            "img2q_window",
+            "image_encoder",
+            "delayed_vision",
+            "reader_bottleneck",
+            "internal_query",
+        )
         and attn_implementation == "sdpa"
     ):
         attn_implementation = "sdpa_xmodal"
@@ -260,6 +275,7 @@ def load_model(
     if device is None:
         device = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(device)
+    initialize_mrope_frequencies(model)
     model.eval()
 
     # Qwen3-backbone native checkpoints serialize bos_token_id=None (the base
@@ -350,7 +366,10 @@ def build_prompt(conv_mode: str, query: str, data_args: DataArguments) -> str:
                 "turn); discarding %r",
                 stripped,
             )
-        return "".join(placeholders)
+        prompt = "".join(placeholders)
+        if data_args.plain_caption_read_token:
+            prompt += "\n"
+        return prompt
 
     if conv.version == "qwen":
         # Mirror preprocess_qwen: forced ChatML template, hardcoded system
@@ -427,14 +446,23 @@ def prepare_media_inputs(
             pil_images.append(image.convert("RGB"))
 
         if encoder_free:
-            if not isinstance(processor.image_processor, RawImageProcessor):
+            image_processor = processor.image_processor
+            # A trust_remote_code reload creates the same exported class in a
+            # dynamic module, so nominal isinstance checks against our local
+            # class are false even though the processor is the saved raw one.
+            is_raw_processor = isinstance(image_processor, RawImageProcessor) or (
+                type(image_processor).__name__ == RawImageProcessor.__name__
+                and hasattr(image_processor, "get_num_patches")
+                and hasattr(image_processor, "model_patch_size")
+            )
+            if not is_raw_processor:
                 raise ValueError(
                     "encoder-free model but the processor is not a RawImageProcessor — "
                     "checkpoint/processor mismatch (was the processor saved with the model?)"
                 )
             # Training parity: process_raw_image == processor.preprocess, no
             # square-padding, aspect preserved, variable-length patch lists.
-            out = processor.image_processor.preprocess(pil_images)
+            out = image_processor.preprocess(pil_images)
             gen_kwargs["images"] = [t.to(device) for t in out["pixel_values"]]
             gen_kwargs["image_position_ids"] = [t.to(device) for t in out["image_position_ids"]]
             gen_kwargs["image_sizes"] = [img.size for img in pil_images]
@@ -443,20 +471,31 @@ def prepare_media_inputs(
 
             if image_aspect_ratio is None:
                 image_aspect_ratio = getattr(model.config, "image_aspect_ratio", None) or "pad"
-            if len(pil_images) > 1:
+            if len(pil_images) > 1 and not is_siglip2_image_processor(processor.image_processor):
                 # Training forces square-padding for multi-image samples on the
                 # classic path (energon _process_images; dataset.py overwrite).
                 image_aspect_ratio = "pad"
-            images_tensor = process_images(
-                pil_images,
-                processor.image_processor,
-                SimpleNamespace(image_aspect_ratio=image_aspect_ratio),
-            )
-            if isinstance(images_tensor, list):
-                images_tensor = torch.stack(images_tensor, dim=0)
-            dtype = next(model.parameters()).dtype
-            gen_kwargs["images"] = images_tensor.to(device, dtype=dtype)
-            gen_kwargs["image_sizes"] = [img.size for img in pil_images]
+            if is_siglip2_image_processor(processor.image_processor):
+                entries = [
+                    process_classic_image(image, processor.image_processor, image_aspect_ratio)
+                    for image in pil_images
+                ]
+                dtype = next(model.parameters()).dtype
+                gen_kwargs["images"] = [entry[0].to(device, dtype=dtype) for entry in entries]
+                gen_kwargs["pixel_attention_mask"] = [entry[1].to(device) for entry in entries]
+                gen_kwargs["spatial_shapes"] = [entry[2].to(device) for entry in entries]
+                gen_kwargs["image_sizes"] = [entry[3] for entry in entries]
+            else:
+                images_tensor = process_images(
+                    pil_images,
+                    processor.image_processor,
+                    SimpleNamespace(image_aspect_ratio=image_aspect_ratio),
+                )
+                if isinstance(images_tensor, list):
+                    images_tensor = torch.stack(images_tensor, dim=0)
+                dtype = next(model.parameters()).dtype
+                gen_kwargs["images"] = images_tensor.to(device, dtype=dtype)
+                gen_kwargs["image_sizes"] = [img.size for img in pil_images]
 
     if audios:
         if getattr(model.model, "audio_connector", None) is None:
@@ -498,7 +537,8 @@ def generate_response(
         conv_mode: conversation template key; defaults to the
             ``conversation_version`` recorded in the checkpoint config.
         stop_strings: extra generation stop strings; for the ``plain``
-            template defaults to ``["\\n"]`` (the training separator).
+            template this defaults to ``["\\n"]`` only for legacy checkpoints;
+            EOS-trained checkpoints rely on their tokenizer EOS instead.
         image_aspect_ratio: legacy encoder models only; defaults to the value
             recorded in the checkpoint config at training time (fallback
             "pad"). Multi-image calls force "pad", mirroring training. The
@@ -586,15 +626,27 @@ def generate_response(
     conv = conv_templates[conv_mode]
     if stop_strings is None:
         if conv.sep_style == conversation_lib.SeparatorStyle.PLAIN:
-            # preprocess_plain supervises `answer + "\n"`; everything after the
-            # first newline is out-of-distribution continuation.
-            stop_strings = ["\n"]
+            if data_args.plain_caption_terminal == "newline":
+                # Legacy preprocess_plain supervised `answer + "\n"`.
+                stop_strings = ["\n"]
+            elif data_args.plain_caption_terminal == "eos":
+                stop_strings = []
+            else:
+                raise ValueError(
+                    "checkpoint plain_caption_terminal must be 'eos' or 'newline', "
+                    f"got {data_args.plain_caption_terminal!r}"
+                )
         elif getattr(conv, "stop_str", None):
             stop = conv.stop_str
             stop_strings = list(stop) if isinstance(stop, list) else [str(stop)]
         else:
             stop_strings = []
-    eos_token_id = None
+    eos_token_id = (
+        tokenizer.eos_token_id
+        if conv.sep_style == conversation_lib.SeparatorStyle.PLAIN
+        and data_args.plain_caption_terminal == "eos"
+        else None
+    )
     if getattr(conv, "stop_token_ids", None):
         # e.g. llava_llama_3 records <|eot_id|>; merge with the model's eos.
         base_eos = model.generation_config.eos_token_id

@@ -1,0 +1,50 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-text-query-lora-caption
+  - _self_
+
+# Stage the write/read protocol instead of letting caption CE rewrite both sides
+# into another visual shortcut. The loaded rank-64 query-conditioned message
+# adapter is frozen after centered teacher-message pre-alignment. Only a rank-8
+# q_proj LoRA on text rows is optimized in every decoder layer, under ordinary
+# caption CE plus the same real-minus-gray semantic-message anchor. Image states,
+# Visual FFNs/norms, K/V/O, text FFNs, embeddings, and lm_head stay immutable.
+model:
+  attention_routing_distill:
+    enabled: true
+    teacher_checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-arm-c-encoder-1m/checkpoint-22667
+    weight: 1.0
+    max_queries_per_sample: 16
+    margin_weight: 0.0
+    message_weight: 0.0
+    message_content_weight: 1.0
+    message_content_centered: true
+    message_content_vector_weight: 1.0
+    message_content_target_scale: 1.0
+    message_amplitude_weight: 0.25
+    distribution_weight: 0.0
+    logit_weight: 0.0
+    visual_evidence_weight: 0.0
+    visual_target_weight: 0.0
+    visual_weighted_kl_weight: 0.0
+    visual_intervention_kl_weight: 0.0
+    caption_ce_weight: 1.0
+
+trainer:
+  from_pretrained: ${oc.env:VLM_QCM_QUERY_READER_BASE_CKPT}
+  text_query_lora_only: true
+  max_steps: 100
+  save_steps: 25
+  milestone_save_steps: [10, 25, 50, 75, 100]
+  warmup_steps: 5
+  lr_scheduler_type: constant_with_warmup
+  learning_rate:
+    language_model_learning_rate: 1e-4
+    connector_learning_rate: 1e-4
+    visual_encoder_learning_rate: 1e-4
+    default_lr: 1e-4
+  run_name: native-qwen3-arm-c-qcm-query-reader-r8-coadapt-100
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-wbr-qcm-r64-centered-s500-query-reader-r8-coadapt-100
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-wbr-qcm-r64-centered-s500-query-reader-r8-coadapt-100/hydra

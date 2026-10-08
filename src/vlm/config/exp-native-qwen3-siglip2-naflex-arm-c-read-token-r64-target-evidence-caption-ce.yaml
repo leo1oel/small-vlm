@@ -1,0 +1,22 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-r64-mass-evidence-caption-ce
+  - _self_
+
+# Full-vocabulary evidence cosine can remain high while the supervised token's
+# image effect has the wrong sign. Match that scalar causal effect directly,
+# without shuffled negatives or any additional inference-time parameters.
+model:
+  attention_routing_distill:
+    visual_target_weight: 0.1
+
+trainer:
+  from_pretrained: ${oc.env:VLM_TARGET_EVIDENCE_BASE_CKPT}
+  max_steps: 100
+  save_steps: 25
+  milestone_save_steps: [25, 50, 75, 100]
+  run_name: native-qwen3-arm-c-read-token-r64-target-evidence-caption-ce-100
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-target-evidence-caption-ce-100
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-target-evidence-caption-ce-100/hydra

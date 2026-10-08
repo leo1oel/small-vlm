@@ -1,0 +1,19 @@
+defaults:
+  - exp-native-qwen3-clip-distill-imagenet-s1
+  - _self_
+
+# E-attn-copy: freeze the pretrained Qwen text trunk, FFN, norms, and final
+# norm. Train independent image-token q/k/v/o projection siblings initialized
+# as exact copies of the corresponding text attention projections, plus the
+# shared Stage-1 patch/distill projections. Text tokens retain the frozen path.
+model:
+  visual_distill:
+    arm: E
+
+trainer:
+  run_name: arm-e-attn-copy/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/hydra

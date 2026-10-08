@@ -1,0 +1,17 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-imagenet-s1
+  - _self_
+
+# Pure cosine for the final target and all mapped layer targets; layerwise mean weight 0.2.
+model:
+  visual_distill:
+    amplitude_weight: 0.0
+    direction_weight: 1.0
+
+trainer:
+  run_name: visual-attention-copy-layerwise-cosine/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-cosine
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-cosine/hydra

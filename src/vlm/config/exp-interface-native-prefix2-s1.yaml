@@ -1,0 +1,15 @@
+defaults:
+  - exp-interface-native-mse-s1
+  - _self_
+
+# Capacity arm after the context-free native connector failed semantic reads.
+# Two native bidirectional image-token blocks are the smallest contextual stack
+# tested; the objective and exact post-prefix CLIP->LM interface target are
+# unchanged. CLIP remains training-only.
+model:
+  visual_prefix:
+    enabled: true
+    depth: 2
+
+trainer:
+  run_name: interface-native-prefix2-s1

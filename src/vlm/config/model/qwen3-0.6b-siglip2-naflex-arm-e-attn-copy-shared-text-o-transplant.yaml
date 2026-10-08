@@ -1,0 +1,11 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant
+  - _self_
+
+# The Stage-1 source owns only image Q/K/V siblings. Both image and text
+# attention messages use the frozen pretrained text O projection.
+visual_expert:
+  attention_shared_text_o: true
+
+vision_distill_transplant:
+  checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-shared-text-o-layerwise/checkpoint-12520

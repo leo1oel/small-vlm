@@ -1,0 +1,25 @@
+defaults:
+  - _self_
+
+# Encoder-backed caption baseline: the same Qwen3-0.6B reader as the native
+# Stage-1 run, with a pretrained SigLIP2 So400m NaFlex tower in front.
+language_model:
+  hf_name: Qwen/Qwen3-0.6B
+  max_seq_length: 4096
+
+visual_encoder:
+  hf_name: google/siglip2-so400m-patch16-naflex
+  # Use the final post-layernorm patch representation so every retained
+  # vision-backbone layer participates in caption training.
+  output_layer: -1
+  use_cls_token: false
+  use_all_tokens: true
+
+connector:
+  name: mlp_2_gelu
+  type: mlp
+
+audio:
+  enabled: false
+
+name: qwen3-0.6b-siglip2-so400m-naflex

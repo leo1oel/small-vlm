@@ -1,0 +1,12 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant
+  - _self_
+
+# A single mixed softmax accumulates [V, I_image*V, I_image]. Dividing the
+# image numerator by its attention mass recovers the exact image-only normalized
+# message without recomputing QK/softmax. A zero-init independent O writes that
+# message into text rows; Arm-E's native mixed output remains unchanged.
+source_routed_attention:
+  mode: conditional_image_reader
+
+name: qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader

@@ -1,0 +1,15 @@
+defaults:
+  - exp-interface-native-precontext2-recur6-clipadapter-blockmse-s1
+  - _self_
+
+# Retain the first half of CLIP exactly, then reuse it for a second pass with
+# rank-64 depth adapters. The first six trajectory states are exact at init;
+# adapters learn compressed corrections for later semantic teacher states.
+model:
+  connector:
+    pre_context_depth: 6
+    pre_context_repeats: 2
+    pre_context_clip_layers: [0, 1, 2, 3, 4, 5]
+
+trainer:
+  run_name: interface-native-precontext6-recur2-clipadapter-blockmse-s1

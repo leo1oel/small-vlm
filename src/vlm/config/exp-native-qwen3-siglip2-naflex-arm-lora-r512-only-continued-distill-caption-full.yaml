@@ -1,0 +1,39 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-lora-vlm-s1
+  - override model: qwen3-0.6b-siglip2-naflex-arm-lora-r512-transplant
+  - _self_
+
+# Writer-only causal test: preserve the complete Qwen language reader, patch
+# connector, and Stage-1 base matrices, and optimize only the already-trained
+# image-routed rsLoRA A/B tensors. Final-layer retention uses the frozen Stage-1
+# readout and the same SigLIP2 target; it adds no inference module.
+model:
+  language_model:
+    plain_caption_terminal: eos
+  vision_distill_transplant:
+    continue_distillation: true
+    continue_distillation_all_layers: false
+    continue_distillation_exact_readout: false
+    distillation_weight: 1.0
+
+dataset:
+  batch_token_budget: 8000
+
+trainer:
+  visual_lora_only: true
+  gradient_accumulation_steps: 2
+  loss_chunk_size: 256
+  max_steps: 22667
+  save_steps: 1000
+  milestone_save_steps: [100, 500, 1000, 5000, 10000, 15000, 20000, 22667]
+  save_total_limit: 12
+  save_only_model: false
+  from_pretrained: null
+  resume_from_checkpoint: null
+  logging_steps: 1
+  run_name: native-pure-visual-rslora-r512-only-caption-full-20260904
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-pure-visual-rslora-r512-only-20260904/full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-pure-visual-rslora-r512-only-20260904/full/hydra

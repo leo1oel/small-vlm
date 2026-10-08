@@ -1,0 +1,14 @@
+defaults:
+  - exp-native-qwen3-clip-distill-imagenet-random-s1
+  - _self_
+
+model:
+  visual_distill:
+    # Pure per-patch, per-channel MSE on fixed-normalized CLIP targets. Cosine
+    # remains logged as a diagnostic but contributes no training gradient.
+    amplitude_loss: mse
+    amplitude_weight: 1.0
+    direction_weight: 0.0
+
+trainer:
+  run_name: native-qwen3-clip-distill-imagenet-random-mse-20ep

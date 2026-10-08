@@ -1,0 +1,17 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# Pure per-patch cosine loss with final-only supervision.
+model:
+  visual_distill:
+    amplitude_weight: 0.0
+    direction_weight: 1.0
+
+trainer:
+  run_name: visual-attention-copy-cosine/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-cosine
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-cosine/hydra

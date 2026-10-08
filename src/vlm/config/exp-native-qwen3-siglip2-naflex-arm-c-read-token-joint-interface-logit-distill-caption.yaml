@@ -1,0 +1,30 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-headwise-logit-message-caption
+  - _self_
+
+# Basis-invariant interface test on the fluent read-token checkpoint. Train the
+# strict text-query <- image readout and selector together, but supervise their
+# resulting vocabulary distribution rather than forcing the external encoder's
+# internal residual/message coordinates onto a different reader trajectory.
+# The complete image stream, native Q/K/V/O, and language backbone stay frozen.
+model:
+  attention_routing_distill:
+    weight: 1.0
+    message_weight: 0.0
+    message_amplitude_weight: 0.0
+    distribution_weight: 0.0
+    logit_weight: 1.0
+
+trainer:
+  from_pretrained: ${oc.env:VLM_READ_TOKEN_INTERFACE_BASE_CKPT}
+  cross_modal_logit_adapter_only: false
+  cross_modal_value_adapter_only: true
+  max_steps: 300
+  save_steps: 50
+  milestone_save_steps: [50, 100, 150, 200, 250, 300]
+  run_name: native-qwen3-arm-c-read-token-joint-interface-logit-distill-300
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-joint-interface-logit-distill-300
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-joint-interface-logit-distill-300/hydra

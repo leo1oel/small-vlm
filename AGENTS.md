@@ -881,3 +881,33 @@ The repo's tests import `torch`, which on the CUDA build eagerly imports `triton
 Run pytest with `--assert=plain` to skip the rewrite hook, e.g. `PYTHONPATH=<worktree>/src uv run --no-sync python -m pytest --assert=plain -p no:cacheprovider tests/...`.
 The `.venv` is symlinked to the main checkout and its editable `vlm` install can point at a DIFFERENT worktree's `src` (whichever last ran `uv sync`), so `PYTHONPATH=<worktree>/src` is REQUIRED to exercise your own code, and you must NOT `uv sync` here (it re-points the shared venv and steals it from the other worktree).
 Set `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1` when the Qwen3 tokenizer/config are already cached, so collection skips network and degrades cleanly on a login node.
+
+## Tillicum: prefer MIG for small future jobs
+
+User preference: use `gpu-h200-mig` for future low-memory single-GPU inference,
+debugging, and other suitable lightweight jobs instead of reserving a full H200.
+Keep full `gpu-h200` for large-memory training and multi-GPU/NCCL workloads.
+Do not relocate or duplicate already submitted jobs merely to apply this preference.
+
+Source: <https://hyak.uw.edu/docs/systems/tillicum/scheduling-jobs/>.
+Live Slurm inspection on 2026-09-08: MIG partition UP, nodes g023–g024,
+56 `h200_1g.18gb` slices per node. Recheck availability/profile before submission.
+One slice has about 18 GB GPU memory, not a full H200's 141 GB. Start with
+1 CPU and at most 30 GB **host RAM** per slice (host RAM is not GPU memory).
+The documentation's CPU prose and example differ; do not assume its 2-CPU example
+is always accepted. Current partition default is `DefCpuPerGPU=1`.
+
+Use untyped GPU requests, e.g. `--partition=gpu-h200-mig --qos=normal
+--gres=gpu:1 --cpus-per-task=1 --mem=30G`. Existing scripts may pin
+`--gpus=h200:1`, 8–16 CPUs, or 120–160 GB RAM: adapt the complete resource request,
+not just the partition, and avoid conflicting `--gpus`/`--gres` types.
+Validate peak GPU/host memory and throughput on a representative input before
+moving a full evaluation protocol to MIG. Preserve prompts, decoding, sample set,
+and judge settings; do not change the scientific protocol to fit the slice.
+
+Published normal-QoS billing multiplier is 0.143 versus a full H200 (about
+$0.129/slice-hour at the $0.90 base rate). This reduces reserved resources, not
+the model's intrinsic memory need, and slower execution can offset cost savings.
+MIG timings are not directly comparable with the existing full-H200 speed tables;
+benchmark all compared arms on the same resource shape. Do not assume full-GPU
+peer-to-peer/NVLink behavior between MIG devices.

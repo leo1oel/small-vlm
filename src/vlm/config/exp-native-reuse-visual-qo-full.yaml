@@ -1,0 +1,11 @@
+defaults:
+  - exp-native-reuse-visual-q-full
+  - _self_
+
+model:
+  source_routed_attention:
+    conditional_reuse_visual_o: true
+
+trainer:
+  run_name: reuse-visual-qo-full
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/reuse-visual-reader-20260907/qo/full

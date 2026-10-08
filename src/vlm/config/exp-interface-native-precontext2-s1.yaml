@@ -1,0 +1,22 @@
+defaults:
+  - exp-interface-native-mse-s1
+  - _self_
+
+# Architectural isolation arm: exact CLIP patch-conv/position/pre-LN seed,
+# followed by only two newly trained 768-wide contextual blocks, then the frozen
+# known-readable connector. No CLIP tower survives in the checkpoint/inference.
+model:
+  connector:
+    mm_embed_dim: 768
+    patch_stem: clip
+    patch_stem_name: openai/clip-vit-base-patch16
+    patch_stem_kernel: 16
+    patch_stem_freeze: true
+    pre_context_depth: 2
+    pre_context_heads: 12
+    pre_context_intermediate: 3072
+    pre_context_grid_size: 14
+    pre_context_interface_checkpoint: /gpfs/scrubbed/jiawei/native-interface-caption-r1/clip-control/checkpoint-250
+
+trainer:
+  run_name: interface-native-precontext2-s1

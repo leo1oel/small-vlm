@@ -1,0 +1,31 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Keep the strongly language-aligned ARM-C image pathway fixed and adapt only
+# Qwen's existing text FFN in every layer. Image tokens causally precede the
+# caption and route through mlp_visual, so their states remain unchanged while
+# the text residual stream learns to query/read them. No inference module or
+# parameter is added.
+model:
+  vision_distill_transplant:
+    # Preserve the checkpoint's frozen readout structure for strict loading, but
+    # disable its loss because the image pathway itself is immutable. The
+    # held-out language-anchor probe checks that its states remain exact.
+    continue_distillation: true
+    distillation_weight: 0.0
+
+dataset:
+  caption_text_mode: full
+
+trainer:
+  text_reader_only: true
+  max_steps: 200
+  save_steps: 100
+  milestone_save_steps: [100, 200]
+  run_name: native-qwen3-arm-c-text-reader-caption-probe200
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-text-reader-caption-probe200
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-text-reader-caption-probe200/hydra

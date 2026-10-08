@@ -1,0 +1,15 @@
+defaults:
+  - exp-native-caption-structure-full
+  - _self_
+
+# Matched to source-separated full: only the image-read K/V basis changes.
+model:
+  language_model:
+    plain_caption_read_token: true
+  source_routed_attention:
+    conditional_separate_sources: true
+    conditional_text_kv_image_read: true
+
+trainer:
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/text-kv-reader-20260907/full
+  run_name: text-kv-reader-full

@@ -1,0 +1,12 @@
+defaults:
+  - exp-native-qwen3-clip-distill-imagenet-s1
+  - _self_
+
+model:
+  language_model:
+    # Preserve pretrained attention and norms, but reset gate/up/down projections
+    # in all twelve Qwen FFNs to Qwen's N(0, initializer_range) initialization.
+    random_init_ffn: true
+
+trainer:
+  run_name: native-qwen3-clip-distill-imagenet-random-ffn-20ep

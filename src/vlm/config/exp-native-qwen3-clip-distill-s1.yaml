@@ -9,21 +9,27 @@ defaults:
 
 # Dedicated image-only Stage-1. Override dataset.folders (or wds_path) at launch.
 dataset:
+  name: encoder-recap-clean-v1
   task: vision_distill
   conversation_kind: auto
+  folders: null
+  wds_path: yiming/encoder-recap-clean-v1
   length_buckets: null
   batch_token_budget: null
 
 model:
   visual_distill:
     enabled: true
-    teacher_kind: clip
-    teacher_name: openai/clip-vit-base-patch16
+    teacher_kind: siglip2
+    teacher_name: google/siglip2-so400m-patch16-naflex
+    teacher_revision: cc24074f717b612951c2dead130904ab9b65a81e
     teacher_output_layer: -1
     teacher_out_size: 224
-    num_source_layers: 12
-    amplitude_weight: 1.0
-    direction_weight: 1.0
+    num_source_layers: 28
+    arm: C
+    amplitude_weight: 0.1
+    direction_weight: 0.9
+    amplitude_loss: smooth_l1
     smooth_l1_beta: 0.001
     teacher_stats: null
     visualization_steps: 100
@@ -32,15 +38,15 @@ model:
 trainer:
   deepspeed: null
   bf16: true
-  # 4 H200 x 128 records x 2 accumulation steps = 1.024M source records over
-  # 1000 optimizer steps (~95.5% of Honey-Data-1M). The smaller microbatch
-  # leaves headroom for records that expand into many independent image rows.
-  per_device_train_batch_size: 128
-  gradient_accumulation_steps: 2
-  # Teacher-first chunking and the smaller source microbatch bound the dynamic
-  # multi-image peak, so recomputing the student layers is still unnecessary.
+  # 4 H200 x 512 records x 1 accumulation step = 2048 source records per
+  # optimizer step. 10,000 steps cover about 2.907 passes over 7,046,382 records.
+  # The 512-record microbatch requires a non-training memory smoke before launch.
+  per_device_train_batch_size: 512
+  gradient_accumulation_steps: 1
+  # Teacher-first chunking bounds the teacher peak. Keep checkpointing disabled
+  # unless the 512-record memory smoke demonstrates that recomputation is needed.
   gradient_checkpointing: false
-  attn_implementation: flash_attention_2
+  attn_implementation: sdpa
   # Match Penguin-VL Stage-1: the pretrained Qwen-derived transformer uses
   # 3e-4, while the fresh patch and distillation projections use 1e-3.
   learning_rate:
@@ -53,10 +59,10 @@ trainer:
     language_model_weight_decay: 0.01
     connector_weight_decay: 0.01
     visual_encoder_weight_decay: 0.01
-  max_steps: 1000
-  save_steps: 100
+  max_steps: 10000
+  save_steps: 1000
   save_total_limit: 10
   save_only_model: false
   dataloader_num_workers: 0
   visual_distill_weight: 1.0
-  run_name: native-qwen3-clip-distill-s1
+  run_name: native-qwen3-siglip2-naflex-distill-s1

@@ -1,0 +1,21 @@
+defaults:
+  - exp-joint-read-aware-stage1
+  - _self_
+
+# Same image/caption mixture and objectives from step zero as the completed
+# joint-read-aware experiment. Remove its separate O: caption gradients must
+# use shared text O and adapt image Q/K/V/O through the native attention.
+# Job-local training wrapper calibrates each bias on the first caption batch.
+model:
+  source_routed_attention:
+    mode: image_bias
+    conditional_separate_sources: false
+    image_bias_lr_multiplier: 10.0
+
+trainer:
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/paper-readable-stage1-20261002/full
+  run_name: paper-readable-stage1
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

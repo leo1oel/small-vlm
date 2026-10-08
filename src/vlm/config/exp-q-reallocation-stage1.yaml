@@ -1,0 +1,16 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-imagenet-s1
+  - _self_
+
+# Same ImageNet ten-epoch recipe; independent image Q is removed from the start.
+model:
+  visual_distill:
+    visual_attention_shared_text_q: true
+
+trainer:
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907/q-reallocation/stage1
+  run_name: q-reallocation-stage1
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

@@ -1,0 +1,47 @@
+defaults:
+  - sft-transplant-recap-caption
+  - override model: qwen3-1.7b-arm-e-encoder
+  - _self_
+
+# Same Stage-1 source and Qwen3-1.7B language capacity as the native arms, but
+# with the Arm-E image transformer retained as a standalone trainable tower.
+model:
+  language_model:
+    plain_caption_terminal: eos
+
+dataset:
+  wds_path: /gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1
+  num_workers: 8
+  image_aspect_ratio: square
+  batch_token_budget: 4000
+
+trainer:
+  attn_implementation: sdpa
+  deepspeed: null
+  gradient_checkpointing: false
+  unfreeze:
+    train_vision_model: true
+    train_language_model: true
+    train_connector: true
+  per_device_train_batch_size: 256
+  gradient_accumulation_steps: 4
+  loss_chunk_size: 256
+  max_steps: 22667
+  learning_rate:
+    language_model_learning_rate: 2e-5
+    connector_learning_rate: 2e-5
+    visual_encoder_learning_rate: 2e-5
+    default_lr: 2e-5
+  save_steps: 1000
+  save_total_limit: null
+  save_only_model: false
+  milestone_save_steps: [100, 500, 1000, 5000, 10000, 15000, 20000, 22667]
+  from_pretrained: null
+  resume_from_checkpoint: null
+  logging_steps: 1
+  run_name: qwen3-1.7b-external-arm-e-caption-ce-20260904
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-1.7b-arm-e-four-arm-20260904/external/full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-1.7b-arm-e-four-arm-20260904/external/full/hydra

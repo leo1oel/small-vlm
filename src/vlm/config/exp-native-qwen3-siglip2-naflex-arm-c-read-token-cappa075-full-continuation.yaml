@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-full-ce-continuation
+  - _self_
+
+# Causal shortcut intervention paired with the full-CE control above. On 75%
+# of examples every caption query receives the same learned mask embedding and
+# cannot attend another caption row, so its CE can be reduced only through the
+# image/prompt context. The other 25% retain ordinary autoregressive training;
+# inference remains unchanged and carries no extra pass.
+model:
+  cappa:
+    parallel_fraction: 0.75
+
+trainer:
+  run_name: arm-c-read-token-cappa075-full-continuation-1k
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-cappa075-full-continuation-1k
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-cappa075-full-continuation-1k/hydra

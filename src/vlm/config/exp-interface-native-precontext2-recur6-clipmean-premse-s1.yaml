@@ -1,0 +1,14 @@
+defaults:
+  - exp-interface-native-precontext2-recur6-premse-s1
+  - _self_
+
+# Compress the useful 11-block teacher path into two alternating parameter sets:
+# block 0 starts from mean(0,2,4,6,8,10), block 1 from mean(1,3,5,7,9), and
+# the pair is recurrently applied six times. No teacher tower survives export.
+model:
+  connector:
+    pre_context_clip_init: true
+    pre_context_clip_average_layers: 11
+
+trainer:
+  run_name: interface-native-precontext2-recur6-clipmean-premse-s1

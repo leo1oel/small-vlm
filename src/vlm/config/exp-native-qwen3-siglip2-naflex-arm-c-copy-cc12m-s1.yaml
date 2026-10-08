@@ -1,0 +1,26 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-imagenet-s1
+  - _self_
+
+dataset:
+  name: cc12m-vision-distill
+  type: vision_distill_mix
+  path: null
+  folders: null
+  wds_path: null
+  sources:
+    cc12m: /gpfs/scrubbed/jiawei/datasets/cc12m-wds
+  task: vision_distill
+  conversation_kind: auto
+  shuffle_buffer_size: 1000
+  num_workers: 8
+
+trainer:
+  dataloader_num_workers: 0
+  dataloader_prefetch_factor: null
+  run_name: arm-c-copy-final-only-cc12m-12520/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-cc12m-arm-c-copy-final-only-12520
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-cc12m-arm-c-copy-final-only-12520/hydra

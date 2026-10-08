@@ -1,0 +1,20 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
+  - _self_
+
+# Final integrated recipe after the branch-only calibration gate. Start from
+# the Arm-E Stage-1 transplant, install the zero-init all-layer image reader,
+# and co-adapt the ordinary native stack using only caption CE plus the existing
+# final-layer Stage-1 retention objective.
+model:
+  separate_image_reader:
+    enabled: true
+
+trainer:
+  separate_image_reader_only: false
+  run_name: native-arm-e-separate-image-reader-caption-full-20260829
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-separate-image-reader-20260829/integrated-full
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-separate-image-reader-20260829/integrated-full/hydra

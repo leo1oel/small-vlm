@@ -1,0 +1,27 @@
+defaults:
+  - exp-native-qwen3-arm-c-stage1b-coadapt-500
+  - _self_
+
+# Use the relative-vector strength that previously proved the message can be
+# rotated (rather than merely shrunk) in the unconstrained correction arm. The
+# frozen initial-student reference now supplies the missing exact common-message
+# constraint, while Visual FFN + shared attention co-adapt under retention.
+model:
+  attention_routing_distill:
+    message_content_vector_weight: 10.0
+
+trainer:
+  max_steps: 300
+  learning_rate:
+    language_model_learning_rate: 1e-4
+    connector_learning_rate: 1e-4
+    visual_encoder_learning_rate: 1e-4
+    default_lr: 1e-4
+  save_steps: 50
+  milestone_save_steps: [10, 25, 50, 100, 200, 300]
+  run_name: arm-c-stage1b-coadapt-vector10-300
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-stage1b-coadapt-vector10-300
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-stage1b-coadapt-vector10-300/hydra

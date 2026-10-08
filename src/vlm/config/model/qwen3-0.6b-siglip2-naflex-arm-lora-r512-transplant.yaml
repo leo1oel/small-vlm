@@ -1,0 +1,19 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-lora-transplant
+  - _self_
+
+# Exact integrated form of the completed pure visual rsLoRA-r512 Stage-1 arm.
+# Every image row uses W + alpha/sqrt(rank) BA on Q/K/V/O and all three FFN
+# projections; text rows retain the original Qwen matrices.
+visual_lora:
+  rank: 512
+  alpha: 8
+  use_rslora: true
+  condition_on_input: false
+  layers: null
+  targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+vision_distill_transplant:
+  checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-pure-lora-r512/checkpoint-12520
+
+name: qwen3-0.6b-siglip2-naflex-arm-lora-r512-transplant

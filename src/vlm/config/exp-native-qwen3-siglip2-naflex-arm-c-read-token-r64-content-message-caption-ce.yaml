@@ -1,0 +1,42 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-r64-intervention-kl-prealign
+  - _self_
+
+# Preserve the student's language/common attention message and fit only the
+# real-minus-gray visual increment to the successful external encoder. The same
+# objective is used at all 28 layers. Ordinary caption CE remains active so the
+# correction cannot improve visual sensitivity by destroying language fluency.
+# Image states, Visual FFNs, native Q/K/V/O, and the LM remain frozen; only the
+# existing rank-64 value maps and scalar gates are optimized.
+model:
+  attention_routing_distill:
+    weight: 1.0
+    max_queries_per_sample: 16
+    message_weight: 0.0
+    message_content_weight: 1.0
+    message_content_centered: true
+    message_amplitude_weight: 0.25
+    distribution_weight: 0.0
+    logit_weight: 0.0
+    visual_evidence_weight: 0.0
+    visual_target_weight: 0.0
+    visual_weighted_kl_weight: 0.0
+    visual_intervention_kl_weight: 0.0
+    caption_ce_weight: 1.0
+
+trainer:
+  from_pretrained: ${oc.env:VLM_CONTENT_MESSAGE_BASE_CKPT}
+  cross_modal_value_adapter_only: false
+  cross_modal_logit_adapter_only: false
+  cross_modal_value_map_only: true
+  max_steps: 100
+  save_steps: 25
+  milestone_save_steps: [10, 25, 50, 75, 100]
+  warmup_steps: 5
+  lr_scheduler_type: constant_with_warmup
+  run_name: native-qwen3-arm-c-read-token-r64-content-message-caption-ce-100
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-content-message-caption-ce-100
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-r64-content-message-caption-ce-100/hydra

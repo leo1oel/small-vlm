@@ -1,0 +1,25 @@
+defaults:
+  - exp-native-direct-caption-full
+  - _self_
+
+# ReCap from step zero: frozen original LM, trainable image writer + reader.
+# Final-only SigLIP2 loss and caption CE remain enabled for the entire stage.
+model:
+  visual_expert:
+    enabled: true
+    attention: true
+    ffn: false
+    norm: false
+    init_from_text: true
+  source_routed_attention:
+    mode: conditional_image_reader
+    conditional_separate_sources: true
+  visual_distill:
+    enabled: true
+    freeze_head: false
+
+trainer:
+  unfreeze:
+    train_language_model: false
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907/read-aware/stage1
+  run_name: read-aware-stage1

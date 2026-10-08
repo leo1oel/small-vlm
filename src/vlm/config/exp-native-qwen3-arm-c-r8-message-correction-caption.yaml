@@ -1,0 +1,43 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-r64-content-message-caption-ce
+  - _self_
+
+# Controlled test of the message-coordinate hypothesis. The trained rank-64
+# value map, headwise selector, scalar gate, ARM-C visual path, and complete LM
+# stay frozen. A zero-B rank-8 residual branch is installed uniformly after the
+# fitted image-only message in every decoder layer, so step 0 is exactly the
+# source checkpoint and optimization cannot erase its existing teacher-aligned
+# projection by shrinking/rebuilding the base interface.
+model:
+  cross_modal_value_adapter:
+    correction: true
+    correction_rank: 8
+    correction_alpha: 8
+  attention_routing_distill:
+    weight: 10.0
+    message_content_weight: 1.0
+    message_content_centered: true
+    message_content_vector_weight: 1.0
+    message_content_target_scale: 0.25
+    message_amplitude_weight: 0.25
+    caption_ce_weight: 1.0
+
+trainer:
+  from_pretrained: ${oc.env:VLM_MESSAGE_CORRECTION_BASE_CKPT}
+  cross_modal_value_adapter_only: false
+  cross_modal_logit_adapter_only: false
+  cross_modal_value_map_only: false
+  cross_modal_correction_only: true
+  learning_rate:
+    language_model_learning_rate: 1e-4
+  max_steps: 200
+  save_steps: 50
+  milestone_save_steps: [10, 25, 50, 100, 200]
+  warmup_steps: 5
+  lr_scheduler_type: constant_with_warmup
+  run_name: arm-c-r8-zero-init-message-correction-200
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-r8-zero-init-message-correction-200
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-r8-zero-init-message-correction-200/hydra

@@ -1,0 +1,22 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-read-token-visual-evidence-distill-caption
+  - _self_
+
+# Exact causal-evidence fit from the already-routed rank-8 checkpoint. The null
+# path is a real same-geometry gray image through each model's own connector,
+# matching the held-out diagnostic rather than zeroing incompatible embeddings.
+model:
+  attention_routing_distill:
+    visual_evidence_weight: 1.0
+
+trainer:
+  from_pretrained: ${oc.env:VLM_READ_TOKEN_INTERFACE_BASE_CKPT}
+  max_steps: 100
+  save_steps: 25
+  milestone_save_steps: [25, 50, 100]
+  run_name: native-qwen3-arm-c-read-token-visual-evidence-gray-r8-100
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-visual-evidence-gray-r8-100
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-arm-c-read-token-visual-evidence-gray-r8-100/hydra

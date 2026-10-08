@@ -1,0 +1,19 @@
+defaults:
+  - exp-native-qwen3-clip-distill-imagenet-s1
+  - _self_
+
+# C-copy: freeze the pretrained Qwen text trunk and final norm; train routed
+# visual FFN + input/post-attention RMSNorm siblings initialized as exact copies
+# of their corresponding text modules. Patch/distill projections train as in all
+# Stage-1 arms. Everything else inherits the shared 10-epoch ImageNet contract.
+model:
+  visual_distill:
+    arm: C_COPY
+
+trainer:
+  run_name: arm-c-copy/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy/hydra

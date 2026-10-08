@@ -1,0 +1,31 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex-arm-c-transplant
+  - _self_
+
+# Strict-native Arm-E transplant. Image and text tokens stay in one 28-layer
+# decoder stack, but image rows use the Stage-1-trained visual Q/K/V/O weights.
+# There is no external vision tower and no visual FFN/norm expert.
+visual_expert:
+  enabled: true
+  ffn: false
+  shared_down_projection: false
+  dual_ffn: false
+  norm: false
+  attention: true
+  role_separated_attention: false
+  init_from_text: false
+  write_before_read: false
+  serialized_write_read: false
+  message_only: false
+  layers: null
+
+vision_distill_transplant:
+  enabled: true
+  checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520
+  num_layers: 28
+  mrope_section: [24, 20, 20]
+  continue_distillation: false
+  continue_distillation_all_layers: false
+  continue_distillation_exact_readout: false
+  freeze_visual_ffn: false
+  distillation_weight: 1.0
