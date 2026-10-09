@@ -9,7 +9,7 @@ import torch
 from attention_bridge_common import prepare_backbone_batch, run_prepared_backbone
 from caption_same_fact_diagnostic import explicit_prefix_ids
 from PIL import Image
-from reader_handoff_audit import ReaderCapture
+from reader_handoff_audit import DEFAULT_CAPTURE_LAYERS, ReaderCapture
 
 from vlm.inference.eval import load_model, prepare_media_inputs
 from vlm.utils import conversation as conversation_lib
@@ -61,7 +61,12 @@ class SubspaceCapture(ReaderCapture):
         self.mode, self.branch, self.patch_layers = "identity", "base", set()
         self.pre_reader = {}
         self.spaces = {}
-        super().__init__(model, query_mode="last_text")
+        # Keep the historical 15..28 capture window on full-depth models; the
+        # parent now rejects layers beyond the model, so shallow models capture
+        # exactly the audited layers.
+        depth = len(model.model.layers)
+        window = {layer for layer in DEFAULT_CAPTURE_LAYERS if layer <= depth}
+        super().__init__(model, query_mode="last_text", capture_layers=window or set(layers))
         self.feature_layers = set(layers)
         for index in layers:
             attention = model.model.layers[index - 1].self_attn

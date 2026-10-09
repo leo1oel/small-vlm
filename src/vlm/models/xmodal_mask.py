@@ -319,6 +319,13 @@ def sdpa_xmodal_forward(module, query, key, value, attention_mask, **kwargs):
         and override.shape[-2] == query.shape[-2]
         and override.shape[-1] == attention_mask.shape[-1]
     ):
+        batch = int(query.shape[0])
+        if override.shape[0] not in (1, batch):
+            # Beam search / num_return_sequences repeat-interleave the prefill
+            # batch after generate() installed the per-layer masks.
+            if batch % override.shape[0] != 0:
+                raise ValueError("per-layer xmodal mask batch does not divide attention batch")
+            override = override.repeat_interleave(batch // override.shape[0], dim=0)
         attention_mask = override
         used_override = True
     # On cached decode the full prefill override no longer shape-matches, but

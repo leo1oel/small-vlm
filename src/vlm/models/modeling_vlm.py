@@ -459,6 +459,24 @@ def build_visual_next_blocks(
     return blocks
 
 
+def expand_generation_stash(stash: Tensor, batch_size: int, batch_dim: int) -> Tensor:
+    """Match a prefill stash built at the caller's batch to HF's expanded batch.
+
+    ``generate()`` stashes per-row prefill state (MRoPE positions, 4D masks,
+    routing masks) at the input batch B, but beam search and
+    ``num_return_sequences`` repeat-interleave the prefill inputs to B * k
+    before the forward that consumes the stash.
+    """
+    stash_batch = int(stash.shape[batch_dim])
+    if stash_batch == batch_size:
+        return stash
+    if stash_batch == 0 or batch_size % stash_batch:
+        raise ValueError(
+            f"generation stash batch {stash_batch} cannot expand to forward batch {batch_size}"
+        )
+    return stash.repeat_interleave(batch_size // stash_batch, dim=batch_dim)
+
+
 def distributed_counted_mean(local_sum: Tensor, local_count: int) -> tuple[Tensor, Tensor]:
     """DDP-correct global mean from a graph-connected local differentiable sum.
 
@@ -2388,7 +2406,7 @@ class DualImageStream(nn.Module):
         image = values[rows]
         result[rows] = (
             nn.functional.linear(image, self.weight) if self.weight is not None else image
-        )
+        ).to(result.dtype)
         return result
 
     def run_layer(
@@ -4117,8 +4135,10 @@ def _source_routed_attention_forward(
             raw_values = value_states.transpose(1, 2).clone()
             raw_keys[query_image_mask] = self.k_norm(
                 text_k.view(-1, raw_keys.shape[2], self.head_dim)
+            ).to(raw_keys.dtype)
+            raw_values[query_image_mask] = text_v.view(-1, raw_values.shape[2], self.head_dim).to(
+                raw_values.dtype
             )
-            raw_values[query_image_mask] = text_v.view(-1, raw_values.shape[2], self.head_dim)
             _, image_read_keys = apply_rotary_pos_emb(
                 content_queries, raw_keys.transpose(1, 2), cos, sin
             )
@@ -7134,16 +7154,18 @@ def create_dynamic_causal_vlm_class(
             and inputs_embeds is not None
             and inputs_embeds.shape[1] == gen_mask.shape[-2]
         ):
-            attention_mask = gen_mask
+            attention_mask = expand_generation_stash(gen_mask, inputs_embeds.shape[0], 0)
             self._xmodal_gen_mask = None
         if xmodal_mode == "delayed_vision":
             entry_gen_mask = getattr(self, "_delayed_vision_entry_gen_mask", None)
             if (
                 entry_gen_mask is not None
                 and inputs_embeds is not None
-                and inputs_embeds.shape[:2] == entry_gen_mask.shape[:2]
+                and inputs_embeds.shape[1] == entry_gen_mask.shape[1]
             ):
-                entry_mask = entry_gen_mask.to(inputs_embeds.device)
+                entry_mask = expand_generation_stash(
+                    entry_gen_mask.to(inputs_embeds.device), inputs_embeds.shape[0], 0
+                )
                 self._delayed_vision_entry_gen_mask = None
             elif image_block_ids is not None:
                 entry_mask = image_block_ids.ge(0).unsqueeze(-1)
@@ -7161,7 +7183,7 @@ def create_dynamic_causal_vlm_class(
                 and inputs_embeds is not None
                 and inputs_embeds.shape[1] == gen_mrope.shape[-1]
             ):
-                mrope_positions = gen_mrope
+                mrope_positions = expand_generation_stash(gen_mrope, inputs_embeds.shape[0], 1)
                 self._vision_mrope_gen_positions = None
             elif image_block_ids is not None:
                 if image_position_ids is None:
@@ -7192,7 +7214,9 @@ def create_dynamic_causal_vlm_class(
                 # generate() (block_ids are unavailable here because inputs_embeds is
                 # already spliced). Decode steps don't match the prefill length ->
                 # fall through to text-only (mask=None).
-                vmask = ve_gen.to(inputs_embeds.dtype)
+                vmask = expand_generation_stash(
+                    ve_gen.to(inputs_embeds.dtype), inputs_embeds.shape[0], 0
+                )
                 self._ve_gen_mask = None
             elif image_block_ids is not None or audio_block_ids is not None:
                 # Route the active modality's positions: image patches (+ learnable-
@@ -7235,7 +7259,9 @@ def create_dynamic_causal_vlm_class(
                 and inputs_embeds is not None
                 and inputs_embeds.shape[1] == text_query_gen_mask.shape[1]
             ):
-                text_query_image_mask = text_query_gen_mask.to(inputs_embeds.dtype)
+                text_query_image_mask = expand_generation_stash(
+                    text_query_gen_mask.to(inputs_embeds.dtype), inputs_embeds.shape[0], 0
+                )
                 self._text_query_gen_image_mask = None
             elif image_block_ids is not None:
                 text_query_image_mask = (
@@ -7267,7 +7293,9 @@ def create_dynamic_causal_vlm_class(
                 and inputs_embeds is not None
                 and inputs_embeds.shape[1] == value_adapter_gen_mask.shape[1]
             ):
-                value_adapter_image_mask = value_adapter_gen_mask.to(inputs_embeds.dtype)
+                value_adapter_image_mask = expand_generation_stash(
+                    value_adapter_gen_mask.to(inputs_embeds.dtype), inputs_embeds.shape[0], 0
+                )
                 self._cross_modal_value_gen_image_mask = None
             elif image_block_ids is not None:
                 value_adapter_image_mask = (
@@ -7298,7 +7326,9 @@ def create_dynamic_causal_vlm_class(
                 and inputs_embeds is not None
                 and inputs_embeds.shape[1] == bridge_gen.shape[1]
             ):
-                bridge_mask = bridge_gen.to(inputs_embeds.dtype)
+                bridge_mask = expand_generation_stash(
+                    bridge_gen.to(inputs_embeds.dtype), inputs_embeds.shape[0], 0
+                )
                 self._visual_bridge_gen_mask = None
             elif image_block_ids is not None:
                 bridge_mask = (

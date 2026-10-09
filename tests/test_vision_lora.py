@@ -1966,6 +1966,7 @@ def test_lora_and_cappa_reach_the_optimizer():
         visual_aux_head_lr=None,
         visual_aux_head_wd=None,
         learning_rate=9.0,
+        exclude_rmsnorm_from_weight_decay=False,
     )
     id_to_name = {id(p): n for n, p in model.named_parameters()}
     assigned = {}

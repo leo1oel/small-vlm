@@ -9,6 +9,7 @@ import statistics
 from pathlib import Path
 from typing import Any
 
+from caption_output_provenance import bind_caption_output
 from PIL import Image
 
 from vlm.inference.eval import generate_response, load_model, resolve_conv_mode
@@ -83,6 +84,11 @@ def main() -> None:
         )
     if disabled:
         write_json(intervention_path, intervention)
+    bind_caption_output(
+        args.output,
+        args.checkpoint,
+        {"max_new_tokens": args.max_new_tokens, "disabled_reader_layers": disabled},
+    )
     captions: dict[str, str] = {}
     if args.output.is_file():
         captions = json.loads(args.output.read_text())

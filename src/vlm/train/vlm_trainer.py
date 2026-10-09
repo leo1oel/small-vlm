@@ -13,6 +13,35 @@ from transformers.trainer_pt_utils import LengthGroupedSampler
 from ..data import MultiModalLengthGroupedSampler
 from .optimizer import configure_optimizers
 
+# Experiment-only escape hatch for the matched precision control
+# (devtools/train_precision_control.py --parameter-storage bf16_legacy).
+ALLOW_LOW_PRECISION_MASTER_ENV = "VLM_ALLOW_LOW_PRECISION_MASTER"
+
+
+def check_optimizer_parameter_precision(param_groups: list[dict[str, Any]], args: Any) -> None:
+    """Refuse to step half-precision parameters without a backend-owned master.
+
+    Plain DDP/single-process AMP keeps whatever storage the parameters have, so
+    AdamW on bf16 weights silently rounds most small updates to zero.
+    ``prepare_trainable_parameter_precision`` promotes them before the trainer is
+    built; this guards every other entry point that builds a VLMTrainer.
+    """
+    if args.deepspeed or args.fsdp or os.environ.get(ALLOW_LOW_PRECISION_MASTER_ENV) == "1":
+        return
+    low = sum(
+        p.numel()
+        for group in param_groups
+        for p in group["params"]
+        if p.dtype in (torch.bfloat16, torch.float16)
+    )
+    if low:
+        raise RuntimeError(
+            f"{low} optimizer parameter elements are stored in half precision without a "
+            "DeepSpeed/FSDP fp32 master copy; call "
+            "vlm.train.train.prepare_trainable_parameter_precision before building the trainer"
+        )
+
+
 log = logging.getLogger(__name__)
 
 
@@ -522,6 +551,7 @@ class VLMTrainer(Trainer):
 
         if self.optimizer is None:
             optimizer_grouped_parameters = configure_optimizers(opt_model, self.args)
+            check_optimizer_parameter_precision(optimizer_grouped_parameters, self.args)
 
             optimizer_cls, optimizer_kwargs = self.get_optimizer_cls_and_kwargs(
                 self.args, opt_model

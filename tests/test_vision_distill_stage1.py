@@ -2800,3 +2800,24 @@ def test_teacher_is_chunked_before_student_autograd_graph(monkeypatch) -> None:
     assert output.hidden_states.shape == (3, 196, 16)
     assert [event[0] for event in events] == ["align", "teacher", "teacher", "student"]
     assert [event[1] for event in events[1:3]] == [2, 1]
+
+
+@pytest.mark.parametrize("arm", ["C_COPY", "E"])
+def test_shared_readout_deep_supervision_trains_copy_arms(arm) -> None:
+    torch.manual_seed(0)
+    model = VisionDistillStudent(
+        _qwen_config(2),
+        teacher_dim=8,
+        num_source_layers=2,
+        arm=arm,
+        shared_readout_deep_supervision=True,
+    )
+    patches = torch.rand(2, 4, 768)
+    mask = torch.tensor([[True, True, True, False], [True, True, True, True]])
+    target = torch.randn(2, 4, 8)
+    output = model(patches, teacher_targets=target, pixel_attention_mask=mask)
+    assert torch.isfinite(output.loss)
+    assert output.metrics["direction_count"].item() == 2 * int(mask.sum())
+    output.loss.backward()
+    trainable = [p for p in model.parameters() if p.requires_grad]
+    assert trainable and all(p.grad is not None for p in trainable)

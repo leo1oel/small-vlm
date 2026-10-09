@@ -2,6 +2,8 @@ import logging
 from collections import defaultdict
 from typing import Any
 
+import torch
+
 from vlm.models.modeling_vlm import is_visual_expert_param
 
 log = logging.getLogger(__name__)
@@ -763,20 +765,24 @@ def apply_separate_image_reader_only(model: Any):
     for parameter in model.parameters():
         parameter.requires_grad = False
     intended: set[int] = set()
+    # Factorized readers own only part of this set: reused native K/V drops the
+    # reader norm/K/V, and reused native O swaps the reader O for a head gain.
+    reader_tensors = (
+        "image_reader_head_gain",
+        "image_reader_norm",
+        "image_reader_k_proj",
+        "image_reader_v_proj",
+        "image_reader_k_norm",
+        "image_reader_o_proj",
+    )
     for attention in readers:
-        if bool(getattr(attention, "_separate_image_reader_reuse_native_projections", False)):
-            attention.image_reader_head_gain.requires_grad_(True)
-            intended.add(id(attention.image_reader_head_gain))
-            continue
-        for module in (
-            attention.image_reader_norm,
-            attention.image_reader_k_proj,
-            attention.image_reader_v_proj,
-            attention.image_reader_k_norm,
-            attention.image_reader_o_proj,
-        ):
-            module.requires_grad_(True)
-            intended.update(id(parameter) for parameter in module.parameters())
+        owned = [getattr(attention, name) for name in reader_tensors if hasattr(attention, name)]
+        if not owned:
+            raise ValueError("separate image reader layer owns no trainable reader tensors")
+        for item in owned:
+            item.requires_grad_(True)
+            parameters = [item] if isinstance(item, torch.nn.Parameter) else item.parameters()
+            intended.update(id(parameter) for parameter in parameters)
     actual = {id(parameter) for parameter in model.parameters() if parameter.requires_grad}
     if actual != intended:
         raise ValueError(

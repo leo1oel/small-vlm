@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-imagenet-s1
+  - _self_
+
+# C_COPY Stage 1 with the parameter-free shared-readout deep supervision, so
+# every post-block image state is trained for the shared final readout that
+# all-layer caption retention decodes through.
+model:
+  visual_distill:
+    shared_readout_deep_supervision: true
+
+trainer:
+  run_name: arm-c-copy-shared-readout-deep-supervision/distillation
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-shared-readout
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-shared-readout/hydra

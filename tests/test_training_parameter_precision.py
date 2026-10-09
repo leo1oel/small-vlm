@@ -143,3 +143,23 @@ def test_rmsnorm_decay_exclusion_preserves_embedding_policy_and_legacy_resume(tm
     assert [[id(p) for p in g["params"]] for g in zero_fixed] == [
         [id(p) for p in g["params"]] for g in zero_legacy
     ]
+
+
+def test_optimizer_guard_rejects_half_precision_master(monkeypatch):
+    from vlm.train.vlm_trainer import (
+        ALLOW_LOW_PRECISION_MASTER_ENV,
+        check_optimizer_parameter_precision,
+    )
+
+    monkeypatch.delenv(ALLOW_LOW_PRECISION_MASTER_ENV, raising=False)
+    model = nn.Linear(2, 1).bfloat16()
+    groups = [{"params": list(model.parameters())}]
+    with pytest.raises(RuntimeError, match="half precision"):
+        check_optimizer_parameter_precision(groups, _args())
+    check_optimizer_parameter_precision(groups, _args(deepspeed={"zero_optimization": {}}))
+    check_optimizer_parameter_precision(groups, _args(fsdp=["full_shard"]))
+    monkeypatch.setenv(ALLOW_LOW_PRECISION_MASTER_ENV, "1")
+    check_optimizer_parameter_precision(groups, _args())
+    monkeypatch.delenv(ALLOW_LOW_PRECISION_MASTER_ENV)
+    prepare_trainable_parameter_precision(model, _args())
+    check_optimizer_parameter_precision([{"params": list(model.parameters())}], _args())

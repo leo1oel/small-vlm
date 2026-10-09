@@ -857,6 +857,49 @@ def validate_visual_aux_reload(model_cfg: ModelConfig, loaded_config: Any) -> No
         )
 
 
+# Source-routing fields that change which modules exist or how attention is
+# wired; init values and LR multipliers are excluded (inert on reload).
+_SOURCE_ROUTING_STRUCTURE: tuple[tuple[str, str, Any], ...] = (
+    ("mode", "source_routed_attention_mode", "none"),
+    ("top_k", "source_router_top_k", 4),
+    ("conditional_query_gate", "source_conditional_query_gate", False),
+    ("conditional_preserve_image_mass", "source_conditional_preserve_image_mass", False),
+    ("conditional_separate_sources", "source_conditional_separate_sources", False),
+    ("conditional_text_kv_image_read", "source_conditional_text_kv_image_read", False),
+    ("conditional_cross_layer_source", "source_conditional_cross_layer_source", 0),
+    ("conditional_precomputed_source", "source_conditional_precomputed_source", "none"),
+    ("conditional_shared_reader_o", "source_conditional_shared_reader_o", False),
+    ("conditional_reuse_text_o", "source_conditional_reuse_text_o", False),
+    ("conditional_content_only_image_read", "source_conditional_content_only_image_read", False),
+    ("conditional_reuse_visual_o", "source_conditional_reuse_visual_o", False),
+    ("conditional_reuse_visual_q", "source_conditional_reuse_visual_q", False),
+    ("conditional_image_q_rank", "source_conditional_image_q_rank", 0),
+    ("conditional_image_q_full", "source_conditional_image_q_full", False),
+    ("conditional_image_temperature", "source_conditional_image_temperature", False),
+)
+
+
+def _source_routing_structure_mismatch(requested: Any, loaded_config: Any) -> dict[str, Any]:
+    """Requested-vs-checkpoint differences in source-routed attention structure.
+
+    A reload rebuilds from the checkpoint config, so a requested reader the
+    checkpoint lacks would otherwise silently not exist (and vice versa).
+    """
+    requested_mode = str(getattr(requested, "mode", None) or "none")
+    loaded_mode = str(getattr(loaded_config, "source_routed_attention_mode", None) or "none")
+    if requested_mode == "none" and loaded_mode == "none":
+        return {}
+    mismatches = {}
+    for field, attr, default in _SOURCE_ROUTING_STRUCTURE:
+        want = getattr(requested, field, default)
+        have = getattr(loaded_config, attr, default)
+        if field == "mode":
+            want, have = requested_mode, loaded_mode
+        if want != have:
+            mismatches[field] = {"requested": want, "checkpoint": have}
+    return mismatches
+
+
 def _separate_reader_projection_reuse(config: Any) -> tuple[bool, bool]:
     """Resolve factorized reader sharing with the legacy all-shared switch."""
     legacy = bool(getattr(config, "reuse_native_projections", False))
@@ -1295,6 +1338,20 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 "exact continued-distillation readout requires a Stage-1 checkpoint "
                 "trained with shared_readout_deep_supervision"
             )
+        # All-depth retention reads every layer through the shared final readout
+        # (model.norm + distill_projection). A final-only Stage-1 checkpoint never
+        # trained intermediate layers for that readout (cosine ~0.03-0.36 vs 0.69
+        # at the last layer), so the extra terms would pull every depth toward the
+        # final SigLIP output instead of retaining what Stage 1 learned.
+        if (
+            transplant.continue_distillation_all_layers
+            and not continued_distill_contract["shared_readout_deep_supervision"]
+        ):
+            raise ValueError(
+                "continue_distillation_all_layers requires a Stage-1 checkpoint trained "
+                "with shared_readout_deep_supervision; this checkpoint only supervised "
+                "the final layer"
+            )
     if transplant.enabled:
         incompatible: list[str] = []
         if model_cfg.language_model.hf_name not in {
@@ -1651,19 +1708,30 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             )
             checkpoint_config.separate_image_reader_start_layer = requested_reader_layer_range[0]
             checkpoint_config.separate_image_reader_end_layer = requested_reader_layer_range[1]
-            checkpoint_config.separate_image_reader_gain_parameterization = model_cfg.separate_image_reader.gain_parameterization
-            checkpoint_config.separate_image_reader_gain_init = model_cfg.separate_image_reader.gain_init
+            checkpoint_config.separate_image_reader_gain_parameterization = (
+                model_cfg.separate_image_reader.gain_parameterization
+            )
+            checkpoint_config.separate_image_reader_gain_init = (
+                model_cfg.separate_image_reader.gain_init
+            )
             checkpoint_config.separate_image_reader_o_init = model_cfg.separate_image_reader.o_init
         elif requested_separate_reader and (
             requested_reader_projection_reuse != loaded_reader_projection_reuse
             or requested_reader_layer_range != loaded_reader_layer_range
-            or model_cfg.separate_image_reader.gain_parameterization != getattr(
-                checkpoint_config, "separate_image_reader_gain_parameterization", "linear"
-            )
+            or model_cfg.separate_image_reader.gain_parameterization
+            != getattr(checkpoint_config, "separate_image_reader_gain_parameterization", "linear")
         ):
             raise ValueError(
                 "separate image-reader projection-sharing mode or layer window differs "
                 "from loaded checkpoint"
+            )
+        source_routing_mismatch = _source_routing_structure_mismatch(
+            model_cfg.source_routed_attention, checkpoint_config
+        )
+        if source_routing_mismatch:
+            raise ValueError(
+                "source_routed_attention structure differs from loaded checkpoint: "
+                f"{source_routing_mismatch}"
             )
         model: VLMForCausalLM = VLMForCausalLM.from_pretrained(
             trainer_cfg.from_pretrained,
@@ -2068,10 +2136,14 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.separate_image_reader_reuse_native_o = reader_reuse_o
         config.separate_image_reader_start_layer = reader_start
         config.separate_image_reader_end_layer = reader_end
-        config.separate_image_reader_gain_parameterization = model_cfg.separate_image_reader.gain_parameterization
+        config.separate_image_reader_gain_parameterization = (
+            model_cfg.separate_image_reader.gain_parameterization
+        )
         config.separate_image_reader_gain_init = model_cfg.separate_image_reader.gain_init
         config.separate_image_reader_o_init = model_cfg.separate_image_reader.o_init
-        config.separate_image_reader_lr_multiplier = model_cfg.separate_image_reader.reader_lr_multiplier
+        config.separate_image_reader_lr_multiplier = (
+            model_cfg.separate_image_reader.reader_lr_multiplier
+        )
         config.visual_parameter_lr_multiplier = model_cfg.separate_image_reader.visual_lr_multiplier
         # One-pass source routing over the existing Arm-E attention. The mode,
         # sparse top-k and initialization contract serialize with checkpoints.
@@ -2192,7 +2264,9 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.visual_distill_native_stage1_recipe = bool(
             model_cfg.visual_distill.native_stage1_recipe
         )
-        config.visual_distill_native_layerwise_weight = float(model_cfg.visual_distill.layerwise_weight)
+        config.visual_distill_native_layerwise_weight = float(
+            model_cfg.visual_distill.layerwise_weight
+        )
         config.visual_distill_teacher_kind = str(model_cfg.visual_distill.teacher_kind)
         config.visual_distill_teacher_name = str(model_cfg.visual_distill.teacher_name)
         config.visual_distill_teacher_revision = model_cfg.visual_distill.teacher_revision
@@ -2764,8 +2838,12 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
 
     # Optimization controls are refreshed for both fresh builds and resumes;
     # inference semantics (gain parameterization and bias mode) stay checkpoint-owned.
-    model.config.separate_image_reader_lr_multiplier = model_cfg.separate_image_reader.reader_lr_multiplier
-    model.config.visual_parameter_lr_multiplier = model_cfg.separate_image_reader.visual_lr_multiplier
+    model.config.separate_image_reader_lr_multiplier = (
+        model_cfg.separate_image_reader.reader_lr_multiplier
+    )
+    model.config.visual_parameter_lr_multiplier = (
+        model_cfg.separate_image_reader.visual_lr_multiplier
+    )
     model.config.source_image_bias_lr_multiplier = source_routing.image_bias_lr_multiplier
     log.info(model.config)
 
@@ -3393,9 +3471,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         trainer.add_callback(MilestoneSaveCallback(training_args.milestone_save_steps))
     resume = training_args.resume_from_checkpoint or get_last_checkpoint(training_args.output_dir)
     if resume:
-        if (is_dcvlm or is_mixture) and os.environ.get(
-            "VLM_ALLOW_STREAM_RESTART_ON_RESUME"
-        ) != "1":
+        if (is_dcvlm or is_mixture) and os.environ.get("VLM_ALLOW_STREAM_RESTART_ON_RESUME") != "1":
             raise RuntimeError(
                 "Refusing vision-distill streaming resume: this loader has no saved data "
                 "cursor and would restart from its seed, causing biased replay. Model and "

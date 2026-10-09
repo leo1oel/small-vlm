@@ -12,7 +12,7 @@ from transformers.models.qwen3.modeling_qwen3 import Qwen3RMSNorm
 from transformers.pytorch_utils import ALL_LAYERNORM_LAYERS
 from transformers.trainer_pt_utils import get_parameter_names
 
-from .vlm_trainer import VLMTrainer
+from .vlm_trainer import VLMTrainer, check_optimizer_parameter_precision
 
 VISION_DISTILL_MANIFEST = "vision_distill_config.json"
 
@@ -305,7 +305,6 @@ class VisionDistillTrainer(VLMTrainer):
             return
         try:
             import numpy as np
-
             import wandb
 
             if wandb.run is None:
@@ -515,7 +514,9 @@ class VisionDistillTrainer(VLMTrainer):
         if self.optimizer is None:
             target = self.model if model is None else model
             cls, kwargs = self.get_optimizer_cls_and_kwargs(self.args, target)
-            self.optimizer = cls(vision_distill_optimizer_groups(target, self.args), **kwargs)
+            groups = vision_distill_optimizer_groups(target, self.args)
+            check_optimizer_parameter_precision(groups, self.args)
+            self.optimizer = cls(groups, **kwargs)
         return self.optimizer
 
     @override

@@ -3,6 +3,7 @@
 import argparse
 import importlib
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -13,6 +14,8 @@ def main():
     parser.add_argument("--parameter-storage", choices=("fp32", "bf16_legacy"), required=True)
     args, remaining = parser.parse_known_args()
     sys.argv = [sys.argv[0], *remaining]
+    if args.parameter_storage == "bf16_legacy":
+        os.environ["VLM_ALLOW_LOW_PRECISION_MASTER"] = "1"
     from run_vlm_with_sdpa_backend import configure_sdpa_backends
 
     configure_sdpa_backends()

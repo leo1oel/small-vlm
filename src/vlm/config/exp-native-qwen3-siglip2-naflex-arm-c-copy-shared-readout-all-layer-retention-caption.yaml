@@ -1,0 +1,18 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-copy-all-layer-retention-caption
+  - _self_
+
+# Rerun of C_COPY all-layer retention from a deep-supervised Stage 1. The
+# original run transplanted a final-only Stage 1, whose intermediate layers
+# were never trained for the shared readout this loss decodes through.
+model:
+  vision_distill_transplant:
+    checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-shared-readout/checkpoint-12520
+
+trainer:
+  run_name: native-qwen3-siglip2-naflex-arm-c-copy-shared-readout-all-layer-retention-caption
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-siglip2-naflex-arm-c-copy-shared-readout-all-layer-retention-20261007
+
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-siglip2-naflex-arm-c-copy-shared-readout-all-layer-retention-20261007/hydra

@@ -245,6 +245,9 @@ def _trainer_config():
         cross_modal_value_gate_lr=4.0,
         cross_modal_logit_lr=5.0,
         learning_rate=9.0,
+        # Grouping tests compare lr/wd buckets; RMSNorm zero-decay splitting is
+        # covered separately and would only re-split the same buckets here.
+        exclude_rmsnorm_from_weight_decay=False,
     )
 
 
@@ -811,3 +814,41 @@ def test_freeze_shared_attention_preserves_every_other_full_vlm_parameter() -> N
         parameter.numel() for parameter in model.parameters() if parameter.requires_grad
     )
     assert set(_opt_assignment(model, _trainer_config())) == after
+
+
+@pytest.mark.parametrize(
+    ("reuse_kv", "reuse_o", "owned"),
+    [
+        (True, False, ("image_reader_o_proj",)),
+        (
+            False,
+            True,
+            (
+                "image_reader_norm",
+                "image_reader_k_proj",
+                "image_reader_v_proj",
+                "image_reader_k_norm",
+                "image_reader_head_gain",
+            ),
+        ),
+    ],
+)
+def test_factorized_image_reader_only_trains_owned_reader_tensors(reuse_kv, reuse_o, owned):
+    model = _build_tiny_vlm()
+    model.config.separate_image_reader = True
+    model.config.separate_image_reader_reuse_native_kv = reuse_kv
+    model.config.separate_image_reader_reuse_native_o = reuse_o
+    install_separate_image_readers(model.model, model.config)
+    init_separate_image_readers(model.model)
+
+    st.set_trainable_params(model, _load_unfreeze("finetune"))
+    st.apply_separate_image_reader_only(model)
+
+    expected = set()
+    for attention in model.model._separate_image_reader_modules:
+        for name in owned:
+            item = getattr(attention, name)
+            items = [item] if isinstance(item, torch.nn.Parameter) else item.parameters()
+            expected.update(id(parameter) for parameter in items)
+    actual = {id(parameter) for parameter in model.parameters() if parameter.requires_grad}
+    assert actual == expected
