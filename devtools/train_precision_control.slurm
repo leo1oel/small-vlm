@@ -47,7 +47,11 @@ sha256sum src/vlm/models/modeling_vlm.py src/vlm/models/image_processing_raw.py 
   devtools/train_precision_control.py > "$OUT/source-sha256-${SLURM_JOB_ID}.txt"
 uv pip freeze --python "$(which python)" > "$OUT/env-freeze-${SLURM_JOB_ID}.txt"
 { echo "venv=$(cd "$VLM_VENV" && pwd -P) commit=$(git rev-parse HEAD)"
-  python -c "import torch; print(torch.__version__, torch.version.cuda, torch.backends.cudnn.version(), torch.cuda.nccl.version())"
+  # cudnn.version() raises when LD_LIBRARY_PATH shadows the bundled cuDNN with an older one.
+  python -c 'import torch
+try: cudnn = torch.backends.cudnn.version()
+except RuntimeError as error: cudnn = f"unloadable: {error}"
+print(torch.__version__, torch.version.cuda, cudnn, torch.cuda.nccl.version())'
 } > "$OUT/env-torch-${SLURM_JOB_ID}.txt"
 torchrun --standalone --nproc_per_node=4 devtools/train_precision_control.py \
   --parameter-storage "$PRECISION" -cn "$CONFIG" \

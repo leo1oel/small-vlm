@@ -25,7 +25,11 @@ sha256sum "$CHECKPOINT"/*.safetensors "$CHECKPOINT/config.json" \
   "$CHECKPOINT/preprocessor_config.json" > "$OUTPUT_DIR/checkpoint-sha256.txt"
 uv pip freeze --python "$(which python)" > "$OUTPUT_DIR/env-freeze-${SLURM_JOB_ID}.txt"
 { echo "venv=$(cd "$VLM_VENV" && pwd -P) commit=$(git rev-parse HEAD)"
-  python -c "import torch; print(torch.__version__, torch.version.cuda, torch.backends.cudnn.version(), torch.cuda.nccl.version())"
+  # cudnn.version() raises when LD_LIBRARY_PATH shadows the bundled cuDNN with an older one.
+  python -c 'import torch
+try: cudnn = torch.backends.cudnn.version()
+except RuntimeError as error: cudnn = f"unloadable: {error}"
+print(torch.__version__, torch.version.cuda, cudnn, torch.cuda.nccl.version())'
 } > "$OUTPUT_DIR/env-torch-${SLURM_JOB_ID}.txt"
 python -u devtools/paper_heldout_score.py "$CHECKPOINT" \
   artifacts/paper-heldout-20261002-coco-val1000 "$OUTPUT_DIR/coco1000.json" \
