@@ -232,11 +232,14 @@ def build_mixed_mrope_position_ids(
                     "each image_position_ids tensor must have shape (num_patches, 2), got "
                     f"{tuple(coords.shape)} for image {image_id}"
                 )
-            if coords.shape[0] != sequence_positions.numel():
+            # Over-length splice truncation removes only a block's tail, so the
+            # surviving rows are the first patches of the image.
+            if sequence_positions.numel() > coords.shape[0]:
                 raise ValueError(
                     f"image {image_id} has {sequence_positions.numel()} spliced tokens but "
                     f"{coords.shape[0]} coordinates"
                 )
+            coords = coords[: sequence_positions.numel()]
             anchor = scalar[batch_idx, sequence_positions[0]]
             mixed[0, batch_idx, sequence_positions] = anchor
             # RawImageProcessor coordinates are (x, y); MRoPE axes are (t, h, w).
