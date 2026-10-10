@@ -9,9 +9,13 @@ Older scripts were removed in the 2026-10-10 cleanup; recover them with `git sho
 ## Conventions
 
 - Scripts import `vlm` and each other as top-level modules, so run them with `PYTHONPATH=<repo>/src:<repo>/devtools`.
-- The `.slurm` launchers target Tillicum (account `video`) and hard-code `REPO=/gpfs/projects/krishna/jiaweigu/small-vlm` and output roots under `/gpfs/scrubbed/jiawei/`.
-    Change those two variables when running from another checkout or as another user.
+- The `.slurm` launchers target Tillicum (account `video`) and fix their output roots under `/gpfs/scrubbed/jiawei/`; most take `REPO` from the environment and default to the main checkout `/gpfs/projects/krishna/jiaweigu/small-vlm`, so `REPO=$PWD sbatch ...` runs a worktree's code.
+    For a new campaign or another user, copy the launcher and change its output root and `#SBATCH --output` path.
 - Launchers activate `VLM_VENV` (default `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`) or the checkout's `.venv`.
+
+## Experiment registry
+
+`experiments.py` lists, validates and refreshes the experiment specs under `experiments/` (`list`, `sync`, `render`, `check`, `new`), and `experiment_labels.sh` creates the GitHub labels of the experiment PR lifecycle; see [docs/experiment-workflow.md](../docs/experiment-workflow.md).
 
 ## Key experiments
 

@@ -1,0 +1,67 @@
+---
+id: YYYY-MM-DD-slug
+title: One-line name of the experiment
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: who runs it (agent task name or person)
+question: The one question this experiment answers, phrased so the result can say yes or no.
+pr: # full https:// URL once the PR is open
+branch: exp/YYYY-MM-DD-slug
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-... # primary Hydra config (-cn)
+launcher: devtools/....slurm <args>
+output_root: /gpfs/scrubbed/jiawei/vision-distill-stage1/YYYYMMDD-slug
+gpu_budget: N jobs x 4 H200 x H h
+# The Slurm jobs whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+---
+
+# One-line name of the experiment
+
+## Question and hypothesis
+
+What we want to learn, why it matters now, and what we expect to see.
+Name the earlier result or report this builds on.
+
+## Design
+
+| Arm | What differs | Command or overrides |
+| --- | --- | --- |
+| baseline | nothing | `sbatch devtools/....slurm baseline full` |
+
+Everything not in this table is held fixed: data, seed, schedule, environment, evaluation.
+Say why the step budget is enough to answer the question.
+
+## Run
+
+Environment: venv `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`, modules `gcc/13.4.0 cuda/13.0.0`, account `video`.
+
+```bash
+# from a worktree checked out at `commit`
+REPO=$PWD sbatch devtools/....slurm baseline full
+```
+
+Smoke check before approval (job id and what it showed):
+
+## Expected outputs
+
+- Checkpoints: `<output_root>/<arm>/checkpoint-*` (milestones: ...).
+- Logs: `<output_root>/logs/%j.out`.
+- Evaluation outputs: `<output_root>/<arm>/eval/`.
+
+## Evaluation plan
+
+Metrics, the checkpoints they run on, the launcher for each, and the decision rule: which outcome answers the question which way, and how large a difference counts given known noise.
+
+## Results
+
+Filled at the results stage.
+Lead with the answer to the question, then the table, then caveats.
+Small figures go in `figures/` next to this file; large artifacts stay under `output_root` and are linked by path.
+
+## Log
+
+- YYYY-MM-DD: proposed.
