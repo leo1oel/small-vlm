@@ -16,6 +16,7 @@ from .vlm_trainer import (
     MilestoneSaveCallback,
     TrainingSegmentCallback,
     VLMTrainer,
+    checkpoint_cumulative_local_samples,
     parse_training_segment_steps,
     restore_energon_state,
 )
@@ -968,6 +969,10 @@ def train(
             log.warning(
                 "one-shot marker found: SKIPPING energon stream restore — the data "
                 f"stream restarts fresh; model/optimizer still resume from {resume_ckpt}"
+            )
+            # The stream restarts but the run's exposure does not: keep counting.
+            trainer._cumulative_local_samples = checkpoint_cumulative_local_samples(
+                resume_ckpt, training_args
             )
         else:
             trainer._cumulative_local_samples = restore_energon_state(

@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 import shutil
@@ -340,6 +341,34 @@ class TrainingSegmentCallback(TrainerCallback):
             control.should_save = True
             control.should_training_stop = True
         return control
+
+
+def checkpoint_cumulative_local_samples(checkpoint_dir: str, args: Any) -> int:
+    """Run-cumulative local sample count for a resume that skips the loader restore.
+
+    The logged ``samples_seen`` is the cross-rank sum of these counters. With an
+    unchanged world size each rank carries its own saved count; otherwise (or if
+    the loader payload cannot be read, often the reason for skipping) rank 0
+    carries the checkpoint's last logged global count so the sum continues.
+    """
+    path = _energon_state_path(checkpoint_dir, args.process_index)
+    if os.path.isfile(path):
+        try:
+            payload = torch.load(path, weights_only=False)
+        except Exception as error:  # noqa: BLE001 - unreadable state is why we skip
+            log.warning(f"cannot read {path} for samples_seen ({error}); using trainer_state")
+        else:
+            if payload.get("world_size") == args.world_size:
+                return int(payload.get("cumulative_local_samples", 0))
+    if args.process_index != 0:
+        return 0
+    state_path = os.path.join(checkpoint_dir, "trainer_state.json")
+    if not os.path.isfile(state_path):
+        return 0
+    with open(state_path) as handle:
+        history = json.load(handle).get("log_history", [])
+    logged = [entry["samples_seen"] for entry in history if "samples_seen" in entry]
+    return int(logged[-1]) if logged else 0
 
 
 def restore_energon_state(loader: Any, checkpoint_dir: str, args: Any, num_workers: int) -> int:
