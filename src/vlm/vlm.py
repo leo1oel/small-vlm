@@ -2846,6 +2846,11 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         if trainer_cfg.fp16
         else torch.float32,
     )
+    # Self-describing: the precision the frozen teacher targets were computed in.
+    model.config.teacher_compute = str(trainer_cfg.teacher_compute)
+    for box in ("_distill_teacher", "_continued_distill_teacher"):
+        for teacher in getattr(model, box, None) or ():
+            teacher.set_compute(model.config.teacher_compute)
     attach_reverse_native_teacher(model)
     attach_visual_effect_teacher(model, processor)
     attach_visual_credit_teacher(model, processor)
@@ -3051,6 +3056,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         output_layer=int(vd.teacher_output_layer),
         revision=vd.teacher_revision,
     )
+    teacher.set_compute(str(cfg.trainer.teacher_compute))
     teacher_config = teacher.model.config
     if int(teacher_config.patch_size) != 16 or int(teacher.feature_dim) != 1152:
         raise ValueError(
@@ -3357,6 +3363,10 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         # Omitted for legacy-width runs so an in-flight 0.6B job can still
         # resume from a manifest written before width scaling was supported.
         model.vision_distill_manifest["student_hidden_size"] = int(model.config.hidden_size)
+    if teacher.compute != "autocast":
+        # Recorded only when the targets differ from every earlier run's
+        # (bf16-autocast) targets, so existing manifests still match on resume.
+        model.vision_distill_manifest["teacher_compute"] = teacher.compute
     if float(vd.final_loss_weight) != 1.0:
         model.vision_distill_manifest["final_loss_weight"] = float(vd.final_loss_weight)
     if float(vd.patch_relation_weight) > 0:

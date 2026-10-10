@@ -46,7 +46,9 @@ it is invisible to .parameters()/optimizer/state_dict (it must never be trained
 nor bloat checkpoints); only the small projection head is a real submodule.
 """
 
+import contextlib
 import logging
+from collections.abc import Iterator
 from typing import Any
 
 import torch
@@ -194,6 +196,21 @@ def reconstruct_image_from_patches(
     return img.clamp(0.0, 1.0)
 
 
+TEACHER_COMPUTE_MODES = ("autocast", "fp32")
+
+
+@contextlib.contextmanager
+def ieee_fp32_matmul() -> Iterator[None]:
+    """Run float32 cuBLAS matmuls without TF32 inside the block."""
+    matmul = torch.backends.cuda.matmul
+    saved = matmul.fp32_precision
+    matmul.fp32_precision = "ieee"
+    try:
+        yield
+    finally:
+        matmul.fp32_precision = saved
+
+
 class VisualDistillTeacher(nn.Module):
     """Frozen vision encoder that turns reconstructed [0,1] RGB into per-patch
     target features. CLIP (semantic) or a VAE encoder (low-level latent).
@@ -201,7 +218,15 @@ class VisualDistillTeacher(nn.Module):
     Held list-wrapped on the model so it is NOT a registered submodule — never
     trained, never saved. Device/dtype are managed manually (see `.align_to`).
     Always eval + no_grad: targets are detached.
+
+    ``compute`` selects the target precision. "autocast" (the default, and the
+    only behavior before audit 3) runs inside the trainer's autocast, so even an
+    fp32-stored teacher computes its matmuls in bf16; SigLIP2's massive-activation
+    channel then corrupts a tail of target tokens. "fp32" stores the teacher in
+    fp32 and runs it with autocast and TF32 disabled.
     """
+
+    compute: str = "autocast"
 
     def __init__(
         self,
@@ -288,13 +313,38 @@ class VisualDistillTeacher(nn.Module):
 
     def align_to(self, device: torch.device, dtype: torch.dtype) -> None:
         """Move the off-registry teacher only when its placement actually differs."""
+        if self.compute == "fp32":
+            dtype = torch.float32
         reference = next(self.parameters(), self.norm_mean)
         if reference.device != device or reference.dtype != dtype:
             self.to(device=device, dtype=dtype)
         self.eval()
 
+    def set_compute(self, compute: str) -> None:
+        if compute not in TEACHER_COMPUTE_MODES:
+            raise ValueError(
+                f"teacher compute must be one of {TEACHER_COMPUTE_MODES}, got {compute!r}"
+            )
+        self.compute = compute
+
+    def _input(self, pixel_values: Tensor) -> Tensor:
+        # NaFlex inputs arrive in the student's dtype; the fp32 teacher needs fp32.
+        return pixel_values.float() if self.compute == "fp32" else pixel_values
+
+    @contextlib.contextmanager
+    def _compute_region(self, inputs: Tensor) -> Iterator[None]:
+        if self.compute == "autocast":
+            yield
+            return
+        with torch.autocast(inputs.device.type, enabled=False), ieee_fp32_matmul():
+            yield
+
     @torch.no_grad()
     def encode(self, images01: Tensor, want_blocks: bool = False) -> dict[str, Any]:
+        with self._compute_region(images01):
+            return self._encode(images01, want_blocks)
+
+    def _encode(self, images01: Tensor, want_blocks: bool) -> dict[str, Any]:
         """images01: (B, 3, out_size, out_size) in [0,1]. Returns a dict with
         `grid` (B, Ht, Wt, C) final per-patch features and, when want_blocks,
         `blocks` (list over teacher layers of (B, Ht, Wt, C)) for vora matching.
@@ -337,6 +387,14 @@ class VisualDistillTeacher(nn.Module):
     def encode_naflex(
         self, pixel_values: Tensor, pixel_attention_mask: Tensor, spatial_shapes: Tensor
     ) -> Tensor:
+        with self._compute_region(pixel_values):
+            return self._encode_naflex(
+                self._input(pixel_values), pixel_attention_mask, spatial_shapes
+            )
+
+    def _encode_naflex(
+        self, pixel_values: Tensor, pixel_attention_mask: Tensor, spatial_shapes: Tensor
+    ) -> Tensor:
         """SigLIP2 NaFlex API: target is last_hidden_state, with no reshaping."""
         if self.kind != "siglip2":
             raise ValueError("encode_naflex requires kind='siglip2'")
@@ -349,6 +407,14 @@ class VisualDistillTeacher(nn.Module):
 
     @torch.no_grad()
     def encode_naflex_with_blocks(
+        self, pixel_values: Tensor, pixel_attention_mask: Tensor, spatial_shapes: Tensor
+    ) -> tuple[Tensor, tuple[Tensor, ...]]:
+        with self._compute_region(pixel_values):
+            return self._encode_naflex_with_blocks(
+                self._input(pixel_values), pixel_attention_mask, spatial_shapes
+            )
+
+    def _encode_naflex_with_blocks(
         self, pixel_values: Tensor, pixel_attention_mask: Tensor, spatial_shapes: Tensor
     ) -> tuple[Tensor, tuple[Tensor, ...]]:
         """Return the final post-LN target and all post-block, pre-final-LN states."""
@@ -380,6 +446,22 @@ class VisualDistillTeacher(nn.Module):
 
     @torch.no_grad()
     def encode_naflex_with_relations(
+        self,
+        pixel_values: Tensor,
+        pixel_attention_mask: Tensor,
+        spatial_shapes: Tensor,
+        *,
+        include_values: bool,
+    ) -> tuple[Tensor, tuple[Tensor, ...], tuple[Tensor, ...] | None]:
+        with self._compute_region(pixel_values):
+            return self._encode_naflex_with_relations(
+                self._input(pixel_values),
+                pixel_attention_mask,
+                spatial_shapes,
+                include_values=include_values,
+            )
+
+    def _encode_naflex_with_relations(
         self,
         pixel_values: Tensor,
         pixel_attention_mask: Tensor,

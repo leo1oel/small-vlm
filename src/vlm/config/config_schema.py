@@ -1582,6 +1582,12 @@ class TrainerConfig:
     bf16: bool | None = None
     fp16: bool = False
     tf32: bool | None = None
+    # Precision of the frozen distillation teachers (the Stage-1 SigLIP2 target,
+    # Stage-2 continued distillation and the direct distill arm). "autocast"
+    # runs them inside the trainer's bf16 autocast, as every run so far did, so
+    # their matmuls are bf16 even for an fp32-stored teacher; "fp32" computes the
+    # targets in fp32 with autocast and TF32 disabled (audit 3, section 3.3).
+    teacher_compute: str = "autocast"
     deepspeed: str | None = None
     num_train_epochs: int = 1
     # Required (> 0) for dataset.type="energon": the streaming loader has no
