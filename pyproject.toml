@@ -331,6 +331,8 @@ ignore-words-list = "afile,ans,arange,ist,mot,nd,oce,strat,te"
 # energon data-path comments.
 # `meaned` is part of `de-meaned`/`DE-MEANED` (mean-subtracted) in the anti-collapse
 # distill comments; typos would "correct" it to `meant`.
+# `nce` (noise-contrastive estimation) is part of removed config names that
+# docs/architecture.md lists.
 oce = "oce"
 Nd = "Nd"
 pn = "pn"
@@ -341,6 +343,7 @@ PN = "PN"
 arange = "arange"
 mis = "mis"
 meaned = "meaned"
+nce = "nce"
 
 [tool.pytest.ini_options]
 python_files = ["*.py"]
