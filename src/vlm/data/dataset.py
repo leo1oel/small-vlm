@@ -1327,6 +1327,41 @@ def preprocess_plain(
     return dict(input_ids=input_ids, labels=targets)
 
 
+def reserve_plain_eos_after_splice(
+    data_dict: dict, data_args: DataArguments, tokenizer: transformers.PreTrainedTokenizer
+) -> None:
+    """Keep a plain caption's EOS once media rows are spliced in.
+
+    ``preprocess_plain`` reserves the EOS position against the tokenizer limit,
+    but the model truncates to the same limit only after each media sentinel
+    expands into its rows (about 256 per image), so a long caption could lose
+    the EOS this protocol supervises. Shorten the caption until the spliced
+    length fits, keeping EOS last. Call after the media entries are attached.
+    """
+    if (
+        conversation_lib.default_conversation.sep_style != conversation_lib.SeparatorStyle.PLAIN
+        or str(data_args.plain_caption_terminal) != "eos"
+    ):
+        return
+    # energon_dataset imports this module; it owns the spliced-length count.
+    from .energon_dataset import effective_sample_length
+
+    input_ids, labels = data_dict["input_ids"], data_dict["labels"]
+    if input_ids.ndim != 1 or int(input_ids[-1]) != tokenizer.eos_token_id:
+        return
+    overflow = effective_sample_length(data_dict, data_args) - int(tokenizer.model_max_length)
+    if overflow <= 0:
+        return
+    keep = int(input_ids.shape[0]) - overflow - 1
+    supervised = labels.ne(data_args.ignore_index).nonzero()
+    caption_start = int(supervised[0]) if supervised.numel() else int(input_ids.shape[0])
+    if keep < caption_start:
+        # The media prefix alone exceeds the limit; there is no caption to shorten.
+        return
+    data_dict["input_ids"] = torch.cat((input_ids[:keep], input_ids[-1:]))
+    data_dict["labels"] = torch.cat((labels[:keep], labels[-1:]))
+
+
 def preprocess(
     sources: Sequence[str],
     tokenizer: transformers.PreTrainedTokenizer,
@@ -1753,6 +1788,7 @@ class LazySupervisedDataset(Dataset):
         if prompt is not None:
             data_dict["prompt"] = prompt
 
+        reserve_plain_eos_after_splice(data_dict, self.data_args, self.tokenizer)
         data_dict["id"] = self.list_data_dict[i].get("id", i)
 
         return data_dict

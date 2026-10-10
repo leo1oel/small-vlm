@@ -87,6 +87,7 @@ from .dataset import (
     preprocess,
     process_classic_image,
     process_raw_image,
+    reserve_plain_eos_after_splice,
 )
 
 log: logging.Logger = logging.getLogger(name=__name__)
@@ -1138,6 +1139,7 @@ class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass
             data_dict["audio"] = audios
         elif self.data_args.audio_enabled:
             data_dict["audio"] = [make_dummy_audio_frames(self.data_args)]
+        reserve_plain_eos_after_splice(data_dict, self.data_args, self.tokenizer)
         return data_dict
 
     def batch(self, samples: list[dict]) -> dict:
