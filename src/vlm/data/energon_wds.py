@@ -52,6 +52,7 @@ from .energon_dataset import (
     _require_credentials,
     _streaming_import_error,
     basic_sample_keys,
+    expose_bucket_batch_sizes,
     get_savable_loader,
     get_train_dataset,
     remote_url,
@@ -490,7 +491,9 @@ def build_wds_train_loader(
             shuffle_buffer_size=dataset_config.shuffle_buffer_size,
         )
         savable_loader_kwargs.setdefault("checkpoint_every_sec", 900)
-        return get_savable_loader(dataset, **savable_loader_kwargs)
+        return expose_bucket_batch_sizes(
+            get_savable_loader(dataset, **savable_loader_kwargs), task_encoder
+        )
 
     log.info("building prepared-WDS loader on %s", path)
     dataset = get_train_dataset(
@@ -507,4 +510,6 @@ def build_wds_train_loader(
     # get_checkpoint). watchdog_initial_timeout_seconds is threaded in by the
     # caller (build_energon_train_loader).
     savable_loader_kwargs.setdefault("checkpoint_every_sec", 900)
-    return get_savable_loader(dataset, **savable_loader_kwargs)
+    return expose_bucket_batch_sizes(
+        get_savable_loader(dataset, **savable_loader_kwargs), task_encoder
+    )

@@ -425,6 +425,16 @@ def restore_energon_state(loader: Any, checkpoint_dir: str, args: Any, num_worke
                 f"{payload[key]} but the current run has {key}={current}; the "
                 "loader state is only valid for an identical topology"
             )
+    bucket_batch_size = getattr(loader, "vlm_bucket_batch_size", None)
+    if bucket_batch_size is not None:
+        from ..data.energon_dataset import migrate_bucket_batch_sizes
+
+        changed = migrate_bucket_batch_sizes(payload["loader_state"], bucket_batch_size)
+        for key, saved, current in sorted(set(changed)):
+            log.warning(
+                f"{path}: length bucket {key} was saved with batch size {saved}; "
+                f"restoring it with the current criterion's {current}"
+            )
     loader.restore_state_rank(payload["loader_state"])
     log.info(f"Restored energon loader state from {path}")
     return int(payload.get("cumulative_local_samples", 0))

@@ -48,6 +48,7 @@ Resilience:
 
 import bisect
 import concurrent.futures
+import dataclasses
 import fcntl
 import functools
 import hashlib
@@ -59,6 +60,7 @@ import re
 import threading
 import time
 import zlib
+from collections.abc import Callable
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -1327,19 +1329,67 @@ class VLMBucketedChatTaskEncoder(VLMChatTaskEncoder):
         key = bisect.bisect_left(self.length_buckets, eff)
         if self.batch_token_budget is None:
             return key, None
-        if key < len(self.length_buckets):
-            edge = self.length_buckets[key]
-        else:
+        if key == len(self.length_buckets):
             # Past the last edge, buckets double in width and each is sized by
             # its own upper edge, so no microbatch exceeds the token budget.
             # Sizing one overflow bucket by the last edge let a 1536-edge,
             # 8000-token run batch five ~2.9k-token samples (1.8x the budget).
-            edge = self.length_buckets[-1]
-            key -= 1
-            while edge < eff:
-                edge *= 2
+            while self._bucket_edge(key) < eff:
                 key += 1
-        return key, max(1, self.batch_token_budget // edge)
+        return key, self.bucket_batch_size(key)
+
+    def _bucket_edge(self, key: int) -> int:
+        edges = self.length_buckets
+        return edges[key] if key < len(edges) else edges[-1] * 2 ** (key - len(edges) + 1)
+
+    def bucket_batch_size(self, key: int) -> int | None:
+        """Batch size of bucket ``key`` under the current criterion."""
+        if self.batch_token_budget is None:
+            return None
+        return max(1, self.batch_token_budget // self._bucket_edge(key))
+
+
+def migrate_bucket_batch_sizes(
+    loader_state: Any, bucket_batch_size: Callable[[int], int | None]
+) -> list[tuple[int, int, int]]:
+    """Rewrite saved GroupBatchDataset bucket sizes to the current criterion.
+
+    Energon recreates every saved bucket with its saved batch size and asserts,
+    on the bucket's next sample, that the criterion returns the same size.
+    7ae2b2e resized the overflow buckets (key 4 of a 4-edge, 8000-token run went
+    from 5 to 2 samples), so loader state saved before it crashed on the first
+    overflow sample after a resume. Buffered samples stay in their bucket and
+    leave with its next batch, so no sample is lost or repeated.
+    Returns (key, saved size, current size) for every rewritten bucket.
+    """
+    changed: list[tuple[int, int, int]] = []
+
+    def visit(node: Any) -> None:
+        if isinstance(node, dict):
+            if "buckets" in node and "bucket_sample_index" in node:
+                for key, bucket in node["buckets"].items():
+                    current = bucket_batch_size(key) if isinstance(key, int) else None
+                    if current is not None and bucket["batch_size"] != current:
+                        changed.append((key, int(bucket["batch_size"]), current))
+                        bucket["batch_size"] = current
+            for value in node.values():
+                visit(value)
+        elif isinstance(node, list | tuple):
+            for value in node:
+                visit(value)
+        elif dataclasses.is_dataclass(node) and not isinstance(node, type):
+            for field in dataclasses.fields(node):
+                visit(getattr(node, field.name))
+
+    visit(loader_state)
+    return changed
+
+
+def expose_bucket_batch_sizes(loader: Any, task_encoder: Any) -> Any:
+    """Let restore_energon_state migrate saved buckets to this encoder's sizes."""
+    if isinstance(task_encoder, VLMBucketedChatTaskEncoder) and task_encoder.batch_token_budget:
+        loader.vlm_bucket_batch_size = task_encoder.bucket_batch_size
+    return loader
 
 
 # ---------------------------------------------------------------------------
@@ -1696,4 +1746,6 @@ def build_energon_train_loader(
     # interval just cuts the noise without touching resume. setdefault keeps it
     # overridable.
     savable_loader_kwargs.setdefault("checkpoint_every_sec", 900)
-    return get_savable_loader(dataset, **savable_loader_kwargs)
+    return expose_bucket_batch_sizes(
+        get_savable_loader(dataset, **savable_loader_kwargs), task_encoder
+    )

@@ -339,9 +339,7 @@ def test_wds_dataset_provenance_hashes_publication_contract(tmp_path, local_msc)
     assert provenance["filter_version"] == "recap-v1"
     assert provenance["published_sample_count"] == 23
     assert provenance["shard_count"] == 3
-    assert all(
-        len(value) == 64 for key, value in provenance.items() if key.endswith("_sha256")
-    )
+    assert all(len(value) == 64 for key, value in provenance.items() if key.endswith("_sha256"))
 
 
 def test_wds_dataset_provenance_accepts_downloaded_manifest_layout(tmp_path, local_msc):
@@ -427,3 +425,167 @@ def test_wds_encode_yields_decoded_image_and_sentinel():
     assert modality == "image"
     assert patches.ndim == 2 and patches.shape[1] == 6912  # (48px patch)^2 * 3
     assert positions.shape[0] == patches.shape[0]
+
+
+# ---------------------------------------------------------------------------
+# Resuming loader state saved before 7ae2b2e resized the overflow buckets
+# (audit 3, section 3.4).
+# ---------------------------------------------------------------------------
+
+
+def _write_manifest_publication(root, shard_sizes, words_range):
+    import random
+    import tarfile
+
+    (root / "manifests" / "shards").mkdir(parents=True)
+    (root / "shards").mkdir()
+    rng = random.Random(0)
+    vocabulary = "a red cat sits on the mat near a blue box with green trees under a sky".split()
+    for index, count in enumerate(shard_sizes):
+        offsets = []
+        with tarfile.open(root / "shards" / f"recap-v1-{index:06d}.tar", "w") as tar:
+            for row in range(count):
+                key = f"{index:04d}{row:06d}"
+                caption = " ".join(rng.choice(vocabulary) for _ in range(rng.randint(*words_range)))
+                members = {
+                    f"{key}.json": json.dumps({"gpt_caption": caption, "source": "test"}).encode(),
+                    f"{key}.jpg": _jpeg_bytes((rng.randint(16, 40), rng.randint(16, 40))),
+                }
+                offsets.append(tar.offset)
+                for name, payload in members.items():
+                    info = tarfile.TarInfo(name)
+                    info.size = len(payload)
+                    tar.addfile(info, io.BytesIO(payload))
+            offsets.append(tar.offset)
+        (root / "shards" / f"recap-v1-{index:06d}.tar.idx").write_bytes(
+            b"".join(offset.to_bytes(8, "little") for offset in offsets)
+        )
+        (root / "manifests" / "shards" / f"recap-v1-{index:06d}.tar.manifest.json").write_text(
+            json.dumps({"sample_count": count})
+        )
+    (root / "manifests" / "pipeline-state.json").write_text(
+        json.dumps(
+            {
+                "filter_version": "recap-v1",
+                "published_sample_count": sum(shard_sizes),
+                "next_shard_index": len(shard_sizes),
+            }
+        )
+    )
+
+
+def _pre_7ae2b2e_criterion(self, sample):
+    """Verbatim body of VLMBucketedChatTaskEncoder.batch_group_criterion at 7ae2b2e^."""
+    import bisect
+
+    from vlm.data.energon_dataset import effective_sample_length
+
+    eff = effective_sample_length(sample, self.data_args)
+    key = bisect.bisect_left(self.length_buckets, eff)
+    if self.batch_token_budget is None:
+        return key, None
+    edge = self.length_buckets[min(key, len(self.length_buckets) - 1)]
+    return key, max(1, self.batch_token_budget // edge)
+
+
+def test_pre_7ae2b2e_bucket_state_restores_without_losing_samples(tmp_path, local_msc, monkeypatch):
+    from types import SimpleNamespace
+
+    from megatron.energon import WorkerConfig, get_savable_loader
+    from megatron.energon.metadataset.loader_interface import LoadedDataset
+
+    from vlm.data.energon_dataset import VLMBucketedChatTaskEncoder, expose_bucket_batch_sizes
+    from vlm.data.energon_wds import ManifestCrudeWebdataset, WDSBucketedChatTaskEncoder
+    from vlm.train.vlm_trainer import restore_energon_state
+
+    tokenizer = _encoder().tokenizer
+    from vlm.models import VLMProcessor
+
+    image_processor = RawImageProcessor(patch_size=16, pooling_kernel_size=1, max_soft_tokens=16)
+    processor = VLMProcessor(image_processor=image_processor, tokenizer=tokenizer)
+    root = tmp_path / "recap"
+    _write_manifest_publication(root, (30, 30), words_range=(3, 140))
+    shard_root, shards = manifest_shard_layout(str(root))
+    edges, budget = [64, 128], 512
+
+    class IdTrackingEncoder(WDSBucketedChatTaskEncoder):
+        def batch(self, samples):
+            out = super().batch(samples)
+            out["test_ids"] = [sample["id"] for sample in samples]
+            return out
+
+    def build_loader():
+        worker_config = WorkerConfig(rank=0, world_size=1, num_workers=0)
+        encoder = IdTrackingEncoder(
+            processor, DataArguments(is_multimodal=True), edges, batch_token_budget=budget
+        )
+        factory = ManifestCrudeWebdataset(
+            shard_root, shards, worker_config=worker_config, max_samples_per_sequence=10
+        )
+        dataset = encoder.build_train_datasets(
+            datasets=[LoadedDataset(dataset=factory)],
+            worker_config=worker_config,
+            batch_size=None,
+            shuffle_buffer_size=4,
+            repeat=False,
+        )
+        return expose_bucket_batch_sizes(get_savable_loader(dataset), encoder)
+
+    def overflow_rows(state):
+        found = []
+
+        def walk(node):
+            if isinstance(node, dict):
+                if "buckets" in node and len(edges) in node["buckets"]:
+                    found.append(len(node["buckets"][len(edges)]["samples"]["_restore_keys"]))
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list | tuple):
+                for value in node:
+                    walk(value)
+
+        walk(state.worker_states[0])
+        return sum(found)
+
+    # Energon resolves the criterion by qualified name, so give the old body the real one.
+    current = VLMBucketedChatTaskEncoder.batch_group_criterion
+    for attribute in ("__name__", "__qualname__", "__module__"):
+        monkeypatch.setattr(_pre_7ae2b2e_criterion, attribute, getattr(current, attribute))
+
+    # Old code: stream until the single overflow bucket buffers a sample, then save.
+    with monkeypatch.context() as patch:
+        patch.setattr(VLMBucketedChatTaskEncoder, "batch_group_criterion", _pre_7ae2b2e_criterion)
+        loader = build_loader()
+        before, saved = [], None
+        for batch in loader:
+            before += batch["test_ids"]
+            state = loader.save_state_rank()
+            if overflow_rows(state):
+                saved = state
+                break
+    assert saved is not None, "fixture never filled the overflow bucket"
+    checkpoint = tmp_path / "checkpoint-1"
+    checkpoint.mkdir()
+    payload = {"loader_state": saved, "world_size": 1, "num_workers": 0}
+    torch.save(payload, checkpoint / "energon_state_rank0.pt")
+
+    # Current criterion without the migration: energon asserts on the stale size.
+    unmigrated = build_loader()
+    unmigrated.restore_state_rank(
+        torch.load(checkpoint / "energon_state_rank0.pt", weights_only=False)["loader_state"]
+    )
+    with pytest.raises(AssertionError, match="Got different batch size for group 2"):
+        for _ in unmigrated:
+            pass
+
+    resumed = build_loader()
+    args = SimpleNamespace(process_index=0, world_size=1)
+    restore_energon_state(resumed, str(checkpoint), args, 0)
+    after = []
+    for batch in resumed:
+        after += batch["test_ids"]
+        rows = len(batch["test_ids"])
+        assert rows >= 1
+    every = sorted(f"{index:04d}{row:06d}" for index in range(2) for row in range(30))
+    emitted = before + after
+    assert sorted(key.rsplit("/", 1)[-1] for key in emitted) == every
