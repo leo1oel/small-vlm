@@ -4,6 +4,7 @@ The external ARM-E launcher defaulted to 2 GPUs x GA 2 x 12k tokens, so its
 baseline saw 25% fewer images than the native 4 x 2 x 8k arms it is compared to.
 """
 
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -144,3 +145,27 @@ def test_external_yaml_matches_the_native_contract():
     assert cfg.dataset.batch_token_budget == 8000
     assert cfg.trainer.gradient_accumulation_steps == 2
     assert not Path(cfg.trainer.output_dir).exists()
+
+
+def test_launchers_record_commit_dirty_state_and_environment(tmp_path):
+    """The direct, external and Stage-1 launchers recorded no commit, dirty state
+    or environment, and the precision launcher no dirty state."""
+    for name in (
+        "arm_e_encoder_caption.slurm",
+        "train_direct_caption.slurm",
+        "train_precision_control.slurm",
+        "eval_precision_control.slurm",
+        "stage1_imagenet_visual_copy.slurm",
+    ):
+        assert "write_provenance" in (DEVTOOLS / name).read_text(), name
+    script = f'REPO="{DEVTOOLS.parent}"; source "{DEVTOOLS}/launcher_provenance.sh"; write_provenance "{tmp_path}"'
+    result = subprocess.run(
+        ["bash", "-c", script],
+        env={**os.environ, "SLURM_JOB_ID": "7"},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    first = (tmp_path / "env-torch-7.txt").read_text().splitlines()[0]
+    assert re.fullmatch(r"commit=[0-9a-f]{40} dirty=\d+ python=/.+", first)
+    assert "torch==" in (tmp_path / "env-freeze-7.txt").read_text()

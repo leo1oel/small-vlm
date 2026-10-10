@@ -102,6 +102,8 @@ fi
 
 source "$REPO/devtools/run_dir_guard.sh"
 guard_run_dir "$RUN_DIR" "$MAX_STEPS"
+source "$REPO/devtools/launcher_provenance.sh"
+write_provenance "$RUN_DIR"
 echo "[train] token_budget=$TOKEN_BUDGET max_steps=$MAX_STEPS output=$RUN_DIR"
 run_train "$TOKEN_BUDGET" \
   trainer.max_steps="$MAX_STEPS" \

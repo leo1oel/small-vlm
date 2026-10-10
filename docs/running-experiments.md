@@ -77,14 +77,14 @@ When a job is resubmitted, replace its id in `jobs:` and note the failed id and 
     The judge reads Azure credentials from the main checkout's `.env`, so leave `REPO` unset for it; it only calls the API, and past runs moved it to a MIG slice by overriding the resources on the `sbatch` line.
 - A single judge pass moves CAPEval C and P by about 1-2 points on identical captions, so plan repeated judge passes when the expected effect is that small.
     When more than about 5% of captions hit the token cap, evaluate at 2048 tokens.
-- `devtools/paper_heldout_score.py` asserts that its forward matches the full model forward; it currently fails on caption-direct checkpoints (see experiments/2026-10-07-direct-caption-fp32), so those need CAPEval-only evaluation until that is fixed.
+- `devtools/paper_heldout_score.py` asserts that its forward matches the full model forward; it failed on caption-direct checkpoints until `f16f29b` gave the scorer the 2D image RoPE, and it passes on them since (audit 3 re-verified it on the direct-CE checkpoint).
 - Other probes and benchmark harnesses are indexed in `devtools/README.md` and [evaluation-harnesses.md](evaluation-harnesses.md).
 
 ## Provenance
 
 Every run directory should let someone reproduce it without asking.
-The current launchers write `commit=<sha> dirty=<n>`, the venv path, and torch/CUDA/cuDNN/NCCL versions to `env-torch-<job>.txt` or `provenance-<job>.txt`, a `uv pip freeze` to `env-freeze-<job>.txt`, and `source-sha256-<job>.txt` for the training sources; the evaluation launcher adds `checkpoint-sha256.txt`.
-A new launcher should copy that block from `devtools/train_precision_control.slurm`.
+The key launchers call `write_provenance <dir>` from `devtools/launcher_provenance.sh`, which writes `commit=<sha> dirty=<n>`, the Python environment, and torch/CUDA/cuDNN/NCCL versions to `env-torch-<job>.txt` and a `uv pip freeze` to `env-freeze-<job>.txt`; the precision launcher adds `source-sha256-<job>.txt` for the training sources, and the evaluation launcher adds `checkpoint-sha256.txt`.
+A new launcher should source the same helper and call it on its run directory.
 Hydra writes the fully composed config to `<run>/hydra/.hydra/config.yaml`, and the spec records the commit, launcher command and job ids, which together pin the run.
 
 ## Tests and lint

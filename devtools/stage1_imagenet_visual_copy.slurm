@@ -9,7 +9,8 @@
 #SBATCH --gpus=h200:4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=700G
-#SBATCH --time=06:00:00
+# Both 10-epoch ImageNet arms need 6.1-6.8 h and timed out at 6 h; Slurm does not requeue a TIMEOUT.
+#SBATCH --time=08:00:00
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-copy-%j.log
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-copy-%j.log
 
@@ -66,6 +67,8 @@ export WANDB_RUN_ID="$RUN_ID"
 export WANDB_RESUME=allow
 export WANDB_DIR="$ROOT/wandb"
 mkdir -p "$RUN" "$WANDB_DIR" "$ROOT/logs"
+source devtools/launcher_provenance.sh
+write_provenance "$RUN"
 
 echo "[stage1-imagenet] start=$(date -Is) node=$(hostname) arm=$STAGE1_ARM target_step=12520"
 nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
