@@ -1282,17 +1282,25 @@ class VLMBucketedChatTaskEncoder(VLMChatTaskEncoder):
         self.batch_token_budget: int | None = batch_token_budget
 
     def batch_group_criterion(self, sample: dict) -> tuple[int, int | None]:
-        # Bucket key = index of the first edge >= effective length; lengths
-        # beyond the last edge share the overflow bucket. Returning None for
-        # the batch size selects the loader-wide fixed batch_size.
+        # Bucket key = index of the first edge >= effective length. Returning
+        # None for the batch size selects the loader-wide fixed batch_size, and
+        # then all lengths beyond the last edge share one overflow bucket.
         eff = effective_sample_length(sample, self.data_args)
         key = bisect.bisect_left(self.length_buckets, eff)
         if self.batch_token_budget is None:
             return key, None
-        # Overflow bucket (key == len(edges)) is bounded by max_seq_length +
-        # the image budget in practice; sizing it by the last edge keeps it
-        # within ~10% of the budget, well inside the memory margin.
-        edge = self.length_buckets[min(key, len(self.length_buckets) - 1)]
+        if key < len(self.length_buckets):
+            edge = self.length_buckets[key]
+        else:
+            # Past the last edge, buckets double in width and each is sized by
+            # its own upper edge, so no microbatch exceeds the token budget.
+            # Sizing one overflow bucket by the last edge let a 1536-edge,
+            # 8000-token run batch five ~2.9k-token samples (1.8x the budget).
+            edge = self.length_buckets[-1]
+            key -= 1
+            while edge < eff:
+                edge *= 2
+                key += 1
         return key, max(1, self.batch_token_budget // edge)
 
 

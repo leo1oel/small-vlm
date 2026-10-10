@@ -136,7 +136,8 @@ def test_query_budget_preserves_baseline_batch_membership():
         (1024, 2, 7),
         (1025, 3, 5),
         (1536, 3, 5),
-        (1537, 4, 5),
+        (1537, 4, 2),
+        (3000, 4, 2),
     ]:
         ids = torch.ones(length - 255, dtype=torch.long)
         ids[0] = -200
