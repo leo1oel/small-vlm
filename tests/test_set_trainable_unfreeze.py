@@ -247,7 +247,7 @@ def _trainer_config():
         learning_rate=9.0,
         # Grouping tests compare lr/wd buckets; RMSNorm zero-decay splitting is
         # covered separately and would only re-split the same buckets here.
-        exclude_rmsnorm_from_weight_decay=False,
+        weight_decay_matrices_only=False,
     )
 
 

@@ -999,6 +999,37 @@ def test_optimizer_groups_complete_and_nonoverlapping() -> None:
     assert alignment_group["weight_decay"] == 0.0
 
 
+def test_optimizer_groups_decay_only_matrices_unless_legacy() -> None:
+    model = _TinyStudent()
+    model.model.append(nn.RMSNorm(2))
+    model.patch_projection.pos_embedding = nn.Parameter(torch.zeros(4, 2))
+    model.position = nn.Embedding(4, 2)
+    args = SimpleNamespace(
+        language_model_lr=1e-4,
+        language_model_wd=0.1,
+        connector_lr=2e-4,
+        connector_wd=0.2,
+    )
+
+    def decay_by_name(groups):
+        by_id = {id(p): group["weight_decay"] for group in groups for p in group["params"]}
+        return {name: by_id[id(p)] for name, p in model.named_parameters()}
+
+    decay = decay_by_name(vision_distill_optimizer_groups(model, args))
+    assert {name for name, wd in decay.items() if wd} == {
+        "model.0.weight",
+        "patch_projection.weight",
+        "distill_projection.weight",
+    }
+    args.weight_decay_matrices_only = False
+    legacy = decay_by_name(vision_distill_optimizer_groups(model, args))
+    assert legacy["model.2.weight"] == 0.1
+    assert legacy["patch_projection.pos_embedding"] == 0.2
+    assert legacy["position.weight"] == 0.1
+    assert legacy["model.1.weight"] == 0.0
+    assert legacy["layerwise_alignment_logits"] == 0.0
+
+
 def test_transplant_loader_changes_only_patch_stem_and_prefix_layers(tmp_path) -> None:
     class Backbone(nn.Module):
         def __init__(self) -> None:

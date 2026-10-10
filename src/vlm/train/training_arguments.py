@@ -254,7 +254,7 @@ class TrainingArguments(transformers.TrainingArguments):
     language_model_wd: float | None = None
     connector_wd: float | None = None
     visual_encoder_wd: float | None = None
-    exclude_rmsnorm_from_weight_decay: bool = True
+    weight_decay_matrices_only: bool = True
     version: str = "v0"
     # 0 = full-logits loss; >0 = chunked CE (train.py copies this onto
     # model.config.loss_chunk_size, which the model's forward reads).
@@ -350,7 +350,7 @@ def get_training_args(config: TrainerConfig) -> TrainingArguments:
         language_model_wd=config.weight_decay.language_model_weight_decay,
         connector_wd=config.weight_decay.connector_weight_decay,
         visual_encoder_wd=config.weight_decay.visual_encoder_weight_decay,
-        exclude_rmsnorm_from_weight_decay=config.exclude_rmsnorm_from_weight_decay,
+        weight_decay_matrices_only=config.weight_decay_matrices_only,
         version=config.version,
         loss_chunk_size=config.loss_chunk_size,
         spectral_decoupling_weight=config.spectral_decoupling_weight,

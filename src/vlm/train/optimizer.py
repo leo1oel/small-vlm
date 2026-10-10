@@ -13,6 +13,31 @@ from .training_arguments import TrainingArguments
 log = logging.getLogger(__name__)
 
 
+def no_weight_decay_parameter_ids(model: nn.Module) -> set[int]:
+    """Ids of parameters that never take weight decay.
+
+    Only Linear and convolution weight matrices decay. Everything else is
+    exempt: biases, every norm gain (nn.LayerNorm, nn.RMSNorm, Qwen3RMSNorm and
+    the repo's own RMSNorms), embedding tables (including an embedding tied to
+    the LM head), and bare Parameters such as positional tables, learnable
+    queries, mask tokens, gates and layer scales.
+    """
+    embeddings = {
+        id(module.weight) for module in model.modules() if isinstance(module, nn.Embedding)
+    }
+    matrices = {
+        id(module.weight)
+        for module in model.modules()
+        if isinstance(module, nn.Linear | nn.modules.conv._ConvNd)
+        and isinstance(module.weight, nn.Parameter)
+    }
+    return {
+        id(parameter)
+        for parameter in model.parameters()
+        if id(parameter) not in matrices or id(parameter) in embeddings
+    }
+
+
 def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: TrainingArguments):
     log.info("configure_optimizers")
     decay_parameters = get_parameter_names(model, ALL_LAYERNORM_LAYERS)
@@ -122,29 +147,23 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
             log.info(f"{group_name}: No trainable parameters found for this group, skipping")
 
     groups = build_optimizer_params(trainer_config, filtered_param_groups)
-    if trainer_config.exclude_rmsnorm_from_weight_decay:
-        # HF's registry may contain only LayerNorm. Recognize the concrete
-        # backbone RMSNorm classes without treating all bare Parameters or
-        # embeddings as norms. Keep zero-decay groups byte-for-byte compatible.
-        rmsnorm_ids = {
-            id(parameter)
-            for module in model.modules()
-            if isinstance(module, nn.RMSNorm) or type(module).__name__.endswith("RMSNorm")
-            for parameter in module.parameters(recurse=False)
-        }
-        norm_safe_groups = []
+    if trainer_config.weight_decay_matrices_only:
+        # The HF name rule above only exempts biases and nn.LayerNorm. Move every
+        # other non-matrix parameter (norm gains, embeddings, bare Parameters) to
+        # a zero-decay group. Zero-decay groups are left untouched, so their
+        # membership and order (and optimizer resume) stay byte-for-byte stable.
+        no_decay_ids = no_weight_decay_parameter_ids(model)
+        matrix_groups = []
         for group in groups:
-            if not group["weight_decay"] or not any(
-                id(p) in rmsnorm_ids for p in group["params"]
-            ):
-                norm_safe_groups.append(group)
+            if not group["weight_decay"] or not any(id(p) in no_decay_ids for p in group["params"]):
+                matrix_groups.append(group)
                 continue
-            regular = [p for p in group["params"] if id(p) not in rmsnorm_ids]
-            norms = [p for p in group["params"] if id(p) in rmsnorm_ids]
+            regular = [p for p in group["params"] if id(p) not in no_decay_ids]
+            exempt = [p for p in group["params"] if id(p) in no_decay_ids]
             if regular:
-                norm_safe_groups.append({**group, "params": regular})
-            norm_safe_groups.append({**group, "params": norms, "weight_decay": 0.0})
-        groups = norm_safe_groups
+                matrix_groups.append({**group, "params": regular})
+            matrix_groups.append({**group, "params": exempt, "weight_decay": 0.0})
+        groups = matrix_groups
     reader_scale = float(getattr(config, "separate_image_reader_lr_multiplier", 1.0))
     visual_scale = float(getattr(config, "visual_parameter_lr_multiplier", 1.0))
     bias_scale = float(getattr(config, "source_image_bias_lr_multiplier", 1.0))

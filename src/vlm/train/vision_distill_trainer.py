@@ -12,6 +12,7 @@ from transformers.models.qwen3.modeling_qwen3 import Qwen3RMSNorm
 from transformers.pytorch_utils import ALL_LAYERNORM_LAYERS
 from transformers.trainer_pt_utils import get_parameter_names
 
+from .optimizer import no_weight_decay_parameter_ids
 from .vlm_trainer import VLMTrainer, check_optimizer_parameter_precision
 
 VISION_DISTILL_MANIFEST = "vision_distill_config.json"
@@ -124,6 +125,9 @@ def ddp_counted_loss(
 
 
 def vision_distill_optimizer_groups(model: torch.nn.Module, args: Any) -> list[dict[str, Any]]:
+    matrices_only = bool(getattr(args, "weight_decay_matrices_only", True))
+    no_decay_ids = no_weight_decay_parameter_ids(model)
+    # Legacy rule: decay everything except LayerNorm/Qwen3RMSNorm and biases.
     decay = set(get_parameter_names(model, [*ALL_LAYERNORM_LAYERS, Qwen3RMSNorm]))
     groups: dict[tuple[str, bool], list[torch.nn.Parameter]] = {}
     seen: set[int] = set()
@@ -148,9 +152,14 @@ def vision_distill_optimizer_groups(model: torch.nn.Module, args: Any) -> list[d
             )
             else "model"
         )
-        use_decay = (
-            name in decay and not name.endswith("bias") and name != "layerwise_alignment_logits"
-        )
+        if matrices_only:
+            use_decay = ident not in no_decay_ids
+        else:
+            use_decay = (
+                name in decay
+                and not name.endswith("bias")
+                and name != "layerwise_alignment_logits"
+            )
         groups.setdefault((component, use_decay), []).append(parameter)
     expected = {id(p) for p in model.parameters() if p.requires_grad}
     if seen != expected:

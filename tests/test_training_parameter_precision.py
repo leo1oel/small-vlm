@@ -104,7 +104,7 @@ def test_aux_ce_logs_average_microbatches_not_accumulation_sum():
     assert "ce_final_microbatches" not in result
 
 
-def test_rmsnorm_decay_exclusion_preserves_embedding_policy_and_legacy_resume(tmp_path):
+def test_weight_decay_reaches_only_matrices_and_keeps_legacy_resume(tmp_path):
     from transformers.models.qwen3.modeling_qwen3 import Qwen3RMSNorm
 
     from vlm.train.optimizer import configure_optimizers
@@ -124,25 +124,65 @@ def test_rmsnorm_decay_exclusion_preserves_embedding_policy_and_legacy_resume(tm
     assert decay[id(model.norm.weight)] == 0
     assert decay[id(model.native_norm.weight)] == 0
     assert decay[id(model.projection.bias)] == 0
-    assert decay[id(model.embedding.weight)] == 0.01
+    assert decay[id(model.embedding.weight)] == 0
+    assert decay[id(model.bare_gain)] == 0
     assert decay[id(model.projection.weight)] == 0.01
-    assert decay[id(model.bare_gain)] == 0.01
     assert len(decay) == sum(len(g["params"]) for g in groups)
     assert len(decay) == len(list(model.parameters()))
 
-    args.exclude_rmsnorm_from_weight_decay = False
+    args.weight_decay_matrices_only = False
     legacy = configure_optimizers(model, args)
     legacy_decay = {id(p): g["weight_decay"] for g in legacy for p in g["params"]}
     assert legacy_decay[id(model.norm.weight)] == 0.01
+    assert legacy_decay[id(model.embedding.weight)] == 0.01
+    assert legacy_decay[id(model.bare_gain)] == 0.01
     # Historical zero-WD runs must retain exact group membership/order, so
     # optimizer resume is compatible without a new flag or moment remapping.
     args.language_model_wd = 0.0
     zero_legacy = configure_optimizers(model, args)
-    args.exclude_rmsnorm_from_weight_decay = True
+    args.weight_decay_matrices_only = True
     zero_fixed = configure_optimizers(model, args)
     assert [[id(p) for p in g["params"]] for g in zero_fixed] == [
         [id(p) for p in g["params"]] for g in zero_legacy
     ]
+
+
+def test_vlm_weight_decay_spares_norms_embeddings_and_bare_parameters(tmp_path):
+    from test_model_bugfixes_t3 import _build_tiny_model
+
+    from vlm.train.optimizer import configure_optimizers
+    from vlm.train.training_arguments import TrainingArguments
+
+    model = _build_tiny_model(
+        learnable_query=True,
+        query_token="<query>",
+        query_token_index=-202,
+        learnable_query_num_query=4,
+    ).train()
+    args = TrainingArguments(
+        output_dir=str(tmp_path),
+        language_model_lr=1e-4,
+        language_model_wd=0.1,
+        connector_lr=1e-3,
+        connector_wd=0.1,
+        report_to=[],
+    )
+    groups = configure_optimizers(model, args)
+    decay = {id(p): g["weight_decay"] for g in groups for p in g["params"]}
+    named = dict(model.named_parameters())
+    decayed = sorted(name for name, p in named.items() if decay.get(id(p)))
+    assert decayed and all(name.endswith(".weight") for name in decayed)
+    for name in (
+        "model.embed_tokens.weight",
+        "model.norm.weight",
+        "model.layers.0.input_layernorm.weight",
+        "model.layers.0.self_attn.q_norm.weight",
+        "model.connector.projection_layer.pos_embedding",
+        "learnable_query",
+    ):
+        assert decay[id(named[name])] == 0, name
+    assert decay[id(named["model.layers.0.self_attn.q_proj.weight"])] == 0.1
+    assert decay[id(named["model.layers.0.mlp.down_proj.weight"])] == 0.1
 
 
 def test_optimizer_guard_rejects_half_precision_master(monkeypatch):

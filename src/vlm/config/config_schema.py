@@ -1566,9 +1566,11 @@ class TrainerConfig:
     separate_image_reader_only: bool = False
     learning_rate: LearningRateConfig = field(default_factory=LearningRateConfig)
     weight_decay: WeightDecayConfig = field(default_factory=WeightDecayConfig)
-    # Set false only to retain historical optimizer groups when resuming a
-    # pre-fix run with nonzero norm decay. Fresh runs exclude RMSNorm weights.
-    exclude_rmsnorm_from_weight_decay: bool = True
+    # Weight decay applies only to Linear/conv weight matrices; norm gains,
+    # embeddings and bare Parameters are exempt. Set false only to retain the
+    # historical HF groups (nn.LayerNorm and biases exempt) when resuming a
+    # pre-fix run with nonzero weight decay.
+    weight_decay_matrices_only: bool = True
     per_device_train_batch_size: int = 16
     per_device_eval_batch_size: int = 4
     # Precision flags: None means auto-detect; True/False means user override
