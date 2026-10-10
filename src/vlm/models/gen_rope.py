@@ -76,7 +76,10 @@ class Gen2DRotaryEmbedding(nn.Module):
                 "cannot initialize 2D RoPE after meta-device loading because the "
                 "base rotary module did not expose its config"
             )
-        reference = self._base_rotary_cls(self._base_rotary_config, device=device)
+        # transformers >= 5.19 dropped the rotary constructors' ``device`` kwarg;
+        # a device context computes the frequencies on the same device either way.
+        with torch.device(device):
+            reference = self._base_rotary_cls(self._base_rotary_config)
         inv_freq = reference.inv_freq.detach().clone()
         if inv_freq.shape != self.inv_freq.shape:
             raise RuntimeError(

@@ -292,7 +292,8 @@ def main():
         save_total_limit=2,
         learning_rate=2e-5,
         weight_decay=0.01,
-        warmup_ratio=0.03,
+        # transformers 5.15 removed `warmup_ratio`; a float < 1 is read as a ratio.
+        warmup_steps=0.03,
         lr_scheduler_type="cosine",
         seed=args.seed,
         data_seed=args.seed,
