@@ -716,8 +716,10 @@ def preprocess_llama_2(
             parts[0] += sep
 
             if has_image:
-                round_len = len(tokenizer_image_token(rou, tokenizer))
-                instruction_len = len(tokenizer_image_token(parts[0], tokenizer)) - 2
+                round_len = len(tokenizer_image_token(rou, tokenizer, data_args=data_args))
+                instruction_len = (
+                    len(tokenizer_image_token(parts[0], tokenizer, data_args=data_args)) - 2
+                )
             else:
                 round_len = len(tokenizer(rou).input_ids)
                 instruction_len = len(tokenizer(parts[0]).input_ids) - 2
@@ -1019,7 +1021,7 @@ def preprocess_gemma(
     if has_image:
         input_ids: torch.Tensor = torch.stack(
             [
-                tokenizer_image_token(prompt, tokenizer, return_tensors="pt")
+                tokenizer_image_token(prompt, tokenizer, data_args=data_args, return_tensors="pt")
                 for prompt in conversations
             ],
             dim=0,
@@ -1059,9 +1061,11 @@ def preprocess_gemma(
             # Now "".join(parts)==rou
 
             if has_image:
-                round_len = len(tokenizer_image_token(rou, tokenizer)) - 1  # Ignore <bos>
+                round_len = (
+                    len(tokenizer_image_token(rou, tokenizer, data_args=data_args)) - 1
+                )  # Ignore <bos>
                 instruction_len = (
-                    len(tokenizer_image_token(parts[0], tokenizer)) - 1
+                    len(tokenizer_image_token(parts[0], tokenizer, data_args=data_args)) - 1
                 )  # Ignore <bos>
             else:
                 round_len = len(tokenizer(rou).input_ids) - 1  # Ignore <bos>
@@ -1204,7 +1208,7 @@ def preprocess_mpt(
     if has_image:
         input_ids = torch.stack(
             [
-                tokenizer_image_token(prompt, tokenizer, return_tensors="pt")
+                tokenizer_image_token(prompt, tokenizer, data_args=data_args, return_tensors="pt")
                 for prompt in conversations
             ],
             dim=0,
@@ -1242,8 +1246,10 @@ def preprocess_mpt(
             parts[0] += sep
 
             if has_image:
-                round_len = len(tokenizer_image_token(rou, tokenizer))
-                instruction_len = len(tokenizer_image_token(parts[0], tokenizer)) - 1
+                round_len = len(tokenizer_image_token(rou, tokenizer, data_args=data_args))
+                instruction_len = (
+                    len(tokenizer_image_token(parts[0], tokenizer, data_args=data_args)) - 1
+                )
             else:
                 round_len = len(tokenizer(rou).input_ids)
                 instruction_len = len(tokenizer(parts[0]).input_ids) - 1
@@ -1402,7 +1408,7 @@ def preprocess(
 
     if has_image:
         input_ids = [
-            tokenizer_image_token(prompt, tokenizer, return_tensors="pt")
+            tokenizer_image_token(prompt, tokenizer, data_args=data_args, return_tensors="pt")
             for prompt in conversations
         ]
     else:
