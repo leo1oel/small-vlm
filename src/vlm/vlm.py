@@ -2,6 +2,7 @@ import copy
 import json
 import logging
 import math
+import os
 import sys
 from pathlib import Path
 from typing import Any, cast
@@ -3051,7 +3052,16 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     from .train.vlm_trainer import (
         EnergonStateCallback,
         MilestoneSaveCallback,
+        TrainingSegmentCallback,
+        parse_training_segment_steps,
         restore_energon_state,
+    )
+
+    # The student, its trainable set and its image source come from
+    # model.vision_distill and dataset.*; vision_distill_config.json records them.
+    log.warning(
+        "Stage-1 vision distillation ignores model.visual_encoder, model.connector and "
+        "trainer.unfreeze; the student and its trainable set come from model.vision_distill"
     )
 
     teacher = VisualDistillTeacher(
@@ -3267,6 +3277,12 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         }
         dataset_name = str(dataset_root)
         caption_field = None
+    if not (is_energon or is_dcvlm or is_mixture):
+        log.warning(
+            f"dataset.num_workers={cfg.dataset.num_workers} is unused for the map-style "
+            "ImageNet source; trainer.dataloader_num_workers="
+            f"{training_args.dataloader_num_workers} sets its loader workers"
+        )
     training_contract = {
         "optim": str(training_args.optim),
         "language_model_lr": float(training_args.language_model_lr),
@@ -3543,7 +3559,17 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
             trainer._cumulative_local_samples = restore_energon_state(
                 loader, resume, training_args, cfg.dataset.num_workers
             )
+    segment_steps = parse_training_segment_steps(
+        os.environ.get("VLM_SEGMENT_STEPS"), training_args.save_only_model
+    )
+    if segment_steps is not None:
+        # Same per-invocation segments as Stage-2; the variable used to be ignored.
+        trainer.add_callback(TrainingSegmentCallback(segment_steps))
+        log.info(f"VLM_SEGMENT_STEPS={segment_steps}: this invocation saves and stops then")
     trainer.train(resume_from_checkpoint=resume)
+    if segment_steps is not None and trainer.state.global_step < trainer.state.max_steps:
+        log.info(f"Segment stop at step {trainer.state.global_step}; the run continues on resume")
+        return
     trainer.save_model(training_args.output_dir)
 
 
@@ -3760,6 +3786,14 @@ def vlm(cfg: AppConfig) -> None:
                 data_args,
                 batch_size=cfg.trainer.per_device_train_batch_size,
             )
+            if cfg.dataset.batch_token_budget is not None:
+                log.warning(
+                    f"dataset.batch_token_budget={cfg.dataset.batch_token_budget} sizes every "
+                    "microbatch, so trainer.per_device_train_batch_size="
+                    f"{cfg.trainer.per_device_train_batch_size} is unused and the Trainer's "
+                    "logged total batch size and samples per second are not real; "
+                    "samples_seen and num_input_tokens_seen are exact"
+                )
             if cfg.dataset.joint_imagenet_root is not None:
                 from .data.joint_caption_distill import JointCaptionDistillLoader
 
