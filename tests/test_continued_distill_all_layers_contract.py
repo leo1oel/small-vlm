@@ -12,7 +12,7 @@ from hydra import compose, initialize_config_dir
 import vlm.models.vision_distill_student as vds
 from vlm.vlm import CONFIG_PATH, load_model
 
-CONFIG = "exp-native-qwen3-siglip2-naflex-arm-c-copy-all-layer-retention-caption"
+CONFIG = "exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-all-depth-retention-caption-full"
 
 
 def _compose():
