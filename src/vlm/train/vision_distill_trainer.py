@@ -195,6 +195,8 @@ class VisionDistillTrainer(VLMTrainer):
         self._feature_snapshot: dict[str, Any] | None = None
         self._last_feature_step = -1
         self._global_images_in_accumulation: torch.Tensor | None = None
+        # Per-group learning rate the last optimizer step applied.
+        self._applied_lrs: dict[str, float] = {}
 
     def _maybe_capture_feature_snapshot(self, model, inputs, outputs) -> None:
         unwrapped = self.accelerator.unwrap_model(model)
@@ -530,7 +532,17 @@ class VisionDistillTrainer(VLMTrainer):
             groups = vision_distill_optimizer_groups(target, self.args)
             check_optimizer_parameter_precision(groups, self.args)
             self.optimizer = cls(groups, **kwargs)
+            self.optimizer.register_step_pre_hook(self._record_applied_lrs)
         return self.optimizer
+
+    def _record_applied_lrs(self, optimizer: Any, *_: Any) -> None:
+        # The scheduler steps right after the optimizer, so by log time each
+        # group's "lr" is already the next step's; keep the rate actually applied.
+        self._applied_lrs = {
+            group["group_name"]: float(group["lr"])
+            for group in optimizer.param_groups
+            if group.get("group_name") is not None
+        }
 
     @override
     def _save(self, output_dir: str | None = None, state_dict: dict | None = None) -> None:
@@ -546,11 +558,9 @@ class VisionDistillTrainer(VLMTrainer):
 
     @override
     def log(self, logs: dict[str, float], start_time: float | None = None) -> None:
-        if "loss" in logs and self.optimizer is not None:
-            for group in self.optimizer.param_groups:
-                name = group.get("group_name")
-                if name is not None:
-                    logs[f"distill_{name}_lr"] = float(group["lr"])
+        if "loss" in logs:
+            for name, lr in self._applied_lrs.items():
+                logs[f"distill_{name}_lr"] = lr
         source_counts = getattr(self.energon_train_loader, "source_counts", None)
         if "loss" in logs and source_counts:
             source_names = sorted(source_counts)
