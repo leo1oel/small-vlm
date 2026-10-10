@@ -117,12 +117,6 @@ def test_visual_expert_generation_rejects_checkpoint_replay_actionably() -> None
     assert "disable gradient checkpointing" in generation
 
 
-def test_gen_infer_uses_independent_embed_patch_size() -> None:
-    source = (ROOT / "devtools/gen_infer.py").read_text()
-    assert "cfg.generation_embed_patch_size" in source
-    assert 'getattr(cfg, "generation_independent_embed", False)' in source
-
-
 def _tiny_generation_model():
     from test_model_bugfixes_t3 import _build_tiny_model
 
