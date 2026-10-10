@@ -10,6 +10,7 @@ import numpy as np
 import torch
 from caption_gradient_geometry import reference_inputs
 from caption_visual_credit_map import score_condition, sha256
+from paper_heldout_eval import aggregate, checkpoint_reader_scalars, scored_row
 from PIL import Image
 
 from vlm.inference.eval import load_model, prepare_media_inputs, resolve_conv_mode
@@ -80,18 +81,9 @@ def main() -> None:
                 "scorer_ce": measured.item(),
             }
         rows.append(
-            {
-                "key": sample["key"],
-                "donor_key": donor["key"],
-                "target_tokens": len(scored[0][0]),
-                **{
-                    f"{name}_nll_sum": float(np.sum(value[1]))
-                    for name, value in zip(("correct", "shuffled", "blank"), scored, strict=True)
-                },
-            }
+            scored_row(sample["key"], donor["key"], scored, processor.tokenizer.eos_token_id)
         )
         print(f"scored {len(rows)}/{len(samples)}", flush=True)
-    from paper_heldout_eval import aggregate, checkpoint_reader_scalars
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

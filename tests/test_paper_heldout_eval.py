@@ -57,3 +57,56 @@ def test_saved_gain_audit_uses_log_config_and_preserves_scalar_precision(tmp_pat
     config.write_text("{}")
     gain = checkpoint_reader_scalars(tmp_path)[0]
     assert gain["effective_gain"] == raw.tolist()
+
+
+def test_caption_token_fields_drop_exactly_the_scored_eos_target():
+    """The reference's final EOS target is 18-23% of the COCO-1000 NLL (audit 3,
+    section 3.2); the additional caption-token fields must equal the token mean over
+    score_condition's non-EOS targets, and the primary metric must keep the EOS."""
+    import numpy as np
+    from caption_gradient_geometry import reference_inputs
+    from caption_visual_credit_map import score_condition
+    from PIL import Image
+    from test_model_bugfixes_t3 import _TOKENIZER, VISION_DIALS, _build_tiny_model
+
+    from devtools.paper_heldout_eval import scored_row
+    from vlm.models import VLMProcessor
+    from vlm.models.image_processing_raw import RawImageProcessor
+    from vlm.utils import conversation as conversation_lib
+
+    conversation_lib.default_conversation = conversation_lib.conv_templates["plain"]
+    model = _build_tiny_model(
+        native_image_rope=True,
+        vision_distill_transplant_mrope_section=[2, 1, 1],
+        plain_caption_terminal="eos",
+    )
+    processor = VLMProcessor(
+        image_processor=RawImageProcessor(**VISION_DIALS), tokenizer=_TOKENIZER
+    )
+    images = [Image.new("RGB", (16, 12), color) for color in ((200, 30, 30), (20, 90, 160))]
+    rows, losses = [], []
+    for index, reference in enumerate(("a red bus on a street", "two dogs")):
+        input_ids, labels, data_args = reference_inputs(model, processor, reference)
+        scored = [
+            score_condition(model, processor, image, input_ids, labels, data_args, 4)
+            for image in (images[index], images[1 - index], Image.new("RGB", (16, 12), (128,) * 3))
+        ]
+        assert scored[0][0][-1] == _TOKENIZER.eos_token_id
+        rows.append(scored_row(str(index), str(1 - index), scored, _TOKENIZER.eos_token_id))
+        losses.append([condition[1] for condition in scored])
+    result = aggregate(rows, 50, 3)
+    for c in range(3):
+        all_targets = np.concatenate([pair[c] for pair in losses])
+        caption_targets = np.concatenate([pair[c][:-1] for pair in losses])
+        assert np.isclose(result["token_weighted_nll"][c], all_targets.mean())
+        assert np.isclose(result["caption_token_weighted_nll"][c], caption_targets.mean())
+        assert np.isclose(result["mean_eos_nll"][c], np.mean([pair[c][-1] for pair in losses]))
+    caption = result["caption_token_weighted_nll"]
+    assert np.allclose(
+        result["caption_token_weighted_gaps_shuffle_blank"],
+        [caption[1] - caption[0], caption[2] - caption[0]],
+    )
+    # A reference scored without a terminal EOS reports only the primary metric.
+    plain = scored_row("x", "y", [([5, 198], np.ones(2))] * 3, eos_token_id=_TOKENIZER.eos_token_id)
+    assert "correct_eos_nll" not in plain
+    assert "caption_token_weighted_nll" not in aggregate([plain], 10, 0)

@@ -9,6 +9,8 @@ Current Stage-2 checkpoints are compared on CAPEval and on the held-out COCO-100
 `devtools/eval_precision_control.slurm <checkpoint> <out_dir>` runs both for one checkpoint on a MIG slice: it scores COCO-1000 with `paper_heldout_score.py`, then writes CAPEval captions with `eval_capeval_caption.py` under the MATH SDPA backend with greedy decoding and `--max-new-tokens 1024`.
 `devtools/eval_capeval_judge.slurm` then scores the captions with the GPT judge, reading `CAPTIONS`, `MODEL_NAME` and `OUTPUT_DIR` from the environment and the judge credentials from `.env` in the checkout.
 Both write provenance next to the outputs (checkpoint hashes, the environment freeze, the torch and CUDA versions, and the commit).
+The COCO-1000 primary metric (`token_weighted_nll` and its gaps) scores the reference plus its final EOS target, which alone is 18-23% of the NLL because training puts EOS only after long captions (audit 3, section 3.2).
+`coco1000.json` therefore also reports `caption_token_weighted_nll`, its gaps and bootstrap interval, and `mean_eos_nll` per condition, computed without that EOS target; which metric the conclusions rest on is a separate research decision.
 A single judge pass moves coverage and precision by about one to two points on identical captions, so treat smaller differences between arms as noise unless repeated judge passes agree.
 
 ## S2 benchmark harness (lmms-eval)

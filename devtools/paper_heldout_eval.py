@@ -54,6 +54,29 @@ def fixed_donors(size: int, seed: int) -> list[int]:
     return permutation
 
 
+CONDITIONS = ("correct", "shuffled", "blank")
+
+
+def scored_row(
+    key: str, donor_key: str, scored: list[tuple[list[int], np.ndarray]], eos_token_id: int
+) -> dict:
+    """One pair's per-condition NLL sums, with the final EOS target also kept apart.
+
+    The reference ends in EOS after about 12 tokens, while training puts EOS
+    after captions of about 500 words, so that one target is 18-23% of the
+    token-weighted NLL and shifts the gaps unevenly across arms (audit 3,
+    section 3.2). The primary metric keeps it; the caption-token fields drop it.
+    A checkpoint trained without a terminal EOS gets no EOS fields.
+    """
+    targets = scored[0][0]
+    row = {"key": key, "donor_key": donor_key, "target_tokens": len(targets)}
+    for name, (_, losses) in zip(CONDITIONS, scored, strict=True):
+        row[f"{name}_nll_sum"] = float(np.sum(losses))
+        if targets[-1] == eos_token_id:
+            row[f"{name}_eos_nll"] = float(losses[-1])
+    return row
+
+
 def aggregate(rows: list[dict], draws: int, seed: int) -> dict:
     if len({row["key"] for row in rows}) != len(rows):
         raise ValueError("duplicate image-caption pairs")
@@ -73,7 +96,7 @@ def aggregate(rows: list[dict], draws: int, seed: int) -> dict:
         values[indices].sum(axis=1) / token_counts[indices].sum(axis=1)[:, None]
     )
     token_nll = values.sum(axis=0) / token_counts.sum()
-    return {
+    result = {
         "n_pairs": len(rows),
         "n_tokens": int(token_counts.sum()),
         "conditions": ["correct", "shuffled", "blank"],
@@ -94,6 +117,27 @@ def aggregate(rows: list[dict], draws: int, seed: int) -> dict:
         "bootstrap_draws": draws,
         "bootstrap_seed": seed,
     }
+    if all(f"{condition}_eos_nll" in row for row in rows for condition in CONDITIONS):
+        # Additional fields; rows scored before they existed carry no EOS term.
+        eos = np.asarray([[row[f"{c}_eos_nll"] for c in CONDITIONS] for row in rows])
+        caption_values, caption_counts = values - eos, token_counts - 1
+        caption_nll = caption_values.sum(axis=0) / caption_counts.sum()
+        sampled_caption = (
+            caption_values[indices].sum(axis=1) / caption_counts[indices].sum(axis=1)[:, None]
+        )
+        result.update(
+            {
+                "caption_token_weighted_nll": caption_nll.tolist(),
+                "caption_token_weighted_gaps_shuffle_blank": (
+                    caption_nll[1:] - caption_nll[0]
+                ).tolist(),
+                "paired_image_bootstrap_caption_token_gap_95ci": np.quantile(
+                    sampled_caption[:, 1:] - sampled_caption[:, :1], [0.025, 0.975], axis=0
+                ).T.tolist(),
+                "mean_eos_nll": eos.mean(axis=0).tolist(),
+            }
+        )
+    return result
 
 
 def materialize(args: argparse.Namespace) -> None:
