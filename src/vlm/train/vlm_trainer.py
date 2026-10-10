@@ -63,6 +63,39 @@ def alternating_update_counts(completed_steps: int) -> tuple[int, int]:
     return (completed_steps + 1) // 2, completed_steps // 2
 
 
+# Detached counts that components are normalized by; logged as cross-rank totals.
+COUNT_COMPONENTS = (
+    "caption_valid_tokens",
+    "visual_valid_pairs",
+    "distill_valid_tokens",
+    "distill_valid_images",
+    "distill_active_batches",
+    "retention_amplitude_count",
+    "retention_direction_count",
+    "retention_valid_images",
+    "reverse_valid_samples",
+    "visual_effect_valid_tokens",
+    "final_token_valid_tokens",
+    "pair_valid_samples",
+)
+
+
+def is_microbatch_mean_component(key: str) -> bool:
+    """Components stashed as one per-microbatch mean (ce_final, grounding, ...).
+
+    Every other key is a sum, a count, a finite flag or a visual-credit term.
+    Means accumulate across gradient accumulation and logging steps, so they
+    carry a ``<key>_microbatches`` counter and log as the interval mean.
+    """
+    return not (
+        key.startswith("visual_credit_")
+        or key.endswith(("_sum", "_finite", "_microbatches"))
+        or key in COUNT_COMPONENTS
+        or (key.startswith("kv_interface_") and key.endswith("_rows"))
+        or (key.startswith("attention_routing_") and key.endswith("_queries"))
+    )
+
+
 def reduce_counted_components(
     components: dict[str, torch.Tensor], world_size: int
 ) -> dict[str, torch.Tensor]:
@@ -103,9 +136,11 @@ def reduce_counted_components(
     for key, value in reduced.items():
         if key in visual_credit_keys:
             continue
-        if key in ("ce_final_microbatches", "ce_aux_microbatches"):
+        if key.endswith("_microbatches"):
             continue
-        if key in ("ce_final", "ce_aux"):
+        if is_microbatch_mean_component(key):
+            # Interval mean over every rank's microbatches; components stashed
+            # without counters (the _last_ce_components fallback) are one step.
             count = reduced.get(f"{key}_microbatches")
             output[key] = value / count.clamp_min(1) if count is not None else value / world_size
         elif key.endswith("_sum"):
@@ -161,29 +196,8 @@ def reduce_counted_components(
             output[key.removesuffix("_sum")] = (
                 value / count.clamp_min(1.0) if count is not None else value / world_size
             )
-        elif (
-            key
-            in (
-                "caption_valid_tokens",
-                "visual_valid_pairs",
-                "distill_valid_tokens",
-                "distill_valid_images",
-                "distill_active_batches",
-                "retention_amplitude_count",
-                "retention_direction_count",
-                "retention_valid_images",
-                "reverse_valid_samples",
-                "visual_effect_valid_tokens",
-                "final_token_valid_tokens",
-                "pair_valid_samples",
-            )
-            or (key.startswith("kv_interface_") and key.endswith("_rows"))
-            or (key.startswith("attention_routing_") and key.endswith("_queries"))
-            or key.endswith("_finite")
-        ):
+        else:  # counts and finite flags
             output[key] = value
-        else:
-            output[key] = value / world_size
     if visual_credit_keys:
         tokens = reduced["visual_credit_tokens"]
         positive_tokens = reduced["visual_credit_positive_tokens"]
@@ -536,10 +550,13 @@ class VLMTrainer(Trainer):
                 num_items_in_batch=num_items_in_batch,
             )
         comps = getattr(unwrapped, "_last_ce_components", None)
+        # Consume the stash: the model sets it only on steps that emit
+        # components, so a stale one was re-logged on later steps.
+        unwrapped._last_ce_components = None
         if comps is not None:
             for key, value in comps.items():
                 detached = value.detach()
-                if key in ("ce_final", "ce_aux"):
+                if is_microbatch_mean_component(key):
                     count_key = f"{key}_microbatches"
                     self._component_accumulator[count_key] = (
                         self._component_accumulator.get(count_key, torch.zeros_like(detached)) + 1
