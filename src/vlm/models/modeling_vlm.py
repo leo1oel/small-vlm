@@ -2235,6 +2235,9 @@ def compute_text_image_read_nce(
     zero = anchor * 0.0
     count = int(queries.shape[0])
     if count < 2:
+        # Still join the counted all-reduce: a rank that skipped it desynchronized
+        # every later collective (audit 3, section 3.10).
+        zero, _ = distributed_counted_mean(zero, 0)
         return zero, {
             "loss_sum": zero.detach(),
             "top1_sum": zero.detach(),
@@ -8760,7 +8763,8 @@ def create_dynamic_causal_vlm_class(
             "visual_effect_finite": zero + 1.0,
         }
         if image_block_ids is None or not bool(image_block_ids.ge(0).any()):
-            return anchor, components
+            # Every rank must join the counted all-reduce below (audit 3, 3.10).
+            return distributed_counted_mean(anchor, 0)[0], components
         if (
             student_inputs_embeds is None
             or teacher_input_ids is None
@@ -8931,7 +8935,7 @@ def create_dynamic_causal_vlm_class(
         )
         local_count = int(student_real_states.shape[0])
         if local_count == 0:
-            return anchor, components
+            return distributed_counted_mean(anchor, 0)[0], components
         loss_sum, metrics = chunked_visual_evidence_loss(
             student_real_states,
             student_null_states,
@@ -9339,7 +9343,8 @@ def create_dynamic_causal_vlm_class(
 
         components = _empty_components()
         if image_block_ids is None or not bool(image_block_ids.ge(0).any()):
-            return anchor, components
+            # Every rank must join the counted all-reduce below (audit 3, 3.10).
+            return distributed_counted_mean(anchor, 0)[0], components
         query_indices, query_valid = caption_routing_query_indices(
             labels,
             image_block_ids,
@@ -9350,7 +9355,7 @@ def create_dynamic_causal_vlm_class(
         )
         queries_per_layer = int(query_valid.sum().item())
         if queries_per_layer == 0:
-            return anchor, components
+            return distributed_counted_mean(anchor, 0)[0], components
         if (
             teacher_input_ids is None
             or teacher_labels is None
@@ -10439,7 +10444,9 @@ def create_dynamic_causal_vlm_class(
             return components
 
         if image_block_ids is None or not bool((image_block_ids >= 0).any()):
-            return anchor, _empty_components()
+            # Join both counted all-reduces below (K, then V; audit 3, 3.10).
+            distributed_counted_mean(anchor, 0)
+            return distributed_counted_mean(anchor, 0)[0], _empty_components()
         if (
             teacher_input_ids is None
             or teacher_labels is None
