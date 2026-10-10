@@ -9,6 +9,50 @@ import time
 from collections import Counter
 from pathlib import Path
 
+# Before d944e69 the transplanted Stage-1 tensors were rounded to the BF16 load
+# dtype and only the freshly built patch connector stayed FP32 (787,456 elements
+# in both finished legacy runs).
+LEGACY_FP32_PREFIX = "model.connector."
+
+
+def restore_legacy_bf16_storage(model) -> int:
+    """Store every trainable tensor outside the connector in BF16, as before d944e69.
+
+    d944e69 loads transplanted Stage-1 tensors in FP32, so skipping the FP32
+    promotion alone left 617M of the 773M trainable elements in FP32 and the
+    legacy arm no longer reproduced the direct BF16 AdamW updates it measures.
+    Returns the number of demoted elements.
+    """
+    import torch
+
+    demoted = 0
+    for name, parameter in model.named_parameters():
+        legacy_bf16 = parameter.requires_grad and not name.startswith(LEGACY_FP32_PREFIX)
+        if legacy_bf16 and parameter.dtype != torch.bfloat16:
+            demoted += parameter.numel()
+            parameter.data = parameter.data.to(torch.bfloat16)
+    return demoted
+
+
+def trainable_elements_by_dtype(model) -> dict[str, int]:
+    counts = Counter()
+    for parameter in model.parameters():
+        if parameter.requires_grad:
+            counts[str(parameter.dtype)] += parameter.numel()
+    return dict(counts)
+
+
+def check_existing_contract(path: Path, payload: dict) -> None:
+    """A resumed run must keep the parameter storage it started with."""
+    if not path.exists():
+        return
+    saved = json.loads(path.read_text())
+    for key in ("parameter_storage", "trainable_elements_by_dtype"):
+        if saved.get(key) != payload[key]:
+            raise ValueError(
+                f"refusing to change {key} in an existing run: {saved.get(key)} -> {payload[key]}"
+            )
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -26,25 +70,24 @@ def main():
     def prepare_control(model, training_args):
         if training_args.deepspeed or training_args.fsdp or not training_args.bf16:
             raise ValueError("precision control requires ordinary DDP with BF16 autocast")
-        promoted = prepare(model, training_args) if args.parameter_storage == "fp32" else 0
+        if args.parameter_storage == "fp32":
+            promoted = prepare(model, training_args)
+        else:
+            promoted = 0
+            demoted = restore_legacy_bf16_storage(model)
+            if training_args.process_index == 0:
+                print(f"bf16_legacy: demoted {demoted} trainable elements to BF16", flush=True)
+        counts = trainable_elements_by_dtype(model)
         if training_args.process_index == 0:
-            counts = Counter()
-            for parameter in model.parameters():
-                if parameter.requires_grad:
-                    counts[str(parameter.dtype)] += parameter.numel()
             payload = {
                 "parameter_storage": args.parameter_storage,
-                "trainable_elements_by_dtype": dict(counts),
+                "trainable_elements_by_dtype": counts,
                 "promoted_elements": promoted,
                 "compute": "BF16 autocast in both arms",
                 "note": "legacy arm deliberately reproduces old direct BF16 AdamW updates",
             }
             path = Path(training_args.output_dir) / "precision-contract.json"
-            if (
-                path.exists()
-                and json.loads(path.read_text())["parameter_storage"] != args.parameter_storage
-            ):
-                raise ValueError("refusing to change parameter storage in an existing run")
+            check_existing_contract(path, payload)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(payload, indent=2) + "\n")
         return promoted
