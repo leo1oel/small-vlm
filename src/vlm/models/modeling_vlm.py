@@ -6923,6 +6923,16 @@ def create_dynamic_causal_vlm_class(
         reverse_native_alignment: bool = False,
         return_dict: bool | None = None,
     ) -> CausalLMOutputWithPast:
+        if past_key_values is None and not getattr(self, "_deepstack_generating", False):
+            # install_xmodal_masks stashes per-layer masks that outlive the
+            # forward. A later forward that installs none (no image, no 2D mask)
+            # would otherwise apply them whenever the lengths match (a
+            # future-token leak) or crash on the delayed-fusion key guard.
+            # generate() installs its prefill masks before calling forward and
+            # clears them itself, so its forwards keep the stash.
+            for layer in self.model.layers:
+                layer.self_attn._xmodal_mask = None
+                layer.self_attn._xmodal_blocked_image_keys = None
         # Text->image generation path (spec 2026-06-20): a generation batch
         # carries clean target image patches. Route to the flow-matching
         # forward (no text CE, no autoregressive image->text splice).
@@ -6934,6 +6944,12 @@ def create_dynamic_causal_vlm_class(
             return self.reverse_native_alignment_forward(
                 input_ids, labels, images, image_position_ids
             )
+        # Same default as generate(): the splice keeps a None mask None, and the
+        # cross-modal install below is gated on a real 2D mask, so a direct
+        # call without attention_mask would silently run the arm's image rows
+        # plain causal while still applying image RoPE and routing.
+        if attention_mask is None and input_ids is not None and past_key_values is None:
+            attention_mask = torch.ones_like(input_ids, dtype=torch.long)
         kv_interface_on = (
             self.training
             and labels is not None

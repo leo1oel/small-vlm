@@ -1,6 +1,8 @@
 import logging
 import os
+import shutil
 import time
+from pathlib import Path
 from typing import Any, override
 
 import datasets
@@ -9,6 +11,7 @@ from torch.utils.data import RandomSampler, SequentialSampler
 from transformers.trainer import Trainer, has_length, is_datasets_available
 from transformers.trainer_callback import TrainerCallback
 from transformers.trainer_pt_utils import LengthGroupedSampler
+from transformers.trainer_utils import PREFIX_CHECKPOINT_DIR, sort_checkpoints
 
 from ..data import MultiModalLengthGroupedSampler
 from .optimizer import configure_optimizers
@@ -240,7 +243,10 @@ class EnergonStateCallback(TrainerCallback):
 
 
 class MilestoneSaveCallback(TrainerCallback):
-    """Request normal Trainer checkpoints at configured non-periodic steps."""
+    """Request normal Trainer checkpoints at configured non-periodic steps.
+
+    VLMTrainer exempts these steps from save_total_limit rotation, so the
+    milestones survive later periodic saves."""
 
     def __init__(self, steps: list[int]):
         self.steps = {int(step) for step in steps if int(step) > 0}
@@ -250,6 +256,40 @@ class MilestoneSaveCallback(TrainerCallback):
         if int(state.global_step) in self.steps:
             control.should_save = True
         return control
+
+
+def rotate_checkpoints_keeping_milestones(
+    output_dir: str,
+    save_total_limit: int | None,
+    milestone_steps: set[int],
+    best_model_checkpoint: str | None = None,
+) -> None:
+    """HF rotate_checkpoints, except milestone checkpoints are never deleted.
+
+    save_total_limit counts only the regular (non-milestone) checkpoints; the
+    newest checkpoint and the best checkpoint stay protected as in HF, so
+    auto-resume still finds the newest save.
+    """
+    if save_total_limit is None or save_total_limit <= 0:
+        return
+    # Same ordering HF's _save_checkpoint uses (mtime with a step fallback).
+    checkpoints = sort_checkpoints(output_dir, use_mtime=True)
+    if not checkpoints:
+        return
+    protected = {checkpoints[-1]}
+    if best_model_checkpoint is not None:
+        protected.add(str(Path(best_model_checkpoint)))
+    milestone_names = {f"{PREFIX_CHECKPOINT_DIR}-{step}" for step in milestone_steps}
+    regular = [path for path in checkpoints if os.path.basename(path) not in milestone_names]
+    num_to_keep = max(save_total_limit, len(protected.intersection(regular)))
+    remaining = len(regular)
+    for checkpoint in regular:
+        if remaining <= num_to_keep:
+            break
+        if checkpoint not in protected:
+            log.info(f"Deleting older checkpoint [{checkpoint}] due to args.save_total_limit")
+            shutil.rmtree(checkpoint, ignore_errors=True)
+            remaining -= 1
 
 
 def parse_training_segment_steps(value: str | None, save_only_model: bool) -> int | None:
@@ -341,6 +381,25 @@ class VLMTrainer(Trainer):
         # Detached component sums/counts accumulated across microbatches until
         # the next Trainer log, so grad accumulation does not log only its last micro.
         self._component_accumulator: dict[str, torch.Tensor] = {}
+
+    @override
+    def _save_checkpoint(self, model: torch.nn.Module, trial: Any) -> None:
+        # HF's rotation keeps only the newest save_total_limit checkpoints and
+        # would delete milestone saves (including checkpoint-0). Suspend it for
+        # the save itself and rotate here with milestones exempt.
+        save_total_limit = self.args.save_total_limit
+        self.args.save_total_limit = None
+        try:
+            super()._save_checkpoint(model, trial)
+        finally:
+            self.args.save_total_limit = save_total_limit
+        if self.args.should_save:
+            rotate_checkpoints_keeping_milestones(
+                self._get_output_dir(trial=trial),
+                save_total_limit,
+                {int(step) for step in getattr(self.args, "milestone_save_steps", ())},
+                best_model_checkpoint=self.state.best_model_checkpoint,
+            )
 
     @override
     def compute_loss(
