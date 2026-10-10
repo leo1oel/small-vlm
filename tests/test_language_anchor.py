@@ -8,6 +8,7 @@ from vlm.data.data_arguments import DataArguments
 from vlm.data.energon_dataset import (
     apply_caption_token_override,
     caption_target_key,
+    concise_caption,
     load_caption_token_overrides,
     messages_to_conversations,
 )
@@ -138,6 +139,25 @@ def test_concise_caption_mode_is_opt_in_and_only_changes_assistant_text():
     assert full[0]["value"] == concise[0]["value"]
     assert full[1]["value"] == messages[1]["content"]
     assert concise[1]["value"] == "A brown dog runs through."
+
+
+@pytest.mark.parametrize(
+    "caption,first",
+    [
+        (
+            "A Getty Images sports photograph shows U.S. forward Alex Morgan. She runs.",
+            "A Getty Images sports photograph shows U.S. forward Alex Morgan.",
+        ),
+        ("A church in St. Louis at dusk. Cars pass.", "A church in St. Louis at dusk."),
+        ("Team A vs. Team B on a field. Fans cheer.", "Team A vs. Team B on a field."),
+        ("A mural of John F. Kennedy. People walk by.", "A mural of John F. Kennedy."),
+        ("Is this a cat? It sleeps.", "Is this a cat?"),
+        ("A logo of Acme Co. on a truck.", "A logo of Acme Co. on a truck."),
+        ("Price is 3.5 dollars today. Cheap.", "Price is 3.5 dollars today."),
+    ],
+)
+def test_concise_caption_does_not_end_a_sentence_at_an_abbreviation(caption, first):
+    assert concise_caption(caption, max_words=64) == first
 
 
 def test_caption_token_override_preserves_prompt_and_uses_exact_generated_ids():

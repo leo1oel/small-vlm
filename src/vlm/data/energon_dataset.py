@@ -826,7 +826,26 @@ _ROLE_MAP = {"user": "human", "human": "human", "assistant": "gpt", "gpt": "gpt"
 # to every assistant turn. Only a whitespace-bodied block is boilerplate —
 # real reasoning content must never be stripped.
 _EMPTY_THINK_RE = re.compile(r"^<think>\s*</think>\s*")
-_FIRST_SENTENCE_RE = re.compile(r"^.*?[.!?](?=\s|$)", re.DOTALL)
+_SENTENCE_END_RE = re.compile(r"[.!?](?=\s|$)")
+# A period after one of these does not end the sentence ("U.S. forward",
+# "St. Louis", "J. Smith"): dotted initialisms, single-letter initials, and
+# common titles and short forms.
+_DOTTED_ABBREVIATION_RE = re.compile(r"(?:[A-Za-z]\.){2,}|[A-Z]\.")
+_ABBREVIATIONS = frozenset(
+    """mr mrs ms dr prof st mt ft jr sr vs etc approx co corp inc ltd no fig ave blvd rd
+    gen gov sen rep lt col capt sgt jan feb mar apr jun jul aug sep sept oct nov dec""".split()
+)
+
+
+def _first_sentence(text: str) -> str:
+    for match in _SENTENCE_END_RE.finditer(text):
+        end = match.end()
+        if match.group() == ".":
+            word = text[:end].rsplit(None, 1)[-1].lstrip("(\"'")
+            if _DOTTED_ABBREVIATION_RE.fullmatch(word) or word[:-1].lower() in _ABBREVIATIONS:
+                continue
+        return text[:end]
+    return text
 
 
 def concise_caption(text: str, max_words: int = 32) -> str:
@@ -836,8 +855,7 @@ def concise_caption(text: str, max_words: int = 32) -> str:
     normalized = " ".join(text.split())
     if not normalized:
         return normalized
-    match = _FIRST_SENTENCE_RE.match(normalized)
-    sentence = match.group(0) if match is not None else normalized
+    sentence = _first_sentence(normalized)
     words = sentence.split()
     if len(words) <= max_words:
         return sentence
