@@ -7901,6 +7901,9 @@ def create_dynamic_causal_vlm_class(
                 components["caption_valid_tokens"] = zero
                 components["caption_finite"] = zero + 1.0
             if aux_active:
+                # Join each exit's counted all-reduce below with a zero count.
+                for _ in aux_layers:
+                    distributed_counted_mean(local_ce_sum, 0)
                 # Keep the log-time component stash rank-symmetric even on
                 # all-ignored batches (VLMTrainer.log all-reduces it).
                 components["ce_final"] = zero
@@ -8014,7 +8017,9 @@ def create_dynamic_causal_vlm_class(
                         total_k = total_k + nn.functional.cross_entropy(
                             chunk_logits, target_chunk, reduction="sum"
                         )
-                    aux_sum = aux_sum + total_k / n_valid
+                    # DDP-global token mean, like the final CE (audit 3, 3.11).
+                    aux_k, _ = distributed_counted_mean(total_k, n_valid)
+                    aux_sum = aux_sum + aux_k
                 # ce_aux = unweighted sum of per-exit mean CEs (λ-independent);
                 # VLMTrainer.log all-reduces and emits both components.
                 components["ce_final"] = loss.detach()
@@ -8031,7 +8036,7 @@ def create_dynamic_causal_vlm_class(
                 loss = loss + aux_weight * aux_sum
 
         if spectral_decoupling_active:
-            logit_l2 = logit_l2_sum / max(n_valid, 1)
+            logit_l2, _ = distributed_counted_mean(logit_l2_sum, n_valid)
             loss = loss + spectral_decoupling_weight * logit_l2
             components["caption_logit_l2_sum"] = logit_l2_sum.detach()
             components["caption_valid_tokens"] = torch.tensor(
@@ -8161,7 +8166,8 @@ def create_dynamic_causal_vlm_class(
                 # images): exact-zero anchor keeps the head's params in the
                 # graph every step (deepspeed pattern, same as the n_valid==0
                 # lm_head anchor above).
-                loss = loss + self.visual_aux_head(flat_hidden[:1]).float().sum() * 0.0
+                va_anchor = self.visual_aux_head(flat_hidden[:1]).float().sum() * 0.0
+                loss = loss + distributed_counted_mean(va_anchor, 0)[0]
                 components["visual_aux"] = zero
                 if va_objective == "nepa":
                     components["visual_aux_cos"] = zero
@@ -8186,7 +8192,7 @@ def create_dynamic_causal_vlm_class(
                         cos = (pred * target_chunk).sum(dim=-1)
                         cos_total = cos_total + cos.sum()
                         va_total = va_total - cos.sum()
-                va_loss = va_total / n_pairs
+                va_loss, _ = distributed_counted_mean(va_total, n_pairs)
                 loss = loss + va_weight * va_loss
                 # Unweighted (λ-independent) component + nepa collapse alarms:
                 # cos → 1 with tgt_std → 0 is the collapse signature.
@@ -8290,7 +8296,8 @@ def create_dynamic_causal_vlm_class(
                 # ignored, or no image rows): anchor on lm_head so the path is
                 # graph-symmetric across ranks (deepspeed uneven-participation)
                 # and the component key is present every step.
-                loss = loss + self.lm_head(flat_hidden[:1]).float().sum() * 0.0
+                g_anchor = self.lm_head(flat_hidden[:1]).float().sum() * 0.0
+                loss = loss + distributed_counted_mean(g_anchor, 0)[0]
                 components["grounding"] = zero
             else:
                 margin = float(getattr(self.config, "grounding_margin", 1.0) or 1.0)
@@ -8368,10 +8375,12 @@ def create_dynamic_causal_vlm_class(
                 if corruption == "shuffle":
                     # One token-normalized caption NLL hinge, exactly:
                     # max(0, m + NLL_true - NLL_shuffled).
-                    g_loss = torch.clamp(margin + lp_negative.mean() - lp_real_all.mean(), min=0.0)
+                    # One hinge per microbatch, averaged over the ranks that have one.
+                    hinge = torch.clamp(margin + lp_negative.mean() - lp_real_all.mean(), min=0.0)
+                    g_loss, _ = distributed_counted_mean(hinge, 1)
                 else:
                     g_total = torch.clamp(margin + lp_negative - lp_real_all, min=0.0).sum()
-                    g_loss = g_total / n_g
+                    g_loss, _ = distributed_counted_mean(g_total, n_g)
                 loss = loss + g_weight * g_loss
                 components["grounding"] = g_loss.detach()
 
@@ -8500,7 +8509,7 @@ def create_dynamic_causal_vlm_class(
             # Diagnostic behavior is the sole objective; retain a connected CE graph.
             loss = loss * 0.0
             anchor = flat_hidden[:1].sum().float() * 0.0
-            b_loss = anchor
+            b_sum, b_count = anchor, 0
             b_cos = zero
             b_tokens = zero
             if image_block_ids is None or behavior_inputs_embeds is None:
@@ -8597,9 +8606,11 @@ def create_dynamic_causal_vlm_class(
                         bb = ((dtf @ gram) * dtf).sum(-1).clamp_min(0)
                         eps = float(getattr(self.config, "behavior_distill_eps", 1e-6))
                         cos = num / (aa * bb).clamp_min(eps * eps).sqrt()
-                        b_loss = (1.0 - cos).mean()
+                        b_sum, b_count = (1.0 - cos).sum(), int(cos.numel())
                         b_cos = cos.mean().detach()
                         b_tokens = torch.tensor(float(ds.shape[0]), device=ds.device)
+            # DDP-global token mean on every rank, including empty ones (audit 3, 3.11).
+            b_loss, _ = distributed_counted_mean(b_sum, b_count)
             loss = loss + behavior_weight * b_loss
             components["behavior_distill"] = b_loss.detach()
             components["behavior_cos"] = b_cos
@@ -8650,7 +8661,8 @@ def create_dynamic_causal_vlm_class(
 
         components = _empty_components()
         if image_block_ids is None or not bool(image_block_ids.ge(0).any()):
-            return anchor, components
+            # Join the counted all-reduce below with a zero count (audit 3, 3.11).
+            return distributed_counted_mean(anchor, 0)[0], components
         teacher_box = getattr(self, "_language_anchor_teacher", None)
         if not teacher_box:
             raise RuntimeError("language-anchor is active but its frozen teacher is not attached")
@@ -8672,7 +8684,7 @@ def create_dynamic_causal_vlm_class(
         image_mask = image_block_ids.to(device).ge(0)
         valid = image_mask.any(dim=1) & text_mask.any(dim=1)
         if not bool(valid.any()):
-            return anchor, components
+            return distributed_counted_mean(anchor, 0)[0], components
         with torch.no_grad():
             teacher_outputs = teacher(
                 input_ids=token_ids,
@@ -8721,7 +8733,11 @@ def create_dynamic_causal_vlm_class(
                 layer_metrics["positive_cosine"] - layer_metrics["negative_cosine"]
             )
             components[f"{prefix}_retrieval_accuracy"] = layer_metrics["retrieval_accuracy"]
-        loss = torch.stack(objectives).mean()
+        # Weight each rank's image mean by its valid images: a DDP-global mean.
+        valid_images = int(valid.sum())
+        loss, _ = distributed_counted_mean(
+            torch.stack(objectives).mean() * valid_images, valid_images
+        )
         mean_positive = torch.stack(positive).mean()
         mean_negative = torch.stack(negative).mean()
         components["language_anchor"] = loss.detach()

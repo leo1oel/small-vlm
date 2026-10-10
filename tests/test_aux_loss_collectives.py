@@ -79,7 +79,7 @@ def _worker(rank, name, init_file, results):
 
 @pytest.mark.parametrize("name", list(CALLS))
 def test_degenerate_rank_joins_the_counted_all_reduce(tmp_path, name):
-    context = multiprocessing.get_context("fork")
+    context = multiprocessing.get_context("spawn")
     with context.Manager() as manager:
         results = manager.dict()
         processes = [
