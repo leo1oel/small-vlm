@@ -1030,7 +1030,8 @@ def test_optimizer_groups_decay_only_matrices_unless_legacy() -> None:
     assert legacy["layerwise_alignment_logits"] == 0.0
 
 
-def test_transplant_loader_changes_only_patch_stem_and_prefix_layers(tmp_path) -> None:
+@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+def test_transplant_loader_changes_only_patch_stem_and_prefix_layers(tmp_path, dtype) -> None:
     class Backbone(nn.Module):
         def __init__(self) -> None:
             super().__init__()
@@ -1048,7 +1049,7 @@ def test_transplant_loader_changes_only_patch_stem_and_prefix_layers(tmp_path) -
                 vision_distill_transplant_mrope_section=[1, 1, 0],
             )
 
-    model = FakeVLM()
+    model = FakeVLM().to(dtype)
     untouched_layer = {
         key: value.clone() for key, value in model.model.layers[2].state_dict().items()
     }
@@ -1063,7 +1064,7 @@ def test_transplant_loader_changes_only_patch_stem_and_prefix_layers(tmp_path) -
     }
     for layer_idx in range(2):
         for name, tensor in model.model.layers[layer_idx].state_dict().items():
-            state[f"model.layers.{layer_idx}.{name}"] = torch.randn_like(tensor)
+            state[f"model.layers.{layer_idx}.{name}"] = torch.randn_like(tensor, dtype=torch.float32)
     save_file(state, tmp_path / "model.safetensors")
     (tmp_path / "vision_distill_config.json").write_text(
         json.dumps(
@@ -1089,6 +1090,10 @@ def test_transplant_loader_changes_only_patch_stem_and_prefix_layers(tmp_path) -
         assert torch.equal(tensor, untouched_layer[name])
     for name, tensor in model.model.norm.state_dict().items():
         assert torch.equal(tensor, untouched_norm[name])
+    # A bf16 build keeps the exact fp32 Stage-1 values instead of rounding them.
+    assert model.model.connector.projection_layer.weight.dtype == torch.float32
+    assert model.model.layers[0].weight.dtype == torch.float32
+    assert model.model.layers[2].weight.dtype == dtype
     assert model.config.vision_distill_transplant_applied is True
     assert len(provenance["weights_sha256"]) == 64
 
@@ -1146,6 +1151,20 @@ def test_continued_distill_contract_loads_and_freezes_original_readout(tmp_path)
     initialize_continued_distill_projection(exact_model, tmp_path)
     assert torch.equal(exact_model.continued_distill_norm.weight, state["model.norm.weight"])
     assert not any(parameter.requires_grad for parameter in exact_model.parameters())
+
+    # The frozen head is never promoted by the AMP master-weight pass, so a bf16
+    # build must keep the Stage-1 fp32 readout instead of its bf16 rounding.
+    bf16_model = nn.Module()
+    bf16_model.continued_distill_projection = nn.Linear(1024, 3).bfloat16()
+    bf16_model.continued_distill_norm = nn.RMSNorm(1024).bfloat16()
+    initialize_continued_distill_projection(bf16_model, tmp_path)
+    for parameter, key in (
+        (bf16_model.continued_distill_projection.weight, "distill_projection.weight"),
+        (bf16_model.continued_distill_projection.bias, "distill_projection.bias"),
+        (bf16_model.continued_distill_norm.weight, "model.norm.weight"),
+    ):
+        assert parameter.dtype == torch.float32
+        assert torch.equal(parameter, state[key])
 
 
 def test_continued_distill_contract_accepts_only_routed_lora_schema_three(tmp_path) -> None:

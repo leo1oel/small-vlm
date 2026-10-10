@@ -6987,7 +6987,9 @@ class VLMForCausalLM({{ causal_parent_class }}):
             if not teacher_box:
                 raise RuntimeError("continued-distillation teacher was not attached")
             teacher = teacher_box[0]
-            teacher.align_to(device, projection.weight.dtype)
+            teacher.align_to(
+                device, getattr(teacher, "compute_dtype", None) or projection.weight.dtype
+            )
             teacher_chunks = list(
                 zip(
                     teacher_patches.split(128),

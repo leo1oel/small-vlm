@@ -143,3 +143,34 @@ def test_direct_native_rope_mask_and_generation_reload(tmp_path):
             do_sample=False,
         )
     assert torch.equal(generated, actual)
+
+
+def test_continued_distill_teacher_keeps_load_dtype_with_fp32_readout():
+    cls, config_cls = get_dynamic_vlm("Qwen/Qwen3-0.6B")
+    kwargs = _tiny_vlm_config_kwargs()
+    kwargs.update(
+        vision_distill_continue=True,
+        vision_distill_continue_teacher_dim=3,
+        vision_distill_continue_max_patches=16,
+    )
+    model = cls(config_cls(**kwargs))
+    assert model.continued_distill_projection.weight.dtype == torch.float32
+
+    class Teacher:
+        compute_dtype = torch.bfloat16
+        aligned = []
+
+        def align_to(self, device, dtype):
+            self.aligned.append(dtype)
+
+        def encode_naflex(self, patches, *args):
+            return patches[..., :3].float()
+
+    model._continued_distill_teacher = [Teacher()]
+    raw = torch.rand(2, 768)
+    hidden = torch.randn(1, 3, 32)
+    loss, _ = model.compute_continued_distill_loss(
+        {}, hidden, torch.tensor([[0, 0, -1]]), [raw], [torch.tensor([[0, 0], [1, 0]])]
+    )
+    assert torch.isfinite(loss)
+    assert Teacher.aligned == [torch.bfloat16]

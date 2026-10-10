@@ -250,8 +250,12 @@ def attach_distill_teacher(model: Any) -> None:
     )
 
 
-def attach_continued_distill_teacher(model: Any) -> None:
-    """Attach the immutable SigLIP2 teacher from the transplanted Stage-1 run."""
+def attach_continued_distill_teacher(model: Any, compute_dtype: torch.dtype) -> None:
+    """Attach the immutable SigLIP2 teacher from the transplanted Stage-1 run.
+
+    The teacher runs in the model's load dtype. It used to follow the frozen
+    retention head, which shared that dtype until the head was kept in fp32.
+    """
     if not bool(getattr(model.config, "vision_distill_continue", False)):
         return
     if getattr(model, "continued_distill_projection", None) is None:
@@ -269,6 +273,7 @@ def attach_continued_distill_teacher(model: Any) -> None:
         raise ValueError(
             f"continued-distillation teacher width changed: {teacher.feature_dim} != {expected_dim}"
         )
+    teacher.compute_dtype = compute_dtype
     model._continued_distill_teacher = [teacher]
     log.info(
         "Attached frozen continued-distillation teacher: %s:%s@%s "
@@ -2828,7 +2833,14 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     # recursively duplicate those training-only models.
     attach_attention_routing_null_reference(model)
     attach_distill_teacher(model)
-    attach_continued_distill_teacher(model)
+    attach_continued_distill_teacher(
+        model,
+        torch.bfloat16
+        if trainer_cfg.bf16
+        else torch.float16
+        if trainer_cfg.fp16
+        else torch.float32,
+    )
     attach_reverse_native_teacher(model)
     attach_visual_effect_teacher(model, processor)
     attach_visual_credit_teacher(model, processor)

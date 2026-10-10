@@ -53,6 +53,24 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _load_preserving_precision(parameter: nn.Parameter, source: Tensor) -> None:
+    """Copy ``source`` into ``parameter`` without rounding it to lower precision.
+
+    The Stage-2 VLM is built in bf16 and only later promotes trainable tensors
+    to fp32. Copying fp32 Stage-1 weights straight into bf16 storage would round
+    them first, so a lower-precision floating parameter adopts the source's
+    precision instead; every other parameter is copied in place as before.
+    """
+    if (
+        source.is_floating_point()
+        and parameter.is_floating_point()
+        and torch.finfo(source.dtype).bits > torch.finfo(parameter.dtype).bits
+    ):
+        parameter.data = source.to(device=parameter.device)
+    else:
+        parameter.data.copy_(source.to(parameter))
+
+
 def _canonical_visual_expert_key(key: str) -> str:
     """Map pre-integration C/D keys to the normal VLM visual-expert schema."""
     if ".visual_mlp." in key:
@@ -227,6 +245,7 @@ def transplant_vision_distill_checkpoint(
         "patch_projection.bias": patch_projection.bias,
     }
     for layer_idx in range(num_layers):
+        layer_parameters = dict(vlm.model.layers[layer_idx].named_parameters())
         for local_name, tensor in vlm.model.layers[layer_idx].state_dict().items():
             if not want_lora and (".lora_A." in local_name or ".lora_B." in local_name):
                 continue
@@ -253,7 +272,11 @@ def transplant_vision_distill_checkpoint(
                 # Stage-1 source and is initialized only after the strict
                 # transplant has copied every shared/writer tensor.
                 continue
-            destinations[f"model.layers.{layer_idx}.{local_name}"] = tensor
+            # Parameters are written through their Parameter object so a bf16
+            # destination can take the fp32 Stage-1 value; buffers copy in place.
+            destinations[f"model.layers.{layer_idx}.{local_name}"] = layer_parameters.get(
+                local_name, tensor
+            )
     excluded = {
         "model.norm.weight",
         "distill_projection.weight",
@@ -321,7 +344,11 @@ def transplant_vision_distill_checkpoint(
         # Mutate only after every key and shape has passed validation.
         with torch.no_grad():
             for source_name, destination in destinations.items():
-                destination.copy_(handle.get_tensor(source_keys[source_name]).to(destination))
+                source = handle.get_tensor(source_keys[source_name])
+                if isinstance(destination, nn.Parameter):
+                    _load_preserving_precision(destination, source)
+                else:
+                    destination.copy_(source.to(destination))
 
     provenance = {
         "checkpoint": str(checkpoint),
@@ -475,9 +502,11 @@ def initialize_continued_distill_projection(vlm: nn.Module, checkpoint: str | Pa
             "continued-distill projection does not match Stage-1: "
             f"module={tuple(projection.weight.shape)}, checkpoint={tuple(weight.shape)}"
         )
+    # The frozen readout is never promoted by the AMP master-weight pass, so keep
+    # the Stage-1 fp32 values rather than rounding them to the bf16 build dtype.
     with torch.no_grad():
-        projection.weight.copy_(weight.to(projection.weight))
-        projection.bias.copy_(bias.to(projection.bias))
+        _load_preserving_precision(projection.weight, weight)
+        _load_preserving_precision(projection.bias, bias)
     projection.requires_grad_(False)
     if exact_norm is not None:
         if not isinstance(getattr(exact_norm, "weight", None), nn.Parameter):
@@ -489,7 +518,7 @@ def initialize_continued_distill_projection(vlm: nn.Module, checkpoint: str | Pa
                 f"checkpoint={None if norm_weight is None else tuple(norm_weight.shape)}"
             )
         with torch.no_grad():
-            exact_norm.weight.copy_(norm_weight.to(exact_norm.weight))
+            _load_preserving_precision(exact_norm.weight, norm_weight)
         exact_norm.requires_grad_(False)
 
 
