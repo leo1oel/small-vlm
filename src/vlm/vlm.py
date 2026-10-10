@@ -1388,6 +1388,12 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             incompatible.append(
                 "visual preprocessing must be fixed 224/14x14 or dynamic SigLIP2 NaFlex max256"
             )
+        if transplant.checkpoint is not None:
+            from .models.vision_distill_student import stage1_preprocessing_errors
+
+            incompatible.extend(
+                stage1_preprocessing_errors(transplant.checkpoint, model_cfg.visual_encoder)
+            )
         if model_cfg.connector.type != "vision_distill_patch":
             incompatible.append("connector.type must be vision_distill_patch")
         if model_cfg.audio.enabled:

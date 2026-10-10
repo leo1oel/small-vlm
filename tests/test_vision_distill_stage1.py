@@ -27,6 +27,7 @@ from vlm.models.vision_distill_student import (
     load_vision_distill_vlm_checkpoint,
     native_trunk_state_dict,
     stage1_objective_kwargs,
+    stage1_preprocessing_errors,
     transplant_vision_distill_checkpoint,
 )
 from vlm.models.visual_distill import VisualDistillTeacher
@@ -1096,6 +1097,42 @@ def test_transplant_loader_changes_only_patch_stem_and_prefix_layers(tmp_path, d
     assert model.model.layers[2].weight.dtype == dtype
     assert model.config.vision_distill_transplant_applied is True
     assert len(provenance["weights_sha256"]) == 64
+
+
+def _visual_encoder(**overrides):
+    fields = dict(
+        patch_size=16,
+        pooling_kernel_size=1,
+        fixed_grid_size=None,
+        pad_to_square=False,
+        crop_to_square=False,
+        max_soft_tokens=256,
+        image_mean=None,
+        image_std=None,
+    )
+    return SimpleNamespace(**{**fields, **overrides})
+
+
+def test_transplant_only_preprocessing_must_match_stage1_manifest(tmp_path) -> None:
+    manifest = {
+        "schema": 2,
+        "geometry": "transformers.Siglip2ImageProcessor",
+        "patch_size": 16,
+        "max_num_patches": 256,
+        "student_input_normalization": "raw_rgb_[0,1]",
+    }
+    (tmp_path / "vision_distill_config.json").write_text(json.dumps(manifest))
+    assert stage1_preprocessing_errors(tmp_path, _visual_encoder()) == []
+    fixed224 = _visual_encoder(fixed_grid_size=14, max_soft_tokens=196, crop_to_square=True)
+    assert "NaFlex" in stage1_preprocessing_errors(tmp_path, fixed224)[0]
+    assert stage1_preprocessing_errors(tmp_path, _visual_encoder(max_soft_tokens=196))
+    normalized = _visual_encoder(image_mean=[0.5] * 3, image_std=[0.5] * 3)
+    assert "image_mean" in stage1_preprocessing_errors(tmp_path, normalized)[0]
+
+    # Pre-schema manifests record no geometry; the coarse config checks apply.
+    (tmp_path / "vision_distill_config.json").write_text(json.dumps({"source": "tiny"}))
+    assert stage1_preprocessing_errors(tmp_path, fixed224) == []
+    assert stage1_preprocessing_errors(tmp_path / "missing", fixed224) == []
 
 
 def test_continued_distill_contract_loads_and_freezes_original_readout(tmp_path) -> None:

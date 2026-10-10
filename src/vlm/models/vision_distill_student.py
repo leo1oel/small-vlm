@@ -376,6 +376,49 @@ def transplant_vision_distill_checkpoint(
     return provenance
 
 
+def stage1_preprocessing_errors(checkpoint: str | Path, visual_encoder: Any) -> list[str]:
+    """Compare caption preprocessing with the geometry the Stage-1 stem was trained on.
+
+    Schema-2+ manifests record the SigLIP2 NaFlex geometry and the student's raw
+    [0,1] input range; a transplant must feed the copied stem the same rows.
+    Older manifests record neither and are left to the coarse config checks.
+    A missing manifest is reported by the transplant loader itself.
+    """
+    manifest_path = Path(checkpoint).expanduser().resolve() / "vision_distill_config.json"
+    if not manifest_path.is_file():
+        return []
+    manifest = json.loads(manifest_path.read_text())
+    errors = []
+    geometry = manifest.get("geometry")
+    if geometry is not None:
+        max_patches = int(manifest.get("max_num_patches", 0))
+        naflex = (
+            geometry == "transformers.Siglip2ImageProcessor"
+            and int(manifest.get("patch_size", 0)) == 16
+            and int(visual_encoder.patch_size) == 16
+            and int(visual_encoder.pooling_kernel_size) == 1
+            and visual_encoder.fixed_grid_size is None
+            and not bool(visual_encoder.pad_to_square)
+            and not bool(visual_encoder.crop_to_square)
+            and int(visual_encoder.max_soft_tokens) == max_patches
+        )
+        if not naflex:
+            errors.append(
+                f"Stage-1 stem was trained on {geometry} max{max_patches} rows; visual "
+                "preprocessing must be dynamic patch16/pool1 SigLIP2 NaFlex with "
+                f"max_soft_tokens={max_patches}"
+            )
+    normalization = manifest.get("student_input_normalization")
+    if normalization is not None:
+        raw = visual_encoder.image_mean is None and visual_encoder.image_std is None
+        if normalization != "raw_rgb_[0,1]" or not raw:
+            errors.append(
+                f"Stage-1 stem was trained on {normalization} inputs; image_mean and "
+                "image_std must be unset"
+            )
+    return errors
+
+
 def load_continued_distill_contract(checkpoint: str | Path) -> dict[str, Any]:
     """Read and validate the exact Stage-1 objective reused during captioning."""
     checkpoint = Path(checkpoint).expanduser().resolve()
