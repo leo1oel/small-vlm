@@ -436,8 +436,8 @@ def train(
     energon_loader: Any = None,
     energon_num_workers: int = 0,
 ):
-    log.info("Using gradient checkpointing")
     if training_args.gradient_checkpointing:
+        log.info("Using gradient checkpointing")
 
         def make_inputs_require_grad(module: nn.Module, input: Any, output: Any) -> None:
             output.requires_grad_(True)
@@ -1011,6 +1011,12 @@ def train(
             )
 
     trainer.train(resume_from_checkpoint=resume_ckpt)
+
+    if segment_steps is not None and trainer.state.global_step < training_args.max_steps:
+        # The segment checkpoint is already saved; the run root holds only the
+        # final model, which a segment stop at step N < max_steps is not.
+        log.info(f"Segment stop at step {trainer.state.global_step}; the run continues on resume")
+        return
 
     log.info("Saving state")
     trainer.save_state()
