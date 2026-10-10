@@ -262,7 +262,8 @@ def test_manifest_shard_layout(tmp_path, local_msc):
     (root / "manifests" / "shards" / "recap-v1-000000.tar.manifest.json").write_text(
         json.dumps({"sample_count": 10})
     )
-    (root / "shards" / "recap-v1-000002.tar.idx").write_bytes(b"\0" * (4 * 8))
+    for index, count in enumerate([10, 10, 3]):
+        (root / "shards" / f"recap-v1-{index:06d}.tar.idx").write_bytes(b"\0" * ((count + 1) * 8))
 
     layout = manifest_shard_layout(str(root))
     assert layout is not None
@@ -274,6 +275,15 @@ def test_manifest_shard_layout(tmp_path, local_msc):
         "recap-v1-000001.tar",
         "recap-v1-000002.tar",
     ]
+
+    # A stale or missing index anywhere in the publication is rejected, not
+    # only on the last shard.
+    (root / "shards" / "recap-v1-000001.tar.idx").write_bytes(b"\0" * (5 * 8))
+    with pytest.raises(ValueError, match="recap-v1-000001.tar.idx has 40 bytes"):
+        manifest_shard_layout(str(root))
+    (root / "shards" / "recap-v1-000001.tar.idx").unlink()
+    with pytest.raises(ValueError, match="1 of 3 shard indexes"):
+        manifest_shard_layout(str(root))
 
 
 def test_wds_dataset_provenance_hashes_publication_contract(tmp_path, local_msc):

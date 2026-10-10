@@ -32,6 +32,7 @@ Wired by ``build_energon_train_loader`` when ``dataset.wds_path`` is set.
 import hashlib
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from .data_arguments import DataArguments
@@ -302,14 +303,24 @@ def manifest_shard_layout(path: str) -> tuple[Any, list[Any]] | None:
         count = last_count if index == num_shards - 1 else shard_size
         shards.append(ShardInfo(name=name, path=shard_root / name, count=count))
 
-    # One cheap integrity check catches a stale/incomplete publication without
-    # issuing 1,410 HEAD requests on every distributed startup.
-    last_index = shards[-1].path.with_suffix(".tar.idx")
-    expected_index_bytes = (last_count + 1) * 8
-    if not last_index.is_file() or last_index.size() != expected_index_bytes:
+    # Every shard's random-access index must exist and match its sample count,
+    # or a stale/incomplete publication silently mis-reads samples. The stats run
+    # concurrently, so a remote store answers ~1.4k HEAD requests in seconds.
+    def index_problem(shard: ShardInfo) -> str | None:
+        index = shard.path.with_suffix(".tar.idx")
+        expected = (shard.count + 1) * 8
+        try:
+            size = index.size()
+        except (FileNotFoundError, OSError):
+            return f"{index} is missing"
+        return None if size == expected else f"{index} has {size} bytes, expected {expected}"
+
+    with ThreadPoolExecutor(max_workers=min(32, len(shards))) as pool:
+        problems = [problem for problem in pool.map(index_problem, shards) if problem]
+    if problems:
         raise ValueError(
-            f"last shard index {last_index} is missing or stale: expected "
-            f"{expected_index_bytes} bytes"
+            f"{len(problems)} of {len(shards)} shard indexes are missing or stale: "
+            + "; ".join(problems[:3])
         )
     return shard_root, shards
 
