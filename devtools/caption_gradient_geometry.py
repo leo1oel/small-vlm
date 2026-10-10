@@ -21,13 +21,16 @@ from typing import Any
 import numpy as np
 import torch
 import torch.nn.functional as F
-from attention_bridge_common import PreparedBackboneBatch, prepare_backbone_batch
+from attention_bridge_common import (
+    PreparedBackboneBatch,
+    prepare_backbone_batch,
+    run_prepared_backbone,
+)
 from PIL import Image
 from torch import Tensor
 
 from vlm.data.dataset import preprocess
 from vlm.inference.eval import _data_args_from_config, load_model, prepare_media_inputs
-from vlm.models.gen_rope import build_mixed_mrope_position_ids
 from vlm.models.modeling_vlm import install_visual_write_before_read
 from vlm.utils import conversation as conversation_lib
 from vlm.vlm import attach_continued_distill_teacher
@@ -137,47 +140,13 @@ def reference_inputs(model: Any, processor: Any, reference: str) -> tuple[Tensor
 
 
 def run_backbone(model: Any, batch: PreparedBackboneBatch) -> Tensor:
-    """Run the already-spliced batch with the checkpoint's training geometry."""
-    xmodal_mode = str(getattr(model.config, "cross_modal_mask_mode", "none") or "none")
-    attention_mask = batch.attention_mask
-    if xmodal_mode != "none":
-        attention_mask = model.install_xmodal_masks(
-            batch.attention_mask, batch.image_block_ids, batch.labels, None
-        )
+    """Run the already-spliced batch with the checkpoint's training geometry.
 
-    mrope_positions = None
-    if bool(getattr(model.config, "vision_distill_transplant", False)):
-        if batch.image_position_ids is None:
-            raise ValueError("ARM-C gradient audit requires image_position_ids")
-        scalar_positions = batch.attention_mask.long().cumsum(-1).sub(1).clamp_min(0)
-        mrope_positions = build_mixed_mrope_position_ids(
-            scalar_positions, batch.image_block_ids, batch.image_position_ids
-        )
-
-    image_mask = batch.image_mask.unsqueeze(-1).to(batch.inputs_embeds.dtype)
-    model._set_visual_mask(image_mask)
-    has_reader = bool(
-        getattr(model.config, "cross_modal_value_adapter", False)
-        or getattr(model.config, "edge_read_adapter", False)
-        or getattr(model.config, "separate_image_reader", False)
-        or getattr(model.config, "visual_expert_role_separated_attention", False)
-        or str(getattr(model.config, "source_routed_attention_mode", "none") or "none") != "none"
-    )
-    if has_reader:
-        model._set_cross_modal_value_image_mask(image_mask, clear_cache=True)
-    try:
-        outputs = model.model_forward_with_mrope(
-            mrope_positions,
-            inputs_embeds=batch.inputs_embeds,
-            attention_mask=attention_mask,
-            use_cache=False,
-            return_dict=True,
-        )
-        return outputs.last_hidden_state
-    finally:
-        model._set_visual_mask(None)
-        if has_reader:
-            model._set_cross_modal_value_image_mask(None, clear_cache=True)
+    Delegates to the shared helper so mask, routing and 2D image RoPE stay in
+    one place; this private copy once skipped the RoPE for native_image_rope
+    checkpoints and overstated their caption NLL.
+    """
+    return run_prepared_backbone(model, batch).last_hidden_state
 
 
 def caption_losses(model: Any, hidden: Tensor, labels: Tensor) -> tuple[dict[str, Tensor], int]:
