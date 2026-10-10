@@ -1,5 +1,5 @@
 # Makefile for easy development workflows.
-# See development.md for docs.
+# See docs/development.md for docs.
 # Note GitHub Actions call uv directly, not this Makefile.
 
 .DEFAULT_GOAL := default
@@ -11,7 +11,7 @@ default: install lint test
 # --frozen: sync strictly from the committed uv.lock. A non-frozen sync re-validates
 # every lock source — including the opt-in editable lmms-eval path (`eval` group) — and
 # hard-fails ("Distribution not found") off-cluster where that clone is absent. See
-# installation.md / pyproject.toml. `make upgrade` re-resolves the lock (`--upgrade`
+# docs/installation.md / pyproject.toml. `make upgrade` re-resolves the lock (`--upgrade`
 # conflicts with `--frozen`), so it can only run where the lmms-eval clone exists.
 install:
 	uv sync --all-extras --dev --frozen

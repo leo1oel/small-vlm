@@ -93,7 +93,7 @@ paired with `visual_encoder.hf_name: null` (no tower) and, on the data side,
 coexist with `is_multimodal=true` (which would create dummy image entries that
 flow to the absent connector and crash). Don't set `is_multimodal` by hand on the
 audio configs; the derivation handles it. Both stages train through the standard
-freeze flags: S1 (`pretrain-audio`) freezes the LM and trains only the audio
+freeze flags: S1 (`pretrain-audio`; this config and `sft-audio` were removed 2026-10-10, see tag `pre-cleanup-20261010`) freezes the LM and trains only the audio
 connector (`train_connector: true`, connector group covers `model.audio_connector`),
 S2 (`sft-audio`) unfreezes LM + connector. Use `version: qwen_2_5` for BOTH — the
 audio mix is instruction-bearing (the target depends on the per-sample
@@ -142,7 +142,7 @@ Config-toggleable per audio arm; both are bit-identical no-ops when off.
     lever is the hand-rolled routed F1 (now on audio). A global (non-routed) PEFT LoRA,
     if added later, would be modality-agnostic and apply to the audio model unchanged.
 
-Arm configs (all inherit `pretrain-audio`, the frozen-LM native start, so they share
+Arm configs (removed 2026-10-10; see tag `pre-cleanup-20261010`; all inherited `pretrain-audio`, the frozen-LM native start, so they share
 data/schedule/seed and differ only in the levers + freeze): `audio-native-lora-s1`,
 `audio-native-cappa-s1`, `audio-native-lora-cappa-s1`, plus the constraint-vs-capacity
 control pair `audio-dense-{cappa,nocappa}-s1` (unfrozen LM via
@@ -266,7 +266,7 @@ rebuild the same experts (train/infer parity). FLOPs ride `num_parameters` in
 `floating_point_ops` automatically. `is_visual_expert_param(name)` (modeling_vlm)
 is the single source of truth for "this param is a visual-expert sibling/gate",
 shared by `set_trainable.py` + `grad_probe.py`. Smoke config:
-`config/model/qwen3-0.6b-unified-experts.yaml` (all three on).
+`config/model/qwen3-0.6b-unified-experts.yaml` (all three on; removed 2026-10-10; see tag `pre-cleanup-20261010`).
 
 ### Vision-pathway LoRA (`model.visual_lora`) + CapPa `[MASK]` (`model.cappa`)
 
@@ -353,6 +353,7 @@ exists to train (the build-item-8 silent-no-op trap). Three coupled facts
 
 ### Configs (S0 → S1 → S2 chain)
 
+All configs in this subsection were removed 2026-10-10; see tag `pre-cleanup-20261010`.
 Shared architecture: `config/model/qwen3-1.7b-unified-breen.yaml` (visual_distill
 breen + CLIP-L-336, visual_expert+gate, `learnable_query.num_query: 100` —
 single-pool since ST-3, was the 64+36 two-pool). Stages flip only
@@ -370,7 +371,7 @@ SFT data: `config/dataset/energon-honey-sft.yaml` → `yiming/Honey-Data-1M`.
 
 ### Phase-0 smoke (port correctness)
 
-`devtools/breen_smoke.py` (+ `breen_smoke.slurm`, run from the worktree so it
+`devtools/breen_smoke.py` (+ `breen_smoke.slurm`; removed 2026-10-10; see tag `pre-cleanup-20261010`; run from the worktree so it
 exercises worktree code — the `.venv` is symlinked to the main checkout, so set
 `PYTHONPATH=<worktree>/src`). Heavy model loads MUST run via SLURM (the login
 node kills them / OOMs). It asserts: (a) `distill_cos` rises from ~0; (b) query
@@ -407,6 +408,7 @@ stay frozen.
 
 ## Encoder-ablation 2-stage native recipe + 10-experiment ablation arms
 
+The `exp-encabl-*` configs and the encoder-ablation probe scripts in this section were removed 2026-10-10; see tag `pre-cleanup-20261010`.
 The shared base for the native (encoder-free, raw-patch) ablation family is a
 2-stage chain on `model/qwen3-1.7b-unified` — **not** the BREEN model above:
 
@@ -720,7 +722,7 @@ Metric columns: `S2_VMC` (=`results.vmcbench.average`) + `vmc_{general,reason,do
 `captions_12` (the manual 12-image grounded-caption spot-check, S1-adjacent) and `verdict` (human ship/keep/kill) are held null.
 The **fingerprint** block (`conversation_version`, `cross_modal_mask_mode`(+window), `cappa_parallel_fraction`, `visual_expert`, `visual_expert_lora`, `learnable_query`, `visual_distill`(+method), `image_position`, `image_token_index`) is the anti-contamination device: two rows are a clean head-to-head only if these match.
 `leaks` is a human-readable list — non-`none` mask mode ("eval-time cross-modal mask ACTIVE"), `cappa_parallel_fraction>0`, each architectural router, and a lmms-eval version/pin mismatch.
-Render the sheet with `python devtools/s2_gen_md.py` → `logs/s2_bench/campaign.md` (headline S2 VMC / MMStar / im5 / captions·12 / verdict + a POPE/MMVP/vmc-subcat/fingerprint drill-down, ordered by the explicit `ARM_ORDER`).
+Render the sheet with `python devtools/s2_gen_md.py` (removed 2026-10-10; see tag `pre-cleanup-20261010`) → `logs/s2_bench/campaign.md` (headline S2 VMC / MMStar / im5 / captions·12 / verdict + a POPE/MMVP/vmc-subcat/fingerprint drill-down, ordered by the explicit `ARM_ORDER`).
 Offline-testable without a GPU: `tests/test_s2_collect.py` pins the schema, metric extraction, im5 pooling, fingerprint, and leak flags against synthetic fixtures.
 
 ## Energon train-loader layouts (`build_energon_train_loader`)
