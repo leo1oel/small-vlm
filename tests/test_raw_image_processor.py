@@ -181,6 +181,74 @@ def test_resize_protocol_is_saved_and_reloaded(tmp_path):
     assert loaded.get_num_patches(100, 100) == 169
 
 
+def _saved_checkpoint(root, processor_fields, model_config):
+    root.mkdir(parents=True, exist_ok=True)
+    fields = {
+        "image_processor_type": "RawImageProcessor",
+        "patch_size": 16,
+        "pooling_kernel_size": 1,
+        "max_soft_tokens": 196,
+        **processor_fields,
+    }
+    (root / "preprocessor_config.json").write_text(json.dumps(fields))
+    if model_config is not None:
+        (root / "config.json").write_text(json.dumps(model_config))
+    return root
+
+
+@pytest.mark.parametrize(
+    "processor_fields,model_config,expected",
+    [
+        # Pre-NaFlex native checkpoint: no protocol and no transplant config field.
+        ({}, {"model_type": "qwen3"}, RawImageProcessor.LEGACY_RESIZE),
+        # NaFlex-era checkpoint saved before the protocol field existed.
+        ({}, {"vision_distill_transplant": False}, RawImageProcessor.SIGLIP2_NAFLEX_RESIZE),
+        ({}, {"vision_distill_transplant": True}, RawImageProcessor.SIGLIP2_NAFLEX_RESIZE),
+        # Processor-only directory: nothing to go on, keep the current default.
+        ({}, None, RawImageProcessor.SIGLIP2_NAFLEX_RESIZE),
+        # Earlier field spelling names the protocol directly.
+        (
+            {"resize_mode": "gemma4"},
+            {"vision_distill_transplant": True},
+            "legacy_bicubic_floor_grid",
+        ),
+        ({"resize_mode": "siglip2_naflex"}, {}, RawImageProcessor.SIGLIP2_NAFLEX_RESIZE),
+        # An explicit protocol always wins.
+        (
+            {"resize_protocol": RawImageProcessor.SIGLIP2_NAFLEX_RESIZE},
+            {"model_type": "qwen3"},
+            RawImageProcessor.SIGLIP2_NAFLEX_RESIZE,
+        ),
+    ],
+)
+def test_saved_processor_without_protocol_keeps_its_trained_geometry(
+    tmp_path, processor_fields, model_config, expected
+):
+    root = _saved_checkpoint(tmp_path / "ckpt", processor_fields, model_config)
+    loaded = RawImageProcessor.from_pretrained(root)
+    assert loaded.resize_protocol == expected
+    assert not hasattr(loaded, "resize_mode")
+    patches = 169 if expected == RawImageProcessor.LEGACY_RESIZE else 196
+    assert loaded.get_num_patches(100, 100) == patches
+
+
+def test_vlm_processor_load_keeps_legacy_geometry_end_to_end(tmp_path):
+    try:
+        from transformers import AutoTokenizer
+
+        from vlm.models.processing_vlm import VLMProcessor
+
+        tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3-0.6B")
+    except Exception as error:  # pragma: no cover - slim envs / no HF cache
+        pytest.skip(f"VLMProcessor or Qwen3 tokenizer unavailable: {error}")
+    root = _saved_checkpoint(tmp_path / "ckpt", {}, {"model_type": "qwen3"})
+    tokenizer.save_pretrained(root)
+    processor = VLMProcessor.from_pretrained(root)
+    image = PIL_Image.new("RGB", (100, 100), (1, 2, 3))
+    assert processor.image_processor.resize_protocol == RawImageProcessor.LEGACY_RESIZE
+    assert processor.image_processor.preprocess(image)["num_patches_per_image"] == [169]
+
+
 def test_naflex_override_rejects_incompatible_geometry():
     with pytest.raises(ValueError, match="requires dynamic"):
         RawImageProcessor(

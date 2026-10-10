@@ -29,6 +29,7 @@ bicubic (already antialiased) to avoid a torchvision dependency. Numerics
 differ at the last decimal but the embedder is trained from scratch.
 """
 
+import json
 import logging
 import math
 from collections.abc import Sequence
@@ -242,8 +243,8 @@ class RawImageProcessor(BaseImageProcessor):
             and not pad_to_square
             and not crop_to_square
         )
-        # Missing metadata means "use current behavior", not "this is an old
-        # checkpoint": never infer a historical protocol from checkpoint age.
+        # The constructor default serves new runs. Saved checkpoints without the
+        # field are resolved from their own metadata in get_image_processor_dict.
         if resize_protocol is None:
             resize_protocol = (
                 self.SIGLIP2_NAFLEX_RESIZE
@@ -267,6 +268,79 @@ class RawImageProcessor(BaseImageProcessor):
             "height": self.model_patch_size,
             "width": self.model_patch_size,
         }
+
+    @staticmethod
+    def _is_dynamic_naflex_geometry(processor_dict: dict[str, Any]) -> bool:
+        return (
+            int(processor_dict.get("patch_size", 16)) == 16
+            and int(processor_dict.get("pooling_kernel_size", 3)) == 1
+            and processor_dict.get("fixed_grid_size") is None
+            and not processor_dict.get("pad_to_square", False)
+            and not processor_dict.get("crop_to_square", False)
+        )
+
+    @classmethod
+    @override
+    def get_image_processor_dict(
+        cls, pretrained_model_name_or_path: Any, **kwargs: Any
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Load a saved config, resolving a missing resize protocol from the checkpoint.
+
+        Saved processors predating ``resize_protocol`` must keep the geometry they
+        were trained with rather than the constructor default for new runs:
+
+        - a ``resize_mode`` field (an earlier spelling) names it directly;
+        - a dynamic patch16/pool1 checkpoint whose model ``config.json`` lacks the
+          ``vision_distill_transplant`` field predates the SigLIP2-NaFlex resize
+          and was trained on the legacy bicubic floor grid. Every checkpoint saved
+          since NaFlex reached this processor carries that field.
+        """
+        hub_kwargs = {
+            key: kwargs[key]
+            for key in (
+                "cache_dir",
+                "force_download",
+                "proxies",
+                "token",
+                "local_files_only",
+                "revision",
+                "subfolder",
+            )
+            if key in kwargs
+        }
+        processor_dict, kwargs = super().get_image_processor_dict(
+            pretrained_model_name_or_path, **kwargs
+        )
+        processor_dict = dict(processor_dict)
+        legacy_mode = processor_dict.pop("resize_mode", None)
+        if "resize_protocol" in processor_dict:
+            return processor_dict, kwargs
+        if legacy_mode is not None:
+            protocols = {"gemma4": cls.LEGACY_RESIZE, "siglip2_naflex": cls.SIGLIP2_NAFLEX_RESIZE}
+            if legacy_mode not in protocols:
+                raise ValueError(f"RawImageProcessor: unknown saved resize_mode {legacy_mode!r}")
+            processor_dict["resize_protocol"] = protocols[legacy_mode]
+        elif cls._is_dynamic_naflex_geometry(processor_dict):
+            from transformers.utils import cached_file
+
+            config_path = cached_file(
+                str(pretrained_model_name_or_path),
+                "config.json",
+                _raise_exceptions_for_missing_entries=False,
+                **hub_kwargs,
+            )
+            if config_path is not None:
+                with open(config_path) as handle:
+                    model_config = json.load(handle)
+                if "vision_distill_transplant" not in model_config:
+                    processor_dict["resize_protocol"] = cls.LEGACY_RESIZE
+        if "resize_protocol" in processor_dict:
+            log.info(
+                "RawImageProcessor: saved config has no resize_protocol; resolved %s for %s",
+                processor_dict["resize_protocol"],
+                pretrained_model_name_or_path,
+            )
+        return processor_dict, kwargs
 
     @property
     def model_patch_size(self) -> int:
