@@ -1,4 +1,7 @@
 #!/bin/bash
+# STALE: Hyak-era launcher (/mmfs1/gscratch paths, Hyak partitions and accounts,
+# cuda/12.9.1). It does not run on Tillicum and is kept only for reference; use
+# the Tillicum launchers in devtools/, e.g. devtools/train_precision_control.slurm.
 #SBATCH --job-name=small-vlm
 #SBATCH --partition=ckpt-all
 #SBATCH --account=cse-ckpt
