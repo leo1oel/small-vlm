@@ -11,7 +11,8 @@ defaults:
 # pretrain — train the randomly-initialized image connector jointly with the
 # Qwen3 backbone on the vision-only streaming mix.
 #
-# Cluster launch: CONFIG_NAME=sft-unified sbatch train.slurm
+# Cluster launch: copy one of the devtools/*.slurm launchers (the root Hyak
+# train.slurm was removed; tag pre-cleanup-20261010 has it).
 # Local smoke (Mac, no GPU cluster):
 #   python -m vlm -cn sft-unified \
 #     model=qwen3-0.6b-unified \
@@ -53,7 +54,7 @@ trainer:
   # measured samples_seen_session rate) ≈ 20M samples (~43% of the blend);
   # save_steps 1000 -> exactly 20 checkpoints.
   max_steps: 20000
-  # ckpt-partition jobs get preempted well within train.slurm's 4h walltime —
+  # preemptible-partition jobs get requeued well within a 4h walltime —
   # checkpoint often enough that requeues never lose much progress
   # (save_only_model is already false in trainer/finetune.yaml, so these
   # checkpoints resume exactly: optimizer + scheduler + energon stream).

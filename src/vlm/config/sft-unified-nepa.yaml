@@ -6,7 +6,6 @@ defaults:
 # arXiv:2512.16922; stop-grad connector-output target, L2-norm cosine).
 # Collapse alarms land in wandb as visual_aux_cos / visual_aux_tgt_std —
 # cos -> 1 with tgt_std -> 0 is the collapse signature.
-# Launch: CONFIG_NAME=sft-unified-nepa sbatch train.slurm
 
 model:
   visual_aux:
