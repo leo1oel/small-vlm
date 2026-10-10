@@ -5,9 +5,9 @@
 #SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gpus=h200:2
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=200G
+#SBATCH --gpus=h200:4
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=400G
 #SBATCH --time=12:00:00
 #SBATCH --requeue
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/logs/train-%j.log
@@ -18,14 +18,17 @@ set -euo pipefail
 REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
 RUN_DIR="${ARME_ENCODER_RUN_DIR:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full}"
 MODE="${ARME_ENCODER_RUN_MODE:-train}"
-TOKEN_BUDGET="${ARME_ENCODER_TOKEN_BUDGET:-12000}"
+# Defaults match the native ARM-E contract (4 GPUs x GA 2 x 8k tokens = 64k per
+# step), so the external baseline replays the native runs' data stream. The
+# 2026-08-30 run used 2 x 2 x 12k = 48k and saw 25% fewer images.
+TOKEN_BUDGET="${ARME_ENCODER_TOKEN_BUDGET:-8000}"
 MAX_STEPS="${ARME_ENCODER_MAX_STEPS:-22667}"
-GPUS_PER_NODE="${ARME_ENCODER_GPUS_PER_NODE:-${SLURM_GPUS_ON_NODE:-2}}"
-if ((GPUS_PER_NODE < 1 || 4 % GPUS_PER_NODE != 0)); then
-  echo "GPUS_PER_NODE must be a positive divisor of the 4-GPU reference world size, got $GPUS_PER_NODE" >&2
+GPUS_PER_NODE="${ARME_ENCODER_GPUS_PER_NODE:-${SLURM_GPUS_ON_NODE:-4}}"
+if ((GPUS_PER_NODE < 1 || 8 % GPUS_PER_NODE != 0)); then
+  echo "GPUS_PER_NODE must be a positive divisor of the 8 microbatches per step (4 GPUs x GA 2), got $GPUS_PER_NODE" >&2
   exit 2
 fi
-GRAD_ACCUM="${ARME_ENCODER_GRAD_ACCUM:-$((4 / GPUS_PER_NODE))}"
+GRAD_ACCUM="${ARME_ENCODER_GRAD_ACCUM:-$((8 / GPUS_PER_NODE))}"
 EXTRA_OVERRIDES=("$@")
 
 cd "$REPO"
