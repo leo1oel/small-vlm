@@ -37,7 +37,11 @@ from typing import Any
 
 import torch
 import torch.nn.functional as F
-from attention_bridge_common import AttentionBridgeCapture, PreparedBackboneBatch
+from attention_bridge_common import (
+    AttentionBridgeCapture,
+    PreparedBackboneBatch,
+    run_prepared_backbone,
+)
 from caption_cross_model_intervention import (
     nll_metrics,
     prepare_batch,
@@ -47,7 +51,6 @@ from PIL import Image
 from torch import Tensor
 
 from vlm.inference.eval import load_model
-from vlm.models.gen_rope import build_mixed_mrope_position_ids
 from vlm.utils import conversation as conversation_lib
 
 NUM_LAYERS = 28
@@ -140,72 +143,23 @@ def open_image(directory: Path, sample: dict[str, Any]) -> Image.Image:
         return source.convert("RGB")
 
 
-def _install_backbone_state(
-    model: Any, batch: PreparedBackboneBatch
-) -> tuple[Tensor, Tensor | None]:
-    xmodal_mode = str(getattr(model.config, "cross_modal_mask_mode", "none") or "none")
-    backbone_mask: Tensor = batch.attention_mask
-    if xmodal_mode != "none":
-        backbone_mask = model.install_xmodal_masks(
-            batch.attention_mask,
-            batch.image_block_ids,
-            batch.labels,
-            None,
-        )
-    mrope_positions = None
-    if bool(getattr(model.config, "vision_distill_transplant", False)):
-        if batch.image_position_ids is None:
-            raise ValueError("integrated ARM-C run requires image_position_ids")
-        scalar = batch.attention_mask.long().cumsum(-1).sub(1).clamp_min(0)
-        mrope_positions = build_mixed_mrope_position_ids(
-            scalar,
-            batch.image_block_ids,
-            batch.image_position_ids,
-        )
-    return backbone_mask, mrope_positions
-
-
-def _clear_backbone_state(model: Any) -> None:
-    model._set_visual_mask(None)
-    if bool(getattr(model.config, "cross_modal_value_adapter", False)) or bool(
-        getattr(model.config, "edge_read_adapter", False)
-    ):
-        model._set_cross_modal_value_image_mask(None, clear_cache=True)
-    for layer in model.model.layers:
-        layer.self_attn._xmodal_mask = None
-        layer.self_attn._xmodal_blocked_image_keys = None
-
-
 def run_capture(
     model: Any,
     batch: PreparedBackboneBatch,
     *,
     bridge: AttentionBridgeCapture | None = None,
 ) -> InterfaceSnapshot:
-    backbone_mask, mrope_positions = _install_backbone_state(model, batch)
-    route = batch.image_mask.unsqueeze(-1).to(batch.inputs_embeds.dtype)
-    model._set_visual_mask(route)
-    if bool(getattr(model.config, "cross_modal_value_adapter", False)) or bool(
-        getattr(model.config, "edge_read_adapter", False)
-    ):
-        model._set_cross_modal_value_image_mask(route, clear_cache=True)
     capture = InterfaceCapture(model)
-    if bridge is not None:
-        bridge.begin(batch)
     try:
         with torch.inference_mode():
-            output = model.model_forward_with_mrope(
-                mrope_positions,
-                inputs_embeds=batch.inputs_embeds,
-                attention_mask=backbone_mask,
-                use_cache=False,
-                return_dict=True,
-            )
+            # The shared forward installs the checkpoint's real masks, readers
+            # and 2D image RoPE; a private copy here lacked the native_image_rope
+            # positions and the reader masks (audit 3, section 3.13).
+            output = run_prepared_backbone(model, batch, capture=bridge)
         capture.snapshot.final_hidden = output.last_hidden_state.detach().clone()
         return capture.snapshot
     finally:
         capture.close()
-        _clear_backbone_state(model)
 
 
 def sample_image_rows(

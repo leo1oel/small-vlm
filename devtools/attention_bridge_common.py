@@ -157,6 +157,10 @@ def run_prepared_backbone(
         model._set_visual_mask(None)
         if has_reader:
             model._set_cross_modal_value_image_mask(None, clear_cache=True)
+        # install_xmodal_masks stashes per-layer masks that outlive this call.
+        for layer in model.model.layers:
+            layer.self_attn._xmodal_mask = None
+            layer.self_attn._xmodal_blocked_image_keys = None
 
 
 def padded_image_rows(state: Tensor, image_mask: Tensor) -> tuple[Tensor, Tensor]:

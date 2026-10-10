@@ -31,13 +31,16 @@ from typing import Any
 
 import torch
 import torch.nn.functional as F
-from attention_bridge_common import PreparedBackboneBatch, prepare_backbone_batch
+from attention_bridge_common import (
+    PreparedBackboneBatch,
+    prepare_backbone_batch,
+    run_prepared_backbone,
+)
 from PIL import Image
 from torch import Tensor
 
 from vlm.data.dataset import preprocess
 from vlm.inference.eval import _data_args_from_config, load_model, prepare_media_inputs
-from vlm.models.gen_rope import build_mixed_mrope_position_ids
 from vlm.utils import conversation as conversation_lib
 
 
@@ -290,24 +293,6 @@ def run_backbone(
     donor: Snapshot | None = None,
     intervention: Intervention | None = None,
 ) -> Snapshot:
-    xmodal_mode = str(getattr(model.config, "cross_modal_mask_mode", "none") or "none")
-    backbone_mask: Tensor = batch.attention_mask
-    if xmodal_mode != "none":
-        backbone_mask = model.install_xmodal_masks(
-            batch.attention_mask,
-            batch.image_block_ids,
-            batch.labels,
-            None,
-        )
-    mrope_positions = None
-    if bool(getattr(model.config, "vision_distill_transplant", False)):
-        if batch.image_position_ids is None:
-            raise ValueError("integrated ARM-C run requires image_position_ids")
-        scalar = batch.attention_mask.long().cumsum(-1).sub(1).clamp_min(0)
-        mrope_positions = build_mixed_mrope_position_ids(
-            scalar, batch.image_block_ids, batch.image_position_ids
-        )
-
     snapshot_capture = SnapshotCapture(model) if capture else None
     intervention_hooks = None
     if intervention is not None and intervention != INTERVENTIONS["baseline"]:
@@ -319,22 +304,12 @@ def run_backbone(
             batch.image_mask,
             intervention,
         )
-    routed_image_mask = batch.image_mask.unsqueeze(-1).to(batch.inputs_embeds.dtype)
-    model._set_visual_mask(routed_image_mask)
-    has_cross_modal_value_adapter = bool(
-        getattr(model.config, "cross_modal_value_adapter", False)
-    )
-    if has_cross_modal_value_adapter:
-        model._set_cross_modal_value_image_mask(routed_image_mask, clear_cache=True)
     try:
         with torch.inference_mode():
-            output = model.model_forward_with_mrope(
-                mrope_positions,
-                inputs_embeds=batch.inputs_embeds,
-                attention_mask=backbone_mask,
-                use_cache=False,
-                return_dict=True,
-            )
+            # The shared forward installs the checkpoint's real masks, readers
+            # and 2D image RoPE; a private copy here lacked the native_image_rope
+            # positions and the reader masks (audit 3, section 3.13).
+            output = run_prepared_backbone(model, batch)
         if snapshot_capture is not None:
             snapshot = snapshot_capture.snapshot
         else:
@@ -342,16 +317,10 @@ def run_backbone(
         snapshot.final_hidden = output.last_hidden_state.detach().clone()
         return snapshot
     finally:
-        model._set_visual_mask(None)
-        if has_cross_modal_value_adapter:
-            model._set_cross_modal_value_image_mask(None, clear_cache=True)
         if intervention_hooks is not None:
             intervention_hooks.close()
         if snapshot_capture is not None:
             snapshot_capture.close()
-        for layer in model.model.layers:
-            layer.self_attn._xmodal_mask = None
-            layer.self_attn._xmodal_blocked_image_keys = None
 
 
 def nll_metrics(model: Any, snapshot: Snapshot, batch: PreparedBackboneBatch) -> dict[str, Any]:
