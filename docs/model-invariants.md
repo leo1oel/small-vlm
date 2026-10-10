@@ -86,6 +86,7 @@ The original three are an FFN sibling `mlp.mlp_visual`, norm siblings `norm_visu
 Only the projection weights split per token, so RoPE, `q_norm` / `k_norm`, masks and the KV cache are unchanged.
 
 All experts share one mechanism: `_install_routed_sibling` attaches the sibling and overrides the sublayer's `forward` with `_routed_expert_forward` (`text * (1 - mask) + visual * mask`), and `_set_visual_mask` stashes the image-plus-query mask on every routed sublayer.
+With `trainer.routed_expert_select` the blend becomes `torch.where(mask, visual, text)`, exact only because every routing mask is {0, 1}; a fractional mask would need the arithmetic blend back.
 `init_visual_experts_from_text` copies the text weights into each sibling on a fresh build.
 The optional per-expert sigmoid gate (`visual_expert.gate`) is initialized near identity by `init_visual_expert_gates` (zero weight, bias 4, so about 1.8% attenuation from step 0, not an exact no-op).
 `init_visual_experts_from_text` must exclude `expert_gate*` keys, since the gateless sibling has no such keys and `load_state_dict` would raise.
@@ -172,6 +173,7 @@ The `prefix_lm` and `img2q_window` modes in `xmodal_mask.py` derive a per-row pr
 A new conversation template that unmasks structural tokens must extend this skip set.
 `img2q_window`'s question-text key set must exclude learnable-query rows, so `build_cross_modal_mask` takes the splice's `query_block_ids`.
 `install_xmodal_masks` writes per-layer `_xmodal_mask` plus one-shot `_xmodal_gen_mask` / `_ve_gen_mask`, and `generate()` clears all three in a `finally`; `generate()` also builds a default all-ones attention mask so the install runs when a caller omits one.
+With `trainer.flex_attention`, the `image_encoder` install also stashes `_xmodal_block_mask`, a block-sparse form of the same dense mask; `sdpa_xmodal_forward` uses it only in training and only while its `dense` field is the layer's live `_xmodal_mask`, so any code that swaps the override falls back to SDPA instead of attending with a stale mask.
 Pinned by `tests/test_xmodal_mask.py`.
 
 ## Self-describing checkpoint fields

@@ -8,7 +8,7 @@ The approval and record-keeping side is in [experiment-workflow.md](experiment-w
 - The login node caps memory at 16 GB for all of the user's processes together, and several agents share it.
     Keep login-node Python under about 2 GB: editing, git, `devtools/experiments.py`, and single light test files are fine; loading a model, GPU work, or the full test suite go to Slurm.
 - The home directory is nearly out of quota.
-    Keep caches and scratch on `/gpfs/scrubbed/jiawei/`: `UV_CACHE_DIR=/gpfs/scrubbed/jiawei/uv-cache` and `HF_HOME=/gpfs/scrubbed/jiawei/hf` are the conventions, and set `TMPDIR`, `npm_config_cache` and `MSC_CACHE_DIR` there too before anything that downloads.
+    Keep caches and scratch on `/gpfs/scrubbed/jiawei/`: `UV_CACHE_DIR=/gpfs/scrubbed/jiawei/uv-cache` and `HF_HOME=/gpfs/scrubbed/jiawei/hf` are the conventions, and set `TMPDIR`, `npm_config_cache` and `MSC_CACHE_DIR` there too before anything that downloads, plus `TRITON_CACHE_DIR` and `TORCHINDUCTOR_CACHE_DIR` for runs with the compiled throughput flags.
 - Never modify the main checkout `/gpfs/projects/krishna/jiaweigu/small-vlm` or any shared venv from a task; work in your own worktree.
 
 ## Environment

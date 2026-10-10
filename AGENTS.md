@@ -18,6 +18,7 @@ Put new durable knowledge in the matching `docs/` file, and add a line here only
 | Energon loading and data sharp edges | [docs/data-pipeline.md](docs/data-pipeline.md) |
 | CAPEval, COCO-1000 and the lmms-eval harness | [docs/evaluation-harnesses.md](docs/evaluation-harnesses.md) |
 | Installing, lint and test commands | [docs/installation.md](docs/installation.md), [docs/development.md](docs/development.md) |
+| Training speed: throughput flags, measurements, benchmarking | [docs/training-throughput.md](docs/training-throughput.md) |
 
 Files removed in the 2026-10-10 cleanup (older configs, launchers, probes) are in tag `pre-cleanup-20261010`; the list is in the appendix of docs/architecture.md.
 
@@ -46,6 +47,7 @@ Anything that spends more than a smoke test of GPU time runs as an experiment PR
 
 - Every config key is declared with its default in `src/vlm/config/config_schema.py`, and Hydra rejects unknown keys, so a new option starts there.
 - New behavior goes behind a flag that defaults off and leaves the default path bit-identical; most features in `modeling_vlm.py` follow this, and their tests check the off path.
+    The exception is a training-speed lever that passed the matched-run numerics rule in [docs/training-throughput.md](docs/training-throughput.md): it defaults on, and `trainer.throughput_levers=false` restores the previous bit-identical path for reproducing or resuming older runs.
 - Checkpoints are self-describing: inference rebuilds preprocessing from `config.json`, so never rename a model config field without a load-time shim, and refresh any field that records how a run trained on both the fresh-build and reload paths (docs/model-invariants.md).
 - After any change to `src/vlm/models/modeling_vlm.py`, regenerate the Hub template with `PYTHONPATH=$PWD/src uv run --no-sync python -m vlm.utils.export_template` and commit `templates/modeling_vlm.py.j2`; `tests/test_inference.py` fails when it is stale.
 - Changes to the trainable-parameter setup must keep three things aligned: `set_trainable.py` force-trains visual experts, queries and distill heads regardless of unfreeze flags, the logging groups, and `configure_optimizers`, which silently drops any group it has no mapping for.

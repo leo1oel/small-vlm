@@ -71,7 +71,7 @@ Hydra composes the named config against the schema, so any key missing from `con
 - **Stage-1** (`dataset.task: vision_distill`) goes to `_train_vision_distill`, which validates the arm, builds the SigLIP2 teacher and the `VisionDistillStudent`, picks the image source (ImageNet, DCVLM shards, or a balanced mixture), and runs `VisionDistillTrainer`.
 - **Stage-2** goes to `load_model`, which builds the processor and the dynamic VLM, transplants the Stage-1 checkpoint when `vision_distill_transplant.enabled`, and attaches any frozen teachers.
     `vlm()` copies the self-describing fields (mask mode, caption protocol, transplant shape, ...) onto `model.config`, builds the energon loader, and calls `train()`.
-    `train()` checks the cross-field contracts, freezes and unfreezes parameters, promotes trainable bf16 weights to fp32 master copies, and runs `VLMTrainer`.
+    `train()` checks the cross-field contracts, freezes and unfreezes parameters, promotes trainable bf16 weights to fp32 master copies, applies the opt-in throughput flags (`vlm.train.throughput`, [training-throughput.md](training-throughput.md)), and runs `VLMTrainer`.
 
 Checkpoints are self-describing: `config.json` carries the fields inference needs, and `vlm.inference.eval.load_model` rebuilds the exact training preprocessing from them.
 That is why model config keys must not be renamed without a load-time compatibility shim.
