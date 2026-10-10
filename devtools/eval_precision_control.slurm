@@ -13,9 +13,10 @@ CHECKPOINT=${1:?checkpoint path}
 OUTPUT_DIR=${2:?evaluation output directory}
 REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
 cd "$REPO"
-# VLM_VENV selects the library env. Set VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb
-# for the previous torch 2.12.0 + transformers 5.10.1 env.
-VLM_VENV=${VLM_VENV:-$REPO/.venv}
+# VLM_VENV selects the library env; the default is the torch 2.14.1 + transformers 5.19.0
+# env built from uv.lock. Set VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb for the
+# previous torch 2.12.0 + transformers 5.10.1 env, e.g. to extend a campaign begun on it.
+VLM_VENV=${VLM_VENV:-/gpfs/scrubbed/jiawei/venvs/small-vlm-t214}
 source "$VLM_VENV/bin/activate"
 export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME=/gpfs/scrubbed/jiawei/hf
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled
