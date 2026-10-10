@@ -9,6 +9,7 @@ image+text samples.
 
 import io
 import json
+import os
 
 import pytest
 
@@ -28,6 +29,22 @@ try:
     from vlm.models.image_processing_raw import RawImageProcessor
 except ModuleNotFoundError as e:  # pragma: no cover - slim envs
     pytest.skip(f"vlm package not importable here: {e}", allow_module_level=True)
+
+
+@pytest.fixture
+def local_msc(monkeypatch):
+    """Let EPath parse the repo MSC config for purely local paths.
+
+    The config interpolates the Azure credentials even when no remote path is
+    touched; placeholders keep these local-publication tests hermetic.
+    """
+    placeholders = {
+        "AZURE_BLOB_ENDPOINT": "https://local-test.invalid",
+        "AZURE_STORAGE_CONNECTION_STRING": "AccountName=local-test;AccountKey=bG9jYWw=",
+    }
+    for name, value in placeholders.items():
+        if not os.environ.get(name):
+            monkeypatch.setenv(name, value)
 
 
 def _jpeg_bytes(size=(64, 48), color=(200, 30, 30)) -> bytes:
@@ -229,7 +246,7 @@ def test_resolve_wds_path():
     assert resolve_wds_path("yiming/bee_stage2/train-wds").endswith("yiming/bee_stage2/train-wds")
 
 
-def test_manifest_shard_layout(tmp_path):
+def test_manifest_shard_layout(tmp_path, local_msc):
     root = tmp_path / "recap"
     (root / "manifests" / "shards").mkdir(parents=True)
     (root / "shards").mkdir()
@@ -259,7 +276,7 @@ def test_manifest_shard_layout(tmp_path):
     ]
 
 
-def test_wds_dataset_provenance_hashes_publication_contract(tmp_path):
+def test_wds_dataset_provenance_hashes_publication_contract(tmp_path, local_msc):
     root = tmp_path / "recap"
     (root / "manifests" / "shards").mkdir(parents=True)
     (root / ".nv-meta").mkdir()
@@ -289,7 +306,7 @@ def test_wds_dataset_provenance_hashes_publication_contract(tmp_path):
     )
 
 
-def test_wds_dataset_provenance_accepts_downloaded_manifest_layout(tmp_path):
+def test_wds_dataset_provenance_accepts_downloaded_manifest_layout(tmp_path, local_msc):
     root = tmp_path / "recap"
     manifests = root / "manifests" / "shards"
     manifests.mkdir(parents=True)
