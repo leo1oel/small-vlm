@@ -275,6 +275,16 @@ class TrainingArguments(transformers.TrainingArguments):
     visual_aux_head_lr: float | None = None
     visual_aux_head_wd: float | None = None
     milestone_save_steps: list[int] = field(default_factory=list)
+    # Training-throughput levers, applied by vlm.train.throughput. The Hydra
+    # schema (TrainerConfig) turns the validated ones on; constructing these
+    # arguments directly keeps every lever off unless asked for.
+    throughput_levers: bool = True
+    autocast_activations: bool = False
+    routed_expert_select: bool = False
+    flex_attention: bool = False
+    fused_linear_ce_chunk_size: int = 0
+    fused_elementwise_kernels: bool = False
+    compile_decoder_layers: bool = False
 
 
 _CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
@@ -365,6 +375,16 @@ def get_training_args(config: TrainerConfig) -> TrainingArguments:
         milestone_save_steps=list(config.milestone_save_steps),
         include_num_input_tokens_seen=config.include_num_input_tokens_seen,
         torch_compile=config.torch_compile,
+        throughput_levers=config.throughput_levers,
+        autocast_activations=config.autocast_activations,
+        routed_expert_select=config.routed_expert_select,
+        flex_attention=config.flex_attention,
+        fused_linear_ce_chunk_size=config.fused_linear_ce_chunk_size,
+        fused_elementwise_kernels=config.fused_elementwise_kernels,
+        compile_decoder_layers=config.compile_decoder_layers,
+        ddp_find_unused_parameters=config.ddp_find_unused_parameters,
+        ddp_bucket_cap_mb=config.ddp_bucket_cap_mb,
+        ddp_static_graph=config.ddp_static_graph,
         gradient_checkpointing=config.gradient_checkpointing,
         run_name=config.run_name,
         resume_from_checkpoint=config.resume_from_checkpoint,

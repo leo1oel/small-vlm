@@ -11,6 +11,7 @@ import transformers
 from ..models import VLMProcessor
 from ..utils import conversation as conversation_lib
 from .set_trainable import set_trainable_params
+from .throughput import configure_training_throughput, warn_if_levers_change_a_resumed_run
 from .training_arguments import TrainingArguments
 from .vlm_trainer import (
     CHECKPOINT_COMPLETE_MARKER,
@@ -905,6 +906,7 @@ def train(
         validate_energon_args(training_args)
 
     prepare_trainable_parameter_precision(model, training_args)
+    throughput = configure_training_throughput(model, training_args)
 
     log.info("Creating trainer")
     trainer = VLMTrainer(
@@ -1010,6 +1012,8 @@ def train(
                 energon_loader, resume_ckpt, training_args, energon_num_workers
             )
 
+    if resume_ckpt:
+        warn_if_levers_change_a_resumed_run(resume_ckpt, throughput)
     trainer.train(resume_from_checkpoint=resume_ckpt)
 
     if segment_steps is not None and trainer.state.global_step < training_args.max_steps:

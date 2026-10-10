@@ -10,6 +10,8 @@ labels=None, i.e. generation prefill, makes the whole prompt the prefix) —
 answer keys are never exposed non-causally, so training matches inference.
 """
 
+from typing import Any, NamedTuple
+
 import torch
 from torch import Tensor
 
@@ -305,6 +307,138 @@ def build_generation_mask(prefix_mask: Tensor, image_mask: Tensor) -> Tensor:
     return (mask | eye.unsqueeze(0)).unsqueeze(1)
 
 
+_FLEX_KERNELS: list = []
+
+
+def _compiled_flex_attention():
+    """``flex_attention`` compiled on first use.
+
+    ``dynamic=True`` lets one compilation serve every token-budget microbatch
+    shape instead of recompiling per (batch, length).
+    """
+    if torch.compiler.is_compiling():
+        # Inlined into an enclosing compiled graph (e.g. compiled decoder layers).
+        from torch.nn.attention.flex_attention import flex_attention
+
+        return flex_attention
+    if not _FLEX_KERNELS:
+        import sys
+
+        from torch.nn.attention.flex_attention import flex_attention
+
+        # Dynamo traces flex_attention through deep Python recursion; a caller
+        # already deep in a stack (e.g. a test runner) can exceed the default.
+        sys.setrecursionlimit(max(sys.getrecursionlimit(), 10000))
+
+        _FLEX_KERNELS.append(torch.compile(flex_attention, dynamic=True))
+    return _FLEX_KERNELS[0]
+
+
+def image_encoder_mask_mod(attn2d: Tensor, image_block_ids: Tensor, *, text_reads_image: bool):
+    """FlexAttention ``mask_mod`` with exactly ``build_image_encoder_mask``'s edges."""
+    valid = attn2d.bool()
+    blocks = image_block_ids
+
+    def mask_mod(b, h, q_idx, kv_idx):
+        query_block = blocks[b, q_idx]
+        key_block = blocks[b, kv_idx]
+        text_edge = (kv_idx <= q_idx) & valid[b, kv_idx]
+        if not text_reads_image:
+            text_edge = text_edge & (key_block < 0)
+        return torch.where(query_block >= 0, query_block == key_block, text_edge)
+
+    return mask_mod
+
+
+class ImageEncoderFlexMask(NamedTuple):
+    """Block-sparse form of one dense image_encoder mask (``dense``).
+
+    ``block_mask`` serves eager calls. A compiled caller rebuilds it from the
+    plain tensors here (``traced_block_mask``) so per-microbatch Python ints and
+    mask_mod closures never become recompilation guards.
+    """
+
+    dense: Tensor
+    block_mask: Any
+    attn2d: Tensor
+    image_block_ids: Tensor
+    text_reads_image: bool
+    kv_num_blocks: Tensor
+    kv_indices: Tensor
+    full_kv_num_blocks: Tensor
+    full_kv_indices: Tensor
+
+    def traced_block_mask(self, q_len: Any, kv_len: Any) -> Any:
+        from torch.nn.attention.flex_attention import BlockMask
+
+        return BlockMask.from_kv_blocks(
+            self.kv_num_blocks,
+            self.kv_indices,
+            self.full_kv_num_blocks,
+            self.full_kv_indices,
+            mask_mod=image_encoder_mask_mod(
+                self.attn2d, self.image_block_ids, text_reads_image=self.text_reads_image
+            ),
+            seq_lengths=(q_len, kv_len),
+        )
+
+
+def build_image_encoder_block_mask(
+    dense: Tensor, attn2d: Tensor, image_block_ids: Tensor, *, text_reads_image: bool
+) -> ImageEncoderFlexMask:
+    """Block-sparse FlexAttention mask for the image_encoder edges.
+
+    ``dense`` is the matching ``build_image_encoder_mask`` tensor: its 128x128
+    tiles are classified directly (as ``create_block_mask`` does after
+    materializing a mask), which avoids re-evaluating the mask_mod over every
+    edge. Fully masked tiles (future keys of causal rows, text keys of image
+    rows, left padding) are then skipped; partial tiles apply the mask_mod.
+    """
+    from torch.nn.attention.flex_attention import (
+        _convert_mask_to_block_mask,
+        _create_sparse_block_from_block_mask,
+    )
+
+    seq_len = int(attn2d.shape[1])
+    block_mask = _create_sparse_block_from_block_mask(
+        _convert_mask_to_block_mask(dense, separate_full_blocks=True),
+        image_encoder_mask_mod(attn2d, image_block_ids, text_reads_image=text_reads_image),
+        (seq_len, seq_len),
+    )
+    return ImageEncoderFlexMask(
+        dense,
+        block_mask,
+        attn2d,
+        image_block_ids,
+        text_reads_image,
+        block_mask.kv_num_blocks,
+        block_mask.kv_indices,
+        block_mask.full_kv_num_blocks,
+        block_mask.full_kv_indices,
+    )
+
+
+def _flex_xmodal_attention(module, query, key, value, block_mask, dropout=0.0, scaling=None):
+    """FlexAttention with SDPA's autocast contract and output layout."""
+    if dropout:
+        raise ValueError("FlexAttention cross-modal training path does not support dropout")
+    device_type = query.device.type
+    if torch.is_autocast_enabled(device_type):
+        dtype = torch.get_autocast_dtype(device_type)
+        query, key, value = query.to(dtype), key.to(dtype), value.to(dtype)
+    flex_attention = _compiled_flex_attention()
+    with torch.autocast(device_type, enabled=False):
+        output = flex_attention(
+            query,
+            key,
+            value,
+            block_mask=block_mask,
+            scale=scaling,
+            enable_gqa=query.shape[1] != key.shape[1],
+        )
+    return output.transpose(1, 2).contiguous(), None
+
+
 from transformers.integrations.sdpa_attention import sdpa_attention_forward
 from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 
@@ -319,6 +453,29 @@ def sdpa_xmodal_forward(module, query, key, value, attention_mask, **kwargs):
         and override.shape[-2] == query.shape[-2]
         and override.shape[-1] == attention_mask.shape[-1]
     ):
+        flex = getattr(module, "_xmodal_block_mask", None)
+        if (
+            flex is not None
+            and flex.dense is override
+            and module.training
+            and override.shape[0] == query.shape[0]
+        ):
+            # Training-throughput route (trainer.flex_attention): the BlockMask
+            # was built from the same inputs as this exact dense override.
+            block_mask = (
+                flex.traced_block_mask(query.shape[-2], key.shape[-2])
+                if torch.compiler.is_compiling()
+                else flex.block_mask
+            )
+            return _flex_xmodal_attention(
+                module,
+                query,
+                key,
+                value,
+                block_mask,
+                dropout=kwargs.get("dropout", 0.0),
+                scaling=kwargs.get("scaling"),
+            )
         batch = int(query.shape[0])
         if override.shape[0] not in (1, batch):
             # Beam search / num_return_sequences repeat-interleave the prefill

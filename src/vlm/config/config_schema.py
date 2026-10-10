@@ -1697,6 +1697,55 @@ class TrainerConfig:
     # after the first recompile. Validate on a 50-step trial before enabling
     # in production.
     torch_compile: bool = False
+    # Training-throughput levers (vlm.train.throughput, docs/training-throughput.md).
+    # None changes the optimized parameters, fp32 gradients, DDP reduction or
+    # AdamW state. The default-on ones passed the matched 300-step 4xH200 rule
+    # (loss within old-vs-old noise, exact resume, COCO/CAPEval not worse) on
+    # the precision-control arm. A lever whose preconditions do not hold for a
+    # run is skipped, and the applied set is logged at startup and recorded in
+    # every checkpoint's config.json (training_throughput_levers).
+    #
+    # Master switch: false turns every lever below off, restoring the exact
+    # computation from before these levers existed, for reproducing or resuming
+    # runs started earlier (changing levers mid-run changes numerics there).
+    throughput_levers: bool = True
+    # Keep activations in the autocast dtype while fp32 master parameters stay
+    # fp32: the spliced input embeddings are cast once and RMSNorm applies a
+    # bf16 view of its fp32 gain. This is the bf16-storage compute graph with
+    # fp32 masters (the Megatron/torchtitan layout); false keeps the fp32
+    # residual stream that fp32 storage historically produced under autocast.
+    autocast_activations: bool = True
+    # Pick routed visual-expert outputs with torch.where instead of the
+    # arithmetic text*(1-m)+visual*m blend: identical values, fewer kernels.
+    routed_expert_select: bool = True
+    # Train cross_modal_mask.mode=image_encoder layers with compiled
+    # FlexAttention on a block-sparse mask instead of memory-efficient SDPA on a
+    # dense (B, 1, L, L) mask. Same edges; skips fully masked tiles and the
+    # repeat_kv expansion. Requires attn_implementation=sdpa_xmodal; other
+    # masks, eval and generation keep SDPA.
+    flex_attention: bool = True
+    # >0: compute the chunked caption CE with a fused linear-CE that forms its
+    # lm_head/input gradients chunk by chunk in forward (rows per chunk), so no
+    # logits are retained or recomputed (replaces VLM_CHECKPOINT_CHUNKED_CE).
+    # Same per-chunk GEMM/fp32-softmax arithmetic; 0 keeps the historical loop.
+    fused_linear_ce_chunk_size: int = 4096
+    # Run HF RMSNorm, SiLU*up gating and rotary embedding as compiled fused
+    # kernels (one dynamic-shape compilation each, shared by all layers) instead
+    # of ~6-10 eager kernels apiece. Same formulas; fused kernels may keep
+    # intermediates in fp32 between the eager path's bf16 roundings.
+    fused_elementwise_kernels: bool = True
+    # Opt-in, the fastest setting: torch.compile each decoder layer in place
+    # (dynamic shapes), fusing the remaining elementwise work and removing most
+    # per-op Python/launch overhead (2.11x vs 1.79x steady-state). Its 300-step
+    # loss deviation from the baseline reached 0.084% against a 0.068%
+    # old-vs-old noise ceiling, so it is not on by default.
+    compile_decoder_layers: bool = False
+    # DDP construction dials passed to the HF Trainer. None keeps the HF
+    # default: find_unused_parameters=True unless gradient checkpointing, which
+    # walks the autograd graph after every forward.
+    ddp_find_unused_parameters: bool | None = None
+    ddp_bucket_cap_mb: int | None = None
+    ddp_static_graph: bool | None = None
 
 
 @dataclass

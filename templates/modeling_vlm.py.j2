@@ -622,6 +622,92 @@ def counterfactual_gradient_logits(
     )
 
 
+class _ChunkedLinearCrossEntropySum(torch.autograd.Function):
+    """Summed CE of ``hidden @ weight.T`` with chunk-wise gradients formed in forward.
+
+    Same arithmetic as the chunked lm_head + fp32 CE loop: low-precision logit
+    and gradient GEMMs, fp32 log-softmax, fp32 weight-gradient accumulation. No
+    logits survive a chunk and nothing is recomputed in backward, which only
+    scales the stored gradients (Liger-style fused linear cross-entropy).
+    """
+
+    @staticmethod
+    def forward(
+        ctx: Any,
+        hidden: Tensor,
+        weight: Tensor,
+        targets: Tensor,
+        chunk_size: int,
+        compute_dtype: torch.dtype,
+    ) -> Tensor:
+        device_type = hidden.device.type
+        with torch.autocast(device_type, enabled=False):
+            weight_c = weight.detach().to(compute_dtype)
+            hidden_c = hidden.detach().to(compute_dtype)
+            grad_hidden = torch.empty_like(hidden_c) if ctx.needs_input_grad[0] else None
+            grad_weight = (
+                torch.zeros(weight.shape, dtype=torch.float32, device=weight.device)
+                if ctx.needs_input_grad[1]
+                else None
+            )
+            total = torch.zeros((), dtype=torch.float32, device=hidden.device)
+            for start in range(0, hidden_c.shape[0], chunk_size):
+                hidden_chunk = hidden_c[start : start + chunk_size]
+                target_chunk = targets[start : start + chunk_size]
+                logits = (hidden_chunk @ weight_c.t()).float()
+                log_norm = torch.logsumexp(logits, dim=-1)
+                total += (log_norm - logits.gather(1, target_chunk[:, None]).squeeze(1)).sum()
+                # d CE / d logits = softmax - onehot, built in place over the logits.
+                logits.sub_(log_norm[:, None]).exp_()
+                logits[torch.arange(logits.shape[0], device=logits.device), target_chunk] -= 1.0
+                grad_logits = logits.to(compute_dtype)
+                del logits
+                if grad_hidden is not None:
+                    torch.mm(grad_logits, weight_c, out=grad_hidden[start : start + chunk_size])
+                if grad_weight is not None:
+                    grad_weight += (grad_logits.t() @ hidden_chunk).float()
+        ctx.hidden_dtype = hidden.dtype
+        ctx.weight_dtype = weight.dtype
+        ctx.save_for_backward(
+            grad_hidden if grad_hidden is not None else torch.empty(0),
+            grad_weight if grad_weight is not None else torch.empty(0),
+        )
+        return total
+
+    @staticmethod
+    def backward(
+        ctx: Any, grad_total: Tensor
+    ) -> tuple[Tensor | None, Tensor | None, None, None, None]:
+        grad_hidden, grad_weight = ctx.saved_tensors
+        scale = grad_total.float()
+        return (
+            (grad_hidden.float() * scale).to(ctx.hidden_dtype) if ctx.needs_input_grad[0] else None,
+            (grad_weight * scale).to(ctx.weight_dtype) if ctx.needs_input_grad[1] else None,
+            None,
+            None,
+            None,
+        )
+
+
+def chunked_linear_cross_entropy_sum(
+    hidden: Tensor, weight: Tensor, targets: Tensor, chunk_size: int
+) -> Tensor:
+    """Summed CE over rows of ``hidden`` against a bias-free vocabulary head.
+
+    Under autocast the GEMMs run in the autocast dtype (exactly the dtype the
+    lm_head Linear would use); otherwise in the hidden-state dtype.
+    """
+    device_type = hidden.device.type
+    compute_dtype = (
+        torch.get_autocast_dtype(device_type)
+        if torch.is_autocast_enabled(device_type)
+        else hidden.dtype
+    )
+    return _ChunkedLinearCrossEntropySum.apply(
+        hidden, weight, targets, int(chunk_size), compute_dtype
+    )
+
+
 def replace_image_embeddings(
     inputs_embeds: Tensor,
     image_block_ids: Tensor,
@@ -2680,11 +2766,29 @@ def install_xmodal_masks(
                 "image_encoder requires cross_modal_mask.window == [1, "
                 f"vision_distill_transplant_num_layers], got {window} and {num_layers}"
             )
+        # Training-throughput route (trainer.flex_attention): sparse BlockMasks
+        # paired with the dense masks they reproduce; sdpa_xmodal_forward uses
+        # one only while its dense partner is the layer's live override.
+        flex = bool(getattr(self, "training", False)) and bool(
+            getattr(self.config, "flex_attention_training", False)
+        )
+        fused_flex = isolated_flex = None
+        if flex:
+            fused_flex = _xmodal_mask.build_image_encoder_block_mask(
+                fused, attn2d, image_block_ids, text_reads_image=True
+            )
+            if fusion_start > 1:
+                isolated_flex = _xmodal_mask.build_image_encoder_block_mask(
+                    isolated, attn2d, image_block_ids, text_reads_image=False
+                )
         for idx, layer in enumerate(self.model.layers):
             in_transplant = idx < num_layers
             delayed = in_transplant and idx < fusion_start - 1
             layer.self_attn._xmodal_mask = isolated if delayed else fused if in_transplant else None
             layer.self_attn._xmodal_blocked_image_keys = image_block_ids.ge(0) if delayed else None
+            layer.self_attn._xmodal_block_mask = (
+                isolated_flex if delayed else fused_flex if in_transplant else None
+            )
         return base
     if mode == "reader_bottleneck":
         if image_block_ids is None:
@@ -2782,6 +2886,40 @@ def is_visual_expert_param(name: str) -> bool:
     return any(m in name for m in markers)
 
 
+class _RoutingSelectCache:
+    """The last stashed routing mask and its boolean view."""
+
+    mask: Tensor | None = None
+    select: Tensor | None = None
+
+
+def routing_select_mask(mask: Tensor) -> Tensor:
+    """Boolean view of a {0, 1} routing mask, converted once per stashed mask.
+
+    Every routed sublayer of a forward shares the same stashed mask tensor, so
+    caching on identity turns one conversion per projection into one per forward.
+    A compiled region fuses the conversion instead of tracing the cache.
+    """
+    if torch.compiler.is_compiling():
+        return mask.bool()
+    if _RoutingSelectCache.mask is not mask or _RoutingSelectCache.select is None:
+        _RoutingSelectCache.mask = mask
+        _RoutingSelectCache.select = mask.bool()
+    return _RoutingSelectCache.select
+
+
+def autocast_activation(tensor: Tensor) -> Tensor:
+    """Cast a floating activation to the active CUDA/CPU autocast dtype.
+
+    Outside autocast (plain bf16/fp32 inference) this is the identity, so it only
+    changes training runs that opt into ``trainer.autocast_activations``.
+    """
+    device_type = tensor.device.type
+    if not tensor.is_floating_point() or not torch.is_autocast_enabled(device_type):
+        return tensor
+    return tensor.to(torch.get_autocast_dtype(device_type))
+
+
 def _routed_expert_forward(self: Any, hidden_states: Tensor) -> Tensor:
     """Instance-level forward for a sublayer carrying a vision-specific sibling
     (EVEv2 / Mono-InternVL arXiv:2410.08202 / BREEN). Routes each token through
@@ -2817,6 +2955,13 @@ def _routed_expert_forward(self: Any, hidden_states: Tensor) -> Tensor:
     visual_out = getattr(self, self._visual_sibling_attr)(hidden_states)
     if gated:
         visual_out = torch.sigmoid(self.expert_gate_visual(hidden_states)) * visual_out
+    if getattr(self, "_route_by_select", False):
+        # Training-throughput route (trainer.routed_expert_select): the {0, 1}
+        # routing mask picks one finite output per row, so a select returns the
+        # blend's exact values in one kernel instead of three, at the blend's
+        # promoted dtype.
+        selected = torch.where(routing_select_mask(mask), visual_out, text_out)
+        return selected.to(torch.promote_types(selected.dtype, mask.dtype))
     return text_out * (1.0 - mask) + visual_out * mask
 
 
@@ -10147,6 +10292,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
             for layer in self.model.layers:
                 layer.self_attn._xmodal_mask = None
                 layer.self_attn._xmodal_blocked_image_keys = None
+                layer.self_attn._xmodal_block_mask = None
         # Text->image generation path (spec 2026-06-20): a generation batch
         # carries clean target image patches. Route to the flow-matching
         # forward (no text CE, no autoregressive image->text splice).
@@ -10358,6 +10504,11 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 or bool(getattr(self.config, "vision_distill_transplant", False))
                 or bool(getattr(self.config, "deepstack_layers", [])),
             )
+        if inputs_embeds is not None and bool(getattr(self.config, "autocast_activations", False)):
+            # fp32 master storage would otherwise promote the whole residual
+            # stream (and every routing mask derived from it) to fp32 under
+            # autocast; keep activations in the autocast dtype instead.
+            inputs_embeds = autocast_activation(inputs_embeds)
         mrope_scalar_position_ids = position_ids
         if (
             mrope_scalar_position_ids is None
@@ -11120,6 +11271,16 @@ class VLMForCausalLM({{ causal_parent_class }}):
             hidden_valid = flat_hidden[valid]
             targets_valid = flat_targets[valid]
             total = torch.zeros((), dtype=torch.float32, device=flat_hidden.device)
+            # Training-throughput route (trainer.fused_linear_ce_chunk_size):
+            # one fused pass per chunk forms the CE and its gradients, with no
+            # retained logits and no backward recomputation.
+            fused_ce_chunk = int(getattr(self.config, "fused_linear_ce_chunk_size", 0) or 0)
+            fused_ce = (
+                fused_ce_chunk > 0
+                and null_hidden_valid is None
+                and not spectral_decoupling_active
+                and getattr(self.lm_head, "bias", None) is None
+            )
             null_chunks = (
                 null_hidden_valid.split(chunk_size)
                 if null_hidden_valid is not None
@@ -11130,13 +11291,19 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 if image_bearing_valid is not None
                 else [None] * len(hidden_valid.split(chunk_size))
             )
-            for hidden_chunk, target_chunk, null_chunk, image_bearing_chunk in zip(
+            chunks = zip(
                 hidden_valid.split(chunk_size),
                 targets_valid.split(chunk_size),
                 null_chunks,
                 image_bearing_chunks,
                 strict=True,
-            ):
+            )
+            if fused_ce:
+                total = chunked_linear_cross_entropy_sum(
+                    hidden_valid, self.lm_head.weight, targets_valid, fused_ce_chunk
+                )
+                chunks = iter(())
+            for hidden_chunk, target_chunk, null_chunk, image_bearing_chunk in chunks:
                 if checkpoint_chunked_ce:
                     # Checkpoint the vocabulary projection together with CE so
                     # autograd retains only each hidden/target chunk, not one
