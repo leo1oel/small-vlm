@@ -1,3 +1,4 @@
+import json
 import logging
 import math
 import os
@@ -394,6 +395,22 @@ def _resolve_auto_resume_checkpoint(
                 "save_only_model=False so full checkpoints are written."
             )
     return resume_ckpt
+
+
+def resume_reaches_max_steps(checkpoint: str | None, max_steps: int) -> bool:
+    """True when the resume checkpoint already reached ``max_steps``.
+
+    Resuming a finished run used to take one extra update at learning rate 0,
+    save a checkpoint past the horizon (rotating an older one away) and
+    overwrite the run root's final model, so callers return instead.
+    """
+    if checkpoint is None or max_steps <= 0:
+        return False
+    state_path = os.path.join(checkpoint, "trainer_state.json")
+    if not os.path.isfile(state_path):
+        return False
+    with open(state_path) as handle:
+        return int(json.load(handle)["global_step"]) >= max_steps
 
 
 def _validate_explicit_resume_checkpoint(checkpoint: str) -> str:
@@ -935,6 +952,13 @@ def train(
             log.info(f"Auto-resuming from last checkpoint: {resume_ckpt} (requeued job?)")
         else:
             log.info("Training from scratch (no resumable checkpoint in output_dir)")
+
+    if resume_reaches_max_steps(resume_ckpt, training_args.max_steps):
+        log.warning(
+            f"{resume_ckpt} already reached max_steps={training_args.max_steps}; the run "
+            "is finished, so there is nothing to train and nothing is saved"
+        )
+        return
 
     if resume_ckpt is None and 0 in training_args.milestone_save_steps:
         # Evaluation-only initialization snapshot. Optimizer/scheduler state does

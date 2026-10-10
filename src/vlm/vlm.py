@@ -3036,6 +3036,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     from .data.vision_distill_mixture import build_balanced_vision_distill_loader
     from .models.vision_distill_student import VisionDistillStudent
     from .models.visual_distill import VisualDistillTeacher
+    from .train.train import resume_reaches_max_steps
     from .train.vision_distill_trainer import (
         VisionDistillTrainer,
         validate_vision_distill_manifest,
@@ -3197,6 +3198,12 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         if os.path.isdir(training_args.output_dir)
         else None
     )
+    if resume_reaches_max_steps(resume, int(training_args.max_steps)):
+        log.warning(
+            f"{resume} already reached max_steps={training_args.max_steps}; the run is "
+            "finished, so there is nothing to train and nothing is saved"
+        )
+        return
     # Streaming sources keep no data cursor: reseed them from the resumed step so
     # a requeue draws a fresh shuffle instead of replaying the stream head.
     resume_step = _checkpoint_global_step(resume) if resume else 0
