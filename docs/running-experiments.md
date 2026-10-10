@@ -41,6 +41,7 @@ MIG timings are not comparable with full-GPU timings, so benchmark compared arms
 1. **Pick the launcher.**
     `devtools/README.md` lists the launchers for the current experiments; `grep -l <config> devtools/*.slurm` finds the one for a config.
     Most launchers take `REPO` from the environment (default: the main checkout) and fix their output root and `#SBATCH --output` path.
+    The precision-control and caption-direct launchers instead require the campaign root (`PRECISION_CONTROL_ROOT`, `DIRECT_CAPTION_ROOT`), and the external-encoder launcher defaults to a fresh per-job directory, because their old fixed roots hold finished runs.
     A new campaign usually copies the closest launcher to a new `devtools/<name>.slurm` with its own `ROOT` and output path, committed on the experiment branch before approval.
 1. **Smoke it before approval.**
     Launchers with a `smoke` or `resume-check` mode run four optimizer steps with the full schedule horizon (`VLM_SEGMENT_STEPS`); put the job id and a few log lines in the spec and the PR's Evidence.
@@ -62,7 +63,9 @@ MIG timings are not comparable with full-GPU timings, so benchmark compared arms
 
 ## Resuming
 
-Training resumes automatically from the newest checkpoint in `trainer.output_dir` that has optimizer and scheduler state, so resubmit the same launcher with the same arguments from the same commit checkout and do not change `trainer.output_dir`.
+Training resumes automatically from the newest complete checkpoint in `trainer.output_dir` that has optimizer and scheduler state, so resubmit the same launcher with the same arguments from the same commit checkout and do not change `trainer.output_dir`.
+A checkpoint is complete once rank 0 has written `checkpoint_complete.json` after every rank's save callbacks; a save cut off before that (for example by a preemption) is skipped with a warning, and checkpoints from before the marker existed need `trainer_state.json` and, for energon runs, rank 0's loader state.
+Launchers that source `devtools/run_dir_guard.sh` refuse a directory that already holds checkpoints unless `RESUME=1` is set (a Slurm requeue is allowed), and refuse one whose newest checkpoint reached `max_steps`; resuming a finished run is a no-op in `train()`.
 Model-only snapshots have no optimizer state; auto-resume skips them for an older full checkpoint and only falls back to a weights-only resume under plain DDP when none exists.
 Milestone checkpoints (`trainer.milestone_save_steps`) survive `save_total_limit` rotation, so list every step you will evaluate there.
 When a job is resubmitted, replace its id in `jobs:` and note the failed id and cause in the spec's Log.

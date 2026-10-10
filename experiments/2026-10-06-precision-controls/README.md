@@ -51,6 +51,7 @@ All four train 22,667 steps with the same data, seed and schedule; `devtools/tra
 ## Run
 
 Environment: the previous venv `/gpfs/scrubbed/jiawei/venvs/small-vlm-orb` (torch 2.12.0, transformers 5.10.1), launched from the main checkout on 2026-10-08.
+The launcher then hard-coded the root `/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006`; it now requires `PRECISION_CONTROL_ROOT=<new dir>` so a rerun cannot resume these finished runs.
 Each run directory holds `source-sha256-<job>.txt` with hashes of the model, trainer and launcher sources.
 
 ## Expected outputs
