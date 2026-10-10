@@ -50,7 +50,7 @@ Anything that spends more than a smoke test of GPU time runs as an experiment PR
 - After any change to `src/vlm/models/modeling_vlm.py`, regenerate the Hub template with `PYTHONPATH=$PWD/src uv run --no-sync python -m vlm.utils.export_template` and commit `templates/modeling_vlm.py.j2`; `tests/test_inference.py` fails when it is stale.
 - Changes to the trainable-parameter setup must keep three things aligned: `set_trainable.py` force-trains visual experts, queries and distill heads regardless of unfreeze flags, the logging groups, and `configure_optimizers`, which silently drops any group it has no mapping for.
 - The multimodal splice requires each sample's media sentinel count to equal its queued features, or features leak into the next sample; data and inference paths must keep that contract (docs/model-invariants.md).
-- Run tests with `PYTHONPATH=$PWD/src:$PWD/devtools uv run --no-sync python -m pytest --assert=plain -p no:cacheprovider <tests>`, and the lint gate with `uv run --no-sync python devtools/lint.py` (it rewrites files with codespell and ruff before basedpyright).
+- Run tests with `PYTHONPATH=$PWD/src:$PWD/devtools uv run --no-sync python -m pytest -p no:cacheprovider <tests>`, and the lint gate with `uv run --no-sync python devtools/lint.py` (it rewrites files with codespell and ruff before basedpyright).
 
 ## Pull requests and commits
 

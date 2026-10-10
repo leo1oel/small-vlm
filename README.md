@@ -26,7 +26,7 @@ On Tillicum, use the shared environment instead of installing: from a checkout o
 ```bash
 export PYTHONPATH=$PWD/src:$PWD/devtools HF_HOME=/gpfs/scrubbed/jiawei/hf
 uv run --no-sync python devtools/experiments.py list          # what is running and what finished
-uv run --no-sync python -m pytest --assert=plain -p no:cacheprovider tests/test_experiments_registry.py   # a CPU check that the env works
+uv run --no-sync python -m pytest -p no:cacheprovider tests/test_experiments_registry.py   # a CPU check that the env works
 ```
 
 The shared venv is `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214` (torch 2.14.1, transformers 5.19.0), which a worktree's `.venv` links to; its editable `vlm` install points at the main checkout, hence the `PYTHONPATH`.

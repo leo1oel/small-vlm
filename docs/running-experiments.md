@@ -86,8 +86,8 @@ Hydra writes the fully composed config to `<run>/hydra/.hydra/config.yaml`, and 
 
 ## Tests and lint
 
-- Tests import `torch`, whose CUDA build imports `triton`, and pytest's assertion rewriting breaks triton's source inspection, so pass `--assert=plain`:
-    `PYTHONPATH=$PWD/src:$PWD/devtools uv run --no-sync python -m pytest --assert=plain -p no:cacheprovider tests/<file>.py`.
+- Run tests as `PYTHONPATH=$PWD/src:$PWD/devtools uv run --no-sync python -m pytest -p no:cacheprovider tests/<file>.py`.
+    On the current venv the full suite passes with pytest's default assertion rewriting; on older environments, collection could fail with `@jit functions should be defined in a Python file` from triton, and `--assert=plain` works around that.
 - Run one light test file on the login node at most; run the full suite in a MIG job, where it takes about a minute.
     Set `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1` so collection does not reach the network.
 - `uv run --no-sync python devtools/lint.py` is the CI lint gate: codespell and ruff (both rewrite files in place), then `basedpyright --level error`.
