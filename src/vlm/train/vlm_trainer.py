@@ -396,12 +396,16 @@ class TrainingSegmentCallback(TrainerCallback):
 def checkpoint_cumulative_local_samples(checkpoint_dir: str, args: Any) -> int:
     """Run-cumulative local sample count for a resume that skips the loader restore.
 
-    The logged ``samples_seen`` is the cross-rank sum of these counters. With an
-    unchanged world size each rank carries its own saved count; otherwise (or if
-    the loader payload cannot be read, often the reason for skipping) rank 0
-    carries the checkpoint's last logged global count so the sum continues.
+    The logged ``samples_seen`` is the cross-rank sum of these counters. When
+    every rank can read its own saved count under an unchanged world size, each
+    rank carries it; otherwise (a changed topology, or any rank's payload
+    unreadable, often the reason for skipping) rank 0 alone carries the
+    checkpoint's last logged global count so the sum continues. The decision is
+    all-reduced, since a per-rank choice let rank 0 carry the global total while
+    the other ranks added their local counts on top of it.
     """
     path = _energon_state_path(checkpoint_dir, args.process_index)
+    own: int | None = None
     if os.path.isfile(path):
         try:
             payload = torch.load(path, weights_only=False)
@@ -409,7 +413,12 @@ def checkpoint_cumulative_local_samples(checkpoint_dir: str, args: Any) -> int:
             log.warning(f"cannot read {path} for samples_seen ({error}); using trainer_state")
         else:
             if payload.get("world_size") == args.world_size:
-                return int(payload.get("cumulative_local_samples", 0))
+                own = int(payload.get("cumulative_local_samples", 0))
+    readable = torch.tensor(float(own is not None), device=getattr(args, "device", "cpu"))
+    if torch.distributed.is_available() and torch.distributed.is_initialized():
+        torch.distributed.all_reduce(readable, op=torch.distributed.ReduceOp.MIN)
+    if own is not None and bool(readable.item()):
+        return own
     if args.process_index != 0:
         return 0
     state_path = os.path.join(checkpoint_dir, "trainer_state.json")
