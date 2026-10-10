@@ -17,7 +17,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 RUN="$ROOT/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b"
 CONFIG=exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-qwen3-1.7b-imagenet-s1

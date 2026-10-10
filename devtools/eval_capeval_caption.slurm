@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 BENCHMARK_ROOT=/gpfs/scrubbed/jiawei/benchmarks/CAPEval
 CHECKPOINT=${CHECKPOINT:?set CHECKPOINT}
 OUTPUT=${OUTPUT:?set OUTPUT}

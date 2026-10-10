@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-separate-image-reader-20260829
 BASE=${VLM_SEPARATE_READER_BASE_CKPT:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-attn-copy-continued-distill-20260828/attempt-2/full/checkpoint-22667}
 MODE=${1:-}

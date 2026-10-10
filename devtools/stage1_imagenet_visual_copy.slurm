@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 : "${STAGE1_ARM:?submit with STAGE1_ARM=C_COPY or STAGE1_ARM=E}"
 

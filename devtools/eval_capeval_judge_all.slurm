@@ -14,7 +14,7 @@
 
 set -uo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 BENCHMARK_ROOT=/gpfs/scrubbed/jiawei/benchmarks/CAPEval
 ROOT=${CAPEVAL_ROOT:-/gpfs/scrubbed/jiawei/vision-distill-stage1/capeval}
 WORKERS=${WORKERS:-8}

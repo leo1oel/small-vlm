@@ -14,7 +14,7 @@ set -euo pipefail
 
 ARM=${1:?intermediate-only|final-target|baseline}
 MODE=${2:?smoke|full|probe}
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 CAMPAIGN=$ROOT/stage1-layer-target-20260916
 case "$ARM" in intermediate-only|final-target|baseline) ;; *) exit 2 ;; esac

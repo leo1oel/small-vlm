@@ -11,7 +11,7 @@
 #SBATCH --time=20:00:00
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/paper-readable-stage1-20261002/logs/%j.out
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/paper-readable-stage1-20261002
 MODE=${1:?smoke or full}
 NPROC=${NPROC:-4}

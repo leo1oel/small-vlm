@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 RUN_DIR=${ARM_E_PROBE_RUN_DIR:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-attn-copy-continued-distill-20260828/attempt-2/full}
 STEP=${ARM_E_PROBE_STEP:-22667}
 OUTPUT=${ARM_E_PROBE_OUTPUT:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-attn-copy-continued-distill-20260828/final-eval/imagenet-lm-layer-probe}

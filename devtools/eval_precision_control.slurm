@@ -11,7 +11,7 @@
 set -euo pipefail
 CHECKPOINT=${1:?checkpoint path}
 OUTPUT_DIR=${2:?evaluation output directory}
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 cd "$REPO"
 # VLM_VENV selects the library env; the default is the torch 2.14.1 + transformers 5.19.0
 # env built from uv.lock. Set VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb for the

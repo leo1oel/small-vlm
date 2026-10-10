@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 OUT="${OUTPUT_ROOT:-$ROOT/capeval/analysis/reader-handoff-e5-20260923}"
 LABELS=(control conditional external)

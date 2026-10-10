@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-source-routed-mot-20260830/attempt-2
 ARM=${1:-}
 SCALE=${2:-}

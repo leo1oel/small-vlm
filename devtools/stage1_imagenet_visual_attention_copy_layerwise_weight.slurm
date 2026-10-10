@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 : "${LAYERWISE_WEIGHT:?set LAYERWISE_WEIGHT to 0.1, 0.5, or 1.0}"
 

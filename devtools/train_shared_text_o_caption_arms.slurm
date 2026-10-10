@@ -16,7 +16,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-shared-text-o
 ARM=${1:?usage: sbatch $0 plain|reader}
 case "$ARM" in

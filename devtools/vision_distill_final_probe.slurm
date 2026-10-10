@@ -17,7 +17,7 @@ set -euo pipefail
 : "${RUN_DIR:?set RUN_DIR to the completed Stage-1 run}"
 : "${PROBE:?set PROBE to imagenet or ade20k}"
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 STEP="${STEP:-12520}"
 CHECKPOINT="$RUN_DIR/checkpoint-$STEP"

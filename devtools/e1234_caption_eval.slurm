@@ -10,7 +10,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/e1234-eval-%j.log
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/e1234-eval-%j.log
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/e1234-completion-20260923
 CASE=${CASE:?set CASE}
 STEP=${STEP:?set STEP}

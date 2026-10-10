@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 : "${ATTENTION_LOSS_EXPERIMENT:?set ATTENTION_LOSS_EXPERIMENT}"
 

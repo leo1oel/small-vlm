@@ -13,7 +13,7 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-causal-audit-20260903/key-gauge/slurm-%j.log
 
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 OUT=$ROOT/caption-native-arm-e-causal-audit-20260903/key-gauge/results.json
 cd "$REPO"

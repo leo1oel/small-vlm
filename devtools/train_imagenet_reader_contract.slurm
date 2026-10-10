@@ -11,7 +11,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/imagenet-reader-contract-20260915/logs/%x-%j.log
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/imagenet-reader-contract-20260915/logs/%x-%j.log
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/imagenet-reader-contract-20260915/fp32-math
 ARM=${1:?arm required}
 SEED=${2:-42}

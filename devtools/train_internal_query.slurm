@@ -9,7 +9,7 @@
 #SBATCH --mem=500G
 #SBATCH --time=14:00:00
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/internal-query-20260919
 ARM=${1:?text-o or reader-o}
 MODE=${2:?smoke or full}

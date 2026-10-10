@@ -10,7 +10,7 @@
 #SBATCH --time=24:00:00
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/cc12m-ce-20260916/logs/%x-%j.log
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/cc12m-ce-20260916
 ARM=${1:?dense|visual-expert}
 MODE=${2:?audit|smoke|full}

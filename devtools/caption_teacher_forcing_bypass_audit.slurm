@@ -12,7 +12,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-causal-audit-20260903/teacher-forcing-bypass/slurm-%j.out
 
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 OUT=$ROOT/caption-native-arm-e-causal-audit-20260903/teacher-forcing-bypass
 EVAL=/gpfs/scrubbed/jiawei/vision-transplant-caption/eval/functionality-set

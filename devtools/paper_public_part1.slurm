@@ -11,7 +11,7 @@
 #SBATCH --time=00:10:00
 #SBATCH --output=/gpfs/scrubbed/jiawei/encoder-free-study/e7/logs/paper-public-%j.out
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 cd "$REPO"
 "$REPO/.venv/bin/python" -c 'import csv,json; print("public Part1 imports OK")'
 "$REPO/.venv/bin/python" devtools/paper_public_part1.py \

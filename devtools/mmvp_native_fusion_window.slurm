@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 STUDY=/gpfs/scrubbed/jiawei/encoder-free-study
 ROOT=$STUDY/mmvp-fusion-window
 TAGS=(neo10_2 neo10_9 neo15_2 neo15_9 sail gemma12 mono eve2 fuyu llava15_7 qwen25vl_7)

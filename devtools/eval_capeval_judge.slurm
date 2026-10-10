@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 BENCHMARK_ROOT=/gpfs/scrubbed/jiawei/benchmarks/CAPEval
 CAPTIONS=${CAPTIONS:?set CAPTIONS}
 MODEL_NAME=${MODEL_NAME:?set MODEL_NAME}

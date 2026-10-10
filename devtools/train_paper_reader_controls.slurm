@@ -11,7 +11,7 @@
 #SBATCH --time=12:00:00
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/paper-reader-controls-20261002/logs/%j.out
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/paper-reader-controls-20261002
 ARM=${1:?arm} MODE=${2:?smoke or full}
 CONFIG=exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full

@@ -11,7 +11,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/joint-read-aware-20260907/logs/%x-%j.log
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/joint-read-aware-20260907/logs/%x-%j.log
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/joint-read-aware-20260907
 STAGE=${1:?stage1|stage2}
 MODE=${2:?full|smoke|resume-smoke}

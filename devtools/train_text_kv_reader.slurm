@@ -11,7 +11,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/text-kv-reader-20260907/logs/%x-%j.log
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/text-kv-reader-20260907/logs/%x-%j.log
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=${ROOT:-/gpfs/scrubbed/jiawei/vision-distill-stage1/text-kv-reader-20260907}
 CONFIG=${CONFIG:-exp-native-text-kv-reader-full}
 LABEL=${LABEL:-text-kv-reader}

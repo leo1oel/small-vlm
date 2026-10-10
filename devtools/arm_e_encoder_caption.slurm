@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 RUN_DIR="${ARME_ENCODER_RUN_DIR:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full}"
 MODE="${ARME_ENCODER_RUN_MODE:-train}"
 # Defaults match the native ARM-E contract (4 GPUs x GA 2 x 8k tokens = 64k per

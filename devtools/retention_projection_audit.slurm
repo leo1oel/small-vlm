@@ -14,7 +14,7 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/retention-projection-20260914/logs/%A-%a.err
 
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
 module load gcc/13.4.0 cuda/13.0.0

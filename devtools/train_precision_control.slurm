@@ -11,7 +11,7 @@
 #SBATCH --time=24:00:00
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/logs/%j.out
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006
 ARM=${1:?control or conditional}
 PRECISION=${2:?fp32 or bf16_legacy}

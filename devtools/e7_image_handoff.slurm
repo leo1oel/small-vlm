@@ -13,7 +13,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/encoder-free-study/e7/logs/%A-%a.out
 
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 STUDY=/gpfs/scrubbed/jiawei/encoder-free-study
 tags=(llava15_7 qwen25vl_7 sail neo10_2 mono eve2 neo10_9 neo15_2 neo15_9 gemma12 fuyu)
 tag=${tags[$SLURM_ARRAY_TASK_ID]}

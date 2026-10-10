@@ -12,7 +12,7 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-final-token-kd-20260905/logs/%x-%j.log
 
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-final-token-kd-20260905
 ARM=${1:?usage: sbatch $0 kd|control smoke|pilot|resume-smoke}
 MODE=${2:?usage: sbatch $0 kd|control smoke|pilot|resume-smoke}

@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-single-pass-output-readers-20260831
 OUTPUT="$ROOT/conditional-image-reader-full"
 CONFIG=exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-caption-full

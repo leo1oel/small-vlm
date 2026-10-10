@@ -11,7 +11,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907/logs/%x-%j.log
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907/logs/%x-%j.log
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/read-aware-and-q-reallocation-20260907
 ARM=${1:?read-aware|q-reallocation}
 STAGE=${2:?stage1|stage2}

@@ -11,7 +11,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-20260906/logs/%x-%j.log
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-20260906/logs/%x-%j.log
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-20260906
 ARM=${1:?ce|distill}
 MODE=${2:?smoke|resume-smoke|full}

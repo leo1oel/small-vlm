@@ -13,7 +13,7 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/fully-shared-all-layer-primary-20260825/logs/final-grounding-%j.log
 
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 CHECKPOINT=${FINAL_CAPTION_CHECKPOINT:?set FINAL_CAPTION_CHECKPOINT}
 OUTPUT=${FINAL_CAPTION_OUTPUT:?set FINAL_CAPTION_OUTPUT}
 NAME=${FINAL_CAPTION_NAME:?set FINAL_CAPTION_NAME}

@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 RUN_ROOT="${CAPTION_EVAL_RUN_ROOT:-/gpfs/scrubbed/jiawei/vision-transplant-caption}"
 STEP="${CAPTION_EVAL_STEP:-1000}"
 CHECKPOINT="${CAPTION_EVAL_CHECKPOINT:-$RUN_ROOT/encoder-recap-clean-v1/checkpoint-$STEP}"

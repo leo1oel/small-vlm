@@ -14,7 +14,7 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/e4-data-%j.log
 
 set -euo pipefail
-REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
+REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 CASE=${CASE:?set CASE=cc12m, dcvlm-subset, or equal-mixture}
 CONFIG="exp-e4-data-$CASE"
