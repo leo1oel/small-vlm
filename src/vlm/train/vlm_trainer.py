@@ -214,6 +214,42 @@ def _energon_state_path(checkpoint_dir: str, process_index: int) -> str:
     return os.path.join(checkpoint_dir, f"energon_state_rank{process_index}.pt")
 
 
+# Written by rank 0 once every rank has finished the checkpoint, including each
+# rank's on_save callbacks (EnergonStateCallback writes the loader state there).
+CHECKPOINT_COMPLETE_MARKER = "checkpoint_complete.json"
+
+
+def mark_checkpoint_complete(checkpoint_dir: str, global_step: int, world_size: int) -> None:
+    path = os.path.join(checkpoint_dir, CHECKPOINT_COMPLETE_MARKER)
+    temporary = f"{path}.tmp"
+    with open(temporary, "w") as handle:
+        json.dump({"global_step": int(global_step), "world_size": int(world_size)}, handle)
+    os.replace(temporary, path)
+
+
+def checkpoint_incomplete_reason(
+    checkpoint_dir: str, *, energon: bool, marker_required: bool
+) -> str | None:
+    """Why a checkpoint directory is not a finished save, or None if it is.
+
+    A checkpoint with the completion marker is complete. Without it, a
+    checkpoint saved after an older marked one was cut off before the marker
+    (for example by a preemption between HF's save and the on_save callbacks).
+    Checkpoints written before markers existed fall back to the files written
+    last: HF writes trainer_state.json at the end of _save_checkpoint, and the
+    energon loader state follows in on_save.
+    """
+    if os.path.isfile(os.path.join(checkpoint_dir, CHECKPOINT_COMPLETE_MARKER)):
+        return None
+    if marker_required:
+        return f"no {CHECKPOINT_COMPLETE_MARKER}, although an older checkpoint of this run has one"
+    if not os.path.isfile(os.path.join(checkpoint_dir, "trainer_state.json")):
+        return "no trainer_state.json"
+    if energon and not os.path.isfile(_energon_state_path(checkpoint_dir, 0)):
+        return "no energon loader state for rank 0"
+    return None
+
+
 class EnergonStateCallback(TrainerCallback):
     """Persists the energon streaming loader's exact-resume state inside every
     HF checkpoint (one file per rank — energon state is rank-local). The
@@ -412,6 +448,8 @@ class VLMTrainer(Trainer):
         self._component_accumulator: dict[str, torch.Tensor] = {}
         # Output dir of a checkpoint saved this step, rotated after on_save.
         self._pending_rotation_dir: str | None = None
+        # Checkpoint saved this step, marked complete after every rank's on_save.
+        self._saved_checkpoint_dir: str | None = None
 
     @override
     def _save_checkpoint(self, model: torch.nn.Module, trial: Any) -> None:
@@ -425,17 +463,31 @@ class VLMTrainer(Trainer):
             super()._save_checkpoint(model, trial)
         finally:
             self.args.save_total_limit = save_total_limit
+        run_dir = self._get_output_dir(trial=trial)
+        self._saved_checkpoint_dir = os.path.join(
+            run_dir, f"{PREFIX_CHECKPOINT_DIR}-{self.state.global_step}"
+        )
         if self.args.should_save:
-            self._pending_rotation_dir = self._get_output_dir(trial=trial)
+            self._pending_rotation_dir = run_dir
 
     @override
     def _maybe_log_save_evaluate(self, *args: Any, **kwargs: Any) -> None:
-        # Rotate only after the on_save callbacks (EnergonStateCallback writes
-        # each rank's loader state there) have finished the new checkpoint: a
+        # Mark and rotate only after the on_save callbacks (EnergonStateCallback
+        # writes each rank's loader state there) have finished the new
+        # checkpoint: a save cut off before then must not look resumable, and a
         # rotation failure inside _save_checkpoint used to leave the newest
-        # checkpoint without rank 0's energon state, so it could not resume.
+        # checkpoint without rank 0's energon state.
         self._pending_rotation_dir = None
+        self._saved_checkpoint_dir = None
         super()._maybe_log_save_evaluate(*args, **kwargs)
+        if self._saved_checkpoint_dir is not None:
+            # Every rank saves at the same step, so every rank reaches this barrier.
+            self.accelerator.wait_for_everyone()
+            if self.args.should_save:
+                mark_checkpoint_complete(
+                    self._saved_checkpoint_dir, self.state.global_step, self.args.world_size
+                )
+            self._saved_checkpoint_dir = None
         if self._pending_rotation_dir is not None:
             rotate_checkpoints_keeping_milestones(
                 self._pending_rotation_dir,

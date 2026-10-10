@@ -429,6 +429,7 @@ def _make_ckpt(root, step, resumable):
     d = os.path.join(str(root), f"checkpoint-{step}")
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "model.safetensors"), "w").close()  # every ckpt has weights
+    open(os.path.join(d, "trainer_state.json"), "w").close()  # HF's last file per save
     if resumable:
         open(os.path.join(d, "optimizer.pt"), "w").close()  # full ckpt has optimizer
     return d

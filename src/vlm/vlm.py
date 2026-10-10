@@ -2,7 +2,6 @@ import copy
 import json
 import logging
 import math
-import os
 import sys
 from pathlib import Path
 from typing import Any, cast
@@ -3021,8 +3020,6 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     if errors:
         raise ValueError("invalid vision_distill configuration: " + "; ".join(errors))
 
-    from transformers.trainer_utils import get_last_checkpoint
-
     from .data.dcvlm_distill import (
         DCVLM_RESUME_POLICY,
         MIXTURE_RESUME_POLICY,
@@ -3036,7 +3033,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     from .data.vision_distill_mixture import build_balanced_vision_distill_loader
     from .models.vision_distill_student import VisionDistillStudent
     from .models.visual_distill import VisualDistillTeacher
-    from .train.train import resume_reaches_max_steps
+    from .train.train import _resolve_auto_resume_checkpoint, resume_reaches_max_steps
     from .train.vision_distill_trainer import (
         VisionDistillTrainer,
         validate_vision_distill_manifest,
@@ -3193,10 +3190,12 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         if changed:
             raise ValueError(f"DCVLM local subset changed at: {changed}")
 
-    resume = training_args.resume_from_checkpoint or (
-        get_last_checkpoint(training_args.output_dir)
-        if os.path.isdir(training_args.output_dir)
-        else None
+    # Same resolver as Stage-2: a requeue skips half-written saves and the
+    # evaluation-only checkpoint-0.
+    resume = training_args.resume_from_checkpoint or _resolve_auto_resume_checkpoint(
+        training_args.output_dir,
+        weights_only_resume_supported=not (training_args.deepspeed or training_args.fsdp),
+        energon=is_energon,
     )
     if resume_reaches_max_steps(resume, int(training_args.max_steps)):
         log.warning(

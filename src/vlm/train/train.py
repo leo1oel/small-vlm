@@ -13,11 +13,13 @@ from ..utils import conversation as conversation_lib
 from .set_trainable import set_trainable_params
 from .training_arguments import TrainingArguments
 from .vlm_trainer import (
+    CHECKPOINT_COMPLETE_MARKER,
     EnergonStateCallback,
     MilestoneSaveCallback,
     TrainingSegmentCallback,
     VLMTrainer,
     checkpoint_cumulative_local_samples,
+    checkpoint_incomplete_reason,
     parse_training_segment_steps,
     restore_energon_state,
 )
@@ -304,9 +306,14 @@ def _checkpoint_is_resumable(checkpoint_dir: str) -> bool:
     )
 
 
-def _get_last_resumable_checkpoint(output_dir: str) -> str | None:
-    """Return the newest checkpoint that has optimizer/scheduler resume state."""
-    import os
+def _complete_checkpoints(output_dir: str, energon: bool) -> list[str]:
+    """Positive-step checkpoints whose save finished, oldest first.
+
+    checkpoint-0 is an evaluator-facing initialization snapshot written before
+    Trainer creates optimizer/state, so it is never a resume candidate.
+    Incomplete saves are skipped with a warning, so a requeue resumes the newest
+    finished checkpoint instead of crash-looping on a half-written one.
+    """
     import re
 
     from transformers.trainer_utils import PREFIX_CHECKPOINT_DIR
@@ -315,23 +322,27 @@ def _get_last_resumable_checkpoint(output_dir: str) -> str | None:
     checkpoints: list[tuple[int, str]] = []
     for name in os.listdir(output_dir):
         path = os.path.join(output_dir, name)
-        if not os.path.isdir(path):
-            continue
         match = checkpoint_re.match(name)
-        if match is not None:
+        if match is not None and int(match.group(1)) > 0 and os.path.isdir(path):
             checkpoints.append((int(match.group(1)), path))
-
-    for _, checkpoint_dir in sorted(checkpoints, reverse=True):
-        if _checkpoint_is_resumable(checkpoint_dir):
-            return checkpoint_dir
-    return None
+    complete: list[str] = []
+    marker_seen = False
+    for _, path in sorted(checkpoints):
+        reason = checkpoint_incomplete_reason(path, energon=energon, marker_required=marker_seen)
+        marker_seen = marker_seen or os.path.isfile(os.path.join(path, CHECKPOINT_COMPLETE_MARKER))
+        if reason is None:
+            complete.append(path)
+        else:
+            log.warning(f"Skipping incomplete checkpoint {path}: {reason}")
+    return complete
 
 
 def _resolve_auto_resume_checkpoint(
-    output_dir: str, weights_only_resume_supported: bool
+    output_dir: str, weights_only_resume_supported: bool, energon: bool = False
 ) -> str | None:
     """Pick the checkpoint to auto-resume from on a (re)queued job, or None to
-    train from scratch.
+    train from scratch. Only complete saves are candidates (_complete_checkpoints);
+    ``energon`` requires the streaming loader state of legacy unmarked saves.
 
     Model-only checkpoints (save_only_model=True, e.g. the active
     config/trainer/pretrain.yaml) carry no optimizer/scheduler/RNG state.
@@ -353,18 +364,12 @@ def _resolve_auto_resume_checkpoint(
             checkpoint" — so SAFE-SKIP (None, train from the loaded base) with a
             loud warning instead of crash-looping the requeue.
     """
-    import os
-
-    from transformers.trainer_utils import get_last_checkpoint
-
     if not os.path.isdir(output_dir):
         return None
-    last_ckpt = get_last_checkpoint(output_dir)
-    # checkpoint-0 is an evaluator-facing initialization snapshot written
-    # before Trainer creates optimizer/state. It is never a resume candidate.
-    if last_ckpt is not None and os.path.basename(last_ckpt) == "checkpoint-0":
-        last_ckpt = None
-    resume_ckpt = _get_last_resumable_checkpoint(output_dir)
+    complete = _complete_checkpoints(output_dir, energon)
+    last_ckpt = complete[-1] if complete else None
+    resumable = [path for path in complete if _checkpoint_is_resumable(path)]
+    resume_ckpt = resumable[-1] if resumable else None
     if last_ckpt is not None and resume_ckpt != last_ckpt:
         if resume_ckpt is not None:
             log.warning(
@@ -946,7 +951,9 @@ def train(
         is_sharded = bool(getattr(training_args, "fsdp", None))
         weights_only_resume_supported = not (is_deepspeed or is_sharded)
         resume_ckpt = _resolve_auto_resume_checkpoint(
-            training_args.output_dir, weights_only_resume_supported
+            training_args.output_dir,
+            weights_only_resume_supported,
+            energon=energon_loader is not None,
         )
         if resume_ckpt is not None:
             log.info(f"Auto-resuming from last checkpoint: {resume_ckpt} (requeued job?)")

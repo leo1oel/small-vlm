@@ -156,3 +156,98 @@ def test_rotation_failure_leaves_newest_checkpoint_complete(tmp_path, monkeypatc
         trainer.train()
     assert (tmp_path / "checkpoint-2" / "on_save.marker").is_file()
     assert (tmp_path / "checkpoint-2" / "optimizer.pt").is_file()
+
+
+class _DieInOnSave(TrainerCallback):
+    """Simulates a job killed inside on_save (audit 3, section 3.5): HF has already
+    written the model, optimizer and trainer_state.json, but the energon loader
+    state and the completion marker never land."""
+
+    def __init__(self, step):
+        self.step = step
+
+    def on_save(self, args, state, control, **kwargs):
+        if state.global_step == self.step:
+            raise SystemExit(f"killed inside on_save at step {self.step}")
+
+
+def _segment_args(output_dir, **overrides):
+    return TrainingArguments(
+        output_dir=str(output_dir),
+        max_steps=8,
+        per_device_train_batch_size=2,
+        learning_rate=0.05,
+        save_strategy="steps",
+        save_steps=2,
+        save_total_limit=3,
+        report_to="none",
+        disable_tqdm=True,
+        seed=11,
+        data_seed=11,
+        **overrides,
+    )
+
+
+def test_requeue_after_a_kill_inside_on_save_resumes_the_newest_complete_checkpoint(tmp_path):
+    straight_dir, killed_dir = tmp_path / "straight", tmp_path / "killed"
+    straight = _TinyVLMTrainer(
+        model=_TinyModel(), args=_segment_args(straight_dir), train_dataset=_TinyDataset()
+    )
+    straight.train()
+    for step in (4, 6, 8):
+        assert (
+            straight_dir / f"checkpoint-{step}" / vlm_trainer.CHECKPOINT_COMPLETE_MARKER
+        ).is_file()
+
+    killed = _TinyVLMTrainer(
+        model=_TinyModel(), args=_segment_args(killed_dir), train_dataset=_TinyDataset()
+    )
+    killed.add_callback(_DieInOnSave(6))
+    with pytest.raises(SystemExit):
+        killed.train()
+    partial = killed_dir / "checkpoint-6"
+    assert (partial / "optimizer.pt").is_file() and (partial / "trainer_state.json").is_file()
+    assert not (partial / vlm_trainer.CHECKPOINT_COMPLETE_MARKER).exists()
+
+    resume = _resolve_auto_resume_checkpoint(str(killed_dir), True, energon=True)
+    assert resume == str(killed_dir / "checkpoint-4")
+    requeued = _TinyVLMTrainer(
+        model=_TinyModel(), args=_segment_args(killed_dir), train_dataset=_TinyDataset()
+    )
+    requeued.train(resume_from_checkpoint=resume)
+    assert torch.equal(requeued.model.weight, straight.model.weight)
+    assert (partial / vlm_trainer.CHECKPOINT_COMPLETE_MARKER).is_file()  # re-saved in full
+
+
+def _fake_checkpoint(root, step, *, marker=False, state=True, energon=True):
+    path = root / f"checkpoint-{step}"
+    path.mkdir(parents=True)
+    (path / "optimizer.pt").touch()
+    if state:
+        (path / "trainer_state.json").write_text("{}")
+    if energon:
+        (path / "energon_state_rank0.pt").touch()
+    if marker:
+        vlm_trainer.mark_checkpoint_complete(str(path), step, 1)
+    return str(path)
+
+
+def test_legacy_checkpoints_without_markers_are_checked_by_their_last_files(tmp_path):
+    """Checkpoints written before the marker existed stay resumable when HF's last
+    file (trainer_state.json) and rank 0's energon state are present."""
+    complete = _fake_checkpoint(tmp_path, 2)
+    _fake_checkpoint(tmp_path, 4, energon=False)  # cut off before EnergonStateCallback
+    assert _resolve_auto_resume_checkpoint(str(tmp_path), True, energon=True) == complete
+    no_state = _fake_checkpoint(tmp_path, 6, state=False, energon=False)
+    assert _resolve_auto_resume_checkpoint(str(tmp_path), True, energon=True) == complete
+    # Without an energon loader only HF's own files matter.
+    assert _resolve_auto_resume_checkpoint(str(tmp_path), True) == str(tmp_path / "checkpoint-4")
+    assert no_state != _resolve_auto_resume_checkpoint(str(tmp_path), True)
+
+
+def test_unmarked_checkpoint_after_a_marked_one_is_incomplete(tmp_path):
+    _fake_checkpoint(tmp_path, 2)  # legacy, before markers existed
+    marked = _fake_checkpoint(tmp_path, 4, marker=True)
+    _fake_checkpoint(tmp_path, 6)  # every file present, but the marker never landed
+    assert _resolve_auto_resume_checkpoint(str(tmp_path), True, energon=True) == marked
+    assert _resolve_auto_resume_checkpoint(str(tmp_path), True) == marked
