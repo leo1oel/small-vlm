@@ -85,6 +85,8 @@ def test_train_returns_without_touching_a_finished_run(tmp_path, monkeypatch, ma
 
 class _SegmentTrainer(_RecordingTrainer):
     stop_step = 0
+    state = SimpleNamespace(global_step=0)
+    saved_root = False
 
     def train(self, resume_from_checkpoint=None):
         self.state = SimpleNamespace(global_step=self.stop_step)
@@ -120,5 +122,5 @@ def test_segment_stop_does_not_write_a_final_model_to_the_run_root(
     ).to(torch.float32)
     train(model, args, {"train_dataset": None}, processor=None)
     trainer = _SegmentTrainer.instances[-1]
-    assert getattr(trainer, "saved_root", False) is saves_root
+    assert trainer.saved_root is saves_root
     assert bool(saved_models) is saves_root

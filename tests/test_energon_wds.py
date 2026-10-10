@@ -505,7 +505,9 @@ def test_pre_7ae2b2e_bucket_state_restores_without_losing_samples(tmp_path, loca
     processor = VLMProcessor(image_processor=image_processor, tokenizer=tokenizer)
     root = tmp_path / "recap"
     _write_manifest_publication(root, (30, 30), words_range=(3, 140))
-    shard_root, shards = manifest_shard_layout(str(root))
+    layout = manifest_shard_layout(str(root))
+    assert layout is not None
+    shard_root, shards = layout
     edges, budget = [64, 128], 512
 
     class IdTrackingEncoder(WDSBucketedChatTaskEncoder):

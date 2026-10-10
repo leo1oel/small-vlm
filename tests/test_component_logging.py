@@ -32,6 +32,7 @@ class _Model(nn.Module):
         self.weight = nn.Parameter(torch.tensor(0.0))
         self.emit_calls = emit_calls
         self.calls = 0
+        self._last_ce_components: dict[str, torch.Tensor] | None = None
 
     def forward(self, x, labels):
         self.calls += 1
