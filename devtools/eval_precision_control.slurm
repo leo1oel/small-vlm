@@ -13,13 +13,20 @@ CHECKPOINT=${1:?checkpoint path}
 OUTPUT_DIR=${2:?evaluation output directory}
 REPO=/gpfs/projects/krishna/jiaweigu/small-vlm
 cd "$REPO"
-source .venv/bin/activate
+# VLM_VENV selects the library env. Set VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb
+# for the previous torch 2.12.0 + transformers 5.10.1 env.
+VLM_VENV=${VLM_VENV:-$REPO/.venv}
+source "$VLM_VENV/bin/activate"
 export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME=/gpfs/scrubbed/jiawei/hf
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled
 export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 mkdir -p "$OUTPUT_DIR"
 sha256sum "$CHECKPOINT"/*.safetensors "$CHECKPOINT/config.json" \
   "$CHECKPOINT/preprocessor_config.json" > "$OUTPUT_DIR/checkpoint-sha256.txt"
+uv pip freeze --python "$(which python)" > "$OUTPUT_DIR/env-freeze-${SLURM_JOB_ID}.txt"
+{ echo "venv=$(cd "$VLM_VENV" && pwd -P) commit=$(git rev-parse HEAD)"
+  python -c "import torch; print(torch.__version__, torch.version.cuda, torch.backends.cudnn.version(), torch.cuda.nccl.version())"
+} > "$OUTPUT_DIR/env-torch-${SLURM_JOB_ID}.txt"
 python -u devtools/paper_heldout_score.py "$CHECKPOINT" \
   artifacts/paper-heldout-20261002-coco-val1000 "$OUTPUT_DIR/coco1000.json" \
   --allow-unverified-overlap

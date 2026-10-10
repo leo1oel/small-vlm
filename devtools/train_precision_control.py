@@ -5,6 +5,7 @@ import importlib
 import json
 import os
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -116,6 +117,25 @@ def main():
         return result
 
     VLMTrainer.create_optimizer = create_audited_optimizer
+    log = VLMTrainer.log
+
+    def log_with_step_resources(self, logs, start_time=None):
+        # Per-step wall time and peak allocated memory since the previous training
+        # record, so runs on different library stacks can be compared directly.
+        if "loss" in logs:
+            import torch
+
+            now, step = time.perf_counter(), int(self.state.global_step)
+            mark = getattr(self, "_resource_log_mark", None)
+            if mark is not None and step > mark[1]:
+                logs["step_time_s"] = (now - mark[0]) / (step - mark[1])
+            self._resource_log_mark = (now, step)
+            if torch.cuda.is_available():
+                logs["peak_memory_allocated_gib"] = torch.cuda.max_memory_allocated() / 2**30
+                torch.cuda.reset_peak_memory_stats()
+        return log(self, logs, start_time)
+
+    VLMTrainer.log = log_with_step_resources
     from vlm.vlm import main_cli
 
     main_cli()

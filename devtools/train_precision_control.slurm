@@ -34,7 +34,10 @@ mkdir -p "$OUT" "$ROOT/logs"
 cd "$REPO"
 type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
 module load gcc/13.4.0 cuda/13.0.0
-source .venv/bin/activate
+# VLM_VENV selects the library env. Set VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb
+# for the previous torch 2.12.0 + transformers 5.10.1 env.
+VLM_VENV=${VLM_VENV:-$REPO/.venv}
+source "$VLM_VENV/bin/activate"
 export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME=/gpfs/scrubbed/jiawei/hf
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
@@ -42,6 +45,10 @@ export WANDB_MODE=offline WANDB_DIR="$OUT" WANDB_PROJECT=small-vlm
 sha256sum src/vlm/models/modeling_vlm.py src/vlm/models/image_processing_raw.py \
   src/vlm/train/train.py src/vlm/train/optimizer.py src/vlm/train/vlm_trainer.py \
   devtools/train_precision_control.py > "$OUT/source-sha256-${SLURM_JOB_ID}.txt"
+uv pip freeze --python "$(which python)" > "$OUT/env-freeze-${SLURM_JOB_ID}.txt"
+{ echo "venv=$(cd "$VLM_VENV" && pwd -P) commit=$(git rev-parse HEAD)"
+  python -c "import torch; print(torch.__version__, torch.version.cuda, torch.backends.cudnn.version(), torch.cuda.nccl.version())"
+} > "$OUT/env-torch-${SLURM_JOB_ID}.txt"
 torchrun --standalone --nproc_per_node=4 devtools/train_precision_control.py \
   --parameter-storage "$PRECISION" -cn "$CONFIG" \
   trainer.output_dir="$OUT" trainer.run_name="precision-$ARM-$PRECISION-$MODE" \
