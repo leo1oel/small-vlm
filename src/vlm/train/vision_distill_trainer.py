@@ -12,6 +12,7 @@ from transformers.models.qwen3.modeling_qwen3 import Qwen3RMSNorm
 from transformers.pytorch_utils import ALL_LAYERNORM_LAYERS
 from transformers.trainer_pt_utils import get_parameter_names
 
+from ..data.dcvlm_distill import LEGACY_RESUME_POLICIES
 from .optimizer import no_weight_decay_parameter_ids
 from .vlm_trainer import VLMTrainer, check_optimizer_parameter_precision
 
@@ -100,6 +101,9 @@ def validate_vision_distill_manifest(checkpoint: str, expected: dict[str, Any]) 
         )
     with open(path) as handle:
         saved = json.load(handle)
+    policy = saved.get("dataset_resume_policy")
+    if policy in LEGACY_RESUME_POLICIES:
+        saved = {**saved, "dataset_resume_policy": LEGACY_RESUME_POLICIES[policy]}
     if saved != expected:
         changed = sorted(
             key for key in set(saved) | set(expected) if saved.get(key) != expected.get(key)

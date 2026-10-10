@@ -109,6 +109,32 @@ def _expand_images(samples: Iterable[dict[str, Any]]) -> Iterator[dict[str, torc
                     ) from error
 
 
+# Streaming sources have no data cursor in the checkpoint. A resumed segment
+# reseeds every source from the resumed global step, so a requeue draws a fresh
+# shuffle instead of replaying the stream head; step 0 keeps the base seed.
+DCVLM_RESUME_POLICY = "model_optimizer_exact; data_stream_reseeded_from_resume_step"
+MIXTURE_RESUME_POLICY = (
+    "model_optimizer_exact; source_streams_reseeded_from_resume_step; no_data_cursor_checkpoint"
+)
+# Pre-reseed checkpoints ran their only segment on the base seed, which is the
+# step-0 stream of the current policy, so they resume under it unchanged.
+LEGACY_RESUME_POLICIES = {
+    "model_optimizer_exact; deterministic_data_stream_restarts_from_seed": DCVLM_RESUME_POLICY,
+    "model_optimizer_exact; source_streams_restart_from_seed; no_data_cursor_checkpoint": (
+        MIXTURE_RESUME_POLICY
+    ),
+}
+
+
+def resumed_stream_seed(seed: int, resume_step: int) -> int:
+    """Seed for a streaming image source resumed at optimizer step ``resume_step``."""
+    if resume_step < 0:
+        raise ValueError(f"resume_step must be non-negative, got {resume_step}")
+    if resume_step == 0:
+        return int(seed)
+    return (int(seed) + 1_000_003 * int(resume_step)) % (2**31 - 1)
+
+
 def _collate_images(rows: list[dict[str, torch.Tensor]]) -> dict[str, torch.Tensor]:
     return {key: torch.stack([row[key] for row in rows]) for key in rows[0]}
 

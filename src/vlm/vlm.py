@@ -1,4 +1,5 @@
 import copy
+import json
 import logging
 import math
 import os
@@ -2855,6 +2856,14 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     return model, processor
 
 
+def _checkpoint_global_step(checkpoint: str) -> int:
+    """Optimizer step recorded in an HF checkpoint's trainer_state.json."""
+    state_path = Path(checkpoint) / "trainer_state.json"
+    if not state_path.is_file():
+        raise FileNotFoundError(f"resume checkpoint has no trainer_state.json: {checkpoint}")
+    return int(json.loads(state_path.read_text())["global_step"])
+
+
 def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     """Build the isolated Stage-1 graph before any tokenizer/full-VLM loading."""
     vd = cfg.model.visual_distill
@@ -2997,8 +3006,11 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     from transformers.trainer_utils import get_last_checkpoint
 
     from .data.dcvlm_distill import (
+        DCVLM_RESUME_POLICY,
+        MIXTURE_RESUME_POLICY,
         build_dcvlm_vision_distill_loader,
         dcvlm_dataset_provenance,
+        resumed_stream_seed,
     )
     from .data.energon_dataset import build_energon_train_loader
     from .data.energon_wds import wds_dataset_provenance
@@ -3161,6 +3173,21 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         if changed:
             raise ValueError(f"DCVLM local subset changed at: {changed}")
 
+    resume = training_args.resume_from_checkpoint or (
+        get_last_checkpoint(training_args.output_dir)
+        if os.path.isdir(training_args.output_dir)
+        else None
+    )
+    # Streaming sources keep no data cursor: reseed them from the resumed step so
+    # a requeue draws a fresh shuffle instead of replaying the stream head.
+    resume_step = _checkpoint_global_step(resume) if resume else 0
+    stream_seed = resumed_stream_seed(int(training_args.seed), resume_step)
+    if (is_dcvlm or is_mixture) and resume_step:
+        log.info(
+            "Resuming streaming vision-distill at step %d with stream seed %d",
+            resume_step,
+            stream_seed,
+        )
     if is_energon:
         dataset_provenance = wds_dataset_provenance(str(cfg.dataset.wds_path))
         if (
@@ -3183,10 +3210,11 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
             batch_size=int(training_args.per_device_train_batch_size),
             num_workers=int(cfg.dataset.num_workers),
             shard_shuffle_size=int(cfg.dataset.shuffle_buffer_size),
-            seed=int(training_args.seed),
+            seed=stream_seed,
             total_micro_batches_per_rank=int(training_args.max_steps)
             * int(training_args.gradient_accumulation_steps),
             world_size=int(training_args.world_size),
+            start_micro_batch=resume_step * int(training_args.gradient_accumulation_steps),
         )
         if "dcvlm" in dataset_provenance["sources"]:
             validate_dcvlm_subset(dataset_provenance["sources"]["dcvlm"])
@@ -3433,26 +3461,22 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         )
     elif is_dcvlm:
         # The raw publication has no random-access indexes. Resume restores the
-        # model/optimizer exactly but restarts this deterministic image stream;
-        # avoid HF's prohibitively expensive replay through multi-GB tar files.
+        # model/optimizer exactly and reseeds this image stream from the resumed
+        # step; avoid HF's prohibitively expensive replay through multi-GB tars.
         training_args.ignore_data_skip = True
-        model.vision_distill_manifest["dataset_resume_policy"] = (
-            "model_optimizer_exact; deterministic_data_stream_restarts_from_seed"
-        )
+        model.vision_distill_manifest["dataset_resume_policy"] = DCVLM_RESUME_POLICY
         loader = build_dcvlm_vision_distill_loader(
             str(cfg.dataset.wds_path),
             batch_size=int(cfg.trainer.per_device_train_batch_size),
             num_workers=int(cfg.dataset.num_workers),
             shard_shuffle_size=int(cfg.dataset.shuffle_buffer_size),
-            seed=int(training_args.seed),
+            seed=stream_seed,
         )
     elif is_mixture:
-        # All streaming sources restart from their pinned seeds on resume; no
-        # WebDataset or ImageNet sampler cursor is claimed to be checkpointed.
+        # Every streaming source is reseeded from the resumed step; no WebDataset
+        # or ImageNet sampler cursor is claimed to be checkpointed.
         training_args.ignore_data_skip = True
-        model.vision_distill_manifest["dataset_resume_policy"] = (
-            "model_optimizer_exact; source_streams_restart_from_seed; no_data_cursor_checkpoint"
-        )
+        model.vision_distill_manifest["dataset_resume_policy"] = MIXTURE_RESUME_POLICY
         if mixture_loader is None:
             raise RuntimeError("vision-distill mixture loader was not built")
         loader = mixture_loader
@@ -3469,16 +3493,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         trainer.add_callback(EnergonStateCallback(loader, cfg.dataset.num_workers, trainer))
     if training_args.milestone_save_steps:
         trainer.add_callback(MilestoneSaveCallback(training_args.milestone_save_steps))
-    resume = training_args.resume_from_checkpoint or get_last_checkpoint(training_args.output_dir)
     if resume:
-        if (is_dcvlm or is_mixture) and os.environ.get("VLM_ALLOW_STREAM_RESTART_ON_RESUME") != "1":
-            raise RuntimeError(
-                "Refusing vision-distill streaming resume: this loader has no saved data "
-                "cursor and would restart from its seed, causing biased replay. Model and "
-                "optimizer resume remains supported; explicitly acknowledge the inexact "
-                "data restart with VLM_ALLOW_STREAM_RESTART_ON_RESUME=1. This guardrail "
-                "does not implement exact loader-state resume."
-            )
         validate_vision_distill_manifest(resume, model.vision_distill_manifest)
         if is_energon:
             trainer._cumulative_local_samples = restore_energon_state(

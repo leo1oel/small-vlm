@@ -197,7 +197,9 @@ def balanced_source_totals(
 class BalancedVisionDistillLoader:
     """Merge full source batches into an infinite exact equal-image stream."""
 
-    def __init__(self, loaders: Mapping[str, Any], batch_size: int) -> None:
+    def __init__(
+        self, loaders: Mapping[str, Any], batch_size: int, start_micro_batch: int = 0
+    ) -> None:
         self.source_names = tuple(name for name in _SOURCE_ORDER if name in loaders)
         if set(self.source_names) != set(loaders):
             raise ValueError(
@@ -207,8 +209,12 @@ class BalancedVisionDistillLoader:
             raise ValueError("mixture batch_size must be at least the number of sources")
         self.loaders = dict(loaders)
         self.batch_size = int(batch_size)
+        if start_micro_batch < 0:
+            raise ValueError("start_micro_batch must be non-negative")
         self.source_counts = {name: 0 for name in self.source_names}
-        self.micro_batches = 0
+        # A resumed run continues the rotating remainder where the run left off,
+        # so the per-source image totals still match the mixture contract.
+        self.micro_batches = int(start_micro_batch)
 
     def __iter__(self) -> Iterator[dict[str, torch.Tensor]]:
         cursors = {name: _BatchCursor(self.loaders[name]) for name in self.source_names}
@@ -252,6 +258,7 @@ def build_balanced_vision_distill_loader(
     seed: int,
     total_micro_batches_per_rank: int,
     world_size: int,
+    start_micro_batch: int = 0,
 ) -> tuple[BalancedVisionDistillLoader, dict[str, Any], dict[str, Any]]:
     """Build known Stage-1 sources and return loader, provenance, and mixture contract."""
     source_names = tuple(name for name in _SOURCE_ORDER if name in sources)
@@ -316,7 +323,7 @@ def build_balanced_vision_distill_loader(
         * int(world_size),
     }
     return (
-        BalancedVisionDistillLoader(loaders, int(batch_size)),
+        BalancedVisionDistillLoader(loaders, int(batch_size), int(start_micro_batch)),
         {"kind": "equal-image-vision-distill-mixture", "sources": provenance},
         contract,
     )
