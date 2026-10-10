@@ -126,6 +126,34 @@ def test_cooker_converts_encoder_recap_record_to_caption_pair():
     ]
 
 
+@pytest.mark.parametrize(
+    "key,source_field,skipped",
+    [
+        ("000006849332", None, True),  # CAPEval SO097 shark
+        ("000003765927", None, True),  # CAPEval PA035 SpongeBob grid
+        ("shard0/000006809731", None, True),  # PA035 again, shard-prefixed key
+        ("000006849333", None, False),
+        ("000006849332", "another-corpus", False),
+    ],
+)
+def test_eval_contaminated_recap_records_are_skipped(key, source_field, skipped):
+    from megatron.energon import SkipSample
+
+    from vlm.data.energon_dataset import skip_eval_contaminated
+
+    rec = {"key": key, "gpt_caption": "A great white shark swims past a school of fish."}
+    if source_field is not None:
+        rec["source"] = source_field
+    sample = _crude_sample(rec, {"img.jpg": _jpeg_bytes()})
+    sample["__key__"] = key
+    cooked = cook_mm_chat_wds(sample)
+    if skipped:
+        with pytest.raises(SkipSample, match="evaluation-contaminated"):
+            skip_eval_contaminated(cooked)
+    else:
+        skip_eval_contaminated(cooked)
+
+
 def test_cooker_accepts_suffix_only_crude_fields_from_energon():
     img = _jpeg_bytes()
     sample = _crude_sample({"gpt_caption": "A real remote-layout caption."}, {"jpg": img})

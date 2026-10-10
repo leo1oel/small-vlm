@@ -848,6 +848,22 @@ def _first_sentence(text: str) -> str:
     return text
 
 
+# Training records whose images are evaluation images (svlm-bug-audit-2 section
+# 3.7, verified by eye): CAPEval SO097 (great white shark) and PA035 (SpongeBob
+# grid, published twice). Keyed by the cooked sample source and the record key,
+# and skipped at encode time so the published shards stay untouched.
+EVAL_CONTAMINATED_SAMPLES: dict[str, frozenset[str]] = {
+    "encoder-recap-clean-v1": frozenset({"000003765927", "000006809731", "000006849332"}),
+}
+
+
+def skip_eval_contaminated(sample: MMChatRawSample) -> None:
+    """Raise SkipSample (a deliberate, uncounted skip) for a contaminated record."""
+    excluded = EVAL_CONTAMINATED_SAMPLES.get(str(sample.source), frozenset())
+    if str(sample.__key__).rsplit("/", 1)[-1] in excluded:
+        raise SkipSample(f"evaluation-contaminated record {sample.__key__} ({sample.source})")
+
+
 def concise_caption(text: str, max_words: int = 32) -> str:
     """Keep one visually dense leading sentence, deterministically word-capped."""
     if max_words <= 0:
@@ -1088,6 +1104,7 @@ class VLMChatTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBaseClass
             raise SkipSample(
                 f"empty-messages stub {sample.__key__} (aborted export; no audio/target)"
             )
+        skip_eval_contaminated(sample)
         # Decode AFTER the shuffle buffer (the buffer holds compressed bytes).
         images = self._process_images(sample.image_bytes)
         if sample.audio_bytes and not self.data_args.audio_enabled:
@@ -1179,6 +1196,7 @@ class VisionDistillTaskEncoder(TaskEncoder):  # pyright: ignore[reportUntypedBas
     def encode_sample(self, sample: MMChatRawSample) -> dict:
         if not sample.image_bytes:
             raise SkipSample(f"vision_distill ignores image-free sample {sample.__key__}")
+        skip_eval_contaminated(sample)
         rows = []
         for raw in sample.image_bytes:
             image = Image.open(io.BytesIO(raw)).convert("RGB")
