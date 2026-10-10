@@ -34,3 +34,113 @@ def test_other_gpu_counts_keep_eight_microbatches_per_step(gpus, grad_accum):
     code, values, _ = _defaults({"ARME_ENCODER_GPUS_PER_NODE": gpus})
     assert code == 0 and values == ["8000", gpus, grad_accum]
     assert _defaults({"ARME_ENCODER_GPUS_PER_NODE": "3"})[0] == 2
+
+
+DEVTOOLS = LAUNCHER.parent
+GUARD = DEVTOOLS / "run_dir_guard.sh"
+
+
+def _guard(run_dir, max_steps, **env):
+    script = f'source "{GUARD}"; guard_run_dir "{run_dir}" {max_steps}; echo ok'
+    clean = {key: value for key, value in env.items() if value is not None}
+    return subprocess.run(
+        ["bash", "-c", script], env=clean, capture_output=True, text=True, check=False
+    )
+
+
+def test_run_dir_guard_accepts_fresh_and_refuses_finished_or_reused_dirs(tmp_path):
+    assert _guard(tmp_path / "missing", 100).returncode == 0
+    assert _guard(tmp_path, 100).returncode == 0  # exists, but holds no checkpoint
+    (tmp_path / "checkpoint-0").mkdir()
+    (tmp_path / "checkpoint-40").mkdir()
+    reused = _guard(tmp_path, 100)
+    assert reused.returncode == 4 and "RESUME=1" in reused.stderr
+    assert _guard(tmp_path, 100, RESUME="1").returncode == 0
+    assert _guard(tmp_path, 100, SLURM_RESTART_COUNT="1").returncode == 0  # Slurm requeue
+    (tmp_path / "checkpoint-100").mkdir()
+    for env in ({}, {"RESUME": "1"}, {"SLURM_RESTART_COUNT": "2"}):
+        finished = _guard(tmp_path, 100, **env)
+        assert finished.returncode == 3 and "checkpoint-100" in finished.stderr
+
+
+def _external_run_identity(env):
+    source = LAUNCHER.read_text()
+    run_dir = re.search(r"^RUN_DIR=.*$", source, re.MULTILINE).group(0)
+    wandb_id = re.search(r"^export WANDB_RUN_ID=.*$", source, re.MULTILINE).group(0)
+    script = f'{run_dir}\n{wandb_id}\necho "$RUN_DIR"; echo "$WANDB_RUN_ID"\n'
+    result = subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    return result.stdout.split()
+
+
+def test_external_launcher_defaults_to_a_fresh_run_and_wandb_id():
+    """The default RUN_DIR and W&B id pointed at the finished 2026-08-30 run, so a
+    default submission auto-resumed its checkpoint-22667 on a different topology."""
+    run_dir, wandb_id = _external_run_identity({"SLURM_JOB_ID": "987654321"})
+    assert "20260830" not in run_dir and "20260830" not in wandb_id
+    assert run_dir.endswith("/job-987654321")
+    assert not Path(run_dir).exists()
+    # A requeue keeps the job id, so it resumes the same directory and W&B run.
+    assert _external_run_identity({"SLURM_JOB_ID": "987654321"}) == [run_dir, wandb_id]
+    other_dir, other_id = _external_run_identity({"SLURM_JOB_ID": "987654322"})
+    assert other_dir != run_dir and other_id != wandb_id
+    assert 'guard_run_dir "$RUN_DIR" "$MAX_STEPS"' in LAUNCHER.read_text()
+
+
+@pytest.mark.parametrize(
+    "name,variable",
+    [
+        ("train_direct_caption.slurm", "DIRECT_CAPTION_ROOT"),
+        ("train_precision_control.slurm", "PRECISION_CONTROL_ROOT"),
+    ],
+)
+def test_campaign_launchers_require_an_explicit_root(name, variable):
+    """Both launchers hard-coded the root of finished campaigns, so a relaunch
+    resumed (and overwrote) a finished run instead of starting afresh."""
+    source = (DEVTOOLS / name).read_text()
+    root = re.search(r"^ROOT=.*$", source, re.MULTILINE).group(0)
+    missing = subprocess.run(["bash", "-c", root], env={}, capture_output=True, text=True)
+    assert missing.returncode != 0 and variable in missing.stderr
+    given = subprocess.run(
+        ["bash", "-c", f'{root}; echo "$ROOT"'],
+        env={variable: "/new/campaign"},
+        capture_output=True,
+        text=True,
+    )
+    assert given.stdout.strip() == "/new/campaign"
+    assert "source devtools/run_dir_guard.sh" in source and "guard_run_dir" in source
+
+
+def test_eval_launcher_hashes_external_encoder_checkpoints(tmp_path):
+    """External-encoder checkpoints have processor_config.json but no
+    preprocessor_config.json; hashing the latter aborted the eval under set -e."""
+    source = (DEVTOOLS / "eval_precision_control.slurm").read_text()
+    line = re.search(r"^sha256sum .*$", source, re.MULTILINE).group(0)
+    checkpoint, output = tmp_path / "checkpoint-22667", tmp_path / "eval"
+    checkpoint.mkdir()
+    output.mkdir()
+    for name in ("model.safetensors", "config.json", "processor_config.json"):
+        (checkpoint / name).write_text(name)
+    result = subprocess.run(
+        ["bash", "-c", f"set -euo pipefail\n{line}"],
+        env={"CHECKPOINT": str(checkpoint), "OUTPUT_DIR": str(output), "PATH": "/usr/bin:/bin"},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    hashed = (output / "checkpoint-sha256.txt").read_text()
+    for name in ("model.safetensors", "config.json", "processor_config.json"):
+        assert f"/{name}\n" in hashed
+
+
+def test_external_yaml_matches_the_native_contract():
+    """A direct -cn launch of the external config trained 12k tokens x GA 1."""
+    from hydra import compose, initialize_config_dir
+
+    from vlm.vlm import CONFIG_PATH
+
+    with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
+        cfg = compose(config_name="exp-qwen3-arm-e-encoder-recap-caption")
+    assert cfg.dataset.batch_token_budget == 8000
+    assert cfg.trainer.gradient_accumulation_steps == 2
+    assert not Path(cfg.trainer.output_dir).exists()

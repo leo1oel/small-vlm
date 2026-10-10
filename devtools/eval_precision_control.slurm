@@ -22,8 +22,9 @@ export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME=/gpfs/scrubbed/jiawei/hf
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled
 export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 mkdir -p "$OUTPUT_DIR"
-sha256sum "$CHECKPOINT"/*.safetensors "$CHECKPOINT/config.json" \
-  "$CHECKPOINT/preprocessor_config.json" > "$OUTPUT_DIR/checkpoint-sha256.txt"
+# Hash every *config.json: native checkpoints carry preprocessor_config.json but
+# external-encoder checkpoints only processor_config.json.
+sha256sum "$CHECKPOINT"/*.safetensors "$CHECKPOINT"/*config.json > "$OUTPUT_DIR/checkpoint-sha256.txt"
 uv pip freeze --python "$(which python)" > "$OUTPUT_DIR/env-freeze-${SLURM_JOB_ID}.txt"
 { echo "venv=$(cd "$VLM_VENV" && pwd -P) commit=$(git rev-parse HEAD)"
   # cudnn.version() raises when LD_LIBRARY_PATH shadows the bundled cuDNN with an older one.

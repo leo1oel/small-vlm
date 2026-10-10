@@ -10,7 +10,9 @@ dataset:
   wds_path: /gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1
   num_workers: 8
   image_aspect_ratio: square
-  batch_token_budget: 12000
+  # Native ARM-E contract: 4 GPUs x GA 2 x 8k tokens = 64k tokens per step. The
+  # 2026-08-30 run used 2 x 2 x 12k = 48k (see devtools/arm_e_encoder_caption.slurm).
+  batch_token_budget: 8000
 
 trainer:
   attn_implementation: sdpa
@@ -21,7 +23,7 @@ trainer:
     train_language_model: true
     train_connector: true
   per_device_train_batch_size: 256
-  gradient_accumulation_steps: 1
+  gradient_accumulation_steps: 2
   max_steps: 22667
   learning_rate:
     language_model_learning_rate: 2e-5
@@ -32,9 +34,9 @@ trainer:
   save_total_limit: null
   save_only_model: false
   milestone_save_steps: [100, 250, 500, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 22667]
-  run_name: external-arm-e-encoder-recap-full-20260830
-  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full
+  run_name: external-arm-e-encoder-recap-full-native-contract
+  output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-native-contract/trainable-full
 
 hydra:
   run:
-    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/hydra
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-native-contract/trainable-full/hydra

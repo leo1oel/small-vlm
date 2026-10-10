@@ -12,7 +12,9 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/logs/%j.out
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006
+# The campaign root is required: precision-controls-20261006 holds the four
+# finished runs, so a fixed default would resume them instead of starting afresh.
+ROOT=${PRECISION_CONTROL_ROOT:?set PRECISION_CONTROL_ROOT to a new campaign directory}
 ARM=${1:?control or conditional}
 PRECISION=${2:?fp32 or bf16_legacy}
 MODE=${3:?smoke, resume-check or full}
@@ -23,15 +25,19 @@ case "$ARM" in
 esac
 case "$PRECISION" in fp32|bf16_legacy) ;; *) exit 2 ;; esac
 # Smoke retains the full schedule horizon and stops after four updates. Its
-# artifacts are separate from full training, which always starts afresh.
+# artifacts are separate from full training. Every mode refuses a directory that
+# already holds checkpoints unless RESUME=1 (resume-check's second invocation).
 case "$MODE" in
   smoke|resume-check) export VLM_SEGMENT_STEPS=4; MILESTONES='[0]'; SAVE=1000 ;;
   full) MILESTONES='[0,1000,5000,10000,20000,22667]'; SAVE=1000 ;;
   *) exit 2 ;;
 esac
 OUT="$ROOT/$ARM/$PRECISION/$MODE"
-mkdir -p "$OUT" "$ROOT/logs"
+MAX_STEPS=22667
 cd "$REPO"
+source devtools/run_dir_guard.sh
+guard_run_dir "$OUT" "$MAX_STEPS"
+mkdir -p "$OUT" "$ROOT/logs"
 type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
 module load gcc/13.4.0 cuda/13.0.0
 # VLM_VENV selects the library env; the default is the torch 2.14.1 + transformers 5.19.0
@@ -57,5 +63,5 @@ print(torch.__version__, torch.version.cuda, cudnn, torch.cuda.nccl.version())'
 torchrun --standalone --nproc_per_node=4 devtools/train_precision_control.py \
   --parameter-storage "$PRECISION" -cn "$CONFIG" \
   trainer.output_dir="$OUT" trainer.run_name="precision-$ARM-$PRECISION-$MODE" \
-  trainer.max_steps=22667 trainer.save_steps="$SAVE" "trainer.milestone_save_steps=$MILESTONES" \
+  trainer.max_steps="$MAX_STEPS" trainer.save_steps="$SAVE" "trainer.milestone_save_steps=$MILESTONES" \
   trainer.save_total_limit=3 hydra.run.dir="$OUT/hydra"

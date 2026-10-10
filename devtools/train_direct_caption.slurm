@@ -12,7 +12,9 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-20260906/logs/%x-%j.log
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-20260906
+# The campaign root is required: the old hard-coded root holds the finished
+# 2026-09-06 runs, and a full relaunch there resumed and overwrote them.
+ROOT=${DIRECT_CAPTION_ROOT:?set DIRECT_CAPTION_ROOT to a new campaign directory}
 ARM=${1:?ce|distill}
 MODE=${2:?smoke|resume-smoke|full}
 case "$ARM" in
@@ -29,8 +31,10 @@ case "$MODE" in
 esac
 OUTPUT="$ROOT/$ARM/$MODE"
 if [[ "$MODE" != full ]]; then OUTPUT="$OUTPUT-matched"; fi
-mkdir -p "$OUTPUT" "$ROOT/wandb"
 cd "$REPO"
+source devtools/run_dir_guard.sh
+guard_run_dir "$OUTPUT" "$(if [[ "$MODE" == full ]]; then echo 22667; else echo 3; fi)"
+mkdir -p "$OUTPUT" "$ROOT/wandb"
 type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
 module load gcc/13.4.0 cuda/13.0.0
 export PYTHONPATH="$REPO/src"

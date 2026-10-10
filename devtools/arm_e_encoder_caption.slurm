@@ -16,7 +16,10 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
-RUN_DIR="${ARME_ENCODER_RUN_DIR:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full}"
+# The default is a fresh directory per Slurm job, so a default submission never
+# resumes the finished 2026-08-30 run; a requeue keeps its job id and resumes.
+# Continue an existing run with ARME_ENCODER_RUN_DIR=<dir> RESUME=1.
+RUN_DIR="${ARME_ENCODER_RUN_DIR:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-native-contract/job-${SLURM_JOB_ID:-local-$(date +%Y%m%d-%H%M%S)}}"
 MODE="${ARME_ENCODER_RUN_MODE:-train}"
 # Defaults match the native ARM-E contract (4 GPUs x GA 2 x 8k tokens = 64k per
 # step), so the external baseline replays the native runs' data stream. The
@@ -57,7 +60,9 @@ export WANDB_JOB_TYPE="${WANDB_JOB_TYPE:-caption-sft}"
 export WANDB_NAME="${WANDB_NAME:-control/external-arm-e-encoder-recap-full}"
 export WANDB_TAGS="${WANDB_TAGS:-control,external-encoder,arm-e,visual-attention,stage1-distill,naflex,caption-sft}"
 export WANDB_DIR="${WANDB_DIR:-$RUN_DIR/wandb}"
-export WANDB_RUN_ID="${WANDB_RUN_ID:-external-arm-e-encoder-recap-full-20260830}"
+# One W&B run per run directory, so a resume continues it and a new run never
+# appends to the 2026-08-30 run.
+export WANDB_RUN_ID="${WANDB_RUN_ID:-external-arm-e-encoder-recap-$(printf %s "$RUN_DIR" | sha256sum | cut -c1-12)}"
 export WANDB_RESUME="${WANDB_RESUME:-allow}"
 mkdir -p "$WANDB_DIR"
 
@@ -95,6 +100,8 @@ if [[ "$MODE" == probe ]]; then
   exit 0
 fi
 
+source "$REPO/devtools/run_dir_guard.sh"
+guard_run_dir "$RUN_DIR" "$MAX_STEPS"
 echo "[train] token_budget=$TOKEN_BUDGET max_steps=$MAX_STEPS output=$RUN_DIR"
 run_train "$TOKEN_BUDGET" \
   trainer.max_steps="$MAX_STEPS" \
