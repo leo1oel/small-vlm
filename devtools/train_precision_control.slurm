@@ -51,6 +51,7 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1
 export WANDB_MODE=offline WANDB_DIR="$OUT" WANDB_PROJECT=small-vlm
 sha256sum src/vlm/models/modeling_vlm.py src/vlm/models/image_processing_raw.py \
   src/vlm/train/train.py src/vlm/train/optimizer.py src/vlm/train/vlm_trainer.py \
+  src/vlm/train/throughput.py src/vlm/models/xmodal_mask.py \
   devtools/train_precision_control.py > "$OUT/source-sha256-${SLURM_JOB_ID}.txt"
 source devtools/launcher_provenance.sh
 write_provenance "$OUT"

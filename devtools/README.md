@@ -45,7 +45,7 @@ Each one names its Hydra config with `-cn`, so `grep -l <config> devtools/*.slur
 ## Audits and analysis
 
 - `audit_*.py` / `audit_*.slurm` check one run's contract (precision, resume, data, reader wiring); `audit_training_precision.py` is the fp32-master audit.
-- `benchmark_*.py` / `.slurm` time the reader and SDPA variants.
+- `benchmark_*.py` / `.slurm` time the reader and SDPA variants; `benchmark_training_throughput.slurm` times (and with `BENCH_PROFILE` profiles) real Stage-2 training steps, see [docs/training-throughput.md](../docs/training-throughput.md).
 - `caption_*.py`, `e2_*`–`e7_*`, `reader_*`, `region_key_read_audit.py`, and `retention_projection_audit.py` are mechanism probes of trained caption checkpoints.
     `attention_bridge_common.py` and `caption_gradient_geometry.py` hold the shared backbone-replay helpers they import.
 - `lint.py` is the CI lint gate (`make lint`).
