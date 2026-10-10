@@ -2910,3 +2910,35 @@ def test_shared_readout_deep_supervision_trains_copy_arms(arm) -> None:
     output.loss.backward()
     trainable = [p for p in model.parameters() if p.requires_grad]
     assert trainable and all(p.grad is not None for p in trainable)
+
+
+def test_isolated_stem_init_ignores_optional_objective_modules() -> None:
+    def stem(isolated, **extra):
+        torch.manual_seed(42)
+        model = VisionDistillStudent(
+            _qwen_config(1),
+            teacher_dim=8,
+            num_source_layers=1,
+            isolated_stem_init=isolated,
+            **extra,
+        )
+        state = [
+            model.patch_projection.weight,
+            model.patch_projection.bias,
+            model.distill_projection.weight,
+        ]
+        return [t.detach().clone() for t in state], model.stem_init_differs_from_legacy
+
+    legacy_final, flag = stem(False)
+    assert not flag
+    legacy_dune, _ = stem(False, stage1_projector="dune_tp")
+    # The bug: an optional module changed the stem/head draw despite the seed.
+    assert not torch.equal(legacy_final[0], legacy_dune[0])
+
+    isolated_final, flag = stem(True)
+    assert not flag
+    isolated_dune, flag = stem(True, stage1_projector="dune_tp")
+    assert flag
+    for final, legacy, dune in zip(isolated_final, legacy_final, isolated_dune, strict=True):
+        assert torch.equal(final, legacy)  # final-only arms are unchanged
+        assert torch.equal(final, dune)  # optional modules no longer shift it

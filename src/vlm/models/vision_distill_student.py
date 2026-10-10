@@ -674,6 +674,7 @@ class VisionDistillStudent(nn.Module):
         attention_distill_weight: float = 0.0,
         value_relation_distill_weight: float = 0.0,
         patch_relation_weight: float = 0.0,
+        isolated_stem_init: bool = False,
     ) -> None:
         super().__init__()
         if num_source_layers > int(config.num_hidden_layers):
@@ -808,6 +809,16 @@ class VisionDistillStudent(nn.Module):
             raise ValueError("teacher_dim is required when constructing without a teacher")
         self.teacher_dim = int(dim)
         self.distill_projection = nn.Linear(config.hidden_size, int(dim), bias=True)
+        # Match Qwen's initialization scale rather than nn.Linear's much wider
+        # default Kaiming-uniform initialization. These are the only two modules
+        # that do not come from the source checkpoint.
+        init_std = float(getattr(config, "initializer_range", 0.02))
+        # Optional objective modules below draw from the global RNG when built.
+        # Drawing the stem/head here keeps their initialization identical across
+        # arms; the legacy order (after those modules) reproduces old runs.
+        self.isolated_stem_init = bool(isolated_stem_init)
+        if self.isolated_stem_init:
+            self._init_stem_and_head(init_std)
         self.unic_lp_projectors = (
             nn.ModuleList(
                 [
@@ -906,21 +917,14 @@ class VisionDistillStudent(nn.Module):
             if self.layerwise_weight > 0
             else None
         )
-        # Match Qwen's initialization scale rather than nn.Linear's much wider
-        # default Kaiming-uniform initialization. These are the only two modules
-        # that do not come from the source checkpoint.
-        init_std = float(getattr(config, "initializer_range", 0.02))
-        nn.init.normal_(self.patch_projection.weight, mean=0.0, std=init_std)
-        # A zero bias makes an all-black image an exact all-zero sequence. In a
-        # bias-free pre-norm Qwen trunk that zero is preserved through all 12
-        # blocks, placing both RMSNorm and cosine loss at their singular point.
-        # Real WDS data contains such images; a larger DDP batch then produced
-        # non-finite gradients on the first step. A normally initialized learned
-        # bias is the minimal image-token baseline and leaves non-degenerate
-        # patches on the same Qwen initialization scale.
-        nn.init.normal_(self.patch_projection.bias, mean=0.0, std=init_std)
-        nn.init.normal_(self.distill_projection.weight, mean=0.0, std=init_std)
-        nn.init.zeros_(self.distill_projection.bias)
+        if not self.isolated_stem_init:
+            self._init_stem_and_head(init_std)
+        # True only when the optional modules actually moved the legacy draws.
+        self.stem_init_differs_from_legacy = self.isolated_stem_init and (
+            self.unic_lp_projectors is not None
+            or self.dune_tp_projector is not None
+            or self.layerwise_projection is not None
+        )
         if self.stage1_projector != "linear":
             self.distill_projection.requires_grad_(False)
         if self.layerwise_projection is not None:
@@ -1104,6 +1108,19 @@ class VisionDistillStudent(nn.Module):
             return self.layerwise_weight
         progress = min(self._layerwise_step / self.layerwise_warmup_steps, 1.0)
         return self.layerwise_weight * progress
+
+    def _init_stem_and_head(self, init_std: float) -> None:
+        nn.init.normal_(self.patch_projection.weight, mean=0.0, std=init_std)
+        # A zero bias makes an all-black image an exact all-zero sequence. In a
+        # bias-free pre-norm Qwen trunk that zero is preserved through all 12
+        # blocks, placing both RMSNorm and cosine loss at their singular point.
+        # Real WDS data contains such images; a larger DDP batch then produced
+        # non-finite gradients on the first step. A normally initialized learned
+        # bias is the minimal image-token baseline and leaves non-degenerate
+        # patches on the same Qwen initialization scale.
+        nn.init.normal_(self.patch_projection.bias, mean=0.0, std=init_std)
+        nn.init.normal_(self.distill_projection.weight, mean=0.0, std=init_std)
+        nn.init.zeros_(self.distill_projection.bias)
 
     @classmethod
     def from_qwen_pretrained(

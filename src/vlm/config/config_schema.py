@@ -498,6 +498,11 @@ class VisualDistillConfig:
     # This adds no module or inference-time work and is mutually exclusive with
     # the separate teacher-block layerwise objective above.
     shared_readout_deep_supervision: bool = False
+    # Draw the patch stem and distill head before optional objective modules
+    # (layerwise / UNIC / DUNE projectors) consume the global RNG, so every arm
+    # starts from the same stem/head. False reproduces runs from before
+    # 2026-10-10; final-only arms are identical either way.
+    isolated_stem_init: bool = True
     # Training-only Stage-1 readout: linear | unic_lp | dune_tp. ``unic_lp``
     # sums independent two-layer MLP readouts from all 28 student blocks;
     # ``dune_tp`` applies one expendable transformer block to the final state.

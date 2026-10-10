@@ -3148,6 +3148,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         attention_distill_weight=attention_distill_weight,
         value_relation_distill_weight=value_relation_distill_weight,
         patch_relation_weight=float(vd.patch_relation_weight),
+        isolated_stem_init=bool(vd.isolated_stem_init),
         attn_implementation=attn,
     )
     shared_down_initialization = None
@@ -3342,6 +3343,10 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     }
     if mixture_contract is not None:
         model.vision_distill_manifest["dataset_mixture"] = mixture_contract
+    if model.stem_init_differs_from_legacy:
+        # Recorded only when it changes the stem/head draw, so manifests of runs
+        # whose initialization is unchanged still match on resume.
+        model.vision_distill_manifest["stem_head_init"] = "drawn_before_optional_modules"
     if int(model.config.hidden_size) != 1024:
         # Omitted for legacy-width runs so an in-flight 0.6B job can still
         # resume from a manifest written before width scaling was supported.
