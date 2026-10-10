@@ -34,8 +34,8 @@ when `trainer.deepspeed=null`**.
 The cause is that `accelerate` imports `deepspeed` whenever it is installed
 (independent of any `deepspeed=null` config), and deepspeed's import-time op-compat
 check shells out to `nvcc`, so a missing toolkit fails the whole `Trainer.__init__`.
-Put a toolkit on PATH before launching — `module load cuda`, or
-`export CUDA_HOME=/mmfs1/sw/cuda/12.9.1` and add `$CUDA_HOME/bin` to PATH.
+Put a toolkit on PATH before launching; on Tillicum the launchers run
+`module load gcc/13.4.0 cuda/13.0.0` (CUDA is only visible after the gcc module).
 A minor toolkit-vs-torch version mismatch is fine here: no deepspeed ops are built
 when `deepspeed=null`, so the check only needs *an* nvcc to be present.
 
@@ -46,17 +46,12 @@ when `deepspeed=null`, so the check only needs *an* nvcc to be present.
 
     ```bash
     grep -rl "typing.io" .venv/lib/python3.13/site-packages/antlr4/ \
-      | xargs sed -i 's/from typing.io import/from typing import/'
-    ```
-
-- `lmms-eval` (S2 benchmark eval harness) is no longer hand-copied into the venv.
-    It is now the opt-in `eval` dependency group, installed **editable from a
-    `v0.7.2` source clone** so the extensionless `_default_template_yaml` task
-    files that a wheel drops are present.
-    One-time setup (`git clone --branch v0.7.2 … && uv sync --group eval`) and the
-    full rationale live with the owner — see the `eval` group and
-    `[tool.uv.sources]` comments in `pyproject.toml`, and the "S2 real-benchmark
-    eval harness" section of `AGENTS.md`.
+      | xargs sed -i 's/from typing.io import/from typing impor- `lmms-eval` (S2 benchmark eval harness) is the opt-in `eval` dependency group,
+    installed editable from a `v0.7.2` source clone so the extensionless
+    `_default_template_yaml` task files that a wheel drops are present.
+    Setup, the `uv sync --no-group dev --group eval` command and the rationale are in
+    [evaluation-harnesses.md](evaluation-harnesses.md) and the `eval` group comments in
+    `pyproject.toml`.
     Because the committed `uv.lock` pins that clone as an editable path source, a
     non-frozen `uv sync` re-validates it and fails ("Distribution not found")
     anywhere the clone is absent — even for the base env, since uv checks every

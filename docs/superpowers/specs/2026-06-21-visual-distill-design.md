@@ -33,7 +33,7 @@ practicality FIRST, (3) novelty is a bonus.**
 (our scheme 3 single-layer is a simplification of it); `softdepth`/`relational`
 are the novel contributions; `vae` is the semantic-vs-reconstructive control.
 `breen` is a later port (spec 2026-06-24, simplified to single-pool in ST-3 —
-see `AGENTS.md`) that distills the BREEN learnable queries instead of image
+see `docs/model-invariants.md`) that distills the BREEN learnable queries instead of image
 patches, aligning all `num_query` (a perfect square) rows to ONE adaptive
 avg-pool of the CLIP grid. The adaptive pool handles any teacher grid side, so
 the old `teacher_out_size=336` / `clip-vit-large-patch14-336` 24×24-grid
@@ -43,7 +43,7 @@ baseline-mix arms in the experiment matrix below (it ships its own staged
 S0→S1→S2 `*-breen` configs).
 
 An **anti-collapse recipe** (a later ST-2 port from `fm/breen-exp`, see
-`AGENTS.md`) extends this same `VisualDistillConfig` with 16 extra dials, all
+`docs/model-invariants.md`) extends this same `VisualDistillConfig` with 16 extra dials, all
 **default OFF**.
 Plain per-patch distillation lets every image's CLIP target collapse onto a
 shared "mean-image" constant (cross-image cosine ~0.98), so the LM ignores the

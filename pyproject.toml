@@ -112,7 +112,7 @@ cluster = [
 # without re-resolving: `uv sync --frozen` (or export UV_FROZEN=1, as CI does —
 # see .github/workflows/ci.yml; uv has no `[tool.uv]` frozen config key). On the
 # eval box, after the clone exists, install the group explicitly:
-#   uv sync --group eval
+#   uv sync --no-group dev --group eval
 # Bump this pin only with a firstmate ruling — a version change breaks cross-arm
 # comparability, so every campaign arm must be re-measured on the new version.
 eval = [

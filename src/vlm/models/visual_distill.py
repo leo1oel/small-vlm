@@ -488,7 +488,7 @@ class VisualDistillHead(nn.Module):
         self.loss_type: str = loss_type
         self.teacher_dim: int = teacher_dim
         self.num_query: int = num_query
-        # Anti-collapse recipe (see AGENTS.md "Anti-collapse distill port (ST-2)"); all default off.
+        # Anti-collapse recipe (see docs/model-invariants.md "Anti-collapse distillation"); all default off.
         self.debias_target: bool = debias_target
         self.debias_momentum: float = debias_momentum
         self.debias_std: bool = debias_std
@@ -499,7 +499,7 @@ class VisualDistillHead(nn.Module):
         self.vicreg_cov_weight: float = vicreg_cov_weight
         self.vicreg_gamma: float = vicreg_gamma
         self.ac_warmup_steps: int = ac_warmup_steps
-        # Round-2 levers (see AGENTS.md "Anti-collapse distill port (ST-2)").
+        # Round-2 levers (see docs/model-invariants.md "Anti-collapse distillation").
         self.mgd_weight: float = mgd_weight
         self.mgd_beta: float = mgd_beta
         self.sigreg_weight: float = sigreg_weight
@@ -827,7 +827,7 @@ class VisualDistillHead(nn.Module):
         # "cos" here = mean off-diagonal agreement, a comparable monitor.
         return loss, (1.0 - (gram_h - gram_t).abs().mean())
 
-    # ---- Anti-collapse recipe (see AGENTS.md "Anti-collapse distill port (ST-2)") ----
+    # ---- Anti-collapse recipe (see docs/model-invariants.md "Anti-collapse distillation") ----
     def _anticollapse_on(self) -> bool:
         return bool(
             self.debias_target

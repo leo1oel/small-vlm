@@ -2376,7 +2376,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 raise ValueError("behavior_distill.enabled requires interface_checkpoint")
             if model_cfg.behavior_distill.corruption != "shuffle":
                 raise ValueError("behavior_distill currently supports corruption='shuffle' only")
-        # Anti-collapse dials (see AGENTS.md "Anti-collapse distill port (ST-2)"): flattened onto the
+        # Anti-collapse dials (see docs/model-invariants.md "Anti-collapse distillation"): flattened onto the
         # config so the head reads them via getattr at build (visual_aux pattern).
         # All default OFF -> bit-identical to the plain per-patch cosine distill.
         config.visual_distill_debias_target = bool(model_cfg.visual_distill.debias_target)
