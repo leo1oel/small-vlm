@@ -238,3 +238,21 @@ def test_reader_scalars_resume_exactly_because_promotion_precedes_checkpoint_loa
     for name, value in saved.items():
         assert getattr(attention, name).dtype == torch.float32
         assert torch.equal(getattr(attention, name), value)
+
+
+def test_multihead_attention_projection_matrices_take_weight_decay():
+    """nn.MultiheadAttention.in_proj_weight is a bare Parameter, so the DUNE
+    projector's Q/K/V got no weight decay while its out_proj decayed (audit 3, 3.13)."""
+    from vlm.train.optimizer import no_weight_decay_parameter_ids
+
+    for kwargs in ({}, {"kdim": 6, "vdim": 4}):  # packed and separate Q/K/V weights
+        attention = torch.nn.MultiheadAttention(8, 2, batch_first=True, **kwargs)
+        exempt = no_weight_decay_parameter_ids(attention)
+        named = dict(attention.named_parameters())
+        decayed = sorted(name for name, p in named.items() if id(p) not in exempt)
+        projections = (
+            ["in_proj_weight"]
+            if not kwargs
+            else ["k_proj_weight", "q_proj_weight", "v_proj_weight"]
+        )
+        assert decayed == sorted([*projections, "out_proj.weight"])

@@ -16,7 +16,8 @@ log = logging.getLogger(__name__)
 def no_weight_decay_parameter_ids(model: nn.Module) -> set[int]:
     """Ids of parameters that never take weight decay.
 
-    Only Linear and convolution weight matrices decay. Everything else is
+    Only Linear and convolution weight matrices decay, including the Q/K/V
+    projection matrices of nn.MultiheadAttention. Everything else is
     exempt: biases, every norm gain (nn.LayerNorm, nn.RMSNorm, Qwen3RMSNorm and
     the repo's own RMSNorms), embedding tables (including an embedding tied to
     the LM head), and bare Parameters such as positional tables, learnable
@@ -30,6 +31,15 @@ def no_weight_decay_parameter_ids(model: nn.Module) -> set[int]:
         for module in model.modules()
         if isinstance(module, nn.Linear | nn.modules.conv._ConvNd)
         and isinstance(module.weight, nn.Parameter)
+    }
+    # nn.MultiheadAttention keeps its Q/K/V projection as bare Parameters (its
+    # out_proj is an ordinary Linear); they are Linear weight matrices too.
+    matrices |= {
+        id(parameter)
+        for module in model.modules()
+        if isinstance(module, nn.MultiheadAttention)
+        for name in ("in_proj_weight", "q_proj_weight", "k_proj_weight", "v_proj_weight")
+        if isinstance(parameter := getattr(module, name, None), nn.Parameter)
     }
     return {
         id(parameter)
