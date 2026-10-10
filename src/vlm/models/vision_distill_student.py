@@ -71,6 +71,31 @@ def _load_preserving_precision(parameter: nn.Parameter, source: Tensor) -> None:
         parameter.data.copy_(source.to(parameter))
 
 
+def restore_stored_precision(model: nn.Module, checkpoint_dir: str | Path) -> int:
+    """Re-adopt every tensor the checkpoint stores above its loaded precision.
+
+    ``from_pretrained`` loads a saved VLM in the AMP load dtype (bf16), which
+    rounds an fp32-trained checkpoint before the trainables are promoted back to
+    fp32, and leaves frozen fp32 tensors such as the retention head in bf16.
+    Returns the number of re-adopted elements.
+    """
+    from safetensors import safe_open
+
+    parameters = dict(model.named_parameters())
+    restored = 0
+    for path in sorted(Path(checkpoint_dir).glob("*.safetensors")):
+        with safe_open(str(path), framework="pt", device="cpu") as handle:
+            for key in handle.keys():
+                parameter = parameters.get(key)
+                if parameter is None:
+                    continue
+                stored = handle.get_slice(key).get_dtype()
+                if stored in ("F32", "F64") and parameter.dtype in (torch.bfloat16, torch.float16):
+                    _load_preserving_precision(parameter, handle.get_tensor(key))
+                    restored += parameter.numel()
+    return restored
+
+
 def _canonical_visual_expert_key(key: str) -> str:
     """Map pre-integration C/D keys to the normal VLM visual-expert schema."""
     if ".visual_mlp." in key:

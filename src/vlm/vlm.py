@@ -1754,6 +1754,11 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             else torch.float32,
             attn_implementation=trainer_cfg.attn_implementation,
         )
+        from .models.vision_distill_student import restore_stored_precision
+
+        restored = restore_stored_precision(model, trainer_cfg.from_pretrained)
+        if restored:
+            log.info(f"Kept {restored} elements stored above the load dtype at their precision")
         if retrofit_text_query_lora:
             from .models.modeling_vlm import init_text_query_lora
 
