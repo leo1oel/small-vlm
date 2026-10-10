@@ -288,7 +288,7 @@ def rotate_checkpoints_keeping_milestones(
         if remaining <= num_to_keep:
             break
         if checkpoint not in protected:
-            log.info(f"Deleting older checkpoint [{checkpoint}] due to args.save_total_limit")
+            log.info("Deleting older checkpoint %s due to args.save_total_limit", checkpoint)
             shutil.rmtree(checkpoint, ignore_errors=True)
             remaining -= 1
 
@@ -410,12 +410,15 @@ class VLMTrainer(Trainer):
         # Detached component sums/counts accumulated across microbatches until
         # the next Trainer log, so grad accumulation does not log only its last micro.
         self._component_accumulator: dict[str, torch.Tensor] = {}
+        # Output dir of a checkpoint saved this step, rotated after on_save.
+        self._pending_rotation_dir: str | None = None
 
     @override
     def _save_checkpoint(self, model: torch.nn.Module, trial: Any) -> None:
         # HF's rotation keeps only the newest save_total_limit checkpoints and
         # would delete milestone saves (including checkpoint-0). Suspend it for
-        # the save itself and rotate here with milestones exempt.
+        # the save itself and rotate with milestones exempt once the save is
+        # complete (see _maybe_log_save_evaluate).
         save_total_limit = self.args.save_total_limit
         self.args.save_total_limit = None
         try:
@@ -423,12 +426,24 @@ class VLMTrainer(Trainer):
         finally:
             self.args.save_total_limit = save_total_limit
         if self.args.should_save:
+            self._pending_rotation_dir = self._get_output_dir(trial=trial)
+
+    @override
+    def _maybe_log_save_evaluate(self, *args: Any, **kwargs: Any) -> None:
+        # Rotate only after the on_save callbacks (EnergonStateCallback writes
+        # each rank's loader state there) have finished the new checkpoint: a
+        # rotation failure inside _save_checkpoint used to leave the newest
+        # checkpoint without rank 0's energon state, so it could not resume.
+        self._pending_rotation_dir = None
+        super()._maybe_log_save_evaluate(*args, **kwargs)
+        if self._pending_rotation_dir is not None:
             rotate_checkpoints_keeping_milestones(
-                self._get_output_dir(trial=trial),
-                save_total_limit,
+                self._pending_rotation_dir,
+                self.args.save_total_limit,
                 {int(step) for step in getattr(self.args, "milestone_save_steps", ())},
                 best_model_checkpoint=self.state.best_model_checkpoint,
             )
+            self._pending_rotation_dir = None
 
     @override
     def compute_loss(

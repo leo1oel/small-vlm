@@ -3,6 +3,8 @@ import os
 from logging import LogRecord
 from typing import override
 
+from rich.markup import escape
+
 
 class RankZeroFilter(logging.Filter):
     @override
@@ -17,8 +19,10 @@ class ColoredFormatter(logging.Formatter):
         # This is important because the same record might be used by multiple formatters
         colored_record: LogRecord = logging.makeLogRecord(record.__dict__)
 
-        # Get the original message
-        message: str = colored_record.getMessage()
+        # Escape the message: RichHandler parses markup, so a bracketed path
+        # such as "[/out/checkpoint-4000]" would otherwise raise MarkupError
+        # out of the logging call and kill the caller.
+        message: str = escape(colored_record.getMessage())
 
         # Add color based on level
         if colored_record.levelno == logging.INFO:
