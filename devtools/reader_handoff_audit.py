@@ -8,27 +8,16 @@ from pathlib import Path
 
 import numpy as np
 import torch
-
-REPORT = Path(__file__).resolve().parents[1] / "neo_report/visual-forgetting-underuse-two-figure"
-sys.path.insert(0, str(REPORT))
-from analyze_textual_manifold import bootstrap_mean, heldout_nearest_centroid  # noqa: E402
-from attention_bridge_common import (  # noqa: E402
+from attention_bridge_common import (
     AttentionBridgeCapture,
     prepare_backbone_batch,
     run_prepared_backbone,
     text_route,
 )
-from extract_textual_manifold import (  # noqa: E402
-    atomic_npz,
-    class_balanced_samples,
-    loader,
-    sha256,
-    shared_batch,
-)
-from imagenet_attention_bridge_probe import FIXED_PREFIX  # noqa: E402
+from imagenet_attention_bridge_probe import FIXED_PREFIX
 
-from vlm.data.dataset import tokenizer_multimodal_token  # noqa: E402
-from vlm.inference.eval import _data_args_from_config, load_model  # noqa: E402
+from vlm.data.dataset import tokenizer_multimodal_token
+from vlm.inference.eval import _data_args_from_config, load_model
 
 DEFAULT_CAPTURE_LAYERS = frozenset(range(15, 29))
 
@@ -184,8 +173,27 @@ class ReaderCapture(AttentionBridgeCapture):
         return hook
 
 
+# The textual-manifold helpers live with an untracked report, so they are loaded
+# only by the CLI; the capture utilities stay importable on a clean checkout.
+REPORT = Path(__file__).resolve().parents[1] / "neo_report/visual-forgetting-underuse-two-figure"
+
+
 @torch.inference_mode()
 def main():
+    sys.path.insert(0, str(REPORT))
+    try:
+        from analyze_textual_manifold import bootstrap_mean, heldout_nearest_centroid
+        from extract_textual_manifold import (
+            atomic_npz,
+            class_balanced_samples,
+            loader,
+            sha256,
+            shared_batch,
+        )
+    except ModuleNotFoundError as error:
+        raise SystemExit(
+            f"reader_handoff_audit needs the report modules in {REPORT}: {error}"
+        ) from error
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
