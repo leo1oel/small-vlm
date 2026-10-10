@@ -91,6 +91,27 @@ def _get(
     return mod
 
 
+def preload_perceptual_nets(lpips_net: str, dino_model: str, dino_w: float) -> None:
+    """Fail at model load, not after the perceptual warmup, when a net is missing.
+
+    lpips lives in the optional ``gen`` dependency group and DINOv2 comes from
+    torch.hub, which needs network access or a cached copy under TORCH_HOME.
+    The CPU copy is dropped again; training builds its own on the device.
+    """
+    try:
+        _Perceptual(lpips_net, dino_model, dino_w)
+    except ModuleNotFoundError as error:
+        raise RuntimeError(
+            "generation.perceptual_enabled needs lpips: install the gen group (uv sync --group gen)"
+        ) from error
+    except Exception as error:
+        raise RuntimeError(
+            f"cannot build the perceptual nets (lpips {lpips_net}, DINOv2 {dino_model}); "
+            "on an offline node, cache facebookresearch/dinov2 with torch.hub under a "
+            "pinned TORCH_HOME first"
+        ) from error
+
+
 def perceptual_loss(
     pred_img: Tensor,
     gt_img: Tensor,

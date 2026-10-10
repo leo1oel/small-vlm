@@ -2852,6 +2852,17 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         if trainer_cfg.fp16
         else torch.float32,
     )
+    if model_cfg.generation.enabled and model_cfg.generation.perceptual_enabled:
+        # Build the perceptual nets now: they used to load only after the
+        # perceptual warmup, so a missing lpips or DINOv2 cache killed the run
+        # at step 1001 instead of at load.
+        from .models.gen_perceptual import preload_perceptual_nets
+
+        preload_perceptual_nets(
+            str(model_cfg.generation.perceptual_lpips_net),
+            str(model_cfg.generation.perceptual_dino_model),
+            float(model_cfg.generation.perceptual_dino_weight),
+        )
     # Self-describing: the precision the frozen teacher targets were computed in.
     model.config.teacher_compute = str(trainer_cfg.teacher_compute)
     for box in ("_distill_teacher", "_continued_distill_teacher"):

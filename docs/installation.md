@@ -46,7 +46,12 @@ when `deepspeed=null`, so the check only needs *an* nvcc to be present.
 
     ```bash
     grep -rl "typing.io" .venv/lib/python3.13/site-packages/antlr4/ \
-      | xargs sed -i 's/from typing.io import/from typing impor- `lmms-eval` (S2 benchmark eval harness) is the opt-in `eval` dependency group,
+      | xargs sed -i 's/from typing.io import/from typing import/'
+    ```
+
+- `lpips`, which the generation arm's perceptual loss needs, is the opt-in `gen` dependency group (`uv sync --group gen`).
+    The perceptual loss also loads DINOv2 through torch.hub, so an offline node needs it cached under a pinned `TORCH_HOME` first; `load_model` builds both nets and fails there when either is missing.
+- `lmms-eval` (S2 benchmark eval harness) is the opt-in `eval` dependency group,
     installed editable from a `v0.7.2` source clone so the extensionless
     `_default_template_yaml` task files that a wheel drops are present.
     Setup, the `uv sync --no-group dev --group eval` command and the rationale are in

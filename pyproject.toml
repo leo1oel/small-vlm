@@ -118,6 +118,9 @@ cluster = [
 eval = [
     "lmms-eval",
 ]
+gen = [
+    "lpips>=0.1.4",
+]
 
 [tool.uv]
 default-groups = ["dev", "cluster"]
