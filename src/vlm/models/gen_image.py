@@ -99,3 +99,23 @@ def make_position_ids(grid_h: int, grid_w: int, device: torch.device | None = No
     x = idx % grid_w
     y = idx // grid_w
     return torch.stack((x, y), dim=-1)
+
+
+def grid_shape_from_position_ids(position_ids: Tensor) -> tuple[int, int]:
+    """(grid_h, grid_w) of a generation canvas from its (N, 2) or (B, N, 2) XY ids.
+
+    The 2D RoPE builder and `patches_to_pixels` both assume the complete
+    row-major grid of `make_position_ids`, so anything else is rejected rather
+    than silently rotated or unpatchified as a different shape."""
+    coords = position_ids.reshape(-1, *position_ids.shape[-2:])
+    if coords.shape[-1] != 2 or coords.shape[1] == 0:
+        raise ValueError(f"expected (N,2) or (B,N,2) position ids, got {tuple(position_ids.shape)}")
+    grid_w = int(coords[..., 0].max()) + 1
+    grid_h = int(coords[..., 1].max()) + 1
+    expected = make_position_ids(grid_h, grid_w, device=coords.device)
+    if grid_h * grid_w != coords.shape[1] or not bool((coords == expected).all()):
+        raise ValueError(
+            "generation position ids must be the complete row-major grid of "
+            f"make_position_ids; got {coords.shape[1]} patches spanning {grid_h}x{grid_w}"
+        )
+    return grid_h, grid_w

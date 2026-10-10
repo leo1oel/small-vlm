@@ -60,6 +60,7 @@ def _isolated_block_id_request(source, flag):
 @pytest.mark.parametrize("guidance", [1.0, 2.0])
 def test_actual_sampler_returns_oracle_clean_prediction_without_extra_calls(steps, guidance):
     from vlm.models.gen_diffusion import euler_step, to_velocity
+    from vlm.models.gen_image import grid_shape_from_position_ids, make_position_ids
 
     def assemble(text, mask, time, image):
         return torch.cat((text, time, image), 1), mask, mask, None
@@ -76,6 +77,7 @@ def test_actual_sampler_returns_oracle_clean_prediction_without_extra_calls(step
         Tensor=torch.Tensor,
         Any=object,
         assemble_generation_inputs=assemble,
+        grid_shape_from_position_ids=grid_shape_from_position_ids,
         to_velocity=to_velocity,
         euler_step=euler_step,
         _xmodal_mask=SimpleNamespace(build_generation_mask=lambda mask, _: mask),
@@ -98,7 +100,7 @@ def test_actual_sampler_returns_oracle_clean_prediction_without_extra_calls(step
         fake,
         torch.ones(1, 2, dtype=torch.long),
         None,
-        torch.zeros(1, 4, 2, dtype=torch.long),
+        make_position_ids(2, 2).unsqueeze(0),
         4,
         steps=steps,
         cfg_scale=guidance,
@@ -119,3 +121,62 @@ def test_gen_infer_uses_independent_embed_patch_size() -> None:
     source = (ROOT / "devtools/gen_infer.py").read_text()
     assert "cfg.generation_embed_patch_size" in source
     assert 'getattr(cfg, "generation_independent_embed", False)' in source
+
+
+def _tiny_generation_model():
+    from test_model_bugfixes_t3 import _build_tiny_model
+
+    return _build_tiny_model(
+        generation=True,
+        generation_rope_2d=True,
+        generation_noise_scale=1.0,
+        generation_t_mu=0.0,
+        generation_t_sigma=1.0,
+    )
+
+
+@pytest.mark.parametrize("grid", [(2, 3), (3, 3)])
+def test_generation_rope_follows_rectangular_patch_grid(grid):
+    from vlm.models.gen_image import make_position_ids
+    from vlm.models.gen_rope import build_mrope_position_ids
+
+    model = _tiny_generation_model().train()
+    stashed = []
+    set_positions = model._set_mrope_positions
+    model._set_mrope_positions = lambda pos: (
+        stashed.append(pos) if pos is not None else None,
+        set_positions(pos),
+    )
+    grid_h, grid_w = grid
+    n_patch = grid_h * grid_w
+    ids = torch.tensor([[11, 12, 13]])
+    positions = make_position_ids(grid_h, grid_w).unsqueeze(0)
+    patch_dim = model._gen_patch_dim()
+    out = model.forward_generation(ids, None, torch.zeros(1, n_patch, patch_dim), positions)
+    assert torch.isfinite(out.loss)
+    prefix = ids.shape[1] + 1
+    assert torch.equal(stashed[0], build_mrope_position_ids(prefix, grid_h, grid_w, 1, ids.device))
+
+    stashed.clear()
+    model.eval()
+    patches = model.sample_images(ids, None, positions, n_patch, steps=2)
+    assert patches.shape == (1, n_patch, patch_dim)
+    assert all(torch.equal(pos, stashed[0]) for pos in stashed)
+    assert torch.equal(stashed[0], build_mrope_position_ids(prefix, grid_h, grid_w, 1, ids.device))
+
+
+def test_generation_rejects_positions_that_are_not_a_row_major_grid():
+    from vlm.models.gen_image import grid_shape_from_position_ids, make_position_ids
+
+    assert grid_shape_from_position_ids(make_position_ids(2, 5)) == (2, 5)
+    shuffled = make_position_ids(2, 3)[[1, 0, 2, 3, 4, 5]]
+    with pytest.raises(ValueError, match="row-major grid"):
+        grid_shape_from_position_ids(shuffled)
+    model = _tiny_generation_model()
+    with pytest.raises(ValueError, match="row-major grid"):
+        model.forward_generation(
+            torch.tensor([[11]]),
+            None,
+            torch.zeros(1, 6, model._gen_patch_dim()),
+            shuffled.unsqueeze(0),
+        )

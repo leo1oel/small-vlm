@@ -114,7 +114,11 @@ from .gen_diffusion import (
     sample_timesteps,
     to_velocity,
 )
-from .gen_image import assemble_generation_inputs, patches_to_pixels
+from .gen_image import (
+    assemble_generation_inputs,
+    grid_shape_from_position_ids,
+    patches_to_pixels,
+)
 from .gen_rope import Gen2DRotaryEmbedding, build_mixed_mrope_position_ids, build_mrope_position_ids
 
 log: logging.Logger = logging.getLogger(name=__name__)

@@ -34,7 +34,11 @@ from .gen_diffusion import (
     sample_timesteps,
     to_velocity,
 )
-from .gen_image import assemble_generation_inputs, patches_to_pixels
+from .gen_image import (
+    assemble_generation_inputs,
+    grid_shape_from_position_ids,
+    patches_to_pixels,
+)
 from .gen_rope import (
     Gen2DRotaryEmbedding,
     build_mixed_mrope_position_ids,
@@ -12519,11 +12523,15 @@ def create_dynamic_causal_vlm_class(
         # 6. bidirectional generation mask + route image tokens -> visual FFN +
         # 2D MRoPE positions for the image block (h,w grid; prefix stays 1D).
         attn4d = _xmodal_mask.build_generation_mask(prefix_mask, image_mask)
+        grid_h, grid_w = grid_shape_from_position_ids(image_position_ids)
+        if grid_h * grid_w != n_patch:
+            raise ValueError(
+                f"generation position ids span {grid_h}x{grid_w} but targets have {n_patch} patches"
+            )
         mrope_pos = None
         if bool(getattr(cfg, "generation_rope_2d", True)):
-            grid = int(round(n_patch**0.5))
             prefix_len = inputs_embeds.shape[1] - n_patch
-            mrope_pos = build_mrope_position_ids(prefix_len, grid, grid, bsz, device)
+            mrope_pos = build_mrope_position_ids(prefix_len, grid_h, grid_w, bsz, device)
         self._set_visual_mask(image_mask.unsqueeze(-1).to(model_dtype))
         self._set_mrope_positions(mrope_pos)
         try:
@@ -12557,10 +12565,9 @@ def create_dynamic_causal_vlm_class(
         if bool(getattr(cfg, "generation_perceptual_enabled", False)) and past_warmup:
             from .gen_perceptual import perceptual_loss
 
-            grid = int(round(n_patch**0.5))
             psz = int(round((patch_dim // 3) ** 0.5))
-            pred_img = patches_to_pixels(pred_x0, grid, grid, psz)
-            gt_img = patches_to_pixels(x1, grid, grid, psz)
+            pred_img = patches_to_pixels(pred_x0, grid_h, grid_w, psz)
+            gt_img = patches_to_pixels(x1, grid_h, grid_w, psz)
             pcomp = perceptual_loss(
                 pred_img,
                 gt_img,
@@ -12602,11 +12609,10 @@ def create_dynamic_causal_vlm_class(
         cfg = self.config
         if steps <= 0:
             raise ValueError(f"sample steps must be positive, got {steps}")
-        grid = int(round(num_patches**0.5))
-        if grid * grid != num_patches:
+        grid_h, grid_w = grid_shape_from_position_ids(image_position_ids)
+        if grid_h * grid_w != num_patches:
             raise ValueError(
-                "text-to-image generation currently requires a square patch grid; "
-                f"got {num_patches} patches"
+                f"generation position ids span {grid_h}x{grid_w} but num_patches={num_patches}"
             )
         device = self.device
         model_dtype = self.dtype
@@ -12634,7 +12640,7 @@ def create_dynamic_causal_vlm_class(
             mrope_pos = None
             if bool(getattr(cfg, "generation_rope_2d", True)):
                 prefix_len = embeds.shape[1] - num_patches
-                mrope_pos = build_mrope_position_ids(prefix_len, grid, grid, bsz, device)
+                mrope_pos = build_mrope_position_ids(prefix_len, grid_h, grid_w, bsz, device)
             self._set_visual_mask(image_mask.unsqueeze(-1).to(model_dtype))
             self._set_mrope_positions(mrope_pos)
             try:
