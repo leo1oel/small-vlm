@@ -9592,12 +9592,14 @@ class VLMForCausalLM({{ causal_parent_class }}):
         expert; loss is v-space MSE at the image positions (the trailing N
         tokens). No text CE, no autoregressive splice."""
         cfg = self.config
-        if bool(getattr(cfg, "visual_expert", False)) and bool(
-            getattr(self.model, "gradient_checkpointing", False)
-        ):
+        image_routed = bool(getattr(cfg, "visual_expert", False)) or bool(
+            getattr(cfg, "visual_expert_lora", False)
+        )
+        if image_routed and bool(getattr(self.model, "gradient_checkpointing", False)):
             raise ValueError(
-                "text-to-image generation with visual_expert does not support backbone "
-                "checkpoint replay; disable gradient checkpointing for this configuration"
+                "text-to-image generation with visual experts or visual LoRA does not "
+                "support backbone checkpoint replay; disable gradient checkpointing for "
+                "this configuration"
             )
         device = self.device
         model_dtype = self.dtype

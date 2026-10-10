@@ -117,10 +117,27 @@ def test_visual_expert_generation_rejects_checkpoint_replay_actionably() -> None
     assert "disable gradient checkpointing" in generation
 
 
-def _tiny_generation_model():
+def test_visual_lora_generation_rejects_checkpoint_replay_actionably() -> None:
+    """Visual LoRA routes image tokens like the visual expert, so checkpoint replay
+    raised torch's CheckpointError instead of the guard (audit 3, section 3.13)."""
+    from vlm.models.gen_image import make_position_ids
+
+    model = _tiny_generation_model(visual_expert_lora=True).train()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    with pytest.raises(ValueError, match="disable gradient checkpointing"):
+        model.forward_generation(
+            torch.tensor([[11, 12]]),
+            None,
+            torch.zeros(1, 4, model._gen_patch_dim()),
+            make_position_ids(2, 2).unsqueeze(0),
+        )
+
+
+def _tiny_generation_model(**overrides):
     from test_model_bugfixes_t3 import _build_tiny_model
 
     return _build_tiny_model(
+        **overrides,
         generation=True,
         generation_rope_2d=True,
         generation_noise_scale=1.0,
