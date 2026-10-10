@@ -55,9 +55,11 @@ src/vlm/
 templates/               generated Hub remote-code templates (regenerate, never hand-edit)
 devtools/                launchers, evaluation, audits and probes; indexed in devtools/README.md
 tests/                   pytest suite (pytest collects src/ too, as an import smoke test)
-docs/                    this note, setup docs (installation, development, publishing), research notes
+docs/                    this note, the experiment workflow and run guide, invariants, setup docs, research notes
+experiments/             one spec and record per experiment, plus the registry table (experiments/README.md)
 neo_report/              fusion-study reports and figures (historical)
-.agents/skills/          agent skills (codebase-design, retro); .claude/skills links to them
+.agents/skills/          agent skills (pr, codebase-design, retro); .claude/skills links to them
+.github/                 CI workflow and PR templates (default code PR, experiment PR)
 ```
 
 ## How a run flows
@@ -95,7 +97,7 @@ A few campaigns composed run-local configs from `--config-dir <run>/configs`; th
 
 `devtools/README.md` lists the launchers for the key experiments and the evaluation scripts.
 CAPEval runs through `devtools/eval_capeval_caption.py` and `devtools/eval_capeval_judge.py`; COCO-1000 runs through `devtools/paper_heldout_score.py`; `devtools/eval_precision_control.slurm` runs both for one checkpoint.
-The launchers hard-code the main checkout path and the Tillicum account and output roots, so copy and edit one when running elsewhere.
+Most launchers take `REPO` from the environment (default: the main checkout) but fix the Tillicum account and output roots, so copy and edit one for a new campaign; [running-experiments.md](running-experiments.md) covers launching.
 
 ## The 2026-10-10 cleanup
 
@@ -164,13 +166,13 @@ None were done in this pass, because each one rewrites hot training code that a 
 
 ## Retro findings for agents working here
 
-These follow the `.agents/skills/retro` categories; the agent-workflow docs task will act on them.
+These follow the `.agents/skills/retro` categories.
 
 - **Navigation.**
     500 flat devtools files and 385 flat configs had no index, and the only devtools index described the fusion study.
     `devtools/README.md` and this note are the new entry points.
 - **Steering files.**
-    `AGENTS.md` is about 900 lines of feature-specific notes and is loaded into every session; most of it belongs in `docs/` behind short navigation pointers.
+    `AGENTS.md` was about 900 lines of feature-specific notes loaded into every session; it is now a short entry point, and the still-true notes moved to `docs/model-invariants.md`, `docs/data-pipeline.md` and `docs/evaluation-harnesses.md`.
 - **Automated checks.**
     CI runs `devtools/lint.py` and pytest, and the full suite takes about a minute on one MIG slice.
     The numerics harness used here could become a repository check for refactors that must not change training numerics.

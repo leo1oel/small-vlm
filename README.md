@@ -7,24 +7,42 @@ Raw image patches enter the language model's own decoder layers instead of a sep
 Stage-1 distills SigLIP2 patch features into those layers, and Stage-2 transplants them into a full VLM that trains on image captions.
 The legacy encoder + connector path (CLIP/SigLIP tower, MLP connector) is still supported for baselines.
 
-Start with [docs/architecture.md](docs/architecture.md) for the layout and the flow of a run, and [devtools/README.md](devtools/README.md) for the launchers and evaluation scripts.
+## Where to start
+
+- [docs/architecture.md](docs/architecture.md): the layout, how a run flows, and the config system.
+- [experiments/README.md](experiments/README.md): every experiment with its question, status and result.
+- [docs/experiment-workflow.md](docs/experiment-workflow.md): how experiments are proposed, approved, run and recorded through pull requests.
+- [docs/running-experiments.md](docs/running-experiments.md): running, monitoring, resuming and evaluating on the Tillicum cluster.
+- [devtools/README.md](devtools/README.md): launchers, evaluation scripts and probes.
+- [GLOSSARY.md](GLOSSARY.md): the domain terms (ARM-E, transplant, CAPEval C/P, read shock).
+- [AGENTS.md](AGENTS.md): the short guide coding agents load, with links to the detailed invariants in `docs/`.
+
 Files removed in the 2026-10-10 cleanup (older experiments, configs and scripts) are in tag `pre-cleanup-20261010`.
 
-## Setup
+## Quickstart
 
-1. Install `uv` and Python as described in [docs/installation.md](docs/installation.md).
+On Tillicum, use the shared environment instead of installing: from a checkout or worktree,
 
-1. Install the dependencies from the committed lock:
+```bash
+export PYTHONPATH=$PWD/src:$PWD/devtools HF_HOME=/gpfs/scrubbed/jiawei/hf
+uv run --no-sync python devtools/experiments.py list          # what is running and what finished
+uv run --no-sync python -m pytest --assert=plain -p no:cacheprovider tests/test_experiments_registry.py   # a CPU check that the env works
+```
 
-    ```bash
-    make install
-    ```
+The shared venv is `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214` (torch 2.14.1, transformers 5.19.0), which a worktree's `.venv` links to; its editable `vlm` install points at the main checkout, hence the `PYTHONPATH`.
+Read [docs/running-experiments.md](docs/running-experiments.md) before launching a job.
 
-On Tillicum the shared environment is `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214` (torch 2.14.1, transformers 5.19.0).
-Its editable `vlm` install points at the main checkout, so set `PYTHONPATH=<checkout>/src:<checkout>/devtools` when running code from another worktree.
-See [docs/development.md](docs/development.md) for the lint and test commands.
+Elsewhere, install `uv` and Python as described in [docs/installation.md](docs/installation.md), then install from the committed lock and run the checks:
 
-### Environment variables
+```bash
+make install   # uv sync --all-extras --dev --frozen
+make lint
+make test
+```
+
+See [docs/development.md](docs/development.md) for the other developer commands.
+
+## Environment variables
 
 | Variable                    | Meaning                                                                  |
 | --------------------------- | ------------------------------------------------------------------------ |
@@ -50,6 +68,7 @@ torchrun --standalone --nproc_per_node=4 -m vlm \
 ```
 
 Most experiment configs hard-code `trainer.output_dir` and `hydra.run.dir` under `/gpfs/scrubbed/jiawei/`, so override both.
+Anything bigger than a smoke run goes through an experiment PR; see [docs/experiment-workflow.md](docs/experiment-workflow.md).
 The Slurm launchers for the key experiments are listed in [devtools/README.md](devtools/README.md):
 
 - Stage-1 ARM-E vision distillation: `STAGE1_ARM=E sbatch devtools/stage1_imagenet_visual_copy.slurm`.
@@ -109,7 +128,7 @@ Notes:
 
 These results come from the original LLaVA pretrain/finetune recipe, whose configs are in tag `pre-cleanup-20261010`.
 
-| Task           | Metric               | [Reproduced LLaVA](https://huggingface.co/Leonardo6/llava-7b) (Value ± Stderr) | [Original LLaVA](liuhaotian/llava-v1.5-7b) (Value ± Stderr) |
+| Task           | Metric               | [Reproduced LLaVA](https://huggingface.co/Leonardo6/llava-7b) (Value ± Stderr) | [Original LLaVA](https://huggingface.co/liuhaotian/llava-v1.5-7b) (Value ± Stderr) |
 | -------------- | -------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------- |
 | gqa            | exact_match          | 0.6201 ± 0.0043                                                                | 0.6192 ± 0.0043                                             |
 | mmbench_cn_cc  | gpt_eval_score       | 25.2941 ± N/A                                                                  | 23.5294 ± N/A                                               |
@@ -154,7 +173,7 @@ This project provides a script to easily upload your trained models and processo
     # ... proceed with inference
     ```
 
-    The `push-to-hub` script automatically prepares the necessary remote-code files — the rendered `modeling_vlm.py` and `configuration_vlm.py`, the `processing_vlm.py`/`connectors.py`/`image_processing_raw.py` processors, and the sibling modules `modeling_vlm.py` imports (`xmodal_mask.py`, `gen_diffusion.py`, `gen_image.py`, `gen_rope.py`, `visual_distill.py`, `gen_perceptual.py`) — and updates `config.json`, `processor_config.json` (plus `preprocessor_config.json` for encoder-free checkpoints) to enable this seamless loading. `modeling_vlm.py` is generated from the live model by `vlm.utils.export_template`; see [AGENTS.md](AGENTS.md) for the regenerate workflow.
+    The `push-to-hub` script automatically prepares the necessary remote-code files — the rendered `modeling_vlm.py` and `configuration_vlm.py`, the `processing_vlm.py`/`connectors.py`/`image_processing_raw.py` processors, and the sibling modules `modeling_vlm.py` imports (`xmodal_mask.py`, `gen_diffusion.py`, `gen_image.py`, `gen_rope.py`, `visual_distill.py`, `gen_perceptual.py`, `final_token_distill.py`) — and updates `config.json`, `processor_config.json` (plus `preprocessor_config.json` for encoder-free checkpoints) to enable this seamless loading. `modeling_vlm.py` is generated from the live model by `vlm.utils.export_template`; see [docs/model-invariants.md](docs/model-invariants.md) for the regenerate workflow.
 
 ______________________________________________________________________
 
