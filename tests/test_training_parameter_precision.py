@@ -203,3 +203,38 @@ def test_optimizer_guard_rejects_half_precision_master(monkeypatch):
     monkeypatch.delenv(ALLOW_LOW_PRECISION_MASTER_ENV)
     prepare_trainable_parameter_precision(model, _args())
     check_optimizer_parameter_precision([{"params": list(model.parameters())}], _args())
+
+
+def test_reader_scalars_resume_exactly_because_promotion_precedes_checkpoint_load():
+    """Paper-reader resumes used to round FP32 gains/biases to BF16: the wrapper
+    promoted them only in create_optimizer, after HF loaded the checkpoint into
+    BF16 storage. train() now promotes every trainable tensor before the trainer
+    exists, so the checkpoint load lands in FP32 storage."""
+    import ast
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[1] / "src/vlm/train/train.py"
+    train_fn = next(
+        node
+        for node in ast.walk(ast.parse(source.read_text()))
+        if isinstance(node, ast.FunctionDef) and node.name == "train"
+    )
+    calls = {
+        ast.unparse(node.func): node.lineno
+        for node in ast.walk(train_fn)
+        if isinstance(node, ast.Call)
+    }
+    assert calls["prepare_trainable_parameter_precision"] < calls["trainer.train"]
+
+    attention = nn.Module()
+    attention.source_balance = nn.Parameter(torch.zeros(4, dtype=torch.bfloat16))
+    attention.image_reader_head_gain = nn.Parameter(torch.ones(4, dtype=torch.bfloat16))
+    saved = {
+        "source_balance": torch.tensor([3.0007, -2.9993, 0.0101, 1.2345]),
+        "image_reader_head_gain": torch.tensor([1.0003, 0.9991, 1.0101, 0.5555]),
+    }
+    prepare_trainable_parameter_precision(attention, _args())
+    attention.load_state_dict(saved)
+    for name, value in saved.items():
+        assert getattr(attention, name).dtype == torch.float32
+        assert torch.equal(getattr(attention, name), value)

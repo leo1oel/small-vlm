@@ -43,8 +43,10 @@ def install_training_audit():
 
     def create_optimizer(self, model=None):
         # Keep scalar updates representable (especially a calibrated bias near
-        # 3, whose BF16 ULP exceeds a 2e-3 Adam update). Do this before DDP and
-        # optimizer state construction, without replacing Parameter identities.
+        # 3, whose BF16 ULP exceeds a 2e-3 Adam update). train() already promotes
+        # every trainable tensor before the trainer loads a resume checkpoint;
+        # promoting only here, after that load, rounded resumed scalars to BF16.
+        # This remains a no-op safety net that keeps Parameter identities.
         target = self.model if model is None else model
         for name, parameter in target.named_parameters():
             if name.endswith(("image_reader_head_gain", "source_balance")):
