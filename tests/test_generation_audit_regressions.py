@@ -191,3 +191,67 @@ def test_generation_rejects_positions_that_are_not_a_row_major_grid():
             torch.zeros(1, 6, model._gen_patch_dim()),
             shuffled.unsqueeze(0),
         )
+
+
+def _shifted(patches: torch.Tensor) -> torch.Tensor:
+    """Per-patch brightness shift and contrast change: invisible to a LayerNorm."""
+    shift = torch.linspace(-0.5, 0.5, patches.shape[0]).unsqueeze(-1)
+    return patches * 1.7 + shift
+
+
+def test_generation_embedding_sees_per_patch_mean_and_contrast():
+    """The generation embedder's first op is a per-patch LayerNorm, so pred_x0 was
+    exactly invariant to per-patch shifts and rescales of x_t while having to output
+    each patch's mean and scale (audit 3, section 3.12 G1)."""
+    from vlm.models.gen_image import make_position_ids
+
+    torch.manual_seed(0)
+    positions = make_position_ids(2, 2)
+    plain = _tiny_generation_model(generation_patch_stats=False)
+    patches = torch.randn(4, plain._gen_patch_dim())
+    with torch.no_grad():
+        before = plain._gen_embed(patches, positions)
+        torch.testing.assert_close(plain._gen_embed(_shifted(patches), positions), before)
+
+    model = _tiny_generation_model(generation_patch_stats=True)
+    model.init_generation_modules()
+    assert model.gen_patch_stats.weight.abs().sum() == 0  # starts as the plain embedder
+    with torch.no_grad():
+        model.gen_patch_stats.weight.normal_()
+        before = model._gen_embed(patches, positions)
+        after = model._gen_embed(_shifted(patches), positions)
+    assert (after - before).abs().max() > 1e-2
+
+
+def test_generation_draws_differ_across_ranks_and_repeat_on_resume(monkeypatch):
+    """Every rank seeded the global RNG alike, so all ranks drew the same t, noise
+    and label drop (audit 3, section 3.12 G2)."""
+    from vlm.models.gen_image import make_position_ids
+
+    model = _tiny_generation_model(generation_patch_stats=False, generation_seed=7).train()
+    ids, positions = torch.tensor([[11, 12]]), make_position_ids(2, 2).unsqueeze(0)
+    target = torch.randn(1, 4, model._gen_patch_dim())
+
+    def loss_at(rank, step):
+        monkeypatch.setattr(torch.distributed, "is_initialized", lambda: True)
+        monkeypatch.setattr(torch.distributed, "get_rank", lambda: rank)
+        model._gen_fwd_count.fill_(step)
+        torch.manual_seed(0)  # identical global RNG on every rank, as set_seed leaves it
+        with torch.no_grad():
+            return model.forward_generation(ids, None, target, positions).loss
+
+    assert loss_at(0, 3) != loss_at(1, 3)
+    assert loss_at(0, 3) != loss_at(0, 4)
+    assert loss_at(1, 3) == loss_at(1, 3)  # a resumed rank replays the same draws
+
+
+def test_perceptual_nets_fail_at_load_without_lpips(monkeypatch):
+    """lpips was in no dependency group and the nets were built only after the
+    perceptual warmup, so a run died at step 1001 (audit 3, section 3.12 G3)."""
+    import sys
+
+    from vlm.models.gen_perceptual import preload_perceptual_nets
+
+    monkeypatch.setitem(sys.modules, "lpips", None)
+    with pytest.raises(RuntimeError, match="uv sync --group gen"):
+        preload_perceptual_nets("vgg", "dinov2_vitb14_reg", 0.01)

@@ -2271,6 +2271,9 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             model_cfg.generation.perceptual_warmup_steps
         )
         config.generation_rope_2d = bool(model_cfg.generation.rope_2d)
+        config.generation_patch_stats = bool(model_cfg.generation.patch_stats)
+        # Seeds the per-rank generation draws (VLM._generation_rng).
+        config.generation_seed = int(trainer_cfg.seed)
         # Visual-distill structural fields (spec 2026-06-21) must be on the
         # config BEFORE construction — the causal __init__ builds the projection
         # head from them. Plain types; they serialize into checkpoint config.json

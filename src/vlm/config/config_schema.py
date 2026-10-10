@@ -991,6 +991,10 @@ class GenerationConfig:
     # rotary space. Bit-identical for text/understanding (replaces model.
     # rotary_emb with an MRoPE that reduces to 1D on equal-axis positions).
     rope_2d: bool = True
+    # Add each noised patch's mean and log-std to its embedding through a
+    # zero-initialized projection: the embedder's per-patch LayerNorm otherwise
+    # hides them from the denoiser, which must still predict them (audit 3, 3.12).
+    patch_stats: bool = True
 
 
 @dataclass
