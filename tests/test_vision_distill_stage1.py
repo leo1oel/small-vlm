@@ -1065,7 +1065,9 @@ def test_transplant_loader_changes_only_patch_stem_and_prefix_layers(tmp_path, d
     }
     for layer_idx in range(2):
         for name, tensor in model.model.layers[layer_idx].state_dict().items():
-            state[f"model.layers.{layer_idx}.{name}"] = torch.randn_like(tensor, dtype=torch.float32)
+            state[f"model.layers.{layer_idx}.{name}"] = torch.randn_like(
+                tensor, dtype=torch.float32
+            )
     save_file(state, tmp_path / "model.safetensors")
     (tmp_path / "vision_distill_config.json").write_text(
         json.dumps(
