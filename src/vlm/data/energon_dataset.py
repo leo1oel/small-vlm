@@ -828,24 +828,43 @@ _ROLE_MAP = {"user": "human", "human": "human", "assistant": "gpt", "gpt": "gpt"
 # to every assistant turn. Only a whitespace-bodied block is boilerplate —
 # real reasoning content must never be stripped.
 _EMPTY_THINK_RE = re.compile(r"^<think>\s*</think>\s*")
-_SENTENCE_END_RE = re.compile(r"[.!?](?=\s|$)")
+# Terminal punctuation, including a period inside closing quotes ('"OPEN." The').
+_SENTENCE_END_RE = re.compile(r"[.!?][\"'\u201d\u2019)\]]*(?=\s|$)")
 # A period after one of these does not end the sentence ("U.S. forward",
 # "St. Louis", "J. Smith"): dotted initialisms, single-letter initials, and
 # common titles and short forms.
-_DOTTED_ABBREVIATION_RE = re.compile(r"(?:[A-Za-z]\.){2,}|[A-Z]\.")
+_DOTTED_ABBREVIATION_RE = re.compile(r"(?:[A-Za-z]\.){2,}")
+_INITIAL_RE = re.compile(r"[A-Z]\.")
 _ABBREVIATIONS = frozenset(
-    """mr mrs ms dr prof st mt ft jr sr vs etc approx co corp inc ltd no fig ave blvd rd
+    """mr mrs ms dr prof st mt ft jr sr vs approx co corp inc ltd no fig ave blvd rd
     gen gov sen rep lt col capt sgt jan feb mar apr jun jul aug sep sept oct nov dec""".split()
 )
+_OPENING = "(\"'\u201c\u2018"
+_CLOSING = "\"'\u201d\u2019)]"
+
+
+def _period_ends_sentence(text: str, end: int) -> bool:
+    words = text[:end].split()
+    word = words[-1].lstrip(_OPENING).rstrip(_CLOSING)
+    following = text[end:].lstrip()
+    if _DOTTED_ABBREVIATION_RE.fullmatch(word) or word[:-1].lower() in _ABBREVIATIONS:
+        return False
+    if word[:-1].lower() == "etc":
+        # "etc." usually closes a list; it ends the sentence when one starts.
+        return following[:1].isupper()
+    if _INITIAL_RE.fullmatch(word):
+        # "J. Smith" or "John F. Kennedy" is a name; "vitamin C." or "WAR I." is not.
+        previous = words[-2].lstrip(_OPENING) if len(words) > 1 else ""
+        name_like = not previous or previous.endswith(".") or previous.istitle()
+        return not name_like
+    return True
 
 
 def _first_sentence(text: str) -> str:
     for match in _SENTENCE_END_RE.finditer(text):
         end = match.end()
-        if match.group() == ".":
-            word = text[:end].rsplit(None, 1)[-1].lstrip("(\"'")
-            if _DOTTED_ABBREVIATION_RE.fullmatch(word) or word[:-1].lower() in _ABBREVIATIONS:
-                continue
+        if match.group().startswith(".") and not _period_ends_sentence(text, end):
+            continue
         return text[:end]
     return text
 

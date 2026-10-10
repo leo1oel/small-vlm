@@ -154,9 +154,27 @@ def test_concise_caption_mode_is_opt_in_and_only_changes_assistant_text():
         ("Is this a cat? It sleeps.", "Is this a cat?"),
         ("A logo of Acme Co. on a truck.", "A logo of Acme Co. on a truck."),
         ("Price is 3.5 dollars today. Cheap.", "Price is 3.5 dollars today."),
+        ("J. R. R. Tolkien sits at a desk. He smokes.", "J. R. R. Tolkien sits at a desk."),
+        ("Cups, plates, etc. on a table. It is noon.", "Cups, plates, etc. on a table."),
     ],
 )
 def test_concise_caption_does_not_end_a_sentence_at_an_abbreviation(caption, first):
+    assert concise_caption(caption, max_words=64) == first
+
+
+@pytest.mark.parametrize(
+    "caption,first",
+    [
+        ("A jar of vitamin C. A spoon lies beside it.", "A jar of vitamin C."),
+        ("A poster reads WORLD WAR I. Below it, a map.", "A poster reads WORLD WAR I."),
+        ("A tile shows the letter A. The rest is blank.", "A tile shows the letter A."),
+        ("Cups, plates, etc. The table is wooden.", "Cups, plates, etc."),
+        ('A sign says "OPEN." The door is ajar.', 'A sign says "OPEN."'),
+        ("A sign says \u201cOPEN.\u201d The door is ajar.", "A sign says \u201cOPEN.\u201d"),
+    ],
+)
+def test_concise_caption_ends_at_a_capital_letter_etc_or_a_quoted_period(caption, first):
+    """e435cb7 still merged these sentences (audit 3, section 3.13)."""
     assert concise_caption(caption, max_words=64) == first
 
 
