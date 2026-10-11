@@ -723,6 +723,37 @@ The **fingerprint** block (`conversation_version`, `cross_modal_mask_mode`(+wind
 Render the sheet with `python devtools/s2_gen_md.py` → `logs/s2_bench/campaign.md` (headline S2 VMC / MMStar / im5 / captions·12 / verdict + a POPE/MMVP/vmc-subcat/fingerprint drill-down, ordered by the explicit `ARM_ORDER`).
 Offline-testable without a GPU: `tests/test_s2_collect.py` pins the schema, metric extraction, im5 pooling, fingerprint, and leak flags against synthetic fixtures.
 
+## Caption-generation gate rungs: CIDEr + CLIPScore (`devtools/rungs_*`)
+
+Two recognized-benchmark gate rungs closer to caption quality than the in-house Δ_swap diagnostic, piloted and validated in `data/eval-rungs-g7/report.md` (rank correlation ρ=0.825–1.00 vs Δ_swap on same-stage checkpoints).
+Both score a caption per image, generated via the checkpoint's own generative pathway on a fixed COCO Karpathy-test subsample (`devtools/rungs_manifest.py` builds the manifest once — resolves Karpathy's 2014-layout filenames to this cluster's 2017-organized COCO cache by numeric COCO id).
+
+**Two separate generation passes, not one — this is load-bearing, not stylistic.**
+`devtools/rungs_generate_captions.py --query-mode {detailed,concise}` is the shared generator both rungs build on:
+
+- `detailed` ("Describe this image in detail." for chat/SFT templates) feeds **CLIPScore** (`devtools/rungs_run_captions.slurm`) — CLIPScore is cosine-similarity-based and length-robust.
+- `concise` ("Provide a one-sentence caption for this image.") feeds **CIDEr** (`devtools/rungs_run_cider.slurm`) — CIDEr's per-n-gram (1–4) TF-IDF cosine similarity collapses to near-zero when candidate captions are ~5x longer than COCO's ~10-word references (verified: a genuinely on-topic ~54-word candidate scored ~1e-8 CIDEr against a length-matched candidate's 1.1).
+
+`plain` (S1) conversation templates use `"<image>"` for both modes unchanged — S1 pretraining already elicits COCO-length continuations with no extra instruction, so S1 arms only need one generation pass either way.
+
+**CLIPScore circularity caveat is a first-class OUTPUT field, not just documentation.**
+`devtools/rungs_clipscore.py` reads `visual_distill` from the checkpoint's own `config.json` and stamps both `visual_distill` and `clip_judge_circularity` into its result JSON.
+Distill arms (`visual_distill=true`, e.g. `eve`/BREEN methods) are trained with a student-teacher loss that pulls their own visual representations toward CLIP's embedding space — a CLIP-based judge can score their captions more favorably for reasons unrelated to caption quality.
+**Never compare a distill arm's CLIPScore to a non-distill arm's without checking this field.**
+
+**Runtime dependency: `cross_modal_mask_mode=bidir_image`.**
+Checkpoints in the stdmse lineage (and any future arm using this mode) need `bidir_image`'s implementation on `main` (`src/vlm/models/xmodal_mask.py::build_cross_modal_mask`, `src/vlm/models/modeling_vlm.py::install_xmodal_masks`) to generate under the attention pattern they were actually trained with — these rung scorers do no special-casing of their own, they rely entirely on `vlm.inference.eval.load_model`/`generate_response` picking the mode up from the checkpoint's own config.
+Without it: `generate()` raises (`ValueError: unknown cross_modal_mask mode`); a bare `forward(labels=None)` inference call instead silently falls back to plain causal attention.
+
+**Fingerprint fields**: CIDEr — `n`, `subsampled`, `full_karpathy_test_n=5000`, `scorer`; CLIPScore — `clip_judge_model`, `clip_judge_weight`, `visual_distill`, `clip_judge_circularity`.
+Every result JSON also carries `captions_source` back to the underlying generation run (`conversation_version`/`query_template`/`query_mode`/`max_new_tokens`).
+
+**Cadence** (from the pilot's own timing): GPU-generation-bound at ~2s/image even in concise mode, so a 500-image gate subsample takes ~15-20 minutes per checkpoint — recommended at S1/S2 milestone checkpoints, not literal per-training-step gates.
+Full 5000-image Karpathy test reserved for endpoint reads.
+
+**Not shipped**: a third candidate rung (likelihood zero-shot ImageNet classification against the standard CLIP template) was piloted alongside these two and found to invert Δ_swap's ranking (ρ=-0.50) with severe "attractor class" degeneracy (a handful of classes win regardless of image content) — see `data/eval-rungs-g7/report.md` §3d/§6 for the full diagnosis.
+Not promoted.
+
 ## Energon train-loader layouts (`build_energon_train_loader`)
 
 Two mutually-exclusive layouts, selected by `DatasetConfig` (set exactly one of
