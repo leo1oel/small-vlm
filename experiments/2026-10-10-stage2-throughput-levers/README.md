@@ -28,6 +28,37 @@ jobs:
   - {id: 354212, arm: default-levers, kind: judge}
   - {id: 354220, arm: baseline-c, kind: judge}
 result: The default levers give 1.79x steady-state tokens/s (93.1k vs 52.0k on 4xH200, peak memory 37.8 to 31.1 GiB) inside the baseline noise band on every numerics metric and step-300 COCO/CAPEval; compiled decoder layers reach 2.11x but sit just outside the band, so they stay opt-in.
+wandb:
+  runs:
+    base-1g-prof-353944: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/7i4ucgxu
+    base-4g-353945: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/gl89d2yd
+    A-1g-353972: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/btth5u4b
+    AB-1g-353973: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/k8v14gh2
+    ABC-1g-353996: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/6gal1h0y
+    ABCE-1g-354048: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/awmixllb
+    ABCE-stack-354054: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/mbdgj1qm
+    ABCE-stack-354059: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/xyu6enog
+    ABCE-stack-354070: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/yv9qgt04
+    ABCEF-1g-354091: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/xfgsdmk6
+    ABCEF2-1g-354103: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/96xbsx5l
+    G-1g-354105: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/knx7ii4j
+    G2-1g-354120: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/0g3c4ur9
+    AF-4g-354121: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/6z6mfrdp
+    AFD-4g-354122: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/ereh07xa
+    G3-1g-354137: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/azsew57w
+    baseline-a: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/dso3vp68
+    baseline-b: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/e9yykvjq
+    default-levers: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/o1hig7v6
+    baseline-c: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/00fk2h9h
+    default-levers/resume-150: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/h8c70yun
+    G4-1g-354181: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/94s2yamd
+    G5-1g-354191: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/4vpkdpyf
+    compiled-layers: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/wh33kg32
+    compiled-layers-part2: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/o1k0jc67
+    compiled-layers/resume-150: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/qs8ndqfq
+    Q-defaults-1g-354234: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/cpd1kypp
+    Q-legacy-1g-354235: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/shd90133
+  report:
 ---
 
 # Matched 300-step validation of the Stage-2 throughput levers
@@ -90,7 +121,13 @@ The default levers' lower coverage comes from shorter captions and is within noi
 Stage-1 vision distillation (jobs 354214-354216) gained 1.54x but failed the numerics rule (loss moved 0.79% mean, grad norm 37%), so Stage-1 applies none of the levers.
 Flags, the per-lever 1-H200 ladder and how to measure a change: [docs/training-throughput.md](../../docs/training-throughput.md); full report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-speedup/report.md`.
 
+W&B: every training run is in group [2026-10-10-stage2-throughput-levers](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-10-stage2-throughput-levers/workspace) of project small-vlm, each arm's run is under `wandb.runs` in the front matter, and these curves show the five 300-step validation runs; the exploratory single-change benchmarks are in the group too.
+
+![train/loss](figures/wandb-train-loss.png)
+![train/train_tokens_per_second](figures/wandb-train-train-tokens-per-second.png)
+
 ## Log
 
 - 2026-10-10: 1-H200 lever ladder (353944-354191), 4xH200 matched runs 354162-354205, Stage-1 runs 354214-354216, step-300 CAPEval judge 354211/354212/354220; levers landed on main as `3e2281d`.
 - 2026-10-10: backfilled into the registry.
+- 2026-10-11: offline W&B runs uploaded to project small-vlm (group = id) with `devtools/experiments.py wandb`; run links in `wandb.runs`, key curves in `figures/`.

@@ -26,6 +26,15 @@ jobs:
   - {id: 354271, arm: delayed, kind: judge-2048}
   - {id: 354272, arm: ramp, kind: judge-2048}
 result: The step-0 read shock replicates (+8.32 nats/token on 256 images, and on every Stage-2 init) but removing it does not help; the shock-free ramp arm ends with 15% less image-specific use and lower CAPEval (yes-rate -1.1, C -3.0), and delayed fusion matches the baseline.
+wandb:
+  runs:
+    baseline-part1: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/mi014m4e
+    delayed-part1: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/kw053h6g
+    ramp-part1: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/ldr97ocw
+    delayed: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/o3go65ag
+    baseline: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/tuglntp5
+    ramp: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/5erxuosp
+  report:
 ---
 
 # Stage-2 read-shock matched control (delayed text-to-image fusion)
@@ -105,9 +114,15 @@ Outputs under `<output_root>`: Part 1 summaries `part1/summary-inits.md` and `su
 Storage is 481 GB, almost all milestone checkpoints; optimizer, RNG and loader state outside `checkpoint-10000` and the whole `incomplete/` directory can be deleted.
 Full report with every table, the mechanism probes and the incident notes: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-read-shock-verify/report.md`.
 
+W&B: every training run is in group [2026-10-10-read-shock-control](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-10-read-shock-control/workspace) of project small-vlm, each arm's run is under `wandb.runs` in the front matter, and these curves show each arm drawn as one line across its crashed first job (`-part1`) and the resumed job.
+
+![train/loss](figures/wandb-train-loss.png)
+![train/grad_norm](figures/wandb-train-grad-norm.png)
+
 ## Log
 
 - 2026-10-10: Part 1 init builds (353705-353724) and scoring jobs (353696-353766) completed; gate smoke 353774.
 - 2026-10-10: the first training jobs 353701 (baseline), 353702 (delayed) and 353728 (ramp) crashed at the step-7000 checkpoint rotation on the rich-markup log bug; resubmitted as 354021-354023 at commit `9ed8028` with the fix, resuming from `checkpoint-6000`.
 - 2026-10-10: interim image-use scoring at step 7500 (354097-354099); further scoring jobs 354144-354149.
 - 2026-10-10: COCO1000 and CAPEval generation 354139-354141, judge 354270-354272; results recorded.
+- 2026-10-11: offline W&B runs uploaded to project small-vlm (group = id) with `devtools/experiments.py wandb`; run links in `wandb.runs`, key curves in `figures/`.

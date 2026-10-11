@@ -29,6 +29,18 @@ jobs:
   - {id: 346756, arm: conditional-bf16_legacy, kind: eval}
   - {id: 346757, arm: conditional-bf16_legacy, kind: judge}
 result: fp32 storage wins clearly in both arms (control +11 C / +21 P, conditional +6 C / +10 P on CAPEval at 1024 tokens); fp32 conditional beats fp32 control on P by 6.
+wandb:
+  runs:
+    control-fp32-smoke: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/iw5fvq74
+    conditional-fp32-smoke: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/xqjnquam
+    control-bf16_legacy-smoke: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/xwkbks5d
+    control-fp32-resume-check: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/ky1q8tbq
+    control-fp32-resume-check-part2: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/hx7h3rcm
+    control-fp32: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/35g5faf9
+    control-bf16_legacy: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/k22ttxlw
+    conditional-fp32: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/wlyssbkr
+    conditional-bf16_legacy: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/59ln7scd
+  report:
 ---
 
 # Stage-2 precision control (fp32 vs legacy bf16 master weights)
@@ -81,8 +93,14 @@ fp32 storage helps both architectures by a wide margin, far beyond judge noise.
 Caveat: about 20% of fp32 captions hit the 1024-token cap, so their 1024 numbers understate a 2048-token evaluation; a 2048 rerun is the open follow-up.
 Numbers, per-category tables and method: section "Precision-control results already available" of `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-fp32-caption-verdict/report.md`.
 
+W&B: every training run is in group [2026-10-06-precision-controls](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-06-precision-controls/workspace) of project small-vlm, each arm's run is under `wandb.runs` in the front matter, and these curves show the four full runs; the smoke and resume-check runs are in the group too.
+
+![train/loss](figures/wandb-train-loss.png)
+![train/grad_norm](figures/wandb-train-grad-norm.png)
+
 ## Log
 
 - 2026-10-08: four training jobs ran (346745-346748); 346749 checked DDP resume restore.
 - 2026-10-09: evaluations and judges 346750-346757 completed.
 - 2026-10-10: backfilled into the registry.
+- 2026-10-11: offline W&B runs uploaded to project small-vlm (group = id) with `devtools/experiments.py wandb`; run links in `wandb.runs`, key curves in `figures/`.

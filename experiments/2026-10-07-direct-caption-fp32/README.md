@@ -27,6 +27,13 @@ jobs:
   - {id: 352448, arm: distill, kind: eval-2048}
   - {id: 352449, arm: distill, kind: judge-2048}
 result: CE+distill matches CE on precision (P 23.0 vs 23.0) and adds about +3 coverage (C 32.2 vs 28.9 at 2048 tokens), roughly one judge-noise margin; the fp32 fix itself is worth +5 C / +10 P.
+wandb:
+  runs:
+    direct-fp32-ce-smoke: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/w5ebir5h
+    direct-fp32-distill-smoke: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/m13i5w5o
+    ce: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/igetwcvx
+    distill: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/no6khaki
+  report:
 ---
 
 # Caption-direct CE vs CE+distill, rerun with fp32 master weights
@@ -77,8 +84,14 @@ The old bf16 precision penalty (ΔP −2.46) does not reproduce.
 COCO-1000 held-out NLL is missing for both arms because `devtools/paper_heldout_score.py` fails its forward-consistency assert on these direct-caption checkpoints.
 Full tables, judge-noise analysis and caveats: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-fp32-caption-verdict/report.md`.
 
+W&B: every training run is in group [2026-10-07-direct-caption-fp32](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-07-direct-caption-fp32/workspace) of project small-vlm, each arm's run is under `wandb.runs` in the front matter, and these curves show the two full runs; the smoke runs are in the group too.
+
+![train/loss](figures/wandb-train-loss.png)
+![train/grad_norm](figures/wandb-train-grad-norm.png)
+
 ## Log
 
 - 2026-10-08: smoke 349341/349342, full training 349343 (ce) and 349344 (distill).
 - 2026-10-09: the first evaluations (352381/352383) failed in the COCO-1000 scorer assert; CAPEval-only reruns 352385-352388 (1024) and 352446-352449 (2048) completed.
 - 2026-10-10: backfilled into the registry.
+- 2026-10-11: offline W&B runs uploaded to project small-vlm (group = id) with `devtools/experiments.py wandb`; run links in `wandb.runs`, key curves in `figures/`.
