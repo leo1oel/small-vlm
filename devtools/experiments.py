@@ -199,10 +199,15 @@ def render_table(specs: Iterable[Spec]) -> str:
     lines = ["| Experiment | Status | Question | PR | Result |", "| --- | --- | --- | --- | --- |"]
     for spec in ordered(specs):
         pr = spec.meta.get("pr")
-        lines.append(
-            f"| [{spec.id}]({spec.id}/README.md) | {spec.status} | {_cell(spec.meta.get('question'))} "
-            f"| {f'[PR]({pr})' if pr else ''} | {_cell(spec.meta.get('result'))} |"
-        )
+        cells = [
+            f"[{spec.id}]({spec.id}/README.md)",
+            spec.status,
+            _cell(spec.meta.get("question")),
+            f"[PR]({pr})" if pr else "",
+            _cell(spec.meta.get("result")),
+        ]
+        # An empty cell is a single space, as markdownlint's compact table style wants.
+        lines.append("|" + "|".join(f" {cell} " if cell else " " for cell in cells) + "|")
     return "\n".join(lines)
 
 

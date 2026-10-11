@@ -70,7 +70,10 @@ hooks = [
         # docs/superpowers/ (AI plan files) carry pseudo-code blocks mdformat-black
         # cannot parse; neo_report/ holds generated research reports (mixed-language
         # headings, raw result dumps) that are not project documentation.
-        exclude = "^(docs/superpowers/|neo_report/)",
+        # experiments/README.md carries the registry table that
+        # `devtools/experiments.py render` generates and tests/test_experiments_registry.py
+        # pins byte-for-byte; mdformat's column padding would make it stale.
+        exclude = "^(docs/superpowers/|neo_report/|experiments/README\\.md$)",
         additional_dependencies = [
             "mdformat-gfm",
             "mdformat-black",
