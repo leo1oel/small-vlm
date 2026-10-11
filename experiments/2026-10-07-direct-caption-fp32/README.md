@@ -5,6 +5,7 @@ status: done
 owner: firstmate (svlm-fp32-caption-verdict)
 question: With fp32 master weights, does adding direct SigLIP2 distillation to caption CE improve CAPEval over CE alone?
 pr:
+linear: SMA-7
 branch:
 # Frozen copy at /gpfs/scrubbed/jiawei/small-vlm-direct-fp32-20261007 plus its untracked devtools/train_direct_caption_fp32.slurm.
 commit: dd52004fd17cd121c37e6c73524645998b0882ce

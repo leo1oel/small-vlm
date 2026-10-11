@@ -185,9 +185,23 @@ def test_list_includes_specs_from_unmerged_exp_branches(tmp_path):
     _git(root, "add", "-A")
     _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "propose")
     _git(root, "checkout", "-q", "main")
+    # Branches linked to a Linear issue carry its identifier: exp/sma-12-<id>.
+    _git(root, "checkout", "-q", "-b", "exp/sma-12-2026-10-13-linked")
+    linked_dir = root / "experiments" / "2026-10-13-linked"
+    linked_dir.mkdir()
+    (linked_dir / "README.md").write_text(
+        _spec_text("2026-10-13-linked", linear="SMA-12", branch="exp/sma-12-2026-10-13-linked")
+    )
+    _git(root, "add", "-A")
+    _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "propose")
+    _git(root, "checkout", "-q", "main")
 
     found = {s.id: s.source for s in experiments.all_specs(root)}
-    assert found == {"2026-10-11-main": "worktree", "2026-10-12-branch": "exp/2026-10-12-branch"}
+    assert found == {
+        "2026-10-11-main": "worktree",
+        "2026-10-12-branch": "exp/2026-10-12-branch",
+        "2026-10-13-linked": "exp/sma-12-2026-10-13-linked",
+    }
 
     _git(
         root,
@@ -203,4 +217,8 @@ def test_list_includes_specs_from_unmerged_exp_branches(tmp_path):
         "exp/2026-10-12-branch",
     )
     found = {s.id: s.source for s in experiments.all_specs(root)}
-    assert found == {"2026-10-11-main": "worktree", "2026-10-12-branch": "worktree"}
+    assert found == {
+        "2026-10-11-main": "worktree",
+        "2026-10-12-branch": "worktree",
+        "2026-10-13-linked": "exp/sma-12-2026-10-13-linked",
+    }

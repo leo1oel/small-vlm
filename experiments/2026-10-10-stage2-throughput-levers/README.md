@@ -5,6 +5,7 @@ status: done
 owner: firstmate (svlm-speedup)
 question: Do the Stage-2 throughput levers speed up caption training while keeping loss, gradients and step-300 caption quality inside the run-to-run noise of the unchanged code?
 pr:
+linear: SMA-9
 branch:
 # Frozen copy /gpfs/scrubbed/jiawei/svlm-speedup/code-afcc263 (default levers); the compiled-layer runs used code-8cc2480. Landed on main as 3e2281d.
 commit: afcc263d3ec4c03b806a78c91b8591d3b5173237

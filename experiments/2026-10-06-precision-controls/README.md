@@ -5,6 +5,7 @@ status: done
 owner: firstmate (captain-directed)
 question: Do fp32 master weights, instead of the legacy bf16 AdamW updates, change Stage-2 caption quality for the ARM-E control and conditional-reader arms?
 pr:
+linear: SMA-6
 branch:
 # Launched from the main checkout before launchers recorded the commit; only source hashes survive.
 commit: unrecorded

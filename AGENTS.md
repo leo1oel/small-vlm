@@ -11,7 +11,7 @@ Put new durable knowledge in the matching `docs/` file, and add a line here only
 | Layout, how a run flows, config inheritance                  | [docs/architecture.md](docs/architecture.md)                                                              |
 | Domain terms (ARM-E, transplant, C/P, read shock)            | [GLOSSARY.md](GLOSSARY.md)                                                                                |
 | Running anything on the cluster                              | [docs/running-experiments.md](docs/running-experiments.md)                                                |
-| Proposing, running and recording an experiment through a PR  | [docs/experiment-workflow.md](docs/experiment-workflow.md)                                                |
+| Proposing, running and recording an experiment (Linear + PR) | [docs/experiment-workflow.md](docs/experiment-workflow.md)                                                |
 | Which experiments exist, are running, or finished            | [experiments/README.md](experiments/README.md) and `uv run --no-sync python devtools/experiments.py list` |
 | Launchers, evaluation scripts, probes                        | [devtools/README.md](devtools/README.md)                                                                  |
 | Model and trainer invariants that fail silently              | [docs/model-invariants.md](docs/model-invariants.md)                                                      |
@@ -22,19 +22,23 @@ Put new durable knowledge in the matching `docs/` file, and add a line here only
 
 Files removed in the 2026-10-10 cleanup (older configs, launchers, probes) are in tag `pre-cleanup-20261010`; the list is in the appendix of docs/architecture.md.
 
-## Experiments go through pull requests
+## Experiments go through Linear and pull requests
 
-Anything that spends more than a smoke test of GPU time runs as an experiment PR, following [docs/experiment-workflow.md](docs/experiment-workflow.md):
+Anything that spends more than a smoke test of GPU time is an experiment with one Linear issue (team SMA, label `experiment`) for discussion and approval and one PR for the code and spec diff, following [docs/experiment-workflow.md](docs/experiment-workflow.md):
 
+1. **Clarify.**
+    A captain issue in Todo is a rough instruction (Backlog means do not act yet): `devtools/experiments.py adopt SMA-<n> --title "<precise title>"` keeps the original request verbatim under a Plan section, and you clarify with marked comments (`experiments.py comment`) until the plan is agreed.
 1. **Propose.**
-    Branch `exp/<YYYY-MM-DD-slug>`, run `devtools/experiments.py new <slug>`, fill the spec, add any config or launcher, smoke it, and open the PR with `gh pr create --template experiment.md` and labels `experiment` and `exp:proposed`.
+    Run `devtools/experiments.py new <slug> --from-linear SMA-<n>` (or `--create-linear` for your own idea), fill the spec, add any config or launcher, and smoke it.
+    Push branch `exp/sma-<n>-<id>`, open the PR with `gh pr create --template experiment.md --title "SMA-<n>: <title>"` and labels `experiment` and `exp:proposed`, put its URL in `pr:`, and run `devtools/experiments.py sync`, which moves the issue to Todo and links both.
 1. **Wait for approval.**
-    The captain approves by adding `exp:approved` or commenting "approved"; never approve your own proposal or launch the full run before that.
+    The captain approves by moving the issue to Approved (or adding `exp:approved`); never move an issue to Approved, never approve your own proposal, and never launch the full run before that.
+    The Linear key acts as the captain's user, so every Linear description and comment you write starts with `🤖 firstmate` (the tooling adds it).
 1. **Run the approved commit.**
-    Record the approved head as `commit:` in the spec, launch from a checkout at that commit with `REPO=$PWD sbatch ...`, list the job ids, and run `devtools/experiments.py sync`.
+    `sync` records the approved PR head as `commit:`; launch from a checkout at that commit with `REPO=$PWD sbatch ...`, list the job ids, and run `sync` again.
     After approval only `experiments/<id>/` may change; a code change needs a new approval.
 1. **Report.**
-    When `sync` moves the spec to `results`, evaluate, fill the Results section (figures in `experiments/<id>/figures/`, large outputs stay on scratch), and ask for review on the PR.
+    When `sync` moves the spec to `results`, evaluate, fill `result:` and the Results section (figures in `experiments/<id>/figures/`, large outputs stay on scratch), run `sync` to post the result to the issue, and ask for review.
 
 ## Cluster rules
 

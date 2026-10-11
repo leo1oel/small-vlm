@@ -6,6 +6,9 @@ status: proposed
 owner: who runs it (agent task name or person)
 question: The one question this experiment answers, phrased so the result can say yes or no.
 pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear:
+# Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/YYYY-MM-DD-slug
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:

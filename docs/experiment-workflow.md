@@ -1,11 +1,22 @@
 # Experiment workflow
 
-Every training or evaluation campaign that spends GPU time goes through a pull request.
-The PR carries a written spec of the experiment and any code or config it needs, the captain approves the run on the PR, the agent runs exactly the approved commit, and the results land in the same PR before it merges.
-Everything is files in the repository plus Slurm and GitHub labels; there is no extra service.
+Every training or evaluation campaign that spends GPU time is one Linear issue plus one pull request.
+The captain discusses and approves the experiment on its Linear issue, reviews the code and spec diff on the PR, the agent runs exactly the approved commit, and the results land in the PR's spec before it merges.
+The record lives in the repository (`experiments/<id>/`), and the Linear issue links to it.
 
 For how to set up, launch, monitor and evaluate a run on the cluster, read [running-experiments.md](running-experiments.md).
 The registry of every experiment and its state is [experiments/README.md](../experiments/README.md).
+
+## Where things live
+
+| What                                   | Where                                                                                              |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Discussion, approval, the status board | The experiment's Linear issue: team `small-vlm` (key SMA, workspace leonardo6), label `experiment` |
+| Code, config and spec diff review      | The GitHub PR on github.com/leo1oel/small-vlm, opened from branch `exp/sma-<n>-<id>`               |
+| Spec, results, figures, the Log        | `experiments/<id>/` in the repository, linked from the Linear issue                                |
+| Checkpoints, logs, captions            | `output_root` on scratch, referenced from the spec by absolute path                                |
+
+The spec's `linear:` field names the issue and its `pr:` field the PR, and `devtools/experiments.py sync` keeps the issue state and the spec status in step.
 
 ## Lifecycle
 
@@ -13,7 +24,7 @@ The registry of every experiment and its state is [experiments/README.md](../exp
 stateDiagram-v2
     [*] --> proposed: agent opens PR with spec + smoke evidence
     proposed --> proposed: captain comments, agent revises
-    proposed --> approved: captain adds exp:approved
+    proposed --> approved: captain moves the issue to Approved
     approved --> running: jobs submitted (sync)
     running --> results: every listed job COMPLETED (sync)
     results --> done: results reviewed, PR merged
@@ -23,48 +34,95 @@ stateDiagram-v2
     abandoned --> [*]
 ```
 
-The `status:` field in the spec and the `exp:*` label on the PR always say the same thing.
+The `status:` field in the spec, the Linear issue state and the `exp:*` label on the PR always say the same thing.
 
-| Status      | Who moves it there             | PR label       | What is true                                                                          |
-| ----------- | ------------------------------ | -------------- | ------------------------------------------------------------------------------------- |
-| `proposed`  | agent                          | `exp:proposed` | Spec, config and launcher are on the branch with smoke evidence; nothing big has run. |
-| `approved`  | captain                        | `exp:approved` | The captain approved running the PR head; the agent records that SHA as `commit`.     |
-| `running`   | `devtools/experiments.py sync` | `exp:running`  | The jobs in `jobs:` are submitted.                                                    |
-| `results`   | `devtools/experiments.py sync` | `exp:results`  | Every listed job completed; the agent evaluates, writes Results, and asks for review. |
-| `done`      | agent, after merge             | none (merged)  | The record is on `main`.                                                              |
-| `abandoned` | agent or captain               | none (closed)  | Stopped; the Log says why.                                                            |
+| Status      | Who moves it there             | Linear state | PR label       | What is true                                                                          |
+| ----------- | ------------------------------ | ------------ | -------------- | ------------------------------------------------------------------------------------- |
+| `proposed`  | agent                          | Todo         | `exp:proposed` | Spec, config and launcher are on the branch with smoke evidence; nothing big has run. |
+| `approved`  | captain                        | Approved     | `exp:approved` | The captain approved running the PR head; `sync` records that SHA as `commit`.        |
+| `running`   | `devtools/experiments.py sync` | Running      | `exp:running`  | The jobs in `jobs:` are submitted.                                                    |
+| `results`   | `devtools/experiments.py sync` | In Review    | `exp:results`  | Every listed job completed; the agent evaluates, writes Results, and asks for review. |
+| `done`      | agent, after merge             | Done         | none (merged)  | The record is on `main`.                                                              |
+| `abandoned` | agent or captain               | Canceled     | none (closed)  | Stopped; the Log says why.                                                            |
 
-Approval is the captain adding the `exp:approved` label or commenting "approved" on the PR.
-Because the PRs are opened from the captain's own GitHub account, GitHub's Approve button is not available, so an agent never applies `exp:approved` itself and never treats its own messages as approval.
+The other Linear states are the captain's:
+
+- **Todo** on a captain's issue means "act on this": an agent picks it up and starts clarifying it.
+- **Backlog** means "note it, do not act yet"; agents leave Backlog issues alone until the captain moves them to Todo (`adopt` and `new --from-linear` warn on one).
+- **In Progress** is not used for experiments; Running is.
+- **Priority** is optional and usually left at No priority; Urgent or High only says what goes first.
+
+`sync` leaves an issue alone while its spec has no PR yet, and an issue an agent creates starts in Todo.
+
+## Approval and the two rules for agents in Linear
+
+The captain approves by moving the Linear issue to **Approved**, which approves the plan agreed in the issue and the PR that implements it.
+Adding the `exp:approved` label on the PR also counts, and so does a captain comment saying "approved" on the issue or the PR, which the agent then records by hand.
+`sync` reads the first two: it moves the spec to `approved` and records the PR head (from `gh`) as `commit:`.
+When the captain approves the plan before the PR exists, the agent opens the PR, smokes it, and the first `sync` after `pr:` is set records its head; from then on the usual freeze applies.
+
+The Linear API key acts as the captain's own Linear user, and the PRs are opened from the captain's GitHub account, so two rules keep agent actions distinguishable from the captain's:
+
+1. **Never approve.**
+    An agent never moves an issue to Approved, never adds `exp:approved`, and never treats its own messages as approval; `devtools/linear_api.py` refuses to set Approved.
+1. **Mark everything.**
+    Every issue description and comment an agent writes in Linear starts with the line `🤖 firstmate`; the tooling adds it, and text written another way must start with it too.
+    Firstmate's poller turns unmarked captain activity in SMA (new issues, comments, moves to Approved) into work for an agent.
+
+## A captain request that arrives as a Linear issue
+
+A captain issue is a rough instruction, not a spec.
+When the captain files one in Todo, or asks for an experiment in a comment, firstmate hands it to an agent, which:
+
+1. **Adopts the issue.**
+    `uv run --no-sync python devtools/experiments.py adopt SMA-12 --title "<precise title>"` rewrites the title into a precise one and rewrites the description as a marked `## Original request` section, holding the captain's original title and words verbatim, followed by a `## Plan` section, and adds the `experiment` label.
+    Adopting again (for example `adopt SMA-12 --plan plan.md` once the plan is agreed) replaces only the plan and keeps the original request.
+1. **Clarifies in the comments.**
+    The agent posts its questions and proposed plan as a marked comment (`experiments.py comment SMA-12 --file note.md`), the captain answers in comments, and the agent iterates, updating the Plan section, until the captain moves the issue to Approved.
+1. **Opens the spec and PR.**
+    Once the plan is agreed, or earlier as a draft linked from the issue, `new <slug> --from-linear SMA-12` adopts the issue if needed and creates the spec with the issue's title, `linear: SMA-12`, `branch: exp/sma-12-<id>`, and the original request quoted under Question and hypothesis.
+    Write the spec, add any config or launcher, smoke it, then push branch `exp/sma-12-<id>`, open the PR (see [The PR](#the-pr)), and put its URL in `pr:`.
+1. **Syncs.**
+    `devtools/experiments.py sync` comments on the issue with the spec and PR links (and moves it to Todo if it was elsewhere).
+1. **Waits for Approved.**
+    Do not launch the full run before the issue is in Approved (or the PR carries `exp:approved`); then run `sync` again, which records `commit:`, and launch.
+
+An experiment an agent proposes on its own gets an issue with `new <slug> --title "<title>" --create-linear`, or `link <id> --create` for a spec that already exists; `link <id> --issue SMA-12` links an existing spec to an existing issue.
 
 ## Branches, commits and what may change
 
 1. **Branch.**
-    Name the branch `exp/<id>`, where `<id>` is `YYYY-MM-DD-slug`, the same as the experiment directory.
-    `devtools/experiments.py list` reads specs from unmerged `exp/*` branches, which is how an experiment that only exists on an open PR still shows up in the registry.
+    Name the branch `exp/<linear id>-<id>`, for example `exp/sma-12-2026-10-11-bigger-batch`, where `<id>` is `YYYY-MM-DD-slug`, the experiment directory.
+    The Linear identifier in the branch name is what makes Linear's GitHub integration link the PR to the issue; put it at the start of the PR title too (`SMA-12: ...`).
+    Specs from before Linear use `exp/<id>`, and `devtools/experiments.py list` reads specs from every unmerged `exp/*` branch either way, which is how an experiment that only exists on an open PR still shows up in the registry.
 1. **Before approval.**
     Commit freely: the spec, configs, launchers, small code changes and their tests.
     Run CPU tests and a short smoke job (for example `smoke` mode of a launcher, a few optimizer steps on one node or MIG slice) so the PR carries evidence that the launch works; larger runs wait for approval.
+    Push code changes before asking for approval, since `sync` records the PR head at the moment it sees the approval.
 1. **At approval.**
-    Record the approved PR head as `commit:` (full SHA) in the spec, in a commit that touches only `experiments/<id>/`.
+    `sync` records the approved PR head as `commit:` (full SHA); commit that change, which touches only `experiments/`.
     The jobs run that commit from a checkout that stays at it until the last job, including resumes, has started (see [running-experiments.md](running-experiments.md)).
 1. **After approval.**
-    Commits on the branch may only touch `experiments/<id>/`.
+    Commits on the branch may only touch `experiments/<id>/` (and the registry table).
     Check with `git diff --name-only <commit> HEAD -- . ':!experiments'`, which must print nothing.
-    A code or config change after approval sends the experiment back to `proposed` and needs a new approval.
+    A code or config change after approval sends the experiment back to `proposed` and needs a new approval: move the issue back to Todo first (otherwise `sync` reads the old approval again), then set `status: proposed`, clear `commit:`, and say why in a marked comment.
 1. **Merging.**
     Merge experiment PRs with a merge commit, not squash or rebase, so the recorded `commit` stays in `main`'s history.
     If the code should not land on `main`, ask the captain; the alternative is a records-only PR that adds just `experiments/<id>/`, since GitHub keeps the closed PR's commits reachable at `refs/pull/<n>/head`.
 
+The SMA team's Git automations move a linked issue to In Progress when its PR opens, to In Review on PR review activity, and to Done on merge.
+Done on merge matches the lifecycle, but the first two do not (In Review means results here); `sync` moves the issue back to the spec's state, and setting those two automations to "No action" in the team's workflow settings stops the churn.
+
 ## The spec
 
-Start one with `uv run --no-sync python devtools/experiments.py new <slug>`, which copies [experiments/TEMPLATE.md](../experiments/TEMPLATE.md) to `experiments/<today>-<slug>/README.md`.
+Start one with `uv run --no-sync python devtools/experiments.py new <slug>` (add `--from-linear SMA-12` or `--create-linear`), which copies [experiments/TEMPLATE.md](../experiments/TEMPLATE.md) to `experiments/<today>-<slug>/README.md`.
 The YAML front matter is the machine-readable part and the Markdown body is the record a human reviews.
 
 - `question` is one sentence the result can answer yes or no; the registry table shows it.
+- `linear` is the issue identifier (`SMA-12`), and `branch` must contain it in lower case.
 - `commit`, `config`, `launcher`, `output_root` and `gpu_budget` say exactly what runs, where it writes, and what it costs.
 - `jobs` lists the Slurm jobs whose completion finishes the run, as `{id: <jobid>, arm: <name>, kind: train|eval|judge}`; add evaluation jobs as soon as they are submitted, and when a job fails and is resubmitted, replace it and note the failed id in the Log.
-- `result` is the one-line answer, filled at the `results` stage and shown in the registry.
+- `result` is the one-line answer, filled at the `results` stage and shown in the registry and on the Linear issue.
 
 The body sections are Question and hypothesis, Design (one row per arm with exactly what differs), Run (environment and exact commands), Expected outputs, Evaluation plan (metrics, checkpoints, and the decision rule including known noise), Results, and a dated Log.
 
@@ -74,23 +132,30 @@ Results go in the spec's Results section: lead with the answer to the question, 
 Small figures (PNG or SVG, under about 1 MB each) go in `experiments/<id>/figures/` and small result tables (CSV or JSON, under about 100 KB) in `experiments/<id>/results/`, both committed and linked from the Results section.
 Checkpoints, logs, captions and judge outputs stay under `output_root` on scratch and are referenced by absolute path; never commit them.
 A longer analysis can live in `experiments/<id>/report.md`, linked from the spec.
+The Linear issue does not hold results itself: `sync` posts the one-line `result` with a link to the Results section, and once merged, a link to the record on `main`.
 
 ## The PR
 
-Open the PR with the experiment template, `gh pr create --template experiment.md`, which follows the repository's `pr` skill (Summary, Evidence, Merge Danger) and adds the review checklist.
+Open the PR with the experiment template, `gh pr create --template experiment.md --title "SMA-12: <title>"`, which follows the repository's `pr` skill (Summary, Evidence, Merge Danger) and adds the review checklist.
 Labels: `experiment` on every experiment PR plus the current `exp:<status>` label; `devtools/experiment_labels.sh` creates them once per repository.
 Code PRs that are not experiments use the default template, which is the `pr` skill's.
 
-At each stage change, update the spec, push, swap the label, and leave a one-line PR comment saying what changed (for example "running: jobs 354021-354023 submitted at 9ed8028").
-At the `results` stage the comment asks the captain to review the Results section.
+At each stage change, update the spec, run `sync`, push, swap the label, and leave a one-line PR comment saying what changed (for example "running: jobs 354021-354023 submitted at 9ed8028").
+`sync` posts the matching marked comment on the Linear issue: the proposal with its links, the submitted jobs, "jobs finished", the result with a link to the Results section, and the record on `main` once done.
+At the `results` stage the comments ask the captain to review the Results section.
 
 ## Registry
 
-[experiments/README.md](../experiments/README.md) holds a table of every experiment on the branch it is read from, generated from the specs between the `registry:start` and `registry:end` markers.
+[experiments/README.md](../experiments/README.md) holds a table of every experiment on the branch it is read from, generated from the specs between the `registry:start` and `registry:end` markers, with a link to each Linear issue.
 
-- `uv run --no-sync python devtools/experiments.py list` prints every experiment including unmerged `exp/*` branches (run `git fetch origin` first), with live Slurm job states from `sacct`.
-- `uv run --no-sync python devtools/experiments.py sync` applies the two Slurm-driven transitions to the specs in your worktree and re-renders the table; commit the result.
+- `uv run --no-sync python devtools/experiments.py list` prints every experiment including unmerged `exp/*` branches (run `git fetch origin` first), with live Slurm job states from `sacct` and Linear issue states, and notes which can move.
+- `uv run --no-sync python devtools/experiments.py sync` reads approval from Linear and the PR, applies the two Slurm-driven transitions to the specs in your worktree, mirrors each status to its Linear issue with one marked comment per stage, and re-renders the table; commit the result.
+- `uv run --no-sync python devtools/experiments.py link <id> --issue SMA-12` (or `--create`) links an existing spec to an issue.
+- `uv run --no-sync python devtools/experiments.py adopt SMA-12` and `comment SMA-12` rewrite a captain's issue and post marked comments (see above).
 - `uv run --no-sync python devtools/experiments.py render` re-renders the table after a hand edit.
 - `uv run --no-sync python devtools/experiments.py check` validates every spec and that the table is current; `tests/test_experiments_registry.py` runs it in CI.
 
-On GitHub, `gh pr list --label exp:running` shows the same running set from the PR side.
+Linear is reached through its GraphQL API with the key from `$LINEAR_API_KEY` or `~/.config/linear/api_key` (never commit or print it).
+Without a key or network, `list`, `sync` and `new` skip Linear with a warning and still do their repository and Slurm work; `--no-linear` and `--no-github` skip those steps on purpose.
+
+On GitHub, `gh pr list --label exp:running` shows the same running set from the PR side, and in Linear the SMA board grouped by state shows it from the issue side.

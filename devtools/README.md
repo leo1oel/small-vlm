@@ -15,7 +15,7 @@ Older scripts were removed in the 2026-10-10 cleanup; recover them with `git sho
 
 ## Experiment registry
 
-`experiments.py` lists, validates and refreshes the experiment specs under `experiments/` (`list`, `sync`, `render`, `check`, `new`), and `experiment_labels.sh` creates the GitHub labels of the experiment PR lifecycle; see [docs/experiment-workflow.md](../docs/experiment-workflow.md).
+`experiments.py` lists, validates and refreshes the experiment specs under `experiments/` and mirrors them to their Linear issues through `linear_api.py` (`list`, `sync`, `render`, `check`, `new`, `link`), and `experiment_labels.sh` creates the GitHub labels of the experiment PR lifecycle; see [docs/experiment-workflow.md](../docs/experiment-workflow.md).
 
 ## Key experiments
 

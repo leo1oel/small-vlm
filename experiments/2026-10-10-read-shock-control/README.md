@@ -5,6 +5,7 @@ status: done
 owner: firstmate (svlm-read-shock-verify)
 question: Does blocking text-to-image attention during warmup, which removes the worse-than-blind start of ARM-E transplant runs, change how much Stage-2 uses the image and its final caption quality?
 pr:
+linear: SMA-8
 branch:
 # Scout worktree commit (scratch, not on main): main's rich-markup fix on top of the scout's gate-schedule launcher.
 commit: 9ed802854f74d22bac1e92c3588f8417d4105b21

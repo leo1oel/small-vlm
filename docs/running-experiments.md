@@ -1,6 +1,6 @@
 # Running experiments on Tillicum
 
-This is the practical guide for an agent (or person) who has an approved experiment spec and needs to run it.
+This is the practical guide for an agent (or person) who has an approved experiment spec (its Linear issue is in Approved) and needs to run it.
 The approval and record-keeping side is in [experiment-workflow.md](experiment-workflow.md); this note covers the cluster.
 
 ## Ground rules on the login node
@@ -24,6 +24,7 @@ The approval and record-keeping side is in [experiment-workflow.md](experiment-w
 | Run outputs               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/<campaign>/`                                                                      |
 | Hugging Face cache        | `/gpfs/scrubbed/jiawei/hf`, used offline (`HF_HUB_OFFLINE=1`)                                                                  |
 | CAPEval data              | `/gpfs/scrubbed/jiawei/benchmarks/CAPEval`                                                                                     |
+| Linear API key            | `$LINEAR_API_KEY` or `~/.config/linear/api_key`, read by `devtools/experiments.py`; never commit or print it                   |
 
 A worktree's `.venv` is a symlink to the shared venv, whose editable `vlm` install points at the main checkout.
 So set `PYTHONPATH=$PWD/src:$PWD/devtools` (the launchers do this from `REPO`) to run your own code, and never `uv sync` in a worktree, because that re-points the shared venv for every other worktree.
@@ -36,6 +37,7 @@ MIG timings are not comparable with full-GPU timings, so benchmark compared arms
 ## Launching
 
 1. **Check out the approved commit.**
+    Once the Linear issue is in Approved (or the PR has `exp:approved`), `uv run --no-sync python devtools/experiments.py sync` on the experiment branch records the approved PR head as `commit:`; commit and push that.
     Run from a worktree whose `git rev-parse HEAD` equals the spec's `commit` and whose `git status --porcelain` is empty.
     Leave that checkout untouched until every job, including resubmissions, has started, since jobs import code when they start.
 
@@ -56,10 +58,12 @@ MIG timings are not comparable with full-GPU timings, so benchmark compared arms
     ```
 
     Then add each job to the spec's `jobs:` list, run `uv run --no-sync python devtools/experiments.py sync`, commit, push, and swap the PR label to `exp:running`.
+    `sync` moves the Linear issue to Running and posts the job ids there; run it from the experiment branch's worktree, not the frozen launch checkout, which must stay at `commit`.
 
 ## Monitoring
 
-- `uv run --no-sync python devtools/experiments.py list` shows every experiment with live job states and warns about jobs that ended without completing.
+- `uv run --no-sync python devtools/experiments.py list` shows every experiment with live job states and Linear issue states, and warns about jobs that ended without completing.
+- When `sync` moves a spec to `results`, it also moves the Linear issue to In Review; after evaluating, fill `result:` and the Results section and run `sync` again so the issue gets the one-line result and a link to it.
 - `squeue --me` and `sacct -X -j <ids> --format=JobID,JobName,State,Elapsed,End` give the raw Slurm view.
 - Training logs go to the launcher's `#SBATCH --output` path, usually `<output_root>/logs/<jobid>.out`; the progress bar uses carriage returns, so read it with `tail -c 2000 <log> | tr '\r' '\n'`.
 - Each checkpoint's `trainer_state.json` holds the logged history, and Weights & Biases runs offline into `WANDB_DIR` (the run directory) for a later `wandb sync`.
