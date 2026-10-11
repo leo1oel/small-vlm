@@ -6,19 +6,19 @@ Put new durable knowledge in the matching `docs/` file, and add a line here only
 
 ## Where to look
 
-| Need | Read |
-| --- | --- |
-| Layout, how a run flows, config inheritance | [docs/architecture.md](docs/architecture.md) |
-| Domain terms (ARM-E, transplant, C/P, read shock) | [GLOSSARY.md](GLOSSARY.md) |
-| Running anything on the cluster | [docs/running-experiments.md](docs/running-experiments.md) |
-| Proposing, running and recording an experiment through a PR | [docs/experiment-workflow.md](docs/experiment-workflow.md) |
-| Which experiments exist, are running, or finished | [experiments/README.md](experiments/README.md) and `uv run --no-sync python devtools/experiments.py list` |
-| Launchers, evaluation scripts, probes | [devtools/README.md](devtools/README.md) |
-| Model and trainer invariants that fail silently | [docs/model-invariants.md](docs/model-invariants.md) |
-| Energon loading and data sharp edges | [docs/data-pipeline.md](docs/data-pipeline.md) |
-| CAPEval, COCO-1000 and the lmms-eval harness | [docs/evaluation-harnesses.md](docs/evaluation-harnesses.md) |
-| Installing, lint and test commands | [docs/installation.md](docs/installation.md), [docs/development.md](docs/development.md) |
-| Training speed: throughput flags, measurements, benchmarking | [docs/training-throughput.md](docs/training-throughput.md) |
+| Need                                                         | Read                                                                                                      |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Layout, how a run flows, config inheritance                  | [docs/architecture.md](docs/architecture.md)                                                              |
+| Domain terms (ARM-E, transplant, C/P, read shock)            | [GLOSSARY.md](GLOSSARY.md)                                                                                |
+| Running anything on the cluster                              | [docs/running-experiments.md](docs/running-experiments.md)                                                |
+| Proposing, running and recording an experiment through a PR  | [docs/experiment-workflow.md](docs/experiment-workflow.md)                                                |
+| Which experiments exist, are running, or finished            | [experiments/README.md](experiments/README.md) and `uv run --no-sync python devtools/experiments.py list` |
+| Launchers, evaluation scripts, probes                        | [devtools/README.md](devtools/README.md)                                                                  |
+| Model and trainer invariants that fail silently              | [docs/model-invariants.md](docs/model-invariants.md)                                                      |
+| Energon loading and data sharp edges                         | [docs/data-pipeline.md](docs/data-pipeline.md)                                                            |
+| CAPEval, COCO-1000 and the lmms-eval harness                 | [docs/evaluation-harnesses.md](docs/evaluation-harnesses.md)                                              |
+| Installing, lint and test commands                           | [docs/installation.md](docs/installation.md), [docs/development.md](docs/development.md)                  |
+| Training speed: throughput flags, measurements, benchmarking | [docs/training-throughput.md](docs/training-throughput.md)                                                |
 
 Files removed in the 2026-10-10 cleanup (older configs, launchers, probes) are in tag `pre-cleanup-20261010`; the list is in the appendix of docs/architecture.md.
 

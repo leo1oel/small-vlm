@@ -60,9 +60,9 @@ def test_load_public_data_reads_pinned_piqa_archive(monkeypatch, tmp_path) -> No
     fake = {
         "Salesforce/wikitext": Rows([{"text": "wiki"}]),
         "Rowan/hellaswag": Rows([{"ctx": "ctx", "endings": ["a", "b"], "label": "0"}]),
-        "allenai/ai2_arc": Rows([
-            {"question": "q", "choices": {"label": ["A"], "text": ["a"]}, "answerKey": "A"}
-        ]),
+        "allenai/ai2_arc": Rows(
+            [{"question": "q", "choices": {"label": ["A"], "text": ["a"]}, "answerKey": "A"}]
+        ),
     }
     monkeypatch.setattr("datasets.load_dataset", lambda dataset, *a, **k: fake[dataset])
     _, tasks, provenance = e2.load_public_data(2, 1)

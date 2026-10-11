@@ -11,9 +11,14 @@ def test_allocation_ranking_and_zero_credit():
     result = allocation_stats(
         torch.tensor([1.0, 5.0, 2.0, 3.0, 4.0]), torch.tensor([2.0, 6.0, 1.0, 0.0, 1.0])
     )
-    assert abs(result["teacher_credit_mass_in_top"] - 0.6) < 1e-8
+    credit_mass, effective_fraction = (
+        result["teacher_credit_mass_in_top"],
+        result["effective_token_fraction"],
+    )
+    assert credit_mass is not None and effective_fraction is not None
+    assert abs(credit_mass - 0.6) < 1e-8
     assert result["top_fraction"] == 0.2
-    assert abs(result["effective_token_fraction"] - 225 / 275) < 1e-8
+    assert abs(effective_fraction - 225 / 275) < 1e-8
     assert allocation_stats(torch.ones(5), torch.zeros(5))["teacher_credit_mass_in_top"] is None
 
 

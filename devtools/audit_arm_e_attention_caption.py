@@ -60,8 +60,7 @@ def main() -> None:
     visual_projection_names = tuple(
         name
         for name in ATTENTION_PROJECTIONS
-        if not (shared_text_k and name == "k_proj")
-        and not (shared_text_o and name == "o_proj")
+        if not (shared_text_k and name == "k_proj") and not (shared_text_o and name == "o_proj")
     )
     keys = checkpoint_keys(args.checkpoint)
     visual_attention_keys = sorted(key for key in keys if ".proj_visual." in key)

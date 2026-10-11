@@ -195,8 +195,7 @@ def main() -> None:
     metrics: dict[str, float] = {}
     for condition in condition_rows:
         metrics[f"accuracy/{condition}"] = sum(
-            pred == target
-            for pred, target in zip(predictions[condition], gold, strict=True)
+            pred == target for pred, target in zip(predictions[condition], gold, strict=True)
         ) / len(rows)
         metrics[f"gold_logprob/{condition}"] = sum(gold_logprobs[condition]) / len(rows)
     for control in ("shuffled", "blank"):

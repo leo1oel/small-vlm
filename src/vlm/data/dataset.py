@@ -1284,10 +1284,7 @@ def preprocess_plain(
     # pretrain recipe drops the human text entirely.
     terminal = str(data_args.plain_caption_terminal)
     if terminal not in ("eos", "newline"):
-        raise ValueError(
-            "plain_caption_terminal must be 'eos' or 'newline', "
-            f"got {terminal!r}"
-        )
+        raise ValueError(f"plain_caption_terminal must be 'eos' or 'newline', got {terminal!r}")
     eos_token_id = tokenizer.eos_token_id
     if terminal == "eos" and eos_token_id is None:
         raise ValueError("plain caption EOS supervision requires tokenizer.eos_token_id")

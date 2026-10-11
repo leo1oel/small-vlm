@@ -81,12 +81,8 @@ def evidence_metrics(
     weight = 0.5 * (teacher_probability + null_probability)
     teacher_effect = (teacher_probability * (teacher_real - teacher_null)).sum(-1)
     student_effect = (student_real.exp() * (student_real - student_null)).sum(-1)
-    real_teacher_student_kl = (
-        teacher_probability * (teacher_real - student_real)
-    ).sum(-1)
-    null_teacher_student_kl = (
-        null_probability * (teacher_null - student_null)
-    ).sum(-1)
+    real_teacher_student_kl = (teacher_probability * (teacher_real - student_real)).sum(-1)
+    null_teacher_student_kl = (null_probability * (teacher_null - student_null)).sum(-1)
     intervention_kl = 0.5 * (real_teacher_student_kl + null_teacher_student_kl)
     count = min(max_sensitive_queries, teacher_effect.numel())
     selected = teacher_effect.topk(count).indices.sort().values
@@ -98,10 +94,9 @@ def evidence_metrics(
     teacher_norm = (selected_weight * teacher_evidence.square()).sum(-1).sqrt()
     student_norm = (selected_weight * student_evidence.square()).sum(-1).sqrt()
     cosine = dot / (teacher_norm * student_norm).clamp_min(1e-12)
-    relative_error = (
-        (selected_weight * (student_evidence - teacher_evidence).square()).sum(-1).sqrt()
-        / teacher_norm.clamp_min(1e-12)
-    )
+    relative_error = (selected_weight * (student_evidence - teacher_evidence).square()).sum(
+        -1
+    ).sqrt() / teacher_norm.clamp_min(1e-12)
     target_index = targets.unsqueeze(-1)
     teacher_target = (teacher_real - teacher_null).gather(-1, target_index).squeeze(-1)
     student_target = (student_real - student_null).gather(-1, target_index).squeeze(-1)
@@ -119,9 +114,7 @@ def evidence_metrics(
             / teacher_effect[selected].sum().clamp_min(1e-12)
         ),
         "visual_evidence_cosine": float(cosine.mean()),
-        "visual_evidence_norm_ratio": float(
-            (student_norm / teacher_norm.clamp_min(1e-12)).mean()
-        ),
+        "visual_evidence_norm_ratio": float((student_norm / teacher_norm.clamp_min(1e-12)).mean()),
         "visual_evidence_relative_error": float(relative_error.mean()),
         "visual_evidence_error_closure": float(1.0 - relative_error.mean()),
         "teacher_target_log_probability_delta": float(teacher_target[selected].mean()),
@@ -171,12 +164,8 @@ def main() -> None:
     if args.max_samples < 1 or args.max_target_tokens < 1 or args.max_sensitive_queries < 1:
         raise ValueError("sample, target-token, and sensitive-query limits must be positive")
     conversation_lib.default_conversation = conversation_lib.conv_templates["plain"]
-    teacher, teacher_processor, teacher_info = load_model(
-        str(args.teacher_checkpoint), bf16=True
-    )
-    student, student_processor, student_info = load_model(
-        str(args.student_checkpoint), bf16=True
-    )
+    teacher, teacher_processor, teacher_info = load_model(str(args.teacher_checkpoint), bf16=True)
+    student, student_processor, student_info = load_model(str(args.student_checkpoint), bf16=True)
     # The integrated checkpoint was trained with this masked text read row. Use
     # identical text geometry for the external teacher, as training does.
     teacher.config.plain_caption_read_token = True

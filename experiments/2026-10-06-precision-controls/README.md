@@ -39,12 +39,12 @@ The hypothesis was that this, not the architecture, limited caption quality.
 
 ## Design
 
-| Arm | What differs | Command |
-| --- | --- | --- |
-| control / fp32 | ARM-E attn-copy continued-distill config, fp32 master weights | `sbatch devtools/train_precision_control.slurm control fp32 full` |
-| control / bf16_legacy | same config, legacy bf16 updates | `sbatch devtools/train_precision_control.slurm control bf16_legacy full` |
-| conditional / fp32 | `exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-caption-full`, fp32 | `sbatch devtools/train_precision_control.slurm conditional fp32 full` |
-| conditional / bf16_legacy | conditional config, legacy bf16 updates | `sbatch devtools/train_precision_control.slurm conditional bf16_legacy full` |
+| Arm                       | What differs                                                                        | Command                                                                      |
+| ------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| control / fp32            | ARM-E attn-copy continued-distill config, fp32 master weights                       | `sbatch devtools/train_precision_control.slurm control fp32 full`            |
+| control / bf16_legacy     | same config, legacy bf16 updates                                                    | `sbatch devtools/train_precision_control.slurm control bf16_legacy full`     |
+| conditional / fp32        | `exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-caption-full`, fp32 | `sbatch devtools/train_precision_control.slurm conditional fp32 full`        |
+| conditional / bf16_legacy | conditional config, legacy bf16 updates                                             | `sbatch devtools/train_precision_control.slurm conditional bf16_legacy full` |
 
 All four train 22,667 steps with the same data, seed and schedule; `devtools/train_precision_control.py` selects the storage and audits real optimizer updates (`actual-update-audit.jsonl`, `precision-contract.json` in each run directory).
 
@@ -68,12 +68,12 @@ The judge alone moves C and P by about 1-2 points on identical captions, so only
 
 fp32 storage helps both architectures by a wide margin, far beyond judge noise.
 
-| Arm | Storage | C | P | Captions hitting the 1024 cap |
-| --- | --- | --- | --- | --- |
-| control | fp32 | 41.40 | 39.71 | 61/300 |
-| control | bf16_legacy | 30.20 | 18.34 | 14/300 |
-| conditional | fp32 | 41.63 | 45.94 | 55/300 |
-| conditional | bf16_legacy | 35.28 | 36.22 | 40/300 |
+| Arm         | Storage     | C     | P     | Captions hitting the 1024 cap |
+| ----------- | ----------- | ----- | ----- | ----------------------------- |
+| control     | fp32        | 41.40 | 39.71 | 61/300                        |
+| control     | bf16_legacy | 30.20 | 18.34 | 14/300                        |
+| conditional | fp32        | 41.63 | 45.94 | 55/300                        |
+| conditional | bf16_legacy | 35.28 | 36.22 | 40/300                        |
 
 Caveat: about 20% of fp32 captions hit the 1024-token cap, so their 1024 numbers understate a 2048-token evaluation; a 2048 rerun is the open follow-up.
 Numbers, per-category tables and method: section "Precision-control results already available" of `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-fp32-caption-verdict/report.md`.

@@ -12,7 +12,9 @@ def _load(name: str) -> dict:
 def test_e4_sources_inherit_arm_e_reference_without_arm_c_names() -> None:
     for case in ("cc12m", "dcvlm-subset", "equal-mixture"):
         config = _load(f"exp-e4-data-{case}.yaml")
-        assert config["defaults"][0] == "exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1"
+        assert (
+            config["defaults"][0] == "exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1"
+        )
         assert "arm-c" not in config["trainer"]["run_name"]
 
 

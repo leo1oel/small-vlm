@@ -1028,15 +1028,11 @@ def load_caption_token_overrides(path: str | None) -> dict[str, list[int]]:
             if row.get("target_key") is not None:
                 keys.append(f"target:{row['target_key']}")
             if not keys:
-                raise ValueError(
-                    f"{source}:{line_number} has neither sample_id nor target_key"
-                )
+                raise ValueError(f"{source}:{line_number} has neither sample_id nor target_key")
             for key in keys:
                 previous = overrides.get(key)
                 if previous is not None and previous != token_ids:
-                    raise ValueError(
-                        f"{source}:{line_number} maps {key} to conflicting snapshots"
-                    )
+                    raise ValueError(f"{source}:{line_number} maps {key} to conflicting snapshots")
                 overrides[key] = token_ids
     if not overrides:
         raise ValueError(f"caption token override snapshot is empty: {source}")

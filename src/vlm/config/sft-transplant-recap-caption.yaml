@@ -69,7 +69,8 @@ trainer:
   save_steps: 1000
   save_total_limit: null
   save_only_model: false
-  milestone_save_steps: [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
+  milestone_save_steps:
+    [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
   logging_steps: 1
   include_num_input_tokens_seen: non_padding
   report_to: wandb

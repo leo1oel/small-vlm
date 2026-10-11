@@ -1,5 +1,6 @@
 import json
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 import torch
@@ -918,7 +919,7 @@ def test_accumulation_window_counts_valid_tokens() -> None:
 
 
 def test_resume_manifest_rejects_changed_objective(tmp_path) -> None:
-    expected = {
+    expected: dict[str, Any] = {
         "source": "qwen",
         "direction_weight": 1.0,
         "training_contract": {"max_steps": 1000, "gradient_accumulation_steps": 2},
@@ -940,7 +941,7 @@ def test_resume_manifest_rejects_changed_objective(tmp_path) -> None:
 
 
 def test_resume_manifest_rejects_changed_layerwise_contract(tmp_path) -> None:
-    expected = {
+    expected: dict[str, Any] = {
         "source": "qwen",
         "layerwise_distillation": {
             "weight": 0.2,
@@ -1565,7 +1566,8 @@ def test_lora_checkpoint_round_trip_and_transplant_contract(tmp_path) -> None:
     # It must round-trip for resume but be ignored by Stage-1 -> VLM transplant.
     source.layerwise_projection = nn.Sequential(nn.RMSNorm(1024), nn.Linear(1024, 8))
     with torch.no_grad():
-        for module in source.model._visual_routed_modules:
+        routed: list[nn.Module] = source.model._visual_routed_modules
+        for module in routed:
             module.lora_B.weight.normal_()
     save_file(source.state_dict(), tmp_path / "model.safetensors")
     manifest = {
@@ -2028,7 +2030,7 @@ def test_arm_c_copy_lora_adds_zero_init_qk_adapters_only(monkeypatch) -> None:
         lora_targets=["q_proj", "k_proj"],
     )
     layer = model.model.layers[0]
-    routed = model.model._visual_routed_modules
+    routed: list[nn.Module] = model.model._visual_routed_modules
     assert routed == [layer.self_attn.q_proj, layer.self_attn.k_proj]
     assert all(module.lora_scaling == 4.0 for module in routed)
     assert all(torch.count_nonzero(module.lora_B.weight) == 0 for module in routed)
@@ -2380,7 +2382,7 @@ def test_arm_lora_is_zero_init_routed_and_trains_only_adapters(monkeypatch) -> N
         lora_alpha=2,
         lora_use_rslora=True,
     )
-    routed = model.model._visual_routed_modules
+    routed: list[nn.Module] = model.model._visual_routed_modules
     assert len(routed) == 7
     assert all(module.lora_scaling == 1.0 for module in routed)
     assert all(torch.count_nonzero(module.lora_B.weight) == 0 for module in routed)

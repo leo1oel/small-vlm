@@ -6,6 +6,7 @@ must cast explicitly.
 """
 
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 import torch
@@ -46,7 +47,7 @@ def test_full_trainable_mixed_storage_trains(name):
     model = model.to(torch.bfloat16).train()
     args = SimpleNamespace(bf16=True, fp16=False, deepspeed=None, fsdp=[])
     assert prepare_trainable_parameter_precision(model, args) > 0
-    data = batch()
+    data: dict[str, Any] = batch()
     data["images"] = [image.to(torch.bfloat16) for image in data["images"]]
     with torch.autocast("cpu", dtype=torch.bfloat16):
         loss = model(**data).loss

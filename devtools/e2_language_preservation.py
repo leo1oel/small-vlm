@@ -152,9 +152,7 @@ def load_public_data(
     from datasets import load_dataset
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(
-        BASE_SOURCE, revision=BASE_REVISION, local_files_only=True
-    )
+    tok = AutoTokenizer.from_pretrained(BASE_SOURCE, revision=BASE_REVISION, local_files_only=True)
     provenance: dict[str, str] = {}
     wiki = load_dataset(
         "Salesforce/wikitext",
@@ -165,8 +163,7 @@ def load_public_data(
     text = "\n\n".join(row["text"] for row in wiki if row["text"].strip())
     ppl_ids = tok(text, add_special_tokens=False).input_ids[:max_ppl_tokens]
     provenance["ppl"] = (
-        "Salesforce/wikitext:wikitext-2-raw-v1:test@"
-        + DATASET_REVISIONS["Salesforce/wikitext"]
+        "Salesforce/wikitext:wikitext-2-raw-v1:test@" + DATASET_REVISIONS["Salesforce/wikitext"]
     )
 
     tasks: dict[str, list[dict[str, Any]]] = {}
@@ -190,9 +187,7 @@ def load_public_data(
                     {"context": row["question"], "choices": row["choices"]["text"], "label": answer}
                 )
         tasks[name] = rows
-        provenance[name] = (
-            f"{dataset}:{config or 'default'}:{split}@{revision};first-{len(rows)}"
-        )
+        provenance[name] = f"{dataset}:{config or 'default'}:{split}@{revision};first-{len(rows)}"
 
     # datasets>=4 no longer executes the upstream ybisk/piqa dataset script.
     # Read the official pinned archive directly instead of silently substituting a mirror.
@@ -215,9 +210,7 @@ def load_public_data(
         for raw, label in zip(examples[:task_limit], labels[:task_limit], strict=True)
         for row in [json.loads(raw)]
     ]
-    provenance["piqa"] = (
-        f"{PIQA_URL}@sha256:{PIQA_SHA256};validation;first-{len(tasks['piqa'])}"
-    )
+    provenance["piqa"] = f"{PIQA_URL}@sha256:{PIQA_SHA256};validation;first-{len(tasks['piqa'])}"
     return ppl_ids, tasks, provenance
 
 

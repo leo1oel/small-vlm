@@ -173,9 +173,7 @@ def main() -> None:
     units = list(iter_jsonl(str(prepared_path)))
     expected_images = args.limit or 300
     if len(units) != expected_images:
-        raise ValueError(
-            f"expected {expected_images} prepared CAPEval images, found {len(units)}"
-        )
+        raise ValueError(f"expected {expected_images} prepared CAPEval images, found {len(units)}")
     expected_items = sum(len(unit["checklist_items"]) for unit in units)
     if not args.limit and expected_items != 14_965:
         raise ValueError(f"expected 14965 checklist items, found {expected_items}")
@@ -269,7 +267,10 @@ def main() -> None:
                         record = future.result()
                     except Exception as error:  # Keep successful work resumable.
                         failures.append((unit["image_id"], repr(error)))
-                        print(f"[{completed}/{len(todo)}] ERROR {unit['image_id']}: {error}", flush=True)
+                        print(
+                            f"[{completed}/{len(todo)}] ERROR {unit['image_id']}: {error}",
+                            flush=True,
+                        )
                         continue
                     sink.write(json.dumps(record, ensure_ascii=False) + "\n")
                     sink.flush()

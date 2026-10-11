@@ -160,9 +160,7 @@ def vision_distill_optimizer_groups(model: torch.nn.Module, args: Any) -> list[d
             use_decay = ident not in no_decay_ids
         else:
             use_decay = (
-                name in decay
-                and not name.endswith("bias")
-                and name != "layerwise_alignment_logits"
+                name in decay and not name.endswith("bias") and name != "layerwise_alignment_logits"
             )
         groups.setdefault((component, use_decay), []).append(parameter)
     expected = {id(p) for p in model.parameters() if p.requires_grad}

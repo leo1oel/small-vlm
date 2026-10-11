@@ -305,9 +305,10 @@ def _token_layout(mask: torch.Tensor) -> tuple[list[int], torch.Tensor]:
     if any(count == 0 for count in counts):
         raise ValueError(f"every sample needs visual tokens, got {counts}")
     maximum = max(counts)
-    valid = torch.arange(maximum, device=mask.device)[None] < torch.tensor(
-        counts, device=mask.device
-    )[:, None]
+    valid = (
+        torch.arange(maximum, device=mask.device)[None]
+        < torch.tensor(counts, device=mask.device)[:, None]
+    )
     return counts, valid
 
 
@@ -520,11 +521,7 @@ class HFEncoderBackedAdapter:
                 if spec.adapter == "llava"
                 else "Qwen2.5-VL vision-transformer features after spatial patch merging"
             ),
-            "decoder": (
-                "Vicuna/Llama decoder"
-                if spec.adapter == "llava"
-                else "Qwen2.5 decoder"
-            ),
+            "decoder": ("Vicuna/Llama decoder" if spec.adapter == "llava" else "Qwen2.5 decoder"),
             "vision_encoder_layers_probed": False,
         }
 
@@ -548,7 +545,9 @@ class HFEncoderBackedAdapter:
         image_mask = encoded["input_ids"].eq(self.image_token_id)
         counts = image_mask.sum(1)
         if torch.any(counts == 0):
-            raise RuntimeError(f"image processor emitted empty decoder visual slots: {counts.tolist()}")
+            raise RuntimeError(
+                f"image processor emitted empty decoder visual slots: {counts.tolist()}"
+            )
         return encoded, image_mask
 
 
@@ -854,8 +853,7 @@ class NativeTokenBackbone:
             for key, value in encoded.items()
         }
         encoded["image_patches"] = patches.to(
-            self.device,
-            dtype=self.model.model.vision_embed_tokens.weight.dtype
+            self.device, dtype=self.model.model.vision_embed_tokens.weight.dtype
         )
         image_mask = encoded["input_ids"].eq(self.model.config.image_token_id)
         counts = image_mask.sum(1)

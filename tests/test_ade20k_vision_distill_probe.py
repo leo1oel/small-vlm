@@ -36,6 +36,8 @@ def test_dynamic_tokens_to_map_excludes_right_padding():
 
 def test_clip_teacher_features_normalizes_and_removes_cls():
     class Vision(torch.nn.Module):
+        pixel_values: torch.Tensor | None = None
+
         def forward(self, pixel_values, return_dict):
             assert return_dict
             self.pixel_values = pixel_values

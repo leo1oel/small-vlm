@@ -21,12 +21,13 @@ def main() -> None:
     manifest_path = output / "manifest.json"
     if manifest_path.is_file():
         manifest = json.loads(manifest_path.read_text())
-        if manifest.get("dataset_revision") == DATASET_REVISION and len(manifest.get("rows", [])) == 300:
+        if (
+            manifest.get("dataset_revision") == DATASET_REVISION
+            and len(manifest.get("rows", [])) == 300
+        ):
             return
 
-    dataset = load_dataset(
-        "lmms-lab-eval/MMVP", revision=DATASET_REVISION, split="train"
-    )
+    dataset = load_dataset("lmms-lab-eval/MMVP", revision=DATASET_REVISION, split="train")
     temporary = output.with_name(f"{output.name}.tmp-{os.getpid()}")
     temporary.mkdir(parents=True, exist_ok=False)
     rows = []

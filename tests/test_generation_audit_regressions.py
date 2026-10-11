@@ -88,7 +88,7 @@ def test_actual_sampler_returns_oracle_clean_prediction_without_extra_calls(step
         device=torch.device("cpu"),
         dtype=torch.float32,
         _gen_patch_dim=lambda: 3,
-        get_input_embeddings=lambda: (lambda ids: torch.ones(*ids.shape, 3)),
+        get_input_embeddings=lambda: lambda ids: torch.ones(*ids.shape, 3),
         _gen_embed=lambda patches, _: patches,
         gen_t_embed=lambda t: torch.zeros(len(t), 3),
         _set_visual_mask=lambda _: None,

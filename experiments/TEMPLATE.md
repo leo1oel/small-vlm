@@ -28,9 +28,9 @@ Name the earlier result or report this builds on.
 
 ## Design
 
-| Arm | What differs | Command or overrides |
-| --- | --- | --- |
-| baseline | nothing | `sbatch devtools/....slurm baseline full` |
+| Arm      | What differs | Command or overrides                      |
+| -------- | ------------ | ----------------------------------------- |
+| baseline | nothing      | `sbatch devtools/....slurm baseline full` |
 
 Everything not in this table is held fixed: data, seed, schedule, environment, evaluation.
 Say why the step budget is enough to answer the question.

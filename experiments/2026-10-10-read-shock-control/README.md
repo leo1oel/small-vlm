@@ -37,11 +37,11 @@ Part 1 checks the initial penalty at scale; Part 2 (this training run) checks wh
 
 ## Design
 
-| Arm | Text-to-image gate schedule | Command |
-| --- | --- | --- |
-| baseline | open from step 0 | `sbatch devtools/train_read_shock_control.slurm baseline` |
-| delayed | 0 for the 681 warmup steps, then 1 | `sbatch devtools/train_read_shock_control.slurm delayed` |
-| ramp | 0 for 681 steps, then a log ramp from 1e-14 to 1 over 1,000 steps | `RAMP_STEPS=1000 RAMP_SHAPE=log RAMP_START_GATE=1e-14 sbatch devtools/train_read_shock_control.slurm ramp` |
+| Arm      | Text-to-image gate schedule                                       | Command                                                                                                    |
+| -------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| baseline | open from step 0                                                  | `sbatch devtools/train_read_shock_control.slurm baseline`                                                  |
+| delayed  | 0 for the 681 warmup steps, then 1                                | `sbatch devtools/train_read_shock_control.slurm delayed`                                                   |
+| ramp     | 0 for 681 steps, then a log ramp from 1e-14 to 1 over 1,000 steps | `RAMP_STEPS=1000 RAMP_SHAPE=log RAMP_START_GATE=1e-14 sbatch devtools/train_read_shock_control.slurm ramp` |
 
 All arms use the production config with a complete 10,000-step cosine schedule and the production 681-step linear warmup, the same data, seed and environment; each run directory records its schedule in `read-shock-schedule.json`.
 Milestone checkpoints are kept at 0, 100, 250, 500, 681, 750, 1000, 1500, 2000, 3000, 5000, 7500 and 10000.
@@ -84,11 +84,11 @@ Every Stage-2 init starts worse than blind: ARM-E from CC12M +7.72, from DCVLM +
 **Part 2, matched 10k-step arms.**
 The hard delayed switch moves the shock rather than removing it (CE 2.06 to 10.34 at step 682, recovered in about 8 steps); the ramp arm never spikes.
 
-| Arm | Caption CE with image, step 10000 | Shuffled-image gap (image-specific use) | Text-only gap | COCO1000 NLL / shuffle gap | CAPEval C | CAPEval P | Yes-rate change vs baseline |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 1.527 | +0.184 | +0.125 | 5.411 / +0.509 | 40.37 | 34.83 | - |
-| delayed | 1.525 | +0.176 (-4%) | +0.108 | 5.462 / +0.498 | 38.46 | 36.25 | -0.12 [-0.83, +0.57] |
-| ramp | 1.531 | +0.155 (-15%) | +0.089 | 5.449 / +0.451 | 37.33 | 34.60 | -1.14 [-1.86, -0.43] |
+| Arm      | Caption CE with image, step 10000 | Shuffled-image gap (image-specific use) | Text-only gap | COCO1000 NLL / shuffle gap | CAPEval C | CAPEval P | Yes-rate change vs baseline |
+| -------- | --------------------------------- | --------------------------------------- | ------------- | -------------------------- | --------- | --------- | --------------------------- |
+| baseline | 1.527                             | +0.184                                  | +0.125        | 5.411 / +0.509             | 40.37     | 34.83     | -                           |
+| delayed  | 1.525                             | +0.176 (-4%)                            | +0.108        | 5.462 / +0.498             | 38.46     | 36.25     | -0.12 [-0.83, +0.57]        |
+| ramp     | 1.531                             | +0.155 (-15%)                           | +0.089        | 5.449 / +0.451             | 37.33     | 34.60     | -1.14 [-1.86, -0.43]        |
 
 Gaps are nats/token on the 256-image set; the ramp's shuffled-gap drop is -0.028 [-0.030, -0.026] paired over images.
 CAPEval is 300 images, greedy, 2048-token cap, gpt-5.4 judge; ramp minus baseline coverage is -3.0 [-5.5, -0.5], and delayed is within noise on C and P.

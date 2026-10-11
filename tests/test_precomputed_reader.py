@@ -143,13 +143,16 @@ def test_final_text_kv_uses_normalized_final_source_not_current_image_rows(monke
     actual = model(**data)
     expected = reference(**data)
     assert not torch.allclose(actual.logits, expected.logits, atol=1e-6, rtol=1e-5)
-    for index, (layer, old) in enumerate(zip(model.model.layers, reference.model.layers, strict=True)):
+    for index, (layer, old) in enumerate(
+        zip(model.model.layers, reference.model.layers, strict=True)
+    ):
         attn = layer.self_attn
         source = attn._source_precomputed_state
         torch.testing.assert_close(source, old.self_attn._source_precomputed_state)
         normalized = attn._source_cross_layer_norm[0](source)
         for name in ("k_proj", "v_proj"):
             torch.testing.assert_close(captured[index, name], normalized)
+    source = model.model.layers[-1].self_attn._source_precomputed_state
     source.retain_grad()
     actual.loss.backward()
     assert source.grad is not None and source.grad.abs().sum() > 0

@@ -25,14 +25,14 @@ stateDiagram-v2
 
 The `status:` field in the spec and the `exp:*` label on the PR always say the same thing.
 
-| Status | Who moves it there | PR label | What is true |
-| --- | --- | --- | --- |
-| `proposed` | agent | `exp:proposed` | Spec, config and launcher are on the branch with smoke evidence; nothing big has run. |
-| `approved` | captain | `exp:approved` | The captain approved running the PR head; the agent records that SHA as `commit`. |
-| `running` | `devtools/experiments.py sync` | `exp:running` | The jobs in `jobs:` are submitted. |
-| `results` | `devtools/experiments.py sync` | `exp:results` | Every listed job completed; the agent evaluates, writes Results, and asks for review. |
-| `done` | agent, after merge | none (merged) | The record is on `main`. |
-| `abandoned` | agent or captain | none (closed) | Stopped; the Log says why. |
+| Status      | Who moves it there             | PR label       | What is true                                                                          |
+| ----------- | ------------------------------ | -------------- | ------------------------------------------------------------------------------------- |
+| `proposed`  | agent                          | `exp:proposed` | Spec, config and launcher are on the branch with smoke evidence; nothing big has run. |
+| `approved`  | captain                        | `exp:approved` | The captain approved running the PR head; the agent records that SHA as `commit`.     |
+| `running`   | `devtools/experiments.py sync` | `exp:running`  | The jobs in `jobs:` are submitted.                                                    |
+| `results`   | `devtools/experiments.py sync` | `exp:results`  | Every listed job completed; the agent evaluates, writes Results, and asks for review. |
+| `done`      | agent, after merge             | none (merged)  | The record is on `main`.                                                              |
+| `abandoned` | agent or captain               | none (closed)  | Stopped; the Log says why.                                                            |
 
 Approval is the captain adding the `exp:approved` label or commenting "approved" on the PR.
 Because the PRs are opened from the captain's own GitHub account, GitHub's Approve button is not available, so an agent never applies `exp:approved` itself and never treats its own messages as approval.

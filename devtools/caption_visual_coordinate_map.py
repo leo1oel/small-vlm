@@ -459,10 +459,7 @@ class ReadTransformHooks:
                 return args, kwargs
             restored = replace_rows(hidden, native, self.image_mask)
             error = float(
-                (restored[self.image_mask] - native[self.image_mask])
-                .detach()
-                .abs()
-                .max()
+                (restored[self.image_mask] - native[self.image_mask]).detach().abs().max()
             )
             self.max_raw_replay_error = max(self.max_raw_replay_error, error)
             if "hidden_states" in kwargs:
@@ -480,12 +477,7 @@ class ReadTransformHooks:
                 raise RuntimeError("attention did not receive hidden states")
             if hidden.shape[:2] != self.image_mask.shape:
                 return
-            error = float(
-                (hidden[self.image_mask] - native[self.image_mask])
-                .detach()
-                .abs()
-                .max()
-            )
+            error = float((hidden[self.image_mask] - native[self.image_mask]).detach().abs().max())
             self.max_attention_input_replay_error = max(
                 self.max_attention_input_replay_error, error
             )
@@ -617,9 +609,7 @@ def summarize_nll(rows: list[dict[str, Any]]) -> dict[str, Any]:
                 "shuffled": shuffled,
                 "shuffled_minus_correct": shuffled - correct,
             }
-            blank_values = [
-                row["nll"][metric] for row in selected if row["condition"] == "blank"
-            ]
+            blank_values = [row["nll"][metric] for row in selected if row["condition"] == "blank"]
             if blank_values:
                 blank = mean(blank_values)
                 result[variant][metric].update(

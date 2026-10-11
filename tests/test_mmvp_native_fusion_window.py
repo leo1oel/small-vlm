@@ -61,9 +61,7 @@ def test_bool_mask_removes_only_text_query_to_image_key_edges():
 
 
 def test_additive_mask_supports_broadcast_batch_without_other_changes():
-    base = torch.where(
-        torch.ones(4, 4, dtype=torch.bool).tril()[None, None], 0.0, float("-inf")
-    )
+    base = torch.where(torch.ones(4, 4, dtype=torch.bool).tril()[None, None], 0.0, float("-inf"))
     image = torch.tensor([[1, 0, 0, 0], [1, 0, 0, 0]], dtype=torch.bool)
     valid = torch.ones_like(image)
     changed, count, kind = fusion.remove_text_to_image_edges(base, image, valid)

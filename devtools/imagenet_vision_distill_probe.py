@@ -279,13 +279,9 @@ def lm_image_layer_representations(model, prompt_ids, shared, capture):
     valid = shared["pixel_attention_mask"].bool()
     if model.model.vision_model is None:
         media = {
-            "images": [
-                row[mask]
-                for row, mask in zip(shared["pixel_patches"], valid, strict=True)
-            ],
+            "images": [row[mask] for row, mask in zip(shared["pixel_patches"], valid, strict=True)],
             "image_position_ids": [
-                row[mask]
-                for row, mask in zip(shared["image_position_ids"], valid, strict=True)
+                row[mask] for row, mask in zip(shared["image_position_ids"], valid, strict=True)
             ],
         }
     else:
@@ -314,9 +310,7 @@ def lm_image_layer_representations(model, prompt_ids, shared, capture):
     for layer, raw in enumerate(capture.layers, 1):
         assert raw is not None
         normalized = (
-            output.last_hidden_state
-            if layer == len(capture.layers)
-            else model.model.norm(raw)
+            output.last_hidden_state if layer == len(capture.layers) else model.model.norm(raw)
         )
         tokens, token_valid = _padded_image_rows(normalized, prepared.image_mask)
         if common_valid is None:
@@ -336,7 +330,9 @@ def resolve_probe_checkpoint(checkpoint: Path):
 
     config_path = checkpoint / "config.json"
     if not config_path.is_file():
-        raise FileNotFoundError(f"checkpoint has no probe-compatible manifest or config: {checkpoint}")
+        raise FileNotFoundError(
+            f"checkpoint has no probe-compatible manifest or config: {checkpoint}"
+        )
     vlm_config = json.loads(config_path.read_text())
     if bool(vlm_config.get("native_image_rope")) and not bool(
         vlm_config.get("vision_distill_transplant_applied")
@@ -351,7 +347,9 @@ def resolve_probe_checkpoint(checkpoint: Path):
     else:
         armc_checkpoint = (vlm_config.get("vision_config") or {}).get("armc_checkpoint")
         if not armc_checkpoint:
-            raise ValueError("caption VLM is neither integrated-native nor backed by an ARM-C encoder")
+            raise ValueError(
+                "caption VLM is neither integrated-native nor backed by an ARM-C encoder"
+            )
         manifest_path = Path(armc_checkpoint) / "vision_distill_config.json"
         kind = "external_armc_caption_vlm"
     if not manifest_path.is_file():
@@ -531,9 +529,7 @@ def main():
         if args.all_lm_image_layers
         else ()
     )
-    layerwise_representations = (
-        native_layerwise_representations or lm_layerwise_representations
-    )
+    layerwise_representations = native_layerwise_representations or lm_layerwise_representations
     representations = (
         layerwise_representations
         if layerwise_representations
@@ -576,7 +572,9 @@ def main():
     prompt_ids = None
     if direct_native_vlm:
         if set(representations) != {"native_hidden"}:
-            parser.error("a direct native VLM currently supports only --representations native_hidden")
+            parser.error(
+                "a direct native VLM currently supports only --representations native_hidden"
+            )
         from attention_bridge_common import load_direct_native_vlm
 
         student, prompt_ids = load_direct_native_vlm(str(checkpoint), device)
@@ -611,12 +609,8 @@ def main():
             teacher_dim=manifest["teacher_dim"],
             num_source_layers=manifest["num_source_layers"],
             arm=manifest.get("arm", "A"),
-            visual_attention_initialization=manifest.get(
-                "visual_attention_initialization", "copy"
-            ),
-            visual_attention_train_norms=bool(
-                manifest.get("visual_attention_train_norms", False)
-            ),
+            visual_attention_initialization=manifest.get("visual_attention_initialization", "copy"),
+            visual_attention_train_norms=bool(manifest.get("visual_attention_train_norms", False)),
             visual_attention_shared_text_q=bool(
                 manifest.get("visual_attention_shared_text_q", False)
             ),
@@ -667,12 +661,11 @@ def main():
     representation_dims = {
         "teacher_dense": int(manifest["teacher_dim"]),
         "student_projected": int(manifest["teacher_dim"]),
-        "native_hidden": int(vlm_config["hidden_size"] if direct_native_vlm else config.hidden_size),
+        "native_hidden": int(
+            vlm_config["hidden_size"] if direct_native_vlm else config.hidden_size
+        ),
         **{name: int(config.hidden_size) for name in native_layerwise_representations},
-        **{
-            name: int(vlm_config["hidden_size"])
-            for name in lm_layerwise_representations
-        },
+        **{name: int(vlm_config["hidden_size"]) for name in lm_layerwise_representations},
     }
     raw_heads = AttentiveProbeHeads(representations, args.seed, dimensions=representation_dims).to(
         device

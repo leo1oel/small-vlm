@@ -57,7 +57,8 @@ trainer:
   max_steps: 221020
   visual_distill_weight: 1.0
   save_steps: 40000
-  milestone_save_steps: [0, 1000, 5000, 10000, 20700, 60000, 120000, 180000, 221020]
+  milestone_save_steps:
+    [0, 1000, 5000, 10000, 20700, 60000, 120000, 180000, 221020]
   save_total_limit: 14
   run_name: e1-joint-attention-lambda1
   output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/e1234-completion-20260923/e1-lambda1

@@ -247,6 +247,12 @@ include = ["src", "tests", "devtools"]
 # intentionally tolerated there. The shipped code under src/ and the tests under tests/
 # stay type-checked.
 exclude = ["devtools", "**/node_modules", "**/__pycache__", "**/.venv"]
+# Mirror pytest's import paths for tests/: rootdir-relative `prepend` import mode puts
+# tests/ itself on sys.path (sibling helpers such as `from test_caption_structure import`)
+# and `[tool.pytest.ini_options] pythonpath` adds the repo root and devtools/.
+executionEnvironments = [
+    { root = "tests", extraPaths = ["tests", ".", "devtools"] },
+]
 # By default BasedPyright is very strict, so you almost certainly want to disable
 # some of the rules.
 # First, these turn off warnings about (yes) how you ignore warnings:
@@ -319,8 +325,10 @@ reportUnnecessaryComparison = false
 # rewritten in place. The entries below are real identifiers / domain abbreviations in
 # the research scripts and tests (e.g. `ans`=answer tokens, `te`=train/test split,
 # `nd`=num-depths, `mot`=mixture-of-transformers, `arange`=torch.arange) that codespell
-# would otherwise "correct" (ans->and, nd->And, ...) and corrupt. Case-insensitive.
-ignore-words-list = "afile,ans,arange,ist,mot,nd,oce,strat,te"
+# would otherwise "correct" (ans->and, nd->And, ...) and corrupt. `nce` is
+# noise-contrastive estimation (InfoNCE) and `disjointness` is the set-theory term
+# (codespell would rewrite it to the unrelated `disjointedness`). Case-insensitive.
+ignore-words-list = "afile,ans,arange,disjointness,ist,mot,nce,nd,oce,strat,te"
 # skip = "foo.py,bar.py"
 
 [tool.typos.default.extend-words]
@@ -336,6 +344,8 @@ ignore-words-list = "afile,ans,arange,ist,mot,nd,oce,strat,te"
 # distill comments; typos would "correct" it to `meant`.
 # `nce` (noise-contrastive estimation) is part of removed config names that
 # docs/architecture.md lists.
+# `thw` is the temporal/height/width grid of Qwen-style M-RoPE (`get_thw_indexes`), and
+# `BA` is the LoRA low-rank update product (B @ A) in the arm-lora config comments.
 oce = "oce"
 Nd = "Nd"
 pn = "pn"
@@ -347,6 +357,8 @@ arange = "arange"
 mis = "mis"
 meaned = "meaned"
 nce = "nce"
+thw = "thw"
+BA = "BA"
 
 [tool.pytest.ini_options]
 python_files = ["*.py"]
@@ -359,5 +371,10 @@ testpaths = ["src", "tests"]
 # groups) and raises ImportError at import time, so it must be skipped during
 # collection.
 addopts = "--ignore=src/vlm/inference/lmms_eval.py"
+# Tests import devtools/ research scripts both as top-level modules (`from
+# caption_fact_path import ...`) and through the repo root (`from devtools.e6_caption_cuts
+# import ...`). Put both on sys.path for every test instead of relying on another test
+# module having inserted them first, which made those files fail when run alone.
+pythonpath = [".", "devtools"]
 norecursedirs = []
 filterwarnings = []

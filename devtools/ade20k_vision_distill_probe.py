@@ -359,12 +359,8 @@ def main():
             teacher_dim=manifest["teacher_dim"],
             num_source_layers=manifest["num_source_layers"],
             arm=manifest.get("arm", "A"),
-            visual_attention_initialization=manifest.get(
-                "visual_attention_initialization", "copy"
-            ),
-            visual_attention_train_norms=bool(
-                manifest.get("visual_attention_train_norms", False)
-            ),
+            visual_attention_initialization=manifest.get("visual_attention_initialization", "copy"),
+            visual_attention_train_norms=bool(manifest.get("visual_attention_train_norms", False)),
             visual_attention_shared_text_q=bool(
                 manifest.get("visual_attention_shared_text_q", False)
             ),

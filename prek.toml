@@ -75,7 +75,10 @@ hooks = [
             "mdformat-gfm",
             "mdformat-black",
             "mdformat-mkdocs",
-            "mdformat-footnote"
+            "mdformat-footnote",
+            # Keeps YAML front matter (.agents/skills/*/SKILL.md) intact; without it
+            # mdformat rewrites the leading `---` block into a thematic break.
+            "mdformat-frontmatter"
         ]
     }
 ]

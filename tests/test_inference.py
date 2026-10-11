@@ -428,7 +428,7 @@ def test_reverse_native_alignment_is_caption_only_and_trains_shared_text_path(
             self.register_buffer("projection", torch.randn(PATCH_DIM, hidden_size))
 
         @torch.no_grad()
-        def encode_raw_native_pooled(self, images: list[torch.Tensor], positions: Any):
+        def encode_raw_native_pooled(self, images: list[Any], positions: Any):
             assert len(images) == len(positions)
             pooled = torch.stack([image.float().mean(0) for image in images])
             return torch.nn.functional.normalize(pooled @ self.projection.float(), dim=-1)

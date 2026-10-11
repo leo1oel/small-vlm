@@ -143,9 +143,10 @@ def benchmark_model(
     model_timer = ModuleCudaTimer(model, record_query_length=True)
     connector_timer = ModuleCudaTimer(model.model.connector)
     backbone_timer = ModuleCudaTimer(model.model, record_query_length=True)
-    has_preparation = bool(getattr(model.config, "shared_image_preparation", False)) or str(
-        getattr(model.config, "source_conditional_precomputed_source", "none")
-    ) != "none"
+    has_preparation = (
+        bool(getattr(model.config, "shared_image_preparation", False))
+        or str(getattr(model.config, "source_conditional_precomputed_source", "none")) != "none"
+    )
     old_min_new_tokens = model.generation_config.min_new_tokens
     model.generation_config.min_new_tokens = max_new_tokens
     parameter_count = sum(parameter.numel() for parameter in model.parameters())

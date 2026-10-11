@@ -44,7 +44,9 @@ def main() -> None:
     )
     conv_mode = resolve_conv_mode(model.config, pretrained=str(args.checkpoint))
     if conv_mode != "plain":
-        raise ValueError(f"caption checkpoint must use its trained plain template, got {conv_mode!r}")
+        raise ValueError(
+            f"caption checkpoint must use its trained plain template, got {conv_mode!r}"
+        )
     if str(getattr(model.config, "cross_modal_mask_mode", "")) != "image_encoder":
         raise ValueError("caption checkpoint must preserve image_encoder attention")
     if list(getattr(model.config, "vision_distill_transplant_mrope_section", [])) != [24, 20, 20]:
@@ -105,7 +107,9 @@ def main() -> None:
         )
 
     font_path = Path("/usr/share/fonts/dejavu/DejaVuSans.ttf")
-    font = ImageFont.truetype(str(font_path), 15) if font_path.exists() else ImageFont.load_default()
+    font = (
+        ImageFont.truetype(str(font_path), 15) if font_path.exists() else ImageFont.load_default()
+    )
     width, image_height, text_height = 480, 320, 150
     canvas = Image.new("RGB", (width * 2, (image_height + text_height) * 4), "white")
     draw = ImageDraw.Draw(canvas)

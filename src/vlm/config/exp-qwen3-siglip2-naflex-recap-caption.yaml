@@ -37,7 +37,35 @@ trainer:
   save_only_model: false
   # Early snapshots let the grounding/NLL gate catch a language-prior collapse
   # before this expensive full-tower baseline consumes the complete 1M images.
-  milestone_save_steps: [100, 250, 500, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 22667]
+  milestone_save_steps:
+    [
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      11000,
+      12000,
+      13000,
+      14000,
+      15000,
+      16000,
+      17000,
+      18000,
+      19000,
+      20000,
+      21000,
+      22000,
+      22667,
+    ]
   run_name: baseline/qwen3-0.6b-siglip2-so400m-naflex-recap-1m
   output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m
 

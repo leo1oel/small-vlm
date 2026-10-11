@@ -651,7 +651,7 @@ class VisualDistillHead(nn.Module):
                 nn.Linear(teacher_dim, teacher_dim, bias=False),
             )
 
-    def _load_interface_stats(self, llm_dim: int) -> None:
+    def _load_interface_stats(self, llm_dim: int, device: torch.device | None = None) -> None:
         stats = torch.load(self.interface_stats_path, map_location="cpu", weights_only=True)
         mean, whitener = stats["mean"].float(), stats["whitener"].float()
         if mean.shape != (llm_dim,) or whitener.shape[0] != llm_dim:
@@ -659,16 +659,14 @@ class VisualDistillHead(nn.Module):
                 f"interface stats mismatch: mean={mean.shape}, whitener={whitener.shape}, "
                 f"expected input width {llm_dim}"
             )
-        self.register_buffer("interface_mean", mean, persistent=True)
-        self.register_buffer("interface_whitener", whitener, persistent=True)
+        self.register_buffer("interface_mean", mean.to(device), persistent=True)
+        self.register_buffer("interface_whitener", whitener.to(device), persistent=True)
 
     def init_interface_stats(self, device: torch.device) -> None:
         """Fresh-build repair for base-checkpoint ``to_empty`` buffer garbage."""
         if not hasattr(self, "interface_stats_path"):
             return
-        self._load_interface_stats(int(self.interface_mean.shape[0]))
-        self.interface_mean = self.interface_mean.to(device)
-        self.interface_whitener = self.interface_whitener.to(device)
+        self._load_interface_stats(int(self.interface_mean.shape[0]), device)
 
     def _align(self, pred: Tensor, target: Tensor) -> tuple[Tensor, Tensor]:
         """Per-token alignment loss + the bare cosine (for logging). pred/target

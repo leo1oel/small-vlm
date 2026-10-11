@@ -5,7 +5,7 @@
 # guard_run_dir <run_dir> <max_steps>
 #   Refuses (exit 3) when <run_dir> already holds a checkpoint at or past max_steps,
 #   and (exit 4) when it holds any checkpoint unless the caller opted in with
-#   RESUME=1 or Slurm is requeueing this same job (SLURM_RESTART_COUNT > 0).
+#   RESUME=1 or Slurm is requeuing this same job (SLURM_RESTART_COUNT > 0).
 #   A directory without checkpoints is treated as a fresh run.
 
 newest_checkpoint_step() {

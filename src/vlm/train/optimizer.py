@@ -185,7 +185,10 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
 
     scales = {}
     for name, parameter in model.named_parameters():
-        if name.endswith(".source_balance") and getattr(config, "source_routed_attention_mode", "none") == "image_bias":
+        if (
+            name.endswith(".source_balance")
+            and getattr(config, "source_routed_attention_mode", "none") == "image_bias"
+        ):
             scale = bias_scale
         elif ".image_reader_" in name:
             scale = reader_scale
@@ -197,11 +200,13 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
     split_groups = []
     for group in groups:
         for scale in sorted({scales[id(p)] for p in group["params"]}):
-            split_groups.append({
-                **group,
-                "params": [p for p in group["params"] if scales[id(p)] == scale],
-                "lr": group["lr"] * scale,
-            })
+            split_groups.append(
+                {
+                    **group,
+                    "params": [p for p in group["params"] if scales[id(p)] == scale],
+                    "lr": group["lr"] * scale,
+                }
+            )
     return split_groups
 
 

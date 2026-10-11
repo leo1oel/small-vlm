@@ -33,7 +33,7 @@ import hashlib
 import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .data_arguments import DataArguments
 
@@ -59,7 +59,21 @@ from .energon_dataset import (
     stateless,
 )
 
-if _streaming_import_error is None:
+# The type checker follows the real-import branch, like energon_dataset's guard.
+if TYPE_CHECKING:
+    from megatron.energon import (  # pyright: ignore[reportMissingImports]
+        CrudeWebdataset,
+    )
+    from megatron.energon.epathlib import (  # pyright: ignore[reportMissingImports]
+        EPath,
+    )
+    from megatron.energon.flavors.webdataset.structs import (  # pyright: ignore[reportMissingImports]
+        ShardInfo,
+    )
+    from megatron.energon.metadataset.loader_interface import (  # pyright: ignore[reportMissingImports]
+        LoadedDataset,
+    )
+elif _streaming_import_error is None:
     from megatron.energon import CrudeWebdataset
     from megatron.energon.epathlib import EPath
     from megatron.energon.flavors.webdataset.structs import ShardInfo
@@ -246,7 +260,7 @@ class ManifestCrudeWebdataset(CrudeWebdataset):  # pyright: ignore[reportUntyped
     already published. Build the same factory directly from those trusted counts.
     """
 
-    def __init__(
+    def __init__(  # pyright: ignore[reportMissingSuperCall]
         self,
         path: Any,
         shards: list[Any],
@@ -254,6 +268,8 @@ class ManifestCrudeWebdataset(CrudeWebdataset):  # pyright: ignore[reportUntyped
         worker_config: Any,
         max_samples_per_sequence: int | None,
     ) -> None:
+        # Deliberately skips CrudeWebdataset.__init__, which reads .nv-meta and rescans
+        # every shard; the attributes it would set are filled from the trusted manifest.
         self._decoder = None
         self._sample_loader = _identity_crude_sample
         self.path = path
@@ -348,16 +364,11 @@ def wds_dataset_provenance(wds_path: str) -> dict[str, Any]:
     prefix = str(state.get("filter_version", ""))
     shard_count = int(state.get("next_shard_index", 0))
     sample_count = int(state.get("published_sample_count", 0))
-    first_manifest_path = (
-        root / "manifests" / "shards" / f"{prefix}-000000.tar.manifest.json"
-    )
+    first_manifest_path = root / "manifests" / "shards" / f"{prefix}-000000.tar.manifest.json"
     first_manifest = first_manifest_path.read_bytes()
     first_count = int(json.loads(first_manifest).get("sample_count", 0))
     last_manifest = (
-        root
-        / "manifests"
-        / "shards"
-        / f"{prefix}-{shard_count - 1:06d}.tar.manifest.json"
+        root / "manifests" / "shards" / f"{prefix}-{shard_count - 1:06d}.tar.manifest.json"
     ).read_bytes()
     last_count = int(json.loads(last_manifest).get("sample_count", 0))
     if (
@@ -388,7 +399,10 @@ def wds_dataset_provenance(wds_path: str) -> dict[str, Any]:
         info_bytes = info_path.read_bytes()
         split_bytes = split_path.read_bytes()
         counts = json.loads(info_bytes).get("shard_counts", {})
-        if len(counts) != shard_count or sum(int(value) for value in counts.values()) != sample_count:
+        if (
+            len(counts) != shard_count
+            or sum(int(value) for value in counts.values()) != sample_count
+        ):
             raise ValueError("encoder-recap pipeline-state and .nv-meta/.info.json disagree")
         provenance.update(
             {

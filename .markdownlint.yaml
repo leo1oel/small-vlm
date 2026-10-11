@@ -6,3 +6,11 @@ MD013: false
 # with the default (2) the two fixers ping-pong forever on nested lists.
 MD007:
   indent: 4
+# Experiment specs (experiments/*/README.md) carry a registry `title:` in their YAML
+# front matter and repeat it as the document's H1; only the H1 counts as a heading.
+MD025:
+  front_matter_title: ""
+# Agent skills (.agents/skills/*/SKILL.md) are titled by their front matter `name:`
+# (the skill format has no H1), so accept it as the first-line heading.
+MD041:
+  front_matter_title: "^\\s*(title|name)\\s*[:=]"

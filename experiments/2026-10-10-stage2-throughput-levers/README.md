@@ -39,11 +39,11 @@ A lever is adopted by default only if matched runs stay inside the spread betwee
 
 ## Design
 
-| Arm | What differs | Runs |
-| --- | --- | --- |
-| baseline | every lever off (`trainer.throughput_levers=false` equivalent) | A, B, C |
-| default-levers | the five default levers on | one run, plus a resume from step 150 |
-| compiled-layers | default levers plus `compile_decoder_layers` | two runs, plus a resume from step 150 |
+| Arm             | What differs                                                   | Runs                                  |
+| --------------- | -------------------------------------------------------------- | ------------------------------------- |
+| baseline        | every lever off (`trainer.throughput_levers=false` equivalent) | A, B, C                               |
+| default-levers  | the five default levers on                                     | one run, plus a resume from step 150  |
+| compiled-layers | default levers plus `compile_decoder_layers`                   | two runs, plus a resume from step 150 |
 
 All runs are 300 steps on 4xH200 from the same commit, data and seed at equal global batch, so every run consumes the identical token stream; the workload is the precision-control control arm (fp32 master weights, 8000-token budget, GA 2).
 300 steps covers the step-1 loss check, compile warm-up and a steady-state window, and three baselines measure run-to-run noise.
@@ -67,21 +67,21 @@ Caption quality is COCO-1000 NLL and CAPEval (first 100 images) on the step-300 
 
 The default levers are 1.79x faster with numerics and step-300 caption quality inside run-to-run noise, so they are on by default; compiled decoder layers are faster still but fall just outside the band and stay opt-in.
 
-| Configuration | Median s/step | Steady-state tokens/s | Incl. warm-up, steps 21-300 | Peak allocated |
-| --- | --- | --- | --- | --- |
-| baseline (A, B, C) | 0.655-0.665 | 52.0k | 52.0-52.8k | 37.8 GiB |
-| default levers | 0.371 | 93.1k (1.79x) | 88.4k (1.70x) | 31.1 GiB |
-| + compiled layers | 0.314 | 109.9k (2.11x) | 93.4k (1.80x) | 31.1 GiB |
+| Configuration      | Median s/step | Steady-state tokens/s | Incl. warm-up, steps 21-300 | Peak allocated |
+| ------------------ | ------------- | --------------------- | --------------------------- | -------------- |
+| baseline (A, B, C) | 0.655-0.665   | 52.0k                 | 52.0-52.8k                  | 37.8 GiB       |
+| default levers     | 0.371         | 93.1k (1.79x)         | 88.4k (1.70x)               | 31.1 GiB       |
+| + compiled layers  | 0.314         | 109.9k (2.11x)        | 93.4k (1.80x)               | 31.1 GiB       |
 
 Numerics: baseline pairs differ by 0.039-0.068% mean and 0.30-0.40% max relative loss; the default levers against each baseline give 0.038-0.050% mean and 0.19-0.31% max, inside the band on every metric.
 The compiled-layer runs were bitwise identical to each other and reach 0.084% mean and 0.61% max against baseline A, outside the band.
 Both resumed runs matched steps 151-170 of the uninterrupted runs at logged precision, and no run had NaN or Inf.
 
 | Run (step 300) | COCO-1000 NLL correct / shuffled / blank | CAPEval C | CAPEval P |
-| --- | --- | --- | --- |
-| baseline A | 5.419 / 5.430 / 5.816 | 26.35 | 5.95 |
-| baseline C | 5.415 / 5.429 / 5.823 | 28.25 | 5.48 |
-| default levers | 5.404 / 5.415 / 5.826 | 24.03 | 6.12 |
+| -------------- | ---------------------------------------- | --------- | --------- |
+| baseline A     | 5.419 / 5.430 / 5.816                    | 26.35     | 5.95      |
+| baseline C     | 5.415 / 5.429 / 5.823                    | 28.25     | 5.48      |
+| default levers | 5.404 / 5.415 / 5.826                    | 24.03     | 6.12      |
 
 The default levers' lower coverage comes from shorter captions and is within noise: -2.3 C (95% CI -7.3 to +2.8) against baseline A, versus +1.9 (-5.2 to +10.3) between the two baselines.
 Stage-1 vision distillation (jobs 354214-354216) gained 1.54x but failed the numerics rule (loss moved 0.79% mean, grad norm 37%), so Stage-1 applies none of the levers.

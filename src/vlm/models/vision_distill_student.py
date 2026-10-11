@@ -980,7 +980,7 @@ class VisionDistillStudent(nn.Module):
         if teacher_stats_mode == "online_symmetric":
             teacher_mean = torch.zeros(int(dim))
             teacher_std = torch.ones(int(dim))
-        elif teacher_mean is None:
+        elif teacher_mean is None or teacher_std is None:  # both None (checked above)
             teacher_mean = torch.empty(0)
             teacher_std = torch.empty(0)
         elif teacher_mean.shape != (int(dim),) or teacher_std.shape != (int(dim),):

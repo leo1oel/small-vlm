@@ -15,6 +15,7 @@ def test_pairwise_is_per_sample_and_both_gradient_directions():
     assert loss.item() == pytest.approx(expected)
     assert abs(loss.item() - math.log1p(math.exp(0.5))) > 0.1
     loss.backward()
+    assert real.grad is not None and negative.grad is not None
     assert torch.all(real.grad < 0)
     assert torch.all(negative.grad > 0)
     torch.testing.assert_close(real.grad, -negative.grad)

@@ -13,17 +13,17 @@ The approval and record-keeping side is in [experiment-workflow.md](experiment-w
 
 ## Environment
 
-| What | Where |
-| --- | --- |
-| Shared venv (current) | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`: torch 2.14.1, transformers 5.19.0, built from `uv.lock` |
-| Previous venv (read-only) | `/gpfs/scrubbed/jiawei/venvs/small-vlm-orb`: torch 2.12.0, transformers 5.10.1, only to extend a campaign begun on it |
-| Modules | `module load gcc/13.4.0 cuda/13.0.0`; DeepSpeed's import probes `nvcc` even with `trainer.deepspeed=null`, so GPU jobs need it |
-| Slurm account and QOS | `--account=video --qos=normal` |
-| Training partition | `gpu-h200`, typically `--gpus=h200:4 --cpus-per-task=32 --mem=500G` |
-| Small jobs | `gpu-h200-mig`, one 18 GB slice: `--gres=gpu:1 --cpus-per-task=1 --mem=30G` |
-| Run outputs | `/gpfs/scrubbed/jiawei/vision-distill-stage1/<campaign>/` |
-| Hugging Face cache | `/gpfs/scrubbed/jiawei/hf`, used offline (`HF_HUB_OFFLINE=1`) |
-| CAPEval data | `/gpfs/scrubbed/jiawei/benchmarks/CAPEval` |
+| What                      | Where                                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Shared venv (current)     | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`: torch 2.14.1, transformers 5.19.0, built from `uv.lock`                          |
+| Previous venv (read-only) | `/gpfs/scrubbed/jiawei/venvs/small-vlm-orb`: torch 2.12.0, transformers 5.10.1, only to extend a campaign begun on it          |
+| Modules                   | `module load gcc/13.4.0 cuda/13.0.0`; DeepSpeed's import probes `nvcc` even with `trainer.deepspeed=null`, so GPU jobs need it |
+| Slurm account and QOS     | `--account=video --qos=normal`                                                                                                 |
+| Training partition        | `gpu-h200`, typically `--gpus=h200:4 --cpus-per-task=32 --mem=500G`                                                            |
+| Small jobs                | `gpu-h200-mig`, one 18 GB slice: `--gres=gpu:1 --cpus-per-task=1 --mem=30G`                                                    |
+| Run outputs               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/<campaign>/`                                                                      |
+| Hugging Face cache        | `/gpfs/scrubbed/jiawei/hf`, used offline (`HF_HUB_OFFLINE=1`)                                                                  |
+| CAPEval data              | `/gpfs/scrubbed/jiawei/benchmarks/CAPEval`                                                                                     |
 
 A worktree's `.venv` is a symlink to the shared venv, whose editable `vlm` install points at the main checkout.
 So set `PYTHONPATH=$PWD/src:$PWD/devtools` (the launchers do this from `REPO`) to run your own code, and never `uv sync` in a worktree, because that re-points the shared venv for every other worktree.
@@ -38,14 +38,17 @@ MIG timings are not comparable with full-GPU timings, so benchmark compared arms
 1. **Check out the approved commit.**
     Run from a worktree whose `git rev-parse HEAD` equals the spec's `commit` and whose `git status --porcelain` is empty.
     Leave that checkout untouched until every job, including resubmissions, has started, since jobs import code when they start.
+
 1. **Pick the launcher.**
     `devtools/README.md` lists the launchers for the current experiments; `grep -l <config> devtools/*.slurm` finds the one for a config.
     Most launchers take `REPO` from the environment (default: the main checkout) and fix their output root and `#SBATCH --output` path.
     The precision-control and caption-direct launchers instead require the campaign root (`PRECISION_CONTROL_ROOT`, `DIRECT_CAPTION_ROOT`), and the external-encoder launcher defaults to a fresh per-job directory, because their old fixed roots hold finished runs.
     A new campaign usually copies the closest launcher to a new `devtools/<name>.slurm` with its own `ROOT` and output path, committed on the experiment branch before approval.
+
 1. **Smoke it before approval.**
     Launchers with a `smoke` or `resume-check` mode run four optimizer steps with the full schedule horizon (`VLM_SEGMENT_STEPS`); put the job id and a few log lines in the spec and the PR's Evidence.
     A misspelled override fails at Hydra compose time, because every key is checked against `src/vlm/config/config_schema.py`.
+
 1. **Submit from the worktree root.**
 
     ```bash

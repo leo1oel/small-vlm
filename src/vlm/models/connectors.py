@@ -199,6 +199,11 @@ class _RawPatchEmbedder(nn.Module):
     grid sides are < posemb_size.
     """
 
+    # Training-only graph handles of the pre-context path, overwritten every forward
+    # (see forward); None until a pre-context forward has run.
+    _last_pre_context_rows: Tensor | None = None
+    _last_pre_context_steps: list[Tensor] | None = None
+
     def __init__(
         self,
         patch_dim: int,
@@ -409,9 +414,9 @@ class _RawPatchEmbedder(nn.Module):
                 pos = position_ids[offset : offset + size]
                 absolute = 1 + pos[:, 1] * grid + pos[:, 0]
                 patch = patch + self.pre_context_position(absolute).to(patch.dtype)
-                cls = self.pre_context_class.to(patch.dtype) + self.pre_context_position.weight[0].to(
-                    patch.dtype
-                )
+                cls = self.pre_context_class.to(patch.dtype) + self.pre_context_position.weight[
+                    0
+                ].to(patch.dtype)
                 rows.append(self.pre_context_norm(torch.cat((cls[None], patch), dim=0)))
                 offset += size
             contextual = self.pre_context(rows)
@@ -428,9 +433,7 @@ class _RawPatchEmbedder(nn.Module):
             # set_trainable_params intentionally enables the connector group;
             # detach here so the known-readable control connector cannot drift.
             first, second = self.projection[0], self.projection[2]
-            hidden = nn.functional.linear(
-                native_rows, first.weight.detach(), first.bias.detach()
-            )
+            hidden = nn.functional.linear(native_rows, first.weight.detach(), first.bias.detach())
             hidden = nn.functional.gelu(hidden)
             return nn.functional.linear(hidden, second.weight.detach(), second.bias.detach())
         hidden = self.patch_ln2(self.patch_dense(self.patch_ln1(patches)))
@@ -494,19 +497,13 @@ class RawPatchConnector(Connector):
         self.pre_context_step_adapter_rank: int = int(
             getattr(config, "pre_context_step_adapter_rank", 0) or 0
         )
-        self.pre_context_core_freeze: bool = bool(
-            getattr(config, "pre_context_core_freeze", False)
-        )
+        self.pre_context_core_freeze: bool = bool(getattr(config, "pre_context_core_freeze", False))
         self.pre_context_heads: int = int(getattr(config, "pre_context_heads", 12) or 12)
         self.pre_context_intermediate: int = int(
             getattr(config, "pre_context_intermediate", 3072) or 3072
         )
-        self.pre_context_grid_size: int = int(
-            getattr(config, "pre_context_grid_size", 14) or 14
-        )
-        self.pre_context_clip_init: bool = bool(
-            getattr(config, "pre_context_clip_init", False)
-        )
+        self.pre_context_grid_size: int = int(getattr(config, "pre_context_grid_size", 14) or 14)
+        self.pre_context_clip_init: bool = bool(getattr(config, "pre_context_clip_init", False))
         super().__init__(config, image_hidden_size, text_hidden_size)
 
     @override
@@ -788,6 +785,9 @@ class VisualPrefix(nn.Module):
     params, instead of importing a ViT. Operates per-image (tokens of one image
     attend only among themselves), batched via padding + a key-padding mask."""
 
+    # Per-layer hidden states of the last forward (read by preinterface distillation).
+    _last_hidden_steps: list[list[Tensor]] | None = None
+
     def __init__(
         self,
         dim: int,
@@ -802,16 +802,12 @@ class VisualPrefix(nn.Module):
         if repeats < 1:
             raise ValueError(f"VisualPrefix repeats must be positive, got {repeats}")
         self.repeats: int = repeats
-        self.step_embedding = (
-            nn.Parameter(torch.zeros(repeats, dim)) if step_embedding else None
-        )
+        self.step_embedding = nn.Parameter(torch.zeros(repeats, dim)) if step_embedding else None
         self.layers: nn.ModuleList = nn.ModuleList(
             [_VisualPrefixLayer(dim, n_heads, intermediate) for _ in range(depth)]
         )
         self.step_adapters = (
-            nn.ModuleList(
-                [_StepAdapter(dim, step_adapter_rank) for _ in range(repeats * depth)]
-            )
+            nn.ModuleList([_StepAdapter(dim, step_adapter_rank) for _ in range(repeats * depth)])
             if step_adapter_rank > 0
             else None
         )
@@ -851,6 +847,9 @@ class CLIPNativePrefix(nn.Module):
     image preprocessing) so exact low-block initialization can be separated
     from the fresh Qwen-shaped VisualPrefix architecture."""
 
+    # Per-layer hidden states of the last forward (read by preinterface distillation).
+    _last_hidden_steps: list[list[Tensor]] | None = None
+
     def __init__(
         self,
         dim: int,
@@ -884,13 +883,9 @@ class CLIPNativePrefix(nn.Module):
         if repeats < 1:
             raise ValueError(f"CLIPNativePrefix repeats must be positive, got {repeats}")
         self.repeats: int = repeats
-        self.step_embedding = (
-            nn.Parameter(torch.zeros(repeats, dim)) if step_embedding else None
-        )
+        self.step_embedding = nn.Parameter(torch.zeros(repeats, dim)) if step_embedding else None
         self.step_adapters = (
-            nn.ModuleList(
-                [_StepAdapter(dim, step_adapter_rank) for _ in range(repeats * depth)]
-            )
+            nn.ModuleList([_StepAdapter(dim, step_adapter_rank) for _ in range(repeats * depth)])
             if step_adapter_rank > 0
             else None
         )

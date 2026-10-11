@@ -37,10 +37,10 @@ That pair used legacy bf16 updates, so the question is whether the conclusion su
 
 ## Design
 
-| Arm | What differs | Command |
-| --- | --- | --- |
-| ce | `model.visual_distill.enabled=false` | `sbatch devtools/train_direct_caption_fp32.slurm ce full` |
-| distill | `model.visual_distill.enabled=true` | `sbatch devtools/train_direct_caption_fp32.slurm distill full` |
+| Arm     | What differs                         | Command                                                        |
+| ------- | ------------------------------------ | -------------------------------------------------------------- |
+| ce      | `model.visual_distill.enabled=false` | `sbatch devtools/train_direct_caption_fp32.slurm ce full`      |
+| distill | `model.visual_distill.enabled=true`  | `sbatch devtools/train_direct_caption_fp32.slurm distill full` |
 
 Same config, data, schedule and seed as the bf16 pair; the only intended change is fp32 storage of trainable parameters, which the launcher checks in the training log before it exits successfully.
 
@@ -62,12 +62,12 @@ CAPEval C and P at 2048 tokens (both arms exceeded 5% capped captions at 1024), 
 
 With fp32 master weights, distillation does not hurt precision and gives a small coverage gain about the size of one judge rerun's swing.
 
-| Run | Tokens | C | P |
-| --- | --- | --- | --- |
-| fp32 CE | 2048 | 28.88 | 23.02 |
-| fp32 CE+distill | 2048 | 32.16 | 23.03 |
-| old bf16 CE | 1024 | 23.04 | 14.24 |
-| old bf16 CE+distill | 1024 | 23.88 | 11.78 |
+| Run                 | Tokens | C     | P     |
+| ------------------- | ------ | ----- | ----- |
+| fp32 CE             | 2048   | 28.88 | 23.02 |
+| fp32 CE+distill     | 2048   | 32.16 | 23.03 |
+| old bf16 CE         | 1024   | 23.04 | 14.24 |
+| old bf16 CE+distill | 1024   | 23.88 | 11.78 |
 
 Distill minus CE at 2048: ΔC +3.27 [+0.19, +6.56], ΔP +0.00 [−2.90, +2.82] (95% bootstrap CI over images, not judge noise).
 The old bf16 precision penalty (ΔP −2.46) does not reproduce.

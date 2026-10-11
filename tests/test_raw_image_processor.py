@@ -124,9 +124,7 @@ def test_variable_aspect_batch():
     assert out["pixel_values"][0].shape[0] != out["pixel_values"][1].shape[0]
 
 
-@pytest.mark.parametrize(
-    "size,expected_shape", [((1200, 800), [13, 19]), ((300, 400), [18, 14])]
-)
+@pytest.mark.parametrize("size,expected_shape", [((1200, 800), [13, 19]), ((300, 400), [18, 14])])
 def test_patch16_dynamic_raw_processor_matches_siglip2_naflex_geometry_and_order(
     size, expected_shape
 ):
@@ -147,9 +145,7 @@ def test_patch16_dynamic_raw_processor_matches_siglip2_naflex_geometry_and_order
 
 @pytest.mark.parametrize("size", [(100, 100), (160, 80), (80, 160)])
 def test_explicit_resize_protocols_have_pinned_dynamic_geometry(size):
-    naflex = RawImageProcessor(
-        patch_size=16, pooling_kernel_size=1, max_soft_tokens=196
-    )
+    naflex = RawImageProcessor(patch_size=16, pooling_kernel_size=1, max_soft_tokens=196)
     legacy = RawImageProcessor(
         patch_size=16,
         pooling_kernel_size=1,

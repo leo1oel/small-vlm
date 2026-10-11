@@ -35,6 +35,7 @@ def test_every_bucket_stays_within_the_token_budget(edges, budget):
         sample = _sample(length)
         assert effective_sample_length(sample, encoder.data_args) == length
         key, size = encoder.batch_group_criterion(sample)
+        assert size is not None
         assert size * length <= budget or size == 1
         assert keys.setdefault(key, size) == size
     assert sorted(keys) == list(range(len(keys)))

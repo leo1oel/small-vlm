@@ -247,9 +247,7 @@ class RawImageProcessor(BaseImageProcessor):
         # field are resolved from their own metadata in get_image_processor_dict.
         if resize_protocol is None:
             resize_protocol = (
-                self.SIGLIP2_NAFLEX_RESIZE
-                if dynamic_naflex_compatible
-                else self.LEGACY_RESIZE
+                self.SIGLIP2_NAFLEX_RESIZE if dynamic_naflex_compatible else self.LEGACY_RESIZE
             )
         if resize_protocol not in {self.SIGLIP2_NAFLEX_RESIZE, self.LEGACY_RESIZE}:
             raise ValueError(f"RawImageProcessor: unknown resize_protocol {resize_protocol!r}")

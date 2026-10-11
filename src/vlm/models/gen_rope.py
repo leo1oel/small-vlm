@@ -194,8 +194,7 @@ def build_mixed_mrope_position_ids(
     """
     if image_block_ids.ndim != 2:
         raise ValueError(
-            "image_block_ids must have shape (batch, sequence), got "
-            f"{tuple(image_block_ids.shape)}"
+            f"image_block_ids must have shape (batch, sequence), got {tuple(image_block_ids.shape)}"
         )
     batch_size, seq_len = image_block_ids.shape
     device = image_block_ids.device
@@ -224,9 +223,7 @@ def build_mixed_mrope_position_ids(
             sequence_positions = torch.nonzero(
                 image_block_ids[batch_idx] == image_id, as_tuple=False
             ).flatten()
-            coords = torch.as_tensor(
-                image_position_ids[image_id], device=device, dtype=torch.long
-            )
+            coords = torch.as_tensor(image_position_ids[image_id], device=device, dtype=torch.long)
             if coords.ndim != 2 or coords.shape[1] != 2:
                 raise ValueError(
                     "each image_position_ids tensor must have shape (num_patches, 2), got "

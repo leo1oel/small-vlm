@@ -159,14 +159,13 @@ class ReaderSDPAIntervention(AbstractContextManager):
         F.scaled_dot_product_attention = self._sdpa
         return self
 
-    def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> bool:
+    def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> None:
         F.scaled_dot_product_attention = self.original
         for handle in self.handles:
             handle.remove()
         self.handles.clear()
         if exc_type is None and self.active is not None:
             raise RuntimeError("attention hook did not finish")
-        return False
 
 
 def color_logprobs(logits: Tensor, tokenizer: Any, colors: list[str]) -> dict[str, float]:

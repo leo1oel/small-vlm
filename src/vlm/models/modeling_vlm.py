@@ -793,7 +793,7 @@ def uniform_attention_routing_huber(
         )
         targets.append(target)
     count = int(valid.sum().item()) * len(student_margins)
-    return sum(layer_sums), count, layer_sums, targets
+    return sum(layer_sums), count, layer_sums, targets  # pyright: ignore[reportReturnType]  # sum of a non-empty list[Tensor] is a Tensor
 
 
 def uniform_attention_distribution_kl(
@@ -830,7 +830,7 @@ def uniform_attention_distribution_kl(
             raise FloatingPointError("non-finite conditional image-attention KL")
         layer_sums.append(per_query[valid].sum())
     count = int(valid.sum().item()) * len(student_log_probs)
-    return sum(layer_sums), count, layer_sums
+    return sum(layer_sums), count, layer_sums  # pyright: ignore[reportReturnType]  # sum of a non-empty list[Tensor] is a Tensor
 
 
 def uniform_attention_message_loss(
@@ -903,7 +903,7 @@ def uniform_attention_message_loss(
         targets.append(target)
     count = int(valid.sum().item()) * len(student_messages)
     return (
-        sum(layer_sums),
+        sum(layer_sums),  # pyright: ignore[reportReturnType]  # sum of a non-empty list[Tensor] is a Tensor
         count,
         layer_sums,
         targets,
@@ -1000,7 +1000,7 @@ def uniform_attention_null_correction_loss(
         )
     count = int(valid.sum().item()) * len(corrections)
     return (
-        sum(layer_sums),
+        sum(layer_sums),  # pyright: ignore[reportReturnType]  # sum of a non-empty list[Tensor] is a Tensor
         count,
         layer_sums,
         correction_rms_sums,
@@ -1416,7 +1416,7 @@ def align_caption_effect_states(
     image_bearing_rows: Tensor,
     *,
     ignore_index: int,
-) -> tuple[Tensor, Tensor, Tensor, Tensor, LongTensor]:
+) -> tuple[Tensor, Tensor, Tensor, Tensor, Tensor]:
     """Align next-token states by caption ordinal despite different image lengths."""
     if student_real_hidden.shape != student_null_hidden.shape:
         raise ValueError("student real/null visual-effect hidden geometries differ")
@@ -1472,7 +1472,10 @@ def align_caption_effect_states(
             empty_teacher,
             student_labels.new_zeros((0,)),
         )
-    return tuple(torch.cat(values, dim=0) for values in aligned)  # type: ignore[return-value]
+    student_real, student_null, teacher_real, teacher_null, targets = (
+        torch.cat(values, dim=0) for values in aligned
+    )
+    return student_real, student_null, teacher_real, teacher_null, targets
 
 
 def align_caption_credit_states(
@@ -1484,7 +1487,7 @@ def align_caption_credit_states(
     image_bearing_rows: Tensor,
     *,
     ignore_index: int,
-) -> tuple[Tensor, Tensor, Tensor, LongTensor]:
+) -> tuple[Tensor, Tensor, Tensor, Tensor]:
     """Align student and teacher gold-token states by caption ordinal."""
     if teacher_real_hidden.shape != teacher_shuffled_hidden.shape:
         raise ValueError("visual-credit teacher real/shuffled geometries differ")
@@ -1530,7 +1533,10 @@ def align_caption_credit_states(
             teacher_real_hidden.new_zeros((0, teacher_real_hidden.shape[-1])),
             student_labels.new_zeros((0,)),
         )
-    return tuple(torch.cat(values, dim=0) for values in aligned)  # type: ignore[return-value]
+    student_states, teacher_real, teacher_shuffled, targets = (
+        torch.cat(values, dim=0) for values in aligned
+    )
+    return student_states, teacher_real, teacher_shuffled, targets
 
 
 def shape_matched_cyclic_raw_patches(
@@ -2787,7 +2793,7 @@ def create_dynamic_vlm_class(
         self.audio_connector = self._build_audio_connector(self.config)
         self.visual_prefix = self._build_visual_prefix(self.config)
 
-    def _build_vision_model(self: Any, config: Any) -> PreTrainedModel | None:
+    def _build_vision_model(self: Any, config: Any) -> nn.Module | None:
         vision_config = config.vision_config
         if getattr(vision_config, "hf_name", None) is None:
             # Encoder-free path (gemma4_unified-style, connector type "raw_patch"):
@@ -3597,7 +3603,7 @@ def _serialized_visual_write_read_forward(
 
     # ARM-C switches to text sublayers as in its original experiment. ARM-E
     # leaves all routes unchanged (empty routed tuple), isolating state timing.
-    routed = self._serialized_visual_write_read_routed_modules
+    routed: tuple[nn.Module, ...] = self._serialized_visual_write_read_routed_modules
     previous_masks = [getattr(module, "_visual_mask", None) for module in routed]
     try:
         for module in routed:
@@ -5436,6 +5442,7 @@ def _shared_projection_image_reader_attention_forward(
         **attention_kwargs,
     )
     reader_delta = None
+    write_mask = None  # set together with reader_delta below
     if key_image_mask is not None:
         safe_mask, has_image = _separate_image_reader_allowed_mask(
             self,
@@ -8476,7 +8483,9 @@ def create_dynamic_causal_vlm_class(
                 corruption = str(getattr(self.config, "grounding_corruption", "blank"))
                 negative_embeds = inputs_embeds.detach().clone()
                 if corruption == "shuffle":
-                    image_rows = [img_pos[row].nonzero(as_tuple=True)[0] for row in range(B)]
+                    image_rows = [
+                        img_pos[row].nonzero(as_tuple=True)[0] for row in range(len(img_pos))
+                    ]
                     active = [row for row, pos in enumerate(image_rows) if pos.numel() > 0]
                     if len(active) < 2:
                         raise ValueError(
@@ -9669,6 +9678,7 @@ def create_dynamic_causal_vlm_class(
                 ].detach()
             else:
                 teacher_logit_hidden = None
+                gather_index = None
 
             if (
                 visual_evidence_active
@@ -9929,6 +9939,7 @@ def create_dynamic_causal_vlm_class(
         else:
             student_null_capture = None
             student_null_logit_hidden = None
+            null_student_embeds = null_student_mask = None
         if message_content_active or message_null_reference_active:
             if student_null_capture is None:
                 raise RuntimeError("routing student did not capture null-image messages")
@@ -12916,6 +12927,7 @@ def create_dynamic_causal_vlm_class(
                 return pred_x0
             v = to_velocity(pred_x0, x, t_vec)
             x = euler_step(x, v, float(ts[i + 1] - ts[i]))
+        raise AssertionError("unreachable: steps > 0 is validated above")
 
     def floating_point_ops(
         self: Any, input_dict: dict[str, Any], exclude_embeddings: bool = True

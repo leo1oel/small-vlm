@@ -111,9 +111,7 @@ def test_uniform_routing_loss_interpolates_unequal_teacher_depth() -> None:
 
 
 def test_uniform_attention_distribution_kl_matches_each_head_and_backpropagates() -> None:
-    student_logits = torch.tensor(
-        [[[[2.0, 0.0, -1.0]], [[-1.0, 1.0, 0.0]]]], requires_grad=True
-    )
+    student_logits = torch.tensor([[[[2.0, 0.0, -1.0]], [[-1.0, 1.0, 0.0]]]], requires_grad=True)
     teacher_logits = torch.tensor([[[[0.0, 2.0, -1.0]], [[1.0, -1.0, 0.0]]]])
     student = student_logits.log_softmax(dim=-1)
     teacher = teacher_logits.log_softmax(dim=-1)
@@ -121,9 +119,9 @@ def test_uniform_attention_distribution_kl_matches_each_head_and_backpropagates(
     loss_sum, count, layer_sums = uniform_attention_distribution_kl(
         [student, student], [teacher, teacher], valid
     )
-    expected = nn.functional.kl_div(
-        student, teacher.exp(), reduction="none"
-    ).sum(dim=-1).mean(dim=1).sum()
+    expected = (
+        nn.functional.kl_div(student, teacher.exp(), reduction="none").sum(dim=-1).mean(dim=1).sum()
+    )
     assert count == 2
     torch.testing.assert_close(torch.stack(layer_sums), expected.expand(2))
     torch.testing.assert_close(loss_sum, 2 * expected)
@@ -184,18 +182,16 @@ def test_uniform_content_message_loss_matches_real_minus_null_and_backpropagates
     teacher_real = torch.tensor([[[3.0, 2.0]]])
     teacher_null = torch.tensor([[[1.0, 2.0]]])
     valid = torch.ones((1, 1), dtype=torch.bool)
-    loss_sum, count, _, targets, direction_sums, _ = (
-        uniform_attention_content_message_loss(
-            [student_real],
-            [student_null],
-            [teacher_real],
-            [teacher_null],
-            valid,
-            amplitude_weight=0.25,
-            delta=1.0,
-            amplitude_eps=1e-3,
-            cosine_eps=1e-6,
-        )
+    loss_sum, count, _, targets, direction_sums, _ = uniform_attention_content_message_loss(
+        [student_real],
+        [student_null],
+        [teacher_real],
+        [teacher_null],
+        valid,
+        amplitude_weight=0.25,
+        delta=1.0,
+        amplitude_eps=1e-3,
+        cosine_eps=1e-6,
     )
     assert count == 1
     torch.testing.assert_close(targets[0], torch.tensor([[[2.0, 0.0]]]))
@@ -287,9 +283,7 @@ def test_center_attention_messages_removes_per_query_image_mean() -> None:
         centered[0][:, 0],
         torch.tensor([[-2.0, -2.0], [0.0, 0.0], [2.0, 2.0]]),
     )
-    torch.testing.assert_close(
-        centered[0][:2, 1], torch.tensor([[-1.0, -1.0], [1.0, 1.0]])
-    )
+    torch.testing.assert_close(centered[0][:2, 1], torch.tensor([[-1.0, -1.0], [1.0, 1.0]]))
     torch.testing.assert_close(centered_valid, valid)
 
 
@@ -335,9 +329,7 @@ def test_chunked_visual_evidence_matches_centered_full_distribution() -> None:
 
     def centered(real: torch.Tensor, null: torch.Tensor) -> torch.Tensor:
         evidence = real - null
-        return evidence - (weight * evidence).sum(-1, keepdim=True) / weight.sum(
-            -1, keepdim=True
-        )
+        return evidence - (weight * evidence).sum(-1, keepdim=True) / weight.sum(-1, keepdim=True)
 
     expected = (weight * (centered(sr, sn) - centered(tr, tn)).square()).sum()
     actual, metrics = chunked_visual_evidence_loss(
@@ -353,9 +345,7 @@ def test_chunked_visual_evidence_matches_centered_full_distribution() -> None:
     torch.testing.assert_close(actual, expected)
     torch.testing.assert_close(metrics["loss_sum"], expected)
     target = torch.tensor([[0], [1], [2], [3], [4]])
-    expected_target = (
-        (sr - sn).gather(1, target) - (tr - tn).gather(1, target)
-    ).square().sum()
+    expected_target = ((sr - sn).gather(1, target) - (tr - tn).gather(1, target)).square().sum()
     torch.testing.assert_close(metrics["target_loss_sum"], expected_target)
     actual.backward()
     assert student_real.grad is not None
@@ -376,12 +366,8 @@ def test_chunked_visual_weighted_kl_matches_full_distribution_and_backpropagates
     teacher_real_logp = teacher_head(teacher_real).float().log_softmax(dim=-1)
     teacher_null_logp = teacher_head(teacher_null).float().log_softmax(dim=-1)
     teacher_probability = teacher_real_logp.exp()
-    sensitivity = (
-        teacher_probability * (teacher_real_logp - teacher_null_logp)
-    ).sum(dim=-1)
-    token_kl = (
-        teacher_probability * (teacher_real_logp - student_logp)
-    ).sum(dim=-1)
+    sensitivity = (teacher_probability * (teacher_real_logp - teacher_null_logp)).sum(dim=-1)
+    token_kl = (teacher_probability * (teacher_real_logp - student_logp)).sum(dim=-1)
     expected = (sensitivity * token_kl).sum() * sensitivity.numel() / sensitivity.sum()
 
     actual, metrics = chunked_visual_weighted_teacher_kl(
@@ -421,9 +407,7 @@ def test_visual_intervention_kl_matches_both_distributions_and_backpropagates() 
     real_kl = (trp * (tr - sr)).sum(dim=-1)
     null_kl = (tnp * (tn - sn)).sum(dim=-1)
     expected = (
-        (sensitivity * 0.5 * (real_kl + null_kl)).sum()
-        * sensitivity.numel()
-        / sensitivity.sum()
+        (sensitivity * 0.5 * (real_kl + null_kl)).sum() * sensitivity.numel() / sensitivity.sum()
     )
 
     actual, metrics = chunked_visual_intervention_teacher_kl(

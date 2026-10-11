@@ -21,13 +21,9 @@ class PerLayerResidualMLP(nn.Module):
         self.num_layers = num_layers
         self.hidden_size = hidden_size
         self.bottleneck_size = bottleneck_size
-        self.down_weight = nn.Parameter(
-            torch.empty(num_layers, hidden_size, bottleneck_size)
-        )
+        self.down_weight = nn.Parameter(torch.empty(num_layers, hidden_size, bottleneck_size))
         self.down_bias = nn.Parameter(torch.zeros(num_layers, bottleneck_size))
-        self.up_weight = nn.Parameter(
-            torch.zeros(num_layers, bottleneck_size, hidden_size)
-        )
+        self.up_weight = nn.Parameter(torch.zeros(num_layers, bottleneck_size, hidden_size))
         self.up_bias = nn.Parameter(torch.zeros(num_layers, hidden_size))
         nn.init.normal_(self.down_weight, mean=0.0, std=1.0 / math.sqrt(hidden_size))
 
@@ -35,9 +31,7 @@ class PerLayerResidualMLP(nn.Module):
         if not 0 <= layer_index < self.num_layers:
             raise IndexError(layer_index)
         if rows.shape[-1] != self.hidden_size:
-            raise ValueError(
-                f"expected hidden width {self.hidden_size}, got {rows.shape[-1]}"
-            )
+            raise ValueError(f"expected hidden width {self.hidden_size}, got {rows.shape[-1]}")
         hidden = rows @ self.down_weight[layer_index] + self.down_bias[layer_index]
         delta = F.silu(hidden) @ self.up_weight[layer_index] + self.up_bias[layer_index]
         return rows + delta

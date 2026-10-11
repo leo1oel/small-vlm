@@ -51,6 +51,7 @@ when `deepspeed=null`, so the check only needs *an* nvcc to be present.
 
 - `lpips`, which the generation arm's perceptual loss needs, is the opt-in `gen` dependency group (`uv sync --group gen`).
     The perceptual loss also loads DINOv2 through torch.hub, so an offline node needs it cached under a pinned `TORCH_HOME` first; `load_model` builds both nets and fails there when either is missing.
+
 - `lmms-eval` (S2 benchmark eval harness) is the opt-in `eval` dependency group,
     installed editable from a `v0.7.2` source clone so the extensionless
     `_default_template_yaml` task files that a wheel drops are present.

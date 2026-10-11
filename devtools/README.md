@@ -19,11 +19,11 @@ Older scripts were removed in the 2026-10-10 cleanup; recover them with `git sho
 
 ## Key experiments
 
-| Experiment                                                                   | Train                                                                                                         | Evaluate                                                               |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Stage-1 vision distillation (ARM-E, ARM-C copy)                              | `STAGE1_ARM=E sbatch stage1_imagenet_visual_copy.slurm`                                                       | `vision_distill_final_probe.slurm`, `imagenet_vision_distill_probe.py` |
+| Experiment                                                                   | Train                                                                                                                                          | Evaluate                                                               |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Stage-1 vision distillation (ARM-E, ARM-C copy)                              | `STAGE1_ARM=E sbatch stage1_imagenet_visual_copy.slurm`                                                                                        | `vision_distill_final_probe.slurm`, `imagenet_vision_distill_probe.py` |
 | Stage-2 precision control (control / conditional reader, fp32 / bf16_legacy) | `PRECISION_CONTROL_ROOT=<new dir> sbatch train_precision_control.slurm <control\|conditional> <fp32\|bf16_legacy> <smoke\|resume-check\|full>` | `sbatch eval_precision_control.slurm <checkpoint> <out_dir>`           |
-| Stage-2 caption-direct (CE / CE + distill)                                   | `DIRECT_CAPTION_ROOT=<new dir> sbatch train_direct_caption.slurm <ce\|distill> <smoke\|resume-smoke\|full>`                                 | `eval_precision_control.slurm` (COCO-1000 + CAPEval captions)          |
+| Stage-2 caption-direct (CE / CE + distill)                                   | `DIRECT_CAPTION_ROOT=<new dir> sbatch train_direct_caption.slurm <ce\|distill> <smoke\|resume-smoke\|full>`                                    | `eval_precision_control.slurm` (COCO-1000 + CAPEval captions)          |
 
 `train_precision_control.py` wraps the normal `vlm` entry point to pick fp32 or legacy bf16 master weights and to audit real optimizer updates.
 These launchers and `arm_e_encoder_caption.slurm` source `run_dir_guard.sh`, which refuses a run directory that already holds a checkpoint at `max_steps`, and any directory with checkpoints unless `RESUME=1` (or a Slurm requeue).
