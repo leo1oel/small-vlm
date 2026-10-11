@@ -397,11 +397,19 @@ class LearnableQueryConfig:
 
 @dataclass
 class CrossModalMaskConfig:
-    # "none" (default, bit-identical baseline) | "prefix_lm" | "img2q_window".
-    # prefix_lm: bidirectional attention over [system+image+question], causal
-    # suffix, loss unchanged (PaliGemma masking). img2q_window: image-query
-    # rows attend question keys in decoder layers window[0]..window[1] only
-    # (1-based, inclusive) — the forced-early-fusion arm.
+    # "none" (default, bit-identical baseline) | "prefix_lm" | "img2q_window" |
+    # "bidir_image". prefix_lm: bidirectional attention over
+    # [system+image+question], causal suffix, loss unchanged (PaliGemma
+    # masking). img2q_window: image-query rows attend question keys in decoder
+    # layers window[0]..window[1] only (1-based, inclusive) — the
+    # forced-early-fusion arm. bidir_image: bidirectional attention INSIDE
+    # each image token block (NEO-style), causal everywhere else, all layers
+    # (see xmodal_mask.build_cross_modal_mask). bidir_image is an EVAL-ONLY
+    # value on main: it is read (self-describing config.json) and correctly
+    # inferred by install_xmodal_masks, but train.py's
+    # validate_cross_modal_mask_config does not accept it as a training
+    # target — checkpoints carrying this mode were trained on a separate
+    # staging fork.
     mode: str = "none"
     window: list[int] = field(default_factory=lambda: [1, 9])
     # Mutual windowing (also confining text->image attention to the window)

@@ -4,10 +4,12 @@ docs/superpowers/plans/2026-06-10-early-fusion-access-arms.md).
 All builders return (B, 1, L, L) bool masks, True = "query row may attend
 key column". transformers 5.10 passes prepared 4D masks through
 create_causal_mask untouched (masking_utils.py:839), so these reach SDPA
-as-is. Added cross-modal edges always target PREFIX columns only (prefix =
-non-pad positions strictly before the sample's first supervised label;
-labels=None, i.e. generation prefill, makes the whole prompt the prefix) —
-answer keys are never exposed non-causally, so training matches inference.
+as-is. Shared invariant: answer keys are never exposed non-causally, so
+training matches inference. prefix_lm/img2q_window uphold it by targeting
+PREFIX columns only (prefix = non-pad positions strictly before the sample's
+first supervised label; labels=None, i.e. generation prefill, makes the whole
+prompt the prefix); bidir_image by adding edges only between positions of the
+SAME image block (labels unused — image keys are never answer keys).
 """
 
 import torch
@@ -75,6 +77,11 @@ def build_cross_modal_mask(
                     question-text key columns (prefix & not image). The
                     LAYER windowing happens at install time (the windowed
                     layers get this mask, the rest get build_base_mask).
+    bidir_image   - bidirectional attention INSIDE each image token block
+                    (NEO-style M = (j<=i) OR (i,j in the same image)),
+                    causal everywhere else. labels/prefix unused — the
+                    added edges connect image keys to image rows of the
+                    SAME block only, so no answer key is ever exposed.
 
     `query_block_ids` (>=0 at BREEN learnable-query rows) excludes those rows
     from the img2q_window question-text key set — they are learnable queries,
@@ -96,6 +103,16 @@ def build_cross_modal_mask(
             # so prefix & ~is_img would wrongly count them as question text.
             q_text = q_text & ~query_block_ids.ge(0)
         extra = is_img.unsqueeze(2) & q_text.unsqueeze(1)
+    elif mode == "bidir_image":
+        if image_block_ids is None:
+            raise ValueError("bidir_image needs image_block_ids")
+        # Same-image-block bidirectional edges: row i may attend key j iff both
+        # carry the same non-negative block id. AND with the key-side padding
+        # (attn2d) for symmetry with base — image ids never land on padding,
+        # but the guard costs nothing.
+        is_img = image_block_ids.ge(0)
+        same_block = image_block_ids.unsqueeze(2) == image_block_ids.unsqueeze(1)
+        extra = same_block & is_img.unsqueeze(2) & (is_img & attn2d.bool()).unsqueeze(1)
     else:
         raise ValueError(f"unknown cross_modal_mask mode: {mode!r}")
     return base | extra.unsqueeze(1)

@@ -492,6 +492,20 @@ def install_xmodal_masks(
         return _xmodal_mask.build_cross_modal_mask(
             attn2d, None, labels, mode, ignore_index=ignore_index, prefix_skip_ids=skip_ids
         )
+    if mode == "bidir_image":
+        # Global (all-layer) mask, like prefix_lm: causal everywhere plus
+        # bidirectional edges INSIDE each image block (NEO-style). A no-image
+        # microbatch has no block ids -> plain causal base.
+        if image_block_ids is None:
+            return _xmodal_mask.build_base_mask(attn2d)
+        return _xmodal_mask.build_cross_modal_mask(
+            attn2d,
+            image_block_ids,
+            labels,
+            mode,
+            ignore_index=ignore_index,
+            prefix_skip_ids=skip_ids,
+        )
     win = _xmodal_mask.build_cross_modal_mask(
         attn2d,
         image_block_ids,
@@ -2106,7 +2120,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 image_features,
                 audio_features,
                 with_image_block_ids=visual_aux_on
-                or xmodal_mode == "img2q_window"
+                or xmodal_mode in ("img2q_window", "bidir_image")
                 or has_ve
                 or has_ae
                 or has_lq
@@ -2820,9 +2834,9 @@ class VLMForCausalLM({{ causal_parent_class }}):
         # attention_mask. The multimodal splice restores it to None at the end,
         # so the xmodal generation-mask install below (gated on
         # `attention_mask is not None`) would be silently skipped and an
-        # img2q_window / prefix_lm checkpoint would generate WITHOUT its
-        # cross-modal mask. Materialize a default all-ones mask (no padding) so
-        # the splice keeps a real 2D mask and the install runs.
+        # img2q_window / prefix_lm / bidir_image checkpoint would generate
+        # WITHOUT its cross-modal mask. Materialize a default all-ones mask
+        # (no padding) so the splice keeps a real 2D mask and the install runs.
         if attention_mask is None and inputs is not None:
             attention_mask = torch.ones_like(inputs, dtype=torch.long)
 
@@ -2855,7 +2869,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 None,
                 image_features,
                 audio_features,
-                with_image_block_ids=(xmodal_mode == "img2q_window")
+                with_image_block_ids=xmodal_mode in ("img2q_window", "bidir_image")
                 or bool(getattr(self.config, "visual_expert", False))
                 or bool(getattr(self.config, "visual_expert_lora", False))
                 or bool(getattr(self.config, "audio_expert_lora", False))
