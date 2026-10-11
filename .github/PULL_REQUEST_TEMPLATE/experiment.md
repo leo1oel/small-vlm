@@ -5,6 +5,7 @@ Experiment PR. Lifecycle and rules: docs/experiment-workflow.md. Keep this body 
 Title: start with the Linear identifier ("SMA-12: ..."); the branch exp/sma-12-<id> links the PR to the issue.
 Labels: `experiment` plus the current stage (exp:proposed, exp:approved, exp:running, exp:results).
 Discussion and approval happen on the Linear issue; this PR is for the code and spec diff.
+An agent on another cluster has no Linear access: it discusses here, and firstmate copies the captain's Linear approval onto this PR as exp:approved.
 -->
 
 ## Summary
@@ -15,7 +16,7 @@ Discussion and approval happen on the Linear issue; this PR is for the code and 
 
 \<one small diagram or table of the arms and exactly what differs between them>
 
-**Run:** `<launcher and args>` at `<commit, filled at approval>`, budget \<jobs x GPUs x hours>, outputs under `<output_root>`.
+**Run:** `<launcher and args>` at `<commit, filled at approval>` by runner `<runner>` on cluster `<cluster>`, budget \<jobs x GPUs x hours>, outputs under `<output_root>`.
 
 ## Evidence
 

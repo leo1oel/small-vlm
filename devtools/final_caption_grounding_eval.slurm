@@ -14,6 +14,7 @@
 
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 CHECKPOINT=${FINAL_CAPTION_CHECKPOINT:?set FINAL_CAPTION_CHECKPOINT}
 OUTPUT=${FINAL_CAPTION_OUTPUT:?set FINAL_CAPTION_OUTPUT}
 NAME=${FINAL_CAPTION_NAME:?set FINAL_CAPTION_NAME}
@@ -26,14 +27,13 @@ ROLE_WRITER_SOURCE=${FINAL_CAPTION_ROLE_WRITER_SOURCE:-}
 ROLE_WRITER_COMPONENTS=${FINAL_CAPTION_ROLE_WRITER_COMPONENTS:-}
 
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
 set -a
 source .env >/dev/null 2>&1
 set +a
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

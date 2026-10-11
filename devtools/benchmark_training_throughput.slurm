@@ -28,7 +28,8 @@ NAME=${1:?benchmark name}
 STEPS=${2:?optimizer steps}
 shift 2
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/throughput-benchmarks
+source "$REPO/devtools/cluster_env.sh"
+ROOT=$VLM_RUNS_ROOT/throughput-benchmarks
 CONFIG=${CONFIG:-exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full}
 PRECISION=${PRECISION:-fp32}
 RUN="$ROOT/$NAME-$SLURM_JOB_ID"
@@ -36,13 +37,11 @@ OUT="$RUN/out"
 CODE="$RUN/code"
 mkdir -p "$OUT" "$CODE" "$ROOT/logs" "$ROOT/cache"
 rsync -a --exclude __pycache__ "$REPO/src" "$REPO/devtools" "$CODE/"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
-VLM_VENV=${VLM_VENV:-/gpfs/scrubbed/jiawei/venvs/small-vlm-t214}
+vlm_load_modules
 source "$VLM_VENV/bin/activate"
 source "$CODE/devtools/launcher_provenance.sh"
 write_provenance "$RUN"
-export PYTHONPATH="$CODE/src:$CODE/devtools" HF_HOME=/gpfs/scrubbed/jiawei/hf
+export PYTHONPATH="$CODE/src:$CODE/devtools" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
 # The throughput flags compile kernels; keep their caches off the home quota.

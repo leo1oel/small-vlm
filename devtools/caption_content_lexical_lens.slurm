@@ -18,9 +18,9 @@ set -euo pipefail
 : "${TARGET_MANIFEST:?set TARGET_MANIFEST manually verified visual targets}"
 : "${OUTPUT:?set OUTPUT json path}"
 REPO=${REPO:-$SLURM_SUBMIT_DIR}
+source "$REPO/devtools/cluster_env.sh"
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
 export PYTHONPATH="$REPO/src:$REPO/devtools"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false

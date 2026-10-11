@@ -12,6 +12,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/logs/%j.out
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 # The campaign root is required: precision-controls-20261006 holds the four
 # finished runs, so a fixed default would resume them instead of starting afresh.
 ROOT=${PRECISION_CONTROL_ROOT:?set PRECISION_CONTROL_ROOT to a new campaign directory}
@@ -38,14 +39,13 @@ cd "$REPO"
 source devtools/run_dir_guard.sh
 guard_run_dir "$OUT" "$MAX_STEPS"
 mkdir -p "$OUT" "$ROOT/logs"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
-# VLM_VENV selects the library env; the default is the torch 2.14.1 + transformers 5.19.0
-# env built from uv.lock. Set VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb for the
-# previous torch 2.12.0 + transformers 5.10.1 env, e.g. to extend a campaign begun on it.
-VLM_VENV=${VLM_VENV:-/gpfs/scrubbed/jiawei/venvs/small-vlm-t214}
+vlm_load_modules
+# VLM_VENV selects the library env; the cluster profile's default on Tillicum is the
+# torch 2.14.1 + transformers 5.19.0 env built from uv.lock. Set
+# VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb for the previous torch 2.12.0 +
+# transformers 5.10.1 env, e.g. to extend a campaign begun on it.
 source "$VLM_VENV/bin/activate"
-export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME=/gpfs/scrubbed/jiawei/hf
+export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
 export WANDB_MODE=offline WANDB_DIR="$OUT" WANDB_PROJECT=small-vlm

@@ -10,6 +10,7 @@
 #SBATCH --time=24:00:00
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/conditional-kv-interface-20260914
 MODE=${1:?smoke resume-smoke full}
 OVERRIDES=()
@@ -20,9 +21,9 @@ case "$MODE" in
   *) exit 2 ;;
 esac
 type module &>/dev/null || source /opt/ohpc/admin/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 export PYTHONPATH="$REPO/src" PYTHONDONTWRITEBYTECODE=1
-export HF_HOME=/gpfs/scrubbed/jiawei/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export HF_HOME="$VLM_HF_HOME" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
 export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"

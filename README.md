@@ -12,7 +12,8 @@ The legacy encoder + connector path (CLIP/SigLIP tower, MLP connector) is still 
 - [docs/architecture.md](docs/architecture.md): the layout, how a run flows, and the config system.
 - [experiments/README.md](experiments/README.md): every experiment with its question, status and result.
 - [docs/experiment-workflow.md](docs/experiment-workflow.md): how experiments are proposed, approved, run and recorded through pull requests.
-- [docs/running-experiments.md](docs/running-experiments.md): running, monitoring, resuming and evaluating on the Tillicum cluster.
+- [docs/running-experiments.md](docs/running-experiments.md): running, monitoring, resuming and evaluating, with per-cluster setup in [docs/clusters/](docs/clusters/tillicum.md).
+- [docs/onboarding-external-agent.md](docs/onboarding-external-agent.md): how an agent on another cluster picks up, runs and reports experiments through GitHub.
 - [devtools/README.md](devtools/README.md): launchers, evaluation scripts and probes.
 - [GLOSSARY.md](GLOSSARY.md): the domain terms (ARM-E, transplant, CAPEval C/P, read shock).
 - [AGENTS.md](AGENTS.md): the short guide coding agents load, with links to the detailed invariants in `docs/`.

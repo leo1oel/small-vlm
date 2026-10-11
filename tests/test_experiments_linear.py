@@ -43,6 +43,7 @@ class FakeLinear:
 
     def __init__(self) -> None:
         self.issues: dict[str, dict[str, Any]] = {}
+        self.labels = {"l-experiment": "experiment", "l-runner-tillicum": "runner:tillicum"}
         self.requests: list[dict[str, Any]] = []
         self.headers: list[dict[str, str]] = []
         self.fail: Exception | None = None
@@ -90,7 +91,9 @@ class FakeLinear:
                         {
                             "id": "team-1",
                             "states": {"nodes": [{"id": f"s-{n}", "name": n} for n in STATES]},
-                            "labels": {"nodes": [{"id": "l-experiment", "name": "experiment"}]},
+                            "labels": {
+                                "nodes": [{"id": i, "name": n} for i, n in self.labels.items()]
+                            },
                         }
                     ]
                 }
@@ -113,10 +116,16 @@ class FakeLinear:
             else:
                 issue.update(var["input"])
             data = {"issueUpdate": {"success": True}}
+        elif "issueLabelCreate" in query:
+            spec = var["input"]
+            assert spec["teamId"] == "team-1" and spec["name"] not in self.labels.values()
+            label_id = f"l-{spec['name'].replace(':', '-')}"
+            self.labels[label_id] = spec["name"]
+            data = {"issueLabelCreate": {"issueLabel": {"id": label_id, "name": spec["name"]}}}
         elif "issueAddLabel" in query:
             issue = self._find(var["id"])
-            assert issue is not None and var["label"] == "l-experiment"
-            issue["labels"].append("experiment")
+            assert issue is not None
+            issue["labels"].append(self.labels[var["label"]])
             data = {"issueAddLabel": {"success": True}}
         elif "commentCreate" in query:
             issue = self._find(var["input"]["issueId"])
@@ -539,3 +548,262 @@ def test_registry_table_links_the_linear_issue():
     )
     table = experiments.render_table([spec])
     assert "| [SMA-12](https://linear.app/leonardo6/issue/SMA-12) |" in table
+
+
+# --- runners ------------------------------------------------------------------------------
+
+HEAD = "9ed802854f74d22bac1e92c3588f8417d4105b21"
+
+
+def _pr(*labels: str) -> Any:
+    return lambda url: {"labels": list(labels), "head": HEAD}
+
+
+def test_issue_runner_reads_the_one_runner_label(client, server):
+    server.add(1, labels=["experiment"])
+    server.add(2, labels=["experiment", "runner:delta"])
+    server.add(3, labels=["runner:delta", "runner:tillicum"])
+    assert linear_api.issue_runner(client.issue("SMA-1")) is None
+    assert linear_api.issue_runner(client.issue("SMA-2")) == "delta"
+    with pytest.raises(linear_api.LinearError, match="several runner labels"):
+        linear_api.issue_runner(client.issue("SMA-3"))
+
+
+def test_set_runner_creates_a_missing_label_once_and_never_relabels(client, server):
+    server.add(1)
+    server.add(2)
+    server.add(3, labels=["runner:tillicum"])
+    client.set_runner(client.issue("SMA-1"), "delta")
+    client.set_runner(client.issue("SMA-2"), "delta")
+    client.set_runner(client.issue("SMA-3"), "tillicum")  # already labeled: nothing sent
+    assert server.issues["SMA-1"]["labels"] == ["runner:delta"]
+    assert server.issues["SMA-2"]["labels"] == ["runner:delta"]
+    assert len(server.mutations("issueLabelCreate")) == 1
+    assert len(server.mutations("issueAddLabel")) == 2
+    with pytest.raises(linear_api.LinearError, match="already belongs to runner:tillicum"):
+        client.set_runner(client.issue("SMA-3"), "delta")
+    assert server.issues["SMA-3"]["labels"] == ["runner:tillicum"]
+
+
+def test_sync_labels_an_unlabeled_issue_with_the_specs_runner(tmp_path, client, server):
+    server.add(1, state="Todo")  # no label would mean tillicum, which acts on Approved issues
+    server.add(2, state="Todo")
+    root = _tree(
+        tmp_path,
+        {
+            "2026-10-11-a": _spec_text("2026-10-11-a", linear="SMA-1", runner="delta"),
+            "2026-10-11-b": _spec_text("2026-10-11-b", linear="SMA-2"),
+        },
+    )
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client, runner="tillicum")
+    assert changes == ["SMA-1: labeled runner:delta"]
+    assert server.issues["SMA-1"]["labels"] == ["runner:delta"]
+    assert server.issues["SMA-2"]["labels"] == []  # tillicum needs no label
+
+
+def test_approval_never_starts_a_spec_another_runner_owns(tmp_path, client, server, capsys):
+    """The captain labeled the issue for delta; tillicum's sync must not record approval
+    or apply its own Slurm states to that spec, even though the spec still says tillicum."""
+    server.add(1, state="Approved", labels=["experiment", "runner:delta"])
+    exp_id = "2026-10-11-a"
+    text = _spec_text(exp_id, pr=PR, linear="SMA-1", runner="tillicum", jobs="[{id: 11}]")
+    root = _tree(tmp_path, {exp_id: text})
+
+    changes = experiments.sync(
+        root,
+        sacct=lambda ids: {11: "RUNNING"},
+        linear=client,
+        github=_pr("experiment", "exp:approved"),
+        runner="tillicum",
+    )
+
+    assert changes == []
+    assert (root / "experiments" / exp_id / "README.md").read_text() == text
+    assert server.issues["SMA-1"]["state"] == "Approved"
+    assert server.issues["SMA-1"]["comments"] == []
+    assert "only delta launches it" in capsys.readouterr().err
+
+
+def test_sync_takes_the_captains_label_for_its_own_spec(tmp_path, client, server):
+    server.add(1, state="Todo", labels=["runner:tillicum"])
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _spec_text(exp_id, linear="SMA-1")})
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client, runner="tillicum")
+    assert changes == [f"{exp_id}: runner tillicum (Linear label)"]
+    assert _meta(root, exp_id)["runner"] == "tillicum"
+
+
+def _branch_spec(exp_id: str, **extra: str) -> Any:
+    path = f"experiments/{exp_id}/README.md"
+    return experiments.parse_spec(path, _spec_text(exp_id, **extra), source=f"origin/exp/{exp_id}")
+
+
+def test_sync_mirrors_another_runners_branch_spec_to_linear(tmp_path, client, server, monkeypatch):
+    server.add(2, state="Approved", labels=["experiment", "runner:delta"])
+    server.add(3, state="Approved", labels=["experiment", "runner:delta"])
+    running = _branch_spec(
+        "2026-10-11-run",
+        status="running",
+        runner="delta",
+        cluster="delta",
+        linear="SMA-2",
+        pr=PR,
+        branch="exp/sma-2-2026-10-11-run",
+        commit="abc1234",
+        jobs="[{id: 7001}, {id: node3-a}]",
+    )
+    waiting = _branch_spec(
+        "2026-10-11-wait", runner="delta", linear="SMA-3", pr=PR.replace("7", "8")
+    )
+    monkeypatch.setattr(experiments, "branch_specs", lambda root: [running, waiting])
+    root = _tree(tmp_path, {})
+    marked_prs: list[tuple[str, str]] = []
+    looked_up: list[list[int]] = []
+
+    def sacct(ids: list[int]) -> dict[int, str]:
+        looked_up.append(ids)
+        return {7001: "COMPLETED"}  # a Tillicum job that happens to share the id
+
+    changes = experiments.sync(
+        root,
+        sacct=sacct,
+        linear=client,
+        github=_pr("experiment", "exp:proposed"),
+        mark_approved=lambda url, comment: marked_prs.append((url, comment)),
+        runner="tillicum",
+        branches=True,
+    )
+
+    assert looked_up == [[]]  # another cluster's job ids are never looked up here
+    assert changes == [
+        "SMA-2: Approved -> Running",
+        "SMA-2: commented running",
+        "2026-10-11-wait: labeled the PR exp:approved (SMA-3 Approved)",
+    ]
+    comment = server.issues["SMA-2"]["comments"][0]
+    assert comment.startswith(linear_api.MARKER)
+    assert "on delta (7001, node3-a)" in comment and "/blob/exp/sma-2-" in comment
+    # The proposal waits for its runner to record the approval; its issue stays Approved.
+    assert server.issues["SMA-3"]["state"] == "Approved"
+    assert server.issues["SMA-3"]["comments"] == []
+    ((url, approval),) = marked_prs
+    assert url == PR.replace("7", "8")
+    assert approval.startswith(linear_api.MARKER) and HEAD in approval and "SMA-3" in approval
+    # Once the label is on the PR, sync does not copy it again.
+    experiments.sync(
+        root,
+        sacct=sacct,
+        linear=client,
+        github=_pr("exp:approved"),
+        mark_approved=lambda url, comment: marked_prs.append((url, comment)),
+        runner="tillicum",
+        branches=True,
+    )
+    assert len(marked_prs) == 1
+
+
+def test_an_external_runner_syncs_through_github_alone(tmp_path, monkeypatch):
+    """A runner without Linear reads the copied exp:approved label and its own Slurm
+    states, and leaves the captain's agent's specs to it."""
+    monkeypatch.setenv("VLM_RUNNER", "delta")
+    monkeypatch.delenv("LINEAR_API_KEY", raising=False)
+    root = _tree(
+        tmp_path,
+        {
+            "2026-10-11-mine": _spec_text("2026-10-11-mine", pr=PR, runner="delta"),
+            "2026-10-11-live": _spec_text(
+                "2026-10-11-live",
+                status="running",
+                runner="delta",
+                cluster="delta",
+                commit="abc1234",
+                jobs="[{id: 21}]",
+            ),
+            "2026-10-11-theirs": _spec_text(
+                "2026-10-11-theirs", status="approved", commit="abc1234", jobs="[{id: 22}]"
+            ),
+        },
+    )
+
+    changes = experiments.sync(
+        root, sacct=lambda ids: {i: "COMPLETED" for i in ids}, github=_pr("exp:approved")
+    )
+
+    assert changes == [
+        "2026-10-11-live: running -> results",
+        "2026-10-11-mine: proposed -> approved (PR label exp:approved)",
+        f"2026-10-11-mine: commit {HEAD} (approved PR head)",
+    ]
+    assert _meta(root, "2026-10-11-theirs")["status"] == "approved"
+
+
+def test_new_from_linear_takes_the_runner_from_the_label(tmp_path, client, server, monkeypatch):
+    server.add(12, state="Todo", title="bigger batch", labels=["runner:delta"])
+    root = _tree(tmp_path, {})
+    template = Path(experiments.REPO, "experiments", "TEMPLATE.md").read_text()
+    (root / "experiments" / "TEMPLATE.md").write_text(template)
+    monkeypatch.setattr(experiments, "REPO", root)
+    monkeypatch.setattr(experiments.Linear, "from_env", classmethod(lambda cls, warn: client))
+
+    args = ["new", "batch", "--date", "2026-10-11", "--from-linear", "SMA-12"]
+    assert experiments.main([*args, "--runner", "tillicum"]) == 1
+    assert not (root / "experiments" / "2026-10-11-batch").exists()
+    assert experiments.main(args) == 0
+    assert _meta(root, "2026-10-11-batch")["runner"] == "delta"
+
+
+def test_new_without_linear_records_this_agents_runner(tmp_path, monkeypatch):
+    root = _tree(tmp_path, {})
+    template = Path(experiments.REPO, "experiments", "TEMPLATE.md").read_text()
+    (root / "experiments" / "TEMPLATE.md").write_text(template)
+    monkeypatch.setattr(experiments, "REPO", root)
+    monkeypatch.setenv("VLM_RUNNER", "delta")
+    assert experiments.main(["new", "idea", "--date", "2026-10-11"]) == 0
+    spec = experiments.worktree_specs(root)[0]
+    assert spec.meta["runner"] == "delta" and experiments.validate(spec) == []
+
+
+def test_link_labels_the_issue_for_a_non_default_runner(tmp_path, client, server):
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _spec_text(exp_id, runner="delta")})
+    issue = experiments.link(experiments.worktree_specs(root)[0], client, root, title="t")
+    assert server.issues[issue.identifier]["labels"] == ["experiment", "runner:delta"]
+    assert _meta(root, exp_id)["runner"] == "delta"
+
+
+def test_list_shows_and_filters_by_runner(tmp_path, monkeypatch, capsys):
+    root = _tree(
+        tmp_path,
+        {
+            "2026-10-11-a": _spec_text("2026-10-11-a", runner="delta"),
+            "2026-10-11-b": _spec_text("2026-10-11-b"),
+        },
+    )
+    monkeypatch.setattr(experiments, "REPO", root)
+    flags = ["--no-slurm", "--no-branches", "--no-linear"]
+    assert experiments.main(["list", *flags]) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert out[0].split()[:3] == ["ID", "STATUS", "RUNNER"]
+    assert {tuple(line.split()[:3]) for line in out[1:]} == {
+        ("2026-10-11-a", "proposed", "delta"),
+        ("2026-10-11-b", "proposed", "tillicum"),
+    }
+    assert experiments.main(["list", *flags, "--runner", "delta"]) == 0
+    assert [line.split()[0] for line in capsys.readouterr().out.splitlines()[1:]] == [
+        "2026-10-11-a"
+    ]
+
+
+def test_launched_specs_name_a_cluster_with_a_profile(tmp_path):
+    launched = {"status": "running", "commit": "abc1234", "jobs": "[{id: 1}]"}
+    spec = experiments.parse_spec(
+        "experiments/2026-10-11-a/README.md", _spec_text("2026-10-11-a", **launched)
+    )
+    assert any("needs cluster" in e for e in experiments.validate(spec))
+    root = _tree(
+        tmp_path, {"2026-10-11-a": _spec_text("2026-10-11-a", cluster="delta", **launched)}
+    )
+    assert any("no profile docs/clusters/delta.md" in p for p in experiments.check(root))
+    (root / "docs" / "clusters").mkdir(parents=True)
+    (root / "docs" / "clusters" / "delta.md").write_text("# Delta\n")
+    assert not any("cluster" in p for p in experiments.check(root))

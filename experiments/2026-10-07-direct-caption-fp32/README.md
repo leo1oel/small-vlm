@@ -3,6 +3,7 @@ id: 2026-10-07-direct-caption-fp32
 title: Caption-direct CE vs CE+distill, rerun with fp32 master weights
 status: done
 owner: firstmate (svlm-fp32-caption-verdict)
+runner: tillicum
 question: With fp32 master weights, does adding direct SigLIP2 distillation to caption CE improve CAPEval over CE alone?
 pr:
 linear: SMA-7
@@ -11,6 +12,7 @@ branch:
 commit: dd52004fd17cd121c37e6c73524645998b0882ce
 config: exp-native-direct-caption-full
 launcher: devtools/train_direct_caption_fp32.slurm <ce|distill> full (in the frozen copy)
+cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007
 gpu_budget: 2 jobs x 4 H200 x 4 h, plus 8 MIG eval and judge jobs
 jobs:

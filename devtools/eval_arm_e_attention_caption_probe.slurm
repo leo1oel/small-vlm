@@ -15,16 +15,16 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 RUN_DIR=${ARM_E_PROBE_RUN_DIR:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-attn-copy-continued-distill-20260828/attempt-2/full}
 STEP=${ARM_E_PROBE_STEP:-22667}
 OUTPUT=${ARM_E_PROBE_OUTPUT:-/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-attn-copy-continued-distill-20260828/final-eval/imagenet-lm-layer-probe}
 
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

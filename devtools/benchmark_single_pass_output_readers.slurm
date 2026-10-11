@@ -15,6 +15,7 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-single-pass-output-readers-20260831
 IMAGE=/gpfs/scrubbed/jiawei/benchmarks/CAPEval/data/image/DK001.jpg
 BASELINE=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-attn-copy-continued-distill-20260828/attempt-2/full/checkpoint-22667
@@ -25,11 +26,10 @@ CONDITIONAL_NAME=${CONDITIONAL_NAME:-conditional-image-reader}
 OUTPUT=${OUTPUT:-$ROOT/smoke-inference-benchmark.json}
 
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

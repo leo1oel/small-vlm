@@ -12,6 +12,7 @@
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/paper-reader-controls-20261002/logs/%j.out
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/paper-reader-controls-20261002
 ARM=${1:?arm} MODE=${2:?smoke or full}
 CONFIG=exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
@@ -45,10 +46,9 @@ esac
 OUT="$ROOT/$ARM/$MODE"
 mkdir -p "$OUT" "$ROOT/logs"
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
-export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME=/gpfs/scrubbed/jiawei/hf
+export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
 export WANDB_MODE=offline WANDB_DIR="$OUT" WANDB_PROJECT=small-vlm

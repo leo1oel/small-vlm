@@ -17,7 +17,8 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
+source "$REPO/devtools/cluster_env.sh"
+ROOT=$VLM_RUNS_ROOT
 : "${STAGE1_ARM:?submit with STAGE1_ARM=C_COPY or STAGE1_ARM=E}"
 
 case "$STAGE1_ARM" in
@@ -48,12 +49,11 @@ source .venv/bin/activate
 set -a
 source .env >/dev/null 2>&1
 set +a
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 
 export DS_SKIP_CUDA_CHECK=1
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

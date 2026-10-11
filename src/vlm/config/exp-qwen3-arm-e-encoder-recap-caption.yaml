@@ -7,7 +7,7 @@ defaults:
 # only representation change is the exact Stage-1 Arm-E source, giving the
 # native Arm-E/reader experiments a same-source external-interface control.
 dataset:
-  wds_path: /gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1
+  wds_path: ${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/encoder-recap-clean-v1
   num_workers: 8
   image_aspect_ratio: square
   # Native ARM-E contract: 4 GPUs x GA 2 x 8k tokens = 64k tokens per step. The

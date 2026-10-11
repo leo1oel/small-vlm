@@ -16,6 +16,7 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 # The default is a fresh directory per Slurm job, so a default submission never
 # resumes the finished 2026-08-30 run; a requeue keeps its job id and resumes.
 # Continue an existing run with ARME_ENCODER_RUN_DIR=<dir> RESUME=1.
@@ -35,15 +36,14 @@ GRAD_ACCUM="${ARME_ENCODER_GRAD_ACCUM:-$((8 / GPUS_PER_NODE))}"
 EXTRA_OVERRIDES=("$@")
 
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
 set -a
 source .env
 set +a
 
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

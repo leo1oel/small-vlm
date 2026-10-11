@@ -16,6 +16,7 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 OUT="${OUTPUT_ROOT:-$ROOT/capeval/analysis/reader-handoff-e5-20260923}"
 LABELS=(control conditional external)
@@ -28,10 +29,9 @@ label=${LABELS[$SLURM_ARRAY_TASK_ID]}
 checkpoint=${CHECKPOINTS[$SLURM_ARRAY_TASK_ID]}
 
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 export PYTHONPATH="$REPO/src:$REPO/devtools"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 

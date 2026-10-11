@@ -3,6 +3,7 @@ id: 2026-10-10-read-shock-control
 title: Stage-2 read-shock matched control (delayed text-to-image fusion)
 status: done
 owner: firstmate (svlm-read-shock-verify)
+runner: tillicum
 question: Does blocking text-to-image attention during warmup, which removes the worse-than-blind start of ARM-E transplant runs, change how much Stage-2 uses the image and its final caption quality?
 pr:
 linear: SMA-8
@@ -11,6 +12,7 @@ branch:
 commit: 9ed802854f74d22bac1e92c3588f8417d4105b21
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/train_read_shock_control.slurm <baseline|delayed|ramp> (at the commit above)
+cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/vision-distill-stage1/read-shock-control-20261010
 gpu_budget: 3 jobs x 4 H200 x 8 h, plus MIG scoring and CAPEval (used 26.2 H200 GPU-hours training, 9.3 MIG-slice hours)
 jobs:

@@ -15,6 +15,7 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 : "${CHECKPOINT:=$ROOT/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-w02-fixed/checkpoint-12520}"
 : "${DATA:=/gpfs/scrubbed/jiawei/datasets/coco-karpathy-wds}"
@@ -31,11 +32,10 @@ source .venv/bin/activate
 set -a
 source .env >/dev/null 2>&1
 set +a
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

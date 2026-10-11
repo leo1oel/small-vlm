@@ -21,7 +21,7 @@ visual_expert:
 
 vision_distill_transplant:
   enabled: true
-  checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520
+  checkpoint: ${oc.env:VLM_CHECKPOINTS,/gpfs/scrubbed/jiawei/vision-distill-stage1}/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520
   num_layers: 28
   mrope_section: [24, 20, 20]
   continue_distillation: false

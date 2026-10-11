@@ -3,6 +3,7 @@ id: 2026-10-06-precision-controls
 title: Stage-2 precision control (fp32 vs legacy bf16 master weights)
 status: done
 owner: firstmate (captain-directed)
+runner: tillicum
 question: Do fp32 master weights, instead of the legacy bf16 AdamW updates, change Stage-2 caption quality for the ARM-E control and conditional-reader arms?
 pr:
 linear: SMA-6
@@ -11,6 +12,7 @@ branch:
 commit: unrecorded
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/train_precision_control.slurm <control|conditional> <fp32|bf16_legacy> full
+cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006
 gpu_budget: 4 jobs x 4 H200 x 7-11 h, plus 8 MIG eval and judge jobs
 jobs:

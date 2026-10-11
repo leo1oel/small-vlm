@@ -6,19 +6,20 @@ Put new durable knowledge in the matching `docs/` file, and add a line here only
 
 ## Where to look
 
-| Need                                                         | Read                                                                                                      |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Layout, how a run flows, config inheritance                  | [docs/architecture.md](docs/architecture.md)                                                              |
-| Domain terms (ARM-E, transplant, C/P, read shock)            | [GLOSSARY.md](GLOSSARY.md)                                                                                |
-| Running anything on the cluster                              | [docs/running-experiments.md](docs/running-experiments.md)                                                |
-| Proposing, running and recording an experiment (Linear + PR) | [docs/experiment-workflow.md](docs/experiment-workflow.md)                                                |
-| Which experiments exist, are running, or finished            | [experiments/README.md](experiments/README.md) and `uv run --no-sync python devtools/experiments.py list` |
-| Launchers, evaluation scripts, probes                        | [devtools/README.md](devtools/README.md)                                                                  |
-| Model and trainer invariants that fail silently              | [docs/model-invariants.md](docs/model-invariants.md)                                                      |
-| Energon loading and data sharp edges                         | [docs/data-pipeline.md](docs/data-pipeline.md)                                                            |
-| CAPEval, COCO-1000 and the lmms-eval harness                 | [docs/evaluation-harnesses.md](docs/evaluation-harnesses.md)                                              |
-| Installing, lint and test commands                           | [docs/installation.md](docs/installation.md), [docs/development.md](docs/development.md)                  |
-| Training speed: throughput flags, measurements, benchmarking | [docs/training-throughput.md](docs/training-throughput.md)                                                |
+| Need                                                          | Read                                                                                                      |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Layout, how a run flows, config inheritance                   | [docs/architecture.md](docs/architecture.md)                                                              |
+| Domain terms (ARM-E, transplant, C/P, read shock)             | [GLOSSARY.md](GLOSSARY.md)                                                                                |
+| Running anything on a cluster; per-cluster setup and data     | [docs/running-experiments.md](docs/running-experiments.md), [docs/clusters/](docs/clusters/tillicum.md)   |
+| An agent running experiments on a cluster other than Tillicum | [docs/onboarding-external-agent.md](docs/onboarding-external-agent.md)                                    |
+| Proposing, running and recording an experiment (Linear + PR)  | [docs/experiment-workflow.md](docs/experiment-workflow.md)                                                |
+| Which experiments exist, are running, or finished             | [experiments/README.md](experiments/README.md) and `uv run --no-sync python devtools/experiments.py list` |
+| Launchers, evaluation scripts, probes                         | [devtools/README.md](devtools/README.md)                                                                  |
+| Model and trainer invariants that fail silently               | [docs/model-invariants.md](docs/model-invariants.md)                                                      |
+| Energon loading and data sharp edges                          | [docs/data-pipeline.md](docs/data-pipeline.md)                                                            |
+| CAPEval, COCO-1000 and the lmms-eval harness                  | [docs/evaluation-harnesses.md](docs/evaluation-harnesses.md)                                              |
+| Installing, lint and test commands                            | [docs/installation.md](docs/installation.md), [docs/development.md](docs/development.md)                  |
+| Training speed: throughput flags, measurements, benchmarking  | [docs/training-throughput.md](docs/training-throughput.md)                                                |
 
 Files removed in the 2026-10-10 cleanup (older configs, launchers, probes) are in tag `pre-cleanup-20261010`; the list is in the appendix of docs/architecture.md.
 
@@ -35,6 +36,7 @@ Anything that spends more than a smoke test of GPU time is an experiment with on
     The captain approves by moving the issue to Approved (or adding `exp:approved`); never move an issue to Approved, never approve your own proposal, and never launch the full run before that.
     The Linear key acts as the captain's user, so every Linear description and comment you write starts with `🤖 firstmate` (the tooling adds it).
 1. **Run the approved commit.**
+    Launch only experiments whose runner is you: the issue's `runner:` label, where no label means `tillicum` (docs/experiment-workflow.md#runners).
     `sync` records the approved PR head as `commit:`; launch from a checkout at that commit with `REPO=$PWD sbatch ...`, list the job ids, and run `sync` again.
     After approval only `experiments/<id>/` may change; a code change needs a new approval.
 1. **Report.**

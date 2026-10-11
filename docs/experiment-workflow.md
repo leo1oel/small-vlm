@@ -4,7 +4,7 @@ Every training or evaluation campaign that spends GPU time is one Linear issue p
 The captain discusses and approves the experiment on its Linear issue, reviews the code and spec diff on the PR, the agent runs exactly the approved commit, and the results land in the PR's spec before it merges.
 The record lives in the repository (`experiments/<id>/`), and the Linear issue links to it.
 
-For how to set up, launch, monitor and evaluate a run on the cluster, read [running-experiments.md](running-experiments.md).
+For how to set up, launch, monitor and evaluate a run on a cluster, read [running-experiments.md](running-experiments.md); an agent on a cluster other than Tillicum starts with [onboarding-external-agent.md](onboarding-external-agent.md).
 The registry of every experiment and its state is [experiments/README.md](../experiments/README.md).
 
 ## Where things live
@@ -36,14 +36,14 @@ stateDiagram-v2
 
 The `status:` field in the spec, the Linear issue state and the `exp:*` label on the PR always say the same thing.
 
-| Status      | Who moves it there             | Linear state | PR label       | What is true                                                                          |
-| ----------- | ------------------------------ | ------------ | -------------- | ------------------------------------------------------------------------------------- |
-| `proposed`  | agent                          | Todo         | `exp:proposed` | Spec, config and launcher are on the branch with smoke evidence; nothing big has run. |
-| `approved`  | captain                        | Approved     | `exp:approved` | The captain approved running the PR head; `sync` records that SHA as `commit`.        |
-| `running`   | `devtools/experiments.py sync` | Running      | `exp:running`  | The jobs in `jobs:` are submitted.                                                    |
-| `results`   | `devtools/experiments.py sync` | In Review    | `exp:results`  | Every listed job completed; the agent evaluates, writes Results, and asks for review. |
-| `done`      | agent, after merge             | Done         | none (merged)  | The record is on `main`.                                                              |
-| `abandoned` | agent or captain               | Canceled     | none (closed)  | Stopped; the Log says why.                                                            |
+| Status      | Who moves it there             | Linear state | PR label       | What is true                                                                                |
+| ----------- | ------------------------------ | ------------ | -------------- | ------------------------------------------------------------------------------------------- |
+| `proposed`  | agent                          | Todo         | `exp:proposed` | Spec, config and launcher are on the branch with smoke evidence; nothing big has run.       |
+| `approved`  | captain                        | Approved     | `exp:approved` | The captain approved running the PR head; the runner's `sync` records that SHA as `commit`. |
+| `running`   | `devtools/experiments.py sync` | Running      | `exp:running`  | The jobs in `jobs:` are submitted.                                                          |
+| `results`   | `devtools/experiments.py sync` | In Review    | `exp:results`  | Every listed job completed; the agent evaluates, writes Results, and asks for review.       |
+| `done`      | agent, after merge             | Done         | none (merged)  | The record is on `main`.                                                                    |
+| `abandoned` | agent or captain               | Canceled     | none (closed)  | Stopped; the Log says why.                                                                  |
 
 The other Linear states are the captain's:
 
@@ -54,17 +54,35 @@ The other Linear states are the captain's:
 
 `sync` leaves an issue alone while its spec has no PR yet, and an issue an agent creates starts in Todo.
 
+## Runners
+
+Every experiment has exactly one runner, the agent that launches it once approved and keeps its spec and PR up to date.
+The captain assigns it with a Linear label `runner:<name>` on the issue, and the spec records the same name in `runner:`.
+
+- **No runner label means `tillicum`**, the captain's own agent (firstmate) on the captain's cluster; it acts only on Approved issues labeled `runner:tillicum` or carrying no `runner:*` label.
+- **The label wins.**
+    When the issue's label and the spec's `runner:` disagree, the label is the captain's decision: `sync` rewrites the field in its own runner's specs, and for another runner's spec it warns instead of changing anything.
+- **Agents only fill an empty label.**
+    `new --from-linear` copies the label into the spec, and `link` and `sync` add `runner:<name>` (creating the label in Linear if needed) to an unlabeled issue whose spec names a runner other than `tillicum`, so a proposal from another runner is never mistaken for the captain's agent's work; no agent changes an existing label.
+- **An agent submits jobs only for Approved experiments whose runner is itself.**
+    `devtools/experiments.py` knows which runner it is from `VLM_RUNNER` (default `tillicum`); `sync` records approval and applies Slurm states only to that runner's specs, so an approval cannot make the wrong agent's tooling move an experiment to `approved` or `running`.
+- **An agent claims an unassigned Todo experiment only when the captain tells it to**, by setting the label or saying so in a comment; it then records itself in the spec's `runner:` and quotes the instruction in the Log.
+
+Only the captain's agent on Tillicum holds a Linear key.
+Agents on other clusters work through GitHub alone ([onboarding-external-agent.md](onboarding-external-agent.md)): they push their spec's status, jobs and result to their `exp/*` branch and update the PR, and firstmate's `sync`, run on Tillicum after `git fetch --all` (a runner's fork is added as a remote), reads those specs from their branches instead of Slurm and mirrors them to Linear with the usual state moves and marked comments.
+
 ## Approval and the two rules for agents in Linear
 
 The captain approves by moving the Linear issue to **Approved**, which approves the plan agreed in the issue and the PR that implements it.
 Adding the `exp:approved` label on the PR also counts, and so does a captain comment saying "approved" on the issue or the PR, which the agent then records by hand.
 `sync` reads the first two: it moves the spec to `approved` and records the PR head (from `gh`) as `commit:`.
+When `sync` sees an issue Approved in Linear and the PR does not carry `exp:approved` yet, it copies the approval onto the PR, adding the label and a marked comment naming the approved head; that copy is how a runner without Linear learns of the approval, and its own `sync` then records `commit:` from the label.
 When the captain approves the plan before the PR exists, the agent opens the PR, smokes it, and the first `sync` after `pr:` is set records its head; from then on the usual freeze applies.
 
 The Linear API key acts as the captain's own Linear user, and the PRs are opened from the captain's GitHub account, so two rules keep agent actions distinguishable from the captain's:
 
 1. **Never approve.**
-    An agent never moves an issue to Approved, never adds `exp:approved`, and never treats its own messages as approval; `devtools/linear_api.py` refuses to set Approved.
+    An agent never moves an issue to Approved, never adds `exp:approved` except through `sync`'s copy of the captain's Approved, and never treats its own messages as approval; `devtools/linear_api.py` refuses to set Approved.
 1. **Mark everything.**
     Every issue description and comment an agent writes in Linear starts with the line `🤖 firstmate`; the tooling adds it, and text written another way must start with it too.
     Firstmate's poller turns unmarked captain activity in SMA (new issues, comments, moves to Approved) into work for an agent.
@@ -80,7 +98,8 @@ When the captain files one in Todo, or asks for an experiment in a comment, firs
 1. **Clarifies in the comments.**
     The agent posts its questions and proposed plan as a marked comment (`experiments.py comment SMA-12 --file note.md`), the captain answers in comments, and the agent iterates, updating the Plan section, until the captain moves the issue to Approved.
 1. **Opens the spec and PR.**
-    Once the plan is agreed, or earlier as a draft linked from the issue, `new <slug> --from-linear SMA-12` adopts the issue if needed and creates the spec with the issue's title, `linear: SMA-12`, `branch: exp/sma-12-<id>`, and the original request quoted under Question and hypothesis.
+    Once the plan is agreed, or earlier as a draft linked from the issue, `new <slug> --from-linear SMA-12` adopts the issue if needed and creates the spec with the issue's title, `linear: SMA-12`, `branch: exp/sma-12-<id>`, `runner:` from the issue's label (`tillicum` without one), and the original request quoted under Question and hypothesis.
+    When the label names another runner, firstmate stops here: it commits the spec, pushes the branch, says on the issue that the runner takes it from there, and that runner writes the spec, smokes it and opens the PR, discussing on the PR.
     Write the spec, add any config or launcher, smoke it, then push branch `exp/sma-12-<id>`, open the PR (see [The PR](#the-pr)), and put its URL in `pr:`.
 1. **Syncs.**
     `devtools/experiments.py sync` comments on the issue with the spec and PR links (and moves it to Todo if it was elsewhere).
@@ -88,6 +107,7 @@ When the captain files one in Todo, or asks for an experiment in a comment, firs
     Do not launch the full run before the issue is in Approved (or the PR carries `exp:approved`); then run `sync` again, which records `commit:`, and launch.
 
 An experiment an agent proposes on its own gets an issue with `new <slug> --title "<title>" --create-linear`, or `link <id> --create` for a spec that already exists; `link <id> --issue SMA-12` links an existing spec to an existing issue.
+An agent without Linear proposes with plain `new <slug>` and a PR, and firstmate links it if the captain wants an issue.
 
 ## Branches, commits and what may change
 
@@ -105,7 +125,7 @@ An experiment an agent proposes on its own gets an issue with `new <slug> --titl
 1. **After approval.**
     Commits on the branch may only touch `experiments/<id>/` (and the registry table).
     Check with `git diff --name-only <commit> HEAD -- . ':!experiments'`, which must print nothing.
-    A code or config change after approval sends the experiment back to `proposed` and needs a new approval: move the issue back to Todo first (otherwise `sync` reads the old approval again), then set `status: proposed`, clear `commit:`, and say why in a marked comment.
+    A code or config change after approval sends the experiment back to `proposed` and needs a new approval: move the issue back to Todo and remove `exp:approved` from the PR first (otherwise `sync` reads the old approval again), then set `status: proposed`, clear `commit:`, and say why in a marked comment.
 1. **Merging.**
     Merge experiment PRs with a merge commit, not squash or rebase, so the recorded `commit` stays in `main`'s history.
     If the code should not land on `main`, ask the captain; the alternative is a records-only PR that adds just `experiments/<id>/`, since GitHub keeps the closed PR's commits reachable at `refs/pull/<n>/head`.
@@ -120,8 +140,11 @@ The YAML front matter is the machine-readable part and the Markdown body is the 
 
 - `question` is one sentence the result can answer yes or no; the registry table shows it.
 - `linear` is the issue identifier (`SMA-12`), and `branch` must contain it in lower case.
+- `runner` names the agent that launches it (see [Runners](#runners)); empty means `tillicum`.
 - `commit`, `config`, `launcher`, `output_root` and `gpu_budget` say exactly what runs, where it writes, and what it costs.
+- `cluster` names the cluster profile the jobs ran on (`docs/clusters/<name>.md`), required from `running` on; `check` fails when the profile page is missing.
 - `jobs` lists the Slurm jobs whose completion finishes the run, as `{id: <jobid>, arm: <name>, kind: train|eval|judge}`; add evaluation jobs as soon as they are submitted, and when a job fails and is resubmitted, replace it and note the failed id in the Log.
+    On a cluster without Slurm, any id that identifies the launch works, and the runner moves the status by hand.
 - `result` is the one-line answer, filled at the `results` stage and shown in the registry and on the Linear issue.
 
 The body sections are Question and hypothesis, Design (one row per arm with exactly what differs), Run (environment and exact commands), Expected outputs, Evaluation plan (metrics, checkpoints, and the decision rule including known noise), Results, and a dated Log.
@@ -129,6 +152,8 @@ The body sections are Question and hypothesis, Design (one row per arm with exac
 ## Results and figures
 
 Results go in the spec's Results section: lead with the answer to the question, then one table, then caveats.
+Every result records where it ran: the spec's `cluster:`, the GPU model and the environment in its Run section, and the `cluster=` line `write_provenance` writes into each run directory.
+Results from different clusters or hardware never go into one comparison without a matched anchor run, one arm (usually the baseline) rerun on the second cluster at the same commit and config and compared with the first cluster's run before anything else; without one, compare arms only within a cluster and say so.
 Small figures (PNG or SVG, under about 1 MB each) go in `experiments/<id>/figures/` and small result tables (CSV or JSON, under about 100 KB) in `experiments/<id>/results/`, both committed and linked from the Results section.
 Checkpoints, logs, captions and judge outputs stay under `output_root` on scratch and are referenced by absolute path; never commit them.
 A longer analysis can live in `experiments/<id>/report.md`, linked from the spec.
@@ -148,8 +173,8 @@ At the `results` stage the comments ask the captain to review the Results sectio
 
 [experiments/README.md](../experiments/README.md) holds a table of every experiment on the branch it is read from, generated from the specs between the `registry:start` and `registry:end` markers, with a link to each Linear issue.
 
-- `uv run --no-sync python devtools/experiments.py list` prints every experiment including unmerged `exp/*` branches (run `git fetch origin` first), with live Slurm job states from `sacct` and Linear issue states, and notes which can move.
-- `uv run --no-sync python devtools/experiments.py sync` reads approval from Linear and the PR, applies the two Slurm-driven transitions to the specs in your worktree, mirrors each status to its Linear issue with one marked comment per stage, and re-renders the table; commit the result.
+- `uv run --no-sync python devtools/experiments.py list` prints every experiment including unmerged `exp/*` branches (run `git fetch origin` first), with its runner, live Slurm job states from `sacct` for your own runner's jobs, and Linear issue states, and notes which can move; `--runner <name>` shows one runner's experiments.
+- `uv run --no-sync python devtools/experiments.py sync` reads approval from Linear and the PR, applies the two Slurm-driven transitions to your runner's specs in your worktree, mirrors each status to its Linear issue with one marked comment per stage (with Linear, also other runners' specs read from their `exp/*` branches; `--no-branches` skips them), copies the captain's approval onto PRs as `exp:approved`, and re-renders the table; commit the result.
 - `uv run --no-sync python devtools/experiments.py link <id> --issue SMA-12` (or `--create`) links an existing spec to an issue.
 - `uv run --no-sync python devtools/experiments.py adopt SMA-12` and `comment SMA-12` rewrite a captain's issue and post marked comments (see above).
 - `uv run --no-sync python devtools/experiments.py render` re-renders the table after a hand edit.

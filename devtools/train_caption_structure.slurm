@@ -13,6 +13,7 @@
 
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-structure-20260905
 ARM=${1:?usage: sbatch $0 blocks|preparation|dropout|cappa|control MODE}
 MODE=${2:?modes: smoke|resume-smoke|pilot|full-smoke|full-resume-smoke|full|benchmark}
@@ -71,10 +72,9 @@ if [[ "$ARM" == shared-visual-o ]]; then
 fi
 mkdir -p "$ROOT/logs" "$OUTPUT" "$ROOT/wandb"
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1

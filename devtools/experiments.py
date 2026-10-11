@@ -7,16 +7,16 @@ Markdown body is the human record. Each experiment also has one Linear issue (te
 label `experiment`), named by the spec's `linear:` field, where the captain discusses and
 approves it.
 
-    uv run --no-sync python devtools/experiments.py list         # every experiment, live Slurm and Linear state
+    uv run --no-sync python devtools/experiments.py list [--runner NAME]  # every experiment, live Slurm and Linear state
     uv run --no-sync python devtools/experiments.py sync         # read approval, advance status from sacct, mirror to Linear
     uv run --no-sync python devtools/experiments.py render       # re-render the experiments/README.md table
     uv run --no-sync python devtools/experiments.py check        # validate specs and the table
     uv run --no-sync python devtools/experiments.py adopt SMA-12 --title "<precise title>" [--plan plan.md]
     uv run --no-sync python devtools/experiments.py comment SMA-12 (--body "<text>" | --file note.md)
-    uv run --no-sync python devtools/experiments.py new <slug> [--from-linear SMA-12 | --create-linear]
+    uv run --no-sync python devtools/experiments.py new <slug> [--from-linear SMA-12 | --create-linear] [--runner NAME]
     uv run --no-sync python devtools/experiments.py link <id> (--issue SMA-12 | --create)
 
-`list` also reads specs from unmerged `exp/*` branches (local and `origin/`), so an
+`list` also reads specs from unmerged `exp/*` branches (local and on every remote), so an
 experiment that only exists on an open PR still shows up. Fetch first to see other
 agents' branches. `sync` moves status forward along three edges: proposed -> approved
 when the captain moved the Linear issue to Approved or labeled the PR `exp:approved`
@@ -25,6 +25,14 @@ running -> results when every listed job COMPLETED. results -> done stays manual
 mirrors the status to the Linear issue state and posts a short comment for each new
 stage. Linear and GitHub are optional: without a key, network or `gh`, those steps are
 skipped with a warning. Stdlib plus PyYAML only, so it is safe on the login node.
+
+Each experiment has one runner, the agent that launches it once approved: the
+`runner:<name>` label on its Linear issue, which the captain sets and which wins over the
+spec's `runner:` field, with no runner meaning `tillicum`, the captain's own agent. `sync`
+applies Slurm states and approval only to this agent's specs (`$VLM_RUNNER`, default
+`tillicum`). Agents on other clusters have no Linear key and work through GitHub; the
+Tillicum agent's `sync` reads their specs from their unmerged `exp/*` branches, mirrors
+them to Linear, and copies the captain's Approved onto their PRs as `exp:approved`.
 """
 
 from __future__ import annotations
@@ -32,6 +40,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
@@ -41,7 +50,17 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from linear_api import APPROVED, MARKER, Issue, Linear, LinearError, marked
+from linear_api import (
+    APPROVED,
+    DEFAULT_RUNNER,
+    MARKER,
+    Issue,
+    Linear,
+    LinearError,
+    issue_runner,
+    marked,
+    runner_label,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 EXPERIMENTS = "experiments"
@@ -52,6 +71,9 @@ REQUIRED = ("id", "title", "status", "owner", "question")
 ID_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]*$")
 SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
 LINEAR_RE = re.compile(r"^[A-Z][A-Z0-9]*-\d+$")
+# Runner and cluster names: lowercase, as in the `runner:<name>` label and docs/clusters/<name>.md.
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+CLUSTERS = "docs/clusters"
 GITHUB_REPO = "https://github.com/leo1oel/small-vlm"
 LINEAR_ISSUE_URL = "https://linear.app/leonardo6/issue/{}"
 # Linear workflow state for each spec status. `approved` has none: only the captain moves
@@ -64,6 +86,7 @@ LINEAR_STATE = {
     "abandoned": "Canceled",
 }
 APPROVED_LABEL = "exp:approved"
+PR_STATUS_PREFIX = "exp:"
 # An adopted captain request keeps the captain's words verbatim under ORIGINAL_HEADING and
 # the agent's clarified plan under PLAN_HEADING (docs/experiment-workflow.md).
 ORIGINAL_HEADING = "## Original request"
@@ -87,10 +110,17 @@ TABLE_ORDER = ("running", "approved", "proposed", "results", "done", "abandoned"
 SacctFn = Callable[[list[int]], dict[int, str]]
 # `gh pr view` for one PR URL: {"labels": [...], "head": sha}, or None when unavailable.
 GithubFn = Callable[[str], "dict[str, Any] | None"]
+# Copies the captain's Linear approval onto a PR: (PR URL, marked comment) -> None.
+MarkApprovedFn = Callable[[str, str], None]
 
 
 def warn(message: str) -> None:
     print(f"warning: {message}", file=sys.stderr)
+
+
+def my_runner() -> str:
+    """The runner this agent is: `$VLM_RUNNER`, or the captain's own agent by default."""
+    return os.environ.get("VLM_RUNNER", "").strip() or DEFAULT_RUNNER
 
 
 @dataclass
@@ -113,12 +143,23 @@ class Spec:
         return str(self.meta.get("linear") or "").strip()
 
     @property
+    def runner(self) -> str:
+        """The runner the spec names; an empty field means the captain's own agent."""
+        return str(self.meta.get("runner") or "").strip() or DEFAULT_RUNNER
+
+    @property
     def job_ids(self) -> list[int]:
+        """Numeric (Slurm) job ids; a non-Slurm cluster's string ids are not looked up."""
         return [
             int(job["id"])
             for job in self.meta.get("jobs") or []
-            if isinstance(job, dict) and "id" in job
+            if isinstance(job, dict) and isinstance(job.get("id"), int)
         ]
+
+    @property
+    def jobs(self) -> list[str]:
+        """Every listed job id, Slurm or not, as text."""
+        return [str(job["id"]) for job in self.meta.get("jobs") or [] if isinstance(job, dict)]
 
 
 def split_front_matter(text: str) -> tuple[dict[str, Any], str]:
@@ -154,13 +195,17 @@ def _git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
 
 
 def branch_specs(root: Path = REPO) -> list[Spec]:
-    """Specs that unmerged `exp/*` branches changed since forking from HEAD, newest commit per id."""
+    """Specs that unmerged `exp/*` branches changed since forking from HEAD, newest commit per id.
+
+    Branches are read locally and from every remote, so a runner working from a fork is
+    seen once its fork is added as a remote and fetched.
+    """
     refs = _git(
         root,
         "for-each-ref",
         "--format=%(committerdate:unix) %(refname)",
         "refs/heads/exp/",
-        "refs/remotes/origin/exp/",
+        "refs/remotes/*/exp/*",
     ).stdout.split()
     best: dict[str, tuple[int, Spec]] = {}
     for stamp, ref in zip(refs[::2], refs[1::2], strict=True):
@@ -204,9 +249,14 @@ def validate(spec: Spec) -> list[str]:
         errors.append(f"status {spec.status!r} is not one of {', '.join(STATUSES)}")
     jobs = meta.get("jobs") or []
     if not isinstance(jobs, list) or not all(
-        isinstance(j, dict) and isinstance(j.get("id"), int) for j in jobs
+        isinstance(j, dict) and isinstance(j.get("id"), int | str) and str(j["id"]).strip()
+        for j in jobs
     ):
-        errors.append("jobs must be a list of mappings with an integer id")
+        errors.append("jobs must be a list of mappings with an id (the Slurm job id)")
+    for key in ("runner", "cluster"):
+        value = str(meta.get(key) or "")
+        if value and not NAME_RE.match(value):
+            errors.append(f"{key} {value!r} must be a lowercase name like tillicum")
     pr = meta.get("pr")
     if pr and not str(pr).startswith("https://"):
         errors.append("pr must be a full https:// URL")
@@ -225,6 +275,8 @@ def validate(spec: Spec) -> list[str]:
             )
         if not jobs:
             errors.append(f"status {spec.status} needs the Slurm jobs listed")
+        if not str(meta.get("cluster") or "").strip():
+            errors.append(f"status {spec.status} needs cluster: <the cluster the jobs ran on>")
     if spec.status in ("results", "done") and not str(meta.get("result") or "").strip():
         errors.append(f"status {spec.status} needs a one-line result")
     return errors
@@ -245,14 +297,15 @@ def ordered(specs: Iterable[Spec]) -> list[Spec]:
 
 def render_table(specs: Iterable[Spec]) -> str:
     lines = [
-        "| Experiment | Status | Question | Linear | PR | Result |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| Experiment | Status | Runner | Question | Linear | PR | Result |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for spec in ordered(specs):
         pr = spec.meta.get("pr")
         cells = [
             f"[{spec.id}]({spec.id}/README.md)",
             spec.status,
+            spec.runner,
             _cell(spec.meta.get("question")),
             f"[{spec.linear}]({LINEAR_ISSUE_URL.format(spec.linear)})" if spec.linear else "",
             f"[PR]({pr})" if pr else "",
@@ -365,7 +418,7 @@ def status_message(spec: Spec) -> str | None:
     """The one comment each stage leaves on the Linear issue (None: nothing to say)."""
     pr = spec.meta.get("pr")
     url = spec_url(spec)
-    jobs = spec.job_ids
+    jobs = spec.jobs
     result = _cell(spec.meta.get("result"))
     if spec.status == "proposed":
         if not pr:
@@ -377,8 +430,11 @@ def status_message(spec: Spec) -> str | None:
         )
     if spec.status == "running":
         commit = str(spec.meta.get("commit") or "?")[:12]
-        ids = ", ".join(map(str, jobs))
-        return f"running: {len(jobs)} Slurm jobs submitted ({ids}) at {commit}. Spec {url}"
+        where = str(spec.meta.get("cluster") or spec.runner)
+        return (
+            f"running: {len(jobs)} jobs submitted on {where} ({', '.join(jobs)}) at {commit}. "
+            f"Spec {url}"
+        )
     if spec.status == "results":
         if not result:
             return (
@@ -440,6 +496,33 @@ def github_pr(url: str) -> dict[str, Any] | None:
     return {"labels": [label["name"] for label in data["labels"]], "head": data["headRefOid"]}
 
 
+def github_mark_approved(url: str, comment: str) -> None:
+    """Label a PR `exp:approved` (dropping `exp:proposed`) and leave the comment saying why."""
+    for args in (
+        ["--add-label", APPROVED_LABEL],
+        ["--remove-label", f"{PR_STATUS_PREFIX}proposed"],
+    ):
+        # Removing a label the PR does not carry may fail; only the added label matters.
+        subprocess.run(
+            ["gh", "pr", "edit", url, *args], capture_output=True, check=False, timeout=60
+        )
+    subprocess.run(
+        ["gh", "pr", "comment", url, "--body", comment],
+        capture_output=True,
+        check=False,
+        timeout=60,
+    )
+
+
+def approval_comment(issue: Issue, head: str) -> str:
+    return marked(
+        f"approved: the captain moved {issue.identifier} to {APPROVED} in Linear ({issue.url}), "
+        f"which approves running this PR's head {head}. "
+        f"`devtools/experiments.py sync` copied that approval here as `{APPROVED_LABEL}`; "
+        "the runner records the head as `commit:` and launches it."
+    )
+
+
 def fetch_issue(linear: Linear | None, spec: Spec) -> Issue | None:
     if linear is None or not spec.linear:
         return None
@@ -462,6 +545,9 @@ def approval_sources(issue: Issue | None, pr: dict[str, Any] | None) -> list[str
 def mirror(linear: Linear, spec: Spec, issue: Issue) -> list[str]:
     """Move the issue to the spec's state and post the stage comment once; return actions."""
     actions = []
+    if spec.status == "proposed" and issue.state == APPROVED:
+        # Approved, but the runner has not recorded it in the spec yet; leave it Approved.
+        return actions
     target = linear_state(spec)
     if target and issue.state != target:
         if issue.closed:
@@ -498,7 +584,16 @@ def link(
         issue = linear.create_issue(
             title or str(spec.meta.get("title") or spec.id), issue_description(spec), state
         )
+    label = issue_runner(issue)
+    if label is None and spec.runner != DEFAULT_RUNNER:
+        linear.set_runner(issue, spec.runner)
+    elif label is not None and label != spec.runner:
+        warn(
+            f"{spec.id}: {issue.identifier} is labeled {runner_label(label)}, which wins over "
+            f"the spec's runner {spec.runner}; recording {label}"
+        )
     text = set_field(spec.text, "linear", issue.identifier, after="pr")
+    text = set_field(text, "runner", label or spec.runner, after="owner")
     if spec.status == "proposed" and not spec.meta.get("pr"):
         # No PR yet, so the branch can still take the name that lets Linear link the PR.
         text = set_field(text, "branch", branch_name(spec.id, issue.identifier), after="linear")
@@ -560,18 +655,30 @@ def _linear_client(args: argparse.Namespace) -> Linear | None:
 
 
 def cmd_list(args: argparse.Namespace) -> int:
+    me = my_runner()
     specs = all_specs(REPO, branches=not args.no_branches)
-    states = {} if args.no_slurm else sacct_states(sorted({j for s in specs for j in s.job_ids}))
     linear = _linear_client(args) if any(s.linear for s in specs) else None
     issues = {spec.id: fetch_issue(linear, spec) for spec in specs}
-    rows = [("ID", "STATUS", "JOBS", "LINEAR", "SOURCE", "PR")]
+    runs = {spec.id: label_runner(issues[spec.id], spec) or spec.runner for spec in specs}
+    if args.runner:
+        specs = [spec for spec in specs if runs[spec.id] == args.runner]
+    # Job ids are only meaningful on this runner's cluster; another cluster's may collide.
+    mine = [spec for spec in specs if runs[spec.id] == me]
+    states = {} if args.no_slurm else sacct_states(sorted({j for s in mine for j in s.job_ids}))
+    rows = [("ID", "STATUS", "RUNNER", "JOBS", "LINEAR", "SOURCE", "PR")]
     for spec in ordered(specs):
         issue = issues[spec.id]
+        jobs = (
+            job_summary(spec, states)
+            if runs[spec.id] == me
+            else f"{len(spec.jobs)} on {spec.meta.get('cluster') or runs[spec.id]}"
+        )
         rows.append(
             (
                 spec.id,
                 spec.status,
-                job_summary(spec, states),
+                runs[spec.id],
+                jobs,
                 f"{spec.linear} ({issue.state})" if issue else spec.linear,
                 spec.source,
                 str(spec.meta.get("pr") or ""),
@@ -582,6 +689,10 @@ def cmd_list(args: argparse.Namespace) -> int:
         print("  ".join(cell.ljust(w) for cell, w in zip(row, widths, strict=True)).rstrip())
     for spec in specs:
         issue = issues[spec.id]
+        if runs[spec.id] != me:
+            if spec.status == "proposed" and approval_sources(issue, None):
+                print(f"note: {spec.id} is approved for runner {runs[spec.id]}, not {me}")
+            continue
         hint = next_status(spec, states)
         if spec.status == "proposed" and approval_sources(issue, None):
             hint = "approved"
@@ -614,58 +725,178 @@ def cmd_render(_: argparse.Namespace) -> int:
     return 0
 
 
+def label_runner(issue: Issue | None, spec: Spec) -> str | None:
+    """The captain's `runner:` label on the issue (None without one, or when unreadable)."""
+    if issue is None:
+        return None
+    try:
+        return issue_runner(issue)
+    except LinearError as error:
+        warn(f"{spec.id}: {error}")
+        return None
+
+
+def sync_specs(root: Path, runner: str, branches: bool) -> list[Spec]:
+    """Worktree specs, with other runners' specs replaced by their newest unmerged branch copy.
+
+    An agent on another cluster commits its spec on its `exp/*` branch, so that copy is
+    the record of its status, jobs and result; this agent's own specs are the worktree's.
+    """
+    specs = {spec.id: spec for spec in worktree_specs(root)}
+    if branches:
+        for spec in branch_specs(root):
+            if spec.runner != runner and (spec.id not in specs or specs[spec.id].runner != runner):
+                specs[spec.id] = spec
+    return list(specs.values())
+
+
 def sync(
     root: Path = REPO,
     sacct: SacctFn = sacct_states,
     linear: Linear | None = None,
     github: GithubFn | None = None,
+    mark_approved: MarkApprovedFn | None = None,
+    runner: str | None = None,
+    branches: bool = False,
 ) -> list[str]:
-    """Apply approval and the Slurm edges to worktree specs, mirror them to Linear, re-render.
+    """Apply approval and the Slurm edges to this runner's specs, mirror all to Linear, re-render.
 
+    Specs whose runner (the issue's `runner:` label, else the spec's field) is another
+    agent are never advanced or rewritten here: their Slurm jobs live on another cluster,
+    and their runner commits their status. With Linear, they are mirrored as recorded
+    (read from their branches when `branches`), and the captain's Approved is copied onto
+    their PR through `mark_approved`, which is how a runner without Linear learns of it.
     Linear and GitHub are only consulted when a client is passed, so library callers and
     tests stay offline unless they opt in. Returns the changes made.
     """
-    specs = worktree_specs(root)
-    states = sacct(sorted({j for s in specs for j in s.job_ids}))
+    me = runner or my_runner()
+    specs = sync_specs(root, me, branches)
+    mine = [s for s in specs if s.source == "worktree" and s.runner == me]
+    states = sacct(sorted({j for s in mine for j in s.job_ids}))
     changes = []
     for spec in specs:
         issue = fetch_issue(linear, spec)
+        label = label_runner(issue, spec)
+        runs = label or spec.runner
         text = spec.text
-        if spec.status == "proposed":
-            pr_url = str(spec.meta.get("pr") or "")
-            pr = github(pr_url) if github and pr_url else None
-            sources = approval_sources(issue, pr)
-            if sources and not pr_url:
-                # A plan approved before its PR exists: the run is approved once the PR
-                # is open, so its head can be recorded as the commit.
-                warn(f"{spec.id}: approved in Linear; open the PR, set pr:, and sync again")
-            elif sources:
-                text = set_status(text, "approved")
-                changes.append(f"{spec.id}: proposed -> approved ({', '.join(sources)})")
-                if not str(spec.meta.get("commit") or "").strip():
-                    if pr is not None:
-                        text = set_field(text, "commit", pr["head"])
-                        changes.append(f"{spec.id}: commit {pr['head']} (approved PR head)")
-                    else:
-                        warn(f"{spec.id}: record the approved PR head as commit:")
-        current = parse_spec(spec.path, text)
-        status = next_status(current, states)
-        if status != current.status:
-            text = set_status(text, status)
-            changes.append(f"{spec.id}: {current.status} -> {status}")
-        if text != spec.text:
-            (root / spec.path).write_text(text)
+        if (
+            linear is not None
+            and issue is not None
+            and label is None
+            and spec.runner != DEFAULT_RUNNER
+            and not issue.closed
+        ):
+            # No label means the captain's own agent, which acts on Approved issues, so an
+            # issue another runner owns must carry its label before anyone approves it.
+            try:
+                linear.set_runner(issue, spec.runner)
+                changes.append(f"{issue.identifier}: labeled {runner_label(spec.runner)}")
+            except LinearError as error:
+                warn(f"{spec.id}: could not label the runner: {error}")
+        if spec.source != "worktree" or runs != me:
+            if label and label != spec.runner:
+                warn(
+                    f"{spec.id}: the captain labeled {spec.linear} {runner_label(label)} but the "
+                    f"spec ({spec.source}) names runner {spec.runner}; only {label} launches it"
+                )
+            elif spec.source == "worktree" and spec.status in ("approved", "running"):
+                warn(
+                    f"{spec.id}: runner {runs}, not {me}; leaving its status to its runner "
+                    "(set VLM_RUNNER to your runner name)"
+                )
+            changes += copy_approval(spec, issue, github, mark_approved)
+        else:
+            if label and spec.meta.get("runner") != label:
+                text = set_field(text, "runner", label, after="owner")
+                changes.append(f"{spec.id}: runner {label} (Linear label)")
+            text, applied = apply_approval(spec, text, issue, github, mark_approved)
+            changes += applied
+            current = parse_spec(spec.path, text)
+            status = next_status(current, states)
+            if status != current.status:
+                text = set_status(text, status)
+                changes.append(f"{spec.id}: {current.status} -> {status}")
+            if text != spec.text:
+                (root / spec.path).write_text(text)
         if linear is not None and issue is not None:
             try:
-                changes += mirror(linear, parse_spec(spec.path, text), issue)
+                changes += mirror(linear, parse_spec(spec.path, text, spec.source), issue)
             except LinearError as error:
                 warn(f"{spec.id}: Linear update failed: {error}")
     render(root)
     return changes
 
 
+def copy_approval(
+    spec: Spec,
+    issue: Issue | None,
+    github: GithubFn | None,
+    mark_approved: MarkApprovedFn | None,
+) -> list[str]:
+    """Copy the captain's Approved in Linear onto a proposal's PR as `exp:approved`, once."""
+    pr_url = str(spec.meta.get("pr") or "")
+    if spec.status != "proposed" or issue is None or issue.state != APPROVED:
+        return []
+    if not (pr_url and github and mark_approved):
+        return []
+    pr = github(pr_url)
+    if pr is None or APPROVED_LABEL in pr["labels"]:
+        return []
+    mark_approved(pr_url, approval_comment(issue, pr["head"]))
+    return [f"{spec.id}: labeled the PR {APPROVED_LABEL} ({issue.identifier} {APPROVED})"]
+
+
+def apply_approval(
+    spec: Spec,
+    text: str,
+    issue: Issue | None,
+    github: GithubFn | None,
+    mark_approved: MarkApprovedFn | None,
+) -> tuple[str, list[str]]:
+    """Move this runner's approved proposal to `approved` and record the PR head as commit."""
+    if spec.status != "proposed":
+        return text, []
+    pr_url = str(spec.meta.get("pr") or "")
+    pr = github(pr_url) if github and pr_url else None
+    sources = approval_sources(issue, pr)
+    if not sources:
+        return text, []
+    if not pr_url:
+        # A plan approved before its PR exists: the run is approved once the PR is open,
+        # so its head can be recorded as the commit.
+        warn(f"{spec.id}: approved in Linear; open the PR, set pr:, and sync again")
+        return text, []
+    changes = []
+    if (
+        pr is not None
+        and mark_approved
+        and issue is not None
+        and APPROVED_LABEL not in pr["labels"]
+    ):
+        mark_approved(pr_url, approval_comment(issue, pr["head"]))
+        changes.append(
+            f"{spec.id}: labeled the PR {APPROVED_LABEL} ({issue.identifier} {APPROVED})"
+        )
+    text = set_status(text, "approved")
+    changes.insert(0, f"{spec.id}: proposed -> approved ({', '.join(sources)})")
+    if not str(spec.meta.get("commit") or "").strip():
+        if pr is not None:
+            text = set_field(text, "commit", pr["head"])
+            changes.append(f"{spec.id}: commit {pr['head']} (approved PR head)")
+        else:
+            warn(f"{spec.id}: record the approved PR head as commit:")
+    return text, changes
+
+
 def cmd_sync(args: argparse.Namespace) -> int:
-    changes = sync(linear=_linear_client(args), github=None if args.no_github else github_pr)
+    linear = _linear_client(args)
+    changes = sync(
+        linear=linear,
+        github=None if args.no_github else github_pr,
+        mark_approved=None if args.no_github else github_mark_approved,
+        # Only the agent with Linear mirrors other runners' branches there.
+        branches=linear is not None and not args.no_branches,
+    )
     print("\n".join(changes) or "no status changes")
     return 0
 
@@ -681,6 +912,9 @@ def check(root: Path = REPO) -> list[str]:
             problems.append(f"{rel}: {error}")
             continue
         problems += [f"{rel}: {e}" for e in validate(spec)]
+        cluster = str(spec.meta.get("cluster") or "")
+        if cluster and not (root / CLUSTERS / f"{cluster}.md").exists():
+            problems.append(f"{rel}: cluster {cluster!r} has no profile {CLUSTERS}/{cluster}.md")
         if spec.id in specs:
             problems.append(f"{rel}: duplicate id {spec.id}")
         specs[spec.id] = spec
@@ -701,7 +935,9 @@ def cmd_check(_: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
-def new(slug: str, date: str, root: Path = REPO, title: str | None = None) -> Path:
+def new(
+    slug: str, date: str, root: Path = REPO, title: str | None = None, runner: str | None = None
+) -> Path:
     exp_id = f"{date}-{slug}"
     if not ID_RE.match(exp_id):
         raise ValueError(f"{exp_id!r} is not YYYY-MM-DD-slug (lowercase letters, digits, hyphens)")
@@ -711,6 +947,10 @@ def new(slug: str, date: str, root: Path = REPO, title: str | None = None) -> Pa
     text = (root / EXPERIMENTS / "TEMPLATE.md").read_text().replace("YYYY-MM-DD-slug", exp_id)
     if title:
         text = set_field(text, "title", title)
+    if runner:
+        if not NAME_RE.match(runner):
+            raise ValueError(f"runner {runner!r} must be a lowercase name like tillicum")
+        text = set_field(text, "runner", runner, after="owner")
     target.parent.mkdir(parents=True)
     target.write_text(text)
     return target
@@ -743,7 +983,19 @@ def cmd_new(args: argparse.Namespace) -> int:
             warn(f"{args.from_linear}: Linear adopt failed: {error}")
             return 1
         title = request.title
-    path = new(args.slug, args.date, root=REPO, title=title)
+    runner = args.runner or my_runner()
+    if request is not None:
+        try:
+            label = issue_runner(request)
+        except LinearError as error:
+            warn(str(error))
+            return 1
+        if label and args.runner and label != args.runner:
+            warn(f"{request.identifier} is labeled {runner_label(label)}; the captain's label wins")
+            return 1
+        # An issue without a runner label belongs to the captain's own agent.
+        runner = label or args.runner or DEFAULT_RUNNER
+    path = new(args.slug, args.date, root=REPO, title=title, runner=runner)
     if request is not None:
         text = path.read_text()
         heading = "## Question and hypothesis\n\n"
@@ -807,12 +1059,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-slurm", action="store_true", help="skip sacct")
     p.add_argument("--no-branches", action="store_true", help="only read specs in this worktree")
     p.add_argument("--no-linear", action="store_true", help="skip Linear")
+    p.add_argument("--runner", metavar="NAME", help="only experiments this runner launches")
     p.set_defaults(func=cmd_list)
     p = sub.add_parser(
         "sync", help="read approval, advance status from sacct, mirror to Linear, re-render"
     )
     p.add_argument("--no-linear", action="store_true", help="skip Linear")
-    p.add_argument("--no-github", action="store_true", help=f"skip the {APPROVED_LABEL} check")
+    p.add_argument(
+        "--no-github", action="store_true", help=f"skip reading and copying {APPROVED_LABEL}"
+    )
+    p.add_argument(
+        "--no-branches",
+        action="store_true",
+        help="do not mirror other runners' specs from their exp/* branches",
+    )
     p.set_defaults(func=cmd_sync)
     sub.add_parser("render", help="re-render the experiments/README.md table").set_defaults(
         func=cmd_render
@@ -832,6 +1092,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     group.add_argument("--create-linear", action="store_true", help="create the Linear issue")
     p.add_argument("--plan", metavar="FILE", help="with --from-linear: the issue's Plan section")
+    p.add_argument(
+        "--runner",
+        metavar="NAME",
+        help="who launches it once approved (default: with --from-linear the issue's runner: "
+        "label, none meaning tillicum; otherwise $VLM_RUNNER, else tillicum)",
+    )
     p.set_defaults(func=cmd_new)
     p = sub.add_parser(
         "adopt",

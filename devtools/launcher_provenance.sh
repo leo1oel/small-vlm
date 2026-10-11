@@ -3,12 +3,20 @@
 #
 # write_provenance <dir>
 #   Records what this job runs into <dir>: env-torch-<job>.txt with the commit,
-#   the number of modified tracked files, the Python environment and the
-#   torch/CUDA/cuDNN/NCCL versions, and env-freeze-<job>.txt with the package
+#   the number of modified tracked files, the Python environment, the
+#   torch/CUDA/cuDNN/NCCL versions, and the cluster profile, host and GPU model
+#   (results from different clusters are only compared through a matched anchor
+#   run, docs/experiment-workflow.md), and env-freeze-<job>.txt with the package
 #   list. Needs REPO and the job's python on PATH.
 
 write_provenance() {
-  local dir="$1" job="${SLURM_JOB_ID:-local}"
+  local dir="$1" job="${SLURM_JOB_ID:-local}" gpus=""
+  # "4 x NVIDIA H200"; nvidia-smi prints its errors to stdout, so keep only a clean run.
+  if gpus="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null)"; then
+    gpus="$(sort <<<"$gpus" | uniq -c | awk '{n=$1; $1=""; printf "%s%d x%s", sep, n, $0; sep="; "}')"
+  else
+    gpus=""
+  fi
   mkdir -p "$dir"
   uv pip freeze --python "$(command -v python)" > "$dir/env-freeze-$job.txt"
   {
@@ -18,5 +26,6 @@ write_provenance() {
 try: cudnn = torch.backends.cudnn.version()
 except RuntimeError as error: cudnn = f"unloadable: {error}"
 print(torch.__version__, torch.version.cuda, cudnn, torch.cuda.nccl.version() if torch.cuda.is_available() else None)'
+    echo "cluster=${VLM_CLUSTER:-unset} host=$(hostname) gpus=${gpus:-none}"
   } > "$dir/env-torch-$job.txt"
 }

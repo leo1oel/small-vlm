@@ -15,7 +15,8 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
-BENCHMARK_ROOT=/gpfs/scrubbed/jiawei/benchmarks/CAPEval
+source "$REPO/devtools/cluster_env.sh"
+BENCHMARK_ROOT=$VLM_BENCHMARKS/CAPEval
 CAPTIONS=${CAPTIONS:?set CAPTIONS}
 MODEL_NAME=${MODEL_NAME:?set MODEL_NAME}
 OUTPUT_DIR=${OUTPUT_DIR:?set OUTPUT_DIR}
@@ -27,7 +28,7 @@ source .venv/bin/activate
 set -a
 source .env
 set +a
-mkdir -p "$OUTPUT_DIR" /gpfs/scrubbed/jiawei/vision-distill-stage1/capeval/logs
+mkdir -p "$OUTPUT_DIR" "$VLM_RUNS_ROOT/capeval/logs"
 
 echo "node=$(hostname) job=${SLURM_JOB_ID} model=$MODEL_NAME start=$(date --iso-8601=seconds)"
 JUDGE_ARGS=()

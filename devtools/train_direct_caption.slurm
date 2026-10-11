@@ -12,6 +12,7 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-20260906/logs/%x-%j.log
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 # The campaign root is required: the old hard-coded root holds the finished
 # 2026-09-06 runs, and a full relaunch there resumed and overwrote them.
 ROOT=${DIRECT_CAPTION_ROOT:?set DIRECT_CAPTION_ROOT to a new campaign directory}
@@ -35,10 +36,9 @@ cd "$REPO"
 source devtools/run_dir_guard.sh
 guard_run_dir "$OUTPUT" "$(if [[ "$MODE" == full ]]; then echo 22667; else echo 3; fi)"
 mkdir -p "$OUTPUT" "$ROOT/wandb"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1

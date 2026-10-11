@@ -1,0 +1,40 @@
+# shellcheck shell=bash
+# Sourced by the launchers right after REPO is set, so one launcher runs on any cluster
+# that has a profile (docs/clusters/TEMPLATE.md lists what a profile defines).
+#
+# Sources devtools/clusters/$VLM_CLUSTER.sh (default tillicum). A profile only fills
+# values the environment leaves unset, so any of them can be overridden per job, and
+# this file exports them for the job and for Hydra's ${oc.env:...} interpolations:
+#   VLM_CLUSTER      the profile name; write_provenance records it
+#   VLM_SCRATCH      large scratch root for caches and runs
+#   VLM_HF_HOME      Hugging Face cache, read offline (HF_HUB_OFFLINE=1)
+#   VLM_RUNS_ROOT    parent directory of campaign output roots
+#   VLM_CHECKPOINTS  root the Stage-1 checkpoints that Stage-2 configs load sit under
+#   VLM_DATASETS     local training shards (encoder-recap-clean-v1, ...)
+#   VLM_IMAGENET     ImageNet-1k root for Stage-1 and probes
+#   VLM_BENCHMARKS   evaluation data (CAPEval, ...)
+#   VLM_COCO1000     the COCO-1000 held-out caption set
+#   VLM_VENV         the library env, built from uv.lock
+#   VLM_MODULES      environment modules to load; empty loads none
+#   VLM_MODULE_INIT  script that defines `module` when the batch shell lacks it
+#
+# vlm_load_modules
+#   Loads VLM_MODULES (the CUDA toolkit: DeepSpeed's import probes nvcc).
+
+VLM_CLUSTER=${VLM_CLUSTER:-tillicum}
+if [[ ! -f "$REPO/devtools/clusters/$VLM_CLUSTER.sh" ]]; then
+  echo "no cluster profile devtools/clusters/$VLM_CLUSTER.sh; see docs/clusters/TEMPLATE.md" >&2
+  exit 2
+fi
+# shellcheck source=/dev/null
+source "$REPO/devtools/clusters/$VLM_CLUSTER.sh"
+export VLM_CLUSTER VLM_SCRATCH VLM_HF_HOME VLM_RUNS_ROOT VLM_CHECKPOINTS VLM_DATASETS VLM_IMAGENET \
+  VLM_BENCHMARKS VLM_COCO1000 VLM_VENV VLM_MODULES VLM_MODULE_INIT
+
+vlm_load_modules() {
+  [[ -n "${VLM_MODULES:-}" ]] || return 0
+  # shellcheck source=/dev/null
+  type module &>/dev/null || source "$VLM_MODULE_INIT"
+  # shellcheck disable=SC2086 # VLM_MODULES is a space-separated list
+  module load $VLM_MODULES
+}

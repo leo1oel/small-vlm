@@ -13,6 +13,11 @@ captain's own Linear user:
   firstmate's poller and the captain can tell agent text from captain text;
 - no issue is ever moved or created into `APPROVED`, which only the captain may set.
 
+It also reads the `runner:<name>` label that says which agent runs an approved experiment
+(docs/experiment-workflow.md#runners); an issue without one belongs to `DEFAULT_RUNNER`,
+the captain's own agent on Tillicum. Only that agent holds a Linear key: agents on other
+clusters work through GitHub alone, and its `experiments.py sync` mirrors their specs here.
+
 Stdlib only, so it is safe on the login node.
 """
 
@@ -31,6 +36,9 @@ ENDPOINT = "https://api.linear.app/graphql"
 TEAM_KEY = "SMA"
 LABEL = "experiment"
 MARKER = "🤖 firstmate"
+RUNNER_PREFIX = "runner:"
+DEFAULT_RUNNER = "tillicum"
+RUNNER_COLOR = "#4cb782"
 APPROVED = "Approved"
 KEY_FILE = Path("~/.config/linear/api_key")
 TIMEOUT_S = 20
@@ -61,6 +69,25 @@ class Issue:
 def marked(text: str) -> str:
     """Prefix agent-written text with the marker unless it already starts with it."""
     return text if text.startswith(MARKER) else f"{MARKER}\n\n{text}"
+
+
+def runner_label(runner: str) -> str:
+    return f"{RUNNER_PREFIX}{runner}"
+
+
+def issue_runner(issue: Issue) -> str | None:
+    """The runner the issue's `runner:<name>` label names, or None when it has none."""
+    runners = sorted(
+        label.removeprefix(RUNNER_PREFIX)
+        for label in issue.labels
+        if label.startswith(RUNNER_PREFIX)
+    )
+    if len(runners) > 1:
+        raise LinearError(
+            f"{issue.identifier} has several runner labels ({', '.join(runners)}); "
+            "the captain keeps exactly one"
+        )
+    return runners[0] if runners else None
 
 
 def read_key() -> str | None:
@@ -152,10 +179,17 @@ class Linear:
             raise LinearError(f"Linear team {self.team_key} has no state {state!r}")
         return states[state]
 
-    def _label_id(self, name: str) -> str:
+    def _label_id(self, name: str, create: bool = False) -> str:
         labels = self.team()["labels"]
         if name not in labels:
-            raise LinearError(f"Linear team {self.team_key} has no label {name!r}")
+            if not create:
+                raise LinearError(f"Linear team {self.team_key} has no label {name!r}")
+            data = self.query(
+                "mutation($input: IssueLabelCreateInput!) { issueLabelCreate(input: $input) {"
+                " issueLabel { id name } } }",
+                {"input": {"teamId": self.team()["id"], "name": name, "color": RUNNER_COLOR}},
+            )
+            labels[name] = data["issueLabelCreate"]["issueLabel"]["id"]
         return labels[name]
 
     def issue(self, identifier: str) -> Issue:
@@ -210,15 +244,26 @@ class Linear:
         issue.title = fields.get("title", issue.title)
         issue.description = fields.get("description", issue.description)
 
-    def add_label(self, issue: Issue, name: str = LABEL) -> None:
+    def add_label(self, issue: Issue, name: str = LABEL, create: bool = False) -> None:
         if name in issue.labels:
             return
         self.query(
             "mutation($id: String!, $label: String!) {"
             " issueAddLabel(id: $id, labelId: $label) { success } }",
-            {"id": issue.id, "label": self._label_id(name)},
+            {"id": issue.id, "label": self._label_id(name, create=create)},
         )
         issue.labels.append(name)
+
+    def set_runner(self, issue: Issue, runner: str) -> None:
+        """Label an issue that has no runner yet with `runner:<runner>`, creating the label.
+
+        The captain reassigns runners; an agent only fills an empty slot, so an issue that
+        already names another runner is refused rather than relabeled.
+        """
+        current = issue_runner(issue)
+        if current is not None and current != runner:
+            raise LinearError(f"{issue.identifier} already belongs to {runner_label(current)}")
+        self.add_label(issue, runner_label(runner), create=True)
 
     def comments(self, issue: Issue) -> list[str]:
         data = self.query(

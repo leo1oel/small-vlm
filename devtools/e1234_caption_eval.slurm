@@ -11,6 +11,7 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/e1234-eval-%j.log
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/e1234-completion-20260923
 CASE=${CASE:?set CASE}
 STEP=${STEP:?set STEP}
@@ -25,10 +26,9 @@ case "$MODE" in
   generation) exec bash devtools/eval_capeval_caption.slurm ;;
   judge) export CAPARENA_JUDGE_MODEL=gpt-5.4-2026-03-05; exec bash devtools/eval_capeval_judge.slurm ;;
   fixed12)
-    type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-    module load gcc/13.4.0 cuda/13.0.0
+    vlm_load_modules
     export PYTHONPATH="$REPO/src:$REPO/devtools"
-    export HF_HOME=/gpfs/scrubbed/jiawei/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+    export HF_HOME="$VLM_HF_HOME" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
     export TOKENIZERS_PARALLELISM=false
     exec .venv/bin/python devtools/eval_recap_caption.py "$CHECKPOINT" \
       --eval-set-dir /gpfs/scrubbed/jiawei/vision-transplant-caption/eval/functionality-set \

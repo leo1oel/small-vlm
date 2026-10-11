@@ -18,13 +18,13 @@ set -euo pipefail
 NUM_SHARDS=${NUM_SHARDS:-1}
 SHARD_INDEX=${SHARD_INDEX:-${SLURM_ARRAY_TASK_ID:-0}}
 REPO=${REPO:-$SLURM_SUBMIT_DIR}
+source "$REPO/devtools/cluster_env.sh"
 
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
 export PYTHONPATH="$REPO/src:$REPO/devtools"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

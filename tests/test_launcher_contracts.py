@@ -166,6 +166,48 @@ def test_launchers_record_commit_dirty_state_and_environment(tmp_path):
         text=True,
     )
     assert result.returncode == 0, result.stderr
-    first = (tmp_path / "env-torch-7.txt").read_text().splitlines()[0]
-    assert re.fullmatch(r"commit=[0-9a-f]{40} dirty=\d+ python=/.+", first)
+    lines = (tmp_path / "env-torch-7.txt").read_text().splitlines()
+    assert re.fullmatch(r"commit=[0-9a-f]{40} dirty=\d+ python=/.+", lines[0])
+    assert re.fullmatch(r"cluster=\S+ host=\S+ gpus=.+", lines[2])
     assert "torch==" in (tmp_path / "env-freeze-7.txt").read_text()
+
+
+CLUSTER_ENV = DEVTOOLS / "cluster_env.sh"
+
+
+def _cluster_env(**env):
+    script = (
+        f'set -euo pipefail; REPO="{DEVTOOLS.parent}"; source "{CLUSTER_ENV}"; '
+        'echo "$VLM_CLUSTER $VLM_HF_HOME $VLM_VENV $VLM_MODULES"'
+    )
+    return subprocess.run(
+        ["bash", "-c", script], env=env, capture_output=True, text=True, check=False
+    )
+
+
+def test_cluster_profile_defaults_to_tillicum_and_yields_to_the_environment():
+    """Launchers read cluster paths from devtools/clusters/<name>.sh; Tillicum's values
+    must stay what the launchers hard-coded before, and any can be overridden per job."""
+    default = _cluster_env()
+    assert default.returncode == 0, default.stderr
+    assert default.stdout.split() == [
+        "tillicum",
+        "/gpfs/scrubbed/jiawei/hf",
+        "/gpfs/scrubbed/jiawei/venvs/small-vlm-t214",
+        "gcc/13.4.0",
+        "cuda/13.0.0",
+    ]
+    assert _cluster_env(VLM_HF_HOME="/elsewhere/hf").stdout.split()[1] == "/elsewhere/hf"
+    missing = _cluster_env(VLM_CLUSTER="nowhere")
+    assert missing.returncode == 2 and "clusters/nowhere.sh" in missing.stderr
+
+
+def test_launchers_that_load_the_profile_take_cache_and_modules_from_it():
+    for launcher in sorted(DEVTOOLS.glob("*.slurm")):
+        text = launcher.read_text()
+        if "cluster_env.sh" not in text:
+            continue
+        assert "HF_HOME=/gpfs/" not in text, launcher.name
+        assert "module load gcc/13.4.0 cuda/13.0.0" not in text, launcher.name
+        repo = re.search(r"^REPO=.*$", text, re.MULTILINE)
+        assert repo is not None and repo.start() < text.index("cluster_env.sh"), launcher.name

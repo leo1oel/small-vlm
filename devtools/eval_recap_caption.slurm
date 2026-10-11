@@ -15,6 +15,7 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 RUN_ROOT="${CAPTION_EVAL_RUN_ROOT:-/gpfs/scrubbed/jiawei/vision-transplant-caption}"
 STEP="${CAPTION_EVAL_STEP:-1000}"
 CHECKPOINT="${CAPTION_EVAL_CHECKPOINT:-$RUN_ROOT/encoder-recap-clean-v1/checkpoint-$STEP}"
@@ -22,15 +23,14 @@ EVAL_SET="${CAPTION_EVAL_SET:-/gpfs/scrubbed/jiawei/vision-transplant-caption/ev
 OUTPUT="${CAPTION_EVAL_OUTPUT:-$RUN_ROOT/eval/checkpoint-$STEP}"
 
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
 set -a
 source .env
 set +a
 
 export PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

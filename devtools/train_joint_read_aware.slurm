@@ -12,6 +12,7 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/joint-read-aware-20260907/logs/%x-%j.log
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/joint-read-aware-20260907
 STAGE=${1:?stage1|stage2}
 MODE=${2:?full|smoke|resume-smoke}
@@ -29,9 +30,8 @@ if [[ "$MODE" != full ]]; then
   elif [[ "$MODE" != smoke ]]; then exit 2; fi
 fi
 mkdir -p "$OUTPUT" "$ROOT/wandb"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
-export PYTHONPATH="$REPO/src" HF_HOME=/gpfs/scrubbed/jiawei/hf
+vlm_load_modules
+export PYTHONPATH="$REPO/src" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1

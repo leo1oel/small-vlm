@@ -5,7 +5,7 @@ defaults:
 # Every GA2 step: 144 ImageNet-only + 16 ReCap images per rank.
 # 4 ranks * 20000 steps = 12.8M visual exposures, including 1.28M captions.
 dataset:
-  joint_imagenet_root: /gpfs/datasets/imagenet
+  joint_imagenet_root: ${oc.env:VLM_IMAGENET,/gpfs/datasets/imagenet}
   joint_imagenet_batch_size: 144
   batch_token_budget: null
   num_workers: 4

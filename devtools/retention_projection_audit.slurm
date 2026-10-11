@@ -15,11 +15,11 @@
 
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 export PYTHONPATH="$REPO/src:$REPO/devtools"
-export PYTHONDONTWRITEBYTECODE=1 HF_HOME=/gpfs/scrubbed/jiawei/hf
+export PYTHONDONTWRITEBYTECODE=1 HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

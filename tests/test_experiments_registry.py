@@ -82,7 +82,7 @@ def test_template_creates_a_valid_proposed_spec(tmp_path):
             "needs a one-line result",
         ),
         (_spec_text("2026-10-11-a", pr="PR 12"), "full https:// URL"),
-        (_spec_text("2026-10-11-a", jobs="[123]"), "integer id"),
+        (_spec_text("2026-10-11-a", jobs="[123]"), "mappings with an id"),
         ("# no front matter\n", "missing YAML front matter"),
     ],
 )

@@ -28,11 +28,12 @@ Older scripts were removed in the 2026-10-10 cleanup; recover them with `git sho
 `train_precision_control.py` wraps the normal `vlm` entry point to pick fp32 or legacy bf16 master weights and to audit real optimizer updates.
 These launchers and `arm_e_encoder_caption.slurm` source `run_dir_guard.sh`, which refuses a run directory that already holds a checkpoint at `max_steps`, and any directory with checkpoints unless `RESUME=1` (or a Slurm requeue).
 `run_vlm_with_sdpa_backend.py` is the plain training entry used by most launchers; it only disables cuDNN SDPA when `VLM_DISABLE_CUDNN_SDPA=1`.
+Launchers source `cluster_env.sh` right after `REPO` is set, which loads the cluster profile `clusters/$VLM_CLUSTER.sh` (default `tillicum`) for the cache, data, venv and output paths and defines `vlm_load_modules`; `launcher_provenance.sh` records that cluster with the commit and environment ([docs/clusters/TEMPLATE.md](../docs/clusters/TEMPLATE.md)).
 
 ## Evaluation
 
 - CAPEval: `eval_capeval_caption.py` writes captions and `eval_capeval_judge.py` scores them (`eval_capeval_*.slurm`; `diagnose_capeval_pair.py` compares two runs).
-- COCO-1000 held-out captions: `paper_heldout_score.py` / `paper_heldout_eval.py` (`paper_heldout_eval.slurm`); `materialize_coco_caption_eval_set.py` builds the evaluation set, which the launchers read from `artifacts/paper-heldout-20261002-coco-val1000` in the main checkout.
+- COCO-1000 held-out captions: `paper_heldout_score.py` / `paper_heldout_eval.py` (`paper_heldout_eval.slurm`); `paper_heldout_eval.py materialize` builds the evaluation set, which the launchers read from `$VLM_COCO1000` (on Tillicum `artifacts/paper-heldout-20261002-coco-val1000` in the main checkout); `materialize_coco_caption_eval_set.py` builds the older 128-image Karpathy-test NLL set.
 - Recaption and grounding: `eval_recap_caption.py`, `final_caption_grounding_eval.slurm`, `e1234_caption_eval.slurm`.
 - Retrieval and probes: `coco_karpathy_retrieval_probe.py`, `ade20k_vision_distill_probe.py`, `imagenet_*_probe.py`, `mmvp_native_fusion_window.py`.
 - Benchmarks through lmms-eval: `s2_bench_eval.slurm`, `run_lmms_eval.py`, `s2_collect.py`.

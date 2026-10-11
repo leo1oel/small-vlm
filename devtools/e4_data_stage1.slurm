@@ -15,6 +15,7 @@
 
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 CASE=${CASE:?set CASE=cc12m, dcvlm-subset, or equal-mixture}
 CONFIG="exp-e4-data-$CASE"
@@ -22,10 +23,9 @@ RUN="$ROOT/e4-data-$CASE-arm-e-final-only-12520"
 
 cd "$REPO"
 source .venv/bin/activate
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 export DS_SKIP_CUDA_CHECK=1 PYTHONPATH="$REPO/src"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export HF_HOME="$VLM_HF_HOME" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"
 mkdir -p "$RUN" "$WANDB_DIR" "$ROOT/logs"

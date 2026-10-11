@@ -16,13 +16,13 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 STUDY=/gpfs/scrubbed/jiawei/encoder-free-study
 ROOT=$STUDY/mmvp-fusion-window
 TAGS=(neo10_2 neo10_9 neo15_2 neo15_9 sail gemma12 mono eve2 fuyu llava15_7 qwen25vl_7)
 tag=${TAGS[$SLURM_ARRAY_TASK_ID]}
 
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 case "$tag" in
   neo10_2|mono|llava15_7)
     source "$STUDY/env-neo/bin/activate"
@@ -57,7 +57,7 @@ cd "$REPO"
 mkdir -p "$ROOT/logs" "$ROOT/full"
 (
   flock 9
-  HF_HOME=/gpfs/scrubbed/jiawei/hf HF_HUB_OFFLINE=1 \
+  HF_HOME="$VLM_HF_HOME" HF_HUB_OFFLINE=1 \
     "$REPO/.venv/bin/python" devtools/materialize_mmvp.py "$ROOT/dataset"
 ) 9>"$ROOT/dataset.lock"
 OUTPUT_ROOT=${OUTPUT_ROOT:-$ROOT/full}

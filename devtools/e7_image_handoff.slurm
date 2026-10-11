@@ -14,11 +14,11 @@
 
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 STUDY=/gpfs/scrubbed/jiawei/encoder-free-study
 tags=(llava15_7 qwen25vl_7 sail neo10_2 mono eve2 neo10_9 neo15_2 neo15_9 gemma12 fuyu)
 tag=${tags[$SLURM_ARRAY_TASK_ID]}
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source "$STUDY/env-neo/bin/activate"
 export HF_HOME="$STUDY/hf"
 case "$tag" in

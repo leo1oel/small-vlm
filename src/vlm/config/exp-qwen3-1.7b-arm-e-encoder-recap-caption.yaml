@@ -10,7 +10,7 @@ model:
     plain_caption_terminal: eos
 
 dataset:
-  wds_path: /gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1
+  wds_path: ${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/encoder-recap-clean-v1
   num_workers: 8
   image_aspect_ratio: square
   batch_token_budget: 4000

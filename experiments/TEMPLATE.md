@@ -4,6 +4,8 @@ title: One-line name of the experiment
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
 status: proposed
 owner: who runs it (agent task name or person)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner:
 question: The one question this experiment answers, phrased so the result can say yes or no.
 pr: # full https:// URL once the PR is open
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
@@ -14,9 +16,11 @@ branch: exp/YYYY-MM-DD-slug
 commit:
 config: exp-... # primary Hydra config (-cn)
 launcher: devtools/....slurm <args>
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
 output_root: /gpfs/scrubbed/jiawei/vision-distill-stage1/YYYYMMDD-slug
 gpu_budget: N jobs x 4 H200 x H h
-# The Slurm jobs whose completion finishes the run; move superseded jobs to the Log.
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -40,7 +44,8 @@ Say why the step budget is enough to answer the question.
 
 ## Run
 
-Environment: venv `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`, modules `gcc/13.4.0 cuda/13.0.0`, account `video`.
+Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`, modules `gcc/13.4.0 cuda/13.0.0`, account `video`, GPUs H200.
+On another cluster, name its profile, venv, GPU type and anything that differs from Tillicum.
 
 ```bash
 # from a worktree checked out at `commit`

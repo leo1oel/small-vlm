@@ -3,6 +3,7 @@ id: 2026-10-10-stage2-throughput-levers
 title: Matched 300-step validation of the Stage-2 throughput levers
 status: done
 owner: firstmate (svlm-speedup)
+runner: tillicum
 question: Do the Stage-2 throughput levers speed up caption training while keeping loss, gradients and step-300 caption quality inside the run-to-run noise of the unchanged code?
 pr:
 linear: SMA-9
@@ -11,6 +12,7 @@ branch:
 commit: afcc263d3ec4c03b806a78c91b8591d3b5173237
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/benchmark_training_throughput.slurm <name> 300 <trainer overrides>
+cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/svlm-speedup
 gpu_budget: 8 jobs x 4 H200 x about 4 min (about 1.6 H200 GPU-hours), plus MIG evaluation and judge jobs
 jobs:

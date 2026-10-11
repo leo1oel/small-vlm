@@ -13,6 +13,7 @@
 set -euo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=${ROOT:-/gpfs/scrubbed/jiawei/vision-distill-stage1}
 CHECKPOINT=${CHECKPOINT:-$ROOT/caption-native-arm-e-single-pass-output-readers-20260831/conditional-image-reader-full/checkpoint-22667}
 EVAL_SET=${EVAL_SET:-$ROOT/../vision-transplant-caption/eval/functionality-set}
@@ -21,11 +22,10 @@ OUTPUT=${OUTPUT:-$ROOT/caption-native-arm-e-causal-audit-20260902/conditional-re
 LAYERS=${LAYERS:-1,8,15,22,28}
 
 cd "$REPO"
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 source .venv/bin/activate
 export PYTHONPATH="$REPO/src:$REPO/devtools"
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false

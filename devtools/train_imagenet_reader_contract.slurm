@@ -12,15 +12,15 @@
 #SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/imagenet-reader-contract-20260915/logs/%x-%j.log
 set -euo pipefail
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/imagenet-reader-contract-20260915/fp32-math
 ARM=${1:?arm required}
 SEED=${2:-42}
 MODE=${3:-full}
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
+vlm_load_modules
 export PYTHONPATH="$REPO/src:$REPO/devtools"
 export PYTHONDONTWRITEBYTECODE=1
-export HF_HOME=/gpfs/scrubbed/jiawei/hf
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export VLM_DISABLE_CUDNN_SDPA=1
 export CUBLAS_WORKSPACE_CONFIG=:4096:8

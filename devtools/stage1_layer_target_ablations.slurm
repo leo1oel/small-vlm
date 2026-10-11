@@ -15,6 +15,7 @@ set -euo pipefail
 ARM=${1:?intermediate-only|final-target|baseline}
 MODE=${2:?smoke|full|probe}
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
 CAMPAIGN=$ROOT/stage1-layer-target-20260916
 case "$ARM" in intermediate-only|final-target|baseline) ;; *) exit 2 ;; esac
@@ -23,9 +24,8 @@ source .venv/bin/activate
 set -a
 source .env >/dev/null 2>&1
 set +a
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load gcc/13.4.0 cuda/13.0.0
-export DS_SKIP_CUDA_CHECK=1 PYTHONPATH="$REPO/src" HF_HOME=/gpfs/scrubbed/jiawei/hf
+vlm_load_modules
+export DS_SKIP_CUDA_CHECK=1 PYTHONPATH="$REPO/src" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1

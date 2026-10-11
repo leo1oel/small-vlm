@@ -5,7 +5,7 @@ defaults:
 dataset:
   name: imagenet-1k-vision-distill
   type: imagenet
-  path: /gpfs/datasets/imagenet
+  path: ${oc.env:VLM_IMAGENET,/gpfs/datasets/imagenet}
   folders: null
   wds_path: null
   task: vision_distill
