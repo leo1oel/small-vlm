@@ -64,6 +64,11 @@ jobs:
         run: uv sync --all-extras --dev
 
       - name: Run linting
+        # basedpyright's Node heap defaults to ~2 GB on the runner, which the
+        # transformers/torch type graph plus src/tests now exceed ("JavaScript heap
+        # out of memory"). Runners have 16 GB; 8 GB runs without evicting the cache.
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
         run: uv run python devtools/lint.py
 
       - name: Run tests
