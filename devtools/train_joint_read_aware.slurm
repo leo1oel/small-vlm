@@ -35,8 +35,7 @@ export PYTHONPATH="$REPO/src" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb" WANDB_PROJECT=small-vlm
-export WANDB_RUN_GROUP=joint-read-aware-20260907
+vlm_wandb_env "$ROOT/wandb" "joint-read-aware-$STAGE-$MODE" joint-read-aware-20260907
 .venv/bin/torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
   -cn "exp-joint-read-aware-$STAGE" "trainer.output_dir=$OUTPUT" \
-  "trainer.run_name=joint-read-aware-$STAGE-$MODE" "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}" "${@:3}"
+  "trainer.run_name=$WANDB_NAME" "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}" "${@:3}"

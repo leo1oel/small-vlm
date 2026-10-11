@@ -40,11 +40,10 @@ export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"
-export WANDB_PROJECT=small-vlm WANDB_RUN_GROUP=final-token-kd-20260905
+vlm_wandb_env "$ROOT/wandb" "final-token-$ARM-$MODE" final-token-kd-20260905
 echo "arm=$ARM mode=$MODE objective=CE+retention KL=$ENABLED output=$OUTPUT"
 .venv/bin/torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
   -cn exp-native-conditional-final-token-kd-pilot \
   "model.final_token_distill.enabled=$ENABLED" \
-  "trainer.output_dir=$OUTPUT" "trainer.run_name=final-token-$ARM-$MODE" \
+  "trainer.output_dir=$OUTPUT" "trainer.run_name=$WANDB_NAME" \
   "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}"

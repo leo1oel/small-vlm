@@ -25,9 +25,7 @@ OUTPUT="${CAPTION_EVAL_OUTPUT:-$RUN_ROOT/eval/checkpoint-$STEP}"
 cd "$REPO"
 vlm_load_modules
 source .venv/bin/activate
-set -a
-source .env
-set +a
+vlm_load_secrets
 
 export PYTHONPATH="$REPO/src"
 export HF_HOME="$VLM_HF_HOME"

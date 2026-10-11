@@ -31,8 +31,7 @@ export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"
-export WANDB_PROJECT=small-vlm WANDB_RUN_GROUP=visual-ffn-reader-o-20260906
+vlm_wandb_env "$ROOT/wandb" "visual-ffn-reader-o-$MODE" visual-ffn-reader-o-20260906
 .venv/bin/torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
   -cn exp-native-visual-ffn-reader-o-full "trainer.output_dir=$OUTPUT" \
-  "trainer.run_name=visual-ffn-reader-o-$MODE" "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}"
+  "trainer.run_name=$WANDB_NAME" "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}"

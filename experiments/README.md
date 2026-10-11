@@ -7,6 +7,7 @@ The lifecycle is in [docs/experiment-workflow.md](../docs/experiment-workflow.md
 - Start a spec: `uv run --no-sync python devtools/experiments.py new <slug>` (copies [TEMPLATE.md](TEMPLATE.md)), with `--from-linear SMA-12` for a captain's request or `--create-linear` to open a new issue.
 - See everything, including experiments on open `exp/*` branches and live Slurm states: `uv run --no-sync python devtools/experiments.py list`.
 - Read approval from Linear and the PR, advance `approved` → `running` → `results` from Slurm, mirror each status to Linear, and refresh the table below: `uv run --no-sync python devtools/experiments.py sync`.
+- Upload the offline W&B runs, record each arm's run URL in the spec's `wandb:` section and export key curves: `uv run --no-sync python devtools/experiments.py wandb <id> [--metric train/loss]` (`sync` uploads and links for running and results specs).
 
 The Runner column names the agent that launches each experiment once approved ([runners](../docs/experiment-workflow.md#runners)); `tillicum` is the captain's own agent.
 Statuses and their Linear states: `proposed` (Todo: PR open, not yet run), `approved` (Approved: the captain approved the run), `running` (Running), `results` (In Review: jobs finished, write-up under review), `done` (Done: merged), `abandoned` (Canceled).

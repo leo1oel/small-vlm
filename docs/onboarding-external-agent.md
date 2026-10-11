@@ -17,7 +17,7 @@ Read [experiment-workflow.md](experiment-workflow.md) for the lifecycle and [run
 - **A cluster profile.**
     Your first PR adds `docs/clusters/<cluster>.md` and `devtools/clusters/<cluster>.sh` from [clusters/TEMPLATE.md](clusters/TEMPLATE.md), so every later run can name where it ran.
     [clusters/data.md](clusters/data.md) lists the data, checkpoints and caches to copy before the first run.
-- **Secrets**, if your experiments need them; see [Secrets](#secrets).
+- **Secrets** through your own Bitwarden access token; see [Secrets](#secrets).
 
 ## Your identity
 
@@ -84,14 +84,24 @@ Without an anchor, compare arms only within your own cluster, and say so in the 
 
 ## Secrets
 
-Use credentials issued to you for this work, never the captain's, and keep them in the environment or a git-ignored `.env` next to your checkout (`.env` is in `.gitignore`); never commit or print them.
-Prefer separate, limited keys for each helper, so one can be revoked without affecting the captain's runs.
+The keys your jobs need come from Bitwarden Secrets Manager: the captain issues your runner its own read-only machine-account access token for project `small-vlm-runners`, and the launchers read the secrets with it ([running-experiments.md](running-experiments.md#secrets)).
+Nobody hands you keys one by one, and the captain can revoke your token without touching anyone else's.
 
-| Secret                                                                                                                         | Needed for                                                                | Recommendation                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_VERSION`, `AZURE_OPENAI_DEPLOYMENT`, `CAPARENA_JUDGE_MODEL` | the CAPEval judge (`eval_capeval_judge.slurm` sources `.env` from `REPO`) | a key for a separate deployment of the same judge model, with a spending limit; or let firstmate judge your captions on Tillicum |
-| `AZURE_SAS_TOKEN`                                                                                                              | streaming `msc://azure/...` data instead of a local copy                  | a read-only SAS token scoped to the one container, with an expiry date                                                           |
-| `WANDB_API_KEY`                                                                                                                | only for `wandb sync` of the offline runs; the launchers log offline      | your own W&B project, or leave the runs offline                                                                                  |
-| GitHub token                                                                                                                   | pushing branches and editing your PRs                                     | a fine-grained token limited to `leo1oel/small-vlm` (or your fork)                                                               |
+1. Ask the captain for your runner's token, through a private channel, never a PR, issue or comment.
+1. Install the `bws` CLI (2.1.0) and store the token in `~/.config/bws/token` with mode 600, or export it as `BWS_ACCESS_TOKEN` in your job environment; never commit or print it, and never put it on a command line.
+1. Set `VLM_BWS_PROJECT_ID` to the `small-vlm-runners` id in your cluster profile, as `devtools/clusters/tillicum.sh` does.
+1. Check it on the login node without printing values: `REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets WANDB_API_KEY'` reports how many secrets it exported, or which one is missing.
+
+| Secret                                                                                                                         | Needed for                                               |
+| ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `WANDB_API_KEY`                                                                                                                | logging your training runs to W&B project `small-vlm`    |
+| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_VERSION`, `AZURE_OPENAI_DEPLOYMENT`, `CAPARENA_JUDGE_MODEL` | the CAPEval judge (`eval_capeval_judge.slurm`)           |
+| `AZURE_SAS_TOKEN`                                                                                                              | streaming `msc://azure/...` data instead of a local copy |
+
+Your runs log to the same W&B project as the captain's, grouped by experiment id, so `wandb.runs` in your spec links them like any other ([experiment-workflow.md](experiment-workflow.md#weights-and-biases)).
+Measure your compute nodes' egress with `devtools/check_wandb_egress.slurm` and set `VLM_WANDB_MODE` in your profile; with `offline`, run `uv run --no-sync python devtools/experiments.py wandb <id>` on your login node after the jobs finish to upload them, and push the spec it updates.
+
+Without Bitwarden, the launchers fall back to a git-ignored `.env` next to your checkout (`.env` is in `.gitignore`), holding credentials issued to you for this work, never the captain's.
+Your GitHub token is yours alone: a fine-grained token limited to `leo1oel/small-vlm` (or your fork) for pushing branches and editing your PRs.
 
 No Hugging Face token is needed: the models in [clusters/data.md](clusters/data.md) are public, but the runs read them offline, so download them once on a node with network access.

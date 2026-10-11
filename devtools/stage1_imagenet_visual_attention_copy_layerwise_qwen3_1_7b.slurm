@@ -25,9 +25,7 @@ CONFIG=exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-qwen3-1.7
 
 cd "$REPO"
 source .venv/bin/activate
-set -a
-source .env >/dev/null 2>&1
-set +a
+vlm_load_secrets
 vlm_load_modules
 
 export DS_SKIP_CUDA_CHECK=1

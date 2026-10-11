@@ -47,6 +47,7 @@ class FakeLinear:
         self.requests: list[dict[str, Any]] = []
         self.headers: list[dict[str, str]] = []
         self.fail: Exception | None = None
+        self.uploads: list[tuple[str, bytes, dict[str, str]]] = []
 
     def add(self, number: int, state: str = "Todo", **extra: Any) -> dict[str, Any]:
         issue = {
@@ -80,6 +81,9 @@ class FakeLinear:
     def __call__(self, request: Any, timeout: float) -> io.BytesIO:
         if self.fail is not None:
             raise self.fail
+        if request.get_method() == "PUT":  # the signed upload of a file
+            self.uploads.append((request.full_url, request.data, dict(request.header_items())))
+            return io.BytesIO(b"")
         self.headers.append(dict(request.header_items()))
         body = json.loads(request.data)
         self.requests.append(body)
@@ -127,6 +131,18 @@ class FakeLinear:
             assert issue is not None
             issue["labels"].append(self.labels[var["label"]])
             data = {"issueAddLabel": {"success": True}}
+        elif "fileUpload" in query:
+            n = len(self.mutations("fileUpload"))
+            data = {
+                "fileUpload": {
+                    "success": True,
+                    "uploadFile": {
+                        "uploadUrl": f"https://storage.example/put/{n}",
+                        "assetUrl": f"https://uploads.linear.app/asset-{n}?sig={n}",
+                        "headers": [{"key": "x-goog-meta", "value": "1"}],
+                    },
+                }
+            }
         elif "commentCreate" in query:
             issue = self._find(var["input"]["issueId"])
             assert issue is not None
@@ -807,3 +823,64 @@ def test_launched_specs_name_a_cluster_with_a_profile(tmp_path):
     (root / "docs" / "clusters").mkdir(parents=True)
     (root / "docs" / "clusters" / "delta.md").write_text("# Delta\n")
     assert not any("cluster" in p for p in experiments.check(root))
+
+
+# --- W&B links on the issue ---------------------------------------------------------------
+
+WANDB_RUNS = "wandb: {runs: {ce: 'https://wandb.ai/e/small-vlm/runs/abc'}}"
+
+
+def _figures(root: Path, exp_id: str) -> None:
+    figures = root / "experiments" / exp_id / "figures"
+    figures.mkdir()
+    for name in ("wandb-train-loss.png", "wandb-train-grad-norm.png", "other.png"):
+        (figures / name).write_bytes(b"\x89PNG fake")
+
+
+def test_the_results_comment_carries_wandb_links_and_curves_once(tmp_path, client, server):
+    server.add(1, state="In Review", labels=["experiment"])
+    exp_id = "2026-10-11-a"
+    text = _spec_text(
+        exp_id,
+        status="results",
+        pr=PR,
+        linear="SMA-1",
+        commit="abc1234",
+        cluster="tillicum",
+        jobs="[{id: 11}]",
+        result="Yes.",
+    )
+    root = _tree(tmp_path, {exp_id: text.replace("---\n\n#", f"{WANDB_RUNS}\n---\n\n#")})
+    _figures(root, exp_id)
+
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == ["SMA-1: commented results"]
+    comment = server.issues["SMA-1"]["comments"][-1]
+    assert "results: Yes." in comment and "- ce: https://wandb.ai/e/small-vlm/runs/abc" in comment
+    assert "groups/2026-10-11-a/workspace" in comment
+    # Only the exported key curves are uploaded, and the upload never carries the key.
+    assert [u[0] for u in server.uploads] == [
+        "https://storage.example/put/1",
+        "https://storage.example/put/2",
+    ]
+    headers = [{k.lower(): v for k, v in u[2].items()} for u in server.uploads]
+    assert all("authorization" not in h and h["content-type"] == "image/png" for h in headers)
+    assert comment.count("![wandb-train-") == 2 and "uploads.linear.app" in comment
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []  # said once
+
+
+def test_links_added_after_the_done_comment_get_a_comment_of_their_own(tmp_path, client, server):
+    server.add(1, state="Done", labels=["experiment"])
+    exp_id = "2026-10-06-old"
+    text = _spec_text(exp_id, status="done", linear="SMA-1", commit="unrecorded", jobs="[{id: 1}]")
+    text = text.replace("owner:", "result: It worked.\nowner:")
+    root = _tree(tmp_path, {exp_id: text})
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == ["SMA-1: commented done"]
+
+    path = root / "experiments" / exp_id / "README.md"
+    path.write_text(path.read_text().replace("---\n\n#", f"{WANDB_RUNS}\n---\n\n#"))
+    _figures(root, exp_id)
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == ["SMA-1: commented W&B links"]
+    comment = server.issues["SMA-1"]["comments"][-1]
+    assert comment.startswith(linear_api.MARKER) and "W&B: group" in comment
+    assert "done:" not in comment and comment.count("![") == 2
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []

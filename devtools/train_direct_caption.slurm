@@ -42,12 +42,11 @@ export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"
-export WANDB_PROJECT=small-vlm WANDB_RUN_GROUP=caption-direct-matched-20260906
+vlm_wandb_env "$ROOT/wandb" "direct-$ARM-$MODE" caption-direct-matched-20260906
 source .venv/bin/activate
 source devtools/launcher_provenance.sh
 write_provenance "$OUTPUT"
 .venv/bin/torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
   -cn exp-native-direct-caption-full "model.visual_distill.enabled=$DISTILL" \
-  "trainer.output_dir=$OUTPUT" "trainer.run_name=direct-$ARM-$MODE" \
+  "trainer.output_dir=$OUTPUT" "trainer.run_name=$WANDB_NAME" \
   "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}"

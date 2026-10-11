@@ -92,11 +92,7 @@ fi
 vlm_load_modules
 : "${CUDA_HOME:?cuda/13.0.0 module did not set CUDA_HOME}"
 source .venv/bin/activate
-if [[ -f .env ]]; then
-  set -a
-  source .env
-  set +a
-fi
+vlm_load_secrets
 
 export PYTHONPATH="$REPO/src"
 export HF_HOME="$VLM_HF_HOME"

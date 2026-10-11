@@ -3058,6 +3058,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     from .data.vision_distill_mixture import build_balanced_vision_distill_loader
     from .models.vision_distill_student import VisionDistillStudent
     from .models.visual_distill import VisualDistillTeacher
+    from .train.run_metadata import RunMetadataCallback
     from .train.train import _resolve_auto_resume_checkpoint, resume_reaches_max_steps
     from .train.vision_distill_trainer import (
         VisionDistillTrainer,
@@ -3563,6 +3564,8 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         processing_class=None,
         energon_train_loader=loader,
     )
+    if "wandb" in training_args.report_to:
+        trainer.add_callback(RunMetadataCallback())
     if is_energon:
         trainer.add_callback(EnergonStateCallback(loader, cfg.dataset.num_workers, trainer))
     if training_args.milestone_save_steps:

@@ -25,9 +25,7 @@ MAX_NEW_TOKENS=${MAX_NEW_TOKENS:-96}
 cd "$REPO"
 vlm_load_modules
 source .venv/bin/activate
-set -a
-source .env
-set +a
+vlm_load_secrets
 
 export PYTHONPATH="$REPO/src:$REPO/devtools"
 export HF_HOME="$VLM_HF_HOME"

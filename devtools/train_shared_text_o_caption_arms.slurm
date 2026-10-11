@@ -36,9 +36,7 @@ mkdir -p "$ROOT/logs" "$ROOT/wandb" "$OUTPUT"
 cd "$REPO"
 vlm_load_modules
 source .venv/bin/activate
-set -a
-source .env >/dev/null 2>&1
-set +a
+vlm_load_secrets
 
 export PYTHONPATH="$REPO/src"
 export HF_HOME="$VLM_HF_HOME"

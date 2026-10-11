@@ -78,8 +78,7 @@ export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"
-export WANDB_PROJECT=small-vlm WANDB_RUN_GROUP=caption-structure-20260905
+vlm_wandb_env "$ROOT/wandb" "caption-structure-$ARM-$MODE" caption-structure-20260905
 if [[ "$MODE" == benchmark ]]; then
   # Submit with --gpus=h200:1 --cpus-per-task=8 --mem=120G.
   if [[ "$ARM" == source-separated || "$ARM" == content-read || "$ARM" == shared-visual-o || "$ARM" == image-q64 || "$ARM" == image-temperature ]]; then
@@ -107,5 +106,5 @@ echo "arm=$ARM mode=$MODE blocks=$BLOCKS preparation=$PREPARATION dropout=$DROPO
   "model.caption_token_dropout.enabled=$DROPOUT" \
   "model.cappa.parallel_fraction=$CAPPA" "model.cappa.full_attention=$CAPPA_FULL" \
   model.caption_token_dropout.p_start=0.10 model.caption_token_dropout.p_end=0.30 \
-  "trainer.output_dir=$OUTPUT" "trainer.run_name=caption-structure-$ARM-$MODE" \
+  "trainer.output_dir=$OUTPUT" "trainer.run_name=$WANDB_NAME" \
   "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}"

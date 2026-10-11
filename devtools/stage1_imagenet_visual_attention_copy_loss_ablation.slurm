@@ -41,9 +41,7 @@ RUN_ID="s2nim10${LABEL//-/}20260830"
 
 cd "$REPO"
 source .venv/bin/activate
-set -a
-source .env >/dev/null 2>&1
-set +a
+vlm_load_secrets
 vlm_load_modules
 
 export DS_SKIP_CUDA_CHECK=1

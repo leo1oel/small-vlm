@@ -7,20 +7,22 @@ This page holds the Tillicum-specific setup that [running-experiments.md](../run
 
 `devtools/clusters/tillicum.sh` sets these through `devtools/cluster_env.sh`, and each can be overridden by exporting it before `sbatch`.
 
-| Variable          | Tillicum value                                                                                |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| `VLM_CLUSTER`     | `tillicum` (the default when unset)                                                           |
-| `VLM_SCRATCH`     | `/gpfs/scrubbed/jiawei`                                                                       |
-| `VLM_HF_HOME`     | `/gpfs/scrubbed/jiawei/hf`, used offline (`HF_HUB_OFFLINE=1`)                                 |
-| `VLM_RUNS_ROOT`   | `/gpfs/scrubbed/jiawei/vision-distill-stage1`, the parent of campaign output roots            |
-| `VLM_CHECKPOINTS` | `/gpfs/scrubbed/jiawei/vision-distill-stage1`, where the Stage-1 checkpoints sit              |
-| `VLM_DATASETS`    | `/gpfs/scrubbed/jiawei/datasets`                                                              |
-| `VLM_IMAGENET`    | `/gpfs/datasets/imagenet`                                                                     |
-| `VLM_BENCHMARKS`  | `/gpfs/scrubbed/jiawei/benchmarks` (CAPEval)                                                  |
-| `VLM_COCO1000`    | `artifacts/paper-heldout-20261002-coco-val1000` in the main checkout                          |
-| `VLM_VENV`        | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`                                                  |
-| `VLM_MODULES`     | `gcc/13.4.0 cuda/13.0.0`; DeepSpeed's import probes `nvcc` even with `trainer.deepspeed=null` |
-| `VLM_MODULE_INIT` | `/usr/share/lmod/lmod/init/bash`                                                              |
+| Variable             | Tillicum value                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `VLM_CLUSTER`        | `tillicum` (the default when unset)                                                                                 |
+| `VLM_SCRATCH`        | `/gpfs/scrubbed/jiawei`                                                                                             |
+| `VLM_HF_HOME`        | `/gpfs/scrubbed/jiawei/hf`, used offline (`HF_HUB_OFFLINE=1`)                                                       |
+| `VLM_RUNS_ROOT`      | `/gpfs/scrubbed/jiawei/vision-distill-stage1`, the parent of campaign output roots                                  |
+| `VLM_CHECKPOINTS`    | `/gpfs/scrubbed/jiawei/vision-distill-stage1`, where the Stage-1 checkpoints sit                                    |
+| `VLM_DATASETS`       | `/gpfs/scrubbed/jiawei/datasets`                                                                                    |
+| `VLM_IMAGENET`       | `/gpfs/datasets/imagenet`                                                                                           |
+| `VLM_BENCHMARKS`     | `/gpfs/scrubbed/jiawei/benchmarks` (CAPEval)                                                                        |
+| `VLM_COCO1000`       | `artifacts/paper-heldout-20261002-coco-val1000` in the main checkout                                                |
+| `VLM_VENV`           | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`                                                                        |
+| `VLM_MODULES`        | `gcc/13.4.0 cuda/13.0.0`; DeepSpeed's import probes `nvcc` even with `trainer.deepspeed=null`                       |
+| `VLM_MODULE_INIT`    | `/usr/share/lmod/lmod/init/bash`                                                                                    |
+| `VLM_BWS_PROJECT_ID` | `516707fb-4114-435f-9670-b4e000d55af3`, the Bitwarden project `small-vlm-runners`                                   |
+| `VLM_WANDB_MODE`     | `online`: `devtools/check_wandb_egress.slurm` reached api.wandb.ai from `gpu-h200` and `gpu-h200-mig` on 2026-10-11 |
 
 ## Ground rules on the login node
 
@@ -32,20 +34,21 @@ This page holds the Tillicum-specific setup that [running-experiments.md](../run
 
 ## Environment
 
-| What                      | Where                                                                                                                 |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Shared venv (current)     | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`: torch 2.14.1, transformers 5.19.0, built from `uv.lock`                 |
-| Previous venv (read-only) | `/gpfs/scrubbed/jiawei/venvs/small-vlm-orb`: torch 2.12.0, transformers 5.10.1, only to extend a campaign begun on it |
-| Modules                   | `module load gcc/13.4.0 cuda/13.0.0` (the launchers call `vlm_load_modules`)                                          |
-| Slurm account and QOS     | `--account=video --qos=normal`, the launchers' `#SBATCH` defaults                                                     |
-| Training partition        | `gpu-h200`, typically `--gpus=h200:4 --cpus-per-task=32 --mem=500G`                                                   |
-| Small jobs                | `gpu-h200-mig`, one 18 GB slice: `--gres=gpu:1 --cpus-per-task=1 --mem=30G`                                           |
-| GPUs                      | NVIDIA H200 (141 GB), and H200 MIG slices of about 18 GB on `gpu-h200-mig`                                            |
-| Run outputs               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/<campaign>/`                                                             |
-| Hugging Face cache        | `/gpfs/scrubbed/jiawei/hf`, used offline (`HF_HUB_OFFLINE=1`)                                                         |
-| CAPEval data              | `/gpfs/scrubbed/jiawei/benchmarks/CAPEval`                                                                            |
-| Judge and Azure secrets   | `.env` in the main checkout, which `eval_capeval_judge.slurm` sources                                                 |
-| Linear API key            | `$LINEAR_API_KEY` or `~/.config/linear/api_key`, read by `devtools/experiments.py`; never commit or print it          |
+| What                      | Where                                                                                                                                                                                               |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shared venv (current)     | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`: torch 2.14.1, transformers 5.19.0, built from `uv.lock`                                                                                               |
+| Previous venv (read-only) | `/gpfs/scrubbed/jiawei/venvs/small-vlm-orb`: torch 2.12.0, transformers 5.10.1, only to extend a campaign begun on it                                                                               |
+| Modules                   | `module load gcc/13.4.0 cuda/13.0.0` (the launchers call `vlm_load_modules`)                                                                                                                        |
+| Slurm account and QOS     | `--account=video --qos=normal`, the launchers' `#SBATCH` defaults                                                                                                                                   |
+| Training partition        | `gpu-h200`, typically `--gpus=h200:4 --cpus-per-task=32 --mem=500G`                                                                                                                                 |
+| Small jobs                | `gpu-h200-mig`, one 18 GB slice: `--gres=gpu:1 --cpus-per-task=1 --mem=30G`                                                                                                                         |
+| GPUs                      | NVIDIA H200 (141 GB), and H200 MIG slices of about 18 GB on `gpu-h200-mig`                                                                                                                          |
+| Run outputs               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/<campaign>/`                                                                                                                                           |
+| Hugging Face cache        | `/gpfs/scrubbed/jiawei/hf`, used offline (`HF_HUB_OFFLINE=1`)                                                                                                                                       |
+| CAPEval data              | `/gpfs/scrubbed/jiawei/benchmarks/CAPEval`                                                                                                                                                          |
+| Runner secrets            | Bitwarden project `small-vlm-runners` (W&B, Azure judge, SAS token), read with the machine-account token in `~/.config/bws/token` by `vlm_load_secrets`; the main checkout's `.env` is the fallback |
+| Weights & Biases          | project `small-vlm` under entity `leonardo666-tsinghua-university`; training logs online from the compute nodes                                                                                     |
+| Linear API key            | `$LINEAR_API_KEY` or `~/.config/linear/api_key`, read by `devtools/experiments.py`; never commit or print it                                                                                        |
 
 A worktree's `.venv` is a symlink to the shared venv, whose editable `vlm` install points at the main checkout.
 So set `PYTHONPATH=$PWD/src:$PWD/devtools` (the launchers do this from `REPO`) to run your own code, and never `uv sync` in a worktree, because that re-points the shared venv for every other worktree.

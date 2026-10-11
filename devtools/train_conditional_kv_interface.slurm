@@ -26,11 +26,11 @@ export PYTHONPATH="$REPO/src" PYTHONDONTWRITEBYTECODE=1
 export HF_HOME="$VLM_HF_HOME" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"
+vlm_wandb_env "$ROOT/wandb" "conditional-kv-interface-$MODE-20260914"
 export TMPDIR="/tmp/kvi-${SLURM_JOB_ID}" MSC_CACHE_DIR=/gpfs/scrubbed/jiawei/msc-cache
 OUTPUT="$ROOT/$MODE"
 mkdir -p "$OUTPUT" "$TMPDIR" "$WANDB_DIR"
 exec "$REPO/.venv/bin/torchrun" --standalone --nproc_per_node=4 "$REPO/devtools/run_vlm_with_sdpa_backend.py" \
   -cn exp-native-conditional-kv-interface-caption-full \
-  "trainer.output_dir=$OUTPUT" "trainer.run_name=conditional-kv-interface-$MODE-20260914" \
+  "trainer.output_dir=$OUTPUT" "trainer.run_name=$WANDB_NAME" \
   "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}"

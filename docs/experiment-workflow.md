@@ -155,9 +155,19 @@ Results go in the spec's Results section: lead with the answer to the question, 
 Every result records where it ran: the spec's `cluster:`, the GPU model and the environment in its Run section, and the `cluster=` line `write_provenance` writes into each run directory.
 Results from different clusters or hardware never go into one comparison without a matched anchor run, one arm (usually the baseline) rerun on the second cluster at the same commit and config and compared with the first cluster's run before anything else; without one, compare arms only within a cluster and say so.
 Small figures (PNG or SVG, under about 1 MB each) go in `experiments/<id>/figures/` and small result tables (CSV or JSON, under about 100 KB) in `experiments/<id>/results/`, both committed and linked from the Results section.
+The Results section also links the experiment's W&B group and embeds 1-3 key training curves; see [Weights and Biases](#weights-and-biases).
 Checkpoints, logs, captions and judge outputs stay under `output_root` on scratch and are referenced by absolute path; never commit them.
 A longer analysis can live in `experiments/<id>/report.md`, linked from the spec.
 The Linear issue does not hold results itself: `sync` posts the one-line `result` with a link to the Results section, and once merged, a link to the record on `main`.
+
+## Weights and Biases
+
+Every training run, on any cluster, logs to W&B project `small-vlm` under entity `leonardo666-tsinghua-university`, in the group named by the experiment id and as run `<id>/<arm>`.
+Launch with `VLM_EXPERIMENT=<id> VLM_ARM=<arm>` in the environment so the launcher's `vlm_wandb_env` names the run; the trainer adds the experiment, arm, cluster, runner, commit and Slurm job to the run config under `vlm/` ([running-experiments.md](running-experiments.md#weights-and-biases)).
+The spec's `wandb:` front matter records `runs:` (each arm's run URL) and an optional `report:` URL.
+`uv run --no-sync python devtools/experiments.py wandb <id>` uploads the offline runs under `output_root` that W&B lacks, names and groups them, and fills `wandb.runs` from the group; `sync` does the same for this runner's running and results specs.
+At the results stage, export the key curves with `experiments.py wandb <id> --metric train/loss [--metric ...] [--arm <arm> ...]`, which writes `figures/wandb-<metric>.png` (`--join-parts` draws a crashed segment and its resubmission, `<arm>-part<n>`, as one line), and embed them in the Results.
+The Linear results comment then carries the W&B links with up to three of those figures; links added after it are posted once as a comment of their own.
 
 ## The PR
 

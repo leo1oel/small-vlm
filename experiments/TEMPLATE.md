@@ -24,6 +24,10 @@ gpu_budget: N jobs x 4 H200 x H h
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
 ---
 
 # One-line name of the experiment
@@ -48,8 +52,8 @@ Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters
 On another cluster, name its profile, venv, GPU type and anything that differs from Tillicum.
 
 ```bash
-# from a worktree checked out at `commit`
-REPO=$PWD sbatch devtools/....slurm baseline full
+# from a worktree checked out at `commit`; VLM_EXPERIMENT and VLM_ARM name the W&B run <id>/<arm>
+REPO=$PWD VLM_EXPERIMENT=YYYY-MM-DD-slug VLM_ARM=baseline sbatch devtools/....slurm baseline full
 ```
 
 Smoke check before approval (job id and what it showed):
@@ -68,6 +72,7 @@ Metrics, the checkpoints they run on, the launcher for each, and the decision ru
 
 Filled at the results stage.
 Lead with the answer to the question, then the table, then caveats.
+Link the W&B group and embed 1-3 key curves (`experiments.py wandb <id> --metric train/loss` writes `figures/wandb-<metric>.png`), which the Linear results comment also shows.
 Small figures go in `figures/` next to this file; large artifacts stay under `output_root` and are linked by path.
 
 ## Log

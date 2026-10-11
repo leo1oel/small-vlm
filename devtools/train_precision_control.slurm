@@ -48,7 +48,7 @@ source "$VLM_VENV/bin/activate"
 export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$OUT" WANDB_PROJECT=small-vlm
+vlm_wandb_env "$OUT" "precision-$ARM-$PRECISION-$MODE"
 sha256sum src/vlm/models/modeling_vlm.py src/vlm/models/image_processing_raw.py \
   src/vlm/train/train.py src/vlm/train/optimizer.py src/vlm/train/vlm_trainer.py \
   src/vlm/train/throughput.py src/vlm/models/xmodal_mask.py \
@@ -57,6 +57,6 @@ source devtools/launcher_provenance.sh
 write_provenance "$OUT"
 torchrun --standalone --nproc_per_node=4 devtools/train_precision_control.py \
   --parameter-storage "$PRECISION" -cn "$CONFIG" \
-  trainer.output_dir="$OUT" trainer.run_name="precision-$ARM-$PRECISION-$MODE" \
+  trainer.output_dir="$OUT" trainer.run_name="$WANDB_NAME" \
   trainer.max_steps="$MAX_STEPS" trainer.save_steps="$SAVE" "trainer.milestone_save_steps=$MILESTONES" \
   trainer.save_total_limit=3 hydra.run.dir="$OUT/hydra"

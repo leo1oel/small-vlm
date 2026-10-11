@@ -35,7 +35,7 @@ Outside a launcher, export the variables yourself or pass the Hydra override in 
 The loader refuses an encoder-recap copy that is not exactly 705 shards and 7,046,382 samples, so a partial copy fails at startup rather than training on less data.
 
 The same encoder-recap data is also on Azure as `msc://azure/data/yiming/encoder-recap-clean-v1`, and `dataset.wds_path=yiming/encoder-recap-clean-v1` streams it instead of reading a local copy.
-Streaming needs `AZURE_SAS_TOKEN` (a full SAS URL) in the environment or in a `.env` next to the checkout; the multi-storage-client profile is in `src/vlm/data/msc_config.yaml`.
+Streaming needs `AZURE_SAS_TOKEN` (a full SAS URL) in the environment, which `vlm_load_secrets` fills from Bitwarden ([running-experiments.md](../running-experiments.md#secrets)), or in a `.env` next to the checkout; the multi-storage-client profile is in `src/vlm/data/msc_config.yaml`.
 Set `MSC_CACHE_DIR` to scratch even for local-data runs, because importing the data module creates `~/.cache/vlm/msc-cache` otherwise.
 
 ## Checkpoints
@@ -74,5 +74,5 @@ Copying the 156 MB set is simpler, and its `manifest.json` records the hashes a 
 ## Launchers that still hard-code Tillicum
 
 The launchers source the cluster profile for the Hugging Face cache, the CUDA modules and (in the current ones) the venv, output root, CAPEval and COCO-1000 paths, but older ones still name Tillicum paths directly.
-Before running one elsewhere, grep it for `/gpfs/` and override or edit what it finds: the `#SBATCH --output` log path (pass `--output`), fixed campaign roots (`ROOT=/gpfs/...`), and `source .env` lines that expect the main checkout's `.env`.
+Before running one elsewhere, grep it for `/gpfs/` and override or edit what it finds: the `#SBATCH --output` log path (pass `--output`), and fixed campaign roots (`ROOT=/gpfs/...`); keys come from `vlm_load_secrets`, so no launcher needs the main checkout's `.env`.
 `caption_direction_validation.slurm`, `caption_fact_attentive.slurm`, `caption_fact_path.slurm`, `caption_same_fact_diagnostic.slurm`, `paper_heldout_eval.slurm` and `s2_bench_eval.slurm` do not source the profile at all.

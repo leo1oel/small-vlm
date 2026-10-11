@@ -24,6 +24,7 @@ Stdlib only, so it is safe on the login node.
 from __future__ import annotations
 
 import json
+import mimetypes
 import os
 import urllib.error
 import urllib.request
@@ -271,6 +272,31 @@ class Linear:
             {"id": issue.id},
         )
         return [node["body"] for node in data["issue"]["comments"]["nodes"]]
+
+    def upload(self, path: Path) -> str:
+        """Upload a file (a figure for a comment) to Linear's storage; return its asset URL."""
+        data = path.read_bytes()
+        content_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        reply = self.query(
+            "mutation($type: String!, $name: String!, $size: Int!) {"
+            " fileUpload(contentType: $type, filename: $name, size: $size) {"
+            " success uploadFile { uploadUrl assetUrl headers { key value } } } }",
+            {"type": content_type, "name": path.name, "size": len(data)},
+        )
+        target = reply["fileUpload"]["uploadFile"]
+        headers = {"Content-Type": content_type, "Cache-Control": "public, max-age=31536000"}
+        headers.update({h["key"]: h["value"] for h in target["headers"]})
+        request = urllib.request.Request(
+            target["uploadUrl"], data=data, headers=headers, method="PUT"
+        )
+        try:
+            with self._urlopen(request, timeout=TIMEOUT_S):
+                pass
+        except (urllib.error.URLError, OSError) as error:
+            raise LinearError(
+                f"Linear upload of {path.name} failed: {type(error).__name__}"
+            ) from None
+        return target["assetUrl"]
 
     def comment(self, issue: Issue, body: str) -> None:
         self.query(

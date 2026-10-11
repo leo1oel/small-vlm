@@ -21,13 +21,11 @@ CAPTIONS=${CAPTIONS:?set CAPTIONS}
 MODEL_NAME=${MODEL_NAME:?set MODEL_NAME}
 OUTPUT_DIR=${OUTPUT_DIR:?set OUTPUT_DIR}
 WORKERS=${WORKERS:-8}
-JUDGE_MODEL=${CAPARENA_JUDGE_MODEL:-}
 
 cd "$REPO"
 source .venv/bin/activate
-set -a
-source .env
-set +a
+vlm_load_secrets AZURE_OPENAI_ENDPOINT AZURE_OPENAI_API_KEY AZURE_OPENAI_DEPLOYMENT AZURE_OPENAI_API_VERSION
+JUDGE_MODEL=${CAPARENA_JUDGE_MODEL:-}
 mkdir -p "$OUTPUT_DIR" "$VLM_RUNS_ROOT/capeval/logs"
 
 echo "node=$(hostname) job=${SLURM_JOB_ID} model=$MODEL_NAME start=$(date --iso-8601=seconds)"

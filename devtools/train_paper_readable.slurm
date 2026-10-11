@@ -30,9 +30,9 @@ source .venv/bin/activate
 export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$OUT" WANDB_PROJECT=small-vlm
+vlm_wandb_env "$OUT" "paper-readable-$MODE"
 sha256sum src/vlm/models/modeling_vlm.py src/vlm/vlm.py src/vlm/train/optimizer.py devtools/paper_reader_train.py > "$OUT/source-sha256.txt"
 torchrun --standalone --nproc_per_node="$NPROC" devtools/paper_reader_train.py \
-  -cn exp-paper-readable-stage1 trainer.output_dir="$OUT" trainer.run_name="paper-readable-$MODE" \
+  -cn exp-paper-readable-stage1 trainer.output_dir="$OUT" trainer.run_name="$WANDB_NAME" \
   trainer.max_steps="$STEPS" trainer.save_steps="$SAVE" "trainer.milestone_save_steps=$MILESTONES" \
   trainer.save_total_limit=3 hydra.run.dir="$OUT/hydra"

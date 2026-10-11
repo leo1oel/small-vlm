@@ -31,7 +31,7 @@ export PYTHONPATH="$REPO/src" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb" WANDB_PROJECT=small-vlm
+vlm_wandb_env "$ROOT/wandb" "$LABEL-$MODE"
 if [[ "$MODE" == benchmark ]]; then
   exec .venv/bin/python devtools/benchmark_native_reader_inference.py \
     --model "$LABEL=$ROOT/smoke/checkpoint-3" \
@@ -41,4 +41,4 @@ if [[ "$MODE" == benchmark ]]; then
 fi
 .venv/bin/torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
   -cn "$CONFIG" "trainer.output_dir=$OUTPUT" \
-  "trainer.run_name=$LABEL-$MODE" "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}" "${@:2}"
+  "trainer.run_name=$WANDB_NAME" "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}" "${@:2}"

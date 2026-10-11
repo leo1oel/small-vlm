@@ -15,6 +15,7 @@ approves it.
     uv run --no-sync python devtools/experiments.py comment SMA-12 (--body "<text>" | --file note.md)
     uv run --no-sync python devtools/experiments.py new <slug> [--from-linear SMA-12 | --create-linear] [--runner NAME]
     uv run --no-sync python devtools/experiments.py link <id> (--issue SMA-12 | --create)
+    uv run --no-sync python devtools/experiments.py wandb <id>... [--metric train/loss ...]
 
 `list` also reads specs from unmerged `exp/*` branches (local and on every remote), so an
 experiment that only exists on an open PR still shows up. Fetch first to see other
@@ -33,6 +34,14 @@ applies Slurm states and approval only to this agent's specs (`$VLM_RUNNER`, def
 `tillicum`). Agents on other clusters have no Linear key and work through GitHub; the
 Tillicum agent's `sync` reads their specs from their unmerged `exp/*` branches, mirrors
 them to Linear, and copies the captain's Approved onto their PRs as `exp:approved`.
+
+Every training run logs to W&B project small-vlm, grouped by experiment id
+(devtools/wandb_env.sh). `wandb` uploads the offline runs under a spec's `output_root`,
+names them `<id>/<arm>`, records each arm's run URL in the spec's `wandb.runs`, and with
+`--metric` exports key curves into `experiments/<id>/figures/`; `sync` does the upload
+and the links for this runner's running and results specs. The results comment on the
+Linear issue carries the W&B links and those figures. The W&B parts need `wandb` and a
+key (WANDB_API_KEY, or Bitwarden through devtools/bws_secrets.py) and are skipped without.
 """
 
 from __future__ import annotations
@@ -49,6 +58,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import wandb_runs
 import yaml
 from linear_api import (
     APPROVED,
@@ -105,9 +115,18 @@ ACTIVE_STATES = {
     "COMPLETING",
 }
 START, END = "<!-- registry:start -->", "<!-- registry:end -->"
+WANDB_URL = "https://wandb.ai/"
+# Statuses whose W&B runs `sync` refreshes, and those whose Linear comments carry them.
+WANDB_REFRESH = ("running", "results")
+WANDB_REPORTED = ("results", "done")
+# Key-curve figures exported by `wandb --metric`; the results comment shows up to three.
+FIGURE_GLOB = "wandb-*.png"
+MAX_FIGURES = 3
 TABLE_ORDER = ("running", "approved", "proposed", "results", "done", "abandoned")
 
 SacctFn = Callable[[list[int]], dict[int, str]]
+# Refreshes a spec's W&B runs: (spec, its text) -> (new text, changes).
+WandbFn = Callable[["Spec", str], "tuple[str, list[str]]"]
 # `gh pr view` for one PR URL: {"labels": [...], "head": sha}, or None when unavailable.
 GithubFn = Callable[[str], "dict[str, Any] | None"]
 # Copies the captain's Linear approval onto a PR: (PR URL, marked comment) -> None.
@@ -160,6 +179,18 @@ class Spec:
     def jobs(self) -> list[str]:
         """Every listed job id, Slurm or not, as text."""
         return [str(job["id"]) for job in self.meta.get("jobs") or [] if isinstance(job, dict)]
+
+    @property
+    def wandb_runs(self) -> dict[str, str]:
+        """{arm: W&B run URL} from the spec's `wandb.runs`."""
+        section = self.meta.get("wandb")
+        runs = section.get("runs") if isinstance(section, dict) else None
+        return {str(k): str(v) for k, v in runs.items() if v} if isinstance(runs, dict) else {}
+
+    @property
+    def wandb_report(self) -> str:
+        section = self.meta.get("wandb")
+        return str(section.get("report") or "").strip() if isinstance(section, dict) else ""
 
 
 def split_front_matter(text: str) -> tuple[dict[str, Any], str]:
@@ -279,6 +310,31 @@ def validate(spec: Spec) -> list[str]:
             errors.append(f"status {spec.status} needs cluster: <the cluster the jobs ran on>")
     if spec.status in ("results", "done") and not str(meta.get("result") or "").strip():
         errors.append(f"status {spec.status} needs a one-line result")
+    errors += validate_wandb(meta.get("wandb"))
+    return errors
+
+
+def validate_wandb(section: object) -> list[str]:
+    if section is None:
+        return []
+    if not isinstance(section, dict):
+        return ["wandb must be a mapping with runs: {arm: URL} and an optional report: URL"]
+    errors = []
+    runs = section.get("runs") or {}
+    if not isinstance(runs, dict):
+        errors.append("wandb.runs must map each arm to its W&B run URL")
+    else:
+        for arm, url in runs.items():
+            if not str(url or "").startswith(WANDB_URL) or "/runs/" not in str(url):
+                errors.append(
+                    f"wandb.runs.{arm} must be a {WANDB_URL}<entity>/<project>/runs/<id> URL"
+                )
+    report = str(section.get("report") or "")
+    if report and not report.startswith(WANDB_URL):
+        errors.append(f"wandb.report must be a {WANDB_URL} URL")
+    unknown = sorted(set(section) - {"runs", "report"})
+    if unknown:
+        errors.append(f"wandb has unknown keys {unknown}; use runs and report")
     return errors
 
 
@@ -385,6 +441,25 @@ def set_status(text: str, status: str) -> str:
     return set_field(text, "status", status)
 
 
+def set_block(text: str, key: str, value: dict[str, Any], after: str | None = None) -> str:
+    """Set a top-level front matter mapping, replacing its indented lines or adding it."""
+    meta_end = text.index("\n---", 3)
+    head = text[:meta_end]
+    dumped = yaml.safe_dump(value, sort_keys=False, default_flow_style=False, width=10_000)
+    # An unset field stays `report:`, as in the template, rather than `report: null`.
+    lines = [line.removesuffix(" null") for line in dumped.splitlines()]
+    block = f"{key}:\n" + "".join(f"  {line}\n" for line in lines)
+    existing = re.search(rf"(?m)^{key}:.*\n?(?:[ \t]+\S.*\n?)*", head + "\n")
+    if existing:
+        head = (head + "\n")[: existing.start()] + block + (head + "\n")[existing.end() :]
+        head = head.removesuffix("\n")
+    elif after and (anchor := re.search(rf"(?m)^{after}:.*$", head)):
+        head = f"{head[: anchor.end()]}\n{block.rstrip()}{head[anchor.end() :]}"
+    else:
+        head = f"{head}\n{block.rstrip()}"
+    return head + text[meta_end:]
+
+
 def job_summary(spec: Spec, states: dict[int, str]) -> str:
     counts: dict[str, int] = {}
     for job in spec.job_ids:
@@ -412,6 +487,23 @@ def linear_state(spec: Spec) -> str | None:
     if spec.status == "proposed" and not spec.meta.get("pr"):
         return None
     return LINEAR_STATE.get(spec.status)
+
+
+def wandb_message(spec: Spec) -> str | None:
+    """The W&B links for the Linear issue: the group, each arm's run, and the report."""
+    runs = spec.wandb_runs
+    if not runs and not spec.wandb_report:
+        return None
+    lines = [f"W&B: group [{spec.id}]({wandb_runs.group_url(spec.id)})"]
+    lines += [f"- {arm}: {url}" for arm, url in runs.items()]
+    if spec.wandb_report:
+        lines.append(f"Report: {spec.wandb_report}")
+    return "\n".join(lines)
+
+
+def figures(root: Path, spec: Spec) -> list[Path]:
+    """The key-curve PNGs `wandb --metric` exported for the spec (at most MAX_FIGURES)."""
+    return sorted((root / Path(spec.path).parent / "figures").glob(FIGURE_GLOB))[:MAX_FIGURES]
 
 
 def status_message(spec: Spec) -> str | None:
@@ -542,8 +634,28 @@ def approval_sources(issue: Issue | None, pr: dict[str, Any] | None) -> list[str
     return sources
 
 
-def mirror(linear: Linear, spec: Spec, issue: Issue) -> list[str]:
-    """Move the issue to the spec's state and post the stage comment once; return actions."""
+def with_figures(linear: Linear, message: str, paths: list[Path]) -> str:
+    """The message with its key-curve figures uploaded to Linear and embedded below it.
+
+    The images come after the text, so `already_said` still finds the text in the
+    posted comment, whose image URLs differ on every upload.
+    """
+    images = []
+    for path in paths:
+        try:
+            images.append(f"![{path.stem}]({linear.upload(path)})")
+        except (LinearError, OSError) as error:
+            warn(f"could not upload {path.name} to Linear: {error}")
+    return "\n\n".join([message, *images]) if images else message
+
+
+def mirror(linear: Linear, spec: Spec, issue: Issue, root: Path = REPO) -> list[str]:
+    """Move the issue to the spec's state and post the stage comment once; return actions.
+
+    At results and done, the W&B links and the key-curve figures are posted once: below
+    the stage comment when it is posted, else in a comment of their own, so links that
+    change after the results comment still reach the issue without repeating it.
+    """
     actions = []
     if spec.status == "proposed" and issue.state == APPROVED:
         # Approved, but the runner has not recorded it in the spec yet; leave it Approved.
@@ -560,10 +672,17 @@ def mirror(linear: Linear, spec: Spec, issue: Issue) -> list[str]:
         old = issue.state
         linear.set_state(issue, target)
         actions.append(f"{issue.identifier}: {old} -> {target}")
+    said = [issue.description, *linear.comments(issue)]
     message = status_message(spec)
-    if message and not already_said(message, [issue.description, *linear.comments(issue)]):
-        linear.comment(issue, message)
+    links = wandb_message(spec) if spec.status in WANDB_REPORTED else None
+    if message and not already_said(message, said):
+        body = f"{message}\n\n{links}" if links else message
+        linear.comment(issue, with_figures(linear, body, figures(root, spec)) if links else body)
         actions.append(f"{issue.identifier}: commented {message.split(':')[0]}")
+        said.append(body)
+    if links and not already_said(links, said):
+        linear.comment(issue, with_figures(linear, links, figures(root, spec)))
+        actions.append(f"{issue.identifier}: commented W&B links")
     return actions
 
 
@@ -758,6 +877,7 @@ def sync(
     mark_approved: MarkApprovedFn | None = None,
     runner: str | None = None,
     branches: bool = False,
+    wandb: WandbFn | None = None,
 ) -> list[str]:
     """Apply approval and the Slurm edges to this runner's specs, mirror all to Linear, re-render.
 
@@ -766,8 +886,10 @@ def sync(
     and their runner commits their status. With Linear, they are mirrored as recorded
     (read from their branches when `branches`), and the captain's Approved is copied onto
     their PR through `mark_approved`, which is how a runner without Linear learns of it.
-    Linear and GitHub are only consulted when a client is passed, so library callers and
-    tests stay offline unless they opt in. Returns the changes made.
+    With `wandb`, this runner's running and results specs also get their offline runs
+    uploaded and `wandb.runs` refreshed before the Linear comments go out.
+    Linear, GitHub and W&B are only consulted when a client is passed, so library callers
+    and tests stay offline unless they opt in. Returns the changes made.
     """
     me = runner or my_runner()
     specs = sync_specs(root, me, branches)
@@ -816,11 +938,14 @@ def sync(
             if status != current.status:
                 text = set_status(text, status)
                 changes.append(f"{spec.id}: {current.status} -> {status}")
+            if wandb is not None and status in WANDB_REFRESH:
+                text, refreshed = wandb(parse_spec(spec.path, text), text)
+                changes += refreshed
             if text != spec.text:
                 (root / spec.path).write_text(text)
         if linear is not None and issue is not None:
             try:
-                changes += mirror(linear, parse_spec(spec.path, text, spec.source), issue)
+                changes += mirror(linear, parse_spec(spec.path, text, spec.source), issue, root)
             except LinearError as error:
                 warn(f"{spec.id}: Linear update failed: {error}")
     render(root)
@@ -888,6 +1013,145 @@ def apply_approval(
     return text, changes
 
 
+def wandb_tags(spec: Spec, label: str) -> list[str]:
+    tags = [spec.id, f"arm:{label}", f"runner:{spec.runner}"]
+    if spec.meta.get("cluster"):
+        tags.append(f"cluster:{spec.meta['cluster']}")
+    return tags
+
+
+def refresh_wandb(
+    spec: Spec,
+    text: str,
+    uploader: wandb_runs.Uploader,
+    output_root: Path | None = None,
+    upload: bool = True,
+) -> tuple[str, list[str]]:
+    """Upload the spec's offline runs and record every run in its W&B group in `wandb.runs`.
+
+    Offline runs under `output_root` (default: the spec's) that the project lacks are
+    uploaded with `wandb sync` once their job stopped writing them; each is then named `<id>/<arm>`, grouped by the id and
+    tagged and configured like a live run (devtools/wandb_env.sh). Runs already in the
+    project are only renamed when their name or group differs. Returns the new text and
+    the changes.
+    """
+    changes = []
+    root = output_root or Path(str(spec.meta.get("output_root") or ""))
+    if upload and str(root) not in ("", ".") and root.is_dir():
+        found = [wandb_runs.read_offline_run(path) for path in wandb_runs.find_offline_runs(root)]
+        for run in wandb_runs.label_runs(found, root, spec.meta.get("jobs") or []):
+            if run.active():
+                changes.append(f"{spec.id}: {run.label} ({run.run_id}) is still being written")
+                continue
+            if not uploader.exists(run.run_id):
+                uploader.sync(run)
+                changes.append(f"{spec.id}: uploaded {run.label} ({run.run_id}) from {run.path}")
+            config = {
+                "vlm/experiment": spec.id,
+                "vlm/arm": run.label,
+                "vlm/cluster": str(spec.meta.get("cluster") or ""),
+                "vlm/runner": spec.runner,
+                "vlm/git_commit": str(spec.meta.get("commit") or ""),
+                "vlm/slurm_job_id": run.job_id,
+                "vlm/offline_dir": str(run.path),
+            }
+            name = f"{spec.id}/{run.label}"
+            if uploader.annotate(run.run_id, name, spec.id, wandb_tags(spec, run.label), config):
+                changes.append(f"{spec.id}: named {run.run_id} {name}")
+    prefix = f"{spec.id}/"
+    found_runs = {
+        name.removeprefix(prefix): url for name, url in uploader.group_runs(spec.id).items()
+    }
+    runs = {**spec.wandb_runs, **found_runs}
+    if runs != spec.wandb_runs:
+        section = {"runs": runs, "report": spec.wandb_report or None}
+        text = set_block(text, "wandb", section, after="result")
+        added = sorted(set(runs) - set(spec.wandb_runs))
+        changes.append(f"{spec.id}: wandb.runs now lists {len(runs)} runs (+{len(added)})")
+    return text, changes
+
+
+def wandb_uploader() -> wandb_runs.Uploader | None:
+    """A W&B client with the key from the environment or Bitwarden, or None (with a warning)."""
+    import bws_secrets
+
+    bws_secrets.load_secrets(["WANDB_API_KEY"], warn=warn)
+    netrc = Path("~/.netrc").expanduser()
+    has_netrc = netrc.is_file() and "api.wandb.ai" in netrc.read_text(errors="ignore")
+    if not os.environ.get("WANDB_API_KEY") and not has_netrc:
+        warn("no WANDB_API_KEY (environment or Bitwarden); skipping W&B")
+        return None
+    try:
+        return wandb_runs.Uploader.from_env()
+    except Exception as error:  # an import or login failure must not stop the Linear sync
+        warn(f"W&B unavailable ({type(error).__name__}: {error}); skipping W&B")
+        return None
+
+
+def wandb_refresher() -> WandbFn:
+    """`sync`'s W&B step; the client (Bitwarden, the wandb import) is made on first use."""
+    clients: list[wandb_runs.Uploader | None] = []
+
+    def refresh(spec: Spec, text: str) -> tuple[str, list[str]]:
+        if not clients:
+            clients.append(wandb_uploader())
+        uploader = clients[0]
+        if uploader is None:
+            return text, []
+        try:
+            return refresh_wandb(spec, text, uploader)
+        except Exception as error:  # W&B being down must not stop the Slurm and Linear sync
+            warn(f"{spec.id}: W&B refresh failed: {type(error).__name__}: {error}")
+            return text, []
+
+    return refresh
+
+
+def plotted_runs(runs: dict[str, str], arms: list[str], join_parts: bool) -> dict[str, str]:
+    """The runs to plot, in the order `arms` names them (every run when it names none).
+
+    With `join_parts`, an arm also brings its `<arm>-part<n>` segments, kept in time order.
+    """
+    if not arms:
+        return runs
+
+    def arm_of(label: str) -> str:
+        return re.sub(r"-part\d+$", "", label) if join_parts else label
+
+    picked = [(label, url) for label, url in runs.items() if arm_of(label) in arms]
+    return dict(sorted(picked, key=lambda item: arms.index(arm_of(item[0]))))
+
+
+def cmd_wandb(args: argparse.Namespace) -> int:
+    uploader = wandb_uploader()
+    if uploader is None:
+        return 1
+    status = 0
+    for exp_id in args.ids:
+        path = REPO / EXPERIMENTS / exp_id / "README.md"
+        if not path.exists():
+            warn(f"no spec {path.relative_to(REPO)}")
+            status = 1
+            continue
+        spec = parse_spec(str(path.relative_to(REPO)), path.read_text())
+        root = Path(args.root) if args.root else None
+        text, changes = refresh_wandb(spec, spec.text, uploader, root, upload=not args.no_upload)
+        if text != spec.text:
+            path.write_text(text)
+        spec = parse_spec(spec.path, text)
+        if args.metric:
+            runs = plotted_runs(spec.wandb_runs, args.arm, args.join_parts)
+            out = path.parent / "figures"
+            curves = wandb_runs.export_curves(
+                uploader, runs, args.metric, out, join_parts=args.join_parts
+            )
+            for figure in curves:
+                changes.append(f"{exp_id}: wrote {figure.relative_to(REPO)}")
+        print("\n".join(changes) or f"{exp_id}: W&B up to date")
+    render()
+    return status
+
+
 def cmd_sync(args: argparse.Namespace) -> int:
     linear = _linear_client(args)
     changes = sync(
@@ -896,6 +1160,7 @@ def cmd_sync(args: argparse.Namespace) -> int:
         mark_approved=None if args.no_github else github_mark_approved,
         # Only the agent with Linear mirrors other runners' branches there.
         branches=linear is not None and not args.no_branches,
+        wandb=None if args.no_wandb else wandb_refresher(),
     )
     print("\n".join(changes) or "no status changes")
     return 0
@@ -1073,6 +1338,9 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="do not mirror other runners' specs from their exp/* branches",
     )
+    p.add_argument(
+        "--no-wandb", action="store_true", help="skip uploading offline runs and W&B links"
+    )
     p.set_defaults(func=cmd_sync)
     sub.add_parser("render", help="re-render the experiments/README.md table").set_defaults(
         func=cmd_render
@@ -1119,6 +1387,26 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--issue", metavar="ISSUE", help="existing issue, e.g. SMA-12")
     group.add_argument("--create", action="store_true", help="create the issue")
     p.set_defaults(func=cmd_link)
+    p = sub.add_parser(
+        "wandb",
+        help="upload offline W&B runs, record wandb.runs, and export key curves",
+    )
+    p.add_argument("ids", nargs="+", metavar="ID", help="experiment ids (directory names)")
+    p.add_argument(
+        "--metric",
+        action="append",
+        default=[],
+        help="export this metric's curve across arms to figures/wandb-<metric>.png (repeat, 1-3)",
+    )
+    p.add_argument("--arm", action="append", default=[], help="only plot these arms (repeat)")
+    p.add_argument(
+        "--join-parts",
+        action="store_true",
+        help="draw <arm>-part<n> runs (resumed segments) as one line with <arm>",
+    )
+    p.add_argument("--root", help="search this directory instead of the spec's output_root")
+    p.add_argument("--no-upload", action="store_true", help="only refresh links from the W&B group")
+    p.set_defaults(func=cmd_wandb)
     args = parser.parse_args(argv)
     return args.func(args)
 

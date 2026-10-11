@@ -50,13 +50,15 @@ export TRITON_CACHE_DIR="$ROOT/cache/triton" TORCHINDUCTOR_CACHE_DIR="$ROOT/cach
 # (the code copy has no .env to derive them from).
 export AZURE_BLOB_ENDPOINT=${AZURE_BLOB_ENDPOINT:-https://local-benchmark.invalid}
 export AZURE_STORAGE_CONNECTION_STRING=${AZURE_STORAGE_CONNECTION_STRING:-AccountName=local-benchmark;AccountKey=bG9jYWw=}
-export WANDB_MODE=offline WANDB_DIR="$OUT" WANDB_PROJECT=small-vlm
+# The code copy is no git checkout, so record the commit it was copied from.
+export VLM_GIT_COMMIT="${VLM_GIT_COMMIT:-$(git -C "$REPO" rev-parse HEAD)}"
+vlm_wandb_env "$OUT" "throughput-$NAME"
 export VLM_SEGMENT_STEPS=$STEPS BENCH_OUT=${BENCH_OUT:-$RUN/profile}
 cd "$CODE"
 torchrun --standalone --nproc_per_node="$(python -c "import torch; print(torch.cuda.device_count())")" \
   devtools/benchmark_training_throughput.py \
   --parameter-storage "$PRECISION" -cn "$CONFIG" \
-  trainer.output_dir="$OUT" trainer.run_name="throughput-$NAME" \
+  trainer.output_dir="$OUT" trainer.run_name="$WANDB_NAME" \
   trainer.max_steps=22667 trainer.save_steps=100000 "trainer.milestone_save_steps=${MILESTONES:-[]}" \
   trainer.save_total_limit=3 hydra.run.dir="$OUT/hydra" "$@"
 if [ "${KEEP_CKPT:-0}" != "1" ]; then rm -rf "$OUT"/checkpoint-*; fi

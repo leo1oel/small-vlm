@@ -36,8 +36,10 @@ Older launchers still hard-code some Tillicum paths; [clusters/data.md](clusters
 1. **Submit from the worktree root.**
 
     ```bash
-    REPO=$PWD sbatch --job-name=<id>-<arm> devtools/<launcher>.slurm <args>
+    REPO=$PWD VLM_EXPERIMENT=<id> VLM_ARM=<arm> sbatch --job-name=<id>-<arm> devtools/<launcher>.slurm <args>
     ```
+
+    `VLM_EXPERIMENT` and `VLM_ARM` name the W&B run `<id>/<arm>` in group `<id>` ([Weights and Biases](#weights-and-biases)); use the arm names of the spec's Design table and `jobs:` list.
 
     On another cluster, set `VLM_CLUSTER` and pass that cluster's Slurm options and a log path, for example `REPO=$PWD VLM_CLUSTER=delta sbatch --account=<acct> --partition=<gpu partition> --output=<log dir>/%j.out ...`.
     Then add each job to the spec's `jobs:` list and set `cluster:` to the profile name, run `uv run --no-sync python devtools/experiments.py sync`, commit, push, and swap the PR label to `exp:running`.
@@ -49,7 +51,7 @@ Older launchers still hard-code some Tillicum paths; [clusters/data.md](clusters
 - When `sync` moves a spec to `results`, it also moves the Linear issue to In Review; after evaluating, fill `result:` and the Results section and run `sync` again so the issue gets the one-line result and a link to it.
 - `squeue --me` and `sacct -X -j <ids> --format=JobID,JobName,State,Elapsed,End` give the raw Slurm view.
 - Training logs go to the launcher's `#SBATCH --output` path, usually `<output_root>/logs/<jobid>.out`; the progress bar uses carriage returns, so read it with `tail -c 2000 <log> | tr '\r' '\n'`.
-- Each checkpoint's `trainer_state.json` holds the logged history, and Weights & Biases runs offline into `WANDB_DIR` (the run directory) for a later `wandb sync`.
+- Each checkpoint's `trainer_state.json` holds the logged history, and the run's W&B page shows it live on a cluster that logs online ([Weights and Biases](#weights-and-biases)).
 
 ## Resuming
 
@@ -64,11 +66,43 @@ When a job is resubmitted, replace its id in `jobs:` and note the failed id and 
 
 - **CAPEval and COCO-1000:** `sbatch devtools/eval_precision_control.slurm <checkpoint> <out_dir>` runs the COCO-1000 held-out scorer and then CAPEval captions (MATH SDPA, greedy, `--max-new-tokens 1024`) on one GPU (a MIG slice on Tillicum), and writes checkpoint hashes and environment provenance into `<out_dir>`.
 - **CAPEval judging:** `CAPTIONS=<out_dir>/capeval-captions.json MODEL_NAME=<name> OUTPUT_DIR=<out_dir>/judge sbatch devtools/eval_capeval_judge.slurm`.
-    The judge reads Azure credentials from `$REPO/.env`, which on Tillicum is the main checkout's, so leave `REPO` unset for it there; it only calls the API, and past runs moved it to a MIG slice by overriding the resources on the `sbatch` line.
+    The judge loads the Azure credentials with `vlm_load_secrets` ([Secrets](#secrets)) and stops when one is missing; it only calls the API, and past runs moved it to a MIG slice by overriding the resources on the `sbatch` line.
 - A single judge pass moves CAPEval C and P by about 1-2 points on identical captions, so plan repeated judge passes when the expected effect is that small.
     When more than about 5% of captions hit the token cap, evaluate at 2048 tokens.
 - `devtools/paper_heldout_score.py` asserts that its forward matches the full model forward; it failed on caption-direct checkpoints until `f16f29b` gave the scorer the 2D image RoPE, and it passes on them since (audit 3 re-verified it on the direct-CE checkpoint).
 - Other probes and benchmark harnesses are indexed in `devtools/README.md` and [evaluation-harnesses.md](evaluation-harnesses.md).
+
+## Secrets
+
+API keys live in Bitwarden Secrets Manager (organization `small-vlm`), so no agent is handed them one by one.
+Project `small-vlm-runners` holds what jobs need: `WANDB_API_KEY`, the Azure judge settings (`AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION`, `CAPARENA_JUDGE_PROVIDER`, `CAPARENA_JUDGE_MODEL`, `CAPARENA_CONTENT_POLICY_HANDLING`) and `AZURE_SAS_TOKEN`; the Linear key is in a separate project only firstmate reads.
+Each runner reads it with its own read-only machine-account access token, issued by the captain ([onboarding-external-agent.md](onboarding-external-agent.md#secrets)).
+
+1. **Install the token.**
+    Put it in `~/.config/bws/token` (mode 600) or export it as `BWS_ACCESS_TOKEN`, and install the `bws` CLI (2.1.0, e.g. at `~/.local/bin/bws`, or name it with `VLM_BWS`).
+    Never commit the token, paste it into a spec, PR or comment, or pass it on a command line.
+1. **Name the project in the cluster profile.**
+    `VLM_BWS_PROJECT_ID` in `devtools/clusters/<cluster>.sh` is the project id (`small-vlm-runners` on every cluster so far).
+1. **Let the launchers load it.**
+    `devtools/cluster_env.sh` defines `vlm_load_secrets [REQUIRED_VAR...]` (from `devtools/secrets.sh`), which every launcher that needs a key calls and `vlm_wandb_env` calls for online logging.
+    It runs `bws secret list` with the token in `bws`'s environment and exports each secret the job's environment leaves unset, so a value exported before `sbatch` wins; values pass only through a pipe, never to disk, logs, provenance files or a command line, and its messages name keys only.
+    Without a token or `bws`, or when `bws` fails, it sources `$VLM_ENV_FILE` (default `$REPO/.env`) as the launchers did before, so nothing changes for a runner without Bitwarden.
+
+For a one-off command, `bws run --project-id <id> -- '<command>'` injects the same secrets into one process.
+Login-node tools read them in-process through `devtools/bws_secrets.py`; `experiments.py wandb` and `sync` use it for `WANDB_API_KEY`.
+
+## Weights and Biases
+
+Every training run logs to project `small-vlm` under entity `leonardo666-tsinghua-university`, grouped by experiment id and named `<id>/<arm>` ([experiment-workflow.md](experiment-workflow.md#weights-and-biases)).
+The training launchers call `vlm_wandb_env <wandb_dir> <arm> [group]` from `devtools/wandb_env.sh`, which sets the entity, project, group, name and tags from `VLM_EXPERIMENT`, `VLM_ARM`, the cluster and the runner, keeps W&B's caches under `VLM_SCRATCH`, and exports `WANDB_NAME`, which the launcher passes as `trainer.run_name`; the trainer adds the experiment, arm, cluster, runner, commit and Slurm job to the run config under `vlm/`.
+Without `VLM_EXPERIMENT`, a launcher names and groups its runs as it did before.
+
+Whether a run logs online depends on the compute nodes' network, which `sbatch devtools/check_wandb_egress.slurm` measures (pass the training partition's options); its last line says `reachable` or `unreachable`.
+Record the answer as `VLM_WANDB_MODE` in the cluster profile: `online` when reachable (Tillicum), else `offline`.
+An online run's id is fixed by its run directory and name, so a resumed or requeued job continues the same run.
+It needs `WANDB_API_KEY`; without one, `vlm_wandb_env` warns and logs offline instead.
+Offline runs land in `WANDB_DIR` (the run directory) and, once their job has stopped writing them for 10 minutes, are uploaded from the login node by `uv run --no-sync python devtools/experiments.py wandb <id>`, which also names, groups and tags them and records each arm's URL in the spec's `wandb.runs`; `experiments.py sync` does this for your running and results specs, and `--no-wandb` skips it.
+Uploads are skipped for runs W&B already has, so both are safe to repeat.
 
 ## Provenance
 

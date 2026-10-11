@@ -28,6 +28,8 @@ Use `: "${VAR:=value}"` for each, as `tillicum.sh` does, so a job can still over
 : "${VLM_VENV:=$VLM_SCRATCH/venvs/small-vlm}"
 : "${VLM_MODULES:=}"     # e.g. "gcc/13 cuda/12.8"; empty when nvcc is already on PATH
 : "${VLM_MODULE_INIT:=}" # the script that defines `module`, if VLM_MODULES is set
+: "${VLM_BWS_PROJECT_ID:=516707fb-4114-435f-9670-b4e000d55af3}" # Bitwarden project small-vlm-runners
+: "${VLM_WANDB_MODE:=offline}" # online once devtools/check_wandb_egress.slurm reaches W&B
 ```
 
 The data under `VLM_DATASETS`, `VLM_CHECKPOINTS`, `VLM_HF_HOME` and `VLM_BENCHMARKS` must keep the layout described in [data.md](data.md), because configs and launchers append the same relative paths on every cluster.
@@ -57,6 +59,8 @@ Fill in every section below; write "not applicable" rather than deleting one.
 1. **Memory and login-node rules.**
     Login-node memory limits, how many agents share the account, and where tests and model loading must run instead.
 1. **Secrets.**
-    Which secrets this cluster holds (see [onboarding-external-agent.md](../onboarding-external-agent.md#secrets)), where they live outside the repository, and who issued them.
+    How jobs get their secrets: normally this runner's own Bitwarden machine-account token in `~/.config/bws/token` (see [onboarding-external-agent.md](../onboarding-external-agent.md#secrets)), else where a `.env` outside the repository lives and who issued its keys.
+1. **Weights & Biases.**
+    The result of `sbatch devtools/check_wandb_egress.slurm` on the training partition and the `VLM_WANDB_MODE` it implies: `online` when compute nodes reach api.wandb.ai, else `offline`, with runs uploaded from the login node by `devtools/experiments.py wandb <id>` or `sync`.
 1. **Known differences.**
     Anything a reviewer comparing this cluster's results with Tillicum's should know, and the matched anchor run, if one exists, that makes them comparable.

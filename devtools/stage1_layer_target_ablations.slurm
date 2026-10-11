@@ -21,9 +21,7 @@ CAMPAIGN=$ROOT/stage1-layer-target-20260916
 case "$ARM" in intermediate-only|final-target|baseline) ;; *) exit 2 ;; esac
 cd "$REPO"
 source .venv/bin/activate
-set -a
-source .env >/dev/null 2>&1
-set +a
+vlm_load_secrets
 vlm_load_modules
 export DS_SKIP_CUDA_CHECK=1 PYTHONPATH="$REPO/src" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false

@@ -27,10 +27,10 @@ vlm_load_modules
 export DS_SKIP_CUDA_CHECK=1 PYTHONPATH="$REPO/src"
 export HF_HOME="$VLM_HF_HOME" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"
+vlm_wandb_env "$ROOT/wandb" "e4-data-$CASE"
 mkdir -p "$RUN" "$WANDB_DIR" "$ROOT/logs"
 
-args=(-m vlm -cn "$CONFIG")
+args=(-m vlm -cn "$CONFIG" trainer.run_name="$WANDB_NAME")
 if [[ "${SMOKE:-0}" == 1 ]]; then
   smoke="$ROOT/e4-data-smoke-$CASE-$SLURM_JOB_ID"
   args+=(trainer.max_steps=1 trainer.save_steps=1 trainer.milestone_save_steps='[1]'

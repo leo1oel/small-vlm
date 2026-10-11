@@ -35,10 +35,9 @@ export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb" WANDB_PROJECT=small-vlm
-export WANDB_RUN_GROUP=internal-query-20260919
+vlm_wandb_env "$ROOT/wandb" "internal-query-$ARM-$MODE" internal-query-20260919
 .venv/bin/torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
   -cn exp-native-internal-query-full \
   "model.source_routed_attention.conditional_reuse_text_o=$REUSE" \
-  "trainer.output_dir=$OUTPUT" "trainer.run_name=internal-query-$ARM-$MODE" \
+  "trainer.output_dir=$OUTPUT" "trainer.run_name=$WANDB_NAME" \
   "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}"

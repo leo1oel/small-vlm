@@ -12,3 +12,7 @@
 : "${VLM_VENV:=$VLM_SCRATCH/venvs/small-vlm-t214}"
 : "${VLM_MODULES:=gcc/13.4.0 cuda/13.0.0}"
 : "${VLM_MODULE_INIT:=/usr/share/lmod/lmod/init/bash}"
+: "${VLM_BWS_PROJECT_ID:=516707fb-4114-435f-9670-b4e000d55af3}" # small-vlm-runners
+# Compute nodes reach api.wandb.ai (devtools/check_wandb_egress.slurm on gpu-h200 and
+# gpu-h200-mig, 2026-10-11), so runs log online.
+: "${VLM_WANDB_MODE:=online}"

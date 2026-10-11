@@ -28,9 +28,6 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
 unset DELTA_TUNING VLM_PRETRAIN_CKPT
-export WANDB_MODE=offline WANDB_DIR="$ROOT/wandb"
-export WANDB_PROJECT=small-vlm WANDB_RUN_GROUP=cc12m-ce-20260916
-mkdir -p "$ROOT/wandb"
 if [[ "$MODE" == audit ]]; then
   .venv/bin/python devtools/audit_cc12m_ce.py
   exit
@@ -39,15 +36,17 @@ if [[ "$MODE" == release-check ]]; then
   .venv/bin/python devtools/audit_cc12m_ce.py --checkpoint-arm "$ARM" --fresh-run-only
   exit
 fi
-run() {
-  local mode=$1
+# A subshell per invocation, so each mode gets its own W&B name and run id.
+run() (
+  mode=$1
   shift
-  local output="$ROOT/$ARM/$mode"
+  output="$ROOT/$ARM/$mode"
   mkdir -p "$output"
+  vlm_wandb_env "$ROOT/wandb" "cc12m-$ARM-$mode" cc12m-ce-20260916
   .venv/bin/torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
-    -cn "$CONFIG" "trainer.output_dir=$output" "trainer.run_name=cc12m-$ARM-$mode" \
+    -cn "$CONFIG" "trainer.output_dir=$output" "trainer.run_name=$WANDB_NAME" \
     "hydra.run.dir=$output/hydra" "$@"
-}
+)
 case "$MODE" in
   resume-recheck)
     # Independent replay of the identical saved state, preserving both original

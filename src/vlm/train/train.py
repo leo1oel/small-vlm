@@ -10,6 +10,7 @@ import transformers
 
 from ..models import VLMProcessor
 from ..utils import conversation as conversation_lib
+from .run_metadata import RunMetadataCallback
 from .set_trainable import set_trainable_params
 from .throughput import configure_training_throughput, warn_if_levers_change_a_resumed_run
 from .training_arguments import TrainingArguments
@@ -916,6 +917,8 @@ def train(
         energon_train_loader=energon_loader,
         **data_module,
     )
+    if "wandb" in training_args.report_to:
+        trainer.add_callback(RunMetadataCallback())
     if training_args.milestone_save_steps:
         trainer.add_callback(MilestoneSaveCallback(training_args.milestone_save_steps))
     segment_steps = parse_training_segment_steps(

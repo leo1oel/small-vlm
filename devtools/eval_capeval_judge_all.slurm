@@ -15,15 +15,14 @@
 set -uo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+source "$REPO/devtools/cluster_env.sh"
 BENCHMARK_ROOT=/gpfs/scrubbed/jiawei/benchmarks/CAPEval
 ROOT=${CAPEVAL_ROOT:-/gpfs/scrubbed/jiawei/vision-distill-stage1/capeval}
 WORKERS=${WORKERS:-8}
 
 cd "$REPO"
 source .venv/bin/activate
-set -a
-source .env
-set +a
+vlm_load_secrets AZURE_OPENAI_ENDPOINT AZURE_OPENAI_API_KEY AZURE_OPENAI_DEPLOYMENT AZURE_OPENAI_API_VERSION || exit 1
 mkdir -p "$ROOT/judgments" "$ROOT/logs"
 
 if [[ -n ${MODELS:-} ]]; then
