@@ -1,13 +1,13 @@
 """Tests for how launchers get their API keys and W&B settings (devtools/secrets.sh,
-devtools/wandb_env.sh, devtools/bws_secrets.py).
+devtools/wandb_env.sh, devtools/op_secrets.py).
 
-A fake `bws` stands in for Bitwarden: it records its command line and whether the access
-token reached it, and prints the project's secrets the way `bws secret list --output env`
-(or `--output json`) does. No test touches the network or a real token.
+A fake `op` stands in for 1Password: it records its command line and whether the
+service-account token reached it, resolves the `op://small-vlm-runners/<NAME>/password`
+references of an env file for `op run --env-file`, and prints one secret for `op read`.
+No test touches the network or a real token.
 """
 
 import importlib.util
-import json
 import os
 import subprocess
 import sys
@@ -17,37 +17,57 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 DEVTOOLS = REPO / "devtools"
-TOKEN = "0.machine-account-token-for-tests"
+TEMPLATE = DEVTOOLS / "runner-secrets.env"
+TOKEN = "ops_service-account-token-for-tests"
 SECRETS = {
     "WANDB_API_KEY": "wandb-secret-value-123",
     "AZURE_OPENAI_API_KEY": "azure-secret-value-456",
     "AZURE_SAS_TOKEN": "https://acct.blob.core.windows.net/data?sv=2024&sig=a%2Bb&se=x",
 }
-PROJECT = "516707fb-4114-435f-9670-b4e000d55af3"
+RUNNER_SECRETS = [
+    "WANDB_API_KEY",
+    "AZURE_OPENAI_API_KEY",
+    "AZURE_OPENAI_ENDPOINT",
+    "AZURE_OPENAI_DEPLOYMENT",
+    "AZURE_OPENAI_API_VERSION",
+    "CAPARENA_JUDGE_PROVIDER",
+    "CAPARENA_JUDGE_MODEL",
+    "CAPARENA_CONTENT_POLICY_HANDLING",
+    "AZURE_SAS_TOKEN",
+]
 
-_spec = importlib.util.spec_from_file_location("bws_secrets", DEVTOOLS / "bws_secrets.py")
+_spec = importlib.util.spec_from_file_location("op_secrets", DEVTOOLS / "op_secrets.py")
 assert _spec is not None and _spec.loader is not None
-bws_secrets = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(bws_secrets)
+op_secrets = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(op_secrets)
 
 
 @pytest.fixture
-def fake_bws(tmp_path: Path) -> Path:
-    """An executable `bws` that logs argv and token presence to bws.log."""
-    log = tmp_path / "bws.log"
-    script = tmp_path / "bws"
-    env_lines = "\n".join(f'{k}="{v}"' for k, v in SECRETS.items())
-    json_listing = json.dumps([{"key": k, "value": v} for k, v in SECRETS.items()])
+def fake_op(tmp_path: Path) -> Path:
+    """An executable `op` that logs argv and token presence to op.log.
+
+    Items missing from SECRETS resolve to an empty value, as if the vault left them blank.
+    """
+    log = tmp_path / "op.log"
+    script = tmp_path / "op"
+    lookup = "\n".join(f'    {k}) printf %s "{v}" ;;' for k, v in SECRETS.items())
     script.write_text(
         "#!/usr/bin/env bash\n"
-        f'echo "argv=$* token=${{BWS_ACCESS_TOKEN:+set}}" >> "{log}"\n'
-        f'[[ "${{BWS_ACCESS_TOKEN:-}}" == "{TOKEN}" ]] || {{ echo "bad token" >&2; exit 1; }}\n'
-        f'[[ "$3" == "{PROJECT}" ]] || {{ echo "no such project" >&2; exit 1; }}\n'
-        'if [[ "$5" == json ]]; then\n'
-        f"  cat <<'EOF'\n{json_listing}\nEOF\n"
-        "else\n"
-        f"  cat <<'EOF'\n{env_lines}\nEOF\n"
-        "fi\n"
+        f'echo "argv=$* token=${{OP_SERVICE_ACCOUNT_TOKEN:+set}}" >> "{log}"\n'
+        f'[[ "${{OP_SERVICE_ACCOUNT_TOKEN:-}}" == "{TOKEN}" ]] || {{ echo "bad token" >&2; exit 1; }}\n'
+        "secret() {\n"
+        '  [[ "$1" =~ ^op://small-vlm-runners/([A-Z_]+)/password$ ]] || { echo "bad ref" >&2; exit 1; }\n'
+        '  case "${BASH_REMATCH[1]}" in\n'
+        f"{lookup}\n"
+        "  esac\n"
+        "}\n"
+        'if [[ "$1" == read ]]; then secret "$3"; exit; fi\n'
+        '[[ "$1 $2 $4 $5" == "run --env-file --no-masking --" ]] || { echo "usage" >&2; exit 2; }\n'
+        "while IFS= read -r line; do\n"
+        '  [[ "$line" =~ ^([A-Z_]+)=(op://.*)$ ]] || continue\n'
+        '  export "${BASH_REMATCH[1]}=$(secret "${BASH_REMATCH[2]}")"\n'
+        'done < "$3"\n'
+        'shift 5; exec "$@"\n'
     )
     script.chmod(0o755)
     return script
@@ -79,19 +99,30 @@ def _no_values(*texts: str) -> None:
             assert value not in text
 
 
+# --- the reference template ----------------------------------------------------------------
+
+
+def test_the_template_references_every_runner_secret_and_no_value():
+    refs = op_secrets.references(TEMPLATE)
+    assert list(refs) == RUNNER_SECRETS
+    assert all(ref == f"op://small-vlm-runners/{name}/password" for name, ref in refs.items())
+    body = [line for line in TEMPLATE.read_text().splitlines() if line and line[0] != "#"]
+    assert len(body) == len(RUNNER_SECRETS)
+
+
 # --- vlm_load_secrets ----------------------------------------------------------------------
 
 
-def test_bitwarden_secrets_reach_the_job_without_leaking(tmp_path, fake_bws):
+def test_1password_secrets_reach_the_job_without_leaking(tmp_path, fake_op):
     token_file = tmp_path / "token"
     token_file.write_text(TOKEN + "\n")
     result = _shell(
         "vlm_load_secrets WANDB_API_KEY AZURE_SAS_TOKEN; "
         'printf "%s\\n" "$WANDB_API_KEY" "$AZURE_SAS_TOKEN" > "$OUT"; '
-        'echo "exported-token=${BWS_ACCESS_TOKEN:+yes}"',
+        'echo "exported-token=${OP_SERVICE_ACCOUNT_TOKEN:+yes} endpoint=${AZURE_OPENAI_ENDPOINT-unset}"',
         tmp_path,
-        VLM_BWS=str(fake_bws),
-        VLM_BWS_TOKEN_FILE=str(token_file),
+        VLM_OP=str(fake_op),
+        VLM_OP_TOKEN_FILE=str(token_file),
         OUT=str(tmp_path / "out"),
     )
     assert result.returncode == 0, result.stderr
@@ -100,56 +131,86 @@ def test_bitwarden_secrets_reach_the_job_without_leaking(tmp_path, fake_bws):
         SECRETS["WANDB_API_KEY"],
         SECRETS["AZURE_SAS_TOKEN"],
     ]
-    assert "exported-token=\n" in result.stdout  # the token is not exported to the job
-    assert "3 secrets from Bitwarden" in result.stderr
+    # The token is not exported to the job, and an empty item does not set its variable.
+    assert "exported-token= endpoint=unset\n" in result.stdout
+    assert "exported 3 secrets from 1Password" in result.stderr
     _no_values(result.stdout, result.stderr)
-    log = (tmp_path / "bws.log").read_text()
-    assert f"argv=secret list {PROJECT} --output env --color no token=set" in log
-    _no_values(log)  # neither the token nor a value is ever on bws's command line
+    log = (tmp_path / "op.log").read_text()
+    assert f"argv=run --env-file {TEMPLATE} --no-masking -- bash -c" in log
+    assert "token=set" in log
+    _no_values(log)  # neither the token nor a value is ever on op's command line
 
 
-def test_the_environment_wins_over_bitwarden(tmp_path, fake_bws):
+def test_the_default_token_file_is_read(tmp_path, fake_op):
+    token_file = tmp_path / "home" / ".config" / "op" / "runners-token"
+    token_file.parent.mkdir(parents=True)
+    token_file.write_text(TOKEN)
+    result = _shell(
+        'vlm_load_secrets WANDB_API_KEY; echo "len=${#WANDB_API_KEY}"',
+        tmp_path,
+        VLM_OP=str(fake_op),
+    )
+    assert result.returncode == 0, result.stderr
+    assert f"len={len(SECRETS['WANDB_API_KEY'])}" in result.stdout
+
+
+def test_the_environment_wins_over_1password(tmp_path, fake_op):
     result = _shell(
         'vlm_load_secrets; echo "key=$WANDB_API_KEY azure=$AZURE_OPENAI_API_KEY"',
         tmp_path,
-        VLM_BWS=str(fake_bws),
-        BWS_ACCESS_TOKEN=TOKEN,
+        VLM_OP=str(fake_op),
+        OP_SERVICE_ACCOUNT_TOKEN=TOKEN,
         WANDB_API_KEY="my-own-key",
     )
     assert result.returncode == 0, result.stderr
     assert f"key=my-own-key azure={SECRETS['AZURE_OPENAI_API_KEY']}" in result.stdout
 
 
-def test_without_bitwarden_the_env_file_is_sourced_as_before(tmp_path):
+def test_without_a_token_the_env_file_is_sourced_as_before(tmp_path, fake_op):
     env_file = tmp_path / ".env"
     env_file.write_text("WANDB_API_KEY=from-dotenv\nPLAIN=1\n")
     result = _shell(
         "vlm_load_secrets WANDB_API_KEY; bash -c 'echo \"child=$WANDB_API_KEY $PLAIN\"'",
         tmp_path,
+        VLM_OP=str(fake_op),
         VLM_ENV_FILE=str(env_file),
     )
     assert result.returncode == 0, result.stderr
     assert "child=from-dotenv 1" in result.stdout  # exported, like `set -a; source .env`
+    assert not (tmp_path / "op.log").exists()
 
 
-def test_a_failing_bws_falls_back_to_the_env_file(tmp_path, fake_bws):
+def test_a_failing_op_fails_with_the_reason(tmp_path, fake_op):
     env_file = tmp_path / ".env"
     env_file.write_text("WANDB_API_KEY=from-dotenv\n")
     result = _shell(
-        'vlm_load_secrets WANDB_API_KEY; echo "key=$WANDB_API_KEY"',
+        "vlm_load_secrets WANDB_API_KEY; echo unreachable",
         tmp_path,
-        VLM_BWS=str(fake_bws),
-        BWS_ACCESS_TOKEN="revoked-token",
+        VLM_OP=str(fake_op),
+        OP_SERVICE_ACCOUNT_TOKEN="revoked-token",
         VLM_ENV_FILE=str(env_file),
     )
-    assert result.returncode == 0, result.stderr
-    assert "key=from-dotenv" in result.stdout
-    assert "falling back to .env" in result.stderr
+    assert result.returncode == 1
+    assert "unreachable" not in result.stdout
+    assert "op could not resolve" in result.stderr
+
+
+def test_a_token_without_op_fails_with_the_reason(tmp_path):
+    result = _shell(
+        "vlm_load_secrets; echo unreachable",
+        tmp_path,
+        VLM_OP=str(tmp_path / "no-such-op"),
+        OP_SERVICE_ACCOUNT_TOKEN=TOKEN,
+    )
+    assert result.returncode == 1
+    assert "no op CLI" in result.stderr
+    _no_values(result.stderr)
 
 
 def test_a_missing_required_secret_fails_by_name(tmp_path):
     result = _shell("vlm_load_secrets AZURE_OPENAI_API_KEY; echo unreachable", tmp_path)
     assert result.returncode == 1
+    assert "no 1Password token" in result.stderr
     assert "missing AZURE_OPENAI_API_KEY" in result.stderr
     assert "unreachable" not in result.stdout
     assert _shell("vlm_load_secrets; echo fine", tmp_path).stdout.strip() == "fine"
@@ -226,58 +287,62 @@ def test_online_logging_without_a_key_falls_back_to_offline(tmp_path):
     )
 
 
-# --- devtools/bws_secrets.py ---------------------------------------------------------------
+# --- devtools/op_secrets.py ---------------------------------------------------------------
 
 
-def test_python_loader_fills_only_missing_keys(fake_bws, tmp_path):
-    environ = {"BWS_ACCESS_TOKEN": TOKEN, "AZURE_SAS_TOKEN": "mine", "PATH": os.environ["PATH"]}
+def test_python_loader_fills_only_missing_keys(fake_op, tmp_path):
+    environ = {
+        "OP_SERVICE_ACCOUNT_TOKEN": TOKEN,
+        "AZURE_SAS_TOKEN": "mine",
+        "PATH": os.environ["PATH"],
+    }
     messages: list[str] = []
-    loaded = bws_secrets.load_secrets(
-        ["WANDB_API_KEY", "AZURE_SAS_TOKEN", "NOT_IN_PROJECT"],
+    loaded = op_secrets.load_secrets(
+        ["WANDB_API_KEY", "AZURE_SAS_TOKEN", "NOT_IN_TEMPLATE"],
         environ=environ,
         warn=messages.append,
-        project_id=PROJECT,
-        binary=str(fake_bws),
+        binary=str(fake_op),
     )
     assert loaded == ["WANDB_API_KEY"]
     assert environ["WANDB_API_KEY"] == SECRETS["WANDB_API_KEY"]
     assert environ["AZURE_SAS_TOKEN"] == "mine"
-    log = (tmp_path / "bws.log").read_text()
-    assert "--output json" in log and "token=set" in log
+    log = (tmp_path / "op.log").read_text()
+    assert "argv=read --no-newline op://small-vlm-runners/WANDB_API_KEY/password token=set" in log
     _no_values(log, *messages)
 
 
-def test_python_loader_is_quiet_without_bitwarden(tmp_path):
-    environ = {"VLM_BWS_TOKEN_FILE": str(tmp_path / "none")}
-    assert (
-        bws_secrets.load_secrets(
-            ["WANDB_API_KEY"], environ=environ, project_id=PROJECT, binary="bws"
-        )
-        == []
-    )
-    assert "WANDB_API_KEY" not in environ
+def test_python_loader_reads_the_token_file(fake_op, tmp_path):
+    token_file = tmp_path / "token"
+    token_file.write_text(TOKEN + "\n")
+    environ = {"VLM_OP_TOKEN_FILE": str(token_file)}
+    assert op_secrets.load_secrets(["WANDB_API_KEY"], environ=environ, binary=str(fake_op)) == [
+        "WANDB_API_KEY"
+    ]
 
 
-def test_python_loader_reads_the_project_id_from_the_cluster_profile(monkeypatch):
-    monkeypatch.delenv("VLM_BWS_PROJECT_ID", raising=False)
-    monkeypatch.delenv("VLM_CLUSTER", raising=False)
-    assert bws_secrets.profile_project_id(REPO) == PROJECT
-
-
-def test_python_loader_survives_a_failing_bws(fake_bws):
+def test_python_loader_is_quiet_without_a_token(tmp_path):
+    environ = {"VLM_OP_TOKEN_FILE": str(tmp_path / "none")}
     messages: list[str] = []
-    environ = {"BWS_ACCESS_TOKEN": "revoked"}
     assert (
-        bws_secrets.load_secrets(
-            ["WANDB_API_KEY"],
-            environ=environ,
-            warn=messages.append,
-            project_id=PROJECT,
-            binary=str(fake_bws),
+        op_secrets.load_secrets(
+            ["WANDB_API_KEY"], environ=environ, warn=messages.append, binary="op"
         )
         == []
     )
-    assert messages and "could not read project" in messages[0]
+    assert "WANDB_API_KEY" not in environ and not messages
+
+
+def test_python_loader_survives_a_failing_op(fake_op):
+    messages: list[str] = []
+    environ = {"OP_SERVICE_ACCOUNT_TOKEN": "revoked"}
+    assert (
+        op_secrets.load_secrets(
+            ["WANDB_API_KEY"], environ=environ, warn=messages.append, binary=str(fake_op)
+        )
+        == []
+    )
+    assert messages and "could not read WANDB_API_KEY" in messages[0]
+    _no_values(*messages)
 
 
 def test_module_runs_from_a_clean_interpreter():
@@ -287,7 +352,7 @@ def test_module_runs_from_a_clean_interpreter():
             sys.executable,
             "-I",
             "-c",
-            "import sys; sys.path.insert(0, sys.argv[1]); import bws_secrets",
+            "import sys; sys.path.insert(0, sys.argv[1]); import op_secrets",
             str(DEVTOOLS),
         ],
         capture_output=True,

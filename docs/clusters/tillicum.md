@@ -21,7 +21,6 @@ This page holds the Tillicum-specific setup that [running-experiments.md](../run
 | `VLM_VENV`           | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`                                                                        |
 | `VLM_MODULES`        | `gcc/13.4.0 cuda/13.0.0`; DeepSpeed's import probes `nvcc` even with `trainer.deepspeed=null`                       |
 | `VLM_MODULE_INIT`    | `/usr/share/lmod/lmod/init/bash`                                                                                    |
-| `VLM_BWS_PROJECT_ID` | `516707fb-4114-435f-9670-b4e000d55af3`, the Bitwarden project `small-vlm-runners`                                   |
 | `VLM_WANDB_MODE`     | `online`: `devtools/check_wandb_egress.slurm` reached api.wandb.ai from `gpu-h200` and `gpu-h200-mig` on 2026-10-11 |
 
 ## Ground rules on the login node
@@ -46,7 +45,7 @@ This page holds the Tillicum-specific setup that [running-experiments.md](../run
 | Run outputs               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/<campaign>/`                                                                                                                                           |
 | Hugging Face cache        | `/gpfs/scrubbed/jiawei/hf`, used offline (`HF_HUB_OFFLINE=1`)                                                                                                                                       |
 | CAPEval data              | `/gpfs/scrubbed/jiawei/benchmarks/CAPEval`                                                                                                                                                          |
-| Runner secrets            | Bitwarden project `small-vlm-runners` (W&B, Azure judge, SAS token), read with the machine-account token in `~/.config/bws/token` by `vlm_load_secrets`; the main checkout's `.env` is the fallback |
+| Runner secrets            | 1Password vault `small-vlm-runners` (W&B, Azure judge, SAS token), read by `vlm_load_secrets` with the service-account token in `~/.config/op/runners-token` and `op` 2.41.0 at `~/.local/bin/op` |
 | Weights & Biases          | project `small-vlm` under entity `leonardo666-tsinghua-university`; training logs online from the compute nodes                                                                                     |
 | Linear API key            | `$LINEAR_API_KEY` or `~/.config/linear/api_key`, read by `devtools/experiments.py`; never commit or print it                                                                                        |
 

@@ -74,22 +74,22 @@ When a job is resubmitted, replace its id in `jobs:` and note the failed id and 
 
 ## Secrets
 
-API keys live in Bitwarden Secrets Manager (organization `small-vlm`), so no agent is handed them one by one.
-Project `small-vlm-runners` holds what jobs need: `WANDB_API_KEY`, the Azure judge settings (`AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION`, `CAPARENA_JUDGE_PROVIDER`, `CAPARENA_JUDGE_MODEL`, `CAPARENA_CONTENT_POLICY_HANDLING`) and `AZURE_SAS_TOKEN`; the Linear key is in a separate project only firstmate reads.
-Each runner reads it with its own read-only machine-account access token, issued by the captain ([onboarding-external-agent.md](onboarding-external-agent.md#secrets)).
+API keys live in 1Password, so no agent is handed them one by one.
+Vault `small-vlm-runners` holds what jobs need, each as a PASSWORD item titled by its variable name: `WANDB_API_KEY`, the Azure judge settings (`AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION`, `CAPARENA_JUDGE_PROVIDER`, `CAPARENA_JUDGE_MODEL`, `CAPARENA_CONTENT_POLICY_HANDLING`) and `AZURE_SAS_TOKEN`; the Linear key is not in it.
+`devtools/runner-secrets.env` lists them as secret references (`op://small-vlm-runners/<NAME>/password`), never values.
+Runners read the vault with a read-only 1Password service-account token issued by the captain ([onboarding-external-agent.md](onboarding-external-agent.md#secrets)).
 
-1. **Install the token.**
-    Put it in `~/.config/bws/token` (mode 600) or export it as `BWS_ACCESS_TOKEN`, and install the `bws` CLI (2.1.0, e.g. at `~/.local/bin/bws`, or name it with `VLM_BWS`).
+1. **Install the token and the CLI.**
+    Put the token in `~/.config/op/runners-token` (mode 600; `VLM_OP_TOKEN_FILE` names another file) or export it as `OP_SERVICE_ACCOUNT_TOKEN`, and install the 1Password CLI `op` (2.41.0, e.g. at `~/.local/bin/op`, or name it with `VLM_OP`).
     Never commit the token, paste it into a spec, PR or comment, or pass it on a command line.
-1. **Name the project in the cluster profile.**
-    `VLM_BWS_PROJECT_ID` in `devtools/clusters/<cluster>.sh` is the project id (`small-vlm-runners` on every cluster so far).
 1. **Let the launchers load it.**
     `devtools/cluster_env.sh` defines `vlm_load_secrets [REQUIRED_VAR...]` (from `devtools/secrets.sh`), which every launcher that needs a key calls and `vlm_wandb_env` calls for online logging.
-    It runs `bws secret list` with the token in `bws`'s environment and exports each secret the job's environment leaves unset, so a value exported before `sbatch` wins; values pass only through a pipe, never to disk, logs, provenance files or a command line, and its messages name keys only.
-    Without a token or `bws`, or when `bws` fails, it sources `$VLM_ENV_FILE` (default `$REPO/.env`) as the launchers did before, so nothing changes for a runner without Bitwarden.
+    It runs `op run --env-file devtools/runner-secrets.env` (`VLM_OP_ENV_FILE` names another template) with the token in `op`'s environment and exports each secret the job's environment leaves unset, so a value exported before `sbatch` wins; values pass only through a pipe, never to disk, logs, provenance files or a command line, and its messages name keys only.
+    With a token but no `op`, or when `op` fails (a revoked token, a missing item), it fails the job and says why, rather than running without keys.
+    Without a token it sources `$VLM_ENV_FILE` (default `$REPO/.env`), for a runner whose keys were issued to it directly.
 
-For a one-off command, `bws run --project-id <id> -- '<command>'` injects the same secrets into one process.
-Login-node tools read them in-process through `devtools/bws_secrets.py`; `experiments.py wandb` and `sync` use it for `WANDB_API_KEY`.
+For a one-off command, `OP_SERVICE_ACCOUNT_TOKEN="$(<~/.config/op/runners-token)" op run --env-file devtools/runner-secrets.env -- <command>` injects the same secrets into one process.
+Login-node tools read them in-process through `devtools/op_secrets.py` (`op read`); `experiments.py wandb` and `sync` use it for `WANDB_API_KEY`.
 
 ## Weights and Biases
 

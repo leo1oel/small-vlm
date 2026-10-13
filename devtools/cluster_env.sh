@@ -17,13 +17,12 @@
 #   VLM_VENV         the library env, built from uv.lock
 #   VLM_MODULES      environment modules to load; empty loads none
 #   VLM_MODULE_INIT  script that defines `module` when the batch shell lacks it
-#   VLM_BWS_PROJECT_ID  the Bitwarden Secrets Manager project the runners' secrets live in
 #   VLM_WANDB_MODE   online when compute nodes reach api.wandb.ai, else offline
 #
 # vlm_load_modules
 #   Loads VLM_MODULES (the CUDA toolkit: DeepSpeed's import probes nvcc).
 # vlm_load_secrets [REQUIRED_VAR...]   (devtools/secrets.sh)
-#   Exports the API keys from Bitwarden, or from $REPO/.env without it.
+#   Exports the API keys from 1Password, or from $REPO/.env without a token.
 # vlm_wandb_env <wandb_dir> <arm> [group]   (devtools/wandb_env.sh)
 #   Names, groups and tags the run's W&B logging after the experiment and arm.
 
@@ -35,7 +34,7 @@ fi
 # shellcheck source=/dev/null
 source "$REPO/devtools/clusters/$VLM_CLUSTER.sh"
 export VLM_CLUSTER VLM_SCRATCH VLM_HF_HOME VLM_RUNS_ROOT VLM_CHECKPOINTS VLM_DATASETS VLM_IMAGENET \
-  VLM_BENCHMARKS VLM_COCO1000 VLM_VENV VLM_MODULES VLM_MODULE_INIT VLM_BWS_PROJECT_ID VLM_WANDB_MODE
+  VLM_BENCHMARKS VLM_COCO1000 VLM_VENV VLM_MODULES VLM_MODULE_INIT VLM_WANDB_MODE
 # shellcheck source=devtools/secrets.sh
 source "$REPO/devtools/secrets.sh"
 # shellcheck source=devtools/wandb_env.sh

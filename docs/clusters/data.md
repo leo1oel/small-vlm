@@ -35,7 +35,7 @@ Outside a launcher, export the variables yourself or pass the Hydra override in 
 The loader refuses an encoder-recap copy that is not exactly 705 shards and 7,046,382 samples, so a partial copy fails at startup rather than training on less data.
 
 The same encoder-recap data is also on Azure as `msc://azure/data/yiming/encoder-recap-clean-v1`, and `dataset.wds_path=yiming/encoder-recap-clean-v1` streams it instead of reading a local copy.
-Streaming needs `AZURE_SAS_TOKEN` (a full SAS URL) in the environment, which `vlm_load_secrets` fills from Bitwarden ([running-experiments.md](../running-experiments.md#secrets)), or in a `.env` next to the checkout; the multi-storage-client profile is in `src/vlm/data/msc_config.yaml`.
+Streaming needs `AZURE_SAS_TOKEN` (a full SAS URL) in the environment, which `vlm_load_secrets` fills from 1Password ([running-experiments.md](../running-experiments.md#secrets)), or in a `.env` next to the checkout; the multi-storage-client profile is in `src/vlm/data/msc_config.yaml`.
 Set `MSC_CACHE_DIR` to scratch even for local-data runs, because importing the data module creates `~/.cache/vlm/msc-cache` otherwise.
 
 ## Checkpoints

@@ -15,7 +15,7 @@ Every training run logs to project `small-vlm` under entity
   `figures/` and the Linear results comment.
 
 `wandb` and Pillow are imported only when used, so importing this module is cheap.
-The W&B key comes from `WANDB_API_KEY` (devtools/bws_secrets.py fills it from Bitwarden).
+The W&B key comes from `WANDB_API_KEY` (devtools/op_secrets.py fills it from 1Password).
 """
 
 from __future__ import annotations

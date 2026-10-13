@@ -41,7 +41,7 @@ names them `<id>/<arm>`, records each arm's run URL in the spec's `wandb.runs`, 
 `--metric` exports key curves into `experiments/<id>/figures/`; `sync` does the upload
 and the links for this runner's running and results specs. The results comment on the
 Linear issue carries the W&B links and those figures. The W&B parts need `wandb` and a
-key (WANDB_API_KEY, or Bitwarden through devtools/bws_secrets.py) and are skipped without.
+key (WANDB_API_KEY, or 1Password through devtools/op_secrets.py) and are skipped without.
 """
 
 from __future__ import annotations
@@ -1072,14 +1072,14 @@ def refresh_wandb(
 
 
 def wandb_uploader() -> wandb_runs.Uploader | None:
-    """A W&B client with the key from the environment or Bitwarden, or None (with a warning)."""
-    import bws_secrets
+    """A W&B client with the key from the environment or 1Password, or None (with a warning)."""
+    import op_secrets
 
-    bws_secrets.load_secrets(["WANDB_API_KEY"], warn=warn)
+    op_secrets.load_secrets(["WANDB_API_KEY"], warn=warn)
     netrc = Path("~/.netrc").expanduser()
     has_netrc = netrc.is_file() and "api.wandb.ai" in netrc.read_text(errors="ignore")
     if not os.environ.get("WANDB_API_KEY") and not has_netrc:
-        warn("no WANDB_API_KEY (environment or Bitwarden); skipping W&B")
+        warn("no WANDB_API_KEY (environment or 1Password); skipping W&B")
         return None
     try:
         return wandb_runs.Uploader.from_env()
@@ -1089,7 +1089,7 @@ def wandb_uploader() -> wandb_runs.Uploader | None:
 
 
 def wandb_refresher() -> WandbFn:
-    """`sync`'s W&B step; the client (Bitwarden, the wandb import) is made on first use."""
+    """`sync`'s W&B step; the client (1Password, the wandb import) is made on first use."""
     clients: list[wandb_runs.Uploader | None] = []
 
     def refresh(spec: Spec, text: str) -> tuple[str, list[str]]:

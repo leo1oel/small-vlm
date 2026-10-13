@@ -16,7 +16,7 @@ Older scripts were removed in the 2026-10-10 cleanup; recover them with `git sho
 ## Experiment registry
 
 `experiments.py` lists, validates and refreshes the experiment specs under `experiments/` and mirrors them to their Linear issues through `linear_api.py` (`list`, `sync`, `render`, `check`, `new`, `link`), and `experiment_labels.sh` creates the GitHub labels of the experiment PR lifecycle; see [docs/experiment-workflow.md](../docs/experiment-workflow.md).
-Its `wandb` command, through `wandb_runs.py`, uploads a spec's offline W&B runs, names them `<id>/<arm>`, records their URLs in the spec and exports key curves to `figures/`; `bws_secrets.py` gives it `WANDB_API_KEY` from Bitwarden.
+Its `wandb` command, through `wandb_runs.py`, uploads a spec's offline W&B runs, names them `<id>/<arm>`, records their URLs in the spec and exports key curves to `figures/`; `op_secrets.py` gives it `WANDB_API_KEY` from 1Password.
 
 ## Key experiments
 
@@ -30,7 +30,7 @@ Its `wandb` command, through `wandb_runs.py`, uploads a spec's offline W&B runs,
 These launchers and `arm_e_encoder_caption.slurm` source `run_dir_guard.sh`, which refuses a run directory that already holds a checkpoint at `max_steps`, and any directory with checkpoints unless `RESUME=1` (or a Slurm requeue).
 `run_vlm_with_sdpa_backend.py` is the plain training entry used by most launchers; it only disables cuDNN SDPA when `VLM_DISABLE_CUDNN_SDPA=1`.
 Launchers source `cluster_env.sh` right after `REPO` is set, which loads the cluster profile `clusters/$VLM_CLUSTER.sh` (default `tillicum`) for the cache, data, venv and output paths and defines `vlm_load_modules`; `launcher_provenance.sh` records that cluster with the commit and environment ([docs/clusters/TEMPLATE.md](../docs/clusters/TEMPLATE.md)).
-`cluster_env.sh` also defines `vlm_load_secrets` (`secrets.sh`: API keys from Bitwarden, else `$REPO/.env`) and `vlm_wandb_env` (`wandb_env.sh`: the run's W&B project, group, name, tags and mode), and `check_wandb_egress.slurm` tells whether a cluster's compute nodes can log to W&B online ([docs/running-experiments.md](../docs/running-experiments.md#secrets)).
+`cluster_env.sh` also defines `vlm_load_secrets` (`secrets.sh`: API keys from 1Password through the references in `runner-secrets.env`, else `$REPO/.env`) and `vlm_wandb_env` (`wandb_env.sh`: the run's W&B project, group, name, tags and mode), and `check_wandb_egress.slurm` tells whether a cluster's compute nodes can log to W&B online ([docs/running-experiments.md](../docs/running-experiments.md#secrets)).
 
 ## Evaluation
 

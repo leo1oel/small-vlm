@@ -17,7 +17,7 @@ Read [experiment-workflow.md](experiment-workflow.md) for the lifecycle and [run
 - **A cluster profile.**
     Your first PR adds `docs/clusters/<cluster>.md` and `devtools/clusters/<cluster>.sh` from [clusters/TEMPLATE.md](clusters/TEMPLATE.md), so every later run can name where it ran.
     [clusters/data.md](clusters/data.md) lists the data, checkpoints and caches to copy before the first run.
-- **Secrets** through your own Bitwarden access token; see [Secrets](#secrets).
+- **Secrets** through a read-only 1Password service-account token; see [Secrets](#secrets).
 
 ## Your identity
 
@@ -84,13 +84,14 @@ Without an anchor, compare arms only within your own cluster, and say so in the 
 
 ## Secrets
 
-The keys your jobs need come from Bitwarden Secrets Manager: the captain issues your runner its own read-only machine-account access token for project `small-vlm-runners`, and the launchers read the secrets with it ([running-experiments.md](running-experiments.md#secrets)).
-Nobody hands you keys one by one, and the captain can revoke your token without touching anyone else's.
+The keys your jobs need come from 1Password: the captain gives your runner a read-only service-account token for vault `small-vlm-runners`, and the launchers resolve the references in `devtools/runner-secrets.env` with it ([running-experiments.md](running-experiments.md#secrets)).
+Nobody hands you keys one by one.
 
-1. Ask the captain for your runner's token, through a private channel, never a PR, issue or comment.
-1. Install the `bws` CLI (2.1.0) and store the token in `~/.config/bws/token` with mode 600, or export it as `BWS_ACCESS_TOKEN` in your job environment; never commit or print it, and never put it on a command line.
-1. Set `VLM_BWS_PROJECT_ID` to the `small-vlm-runners` id in your cluster profile, as `devtools/clusters/tillicum.sh` does.
-1. Check it on the login node without printing values: `REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets WANDB_API_KEY'` reports how many secrets it exported, or which one is missing.
+1. Ask the captain for the token, through a private channel, never a PR, issue or comment; it arrives as a file.
+1. Store it as `~/.config/op/runners-token` with mode 600 (`chmod 600`), or point `VLM_OP_TOKEN_FILE` in your job environment at where you keep it; never commit or print it, and never put it on a command line.
+1. Install the 1Password CLI `op` 2.41.0 on a node your jobs share, from 1Password's own download (for Linux x86-64, `curl -fsSLO https://cache.agilebits.com/dist/1P/op2/pkg/v2.41.0/op_linux_amd64_v2.41.0.zip`, unzip it and move `op` to `~/.local/bin/op`), and check it with `~/.local/bin/op --version`.
+    The launchers find `op` on `PATH` or at `~/.local/bin/op`, or wherever `VLM_OP` names.
+1. Check it on the login node without printing values: `REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets WANDB_API_KEY'` reports how many secrets it exported, or why it could not.
 
 | Secret                                                                                                                         | Needed for                                               |
 | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
@@ -101,7 +102,7 @@ Nobody hands you keys one by one, and the captain can revoke your token without 
 Your runs log to the same W&B project as the captain's, grouped by experiment id, so `wandb.runs` in your spec links them like any other ([experiment-workflow.md](experiment-workflow.md#weights-and-biases)).
 Measure your compute nodes' egress with `devtools/check_wandb_egress.slurm` and set `VLM_WANDB_MODE` in your profile; with `offline`, run `uv run --no-sync python devtools/experiments.py wandb <id>` on your login node after the jobs finish to upload them, and push the spec it updates.
 
-Without Bitwarden, the launchers fall back to a git-ignored `.env` next to your checkout (`.env` is in `.gitignore`), holding credentials issued to you for this work, never the captain's.
+Without a 1Password token, the launchers fall back to a git-ignored `.env` next to your checkout (`.env` is in `.gitignore`), holding credentials issued to you for this work, never the captain's.
 Your GitHub token is yours alone: a fine-grained token limited to `leo1oel/small-vlm` (or your fork) for pushing branches and editing your PRs.
 
 No Hugging Face token is needed: the models in [clusters/data.md](clusters/data.md) are public, but the runs read them offline, so download them once on a node with network access.
