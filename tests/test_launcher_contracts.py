@@ -306,11 +306,13 @@ SUBMIT = DEVTOOLS / "submit.sh"
 
 
 def _submit(tmp_path, *args, **env):
-    """Run devtools/submit.sh with a fake sbatch that prints its argv and MSC_CACHE_DIR."""
+    """Run devtools/submit.sh with a fake sbatch that prints its argv, MSC_CACHE_DIR and OUTPUT."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir(exist_ok=True)
     fake = bin_dir / "sbatch"
-    fake.write_text('#!/bin/bash\nprintf "%s\\n" "$@"; echo "MSC_CACHE_DIR=${MSC_CACHE_DIR:-}"\n')
+    fake.write_text(
+        '#!/bin/bash\nprintf "%s\\n" "$@"; echo "MSC_CACHE_DIR=${MSC_CACHE_DIR:-}"; echo "OUTPUT=${OUTPUT:-}"\n'
+    )
     fake.chmod(0o755)
     full = {
         "PATH": f"{bin_dir}:/usr/bin:/bin",
@@ -337,7 +339,7 @@ def test_submit_adds_the_profile_shape_and_a_log_directory_before_the_callers_op
         < argv.index("--qos=debug")
         < argv.index("devtools/eval_precision_control.slurm")
     )
-    assert argv[-3:] == ["a", "b", "MSC_CACHE_DIR="]
+    assert argv[-4:] == ["a", "b", "MSC_CACHE_DIR=", "OUTPUT="]
     assert (tmp_path / "runs/logs").is_dir()
     assert f"REPO={DEVTOOLS.parent}" in result.stderr
 
@@ -352,9 +354,18 @@ def test_submit_keeps_a_callers_log_and_rejects_unknown_shapes(tmp_path):
     late = _submit(tmp_path, "api", "devtools/eval_capeval_judge.slurm", "-o", "x")
     assert f"--output={tmp_path}/runs/logs/%x-%j.out" in late.stdout.split()
     chosen = _submit(tmp_path, "api", "devtools/check_egress.slurm", MSC_CACHE_DIR="/fast/cache")
-    assert chosen.stdout.splitlines()[-1] == "MSC_CACHE_DIR=/fast/cache"
+    assert "MSC_CACHE_DIR=/fast/cache" in chosen.stdout.splitlines()
     bad = _submit(tmp_path, "gpu", "devtools/check_egress.slurm")
     assert bad.returncode == 2 and "usage" in bad.stderr
+
+
+def test_submit_passes_a_launchers_output_variable_through(tmp_path):
+    # paper_heldout_eval.slurm reads OUTPUT from the environment it is submitted with.
+    result = _submit(
+        tmp_path, "eval", "devtools/paper_heldout_eval.slurm", OUTPUT="/runs/x/coco1000.json"
+    )
+    assert result.returncode == 0, result.stderr
+    assert "OUTPUT=/runs/x/coco1000.json" in result.stdout.splitlines()
 
 
 def test_the_stage2_data_streams_when_the_profile_names_the_azure_copy(monkeypatch):
