@@ -7,7 +7,7 @@ owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: At Qwen3-0.6B under one fp32 contract, is the native-vs-encoder gap mostly a visual-prior term (N-dist minus N-none, X-sig minus X-dist) rather than an interface term (X-dist minus N-dist, X-none minus N-none)?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/50
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-10
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
