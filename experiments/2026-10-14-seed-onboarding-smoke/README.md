@@ -47,8 +47,8 @@ It also records the cluster facts the campaign is planned around, which are SMA-
 
 ## Design
 
-| Arm     | What runs                                                                                                                     | Command                                                                   |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Arm     | What runs                                                                                                                      | Command                                                                          |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | control | fp32 control arm on 4 GPUs of one node, full 22,667-step schedule horizon, stopped after 300 optimizer steps with a checkpoint | `VLM_SEGMENT_STEPS=300 devtools/train_precision_control.slurm control fp32 full` |
 
 Everything else is the launcher's default: seed 42, 8,000 tokens x GA 2 x 4 ranks per step, default throughput levers, encoder-recap-clean-v1 streamed from Azure with 8 MB cache lines or read from a local copy, whichever step 9 of the runbook chose.
@@ -56,15 +56,15 @@ Everything else is the launcher's default: seed 42, 8,000 tokens x GA 2 x 4 rank
 
 ### Cluster facts (record each in `docs/clusters/<cluster>.md` and in the Results)
 
-| Fact                              | Campaign assumes                                         | How to record it                                                                 |
-| --------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| GPU model and memory              | H100/H200 class, at least 80 GB                          | `nvidia-smi --query-gpu=name,memory.total --format=csv` in a job on a GPU node   |
-| GPUs per node, intra-node link    | 8 per node with NVLink                                   | `nvidia-smi topo -m` in the same job                                             |
-| Interconnect between nodes        | InfiniBand or RoCE                                       | `ibstat` or `ibv_devinfo` on a compute node (bandwidth is Smoke 7's)             |
-| Wall limit per job, QoS limits    | at least 24 h, with resubmission                         | `scontrol show partition`, `sacctmgr show qos`                                   |
-| Egress to Azure blob, Azure OpenAI | blob at least 0.5 Gbit/s per 4-GPU node; judge reachable | runbook step 8 (`devtools/check_egress.slurm` on the eval and train shapes)      |
-| Scratch                           | at least 1 TB                                            | `df -h $VLM_SCRATCH`                                                             |
-| Software stack                    | torch 2.14.1+cu130 from `uv.lock`, driver R580 or newer  | the `gpu-check` lines of runbook step 8                                          |
+| Fact                               | Campaign assumes                                         | How to record it                                                               |
+| ---------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| GPU model and memory               | H100/H200 class, at least 80 GB                          | `nvidia-smi --query-gpu=name,memory.total --format=csv` in a job on a GPU node |
+| GPUs per node, intra-node link     | 8 per node with NVLink                                   | `nvidia-smi topo -m` in the same job                                           |
+| Interconnect between nodes         | InfiniBand or RoCE                                       | `ibstat` or `ibv_devinfo` on a compute node (bandwidth is Smoke 7's)           |
+| Wall limit per job, QoS limits     | at least 24 h, with resubmission                         | `scontrol show partition`, `sacctmgr show qos`                                 |
+| Egress to Azure blob, Azure OpenAI | blob at least 0.5 Gbit/s per 4-GPU node; judge reachable | runbook step 8 (`devtools/check_egress.slurm` on the eval and train shapes)    |
+| Scratch                            | at least 1 TB                                            | `df -h $VLM_SCRATCH`                                                           |
+| Software stack                     | torch 2.14.1+cu130 from `uv.lock`, driver R580 or newer  | the `gpu-check` lines of runbook step 8                                        |
 
 A fact that contradicts the assumption does not stop this smoke, but say so first in the PR comment, because it changes the campaign's slice shapes and budgets.
 
