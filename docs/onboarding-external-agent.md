@@ -119,13 +119,12 @@ It reports how many secrets it exported, or which one is missing, and never prin
 ### 8. Smoke the GPU and measure egress
 
 ```bash
-devtools/submit.sh train --gpus=1 --cpus-per-task=1 --mem=8G --time=00:10:00 --job-name=cuda-smoke --wrap "source devtools/cluster_env.sh && vlm_load_modules && nvcc --version | tail -1; \
-  nvidia-smi --query-gpu=name,driver_version --format=csv; \
-  $VLM_VENV/bin/python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.get_device_name(0))'"
+devtools/submit.sh train --gpus=1 --cpus-per-task=1 --mem=8G devtools/check_gpu.slurm
 devtools/submit.sh eval devtools/check_egress.slurm
 ```
 
-The first job runs one GPU on the training nodes, where the training launchers load the profile's modules (the evaluation launchers load none); its log `$VLM_RUNS_ROOT/logs/cuda-smoke-<job>.out` must show the modules loading without an error, print the `nvcc` version (DeepSpeed's import needs one), and print `True` and the GPU model; if `module load` fails in the job although it works in your shell, the batch shell lacks your cluster's module setup, so make `VLM_MODULE_INIT` the script that sets it up or export `MODULEPATH` in the profile.
+The first job runs on one GPU of the training nodes, where the training launchers load the profile's modules (the evaluation launchers load none); its log `$VLM_RUNS_ROOT/logs/cuda-smoke-<job>.out` ends with `gpu-check: ok` after the `nvcc` version (DeepSpeed's import needs one), the driver and `torch ... cuda 13.0 available True`.
+If `module load` fails in the job although it works in your shell, the batch shell lacks your cluster's module setup: set `VLM_MODULE_INIT` to the script that defines `module` (on Lmod, `$LMOD_PKG/init/bash`) and export `MODULEPATH` in the profile if that script does not set it.
 The second ends with one line per service, read with `tail -3 $VLM_RUNS_ROOT/logs/egress-<job>.out`.
 Run `check_egress.slurm` again with the `train` shape (`devtools/submit.sh train --gpus=1 --cpus-per-task=1 --mem=2G devtools/check_egress.slurm`) when training runs on other nodes.
 

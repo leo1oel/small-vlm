@@ -250,6 +250,7 @@ PORTABLE = {
     "caption_fact_path.slurm",
     "caption_same_fact_diagnostic.slurm",
     "check_egress.slurm",
+    "check_gpu.slurm",
     "eval_capeval_judge_all.slurm",
     "paper_heldout_eval.slurm",
     "s2_bench_eval.slurm",

@@ -11,7 +11,7 @@
 : "${VLM_COCO1000:=/gpfs/projects/krishna/jiaweigu/small-vlm/artifacts/paper-heldout-20261002-coco-val1000}"
 : "${VLM_VENV:=$VLM_SCRATCH/venvs/small-vlm-t214}"
 : "${VLM_MODULES:=gcc/13.4.0 cuda/13.0.0}"
-: "${VLM_MODULE_INIT:=/usr/share/lmod/lmod/init/bash}"
+: "${VLM_MODULE_INIT:=/opt/ohpc/admin/lmod/lmod/init/bash}"
 # Compute nodes reach api.wandb.ai (the W&B probe of devtools/check_egress.slurm on
 # gpu-h200 and gpu-h200-mig, 2026-10-11), so runs log online.
 : "${VLM_WANDB_MODE:=online}"
