@@ -49,6 +49,11 @@ On another cluster, `fetch_azure_assets.py` downloads the ARM-E Stage-1 checkpoi
 - Retrieval and probes: `coco_karpathy_retrieval_probe.py`, `ade20k_vision_distill_probe.py`, `imagenet_*_probe.py`, `mmvp_native_fusion_window.py`.
 - Benchmarks through lmms-eval: `s2_bench_eval.slurm`, `run_lmms_eval.py`, `s2_collect.py`.
 
+## Training campaign
+
+`campaign.py` launches every arm of the native-VLM training campaign by arm, model size and seed (`list`, `show`, `submit`, `portal`, `preflight`, `bench-summary`) through `train_campaign.slurm` and `train_campaign.py`, with multi-node slices started by `torchrun_slurm.sh`; `campaign_preflight.slurm` checks a cluster against the plan's hardware, `portal_init.py` writes PORTAL initial weights and `campaign_init_state.py` the N2 cross-wired ones.
+[docs/campaign-training.md](../docs/campaign-training.md) has the command of each arm.
+
 ## Other launchers
 
 `train_*.slurm`, `stage1_*.slurm`, `e4_data_stage1.slurm`, and `arm_e_encoder_caption.slurm` launch the reader, routing, data-mixture, and encoder-baseline arms of the recent campaigns.

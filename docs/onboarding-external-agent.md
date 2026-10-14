@@ -147,6 +147,15 @@ Run `check_egress.slurm` again with the `train` shape (`devtools/submit.sh train
 
 Record the results on your profile page.
 
+For the training campaign ([campaign-training.md](campaign-training.md)), also check the hardware it was planned for with one 16-GPU job before the first campaign run: GPU model and memory, GPUs per node, the interconnect of a two-node slice, the wall limit, egress to the Azure blob and Azure OpenAI, and free scratch.
+
+```bash
+uv run --no-sync python devtools/campaign.py preflight
+```
+
+Its log ends with `campaign-preflight: ok`, or with `STOP` lines and `campaign-preflight: STOP (...)`.
+On a STOP, launch no campaign run: put the facts (`$VLM_RUNS_ROOT/campaign-preflight/job-<id>/preflight.json`) on your profile page and on the experiment PR, because the slice shapes or the budget have to change first.
+
 ### 9. Fetch the inputs
 
 Load the profile and the runner secrets once, then fetch what the spec reads; [clusters/data.md](clusters/data.md) lists every input, with sizes, and which configs read it.
@@ -178,6 +187,8 @@ export VLM_RECAP_WDS=yiming/encoder-recap-clean-v1
 Specs that read other inputs (ImageNet for Stage-1, the read-shock eval set) say so, and [clusters/data.md](clusters/data.md) says where each comes from.
 
 ### 10. Smoke the launch and ask for approval
+
+Campaign specs launch every arm with `devtools/campaign.py` instead of a per-experiment launcher; [campaign-training.md](campaign-training.md) gives the smoke (`--mode smoke`) and launch command of each arm, and the rest of steps 10 to 12 applies unchanged.
 
 Run the spec's training launcher in its smoke mode (four optimizer steps with the full schedule horizon) into a scratch root, then a short evaluation of that checkpoint, with a short QoS when your cluster has one:
 

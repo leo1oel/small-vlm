@@ -370,7 +370,7 @@ def _arms() -> list[Arm]:
                 f"exp-campaign-{base}",
                 "D2.7",
                 "1b",
-                f"{base.upper()} with the visual path at {k}x the LR",
+                f"{label} with the visual Q/K/V/O and patch stem at {k}x the LR",
                 model,
                 SMALL,
                 stage1=stage1,
@@ -379,9 +379,9 @@ def _arms() -> list[Arm]:
                     f"trainer.learning_rate.connector_learning_rate={2e-5 * k:.0e}",
                 ),
             )
-            for base, model, stage1 in (
-                ("n-dist", NATIVE_DIST, "transplant"),
-                ("n-none", NATIVE, None),
+            for base, label, model, stage1 in (
+                ("n-dist", "N-dist", NATIVE_DIST, "transplant"),
+                ("n-none", "N-none", NATIVE, None),
             )
             for k in (3, 10)
         ),

@@ -59,7 +59,9 @@ def test_rank_k_map_keeps_the_targets_top_k_spectrum():
     covariance = torch.cov(mapped.T, correction=0)
     assert torch.linalg.matrix_rank(covariance, atol=1e-8) == 3
     top = principal(_moments(tgt), 3)
-    torch.testing.assert_close(torch.linalg.eigvalsh(covariance)[-3:].flip(0), top.scales**2, atol=1e-8, rtol=1e-8)
+    torch.testing.assert_close(
+        torch.linalg.eigvalsh(covariance)[-3:].flip(0), top.scales**2, atol=1e-8, rtol=1e-8
+    )
 
 
 def test_uncentered_map_matches_second_moments_without_an_offset():
@@ -68,7 +70,9 @@ def test_uncentered_map_matches_second_moments_without_an_offset():
     weight, bias = portal_map(_moments(src), _moments(tgt), k=5, centered=False)
     assert torch.count_nonzero(bias) == 0
     mapped = src @ weight.T
-    torch.testing.assert_close(mapped.T @ mapped / len(mapped), _moments(tgt).second_moment(False), atol=1e-8, rtol=1e-8)
+    torch.testing.assert_close(
+        mapped.T @ mapped / len(mapped), _moments(tgt).second_moment(False), atol=1e-8, rtol=1e-8
+    )
 
 
 def test_degenerate_source_directions_are_floored_not_blown_up():
@@ -98,14 +102,22 @@ def test_per_head_maps_are_block_diagonal_and_fold_into_the_projection():
     projection = torch.randn(heads * dim, 6)
     folded = apply_to_projection(projection, head_map)
     x = torch.randn(7, 6)
-    torch.testing.assert_close(x @ folded.T, (x @ projection.T).double() @ head_map.T.to(torch.float64), atol=1e-4, rtol=1e-4, check_dtype=False)
+    torch.testing.assert_close(
+        x @ folded.T,
+        (x @ projection.T).double() @ head_map.T.to(torch.float64),
+        atol=1e-4,
+        rtol=1e-4,
+        check_dtype=False,
+    )
 
 
 def test_connector_state_is_the_map_then_identity():
     state = connector_state("model.connector.projection_layer", torch.ones(3, 5), torch.zeros(3))
     assert state["model.connector.projection_layer.0.weight"].shape == (3, 5)
     torch.testing.assert_close(state["model.connector.projection_layer.2.weight"], torch.eye(3))
-    assert set(state) == {f"model.connector.projection_layer.{i}.{p}" for i in (0, 2) for p in ("weight", "bias")}
+    assert set(state) == {
+        f"model.connector.projection_layer.{i}.{p}" for i in (0, 2) for p in ("weight", "bias")
+    }
 
 
 class _Tiny(torch.nn.Module):
@@ -150,7 +162,9 @@ def _sig():
         "model.layers.0.self_attn.q_proj.weight": torch.zeros(2, 2),
         "model.layers.0.mlp.up_proj.weight": torch.zeros(4, 2),
         "model.norm.weight": torch.zeros(2),
-        "model.vision_model.vision_model.embeddings.patch_embedding.weight": torch.full((3, 768), 8.0),
+        "model.vision_model.vision_model.embeddings.patch_embedding.weight": torch.full(
+            (3, 768), 8.0
+        ),
         "model.connector.projection_layer.0.weight": torch.zeros(2, 3),
     }
 
@@ -158,12 +172,17 @@ def _sig():
 def test_n2a_takes_the_native_text_weights_and_the_sig_tower():
     state = n2a(_native(), _sig())
     assert torch.all(state["model.layers.0.self_attn.q_proj.weight"] == 2.0)
-    assert torch.all(state["model.vision_model.vision_model.embeddings.patch_embedding.weight"] == 8.0)
+    assert torch.all(
+        state["model.vision_model.vision_model.embeddings.patch_embedding.weight"] == 8.0
+    )
     assert not any(".proj_visual." in name or name.startswith("model.connector.") for name in state)
 
 
 def test_n2b_turns_the_native_backbone_into_the_tower():
-    stage1 = {"distill_projection.weight": torch.ones(1152, 2), "distill_projection.bias": torch.zeros(1152)}
+    stage1 = {
+        "distill_projection.weight": torch.ones(1152, 2),
+        "distill_projection.bias": torch.zeros(1152),
+    }
     state = n2b(_native(), stage1, _sig())
     student = "model.vision_model.student."
     assert torch.all(state[student + "patch_projection.weight"] == 6.0)

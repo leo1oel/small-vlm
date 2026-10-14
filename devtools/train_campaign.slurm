@@ -69,7 +69,10 @@ if ((CAMPAIGN_PASSES > 1)); then
   # A second pass over the same samples: train to the pass boundary, then restart the
   # data stream from its first sample (energon's one-shot skip marker) and continue.
   boundary=$CAMPAIGN_PASS_STEPS
+  # A smoke or bench run stops after its segment, so it gets one invocation per pass.
+  invocations=0
   while :; do
+    if [[ "$CAMPAIGN_MODE" != full ]] && ((invocations++ >= CAMPAIGN_PASSES)); then break; fi
     step=$(newest)
     pass=$(((step < 0 ? 0 : step) / boundary))
     ((pass < CAMPAIGN_PASSES)) || break
