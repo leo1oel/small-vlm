@@ -87,6 +87,10 @@ STAGE1_DEFAULTS = {
     "1.7b": "campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b/checkpoint-12520",
 }
 
+# Other caption datasets an arm can read, by the profile variable that overrides them:
+# LLaVA-ReCap-558K as staged on Azure (fetch_azure_assets.py --only llava-recap-558k).
+DATA_DEFAULTS = {"VLM_RECAP558K_WDS": "yiming/llava-recap-558k"}
+
 # Caption-sample ladder of E1.2 in optimizer steps of 64k tokens: 1.33M samples are the
 # 22,667 steps of Phase 1, the other rungs scale with it (0.33M and 5.3M nested by 4x).
 LADDER = {"0.05m": 850, "0.1m": 1700, "0.33m": 5667, "1.33m": 22667, "5.3m": 90668}
@@ -796,7 +800,8 @@ def make_plan(args: argparse.Namespace, world: int, nproc: int, pin_teacher: boo
     elif args.init_state:
         raise SystemExit(f"{arm.name} takes no --init-state")
     if arm.data_env:
-        overrides.append(f"dataset.wds_path={_env(arm.data_env)}")
+        # Streamed from Azure unless the profile names a local copy (docs/clusters/data.md).
+        overrides.append(f"dataset.wds_path={_env(arm.data_env, DATA_DEFAULTS[arm.data_env])}")
     if arm.kind == "stage1":
         return _stage1_plan(args, arm, size, run_root, overrides, world, nproc)
 
@@ -1077,12 +1082,23 @@ def cmd_submit(args: argparse.Namespace) -> int:
         final = Path(plan.out) / f"checkpoint-{plan.max_steps}"
         eval_root = campaign_root(plan) / "eval" / plan.run
         name = f"{os.environ.get('VLM_EXPERIMENT', 'campaign')}-{plan.run}"
-        eval_commands.append([str(REPO / "devtools/eval_tier_a.sh"), str(final), str(eval_root), "--name", name])
+        eval_commands.append(
+            [str(REPO / "devtools/eval_tier_a.sh"), str(final), str(eval_root), "--name", name]
+        )
         if args.eval_milestones:
-            steps = next((o for o in plan.overrides if o.startswith("trainer.milestone_save_steps=")), "=[]")
+            steps = next(
+                (o for o in plan.overrides if o.startswith("trainer.milestone_save_steps=")), "=[]"
+            )
             for step in re.findall(r"\d+", steps.split("=", 1)[1]):
                 if 0 < int(step) < plan.max_steps:
-                    eval_commands.append([str(REPO / "devtools/eval_tier_a.sh"), str(Path(plan.out) / f"checkpoint-{step}"), str(eval_root / f"step-{step}"), "--milestone"])
+                    eval_commands.append(
+                        [
+                            str(REPO / "devtools/eval_tier_a.sh"),
+                            str(Path(plan.out) / f"checkpoint-{step}"),
+                            str(eval_root / f"step-{step}"),
+                            "--milestone",
+                        ]
+                    )
     if args.dry_run:
         print(shlex.join(command))
         for eval_command in eval_commands:
@@ -1090,7 +1106,9 @@ def cmd_submit(args: argparse.Namespace) -> int:
         return 0
     if not evaluate:
         return subprocess.call(command)
-    result = subprocess.run([*command[:2], "--parsable", *command[2:]], stdout=subprocess.PIPE, text=True, check=False)
+    result = subprocess.run(
+        [*command[:2], "--parsable", *command[2:]], stdout=subprocess.PIPE, text=True, check=False
+    )
     if result.returncode:
         return result.returncode
     job = result.stdout.strip().split(";")[0]
@@ -1258,8 +1276,14 @@ def main(argv: list[str] | None = None) -> int:
         default=[],
         help="extra sbatch option, e.g. --sbatch=--qos=debug",
     )
-    p.add_argument("--no-eval", action="store_true", help="submit no tier-A evaluation after a full run")
-    p.add_argument("--eval-milestones", action="store_true", help="also evaluate each milestone (tier-A subset)")
+    p.add_argument(
+        "--no-eval", action="store_true", help="submit no tier-A evaluation after a full run"
+    )
+    p.add_argument(
+        "--eval-milestones",
+        action="store_true",
+        help="also evaluate each milestone (tier-A subset)",
+    )
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(func=cmd_submit)
     p = sub.add_parser("preflight", help="submit the cluster check on a 16-GPU slice")

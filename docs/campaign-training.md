@@ -8,18 +8,18 @@ Read [onboarding-external-agent.md](onboarding-external-agent.md) for the experi
 
 All Stage-2 arms inherit `src/vlm/config/exp-campaign-caption.yaml`, the report's section 5.1 contract.
 
-| Control | Setting |
-| --- | --- |
-| Data | encoder-recap-clean-v1, local under `VLM_DATASETS` or streamed with `VLM_RECAP_WDS`; seed 42 keeps the sample order of every earlier run, seed 43 reshuffles it (`dataset.stream_seed_offset`) |
-| Tokens per step | 64,000 for every size: 0.6B on 4 GPUs x GA 2 x 8k tokens, 1.7B on 8 x 1 x 8k, 4B and 8B on 16 x 1 x 4k |
-| Precision | fp32 master weights for every trainable tensor (DDP), or DeepSpeed ZeRO-2's fp32 master partitions at 4B and 8B; bf16 autocast; frozen teachers in fp32 (`trainer.teacher_compute=fp32`) |
-| Vision input | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 per image, for the native stem and for both towers |
-| Native front end | linear patch stem (no per-patch LayerNorm), bidirectional attention within an image (`image_encoder` mask), 2D mixed M-RoPE |
-| Prompt | plain caption template, EOS terminal, no read token |
-| Optimizer | AdamW (0.9, 0.999), weight decay 0, gradient clipping 1.0, LR 2e-5 for every group unless the arm varies it |
-| Schedule | cosine over 22,667 steps with 3% warmup (Phase 1); WSD for the Phase-2 ladder |
-| Checkpoints | full checkpoints every 1,000 steps (3 kept), milestones outside rotation at 0, 1k, 2.5k, 5k, 10k and 22,667 steps and at every WSD branch point and endpoint |
-| Throughput | the default levers on, `compile_decoder_layers` off |
+| Control          | Setting                                                                                                                                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data             | encoder-recap-clean-v1, local under `VLM_DATASETS` or streamed with `VLM_RECAP_WDS`; seed 42 keeps the sample order of every earlier run, seed 43 reshuffles it (`dataset.stream_seed_offset`) |
+| Tokens per step  | 64,000 for every size: 0.6B on 4 GPUs x GA 2 x 8k tokens, 1.7B on 8 x 1 x 8k, 4B and 8B on 16 x 1 x 4k                                                                                         |
+| Precision        | fp32 master weights for every trainable tensor (DDP), or DeepSpeed ZeRO-2's fp32 master partitions at 4B and 8B; bf16 autocast; frozen teachers in fp32 (`trainer.teacher_compute=fp32`)       |
+| Vision input     | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 per image, for the native stem and for both towers                                                                                    |
+| Native front end | linear patch stem (no per-patch LayerNorm), bidirectional attention within an image (`image_encoder` mask), 2D mixed M-RoPE                                                                    |
+| Prompt           | plain caption template, EOS terminal, no read token                                                                                                                                            |
+| Optimizer        | AdamW (0.9, 0.999), weight decay 0, gradient clipping 1.0, LR 2e-5 for every group unless the arm varies it                                                                                    |
+| Schedule         | cosine over 22,667 steps with 3% warmup (Phase 1); WSD for the Phase-2 ladder                                                                                                                  |
+| Checkpoints      | full checkpoints every 1,000 steps (3 kept), milestones outside rotation at 0, 1k, 2.5k, 5k, 10k and 22,667 steps and at every WSD branch point and endpoint                                   |
+| Throughput       | the default levers on, `compile_decoder_layers` off                                                                                                                                            |
 
 A full run refuses any slice but its size's preset, and the first full run of a size under a campaign root writes `<root>/slices/<size>.json` (GPUs, accumulation, tokens per GPU, ZeRO, cluster); every later run of that size under the root must match it, so a comparison never mixes slice shapes or clusters.
 Each run directory also holds `campaign-plan-<job>.json` (the resolved overrides), `precision-contract.json` (how trainable tensors are stored) and the usual provenance files.
@@ -28,6 +28,7 @@ Each run directory also holds `campaign-plan-<job>.json` (the resolved overrides
 
 1. **Profile.**
     Your cluster profile (`devtools/clusters/<name>.sh`, [clusters/TEMPLATE.md](clusters/TEMPLATE.md)) sets the slice variables `VLM_GPUS_PER_NODE`, `VLM_GPU_TYPE`, `VLM_CPUS_PER_GPU` and `VLM_MEM_PER_GPU`; `devtools/submit.sh slice` takes the account, partition and QoS from `VLM_SBATCH_SLICE`, or from `VLM_SBATCH_TRAIN` without its resource counts.
+
 1. **Check the hardware against the plan.**
     The budgets and slice shapes assume H100/H200-class GPUs with at least 80 GB, 8 GPUs per node (so 4- and 8-GPU slices stay in one node), InfiniBand or RoCE between the two nodes of a 16-GPU slice, a wall limit of at least 24 h, egress to the Azure blob and Azure OpenAI, at least 1 TB of free scratch, and torch 2.14.1 with CUDA 13.0.
     One 16-GPU job of a few minutes checks all of them and writes the facts to `$VLM_RUNS_ROOT/campaign-preflight/job-<id>/preflight.json`:
@@ -39,6 +40,7 @@ Each run directory also holds `campaign-plan-<job>.json` (the resolved overrides
 
     It ends with `campaign-preflight: ok`, or with one `STOP` line per assumption that does not hold and `campaign-preflight: STOP (...)`.
     On a STOP, do not launch any campaign run: record the facts on your profile page and report them on the experiment PR, because the slice shapes, the ZeRO stage or the budget have to change first (smaller GPUs, for example, need ZeRO-2 at 4B and ZeRO-3 or 32 GPUs at 8B).
+
 1. **Inputs.**
     Phase 1a reads Qwen/Qwen3-0.6B, SigLIP2 so400m NaFlex and the 0.6B ARM-E Stage-1 checkpoint (`fetch_azure_assets.py`, runbook step 9) and encoder-recap-clean-v1.
     Phase 1b at 1.7B also reads Qwen/Qwen3-1.7B and the 1.7B ARM-E Stage-1 checkpoint, and Phase 2 reads Qwen/Qwen3-4B and Qwen/Qwen3-8B and the Stage-1 checkpoints of those sizes, which the campaign trains itself (arm `s1-arm-e`).
@@ -74,13 +76,13 @@ for arm in n-none n-dist x-none x-dist x-sig; do
 done
 ```
 
-| Arm | Interface | Visual prior | Config |
-| --- | --- | --- | --- |
-| `n-none` | inside the backbone: ARM-E (image rows have their own Q/K/V/O, shared FFN and norms), visual Q/K/V/O copied from the language weights, fresh linear stem | none | `exp-campaign-n-none` |
-| `n-dist` | the same, transplanted from the ImageNet-distilled ARM-E Stage-1 checkpoint, CE only | ImageNet-distilled | `exp-campaign-n-dist` |
-| `x-none` | external tower with the Stage-1 student's architecture and N-none's language-copy initialization, plus a 2-layer GELU MLP connector | none | `exp-campaign-x-none` |
-| `x-dist` | the ARM-E Stage-1 student as an external trainable tower plus the MLP connector | ImageNet-distilled | `exp-campaign-x-dist` |
-| `x-sig` | SigLIP2-so400m-patch16-naflex, trainable, plus the MLP connector | pretrained SigLIP2 | `exp-campaign-x-sig` |
+| Arm      | Interface                                                                                                                                                | Visual prior       | Config                |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------------------- |
+| `n-none` | inside the backbone: ARM-E (image rows have their own Q/K/V/O, shared FFN and norms), visual Q/K/V/O copied from the language weights, fresh linear stem | none               | `exp-campaign-n-none` |
+| `n-dist` | the same, transplanted from the ImageNet-distilled ARM-E Stage-1 checkpoint, CE only                                                                     | ImageNet-distilled | `exp-campaign-n-dist` |
+| `x-none` | external tower with the Stage-1 student's architecture and N-none's language-copy initialization, plus a 2-layer GELU MLP connector                      | none               | `exp-campaign-x-none` |
+| `x-dist` | the ARM-E Stage-1 student as an external trainable tower plus the MLP connector                                                                          | ImageNet-distilled | `exp-campaign-x-dist` |
+| `x-sig`  | SigLIP2-so400m-patch16-naflex, trainable, plus the MLP connector                                                                                         | pretrained SigLIP2 | `exp-campaign-x-sig`  |
 
 D2.1, the retention twin of N-dist on the same slice, is `n-dist-ret` (seeds 42 and 43).
 
@@ -106,24 +108,24 @@ Every Phase-1b arm is launched the same way; `campaign.py list` marks the arms t
 - `--stage1 <checkpoint>` for the native transplant or the external tower when the size has no default (4B and 8B, or a different Stage-1 run);
 - `--teacher <checkpoint>` for the behaviour-distillation and weighted-CE arms (`d26-*`, `n6-weighted-ce`): the finished X-sig run of the same size; `n6-weighted-ce` pins its sha256 in the run's config;
 - `--init-state <file>` for N2 and the PORTAL arms;
-- `$VLM_RECAP558K_WDS` in the profile for the LLaVA-ReCap-558K arms (`pt3-*`, `pt7-*`), with `--max-steps` for the fraction or pair count.
+- LLaVA-ReCap-558K for the `pt3-*` and `pt7-*` arms, streamed from Azure (`yiming/llava-recap-558k`) unless `VLM_RECAP558K_WDS` in the profile names a local copy, with `--max-steps` for the fraction or pair count.
 
-| Experiment | Arms | Factor |
-| --- | --- | --- |
-| E1.1 at 1.7B | `n-none` ... `x-sig` with `--size 1.7b` | 8-GPU slice |
-| D2.2 | `d22-ret-w03`, `d22-ret-w3`, `d22-ret-cosine`, `d22-ret-first-half` | retention weight 0.3 or 3; cosine-decayed or first half only (`vision_distill_transplant.distillation_weight_schedule`) |
-| D2.3 | `s1-arm-e` then `n-dist --stage1 <its checkpoint>` | Stage-1 with an fp32 SigLIP2 teacher; DINOv3 and multi-teacher are not implemented (below) |
-| D2.4 | `d24-layerwise`, `d24-intermediate-only`, `d24-final-target` (final-only is `n-dist`) | the existing Stage-1 checkpoint transplanted |
-| D2.5 | `d25-direct` | SigLIP2 feature distillation from step 0, no Stage-1 |
-| D2.6 | `d26-logit-kd`, `d26-attn-kd`, `d26-both-kd` | logit KD and/or text-to-image attention-map KD from X-sig |
-| D2.7 | `d27-n-dist-vlr3`, `d27-n-dist-vlr10`, `d27-n-none-vlr3`, `d27-n-none-vlr10` | visual Q/K/V/O and patch stem at 3x or 10x the LR |
-| D2.8 | `d28-control`, `d28-conditional`, `d28-avr`, `d28-kv-copy`, `pt6-conditional-portal` | reader variants, all with retention |
-| PT1, PT2 | `pt1-x-sig`, `pt1-x-dist`, `pt2-n-dist`, `pt2-n-none` | PORTAL connector, per-layer per-KV-head K/V moment match, PORTAL stem |
-| PT3, PT7 | `pt3-x-sig`, `pt3-n-dist`, `pt7-n-dist-pt2`, `pt7-x-sig-pt1` | ReCap-558K fractions and pair counts |
-| N4 | `n4-final-read` | text at every layer reads the final image rows (image-only pass first) |
-| N5 | `n5-beta2`, `n5-second-pass`, `n5-full-mot` | Adam beta2 0.95; a second pass over the same 1.33M samples; visual FFN and norms on top of ARM-E |
-| N6, N8 | `n6-weighted-ce`, `n8-pairwise` | CE weighted by X-sig's per-token image gain; shuffled-image pairwise loss |
-| N9 | `n9-causal-image`, `n9-1d-rope` | causal image rows; 1D RoPE over image rows |
+| Experiment   | Arms                                                                                  | Factor                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| E1.1 at 1.7B | `n-none` ... `x-sig` with `--size 1.7b`                                               | 8-GPU slice                                                                                                             |
+| D2.2         | `d22-ret-w03`, `d22-ret-w3`, `d22-ret-cosine`, `d22-ret-first-half`                   | retention weight 0.3 or 3; cosine-decayed or first half only (`vision_distill_transplant.distillation_weight_schedule`) |
+| D2.3         | `s1-arm-e` then `n-dist --stage1 <its checkpoint>`                                    | Stage-1 with an fp32 SigLIP2 teacher; DINOv3 and multi-teacher are not implemented (below)                              |
+| D2.4         | `d24-layerwise`, `d24-intermediate-only`, `d24-final-target` (final-only is `n-dist`) | the existing Stage-1 checkpoint transplanted                                                                            |
+| D2.5         | `d25-direct`                                                                          | SigLIP2 feature distillation from step 0, no Stage-1                                                                    |
+| D2.6         | `d26-logit-kd`, `d26-attn-kd`, `d26-both-kd`                                          | logit KD and/or text-to-image attention-map KD from X-sig                                                               |
+| D2.7         | `d27-n-dist-vlr3`, `d27-n-dist-vlr10`, `d27-n-none-vlr3`, `d27-n-none-vlr10`          | visual Q/K/V/O and patch stem at 3x or 10x the LR                                                                       |
+| D2.8         | `d28-control`, `d28-conditional`, `d28-avr`, `d28-kv-copy`, `pt6-conditional-portal`  | reader variants, all with retention                                                                                     |
+| PT1, PT2     | `pt1-x-sig`, `pt1-x-dist`, `pt2-n-dist`, `pt2-n-none`                                 | PORTAL connector, per-layer per-KV-head K/V moment match, PORTAL stem                                                   |
+| PT3, PT7     | `pt3-x-sig`, `pt3-n-dist`, `pt7-n-dist-pt2`, `pt7-x-sig-pt1`                          | ReCap-558K fractions and pair counts                                                                                    |
+| N4           | `n4-final-read`                                                                       | text at every layer reads the final image rows (image-only pass first)                                                  |
+| N5           | `n5-beta2`, `n5-second-pass`, `n5-full-mot`                                           | Adam beta2 0.95; a second pass over the same 1.33M samples; visual FFN and norms on top of ARM-E                        |
+| N6, N8       | `n6-weighted-ce`, `n8-pairwise`                                                       | CE weighted by X-sig's per-token image gain; shuffled-image pairwise loss                                               |
+| N9           | `n9-causal-image`, `n9-1d-rope`                                                       | causal image rows; 1D RoPE over image rows                                                                              |
 
 PORTAL initial weights come from the arm's own model and data stream, on one GPU, before the run:
 
@@ -151,13 +153,13 @@ for rung in 0.05m 0.1m 0.33m 1.33m; do
 done
 ```
 
-| Rung | Steps | Branch from main-run step | Cooldown steps |
-| --- | --- | --- | --- |
-| 0.05M | 850 | 680 | 170 |
-| 0.1M | 1,700 | 1,360 | 340 |
-| 0.33M | 5,667 | 4,534 | 1,133 |
-| 1.33M | 22,667 | 18,134 | 4,533 |
-| 5.3M (main run) | 90,668 | | 18,134 |
+| Rung            | Steps  | Branch from main-run step | Cooldown steps |
+| --------------- | ------ | ------------------------- | -------------- |
+| 0.05M           | 850    | 680                       | 170            |
+| 0.1M            | 1,700  | 1,360                     | 340            |
+| 0.33M           | 5,667  | 4,534                     | 1,133          |
+| 1.33M           | 22,667 | 18,134                    | 4,533          |
+| 5.3M (main run) | 90,668 |                           | 18,134         |
 
 A branch starts from the main run's full checkpoint (weights, optimizer, scheduler position, data stream; `trainer.branch_from_checkpoint`), so its samples are exactly the main run's first ones, and a requeued branch resumes from its own checkpoints.
 Samples per step vary slightly with the token-budget batching; each run logs `samples_seen`.
@@ -193,3 +195,13 @@ These need a decision before the arm runs; the code marks them in `campaign.py l
 - **D2.6 attention KD weights.** Margin and distribution weights 1.0 each.
 - **WSD warmup.** 680 absolute steps (Phase 1's 3%), so the 0.05M rung has no constant phase.
 - **Stage-1 layerwise at 36 layers.** Layerwise targets are defined for 28-layer students only; the campaign's Stage-1 is final-only at every size.
+
+## Validation on Tillicum
+
+Smoke runs at 2026-10-14 (4 optimizer steps of the full 22,667-step horizon, one H200, `--mode smoke`; logs and run directories under `/gpfs/scrubbed/jiawei/svlm-campaign-train-code/smoke/`):
+
+| Run                                                     | Jobs           | Result                                                                                                                                                                                        |
+| ------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `n-none`, `n-dist`, `x-none`, `x-dist`, `x-sig` at 0.6B | 361020, 361058 | 4 steps each, finite losses, `checkpoint-4` saved; every trainable tensor fp32 (`precision-contract.json`); about 13 samples per step on one GPU (16k tokens), so about 52 on the 4-GPU slice |
+| `n2a-sig-tower-ndist-lm`, `n2b-ndist-tower-sig-lm`      | 361021         | init states from the fp32 precision control (an N-dist with retention) and the 2026-08 SigLIP2 external run cover 99.8% of the weights; only the 2.2M-parameter connector trains              |
+| `n-none` on 2 nodes x 1 GPU, DDP and ZeRO-2             | 361059         | `srun` + c10d rendezvous across g001 and g023, world size 2; ZeRO-2's losses equal DDP's at steps 1-2 and stay within 8e-4 relative over 6 steps                                              |

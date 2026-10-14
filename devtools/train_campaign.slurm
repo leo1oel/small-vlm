@@ -98,6 +98,6 @@ elif ((step >= CAMPAIGN_MAX_STEPS)); then
     python devtools/checkpoint_return.py upload "${VLM_EXPERIMENT:?}" "$CAMPAIGN_RUN" "$OUT"
   fi
 elif [[ "$CAMPAIGN_MODE" == full && "${AUTO_REQUEUE:-1}" == 1 && -n "${VLM_STOP_AT:-}" ]] && (($(date +%s) >= VLM_STOP_AT)); then
-  echo "campaign: stopped at step $step before the wall limit; requeueing to continue"
+  echo "campaign: stopped at step $step before the wall limit; requeuing to continue"
   scontrol requeue "$SLURM_JOB_ID"
 fi
