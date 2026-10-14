@@ -103,10 +103,10 @@ It sits inside the D2.8 reader family and is compared with D2.8's conditional re
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                         | Owner                    | Status                                                           |
-| --------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| PT6 W_O construction (`devtools/campaign.py portal pt6-conditional-portal --target reader-o`) | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| text-copy W_O init for the optional arm                                                       | svlm-campaign-train-code | not implemented                                                  |
+| Piece                                                                                         | Owner                    | Status            |
+| --------------------------------------------------------------------------------------------- | ------------------------ | ----------------- |
+| PT6 W_O construction (`devtools/campaign.py portal pt6-conditional-portal --target reader-o`) | svlm-campaign-train-code | on main (b055fde) |
+| text-copy W_O init for the optional arm                                                       | svlm-campaign-train-code | not implemented   |
 
 ## Run
 

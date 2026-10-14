@@ -111,11 +111,11 @@ Each arm uses the E1.1 checkpoints of the seed it names, and the connector's ini
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                            | Owner                    | Status                                                           |
-| -------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| N2 arms, `exp-campaign-n2-cross-wiring`, `devtools/campaign_init_state.py`       | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| PORTAL connector init (`devtools/campaign.py portal`, `devtools/portal_init.py`) | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| tier-A evaluation `devtools/eval_tier_a.sh`                                      | svlm-campaign-eval-code  | on main (6b8e06b)                                                |
+| Piece                                                                            | Owner                    | Status            |
+| -------------------------------------------------------------------------------- | ------------------------ | ----------------- |
+| N2 arms, `exp-campaign-n2-cross-wiring`, `devtools/campaign_init_state.py`       | svlm-campaign-train-code | on main (b055fde) |
+| PORTAL connector init (`devtools/campaign.py portal`, `devtools/portal_init.py`) | svlm-campaign-train-code | on main (b055fde) |
+| tier-A evaluation `devtools/eval_tier_a.sh`                                      | svlm-campaign-eval-code  | on main (6b8e06b) |
 
 ## Run
 

@@ -102,10 +102,10 @@ The bf16-era visual-credit CE pilot is not evidence either way.
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                           | Owner                    | Status                                                           |
-| ----------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| per-token loss weights from a frozen X-sig teacher (`n6-weighted-ce`, `model.visual_credit_ce`) | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| gain-filtered samples                                                                           | svlm-campaign-train-code | not implemented                                                  |
+| Piece                                                                                           | Owner                    | Status            |
+| ----------------------------------------------------------------------------------------------- | ------------------------ | ----------------- |
+| per-token loss weights from a frozen X-sig teacher (`n6-weighted-ce`, `model.visual_credit_ce`) | svlm-campaign-train-code | on main (b055fde) |
+| gain-filtered samples                                                                           | svlm-campaign-train-code | not implemented   |
 
 ## Run
 

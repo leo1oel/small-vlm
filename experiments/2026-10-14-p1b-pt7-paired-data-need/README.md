@@ -104,10 +104,10 @@ If it approaches the encoder pipeline at about 100k pairs, the paper can say pai
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                       | Owner                    | Status                                                           |
-| --------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| ReCap-558K on Azure (`yiming/llava-recap-558k`)                             | svlm-campaign-data       | on main (ffeee04)                                                |
-| `pt7-n-dist-pt2` / `pt7-x-sig-pt1` with `--max-steps` and the PT1/PT2 inits | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
+| Piece                                                                       | Owner                    | Status            |
+| --------------------------------------------------------------------------- | ------------------------ | ----------------- |
+| ReCap-558K on Azure (`yiming/llava-recap-558k`)                             | svlm-campaign-data       | on main (ffeee04) |
+| `pt7-n-dist-pt2` / `pt7-x-sig-pt1` with `--max-steps` and the PT1/PT2 inits | svlm-campaign-train-code | on main (b055fde) |
 
 ## Run
 

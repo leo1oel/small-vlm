@@ -85,11 +85,11 @@ The 4B and 8B jobs also validate the two-node launch through the cluster profile
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                                                      | Owner                    | Status                                                           |
-| -------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| `devtools/campaign.py submit <arm> --size <s> --mode bench` (150 steps) and `devtools/campaign.py bench-summary <run dir>` | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| Qwen3-4B / Qwen3-8B model configs and ZeRO-2 path                                                                          | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| `devtools/benchmark_training_throughput.slurm` (0.6B control)                                                              | exists                   | main                                                             |
+| Piece                                                                                                                      | Owner                    | Status            |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ----------------- |
+| `devtools/campaign.py submit <arm> --size <s> --mode bench` (150 steps) and `devtools/campaign.py bench-summary <run dir>` | svlm-campaign-train-code | on main (b055fde) |
+| Qwen3-4B / Qwen3-8B model configs and ZeRO-2 path                                                                          | svlm-campaign-train-code | on main (b055fde) |
+| `devtools/benchmark_training_throughput.slurm` (0.6B control)                                                              | exists                   | main              |
 
 ## Run
 

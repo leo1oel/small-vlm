@@ -104,9 +104,9 @@ The lever class that closes the most per GPU-hour is the paper's explanation.
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                       | Owner                    | Status                                                           |
-| ----------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| beta2 override, multi-epoch data order, visual FFN on ARM-E | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
+| Piece                                                       | Owner                    | Status            |
+| ----------------------------------------------------------- | ------------------------ | ----------------- |
+| beta2 override, multi-epoch data order, visual FFN on ARM-E | svlm-campaign-train-code | on main (b055fde) |
 
 ## Run
 

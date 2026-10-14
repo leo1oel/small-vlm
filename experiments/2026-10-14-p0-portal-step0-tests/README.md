@@ -84,11 +84,11 @@ Measure: ReCap-256 caption CE with the correct image minus text-only CE (nats/to
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                                                                     | Owner                                       | Status                                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
-| PORTAL construction: `devtools/campaign.py portal <arm> --target connector\|kv\|stem-kv` (`devtools/portal_init.py`, `vlm.models.portal`) | svlm-campaign-train-code                    | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| E1.1 0.6B arm configs (`exp-campaign-n-none`, `exp-campaign-x-none` in particular)                                                        | svlm-campaign-train-code                    | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| step-0 ReCap-256 scorer                                                                                                                   | svlm-campaign-eval-code (ReCap-256 re-land) | TBD-in-code                                                      |
+| Piece                                                                                                                                     | Owner                                       | Status            |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------------- |
+| PORTAL construction: `devtools/campaign.py portal <arm> --target connector\|kv\|stem-kv` (`devtools/portal_init.py`, `vlm.models.portal`) | svlm-campaign-train-code                    | on main (b055fde) |
+| E1.1 0.6B arm configs (`exp-campaign-n-none`, `exp-campaign-x-none` in particular)                                                        | svlm-campaign-train-code                    | on main (b055fde) |
+| step-0 ReCap-256 scorer                                                                                                                   | svlm-campaign-eval-code (ReCap-256 re-land) | TBD-in-code       |
 
 ## Run
 

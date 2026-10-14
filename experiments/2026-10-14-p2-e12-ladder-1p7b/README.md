@@ -113,12 +113,12 @@ Second seeds: second seeds (43) at 1.33M with the cosine schedule for the three 
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                | Owner                           | Status                                                           |
-| -------------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------- |
-| WSD schedule with cooldown branches from saved states                | svlm-campaign-train-code        | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| 1.7B model configs and the 8-GPU slice preset                        | svlm-campaign-train-code        | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| checkpoint/resume across 24 h walls and checkpoint return at run end | svlm-campaign-train-code / main | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| tier-A evaluation `devtools/eval_tier_a.sh`                          | svlm-campaign-eval-code         | on main (6b8e06b)                                                |
+| Piece                                                                | Owner                           | Status            |
+| -------------------------------------------------------------------- | ------------------------------- | ----------------- |
+| WSD schedule with cooldown branches from saved states                | svlm-campaign-train-code        | on main (b055fde) |
+| 1.7B model configs and the 8-GPU slice preset                        | svlm-campaign-train-code        | on main (b055fde) |
+| checkpoint/resume across 24 h walls and checkpoint return at run end | svlm-campaign-train-code / main | on main (b055fde) |
+| tier-A evaluation `devtools/eval_tier_a.sh`                          | svlm-campaign-eval-code         | on main (6b8e06b) |
 
 ## Run
 

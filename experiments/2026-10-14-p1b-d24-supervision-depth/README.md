@@ -105,10 +105,10 @@ If reading depth follows encoding depth, Takeaway 1 gets a causal test; if it st
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                 | Owner                    | Status                                                           |
-| ----------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| Stage-2 transplant from the three Stage-1 checkpoints | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| N10 cut and probe curves in tier A                    | svlm-campaign-eval-code  | TBD-in-code                                                      |
+| Piece                                                 | Owner                    | Status            |
+| ----------------------------------------------------- | ------------------------ | ----------------- |
+| Stage-2 transplant from the three Stage-1 checkpoints | svlm-campaign-train-code | on main (b055fde) |
+| N10 cut and probe curves in tier A                    | svlm-campaign-eval-code  | TBD-in-code       |
 
 ## Run
 

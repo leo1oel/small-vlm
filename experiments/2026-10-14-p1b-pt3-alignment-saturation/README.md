@@ -104,10 +104,10 @@ A second readout comes free from E1.2's WSD cooldown branches (0.05M-1.33M sampl
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                            | Owner                    | Status                                                           |
-| ------------------------------------------------------------------------------------------------ | ------------------------ | ---------------------------------------------------------------- |
-| ReCap-558K on Azure (`yiming/llava-recap-558k`, `fetch_azure_assets.py --only llava-recap-558k`) | svlm-campaign-data       | on main (ffeee04)                                                |
-| `pt3-x-sig` / `pt3-n-dist` reading `VLM_RECAP558K_WDS`, horizon by `--max-steps`                 | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
+| Piece                                                                                            | Owner                    | Status            |
+| ------------------------------------------------------------------------------------------------ | ------------------------ | ----------------- |
+| ReCap-558K on Azure (`yiming/llava-recap-558k`, `fetch_azure_assets.py --only llava-recap-558k`) | svlm-campaign-data       | on main (ffeee04) |
+| `pt3-x-sig` / `pt3-n-dist` reading `VLM_RECAP558K_WDS`, horizon by `--max-steps`                 | svlm-campaign-train-code | on main (b055fde) |
 
 ## Run
 

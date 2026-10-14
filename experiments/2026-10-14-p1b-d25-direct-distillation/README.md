@@ -103,9 +103,9 @@ The fp32 direct pair already showed CE + distill adds about 3 coverage points ov
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                  | Owner                    | Status                                                           |
-| ---------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| direct distillation in the ARM-E transplant-off path with fp32 teacher | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
+| Piece                                                                  | Owner                    | Status            |
+| ---------------------------------------------------------------------- | ------------------------ | ----------------- |
+| direct distillation in the ARM-E transplant-off path with fp32 teacher | svlm-campaign-train-code | on main (b055fde) |
 
 ## Run
 

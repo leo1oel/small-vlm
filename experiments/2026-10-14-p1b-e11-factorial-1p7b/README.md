@@ -112,10 +112,10 @@ The 1.7B Stage-1 checkpoint was trained with layerwise supervision, unlike the 0
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                       | Owner                    | Status                                                           |
-| ------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| 1.7B arm configs and the 8-GPU slice preset | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| tier-A evaluation `devtools/eval_tier_a.sh` | svlm-campaign-eval-code  | on main (6b8e06b)                                                |
+| Piece                                       | Owner                    | Status            |
+| ------------------------------------------- | ------------------------ | ----------------- |
+| 1.7B arm configs and the 8-GPU slice preset | svlm-campaign-train-code | on main (b055fde) |
+| tier-A evaluation `devtools/eval_tier_a.sh` | svlm-campaign-eval-code  | on main (6b8e06b) |
 
 ## Run
 

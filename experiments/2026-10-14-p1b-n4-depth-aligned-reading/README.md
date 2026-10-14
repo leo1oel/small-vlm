@@ -102,10 +102,10 @@ Funded only if E1.1 finds a large interface term and the Phase-0 N4 test shows r
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                          | Owner                    | Status                                                           |
-| ------------------------------------------------------------------------------ | ------------------------ | ---------------------------------------------------------------- |
-| two-pass depth-aligned reading (`n4-final-read`, `exp-campaign-n4-final-read`) | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| the same on N-none                                                             | svlm-campaign-train-code | not implemented                                                  |
+| Piece                                                                          | Owner                    | Status            |
+| ------------------------------------------------------------------------------ | ------------------------ | ----------------- |
+| two-pass depth-aligned reading (`n4-final-read`, `exp-campaign-n4-final-read`) | svlm-campaign-train-code | on main (b055fde) |
+| the same on N-none                                                             | svlm-campaign-train-code | not implemented   |
 
 ## Run
 

@@ -107,10 +107,10 @@ Per the captain's decision on teacher precision (SMA-4), every Stage-1 here uses
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                        | Owner                    | Status                                                           |
-| -------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| Stage-1 `s1-arm-e` (SigLIP2 target, fp32 teacher compute) and `n-dist --stage1 <checkpoint>` | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
-| DINOv3 and multi-teacher Stage-1 targets                                                     | svlm-campaign-train-code | not implemented (design call; DINOv3 weights are gated)          |
+| Piece                                                                                        | Owner                    | Status                                                  |
+| -------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------- |
+| Stage-1 `s1-arm-e` (SigLIP2 target, fp32 teacher compute) and `n-dist --stage1 <checkpoint>` | svlm-campaign-train-code | on main (b055fde)                                       |
+| DINOv3 and multi-teacher Stage-1 targets                                                     | svlm-campaign-train-code | not implemented (design call; DINOv3 weights are gated) |
 
 ## Run
 
