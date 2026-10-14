@@ -18,7 +18,7 @@ The script submits its jobs through `devtools/submit.sh` with the cluster profil
 Final checkpoints get four jobs:
 
 1. **`scores` (one GPU).**
-    COCO-1000 (`coco1000.json`) and ReCap-256 image use (`recap256.jsonl`), from `devtools/eval_tier_a.slurm <checkpoint> <eval dir> scores`.
+    COCO-1000 (`coco1000.json`), ReCap-256 image use (`recap256.jsonl`), the likelihood suite (`likelihood/`), geometry (`geometry.json`) and the ImageNet-100 centroid probe (`centroid_probe.json`), from `devtools/eval_tier_a.slurm <checkpoint> <eval dir> scores`.
 1. **`captions` (one GPU).**
     CAPEval captions at a 2048-token cap (`MAX_NEW_TOKENS`), MATH SDPA and greedy decoding, plus the number of captions at the cap and of looping captions (`capeval-caption-stats.json`).
 1. **`judge` (no GPU).**
@@ -26,18 +26,24 @@ Final checkpoints get four jobs:
 1. **`summary` (no GPU).**
     `devtools/eval_stats.py summarize <eval dir>`, which writes `tier_a.json` with every measurement and its interval, after the others.
 
-`--milestone` runs one GPU job instead, COCO-1000 and ReCap-256, which trace the image-use gap along training.
+`--milestone` runs one GPU job instead: COCO-1000, ReCap-256, the centroid probe, and the per-layer attention and dispersion of geometry on the first 256 COCO-1000 pairs (the N7 training-dynamics curves: attention mass and image-use gap along training).
 Bring the results back with `uv run --no-sync python devtools/experiments.py collect <id> <arm> <eval dir>`; the judge's 8 MB `evaluate.jsonl` per pass stays on the cluster, because `collect` keeps the pass's compact `verdicts.jsonl`, which holds every verdict without the judge's reasoning.
 
 What each measurement is:
 
-| File                                            | Measurement                                                                                                                                         | Primary number                                                                                                             |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `coco1000.json`                                 | COCO-1000 reference NLL with the correct, a shuffled and a blank image (`paper_heldout_score.py`)                                                   | caption-token NLL and its shuffled and blank gaps (the EOS target is excluded; with-EOS numbers are kept for the appendix) |
-| `recap256.jsonl`                                | ReCap-256 caption NLL with the image, no image, a gray and a shuffled image, and with text-to-image attention blocked (`read_shock_score.py`, fp32) | shuffled minus image NLL per token                                                                                         |
-| `judge/pass-<k>/`, `capeval-caption-stats.json` | CAPEval coverage C, precision P and yes-rate over 300 images and 14,965 checklist items                                                             | mean over three passes, with a two-level interval                                                                          |
+| File | Measurement | Primary number |
+| --- | --- | --- |
+| `coco1000.json` | COCO-1000 reference NLL with the correct, a shuffled and a blank image (`paper_heldout_score.py`) | caption-token NLL and its shuffled and blank gaps (the EOS target is excluded; with-EOS numbers are kept for the appendix) |
+| `recap256.jsonl` | ReCap-256 caption NLL with the image, no image, a gray and a shuffled image, and with text-to-image attention blocked (`read_shock_score.py`, fp32) | shuffled minus image NLL per token |
+| `judge/pass-<k>/`, `capeval-caption-stats.json` | CAPEval coverage C, precision P and yes-rate over 300 images and 14,965 checklist items | mean over three passes, with a two-level interval |
+| `likelihood/pope.json` | POPE's 9,000 object questions as statements, "The image shows a dog.", scored by log p(statement given the image) minus log p(statement given a gray image) | AUROC of present vs absent objects, per split (adversarial is the hardest) |
+| `likelihood/sugarcrepe.json` | SugarCrepe's 7,511 positive and hard-negative caption pairs | accuracy of preferring the positive caption, per subset |
+| `likelihood/imagenet100_zeroshot.json` | 1,000 ImageNet validation images of 100 classes (every tenth synset) against "A photo of a <class>." for all 100 classes | top-1 of the total caption log-likelihood (and with the gray-image prior subtracted) |
+| `geometry.json` | N3: linear CKA and mutual k-NN between each image layer's pooled image rows (or an external tower's output) and each layer's pooled caption states from a text-only forward, and the FOSCTTM of an unpaired Wasserstein-Procrustes alignment (arXiv 2610.09411); PT5: cosine dispersion ω, effective dimension and norm spread κ of image rows, caption rows and visual messages per layer (arXiv 2610.18598); N7: text-to-image attention mass and message-to-residual RMS per layer | CKA at the reading layers, FOSCTTM, ω and κ against the text rows |
+| `centroid_probe.json` | 100-class nearest-centroid accuracy of the mean image row after every layer (50 train and 50 validation images per class) | best-layer and last-layer accuracy |
 
-Inputs, all under the profile's roots: COCO-1000 (`VLM_COCO1000`), CAPEval (`$VLM_BENCHMARKS/CAPEval`) and ReCap-256 (`$VLM_BENCHMARKS/evalset-recap256`, or `RECAP256`; [clusters/data.md](clusters/data.md#evaluation-data)).
+Inputs, all under the profile's roots: COCO-1000 (`VLM_COCO1000`), CAPEval and ReCap-256 (`$VLM_BENCHMARKS/CAPEval`, `$VLM_BENCHMARKS/evalset-recap256`, or `RECAP256`), ImageNet (`VLM_IMAGENET`), and the POPE and SugarCrepe sets that `devtools/materialize_eval_sets.py pope sugarcrepe` builds from public pinned sources into `$VLM_BENCHMARKS` ([clusters/data.md](clusters/data.md#evaluation-sets)).
+Every likelihood score goes through the checkpoint's own plain template, splice, masks and image RoPE, scores every text token but not the caption terminal, and is checked once per run against the model's own training loss (the `validation` field).
 ReCap-256 scores in fp32 as the read-shock scout did, so at 8B it needs a full GPU rather than a MIG slice; submit the GPU jobs with the profile's training partition and `--gpus=1` there.
 
 ### Statistics
@@ -45,6 +51,7 @@ ReCap-256 scores in fp32 as the read-shock scout did, so at 8B it needs a full G
 `devtools/eval_stats.py` implements report section 5.5 and runs on a login node in seconds.
 Every arm difference is a paired image-level bootstrap with 10,000 draws: both arms are resampled with the same images, so image difficulty cancels.
 CAPEval adds a second level: after resampling images, each sampled image takes the verdicts of one of its judge passes at random, independently per arm, so judge noise widens the interval.
+POPE's AUROC resamples images rather than items, because each image carries 18 questions.
 
 ```bash
 uv run --no-sync python devtools/eval_stats.py compare <eval dir A> <eval dir B> --output diff.json

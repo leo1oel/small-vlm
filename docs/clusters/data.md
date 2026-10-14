@@ -267,6 +267,19 @@ Fetching the set from Azure is simpler, and its `manifest.json` records the hash
 The read-shock eval set is on Azure as `msc://azure/data/yiming/small-vlm/artifacts/evalset-recap256/` (uploaded 2026-10-14 from Tillicum's copy), with a `sha256sums.json` of every file, whose own sha256 `fetch_azure_assets.py` pins and against which it checks each file; `--only recap256` fetches it alone.
 Without Azure, rebuild it from a full local copy of encoder-recap-clean-v1 (the shuffle draws from the names of all 705 shards, then reads 64 of them) with `uv run --no-sync python devtools/materialize_caption_eval_set.py --shard-dir $VLM_DATASETS/encoder-recap-clean-v1/shards --output-dir <dir> --num-samples 256 --seed 20261010 --max-shards 64`, and check that its `manifest.json` lists the same `key` and `shard` for every sample as Tillicum's copy, which the captain can send.
 
+### Evaluation sets
+
+The campaign's evaluation suite ([evaluation-harnesses.md](../evaluation-harnesses.md#the-campaign-suite)) reads these too; `devtools/materialize_eval_sets.py` builds each from public, pinned sources on a login node, one download at a time, and checks every count and hash it records.
+
+| Item | Tillicum path | Size | Used by | Build it |
+| --- | --- | --- | --- | --- |
+| POPE statements: lmms-lab/POPE at `4db12766…`, 9,000 questions over 500 COCO val2014 images, as object statements | `/gpfs/scrubbed/jiawei/benchmarks/pope-statements` | 109 MB | tier A's likelihood suite | `materialize_eval_sets.py pope` |
+| SugarCrepe at commit `0047054b…`, 7,511 caption pairs over COCO val2017 images | `/gpfs/scrubbed/jiawei/benchmarks/sugarcrepe` | 336 MB (from the 778 MB val2017 zip, kept under `$VLM_SCRATCH/downloads`) | tier A's likelihood suite | `materialize_eval_sets.py sugarcrepe` |
+| ImageNet-100: every tenth of the 1,000 synsets, read from ImageNet-1k in place | `/gpfs/datasets/imagenet` | none extra | tier A's zero-shot and centroid probes | nothing; needs `LOC_synset_mapping.txt` next to `LOC_val_solution.csv` |
+| POPE, MMVP, MMStar, VMCBench and CV-Bench at their pinned revisions | the Hugging Face datasets in `VLM_HF_HOME` (hub snapshots and the `datasets` cache) | 3.5 GB | tier B (`s2_bench_eval.slurm`) | `materialize_eval_sets.py hf-cache` |
+
+`materialize_eval_sets.py all` does all four; run it from a checkout with the profile loaded (`REPO=$PWD bash -c 'source devtools/cluster_env.sh && uv run --no-sync python devtools/materialize_eval_sets.py all'`).
+
 ## Launchers that still hard-code Tillicum
 
 Every launcher an experiment spec names takes its paths from the cluster profile and carries only cluster-neutral `#SBATCH` lines, with the account, partition, QoS, GPU type and log path added by `devtools/submit.sh`; `tests/test_launcher_contracts.py` checks this for each of them.

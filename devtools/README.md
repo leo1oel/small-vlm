@@ -41,7 +41,7 @@ On another cluster, `fetch_azure_assets.py` downloads the ARM-E Stage-1 checkpoi
 
 ## Evaluation
 
-- The campaign suite, one command per checkpoint ([docs/evaluation-harnesses.md](../docs/evaluation-harnesses.md#the-campaign-suite)): `eval_tier_a.sh` submits `eval_tier_a.slurm` (COCO-1000, ReCap-256, CAPEval captions), the three-pass judge and the `eval_stats.py` summary; `eval_stats.py compare` and `decide` give paired intervals and the seed rule.
+- The campaign suite, one command per checkpoint ([docs/evaluation-harnesses.md](../docs/evaluation-harnesses.md#the-campaign-suite)): `eval_tier_a.sh` submits `eval_tier_a.slurm` (COCO-1000, ReCap-256, `likelihood_suite.py`, `geometry_eval.py`, CAPEval captions), the three-pass judge and the `eval_stats.py` summary; `materialize_eval_sets.py` builds the POPE and SugarCrepe sets and caches the benchmark datasets; `eval_stats.py compare` and `decide` give paired intervals and the seed rule.
 - CAPEval: `eval_capeval_caption.py` writes captions and `eval_capeval_judge.py` scores them (`eval_capeval_*.slurm`; `diagnose_capeval_pair.py` compares two runs).
 - COCO-1000 held-out captions: `paper_heldout_score.py` / `paper_heldout_eval.py` (`paper_heldout_eval.slurm`); `paper_heldout_eval.py materialize` builds the evaluation set, which the launchers read from `$VLM_COCO1000` (on Tillicum `artifacts/paper-heldout-20261002-coco-val1000` in the main checkout); `materialize_coco_caption_eval_set.py` builds the older 128-image Karpathy-test NLL set.
 - Recaption and grounding: `eval_recap_caption.py`, `final_caption_grounding_eval.slurm`, `e1234_caption_eval.slurm`.

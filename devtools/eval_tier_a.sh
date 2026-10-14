@@ -6,13 +6,13 @@
 #                           [--after <job id>] [sbatch options for the GPU jobs...]
 #
 # Final checkpoints (the default) get four jobs:
-#   scores    eval shape   COCO-1000 and ReCap-256
+#   scores    eval shape   COCO-1000, ReCap-256, likelihood suite, geometry, centroid probe
 #   captions  eval shape   CAPEval captions at MAX_NEW_TOKENS (default 2048) + cap/loop counts
 #   judge     api shape    PASSES (default 3) judge passes of the captions, after `captions`
 #   summary   api shape    eval_stats.py summarize -> <output dir>/tier_a.json, after all
-# --milestone runs the cheap milestone subset in one GPU job instead (no CAPEval), and
-# --after makes every job wait for a job (for example the training run that writes the
-# checkpoint).
+# --milestone runs the cheap milestone subset in one GPU job instead (no CAPEval, no
+# likelihood suite), and --after makes every job wait for a job (for example the training
+# run that writes the checkpoint).
 # Remaining options go to sbatch for the GPU jobs (e.g. --qos=debug --time=01:00:00);
 # LIMIT=<n> smokes every measurement on n items. Prints one line per job for the spec's
 # `jobs:` list, then collect the results with

@@ -185,6 +185,11 @@ export VLM_RECAP_WDS=yiming/encoder-recap-clean-v1
 ```
 
 Specs that read other inputs (ImageNet for Stage-1, the read-shock eval set) say so, and [clusters/data.md](clusters/data.md) says where each comes from.
+A spec evaluated with the campaign suite (`eval_tier_a.sh`) also needs its evaluation sets; build them once on a login node ([evaluation-harnesses.md](evaluation-harnesses.md#the-campaign-suite)):
+
+```bash
+REPO=$PWD bash -c 'source devtools/cluster_env.sh && uv run --no-sync python devtools/materialize_eval_sets.py pope sugarcrepe'
+```
 
 ### 10. Smoke the launch and ask for approval
 
