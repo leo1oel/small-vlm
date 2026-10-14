@@ -106,6 +106,10 @@ def fit_connector(model, samples, processor, args, device) -> dict[str, torch.Te
         nonlocal source
         features = inputs[0]
         mask = CURRENT.get("pixel_attention_mask")
+        if isinstance(mask, (list, tuple)):
+            mask = torch.stack(list(mask))  # one row per image, as encode_images packs them
+        if mask is not None and mask.ndim == 1:
+            mask = mask.unsqueeze(0)
         if mask is not None and tuple(mask.shape) == tuple(features.shape[:2]):
             rows = features[mask.bool()].float()  # drop NaFlex right-padding rows
         else:

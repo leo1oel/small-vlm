@@ -602,14 +602,19 @@ def _arms() -> list[Arm]:
             overrides=("model.cross_modal_mask.mode=none", "trainer.attn_implementation=sdpa"),
         ),
         Arm(
-            "n9-1d-rope",
+            "n9-causal-1d-rope",
             "exp-campaign-n-none",
             "N9",
             "1b",
-            "N-none with 1D RoPE over image rows",
+            "N-none with causal image rows and 1D RoPE (the 1.7B pilot's front end)",
             NATIVE,
             ("0.6b",),
-            overrides=("model.native_image_rope=false",),
+            overrides=(
+                "model.cross_modal_mask.mode=none",
+                "trainer.attn_implementation=sdpa",
+                "model.native_image_rope=false",
+            ),
+            design_call="1D RoPE under the bidirectional image mask is not implemented",
         ),
     ]
     return arms

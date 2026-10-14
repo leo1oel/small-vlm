@@ -125,7 +125,7 @@ Every Phase-1b arm is launched the same way; `campaign.py list` marks the arms t
 | N4           | `n4-final-read`                                                                       | text at every layer reads the final image rows (image-only pass first)                                                  |
 | N5           | `n5-beta2`, `n5-second-pass`, `n5-full-mot`                                           | Adam beta2 0.95; a second pass over the same 1.33M samples; visual FFN and norms on top of ARM-E                        |
 | N6, N8       | `n6-weighted-ce`, `n8-pairwise`                                                       | CE weighted by X-sig's per-token image gain; shuffled-image pairwise loss                                               |
-| N9           | `n9-causal-image`, `n9-1d-rope`                                                       | causal image rows; 1D RoPE over image rows                                                                              |
+| N9           | `n9-causal-image`, `n9-causal-1d-rope`                                                       | causal image rows; causal image rows with 1D RoPE (the 1.7B pilot's front end)                                                                              |
 
 PORTAL initial weights come from the arm's own model and data stream, on one GPU, before the run:
 
@@ -175,7 +175,7 @@ Set `AUTO_REQUEUE=0` to resubmit by hand instead (`RESUME=1` with the same comma
 ## Smoke and throughput benchmark
 
 `--mode smoke` runs 4 optimizer steps (`--steps`) of the full schedule horizon on whatever GPUs the job has, into `<run>/<schedule>-smoke`, logging offline to W&B; with a debug QoS that allows one GPU, add `--gpus 1 --sbatch=--qos=debug`.
-`--mode bench` runs 150 steps (`--steps`) on the preset slice and writes `bench.json`: the median step time after step 20, tokens and samples per step, peak memory, and the projected hours and GPU-hours of a 22,667-step run and of a 5.3M-sample ladder run.
+`--mode bench` runs 150 steps (`--steps`) on the preset slice and writes `bench.json`: the median step time after step 20, input tokens per step (`num_input_tokens_seen`, which counts an image's placeholder once, not its patch rows) and samples per step, peak memory, and the projected hours and GPU-hours of a 22,667-step run and of a 5.3M-sample ladder run; the bench checkpoint's weights are deleted afterwards.
 Phase 0's benchmark is one bench run per arm type and size:
 
 ```bash
@@ -194,6 +194,7 @@ These need a decision before the arm runs; the code marks them in `campaign.py l
 - **N2 connector LR.** 1e-3, the LLaVA projector-alignment LR, for the 2,000-step connector-only runs.
 - **D2.6 attention KD weights.** Margin and distribution weights 1.0 each.
 - **WSD warmup.** 680 absolute steps (Phase 1's 3%), so the 0.05M rung has no constant phase.
+- **N9 1D RoPE alone.** The bidirectional `image_encoder` mask is implemented only with the 2D M-RoPE path, so the 1D-RoPE arm also makes image rows causal.
 - **Stage-1 layerwise at 36 layers.** Layerwise targets are defined for 28-layer students only; the campaign's Stage-1 is final-only at every size.
 
 ## Validation on Tillicum

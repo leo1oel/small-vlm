@@ -104,7 +104,7 @@ def test_every_arm_composes_at_every_size(arm, size):
         assert cfg.model.visual_encoder.patch_size == 16
         assert cfg.model.visual_encoder.max_soft_tokens == 256
         assert cfg.model.visual_encoder.pooling_kernel_size == 1
-        if arm != "n9-causal-image":
+        if not arm.startswith("n9-causal"):
             assert cfg.model.cross_modal_mask.mode == "image_encoder"
             assert list(cfg.model.cross_modal_mask.window) == [1, campaign.SIZES[size].layers]
         if cfg.model.vision_distill_transplant.enabled:
