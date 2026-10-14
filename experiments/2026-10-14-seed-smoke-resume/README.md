@@ -7,7 +7,7 @@ owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: On the seed cluster, does a Stage-2 run that saves at step 100, is killed mid-way through its next segment and is resubmitted continue at the same step and data position as an uninterrupted run, with losses inside the run-to-run band, and do its checkpoints (with optimizer state) return through Azure?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/43
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-50
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
