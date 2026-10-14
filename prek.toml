@@ -4,19 +4,22 @@ fail_fast = false
 repo = "https://github.com/pre-commit/pre-commit-hooks"
 rev = "v6.0.0"
 hooks = [
-    { id = "trailing-whitespace" },
-    { id = "check-added-large-files" },
+    # experiments/<id>/results/ holds evaluation outputs that `devtools/experiments.py
+    # collect` copies byte for byte (model captions, judge verdicts) under its own size
+    # caps; no hook may rewrite them, so every fixer and the 500 KB file gate skip them.
+    { id = "trailing-whitespace", exclude = "^experiments/[^/]+/results/" },
+    { id = "check-added-large-files", exclude = "^experiments/[^/]+/results/" },
     { id = "check-case-conflict" },
     # neo_report/ holds generated research result dumps (minified JSON with no
     # trailing newline); exempt from the newline fixer like the JSON/markdown
     # formatters below, so the dir is not reformatted on every run.
-    { id = "end-of-file-fixer", exclude = "^neo_report/" },
+    { id = "end-of-file-fixer", exclude = "^(neo_report/|experiments/[^/]+/results/)" },
     { id = "fix-byte-order-marker" },
     { id = "check-json" },
     { id = "check-toml" },
     { id = "check-yaml" },
     { id = "check-xml" },
-    { id = "mixed-line-ending" },
+    { id = "mixed-line-ending", exclude = "^experiments/[^/]+/results/" },
     { id = "check-symlinks" },
     { id = "check-merge-conflict" },
     { id = "detect-private-key" },
@@ -30,7 +33,7 @@ hooks = [
             "--autofix",
             "--no-sort-keys"
         ],
-        exclude = "^neo_report/"
+        exclude = "^(neo_report/|experiments/[^/]+/results/)"
     }
 ]
 
@@ -38,7 +41,7 @@ hooks = [
 repo = "https://github.com/crate-ci/typos"
 rev = "v1.43.3"
 hooks = [
-    { id = "typos" }
+    { id = "typos", exclude = "^experiments/[^/]+/results/" }
 ]
 
 [[repos]]
@@ -73,7 +76,7 @@ hooks = [
         # experiments/README.md carries the registry table that
         # `devtools/experiments.py render` generates and tests/test_experiments_registry.py
         # pins byte-for-byte; mdformat's column padding would make it stale.
-        exclude = "^(docs/superpowers/|neo_report/|experiments/README\\.md$)",
+        exclude = "^(docs/superpowers/|neo_report/|experiments/README\\.md$|experiments/[^/]+/results/)",
         additional_dependencies = [
             "mdformat-gfm",
             "mdformat-black",
@@ -100,7 +103,7 @@ hooks = [
     # neo_report/ holds committed snapshots of internal analysis reports (templated,
     # repeated per-metric section headings); like docs/superpowers/ these are generated
     # working documents, not hand-maintained prose, so they are not markdownlint-gated.
-    { id = "markdownlint-fix", exclude = "^(docs/superpowers/|neo_report/)" }
+    { id = "markdownlint-fix", exclude = "^(docs/superpowers/|neo_report/|experiments/[^/]+/results/)" }
 ]
 
 [[repos]]
@@ -112,6 +115,7 @@ hooks = [
         types_or = [
             "yaml",
             "toml"
-        ]
+        ],
+        exclude = "^experiments/[^/]+/results/"
     }
 ]

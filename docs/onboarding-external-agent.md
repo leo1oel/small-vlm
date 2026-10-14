@@ -38,6 +38,7 @@ gh repo view leo1oel/small-vlm --json name -q .name   # prints small-vlm when yo
 ```
 
 Never commit, paste or print the token, and never put it on a command line; the launchers and tools read it from that file (or from `VLM_OP_TOKEN_FILE`), and `op` finds it on `PATH` or at `~/.local/bin/op` (or `VLM_OP`).
+If your home directory has a small quota, also put `export UV_CACHE_DIR=<scratch>/uv-cache TMPDIR=<scratch>/tmp` in `~/.bashrc`, since the venv build caches about 10 GB of wheels.
 
 ### 2. Clone the repository and check out the PR
 
@@ -98,12 +99,13 @@ Build the venv at the profile's `VLM_VENV` from the committed lock, and link it 
 
 ```bash
 source devtools/clusters/$VLM_CLUSTER.sh
-UV_PROJECT_ENVIRONMENT=$VLM_VENV uv sync --frozen
+UV_PROJECT_ENVIRONMENT=$VLM_VENV uv sync --frozen --python 3.13
 ln -sfn "$VLM_VENV" .venv
 ```
 
 The launchers activate `$VLM_VENV`, while `uv run --no-sync` (every `experiments.py` command) uses `./.venv`, so every checkout you run from needs that link.
-`--frozen` matters: a non-frozen sync fails on the lmms-eval path source ([installation.md](installation.md)).
+`--frozen` matters, because a non-frozen sync fails on the lmms-eval path source ([installation.md](installation.md)), and so does `--python 3.13`, because the locked flash-attn wheel exists only for Python 3.13 and uv would otherwise pick whichever Python it finds first.
+To build in a CPU job, wrap the first two lines: `devtools/submit.sh api --time=01:00:00 --cpus-per-task=4 --mem=16G --wrap "cd $PWD && UV_PROJECT_ENVIRONMENT=$VLM_VENV uv sync --frozen --python 3.13"`.
 Rebuild when `uv.lock` changes.
 
 ### 7. Check the secrets
