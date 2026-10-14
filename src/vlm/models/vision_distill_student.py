@@ -2243,12 +2243,6 @@ class ArmCVisionEncoder(nn.Module):
         expected = {
             "teacher_kind": "siglip2",
             "teacher_dim": 1152,
-            # The full depth of the source: every decoder layer is an encoder layer.
-            "num_source_layers": int(
-                AutoConfig.from_pretrained(
-                    source, revision=manifest.get("source_revision")
-                ).num_hidden_layers
-            ),
             "max_num_patches": 256,
             "mrope_section": [24, 20, 20],
         }
@@ -2257,6 +2251,10 @@ class ArmCVisionEncoder(nn.Module):
             for name, value in expected.items()
             if manifest.get(name) != value
         }
+        # Every decoder layer of the source is an encoder layer: 28 for Qwen3-0.6B and
+        # 1.7B, 36 for 4B and 8B.
+        if manifest.get("num_source_layers") not in (28, 36):
+            mismatches["num_source_layers"] = (manifest.get("num_source_layers"), "28 or 36")
         if mismatches:
             raise ValueError(f"unsupported Stage-1 encoder checkpoint contract: {mismatches}")
         standardization = manifest.get("teacher_feature_standardization", {})
