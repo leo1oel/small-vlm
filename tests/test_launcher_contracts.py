@@ -309,13 +309,19 @@ def _submit(tmp_path, *args, **env):
 
 
 def test_submit_adds_the_profile_shape_and_a_log_directory_before_the_callers_options(tmp_path):
-    result = _submit(tmp_path, "eval", "--qos=debug", "devtools/eval_precision_control.slurm", "a", "b")
+    result = _submit(
+        tmp_path, "eval", "--qos=debug", "devtools/eval_precision_control.slurm", "a", "b"
+    )
     assert result.returncode == 0, result.stderr
     argv = result.stdout.splitlines()
     profile = "--account=video --qos=normal --partition=gpu-h200-mig --gpus=1".split()
     assert argv[: len(profile)] == profile
     log = f"--output={tmp_path}/runs/logs/%x-%j.out"
-    assert argv.index(log) < argv.index("--qos=debug") < argv.index("devtools/eval_precision_control.slurm")
+    assert (
+        argv.index(log)
+        < argv.index("--qos=debug")
+        < argv.index("devtools/eval_precision_control.slurm")
+    )
     assert argv[-3:] == ["a", "b", "MSC_CACHE_DIR="]
     assert (tmp_path / "runs/logs").is_dir()
     assert f"REPO={DEVTOOLS.parent}" in result.stderr
@@ -324,7 +330,9 @@ def test_submit_adds_the_profile_shape_and_a_log_directory_before_the_callers_op
 def test_submit_keeps_a_callers_log_and_rejects_unknown_shapes(tmp_path):
     own = _submit(tmp_path, "train", "--output=/x/%j.out", "devtools/train_precision_control.slurm")
     assert own.returncode == 0, own.stderr
-    assert not any(a.startswith("--output=") and a != "--output=/x/%j.out" for a in own.stdout.split())
+    assert not any(
+        a.startswith("--output=") and a != "--output=/x/%j.out" for a in own.stdout.split()
+    )
     # Options after the launcher are its own arguments, not sbatch's.
     late = _submit(tmp_path, "api", "devtools/eval_capeval_judge.slurm", "-o", "x")
     assert f"--output={tmp_path}/runs/logs/%x-%j.out" in late.stdout.split()
@@ -372,7 +380,11 @@ def test_streaming_profiles_get_the_small_cache_lines_and_a_scratch_cache():
 @pytest.mark.parametrize(
     "name,smoke,full",
     [
-        ("train_precision_control.slurm", ["control", "fp32", "smoke"], ["control", "fp32", "full"]),
+        (
+            "train_precision_control.slurm",
+            ["control", "fp32", "smoke"],
+            ["control", "fp32", "full"],
+        ),
         ("train_direct_caption_fp32.slurm", ["ce", "smoke"], ["ce", "full"]),
         ("train_read_shock_control.slurm", ["baseline"], ["baseline"]),
     ],
@@ -383,7 +395,7 @@ def test_only_a_smoke_may_train_on_fewer_than_four_ranks(tmp_path, name, smoke, 
     text = (DEVTOOLS / name).read_text()
     assert '--nproc_per_node="$NPROC"' in text and "--nproc_per_node=4" not in text
     # Run the launcher up to its rank check, with everything after it stubbed out.
-    head = text[: text.index("cd \"$REPO\"")]
+    head = text[: text.index('cd "$REPO"')]
     head = head.replace('source "$REPO/devtools/cluster_env.sh"', "")
     env = {
         "PATH": "/usr/bin:/bin",

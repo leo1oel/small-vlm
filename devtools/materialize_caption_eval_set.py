@@ -85,8 +85,7 @@ def main() -> None:
                 if image_file is None:
                     continue
                 output_name = (
-                    f"{len(samples) + 1:05d}-{key}"
-                    f"{Path(image_member.name).suffix.lower()}"
+                    f"{len(samples) + 1:05d}-{key}{Path(image_member.name).suffix.lower()}"
                 )
                 (args.output_dir / output_name).write_bytes(image_file.read())
                 samples.append(
@@ -106,8 +105,7 @@ def main() -> None:
                 if added == shard_quota or len(samples) == args.num_samples:
                     break
         print(
-            f"[{len(samples):05d}/{args.num_samples:05d}] "
-            f"{shard.name} added={added}",
+            f"[{len(samples):05d}/{args.num_samples:05d}] {shard.name} added={added}",
             flush=True,
         )
         if len(samples) == args.num_samples:

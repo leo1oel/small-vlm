@@ -48,7 +48,9 @@ def main():
     from vlm.train.vlm_trainer import VLMTrainer
 
     def schedule(step: int) -> float:
-        return gate_at(step, args.block_steps, args.ramp_steps, args.ramp_shape, args.ramp_start_gate)
+        return gate_at(
+            step, args.block_steps, args.ramp_steps, args.ramp_shape, args.ramp_start_gate
+        )
 
     compute_loss = VLMTrainer.compute_loss
 
@@ -58,10 +60,19 @@ def main():
             self._read_shock_schedule_written = True
             if self.is_world_process_zero():
                 path = Path(self.args.output_dir) / "read-shock-schedule.json"
-                payload = {**vars(args), "gate_at_steps": {
-                    str(s): schedule(s) for s in (0, args.block_steps - 1, args.block_steps,
-                                                  args.block_steps + args.ramp_steps // 2,
-                                                  args.block_steps + args.ramp_steps)}}
+                payload = {
+                    **vars(args),
+                    "gate_at_steps": {
+                        str(s): schedule(s)
+                        for s in (
+                            0,
+                            args.block_steps - 1,
+                            args.block_steps,
+                            args.block_steps + args.ramp_steps // 2,
+                            args.block_steps + args.ramp_steps,
+                        )
+                    },
+                }
                 path.write_text(json.dumps(payload, indent=2) + "\n")
         unwrapped.config.cross_modal_text_image_gate = schedule(int(self.state.global_step))
         return compute_loss(self, model, inputs, *positional, **named)

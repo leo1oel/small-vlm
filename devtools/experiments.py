@@ -1321,9 +1321,7 @@ def collect(root: Path, exp_id: str, arm: str, source: Path, into: str = "") -> 
         "files": record,
     }
     stored[dest / "collected.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
-    kept = sum(
-        p.stat().st_size for p in experiment.rglob("*") if p.is_file() and p not in stored
-    )
+    kept = sum(p.stat().st_size for p in experiment.rglob("*") if p.is_file() and p not in stored)
     total = kept + sum(len(data) for data in stored.values())
     if total > MAX_EXPERIMENT_BYTES:
         raise ValueError(

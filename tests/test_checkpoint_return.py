@@ -11,7 +11,9 @@ import pytest
 
 DEVTOOLS = Path(__file__).resolve().parents[1] / "devtools"
 sys.path.insert(0, str(DEVTOOLS))
-_SPEC = importlib.util.spec_from_file_location("checkpoint_return", DEVTOOLS / "checkpoint_return.py")
+_SPEC = importlib.util.spec_from_file_location(
+    "checkpoint_return", DEVTOOLS / "checkpoint_return.py"
+)
 assert _SPEC is not None and _SPEC.loader is not None
 checkpoint_return = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(checkpoint_return)
@@ -28,7 +30,9 @@ class FakeBlob:
 
     def get_blob_properties(self):
         data = self.container.blobs[self.name]
-        return SimpleNamespace(size=len(data), metadata=dict(self.container.meta.get(self.name, {})))
+        return SimpleNamespace(
+            size=len(data), metadata=dict(self.container.meta.get(self.name, {}))
+        )
 
     def upload_blob(self, handle, length, overwrite, max_concurrency, metadata):
         assert overwrite and max_concurrency == 1

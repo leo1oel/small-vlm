@@ -45,9 +45,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--eval-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument(
-        "--conditions", default="image,text_blocked,text_only,gray,shuffled"
-    )
+    parser.add_argument("--conditions", default="image,text_blocked,text_only,gray,shuffled")
     parser.add_argument("--gates", default="", help="comma-separated gates in (0, 1)")
     parser.add_argument(
         "--base-gate",
@@ -62,7 +60,9 @@ def parse_args() -> argparse.Namespace:
 
 
 def caption_ids(processor, data_args, caption: str, max_tokens: int) -> list[int]:
-    sources = [[{"from": "human", "value": data_args.image_token}, {"from": "gpt", "value": caption}]]
+    sources = [
+        [{"from": "human", "value": data_args.image_token}, {"from": "gpt", "value": caption}]
+    ]
     encoded = preprocess(sources, processor.tokenizer, data_args, has_image=True)
     ids = encoded["input_ids"][0].tolist()
     if ids[0] != data_args.image_token_index:
@@ -94,7 +94,9 @@ def score(model, ids: list[int], media: dict | None, image_token_index: int) -> 
     nll = F.cross_entropy(tail[:-1].float(), targets, reduction="sum").item()
     first = float("nan")
     if media is not None:
-        first = F.cross_entropy(logits[-count - 1 : -count].float(), targets.new_tensor(ids[:1])).item()
+        first = F.cross_entropy(
+            logits[-count - 1 : -count].float(), targets.new_tensor(ids[:1])
+        ).item()
     return nll, first
 
 
@@ -157,9 +159,11 @@ def main() -> None:
                 return prepare_media_inputs(model, processor, [picture], [], data_args)
 
             real_media = media_for(image)
-            row["image_tokens"] = int(real_media["images"][0].shape[0]) if isinstance(
-                real_media.get("images"), list
-            ) else None
+            row["image_tokens"] = (
+                int(real_media["images"][0].shape[0])
+                if isinstance(real_media.get("images"), list)
+                else None
+            )
             for condition in conditions:
                 if condition == "text_only":
                     set_gate(base_gate)
@@ -187,7 +191,9 @@ def main() -> None:
                 )
             for gate in gates:
                 set_gate(gate)
-                row[f"gate={gate:g}"], _ = score(model, ids, real_media, data_args.image_token_index)
+                row[f"gate={gate:g}"], _ = score(
+                    model, ids, real_media, data_args.image_token_index
+                )
             set_gate(saved_gate)
             if not validated and "image" in conditions:
                 # The full-model training loss on [image]+caption+EOS must equal
@@ -209,13 +215,21 @@ def main() -> None:
                 mine = (row["image"] + row["image_first"]) / len(ids)
                 print(f"validation: model loss {loss:.5f} scorer {mine:.5f}", flush=True)
                 header["validation"] = {"key": sample["key"], "model_loss": loss, "scorer": mine}
-                args.output.with_suffix(".header.json").write_text(json.dumps(header, indent=2) + "\n")
+                args.output.with_suffix(".header.json").write_text(
+                    json.dumps(header, indent=2) + "\n"
+                )
                 validated = True
             sink.write(json.dumps(row) + "\n")
             sink.flush()
-            means = {k: round(v / row["target_tokens"], 3) for k, v in row.items()
-                     if isinstance(v, float) and not k.endswith("_first")}
-            print(f"[{index + 1}/{len(samples)}] {sample['key']} {means} ({time.time() - start:.0f}s)", flush=True)
+            means = {
+                k: round(v / row["target_tokens"], 3)
+                for k, v in row.items()
+                if isinstance(v, float) and not k.endswith("_first")
+            }
+            print(
+                f"[{index + 1}/{len(samples)}] {sample['key']} {means} ({time.time() - start:.0f}s)",
+                flush=True,
+            )
 
 
 if __name__ == "__main__":

@@ -3043,7 +3043,11 @@ def install_xmodal_masks(
             layer.self_attn._xmodal_text_image_bias = gated
             # A BlockMask cannot carry the additive gate, so gated layers stay dense.
             layer.self_attn._xmodal_block_mask = (
-                isolated_flex if delayed else fused_flex if in_transplant and gated is None else None
+                isolated_flex
+                if delayed
+                else fused_flex
+                if in_transplant and gated is None
+                else None
             )
         return base
     if mode == "reader_bottleneck":
