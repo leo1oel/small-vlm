@@ -311,6 +311,7 @@ CAPEval scores depend on the judge model and deployment, which the judge records
 
 Results from different clusters or hardware are not comparable by default: GPU kernels, precision support, GPU counts and library versions all move the numbers.
 Never put runs from different clusters into one comparison without a matched anchor run, meaning one arm (usually the baseline) rerun on your cluster at the same commit and config whose numbers you compare with the Tillicum run first.
+Before the first such comparison, validate the cluster with [clusters/validation.md](clusters/validation.md): its facts against the plan's assumptions, a 300-step replay of the fp32 control against Tillicum's recorded runs, and its data sources.
 Without an anchor, compare arms only within your own cluster, and say so in the Results.
 
 ## Secrets

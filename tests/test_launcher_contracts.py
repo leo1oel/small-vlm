@@ -257,6 +257,8 @@ PORTABLE = {
         for p in (Path(__file__).resolve().parents[1] / "devtools").glob("stage1_imagenet_*.slurm")
     ),
     "benchmark_data_loader.slurm",
+    "benchmark_streaming_sources.slurm",
+    "replay_validation.slurm",
     "caption_direction_validation.slurm",
     "caption_fact_attentive.slurm",
     "caption_fact_path.slurm",

@@ -147,9 +147,11 @@ def test_pinned_weights_match_the_identities_load_model_checks() -> None:
 def test_encoder_recap_checks_tars_against_their_shard_manifests(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    prefix = fetch_azure_assets.RECAP_PREFIX
+    name, prefix, _ = fetch_azure_assets.WDS_DATASETS["encoder-recap"]
     state = json.dumps({"next_shard_index": 2}).encode()
-    monkeypatch.setattr(fetch_azure_assets, "RECAP_STATE_SHA256", sha256(state))
+    monkeypatch.setitem(
+        fetch_azure_assets.WDS_DATASETS, "encoder-recap", (name, prefix, sha256(state))
+    )
     blobs = {f"{prefix}/manifests/pipeline-state.json": state}
     for index, tar in enumerate([b"shard zero", b"shard one"]):
         name = f"encoder-recap-clean-v1-{index:06d}.tar"
@@ -161,7 +163,7 @@ def test_encoder_recap_checks_tars_against_their_shard_manifests(
     blobs[f"{prefix}/manifests/runs/ignored.json"] = b"not read by the loader"
     container = FakeContainer(blobs)
 
-    fetch_azure_assets.fetch_encoder_recap(container, tmp_path)
+    fetch_azure_assets.fetch_dataset(container, tmp_path, "encoder-recap")
 
     root = tmp_path / "encoder-recap-clean-v1"
     assert (root / "shards/encoder-recap-clean-v1-000001.tar").read_bytes() == b"shard one"
@@ -171,7 +173,7 @@ def test_encoder_recap_checks_tars_against_their_shard_manifests(
     blobs[f"{prefix}/shards/encoder-recap-clean-v1-000001.tar"] = b"shard 1ne"
     (root / "shards/encoder-recap-clean-v1-000001.tar").unlink()
     with pytest.raises(ValueError, match="000001.tar: sha256"):
-        fetch_azure_assets.fetch_encoder_recap(container, tmp_path)
+        fetch_azure_assets.fetch_dataset(container, tmp_path, "encoder-recap")
 
 
 def test_fetch_by_size_rejects_a_truncated_download(tmp_path: Path) -> None:
@@ -180,3 +182,39 @@ def test_fetch_by_size_rejects_a_truncated_download(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="size 5 does not match 8"):
         fetch_azure_assets.fetch(container, "a/b.idx", tmp_path / "b.idx", 8)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_prepared_dataset_checks_shards_and_indexes_by_size(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    prefix = "yiming/Prepared/train-wds"
+    info = json.dumps({"shard_counts": {"00000.tar": 2, "00001.tar": 1}}).encode()
+    monkeypatch.setitem(
+        fetch_azure_assets.PREPARED_DATASETS,
+        "prepared",
+        ("Prepared/train-wds", prefix, sha256(info)),
+    )
+    blobs = {
+        f"{prefix}/.nv-meta/.info.json": info,
+        f"{prefix}/.nv-meta/dataset.yaml": b"__class__: CrudeWebdataset",
+        f"{prefix}/.nv-meta/index.sqlite": b"sqlite",
+        f"{prefix}/sizes.json": b"{}",
+        f"{prefix}/00000.tar": b"shard zero",
+        f"{prefix}/00000.tar.idx": b"\0" * 24,
+        f"{prefix}/00001.tar": b"shard one",
+        f"{prefix}/00001.tar.idx": b"\0" * 16,
+    }
+    container = FakeContainer(blobs)
+
+    fetch_azure_assets.fetch_dataset(container, tmp_path, "prepared")
+
+    root = tmp_path / "Prepared/train-wds"
+    assert (root / "00001.tar").read_bytes() == b"shard one"
+    assert (root / ".nv-meta/index.sqlite").read_bytes() == b"sqlite"
+    assert container.downloads[0] == f"{prefix}/.nv-meta/.info.json"
+    assert len(container.downloads) == 8
+
+    blobs[f"{prefix}/00001.tar.idx"] = b"\0" * 8
+    (root / "00001.tar.idx").unlink()
+    with pytest.raises(ValueError, match="00001.tar.idx: size 8 does not match 16"):
+        fetch_azure_assets.fetch_dataset(container, tmp_path, "prepared")

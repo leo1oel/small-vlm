@@ -104,6 +104,36 @@ REPO=$PWD VLM_CLUSTER=<your profile> bash -c 'source devtools/cluster_env.sh &&
   vlm_load_secrets AZURE_SAS_TOKEN && uv run --no-sync python devtools/fetch_azure_assets.py --only encoder-recap'
 ```
 
+### Campaign datasets
+
+The training campaign's other caption and instruct data sit on Azure in the same container, staged once from Hugging Face rather than streamed from it during training ([validation.md](validation.md#streaming-from-hugging-face-or-azure) measures why).
+Each is read by pointing a Stage-2 config's dataset at it with the Hydra override in the table; it streams like encoder-recap (export `MSC_CONFIG=$REPO/src/vlm/data/msc_config_wds.yaml` for the 8 MB cache lines), or `fetch_azure_assets.py --only <name>` downloads it into `$VLM_DATASETS/<directory>` first, after which the override names that local path.
+
+| Dataset                                                                                                 | Use in the campaign                           | Hydra override                                                                                                                               | Samples, shards, size                    | `--only`           |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------ |
+| LLaVA-ReCap-558K (`lmms-lab/LLaVA-ReCap-558K` at `ea976d30`)                                            | PT3 and PT7, the paired-data fractions        | `dataset.wds_path=yiming/llava-recap-558k`                                                                                                   | 558,072, 56, 13.8 GB                     | `llava-recap-558k` |
+| LLaVA-ReCap-CC12M (`lmms-lab/LLaVA-ReCap-CC12M` at `45e2e1fa`)                                          | the optional Gate-C rung beyond 5.3M samples  | `dataset.wds_path=yiming/llava-recap-cc12m`                                                                                                  | not staged yet (9,531,765 in the source) | (once staged)      |
+| LLaVA-OneVision-1.5 Mid-Training Quick-Start-3M (`mvp-lab/...-Webdataset-Quick-Start-3M` at `adb750d2`) | the factorial's distribution-robustness check | `dataset.wds_path=yiming/llava-ov15-quickstart-3m`                                                                                           | not staged yet                           | (once staged)      |
+| Honey-Data-1M (`Open-Bee/Honey-Data-1M`), already on Azure as an energon-prepared dataset               | the instruct-SFT probe of E1.3                | `dataset.wds_path=yiming/Honey-Data-1M/train-wds dataset.conversation_kind=instruct dataset.strip_empty_think=true trainer.version=qwen_2_5` | 1,072,111, 108, 396 GB                   | `honey-data-1m`    |
+| Bee Stage-2 long captions (`yiming/bee_stage2/train-wds`), energon-prepared                             | not in the plan                               | `dataset.wds_path=yiming/bee_stage2/train-wds`                                                                                               | 12,600,590, 1,261, 838 GB                | none               |
+
+The three LLaVA sets use encoder-recap's layout (`manifests/pipeline-state.json`, one manifest per shard with its sha256, `shards/<name>-NNNNNN.tar` of 10,000 samples with energon `.tar.idx` indexes), so the loader reads them with no `energon prepare` and `fetch_azure_assets.py` checks each tar's sha256.
+Each sample is one image with its original bytes and one JSON record whose `gpt_caption` is the recaption and whose `source` is the dataset's name, plus where it came from (source file, row, id), so the plain caption template trains on it exactly as on encoder-recap.
+Records come in source-file order; a fraction of a set is its leading shards.
+`devtools/stage_wds_dataset.py` made them: it downloads each pinned source file over one connection and checks it against the sha256 Hugging Face records, drops records whose image does not parse, whose caption is empty or whose image is byte-identical to a COCO-1000 or CAPEval image, writes the shards, and uploads each with its index and manifest (Azure checks every block's MD5, then the blob size is compared), writing `pipeline-state.json` last; `verify <name>` checks the copy on Azure against the manifests.
+ReCap-558K lost 56 records with empty captions and none to the other rules.
+Exact-hash exclusion does not catch rescaled or re-encoded copies of an evaluation image; audit-2's dHash scan is the stronger check for those.
+
+LLaVA-ReCap-118K is deliberately not staged: it recaptions COCO train2017, which contains most Karpathy val/test images and therefore overlaps COCO-1000.
+Honey-Data-1M and Bee Stage-2 were checked on 2026-10-14: every shard named in `.nv-meta/.info.json` is on Azure with an index of the matching size, and `sizes.json` agrees; Honey's records are multi-turn `messages` with one image and an empty `<think>` block before each answer.
+
+**Terms.**
+None of these Hugging Face cards declares a license except the OneVision quick-start's (apache-2.0, while its images keep their sources' terms); the LLaVA-ReCap captions were generated by LLaVA-NeXT for research use.
+ReCap-558K's images are LLaVA's LCS-558K subset of LAION, CC3M and SBU, whose card (`liuhaotian/LLaVA-Pretrain`) asks users to comply with the CC-3M and BLIP licenses and to use the images for research reproduction only.
+ReCap-CC12M's images come from Conceptual 12M, which Google's license lets anyone use for any purpose with an acknowledgement of Google LLC as the source.
+Honey-Data-1M (Open-Bee, from the Bee-8B project) declares no license.
+Each staged dataset records its source repository, revision and these terms in `manifests/pipeline-state.json`; cite the sources in the paper.
+
 ### ImageNet-1k
 
 ImageNet-1k is not on Azure: it is a third-party dataset whose terms bind each user, so a runner uses its own cluster's copy or downloads one with its own access.

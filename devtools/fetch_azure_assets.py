@@ -23,7 +23,11 @@ skipped. Files download one at a time.
 $VLM_DATASETS/encoder-recap-clean-v1, for clusters whose network cannot stream it fast
 enough (docs/clusters/data.md): the files the loader reads, each tar checked against the
 sha256 its shard manifest records, pipeline-state.json against a pinned sha256, and the
-shard manifests and tar indexes against their blob sizes. It is not part of the default.
+shard manifests and tar indexes against their blob sizes. The other datasets in that
+layout (WDS_DATASETS, staged by devtools/stage_wds_dataset.py) download the same way into
+$VLM_DATASETS/<name>, and the energon-prepared ones (PREPARED_DATASETS, such as
+`honey-data-1m`) by .nv-meta/.info.json, pinned, and the size of every tar and index.
+No dataset is part of the default.
 
 Needs AZURE_SAS_TOKEN (a full SAS URL) in the environment, which vlm_load_secrets fills
 from 1Password; the token is never printed:
@@ -120,9 +124,34 @@ CHECKPOINT_SETS["distill"] = list(
 )
 COCO1000_PREFIX = "yiming/small-vlm/artifacts/paper-heldout-20261002-coco-val1000"
 COCO1000_MANIFEST_SHA256 = "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67"
-RECAP = "encoder-recap-clean-v1"
-RECAP_PREFIX = f"yiming/{RECAP}"
-RECAP_STATE_SHA256 = "ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3"
+# Training datasets in our manifest layout (devtools/stage_wds_dataset.py): `--only` name ->
+# (directory under VLM_DATASETS, which is also the shard-name prefix; Azure prefix; sha256 of
+# manifests/pipeline-state.json). Each tar is checked against its shard manifest's sha256.
+WDS_DATASETS: dict[str, tuple[str, str, str]] = {
+    "encoder-recap": (
+        "encoder-recap-clean-v1",
+        "yiming/encoder-recap-clean-v1",
+        "ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3",
+    ),
+    # lmms-lab/LLaVA-ReCap-558K (558,072 samples, 56 shards), staged 2026-10-14.
+    "llava-recap-558k": (
+        "llava-recap-558k",
+        "yiming/llava-recap-558k",
+        "d01729899f97f22a3f9b0662dbd1f8098602d8916dce9b22c9d20ae6f100dbb3",
+    ),
+}
+# Datasets prepared by `energon prepare` (.nv-meta/), which record no per-tar hash: `--only`
+# name -> (directory under VLM_DATASETS, Azure prefix, sha256 of .nv-meta/.info.json). Each
+# tar and index is checked against the size the .info.json sample counts and the blob imply.
+PREPARED_DATASETS: dict[str, tuple[str, str, str]] = {
+    # Open-Bee/Honey-Data-1M as instruct chat (1,072,111 samples, 108 shards, 396 GB), the
+    # SFT probe's data.
+    "honey-data-1m": (
+        "Honey-Data-1M/train-wds",
+        "yiming/Honey-Data-1M/train-wds",
+        "62cdcefe22971170540b0997ebcd168f799a68b26b0e5cae1ce36de3b49a7cbb",
+    ),
+}
 CHUNK = 8 << 20
 
 
@@ -202,37 +231,64 @@ def fetch_coco1000(container: Container, root: Path) -> None:
     fetch_all(container, items, f"COCO-1000 ({len(items)} images) -> {root}")
 
 
-def recap_items(container: Container, root: Path) -> Iterable[tuple[str, Path, str | int]]:
-    """The files the encoder-recap loader reads, each shard's manifest before its tar."""
+def wds_items(
+    container: Container, root: Path, name: str, prefix: str, state_sha256: str
+) -> Iterable[tuple[str, Path, str | int]]:
+    """The files the manifest-indexed loader reads, each shard's manifest before its tar."""
     sizes = {
-        blob.name.removeprefix(f"{RECAP_PREFIX}/"): int(blob.size)
-        for prefix in ("shards/", "manifests/shards/")
-        for blob in container.list_blobs(name_starts_with=f"{RECAP_PREFIX}/{prefix}")
+        blob.name.removeprefix(f"{prefix}/"): int(blob.size)
+        for part in ("shards/", "manifests/shards/")
+        for blob in container.list_blobs(name_starts_with=f"{prefix}/{part}")
     }
     yield (
-        f"{RECAP_PREFIX}/manifests/pipeline-state.json",
+        f"{prefix}/manifests/pipeline-state.json",
         root / "manifests/pipeline-state.json",
-        RECAP_STATE_SHA256,
+        state_sha256,
     )
     shard_count = json.loads((root / "manifests/pipeline-state.json").read_text())[
         "next_shard_index"
     ]
     for index in range(shard_count):
-        tar = f"{RECAP}-{index:06d}.tar"
+        tar = f"{name}-{index:06d}.tar"
         manifest = f"manifests/shards/{tar}.manifest.json"
-        yield f"{RECAP_PREFIX}/{manifest}", root / manifest, sizes[manifest]
+        yield f"{prefix}/{manifest}", root / manifest, sizes[manifest]
         yield (
-            f"{RECAP_PREFIX}/shards/{tar}",
+            f"{prefix}/shards/{tar}",
             root / "shards" / tar,
             json.loads((root / manifest).read_text())["archive_sha256"],
         )
         idx = f"shards/{tar}.idx"
-        yield f"{RECAP_PREFIX}/{idx}", root / idx, sizes[idx]
+        yield f"{prefix}/{idx}", root / idx, sizes[idx]
 
 
-def fetch_encoder_recap(container: Container, datasets_root: Path) -> None:
-    root = datasets_root / RECAP
-    fetch_all(container, recap_items(container, root), f"{RECAP} -> {root}")
+def prepared_items(
+    container: Container, root: Path, prefix: str, info_sha256: str
+) -> Iterable[tuple[str, Path, str | int]]:
+    """An energon-prepared dataset: .nv-meta/.info.json first, then every shard and index
+    by size, then the rest of .nv-meta/ and sizes.json by their blob sizes."""
+    sizes = {
+        blob.name.removeprefix(f"{prefix}/"): int(blob.size)
+        for blob in container.list_blobs(name_starts_with=f"{prefix}/")
+    }
+    info = ".nv-meta/.info.json"
+    yield f"{prefix}/{info}", root / info, info_sha256
+    counts = json.loads((root / info).read_text())["shard_counts"]
+    for tar, count in counts.items():
+        yield f"{prefix}/{tar}", root / tar, sizes[tar]
+        yield f"{prefix}/{tar}.idx", root / f"{tar}.idx", (int(count) + 1) * 8
+    for name in sorted(sizes):
+        if name != info and (name.startswith(".nv-meta/") or name == "sizes.json"):
+            yield f"{prefix}/{name}", root / name, sizes[name]
+
+
+def fetch_dataset(container: Container, datasets_root: Path, key: str) -> None:
+    if key in WDS_DATASETS:
+        name, prefix, state_sha256 = WDS_DATASETS[key]
+        items = wds_items(container, datasets_root / name, name, prefix, state_sha256)
+    else:
+        name, prefix, info_sha256 = PREPARED_DATASETS[key]
+        items = prepared_items(container, datasets_root / name, prefix, info_sha256)
+    fetch_all(container, items, f"{name} -> {datasets_root / name}")
 
 
 def container_from_env() -> Container:
@@ -253,7 +309,7 @@ def main() -> None:
     parser.add_argument(
         "--only",
         action="append",
-        choices=[*CHECKPOINT_SETS, "coco1000", "encoder-recap"],
+        choices=[*CHECKPOINT_SETS, "coco1000", *WDS_DATASETS, *PREPARED_DATASETS],
         help="what to fetch (repeatable); default: checkpoint and coco1000",
     )
     parser.add_argument("--checkpoints-root", default=os.environ.get("VLM_CHECKPOINTS"))
@@ -268,15 +324,16 @@ def main() -> None:
         parser.error("set VLM_CHECKPOINTS (source devtools/cluster_env.sh) or --checkpoints-root")
     if "coco1000" in wanted and not args.coco1000:
         parser.error("set VLM_COCO1000 (source devtools/cluster_env.sh) or --coco1000")
-    if "encoder-recap" in wanted and not args.datasets_root:
+    datasets = [item for item in wanted if item in WDS_DATASETS or item in PREPARED_DATASETS]
+    if datasets and not args.datasets_root:
         parser.error("set VLM_DATASETS (source devtools/cluster_env.sh) or --datasets-root")
     container = container_from_env()
     for name in checkpoints:
         fetch_checkpoint(container, Path(args.checkpoints_root), name)
     if "coco1000" in wanted:
         fetch_coco1000(container, Path(args.coco1000))
-    if "encoder-recap" in wanted:
-        fetch_encoder_recap(container, Path(args.datasets_root))
+    for key in datasets:
+        fetch_dataset(container, Path(args.datasets_root), key)
 
 
 if __name__ == "__main__":
