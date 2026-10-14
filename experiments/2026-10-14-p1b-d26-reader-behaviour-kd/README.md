@@ -15,7 +15,7 @@ branch: exp/sma-29-2026-10-14-p1b-d26-reader-behaviour-kd
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
-launcher: devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -104,24 +104,25 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 | Piece                                                     | Owner                    | Status                                                           |
 | --------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| logit KD and attention-map KD from a frozen X-sig teacher | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| logit KD and attention-map KD from a frozen X-sig teacher | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
 
 ## Run
 
-Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-d26-reader-behaviour-kd; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-d26-reader-behaviour-kd
 for SEED in 42; do for ARM in d26-logit-kd d26-attn-kd d26-both-kd; do
   RUN=$ARM-s$SEED; OUT=$ROOT/$ARM/0.6b/s$SEED/cosine
-  TRAIN=$(VLM_ARM=$RUN devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --teacher <E1.1 x-sig/0.6b/s42/cosine/checkpoint-22667> --sbatch=--parsable)
+  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --teacher <E1.1 x-sig/0.6b/s42/cosine/checkpoint-22667> --sbatch=--parsable)
   # the final checkpoint's tier A (scores, captions, 3 judge passes, summary), then the milestone subset
   devtools/eval_tier_a.sh $OUT/checkpoint-22667 $ROOT/eval/$RUN --name 2026-10-14-p1b-d26-reader-behaviour-kd-$RUN --after $TRAIN
   for STEP in 1000 2500 5000 10000; do devtools/eval_tier_a.sh $OUT/checkpoint-$STEP $ROOT/eval/$RUN-$STEP --milestone --after $TRAIN; done
   echo "  - {id: $TRAIN, arm: $RUN, kind: train}"   # with the eval lines eval_tier_a.sh printed
 done; done
 # smoke before approval: the same submit with --mode smoke (four steps of the full horizon); under a
-# one-GPU debug QoS add --gpus 1 --sbatch=--qos=debug; `devtools/campaign.py show <arm> --size 0.6b` prints the plan
+# one-GPU debug QoS add --gpus 1 --sbatch=--qos=debug; `uv run --no-sync python devtools/campaign.py show <arm> --size 0.6b` prints the plan;
+# docs/campaign-training.md documents every arm
 ```
 
 Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.

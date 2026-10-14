@@ -15,7 +15,7 @@ branch: exp/sma-45-2026-10-14-p2-e12-ladder-8b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
-launcher: devtools/campaign.py submit <arm> --size 8b --seed 42 --schedule <wsd|wsd-0.05m|wsd-0.1m|wsd-0.33m|wsd-1.33m>
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 8b --seed 42 --schedule <wsd|wsd-0.05m|wsd-0.1m|wsd-0.33m|wsd-1.33m>
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -116,23 +116,24 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 | Piece                                                                        | Owner                           | Status                                                           |
 | ---------------------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------- |
-| WSD schedule with cooldown branches from saved states                        | svlm-campaign-train-code        | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
-| 8B model configs and the 16-GPU slice preset with ZeRO-2 and two-node launch | svlm-campaign-train-code        | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
-| checkpoint/resume across 24 h walls and checkpoint return at run end         | svlm-campaign-train-code / main | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| WSD schedule with cooldown branches from saved states                        | svlm-campaign-train-code        | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
+| 8B model configs and the 16-GPU slice preset with ZeRO-2 and two-node launch | svlm-campaign-train-code        | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
+| checkpoint/resume across 24 h walls and checkpoint return at run end         | svlm-campaign-train-code / main | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
 | tier-A evaluation `devtools/eval_tier_a.sh`                                  | svlm-campaign-eval-code         | on main (6b8e06b)                                                |
 
 ## Run
 
-Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p2-e12-ladder-8b; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p2-e12-ladder-8b
-S1=$(VLM_ARM=s1-arm-e devtools/campaign.py submit s1-arm-e --size 8b --seed 42 --sbatch=--parsable)   # N-best's Stage-1, fp32 teacher
+S1=$(VLM_ARM=s1-arm-e uv run --no-sync python devtools/campaign.py submit s1-arm-e --size 8b --seed 42 --sbatch=--parsable)   # N-best's Stage-1, fp32 teacher
 for ARM in x-sig n-none <n-best arm> [x-dist]; do   # N-best and X-dist are fixed at Gate B
   # the stable run to 5.3M samples (90,668 steps); it saves the 0.8 x D states the branches start from
-  MAIN=$(VLM_ARM=$ARM devtools/campaign.py submit $ARM --size 8b --seed 42 --schedule wsd --sbatch=--parsable)
+  MAIN=$(VLM_ARM=$ARM uv run --no-sync python devtools/campaign.py submit $ARM --size 8b --seed 42 --schedule wsd --sbatch=--parsable)
   for D in 0.05m 0.1m 0.33m 1.33m; do
-    COOL=$(VLM_ARM=$ARM-$D devtools/campaign.py submit $ARM --size 8b --seed 42 --schedule wsd-$D --sbatch=--parsable --sbatch=--dependency=afterok:$MAIN)
+    # submit once the main run has passed 0.8 x D (its saved branch state), as docs/campaign-training.md says
+    COOL=$(VLM_ARM=$ARM-$D uv run --no-sync python devtools/campaign.py submit $ARM --size 8b --seed 42 --schedule wsd-$D --sbatch=--parsable)
     devtools/eval_tier_a.sh <the branch's final checkpoint> $ROOT/eval/$ARM-$D --name 2026-10-14-p2-e12-ladder-8b-$ARM-$D --after $COOL
   done
   devtools/eval_tier_a.sh $ROOT/$ARM/8b/s42/wsd/checkpoint-90668 $ROOT/eval/$ARM-5.3m --name 2026-10-14-p2-e12-ladder-8b-$ARM-5.3m --after $MAIN

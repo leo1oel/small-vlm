@@ -15,7 +15,7 @@ branch: exp/sma-32-2026-10-14-p1b-pt1-portal-connectors
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
-launcher: devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -100,24 +100,24 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 | Piece                                               | Owner                    | Status                                                           |
 | --------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| PORTAL connector construction and its config switch | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| PORTAL connector construction and its config switch | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
 
 ## Run
 
-Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-pt1-portal-connectors; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-pt1-portal-connectors; mkdir -p $ROOT/init
 for SEED in 42 43; do
   INIT=$ROOT/init/pt1-x-sig-s$SEED.safetensors
-  PORTAL=$(devtools/campaign.py portal pt1-x-sig --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
-  TRAIN=$(VLM_ARM=pt1-x-sig-s$SEED devtools/campaign.py submit pt1-x-sig --size 0.6b --seed $SEED --init-state $INIT \
+  PORTAL=$(uv run --no-sync python devtools/campaign.py portal pt1-x-sig --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
+  TRAIN=$(VLM_ARM=pt1-x-sig-s$SEED uv run --no-sync python devtools/campaign.py submit pt1-x-sig --size 0.6b --seed $SEED --init-state $INIT \
     --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL); echo "  - {id: $TRAIN, arm: pt1-x-sig-s$SEED, kind: train}";
 done
 for SEED in 42 43; do
   INIT=$ROOT/init/pt1-x-dist-s$SEED.safetensors
-  PORTAL=$(devtools/campaign.py portal pt1-x-dist --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
-  TRAIN=$(VLM_ARM=pt1-x-dist-s$SEED devtools/campaign.py submit pt1-x-dist --size 0.6b --seed $SEED --init-state $INIT \
+  PORTAL=$(uv run --no-sync python devtools/campaign.py portal pt1-x-dist --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
+  TRAIN=$(VLM_ARM=pt1-x-dist-s$SEED uv run --no-sync python devtools/campaign.py submit pt1-x-dist --size 0.6b --seed $SEED --init-state $INIT \
     --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL); echo "  - {id: $TRAIN, arm: pt1-x-dist-s$SEED, kind: train}";
 done
 # then `devtools/eval_tier_a.sh <final checkpoint> $ROOT/eval/<run> --name 2026-10-14-p1b-pt1-portal-connectors-<run> --after $TRAIN` per run, as in E1.1

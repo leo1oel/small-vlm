@@ -86,8 +86,8 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 | Piece                                                                                                                                     | Owner                                       | Status                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
-| PORTAL construction: `devtools/campaign.py portal <arm> --target connector\|kv\|stem-kv` (`devtools/portal_init.py`, `vlm.models.portal`) | svlm-campaign-train-code                    | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
-| E1.1 0.6B arm configs (`exp-campaign-n-none`, `exp-campaign-x-none` in particular)                                                        | svlm-campaign-train-code                    | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| PORTAL construction: `devtools/campaign.py portal <arm> --target connector\|kv\|stem-kv` (`devtools/portal_init.py`, `vlm.models.portal`) | svlm-campaign-train-code                    | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
+| E1.1 0.6B arm configs (`exp-campaign-n-none`, `exp-campaign-x-none` in particular)                                                        | svlm-campaign-train-code                    | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
 | step-0 ReCap-256 scorer                                                                                                                   | svlm-campaign-eval-code (ReCap-256 re-land) | TBD-in-code                                                      |
 
 ## Run

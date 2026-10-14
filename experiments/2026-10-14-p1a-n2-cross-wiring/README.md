@@ -15,7 +15,7 @@ branch: exp/sma-22-2026-10-14-p1a-n2-cross-wiring
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-campaign-n2-cross-wiring
-launcher: devtools/campaign.py submit <n2a-sig-tower-ndist-lm|n2b-ndist-tower-sig-lm> --size 0.6b --seed <42|43> --init-state <file>
+launcher: uv run --no-sync python devtools/campaign.py submit <n2a-sig-tower-ndist-lm|n2b-ndist-tower-sig-lm> --size 0.6b --seed <42|43> --init-state <file>
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -113,13 +113,13 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 | Piece                                                                            | Owner                    | Status                                                           |
 | -------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| N2 arms, `exp-campaign-n2-cross-wiring`, `devtools/campaign_init_state.py`       | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
-| PORTAL connector init (`devtools/campaign.py portal`, `devtools/portal_init.py`) | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| N2 arms, `exp-campaign-n2-cross-wiring`, `devtools/campaign_init_state.py`       | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
+| PORTAL connector init (`devtools/campaign.py portal`, `devtools/portal_init.py`) | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
 | tier-A evaluation `devtools/eval_tier_a.sh`                                      | svlm-campaign-eval-code  | on main (6b8e06b)                                                |
 
 ## Run
 
-Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p1a-n2-cross-wiring; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1a-n2-cross-wiring
@@ -133,9 +133,9 @@ for SEED in 42 43; do
     --lm $XSIG --out $ROOT/init/n2b-s$SEED.safetensors
   for ARM in n2a-sig-tower-ndist-lm n2b-ndist-tower-sig-lm; do
     BASE=$ROOT/init/${ARM:0:3}-s$SEED.safetensors
-    PORTAL=$(devtools/campaign.py portal $ARM --size 0.6b --seed $SEED --target connector \
+    PORTAL=$(uv run --no-sync python devtools/campaign.py portal $ARM --size 0.6b --seed $SEED --target connector \
       --base-init-state $BASE --out $BASE.portal.safetensors --sbatch=--parsable)
-    TRAIN=$(VLM_ARM=$ARM-s$SEED devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --init-state $BASE.portal.safetensors \
+    TRAIN=$(VLM_ARM=$ARM-s$SEED uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --init-state $BASE.portal.safetensors \
       --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL)
     devtools/eval_tier_a.sh $ROOT/$ARM/0.6b/s$SEED/cosine/checkpoint-2000 $ROOT/eval/$ARM-s$SEED --name 2026-10-14-p1a-n2-cross-wiring-$ARM-s$SEED --after $TRAIN
     for STEP in 500 1000; do devtools/eval_tier_a.sh $ROOT/$ARM/0.6b/s$SEED/cosine/checkpoint-$STEP $ROOT/eval/$ARM-s$SEED-$STEP --milestone --after $TRAIN; done

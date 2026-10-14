@@ -102,17 +102,17 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------- |
 | 300-step replay command and band comparison                                                                                                                                        | svlm-campaign-data (external validation kit) | TBD-in-code                                                      |
 | Tillicum reference band recorded by the kit                                                                                                                                        | svlm-campaign-data                           | TBD-in-code                                                      |
-| hardware check `devtools/campaign.py preflight` (`devtools/campaign_preflight.slurm`): one 16-GPU job checks every fact of step 1 and ends with `campaign-preflight: ok` or `STOP` | svlm-campaign-train-code                     | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| hardware check `devtools/campaign.py preflight` (`devtools/campaign_preflight.slurm`): one 16-GPU job checks every fact of step 1 and ends with `campaign-preflight: ok` or `STOP` | svlm-campaign-train-code                     | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
 | `devtools/check_egress.slurm`                                                                                                                                                      | exists                                       | main                                                             |
 | cluster profile `docs/clusters/seed.md`, `devtools/clusters/seed.sh`                                                                                                               | runner seed (first PR)                       | to write                                                         |
 
 ## Run
 
-Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
 # Step 1: one 16-GPU job checks every hardware fact against section 5.2; STOP means stop and report
-devtools/campaign.py preflight          # writes preflight.json, ends with campaign-preflight: ok | STOP
+uv run --no-sync python devtools/campaign.py preflight   # writes preflight.json, ends with campaign-preflight: ok | STOP
 devtools/submit.sh eval --time=00:20:00 devtools/check_egress.slurm   # egress detail for the profile
 # Step 2: replay (command from the validation kit)
 ROOT=$VLM_RUNS_ROOT/2026-10-14-x0-hardware-replay-300-step; VLM_EXPERIMENT=2026-10-14-x0-hardware-replay-300-step VLM_ARM=replay devtools/submit.sh train --parsable <replay launcher, TBD-in-code>

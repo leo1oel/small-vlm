@@ -15,7 +15,7 @@ branch: exp/sma-37-2026-10-14-p1b-pt7-paired-data-need
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
-launcher: devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -110,7 +110,7 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
-Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
 export VLM_RECAP558K_WDS=<the staged ReCap-558K energon path>
@@ -118,14 +118,14 @@ export VLM_RECAP558K_WDS=<the staged ReCap-558K energon path>
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-pt7-paired-data-need; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-pt7-paired-data-need; mkdir -p $ROOT/init
 for SEED in 42; do
   INIT=$ROOT/init/pt7-n-dist-pt2-s$SEED.safetensors
-  PORTAL=$(devtools/campaign.py portal pt7-n-dist-pt2 --size 0.6b --seed $SEED --target kv --out $INIT --sbatch=--parsable)
-  for STEPS in $N10K $N100K $N558K; do TRAIN=$(VLM_ARM=pt7-n-dist-pt2-s$SEED-n$STEPS devtools/campaign.py submit pt7-n-dist-pt2 --size 0.6b --seed $SEED --max-steps $STEPS --root $ROOT/n$STEPS --init-state $INIT \
+  PORTAL=$(uv run --no-sync python devtools/campaign.py portal pt7-n-dist-pt2 --size 0.6b --seed $SEED --target kv --out $INIT --sbatch=--parsable)
+  for STEPS in $N10K $N100K $N558K; do TRAIN=$(VLM_ARM=pt7-n-dist-pt2-s$SEED-n$STEPS uv run --no-sync python devtools/campaign.py submit pt7-n-dist-pt2 --size 0.6b --seed $SEED --max-steps $STEPS --root $ROOT/n$STEPS --init-state $INIT \
     --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL); echo "  - {id: $TRAIN, arm: pt7-n-dist-pt2-s$SEED-n$STEPS, kind: train}"; done;
 done
 for SEED in 42; do
   INIT=$ROOT/init/pt7-x-sig-pt1-s$SEED.safetensors
-  PORTAL=$(devtools/campaign.py portal pt7-x-sig-pt1 --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
-  for STEPS in $N10K $N100K $N558K; do TRAIN=$(VLM_ARM=pt7-x-sig-pt1-s$SEED-n$STEPS devtools/campaign.py submit pt7-x-sig-pt1 --size 0.6b --seed $SEED --max-steps $STEPS --root $ROOT/n$STEPS --init-state $INIT \
+  PORTAL=$(uv run --no-sync python devtools/campaign.py portal pt7-x-sig-pt1 --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
+  for STEPS in $N10K $N100K $N558K; do TRAIN=$(VLM_ARM=pt7-x-sig-pt1-s$SEED-n$STEPS uv run --no-sync python devtools/campaign.py submit pt7-x-sig-pt1 --size 0.6b --seed $SEED --max-steps $STEPS --root $ROOT/n$STEPS --init-state $INIT \
     --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL); echo "  - {id: $TRAIN, arm: pt7-x-sig-pt1-s$SEED-n$STEPS, kind: train}"; done;
 done
 # then `devtools/eval_tier_a.sh <final checkpoint> $ROOT/eval/<run> --name 2026-10-14-p1b-pt7-paired-data-need-<run> --after $TRAIN` per run, as in E1.1
