@@ -189,3 +189,21 @@ def test_a_deterministic_shape_borrows_another_shapes_band() -> None:
     nudged = {**reference, "loss": [value * 1.0002 for value in reference["loss"]]}
     assert not compare_replay_curves.verdict(one_gpu, nudged)["passed"]
     assert compare_replay_curves.verdict(one_gpu, nudged, data["shapes"])["passed"]
+
+
+def test_upload_artifact_adds_a_sums_file_the_fetcher_can_pin(tmp_path: Path) -> None:
+    source = tmp_path / "evalset"
+    source.mkdir()
+    (source / "manifest.json").write_bytes(b"{}")
+    (source / "00001.jpg").write_bytes(b"image")
+    container = _FakeContainer()
+
+    pins = upload_azure_checkpoints.upload_artifact(container, source, "evalset")
+
+    prefix = f"{upload_azure_checkpoints.ARTIFACTS_PREFIX}/evalset"
+    sums = container.blobs[f"{prefix}/sha256sums.json"]
+    assert json.loads(sums) == {
+        "00001.jpg": hashlib.sha256(b"image").hexdigest(),
+        "manifest.json": hashlib.sha256(b"{}").hexdigest(),
+    }
+    assert pins["sha256sums.json"] == hashlib.sha256(sums).hexdigest()

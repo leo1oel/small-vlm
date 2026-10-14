@@ -1,4 +1,4 @@
-"""Copy Tillicum-only checkpoints to Azure in the layout fetch_azure_assets.py downloads.
+"""Copy Tillicum-only checkpoints and evaluation sets to Azure for fetch_azure_assets.py.
 
 Each checkpoint is named by its path under VLM_CHECKPOINTS (the Tillicum layout) and lands
 at yiming/small-vlm/vision-distill-stage1/<name>/ in the container `data`, beside the
@@ -13,6 +13,11 @@ through `checkpoint_return.upload_file`: one connection, then the blob's size an
 sha256 of its bytes read back must match the local file, and a verified blob is skipped on
 a rerun. The hashes go to --pins as JSON in the shape of `fetch_azure_assets.CHECKPOINTS`.
 
+`--artifact <dir> <name>` instead uploads every file of an evaluation-set directory to
+yiming/small-vlm/artifacts/<name>/ the same way, plus a `sha256sums.json` listing each
+file's sha256, which fetch_azure_assets.py pins and checks every file against (for sets
+whose own manifest records no hashes, such as ReCap-256).
+
   REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN &&
     uv run --no-sync python devtools/upload_azure_checkpoints.py --pins pins.json \\
       precision-controls-20261006/control/fp32/full/checkpoint-22667'
@@ -26,11 +31,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
 from checkpoint_return import redact, upload_file
-from fetch_azure_assets import CHECKPOINTS_PREFIX, container_from_env
+from fetch_azure_assets import ARTIFACTS_PREFIX, CHECKPOINTS_PREFIX, container_from_env, sha256_file
 
 # What a caption VLM or a Stage-1 student is loaded from, when present.
 READ_FILES = (
@@ -59,19 +65,44 @@ def upload_checkpoint(container: Any, root: Path, name: str) -> dict[str, str]:
     }
 
 
+def upload_artifact(container: Any, directory: Path, name: str) -> dict[str, str]:
+    """Upload every file of `directory` and its sha256sums.json; return {file: sha256}."""
+    files = sorted(path for path in directory.iterdir() if path.is_file())
+    if not files or any(path.name == "sha256sums.json" for path in files):
+        raise ValueError(f"{directory} is empty or already holds a sha256sums.json")
+    sums = {path.name: sha256_file(path) for path in files}
+    prefix = f"{ARTIFACTS_PREFIX}/{name}"
+    print(f"{directory} ({len(files)} files) -> {prefix}/", flush=True)
+    for path in files:
+        upload_file(container, path, f"{prefix}/{path.name}")
+    with tempfile.TemporaryDirectory() as tmp:
+        listing = Path(tmp) / "sha256sums.json"
+        listing.write_text(json.dumps(sums, indent=2, sort_keys=True) + "\n")
+        entry = upload_file(container, listing, f"{prefix}/sha256sums.json")
+    print(f"sha256sums.json sha256 {entry['sha256']}", flush=True)
+    return {"sha256sums.json": entry["sha256"], **sums}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("names", nargs="+", help="checkpoint paths under --checkpoints-root")
+    parser.add_argument("names", nargs="*", help="checkpoint paths under --checkpoints-root")
+    parser.add_argument("--artifact", nargs=2, metavar=("DIR", "NAME"), help="an evaluation set")
     parser.add_argument("--checkpoints-root", default=os.environ.get("VLM_CHECKPOINTS"))
     parser.add_argument("--pins", type=Path, required=True, help="JSON file the hashes go to")
     args = parser.parse_args()
-    if not args.checkpoints_root:
+    if not args.names and not args.artifact:
+        parser.error("name checkpoints or --artifact")
+    if args.names and not args.checkpoints_root:
         parser.error("set VLM_CHECKPOINTS (source devtools/cluster_env.sh) or --checkpoints-root")
     pins = json.loads(args.pins.read_text()) if args.pins.is_file() else {}
     try:
         container = container_from_env()
+        if args.artifact:
+            directory, name = args.artifact
+            pins[f"artifacts/{name}"] = upload_artifact(container, Path(directory), name)
+            args.pins.write_text(json.dumps(pins, indent=2) + "\n")
         for name in args.names:
             name = name.strip("/")
             pins[name] = upload_checkpoint(container, Path(args.checkpoints_root), name)

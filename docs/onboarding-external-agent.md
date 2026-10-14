@@ -173,7 +173,7 @@ for spec in Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca \
 done
 # CAPEval (public GitHub, 238 MB)
 git clone https://github.com/liuzhipenggg/CAPEval "$VLM_BENCHMARKS/CAPEval" && git -C "$VLM_BENCHMARKS/CAPEval" checkout 4097b9c8f246609b426f14791caf9f74e7e44657
-# The ARM-E Stage-1 checkpoint and COCO-1000 from Azure, each file checked by sha256 (2.6 GB)
+# The ARM-E Stage-1 checkpoint, COCO-1000 and tier A's ReCap-256 set from Azure, each file checked by sha256 (2.6 GB)
 REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && uv run --no-sync python devtools/fetch_azure_assets.py'
 ```
 
