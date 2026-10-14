@@ -203,6 +203,13 @@ WDS_DATASETS: dict[str, tuple[str, str, str]] = {
         "yiming/llava-recap-558k",
         "d01729899f97f22a3f9b0662dbd1f8098602d8916dce9b22c9d20ae6f100dbb3",
     ),
+    # mvp-lab/LLaVA-OneVision-1.5-Mid-Training-Webdataset-Quick-Start-3M, unpacked to one
+    # image per record (3,431,880 samples, 344 shards), staged 2026-10-14.
+    "llava-ov15-quickstart-3m": (
+        "llava-ov15-quickstart-3m",
+        "yiming/llava-ov15-quickstart-3m",
+        "243944408f7798a09d84f8389f6e82d144285536f38d7e0373761ac973958064",
+    ),
 }
 # Datasets prepared by `energon prepare` (.nv-meta/), which record no per-tar hash: `--only`
 # name -> (directory under VLM_DATASETS, Azure prefix, sha256 of .nv-meta/.info.json). Each
