@@ -6348,6 +6348,22 @@ def caption_token_dropout_rate(step: int, max_steps: int, p_start: float, p_end:
     return p_start + (p_end - p_start) * frac
 
 
+def retention_weight_factor(schedule: str, step: int, max_steps: int, fraction: float) -> float:
+    """Factor on the continued-distillation (retention) weight at optimizer ``step``.
+
+    ``constant`` keeps 1; ``cosine`` decays 1 -> 0 along a half cosine over
+    ``max_steps``; ``first_fraction`` is 1 before ``fraction * max_steps`` and 0 after.
+    """
+    if schedule == "constant" or max_steps <= 0:
+        return 1.0
+    progress = min(1.0, max(0.0, step / max_steps))
+    if schedule == "cosine":
+        return 0.5 * (1.0 + math.cos(math.pi * progress))
+    if schedule == "first_fraction":
+        return 1.0 if progress < fraction else 0.0
+    raise ValueError(f"unknown retention weight schedule {schedule!r}")
+
+
 def caption_token_dropout_prob(config: Any, step: int) -> float:
     """Resolve the current drop probability from the (flattened) model config +
     the mirrored optimizer step. Returns 0.0 when disabled, so
@@ -6513,14 +6529,22 @@ class VLM({{ parent_class }}):
         # fresh-build path (init_other_components, run outside any meta context).
         under_meta = torch.tensor([]).device.type == "meta"
         armc_checkpoint = getattr(vision_config, "armc_checkpoint", None)
-        if armc_checkpoint is not None:
+        armc_init = getattr(vision_config, "armc_init", None)
+        if armc_checkpoint is not None or armc_init is not None:
             from .vision_distill_student import ArmCVisionEncoder
 
-            tower = ArmCVisionEncoder.from_stage1_checkpoint(
-                armc_checkpoint,
-                load_weights=not under_meta,
-                num_layers=getattr(vision_config, "armc_num_layers", None),
-            )
+            if armc_init is not None:
+                tower = ArmCVisionEncoder.from_qwen_init(
+                    vision_config.armc_init_source,
+                    load_weights=not under_meta,
+                    num_layers=getattr(vision_config, "armc_num_layers", None),
+                )
+            else:
+                tower = ArmCVisionEncoder.from_stage1_checkpoint(
+                    armc_checkpoint,
+                    load_weights=not under_meta,
+                    num_layers=getattr(vision_config, "armc_num_layers", None),
+                )
             if getattr(config, "arm_e_shared_ffn", False):
                 if tower.student.arm != "E" or len(tower.student.model.layers) != len(self.layers):
                     raise ValueError("shared FFN requires full-depth ARM-E and matching LM")
@@ -10449,7 +10473,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
             self.training
             and labels is not None
             and getattr(self, "continued_distill_projection", None) is not None
-            and float(getattr(self.config, "vision_distill_continue_weight", 0.0) or 0.0) > 0.0
+            and self._continued_distill_weight() > 0.0
         )
         behavior_on = (
             self.training
@@ -11052,9 +11076,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
         # deadlock-free when one rank's microbatch is image-free (same reason the
         # grounding loss is gated on its weight, not on image presence).
         distill_active = distill_head is not None and distill_weight > 0.0
-        continued_distill_weight = float(
-            getattr(self.config, "vision_distill_continue_weight", 0.0) or 0.0
-        )
+        continued_distill_weight = self._continued_distill_weight()
         continued_distill_active = (
             getattr(self, "continued_distill_projection", None) is not None
             and continued_distill_weight > 0.0

@@ -476,6 +476,10 @@ def build_wds_train_loader(
     _check_distributed_consistency(("wds", path))
 
     wc = worker_config or WorkerConfig.default_worker_config(num_workers=dataset_config.num_workers)
+    if worker_config is None:
+        # dataset.stream_seed_offset reseeds the shuffle and blend RNG; 0 keeps the
+        # sample order every earlier run saw (trainer.seed does not reach energon).
+        wc.seed_offset = int(getattr(dataset_config, "stream_seed_offset", 0) or 0)
     if task_encoder is None:
         task_encoder = select_wds_task_encoder(dataset_config, processor, data_args)
     # Token-budget bucketing sizes every batch itself; energon then requires the

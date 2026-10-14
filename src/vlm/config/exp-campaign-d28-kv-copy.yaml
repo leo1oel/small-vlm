@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-n-dist-ret
+  - _self_
+
+# D2.8 separate image-only reader in fp32, with retention: a second softmax over image
+# rows whose norm and K/V are copied from the text attention, written through a
+# zero-initialized O.
+model:
+  separate_image_reader:
+    enabled: true
+
+trainer:
+  separate_image_reader_only: false
+  run_name: campaign-d28-kv-copy

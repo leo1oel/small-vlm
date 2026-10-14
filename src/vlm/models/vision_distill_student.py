@@ -43,6 +43,9 @@ from .visual_distill import VisualDistillTeacher, siglip2_distill_loss_sums
 
 COSINE_EPS = 1.0e-3
 TEACHER_MICROBATCH_SIZE = 128
+# Qwen3 sizes a Stage-1 student, transplant or Stage-1 tower may come from. All share
+# the 128-wide heads and 8 KV heads; 0.6B and 1.7B have 28 decoder layers, 4B and 8B 36.
+QWEN3_STAGE1_SOURCES = ("Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B", "Qwen/Qwen3-4B", "Qwen/Qwen3-8B")
 
 
 def _sha256(path: Path) -> str:
@@ -2235,12 +2238,17 @@ class ArmCVisionEncoder(nn.Module):
         if arm not in {"C", "C_COPY", "E"}:
             raise ValueError(f"unsupported Stage-1 encoder arm: {arm!r}")
         source = manifest.get("source")
-        if source not in {"Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B"}:
+        if source not in QWEN3_STAGE1_SOURCES:
             raise ValueError(f"unsupported Stage-1 encoder source: {source!r}")
         expected = {
             "teacher_kind": "siglip2",
             "teacher_dim": 1152,
-            "num_source_layers": 28,
+            # The full depth of the source: every decoder layer is an encoder layer.
+            "num_source_layers": int(
+                AutoConfig.from_pretrained(
+                    source, revision=manifest.get("source_revision")
+                ).num_hidden_layers
+            ),
             "max_num_patches": 256,
             "mrope_section": [24, 20, 20],
         }
@@ -2346,6 +2354,45 @@ class ArmCVisionEncoder(nn.Module):
                 }
             load_vision_distill_checkpoint(student, state)
         return cls(student, checkpoint)
+
+    @classmethod
+    def from_qwen_init(
+        cls,
+        source: str,
+        *,
+        load_weights: bool = True,
+        num_layers: int | None = None,
+        teacher_dim: int = 1152,
+    ) -> ArmCVisionEncoder:
+        """The ARM-E tower as Stage-1 starts it, with no Stage-1 training.
+
+        The first ``num_layers`` (default all) decoder layers and the final norm of
+        ``source`` are copied, each text Q/K/V/O is copied into its visual sibling,
+        and the patch stem and ``teacher_dim``-wide readout are freshly drawn, which
+        is exactly the student a Stage-1 run of arm E would begin from. Without
+        ``load_weights`` (a tower rebuilt inside a saved VLM, whose own checkpoint
+        holds the weights) only the structure is built.
+        """
+        config = AutoConfig.from_pretrained(source)
+        layers = int(config.num_hidden_layers) if num_layers is None else int(num_layers)
+        if not 1 <= layers <= int(config.num_hidden_layers):
+            raise ValueError(
+                f"ARM-E tower num_layers must be in [1, {config.num_hidden_layers}], got {layers}"
+            )
+        if load_weights:
+            student = VisionDistillStudent.from_qwen_pretrained(
+                source,
+                teacher_dim=teacher_dim,
+                num_source_layers=layers,
+                arm="E",
+                attn_implementation="sdpa",
+            )
+        else:
+            config._attn_implementation = "sdpa"
+            student = VisionDistillStudent(
+                config, teacher_dim=teacher_dim, num_source_layers=layers, arm="E"
+            )
+        return cls(student, None)
 
     def freeze_unused_text_parameters(self) -> None:
         """Exclude only the arm-specific dormant text path from fine-tuning."""

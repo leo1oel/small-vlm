@@ -1,0 +1,16 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# D2.6 behaviour distillation, logits: N-dist plus KL(teacher || student) over the full
+# vocabulary at every gold caption token, from a frozen X-sig VLM of the same size
+# (model.final_token_distill.teacher_checkpoint, passed as --teacher).
+model:
+  final_token_distill:
+    enabled: true
+    teacher_checkpoint: ???
+    weight: 1.0
+    loss_chunk_size: 64
+
+trainer:
+  run_name: campaign-d26-logit-kd

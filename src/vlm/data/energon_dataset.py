@@ -1724,6 +1724,10 @@ def build_energon_train_loader(
 
     metadataset_yaml = _metadataset_yaml(specs)
     wc = worker_config or WorkerConfig.default_worker_config(num_workers=dataset_config.num_workers)
+    if worker_config is None:
+        # dataset.stream_seed_offset reseeds the shuffle and blend RNG; 0 keeps the
+        # sample order every earlier run saw (trainer.seed does not reach energon).
+        wc.seed_offset = int(getattr(dataset_config, "stream_seed_offset", 0) or 0)
     if (
         task_encoder is None
         and getattr(dataset_config, "task", "understanding") == "vision_distill"

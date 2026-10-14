@@ -1,4 +1,5 @@
 import copy
+import functools
 import json
 import logging
 import math
@@ -24,6 +25,7 @@ from .config import (
 from .data import get_data_args, make_supervised_data_module
 from .models import VLMProcessor, get_dynamic_vlm
 from .models.image_processing_raw import RawImageProcessor
+from .models.vision_distill_student import QWEN3_STAGE1_SOURCES
 from .train import get_training_args, train, validate_energon_args
 from .utils import conversation as conversation_lib
 from .utils.checkpoint_identity import (
@@ -31,6 +33,7 @@ from .utils.checkpoint_identity import (
     ARM_C_ENCODER_CAPTION_TEACHER,
     ARM_E_ATTN_COPY,
     SIGLIP2_CAPTION_TEACHER,
+    ApprovedCheckpoint,
     checkpoint_identity_error,
 )
 from .utils.precision import resolve_precision
@@ -954,6 +957,12 @@ def _separate_reader_layer_range(
     return start, end
 
 
+@functools.lru_cache(maxsize=8)
+def _qwen_depth(source: str) -> int:
+    """Number of decoder layers of a Qwen3 checkpoint, read from its config."""
+    return int(AutoConfig.from_pretrained(source).num_hidden_layers)
+
+
 def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     log.info(
         f"Loading model: [bold red][link=file://{CONFIG_PATH / 'model' / f'{model_cfg.name}.yaml'}]{model_cfg.name}[/link][/bold red]"
@@ -1160,7 +1169,16 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             ),
             (
                 visual_credit.teacher_checkpoint,
-                [ARM_C_ENCODER_CAPTION_TEACHER],
+                [ARM_C_ENCODER_CAPTION_TEACHER]
+                + (
+                    [
+                        ApprovedCheckpoint(
+                            str(visual_credit.teacher_checkpoint), visual_credit.teacher_sha256
+                        )
+                    ]
+                    if visual_credit.teacher_sha256
+                    else []
+                ),
                 "teacher_checkpoint",
             ),
         ):
@@ -1346,10 +1364,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             )
     if transplant.enabled:
         incompatible: list[str] = []
-        if model_cfg.language_model.hf_name not in {
-            "Qwen/Qwen3-0.6B",
-            "Qwen/Qwen3-1.7B",
-        }:
+        if model_cfg.language_model.hf_name not in QWEN3_STAGE1_SOURCES:
             incompatible.append("language_model.hf_name must be a supported Qwen3 Stage-1 source")
         if model_cfg.language_model.random_init or model_cfg.language_model.random_init_ffn:
             incompatible.append("language_model random initialization must be disabled")
@@ -1513,8 +1528,10 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 or model_cfg.visual_encoder.image_std is not None
             ):
                 incompatible.append("continued distillation requires raw [0,1] patch inputs")
-            if int(transplant.num_layers) != 28:
-                incompatible.append("continued distillation requires all 28 transplanted layers")
+            if int(transplant.num_layers) != _qwen_depth(model_cfg.language_model.hf_name):
+                incompatible.append(
+                    "continued distillation requires every decoder layer to be transplanted"
+                )
             if continued_distill_contract["source"] != model_cfg.language_model.hf_name:
                 incompatible.append("continued-distillation Stage-1 source differs from the LM")
             if int(continued_distill_contract["num_source_layers"]) != int(transplant.num_layers):
@@ -1528,6 +1545,10 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 "invalid vision-distill transplant configuration: " + "; ".join(incompatible)
             )
 
+    if trainer_cfg.from_pretrained and model_cfg.init_state is not None:
+        raise ValueError(
+            "model.init_state initializes a fresh build; trainer.from_pretrained loads every weight"
+        )
     if trainer_cfg.from_pretrained:
         log.info(f"Loading processor from pretrained: {trainer_cfg.from_pretrained}")
         processor = VLMProcessor.from_pretrained(
@@ -1889,6 +1910,20 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             # `${oc.env:...}` relative to Hydra's run directory.
             if model_cfg.visual_encoder.armc_checkpoint is not None:
                 vision_config["armc_checkpoint"] = str(model_cfg.visual_encoder.armc_checkpoint)
+            if model_cfg.visual_encoder.armc_init is not None:
+                if model_cfg.visual_encoder.armc_checkpoint is not None:
+                    raise ValueError(
+                        "model.visual_encoder.armc_init builds an untrained tower; "
+                        "set armc_checkpoint to null"
+                    )
+                if model_cfg.visual_encoder.armc_init != "qwen":
+                    raise ValueError(
+                        "model.visual_encoder.armc_init must be null or 'qwen', got "
+                        f"{model_cfg.visual_encoder.armc_init!r}"
+                    )
+                vision_config["armc_init_source"] = str(
+                    model_cfg.visual_encoder.armc_init_source or model_cfg.language_model.hf_name
+                )
             if "siglip2" in str(model_cfg.visual_encoder.hf_name).lower():
                 # Dense patch-token VLMs do not retain the contrastive pooling
                 # head. Persist this structural choice so checkpoint reloads
@@ -2664,6 +2699,14 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 "random_init=True: LM backbone re-initialized — pretrained text "
                 "prior DESTROYED (connector/vision preserved). E1 causal control."
             )
+        # Prepared initial weights (PORTAL inits, cross-wired N2 models) go in last,
+        # over every other initialization.
+        if model_cfg.init_state is not None:
+            from .utils.init_state import apply_init_state
+
+            applied = apply_init_state(model, model_cfg.init_state)
+            model.config.init_state = str(model_cfg.init_state)
+            model.config.init_state_sha256 = applied["sha256"]
         model.config.lazy_load = False
 
     # Behavior distillation is non-structural but must self-describe both fresh
@@ -2933,10 +2976,16 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         errors.append("visual_distill.shared_down_projection requires the ordinary block schedule")
     if vd.initialization_checkpoint and not bool(vd.shared_down_projection):
         errors.append("visual_distill.initialization_checkpoint is only for shared_down_projection")
-    if int(vd.num_source_layers) != 28:
-        errors.append("visual_distill.num_source_layers must be 28")
-    if source not in {"Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B"}:
-        errors.append("language_model.hf_name must be Qwen/Qwen3-0.6B or Qwen/Qwen3-1.7B")
+    if source not in QWEN3_STAGE1_SOURCES:
+        errors.append(f"language_model.hf_name must be one of {', '.join(QWEN3_STAGE1_SOURCES)}")
+    elif int(vd.num_source_layers) != _qwen_depth(source):
+        errors.append(
+            f"visual_distill.num_source_layers must be {_qwen_depth(source)}, the depth of {source}"
+        )
+    elif float(vd.layerwise_weight) > 0 and _qwen_depth(source) != 28:
+        # Layerwise targets pair student blocks 1..27 with SigLIP2's 27 blocks; a
+        # deeper student needs a depth mapping that has not been chosen yet.
+        errors.append("visual_distill.layerwise_weight > 0 is defined only for 28-layer students")
     if int(training_args.max_steps) <= 0:
         errors.append("trainer.max_steps must be > 0")
     if cfg.dataset.type not in ("dcvlm_wds", "energon", "imagenet", "vision_distill_mix"):
@@ -3647,6 +3696,18 @@ def vlm(cfg: AppConfig) -> None:
                 if bool(cfg.model.vision_distill_transplant.continue_distillation)
                 else 0.0
             )
+            schedule = str(cfg.model.vision_distill_transplant.distillation_weight_schedule)
+            fraction = float(cfg.model.vision_distill_transplant.distillation_weight_fraction)
+            if schedule not in {"constant", "cosine", "first_fraction"}:
+                raise ValueError(
+                    "vision_distill_transplant.distillation_weight_schedule must be constant, "
+                    f"cosine or first_fraction, got {schedule!r}"
+                )
+            if schedule == "first_fraction" and not 0.0 < fraction < 1.0:
+                raise ValueError("distillation_weight_fraction must be in (0, 1)")
+            model.config.vision_distill_continue_weight_schedule = schedule
+            model.config.vision_distill_continue_weight_fraction = fraction
+            model.config.vision_distill_continue_schedule_steps = int(cfg.trainer.max_steps)
             model.config.vision_distill_continue_all_layers = bool(
                 cfg.model.vision_distill_transplant.continue_distillation_all_layers
             )

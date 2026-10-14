@@ -1,0 +1,15 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# N8 prior-contrastive objective: N-dist plus softplus(mean caption log-likelihood with
+# a shuffled donor image - with the right image), gradients through both branches.
+model:
+  grounding:
+    enabled: true
+    weight: 1.0
+    corruption: shuffle
+    pairwise_softplus: true
+
+trainer:
+  run_name: campaign-n8-pairwise

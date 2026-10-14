@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Submit a launcher with the cluster profile's Slurm options for one job shape:
 #
-#   devtools/submit.sh <train|eval|api> [sbatch options...] <launcher.slurm> [launcher args...]
+#   devtools/submit.sh <train|eval|api|slice> [sbatch options...] <launcher.slurm> [launcher args...]
 #   devtools/submit.sh eval [sbatch options...] --wrap "<command>"
 #
 # The launchers' #SBATCH lines hold only cluster-neutral resources (GPU count, CPUs,
@@ -14,8 +14,12 @@
 # as this checkout so the job imports this checkout's code. Options given here come after
 # the profile's, so they win (e.g. --qos=debug --time=00:30:00, or --output=<file>).
 # --test-only passes through to validate the request without queueing it.
+#
+# The `slice` shape is for jobs that size themselves (devtools/campaign.py: 4, 8 or 16 GPUs
+# on one or two nodes): VLM_SBATCH_SLICE, or else VLM_SBATCH_TRAIN without its GPU, CPU,
+# memory, node and task counts, so only the account, partition and QoS come from the profile.
 set -euo pipefail
-usage="usage: devtools/submit.sh <train|eval|api> [sbatch options...] <launcher.slurm> [args...]"
+usage="usage: devtools/submit.sh <train|eval|api|slice> [sbatch options...] <launcher.slurm> [args...]"
 SHAPE=${1:?$usage}
 shift
 REPO=${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
@@ -29,6 +33,20 @@ case "$SHAPE" in
   train) OPTIONS=${VLM_SBATCH_TRAIN:?} ;;
   eval) OPTIONS=${VLM_SBATCH_EVAL:?} ;;
   api) OPTIONS=${VLM_SBATCH_API:?} ;;
+  slice)
+    if [[ -n "${VLM_SBATCH_SLICE:-}" ]]; then
+      OPTIONS=$VLM_SBATCH_SLICE
+    else
+      OPTIONS=""
+      # shellcheck disable=SC2086 # the profile's option string is a space-separated list
+      for option in ${VLM_SBATCH_TRAIN:?}; do
+        case "$option" in
+          --gpus* | --gres* | --gpus-per-node* | --cpus-per-task* | --mem* | --nodes* | --ntasks*) ;;
+          *) OPTIONS="$OPTIONS $option" ;;
+        esac
+      done
+    fi
+    ;;
   *)
     echo "$usage" >&2
     exit 2

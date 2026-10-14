@@ -40,10 +40,19 @@ Use `: "${VAR:=value}"` for each, as `tillicum.sh` does, so a job can still over
 # Stream the Stage-2 training data from Azure instead of reading a local copy under
 # VLM_DATASETS, when the compute nodes reach the blob fast enough (docs/clusters/data.md):
 # export VLM_RECAP_WDS=yiming/encoder-recap-clean-v1
+# The training campaign's 4-, 8- and 16-GPU slices (devtools/campaign.py, submit.sh slice):
+# GPUs per node, the GPU type for --gpus-per-node (empty for an untyped request), and the
+# CPUs and memory per GPU. VLM_SBATCH_SLICE (account, partition, QoS only) defaults to
+# VLM_SBATCH_TRAIN without its GPU, CPU, memory, node and task counts.
+: "${VLM_GPUS_PER_NODE:=8}"
+: "${VLM_GPU_TYPE:=}"
+: "${VLM_CPUS_PER_GPU:=8}"
+: "${VLM_MEM_PER_GPU:=125G}"
 ```
 
 The data under `VLM_DATASETS`, `VLM_CHECKPOINTS`, `VLM_HF_HOME` and `VLM_BENCHMARKS` must keep the layout described in [data.md](data.md), because configs and launchers append the same relative paths on every cluster.
 The launchers' `#SBATCH` lines hold only cluster-neutral resources (GPU count, CPUs, memory, time), and `devtools/submit.sh <train|eval|api>` adds the matching `VLM_SBATCH_*` string and a log file under `$VLM_RUNS_ROOT/logs`; `sbatch` options on the command line win over the `#SBATCH` lines, and options after the shape win over the profile's.
+The `slice` shape is for the campaign launcher ([campaign-training.md](../campaign-training.md)), which sizes each job itself from `VLM_GPUS_PER_NODE`, `VLM_GPU_TYPE`, `VLM_CPUS_PER_GPU` and `VLM_MEM_PER_GPU`, so only the account, partition and QoS come from the profile.
 `tillicum.sh` holds Tillicum's.
 `VLM_SBATCH_API` needs no GPU: the CAPEval judge only calls the Azure OpenAI API, so on a cluster whose partitions all require a GPU, request the smallest one there.
 

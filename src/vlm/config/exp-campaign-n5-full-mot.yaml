@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-n-none
+  - _self_
+
+# N5 capacity lever: a full mixture of transformers on top of ARM-E, image rows with
+# their own Q/K/V/O, FFN and norms, every one copied from the language weights.
+model:
+  visual_expert:
+    ffn: true
+    norm: true
+    attention: true
+
+trainer:
+  run_name: campaign-n5-full-mot

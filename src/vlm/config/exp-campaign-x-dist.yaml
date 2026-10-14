@@ -1,0 +1,11 @@
+defaults:
+  - exp-campaign-caption
+  - override model: qwen3-0.6b-arm-e-encoder
+  - _self_
+
+# E1.1 X-dist: external tower, ImageNet-distilled prior. The ARM-E Stage-1 student
+# as a separate trainable tower plus an MLP connector (the external-baseline rerun
+# under the native contract).
+trainer:
+  attn_implementation: sdpa
+  run_name: campaign-x-dist
