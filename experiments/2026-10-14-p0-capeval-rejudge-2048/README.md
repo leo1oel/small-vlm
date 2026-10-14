@@ -17,12 +17,40 @@ commit: 9f1627ae2caf01ea1e1501c66cf2fff8d0ffed96
 config: none (existing checkpoints)
 launcher: experiments/2026-10-14-p0-capeval-rejudge-2048/run.sh (devtools/eval_tier_a.sh per regenerated checkpoint; devtools/eval_capeval_judge.slurm, 3 passes, per existing caption set; devtools/eval_stats.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-capeval-rejudge-2048
 gpu_budget: 12 MIG jobs (tier-A scores and captions for 6 checkpoints, about 1-1.5 h each for the captions), about 12 MIG-h or 1.7 H200-equivalent h; 30 judge passes on the API shape (no GPU)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 361089, arm: external-siglip2-2048, kind: eval}  # scores
+  - {id: 361090, arm: external-siglip2-2048, kind: eval}  # captions
+  - {id: 361091, arm: external-siglip2-2048, kind: judge}  # judge
+  - {id: 361092, arm: external-siglip2-2048, kind: eval}  # summary
+  - {id: 361093, arm: control-fp32-2048, kind: eval}  # scores
+  - {id: 361094, arm: control-fp32-2048, kind: eval}  # captions
+  - {id: 361095, arm: control-fp32-2048, kind: judge}  # judge
+  - {id: 361096, arm: control-fp32-2048, kind: eval}  # summary
+  - {id: 361097, arm: conditional-fp32-2048, kind: eval}  # scores
+  - {id: 361098, arm: conditional-fp32-2048, kind: eval}  # captions
+  - {id: 361099, arm: conditional-fp32-2048, kind: judge}  # judge
+  - {id: 361100, arm: conditional-fp32-2048, kind: eval}  # summary
+  - {id: 361101, arm: conditional-bf16-2048, kind: eval}  # scores
+  - {id: 361102, arm: conditional-bf16-2048, kind: eval}  # captions
+  - {id: 361103, arm: conditional-bf16-2048, kind: judge}  # judge
+  - {id: 361104, arm: conditional-bf16-2048, kind: eval}  # summary
+  - {id: 361105, arm: external-arm-e-2048, kind: eval}  # scores
+  - {id: 361106, arm: external-arm-e-2048, kind: eval}  # captions
+  - {id: 361107, arm: external-arm-e-2048, kind: judge}  # judge
+  - {id: 361108, arm: external-arm-e-2048, kind: eval}  # summary
+  - {id: 361109, arm: control-bf16-2048, kind: eval}  # scores
+  - {id: 361110, arm: control-bf16-2048, kind: eval}  # captions
+  - {id: 361111, arm: control-bf16-2048, kind: judge}  # judge
+  - {id: 361112, arm: control-bf16-2048, kind: eval}  # summary
+  - {id: 361114, arm: direct-ce-2048, kind: judge}
+  - {id: 361115, arm: control-fp32-1024, kind: judge}
+  - {id: 361116, arm: direct-distill-2048, kind: judge}
+  - {id: 361117, arm: conditional-fp32-1024, kind: judge}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -137,3 +165,4 @@ Filled at the results stage.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
 - 2026-10-14: firstmate (svlm-p0-rejudge) moved the run onto tier A (main 6b8e06b), filled in the commands and the smoke evidence, and judges all four existing fp32 sets three times afresh instead of adding two passes to the direct pair; the captain approved running P0.1 and P0.2 with the factorial ("可以, 我们跑因子实验, 和 smoke 并行跑, 你这些实验 approved 一下"), recorded here once Linear shows Approved; jobs run under QoS `normal` instead of `debug` per firstmate's instruction.
+- 2026-10-14: SMA-12 Approved in Linear; `sync` recorded commit 9f1627a; from a checkout at that commit `run.sh regenerate` submitted tier A for six checkpoints (361089-361112) and `run.sh rejudge` the three-pass judges of the four existing sets (361114-361117). The existing sets' caption stats: at the cap 60 / 55 (fp32 control / conditional, 1024) and 17 / 26 (direct CE / distill, 2048), matching the earlier counts.
