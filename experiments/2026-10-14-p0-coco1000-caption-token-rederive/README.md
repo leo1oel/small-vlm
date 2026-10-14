@@ -17,12 +17,22 @@ commit: 0b7f93ca93843c0e910cc09588fb4e1fcb56151c
 config: none (rescoring of existing COCO-1000 outputs)
 launcher: experiments/2026-10-14-p0-coco1000-caption-token-rederive/run.sh (devtools/paper_heldout_eval.slurm, then devtools/coco1000_claims.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-coco1000-caption-token-rederive
 gpu_budget: 10 MIG scoring jobs of about 5 min each (at most 10 x 0.5 MIG-h at the time limit), under 0.2 H200-equivalent hours
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 361060, arm: external-siglip2, kind: eval}
+  - {id: 361061, arm: t2-native-ffn, kind: eval}
+  - {id: 361062, arm: t3-gains, kind: eval}
+  - {id: 361063, arm: t2-external-trained, kind: eval}
+  - {id: 361064, arm: conditional-bf16, kind: eval}
+  - {id: 361065, arm: t3-kv, kind: eval}
+  - {id: 361066, arm: t3-control, kind: eval}
+  - {id: 361067, arm: t3-conditional, kind: eval}
+  - {id: 361068, arm: t2-external-frozen, kind: eval}
+  - {id: 361069, arm: t3-o, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -140,3 +150,4 @@ Filled at the results stage.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
 - 2026-10-14: firstmate (svlm-p0-rejudge) filled in the commands, the claim table script and its smoke evidence; the captain approved running P0.1 and P0.2 with the factorial ("可以, 我们跑因子实验, 和 smoke 并行跑, 你这些实验 approved 一下"), recorded here once Linear shows Approved; jobs run under QoS `normal` instead of `debug` per firstmate's instruction (the debug slot is shared).
+- 2026-10-14: SMA-11 Approved in Linear; `sync` recorded commit 0b7f93c; `run.sh score` from a checkout at that commit copied the seven audit decompositions and submitted scoring jobs 361060-361069 (MIG, QoS normal).
