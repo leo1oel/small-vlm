@@ -213,6 +213,9 @@ uv run --no-sync python devtools/experiments.py sync --no-linear   # status: app
 git add experiments && git commit -m "experiments: $ID approved" && git push
 ```
 
+`sync` records the PR's head at the moment it runs, so when you pushed your cluster profile or spec notes after the approval, `commit:` is that later head rather than the one the approval comment names.
+That is fine as long as nothing else changed, which `git diff --name-only <the head the approval comment names> "$(sed -n 's/^commit: *//p' experiments/$ID/README.md)" -- . ':!experiments' ":!devtools/clusters/$VLM_CLUSTER.sh" ":!docs/clusters/$VLM_CLUSTER.md"` shows by printing nothing; if it prints a file, stop and ask on the PR.
+
 Launch from a separate checkout at that commit plus your cluster profile as the branch has it now (which may be newer than the approval), which stays untouched until the last job (including resubmissions) has started, because jobs import the code when they start:
 
 ```bash
