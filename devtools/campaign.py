@@ -1037,7 +1037,7 @@ def cmd_submit(args: argparse.Namespace) -> int:
     if gpus != preset and args.mode == "full":
         raise SystemExit(f"a full run uses the preset {preset}-GPU slice of {size.name}")
     # Validate here too, so a mistake fails before it queues.
-    make_plan(args, gpus, min(gpus, int(os.environ.get("VLM_GPUS_PER_NODE", "8"))))
+    plan = make_plan(args, gpus, min(gpus, int(os.environ.get("VLM_GPUS_PER_NODE", "8"))))
     job_args = [
         args.arm,
         "--size",
@@ -1069,10 +1069,36 @@ def cmd_submit(args: argparse.Namespace) -> int:
         str(REPO / "devtools/train_campaign.slurm"),
         *job_args,
     ]
+    evaluate = args.mode == "full" and arm.kind == "caption" and not args.no_eval
+    eval_commands = []
+    if evaluate:
+        # Tier A of the final checkpoint (devtools/eval_tier_a.sh), and with
+        # --eval-milestones the cheap milestone subset of each milestone, after training.
+        final = Path(plan.out) / f"checkpoint-{plan.max_steps}"
+        eval_root = campaign_root(plan) / "eval" / plan.run
+        name = f"{os.environ.get('VLM_EXPERIMENT', 'campaign')}-{plan.run}"
+        eval_commands.append([str(REPO / "devtools/eval_tier_a.sh"), str(final), str(eval_root), "--name", name])
+        if args.eval_milestones:
+            steps = next((o for o in plan.overrides if o.startswith("trainer.milestone_save_steps=")), "=[]")
+            for step in re.findall(r"\d+", steps.split("=", 1)[1]):
+                if 0 < int(step) < plan.max_steps:
+                    eval_commands.append([str(REPO / "devtools/eval_tier_a.sh"), str(Path(plan.out) / f"checkpoint-{step}"), str(eval_root / f"step-{step}"), "--milestone"])
     if args.dry_run:
         print(shlex.join(command))
+        for eval_command in eval_commands:
+            print(shlex.join([*eval_command, "--after", "<train job>"]))
         return 0
-    return subprocess.call(command)
+    if not evaluate:
+        return subprocess.call(command)
+    result = subprocess.run([*command[:2], "--parsable", *command[2:]], stdout=subprocess.PIPE, text=True, check=False)
+    if result.returncode:
+        return result.returncode
+    job = result.stdout.strip().split(";")[0]
+    print(f"  - {{id: {job}, arm: {plan.run}, kind: train}}", flush=True)
+    status = 0
+    for eval_command in eval_commands:
+        status |= subprocess.call([*eval_command, "--after", job])
+    return status
 
 
 def cmd_preflight(args: argparse.Namespace) -> int:
@@ -1232,6 +1258,8 @@ def main(argv: list[str] | None = None) -> int:
         default=[],
         help="extra sbatch option, e.g. --sbatch=--qos=debug",
     )
+    p.add_argument("--no-eval", action="store_true", help="submit no tier-A evaluation after a full run")
+    p.add_argument("--eval-milestones", action="store_true", help="also evaluate each milestone (tier-A subset)")
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(func=cmd_submit)
     p = sub.add_parser("preflight", help="submit the cluster check on a 16-GPU slice")

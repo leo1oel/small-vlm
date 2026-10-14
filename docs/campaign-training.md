@@ -55,8 +55,12 @@ uv run --no-sync python devtools/campaign.py submit x-sig --size 0.6b --seed 42
 ```
 
 `submit` passes the size's slice to `devtools/submit.sh slice` (nodes, GPUs per node, CPUs and memory) and runs `devtools/train_campaign.slurm`, which turns the same arguments into the Hydra overrides inside the job (`campaign.py plan`), checks the real slice, and starts `torchrun` on one node or, for 16-GPU slices, one `torchrun` per node with c10d rendezvous through `srun`.
-Extra `sbatch` options go in `--sbatch=<option>` (repeatable), extra Hydra overrides after `--`, and `--dry-run` prints the `sbatch` command instead of submitting it.
+Extra `sbatch` options go in `--sbatch=<option>` (repeatable), extra Hydra overrides after `--`, and `--dry-run` prints the `sbatch` commands instead of submitting them.
 The log is `$VLM_RUNS_ROOT/logs/campaign-train-<job>.out`.
+
+A full Stage-2 run is evaluated with it: `submit` queues `devtools/eval_tier_a.sh` on the final checkpoint after the training job ([evaluation-harnesses.md](evaluation-harnesses.md#the-campaign-suite): COCO-1000 caption-token NLL, ReCap-256 image use, CAPEval at a 2048-token cap with three judge passes, and the `tier_a.json` summary) into `<root>/eval/<run>`, and `--eval-milestones` adds the milestone subset of every milestone checkpoint into `<root>/eval/<run>/step-<n>`.
+It prints one `jobs:` line per job for the spec (train, eval-scores, eval-captions, judge, eval-summary); `--no-eval` submits the training job alone.
+Collect the results as the runbook's step 12 does, with the run name as the arm: `experiments.py collect <id> <run> <root>/eval/<run>`.
 
 ### Phase 1a
 

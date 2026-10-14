@@ -300,3 +300,17 @@ def test_submit_sh_slice_shape_keeps_only_the_account_partition_and_qos(tmp_path
         f"--output={tmp_path}/logs/%x-%j.out",
     ]
     assert "--gpus=h200:4" not in result.stdout and "--mem=500G" not in result.stdout
+
+
+def test_a_full_run_chains_tier_a_evaluation_after_training(capsys):
+    assert campaign.main(["submit", "n-dist", "--size", "0.6b", "--eval-milestones", "--dry-run"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    run = "n-dist-0p6b-s42-cosine"
+    final = [line for line in lines if "eval_tier_a.sh" in line and "--milestone" not in line]
+    assert len(final) == 1 and f"/{run}" not in final[0].split()[1]
+    assert final[0].split()[1].endswith("n-dist/0.6b/s42/cosine/checkpoint-22667")
+    assert f"eval/{run} --name 2026-10-14-test-{run} --after" in final[0]
+    milestones = [line for line in lines if "--milestone" in line]
+    assert [line.split()[1].rsplit("-", 1)[1] for line in milestones] == ["1000", "2500", "5000", "10000"]
+    assert campaign.main(["submit", "n-dist", "--size", "0.6b", "--no-eval", "--dry-run"]) == 0
+    assert "eval_tier_a.sh" not in capsys.readouterr().out
