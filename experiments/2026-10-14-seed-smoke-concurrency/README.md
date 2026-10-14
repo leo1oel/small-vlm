@@ -7,7 +7,7 @@ owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: When runner seed submits two 4-GPU Stage-2 jobs at once, does each get exactly 4 GPUs on one node with its own GPUs and caches, and do both train as a lone job would, matching each other within the run-to-run band?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/44
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-51
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
