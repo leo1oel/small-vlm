@@ -84,12 +84,12 @@ Existing fp32 reference checkpoints (Tillicum; copied to Azure by svlm-campaign-
 
 ### Code status
 
-Names marked TBD-in-code are the planned names; the spec is updated to the landed names before its PR opens.
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                                                                                                                    | Owner                   | Status      |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ----------- |
-| Table 8/11/12 scripts pointed at COCO-1000 / ReCap-256 (candidates: `devtools/reader_gain_caption_audit.py`, `devtools/e6_caption_cuts.py`, `devtools/caption_reader_layer_ablation.py`) | svlm-campaign-eval-code | TBD-in-code |
-| ReCap-256 image-use scorer re-landed                                                                                                                                                     | svlm-campaign-eval-code | TBD-in-code |
+| Piece                                                                                                                                                                                    | Owner                   | Status                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | --------------------------------------------------------------- |
+| Table 8/11/12 scripts pointed at COCO-1000 / ReCap-256 (candidates: `devtools/reader_gain_caption_audit.py`, `devtools/e6_caption_cuts.py`, `devtools/caption_reader_layer_ablation.py`) | svlm-campaign-eval-code | TBD-in-code                                                     |
+| ReCap-256 image-use scorer re-landed                                                                                                                                                     | svlm-campaign-eval-code | on branch fm/svlm-campaign-eval-code (578ca18), not yet on main |
 
 ## Run
 
@@ -99,7 +99,7 @@ Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters
 # one MIG debug job per checkpoint and unit; commands are filled in once the scripts land (TBD-in-code)
 ```
 
-Smoke check before approval: not run yet; it runs once the TBD-in-code pieces land.
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
 
 ## Expected outputs
 

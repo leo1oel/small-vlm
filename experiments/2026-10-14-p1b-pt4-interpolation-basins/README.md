@@ -77,7 +77,7 @@ W_alpha = (1 - alpha) W_A + alpha W_B at alpha in {0, 0.25, 0.5, 0.75, 1}, every
 
 ### Code status
 
-Names marked TBD-in-code are the planned names; the spec is updated to the landed names before its PR opens.
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
 | Piece                                        | Owner                   | Status      |
 | -------------------------------------------- | ----------------------- | ----------- |
@@ -93,7 +93,7 @@ uv run --no-sync python devtools/checkpoint_return.py fetch <E1.1 id>   # and th
 # then one MIG debug job per pair (TBD-in-code)
 ```
 
-Smoke check before approval: not run yet; it runs once the TBD-in-code pieces land.
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
 
 ## Expected outputs
 

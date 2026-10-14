@@ -88,7 +88,7 @@ Existing fp32 reference checkpoints (Tillicum; copied to Azure by svlm-campaign-
 
 ### Code status
 
-Names marked TBD-in-code are the planned names; the spec is updated to the landed names before its PR opens.
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
 | Piece                                                                                       | Owner                   | Status      |
 | ------------------------------------------------------------------------------------------- | ----------------------- | ----------- |
@@ -103,7 +103,7 @@ Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters
 # one MIG debug job per checkpoint and curve (TBD-in-code)
 ```
 
-Smoke check before approval: not run yet; it runs once the TBD-in-code pieces land.
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
 
 ## Expected outputs
 

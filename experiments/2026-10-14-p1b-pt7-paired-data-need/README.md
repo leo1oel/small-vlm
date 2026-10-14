@@ -14,8 +14,8 @@ linear: SMA-37
 branch: exp/sma-37-2026-10-14-p1b-pt7-paired-data-need
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
-config: exp-campaign-<arm>-0.6b (TBD-in-code)
-launcher: devtools/train_campaign.slurm <arm> 0.6b <seed> <smoke|full> (TBD-in-code)
+config: exp-campaign-<arm> (one config per arm; the model file follows --size)
+launcher: devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -71,21 +71,21 @@ If it approaches the encoder pipeline at about 100k pairs, the paper can say pai
 
 ### Arms
 
-| Arm                                   | Interface                  | Visual prior and init                                                                                                                                                                                                                                                      | Trainable (fp32 masters) | LR   | Teacher (compute) | Seeds | Launcher arm / config (TBD-in-code) | GPU-h            |
-| ------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---- | ----------------- | ----- | ----------------------------------- | ---------------- |
-| N-dist + PT2, 10k / 100k / 558k pairs | inside the backbone: ARM-E | ImageNet-distilled Stage-1 `/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` (ARM-E attention-copy, ImageNet 10 epochs, fp32-trained, bf16-computed teacher: label-noise note B3); PT2 K/V moment match | LM, visual Q/K/V/O, stem | 2e-5 | none              | 42    | `pt7-ndist-{10k,100k,558k}`         | 3 runs, about 10 |
-| X-sig + PT1, 10k / 100k / 558k pairs  | external SigLIP2 + MLP     | pretrained SigLIP2; PORTAL connector                                                                                                                                                                                                                                       | tower, connector, LM     | 2e-5 | none              | 42    | `pt7-xsig-{10k,100k,558k}`          | 3 runs, about 11 |
+| Arm                                   | Interface                  | Visual prior and init                                                                                                                                                                                                                                                      | Trainable (fp32 masters) | LR   | Teacher (compute) | Seeds | Launcher arm / config            | GPU-h            |
+| ------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---- | ----------------- | ----- | -------------------------------- | ---------------- |
+| N-dist + PT2, 10k / 100k / 558k pairs | inside the backbone: ARM-E | ImageNet-distilled Stage-1 `/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` (ARM-E attention-copy, ImageNet 10 epochs, fp32-trained, bf16-computed teacher: label-noise note B3); PT2 K/V moment match | LM, visual Q/K/V/O, stem | 2e-5 | none              | 42    | `pt7-n-dist-pt2 --max-steps <n>` | 3 runs, about 10 |
+| X-sig + PT1, 10k / 100k / 558k pairs  | external SigLIP2 + MLP     | pretrained SigLIP2; PORTAL connector                                                                                                                                                                                                                                       | tower, connector, LM     | 2e-5 | none              | 42    | `pt7-x-sig-pt1 --max-steps <n>`  | 3 runs, about 11 |
 
 ### Evaluation and decision rule
 
-| Setting               | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Checkpoints evaluated | the final checkpoint of every run with the full tier-A suite; the milestones with COCO-1000, ReCap-256 and the nearest-centroid probe                                                                                                                                                                                                                                                                                                                                                                              |
-| Metrics               | COCO-1000 caption-token NLL with shuffle and blank gaps (with-EOS numbers kept for the appendix); ReCap-256 image-use gaps (text-only, gray, shuffled); CAPEval C / P / yes-rate; ImageNet attentive probe per layer (final) and 100-class nearest-centroid probe (milestones); POPE object statements (AUROC of the image-conditional log-likelihood ratio); SugarCrepe; zero-shot ImageNet-100 by caption likelihood; geometry (N3 CKA and mutual k-NN, PT5 cosine dispersion, effective dimension, norm spread) |
-| CAPEval               | 300 images, `max_new_tokens=2048`, greedy, three judge passes; report the mean, the pass-to-pass spread, captions at the cap and looping captions per arm                                                                                                                                                                                                                                                                                                                                                          |
-| Primary metric        | ReCap-256 shuffled-minus-image gap and COCO-1000 caption-token NLL against the number of pairs                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Decision rule         | the native pipeline within twice the seed spread of X-sig + PT1 at 100k pairs supports "paired data is not what native models lack"; a gap that stays constant across sizes says the deficit is not about pairs                                                                                                                                                                                                                                                                                                    |
-| Statistics            | paired image-level bootstrap (10,000 draws) for every arm difference, two-level for CAPEval (images, then one of the three judge passes); a difference counts only when its CI excludes zero and it exceeds twice the seed spread, and a third seed is added when it falls between one and two seed spreads                                                                                                                                                                                                        |
+| Setting               | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Checkpoints evaluated | the final checkpoint of every run with the full tier-A suite; the milestones with the `--milestone` subset (COCO-1000 and ReCap-256)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Metrics               | with `devtools/eval_tier_a.sh` (summary in `tier_a.json`): COCO-1000 caption-token NLL with shuffle and blank gaps (with-EOS numbers kept for the appendix), ReCap-256 image-use gaps (text-only, gray, shuffled), CAPEval C / P / yes-rate; added by later svlm-campaign-eval-code increments and run on the returned checkpoints from the commit that adds them (recorded in the Log): ImageNet attentive probe per layer and 100-class nearest-centroid probe, POPE object statements (AUROC of the image-conditional log-likelihood ratio), SugarCrepe, zero-shot ImageNet-100 by caption likelihood, geometry (N3 CKA and mutual k-NN, PT5 cosine dispersion, effective dimension, norm spread) |
+| CAPEval               | 300 images, `max_new_tokens=2048`, greedy, three judge passes; report the mean, the pass-to-pass spread, captions at the cap and looping captions per arm                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Primary metric        | ReCap-256 shuffled-minus-image gap and COCO-1000 caption-token NLL against the number of pairs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Decision rule         | the native pipeline within twice the seed spread of X-sig + PT1 at 100k pairs supports "paired data is not what native models lack"; a gap that stays constant across sizes says the deficit is not about pairs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Statistics            | paired image-level bootstrap (10,000 draws) for every arm difference, two-level for CAPEval (images, then one of the three judge passes); a difference counts only when its CI excludes zero and it exceeds twice the seed spread, and a third seed is added when it falls between one and two seed spreads                                                                                                                                                                                                                                                                                                                                                                                          |
 
 ### Cost and placement
 
@@ -102,7 +102,7 @@ If it approaches the encoder pipeline at about 100k pairs, the paper can say pai
 
 ### Code status
 
-Names marked TBD-in-code are the planned names; the spec is updated to the landed names before its PR opens.
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
 | Piece                             | Owner                                         | Status      |
 | --------------------------------- | --------------------------------------------- | ----------- |
@@ -113,25 +113,29 @@ Names marked TBD-in-code are the planned names; the spec is updated to the lande
 Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
 
 ```bash
-ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-pt7-paired-data-need; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-pt7-paired-data-need
-for SEED in 42; do for ARM in pt7-ndist-10k pt7-ndist-100k pt7-ndist-558k pt7-xsig-10k pt7-xsig-100k pt7-xsig-558k; do
-  RUN=$ARM-s$SEED
-  TRAIN=$(CAMPAIGN_ROOT=$ROOT VLM_ARM=$RUN devtools/submit.sh train --parsable \
-    devtools/train_campaign.slurm $ARM 0.6b $SEED full)
-  EVAL=$(devtools/submit.sh eval --parsable --dependency=afterok:$TRAIN \
-    devtools/eval_tier_a.slurm $ROOT/$RUN/checkpoint-<last step> $ROOT/eval/$RUN)
-  JUDGE=$(PASSES=3 CAPTIONS=$ROOT/eval/$RUN/capeval-captions.json MODEL_NAME=2026-10-14-p1b-pt7-paired-data-need-$RUN \
-    OUTPUT_DIR=$ROOT/eval/$RUN/judge devtools/submit.sh api --parsable --dependency=afterok:$EVAL devtools/eval_capeval_judge.slurm)
-  echo "  - {id: $TRAIN, arm: $RUN, kind: train}"; echo "  - {id: $EVAL, arm: $RUN, kind: eval}"; echo "  - {id: $JUDGE, arm: $RUN, kind: judge}"
-done; done
-# smoke before approval: the same launcher with `smoke` (four steps of the full horizon), NPROC=1 --gpus=1 on a short QoS
+export VLM_RECAP558K_WDS=<the staged ReCap-558K energon path>
+# one epoch per size: N = pairs / measured samples per step (about 170, 1,700 and 9,500 steps)
+ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-pt7-paired-data-need; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-pt7-paired-data-need; mkdir -p $ROOT/init
+for SEED in 42; do
+  INIT=$ROOT/init/pt7-n-dist-pt2-s$SEED.safetensors
+  PORTAL=$(devtools/campaign.py portal pt7-n-dist-pt2 --size 0.6b --seed $SEED --target kv --out $INIT --sbatch=--parsable)
+  for STEPS in $N10K $N100K $N558K; do TRAIN=$(VLM_ARM=pt7-n-dist-pt2-s$SEED-n$STEPS devtools/campaign.py submit pt7-n-dist-pt2 --size 0.6b --seed $SEED --max-steps $STEPS --root $ROOT/n$STEPS --init-state $INIT \
+    --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL); echo "  - {id: $TRAIN, arm: pt7-n-dist-pt2-s$SEED-n$STEPS, kind: train}"; done;
+done
+for SEED in 42; do
+  INIT=$ROOT/init/pt7-x-sig-pt1-s$SEED.safetensors
+  PORTAL=$(devtools/campaign.py portal pt7-x-sig-pt1 --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
+  for STEPS in $N10K $N100K $N558K; do TRAIN=$(VLM_ARM=pt7-x-sig-pt1-s$SEED-n$STEPS devtools/campaign.py submit pt7-x-sig-pt1 --size 0.6b --seed $SEED --max-steps $STEPS --root $ROOT/n$STEPS --init-state $INIT \
+    --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL); echo "  - {id: $TRAIN, arm: pt7-x-sig-pt1-s$SEED-n$STEPS, kind: train}"; done;
+done
+# then `devtools/eval_tier_a.sh <final checkpoint> $ROOT/eval/<run> --name 2026-10-14-p1b-pt7-paired-data-need-<run> --after $TRAIN` per run, as in E1.1
 ```
 
-Smoke check before approval: not run yet; it runs once the TBD-in-code pieces land.
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
 
 ## Expected outputs
 
-- Checkpoints: `<output_root>/<arm>-s<seed>/checkpoint-<last step>`, returned to Azure with `checkpoint_return.py upload`.
+- Checkpoints: `<output_root>/<arm>/<size>/s<seed>/<schedule>/checkpoint-<last step>`, returned to Azure with `checkpoint_return.py upload` (or `RETURN_CHECKPOINTS=1` at the end of the job).
 - Logs: `<output_root>/logs/<job name>-<job id>.out`; W&B runs `<id>/<arm>-s<seed>`.
 - Evaluation: `<output_root>/eval/<arm>-s<seed>/` (tier A) and `.../judge/pass-{1,2,3}/`, collected into `results/<arm>-s<seed>/` with `experiments.py collect`.
 

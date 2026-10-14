@@ -15,7 +15,7 @@ branch: exp/sma-19-2026-10-14-x0-hardware-replay-300-step
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full (the precision-control control arm, fp32)
-launcher: 300-step replay and band comparison from svlm-campaign-data (TBD-in-code); hardware checks as listed
+launcher: devtools/campaign.py preflight (hardware facts); 300-step replay and band comparison from svlm-campaign-data (TBD-in-code)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -52,16 +52,16 @@ The replay is the matched anchor run that the experiment workflow requires befor
 
 ### Step 1: hardware facts (stop if any check fails)
 
-| Fact                              | Plan assumes                                                    | How to record it                                                                                         |
-| --------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| GPU model and memory              | H100/H200 class, at least 80 GB                                 | `nvidia-smi --query-gpu=name,memory.total --format=csv` on a compute node                                |
-| GPUs per node and intra-node link | 8 per node with NVLink, so 4- and 8-GPU slices stay in one node | `nvidia-smi topo -m`                                                                                     |
-| Interconnect for 16-GPU slices    | InfiniBand or RoCE between two nodes                            | `ibstat` / `ibv_devinfo`, and the NCCL all-reduce bus bandwidth of a 2-node 16-GPU `all_reduce_perf` run |
-| Scheduler wall limit              | at least 24 h per job, with resubmission                        | `scontrol show partition` / `sacctmgr show qos`                                                          |
-| Egress to Azure blob              | at least 1 Gbit/s per node                                      | `devtools/check_egress.slurm`                                                                            |
-| Egress to Azure OpenAI (judge)    | reachable from the nodes that run the judge                     | `devtools/check_egress.slurm`                                                                            |
-| Scratch capacity                  | at least 1 TB node-local or shared scratch                      | `df -h $VLM_SCRATCH`                                                                                     |
-| Software stack                    | torch 2.14.1 / CUDA 13 builds from `uv.lock`                    | the runbook's environment step                                                                           |
+| Fact                              | Plan assumes                                                    | How to record it                                                                                                         |
+| --------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| GPU model and memory              | H100/H200 class, at least 80 GB                                 | `campaign.py preflight` (torch-reported memory at least 75 GiB); `nvidia-smi --query-gpu=name,memory.total --format=csv` |
+| GPUs per node and intra-node link | 8 per node with NVLink, so 4- and 8-GPU slices stay in one node | `nvidia-smi topo -m`                                                                                                     |
+| Interconnect for 16-GPU slices    | InfiniBand or RoCE between two nodes                            | `ibstat` / `ibv_devinfo`, and the NCCL all-reduce bus bandwidth of a 2-node 16-GPU `all_reduce_perf` run                 |
+| Scheduler wall limit              | at least 24 h per job, with resubmission                        | `scontrol show partition` / `sacctmgr show qos`                                                                          |
+| Egress to Azure blob              | at least 1 Gbit/s per node                                      | `devtools/check_egress.slurm`                                                                                            |
+| Egress to Azure OpenAI (judge)    | reachable from the nodes that run the judge                     | `devtools/check_egress.slurm`                                                                                            |
+| Scratch capacity                  | at least 1 TB node-local or shared scratch                      | `df -h $VLM_SCRATCH`                                                                                                     |
+| Software stack                    | torch 2.14.1 / CUDA 13 builds from `uv.lock`                    | the runbook's environment step                                                                                           |
 
 Record every value in the cluster profile (`docs/clusters/seed.md`) and in this spec's Results.
 If any fact contradicts the assumption, stop before step 2, comment on the PR with the measured value, and wait for the captain: 40-48 GB GPUs move 4B to ZeRO-2 on more GPUs and 8B to ZeRO-3 or 32 GPUs, and every budget grows by about 1.5x (report section 5.2).
@@ -96,28 +96,29 @@ If any fact contradicts the assumption, stop before step 2, comment on the PR wi
 
 ### Code status
 
-Names marked TBD-in-code are the planned names; the spec is updated to the landed names before its PR opens.
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                | Owner                                        | Status      |
-| -------------------------------------------------------------------- | -------------------------------------------- | ----------- |
-| 300-step replay command and band comparison                          | svlm-campaign-data (external validation kit) | TBD-in-code |
-| Tillicum reference band recorded by the kit                          | svlm-campaign-data                           | TBD-in-code |
-| `devtools/check_egress.slurm`                                        | exists                                       | main        |
-| cluster profile `docs/clusters/seed.md`, `devtools/clusters/seed.sh` | runner seed (first PR)                       | to write    |
+| Piece                                                                                                                                                                              | Owner                                        | Status                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------- |
+| 300-step replay command and band comparison                                                                                                                                        | svlm-campaign-data (external validation kit) | TBD-in-code                                                      |
+| Tillicum reference band recorded by the kit                                                                                                                                        | svlm-campaign-data                           | TBD-in-code                                                      |
+| hardware check `devtools/campaign.py preflight` (`devtools/campaign_preflight.slurm`): one 16-GPU job checks every fact of step 1 and ends with `campaign-preflight: ok` or `STOP` | svlm-campaign-train-code                     | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| `devtools/check_egress.slurm`                                                                                                                                                      | exists                                       | main                                                             |
+| cluster profile `docs/clusters/seed.md`, `devtools/clusters/seed.sh`                                                                                                               | runner seed (first PR)                       | to write                                                         |
 
 ## Run
 
 Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
 
 ```bash
-# Step 1 on a compute node of each kind, recorded in docs/clusters/seed.md
-nvidia-smi --query-gpu=name,memory.total --format=csv; nvidia-smi topo -m
-devtools/submit.sh eval --time=00:20:00 devtools/check_egress.slurm
+# Step 1: one 16-GPU job checks every hardware fact against section 5.2; STOP means stop and report
+devtools/campaign.py preflight          # writes preflight.json, ends with campaign-preflight: ok | STOP
+devtools/submit.sh eval --time=00:20:00 devtools/check_egress.slurm   # egress detail for the profile
 # Step 2: replay (command from the validation kit)
 ROOT=$VLM_RUNS_ROOT/2026-10-14-x0-hardware-replay-300-step; VLM_EXPERIMENT=2026-10-14-x0-hardware-replay-300-step VLM_ARM=replay devtools/submit.sh train --parsable <replay launcher, TBD-in-code>
 ```
 
-Smoke check before approval: not run yet; it runs once the TBD-in-code pieces land.
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
 
 ## Expected outputs
 

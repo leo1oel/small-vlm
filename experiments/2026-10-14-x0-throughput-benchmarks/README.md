@@ -14,8 +14,8 @@ linear: SMA-20
 branch: exp/sma-20-2026-10-14-x0-throughput-benchmarks
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
-config: the E1.1 / E1.2 arm configs per size (TBD-in-code)
-launcher: per-arm, per-size 150-step benchmark command from svlm-campaign-train-code (TBD-in-code)
+config: exp-campaign-<arm> for n-none, n-dist, x-none, x-dist, x-sig
+launcher: devtools/campaign.py submit <arm> --size <0.6b|1.7b|4b|8b> --seed 42 --mode bench; devtools/campaign.py bench-summary <run dir>
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -83,23 +83,27 @@ The 4B and 8B jobs also validate the two-node launch through the cluster profile
 
 ### Code status
 
-Names marked TBD-in-code are the planned names; the spec is updated to the landed names before its PR opens.
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                         | Owner                    | Status      |
-| ------------------------------------------------------------- | ------------------------ | ----------- |
-| per-arm, per-size 150-step benchmark command                  | svlm-campaign-train-code | TBD-in-code |
-| Qwen3-4B / Qwen3-8B model configs and ZeRO-2 path             | svlm-campaign-train-code | TBD-in-code |
-| `devtools/benchmark_training_throughput.slurm` (0.6B control) | exists                   | main        |
+| Piece                                                                                                                      | Owner                    | Status                                                           |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
+| `devtools/campaign.py submit <arm> --size <s> --mode bench` (150 steps) and `devtools/campaign.py bench-summary <run dir>` | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| Qwen3-4B / Qwen3-8B model configs and ZeRO-2 path                                                                          | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| `devtools/benchmark_training_throughput.slurm` (0.6B control)                                                              | exists                   | main                                                             |
 
 ## Run
 
 Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
 
 ```bash
-# one job per row, from the launch checkout (TBD-in-code)
+ROOT=$VLM_RUNS_ROOT/2026-10-14-x0-throughput-benchmarks; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-x0-throughput-benchmarks
+for ARM in n-none n-dist x-none x-dist x-sig; do devtools/campaign.py submit $ARM --size 0.6b --seed 42 --mode bench; done
+for ARM in n-dist x-sig; do devtools/campaign.py submit $ARM --size 1.7b --seed 42 --mode bench; done
+for SIZE in 4b 8b; do for ARM in n-none x-sig; do devtools/campaign.py submit $ARM --size $SIZE --seed 42 --mode bench; done; done
+# after each job: devtools/campaign.py bench-summary $ROOT/<arm>/<size>/s42/cosine-bench --drop-weights
 ```
 
-Smoke check before approval: not run yet; it runs once the TBD-in-code pieces land.
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
 
 ## Expected outputs
 

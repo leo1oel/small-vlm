@@ -82,13 +82,13 @@ Measure: ReCap-256 caption CE with the correct image minus text-only CE (nats/to
 
 ### Code status
 
-Names marked TBD-in-code are the planned names; the spec is updated to the landed names before its PR opens.
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                       | Owner                                       | Status      |
-| ----------------------------------------------------------- | ------------------------------------------- | ----------- |
-| PORTAL construction (PT1 connector, PT2 K/V match and stem) | svlm-campaign-train-code                    | TBD-in-code |
-| E1.1 0.6B arm configs (N-none, X-none in particular)        | svlm-campaign-train-code                    | TBD-in-code |
-| step-0 ReCap-256 scorer                                     | svlm-campaign-eval-code (ReCap-256 re-land) | TBD-in-code |
+| Piece                                                                                                                                     | Owner                                       | Status                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
+| PORTAL construction: `devtools/campaign.py portal <arm> --target connector\|kv\|stem-kv` (`devtools/portal_init.py`, `vlm.models.portal`) | svlm-campaign-train-code                    | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| E1.1 0.6B arm configs (`exp-campaign-n-none`, `exp-campaign-x-none` in particular)                                                        | svlm-campaign-train-code                    | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
+| step-0 ReCap-256 scorer                                                                                                                   | svlm-campaign-eval-code (ReCap-256 re-land) | TBD-in-code                                                      |
 
 ## Run
 
@@ -98,7 +98,7 @@ Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters
 # one MIG debug job per arm, each scoring both inits (TBD-in-code)
 ```
 
-Smoke check before approval: not run yet; it runs once the TBD-in-code pieces land.
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
 
 ## Expected outputs
 
