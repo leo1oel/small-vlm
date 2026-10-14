@@ -31,6 +31,7 @@ These launchers and `arm_e_encoder_caption.slurm` source `run_dir_guard.sh`, whi
 `run_vlm_with_sdpa_backend.py` is the plain training entry used by most launchers; it only disables cuDNN SDPA when `VLM_DISABLE_CUDNN_SDPA=1`.
 Launchers source `cluster_env.sh` right after `REPO` is set, which loads the cluster profile `clusters/$VLM_CLUSTER.sh` (default `tillicum`) for the cache, data, venv and output paths and defines `vlm_load_modules`; `launcher_provenance.sh` records that cluster with the commit and environment ([docs/clusters/TEMPLATE.md](../docs/clusters/TEMPLATE.md)).
 `cluster_env.sh` also defines `vlm_load_secrets` (`secrets.sh`: API keys from 1Password through the references in `runner-secrets.env`, else `$REPO/.env`) and `vlm_wandb_env` (`wandb_env.sh`: the run's W&B project, group, name, tags and mode), and `check_egress.slurm` tells whether a cluster's compute nodes reach W&B, the Azure blob and Azure OpenAI ([docs/running-experiments.md](../docs/running-experiments.md#secrets)).
+On another cluster, `fetch_azure_assets.py` downloads the ARM-E Stage-1 checkpoint and COCO-1000 from Azure into the profile's `VLM_CHECKPOINTS` and `VLM_COCO1000`, and `benchmark_data_loader.slurm` measures how fast the Stage-2 data pipeline streams from Azure ([docs/clusters/data.md](../docs/clusters/data.md#from-azure)).
 
 ## Evaluation
 

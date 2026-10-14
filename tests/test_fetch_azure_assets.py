@@ -1,0 +1,161 @@
+"""Tests for devtools/fetch_azure_assets.py against an in-memory container (no network)."""
+
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+_SPEC = importlib.util.spec_from_file_location(
+    "fetch_azure_assets", Path(__file__).resolve().parents[1] / "devtools" / "fetch_azure_assets.py"
+)
+assert _SPEC is not None and _SPEC.loader is not None
+fetch_azure_assets = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(fetch_azure_assets)
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+class FakeDownload:
+    def __init__(self, data: bytes):
+        self.data = data
+
+    def chunks(self):
+        yield self.data[:3]
+        yield self.data[3:]
+
+
+class FakeBlob:
+    def __init__(self, container: "FakeContainer", name: str):
+        self.container, self.name = container, name
+
+    def download_blob(self, max_concurrency: int = 1):
+        assert max_concurrency == 1
+        self.container.downloads.append(self.name)
+        return FakeDownload(self.container.blobs[self.name])
+
+
+class FakeContainer:
+    def __init__(self, blobs: dict[str, bytes]):
+        self.blobs = blobs
+        self.downloads: list[str] = []
+
+    def get_blob_client(self, blob: str) -> FakeBlob:
+        return FakeBlob(self, blob)
+
+    def list_blobs(self, name_starts_with: str):
+        for name, data in self.blobs.items():
+            if name.startswith(name_starts_with):
+                yield SimpleNamespace(name=name, size=len(data))
+
+
+def test_fetch_downloads_verifies_and_skips_a_present_copy(tmp_path: Path) -> None:
+    container = FakeContainer({"a/b.bin": b"payload"})
+    dest = tmp_path / "x" / "b.bin"
+
+    assert fetch_azure_assets.fetch(container, "a/b.bin", dest, sha256(b"payload"))
+    assert dest.read_bytes() == b"payload"
+    assert not fetch_azure_assets.fetch(container, "a/b.bin", dest, sha256(b"payload"))
+    assert container.downloads == ["a/b.bin"]
+
+
+def test_fetch_rejects_a_hash_mismatch_without_leaving_a_file(tmp_path: Path) -> None:
+    container = FakeContainer({"a/b.bin": b"corrupted"})
+    dest = tmp_path / "b.bin"
+
+    with pytest.raises(ValueError, match="does not match"):
+        fetch_azure_assets.fetch(container, "a/b.bin", dest, sha256(b"payload"))
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_fetch_replaces_a_partial_copy(tmp_path: Path) -> None:
+    container = FakeContainer({"a/b.bin": b"payload"})
+    dest = tmp_path / "b.bin"
+    dest.write_bytes(b"pay")
+
+    assert fetch_azure_assets.fetch(container, "a/b.bin", dest, sha256(b"payload"))
+    assert dest.read_bytes() == b"payload"
+
+
+def test_coco1000_checks_each_image_against_the_manifest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    prefix = fetch_azure_assets.COCO1000_PREFIX
+    manifest = json.dumps(
+        {
+            "samples": [
+                {"image": "images/1.jpg", "image_sha256": sha256(b"one")},
+                {"image": "images/2.jpg", "image_sha256": sha256(b"two")},
+            ]
+        }
+    ).encode()
+    monkeypatch.setattr(fetch_azure_assets, "COCO1000_MANIFEST_SHA256", sha256(manifest))
+    blobs = {
+        f"{prefix}/manifest.json": manifest,
+        f"{prefix}/images/1.jpg": b"one",
+        f"{prefix}/images/2.jpg": b"tampered",
+    }
+
+    with pytest.raises(ValueError, match="images/2.jpg"):
+        fetch_azure_assets.fetch_coco1000(FakeContainer(blobs), tmp_path)
+    assert (tmp_path / "images" / "1.jpg").read_bytes() == b"one"
+    assert not (tmp_path / "images" / "2.jpg").exists()
+
+
+def test_checkpoint_lands_under_the_profile_layout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {"model.safetensors": b"weights", "vision_distill_config.json": b"{}"}
+    monkeypatch.setattr(
+        fetch_azure_assets, "CHECKPOINT_FILES", {name: sha256(data) for name, data in files.items()}
+    )
+    prefix = fetch_azure_assets.CHECKPOINT_PREFIX
+    container = FakeContainer({f"{prefix}/{name}": data for name, data in files.items()})
+
+    fetch_azure_assets.fetch_checkpoint(container, tmp_path)
+
+    checkpoint = tmp_path / "campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520"
+    assert sorted(path.name for path in checkpoint.iterdir()) == sorted(files)
+    assert (checkpoint / "model.safetensors").read_bytes() == b"weights"
+
+
+def test_encoder_recap_checks_tars_against_their_shard_manifests(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    prefix = fetch_azure_assets.RECAP_PREFIX
+    state = json.dumps({"next_shard_index": 2}).encode()
+    monkeypatch.setattr(fetch_azure_assets, "RECAP_STATE_SHA256", sha256(state))
+    blobs = {f"{prefix}/manifests/pipeline-state.json": state}
+    for index, tar in enumerate([b"shard zero", b"shard one"]):
+        name = f"encoder-recap-clean-v1-{index:06d}.tar"
+        blobs[f"{prefix}/manifests/shards/{name}.manifest.json"] = json.dumps(
+            {"archive_sha256": sha256(tar)}
+        ).encode()
+        blobs[f"{prefix}/shards/{name}"] = tar
+        blobs[f"{prefix}/shards/{name}.idx"] = b"index"
+    blobs[f"{prefix}/manifests/runs/ignored.json"] = b"not read by the loader"
+    container = FakeContainer(blobs)
+
+    fetch_azure_assets.fetch_encoder_recap(container, tmp_path)
+
+    root = tmp_path / "encoder-recap-clean-v1"
+    assert (root / "shards/encoder-recap-clean-v1-000001.tar").read_bytes() == b"shard one"
+    assert len(container.downloads) == 7
+    assert not (root / "manifests/runs").exists()
+
+    blobs[f"{prefix}/shards/encoder-recap-clean-v1-000001.tar"] = b"shard 1ne"
+    (root / "shards/encoder-recap-clean-v1-000001.tar").unlink()
+    with pytest.raises(ValueError, match="000001.tar: sha256"):
+        fetch_azure_assets.fetch_encoder_recap(container, tmp_path)
+
+
+def test_fetch_by_size_rejects_a_truncated_download(tmp_path: Path) -> None:
+    container = FakeContainer({"a/b.idx": b"trunc"})
+
+    with pytest.raises(ValueError, match="size 5 does not match 8"):
+        fetch_azure_assets.fetch(container, "a/b.idx", tmp_path / "b.idx", 8)
+    assert list(tmp_path.iterdir()) == []

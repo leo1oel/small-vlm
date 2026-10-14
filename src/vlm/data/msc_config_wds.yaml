@@ -1,0 +1,45 @@
+# msc_config.yaml with 8M cache lines instead of 64M, for streaming prepared
+# WebDataset shards (dataset.wds_path) such as encoder-recap-clean-v1 from Azure.
+# Opt in per job with `export MSC_CONFIG=$REPO/src/vlm/data/msc_config_wds.yaml`;
+# energon_dataset._bootstrap_env keeps an MSC_CONFIG that is already set.
+#
+# A loader worker reads about 100 consecutive samples (~8 MB) of a shard before
+# moving to another one, so a 64M line downloads ~8x the bytes training uses
+# (0.63 MB per 81 KB sample, ~0.9 Gbit/s per 4-GPU node at Stage-2 rates), while
+# an 8M line downloads ~1.9x (0.15 MB per sample). Measured with
+# devtools/benchmark_data_loader.slurm on 2026-10-14, see docs/clusters/data.md.
+# The loose-file jsonl layout (dataset.folders) keeps msc_config.yaml, whose 64M
+# lines suit its sequential jsonl reads.
+
+profiles:
+  azure:
+    caching_enabled: true
+    storage_provider:
+      type: azure
+      options:
+        endpoint_url: ${AZURE_BLOB_ENDPOINT}
+        base_path: ""
+    credentials_provider:
+      type: AzureCredentials
+      options:
+        connection: ${AZURE_STORAGE_CONNECTION_STRING}
+
+  azure_nocache:
+    storage_provider:
+      type: azure
+      options:
+        endpoint_url: ${AZURE_BLOB_ENDPOINT}
+        base_path: ""
+    credentials_provider:
+      type: AzureCredentials
+      options:
+        connection: ${AZURE_STORAGE_CONNECTION_STRING}
+
+cache:
+  size: 20G
+  cache_line_size: 8M
+  prefetch_file: false
+  check_source_version: false
+  location: ${MSC_CACHE_DIR}
+  eviction_policy:
+    policy: fifo
