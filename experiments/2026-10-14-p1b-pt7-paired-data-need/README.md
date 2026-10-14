@@ -52,22 +52,22 @@ If it approaches the encoder pipeline at about 100k pairs, the paper can say pai
 
 ### Settings shared by every arm
 
-| Setting                   | Value                                                                                                                                                          |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language model            | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                   |
-| Steps and samples         | one epoch over 10k, 100k or 558k ReCap-558K pairs                                                                                                              |
-| Tokens per step and slice | 4 GPUs (one node) x GA 2 x 8,000 tokens per GPU = 64k tokens per step                                                                                          |
-| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, clip 1.0; LR 2e-5; 3% warmup, cosine over each run's own length                                                            |
-| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                     |
-| Teacher                   | none (CE only)                                                                                                                                                 |
-| Data and order            | LLaVA-ReCap-558K (558,128 samples, LCS-558K images), staged to Azure as energon WebDataset by svlm-campaign-data; nested prefix fractions of the seed-42 order |
-| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count |
-| Native front end          | linear patch stem without a per-patch LayerNorm; bidirectional attention among an image's own tokens (`image_encoder` mask); 2D mixed MRoPE                    |
-| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                               |
-| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                       |
-| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                              |
-| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                             |
-| Checkpoints               | final checkpoint of each run, returned to Azure                                                                                                                |
+| Setting                   | Value                                                                                                                                                                                                                                                                                              |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model            | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                                                                                                                                                       |
+| Steps and samples         | one epoch over 10k, 100k or 558k ReCap-558K pairs                                                                                                                                                                                                                                                  |
+| Tokens per step and slice | 4 GPUs (one node) x GA 2 x 8,000 tokens per GPU = 64k tokens per step                                                                                                                                                                                                                              |
+| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, clip 1.0; LR 2e-5; 3% warmup, cosine over each run's own length                                                                                                                                                                                                |
+| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                                                                                                                                                         |
+| Teacher                   | none (CE only)                                                                                                                                                                                                                                                                                     |
+| Data and order            | LLaVA-ReCap-558K (`lmms-lab/LLaVA-ReCap-558K` at `ea976d30`; 558,072 records after dropping 56 empty captions; LCS-558K images, research-reproduction terms), staged on Azure in encoder-recap's layout: `VLM_RECAP558K_WDS=yiming/llava-recap-558k`; nested prefix fractions of the seed-42 order |
+| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count                                                                                                                                     |
+| Native front end          | linear patch stem without a per-patch LayerNorm; bidirectional attention among an image's own tokens (`image_encoder` mask); 2D mixed MRoPE                                                                                                                                                        |
+| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                                                                                                                                                                   |
+| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                                                                                                                                                           |
+| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                                                                                                                                                                  |
+| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                                                                                                                                                                 |
+| Checkpoints               | final checkpoint of each run, returned to Azure                                                                                                                                                                                                                                                    |
 
 ### Arms
 
@@ -104,16 +104,17 @@ If it approaches the encoder pipeline at about 100k pairs, the paper can say pai
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                             | Owner                                         | Status      |
-| --------------------------------- | --------------------------------------------- | ----------- |
-| PT7 subsets and the PT1/PT2 inits | svlm-campaign-train-code / svlm-campaign-data | TBD-in-code |
+| Piece                                                                       | Owner                    | Status                                                           |
+| --------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
+| ReCap-558K on Azure (`yiming/llava-recap-558k`)                             | svlm-campaign-data       | on main (ffeee04)                                                |
+| `pt7-n-dist-pt2` / `pt7-x-sig-pt1` with `--max-steps` and the PT1/PT2 inits | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
 
 ## Run
 
 Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
-export VLM_RECAP558K_WDS=<the staged ReCap-558K energon path>
+export VLM_RECAP558K_WDS=yiming/llava-recap-558k
 # one epoch per size: N = pairs / measured samples per step (about 170, 1,700 and 9,500 steps)
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-pt7-paired-data-need; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-pt7-paired-data-need; mkdir -p $ROOT/init
 for SEED in 42; do

@@ -53,16 +53,16 @@ R0 (intact minus swapped-image accuracy) is the measure that separated the 1.7B 
 
 ### Settings shared by every arm
 
-| Setting                   | Value                                                                                                                                                                                           |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Starting checkpoints      | each E1.2 arm at the 5.3M endpoint at every size, and at the 1.33M endpoint for 0.6B and 1.7B                                                                                                   |
-| SFT data                  | Open-Bee/Honey-Data-1M (confirmed by the captain), the Azure energon copy `yiming/Honey-Data-1M/train-wds` (108 shards) verified by svlm-campaign-data; one epoch, the same order for every arm |
-| Template                  | `qwen_2_5` chat template                                                                                                                                                                        |
-| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, clip 1.0; LR 2e-5 for every group (proposed), 3% warmup, cosine over one epoch                                                                              |
-| Trainable and precision   | everything trainable; fp32 master weights, bf16 autocast; ZeRO-2 at 4B and 8B                                                                                                                   |
-| Tokens per step and slice | 64k tokens per step on the size's slice: 0.6B 4 x GA 2 x 8k, 1.7B 8 x GA 1 x 8k, 4B and 8B 16 x GA 1 x 4k                                                                                       |
-| Vision input              | as in pretraining: SigLIP2 NaFlex, 16-px patches, at most 256 patches                                                                                                                           |
-| Environment               | training in `small-vlm-t214`; evaluation in a separate venv with lmms-eval v0.7.2 (never the shared one)                                                                                        |
+| Setting                   | Value                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Starting checkpoints      | each E1.2 arm at the 5.3M endpoint at every size, and at the 1.33M endpoint for 0.6B and 1.7B                                                                                                                                                                                                                                           |
+| SFT data                  | Open-Bee/Honey-Data-1M (confirmed by the captain; no license declared), the energon copy on Azure verified 2026-10-14: 1,072,111 multi-turn records in 108 shards, 396 GB; `dataset.wds_path=yiming/Honey-Data-1M/train-wds dataset.conversation_kind=instruct dataset.strip_empty_think=true`; one epoch, the same order for every arm |
+| Template                  | `qwen_2_5` chat template                                                                                                                                                                                                                                                                                                                |
+| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, clip 1.0; LR 2e-5 for every group (proposed), 3% warmup, cosine over one epoch                                                                                                                                                                                                                      |
+| Trainable and precision   | everything trainable; fp32 master weights, bf16 autocast; ZeRO-2 at 4B and 8B                                                                                                                                                                                                                                                           |
+| Tokens per step and slice | 64k tokens per step on the size's slice: 0.6B 4 x GA 2 x 8k, 1.7B 8 x GA 1 x 8k, 4B and 8B 16 x GA 1 x 4k                                                                                                                                                                                                                               |
+| Vision input              | as in pretraining: SigLIP2 NaFlex, 16-px patches, at most 256 patches                                                                                                                                                                                                                                                                   |
+| Environment               | training in `small-vlm-t214`; evaluation in a separate venv with lmms-eval v0.7.2 (never the shared one)                                                                                                                                                                                                                                |
 
 ### Arms
 
@@ -101,11 +101,11 @@ Benchmarks through lmms-eval: POPE, MMVP, MMStar, VMCBench and CV-Bench (2D coun
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                                | Owner                   | Status      |
-| ---------------------------------------------------------------------------------------------------- | ----------------------- | ----------- |
-| Honey-Data-1M SFT probe launcher                                                                     | svlm-campaign-eval-code | TBD-in-code |
-| lmms-eval v0.7.2 eval venv, POPE / MMVP / MMStar / VMCBench / CV-Bench with blank and swapped images | svlm-campaign-eval-code | TBD-in-code |
-| Honey-Data-1M Azure copy verified                                                                    | svlm-campaign-data      | TBD-in-code |
+| Piece                                                                                                | Owner                   | Status            |
+| ---------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
+| Honey-Data-1M SFT probe launcher                                                                     | svlm-campaign-eval-code | TBD-in-code       |
+| lmms-eval v0.7.2 eval venv, POPE / MMVP / MMStar / VMCBench / CV-Bench with blank and swapped images | svlm-campaign-eval-code | TBD-in-code       |
+| Honey-Data-1M Azure copy verified, `fetch_azure_assets.py --only honey-data-1m`                      | svlm-campaign-data      | on main (ffeee04) |
 
 ## Run
 

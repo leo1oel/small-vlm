@@ -52,22 +52,22 @@ A second readout comes free from E1.2's WSD cooldown branches (0.05M-1.33M sampl
 
 ### Settings shared by every arm
 
-| Setting                   | Value                                                                                                                                                          |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language model            | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                   |
-| Steps and samples         | one epoch over each fraction of ReCap-558K (55.8k, 111.6k, 223k, 558k samples)                                                                                 |
-| Tokens per step and slice | 4 GPUs (one node) x GA 2 x 8,000 tokens per GPU = 64k tokens per step                                                                                          |
-| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, clip 1.0; LR 2e-5; 3% warmup, cosine over each run's own length                                                            |
-| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                     |
-| Teacher                   | none (CE only)                                                                                                                                                 |
-| Data and order            | LLaVA-ReCap-558K (558,128 samples, LCS-558K images), staged to Azure as energon WebDataset by svlm-campaign-data; nested prefix fractions of the seed-42 order |
-| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count |
-| Native front end          | linear patch stem without a per-patch LayerNorm; bidirectional attention among an image's own tokens (`image_encoder` mask); 2D mixed MRoPE                    |
-| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                               |
-| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                       |
-| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                              |
-| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                             |
-| Checkpoints               | final checkpoint of each run, returned to Azure                                                                                                                |
+| Setting                   | Value                                                                                                                                                                                                                                                                                              |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model            | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                                                                                                                                                       |
+| Steps and samples         | one epoch over each fraction of ReCap-558K (55.8k, 111.6k, 223k, 558k samples)                                                                                                                                                                                                                     |
+| Tokens per step and slice | 4 GPUs (one node) x GA 2 x 8,000 tokens per GPU = 64k tokens per step                                                                                                                                                                                                                              |
+| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, clip 1.0; LR 2e-5; 3% warmup, cosine over each run's own length                                                                                                                                                                                                |
+| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                                                                                                                                                         |
+| Teacher                   | none (CE only)                                                                                                                                                                                                                                                                                     |
+| Data and order            | LLaVA-ReCap-558K (`lmms-lab/LLaVA-ReCap-558K` at `ea976d30`; 558,072 records after dropping 56 empty captions; LCS-558K images, research-reproduction terms), staged on Azure in encoder-recap's layout: `VLM_RECAP558K_WDS=yiming/llava-recap-558k`; nested prefix fractions of the seed-42 order |
+| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count                                                                                                                                     |
+| Native front end          | linear patch stem without a per-patch LayerNorm; bidirectional attention among an image's own tokens (`image_encoder` mask); 2D mixed MRoPE                                                                                                                                                        |
+| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                                                                                                                                                                   |
+| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                                                                                                                                                           |
+| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                                                                                                                                                                  |
+| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                                                                                                                                                                 |
+| Checkpoints               | final checkpoint of each run, returned to Azure                                                                                                                                                                                                                                                    |
 
 ### Arms
 
@@ -104,9 +104,10 @@ A second readout comes free from E1.2's WSD cooldown branches (0.05M-1.33M sampl
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                    | Owner                                         | Status      |
-| -------------------------------------------------------- | --------------------------------------------- | ----------- |
-| ReCap-558K energon dataset config and fraction selection | svlm-campaign-data / svlm-campaign-train-code | TBD-in-code |
+| Piece                                                                                            | Owner                    | Status                                                           |
+| ------------------------------------------------------------------------------------------------ | ------------------------ | ---------------------------------------------------------------- |
+| ReCap-558K on Azure (`yiming/llava-recap-558k`, `fetch_azure_assets.py --only llava-recap-558k`) | svlm-campaign-data       | on main (ffeee04)                                                |
+| `pt3-x-sig` / `pt3-n-dist` reading `VLM_RECAP558K_WDS`, horizon by `--max-steps`                 | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9e5ad0e), not yet on main |
 
 ## Run
 
@@ -114,9 +115,9 @@ Environment: the external cluster's profile (`docs/clusters/seed.md`, written by
 
 ```bash
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-pt3-alignment-saturation; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-pt3-alignment-saturation
-export VLM_RECAP558K_WDS=<the staged ReCap-558K energon path>
+export VLM_RECAP558K_WDS=yiming/llava-recap-558k
 SPS=<measured ReCap-558K samples per 64k-token step, from a bench run>
-for F in 10 20 40 100; do STEPS=$(( 558128 * F / 100 / SPS )); for ARM in pt3-x-sig pt3-n-dist; do
+for F in 10 20 40 100; do STEPS=$(( 558072 * F / 100 / SPS )); for ARM in pt3-x-sig pt3-n-dist; do
   TRAIN=$(VLM_ARM=$ARM-f$F uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --max-steps $STEPS --root $ROOT/f$F --sbatch=--parsable)
   echo "  - {id: $TRAIN, arm: $ARM-f$F, kind: train}"
 done; done
