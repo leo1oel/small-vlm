@@ -31,11 +31,11 @@ Bring the results back with `uv run --no-sync python devtools/experiments.py col
 
 What each measurement is:
 
-| File | Measurement | Primary number |
-| --- | --- | --- |
-| `coco1000.json` | COCO-1000 reference NLL with the correct, a shuffled and a blank image (`paper_heldout_score.py`) | caption-token NLL and its shuffled and blank gaps (the EOS target is excluded; with-EOS numbers are kept for the appendix) |
-| `recap256.jsonl` | ReCap-256 caption NLL with the image, no image, a gray and a shuffled image, and with text-to-image attention blocked (`read_shock_score.py`, fp32) | shuffled minus image NLL per token |
-| `judge/pass-<k>/`, `capeval-caption-stats.json` | CAPEval coverage C, precision P and yes-rate over 300 images and 14,965 checklist items | mean over three passes, with a two-level interval |
+| File                                            | Measurement                                                                                                                                         | Primary number                                                                                                             |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `coco1000.json`                                 | COCO-1000 reference NLL with the correct, a shuffled and a blank image (`paper_heldout_score.py`)                                                   | caption-token NLL and its shuffled and blank gaps (the EOS target is excluded; with-EOS numbers are kept for the appendix) |
+| `recap256.jsonl`                                | ReCap-256 caption NLL with the image, no image, a gray and a shuffled image, and with text-to-image attention blocked (`read_shock_score.py`, fp32) | shuffled minus image NLL per token                                                                                         |
+| `judge/pass-<k>/`, `capeval-caption-stats.json` | CAPEval coverage C, precision P and yes-rate over 300 images and 14,965 checklist items                                                             | mean over three passes, with a two-level interval                                                                          |
 
 Inputs, all under the profile's roots: COCO-1000 (`VLM_COCO1000`), CAPEval (`$VLM_BENCHMARKS/CAPEval`) and ReCap-256 (`$VLM_BENCHMARKS/evalset-recap256`, or `RECAP256`; [clusters/data.md](clusters/data.md#evaluation-data)).
 ReCap-256 scores in fp32 as the read-shock scout did, so at 8B it needs a full GPU rather than a MIG slice; submit the GPU jobs with the profile's training partition and `--gpus=1` there.
