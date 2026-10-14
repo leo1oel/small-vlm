@@ -485,6 +485,16 @@ def sdpa_xmodal_forward(module, query, key, value, attention_mask, **kwargs):
             override = override.repeat_interleave(batch // override.shape[0], dim=0)
         attention_mask = override
         used_override = True
+        text_image_bias = getattr(module, "_xmodal_text_image_bias", None)
+        if text_image_bias is not None:
+            # Scheduled text->image gate: allowed text-query x image-key edges
+            # get log(g) instead of 0 in an additive mask of the query dtype.
+            edges, log_gate = text_image_bias
+            if edges.shape[0] != attention_mask.shape[0]:
+                edges = edges.repeat_interleave(attention_mask.shape[0] // edges.shape[0], dim=0)
+            additive = torch.zeros(attention_mask.shape, dtype=query.dtype, device=query.device)
+            additive.masked_fill_(~attention_mask, torch.finfo(query.dtype).min)
+            attention_mask = additive.masked_fill_(edges, log_gate)
     # On cached decode the full prefill override no longer shape-matches, but
     # early-layer text rows must remain unable to read the cached image keys.
     # Extend the stashed prefill image columns with False for newly decoded text.

@@ -19,7 +19,8 @@
 #   VLM_MODULE_INIT  script that defines `module` when the batch shell lacks it
 #   VLM_WANDB_MODE   online when compute nodes reach api.wandb.ai, else offline
 # The profile also sets VLM_SBATCH_TRAIN, VLM_SBATCH_EVAL and VLM_SBATCH_API, the sbatch
-# options of each job shape, for the submitting shell; they are not exported to jobs.
+# options of each job shape (account, partition, QoS, GPU type), which devtools/submit.sh
+# reads in the submitting shell; they are not exported to jobs.
 #
 # vlm_load_modules
 #   Loads VLM_MODULES (the CUDA toolkit: DeepSpeed's import probes nvcc).
@@ -37,6 +38,9 @@ fi
 source "$REPO/devtools/clusters/$VLM_CLUSTER.sh"
 export VLM_CLUSTER VLM_SCRATCH VLM_HF_HOME VLM_RUNS_ROOT VLM_CHECKPOINTS VLM_DATASETS VLM_IMAGENET \
   VLM_BENCHMARKS VLM_COCO1000 VLM_VENV VLM_MODULES VLM_MODULE_INIT VLM_WANDB_MODE
+# The multi-storage-client range cache (20-44 GB while streaming from Azure) goes to
+# scratch, one per job, never the home directory; delete it once the job has ended.
+export MSC_CACHE_DIR=${MSC_CACHE_DIR:-$VLM_SCRATCH/msc-cache/job-${SLURM_JOB_ID:-local}}
 # shellcheck source=devtools/secrets.sh
 source "$REPO/devtools/secrets.sh"
 # shellcheck source=devtools/wandb_env.sh

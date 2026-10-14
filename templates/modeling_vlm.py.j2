@@ -14,6 +14,7 @@ visual-FFN expert, visual-prefix and text->image generation arms.
 
 import copy
 import logging
+import math
 import os
 from typing import Any
 
@@ -2772,6 +2773,21 @@ def install_xmodal_masks(
                 "image_encoder requires cross_modal_mask.window == [1, "
                 f"vision_distill_transplant_num_layers], got {window} and {num_layers}"
             )
+        # Optional scalar gate g on text-query -> image-key attention, applied as
+        # log(g) on those logits (g scales the image keys' unnormalized weights).
+        # g=1 is the ordinary fused mask, g=0 is text isolated from the image at
+        # every layer. A training-schedule knob (devtools/train_read_shock_control.py
+        # sets it per step); generate() decode ignores it.
+        gate = float(getattr(self.config, "cross_modal_text_image_gate", 1.0))
+        if not 0.0 <= gate <= 1.0:
+            raise ValueError(f"cross_modal_text_image_gate must be in [0, 1], got {gate}")
+        if gate == 0.0:
+            fusion_start = num_layers + 1
+        text_image_bias = None
+        if 0.0 < gate < 1.0:
+            is_image = image_block_ids.ge(0)
+            edges = fused & ~is_image[:, None, :, None] & is_image[:, None, None, :]
+            text_image_bias = (edges, math.log(gate))
         # Training-throughput route (trainer.flex_attention): sparse BlockMasks
         # paired with the dense masks they reproduce; sdpa_xmodal_forward uses
         # one only while its dense partner is the layer's live override.
@@ -2792,8 +2808,11 @@ def install_xmodal_masks(
             delayed = in_transplant and idx < fusion_start - 1
             layer.self_attn._xmodal_mask = isolated if delayed else fused if in_transplant else None
             layer.self_attn._xmodal_blocked_image_keys = image_block_ids.ge(0) if delayed else None
+            gated = text_image_bias if in_transplant and not delayed else None
+            layer.self_attn._xmodal_text_image_bias = gated
+            # A BlockMask cannot carry the additive gate, so gated layers stay dense.
             layer.self_attn._xmodal_block_mask = (
-                isolated_flex if delayed else fused_flex if in_transplant else None
+                isolated_flex if delayed else fused_flex if in_transplant and gated is None else None
             )
         return base
     if mode == "reader_bottleneck":
@@ -10303,6 +10322,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 layer.self_attn._xmodal_mask = None
                 layer.self_attn._xmodal_blocked_image_keys = None
                 layer.self_attn._xmodal_block_mask = None
+                layer.self_attn._xmodal_text_image_bias = None
         # Text->image generation path (spec 2026-06-20): a generation batch
         # carries clean target image patches. Route to the flow-matching
         # forward (no text CE, no autoregressive image->text splice).
@@ -12284,6 +12304,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 if getattr(layer.self_attn, "_xmodal_mask", None) is not None:
                     layer.self_attn._xmodal_mask = None
                 layer.self_attn._xmodal_blocked_image_keys = None
+                layer.self_attn._xmodal_text_image_bias = None
             self._xmodal_gen_mask = None
             self._ve_gen_mask = None
             self._set_visual_mask(None)

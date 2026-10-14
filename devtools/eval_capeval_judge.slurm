@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=capeval-judge
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=04:00:00
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/capeval/logs/judge-%x-%j.out
-# The judge only calls the Azure OpenAI API, so it asks for no GPU: on Tillicum a GPU-less
-# job runs on the default partition and bills no GPU hours. On a cluster whose partitions
-# require a GPU, add one on the sbatch line (Tillicum: -p gpu-h200-mig --gpus=1, a MIG slice).
-# Stdout and stderr share the --output log; pass --output on another cluster.
+# CAPEval judging of one captions file through the Azure OpenAI deployment in the runner
+# secrets. It only calls the API, so it asks for no GPU; submit it with the profile's
+# API shape (on a cluster whose partitions all require a GPU, that shape names the
+# smallest one):
+#   CAPTIONS=<eval dir>/capeval-captions.json MODEL_NAME=<id>-<arm> OUTPUT_DIR=<eval dir>/judge \
+#     devtools/submit.sh api devtools/eval_capeval_judge.slurm
+# LIMIT=<n> judges only the first n captions, for a smoke run.
 
 set -euo pipefail
 
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
 BENCHMARK_ROOT=$VLM_BENCHMARKS/CAPEval
 CAPTIONS=${CAPTIONS:?set CAPTIONS}
@@ -27,10 +27,11 @@ cd "$REPO"
 source "$VLM_VENV/bin/activate"
 vlm_load_secrets AZURE_OPENAI_ENDPOINT AZURE_OPENAI_API_KEY AZURE_OPENAI_DEPLOYMENT AZURE_OPENAI_API_VERSION
 JUDGE_MODEL=${CAPARENA_JUDGE_MODEL:-}
-mkdir -p "$OUTPUT_DIR" "$VLM_RUNS_ROOT/capeval/logs"
+mkdir -p "$OUTPUT_DIR"
 
 echo "node=$(hostname) job=${SLURM_JOB_ID} model=$MODEL_NAME start=$(date --iso-8601=seconds)"
 JUDGE_ARGS=()
+[[ -z "${LIMIT:-}" ]] || JUDGE_ARGS+=(--limit "$LIMIT")
 if [[ -n "$JUDGE_MODEL" ]]; then
   JUDGE_ARGS+=(--judge-model "$JUDGE_MODEL")
 fi

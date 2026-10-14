@@ -91,12 +91,13 @@ def test_external_launcher_defaults_to_a_fresh_run_and_wandb_id():
 @pytest.mark.parametrize(
     "name,variable",
     [
-        ("train_direct_caption.slurm", "DIRECT_CAPTION_ROOT"),
+        ("train_direct_caption_fp32.slurm", "DIRECT_CAPTION_ROOT"),
+        ("train_read_shock_control.slurm", "READ_SHOCK_ROOT"),
         ("train_precision_control.slurm", "PRECISION_CONTROL_ROOT"),
     ],
 )
 def test_campaign_launchers_require_an_explicit_root(name, variable):
-    """Both launchers hard-coded the root of finished campaigns, so a relaunch
+    """These launchers hard-coded the root of finished campaigns, so a relaunch
     resumed (and overwrote) a finished run instead of starting afresh."""
     source = (DEVTOOLS / name).read_text()
     root = re.search(r"^ROOT=.*$", source, re.MULTILINE).group(0)
@@ -152,7 +153,8 @@ def test_launchers_record_commit_dirty_state_and_environment(tmp_path):
     or environment, and the precision launcher no dirty state."""
     for name in (
         "arm_e_encoder_caption.slurm",
-        "train_direct_caption.slurm",
+        "train_direct_caption_fp32.slurm",
+        "train_read_shock_control.slurm",
         "train_precision_control.slurm",
         "eval_precision_control.slurm",
         "stage1_imagenet_visual_copy.slurm",
@@ -236,3 +238,96 @@ def test_the_template_profile_defines_what_tillicum_defines():
     assert {"VLM_SBATCH_TRAIN", "VLM_SBATCH_EVAL", "VLM_SBATCH_API"} <= tillicum
     for shape in ("TRAIN", "EVAL", "API"):
         assert f"$VLM_SBATCH_{shape}" in template, shape
+
+
+# Launchers converted to run on any cluster with a profile: every launcher a spec names
+# (found below) plus these, which docs/clusters/data.md once listed as Tillicum-only.
+PORTABLE = {
+    "benchmark_data_loader.slurm",
+    "caption_direction_validation.slurm",
+    "caption_fact_attentive.slurm",
+    "caption_fact_path.slurm",
+    "caption_same_fact_diagnostic.slurm",
+    "check_egress.slurm",
+    "eval_capeval_judge_all.slurm",
+    "paper_heldout_eval.slurm",
+    "s2_bench_eval.slurm",
+}
+# Slurm options only a cluster profile can know; a launcher's own #SBATCH line for one of
+# them is rejected or wrong on every other cluster, and the profile cannot remove it.
+CLUSTER_OPTIONS = {"--account", "--partition", "--qos", "--output", "--error", "--gres"}
+
+
+def _spec_launchers():
+    """Every devtools/*.slurm that an experiment spec names."""
+    names = set()
+    for spec in (DEVTOOLS.parent / "experiments").glob("*/README.md"):
+        names |= set(re.findall(r"devtools/([A-Za-z0-9_.-]+\.slurm)", spec.read_text()))
+    return names
+
+
+def test_every_launcher_a_spec_names_is_in_the_repository():
+    named = _spec_launchers()
+    assert {"train_precision_control.slurm", "train_read_shock_control.slurm"} <= named
+    assert sorted(name for name in named if not (DEVTOOLS / name).is_file()) == []
+
+
+@pytest.mark.parametrize("name", sorted(_spec_launchers() | PORTABLE))
+def test_portable_launchers_take_everything_cluster_specific_from_the_profile(name):
+    text = (DEVTOOLS / name).read_text()
+    for path in ("/gpfs/", "/mmfs", "gscratch", "/scratch/"):
+        assert path not in text, (name, path)
+    sbatch = dict(re.findall(r"^#SBATCH (--[a-z-]+)(?:[= ](\S+))?", text, re.MULTILINE))
+    assert not CLUSTER_OPTIONS & set(sbatch), name
+    assert re.fullmatch(r"\d+", sbatch.get("--gpus", "0")), (name, sbatch["--gpus"])
+    repo = re.search(r"^REPO=.*$", text, re.MULTILINE)
+    assert repo is not None and "SLURM_SUBMIT_DIR" in repo.group(0), name
+    assert 'source "$REPO/devtools/cluster_env.sh"' in text, name
+    assert ".venv/" not in text, name
+
+
+SUBMIT = DEVTOOLS / "submit.sh"
+
+
+def _submit(tmp_path, *args, **env):
+    """Run devtools/submit.sh with a fake sbatch that prints its argv and MSC_CACHE_DIR."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir(exist_ok=True)
+    fake = bin_dir / "sbatch"
+    fake.write_text('#!/bin/bash\nprintf "%s\\n" "$@"; echo "MSC_CACHE_DIR=${MSC_CACHE_DIR:-}"\n')
+    fake.chmod(0o755)
+    full = {
+        "PATH": f"{bin_dir}:/usr/bin:/bin",
+        "HOME": str(tmp_path),
+        "VLM_RUNS_ROOT": str(tmp_path / "runs"),
+        **env,
+    }
+    return subprocess.run(
+        ["bash", str(SUBMIT), *args], env=full, capture_output=True, text=True, check=False
+    )
+
+
+def test_submit_adds_the_profile_shape_and_a_log_directory_before_the_callers_options(tmp_path):
+    result = _submit(tmp_path, "eval", "--qos=debug", "devtools/eval_precision_control.slurm", "a", "b")
+    assert result.returncode == 0, result.stderr
+    argv = result.stdout.splitlines()
+    profile = "--account=video --qos=normal --partition=gpu-h200-mig --gpus=1".split()
+    assert argv[: len(profile)] == profile
+    log = f"--output={tmp_path}/runs/logs/%x-%j.out"
+    assert argv.index(log) < argv.index("--qos=debug") < argv.index("devtools/eval_precision_control.slurm")
+    assert argv[-3:] == ["a", "b", "MSC_CACHE_DIR="]
+    assert (tmp_path / "runs/logs").is_dir()
+    assert f"REPO={DEVTOOLS.parent}" in result.stderr
+
+
+def test_submit_keeps_a_callers_log_and_rejects_unknown_shapes(tmp_path):
+    own = _submit(tmp_path, "train", "--output=/x/%j.out", "devtools/train_precision_control.slurm")
+    assert own.returncode == 0, own.stderr
+    assert not any(a.startswith("--output=") and a != "--output=/x/%j.out" for a in own.stdout.split())
+    # Options after the launcher are its own arguments, not sbatch's.
+    late = _submit(tmp_path, "api", "devtools/eval_capeval_judge.slurm", "-o", "x")
+    assert f"--output={tmp_path}/runs/logs/%x-%j.out" in late.stdout.split()
+    chosen = _submit(tmp_path, "api", "devtools/check_egress.slurm", MSC_CACHE_DIR="/fast/cache")
+    assert chosen.stdout.splitlines()[-1] == "MSC_CACHE_DIR=/fast/cache"
+    bad = _submit(tmp_path, "gpu", "devtools/check_egress.slurm")
+    assert bad.returncode == 2 and "usage" in bad.stderr

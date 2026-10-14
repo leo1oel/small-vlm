@@ -74,6 +74,7 @@ visual-FFN expert, visual-prefix and text->image generation arms.
 
 import copy
 import logging
+import math
 import os
 from typing import Any
 

@@ -11,7 +11,7 @@ branch:
 # Scout worktree commit (scratch, not on main): main's rich-markup fix on top of the scout's gate-schedule launcher.
 commit: 9ed802854f74d22bac1e92c3588f8417d4105b21
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
-launcher: devtools/train_read_shock_control.slurm <baseline|delayed|ramp> (at the commit above)
+launcher: devtools/train_read_shock_control.slurm <baseline|delayed|ramp>
 cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/vision-distill-stage1/read-shock-control-20261010
 gpu_budget: 3 jobs x 4 H200 x 8 h, plus MIG scoring and CAPEval (used 26.2 H200 GPU-hours training, 9.3 MIG-slice hours)
@@ -51,27 +51,32 @@ Part 1 checks the initial penalty at scale; Part 2 (this training run) checks wh
 
 | Arm      | Text-to-image gate schedule                                       | Command                                                                                                    |
 | -------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| baseline | open from step 0                                                  | `sbatch devtools/train_read_shock_control.slurm baseline`                                                  |
-| delayed  | 0 for the 681 warmup steps, then 1                                | `sbatch devtools/train_read_shock_control.slurm delayed`                                                   |
-| ramp     | 0 for 681 steps, then a log ramp from 1e-14 to 1 over 1,000 steps | `RAMP_STEPS=1000 RAMP_SHAPE=log RAMP_START_GATE=1e-14 sbatch devtools/train_read_shock_control.slurm ramp` |
+| baseline | open from step 0                                                  | `devtools/submit.sh train devtools/train_read_shock_control.slurm baseline`                                                  |
+| delayed  | 0 for the 681 warmup steps, then 1                                | `devtools/submit.sh train devtools/train_read_shock_control.slurm delayed`                                                   |
+| ramp     | 0 for 681 steps, then a log ramp from 1e-14 to 1 over 1,000 steps | `RAMP_STEPS=1000 RAMP_SHAPE=log RAMP_START_GATE=1e-14 devtools/submit.sh train devtools/train_read_shock_control.slurm ramp` |
 
 All arms use the production config with a complete 10,000-step cosine schedule and the production 681-step linear warmup, the same data, seed and environment; each run directory records its schedule in `read-shock-schedule.json`.
 Milestone checkpoints are kept at 0, 100, 250, 500, 681, 750, 1000, 1500, 2000, 3000, 5000, 7500 and 10000.
 
 The ramp arm was added beyond the planned baseline/delayed pair because a gate sweep on the init showed the image is still harmful at a gate of 1e-10, so a hard opening after warmup re-creates the full shock.
 
-### Gate code (not on main)
+### Gate code
 
 The schedule needed a per-step gate, because the existing `cross_modal_text_fusion_start_layer` is a static config value capped at 28 layers for this model.
-The scout added it as commit `f84e245` in its own worktree, which was discarded at teardown, so the code exists only in that history and is described here rather than kept.
+The scout added it as commit `f84e245` in its own worktree, and it was ported to `main` on 2026-10-14 together with the launcher, so the experiment can be rerun or extended.
 It is a model-config value `cross_modal_text_image_gate` that the training driver (`devtools/train_read_shock_control.py`) sets before every microbatch from the optimizer step.
 Gate 0 reuses the existing delayed-fusion masks with every layer delayed, gate 1 is the untouched code path, and a gate between 0 and 1 turns the layer's boolean mask into an additive one with `log g` on text-row by image-column edges (`install_xmodal_masks` in `src/vlm/models/modeling_vlm.py`, `sdpa_xmodal_forward` in `src/vlm/models/xmodal_mask.py`).
 Tiny-model checks showed gate 1 equals no gate exactly, gate 0 equals full delayed fusion exactly, and image rows are identical across gates; a 6-step GPU smoke (job 353774) ran forward and backward under bf16 autocast.
-Shipping it as a knob would need the hub template regenerated and those checks turned into tests; the result below gives no reason to.
+Those checks are now `tests/test_read_shock_gate.py`; the gate stays a per-step attribute the driver sets, not a Hydra config key, and the result below gives no reason to use it in the Stage-2 recipe.
 
 ## Run
 
 Environment: venv `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214` (torch 2.14.1, transformers 5.19.0), modules `gcc/13.4.0 cuda/13.0.0`; provenance per job in `<arm>/provenance-<job>.txt`.
+
+The jobs ran from the scout's worktree at `commit`, which no branch keeps.
+`main` carries the same launcher, training driver and scorer made portable: `devtools/train_read_shock_control.slurm` (with `READ_SHOCK_ROOT` set to a new campaign directory and `SMOKE=1` for a 4-step smoke), `devtools/read_shock_score.slurm` with `devtools/read_shock_score.py`, and the gate in the model code.
+The final COCO-1000 and CAPEval evaluation is `devtools/eval_precision_control.slurm` with `MAX_NEW_TOKENS=2048`, which is what the scout's final-eval launcher ran.
+The 256-image eval set is rebuilt from a full local copy of encoder-recap-clean-v1 with `devtools/materialize_caption_eval_set.py --shard-dir $VLM_DATASETS/encoder-recap-clean-v1/shards --output-dir <dir> --num-samples 256 --seed 20261010 --max-shards 64` (docs/clusters/data.md).
 
 ## Expected outputs
 
@@ -126,3 +131,4 @@ W&B: every training run is in group [2026-10-10-read-shock-control](https://wand
 - 2026-10-10: interim image-use scoring at step 7500 (354097-354099); further scoring jobs 354144-354149.
 - 2026-10-10: COCO1000 and CAPEval generation 354139-354141, judge 354270-354272; results recorded.
 - 2026-10-11: offline W&B runs uploaded to project small-vlm (group = id) with `devtools/experiments.py wandb`; run links in `wandb.runs`, key curves in `figures/`.
+- 2026-10-14: the launcher, training driver, scorer, eval-set builder and gate restored on `main` and converted to the cluster profile.

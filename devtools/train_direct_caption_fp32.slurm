@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
+#SBATCH --job-name=direct-caption-fp32
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=500G
-#SBATCH --time=12:00:00
-# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
-# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
+#SBATCH --time=16:00:00
+# Caption-direct Stage-2 training, CE alone or CE + direct SigLIP2 distillation, with fp32
+# master weights (the 2026-10-07-direct-caption-fp32 experiment; main stores trainable
+# parameters in fp32 for every AMP run, and this launcher refuses a run that did not):
+#   DIRECT_CAPTION_ROOT=$VLM_RUNS_ROOT/<id> VLM_EXPERIMENT=<id> VLM_ARM=<ce|distill> \
+#     devtools/submit.sh train devtools/train_direct_caption_fp32.slurm <ce|distill> <smoke|resume-smoke|full>
 set -euo pipefail
-REPO=${REPO:-$SLURM_SUBMIT_DIR}
+REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
 # The campaign root is required: the old hard-coded root holds the finished
 # 2026-09-06 runs, and a full relaunch there resumed and overwrote them.
@@ -39,11 +43,14 @@ export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
-vlm_wandb_env "$ROOT/wandb" "direct-$ARM-$MODE" caption-direct-matched-20260906
+vlm_wandb_env "$ROOT/wandb" "direct-fp32-$ARM-$MODE"
 source "$VLM_VENV/bin/activate"
 source devtools/launcher_provenance.sh
 write_provenance "$OUTPUT"
 torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
   -cn exp-native-direct-caption-full "model.visual_distill.enabled=$DISTILL" \
   "trainer.output_dir=$OUTPUT" "trainer.run_name=$WANDB_NAME" \
-  "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}"
+  "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}" 2>&1 | tee "$OUTPUT/train-${SLURM_JOB_ID}.log"
+# The point of the fp32 rerun: refuse to call a run done unless the trainable parameters
+# were actually promoted to fp32 storage.
+grep -E "AMP parameter storage: promoted [1-9][0-9]* trainable" "$OUTPUT/train-${SLURM_JOB_ID}.log"

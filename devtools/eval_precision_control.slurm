@@ -1,27 +1,29 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=precision-eval
-#SBATCH --partition=gpu-h200-mig
-#SBATCH --account=video
-#SBATCH --qos=normal
-#SBATCH --gres=gpu:1
+#SBATCH --gpus=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=30G
 #SBATCH --time=06:00:00
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/logs/eval-%j.out
+# COCO-1000 held-out scoring, then CAPEval captions (MATH SDPA, greedy), of one checkpoint
+# on one GPU, with checkpoint hashes and environment provenance in OUTPUT_DIR:
+#   devtools/submit.sh eval devtools/eval_precision_control.slurm <checkpoint> <output dir>
+# MAX_NEW_TOKENS (default 1024) is the CAPEval caption cap; LIMIT=<n> scores only the
+# first n COCO-1000 images and CAPEval captions, for a smoke run.
 set -euo pipefail
 CHECKPOINT=${1:?checkpoint path}
 OUTPUT_DIR=${2:?evaluation output directory}
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
 cd "$REPO"
-# VLM_VENV selects the library env; the cluster profile's default on Tillicum is the
-# torch 2.14.1 + transformers 5.19.0 env built from uv.lock. Set
-# VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb for the previous torch 2.12.0 +
-# transformers 5.10.1 env, e.g. to extend a campaign begun on it.
+# VLM_VENV selects the library env, built from uv.lock (the cluster profile's default);
+# a campaign begun on an older env sets VLM_VENV to that env to continue on it.
 source "$VLM_VENV/bin/activate"
 export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled
 export OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+MAX_NEW_TOKENS=${MAX_NEW_TOKENS:-1024}
+LIMIT_ARGS=()
+[[ -z "${LIMIT:-}" ]] || LIMIT_ARGS=(--limit "$LIMIT")
 mkdir -p "$OUTPUT_DIR"
 # Hash every *config.json: native checkpoints carry preprocessor_config.json but
 # external-encoder checkpoints only processor_config.json.
@@ -30,7 +32,7 @@ source devtools/launcher_provenance.sh
 write_provenance "$OUTPUT_DIR"
 python -u devtools/paper_heldout_score.py "$CHECKPOINT" \
   "$VLM_COCO1000" "$OUTPUT_DIR/coco1000.json" \
-  --allow-unverified-overlap
+  --allow-unverified-overlap "${LIMIT_ARGS[@]}"
 # All four captions use the same math backend and the original full-caption
 # protocol, not first-paragraph truncation or a different prompt.
 python -u -c 'import runpy, torch
@@ -39,4 +41,4 @@ with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
   --checkpoint "$CHECKPOINT" \
   --images-dir "$VLM_BENCHMARKS/CAPEval/data/image" \
   --checklist-jsonl "$VLM_BENCHMARKS/CAPEval/data/checklist.jsonl" \
-  --output "$OUTPUT_DIR/capeval-captions.json" --max-new-tokens 1024
+  --output "$OUTPUT_DIR/capeval-captions.json" --max-new-tokens "$MAX_NEW_TOKENS" "${LIMIT_ARGS[@]}"

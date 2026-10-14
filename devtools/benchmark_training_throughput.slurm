@@ -1,22 +1,18 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=throughput-bench
-#SBATCH --partition=gpu-h200
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gpus=h200:4
+#SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=500G
 #SBATCH --time=02:00:00
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/throughput-benchmarks/logs/%j.out
 # Time (and optionally profile) real Stage-2 training steps with the precision-
 # control semantics: the full 22667-step schedule horizon, stopped after STEPS
 # optimizer steps by VLM_SEGMENT_STEPS. Trailing arguments are Hydra overrides,
 # e.g. the trainer throughput flags (docs/training-throughput.md).
 #
-#   REPO=$PWD sbatch devtools/benchmark_training_throughput.slurm <name> <steps> [overrides...]
-#   REPO=$PWD BENCH_PROFILE=28:33 sbatch --gpus=h200:1 --cpus-per-task=8 --mem=125G \
+#   devtools/submit.sh train devtools/benchmark_training_throughput.slurm <name> <steps> [overrides...]
+#   BENCH_PROFILE=28:33 devtools/submit.sh train --gpus=1 --cpus-per-task=8 --mem=125G \
 #     devtools/benchmark_training_throughput.slurm profile 40
 #
 # CONFIG (default: the precision-control control arm), PRECISION (fp32 or
@@ -27,7 +23,7 @@ set -euo pipefail
 NAME=${1:?benchmark name}
 STEPS=${2:?optimizer steps}
 shift 2
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
 ROOT=$VLM_RUNS_ROOT/throughput-benchmarks
 CONFIG=${CONFIG:-exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full}
@@ -35,7 +31,7 @@ PRECISION=${PRECISION:-fp32}
 RUN="$ROOT/$NAME-$SLURM_JOB_ID"
 OUT="$RUN/out"
 CODE="$RUN/code"
-mkdir -p "$OUT" "$CODE" "$ROOT/logs" "$ROOT/cache"
+mkdir -p "$OUT" "$CODE" "$ROOT/cache"
 rsync -a --exclude __pycache__ "$REPO/src" "$REPO/devtools" "$CODE/"
 vlm_load_modules
 source "$VLM_VENV/bin/activate"

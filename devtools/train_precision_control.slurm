@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=precision-control
-#SBATCH --partition=gpu-h200
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gpus=h200:4
+#SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=500G
 #SBATCH --time=24:00:00
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/logs/%j.out
+# Stage-2 caption training of the precision-control arms on 4 GPUs of one node.
+# Submit through the cluster profile, from a checkout at the spec's commit:
+#   PRECISION_CONTROL_ROOT=$VLM_RUNS_ROOT/<id> VLM_EXPERIMENT=<id> VLM_ARM=<arm> \
+#     devtools/submit.sh train devtools/train_precision_control.slurm <control|conditional> <fp32|bf16_legacy> <smoke|resume-check|full>
+# torchrun always starts 4 ranks: the effective batch (8000 tokens x GA 2 x 4 ranks) is
+# part of the experiment, so the job needs exactly 4 GPUs.
 set -euo pipefail
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
 # The campaign root is required: precision-controls-20261006 holds the four
 # finished runs, so a fixed default would resume them instead of starting afresh.
@@ -38,12 +40,10 @@ MAX_STEPS=22667
 cd "$REPO"
 source devtools/run_dir_guard.sh
 guard_run_dir "$OUT" "$MAX_STEPS"
-mkdir -p "$OUT" "$ROOT/logs"
+mkdir -p "$OUT"
 vlm_load_modules
-# VLM_VENV selects the library env; the cluster profile's default on Tillicum is the
-# torch 2.14.1 + transformers 5.19.0 env built from uv.lock. Set
-# VLM_VENV=/gpfs/scrubbed/jiawei/venvs/small-vlm-orb for the previous torch 2.12.0 +
-# transformers 5.10.1 env, e.g. to extend a campaign begun on it.
+# VLM_VENV selects the library env, built from uv.lock (the cluster profile's default);
+# a campaign begun on an older env sets VLM_VENV to that env to continue on it.
 source "$VLM_VENV/bin/activate"
 export PYTHONPATH="$REPO/src:$REPO/devtools" HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false

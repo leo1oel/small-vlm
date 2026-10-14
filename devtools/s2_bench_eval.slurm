@@ -10,34 +10,28 @@
 #
 # Invocation contract (all config is env-in, results-out; NO per-arm flags —
 # the ONLY thing that varies between arms is CKPT):
-#   CKPT=/gscratch/scrubbed/leoym/mdv2-runs/mdv2-ce-s2/checkpoint-11905 \
-#   ARM=mdv2-ce \
-#     sbatch devtools/s2_bench_eval.slurm
+#   CKPT=$VLM_RUNS_ROOT/mdv2-ce-s2/checkpoint-11905 ARM=mdv2-ce \
+#     devtools/submit.sh eval devtools/s2_bench_eval.slurm
 #
 # Optional overrides (default to the pinned campaign config; change ONLY with a
 # firstmate ruling — changing any of these breaks cross-arm comparability):
 #   TASKS          - default "vmcbench,pope,mmvp,mmstar"  (the campaign set)
 #   LIMIT          - default ""  (full set; set e.g. 8 for a smoke run ONLY)
-#   OUT_ROOT       - default <main-checkout>/logs/s2_bench  (raw lmms-eval JSON)
+#   OUT_ROOT       - default $VLM_RUNS_ROOT/s2_bench  (raw lmms-eval JSON)
 #   CAMPAIGN_JSONL - default ${OUT_ROOT}/campaign.jsonl     (normalized rows)
-# For a smoke, redirect OUT_ROOT/CAMPAIGN_JSONL to scratch and override the
-# SLURM logs, so the canonical campaign store is never touched, e.g.:
-#   CKPT=... ARM=... LIMIT=8 OUT_ROOT=/scratch/... CAMPAIGN_JSONL=/scratch/x.jsonl \
-#     sbatch --output=/scratch/smoke_%j.log --error=/scratch/smoke_%j.log \
-#            devtools/s2_bench_eval.slurm
+# For a smoke, redirect OUT_ROOT/CAMPAIGN_JSONL to scratch, so the canonical campaign
+# store is never touched, e.g.:
+#   CKPT=... ARM=... LIMIT=8 OUT_ROOT=$VLM_SCRATCH/s2-smoke CAMPAIGN_JSONL=$VLM_SCRATCH/s2-smoke/x.jsonl \
+#     devtools/submit.sh eval devtools/s2_bench_eval.slurm
 # ============================================================================
 #SBATCH --job-name=s2-bench-eval
-#SBATCH --partition=ckpt-all
-#SBATCH --account=cse-ckpt
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --gpus=l40s:1
+#SBATCH --gpus=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=6:00:00
 #SBATCH --requeue
-#SBATCH --output=/mmfs1/gscratch/krishna/leoym/small-vlm/logs/s2_bench_%j.log
-#SBATCH --error=/mmfs1/gscratch/krishna/leoym/small-vlm/logs/s2_bench_%j.log
 
 set -euo pipefail
 
@@ -49,30 +43,23 @@ LMMS_EVAL_PIN="0.7.2"                           # PIN: exact tag, NOT floating m
 # (see docs/evaluation-harnesses.md for the cached commit).
 # ---------------------------------------------------------------------------
 
-# Resolve the repo root. Under SLURM, BASH_SOURCE points at the SPOOLED copy of
-# this script (/var/spool/slurmd/...), NOT the submission tree, so derive it
-# from SLURM_SUBMIT_DIR (the dir you ran `sbatch` from — the repo root by
-# convention); fall back to the script location for direct (non-SLURM) runs.
-# Override with REPO=... to run against a different checkout.
-if [ -n "${SLURM_SUBMIT_DIR:-}" ]; then
-    REPO="${REPO:-$SLURM_SUBMIT_DIR}"
-else
-    REPO="${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-fi
+# Under SLURM, BASH_SOURCE points at the spooled copy of this script, so REPO comes
+# from the environment (devtools/submit.sh sets it) or the submit directory.
+REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
+source "$REPO/devtools/cluster_env.sh"
 cd "$REPO"
-source .venv/bin/activate
-
-type module &>/dev/null || source /usr/share/lmod/lmod/init/bash
-module load cuda/12.9.1
+vlm_load_modules
+source "$VLM_VENV/bin/activate"
 export DS_SKIP_CUDA_CHECK=1
+export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
-export HF_DATASETS_CACHE=/gscratch/krishna/leoym/hf_cache/datasets
+export HF_DATASETS_CACHE=${HF_DATASETS_CACHE:-$VLM_HF_HOME/datasets}
 # lmms-eval silently redirects HF_DATASETS_CACHE to node-local scratch when it
 # detects a remote (GPFS) filesystem ("file-lock safety"), which is empty on
 # compute nodes and breaks offline runs. LMMS_EVAL_DATASETS_CACHE is its
 # explicit, unconditional override.
-export LMMS_EVAL_DATASETS_CACHE=/gscratch/krishna/leoym/hf_cache/datasets
+export LMMS_EVAL_DATASETS_CACHE=$HF_DATASETS_CACHE
 
 CKPT="${CKPT:?set CKPT to a finished S1->S2 checkpoint dir}"
 [[ "${CKPT}" = /* ]] || CKPT="${REPO}/${CKPT}"
@@ -80,7 +67,7 @@ ARM="${ARM:-$(basename "$(dirname "${CKPT}")")}"   # arm label = parent dir name
 STEP="$(basename "${CKPT}" | sed 's/checkpoint-//')"
 TASKS="${TASKS:-${CAMPAIGN_TASKS}}"
 LIMIT="${LIMIT:-}"
-OUT_ROOT="${OUT_ROOT:-/mmfs1/gscratch/krishna/leoym/small-vlm/logs/s2_bench}"
+OUT_ROOT="${OUT_ROOT:-$VLM_RUNS_ROOT/s2_bench}"
 CAMPAIGN_JSONL="${CAMPAIGN_JSONL:-${OUT_ROOT}/campaign.jsonl}"
 OUT="${OUT_ROOT}/${ARM}__checkpoint-${STEP}"
 mkdir -p "${OUT}" "$(dirname "${CAMPAIGN_JSONL}")"

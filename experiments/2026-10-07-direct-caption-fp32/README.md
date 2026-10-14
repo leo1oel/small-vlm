@@ -8,10 +8,10 @@ question: With fp32 master weights, does adding direct SigLIP2 distillation to c
 pr:
 linear: SMA-7
 branch:
-# Frozen copy at /gpfs/scrubbed/jiawei/small-vlm-direct-fp32-20261007 plus its untracked devtools/train_direct_caption_fp32.slurm.
+# Ran from a frozen copy at this commit with an untracked launcher, since restored on main as devtools/train_direct_caption_fp32.slurm (Run section).
 commit: dd52004fd17cd121c37e6c73524645998b0882ce
 config: exp-native-direct-caption-full
-launcher: devtools/train_direct_caption_fp32.slurm <ce|distill> full (in the frozen copy)
+launcher: devtools/train_direct_caption_fp32.slurm <ce|distill> full
 cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007
 gpu_budget: 2 jobs x 4 H200 x 4 h, plus 8 MIG eval and judge jobs
@@ -49,14 +49,15 @@ That pair used legacy bf16 updates, so the question is whether the conclusion su
 
 | Arm     | What differs                         | Command                                                        |
 | ------- | ------------------------------------ | -------------------------------------------------------------- |
-| ce      | `model.visual_distill.enabled=false` | `sbatch devtools/train_direct_caption_fp32.slurm ce full`      |
-| distill | `model.visual_distill.enabled=true`  | `sbatch devtools/train_direct_caption_fp32.slurm distill full` |
+| ce      | `model.visual_distill.enabled=false` | `devtools/submit.sh train devtools/train_direct_caption_fp32.slurm ce full`      |
+| distill | `model.visual_distill.enabled=true`  | `devtools/submit.sh train devtools/train_direct_caption_fp32.slurm distill full` |
 
 Same config, data, schedule and seed as the bf16 pair; the only intended change is fp32 storage of trainable parameters, which the launcher checks in the training log before it exits successfully.
 
 ## Run
 
-Both arms ran from the frozen copy `/gpfs/scrubbed/jiawei/small-vlm-direct-fp32-20261007` at `dd52004` so they executed the same code; the launcher is untracked in that copy and is a variant of `devtools/train_direct_caption.slurm`.
+Both arms ran from the frozen copy `/gpfs/scrubbed/jiawei/small-vlm-direct-fp32-20261007` at `dd52004` so they executed the same code, with a launcher that was untracked in that copy.
+`devtools/train_direct_caption_fp32.slurm` on `main` is that launcher made portable (cluster profile, `DIRECT_CAPTION_ROOT`, `submit.sh`); it keeps its fp32-promotion check, and `main` stores trainable parameters in fp32 for every AMP run, so it reruns this experiment with `DIRECT_CAPTION_ROOT=$VLM_RUNS_ROOT/<new id>`.
 Smoke jobs 349341 and 349342 passed before the full runs.
 
 ## Expected outputs
@@ -95,3 +96,4 @@ W&B: every training run is in group [2026-10-07-direct-caption-fp32](https://wan
 - 2026-10-09: the first evaluations (352381/352383) failed in the COCO-1000 scorer assert; CAPEval-only reruns 352385-352388 (1024) and 352446-352449 (2048) completed.
 - 2026-10-10: backfilled into the registry.
 - 2026-10-11: offline W&B runs uploaded to project small-vlm (group = id) with `devtools/experiments.py wandb`; run links in `wandb.runs`, key curves in `figures/`.
+- 2026-10-14: the frozen copy's launcher restored on `main` as `devtools/train_direct_caption_fp32.slurm` (replacing `train_direct_caption.slurm`), converted to the cluster profile.
