@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-capeval-rejudge-2048
 title: "[P0] P0.2 Re-judge fp32 captions three times and regenerate the precision controls at 2048"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-12
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-12-2026-10-14-p0-capeval-rejudge-2048
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 9f1627ae2caf01ea1e1501c66cf2fff8d0ffed96
 config: none (existing checkpoints)
 launcher: experiments/2026-10-14-p0-capeval-rejudge-2048/run.sh (devtools/eval_tier_a.sh per regenerated checkpoint; devtools/eval_capeval_judge.slurm, 3 passes, per existing caption set; devtools/eval_stats.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
