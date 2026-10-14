@@ -242,8 +242,17 @@ def test_the_template_profile_defines_what_tillicum_defines():
 
 
 # Launchers converted to run on any cluster with a profile: every launcher a spec names
-# (found below) plus these, which docs/clusters/data.md once listed as Tillicum-only.
+# (found below), the ones docs/clusters/data.md once listed as Tillicum-only, and the
+# distillation launchers of its Distillation section.
 PORTABLE = {
+    "e1234_caption_completion.slurm",
+    "train_caption_distill.slurm",
+    "train_conditional_kv_interface.slurm",
+    "train_final_token_kd.slurm",
+    "train_joint_read_aware.slurm",
+    "train_read_aware_q_reallocation.slurm",
+    "stage1_layer_target_ablations.slurm",
+    *(p.name for p in (Path(__file__).resolve().parents[1] / "devtools").glob("stage1_imagenet_*.slurm")),
     "benchmark_data_loader.slurm",
     "caption_direction_validation.slurm",
     "caption_fact_attentive.slurm",

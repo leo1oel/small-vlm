@@ -141,9 +141,14 @@ Run these on a login or transfer node, since they only download:
 
 ```bash
 source devtools/clusters/$VLM_CLUSTER.sh
-# The two Hugging Face models of every current Stage-2 run, at the pinned revisions (public, ~6 GB)
-HF_HOME=$VLM_HF_HOME uv run --no-sync hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca
-HF_HOME=$VLM_HF_HOME uv run --no-sync hf download google/siglip2-so400m-patch16-naflex --revision cc24074f717b612951c2dead130904ab9b65a81e
+# The two Hugging Face models of every current Stage-2 run, at the pinned revisions (public, ~6 GB);
+# runs load them offline through refs/main, which a download by commit does not write
+for spec in Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca \
+  google/siglip2-so400m-patch16-naflex@cc24074f717b612951c2dead130904ab9b65a81e; do
+  repo=${spec%@*} sha=${spec#*@} cache=$VLM_HF_HOME/hub/models--${repo//\//--}
+  HF_HOME=$VLM_HF_HOME uv run --no-sync hf download "$repo" --revision "$sha" --max-workers 1
+  mkdir -p "$cache/refs" && printf %s "$sha" > "$cache/refs/main"
+done
 # CAPEval (public GitHub, 238 MB)
 git clone https://github.com/liuzhipenggg/CAPEval "$VLM_BENCHMARKS/CAPEval" && git -C "$VLM_BENCHMARKS/CAPEval" checkout 4097b9c8f246609b426f14791caf9f74e7e44657
 # The ARM-E Stage-1 checkpoint and COCO-1000 from Azure, each file checked by sha256 (2.6 GB)

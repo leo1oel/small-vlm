@@ -12,11 +12,11 @@
 #                          plus final-layer continued Stage-1 retention
 #   visual-credit-control  the matched control: uniform CE plus the same retention
 #   reverse-native         alternating CE and caption-to-native-L28 alignment
-# Account, partition, QOS and the log path come from the sbatch line, normally
-# $VLM_SBATCH_TRAIN from the cluster profile plus --output; nothing here is Tillicum's.
+# Account, partition, QOS and the log path come from the cluster profile through
+# devtools/submit.sh train; nothing here is Tillicum's.
 #
-#   REPO=$PWD CAPTION_DISTILL_ROOT=<new campaign dir> sbatch $VLM_SBATCH_TRAIN \
-#     --output=<dir>/%j.out devtools/train_caption_distill.slurm <arm> <smoke|full> [hydra overrides]
+#   CAPTION_DISTILL_ROOT=<new campaign dir> devtools/submit.sh train \
+#     devtools/train_caption_distill.slurm <arm> <smoke|full> [hydra overrides]
 #
 # full trains on exactly 4 GPUs, the effective batch the recipes were run with. smoke stops
 # after 4 optimizer steps of the full schedule, saves, and runs on however many GPUs the job

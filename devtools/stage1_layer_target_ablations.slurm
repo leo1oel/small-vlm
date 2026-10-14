@@ -6,8 +6,8 @@
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=256G
 #SBATCH --time=10:00:00
-# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
-# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
+# Account, partition, QOS and the log path come from the cluster profile through
+# devtools/submit.sh train (docs/clusters/TEMPLATE.md).
 set -euo pipefail
 
 ARM=${1:?intermediate-only|final-target|baseline}

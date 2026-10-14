@@ -9,8 +9,8 @@
 #SBATCH --time=12:00:00
 #SBATCH --signal=B:USR1@300
 #SBATCH --open-mode=append
-# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
-# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
+# Account, partition, QOS and the log path come from the cluster profile through
+# devtools/submit.sh train (docs/clusters/TEMPLATE.md).
 
 set -euo pipefail
 
