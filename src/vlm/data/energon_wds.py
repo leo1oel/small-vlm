@@ -47,7 +47,6 @@ from .energon_dataset import (
     VLMBucketedChatTaskEncoder,
     VLMChatTaskEncoder,
     VLMGenTaskEncoder,
-    WorkerConfig,
     _check_distributed_consistency,
     _require_credentials,
     _streaming_import_error,
