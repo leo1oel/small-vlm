@@ -119,12 +119,14 @@ It reports how many secrets it exported, or which one is missing, and never prin
 ### 8. Smoke the GPU and measure egress
 
 ```bash
-devtools/submit.sh eval --time=00:10:00 --wrap "nvidia-smi --query-gpu=name,driver_version --format=csv; \
+devtools/submit.sh eval --time=00:10:00 --job-name=cuda-smoke --wrap "source devtools/cluster_env.sh && vlm_load_modules && nvcc --version | tail -1; \
+  nvidia-smi --query-gpu=name,driver_version --format=csv; \
   $VLM_VENV/bin/python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.get_device_name(0))'"
 devtools/submit.sh eval devtools/check_egress.slurm
 ```
 
-The first job must print `True` and the GPU model; the second ends with one line per service, read with `tail -3 $VLM_RUNS_ROOT/logs/egress-<job>.out`.
+The first job (`$VLM_RUNS_ROOT/logs/cuda-smoke-<job>.out`) must load the profile's modules without an error, print the `nvcc` version (DeepSpeed's import needs one), and print `True` and the GPU model; if `module load` fails in the job although it works in your shell, the batch shell lacks your cluster's module setup, so make `VLM_MODULE_INIT` the script that sets it up or export `MODULEPATH` in the profile.
+The second ends with one line per service, read with `tail -3 $VLM_RUNS_ROOT/logs/egress-<job>.out`.
 Run `check_egress.slurm` again with the `train` shape (`devtools/submit.sh train --gpus=1 --cpus-per-task=1 --mem=2G devtools/check_egress.slurm`) when training runs on other nodes.
 
 - `wandb-egress: reachable` means set `VLM_WANDB_MODE=online` in the profile; otherwise leave `offline`, and step 12 uploads the runs from the login node.
