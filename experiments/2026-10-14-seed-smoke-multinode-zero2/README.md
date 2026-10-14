@@ -7,7 +7,7 @@ owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: On the seed cluster, does a 4B campaign run train for 150 steps on a two-node 16-GPU slice (16 x GA 1 x 4k tokens, DeepSpeed ZeRO-2) and on one 8-GPU node with ZeRO-2, with finite falling losses, every rank present, memory to spare and a step time inside the plan's 4B budget?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/52
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-53
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
