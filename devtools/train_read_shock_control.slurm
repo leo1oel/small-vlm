@@ -15,6 +15,8 @@
 #     devtools/submit.sh train devtools/train_read_shock_control.slurm <baseline|delayed|ramp>
 # The ramp arm also needs RAMP_STEPS and RAMP_SHAPE (the experiment used 1000, log and
 # RAMP_START_GATE=1e-14). SMOKE=1 stops after 4 optimizer steps with the full horizon.
+# NPROC (default 4) is the torchrun rank count; only a smoke may use fewer, for a short
+# QoS that allows one GPU (NPROC=1 with --gpus=1), because the effective batch is per rank.
 set -euo pipefail
 REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
@@ -31,9 +33,13 @@ esac
 CONFIG=exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 OUT="$ROOT/$ARM"
 MAX_STEPS=10000
+NPROC=${NPROC:-4}
 if [[ "${SMOKE:-0}" == 1 ]]; then
   export VLM_SEGMENT_STEPS=4
   OUT="$OUT-smoke"
+elif [[ "$NPROC" != 4 ]]; then
+  echo "a full run needs 4 ranks (NPROC=$NPROC): the effective batch is part of the experiment" >&2
+  exit 2
 fi
 cd "$REPO"
 source devtools/run_dir_guard.sh
@@ -48,7 +54,7 @@ vlm_wandb_env "$OUT" "read-shock-$ARM"
 echo "schedule=${SCHEDULE[*]}" > "$OUT/schedule-${SLURM_JOB_ID}.txt"
 source devtools/launcher_provenance.sh
 write_provenance "$OUT"
-torchrun --standalone --nproc_per_node=4 devtools/train_read_shock_control.py "${SCHEDULE[@]}" \
+torchrun --standalone --nproc_per_node="$NPROC" devtools/train_read_shock_control.py "${SCHEDULE[@]}" \
   -cn "$CONFIG" trainer.output_dir="$OUT" trainer.run_name="$WANDB_NAME" \
   trainer.max_steps="$MAX_STEPS" trainer.warmup_steps=681 trainer.save_steps=1000 \
   "trainer.milestone_save_steps=[0,100,250,500,681,750,1000,1500,2000,3000,5000,7500,10000]" \

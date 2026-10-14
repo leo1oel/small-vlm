@@ -10,8 +10,9 @@
 # Submit through the cluster profile, from a checkout at the spec's commit:
 #   PRECISION_CONTROL_ROOT=$VLM_RUNS_ROOT/<id> VLM_EXPERIMENT=<id> VLM_ARM=<arm> \
 #     devtools/submit.sh train devtools/train_precision_control.slurm <control|conditional> <fp32|bf16_legacy> <smoke|resume-check|full>
-# torchrun always starts 4 ranks: the effective batch (8000 tokens x GA 2 x 4 ranks) is
-# part of the experiment, so the job needs exactly 4 GPUs.
+# The effective batch (8000 tokens x GA 2 x 4 ranks) is part of the experiment, so a full
+# run needs exactly 4 GPUs. NPROC (default 4) is the torchrun rank count; only smoke and
+# resume-check may use fewer, for a short QoS that allows one GPU (NPROC=1 --gpus=1).
 set -euo pipefail
 REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
@@ -36,6 +37,11 @@ case "$MODE" in
   *) exit 2 ;;
 esac
 OUT="$ROOT/$ARM/$PRECISION/$MODE"
+NPROC=${NPROC:-4}
+if [[ "$MODE" == full && "$NPROC" != 4 ]]; then
+  echo "a full run needs 4 ranks (NPROC=$NPROC): the effective batch is part of the experiment" >&2
+  exit 2
+fi
 MAX_STEPS=22667
 cd "$REPO"
 source devtools/run_dir_guard.sh
@@ -55,7 +61,7 @@ sha256sum src/vlm/models/modeling_vlm.py src/vlm/models/image_processing_raw.py 
   devtools/train_precision_control.py > "$OUT/source-sha256-${SLURM_JOB_ID}.txt"
 source devtools/launcher_provenance.sh
 write_provenance "$OUT"
-torchrun --standalone --nproc_per_node=4 devtools/train_precision_control.py \
+torchrun --standalone --nproc_per_node="$NPROC" devtools/train_precision_control.py \
   --parameter-storage "$PRECISION" -cn "$CONFIG" \
   trainer.output_dir="$OUT" trainer.run_name="$WANDB_NAME" \
   trainer.max_steps="$MAX_STEPS" trainer.save_steps="$SAVE" "trainer.milestone_save_steps=$MILESTONES" \

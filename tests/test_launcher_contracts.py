@@ -367,3 +367,43 @@ def test_streaming_profiles_get_the_small_cache_lines_and_a_scratch_cache():
     streaming = run(VLM_RECAP_WDS="yiming/encoder-recap-clean-v1")
     assert streaming[0] == f"{DEVTOOLS.parent}/src/vlm/data/msc_config_wds.yaml"
     assert run(VLM_RECAP_WDS="/local/copy")[0] == "none"
+
+
+@pytest.mark.parametrize(
+    "name,smoke,full",
+    [
+        ("train_precision_control.slurm", ["control", "fp32", "smoke"], ["control", "fp32", "full"]),
+        ("train_direct_caption_fp32.slurm", ["ce", "smoke"], ["ce", "full"]),
+        ("train_read_shock_control.slurm", ["baseline"], ["baseline"]),
+    ],
+)
+def test_only_a_smoke_may_train_on_fewer_than_four_ranks(tmp_path, name, smoke, full):
+    """A short QoS may allow one GPU, so a smoke can run one rank, but the effective batch
+    is part of the experiment, so a full run refuses any other rank count."""
+    text = (DEVTOOLS / name).read_text()
+    assert '--nproc_per_node="$NPROC"' in text and "--nproc_per_node=4" not in text
+    # Run the launcher up to its rank check, with everything after it stubbed out.
+    head = text[: text.index("cd \"$REPO\"")]
+    head = head.replace('source "$REPO/devtools/cluster_env.sh"', "")
+    env = {
+        "PATH": "/usr/bin:/bin",
+        "PRECISION_CONTROL_ROOT": str(tmp_path),
+        "DIRECT_CAPTION_ROOT": str(tmp_path),
+        "READ_SHOCK_ROOT": str(tmp_path),
+    }
+
+    def run(args, **extra):
+        script = head + 'echo "nproc=$NPROC"\n'
+        return subprocess.run(
+            ["bash", "-c", script, name, *args],
+            env={**env, **extra},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    smoke_env = {"SMOKE": "1"} if name.startswith("train_read_shock") else {}
+    assert run(smoke, NPROC="1", **smoke_env).stdout.strip() == "nproc=1"
+    refused = run(full, NPROC="1")
+    assert refused.returncode == 2 and "needs 4 ranks" in refused.stderr
+    assert run(full).stdout.strip() == "nproc=4"

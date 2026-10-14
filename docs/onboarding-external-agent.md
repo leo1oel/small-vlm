@@ -171,6 +171,7 @@ CAPTIONS=$SMOKE/eval/capeval-captions.json MODEL_NAME=$ID-smoke OUTPUT_DIR=$SMOK
   devtools/submit.sh api --parsable --time=00:20:00 --dependency=afterok:$EVAL devtools/eval_capeval_judge.slurm
 ```
 
+A short QoS (for example `--qos=debug`) often allows only one GPU and a few CPUs per job: then run the training smoke on one rank with `NPROC=1` and `--gpus=1` plus the QoS's CPU and memory caps (for example `--cpus-per-task=8 --mem=200G`), which only the smoke modes accept, since a full run's effective batch needs 4 ranks.
 The logs are `$SMOKE/logs/<job name>-<job id>.out`; the progress bar uses carriage returns, so read one with `tail -c 2000 <log> | tr '\r' '\n'`.
 Put the job ids and a few log lines (the four losses, the COCO-1000 and judge summaries) in the spec's Run section and Log, commit and push, and comment on the PR that the smoke passed and the experiment is ready for approval.
 If the PR already carries `exp:approved` but your profile commit came after the approved head, say so in that comment, since the approval covers a head without your profile and the captain has to approve again.

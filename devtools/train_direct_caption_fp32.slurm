@@ -11,6 +11,8 @@
 # parameters in fp32 for every AMP run, and this launcher refuses a run that did not):
 #   DIRECT_CAPTION_ROOT=$VLM_RUNS_ROOT/<id> VLM_EXPERIMENT=<id> VLM_ARM=<ce|distill> \
 #     devtools/submit.sh train devtools/train_direct_caption_fp32.slurm <ce|distill> <smoke|resume-smoke|full>
+# NPROC (default 4) is the torchrun rank count; only a smoke may use fewer, for a short
+# QoS that allows one GPU (NPROC=1 with --gpus=1), because the effective batch is per rank.
 set -euo pipefail
 REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
@@ -32,6 +34,11 @@ case "$MODE" in
   *) exit 2 ;;
 esac
 OUTPUT="$ROOT/$ARM/$MODE"
+NPROC=${NPROC:-4}
+if [[ "$MODE" == full && "$NPROC" != 4 ]]; then
+  echo "a full run needs 4 ranks (NPROC=$NPROC): the effective batch is part of the experiment" >&2
+  exit 2
+fi
 if [[ "$MODE" != full ]]; then OUTPUT="$OUTPUT-matched"; fi
 cd "$REPO"
 source devtools/run_dir_guard.sh
@@ -47,7 +54,7 @@ vlm_wandb_env "$ROOT/wandb" "direct-fp32-$ARM-$MODE"
 source "$VLM_VENV/bin/activate"
 source devtools/launcher_provenance.sh
 write_provenance "$OUTPUT"
-torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py \
+torchrun --standalone --nproc_per_node="$NPROC" devtools/run_vlm_with_sdpa_backend.py \
   -cn exp-native-direct-caption-full "model.visual_distill.enabled=$DISTILL" \
   "trainer.output_dir=$OUTPUT" "trainer.run_name=$WANDB_NAME" \
   "hydra.run.dir=$OUTPUT/hydra" "${OVERRIDES[@]}" 2>&1 | tee "$OUTPUT/train-${SLURM_JOB_ID}.log"
