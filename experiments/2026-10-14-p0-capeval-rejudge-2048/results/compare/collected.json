@@ -1,0 +1,15 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/compare",
+  "host": "tillicum-login01",
+  "collected": "2026-10-14T20:25:20+00:00",
+  "files": {
+    "R7.json": {
+      "sha256": "ec7e1e7a0817c7958575eb37a00133d399f99b3f422b02f3dee91dcd939069d0",
+      "bytes": 824
+    },
+    "S1-reader-1024.json": {
+      "sha256": "4782baf07739ef1ca0974937f378072ae640b417f22884bfafdab58779fc72b7",
+      "bytes": 823
+    }
+  }
+}

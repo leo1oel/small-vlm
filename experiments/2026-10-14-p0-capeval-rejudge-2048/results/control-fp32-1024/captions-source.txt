@@ -1,0 +1,1 @@
+/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/control/fp32/eval/capeval-captions.json
