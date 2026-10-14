@@ -1,0 +1,41 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-speedup/runs/V1-new300-354164/out/checkpoint-300",
+  "files": {
+    "config.json": [
+      16042,
+      1791659151695469000
+    ],
+    "generation_config.json": [
+      214,
+      1791659151695875563
+    ],
+    "model.safetensors": [
+      3096766256,
+      1791659153051021021
+    ],
+    "preprocessor_config.json": [
+      341,
+      1791659153124660686
+    ],
+    "processor_config.json": [
+      437,
+      1791659153124060056
+    ],
+    "tokenizer.json": [
+      11422650,
+      1791659153121768576
+    ],
+    "tokenizer_config.json": [
+      754,
+      1791659153066127493
+    ],
+    "trainer_state.json": [
+      259663,
+      1791659155676147000
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 1024
+  }
+}
