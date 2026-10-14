@@ -26,6 +26,8 @@ Use `: "${VAR:=value}"` for each, as `tillicum.sh` does, so a job can still over
 : "${VLM_BENCHMARKS:=$VLM_SCRATCH/benchmarks}"
 : "${VLM_COCO1000:=$VLM_SCRATCH/benchmarks/paper-heldout-20261002-coco-val1000}"
 : "${VLM_VENV:=$VLM_SCRATCH/venvs/small-vlm}"
+# the tier-B benchmark env (lmms-eval), built by devtools/build_eval_venv.slurm
+: "${VLM_EVAL_VENV:=$VLM_SCRATCH/venvs/small-vlm-eval}"
 : "${VLM_MODULES:=}"     # e.g. "gcc/13 cuda/12.8"; empty when nvcc is already on PATH
 : "${VLM_MODULE_INIT:=}" # the script that defines `module` (and MODULEPATH) in a batch shell
 # online once devtools/check_egress.slurm says wandb-egress: reachable

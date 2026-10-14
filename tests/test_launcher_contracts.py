@@ -269,7 +269,10 @@ PORTABLE = {
     "paper_heldout_eval.slurm",
     "s2_bench_eval.slurm",
     # The campaign evaluation suite (docs/evaluation-harnesses.md).
+    "build_eval_venv.slurm",
+    "eval_imagenet_attentive_probe.slurm",
     "eval_tier_a.slurm",
+    "train_sft_probe.slurm",
 }
 # Slurm options only a cluster profile can know; a launcher's own #SBATCH line for one of
 # them is rejected or wrong on every other cluster, and the profile cannot remove it.
@@ -404,6 +407,7 @@ def test_streaming_profiles_get_the_small_cache_lines_and_a_scratch_cache():
         ),
         ("train_direct_caption_fp32.slurm", ["ce", "smoke"], ["ce", "full"]),
         ("train_read_shock_control.slurm", ["baseline"], ["baseline"]),
+        ("train_sft_probe.slurm", ["cfg", "/ckpt", "smoke"], ["cfg", "/ckpt", "full"]),
     ],
 )
 def test_only_a_smoke_may_train_on_fewer_than_four_ranks(tmp_path, name, smoke, full):
@@ -419,6 +423,8 @@ def test_only_a_smoke_may_train_on_fewer_than_four_ranks(tmp_path, name, smoke, 
         "PRECISION_CONTROL_ROOT": str(tmp_path),
         "DIRECT_CAPTION_ROOT": str(tmp_path),
         "READ_SHOCK_ROOT": str(tmp_path),
+        "SFT_ROOT": str(tmp_path),
+        "SFT_MAX_STEPS": "10",
     }
 
     def run(args, **extra):

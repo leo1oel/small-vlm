@@ -5,13 +5,14 @@ The launchers themselves are indexed in [devtools/README.md](../devtools/README.
 
 ## The campaign suite
 
-The 2026-10 campaign (the "how native are native VLMs" experiments) measures every caption checkpoint and milestone with one command, tier A.
+The 2026-10 campaign (the "how native are native VLMs" experiments) measures every checkpoint with two commands.
+Tier A runs on every caption checkpoint and milestone; tier B runs on the headline arms after an instruct-SFT probe, because caption-trained checkpoints cannot answer questions.
 
 ### Tier A
 
 ```bash
-devtools/eval_tier_a.sh <checkpoint> <eval dir> --name <id>-<arm>   # final checkpoints
-devtools/eval_tier_a.sh <checkpoint> <eval dir> --milestone         # training milestones
+devtools/eval_tier_a.sh <checkpoint> <eval dir> --name <id>-<arm> [--attentive]   # final checkpoints
+devtools/eval_tier_a.sh <checkpoint> <eval dir> --milestone                       # training milestones
 ```
 
 The script submits its jobs through `devtools/submit.sh` with the cluster profile's shapes and prints their ids for the spec's `jobs:` list; extra arguments go to `sbatch` for the GPU jobs (for example `--qos=debug`), `--after <job>` waits for the training job, and `LIMIT=<n>` smokes every measurement on n items.
@@ -27,6 +28,7 @@ Final checkpoints get four jobs:
     `devtools/eval_stats.py summarize <eval dir>`, which writes `tier_a.json` with every measurement and its interval, after the others.
 
 `--milestone` runs one GPU job instead: COCO-1000, ReCap-256, the centroid probe, and the per-layer attention and dispersion of geometry on the first 256 COCO-1000 pairs (the N7 training-dynamics curves: attention mass and image-use gap along training).
+`--attentive` adds the one-epoch ImageNet-1k attentive probe of the image rows after every layer (`devtools/eval_imagenet_attentive_probe.slurm`, the training shape, into `imagenet-attentive-probe/`).
 Bring the results back with `uv run --no-sync python devtools/experiments.py collect <id> <arm> <eval dir>`; the judge's 8 MB `evaluate.jsonl` per pass stays on the cluster, because `collect` keeps the pass's compact `verdicts.jsonl`, which holds every verdict without the judge's reasoning.
 
 What each measurement is:
@@ -41,10 +43,18 @@ What each measurement is:
 | `likelihood/imagenet100_zeroshot.json`          | 1,000 ImageNet validation images of 100 classes (every tenth synset) against `A photo of a {class}.` for all 100 classes                                                                                                                                                                                                                                                                                                                                                              | top-1 of the total caption log-likelihood (and with the gray-image prior subtracted)                                       |
 | `geometry.json`                                 | N3: linear CKA and mutual k-NN between each image layer's pooled image rows (or an external tower's output) and each layer's pooled caption states from a text-only forward, and the FOSCTTM of an unpaired Wasserstein-Procrustes alignment (arXiv 2610.09411); PT5: cosine dispersion ω, effective dimension and norm spread κ of image rows, caption rows and visual messages per layer (arXiv 2610.18598); N7: text-to-image attention mass and message-to-residual RMS per layer | CKA at the reading layers, FOSCTTM, ω and κ against the text rows                                                          |
 | `centroid_probe.json`                           | 100-class nearest-centroid accuracy of the mean image row after every layer (50 train and 50 validation images per class)                                                                                                                                                                                                                                                                                                                                                             | best-layer and last-layer accuracy                                                                                         |
+| `imagenet-attentive-probe/results.json`         | one-epoch ImageNet-1k attentive probe per layer (`--attentive`)                                                                                                                                                                                                                                                                                                                                                                                                                       | per-layer top-1                                                                                                            |
 
 Inputs, all under the profile's roots: COCO-1000 (`VLM_COCO1000`), CAPEval and ReCap-256 (`$VLM_BENCHMARKS/CAPEval`, `$VLM_BENCHMARKS/evalset-recap256`, or `RECAP256`), ImageNet (`VLM_IMAGENET`), and the POPE and SugarCrepe sets that `devtools/materialize_eval_sets.py pope sugarcrepe` builds from public pinned sources into `$VLM_BENCHMARKS` ([clusters/data.md](clusters/data.md#evaluation-sets)).
 Every likelihood score goes through the checkpoint's own plain template, splice, masks and image RoPE, scores every text token but not the caption terminal, and is checked once per run against the model's own training loss (the `validation` field).
 ReCap-256 scores in fp32 as the read-shock scout did, so at 8B it needs a full GPU rather than a MIG slice; submit the GPU jobs with the profile's training partition and `--gpus=1` there.
+
+What it costs, measured on one Tillicum MIG slice (1/7 of an H200) with the 0.6B fp32 precision-control checkpoint on 2026-10-14 (`/gpfs/scrubbed/jiawei/svlm-campaign-eval-code/full/control-fp32`):
+the `scores` job took 63 minutes and 2.5 GB of GPU memory, of which COCO-1000 took 2.5 minutes, ReCap-256 9, the likelihood suite 43 (zero-shot ImageNet-100 27, SugarCrepe 11.5, POPE 4) and geometry with the centroid probe 9.
+It reproduced the audits' numbers for that checkpoint, a caption-token COCO-1000 shuffled gap of 0.734 and a ReCap-256 shuffled gap of +0.250.
+The `captions` job generated about 27 seconds per caption at the 2048 cap in the smoke (the earlier fp32 evaluations measured 50-60 MIG-minutes for COCO-1000 and all 300 captions), and one judge pass of 300 captions takes about 10 minutes of API time.
+A milestone job takes about 15 minutes.
+On that checkpoint the unpaired FOSCTTM stayed near chance (0.44-0.55) while the paired Procrustes FOSCTTM fell from 0.22 at the input rows to 0.017 at the last layer, so read the unpaired score as a coarse comparison between arms, not as an absolute measure.
 
 ### Statistics
 
@@ -61,6 +71,23 @@ uv run --no-sync python devtools/eval_stats.py decide --a <A seed 42> <A seed 43
 `compare` reports B minus A with its interval on every measurement both directories hold.
 `decide` applies the campaign's rule to the headline metrics of two arms with matched seeds: a difference counts when every seed pair's interval excludes zero on the same side and the mean difference exceeds twice the seed spread (the larger within-arm range over seeds); between one and two seed spreads, add a third seed.
 
+### Tier B
+
+```bash
+SFT_ROOT=$VLM_RUNS_ROOT/<id> VLM_EXPERIMENT=<id> VLM_ARM=<arm> \
+  devtools/submit.sh train devtools/train_sft_probe.slurm <stage-2 config> <stage-2 checkpoint> full
+devtools/eval_tier_b.sh <SFT checkpoint> <bench dir> --arm <arm> [--after <SFT job>]
+```
+
+The SFT probe is the same recipe for every arm (report E1.3): one epoch of Honey-Data-1M (Open-Bee, 108 shards, 1,072,111 multi-turn samples, streamed from Azure with the 8 MB cache lines), the Qwen chat template `qwen_2_5`, full fine-tuning from the Stage-2 checkpoint at LR 2e-5 with a cosine schedule and fp32 master weights, on the arm's own Stage-2 config and token budget, because a checkpoint only loads under the config that describes its structure.
+One epoch is `SFT_MAX_STEPS` optimizer steps; run the `smoke` mode first, which trains 20 steps and prints the steps of one epoch from the samples it measured per step.
+On Tillicum the smoke from the 0.6B fp32 direct-caption CE checkpoint (`exp-native-direct-caption-full`, one H200, its 8,000-token budget) took 2.5 minutes and measured 3.7 samples per optimizer step per rank, Honey samples averaging about 1,900 tokens, so one epoch on 4 ranks is about 72,440 steps (`SFT_MAX_STEPS=72440`), about 2B tokens; a MIG slice runs out of memory, since full fine-tuning keeps fp32 weights and Adam state.
+An arm trained with retention keeps its retention term during the probe, because the checkpoint loads only under its own structure and the config refuses a zero continued-distillation weight; the factorial's arms are all CE-only, so their probes train on the chat loss alone.
+
+`eval_tier_b.sh` runs POPE, MMVP, MMStar, VMCBench and CV-Bench (2D and 3D) three times through lmms-eval, with the real images, with gray images and with another item's image (`IMAGE_CONDITION` of `s2_bench_eval.slurm`), and writes `tier_b.json` with each metric per condition and R0, intact minus swapped accuracy, the measure that separated the 1.7B pilot's arms.
+Each condition of the smoke (8 items per task, on that SFT smoke's checkpoint and one MIG slice) took about a minute after loading.
+The jobs run in the separate eval env `VLM_EVAL_VENV`, never in the training env: `devtools/submit.sh api devtools/build_eval_venv.slurm` builds it once per cluster from the `eval` and `cluster` groups of `uv.lock` and an editable lmms-eval v0.7.2 clone, and `devtools/materialize_eval_sets.py hf-cache` downloads the five benchmark datasets at their pinned revisions.
+
 ## Caption evaluation (precision-control era)
 
 The 2026-10 experiments before the campaign compared Stage-2 checkpoints on CAPEval and COCO-1000 with one launcher, which tier A now supersedes.
@@ -73,39 +100,31 @@ A single judge pass moves coverage and precision by about one to two points on i
 
 ## S2 benchmark harness (lmms-eval)
 
-`devtools/s2_bench_eval.slurm` measures a finished chat checkpoint on VMCBench, POPE, MMVP and MMStar through lmms-eval.
+`devtools/s2_bench_eval.slurm` measures a finished chat checkpoint on VMCBench, POPE, MMVP and MMStar through lmms-eval, and on any other lmms-eval task named in `TASKS` (tier B adds `cv_bench_2d,cv_bench_3d`).
 It takes only `CKPT` (and an optional `ARM` label, defaulting to the checkpoint's parent directory), because everything that differs between arms is read from the checkpoint's self-describing `config.json`.
-The task list and full sets are pinned; set `LIMIT=8` and redirect `OUT_ROOT`, `CAMPAIGN_JSONL` and the Slurm log paths for a smoke run.
+The task list and full sets are pinned; set `LIMIT=8` and redirect `OUT_ROOT` and `CAMPAIGN_JSONL` for a smoke run.
+Submit it with `devtools/submit.sh eval`, which supplies the profile's partition, account and log path.
 
-The script still carries Hyak-era settings: the `ckpt-all` partition, the `cse-ckpt` account, an `l40s` GPU, and `/gscratch` / `/mmfs1` paths for logs and the Hugging Face dataset cache.
-Adapt the partition, account, GPU request and paths before running it on Tillicum.
-It derives `REPO` from `SLURM_SUBMIT_DIR`, so submit it from the checkout root.
-
-lmms-eval is pinned to v0.7.2 and installed editable from a source clone at `/gpfs/scrubbed/jiawei/pkgs/lmms-eval` (`[tool.uv.sources]` in `pyproject.toml`), and the script fails when the installed version differs.
+lmms-eval is pinned to v0.7.2, installed editable from a source clone, and the script fails when the installed version differs.
 It must be editable because lmms-eval packages only `*.yaml`, `*.yml`, `*.json` and `*.txt` data files, so any wheel build drops the extensionless `_default_template_yaml` files that the MMStar and MMVP tasks include.
-Set it up once on the eval machine:
-
-```bash
-git clone --branch v0.7.2 https://github.com/EvolvingLMMs-Lab/lmms-eval.git /gpfs/scrubbed/jiawei/pkgs/lmms-eval
-uv sync --no-group dev --group eval
-```
-
-The `eval` group is opt-in and declared as conflicting with `dev` (lmms-eval pins an older wandb), so the eval environment is installed without the dev group.
-A non-frozen `uv sync` re-validates every lock source, including this editable path, and fails wherever the clone is absent; elsewhere, sync from the lock with `uv sync --frozen` or `UV_FROZEN=1`, as CI does.
-The adapter `vlm.inference.lmms_eval.SmallVLM` implements only `generate_until`, which all four tasks use.
+`uv.lock` records the clone at Tillicum's `/gpfs/scrubbed/jiawei/pkgs/lmms-eval` (`[tool.uv.sources]` in `pyproject.toml`), so `uv sync --group eval` works only where that path exists; `devtools/build_eval_venv.slurm` instead installs the locked requirements of the `eval` and `cluster` groups into `VLM_EVAL_VENV` and the clone at `LMMS_EVAL_SRC` (default `$VLM_SCRATCH/pkgs/lmms-eval`, cloned at the tag when absent) on any cluster, and the launcher runs in that env.
+The `eval` group is declared as conflicting with `dev` (lmms-eval pins an older wandb), and a non-frozen `uv sync` re-validates every lock source, including the editable path, and fails wherever the clone is absent; sync the training env from the lock with `uv sync --frozen` or `UV_FROZEN=1`, as CI does.
+The adapter `vlm.inference.lmms_eval.SmallVLM` implements only `generate_until`, which all these tasks use.
 
 The inference contract is fixed for every arm.
 The conversation template comes from `config.conversation_version` and fails loudly if absent, the template owns the system prompt `"You are a helpful assistant."` and task system messages are dropped, decoding uses the task-pinned greedy `generation_kwargs` (do not pass `--gen_kwargs`), and runs use batch size 1, `sdpa` and bf16.
 Training-only features (CapPa, caption dropout, auxiliary objectives, distillation teachers) are inert in `generate()`.
 The cross-modal mask modes and the routed experts, LoRAs and learnable queries do change the inference graph; they are recorded, not normalized away.
+`IMAGE_CONDITION` (the adapter's `image_condition`) replaces every image with a gray image of its size (`blank`) or with the image of the item half the split away, resized to the original's size (`swapped`), and the run goes to `<arm>__checkpoint-<step>__<condition>`.
 
-`devtools/s2_collect.py` appends one row per arm and step to `CAMPAIGN_JSONL` (default `${OUT_ROOT}/campaign.jsonl` in the launcher).
-Each row carries the metric columns (`S2_VMC` and its four subcategories, `MMStar`, `POPE`, `MMVP`, and `im5`, the item-pooled VMCBench accuracy over the MMStar, ChartQA, RealWorldQA, VizWiz and DocVQA source categories), a fingerprint, and a `leaks` list.
+`devtools/s2_collect.py` appends one row per arm, step and image condition to `CAMPAIGN_JSONL` (default `${OUT_ROOT}/campaign.jsonl` in the launcher).
+Each row carries the metric columns (`S2_VMC` and its four subcategories, `MMStar`, `POPE`, `MMVP`, `CVBench_2D`, `CVBench_3D` and their mean `CVBench`, and `im5`, the item-pooled VMCBench accuracy over the MMStar, ChartQA, RealWorldQA, VizWiz and DocVQA source categories), the `image_condition`, a fingerprint, and a `leaks` list.
+`s2_collect.py --r0-from <campaign.jsonl> --arm <arm> --step <step> --output tier_b.json` summarizes one arm's three conditions and R0 per metric.
 The fingerprint (conversation version, cross-modal mask mode and window, CapPa fraction, expert and LoRA routing, learnable queries, distillation method, image position, image token index) is the anti-contamination check: two rows are a clean head-to-head only when their fingerprints match.
 `leaks` names anything that makes a row not comparable, such as an active eval-time cross-modal mask or an lmms-eval version mismatch.
 Pinned offline by `tests/test_s2_collect.py`.
 
-With `HF_HUB_OFFLINE=1` the cached dataset snapshot is the revision pin: MMStar `Lin-Chen/MMStar` at `bc98d668…` (val, 1500 items, metric key `average`), VMCBench `suyc21/VMCBench` at `ac748b6f…` (dev, 1000), POPE `lmms-lab/POPE` at `4db12766…` (test, 9000), and MMVP `lmms-lab-eval/MMVP` at `09a45a5d…` (train, 300).
+With `HF_HUB_OFFLINE=1` the cached dataset snapshot is the revision pin, and `materialize_eval_sets.py hf-cache` points each cached `refs/main` at it: MMStar `Lin-Chen/MMStar` at `bc98d668…` (val, 1500 items, metric key `average`), VMCBench `suyc21/VMCBench` at `ac748b6f…` (dev, 1000), POPE `lmms-lab/POPE` at `4db12766…` (test, 9000), MMVP `lmms-lab-eval/MMVP` at `09a45a5d…` (train, 300), and CV-Bench `nyu-visionx/CV-Bench` at `bc284db5…` (test, 2D and 3D).
 
 ## Stage-1 representation probes
 

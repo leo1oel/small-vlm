@@ -10,6 +10,7 @@
 : "${VLM_BENCHMARKS:=$VLM_SCRATCH/benchmarks}"
 : "${VLM_COCO1000:=/gpfs/projects/krishna/jiaweigu/small-vlm/artifacts/paper-heldout-20261002-coco-val1000}"
 : "${VLM_VENV:=$VLM_SCRATCH/venvs/small-vlm-t214}"
+: "${VLM_EVAL_VENV:=$VLM_SCRATCH/venvs/small-vlm-t214-eval}"
 : "${VLM_MODULES:=gcc/13.4.0 cuda/13.0.0}"
 : "${VLM_MODULE_INIT:=/opt/ohpc/admin/lmod/lmod/init/bash}"
 # Compute nodes reach api.wandb.ai (the W&B probe of devtools/check_egress.slurm on
