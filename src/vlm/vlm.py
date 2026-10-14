@@ -2900,8 +2900,10 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     for box in ("_distill_teacher", "_continued_distill_teacher"):
         for teacher in getattr(model, box, None) or ():
             teacher.set_compute(model.config.teacher_compute)
-    # The CE chunk size train() copies onto the config, known here already so the
-    # teacher checks below also hold on a fresh build (not only on reloads).
+    # The template and CE chunk size train() copies onto the config, known here
+    # already so the teacher checks below also hold on a fresh build (not only on
+    # reloads of a checkpoint whose config carries them).
+    model.config.conversation_version = str(trainer_cfg.version)
     model.config.loss_chunk_size = int(trainer_cfg.loss_chunk_size)
     attach_reverse_native_teacher(model)
     attach_visual_effect_teacher(model, processor)
