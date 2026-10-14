@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-coco1000-caption-token-rederive
 title: "[P0] P0.1 Re-derive the COCO-1000 claims on caption tokens"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-11
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-11-2026-10-14-p0-coco1000-caption-token-rederive
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 0b7f93ca93843c0e910cc09588fb4e1fcb56151c
 config: none (rescoring of existing COCO-1000 outputs)
 launcher: experiments/2026-10-14-p0-coco1000-caption-token-rederive/run.sh (devtools/paper_heldout_eval.slurm, then devtools/coco1000_claims.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
