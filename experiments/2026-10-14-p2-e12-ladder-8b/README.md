@@ -1,0 +1,158 @@
+---
+id: 2026-10-14-p2-e12-ladder-8b
+title: "[P2 · Gate B] E1.2 8B rung of the model x data scaling ladder"
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-campaign-linear)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: At Qwen3-8B, how does the native-minus-encoder gap change with caption data from 0.05M to 5.3M samples, for the prior-free and the best distilled native recipe?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-45
+# Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-45-2026-10-14-p2-e12-ladder-8b
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-<arm>-8b-wsd (TBD-in-code)
+launcher: devtools/train_campaign.slurm <arm> 8b <seed> <full-wsd|cooldown-<D>> (TBD-in-code)
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-14-p2-e12-ladder-8b
+gpu_budget: about 1,300 for the ladder (3 arms x about 430), about 300 for the N-best Stage-1
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# [P2 · Gate B] E1.2 8B rung of the model x data scaling ladder
+
+**Phase 2, gated on Gate B.**
+It stays proposed until the captain has read Phase 1 (both E1.1 sizes and the funded Gate-A items) and chosen N-best, whether X-dist joins the ladder, whether external arms use PORTAL connectors, and whether this rung runs.
+Runs on the external cluster (runner `seed`); the Linear issue carries `runner:seed`.
+Every arm of the comparison runs on that cluster with one slice shape.
+Before approval it needs a PR from its `exp/*` branch once the code it names has landed on main, and the runner's smoke evidence on that PR.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+
+## Question and hypothesis
+
+Following 2609.35457, the encoder-free gap shrinks with model size faster than with data; under H\* a distilled native closes more of it at every rung than raw-patch native does.
+Each rung gives the gap Delta(N, D) at five data points; the four rungs together fit L(N, D) = E + A N^-alpha + B D^-beta per arm, compared with 2609.35457's exponents (ours start from a pretrained language model, so they are not expected to match).
+This issue is the 8B rung; each rung is approved separately so the 8B rung can be dropped at Gate B (section 14 decision 10 recommends running all four).
+
+## Design
+
+### Settings shared by every arm
+
+| Setting                   | Value                                                                                                                                                                                                                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model            | Qwen3-8B (6.95B non-embedding parameters), pretrained, fully trainable, ZeRO-2 (fp32 masters sharded)                                                                                                                                                                                                                           |
+| Steps and samples         | one WSD run to 5.3M samples (about 90,700 steps at 64k tokens per step), nested in the seed-42 order with no repetition; cooldown branches end at 0.05M, 0.1M, 0.33M and 1.33M samples (about 850, 1,700, 5,670 and 22,667 steps), five data points in all                                                                      |
+| Tokens per step and slice | 16 GPUs (two nodes) x GA 1 x 4,000 tokens per GPU = 64k tokens per step                                                                                                                                                                                                                                                         |
+| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, clip 1.0; LR 2e-5 for every trainable group; 3% warmup of the 5.3M horizon (about 2,720 steps; branches ending earlier use 3% of their own length), constant LR, and a 20% linear cooldown to 0: the branch for endpoint D starts from the stable-phase state at 0.8 D and cools over 0.2 D |
+| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                                                                                                                                                                                      |
+| Teacher                   | none in the ladder runs themselves, unless N-best's Gate-B recipe includes retention or KD (fp32 teacher compute)                                                                                                                                                                                                               |
+| Data and order            | encoder-recap-clean-v1 (7,046,382 records, the three contaminated records skipped), streamed from Azure `yiming/encoder-recap-clean-v1` (`VLM_RECAP_WDS`); data seed = run seed, so arms with the same seed and slice shape see the identical sample order                                                                      |
+| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count                                                                                                                                                                  |
+| Native front end          | linear patch stem without a per-patch LayerNorm; bidirectional attention among an image's own tokens (`image_encoder` mask); 2D mixed MRoPE                                                                                                                                                                                     |
+| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                                                                                                                                                                                                |
+| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                                                                                                                                                                                        |
+| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                                                                                                                                                                                               |
+| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                                                                                                                                                                                              |
+| Checkpoints               | the stable-phase states at 0.8 x each endpoint (kept with optimizer state for branching), every cooldown endpoint, and 10k-step milestones; finals and cooldown endpoints go back to Azure                                                                                                                                      |
+| Training dynamics         | N7 instrumentation: text-to-image attention mass per layer, share of gradient norm on visual parameters, and the COCO-1000 shuffled-image gap at every milestone                                                                                                                                                                |
+| Stage-1 for N-best        | N-best at this size starts from a new Stage-1 ARM-E run with an fp32-computed teacher (ImageNet-1k, 10 epochs, SigLIP2 target, the 0.6B recipe scaled to this size), per the captain's teacher-precision decision (SMA-4) (16 GPUs x about 19 h, about 300 GPU-h)                                                               |
+
+### Arms
+
+| Arm                  | Interface                                                | Visual prior and init                                                                                                                                                                                                                                                                 | Trainable (fp32 masters) | LR                                      | Teacher (compute)                    | Seeds | Launcher arm / config (TBD-in-code)                         | GPU-h                  |
+| -------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------------------- | ------------------------------------ | ----- | ----------------------------------------------------------- | ---------------------- |
+| X-sig                | external SigLIP2 tower + MLP                             | pretrained SigLIP2 `google/siglip2-so400m-patch16-naflex` at `cc24074f717b612951c2dead130904ab9b65a81e`; connector random or PORTAL (Gate B)                                                                                                                                          | tower, connector, LM     | 2e-5                                    | none                                 | 42    | `x-sig` / `exp-campaign-x-sig-8b-wsd`                       | about 430              |
+| N-none               | inside the backbone: ARM-E                               | none: language-copy visual Q/K/V/O, new linear stem                                                                                                                                                                                                                                   | LM, visual Q/K/V/O, stem | 2e-5                                    | none                                 | 42    | `n-none` / `exp-campaign-n-none-8b-wsd`                     | about 430              |
+| N-best               | inside the backbone: ARM-E (+ the Gate-B recipe changes) | ImageNet-distilled; N-best at this size starts from a new Stage-1 ARM-E run with an fp32-computed teacher (ImageNet-1k, 10 epochs, SigLIP2 target, the 0.6B recipe scaled to this size), per the captain's teacher-precision decision (SMA-4) (16 GPUs x about 19 h, about 300 GPU-h) | per the Gate-B recipe    | 2e-5 (or the D2.7 visual LR if adopted) | per the Gate-B recipe (fp32 compute) | 42    | `n-best` / `exp-campaign-n-best-8b-wsd` (defined at Gate B) | about 430              |
+| X-dist (conditional) | external ARM-E tower + MLP                               | the same Stage-1 as N-best                                                                                                                                                                                                                                                            | tower, connector, LM     | 2e-5                                    | none                                 | 42    | `x-dist` / `exp-campaign-x-dist-8b-wsd`                     | only if Gate B adds it |
+
+Arms: X-sig, N-none and N-best always; X-dist only if E1.1 found a large interface term (Gate B).
+All arms of this rung share one slice shape; a slice change (for example 8B moving to 32 GPUs after the throughput benchmark) moves every arm together.
+Second seeds: no second seeds.
+
+### Evaluation and decision rule
+
+| Setting               | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Checkpoints evaluated | every cooldown endpoint (0.05M, 0.1M, 0.33M, 1.33M) and the 5.3M final, full tier A                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Metrics               | COCO-1000 caption-token NLL with shuffle and blank gaps (with-EOS numbers kept for the appendix); ReCap-256 image-use gaps (text-only, gray, shuffled); CAPEval C / P / yes-rate; ImageNet attentive probe per layer (final) and 100-class nearest-centroid probe (milestones); POPE object statements (AUROC of the image-conditional log-likelihood ratio); SugarCrepe; zero-shot ImageNet-100 by caption likelihood; geometry (N3 CKA and mutual k-NN, PT5 cosine dispersion, effective dimension, norm spread) |
+| CAPEval               | 300 images, `max_new_tokens=2048`, greedy, three judge passes; report the mean, the pass-to-pass spread, captions at the cap and looping captions per arm                                                                                                                                                                                                                                                                                                                                                          |
+| Primary metric        | held-out caption-token NLL (COCO-1000 and a held-out encoder-recap set) and image-use gaps against log D; CAPEval yes-rate                                                                                                                                                                                                                                                                                                                                                                                         |
+| Decision rule         | the gap Delta(N, D) between each native arm and X-sig and its slope in log D at this N, with intervals from the image bootstrap and the 1.33M second seeds; a gap that closes with D supports "native needs scale", a flat gap a structural or prior explanation, a growing gap data inefficiency, and a gap that closes at small D and reopens says distillation front-loads the prior but caption data cannot keep building it; the fit across rungs is done in E1.3's companion analysis once all rungs finish  |
+| Statistics            | paired image-level bootstrap (10,000 draws) for every arm difference, two-level for CAPEval (images, then one of the three judge passes); a difference counts only when its CI excludes zero and it exceeds twice the seed spread, and a third seed is added when it falls between one and two seed spreads                                                                                                                                                                                                        |
+| Held-out set          | a held-out encoder-recap set outside the first 5.3M samples of the seed-42 order                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Cost and placement
+
+| Setting | Value                                                                                                     |
+| ------- | --------------------------------------------------------------------------------------------------------- |
+| GPU-h   | about 1,300 for the ladder (3 arms x about 430), about 300 for the N-best Stage-1                         |
+| Wall    | about 27 h per arm on 16-GPU slices, resumed across two jobs under a 24 h limit; Stage-1 about 19 h first |
+| Where   | external cluster, runner `seed`, 16-GPU slices                                                            |
+
+### Open settings for review
+
+- N-best's recipe and whether X-dist joins are Gate-B decisions; the arm row is filled then.
+- External connectors start random unless PT1 adopted PORTAL init at Gate B.
+- Qwen3-8B must be in the HF cache at a pinned revision; ZeRO-2 validated against DDP on a small model first.
+
+### Code status
+
+Names marked TBD-in-code are the planned names; the spec is updated to the landed names before its PR opens.
+
+| Piece                                                                        | Owner                           | Status      |
+| ---------------------------------------------------------------------------- | ------------------------------- | ----------- |
+| WSD schedule with cooldown branches from saved states                        | svlm-campaign-train-code        | TBD-in-code |
+| 8B model configs and the 16-GPU slice preset with ZeRO-2 and two-node launch | svlm-campaign-train-code        | TBD-in-code |
+| checkpoint/resume across 24 h walls and checkpoint return at run end         | svlm-campaign-train-code / main | TBD-in-code |
+| tier-A evaluation `devtools/eval_tier_a.slurm`                               | svlm-campaign-eval-code         | TBD-in-code |
+
+## Run
+
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12).
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-10-14-p2-e12-ladder-8b; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p2-e12-ladder-8b
+# per arm: the stable run to 5.3M, then one cooldown branch per endpoint from the saved stable state
+TRAIN=$(CAMPAIGN_ROOT=$ROOT VLM_ARM=$ARM devtools/submit.sh train --parsable devtools/train_campaign.slurm $ARM 8b 42 full-wsd)
+for D in 0.05M 0.1M 0.33M 1.33M; do
+  COOL=$(CAMPAIGN_ROOT=$ROOT VLM_ARM=$ARM-cd$D devtools/submit.sh train --parsable --dependency=<stable state 0.8 x $D saved> \
+    devtools/train_campaign.slurm $ARM 8b 42 cooldown-$D)   # branch command TBD-in-code
+done
+# tier A and three judge passes on every endpoint, as in E1.1: devtools/eval_tier_a.slurm and devtools/eval_capeval_judge.slurm
+# a run that hits the wall limit is resubmitted with RESUME=1 (checkpoint/resume across 24 h walls)
+```
+
+Smoke check before approval: not run yet; it runs once the TBD-in-code pieces land.
+
+## Expected outputs
+
+- Checkpoints: `<output_root>/<arm>/stable/` (stable-phase states) and `<output_root>/<arm>-cd<D>/checkpoint-*` (endpoints), returned to Azure.
+- Evaluation: `<output_root>/eval/<arm>-<D>/`, collected into `results/` with `experiments.py collect`.
+
+## Evaluation plan
+
+The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
+Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+
+## Results
+
+Filled at the results stage.
+
+## Log
+
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
