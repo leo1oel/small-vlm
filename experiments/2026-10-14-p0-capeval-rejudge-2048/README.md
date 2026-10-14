@@ -47,8 +47,8 @@ jobs:
   - {id: 361110, arm: control-bf16-2048, kind: eval}  # captions
   - {id: 361111, arm: control-bf16-2048, kind: judge}  # judge
   - {id: 361112, arm: control-bf16-2048, kind: eval}  # summary
-  - {id: 361114, arm: direct-ce-2048, kind: judge}
-  - {id: 361115, arm: control-fp32-1024, kind: judge}
+  - {id: 361149, arm: direct-ce-2048, kind: judge}
+  - {id: 361150, arm: control-fp32-1024, kind: judge}
   - {id: 361129, arm: direct-distill-2048, kind: judge}
   - {id: 361130, arm: conditional-fp32-1024, kind: judge}
 #  - {id: 123456, arm: baseline, kind: train}
@@ -167,3 +167,4 @@ Filled at the results stage.
 - 2026-10-14: firstmate (svlm-p0-rejudge) moved the run onto tier A (main 6b8e06b), filled in the commands and the smoke evidence, and judges all four existing fp32 sets three times afresh instead of adding two passes to the direct pair; the captain approved running P0.1 and P0.2 with the factorial ("可以, 我们跑因子实验, 和 smoke 并行跑, 你这些实验 approved 一下"), recorded here once Linear shows Approved; jobs run under QoS `normal` instead of `debug` per firstmate's instruction.
 - 2026-10-14: SMA-12 Approved in Linear; `sync` recorded commit 9f1627a; from a checkout at that commit `run.sh regenerate` submitted tier A for six checkpoints (361089-361112) and `run.sh rejudge` the three-pass judges of the four existing sets (361114-361117). The existing sets' caption stats: at the cap 60 / 55 (fp32 control / conditional, 1024) and 17 / 26 (direct CE / distill, 2048), matching the earlier counts.
 - 2026-10-14: judge jobs 361116 (direct-distill-2048) and 361117 (conditional-fp32-1024) failed on one Azure 408 timeout each during pass 1; resubmitted once from the approved checkout as 361129 and 361130, which resume the unfinished pass.
+- 2026-10-14: judge jobs 361114 (direct-ce-2048) and 361115 (control-fp32-1024) finished pass 1 and failed in pass 2 on one Azure 408 timeout each; resubmitted from the approved checkout as 361149 and 361150. `eval_capeval_judge.py` treats 408 as fatal instead of retrying it like 429 and 5xx; the fix goes to main separately (fm/svlm-p0-rejudge), since a code change here would need a new approval and only the retry policy is affected.
