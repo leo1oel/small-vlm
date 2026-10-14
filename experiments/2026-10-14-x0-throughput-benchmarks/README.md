@@ -51,12 +51,12 @@ This benchmark replaces them before Phase 1a, decides whether X-sig fits the nat
 
 ### Units
 
-| Size | Arm types                             | Slice (GPUs x GA x per-GPU tokens) | Jobs | GPU-h   |
-| ---- | ------------------------------------- | ---------------------------------- | ---- | ------- |
-| 0.6B | N-none, N-dist, X-none, X-dist, X-sig | 4 x GA 2 x 8k                      | 5    | about 5 |
-| 1.7B | N-dist, X-sig                         | 8 x GA 1 x 8k                      | 2    | about 3 |
-| 4B   | N-none, X-sig (ZeRO-2)                | 16 x GA 1 x 4k                     | 2    | about 4 |
-| 8B   | N-none, X-sig (ZeRO-2)                | 16 x GA 1 x 4k                     | 2    | about 5 |
+| Size | Arm types                                                                                                              | Slice (GPUs x GA x per-GPU tokens) | Jobs | GPU-h   |
+| ---- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---- | ------- |
+| 0.6B | N-none, N-dist, X-none, X-dist, X-sig                                                                                  | 4 x GA 2 x 8k                      | 5    | about 5 |
+| 1.7B | N-none, X-sig (N-dist reads the 1.7B Stage-1 checkpoint, which is not on Azure; the native arms share their step cost) | 8 x GA 1 x 8k                      | 2    | about 3 |
+| 4B   | N-none, X-sig (ZeRO-2)                                                                                                 | 16 x GA 1 x 4k                     | 2    | about 4 |
+| 8B   | N-none, X-sig (ZeRO-2)                                                                                                 | 16 x GA 1 x 4k                     | 2    | about 5 |
 
 Each job runs 150 optimizer steps of the full config (same data stream, levers, precision) and reports steady-state seconds per step over steps 50-150, real tokens per second, peak allocated memory per GPU and samples per step.
 The 4B and 8B jobs also validate the two-node launch through the cluster profile (torchrun rendezvous over Slurm).
@@ -79,7 +79,7 @@ The 4B and 8B jobs also validate the two-node launch through the cluster profile
 
 ### Open settings for review
 
-- The Qwen3-8B weights must be in the external HF cache at a pinned revision first (svlm-campaign-data).
+- The Qwen3-1.7B, 4B and 8B revisions are Tillicum's `refs/main` (1.7B `70d244cc`, 4B `1cfa9a72`, 8B `b968826d`); the 16-GPU rows also exercise the two-node launch that Smoke 7 (SMA-53) checks first.
 
 ### Code status
 
@@ -96,9 +96,16 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
+# before launch, on a login or transfer node: the three larger Qwen3 models at Tillicum's pinned revisions (runbook step 9's loop)
+for spec in Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c \
+  Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218; do
+  repo=${spec%@*} sha=${spec#*@} cache=$VLM_HF_HOME/hub/models--${repo//\//--}
+  HF_HOME=$VLM_HF_HOME uv run --no-sync hf download "$repo" --revision "$sha" --max-workers 1
+  mkdir -p "$cache/refs" && printf %s "$sha" > "$cache/refs/main"
+done
 ROOT=$VLM_RUNS_ROOT/2026-10-14-x0-throughput-benchmarks; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-x0-throughput-benchmarks
 for ARM in n-none n-dist x-none x-dist x-sig; do uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --mode bench; done
-for ARM in n-dist x-sig; do uv run --no-sync python devtools/campaign.py submit $ARM --size 1.7b --seed 42 --mode bench; done
+for ARM in n-none x-sig; do uv run --no-sync python devtools/campaign.py submit $ARM --size 1.7b --seed 42 --mode bench; done
 for SIZE in 4b 8b; do for ARM in n-none x-sig; do uv run --no-sync python devtools/campaign.py submit $ARM --size $SIZE --seed 42 --mode bench; done; done
 # after each job: uv run --no-sync python devtools/campaign.py bench-summary $ROOT/<arm>/<size>/s42/cosine-bench --drop-weights
 ```
