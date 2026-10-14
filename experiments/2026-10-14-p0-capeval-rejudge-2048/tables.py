@@ -35,14 +35,20 @@ for name, label in config["arms"].items():
             " / ".join(f"{x:.2f}" for x in m["per_pass"]),
             f"{m['pass_spread']:.2f}",
         ]
-    coco = summary.get("coco1000", {}).get("caption_token")
-    gap = f"{coco['gap_shuffled']:+.3f} {ci(coco['gap_shuffled_ci95'])}" if coco else "-"
+    # Newline-terminal checkpoints have no separable EOS target, so they report all tokens (*).
+    coco = summary.get("coco1000")
+    gap = "-"
+    if coco:
+        values, mark = coco[coco["primary"]], "" if coco["primary"] == "caption_token" else " *"
+        gap = f"{values['gap_shuffled']:+.3f} {ci(values['gap_shuffled_ci95'])}{mark}"
     print(
         f"| {name}: {label} | {captions['max_new_tokens']} | {capeval['n_passes']} | "
         + " | ".join(cells)
         + f" | {capeval['yes_rate']['mean_over_passes']:.2f} | {captions['at_cap']} "
         f"| {captions['looping']} | {gap} |"
     )
+print()
+print("\\* all target tokens: the checkpoint's terminal newline has no separable EOS target.")
 print()
 print("| Comparison | b - a | dC [two-level CI] | dP [two-level CI] | CI excludes zero |")
 print("| --- | --- | --- | --- | --- |")

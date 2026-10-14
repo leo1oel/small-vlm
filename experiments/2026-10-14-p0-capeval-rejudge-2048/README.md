@@ -111,7 +111,12 @@ $E/run.sh summary     # eval_stats.py summarize per arm, compare per comparison,
 
 `ROOT` is `$VLM_RUNS_ROOT/2026-10-14-p0-capeval-rejudge-2048`.
 
-Smoke check before approval (2026-10-14): SMOKE_EVIDENCE
+Smoke check before approval (2026-10-14):
+
+- `LIMIT=2 PASSES=2 devtools/eval_tier_a.sh` on the external SigLIP2 checkpoint, the one with the least history (jobs 361054 scores, 361055 captions, 361056 judge, 361057 summary; MIG under QoS normal, judge on the `api` shape): all four completed, writing `coco1000.json`, `recap256.jsonl`, captions at 2048 with `capeval-caption-stats.json`, `judge/pass-{1,2}/` and `tier_a.json`.
+    The SigLIP2 checkpoint uses the newline terminal, so its COCO-1000 numbers cover all tokens; the table marks such arms.
+- A three-pass-style judge smoke on the existing fp32 control captions (`LIMIT=2`, job 361040) completed.
+- `eval_stats.py compare` and `tables.py` render the per-arm and paired tables from those outputs.
 
 ## Expected outputs
 
