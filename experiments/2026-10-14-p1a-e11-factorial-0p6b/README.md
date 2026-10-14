@@ -120,7 +120,7 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- |
 | arm configs `exp-campaign-<arm>` and launcher `devtools/campaign.py submit` (`devtools/train_campaign.slurm`) | svlm-campaign-train-code                           | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main                |
 | N7 training-dynamics logging                                                                                  | svlm-campaign-train-code / svlm-campaign-eval-code | not in the committed code: attention mass and gradient share are not logged yet |
-| tier-A evaluation `devtools/eval_tier_a.sh` and three judge passes                                            | svlm-campaign-eval-code                            | on branch fm/svlm-campaign-eval-code (578ca18), not yet on main                 |
+| tier-A evaluation `devtools/eval_tier_a.sh` and three judge passes                                            | svlm-campaign-eval-code                            | on main (6b8e06b)                                                               |
 | `experiments.py collect`, `checkpoint_return.py`                                                              | exists                                             | main                                                                            |
 
 ## Run

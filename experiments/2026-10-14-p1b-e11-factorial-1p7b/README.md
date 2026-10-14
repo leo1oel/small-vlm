@@ -115,7 +115,7 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 | Piece                                       | Owner                    | Status                                                           |
 | ------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
 | 1.7B arm configs and the 8-GPU slice preset | svlm-campaign-train-code | on branch fm/svlm-campaign-train-code (9b76fa8), not yet on main |
-| tier-A evaluation `devtools/eval_tier_a.sh` | svlm-campaign-eval-code  | on branch fm/svlm-campaign-eval-code (578ca18), not yet on main  |
+| tier-A evaluation `devtools/eval_tier_a.sh` | svlm-campaign-eval-code  | on main (6b8e06b)                                                |
 
 ## Run
 

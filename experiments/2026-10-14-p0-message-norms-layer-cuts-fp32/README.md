@@ -86,10 +86,10 @@ Existing fp32 reference checkpoints (Tillicum; copied to Azure by svlm-campaign-
 
 Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
 
-| Piece                                                                                                                                                                                    | Owner                   | Status                                                          |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | --------------------------------------------------------------- |
-| Table 8/11/12 scripts pointed at COCO-1000 / ReCap-256 (candidates: `devtools/reader_gain_caption_audit.py`, `devtools/e6_caption_cuts.py`, `devtools/caption_reader_layer_ablation.py`) | svlm-campaign-eval-code | TBD-in-code                                                     |
-| ReCap-256 image-use scorer re-landed                                                                                                                                                     | svlm-campaign-eval-code | on branch fm/svlm-campaign-eval-code (578ca18), not yet on main |
+| Piece                                                                                                                                                                                    | Owner                   | Status            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
+| Table 8/11/12 scripts pointed at COCO-1000 / ReCap-256 (candidates: `devtools/reader_gain_caption_audit.py`, `devtools/e6_caption_cuts.py`, `devtools/caption_reader_layer_ablation.py`) | svlm-campaign-eval-code | TBD-in-code       |
+| ReCap-256 image-use scorer re-landed                                                                                                                                                     | svlm-campaign-eval-code | on main (6b8e06b) |
 
 ## Run
 
