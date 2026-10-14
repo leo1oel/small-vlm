@@ -1,12 +1,12 @@
 ---
 id: 2026-10-14-seed-smoke-judge
-title: "[P0-X] Smoke 6: three CAPEval judge passes from the seed cluster on Tillicum's step-300 captions"
+title: "[P0-X] Smoke 6: the evaluation path on the seed cluster, tier A in one command and three CAPEval judge passes"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
 status: proposed
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
-question: Does the CAPEval judge, run three times from the seed cluster's nodes on a fixed caption set, complete every checklist item through the same Azure OpenAI model as Tillicum's judge, and how far do its passes differ from each other and from Tillicum's pass?
+question: Does the campaign's evaluation path work from the seed cluster, with the tier-A command finishing every measurement of a checkpoint and the CAPEval judge finishing three passes of a fixed caption set through Tillicum's judge model, and how far do judge passes differ from each other and from Tillicum's?
 pr: https://github.com/leo1oel/small-vlm/pull/45
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-52
@@ -14,13 +14,13 @@ linear: SMA-52
 branch: exp/sma-52-2026-10-14-seed-smoke-judge
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
-config: none (judge only)
-launcher: devtools/eval_capeval_judge.slurm, three passes over results/tillicum-default-levers/capeval-captions.json
+config: none (evaluation only)
+launcher: devtools/eval_capeval_judge.slurm (PASSES=3) on results/tillicum-default-levers/capeval-captions.json; LIMIT=100 devtools/eval_tier_a.sh on Smoke 1's checkpoint-300
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-seed-smoke-judge (the runner records the absolute path at launch)
-gpu_budget: 0 GPU-hours (the profile's api shape); 3 judge jobs x about 10 min, 3 x 5,169 Azure OpenAI checklist calls
+gpu_budget: 2 tier-A GPU jobs x 1 GPU x under 90 min (about 2 GPU-hours at most); judge and summary jobs without GPU, 6 x 5,169-item judge passes in all
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -33,63 +33,76 @@ wandb:
   report:
 ---
 
-# [P0-X] Smoke 6: three CAPEval judge passes from the seed cluster on Tillicum's step-300 captions
+# [P0-X] Smoke 6: the evaluation path on the seed cluster, tier A in one command and three CAPEval judge passes
 
-Smoke 6 of 6 for runner `seed`; run it after Smoke 1, whose setup it reuses.
+Smoke 6 of 6 for runner `seed`; run it last, because its tier-A arm evaluates Smoke 1's checkpoint.
 Follow [docs/onboarding-external-agent.md](../../docs/onboarding-external-agent.md) for every step; this spec says what runs and what counts as passing.
 
 ## Question and hypothesis
 
-Every campaign result is scored by the CAPEval judge, an Azure OpenAI deployment called once per image with that image's checklist, so the seed cluster's judge jobs must reach the endpoint from its nodes, finish every item under rate limits, and use the same model as Tillicum's.
-The judge is an API, so the cluster cannot change its scores, but the model is not deterministic, and the campaign's decision rules need to know how much a re-judge of the same captions moves C and P.
-This smoke judges one fixed caption set three times from the seed cluster and compares the passes with each other and with Tillicum's pass on the same captions.
-Its pass-to-pass spread is a first measurement for SMA-12 (P0.2, which re-judges the fp32 captions three times on Tillicum).
+Every campaign checkpoint is evaluated with one command, `devtools/eval_tier_a.sh` ([docs/evaluation-harnesses.md](../../docs/evaluation-harnesses.md#tier-a)): COCO-1000 and ReCap-256 scores on one GPU, CAPEval captions at 2048 tokens on another, three judge passes, and a summary with intervals.
+On the seed cluster that command has never run, and the judge, an Azure OpenAI deployment called once per image, must reach the endpoint from the cluster's nodes, finish every item under rate limits, and use the same model as Tillicum's.
+The judge is not deterministic, and the campaign's statistics fold its pass-to-pass noise into every CAPEval interval, so this smoke also judges one fixed caption set three times and compares the passes with each other and with Tillicum's pass on the same captions; that spread is a first measurement for SMA-12 (P0.2 re-judge).
 
 ## Design
 
-| Input                                                                                       | Passes                                    |
-| ------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| [`results/tillicum-default-levers/capeval-captions.json`](results/tillicum-default-levers/) | pass1, pass2, pass3: identical judge jobs |
+| Arm            | Input                                                                                                     | What runs                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| fixed-captions | [`results/tillicum-default-levers/capeval-captions.json`](results/tillicum-default-levers/), 100 captions | one judge job, `PASSES=3` (the launcher's default), into `pass-1` to `pass-3`             |
+| tier-a         | Smoke 1's `checkpoint-300` on this cluster                                                                | `LIMIT=100 devtools/eval_tier_a.sh`: scores, captions, three judge passes and the summary |
 
-The captions are the 100 CAPEval captions of Tillicum's step-300 default-levers checkpoint (docs/training-throughput.md, Validation), 5,169 checklist items, judged once on Tillicum on 2026-10-10 by `gpt-5.4-2026-03-05` at C 24.03, P 6.12 (yes 76, no 1,166).
+The fixed captions are the 100 CAPEval captions of Tillicum's step-300 default-levers checkpoint (docs/training-throughput.md, Validation), 5,169 checklist items, judged once on Tillicum on 2026-10-10 by `gpt-5.4-2026-03-05` at C 24.03, P 6.12 (yes 76, no 1,166).
 That evaluation directory was brought in with `experiments.py collect`, so the captions, Tillicum's per-item verdicts (`judge/evaluate.jsonl.gz`) and its metrics travel with this spec, recorded with their sha256 in `collected.json`.
+`LIMIT=100` runs every tier-A measurement on its first 100 items (COCO-1000 pairs, ReCap-256 samples, CAPEval images), which exercises every job of the command at about a third of a full evaluation's cost.
+
+ReCap-256 is not on Azure: tier A reads it from `$VLM_BENCHMARKS/evalset-recap256`, which another cluster rebuilds from a full local copy of encoder-recap-clean-v1 ([docs/clusters/data.md](../../docs/clusters/data.md#evaluation-data)).
+If Smoke 3 left you a local copy, rebuild the set as that page says before launch; if not, launch anyway: the `scores` job then writes `coco1000.json` and fails at ReCap-256, the other jobs and the summary still run, and the Results report the missing set, which the campaign must resolve before tier A runs on this cluster.
 
 ## Run
 
 Environment: the cluster profile from Smoke 1 (bring it onto this branch as runbook step 5 says; the approval covers it, see Smoke 1's Run section) and the same venv.
 The judge runs on the nodes of the profile's `api` shape; when Smoke 1 found `azure-openai-egress` unreachable there, run it with the shape that reaches the endpoint and say which in the Log.
 
-Before launch (runbook step 10), a five-image judge pass: `CAPTIONS=experiments/$ID/results/tillicum-default-levers/capeval-captions.json MODEL_NAME=$ID-smoke OUTPUT_DIR=$VLM_RUNS_ROOT/$ID-smoke LIMIT=5 devtools/submit.sh api --time=00:15:00 devtools/eval_capeval_judge.slurm`.
+Before launch (runbook step 10), a five-image, one-pass judge run: `CAPTIONS=$PWD/experiments/$ID/results/tillicum-default-levers/capeval-captions.json MODEL_NAME=$ID-smoke OUTPUT_DIR=$VLM_RUNS_ROOT/$ID-smoke LIMIT=5 PASSES=1 devtools/submit.sh api --time=00:15:00 devtools/eval_capeval_judge.slurm`.
 
-After approval, from the launch checkout (runbook step 11), three passes at once:
+After approval, from the launch checkout (runbook step 11):
 
 ```bash
 ID=2026-10-14-seed-smoke-judge; ROOT=$VLM_RUNS_ROOT/$ID; export VLM_LOG_DIR=$ROOT/logs
-for pass in pass1 pass2 pass3; do
-  JOB=$(CAPTIONS=$PWD/experiments/$ID/results/tillicum-default-levers/capeval-captions.json MODEL_NAME=$ID-$pass \
-    OUTPUT_DIR=$ROOT/$pass devtools/submit.sh api --parsable --time=00:45:00 devtools/eval_capeval_judge.slurm)
-  echo "  - {id: $JOB, arm: $pass, kind: judge}"
-done
+FIXED=$(CAPTIONS=$PWD/experiments/$ID/results/tillicum-default-levers/capeval-captions.json MODEL_NAME=$ID-fixed-captions \
+  OUTPUT_DIR=$ROOT/fixed-captions PASSES=3 devtools/submit.sh api --parsable --time=01:30:00 devtools/eval_capeval_judge.slurm)
+echo "  - {id: $FIXED, arm: fixed-captions, kind: judge}"
+CKPT=$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke/control/fp32/full/checkpoint-300   # Smoke 1's
+LIMIT=100 devtools/eval_tier_a.sh "$CKPT" "$ROOT/tier-a" --name $ID-tier-a --time=01:30:00
 ```
 
-Once all three completed, from the experiment checkout:
+`eval_tier_a.sh` prints one `jobs:` line per job (scores, captions, judge, summary); add `arm: tier-a` to each.
+Once all jobs ended, from the experiment checkout:
 
 ```bash
-for pass in pass1 pass2 pass3; do uv run --no-sync python devtools/experiments.py collect $ID $pass $ROOT/$pass; done
-uv run --no-sync python - experiments/$ID/results/tillicum-default-levers/judge $ROOT/pass1 $ROOT/pass2 $ROOT/pass3 <<'EOF' \
-  | tee experiments/$ID/results/agreement.json
+uv run --no-sync python devtools/experiments.py collect $ID fixed-captions $ROOT/fixed-captions
+uv run --no-sync python devtools/experiments.py collect $ID tier-a $ROOT/tier-a
+uv run --no-sync python - experiments/$ID/results/tillicum-default-levers/judge \
+  $ROOT/fixed-captions/pass-1 $ROOT/fixed-captions/pass-2 $ROOT/fixed-captions/pass-3 <<'EOF' \
+  | tee experiments/$ID/results/fixed-captions/agreement.json
 import gzip, itertools, json, sys
+from pathlib import Path
 ref, passes = sys.argv[1], sys.argv[2:]
+CODES = {"yes": "y", "no": "n", "not_mentioned": "m"}
+def read_lines(path):
+    if path.is_file():
+        return path.read_text().splitlines()
+    return gzip.open(f"{path}.gz", "rt").read().splitlines()
 def load(d):
-    path = f"{d}/evaluate.jsonl"
-    try:
-        lines = open(path).read().splitlines()
-    except FileNotFoundError:
-        lines = gzip.open(path + ".gz", "rt").read().splitlines()
-    rows = [json.loads(line) for line in lines]
-    verdicts = {(r["image_id"], v["item_index"]): v["verdict"] for r in rows for v in r.get("gt_verdicts") or []}
-    summary = next(iter(json.load(open(f"{d}/metrics.json"))["models"].values()))["summary"]
-    model = json.load(open(f"{d}/judge_metadata.json")).get("response_models")
+    d = Path(d)
+    if (d / "verdicts.jsonl").is_file() or (d / "verdicts.jsonl.gz").is_file():
+        rows = [json.loads(line) for line in read_lines(d / "verdicts.jsonl")]
+        verdicts = {(r["image_id"], i): c for r in rows for i, c in enumerate(r["verdicts"])}
+    else:
+        rows = [json.loads(line) for line in read_lines(d / "evaluate.jsonl")]
+        verdicts = {(r["image_id"], v["item_index"]): CODES[v["verdict"]] for r in rows for v in r.get("gt_verdicts") or []}
+    summary = next(iter(json.loads((d / "metrics.json").read_text())["models"].values()))["summary"]
+    model = json.loads((d / "judge_metadata.json").read_text()).get("response_models")
     return {"images": len(rows), "failed": sum(r.get("status") != "ok" for r in rows), "items": len(verdicts),
             "C": summary["C"], "P": summary["P"], "model": model, "verdicts": verdicts}
 runs = {"tillicum": load(ref)} | {f"pass{i + 1}": load(d) for i, d in enumerate(passes)}
@@ -110,19 +123,26 @@ Smoke check before approval (job id and what it showed):
 
 ## Expected outputs
 
-- `$ROOT/pass{1,2,3}/` judge outputs, collected into `results/pass{1,2,3}/`; logs under `$ROOT/logs/`.
-- `results/agreement.json`: images, failed images, items, C, P and the response model of each pass and of Tillicum's, and the share of checklist items with the same verdict for every pair.
+- `$ROOT/fixed-captions/pass-{1,2,3}/`, collected into `results/fixed-captions/` (each pass's `verdicts.jsonl`, metrics and metadata), and `results/fixed-captions/agreement.json`: images, failed images, items, C, P and the response model of each pass and of Tillicum's, and the share of checklist items with the same verdict for every pair.
+- `$ROOT/tier-a/` with `coco1000.json`, `recap256.jsonl`, `capeval-captions.json`, `capeval-caption-stats.json`, `judge/pass-{1,2,3}/`, `timings-*.tsv` and `tier_a.json`, collected into `results/tier-a/`.
+- Logs under `$ROOT/logs/`.
 
 ## Evaluation plan
 
-The smoke passes when each of the three jobs completed with 100 images, no failed image (`status` ok everywhere) and 5,169 judged items, and every pass's `judge_metadata.json` names the same response model as Tillicum's (`gpt-5.4-2026-03-05`).
-The numbers it reports are measurements, not pass criteria: the spread of C and P across the three passes, each pass minus Tillicum's (C 24.03, P 6.12), and the per-item verdict agreement.
-A model other than Tillicum's fails the smoke, since it makes every seed CAPEval number incomparable; a pass-to-pass C spread above 3 points is flagged on the PR, because the campaign's decision rules treat about 3 C as one judge-noise margin.
+The smoke passes when every one of these holds:
+
+1. **Judge:** the fixed-captions job finished three passes, each with 100 images, no failed image and 5,169 judged items, and every pass's `judge_metadata.json` names Tillicum's response model (`gpt-5.4-2026-03-05`); another model fails the smoke, since it makes every seed CAPEval number incomparable.
+1. **Tier A:** every job `eval_tier_a.sh` submitted completed, `tier_a.json` holds every measurement with its interval, and the `timings-*.tsv` files give each measurement's wall time; the only accepted failure is ReCap-256 missing on this cluster, reported as above.
+1. **Consistency:** tier A's COCO-1000 caption-token NLL on the first 100 pairs equals Smoke 1's on the same checkpoint (`results/control/coco1000.json` on Smoke 1's branch) within 0.01, since both run the same scorer.
+
+The numbers it reports beyond that are measurements, not pass criteria: the spread of C and P across the fixed-caption passes, each pass minus Tillicum's (C 24.03, P 6.12), the per-item verdict agreement, and tier A's CAPEval at 2048 tokens with its interval.
+A pass-to-pass C spread above 3 points is flagged on the PR, because the campaign's decision rules treat a few points of C as judge noise.
 
 ## Results
 
-Filled at the results stage: pass or fail, the table of C and P per pass beside Tillicum's, the verdict agreement, the wall time per pass and any retries or rate-limit errors in the logs.
+Filled at the results stage: pass or fail per item, the table of C and P per fixed-caption pass beside Tillicum's, the verdict agreement, tier A's measurements and wall times, and whether ReCap-256 was available.
 
 ## Log
 
-- 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 6 of the seed onboarding series; Tillicum's evaluation of the step-300 default-levers checkpoint collected into `results/tillicum-default-levers/`, and the agreement snippet checked on it (agreement 1.0 against itself).
+- 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 6 of the seed onboarding series; Tillicum's evaluation of the step-300 default-levers checkpoint collected into `results/tillicum-default-levers/`, and the agreement snippet checked on it (agreement 1.0 against itself, and against a `verdicts.jsonl` written from it by `eval_capeval_judge.py`'s writer).
+- 2026-10-14: rebased onto `main` at `6b8e06b` before approval, to use the one-command tier-A evaluation and the three-pass judge launcher.
