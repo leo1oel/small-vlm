@@ -266,6 +266,8 @@ PORTABLE = {
     "eval_capeval_judge_all.slurm",
     "paper_heldout_eval.slurm",
     "s2_bench_eval.slurm",
+    # The campaign evaluation suite (docs/evaluation-harnesses.md).
+    "eval_tier_a.slurm",
 }
 # Slurm options only a cluster profile can know; a launcher's own #SBATCH line for one of
 # them is rejected or wrong on every other cluster, and the profile cannot remove it.
@@ -432,3 +434,54 @@ def test_only_a_smoke_may_train_on_fewer_than_four_ranks(tmp_path, name, smoke, 
     refused = run(full, NPROC="1")
     assert refused.returncode == 2 and "needs 4 ranks" in refused.stderr
     assert run(full).stdout.strip() == "nproc=4"
+
+
+def test_tier_a_driver_wires_scores_captions_judge_and_summary(tmp_path):
+    """devtools/eval_tier_a.sh submits two GPU jobs, the judge after the captions with the
+    captions' path, and the summary after everything, passing sbatch options through."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    calls = tmp_path / "calls"
+    fake = bin_dir / "sbatch"
+    fake.write_text(
+        '#!/bin/bash\nn=$(( $(cat "$CALLS" 2>/dev/null | grep -c "^call") + 101 ))\n'
+        'echo "call $n CAPTIONS=${CAPTIONS:-} $*" >> "$CALLS"\necho "$n"\n'
+    )
+    fake.chmod(0o755)
+    checkpoint = tmp_path / "run" / "checkpoint-7"
+    checkpoint.mkdir(parents=True)
+    result = subprocess.run(
+        [
+            "bash",
+            str(DEVTOOLS / "eval_tier_a.sh"),
+            str(checkpoint),
+            str(tmp_path / "eval"),
+            "--name",
+            "x-arm",
+            "--qos=debug",
+        ],
+        env={
+            "PATH": f"{bin_dir}:/usr/bin:/bin",
+            "HOME": str(tmp_path),
+            "CALLS": str(calls),
+            "VLM_RUNS_ROOT": str(tmp_path / "runs"),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    lines = calls.read_text().splitlines()
+    scores, captions, judge, summary = lines
+    assert "--qos=debug" in scores and scores.endswith(f"{checkpoint} {tmp_path / 'eval'} scores")
+    assert captions.endswith("captions")
+    assert "--dependency=afterok:102" in judge and "eval_capeval_judge.slurm" in judge
+    assert f"CAPTIONS={tmp_path / 'eval'}/capeval-captions.json" in judge
+    assert "--qos=debug" not in judge
+    assert "--dependency=afterany:101:102:103" in summary and "eval_stats.py summarize" in summary
+    assert [line.split()[2] for line in result.stdout.splitlines()] == [
+        "101,",
+        "102,",
+        "103,",
+        "104,",
+    ]

@@ -142,6 +142,10 @@ SKIPPED_DIRS = ("checkpoint-*", "wandb", "code", "cache", "msc-cache", "logs", "
 # Files a result can be rebuilt from: the judge's prompts are the captions joined to the
 # CAPEval checklist.
 SKIPPED_FILES = ("prepared.jsonl",)
+# Files left out when a smaller file next to them holds what results need: a judge pass's
+# verdicts.jsonl has every verdict of its evaluate.jsonl without the judge's reasoning
+# (40 KB instead of 8 MB), so three passes per arm fit the experiment cap.
+SUPERSEDED_BY = {"evaluate.jsonl": "verdicts.jsonl"}
 GZIP_OVER = 256 << 10
 MAX_FILE_BYTES = 5 << 20
 MAX_EXPERIMENT_BYTES = 25 << 20
@@ -1270,6 +1274,7 @@ def result_files(source: Path) -> list[Path]:
             if (
                 path.suffix in RESULT_SUFFIXES
                 and name not in SKIPPED_FILES
+                and not (name in SUPERSEDED_BY and Path(directory, SUPERSEDED_BY[name]).is_file())
                 and path.is_file()
                 and not path.is_symlink()
             ):

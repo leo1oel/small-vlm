@@ -3,15 +3,66 @@
 This note holds the evaluation details that used to live in `AGENTS.md`, which now links here.
 The launchers themselves are indexed in [devtools/README.md](../devtools/README.md#evaluation).
 
-## Caption evaluation (current)
+## The campaign suite
 
-Current Stage-2 checkpoints are compared on CAPEval and on the held-out COCO-1000 caption set.
-`devtools/eval_precision_control.slurm <checkpoint> <out_dir>` runs both for one checkpoint on a MIG slice: it scores COCO-1000 with `paper_heldout_score.py`, then writes CAPEval captions with `eval_capeval_caption.py` under the MATH SDPA backend with greedy decoding and `--max-new-tokens 1024`.
-`devtools/eval_capeval_judge.slurm` then scores the captions with the GPT judge, reading `CAPTIONS`, `MODEL_NAME` and `OUTPUT_DIR` from the environment and the judge credentials through `vlm_load_secrets` (1Password, else `.env` in the checkout; [running-experiments.md](running-experiments.md#secrets)).
+The 2026-10 campaign (the "how native are native VLMs" experiments) measures every caption checkpoint and milestone with one command, tier A.
+
+### Tier A
+
+```bash
+devtools/eval_tier_a.sh <checkpoint> <eval dir> --name <id>-<arm>   # final checkpoints
+devtools/eval_tier_a.sh <checkpoint> <eval dir> --milestone         # training milestones
+```
+
+The script submits its jobs through `devtools/submit.sh` with the cluster profile's shapes and prints their ids for the spec's `jobs:` list; extra arguments go to `sbatch` for the GPU jobs (for example `--qos=debug`), `--after <job>` waits for the training job, and `LIMIT=<n>` smokes every measurement on n items.
+Final checkpoints get four jobs:
+
+1. **`scores` (one GPU).**
+    COCO-1000 (`coco1000.json`) and ReCap-256 image use (`recap256.jsonl`), from `devtools/eval_tier_a.slurm <checkpoint> <eval dir> scores`.
+1. **`captions` (one GPU).**
+    CAPEval captions at a 2048-token cap (`MAX_NEW_TOKENS`), MATH SDPA and greedy decoding, plus the number of captions at the cap and of looping captions (`capeval-caption-stats.json`).
+1. **`judge` (no GPU).**
+    Three judge passes of those captions into `judge/pass-<k>/` (`PASSES`), after `captions`.
+1. **`summary` (no GPU).**
+    `devtools/eval_stats.py summarize <eval dir>`, which writes `tier_a.json` with every measurement and its interval, after the others.
+
+`--milestone` runs one GPU job instead, COCO-1000 and ReCap-256, which trace the image-use gap along training.
+Bring the results back with `uv run --no-sync python devtools/experiments.py collect <id> <arm> <eval dir>`; the judge's 8 MB `evaluate.jsonl` per pass stays on the cluster, because `collect` keeps the pass's compact `verdicts.jsonl`, which holds every verdict without the judge's reasoning.
+
+What each measurement is:
+
+| File | Measurement | Primary number |
+| --- | --- | --- |
+| `coco1000.json` | COCO-1000 reference NLL with the correct, a shuffled and a blank image (`paper_heldout_score.py`) | caption-token NLL and its shuffled and blank gaps (the EOS target is excluded; with-EOS numbers are kept for the appendix) |
+| `recap256.jsonl` | ReCap-256 caption NLL with the image, no image, a gray and a shuffled image, and with text-to-image attention blocked (`read_shock_score.py`, fp32) | shuffled minus image NLL per token |
+| `judge/pass-<k>/`, `capeval-caption-stats.json` | CAPEval coverage C, precision P and yes-rate over 300 images and 14,965 checklist items | mean over three passes, with a two-level interval |
+
+Inputs, all under the profile's roots: COCO-1000 (`VLM_COCO1000`), CAPEval (`$VLM_BENCHMARKS/CAPEval`) and ReCap-256 (`$VLM_BENCHMARKS/evalset-recap256`, or `RECAP256`; [clusters/data.md](clusters/data.md#evaluation-data)).
+ReCap-256 scores in fp32 as the read-shock scout did, so at 8B it needs a full GPU rather than a MIG slice; submit the GPU jobs with the profile's training partition and `--gpus=1` there.
+
+### Statistics
+
+`devtools/eval_stats.py` implements report section 5.5 and runs on a login node in seconds.
+Every arm difference is a paired image-level bootstrap with 10,000 draws: both arms are resampled with the same images, so image difficulty cancels.
+CAPEval adds a second level: after resampling images, each sampled image takes the verdicts of one of its judge passes at random, independently per arm, so judge noise widens the interval.
+
+```bash
+uv run --no-sync python devtools/eval_stats.py compare <eval dir A> <eval dir B> --output diff.json
+uv run --no-sync python devtools/eval_stats.py decide --a <A seed 42> <A seed 43> --b <B seed 42> <B seed 43>
+```
+
+`compare` reports B minus A with its interval on every measurement both directories hold.
+`decide` applies the campaign's rule to the headline metrics of two arms with matched seeds: a difference counts when every seed pair's interval excludes zero on the same side and the mean difference exceeds twice the seed spread (the larger within-arm range over seeds); between one and two seed spreads, add a third seed.
+
+## Caption evaluation (precision-control era)
+
+The 2026-10 experiments before the campaign compared Stage-2 checkpoints on CAPEval and COCO-1000 with one launcher, which tier A now supersedes.
+`devtools/eval_precision_control.slurm <checkpoint> <out_dir>` runs both for one checkpoint on a MIG slice: it scores COCO-1000 with `paper_heldout_score.py`, then writes CAPEval captions with `eval_capeval_caption.py` under the MATH SDPA backend with greedy decoding and `--max-new-tokens 1024` (`MAX_NEW_TOKENS`).
+`devtools/eval_capeval_judge.slurm` then scores the captions with the GPT judge, reading `CAPTIONS`, `MODEL_NAME` and `OUTPUT_DIR` from the environment and the judge credentials through `vlm_load_secrets` (1Password, else `.env` in the checkout; [running-experiments.md](running-experiments.md#secrets)); it runs `PASSES` (default 3) passes into `OUTPUT_DIR/pass-<k>/`, and older evaluations hold one pass directly in `OUTPUT_DIR`.
 Both write provenance next to the outputs (checkpoint hashes, the environment freeze, the torch and CUDA versions, and the commit).
-The COCO-1000 primary metric (`token_weighted_nll` and its gaps) scores the reference plus its final EOS target, which alone is 18-23% of the NLL because training puts EOS only after long captions (audit 3, section 3.2).
-`coco1000.json` therefore also reports `caption_token_weighted_nll`, its gaps and bootstrap interval, and `mean_eos_nll` per condition, computed without that EOS target; which metric the conclusions rest on is a separate research decision.
-A single judge pass moves coverage and precision by about one to two points on identical captions, so treat smaller differences between arms as noise unless repeated judge passes agree.
+The COCO-1000 `token_weighted_nll` and its gaps score the reference plus its final EOS target, which alone is 18-23% of the NLL because training puts EOS only after long captions (audit 3, section 3.2).
+`coco1000.json` therefore also reports `caption_token_weighted_nll`, its gaps and bootstrap interval, and `mean_eos_nll` per condition, computed without that EOS target; the captain chose the caption-token NLL as the primary metric on 2026-10-14, with the with-EOS numbers in an appendix.
+A single judge pass moves coverage and precision by about one to two points on identical captions, which is why the judge now runs three passes by default.
 
 ## S2 benchmark harness (lmms-eval)
 

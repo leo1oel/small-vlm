@@ -171,6 +171,9 @@ def main() -> None:
     cmd_prepare(prepare_args)
     prepared_path = args.output_dir / "prepared.jsonl"
     units = list(iter_jsonl(str(prepared_path)))
+    if args.limit:
+        # A smoke judges the first n captions of a full or a smoke captions file.
+        units = units[: args.limit]
     expected_images = args.limit or 300
     if len(units) != expected_images:
         raise ValueError(f"expected {expected_images} prepared CAPEval images, found {len(units)}")
@@ -305,6 +308,38 @@ def main() -> None:
         "captions": str(args.captions.resolve()),
     }
     write_json(args.output_dir / "judge_metadata.json", metadata)
+    write_verdicts(args.output_dir / "verdicts.jsonl", rows)
+
+
+VERDICT_CODES = {"yes": "y", "no": "n", "not_mentioned": "m"}
+
+
+def write_verdicts(path: Path, rows: list[dict[str, Any]]) -> None:
+    """Every verdict without the judge's reasoning, one line per image (about 40 KB for
+    CAPEval): what the statistics and a later re-check need, small enough to commit
+    for every pass of every arm, while evaluate.jsonl (about 8 MB) stays on the cluster."""
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    with temporary.open("w", encoding="utf-8") as sink:
+        for row in sorted(rows, key=lambda r: r["image_id"]):
+            by_index = {v["item_index"]: v["verdict"] for v in row["gt_verdicts"]}
+            sink.write(
+                json.dumps(
+                    {
+                        "image_id": row["image_id"],
+                        "domain": row["domain"],
+                        "status": row["status"],
+                        "yes1": row["yes1"],
+                        "no1": row["no1"],
+                        "not_mentioned1": row["not_mentioned1"],
+                        "total1": row["total1"],
+                        "verdicts": "".join(
+                            VERDICT_CODES[by_index[i]] for i in range(int(row["total1"]))
+                        ),
+                    }
+                )
+                + "\n"
+            )
+    temporary.replace(path)
 
 
 if __name__ == "__main__":

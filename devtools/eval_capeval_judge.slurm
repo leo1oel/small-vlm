@@ -11,6 +11,9 @@
 # smallest one):
 #   CAPTIONS=<eval dir>/capeval-captions.json MODEL_NAME=<id>-<arm> OUTPUT_DIR=<eval dir>/judge \
 #     devtools/submit.sh api devtools/eval_capeval_judge.slurm
+# PASSES (default 3) independent judge passes go to OUTPUT_DIR/pass-<k>/, one after the
+# other; a single pass moves C and P by 1-2 points, so eval_stats.py averages the passes
+# and folds judge noise into its intervals. A rerun resumes every unfinished pass.
 # LIMIT=<n> judges only the first n captions, for a smoke run.
 
 set -euo pipefail
@@ -22,6 +25,7 @@ CAPTIONS=${CAPTIONS:?set CAPTIONS}
 MODEL_NAME=${MODEL_NAME:?set MODEL_NAME}
 OUTPUT_DIR=${OUTPUT_DIR:?set OUTPUT_DIR}
 WORKERS=${WORKERS:-8}
+PASSES=${PASSES:-3}
 
 cd "$REPO"
 source "$VLM_VENV/bin/activate"
@@ -35,11 +39,14 @@ JUDGE_ARGS=()
 if [[ -n "$JUDGE_MODEL" ]]; then
   JUDGE_ARGS+=(--judge-model "$JUDGE_MODEL")
 fi
-python -u devtools/eval_capeval_judge.py \
-  --benchmark-root "$BENCHMARK_ROOT" \
-  --captions "$CAPTIONS" \
-  --model-name "$MODEL_NAME" \
-  --output-dir "$OUTPUT_DIR" \
-  --workers "$WORKERS" \
-  "${JUDGE_ARGS[@]}"
+for pass in $(seq 1 "$PASSES"); do
+  echo "pass $pass of $PASSES start=$(date --iso-8601=seconds)"
+  python -u devtools/eval_capeval_judge.py \
+    --benchmark-root "$BENCHMARK_ROOT" \
+    --captions "$CAPTIONS" \
+    --model-name "$MODEL_NAME" \
+    --output-dir "$OUTPUT_DIR/pass-$pass" \
+    --workers "$WORKERS" \
+    "${JUDGE_ARGS[@]}"
+done
 echo "end=$(date --iso-8601=seconds)"

@@ -175,7 +175,7 @@ TRAIN=$(PRECISION_CONTROL_ROOT=$SMOKE VLM_EXPERIMENT=$ID VLM_ARM=control-smoke \
   devtools/submit.sh train --parsable --time=00:45:00 devtools/train_precision_control.slurm control fp32 smoke)
 EVAL=$(LIMIT=4 devtools/submit.sh eval --parsable --time=00:30:00 --dependency=afterok:$TRAIN \
   devtools/eval_precision_control.slurm "$SMOKE/control/fp32/smoke/checkpoint-4" "$SMOKE/eval")
-CAPTIONS=$SMOKE/eval/capeval-captions.json MODEL_NAME=$ID-smoke OUTPUT_DIR=$SMOKE/eval/judge LIMIT=4 \
+CAPTIONS=$SMOKE/eval/capeval-captions.json MODEL_NAME=$ID-smoke OUTPUT_DIR=$SMOKE/eval/judge LIMIT=4 PASSES=1 \
   devtools/submit.sh api --parsable --time=00:20:00 --dependency=afterok:$EVAL devtools/eval_capeval_judge.slurm
 ```
 
@@ -219,6 +219,12 @@ EVAL=$(devtools/submit.sh eval --parsable --dependency=afterok:$TRAIN \
 JUDGE=$(CAPTIONS=$ROOT/eval/control/capeval-captions.json MODEL_NAME=$ID-control OUTPUT_DIR=$ROOT/eval/control/judge \
   devtools/submit.sh api --parsable --dependency=afterok:$EVAL devtools/eval_capeval_judge.slurm)
 echo "  - {id: $TRAIN, arm: control, kind: train}"; echo "  - {id: $EVAL, arm: control, kind: eval}"; echo "  - {id: $JUDGE, arm: control, kind: judge}"
+```
+
+A campaign spec evaluates each arm with one command instead of the evaluation and judge lines, which submits every evaluation job of the checkpoint after the training job and prints their `jobs:` lines (`--name` labels the judge):
+
+```bash
+devtools/eval_tier_a.sh "$ROOT/<arm>/<run>/checkpoint-22667" "$ROOT/eval/<arm>" --name $ID-<arm> --after $TRAIN
 ```
 
 The training launchers run `torchrun --nproc_per_node=4`, and the effective batch is part of the experiment, so the `train` shape must give exactly 4 GPUs on one node.
@@ -301,7 +307,7 @@ On Tillicum, `checkpoint_return.py fetch <id>` pulls your returned checkpoints b
 ## Comparing across clusters
 
 Every result says where it came from: the spec's `cluster:` names your profile, its Run section names the venv (torch, CUDA and transformers versions), the GPU model and count and anything else your profile page lists as different from Tillicum, and the launchers write `env-torch-<job>.txt` (commit, environment, `cluster=<name> host=<host> gpus=<model>`) into each run and evaluation directory, which `collect` brings into `results/`.
-CAPEval scores depend on the judge model and deployment, which the judge records in `judge/judge_metadata.json`.
+CAPEval scores depend on the judge model and deployment, which the judge records in `judge/pass-<k>/judge_metadata.json`.
 
 Results from different clusters or hardware are not comparable by default: GPU kernels, precision support, GPU counts and library versions all move the numbers.
 Never put runs from different clusters into one comparison without a matched anchor run, meaning one arm (usually the baseline) rerun on your cluster at the same commit and config whose numbers you compare with the Tillicum run first.
