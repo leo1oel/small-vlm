@@ -101,7 +101,7 @@ When the captain files one in Todo, or asks for an experiment in a comment, firs
     The agent posts its questions and proposed plan as a marked comment (`experiments.py comment SMA-12 --file note.md`), the captain answers in comments, and the agent iterates, updating the Plan section, until the captain moves the issue to Approved.
 1. **Opens the spec and PR.**
     Once the plan is agreed, or earlier as a draft linked from the issue, `new <slug> --from-linear SMA-12` adopts the issue if needed and creates the spec with the issue's title, `linear: SMA-12`, `branch: exp/sma-12-<id>`, `runner:` from the issue's label (`tillicum` without one), and the original request quoted under Question and hypothesis.
-    When the label names another runner, firstmate writes the plan into the spec as far as it is agreed, pushes the branch, opens the PR (see [The PR](#the-pr)) with its URL in `pr:`, says on the issue that the runner takes it from there, and gives the runner the PR's URL; the runner completes the spec, smokes it and asks for approval on the PR, following the [runbook](onboarding-external-agent.md#runbook).
+    When the label names another runner, firstmate writes the plan into the spec as far as it is agreed, pushes the branch, opens the PR (see [The PR](#the-pr)) with its URL in `pr:`, says on the issue that the runner takes it from there; the runner finds the PR in its queue (`experiments.py queue`, or the URL when it is not working the queue), completes the spec, smokes it and asks for approval on the PR, following the [runbook](onboarding-external-agent.md#runbook).
     Write the spec, add any config or launcher, smoke it, then push branch `exp/sma-12-<id>`, open the PR (see [The PR](#the-pr)), and put its URL in `pr:`.
 1. **Syncs.**
     `devtools/experiments.py sync` comments on the issue with the spec and PR links (and moves it to Todo if it was elsewhere).
@@ -125,8 +125,8 @@ An agent without Linear proposes with plain `new <slug>` and a PR, and firstmate
     `sync` records the approved PR head as `commit:` (full SHA); commit that change, which touches only `experiments/`.
     The jobs run that commit from a checkout that stays at it until the last job, including resumes, has started (see [running-experiments.md](running-experiments.md)).
 1. **After approval.**
-    Commits on the branch may only touch `experiments/<id>/` (and the registry table).
-    Check with `git diff --name-only <commit> HEAD -- . ':!experiments'`, which must print nothing.
+    Commits on the branch may only touch `experiments/<id>/` (and the registry table), plus, on another cluster, the runner's own cluster profile (`devtools/clusters/<cluster>.sh` and `docs/clusters/<cluster>.md`), which describes the cluster rather than the experiment and may arrive after an approval given before the runner set up.
+    Check with `git diff --name-only <commit> HEAD -- . ':!experiments'` (excluding those two profile files on another cluster), which must print nothing.
     A code or config change after approval sends the experiment back to `proposed` and needs a new approval: move the issue back to Todo and remove `exp:approved` from the PR first (otherwise `sync` reads the old approval again), then set `status: proposed`, clear `commit:`, and say why in a marked comment.
 1. **Merging.**
     Merge experiment PRs with a merge commit, not squash or rebase, so the recorded `commit` stays in `main`'s history.

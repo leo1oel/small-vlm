@@ -8,6 +8,7 @@ label `experiment`), named by the spec's `linear:` field, where the captain disc
 approves it.
 
     uv run --no-sync python devtools/experiments.py list [--runner NAME]  # every experiment, live Slurm and Linear state
+    uv run --no-sync python devtools/experiments.py queue [--runner NAME] [--next]  # a runner's open PRs and what to do next
     uv run --no-sync python devtools/experiments.py sync         # read approval, advance status from sacct, mirror to Linear
     uv run --no-sync python devtools/experiments.py render       # re-render the experiments/README.md table
     uv run --no-sync python devtools/experiments.py check        # validate specs and the table
@@ -43,6 +44,11 @@ names them `<id>/<arm>`, records each arm's run URL in the spec's `wandb.runs`, 
 and the links for this runner's running and results specs. The results comment on the
 Linear issue carries the W&B links and those figures. The W&B parts need `wandb` and a
 key (WANDB_API_KEY, or 1Password through devtools/op_secrets.py) and are skipped without.
+
+`queue` is a runner's work list: its open PRs labeled `experiment` (read with `gh`),
+matched to their specs on the fetched `exp/*` branches, oldest first, each with what to
+do next; `queue --next` names the oldest approved PR, else the oldest one to smoke. Only a
+PR carrying `exp:approved` is ever launched (docs/onboarding-external-agent.md#working-the-queue).
 
 `collect` copies a run's small result files (evaluation JSON, captions, judge outputs,
 provenance) into `experiments/<id>/results/<arm>/` so they travel with the spec through
@@ -877,6 +883,129 @@ def cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
+@dataclass
+class QueueEntry:
+    url: str
+    created: str
+    state: str  # one of QUEUE_STATES
+    spec: Spec
+
+
+# What a runner does with each of its open experiment PRs, in the order it works them.
+QUEUE_STATES = {
+    "ready": f"{APPROVED_LABEL}, not started: launch it (runbook step 11)",
+    "smoke": "proposed, no comment from you yet: smoke it and report on the PR (step 10)",
+    "running": "jobs submitted: monitor and resume (step 12)",
+    "results": "results pushed: wait for the captain's review",
+    "waiting": f"waiting for {APPROVED_LABEL}: do not launch",
+}
+
+
+def github_experiment_prs(root: Path = REPO) -> list[dict[str, Any]] | None:
+    """Every open PR labeled `experiment` (url, branch, labels, comments), or None without gh."""
+    try:
+        out = subprocess.run(
+            ["gh", "pr", "list", "--state", "open", "--label", "experiment", "--limit", "500"]
+            + ["--json", "url,headRefName,labels,createdAt,comments"],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=120,
+            cwd=root,
+        ).stdout
+        return json.loads(out)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def commented_by(pr: dict[str, Any], runner: str) -> bool:
+    """Whether the runner left a marked comment (`🤖 <agent> (runner <name>)`) on the PR."""
+    for comment in pr.get("comments") or []:
+        first = str(comment.get("body") or "").strip().splitlines()[:1]
+        if first and first[0].startswith("🤖") and f"(runner {runner})" in first[0]:
+            return True
+    return False
+
+
+def queue_state(spec: Spec, labels: list[str], commented: bool) -> str:
+    """Where a runner's experiment PR stands; only `ready` may be launched.
+
+    Launching needs the captain's `exp:approved` on the PR itself: a spec that says
+    `approved` while the PR has lost the label (approval withdrawn after a code change)
+    waits like a proposal.
+    """
+    if spec.status == "results" or f"{PR_STATUS_PREFIX}results" in labels:
+        return "results"
+    if spec.status == "running" or f"{PR_STATUS_PREFIX}running" in labels or spec.jobs:
+        return "running"
+    if APPROVED_LABEL in labels and spec.status in ("proposed", "approved"):
+        return "ready"
+    if spec.status == "proposed" and not commented:
+        return "smoke"
+    return "waiting"
+
+
+def queue(specs: Iterable[Spec], prs: Iterable[dict[str, Any]], runner: str) -> list[QueueEntry]:
+    """The runner's open experiment PRs, oldest first, each matched to its newest spec.
+
+    A PR is matched by the spec's `pr:` URL, else by its branch; PRs whose spec names
+    another runner (or that have no spec yet) are left out.
+    """
+    specs = list(specs)
+    by_url = {str(s.meta.get("pr")): s for s in specs if s.meta.get("pr")}
+    # A branch spec's source is `exp/...` locally or `<remote>/exp/...` on a remote.
+    by_branch = {
+        s.source if s.source.startswith("exp/") else s.source.split("/", 1)[-1]: s
+        for s in specs
+        if s.source != "worktree"
+    }
+    entries = []
+    for pr in prs:
+        spec = by_url.get(pr["url"]) or by_branch.get(pr["headRefName"])
+        if spec is None or spec.runner != runner:
+            continue
+        labels = [label["name"] for label in pr.get("labels") or []]
+        state = queue_state(spec, labels, commented_by(pr, runner))
+        entries.append(QueueEntry(pr["url"], str(pr.get("createdAt") or ""), state, spec))
+    return sorted(entries, key=lambda e: (e.created, e.url))
+
+
+def next_pr(entries: list[QueueEntry]) -> QueueEntry | None:
+    """The PR to work on next: the oldest approved one, else the oldest one to smoke."""
+    for state in ("ready", "smoke"):
+        for entry in entries:
+            if entry.state == state:
+                return entry
+    return None
+
+
+def cmd_queue(args: argparse.Namespace) -> int:
+    runner = args.runner or my_runner()
+    if not args.no_fetch:
+        fetched = _git(REPO, "fetch", "--quiet", "--all", "--prune")
+        if fetched.returncode != 0:
+            warn(f"git fetch failed; the specs may be stale: {fetched.stderr.strip()}")
+    prs = github_experiment_prs(REPO)
+    if prs is None:
+        warn("could not list the open PRs with gh (gh auth status?)")
+        return 2
+    entries = queue(all_specs(REPO), prs, runner)
+    if args.next:
+        entry = next_pr(entries)
+        if entry is None:
+            return 1
+        print(f"{entry.state} {entry.url}")
+        return 0
+    rows = [("PR", "STATE", "ID", "NEXT")]
+    rows += [(e.url, e.state, e.spec.id, QUEUE_STATES[e.state]) for e in entries]
+    widths = [max(len(r[i]) for r in rows) for i in range(3)]
+    for row in rows:
+        print("  ".join(cell.ljust(w) for cell, w in zip(row[:3], widths, strict=True)), row[3])
+    if not entries:
+        print(f"no open experiment PRs for runner {runner}")
+    return 0
+
+
 def render(root: Path = REPO) -> bool:
     """Rewrite the registry block; return True when the file changed."""
     readme = root / EXPERIMENTS / "README.md"
@@ -1482,6 +1611,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-linear", action="store_true", help="skip Linear")
     p.add_argument("--runner", metavar="NAME", help="only experiments this runner launches")
     p.set_defaults(func=cmd_list)
+    p = sub.add_parser(
+        "queue",
+        help="a runner's open experiment PRs, oldest first, with what to do with each",
+    )
+    p.add_argument("--runner", metavar="NAME", help="default: $VLM_RUNNER, else tillicum")
+    p.add_argument(
+        "--next",
+        action="store_true",
+        help="print '<state> <PR URL>' of the oldest approved PR, else the oldest to smoke; "
+        "exit 1 when there is none",
+    )
+    p.add_argument("--no-fetch", action="store_true", help="do not git fetch the branches first")
+    p.set_defaults(func=cmd_queue)
     p = sub.add_parser(
         "sync", help="read approval, advance status from sacct, mirror to Linear, re-render"
     )
