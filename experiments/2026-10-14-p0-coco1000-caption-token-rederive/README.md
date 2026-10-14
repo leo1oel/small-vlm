@@ -34,7 +34,7 @@ jobs:
   - {id: 361068, arm: t2-external-frozen, kind: eval}
   - {id: 361069, arm: t3-o, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Three COCO-1000 claims reverse on caption tokens (gated vs external shuffle gap -0.142, fp32 conditional vs control blank gap -0.052, fp32 vs bf16_legacy control correct NLL +0.072); the other 18 keep their sign, gains-only vs control turns into a +0.007 difference"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -144,10 +144,42 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 
 ## Results
 
-Filled at the results stage.
+On caption tokens, three of the 21 COCO-1000 claims reverse and the other 18 keep their sign, so the paper's Table 2 and Table 3 orderings survive the metric change while every claim that rests on the EOS target does not.
+Full tables: [results/claims/claims.md](results/claims/claims.md) (every claim and every arm, with-EOS and caption-token values side by side); per-sample scores in [results/coco1000/](results/coco1000/).
+
+| Claim (b - a)                                                 | Metric      | With EOS                | Caption tokens          | Status   |
+| ------------------------------------------------------------- | ----------- | ----------------------- | ----------------------- | -------- |
+| T3.6 Table 3 gated - external ARM-E                           | shuffle gap | +0.040 [-0.001, +0.079] | -0.142 [-0.182, -0.102] | reversed |
+| PC.1 fp32 conditional - fp32 control                          | blank gap   | +0.089 [+0.067, +0.110] | -0.052 [-0.076, -0.029] | reversed |
+| PC.3 fp32 control - bf16_legacy control                       | correct NLL | -0.109 [-0.152, -0.069] | +0.072 [+0.028, +0.115] | reversed |
+| T3.1 Table 3 learned gains - no reader (draft: no difference) | shuffle gap | +0.005 [-0.001, +0.011] | +0.007 [+0.000, +0.014] | differs  |
+| T2.1 Table 2 frozen external - native FFN                     | shuffle gap | +0.557 [+0.521, +0.592] | same (no EOS target)    | holds    |
+| T2.2 Table 2 trained external - native FFN                    | shuffle gap | +0.410 [+0.376, +0.443] | same (no EOS target)    | holds    |
+| T3.3 Table 3 separate W_O - no reader                         | shuffle gap | +0.430 [+0.392, +0.467] | +0.479 [+0.438, +0.518] | holds    |
+| T3.5 Table 3 gated - ungated reader                           | shuffle gap | +0.078 [+0.058, +0.101] | +0.081 [+0.060, +0.106] | holds    |
+| PC.2 fp32 conditional - fp32 control                          | shuffle gap | +0.162 [+0.142, +0.182] | +0.179 [+0.158, +0.201] | holds    |
+| PC.4 fp32 control - bf16_legacy control                       | shuffle gap | +0.531 [+0.494, +0.567] | +0.605 [+0.565, +0.644] | holds    |
+| DP.1 direct CE + distill - CE                                 | shuffle gap | +0.053 [+0.040, +0.066] | +0.060 [+0.046, +0.075] | holds    |
+| R4.1 external ARM-E - fp32 control                            | shuffle gap | -0.063 [-0.094, -0.032] | +0.095 [+0.064, +0.124] | holds    |
+| R4.2 fp32 conditional - external ARM-E                        | shuffle gap | +0.225 [+0.193, +0.257] | +0.084 [+0.054, +0.116] | holds    |
+| R4.4 external SigLIP2 - external ARM-E                        | shuffle gap | +0.497 [+0.463, +0.532] | +0.241 [+0.205, +0.277] | holds    |
+
+What this changes in the draft:
+
+- **Gated reader vs matched external (supplements, Table 3 context).** The with-EOS +0.040 was the EOS target's work; on caption tokens the external ARM-E arm reads the image more (shuffle gap 0.829 vs 0.687), so "the gated reader catches up with the external encoder" cannot be claimed.
+- **External ARM-E's near-zero blank gap** (+0.026 with EOS) is an EOS artifact; on caption tokens it is +0.776, close to its shuffle gap.
+- **fp32 conditional reader vs control.** The reader's shuffle-gap advantage holds (+0.179), but its blank-gap advantage reverses (-0.052); cite the shuffle gap.
+- **fp32 vs bf16_legacy control.** fp32 reads the image far more (shuffle +0.605, blank +0.691), but bf16_legacy has the lower correct-image caption-token NLL (+0.072 in fp32's disfavour): its edge is a stronger caption prior, not better image use.
+- **Table 3 "gains alone" row.** Gains alone raise the shuffle gap by +0.007 [+0.000, +0.014] over the control, a statistically detectable but negligible change; the draft's "no effect" wording is still fair in magnitude.
+- **Table 2** keeps its order (frozen external > trained external > native) with large margins; its three checkpoints use the newline terminal contract, whose terminal newline merges into the final punctuation token, so their numbers cover all tokens. External SigLIP2 uses the same contract.
+- **Design report section 4** readings all hold on caption tokens, including the external ARM-E arm reading more than the fp32 native control (+0.095) and the fp32 conditional reader reading more than the external arm (+0.084); the SigLIP2-vs-ARM-E gap halves (+0.497 to +0.241) but stays large.
+
+Checks: the ten new scorings reproduce the stored with-EOS sums of `artifacts/paper-heldout-20261002-coco-val1000/` bit for bit (largest per-sample difference 0.0), and the audit decompositions reproduce audit 3's published values.
+Caveats: the Table 2/3 rows are bf16-era checkpoints (bug B1), so these are claims about the draft's evidence, not about fp32 behaviour; one seed per arm; intervals cover image sampling only.
 
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
 - 2026-10-14: firstmate (svlm-p0-rejudge) filled in the commands, the claim table script and its smoke evidence; the captain approved running P0.1 and P0.2 with the factorial ("可以, 我们跑因子实验, 和 smoke 并行跑, 你这些实验 approved 一下"), recorded here once Linear shows Approved; jobs run under QoS `normal` instead of `debug` per firstmate's instruction (the debug slot is shared).
 - 2026-10-14: SMA-11 Approved in Linear; `sync` recorded commit 0b7f93c; `run.sh score` from a checkout at that commit copied the seven audit decompositions and submitted scoring jobs 361060-361069 (MIG, QoS normal).
+- 2026-10-14: all ten scoring jobs completed (2-4 min each). The checkout moved from 0b7f93c to SMA-12's approved commit while eight of them were still pending; outside `experiments/` the two commits differ only in `devtools/coco1000_claims.py` and its test, which the scoring jobs do not import, so they ran the approved code. The claim table ran with `coco1000_claims.py` and `claims.json` as of 0b7f93c (`eval_stats.py` identical); results collected and written up.
