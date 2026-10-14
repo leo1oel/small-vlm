@@ -125,7 +125,7 @@ Every Phase-1b arm is launched the same way; `campaign.py list` marks the arms t
 | N4           | `n4-final-read`                                                                       | text at every layer reads the final image rows (image-only pass first)                                                  |
 | N5           | `n5-beta2`, `n5-second-pass`, `n5-full-mot`                                           | Adam beta2 0.95; a second pass over the same 1.33M samples; visual FFN and norms on top of ARM-E                        |
 | N6, N8       | `n6-weighted-ce`, `n8-pairwise`                                                       | CE weighted by X-sig's per-token image gain; shuffled-image pairwise loss                                               |
-| N9           | `n9-causal-image`, `n9-causal-1d-rope`                                                       | causal image rows; causal image rows with 1D RoPE (the 1.7B pilot's front end)                                                                              |
+| N9           | `n9-causal-image`, `n9-causal-1d-rope`                                                | causal image rows; causal image rows with 1D RoPE (the 1.7B pilot's front end)                                          |
 
 PORTAL initial weights come from the arm's own model and data stream, on one GPU, before the run:
 
