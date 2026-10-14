@@ -38,8 +38,10 @@ SEED = 20261014
 # A caption is "at the cap" when it used at least this fraction of max_new_tokens;
 # re-tokenizing a stripped caption can lose a token or two against the generated count.
 CAP_FRACTION = 0.995
-# A caption is "looping" when one word 6-gram occurs at least this often in it.
-LOOP_NGRAM, LOOP_REPEATS = 6, 3
+# A caption is "looping" when one 12-word sequence occurs at least 5 times in it: on fp32
+# captions at a 2048 cap a degenerate loop repeats one 12-gram hundreds of times, while a
+# long description repeats a 12-word phrase at most about 4 times.
+LOOP_NGRAM, LOOP_REPEATS = 12, 5
 
 
 # ---------------------------------------------------------------------------

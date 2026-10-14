@@ -86,11 +86,11 @@ def test_judge_passes_prefer_compact_verdicts_and_accept_the_old_layout(tmp_path
 
 
 def test_caption_stats_counts_caps_and_loops():
-    looping = "the cat sat on the mat and " * 4
+    looping = "the cat sat on the mat and " * 8
     captions = {"a": "A short caption.", "b": looping}
     out = caption_stats(captions, {"a": 4, "b": 2048}, 2048)
     assert out["at_cap"] == 1 and out["looping"] == 1
-    assert is_looping(looping) and not is_looping("one two three four five six seven")
+    assert is_looping(looping) and not is_looping("the cat sat on the mat and " * 4)
 
 
 def _coco(path, shift: float):
