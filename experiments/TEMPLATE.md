@@ -51,7 +51,7 @@ Say why the step budget is enough to answer the question.
 
 ## Run
 
-Environment: cluster `<profile>` ([docs/clusters/<profile>.md](../../docs/clusters/)), venv (torch, CUDA and transformers versions), GPU model and count, and anything that differs from Tillicum.
+Environment: cluster `<profile>` ([`docs/clusters/<profile>.md`](../../docs/clusters/)), venv (torch, CUDA and transformers versions), GPU model and count, and anything that differs from Tillicum.
 
 ```bash
 # from a checkout at `commit`; VLM_EXPERIMENT and VLM_ARM name the W&B run <id>/<arm>

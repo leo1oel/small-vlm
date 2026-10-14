@@ -263,9 +263,11 @@ Then, from the experiment checkout:
     ```
 
 1. **Upload offline W&B runs** (only with `VLM_WANDB_MODE=offline`): `uv run --no-sync python devtools/experiments.py wandb $ID` uploads them from the login node and records each arm's run URL in the spec; add `--metric train/loss` to export the loss curve into `figures/`.
+
 1. **Write the Results.**
     Lead the spec's Results section with the answer to the question, then one table, then caveats, linking the files under `results/` that each number comes from; fill the one-line `result:`.
     Say where the numbers came from ([Comparing across clusters](#comparing-across-clusters)).
+
 1. **Push and ask for review.**
 
     ```bash
@@ -309,11 +311,11 @@ Without an anchor, compare arms only within your own cluster, and say so in the 
 The keys your jobs need come from 1Password, read with the runner token: the launchers resolve the references in `devtools/runner-secrets.env` through `vlm_load_secrets` ([running-experiments.md](running-experiments.md#secrets)), and login-node tools read them in-process.
 Nobody hands you keys one by one.
 
-| Secret                                                                                                                         | Needed for                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `WANDB_API_KEY`                                                                                                                | logging your training runs to W&B project `small-vlm`, as the team service account `small-vlm-runner`                        |
-| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_VERSION`, `AZURE_OPENAI_DEPLOYMENT`, `CAPARENA_JUDGE_MODEL` | the CAPEval judge (`eval_capeval_judge.slurm`)                                                                               |
-| `AZURE_SAS_TOKEN`                                                                                                              | streaming or downloading the training data, `fetch_azure_assets.py`, and uploading checkpoints with `checkpoint_return.py`   |
+| Secret                                                                                                                         | Needed for                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `WANDB_API_KEY`                                                                                                                | logging your training runs to W&B project `small-vlm`, as the team service account `small-vlm-runner`                      |
+| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_VERSION`, `AZURE_OPENAI_DEPLOYMENT`, `CAPARENA_JUDGE_MODEL` | the CAPEval judge (`eval_capeval_judge.slurm`)                                                                             |
+| `AZURE_SAS_TOKEN`                                                                                                              | streaming or downloading the training data, `fetch_azure_assets.py`, and uploading checkpoints with `checkpoint_return.py` |
 
 Your runs log to the same W&B project as the captain's, grouped by experiment id, so `wandb.runs` in your spec links them like any other ([experiment-workflow.md](experiment-workflow.md#weights-and-biases)).
 Without a 1Password token, the launchers fall back to a git-ignored `.env` next to your checkout, holding credentials issued to you for this work, never the captain's.

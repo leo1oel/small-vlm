@@ -49,8 +49,8 @@ Part 1 checks the initial penalty at scale; Part 2 (this training run) checks wh
 
 ## Design
 
-| Arm      | Text-to-image gate schedule                                       | Command                                                                                                    |
-| -------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Arm      | Text-to-image gate schedule                                       | Command                                                                                                                      |
+| -------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | baseline | open from step 0                                                  | `devtools/submit.sh train devtools/train_read_shock_control.slurm baseline`                                                  |
 | delayed  | 0 for the 681 warmup steps, then 1                                | `devtools/submit.sh train devtools/train_read_shock_control.slurm delayed`                                                   |
 | ramp     | 0 for 681 steps, then a log ramp from 1e-14 to 1 over 1,000 steps | `RAMP_STEPS=1000 RAMP_SHAPE=log RAMP_START_GATE=1e-14 devtools/submit.sh train devtools/train_read_shock_control.slurm ramp` |

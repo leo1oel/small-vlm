@@ -47,8 +47,8 @@ That pair used legacy bf16 updates, so the question is whether the conclusion su
 
 ## Design
 
-| Arm     | What differs                         | Command                                                        |
-| ------- | ------------------------------------ | -------------------------------------------------------------- |
+| Arm     | What differs                         | Command                                                                          |
+| ------- | ------------------------------------ | -------------------------------------------------------------------------------- |
 | ce      | `model.visual_distill.enabled=false` | `devtools/submit.sh train devtools/train_direct_caption_fp32.slurm ce full`      |
 | distill | `model.visual_distill.enabled=true`  | `devtools/submit.sh train devtools/train_direct_caption_fp32.slurm distill full` |
 

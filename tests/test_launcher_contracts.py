@@ -252,7 +252,10 @@ PORTABLE = {
     "train_joint_read_aware.slurm",
     "train_read_aware_q_reallocation.slurm",
     "stage1_layer_target_ablations.slurm",
-    *(p.name for p in (Path(__file__).resolve().parents[1] / "devtools").glob("stage1_imagenet_*.slurm")),
+    *(
+        p.name
+        for p in (Path(__file__).resolve().parents[1] / "devtools").glob("stage1_imagenet_*.slurm")
+    ),
     "benchmark_data_loader.slurm",
     "caption_direction_validation.slurm",
     "caption_fact_attentive.slurm",
