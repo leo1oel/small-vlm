@@ -1,0 +1,134 @@
+---
+id: 2026-10-14-p0-capeval-rejudge-2048
+title: "[P0] P0.2 Re-judge fp32 captions three times and regenerate the precision controls at 2048"
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-campaign-linear)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: tillicum
+question: With a 2048-token cap and three judge passes, how large are the fp32 CAPEval differences between the existing reference arms, and which survive judge noise?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-12
+# Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-12-2026-10-14-p0-capeval-rejudge-2048
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: none (existing checkpoints)
+launcher: experiments/2026-10-14-p0-capeval-rejudge-2048/run.sh (devtools/eval_tier_a.sh per regenerated checkpoint; devtools/eval_capeval_judge.slurm, 3 passes, per existing caption set; devtools/eval_stats.py)
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-14-p0-capeval-rejudge-2048
+gpu_budget: 12 MIG jobs (tier-A scores and captions for 6 checkpoints, about 1-1.5 h each for the captions), about 12 MIG-h or 1.7 H200-equivalent h; 30 judge passes on the API shape (no GPU)
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# [P0] P0.2 Re-judge fp32 captions three times and regenerate the precision controls at 2048
+
+**Phase 0, approved in the design report's section 14 (decision 1).**
+Analysis only: no training, existing checkpoints, MIG slices and judge API calls.
+Runs on Tillicum (runner `tillicum`): generation on `gpu-h200-mig` under QoS `normal` (the debug slot is shared by several workers), the judge on the `api` shape with no GPU.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+
+## Question and hypothesis
+
+The 1024-token cap truncates about 20% of fp32 captions (B9), and one judge pass moves C and P by 1-2 points on identical captions (B11), so the single-pass 1024 numbers understate fp32 arms and cannot rank arms closer than about 3 points.
+This resolves the open call SMA-5 (re-evaluate the four precision-control arms at 2048) and turns the fp32 references into baselines with a measured judge spread.
+Builds on `svlm-fp32-caption-verdict` and `svlm-pixelumm-bug-audit` section 5.1.
+
+## Design
+
+### Units
+
+Checkpoints are `checkpoint-22667` under `/gpfs/scrubbed/jiawei/vision-distill-stage1/`.
+
+| Arm (eval dir)        | Checkpoint                                                 | Captions                                             | Judge passes |
+| --------------------- | ---------------------------------------------------------- | ---------------------------------------------------- | ------------ |
+| control-fp32-2048     | `precision-controls-20261006/control/fp32/full`            | regenerate at 2048 (tier A)                          | 3            |
+| conditional-fp32-2048 | `precision-controls-20261006/conditional/fp32/full`        | regenerate at 2048 (tier A)                          | 3            |
+| control-bf16-2048     | `precision-controls-20261006/control/bf16_legacy/full`     | regenerate at 2048 (tier A)                          | 3            |
+| conditional-bf16-2048 | `precision-controls-20261006/conditional/bf16_legacy/full` | regenerate at 2048 (tier A)                          | 3            |
+| external-arm-e-2048   | `caption-external-arm-e-encoder-20260830/trainable-full`   | regenerate at 2048 (tier A)                          | 3            |
+| external-siglip2-2048 | `caption-qwen3-0.6b-siglip2-so400m-naflex-1m`              | regenerate at 2048 (tier A)                          | 3            |
+| control-fp32-1024     | `precision-controls-20261006/control/fp32/full`            | existing 1024 captions (`.../control/fp32/eval`)     | 3 new        |
+| conditional-fp32-1024 | `precision-controls-20261006/conditional/fp32/full`        | existing 1024 captions (`.../conditional/fp32/eval`) | 3 new        |
+| direct-ce-2048        | `caption-direct-matched-fp32-20261007/ce/full`             | existing 2048 captions (`.../ce/eval-2048`)          | 3 new        |
+| direct-distill-2048   | `caption-direct-matched-fp32-20261007/distill/full`        | existing 2048 captions (`.../distill/eval-2048`)     | 3 new        |
+
+Every existing fp32 caption set gets three fresh passes, so all arms are judged by the same deployment in the same window; the original single passes stay where they are and are cited only as history.
+Generation is greedy under the MATH SDPA backend at a 2048 cap, the tier-A default; tier A also scores COCO-1000 (caption-token NLL) and ReCap-256 for the six regenerated checkpoints, which come for free in the same jobs.
+The comparisons, each `b - a`, are in [comparisons.json](comparisons.json): the reader effect in fp32 (R1), fp32 vs bf16_legacy storage (R2, R3), external ARM-E vs the native fp32 arms (R4, R5), SigLIP2 vs ARM-E features (R6), the direct pair (R7), distilled vs raw-patch native (R8), and the 2048 vs 1024 cap on identical checkpoints (K1, K2).
+
+### Evaluation and decision rule
+
+| Setting        | Value                                                                                                                                                                                                                                   |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Metrics        | CAPEval C, P, yes-rate; captions at the cap; looping captions                                                                                                                                                                           |
+| CAPEval        | 300 images, `max_new_tokens=2048`, greedy, three judge passes; report the mean, the pass-to-pass spread, captions at the cap and looping captions per arm                                                                               |
+| Primary metric | CAPEval P (precision), with C beside it                                                                                                                                                                                                 |
+| Decision rule  | a pairwise difference is reported as real only when the two-level CI (images, judge passes) excludes zero; the measured pass-to-pass spread becomes the judge-noise term every later spec uses                                          |
+| Statistics     | two-level paired bootstrap, 10,000 draws (`eval_stats.py compare`); cap and loop counts from `eval_stats.py caption-stats` (at the cap: re-tokenized length at least 99.5% of the cap; looping: a word 12-gram occurs at least 5 times) |
+
+### Cost and placement
+
+| Setting | Value                                                                                   |
+| ------- | --------------------------------------------------------------------------------------- |
+| GPU-h   | about 12 MIG-h (6 caption jobs of 1-1.5 h, 6 scoring jobs), about 1.7 H200-equivalent h |
+| API     | 30 judge passes of about 10 min each                                                    |
+| Where   | Tillicum `gpu-h200-mig` under QoS `normal`; judge through the `api` shape (no GPU)      |
+
+### Code status
+
+| Piece                                                                                       | Status  |
+| ------------------------------------------------------------------------------------------- | ------- |
+| tier A at a 2048 cap with three judge passes (`devtools/eval_tier_a.sh`)                    | main    |
+| three judge passes as the launcher default (`devtools/eval_capeval_judge.slurm`, `PASSES`)  | main    |
+| two-level CAPEval bootstrap, cap and loop counts (`devtools/eval_stats.py`)                 | main    |
+| per-arm and paired tables ([tables.py](tables.py)) and the launch script ([run.sh](run.sh)) | this PR |
+
+## Run
+
+Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), modules `gcc/13.4.0 cuda/13.0.0`, account `video`, `gpu-h200-mig` slices under QoS `normal`.
+From a checkout at `commit`, which stays there until every judge job has started:
+
+```bash
+E=experiments/2026-10-14-p0-capeval-rejudge-2048
+$E/run.sh regenerate  # per checkpoint: devtools/eval_tier_a.sh <ckpt> $ROOT/<arm>-2048 --name <id>-<arm>-2048 --time=04:00:00
+$E/run.sh rejudge     # per existing set: copy captions, caption-stats, eval_capeval_judge.slurm (3 passes)
+# after every job completed:
+$E/run.sh summary     # eval_stats.py summarize per arm, compare per comparison, tables.py -> $ROOT/summary.md
+```
+
+`ROOT` is `$VLM_RUNS_ROOT/2026-10-14-p0-capeval-rejudge-2048`.
+
+Smoke check before approval (2026-10-14): SMOKE_EVIDENCE
+
+## Expected outputs
+
+- `<output_root>/<arm>/capeval-captions.json`, `capeval-caption-stats.json`, `judge/pass-{1,2,3}/`, `tier_a.json`
+- regenerated arms also `coco1000.json` and `recap256.jsonl`
+- `<output_root>/compare/<comparison>.json` and `<output_root>/summary.md`
+
+## Evaluation plan
+
+The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
+Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+
+## Results
+
+Filled at the results stage.
+
+## Log
+
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-14: firstmate (svlm-p0-rejudge) moved the run onto tier A (main 6b8e06b), filled in the commands and the smoke evidence, and judges all four existing fp32 sets three times afresh instead of adding two passes to the direct pair; the captain approved running P0.1 and P0.2 with the factorial ("可以, 我们跑因子实验, 和 smoke 并行跑, 你这些实验 approved 一下"), recorded here once Linear shows Approved; jobs run under QoS `normal` instead of `debug` per firstmate's instruction.
