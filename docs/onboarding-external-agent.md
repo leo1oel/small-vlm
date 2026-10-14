@@ -97,11 +97,11 @@ Nobody hands you keys one by one.
     The launchers find `op` on `PATH` or at `~/.local/bin/op`, or wherever `VLM_OP` names.
 1. Check it on the login node without printing values: `REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets WANDB_API_KEY'` reports how many secrets it exported, or why it could not.
 
-| Secret                                                                                                                         | Needed for                                                                                |
-| ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| `WANDB_API_KEY`                                                                                                                | logging your training runs to W&B project `small-vlm`                                     |
-| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_VERSION`, `AZURE_OPENAI_DEPLOYMENT`, `CAPARENA_JUDGE_MODEL` | the CAPEval judge (`eval_capeval_judge.slurm`)                                            |
-| `AZURE_SAS_TOKEN`                                                                                                              | streaming or downloading the `msc://azure/...` training data, and `fetch_azure_assets.py` |
+| Secret                                                                                                                         | Needed for                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `WANDB_API_KEY`                                                                                                                | logging your training runs to W&B project `small-vlm`, as the team service account `small-vlm-runner` |
+| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_VERSION`, `AZURE_OPENAI_DEPLOYMENT`, `CAPARENA_JUDGE_MODEL` | the CAPEval judge (`eval_capeval_judge.slurm`)                                                        |
+| `AZURE_SAS_TOKEN`                                                                                                              | streaming or downloading the `msc://azure/...` training data, and `fetch_azure_assets.py`             |
 
 Your runs log to the same W&B project as the captain's, grouped by experiment id, so `wandb.runs` in your spec links them like any other ([experiment-workflow.md](experiment-workflow.md#weights-and-biases)).
 Measure your compute nodes' egress to W&B, the Azure blob and Azure OpenAI with `devtools/check_egress.slurm` and set `VLM_WANDB_MODE` in your profile; with `offline`, run `uv run --no-sync python devtools/experiments.py wandb <id>` on your login node after the jobs finish to upload them, and push the spec it updates.

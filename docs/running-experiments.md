@@ -77,6 +77,7 @@ When a job is resubmitted, replace its id in `jobs:` and note the failed id and 
 
 API keys live in 1Password, so no agent is handed them one by one.
 Vault `small-vlm-runners` holds what jobs need, each as a PASSWORD item titled by its variable name: `WANDB_API_KEY`, the Azure judge settings (`AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION`, `CAPARENA_JUDGE_PROVIDER`, `CAPARENA_JUDGE_MODEL`, `CAPARENA_CONTENT_POLICY_HANDLING`) and `AZURE_SAS_TOKEN`; the Linear key is not in it.
+Its `WANDB_API_KEY` belongs to W&B service account `small-vlm-runner` in team `leonardo666-tsinghua-university`, not to a person, so it can write to every project in that team and runs it logs show no human user.
 `devtools/runner-secrets.env` lists them as secret references (`op://small-vlm-runners/<NAME>/password`), never values.
 Runners read the vault with a read-only 1Password service-account token issued by the captain ([onboarding-external-agent.md](onboarding-external-agent.md#secrets)).
 
