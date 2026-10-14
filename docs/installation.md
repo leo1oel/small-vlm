@@ -41,14 +41,6 @@ when `deepspeed=null`, so the check only needs *an* nvcc to be present.
 
 ## Known venv patches (re-apply after reinstalling these packages)
 
-- `antlr4-python3-runtime==4.9.3` (pinned by omegaconf 2.3) is not Python 3.13
-    compatible out of the box. After any reinstall, re-apply:
-
-    ```bash
-    grep -rl "typing.io" .venv/lib/python3.13/site-packages/antlr4/ \
-      | xargs sed -i 's/from typing.io import/from typing import/'
-    ```
-
 - `lpips`, which the generation arm's perceptual loss needs, is the opt-in `gen` dependency group (`uv sync --group gen`).
     The perceptual loss also loads DINOv2 through torch.hub, so an offline node needs it cached under a pinned `TORCH_HOME` first; `load_model` builds both nets and fails there when either is missing.
 

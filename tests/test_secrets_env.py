@@ -229,6 +229,16 @@ def test_no_training_launcher_forces_offline_logging():
         assert "WANDB_MODE=offline" not in launcher.read_text(), launcher.name
 
 
+def test_every_training_launcher_loads_the_secrets():
+    """A launcher that loaded them only for online W&B left a streaming run without
+    AZURE_SAS_TOKEN on a cluster that logs offline."""
+    for launcher in sorted([*DEVTOOLS.glob("train_*.slurm"), *DEVTOOLS.glob("stage1_*.slurm")]):
+        text = launcher.read_text()
+        assert "vlm_wandb_env" in text or "vlm_load_secrets" in text, launcher.name
+    benchmark = (DEVTOOLS / "benchmark_training_throughput.slurm").read_text()
+    assert "vlm_wandb_env" in benchmark and "AZURE_BLOB_ENDPOINT" not in benchmark
+
+
 # --- vlm_wandb_env -------------------------------------------------------------------------
 
 _SHOW = 'for v in WANDB_MODE WANDB_NAME WANDB_RUN_GROUP WANDB_TAGS WANDB_ENTITY WANDB_PROJECT WANDB_DIR WANDB_RUN_ID; do echo "$v=${!v:-}"; done'
@@ -285,6 +295,19 @@ def test_online_logging_without_a_key_falls_back_to_offline(tmp_path):
         ]
         == "disabled"
     )
+
+
+def test_offline_logging_still_loads_the_secrets(tmp_path, fake_op):
+    result = _shell(
+        f'vlm_wandb_env "{tmp_path}/run" arm; echo "mode=$WANDB_MODE sas=${{#AZURE_SAS_TOKEN}}"',
+        tmp_path,
+        VLM_OP=str(fake_op),
+        OP_SERVICE_ACCOUNT_TOKEN=TOKEN,
+        VLM_WANDB_MODE="offline",
+    )
+    assert result.returncode == 0, result.stderr
+    assert f"mode=offline sas={len(SECRETS['AZURE_SAS_TOKEN'])}" in result.stdout
+    _no_values(result.stdout, result.stderr)
 
 
 # --- devtools/op_secrets.py ---------------------------------------------------------------

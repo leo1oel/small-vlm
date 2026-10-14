@@ -35,7 +35,8 @@ Outside a launcher, export the variables yourself or pass the Hydra override in 
 The loader refuses an encoder-recap copy that is not exactly 705 shards and 7,046,382 samples, so a partial copy fails at startup rather than training on less data.
 
 The same encoder-recap data is also on Azure as `msc://azure/data/yiming/encoder-recap-clean-v1`, and `dataset.wds_path=yiming/encoder-recap-clean-v1` streams it instead of reading a local copy.
-Streaming needs `AZURE_SAS_TOKEN` (a full SAS URL) in the environment, which `vlm_load_secrets` fills from 1Password ([running-experiments.md](../running-experiments.md#secrets)), or in a `.env` next to the checkout; the multi-storage-client profile is in `src/vlm/data/msc_config.yaml`.
+Streaming needs `AZURE_SAS_TOKEN` (a full SAS URL), which every training launcher loads with `vlm_load_secrets` from 1Password ([running-experiments.md](../running-experiments.md#secrets)), or a `.env` next to the checkout; the multi-storage-client profile is in `src/vlm/data/msc_config.yaml`.
+A local copy needs no Azure variables at all: without a token, the data module fills placeholders that let local paths read and refuse `msc://` streaming.
 Set `MSC_CACHE_DIR` to scratch even for local-data runs, because importing the data module creates `~/.cache/vlm/msc-cache` otherwise.
 
 ## Checkpoints
@@ -51,7 +52,7 @@ The visual-effect and visual-credit distillation options check their student and
 ## Hugging Face cache
 
 Runs set `HF_HUB_OFFLINE=1`, so the models must be in `VLM_HF_HOME` before the job starts.
-Copy whole `hub/models--<org>--<name>` directories so the `refs/`, `blobs/` and `snapshots/` links survive, or download the same revisions with `huggingface-cli download <repo> --revision <sha>` on a node with network access.
+Copy whole `hub/models--<org>--<name>` directories so the `refs/`, `blobs/` and `snapshots/` links survive, or download the same revisions with `HF_HOME=$VLM_HF_HOME uv run --no-sync hf download <repo> --revision <sha>` on a node with network access (the locked `huggingface_hub` has no working `huggingface-cli`).
 
 | Repository                             | Revision                                   | Size   | Needed for                                                                      |
 | -------------------------------------- | ------------------------------------------ | ------ | ------------------------------------------------------------------------------- |
@@ -69,6 +70,8 @@ Copy whole `hub/models--<org>--<name>` directories so the `refs/`, `blobs/` and 
 | MMVP                                                                                                             | the Hugging Face dataset `lmms-lab-eval/MMVP` in `VLM_HF_HOME`                            | about 30 MB | `s2_bench_eval.slurm` and `mmvp_native_fusion_window.slurm`, not in the current evaluation loop                                               | `materialize_mmvp.py <out>`                            |
 
 COCO-1000 is built by `paper_heldout_eval.py materialize --metadata <parquet> --wds-dir <coco-karpathy-wds>/val --output <dir> --revision metadata-sha256:1cf263128100efa185592296b3caeacf24aa88a5341844b82aba5422d85bf815` from the Karpathy validation metadata (`/gpfs/scrubbed/jiawei/datasets/coco-karpathy-metadata`, 49 MB) and shards (`/gpfs/scrubbed/jiawei/datasets/coco-karpathy-wds/val`, 784 MB).
+Both inputs are public Hugging Face datasets: the metadata is `data/validation-00000-of-00001.parquet` of `yerevann/coco-karpathy`, and the shards are `val/` of `undefined443/coco-karpathy-wds`, for example `uv run --no-sync hf download undefined443/coco-karpathy-wds --repo-type dataset --include 'val/*' --local-dir <dir>`.
+Check that the parquet's sha256 is `1cf263128100efa185592296b3caeacf24aa88a5341844b82aba5422d85bf815` before materializing.
 Copying the 156 MB set is simpler, and its `manifest.json` records the hashes a rebuild must match.
 
 ## Launchers that still hard-code Tillicum

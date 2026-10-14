@@ -23,6 +23,7 @@ CONFIG=exp-native-qwen3-siglip2-naflex-arm-e-conditional-image-reader-query-gate
 mkdir -p "$ROOT/logs" "$OUTPUT" "$ROOT/wandb"
 cd "$REPO"
 vlm_load_modules
+vlm_load_secrets || true
 source .venv/bin/activate
 
 export PYTHONPATH="$REPO/src"

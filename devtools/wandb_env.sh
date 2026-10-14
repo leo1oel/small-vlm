@@ -14,9 +14,10 @@
 #   - Tags name the experiment, the arm, the cluster and the runner; the trainer adds the
 #     same plus the commit to the run config (vlm.train.run_metadata).
 #   - The mode is WANDB_MODE if set, else the profile's VLM_WANDB_MODE: online where
-#     compute nodes reach api.wandb.ai (devtools/check_wandb_egress.slurm), else offline,
-#     uploaded later from the login node by `devtools/experiments.py wandb <id>`. Online
-#     needs WANDB_API_KEY, so this loads the secrets and logs offline when there is no key.
+#     compute nodes reach api.wandb.ai (devtools/check_egress.slurm), else offline,
+#     uploaded later from the login node by `devtools/experiments.py wandb <id>`. It loads
+#     the secrets in every mode (a streaming run needs AZURE_SAS_TOKEN either way), and an
+#     online run without WANDB_API_KEY logs offline.
 #   - WANDB_DIR is <wandb_dir> unless set; caches go under VLM_SCRATCH, off the home quota.
 #   - An online run's id is fixed by its directory and name, so a resumed or requeued job
 #     continues the same run.
@@ -48,12 +49,10 @@ vlm_wandb_env() {
     export VLM_GIT_COMMIT
   fi
   export WANDB_MODE="${WANDB_MODE:-${VLM_WANDB_MODE:-offline}}"
-  if [[ "$WANDB_MODE" == online ]]; then
-    vlm_load_secrets || true
-    if [[ -z "${WANDB_API_KEY:-}" ]] && ! grep -qs 'api.wandb.ai' "$HOME/.netrc"; then
-      echo "vlm_wandb_env: no WANDB_API_KEY; logging offline for a later \`experiments.py wandb\` upload" >&2
-      export WANDB_MODE=offline
-    fi
+  vlm_load_secrets || true
+  if [[ "$WANDB_MODE" == online && -z "${WANDB_API_KEY:-}" ]] && ! grep -qs 'api.wandb.ai' "$HOME/.netrc"; then
+    echo "vlm_wandb_env: no WANDB_API_KEY; logging offline for a later \`experiments.py wandb\` upload" >&2
+    export WANDB_MODE=offline
   fi
   if [[ "$WANDB_MODE" == online && -z "${WANDB_RUN_ID:-}" ]]; then
     WANDB_RUN_ID="$(printf '%s|%s' "$WANDB_DIR" "$WANDB_NAME" | sha256sum | cut -c1-16)"

@@ -30,7 +30,7 @@ Its `wandb` command, through `wandb_runs.py`, uploads a spec's offline W&B runs,
 These launchers and `arm_e_encoder_caption.slurm` source `run_dir_guard.sh`, which refuses a run directory that already holds a checkpoint at `max_steps`, and any directory with checkpoints unless `RESUME=1` (or a Slurm requeue).
 `run_vlm_with_sdpa_backend.py` is the plain training entry used by most launchers; it only disables cuDNN SDPA when `VLM_DISABLE_CUDNN_SDPA=1`.
 Launchers source `cluster_env.sh` right after `REPO` is set, which loads the cluster profile `clusters/$VLM_CLUSTER.sh` (default `tillicum`) for the cache, data, venv and output paths and defines `vlm_load_modules`; `launcher_provenance.sh` records that cluster with the commit and environment ([docs/clusters/TEMPLATE.md](../docs/clusters/TEMPLATE.md)).
-`cluster_env.sh` also defines `vlm_load_secrets` (`secrets.sh`: API keys from 1Password through the references in `runner-secrets.env`, else `$REPO/.env`) and `vlm_wandb_env` (`wandb_env.sh`: the run's W&B project, group, name, tags and mode), and `check_wandb_egress.slurm` tells whether a cluster's compute nodes can log to W&B online ([docs/running-experiments.md](../docs/running-experiments.md#secrets)).
+`cluster_env.sh` also defines `vlm_load_secrets` (`secrets.sh`: API keys from 1Password through the references in `runner-secrets.env`, else `$REPO/.env`) and `vlm_wandb_env` (`wandb_env.sh`: the run's W&B project, group, name, tags and mode), and `check_egress.slurm` tells whether a cluster's compute nodes reach W&B, the Azure blob and Azure OpenAI ([docs/running-experiments.md](../docs/running-experiments.md#secrets)).
 
 ## Evaluation
 

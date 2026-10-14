@@ -46,10 +46,6 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VLM_DISABLE_CUDNN_SDPA=1 VLM_CHECKPOINT_CHUNKED_CE=1
 # The throughput flags compile kernels; keep their caches off the home quota.
 export TRITON_CACHE_DIR="$ROOT/cache/triton" TORCHINDUCTOR_CACHE_DIR="$ROOT/cache/inductor"
-# The recap shards are local; the MSC config only needs these to interpolate
-# (the code copy has no .env to derive them from).
-export AZURE_BLOB_ENDPOINT=${AZURE_BLOB_ENDPOINT:-https://local-benchmark.invalid}
-export AZURE_STORAGE_CONNECTION_STRING=${AZURE_STORAGE_CONNECTION_STRING:-AccountName=local-benchmark;AccountKey=bG9jYWw=}
 # The code copy is no git checkout, so record the commit it was copied from.
 export VLM_GIT_COMMIT="${VLM_GIT_COMMIT:-$(git -C "$REPO" rev-parse HEAD)}"
 vlm_wandb_env "$OUT" "throughput-$NAME"

@@ -41,6 +41,7 @@ OUTPUT="$ROOT/l15-l20-$SCALE-${SLURM_JOB_ID}"
 mkdir -p "$ROOT/logs" "$OUTPUT"
 cd "$REPO"
 vlm_load_modules
+vlm_load_secrets || true
 source .venv/bin/activate
 
 export PYTHONPATH="$REPO/src"

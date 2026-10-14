@@ -15,18 +15,20 @@ Read [experiment-workflow.md](experiment-workflow.md) for the lifecycle and [run
     External agents are not invited to the Linear workspace and never receive the captain's Linear key.
     Run `devtools/experiments.py` with `--no-linear` (or simply without `LINEAR_API_KEY`), which skips Linear and still does the repository and Slurm work.
 - **A cluster profile.**
-    Your first PR adds `docs/clusters/<cluster>.md` and `devtools/clusters/<cluster>.sh` from [clusters/TEMPLATE.md](clusters/TEMPLATE.md), so every later run can name where it ran.
+    Your first PR adds `docs/clusters/<cluster>.md` and `devtools/clusters/<cluster>.sh` from [clusters/TEMPLATE.md](clusters/TEMPLATE.md), so every later run can name where it ran; work through its [setup checklist](clusters/TEMPLATE.md#setup-checklist) (venv, driver, `gh`, secrets, egress) before your first job.
     [clusters/data.md](clusters/data.md) lists the data, checkpoints and caches to copy before the first run.
 - **Secrets** through a read-only 1Password service-account token; see [Secrets](#secrets).
 
 ## Your identity
 
 Pick a lowercase runner name (for example `delta`, usually your cluster's name) and agree it with the captain before your first experiment.
-Export it, with your cluster profile name, in every shell and job:
+Export it, with your cluster profile name, in every shell and job; put the line in your shell startup file (for example `~/.bashrc`), so every shell that submits a job has it and `sbatch` passes it on:
 
 ```bash
 export VLM_RUNNER=delta VLM_CLUSTER=delta
 ```
+
+A job that lacks them runs as Tillicum: without `VLM_RUNNER` its W&B run is tagged `runner:tillicum`, as if the captain had run it, and without `VLM_CLUSTER` it loads Tillicum's profile.
 
 `VLM_RUNNER` tells `experiments.py` which specs are yours: `sync` applies approval and Slurm states only to specs whose runner is you, and `list --runner delta` shows only your work.
 `VLM_CLUSTER` makes the launchers load your profile and makes `write_provenance` record your cluster in every run directory.
@@ -59,8 +61,9 @@ Do not launch before your PR carries `exp:approved` (or the captain wrote "appro
 Then follow [running-experiments.md](running-experiments.md) with your profile loaded:
 
 1. Run `uv run --no-sync python devtools/experiments.py sync --no-linear` on your experiment branch; it moves the spec to `approved` and records the PR head as `commit:`.
+    It reads the label with `gh pr view` on the spec's `pr:` URL, so it needs `gh` logged in with access to `leo1oel/small-vlm` and `pr:` filled in; without either it only warns, and the spec stays `proposed`.
     Commit and push that.
-1. Launch from a checkout at `commit` with a clean tree, `REPO=$PWD VLM_CLUSTER=delta sbatch --output=<your log dir>/%j.out <your profile's account and partition options> devtools/<launcher>.slurm <args>`.
+1. Launch from a checkout at `commit` with a clean tree and a `.venv` symlink to your venv, `REPO=$PWD sbatch $VLM_SBATCH_TRAIN --output=<your log dir>/%j.out devtools/<launcher>.slurm <args>` with the profile's option strings loaded; [clusters/TEMPLATE.md](clusters/TEMPLATE.md#setup-checklist) has the line for each Stage-2 job.
 1. Set `cluster:` and list the jobs under `jobs:` in the spec, run `sync --no-linear` (it moves the spec to `running` once Slurm knows the jobs), commit, push, swap the PR label to `exp:running`, and leave a one-line PR comment.
     On a cluster without Slurm, give each launch an id in `jobs:` and move the status by hand (`running` once launched, `results` once every job finished).
 
@@ -100,7 +103,7 @@ Nobody hands you keys one by one.
 | `AZURE_SAS_TOKEN`                                                                                                              | streaming `msc://azure/...` data instead of a local copy |
 
 Your runs log to the same W&B project as the captain's, grouped by experiment id, so `wandb.runs` in your spec links them like any other ([experiment-workflow.md](experiment-workflow.md#weights-and-biases)).
-Measure your compute nodes' egress with `devtools/check_wandb_egress.slurm` and set `VLM_WANDB_MODE` in your profile; with `offline`, run `uv run --no-sync python devtools/experiments.py wandb <id>` on your login node after the jobs finish to upload them, and push the spec it updates.
+Measure your compute nodes' egress to W&B, the Azure blob and Azure OpenAI with `devtools/check_egress.slurm` and set `VLM_WANDB_MODE` in your profile; with `offline`, run `uv run --no-sync python devtools/experiments.py wandb <id>` on your login node after the jobs finish to upload them, and push the spec it updates.
 
 Without a 1Password token, the launchers fall back to a git-ignored `.env` next to your checkout (`.env` is in `.gitignore`), holding credentials issued to you for this work, never the captain's.
 Your GitHub token is yours alone: a fine-grained token limited to `leo1oel/small-vlm` (or your fork) for pushing branches and editing your PRs.

@@ -211,3 +211,28 @@ def test_launchers_that_load_the_profile_take_cache_and_modules_from_it():
         assert "module load gcc/13.4.0 cuda/13.0.0" not in text, launcher.name
         repo = re.search(r"^REPO=.*$", text, re.MULTILINE)
         assert repo is not None and repo.start() < text.index("cluster_env.sh"), launcher.name
+
+
+@pytest.mark.parametrize("name", ["eval_capeval_judge.slurm", "eval_capeval_judge_all.slurm"])
+def test_judge_launchers_run_from_the_profile_venv_without_a_gpu(name):
+    """The judge activated ./.venv, which a fresh launch checkout lacks, sent stderr to a
+    Tillicum-only path, and held a full H200 (rejected: 16 CPUs on one GPU) for API calls."""
+    text = (DEVTOOLS / name).read_text()
+    assert 'source "$VLM_VENV/bin/activate"' in text and "source .venv" not in text
+    sbatch = re.findall(r"^#SBATCH (--[a-z-]+)", text, re.MULTILINE)
+    assert "--error" not in sbatch
+    assert not {"--gpus", "--gres", "--partition"} & set(sbatch)
+    assert "/gpfs/" not in text.split("BENCHMARK_ROOT=", 1)[1].splitlines()[0]
+
+
+def test_the_template_profile_defines_what_tillicum_defines():
+    """The template is what a new cluster copies, so it must name every profile value,
+    including the per-shape sbatch options the setup checklist launches with."""
+    template = (DEVTOOLS.parent / "docs/clusters/TEMPLATE.md").read_text()
+    block = template.split("```bash\n", 1)[1].split("```", 1)[0]
+    defined = re.compile(r'^: "\$\{(VLM_[A-Z0-9_]+):=', re.MULTILINE)
+    tillicum = set(defined.findall((DEVTOOLS / "clusters/tillicum.sh").read_text()))
+    assert set(defined.findall(block)) == tillicum
+    assert {"VLM_SBATCH_TRAIN", "VLM_SBATCH_EVAL", "VLM_SBATCH_API"} <= tillicum
+    for shape in ("TRAIN", "EVAL", "API"):
+        assert f"$VLM_SBATCH_{shape}" in template, shape

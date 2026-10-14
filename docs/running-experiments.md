@@ -41,7 +41,8 @@ Older launchers still hard-code some Tillicum paths; [clusters/data.md](clusters
 
     `VLM_EXPERIMENT` and `VLM_ARM` name the W&B run `<id>/<arm>` in group `<id>` ([Weights and Biases](#weights-and-biases)); use the arm names of the spec's Design table and `jobs:` list.
 
-    On another cluster, set `VLM_CLUSTER` and pass that cluster's Slurm options and a log path, for example `REPO=$PWD VLM_CLUSTER=delta sbatch --account=<acct> --partition=<gpu partition> --output=<log dir>/%j.out ...`.
+    On another cluster, export `VLM_RUNNER` and `VLM_CLUSTER` in the submitting shell (the jobs inherit them), load the profile's option strings with `source devtools/clusters/$VLM_CLUSTER.sh`, and pass the job's shape and an existing log directory, for example `REPO=$PWD sbatch $VLM_SBATCH_TRAIN --output=<log dir>/%j.out ...`; [clusters/TEMPLATE.md](clusters/TEMPLATE.md#setup-checklist) has a copy-paste line for each Stage-2 job.
+    The Stage-2 training launchers run `torchrun --nproc_per_node=4`, and the effective batch is part of the experiment, so request exactly 4 GPUs and do not edit the count.
     Then add each job to the spec's `jobs:` list and set `cluster:` to the profile name, run `uv run --no-sync python devtools/experiments.py sync`, commit, push, and swap the PR label to `exp:running`.
     `sync` moves the Linear issue to Running and posts the job ids there; run it from the experiment branch's worktree, not the frozen launch checkout, which must stay at `commit`.
 
@@ -66,7 +67,7 @@ When a job is resubmitted, replace its id in `jobs:` and note the failed id and 
 
 - **CAPEval and COCO-1000:** `sbatch devtools/eval_precision_control.slurm <checkpoint> <out_dir>` runs the COCO-1000 held-out scorer and then CAPEval captions (MATH SDPA, greedy, `--max-new-tokens 1024`) on one GPU (a MIG slice on Tillicum), and writes checkpoint hashes and environment provenance into `<out_dir>`.
 - **CAPEval judging:** `CAPTIONS=<out_dir>/capeval-captions.json MODEL_NAME=<name> OUTPUT_DIR=<out_dir>/judge sbatch devtools/eval_capeval_judge.slurm`.
-    The judge loads the Azure credentials with `vlm_load_secrets` ([Secrets](#secrets)) and stops when one is missing; it only calls the API, and past runs moved it to a MIG slice by overriding the resources on the `sbatch` line.
+    The judge loads the Azure credentials with `vlm_load_secrets` ([Secrets](#secrets)) and stops when one is missing; it only calls the API, so it asks for no GPU (`$VLM_SBATCH_API` on another cluster), and `-p gpu-h200-mig --gpus=1` moves it to a MIG slice where a partition requires a GPU.
 - A single judge pass moves CAPEval C and P by about 1-2 points on identical captions, so plan repeated judge passes when the expected effect is that small.
     When more than about 5% of captions hit the token cap, evaluate at 2048 tokens.
 - `devtools/paper_heldout_score.py` asserts that its forward matches the full model forward; it failed on caption-direct checkpoints until `f16f29b` gave the scorer the 2D image RoPE, and it passes on them since (audit 3 re-verified it on the direct-CE checkpoint).
@@ -83,7 +84,7 @@ Runners read the vault with a read-only 1Password service-account token issued b
     Put the token in `~/.config/op/runners-token` (mode 600; `VLM_OP_TOKEN_FILE` names another file) or export it as `OP_SERVICE_ACCOUNT_TOKEN`, and install the 1Password CLI `op` (2.41.0, e.g. at `~/.local/bin/op`, or name it with `VLM_OP`).
     Never commit the token, paste it into a spec, PR or comment, or pass it on a command line.
 1. **Let the launchers load it.**
-    `devtools/cluster_env.sh` defines `vlm_load_secrets [REQUIRED_VAR...]` (from `devtools/secrets.sh`), which every launcher that needs a key calls and `vlm_wandb_env` calls for online logging.
+    `devtools/cluster_env.sh` defines `vlm_load_secrets [REQUIRED_VAR...]` (from `devtools/secrets.sh`), which every launcher that needs a key calls, and every training launcher calls directly or through `vlm_wandb_env`, whatever the W&B mode, so a streaming run gets `AZURE_SAS_TOKEN`.
     It runs `op run --env-file devtools/runner-secrets.env` (`VLM_OP_ENV_FILE` names another template) with the token in `op`'s environment and exports each secret the job's environment leaves unset, so a value exported before `sbatch` wins; values pass only through a pipe, never to disk, logs, provenance files or a command line, and its messages name keys only.
     With a token but no `op`, or when `op` fails (a revoked token, a missing item), it fails the job and says why, rather than running without keys.
     Without a token it sources `$VLM_ENV_FILE` (default `$REPO/.env`), for a runner whose keys were issued to it directly.
@@ -97,7 +98,7 @@ Every training run logs to project `small-vlm` under entity `leonardo666-tsinghu
 The training launchers call `vlm_wandb_env <wandb_dir> <arm> [group]` from `devtools/wandb_env.sh`, which sets the entity, project, group, name and tags from `VLM_EXPERIMENT`, `VLM_ARM`, the cluster and the runner, keeps W&B's caches under `VLM_SCRATCH`, and exports `WANDB_NAME`, which the launcher passes as `trainer.run_name`; the trainer adds the experiment, arm, cluster, runner, commit and Slurm job to the run config under `vlm/`.
 Without `VLM_EXPERIMENT`, a launcher names and groups its runs as it did before.
 
-Whether a run logs online depends on the compute nodes' network, which `sbatch devtools/check_wandb_egress.slurm` measures (pass the training partition's options); its last line says `reachable` or `unreachable`.
+Whether a run logs online depends on the compute nodes' network, which `sbatch devtools/check_egress.slurm` measures (pass the training partition's options); its `wandb-egress:` line says `reachable` or `unreachable`, and the lines after it do the same for the Azure blob and Azure OpenAI.
 Record the answer as `VLM_WANDB_MODE` in the cluster profile: `online` when reachable (Tillicum), else `offline`.
 An online run's id is fixed by its run directory and name, so a resumed or requeued job continues the same run.
 It needs `WANDB_API_KEY`; without one, `vlm_wandb_env` warns and logs offline instead.

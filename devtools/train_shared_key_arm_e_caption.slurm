@@ -50,6 +50,7 @@ done
 mkdir -p "$ROOT/logs" "$OUTPUT"
 cd "$REPO"
 vlm_load_modules
+vlm_load_secrets || true
 source .venv/bin/activate
 
 export PYTHONPATH="$REPO/src"

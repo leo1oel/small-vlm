@@ -1,27 +1,29 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=capeval-judge-all
-#SBATCH --partition=gpu-h200
 #SBATCH --account=video
 #SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gpus=h200:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00
 #SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/capeval/logs/judge-all-%j.out
-#SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/capeval/logs/judge-all-%j.out
+# The judge only calls the Azure OpenAI API, so it asks for no GPU: on Tillicum a GPU-less
+# job runs on the default partition and bills no GPU hours. On a cluster whose partitions
+# require a GPU, add one on the sbatch line (Tillicum: -p gpu-h200-mig --gpus=1
+# --cpus-per-task=2, a MIG slice, which takes at most 2 CPUs).
+# Stdout and stderr share the --output log; pass --output on another cluster.
 
 set -uo pipefail
 
 REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
 source "$REPO/devtools/cluster_env.sh"
-BENCHMARK_ROOT=/gpfs/scrubbed/jiawei/benchmarks/CAPEval
+BENCHMARK_ROOT=$VLM_BENCHMARKS/CAPEval
 ROOT=${CAPEVAL_ROOT:-/gpfs/scrubbed/jiawei/vision-distill-stage1/capeval}
 WORKERS=${WORKERS:-8}
 
 cd "$REPO"
-source .venv/bin/activate
+source "$VLM_VENV/bin/activate"
 vlm_load_secrets AZURE_OPENAI_ENDPOINT AZURE_OPENAI_API_KEY AZURE_OPENAI_DEPLOYMENT AZURE_OPENAI_API_VERSION || exit 1
 mkdir -p "$ROOT/judgments" "$ROOT/logs"
 

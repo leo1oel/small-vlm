@@ -18,6 +18,8 @@
 #   VLM_MODULES      environment modules to load; empty loads none
 #   VLM_MODULE_INIT  script that defines `module` when the batch shell lacks it
 #   VLM_WANDB_MODE   online when compute nodes reach api.wandb.ai, else offline
+# The profile also sets VLM_SBATCH_TRAIN, VLM_SBATCH_EVAL and VLM_SBATCH_API, the sbatch
+# options of each job shape, for the submitting shell; they are not exported to jobs.
 #
 # vlm_load_modules
 #   Loads VLM_MODULES (the CUDA toolkit: DeepSpeed's import probes nvcc).

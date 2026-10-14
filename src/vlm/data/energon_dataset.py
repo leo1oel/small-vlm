@@ -29,7 +29,8 @@ Dataset layout on blob (per folder inside the container):
 Credentials: AZURE_SAS_TOKEN (a full SAS URL) in the environment or in a .env
 file (cwd, repo root, or the repo's parent). On a cluster, export the derived
 AZURE_BLOB_ENDPOINT / AZURE_STORAGE_CONNECTION_STRING directly instead — the
-bootstrap never overwrites existing variables.
+bootstrap never overwrites existing variables. Without any of them, local data
+(an absolute dataset.wds_path) still works; only msc:// streaming is refused.
 
 Local state:
     jsonl copies + indexes   $VLM_ENERGON_DATA_DIR, else $VLM_DATA_ROOT/energon-jsonl,
@@ -104,6 +105,12 @@ _REPO_DIR = _MODULE_DIR.parents[2]  # src/vlm/data -> small-vlm
 PROFILE = os.environ.get("VLM_MSC_PROFILE", "azure")
 CONTAINER = os.environ.get("VLM_MSC_CONTAINER", "data")
 CRUDE_TYPE = "mm_chat_jsonl"
+
+# msc_config.yaml interpolates the Azure variables, and MSC refuses an unresolved one
+# for every path, local ones included. Without credentials the bootstrap fills these
+# placeholders so local data reads, and _require_credentials refuses them for streaming.
+_NO_AZURE_ENDPOINT = "https://no-azure-credentials.invalid"
+_NO_AZURE_CONNECTION = "AccountName=no-azure-credentials;AccountKey=bm9uZQ=="
 
 
 def _load_dotenv(path: Path) -> dict:
@@ -190,8 +197,8 @@ def _patch_msc_cold_lock_path() -> None:
 def _bootstrap_env() -> None:
     """Derive MSC/Azure env vars from AZURE_SAS_TOKEN (a full SAS URL). Never
     overwrites existing variables, so a cluster can provide them externally.
-    Missing credentials are tolerated here (config paths are still set);
-    build_energon_train_loader fails loudly when streaming actually starts."""
+    Missing credentials are tolerated here (placeholders keep local paths
+    readable); build_energon_train_loader fails loudly when streaming starts."""
     # The azure SDK's http_logging_policy dumps full request/response headers
     # for EVERY blob GET — at training rates that is tens of thousands of
     # multi-line log records through the rich formatter onto a shared FS,
@@ -211,21 +218,25 @@ def _bootstrap_env() -> None:
     os.environ.setdefault("MSC_CONFIG", str(_MODULE_DIR / "msc_config.yaml"))
 
     sas_url = _find_sas_token().strip().strip('"').strip("'")
-    if "?" not in sas_url:
-        return  # no credentials found; _require_credentials reports later
-    endpoint, query = sas_url.split("?", 1)
-    endpoint = endpoint.rstrip("/")
-    os.environ.setdefault("AZURE_BLOB_ENDPOINT", endpoint)
-    os.environ.setdefault(
-        "AZURE_STORAGE_CONNECTION_STRING",
-        f"BlobEndpoint={endpoint};SharedAccessSignature={query}",
-    )
+    if "?" in sas_url:
+        endpoint, query = sas_url.split("?", 1)
+        endpoint = endpoint.rstrip("/")
+        connection = f"BlobEndpoint={endpoint};SharedAccessSignature={query}"
+    else:  # no credentials found; _require_credentials reports later
+        endpoint, connection = _NO_AZURE_ENDPOINT, _NO_AZURE_CONNECTION
+    # A child process inherits the placeholders, so they give way to a token it has.
+    for name, value, placeholder in (
+        ("AZURE_BLOB_ENDPOINT", endpoint, _NO_AZURE_ENDPOINT),
+        ("AZURE_STORAGE_CONNECTION_STRING", connection, _NO_AZURE_CONNECTION),
+    ):
+        if os.environ.get(name, placeholder) == placeholder:
+            os.environ[name] = value
 
 
 def _require_credentials() -> None:
-    if not (
-        os.environ.get("AZURE_BLOB_ENDPOINT") and os.environ.get("AZURE_STORAGE_CONNECTION_STRING")
-    ):
+    endpoint = os.environ.get("AZURE_BLOB_ENDPOINT", "")
+    connection = os.environ.get("AZURE_STORAGE_CONNECTION_STRING", "")
+    if endpoint in ("", _NO_AZURE_ENDPOINT) or connection in ("", _NO_AZURE_CONNECTION):
         raise RuntimeError(
             "Azure credentials not configured: provide AZURE_SAS_TOKEN (a full SAS "
             "URL) in the environment or a .env file (cwd, repo root, or repo "

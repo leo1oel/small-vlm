@@ -12,6 +12,12 @@
 : "${VLM_VENV:=$VLM_SCRATCH/venvs/small-vlm-t214}"
 : "${VLM_MODULES:=gcc/13.4.0 cuda/13.0.0}"
 : "${VLM_MODULE_INIT:=/usr/share/lmod/lmod/init/bash}"
-# Compute nodes reach api.wandb.ai (devtools/check_wandb_egress.slurm on gpu-h200 and
-# gpu-h200-mig, 2026-10-11), so runs log online.
+# Compute nodes reach api.wandb.ai (the W&B probe of devtools/check_egress.slurm on
+# gpu-h200 and gpu-h200-mig, 2026-10-11), so runs log online.
 : "${VLM_WANDB_MODE:=online}"
+# sbatch options for each job shape, read by the submitting shell (source this file there):
+# 4-GPU training, one-GPU evaluation (a MIG slice) and API-only jobs such as the CAPEval
+# judge (no GPU: Tillicum bills GPU hours only, and its default partition takes the job).
+: "${VLM_SBATCH_TRAIN:=--account=video --qos=normal --partition=gpu-h200 --gpus=h200:4 --cpus-per-task=32 --mem=500G}"
+: "${VLM_SBATCH_EVAL:=--account=video --qos=normal --partition=gpu-h200-mig --gpus=1 --cpus-per-task=1 --mem=30G}"
+: "${VLM_SBATCH_API:=--account=video --qos=normal --cpus-per-task=2 --mem=8G}"

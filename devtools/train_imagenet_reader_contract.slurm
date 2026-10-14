@@ -18,6 +18,7 @@ ARM=${1:?arm required}
 SEED=${2:-42}
 MODE=${3:-full}
 vlm_load_modules
+vlm_load_secrets || true
 export PYTHONPATH="$REPO/src:$REPO/devtools"
 export PYTHONDONTWRITEBYTECODE=1
 export HF_HOME="$VLM_HF_HOME"
