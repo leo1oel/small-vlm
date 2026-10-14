@@ -10,7 +10,8 @@ defaults:
 dataset:
   # Local manifest-indexed copy: 705 tar shards / 7,046,382 image-caption
   # records. Avoids Azure reads while preserving the publication shard order.
-  wds_path: ${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/encoder-recap-clean-v1
+  # VLM_RECAP_WDS=yiming/encoder-recap-clean-v1 (cluster profile) streams it from Azure.
+  wds_path: ${oc.env:VLM_RECAP_WDS,${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/encoder-recap-clean-v1}
   num_workers: 8
   # 24k passed a short probe but a rare long-sequence bucket reached 139 GiB
   # at production step 175. 16k is the full-distribution-safe budget.

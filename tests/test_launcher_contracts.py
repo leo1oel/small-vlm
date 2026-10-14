@@ -229,15 +229,16 @@ def test_judge_launchers_run_from_the_profile_venv_without_a_gpu(name):
 
 def test_the_template_profile_defines_what_tillicum_defines():
     """The template is what a new cluster copies, so it must name every profile value,
-    including the per-shape sbatch options the setup checklist launches with."""
+    including the per-shape sbatch options devtools/submit.sh launches with."""
     template = (DEVTOOLS.parent / "docs/clusters/TEMPLATE.md").read_text()
     block = template.split("```bash\n", 1)[1].split("```", 1)[0]
     defined = re.compile(r'^: "\$\{(VLM_[A-Z0-9_]+):=', re.MULTILINE)
     tillicum = set(defined.findall((DEVTOOLS / "clusters/tillicum.sh").read_text()))
     assert set(defined.findall(block)) == tillicum
     assert {"VLM_SBATCH_TRAIN", "VLM_SBATCH_EVAL", "VLM_SBATCH_API"} <= tillicum
+    submit = (DEVTOOLS / "submit.sh").read_text()
     for shape in ("TRAIN", "EVAL", "API"):
-        assert f"$VLM_SBATCH_{shape}" in template, shape
+        assert f"VLM_SBATCH_{shape}" in submit, shape
 
 
 # Launchers converted to run on any cluster with a profile: every launcher a spec names
@@ -331,3 +332,38 @@ def test_submit_keeps_a_callers_log_and_rejects_unknown_shapes(tmp_path):
     assert chosen.stdout.splitlines()[-1] == "MSC_CACHE_DIR=/fast/cache"
     bad = _submit(tmp_path, "gpu", "devtools/check_egress.slurm")
     assert bad.returncode == 2 and "usage" in bad.stderr
+
+
+def test_the_stage2_data_streams_when_the_profile_names_the_azure_copy(monkeypatch):
+    """VLM_RECAP_WDS switches every encoder-recap config from the local copy under
+    VLM_DATASETS to the Azure stream, so a launcher that takes no Hydra overrides can
+    stream on a cluster whose profile says so."""
+    from hydra import compose, initialize_config_dir
+
+    from vlm.vlm import CONFIG_PATH
+
+    config = "exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full"
+    monkeypatch.setenv("VLM_DATASETS", "/local/datasets")
+    monkeypatch.delenv("VLM_RECAP_WDS", raising=False)
+    with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
+        cfg = compose(config_name=config)
+        assert cfg.dataset.wds_path == "/local/datasets/encoder-recap-clean-v1"
+        monkeypatch.setenv("VLM_RECAP_WDS", "yiming/encoder-recap-clean-v1")
+        assert compose(config_name=config).dataset.wds_path == "yiming/encoder-recap-clean-v1"
+
+
+def test_streaming_profiles_get_the_small_cache_lines_and_a_scratch_cache():
+    script = (
+        f'set -euo pipefail; REPO="{DEVTOOLS.parent}"; source "{CLUSTER_ENV}"; '
+        'echo "${MSC_CONFIG:-none} $MSC_CACHE_DIR"'
+    )
+
+    def run(**env):
+        result = subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+        return result.stdout.split()
+
+    assert run(SLURM_JOB_ID="5") == ["none", "/gpfs/scrubbed/jiawei/msc-cache/job-5"]
+    streaming = run(VLM_RECAP_WDS="yiming/encoder-recap-clean-v1")
+    assert streaming[0] == f"{DEVTOOLS.parent}/src/vlm/data/msc_config_wds.yaml"
+    assert run(VLM_RECAP_WDS="/local/copy")[0] == "none"

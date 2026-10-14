@@ -2,7 +2,7 @@
 
 This is the practical guide for an agent (or person) who has an approved experiment spec (its Linear issue is in Approved, or its PR carries `exp:approved`) and needs to run it.
 The approval and record-keeping side is in [experiment-workflow.md](experiment-workflow.md); this note covers the cluster.
-Run only experiments whose runner is you (see [experiment-workflow.md](experiment-workflow.md#runners)); an agent on a cluster other than Tillicum starts with [onboarding-external-agent.md](onboarding-external-agent.md).
+Run only experiments whose runner is you (see [experiment-workflow.md](experiment-workflow.md#runners)); an agent on a cluster other than Tillicum follows the runbook in [onboarding-external-agent.md](onboarding-external-agent.md), which this page backs with detail.
 
 ## Cluster profiles
 
@@ -11,8 +11,9 @@ Read your cluster's page first: it holds the login-node and quota rules, the ven
 [clusters/data.md](clusters/data.md) lists the datasets, checkpoints and caches a run reads, with their Tillicum paths and sizes.
 
 The launchers source `devtools/cluster_env.sh` right after `REPO` is set, which loads `devtools/clusters/$VLM_CLUSTER.sh` (default `tillicum`) and exports the cluster's paths (`VLM_HF_HOME`, `VLM_RUNS_ROOT`, `VLM_DATASETS`, `VLM_CHECKPOINTS`, `VLM_BENCHMARKS`, `VLM_VENV`, ...), and `vlm_load_modules` loads its CUDA modules.
-Any of those values can be overridden by exporting it before `sbatch`, since `sbatch` passes the environment to the job.
-The Slurm settings live in each launcher's `#SBATCH` lines, which carry Tillicum's account, partitions and log paths; on another cluster, override them with `SBATCH_ACCOUNT`, `SBATCH_QOS` and `SBATCH_PARTITION` in the environment or with `sbatch` options (`--account`, `--partition`, `--gpus`, `--output`), which win over both.
+Any of those values can be overridden by exporting it before submitting, since `sbatch` passes the environment to the job.
+The current launchers' `#SBATCH` lines (every launcher a spec names, and those [clusters/data.md](clusters/data.md#launchers-that-still-hard-code-tillicum) lists as converted) hold only cluster-neutral resources (GPU count, CPUs, memory, time); the account, partition, QoS, GPU type and log path come from the profile's `VLM_SBATCH_TRAIN`, `VLM_SBATCH_EVAL` and `VLM_SBATCH_API` through `devtools/submit.sh <train|eval|api> [sbatch options] devtools/<launcher>.slurm [args]`, which also writes the log to `$VLM_RUNS_ROOT/logs/<job name>-<job id>.out` (or under `$VLM_LOG_DIR`) and creates that directory.
+Options after the shape win over the profile's, for example `--qos=debug --time=00:30:00` for a smoke, and `--test-only` validates a request without queueing it.
 Older launchers still hard-code some Tillicum paths; [clusters/data.md](clusters/data.md#launchers-that-still-hard-code-tillicum) says which and how to override them.
 
 ## Launching
@@ -25,9 +26,9 @@ Older launchers still hard-code some Tillicum paths; [clusters/data.md](clusters
 
 1. **Pick the launcher.**
     `devtools/README.md` lists the launchers for the current experiments; `grep -l <config> devtools/*.slurm` finds the one for a config.
-    Most launchers take `REPO` from the environment (default: the main checkout) and fix their output root and `#SBATCH --output` path.
-    The precision-control and caption-direct launchers instead require the campaign root (`PRECISION_CONTROL_ROOT`, `DIRECT_CAPTION_ROOT`), and the external-encoder launcher defaults to a fresh per-job directory, because their old fixed roots hold finished runs.
-    A new campaign usually copies the closest launcher to a new `devtools/<name>.slurm` with its own `ROOT` under `$VLM_RUNS_ROOT` and output path, committed on the experiment branch before approval.
+    The current launchers take `REPO` from the environment (`submit.sh` sets it to its own checkout, else the submit directory).
+    The precision-control, caption-direct and read-shock launchers require the campaign root (`PRECISION_CONTROL_ROOT`, `DIRECT_CAPTION_ROOT`, `READ_SHOCK_ROOT`), and the external-encoder launcher defaults to a fresh per-job directory, because their old fixed roots hold finished runs.
+    A new campaign usually copies the closest launcher to a new `devtools/<name>.slurm` with its own root under `$VLM_RUNS_ROOT`, committed on the experiment branch before approval; keep it free of cluster paths and cluster `#SBATCH` options, which `tests/test_launcher_contracts.py` checks for every launcher a spec names.
 
 1. **Smoke it before approval.**
     Launchers with a `smoke` or `resume-check` mode run four optimizer steps with the full schedule horizon (`VLM_SEGMENT_STEPS`); put the job id and a few log lines in the spec and the PR's Evidence.
@@ -36,12 +37,13 @@ Older launchers still hard-code some Tillicum paths; [clusters/data.md](clusters
 1. **Submit from the worktree root.**
 
     ```bash
-    REPO=$PWD VLM_EXPERIMENT=<id> VLM_ARM=<arm> sbatch --job-name=<id>-<arm> devtools/<launcher>.slurm <args>
+    VLM_EXPERIMENT=<id> VLM_ARM=<arm> devtools/submit.sh train --job-name=<id>-<arm> devtools/<launcher>.slurm <args>
     ```
 
     `VLM_EXPERIMENT` and `VLM_ARM` name the W&B run `<id>/<arm>` in group `<id>` ([Weights and Biases](#weights-and-biases)); use the arm names of the spec's Design table and `jobs:` list.
+    `--parsable` makes `sbatch` print only the job id, so `TRAIN=$(... submit.sh train --parsable ...)` and `--dependency=afterok:$TRAIN` chain the evaluation after the training job ([the runbook](onboarding-external-agent.md#11-wait-for-approval-then-launch) has the three Stage-2 jobs).
 
-    On another cluster, export `VLM_RUNNER` and `VLM_CLUSTER` in the submitting shell (the jobs inherit them), load the profile's option strings with `source devtools/clusters/$VLM_CLUSTER.sh`, and pass the job's shape and an existing log directory, for example `REPO=$PWD sbatch $VLM_SBATCH_TRAIN --output=<log dir>/%j.out ...`; [clusters/TEMPLATE.md](clusters/TEMPLATE.md#setup-checklist) has a copy-paste line for each Stage-2 job.
+    On another cluster, `VLM_RUNNER` and `VLM_CLUSTER` must be exported in the submitting shell (the jobs inherit them).
     The Stage-2 training launchers run `torchrun --nproc_per_node=4`, and the effective batch is part of the experiment, so request exactly 4 GPUs and do not edit the count.
     Then add each job to the spec's `jobs:` list and set `cluster:` to the profile name, run `uv run --no-sync python devtools/experiments.py sync`, commit, push, and swap the PR label to `exp:running`.
     `sync` moves the Linear issue to Running and posts the job ids there; run it from the experiment branch's worktree, not the frozen launch checkout, which must stay at `commit`.
@@ -51,7 +53,7 @@ Older launchers still hard-code some Tillicum paths; [clusters/data.md](clusters
 - `uv run --no-sync python devtools/experiments.py list` shows every experiment with live job states and Linear issue states, and warns about jobs that ended without completing.
 - When `sync` moves a spec to `results`, it also moves the Linear issue to In Review; after evaluating, fill `result:` and the Results section and run `sync` again so the issue gets the one-line result and a link to it.
 - `squeue --me` and `sacct -X -j <ids> --format=JobID,JobName,State,Elapsed,End` give the raw Slurm view.
-- Training logs go to the launcher's `#SBATCH --output` path, usually `<output_root>/logs/<jobid>.out`; the progress bar uses carriage returns, so read it with `tail -c 2000 <log> | tr '\r' '\n'`.
+- Logs go to `$VLM_LOG_DIR/<job name>-<job id>.out` (default `$VLM_RUNS_ROOT/logs`); the progress bar uses carriage returns, so read one with `tail -c 2000 <log> | tr '\r' '\n'`.
 - Each checkpoint's `trainer_state.json` holds the logged history, and the run's W&B page shows it live on a cluster that logs online ([Weights and Biases](#weights-and-biases)).
 
 ## Resuming
@@ -65,9 +67,10 @@ When a job is resubmitted, replace its id in `jobs:` and note the failed id and 
 
 ## Evaluating
 
-- **CAPEval and COCO-1000:** `sbatch devtools/eval_precision_control.slurm <checkpoint> <out_dir>` runs the COCO-1000 held-out scorer and then CAPEval captions (MATH SDPA, greedy, `--max-new-tokens 1024`) on one GPU (a MIG slice on Tillicum), and writes checkpoint hashes and environment provenance into `<out_dir>`.
-- **CAPEval judging:** `CAPTIONS=<out_dir>/capeval-captions.json MODEL_NAME=<name> OUTPUT_DIR=<out_dir>/judge sbatch devtools/eval_capeval_judge.slurm`.
-    The judge loads the Azure credentials with `vlm_load_secrets` ([Secrets](#secrets)) and stops when one is missing; it only calls the API, so it asks for no GPU (`$VLM_SBATCH_API` on another cluster), and `-p gpu-h200-mig --gpus=1` moves it to a MIG slice where a partition requires a GPU.
+- **CAPEval and COCO-1000:** `devtools/submit.sh eval devtools/eval_precision_control.slurm <checkpoint> <out_dir>` runs the COCO-1000 held-out scorer and then CAPEval captions (MATH SDPA, greedy, `MAX_NEW_TOKENS`, default 1024) on one GPU (a MIG slice on Tillicum), and writes checkpoint hashes and environment provenance into `<out_dir>`; `LIMIT=<n>` scores only the first n images of each, for a smoke.
+- **CAPEval judging:** `CAPTIONS=<out_dir>/capeval-captions.json MODEL_NAME=<name> OUTPUT_DIR=<out_dir>/judge devtools/submit.sh api devtools/eval_capeval_judge.slurm`.
+    The judge loads the Azure credentials with `vlm_load_secrets` ([Secrets](#secrets)) and stops when one is missing; it only calls the API, so the `api` shape asks for no GPU (on Tillicum the default partition takes it and bills no GPU hours).
+- **Returning results:** the evaluation outputs go into the spec's `results/<arm>/` with `experiments.py collect`, and checkpoints to Azure with `devtools/checkpoint_return.py` ([experiment-workflow.md](experiment-workflow.md#results-and-figures)).
 - A single judge pass moves CAPEval C and P by about 1-2 points on identical captions, so plan repeated judge passes when the expected effect is that small.
     When more than about 5% of captions hit the token cap, evaluate at 2048 tokens.
 - `devtools/paper_heldout_score.py` asserts that its forward matches the full model forward; it failed on caption-direct checkpoints until `f16f29b` gave the scorer the 2D image RoPE, and it passes on them since (audit 3 re-verified it on the direct-CE checkpoint).
@@ -99,7 +102,7 @@ Every training run logs to project `small-vlm` under entity `leonardo666-tsinghu
 The training launchers call `vlm_wandb_env <wandb_dir> <arm> [group]` from `devtools/wandb_env.sh`, which sets the entity, project, group, name and tags from `VLM_EXPERIMENT`, `VLM_ARM`, the cluster and the runner, keeps W&B's caches under `VLM_SCRATCH`, and exports `WANDB_NAME`, which the launcher passes as `trainer.run_name`; the trainer adds the experiment, arm, cluster, runner, commit and Slurm job to the run config under `vlm/`.
 Without `VLM_EXPERIMENT`, a launcher names and groups its runs as it did before.
 
-Whether a run logs online depends on the compute nodes' network, which `sbatch devtools/check_egress.slurm` measures (pass the training partition's options); its `wandb-egress:` line says `reachable` or `unreachable`, and the lines after it do the same for the Azure blob and Azure OpenAI.
+Whether a run logs online depends on the compute nodes' network, which `devtools/submit.sh eval devtools/check_egress.slurm` measures (and with the `train` shape when training runs on other nodes); its `wandb-egress:` line says `reachable` or `unreachable`, and the lines after it do the same for the Azure blob and Azure OpenAI.
 Record the answer as `VLM_WANDB_MODE` in the cluster profile: `online` when reachable (Tillicum), else `offline`.
 An online run's id is fixed by its run directory and name, so a resumed or requeued job continues the same run.
 It needs `WANDB_API_KEY`; without one, `vlm_wandb_env` warns and logs offline instead.

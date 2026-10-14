@@ -11,11 +11,11 @@
 # with the config's 8 loader workers on that rank's 8 CPUs (a 4-GPU job gets 32), which
 # fits Tillicum's debug QoS; RANKS=4 with --cpus-per-task=32 under the normal QoS runs the
 # whole node, sharing its network link as training does. Submit it on the training nodes
-# without a GPU, and pass Hydra overrides after it; stream from Azure with
-#   MSC_CONFIG=$PWD/src/vlm/data/msc_config_wds.yaml devtools/submit.sh train --gpus=0 \
-#     --cpus-per-task=8 --mem=64G --qos=debug --time=00:30:00 \
-#     devtools/benchmark_data_loader.slurm dataset.wds_path=yiming/encoder-recap-clean-v1
-# and read the local copy with no override. RANKS, WORLD_SIZE, DURATION and WARMUP
+# without a GPU, and pass Hydra overrides after it:
+#   devtools/submit.sh train --gpus=0 --cpus-per-task=8 --mem=64G --qos=debug --time=00:30:00 \
+#     devtools/benchmark_data_loader.slurm
+# reads the encoder-recap data the profile names: the local copy, or the Azure stream with
+# VLM_RECAP_WDS=yiming/encoder-recap-clean-v1 (which also selects msc_config_wds.yaml). RANKS, WORLD_SIZE, DURATION and WARMUP
 # (seconds) and CONFIG are read from the environment.
 set -euo pipefail
 REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}

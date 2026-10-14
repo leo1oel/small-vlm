@@ -1,11 +1,12 @@
 # Tillicum
 
-Tillicum is the captain's cluster and the default profile: its runner is `tillicum`, the captain's own agent (firstmate), and every launcher works there without setting anything.
+Tillicum is the captain's cluster and the default profile: its runner is `tillicum`, the captain's own agent (firstmate), and every launcher works there without setting `VLM_CLUSTER`.
+Submit through `devtools/submit.sh <train|eval|api> devtools/<launcher>.slurm ...`, which adds the account, QoS, partition and log path below; a plain `sbatch` still runs, on the default `gpu-h200` partition with the log in the submit directory, so an evaluation submitted that way holds a full H200 instead of a MIG slice.
 This page holds the Tillicum-specific setup that [running-experiments.md](../running-experiments.md) assumes; [TEMPLATE.md](TEMPLATE.md) lists what a profile for another cluster must define.
 
 ## Profile values
 
-`devtools/clusters/tillicum.sh` sets these through `devtools/cluster_env.sh`, and each can be overridden by exporting it before `sbatch`.
+`devtools/clusters/tillicum.sh` sets these through `devtools/cluster_env.sh`, and each can be overridden by exporting it before submitting.
 
 | Variable           | Tillicum value                                                                                                                 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -41,9 +42,9 @@ This page holds the Tillicum-specific setup that [running-experiments.md](../run
 | Shared venv (current)     | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`: torch 2.14.1, transformers 5.19.0, built from `uv.lock`                                                                                             |
 | Previous venv (read-only) | `/gpfs/scrubbed/jiawei/venvs/small-vlm-orb`: torch 2.12.0, transformers 5.10.1, only to extend a campaign begun on it                                                                             |
 | Modules                   | `module load gcc/13.4.0 cuda/13.0.0` (the launchers call `vlm_load_modules`)                                                                                                                      |
-| Slurm account and QOS     | `--account=video --qos=normal`, the launchers' `#SBATCH` defaults                                                                                                                                 |
+| Slurm account and QOS     | `--account=video --qos=normal`, from the profile's `VLM_SBATCH_*` through `devtools/submit.sh` (also the account's and partition's defaults)                                                      |
 | Training partition        | `gpu-h200`, typically `--gpus=h200:4 --cpus-per-task=32 --mem=500G`                                                                                                                               |
-| Small jobs                | `gpu-h200-mig`, one 18 GB slice: `--gres=gpu:1 --cpus-per-task=1 --mem=30G`                                                                                                                       |
+| Small jobs                | `gpu-h200-mig`, one 18 GB slice: `--gpus=1 --cpus-per-task=1 --mem=30G` (the `eval` shape)                                                                                                        |
 | API-only jobs             | the CAPEval judge: no GPU on the default partition, `--cpus-per-task=2 --mem=8G`; `gpu-h200-mig` refuses a job without a GPU and allows at most 2 CPUs per slice                                  |
 | GPUs                      | NVIDIA H200 (141 GB), and H200 MIG slices of about 18 GB on `gpu-h200-mig`                                                                                                                        |
 | Run outputs               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/<campaign>/`                                                                                                                                         |
@@ -58,7 +59,7 @@ So set `PYTHONPATH=$PWD/src:$PWD/devtools` (the launchers do this from `REPO`) t
 Run tools with `uv run --no-sync`, for example `uv run --no-sync python devtools/experiments.py list`.
 
 Use a MIG slice for evaluation, inference, debugging and tests, and full `gpu-h200` GPUs for training and multi-GPU work.
-A slice has about 18 GB of GPU memory and 30 GB of host RAM is a safe request; when moving an existing script to MIG, change its whole resource request (partition, `--gres`, CPUs, memory), not just the partition, and keep prompts, decoding and sample sets unchanged.
+A slice has about 18 GB of GPU memory and 30 GB of host RAM is a safe request; when moving an existing script to MIG, change its whole resource request (partition, GPUs, CPUs, memory), not just the partition, and keep prompts, decoding and sample sets unchanged.
 MIG timings are not comparable with full-GPU timings, so benchmark compared arms on the same resource shape.
 
 ## Tests

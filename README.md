@@ -72,10 +72,12 @@ Most experiment configs hard-code `trainer.output_dir` and `hydra.run.dir` under
 Anything bigger than a smoke run goes through an experiment PR; see [docs/experiment-workflow.md](docs/experiment-workflow.md).
 The Slurm launchers for the key experiments are listed in [devtools/README.md](devtools/README.md):
 
-- Stage-1 ARM-E vision distillation: `STAGE1_ARM=E sbatch devtools/stage1_imagenet_visual_copy.slurm`.
-- Stage-2 precision control: `PRECISION_CONTROL_ROOT=<new campaign dir> sbatch devtools/train_precision_control.slurm <control|conditional> <fp32|bf16_legacy> <smoke|resume-check|full>`.
-- Stage-2 caption-direct: `DIRECT_CAPTION_ROOT=<new campaign dir> sbatch devtools/train_direct_caption.slurm <ce|distill> <smoke|resume-smoke|full>`.
-- CAPEval and COCO-1000 evaluation of one checkpoint: `sbatch devtools/eval_precision_control.slurm <checkpoint> <out_dir>`.
+- Stage-1 ARM-E vision distillation: `STAGE1_ARM=E sbatch devtools/stage1_imagenet_visual_copy.slurm` (Tillicum only).
+- Stage-2 precision control: `PRECISION_CONTROL_ROOT=<new campaign dir> devtools/submit.sh train devtools/train_precision_control.slurm <control|conditional> <fp32|bf16_legacy> <smoke|resume-check|full>`.
+- Stage-2 caption-direct: `DIRECT_CAPTION_ROOT=<new campaign dir> devtools/submit.sh train devtools/train_direct_caption_fp32.slurm <ce|distill> <smoke|resume-smoke|full>`.
+- CAPEval and COCO-1000 evaluation of one checkpoint: `devtools/submit.sh eval devtools/eval_precision_control.slurm <checkpoint> <out_dir>`.
+
+`devtools/submit.sh <train|eval|api>` adds the cluster profile's Slurm account, partition, QoS and log path ([docs/running-experiments.md](docs/running-experiments.md#cluster-profiles)); an agent on another cluster starts from [docs/onboarding-external-agent.md](docs/onboarding-external-agent.md).
 
 ### Customization
 

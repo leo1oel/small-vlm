@@ -60,14 +60,15 @@ From the Tillicum login node the whole fetch took about a minute.
 
 The loader refuses an encoder-recap copy that is not exactly 705 shards and 7,046,382 samples, so a partial copy fails at startup rather than training on less data.
 
-The same encoder-recap data is also on Azure as `msc://azure/data/yiming/encoder-recap-clean-v1`, and `dataset.wds_path=yiming/encoder-recap-clean-v1` streams it instead of reading a local copy.
-Streaming needs `AZURE_SAS_TOKEN` (a full SAS URL), which every training launcher loads with `vlm_load_secrets` from 1Password ([running-experiments.md](../running-experiments.md#secrets)), or a `.env` next to the checkout; the multi-storage-client profile is in `src/vlm/data/msc_config.yaml`, or in `msc_config_wds.yaml` when `MSC_CONFIG` names it (below).
+The same encoder-recap data is also on Azure as `msc://azure/data/yiming/encoder-recap-clean-v1`, and `VLM_RECAP_WDS=yiming/encoder-recap-clean-v1` in the cluster profile (or the job's environment) makes every encoder-recap config stream it instead of reading `$VLM_DATASETS/encoder-recap-clean-v1`; `devtools/cluster_env.sh` then also selects `msc_config_wds.yaml`'s 8 MB cache lines through `MSC_CONFIG` (below).
+A launcher that takes Hydra overrides can stream with `dataset.wds_path=yiming/encoder-recap-clean-v1` too, with `MSC_CONFIG` exported by hand.
+Streaming needs `AZURE_SAS_TOKEN` (a full SAS URL), which every training launcher loads with `vlm_load_secrets` from 1Password ([running-experiments.md](../running-experiments.md#secrets)), or a `.env` next to the checkout; the multi-storage-client profile is in `src/vlm/data/msc_config.yaml`, or in `msc_config_wds.yaml` when `MSC_CONFIG` names it.
 A local copy needs no Azure variables at all: without a token, the data module fills placeholders that let local paths read and refuse `msc://` streaming.
-Set `MSC_CACHE_DIR` to scratch even for local-data runs, because importing the data module creates `~/.cache/vlm/msc-cache` otherwise.
+`devtools/cluster_env.sh` puts the cache (`MSC_CACHE_DIR`) at `$VLM_SCRATCH/msc-cache/job-<job id>` for every launcher, because importing the data module creates `~/.cache/vlm/msc-cache` otherwise; delete a job's directory once it has ended.
 
 ### Streaming or downloading
 
-Streaming keeps up with Stage-2 training only with 8 MB cache lines: run the job with `export MSC_CONFIG=$REPO/src/vlm/data/msc_config_wds.yaml`, which needs about 0.2 Gbit/s to Azure per 4-GPU node.
+Streaming keeps up with Stage-2 training only with 8 MB cache lines (`msc_config_wds.yaml`, which `VLM_RECAP_WDS` selects), which need about 0.2 Gbit/s to Azure per 4-GPU node.
 With the default `msc_config.yaml` (64 MB lines) a 4-GPU node needs about 0.8-0.9 Gbit/s, which leaves no headroom on a 1 GbE compute node like Tillicum's, so either opt in to the 8 MB config or download the data first.
 
 Training consumes, on 4xH200 with `exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full` (58.6 samples per optimizer step at the 8,000-token budget, about 611 tokens and 81 KB of shard per sample):
@@ -91,7 +92,7 @@ Streaming is limited by bytes on the wire, because the cache fetches a whole cac
 With 64 MB lines that is 0.63 MB per sample, so a 4-GPU node needs 96 MB/s (0.77 Gbit/s) with the default levers and 114 MB/s (0.91 Gbit/s) with compiled layers; a 1 GbE link carries about 118 MB/s, the single rank already drew 68-125 MB/s per 30-second interval, and every start or resume waits about 3 minutes for the shuffle buffers.
 With 8 MB lines it is 0.15 MB per sample, so the node needs 23-27 MB/s (about 0.2 Gbit/s), a 1 GbE link has about 4x headroom, and one rank delivered 8 times its consumption; an 8-GPU node needs twice these rates.
 The debug QoS caps a job at 8 CPUs, so each run measured one rank, and the per-node figures multiply its bytes per sample by the node's rate; `RANKS=4` with `--cpus-per-task=32` under `--qos=normal` measures four ranks sharing a link.
-Run the benchmark on your own compute nodes before streaming, with `MSC_CONFIG` exported as above and `dataset.wds_path=yiming/encoder-recap-clean-v1` as its argument.
+Run the benchmark on your own compute nodes before streaming, with `VLM_RECAP_WDS=yiming/encoder-recap-clean-v1` exported (the comment at the top of `devtools/benchmark_data_loader.slurm` has the submission line).
 In these 10-minute runs the cache directory grew to 35-44 GB although the config sets 20G, so leave at least 50 GB free under `MSC_CACHE_DIR` and watch it on long runs.
 
 Download first when your compute nodes have less than about 0.5 Gbit/s to Azure per 4-GPU node (2x the need with 8 MB lines), or when they cannot reach Azure at all.
@@ -202,15 +203,22 @@ Without the ref, the first job fails with "We couldn't connect to '<https://hugg
 | CAPEval, a clone of `github.com/liuzhipenggg/CAPEval` at `4097b9c8f246609b426f14791caf9f74e7e44657` (300 images) | `/gpfs/scrubbed/jiawei/benchmarks/CAPEval`                                                | 238 MB      | `eval_precision_control.slurm` (images and checklist) and `eval_capeval_judge.slurm`, which also imports the `capeval` package from the clone | clone it at that commit into `$VLM_BENCHMARKS/CAPEval`                             |
 | COCO-1000 held-out set                                                                                           | `/gpfs/projects/krishna/jiaweigu/small-vlm/artifacts/paper-heldout-20261002-coco-val1000` | 156 MB      | `eval_precision_control.slurm`                                                                                                                | `fetch_azure_assets.py --only coco1000` into `VLM_COCO1000`, or rebuild it (below) |
 | MMVP                                                                                                             | the Hugging Face dataset `lmms-lab-eval/MMVP` in `VLM_HF_HOME`                            | about 30 MB | `s2_bench_eval.slurm` and `mmvp_native_fusion_window.slurm`, not in the current evaluation loop                                               | `materialize_mmvp.py <out>`                                                        |
+| Read-shock eval set `evalset-recap256` (256 encoder-recap samples)                                               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/read-shock-control-20261010/evalset-recap256` | 38 MB       | `read_shock_score.slurm` in the read-shock control                                                                                            | rebuild it (below)                                                                 |
 
 COCO-1000 is built by `paper_heldout_eval.py materialize --metadata <parquet> --wds-dir <coco-karpathy-wds>/val --output <dir> --revision metadata-sha256:1cf263128100efa185592296b3caeacf24aa88a5341844b82aba5422d85bf815` from the Karpathy validation metadata (`/gpfs/scrubbed/jiawei/datasets/coco-karpathy-metadata`, 49 MB) and shards (`/gpfs/scrubbed/jiawei/datasets/coco-karpathy-wds/val`, 784 MB).
 Both inputs are public Hugging Face datasets: the metadata is `data/validation-00000-of-00001.parquet` of `yerevann/coco-karpathy`, and the shards are `val/` of `undefined443/coco-karpathy-wds`, for example `uv run --no-sync hf download undefined443/coco-karpathy-wds --repo-type dataset --include 'val/*' --local-dir <dir>`.
 Check that the parquet's sha256 is `1cf263128100efa185592296b3caeacf24aa88a5341844b82aba5422d85bf815` before materializing.
 Fetching the set from Azure is simpler, and its `manifest.json` records the hashes a rebuild must match.
 
+The read-shock eval set is not on Azure; rebuild it from a full local copy of encoder-recap-clean-v1 (the shuffle draws from the names of all 705 shards, then reads 64 of them) with `uv run --no-sync python devtools/materialize_caption_eval_set.py --shard-dir $VLM_DATASETS/encoder-recap-clean-v1/shards --output-dir <dir> --num-samples 256 --seed 20261010 --max-shards 64`, and check that its `manifest.json` lists the same `key` and `shard` for every sample as Tillicum's copy, which the captain can send.
+
 ## Launchers that still hard-code Tillicum
 
-The launchers source the cluster profile for the Hugging Face cache, the CUDA modules and (in the current ones) the venv, output root, CAPEval and COCO-1000 paths, but older ones still name Tillicum paths directly.
-Before running one elsewhere, grep it for `/gpfs/` and override or edit what it finds: the `#SBATCH --output` log path (pass `--output`), and fixed campaign roots (`ROOT=/gpfs/...`); keys come from `vlm_load_secrets`, so no launcher needs the main checkout's `.env`.
-The distillation launchers of [Distillation](#distillation) name no Tillicum path or setting: they take the account, partition, QOS and log path from the sbatch line and every path from the profile.
-`caption_direction_validation.slurm`, `caption_fact_attentive.slurm`, `caption_fact_path.slurm`, `caption_same_fact_diagnostic.slurm`, `paper_heldout_eval.slurm` and `s2_bench_eval.slurm` do not source the profile at all.
+Every launcher an experiment spec names takes its paths from the cluster profile and carries only cluster-neutral `#SBATCH` lines, with the account, partition, QoS, GPU type and log path added by `devtools/submit.sh`; `tests/test_launcher_contracts.py` checks this for each of them.
+So do `benchmark_data_loader.slurm`, `caption_direction_validation.slurm`, `caption_fact_attentive.slurm`, `caption_fact_path.slurm`, `caption_same_fact_diagnostic.slurm`, `check_egress.slurm`, `eval_capeval_judge_all.slurm`, `paper_heldout_eval.slurm` and `s2_bench_eval.slurm`.
+So do the distillation launchers of [Distillation](#distillation).
+The four caption diagnostics still read inputs from the main checkout's untracked `artifacts/` (their `MANIFEST`, `REVIEW` and checkpoints), which exist only on Tillicum.
+
+The other launchers in `devtools/` predate the profile's job shapes and still name Tillicum's account, partitions, log paths or campaign roots under `/gpfs/`.
+Before running one elsewhere, convert it the same way: delete its `#SBATCH --account`, `--partition`, `--qos`, `--output` and `--error` lines, turn `--gres=gpu:N` or `--gpus=h200:N` into `--gpus=N`, set `REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}` and source `devtools/cluster_env.sh` right after it, replace each `/gpfs/` path with the profile variable it stands for, and add it to `PORTABLE` in `tests/test_launcher_contracts.py`.
+Keys come from `vlm_load_secrets`, so no launcher needs the main checkout's `.env`.

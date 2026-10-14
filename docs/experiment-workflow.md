@@ -14,7 +14,8 @@ The registry of every experiment and its state is [experiments/README.md](../exp
 | Discussion, approval, the status board | The experiment's Linear issue: team `small-vlm` (key SMA, workspace leonardo6), label `experiment` |
 | Code, config and spec diff review      | The GitHub PR on github.com/leo1oel/small-vlm, opened from branch `exp/sma-<n>-<id>`               |
 | Spec, results, figures, the Log        | `experiments/<id>/` in the repository, linked from the Linear issue                                |
-| Checkpoints, logs, captions            | `output_root` on scratch, referenced from the spec by absolute path                                |
+| Evaluation outputs (scores, captions)  | `experiments/<id>/results/<arm>/`, committed with `experiments.py collect`                         |
+| Checkpoints and logs                   | `output_root` on the runner's scratch; returned checkpoints on Azure, listed in `results/`         |
 
 The spec's `linear:` field names the issue and its `pr:` field the PR, and `devtools/experiments.py sync` keeps the issue state and the spec status in step.
 
@@ -69,7 +70,8 @@ The captain assigns it with a Linear label `runner:<name>` on the issue, and the
 - **An agent claims an unassigned Todo experiment only when the captain tells it to**, by setting the label or saying so in a comment; it then records itself in the spec's `runner:` and quotes the instruction in the Log.
 
 Only the captain's agent on Tillicum holds a Linear key.
-Agents on other clusters work through GitHub alone ([onboarding-external-agent.md](onboarding-external-agent.md)): they push their spec's status, jobs and result to their `exp/*` branch and update the PR, and firstmate's `sync`, run on Tillicum after `git fetch --all` (a runner's fork is added as a remote), reads those specs from their branches instead of Slurm and mirrors them to Linear with the usual state moves and marked comments.
+Agents on other clusters work through GitHub alone ([onboarding-external-agent.md](onboarding-external-agent.md)): they push their spec's status, jobs and result to their `exp/*` branch and update the PR, and firstmate's `sync` reads those specs from their branches instead of Slurm and mirrors them to Linear with the usual state moves and marked comments.
+Firstmate runs `git fetch --all` and then `sync` on Tillicum every few minutes while it is supervising, on a disposable clone of `origin/main` (a runner's fork is added as a remote), so a pushed change or a captain's approval crosses between Linear and the PR within minutes, and waits while firstmate is not running.
 
 ## Approval and the two rules for agents in Linear
 
@@ -99,7 +101,7 @@ When the captain files one in Todo, or asks for an experiment in a comment, firs
     The agent posts its questions and proposed plan as a marked comment (`experiments.py comment SMA-12 --file note.md`), the captain answers in comments, and the agent iterates, updating the Plan section, until the captain moves the issue to Approved.
 1. **Opens the spec and PR.**
     Once the plan is agreed, or earlier as a draft linked from the issue, `new <slug> --from-linear SMA-12` adopts the issue if needed and creates the spec with the issue's title, `linear: SMA-12`, `branch: exp/sma-12-<id>`, `runner:` from the issue's label (`tillicum` without one), and the original request quoted under Question and hypothesis.
-    When the label names another runner, firstmate stops here: it commits the spec, pushes the branch, says on the issue that the runner takes it from there, and that runner writes the spec, smokes it and opens the PR, discussing on the PR.
+    When the label names another runner, firstmate writes the plan into the spec as far as it is agreed, pushes the branch, opens the PR (see [The PR](#the-pr)) with its URL in `pr:`, says on the issue that the runner takes it from there, and gives the runner the PR's URL; the runner completes the spec, smokes it and asks for approval on the PR, following the [runbook](onboarding-external-agent.md#runbook).
     Write the spec, add any config or launcher, smoke it, then push branch `exp/sma-12-<id>`, open the PR (see [The PR](#the-pr)), and put its URL in `pr:`.
 1. **Syncs.**
     `devtools/experiments.py sync` comments on the issue with the spec and PR links (and moves it to Todo if it was elsewhere).
@@ -146,6 +148,7 @@ The YAML front matter is the machine-readable part and the Markdown body is the 
 - `jobs` lists the Slurm jobs whose completion finishes the run, as `{id: <jobid>, arm: <name>, kind: train|eval|judge}`; add evaluation jobs as soon as they are submitted, and when a job fails and is resubmitted, replace it and note the failed id in the Log.
     On a cluster without Slurm, any id that identifies the launch works, and the runner moves the status by hand.
 - `result` is the one-line answer, filled at the `results` stage and shown in the registry and on the Linear issue.
+- `return_checkpoints` (`{steps: [...], optimizer: false}`) names the checkpoints a runner on another cluster uploads to Azure besides each run's final one, and whether optimizer state goes too ([Results and figures](#results-and-figures)).
 
 The body sections are Question and hypothesis, Design (one row per arm with exactly what differs), Run (environment and exact commands), Expected outputs, Evaluation plan (metrics, checkpoints, and the decision rule including known noise), Results, and a dated Log.
 
@@ -154,9 +157,18 @@ The body sections are Question and hypothesis, Design (one row per arm with exac
 Results go in the spec's Results section: lead with the answer to the question, then one table, then caveats.
 Every result records where it ran: the spec's `cluster:`, the GPU model and the environment in its Run section, and the `cluster=` line `write_provenance` writes into each run directory.
 Results from different clusters or hardware never go into one comparison without a matched anchor run, one arm (usually the baseline) rerun on the second cluster at the same commit and config and compared with the first cluster's run before anything else; without one, compare arms only within a cluster and say so.
-Small figures (PNG or SVG, under about 1 MB each) go in `experiments/<id>/figures/` and small result tables (CSV or JSON, under about 100 KB) in `experiments/<id>/results/`, both committed and linked from the Results section.
+Small figures (PNG or SVG, under about 1 MB each) go in `experiments/<id>/figures/`, committed and linked from the Results section.
 The Results section also links the experiment's W&B group and embeds 1-3 key training curves; see [Weights and Biases](#weights-and-biases).
-Checkpoints, logs, captions and judge outputs stay under `output_root` on scratch and are referenced by absolute path; never commit them.
+
+The files a result can be re-checked from go in git too, so the captain can re-judge, audit token-cap hits or build an anchor comparison without the runner's cluster.
+`uv run --no-sync python devtools/experiments.py collect <id> <arm> <dir> [--into <sub>]` copies them from an evaluation or run directory into `experiments/<id>/results/<arm>/`: text files only (`.json`, `.jsonl`, `.csv`, `.tsv`, `.txt`, `.md`, `.yaml`), such as `coco1000.json`, `capeval-captions.json`, the judge's `evaluate.jsonl`, `metrics.json` and summaries, `checkpoint-sha256.txt`, `env-torch-*.txt` and `env-freeze-*.txt`, and the composed Hydra config.
+It skips `checkpoint-*`, `wandb`, `logs` and cache directories and the judge's `prepared.jsonl` (the captions joined to the checklist), gzips every file over 256 KB, records the source directory and each original file's sha256 in `collected.json`, and refuses a file over 5 MB stored or an experiment over 25 MB in all; `experiments.py check` enforces the same caps.
+Never in git, at any size: checkpoints, model weights, optimizer, scheduler, RNG or data-loader state (`.safetensors`, `.bin`, `.pt`, `.pth`, `.ckpt`, `.pkl`, `.npy`, `.npz`, `.h5`, `.gguf`, `.onnx`), and archives (`.tar`, `.zip`); `check` rejects them anywhere under `experiments/`.
+Training logs stay under `output_root` and are referenced by path.
+
+Checkpoints come back through Azure instead.
+`devtools/checkpoint_return.py upload <id> <arm> <run dir>` uploads the final checkpoint of a run, plus the steps and optimizer state the spec's `return_checkpoints` field asks for, to `data/yiming/small-vlm/runs/<runner>/<id>/<arm>/`, verifying each file's size and sha256 after upload, and records every blob in `experiments/<id>/results/<arm>/checkpoints.json`; on Tillicum, `checkpoint_return.py fetch <id>` downloads them to `$VLM_RUNS_ROOT/returned/<runner>/<id>/<arm>/` with the same check.
+Runs on Tillicum keep their checkpoints in place and need no upload.
 A longer analysis can live in `experiments/<id>/report.md`, linked from the spec.
 The Linear issue does not hold results itself: `sync` posts the one-line `result` with a link to the Results section, and once merged, a link to the record on `main`.
 

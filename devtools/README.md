@@ -9,23 +9,26 @@ Older scripts were removed in the 2026-10-10 cleanup; recover them with `git sho
 ## Conventions
 
 - Scripts import `vlm` and each other as top-level modules, so run them with `PYTHONPATH=<repo>/src:<repo>/devtools`.
-- The `.slurm` launchers target Tillicum (account `video`) and fix their output roots under `/gpfs/scrubbed/jiawei/`; most take `REPO` from the environment and default to the main checkout `/gpfs/projects/krishna/jiaweigu/small-vlm`, so `REPO=$PWD sbatch ...` runs a worktree's code.
-    For a new campaign or another user, copy the launcher and change its output root and `#SBATCH --output` path.
-- Launchers activate `VLM_VENV` (default `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`) or the checkout's `.venv`.
+- Submit launchers with `submit.sh <train|eval|api> [sbatch options] <launcher>.slurm [args]`, which adds the cluster profile's account, partition, QoS, GPU type and log path for that job shape and sets `REPO` to the checkout it lives in, so a worktree runs its own code.
+- The current launchers (every one a spec names, and those [docs/clusters/data.md](../docs/clusters/data.md#launchers-that-still-hard-code-tillicum) lists as converted) take every path from the profile and carry only cluster-neutral `#SBATCH` lines; older ones still target Tillicum (account `video`) and fix their output roots under `/gpfs/scrubbed/jiawei/`.
+    For a new campaign, copy a current launcher and give it its own root under `$VLM_RUNS_ROOT`.
+- Launchers activate `VLM_VENV` (on Tillicum `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`).
 
 ## Experiment registry
 
 `experiments.py` lists, validates and refreshes the experiment specs under `experiments/` and mirrors them to their Linear issues through `linear_api.py` (`list`, `sync`, `render`, `check`, `new`, `link`), and `experiment_labels.sh` creates the GitHub labels of the experiment PR lifecycle; see [docs/experiment-workflow.md](../docs/experiment-workflow.md).
+Its `collect` command copies a run's small evaluation outputs into the spec's `results/<arm>/`, and `checkpoint_return.py` uploads a run's checkpoints to Azure and fetches them back, both verified ([docs/experiment-workflow.md](../docs/experiment-workflow.md#results-and-figures)).
 Its `wandb` command, through `wandb_runs.py`, uploads a spec's offline W&B runs, names them `<id>/<arm>`, records their URLs in the spec and exports key curves to `figures/`; `op_secrets.py` gives it `WANDB_API_KEY` from 1Password.
 
 ## Key experiments
 
-| Experiment                                                                                    | Train                                                                                                                                                   | Evaluate                                                               |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Stage-1 vision distillation (ARM-E, ARM-C copy)                                               | `STAGE1_ARM=E sbatch stage1_imagenet_visual_copy.slurm`                                                                                                 | `vision_distill_final_probe.slurm`, `imagenet_vision_distill_probe.py` |
-| Stage-2 precision control (control / conditional reader, fp32 / bf16_legacy)                  | `PRECISION_CONTROL_ROOT=<new dir> sbatch train_precision_control.slurm <control\|conditional> <fp32\|bf16_legacy> <smoke\|resume-check\|full>`          | `sbatch eval_precision_control.slurm <checkpoint> <out_dir>`           |
-| Stage-2 caption-direct (CE / CE + distill)                                                    | `DIRECT_CAPTION_ROOT=<new dir> sbatch train_direct_caption.slurm <ce\|distill> <smoke\|resume-smoke\|full>`                                             | `eval_precision_control.slurm` (COCO-1000 + CAPEval captions)          |
-| Stage-2 teacher distillation (visual effect / visual credit and its control / reverse native) | `CAPTION_DISTILL_ROOT=<new dir> sbatch train_caption_distill.slurm <visual-effect\|visual-credit\|visual-credit-control\|reverse-native> <smoke\|full>` | `eval_precision_control.slurm` (COCO-1000 + CAPEval captions)          |
+| Experiment                                                                   | Train                                                                                                                                          | Evaluate                                                               |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Stage-1 vision distillation (ARM-E, ARM-C copy)                              | `STAGE1_ARM=E submit.sh train stage1_imagenet_visual_copy.slurm`                                                                                        | `vision_distill_final_probe.slurm`, `imagenet_vision_distill_probe.py` |
+| Stage-2 precision control (control / conditional reader, fp32 / bf16_legacy) | `PRECISION_CONTROL_ROOT=<new dir> submit.sh train train_precision_control.slurm <control\|conditional> <fp32\|bf16_legacy> <smoke\|resume-check\|full>` | `submit.sh eval eval_precision_control.slurm <checkpoint> <out_dir>`, then `submit.sh api eval_capeval_judge.slurm` |
+| Stage-2 caption-direct (CE / CE + distill, fp32 masters)                     | `DIRECT_CAPTION_ROOT=<new dir> submit.sh train train_direct_caption_fp32.slurm <ce\|distill> <smoke\|resume-smoke\|full>`                       | `eval_precision_control.slurm` (COCO-1000 + CAPEval captions)          |
+| Stage-2 read-shock control (text-to-image gate schedules)                    | `READ_SHOCK_ROOT=<new dir> submit.sh train train_read_shock_control.slurm <baseline\|delayed\|ramp>` (`train_read_shock_control.py`)             | `read_shock_score.slurm` (image use, `read_shock_score.py`), `eval_precision_control.slurm` with `MAX_NEW_TOKENS=2048` |
+| Stage-2 teacher distillation (visual effect / visual credit and its control / reverse native) | `CAPTION_DISTILL_ROOT=<new dir> submit.sh train train_caption_distill.slurm <visual-effect\|visual-credit\|visual-credit-control\|reverse-native> <smoke\|full>` | `eval_precision_control.slurm` (COCO-1000 + CAPEval captions) |
 
 `train_precision_control.py` wraps the normal `vlm` entry point to pick fp32 or legacy bf16 master weights and to audit real optimizer updates.
 These launchers, `train_caption_distill.slurm` and `arm_e_encoder_caption.slurm` source `run_dir_guard.sh`, which refuses a run directory that already holds a checkpoint at `max_steps`, and any directory with checkpoints unless `RESUME=1` (or a Slurm requeue).
@@ -39,6 +42,7 @@ On another cluster, `fetch_azure_assets.py` downloads the ARM-E Stage-1 checkpoi
 - CAPEval: `eval_capeval_caption.py` writes captions and `eval_capeval_judge.py` scores them (`eval_capeval_*.slurm`; `diagnose_capeval_pair.py` compares two runs).
 - COCO-1000 held-out captions: `paper_heldout_score.py` / `paper_heldout_eval.py` (`paper_heldout_eval.slurm`); `paper_heldout_eval.py materialize` builds the evaluation set, which the launchers read from `$VLM_COCO1000` (on Tillicum `artifacts/paper-heldout-20261002-coco-val1000` in the main checkout); `materialize_coco_caption_eval_set.py` builds the older 128-image Karpathy-test NLL set.
 - Recaption and grounding: `eval_recap_caption.py`, `final_caption_grounding_eval.slurm`, `e1234_caption_eval.slurm`.
+- Caption eval sets from the training shards: `materialize_caption_eval_set.py` (the read-shock control's 256-image `evalset-recap256`, [docs/clusters/data.md](../docs/clusters/data.md#evaluation-data)).
 - Retrieval and probes: `coco_karpathy_retrieval_probe.py`, `ade20k_vision_distill_probe.py`, `imagenet_*_probe.py`, `mmvp_native_fusion_window.py`.
 - Benchmarks through lmms-eval: `s2_bench_eval.slurm`, `run_lmms_eval.py`, `s2_collect.py`.
 

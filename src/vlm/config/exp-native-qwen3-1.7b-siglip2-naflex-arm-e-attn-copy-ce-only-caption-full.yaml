@@ -16,7 +16,8 @@ model:
     distillation_weight: 1.0
 
 dataset:
-  wds_path: ${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/encoder-recap-clean-v1
+  # VLM_RECAP_WDS=yiming/encoder-recap-clean-v1 (cluster profile) streams it from Azure.
+  wds_path: ${oc.env:VLM_RECAP_WDS,${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/encoder-recap-clean-v1}
   num_workers: 8
   image_aspect_ratio: square
   # Four-way accumulation preserves the 0.6B Arm-E global token contract while
