@@ -240,6 +240,7 @@ A needed code change goes back to the captain on the PR.
 `uv run --no-sync python devtools/experiments.py list --runner $VLM_RUNNER --no-linear` shows live job states, and `sacct -X -j <ids> --format=JobID,JobName,State,Elapsed` the raw view.
 A job that fails is resubmitted with the same command and `RESUME=1` from the launch checkout; training resumes from its newest complete checkpoint.
 Replace its id in `jobs:` and note the failed id and cause in the Log.
+A job that streamed its data leaves its cache in `$VLM_SCRATCH/msc-cache/job-<job id>` (a few GB for a smoke, 20-44 GB for a full run); delete it once the job has ended.
 
 When every job has completed, `sync --no-linear` moves the spec to `results`.
 Then, from the experiment checkout:
@@ -295,7 +296,7 @@ On Tillicum, `checkpoint_return.py fetch <id>` pulls your returned checkpoints b
 - **Never approve.**
     Only the captain adds `exp:approved`, directly or through firstmate.
 - **Never push to `main`**, and never use the captain's GitHub, Linear or other credentials.
-- **Proposing your own experiment**: `uv run --no-sync python devtools/experiments.py new <slug>` creates a spec with `runner:` from `VLM_RUNNER`; push branch `exp/<id>`, open the PR with `gh pr create --template experiment.md --label experiment --label exp:proposed`, put its URL in `pr:`, and continue at step 10.
+- **Proposing your own experiment**: `uv run --no-sync python devtools/experiments.py new <slug>` creates a spec with `runner:` from `VLM_RUNNER`, and `experiments.py render` adds it to the registry table that `check` compares; push branch `exp/<id>`, open the PR with `gh pr create --template experiment.md --label experiment --label exp:proposed`, put its URL in `pr:`, and continue at step 10.
 
 ## Comparing across clusters
 
