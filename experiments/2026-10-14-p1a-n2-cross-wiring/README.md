@@ -1,0 +1,165 @@
+---
+id: 2026-10-14-p1a-n2-cross-wiring
+title: "[P1a] N2 Cross-wiring: which side cannot read and which cannot see"
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-campaign-linear)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: Does the natively trained language model read SigLIP2 features as well as the encoder-trained one, and are native image rows less readable even for a language model that learned to read?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-22
+# Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-22-2026-10-14-p1a-n2-cross-wiring
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-n2-cross-wiring
+launcher: uv run --no-sync python devtools/campaign.py submit <n2a-sig-tower-ndist-lm|n2b-ndist-tower-sig-lm> --size 0.6b --seed <42|43> --init-state <file>
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-14-p1a-n2-cross-wiring
+gpu_budget: 4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs that assemble the cross-wired initial weights
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [500, 1000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# [P1a] N2 Cross-wiring: which side cannot read and which cannot see
+
+**Phase 1a, approved in the design report's section 14 (decisions 1, 2 and 5).**
+It launches after the Phase-0 external validation passes (replay inside the band, throughput measured) and the captain approves this issue.
+It needs the E1.1 0.6B seed-42 N-dist and X-sig final checkpoints.
+Runs on the external cluster (runner `seed`); the Linear issue carries `runner:seed`.
+Every arm of the comparison runs on that cluster with one slice shape.
+It runs on the cluster that trained the Phase-1a checkpoints.
+Before approval it needs a PR from its `exp/*` branch once the code it names has landed on main, and the runner's smoke evidence on that PR.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+
+## Question and hypothesis
+
+If the native-trained language model reads well, feeding it X-sig's tower outputs through a fresh connector recovers most of X-sig's image use, and the representation is the bottleneck; if the encoder-trained language model reads N-dist's image rows poorly while X-sig reads its own tower well, native features are less readable.
+It separates "cannot see" from "cannot read" in four short connector-only runs: two cross-wirings, each built once from the E1.1 seed-42 pair and once from the seed-43 pair.
+
+## Design
+
+### Settings shared by every arm
+
+| Setting                   | Value                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model            | Qwen3-0.6B from a finished E1.1 run, frozen (see the arm table); DDP                                                                                                                                                                                                                                                                                              |
+| Steps and samples         | 2,000 optimizer steps (about 117k samples) from the start of the seed's sample order                                                                                                                                                                                                                                                                              |
+| Tokens per step and slice | 4 GPUs (one node) x GA 2 x 8,000 tokens per GPU = 64k tokens per step                                                                                                                                                                                                                                                                                             |
+| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, clip 1.0; connector LR 1e-3, everything else frozen; 3% warmup, cosine over 2,000 steps                                                                                                                                                                                                                                       |
+| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                                                                                                                                                                                                                        |
+| Teacher                   | none (CE only)                                                                                                                                                                                                                                                                                                                                                    |
+| Data and order            | encoder-recap-clean-v1 (7,046,382 records, the three contaminated records skipped), streamed from Azure `yiming/encoder-recap-clean-v1` (`VLM_RECAP_WDS`); the seed also shifts the stream (`dataset.stream_seed_offset` = seed - 42), so arms with the same seed and slice shape see the identical sample order and seed 42 keeps the order of every earlier run |
+| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count                                                                                                                                                                                                    |
+| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                                                                                                                                                                                                                                  |
+| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                                                                                                                                                                                                                          |
+| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                                                                                                                                                                                                                                 |
+| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                                                                                                                                                                                                                                |
+| Checkpoints               | milestones at 500, 1,000 and 2,000 steps; all returned to Azure                                                                                                                                                                                                                                                                                                   |
+| Frozen parts              | the language model and the visual source of every arm are frozen (`trainer.unfreeze.train_language_model=false`, `train_vision_model=false`); only the fresh connector trains                                                                                                                                                                                     |
+| Initial weights           | `devtools/campaign_init_state.py n2a\|n2b` joins the two finished E1.1 checkpoints into one `model.init_state`; `devtools/campaign.py portal <arm> --size 0.6b --target connector` then fits the connector in closed form (PT1) over it                                                                                                                           |
+
+The external interface row describes the cross-wired model: a frozen tower, a fresh MLP connector, a frozen language model.
+
+### Arms
+
+| Arm                             | Language model (frozen)                                          | Visual source (frozen)                                                                                             | Connector (trainable, fp32)    | Seeds (E1.1 pair) | Launcher arm / config                                     | GPU-h   |
+| ------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------ | ----------------- | --------------------------------------------------------- | ------- |
+| a: native LM reads SigLIP2      | E1.1 N-dist, text weights only (visual Q/K/V/O and stem dropped) | E1.1 X-sig SigLIP2 tower                                                                                           | fresh 2-layer MLP, PORTAL init | 42, 43            | `n2a-sig-tower-ndist-lm` / `exp-campaign-n2-cross-wiring` | 2 x 1.5 |
+| b: encoder LM reads native rows | E1.1 X-sig language model                                        | E1.1 N-dist backbone as a tower (stem, every decoder layer, final norm; the Stage-1 readout), its final image rows | fresh 2-layer MLP, PORTAL init | 42, 43            | `n2b-ndist-tower-sig-lm` / `exp-campaign-n2-cross-wiring` | 2 x 1.5 |
+
+Arm a is read against E1.1 X-sig (same tower, its own trained language model) and arm b against E1.1 N-dist (same image rows, read natively).
+Each arm uses the E1.1 checkpoints of the seed it names, and the connector's init seed follows it, so the two runs per arm give a first noise estimate.
+
+### Evaluation and decision rule
+
+| Setting               | Value                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Checkpoints evaluated | the final checkpoint of each run, with COCO-1000, ReCap-256 and CAPEval (no probe or geometry); the 500 and 1,000 milestones with ReCap-256 to show whether 2,000 steps saturate                                                                                                                                                                                                                                                         |
+| Metrics               | COCO-1000 caption-token NLL and gaps, ReCap-256 image-use gaps, CAPEval C / P                                                                                                                                                                                                                                                                                                                                                            |
+| CAPEval               | 300 images, `max_new_tokens=2048`, greedy, three judge passes; report the mean, the pass-to-pass spread, captions at the cap and looping captions per arm                                                                                                                                                                                                                                                                                |
+| Primary metric        | ReCap-256 shuffled-minus-image gap, as a fraction of the matching E1.1 reference (a vs X-sig, b vs N-dist)                                                                                                                                                                                                                                                                                                                               |
+| Decision rule         | a recovering at least 80% of X-sig's image use says the native-trained LM reads well and the representation is the bottleneck; b recovering less than 50% of N-dist's image use while a is high says native rows are less readable even to a trained reader; both high says the gap sits in joint training, not in either side; still rising between 1,000 and 2,000 steps means 2,000 steps understate both and the arm is rerun longer |
+| Statistics            | paired image-level bootstrap (10,000 draws) for every arm difference, two-level for CAPEval (images, then one of the three judge passes); a difference counts only when its CI excludes zero and it exceeds twice the seed spread, and a third seed is added when it falls between one and two seed spreads                                                                                                                              |
+
+### Cost and placement
+
+| Setting | Value                                                                           |
+| ------- | ------------------------------------------------------------------------------- |
+| GPU-h   | about 6                                                                         |
+| Wall    | under 1 h each, in parallel                                                     |
+| Where   | external cluster, runner `seed`, 4-GPU slices, on the cluster that trained E1.1 |
+
+### Open settings for review
+
+- Connector LR 1e-3 (the usual connector-only alignment LR) and 2,000 steps are as implemented; the report fixes only the step count.
+- Refit controls (a fresh connector between a model's own tower and language model) are not in this spec; they would need `campaign_init_state.py` to accept the X-sig checkpoint as its own language-model source.
+
+### Code status
+
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
+
+| Piece                                                                            | Owner                    | Status            |
+| -------------------------------------------------------------------------------- | ------------------------ | ----------------- |
+| N2 arms, `exp-campaign-n2-cross-wiring`, `devtools/campaign_init_state.py`       | svlm-campaign-train-code | on main (b055fde) |
+| PORTAL connector init (`devtools/campaign.py portal`, `devtools/portal_init.py`) | svlm-campaign-train-code | on main (b055fde) |
+| tier-A evaluation `devtools/eval_tier_a.sh`                                      | svlm-campaign-eval-code  | on main (6b8e06b) |
+
+## Run
+
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-10-14-p1a-n2-cross-wiring; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1a-n2-cross-wiring
+E11=<E1.1 campaign root>; mkdir -p $ROOT/init
+for SEED in 42 43; do
+  NDIST=$E11/n-dist/0.6b/s$SEED/cosine/checkpoint-22667; XSIG=$E11/x-sig/0.6b/s$SEED/cosine/checkpoint-22667
+  # cross-wired initial weights (reads two checkpoints, a few GB: run it on a CPU node, not a login node),
+  # then the PORTAL connector over them (one GPU job)
+  uv run --no-sync python devtools/campaign_init_state.py n2a --lm $NDIST --tower $XSIG --out $ROOT/init/n2a-s$SEED.safetensors
+  uv run --no-sync python devtools/campaign_init_state.py n2b --native $NDIST --stage1 $VLM_CHECKPOINTS/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520 \
+    --lm $XSIG --out $ROOT/init/n2b-s$SEED.safetensors
+  for ARM in n2a-sig-tower-ndist-lm n2b-ndist-tower-sig-lm; do
+    BASE=$ROOT/init/${ARM:0:3}-s$SEED.safetensors
+    PORTAL=$(uv run --no-sync python devtools/campaign.py portal $ARM --size 0.6b --seed $SEED --target connector \
+      --base-init-state $BASE --out $BASE.portal.safetensors --sbatch=--parsable)
+    TRAIN=$(VLM_ARM=$ARM-s$SEED uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --init-state $BASE.portal.safetensors \
+      --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL)
+    devtools/eval_tier_a.sh $ROOT/$ARM/0.6b/s$SEED/cosine/checkpoint-2000 $ROOT/eval/$ARM-s$SEED --name 2026-10-14-p1a-n2-cross-wiring-$ARM-s$SEED --after $TRAIN
+    for STEP in 500 1000; do devtools/eval_tier_a.sh $ROOT/$ARM/0.6b/s$SEED/cosine/checkpoint-$STEP $ROOT/eval/$ARM-s$SEED-$STEP --milestone --after $TRAIN; done
+  done
+done
+```
+
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
+
+## Expected outputs
+
+- Checkpoints: `<output_root>/<arm>/<size>/s<seed>/<schedule>/checkpoint-2000`, returned to Azure with `checkpoint_return.py upload` (or `RETURN_CHECKPOINTS=1` at the end of the job).
+- Logs: `<output_root>/logs/<job name>-<job id>.out`; W&B runs `<id>/<arm>-s<seed>`.
+- Evaluation: `<output_root>/eval/<arm>-s<seed>/` (tier A) and `.../judge/pass-{1,2,3}/`, collected into `results/<arm>-s<seed>/` with `experiments.py collect`.
+
+## Evaluation plan
+
+The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
+Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+
+## Results
+
+Filled at the results stage.
+
+## Log
+
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
