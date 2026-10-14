@@ -7,7 +7,7 @@ model:
     continue_distillation: false
   kv_interface_distill:
     enabled: true
-    teacher_checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/deepstack-interface-20260913/external/full/checkpoint-22667
+    teacher_checkpoint: ${oc.env:VLM_CHECKPOINTS,/gpfs/scrubbed/jiawei/vision-distill-stage1}/deepstack-interface-20260913/external/full/checkpoint-22667
     layers:
       [
         1,

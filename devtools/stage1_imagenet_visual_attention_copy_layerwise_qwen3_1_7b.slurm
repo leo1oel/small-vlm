@@ -1,30 +1,27 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=vd-attn17b-lw
-#SBATCH --partition=gpu-h200
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --requeue
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --gpus=h200:4
+#SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=700G
 #SBATCH --time=24:00:00
 #SBATCH --signal=B:USR1@300
 #SBATCH --open-mode=append
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-attention-copy-layerwise-qwen3-1.7b-%j.log
-#SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-attention-copy-layerwise-qwen3-1.7b-%j.log
+# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
+# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
 
 set -euo pipefail
 
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-$SLURM_SUBMIT_DIR}
 source "$REPO/devtools/cluster_env.sh"
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
+ROOT=$VLM_RUNS_ROOT
 RUN="$ROOT/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b"
 CONFIG=exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-qwen3-1.7b-imagenet-s1
 
 cd "$REPO"
-source .venv/bin/activate
+source "$VLM_VENV/bin/activate"
 vlm_load_secrets
 vlm_load_modules
 
@@ -35,21 +32,16 @@ export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export WANDB_PROJECT=small-vlm
-export WANDB_RUN_GROUP=vd-imagenet-siglip2-naflex-10ep
-export WANDB_JOB_TYPE=visual-attention-copy-layerwise-qwen3-1.7b
-export WANDB_NAME=visual-attention-copy-layerwise-qwen3-1.7b/distillation
-export WANDB_TAGS=imagenet,arm-e,vision-distill,siglip2-naflex,qwen3-1.7b,28-layer,10ep,text-copy-init,visual-attention,layerwise-distillation,width-scaling
-export WANDB_RUN_ID=s2nim10attncopylayerwiseqwen317b20260904
-export WANDB_RESUME=allow
-export WANDB_DIR="$ROOT/wandb"
+# Named and tagged like every training run; the id follows the run directory,
+# so a requeued job resumes its own W&B run and no other.
+vlm_wandb_env "$ROOT/wandb" visual-attention-copy-layerwise-qwen3-1.7b vd-imagenet-siglip2-naflex-10ep
 mkdir -p "$RUN" "$WANDB_DIR" "$ROOT/logs"
 
 EXTRA_ARGS=()
 TARGET_STEP=12520
 if [[ "${SMOKE:-0}" == "1" ]]; then
-  SMOKE_RUN="$ROOT/smoke-siglip2-naflex-imagenet-visual-attention-copy-layerwise-qwen3-1.7b-$SLURM_JOB_ID"
-  mkdir -p "$SMOKE_RUN"
+  RUN="$ROOT/smoke-siglip2-naflex-imagenet-visual-attention-copy-layerwise-qwen3-1.7b-$SLURM_JOB_ID"
+  mkdir -p "$RUN"
   export WANDB_MODE=disabled
   TARGET_STEP="${SMOKE_STEPS:-1}"
   EXTRA_ARGS+=(
@@ -57,8 +49,6 @@ if [[ "${SMOKE:-0}" == "1" ]]; then
     trainer.save_steps="$TARGET_STEP"
     "trainer.milestone_save_steps=[$TARGET_STEP]"
     trainer.gradient_accumulation_steps="${SMOKE_ACCUM:-1}"
-    trainer.output_dir="$SMOKE_RUN"
-    hydra.run.dir="$SMOKE_RUN/hydra"
   )
 fi
 
@@ -74,5 +64,6 @@ nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
 python -u -m torch.distributed.run \
   --standalone \
   --nproc_per_node 4 \
-  -m vlm -cn "$CONFIG" "${EXTRA_ARGS[@]}"
+  -m vlm -cn "$CONFIG" \
+  trainer.output_dir="$RUN" hydra.run.dir="$RUN/hydra" "${EXTRA_ARGS[@]}"
 echo "[stage1-attn-copy-layerwise-qwen3-1.7b] end=$(date -Is)"

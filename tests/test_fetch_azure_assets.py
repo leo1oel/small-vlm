@@ -109,18 +109,39 @@ def test_coco1000_checks_each_image_against_the_manifest(
 def test_checkpoint_lands_under_the_profile_layout(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    name = fetch_azure_assets.ARM_E
     files = {"model.safetensors": b"weights", "vision_distill_config.json": b"{}"}
-    monkeypatch.setattr(
-        fetch_azure_assets, "CHECKPOINT_FILES", {name: sha256(data) for name, data in files.items()}
+    monkeypatch.setitem(
+        fetch_azure_assets.CHECKPOINTS, name, {file: sha256(data) for file, data in files.items()}
     )
-    prefix = fetch_azure_assets.CHECKPOINT_PREFIX
-    container = FakeContainer({f"{prefix}/{name}": data for name, data in files.items()})
+    prefix = f"{fetch_azure_assets.CHECKPOINTS_PREFIX}/{name}"
+    container = FakeContainer({f"{prefix}/{file}": data for file, data in files.items()})
 
-    fetch_azure_assets.fetch_checkpoint(container, tmp_path)
+    fetch_azure_assets.fetch_checkpoint(container, tmp_path, name)
 
     checkpoint = tmp_path / "campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520"
     assert sorted(path.name for path in checkpoint.iterdir()) == sorted(files)
     assert (checkpoint / "model.safetensors").read_bytes() == b"weights"
+
+
+def test_distill_sets_cover_every_pinned_checkpoint() -> None:
+    sets = fetch_azure_assets.CHECKPOINT_SETS
+    assert set(sets["distill"]) == set(fetch_azure_assets.CHECKPOINTS)
+    assert all(name in fetch_azure_assets.CHECKPOINTS for names in sets.values() for name in names)
+
+
+def test_pinned_weights_match_the_identities_load_model_checks() -> None:
+    from vlm.utils import checkpoint_identity
+
+    approved = [
+        value
+        for value in vars(checkpoint_identity).values()
+        if isinstance(value, checkpoint_identity.ApprovedCheckpoint)
+    ]
+    assert approved
+    for checkpoint in approved:
+        files = fetch_azure_assets.CHECKPOINTS[checkpoint.name]
+        assert files["model.safetensors"] == checkpoint.weights_sha256
 
 
 def test_encoder_recap_checks_tars_against_their_shard_manifests(

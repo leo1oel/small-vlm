@@ -1,22 +1,19 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=vlm-visual-copy
-#SBATCH --partition=gpu-h200
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --requeue
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --gpus=h200:4
+#SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=700G
 # Both 10-epoch ImageNet arms need 6.1-6.8 h and timed out at 6 h; Slurm does not requeue a TIMEOUT.
 #SBATCH --time=08:00:00
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-copy-%j.log
-#SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-copy-%j.log
+# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
+# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
 
 set -euo pipefail
 
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-$SLURM_SUBMIT_DIR}
 source "$REPO/devtools/cluster_env.sh"
 ROOT=$VLM_RUNS_ROOT
 : "${STAGE1_ARM:?submit with STAGE1_ARM=C_COPY or STAGE1_ARM=E}"
@@ -26,17 +23,11 @@ case "$STAGE1_ARM" in
     CONFIG=exp-native-qwen3-siglip2-naflex-arm-c-copy-imagenet-s1
     RUN="$ROOT/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy"
     JOB_TYPE=arm-c-copy
-    NAME=arm-c-copy/distillation
-    TAGS=imagenet,arm-c-copy,training,vision-distill,siglip2-naflex,28-layer,10ep,text-copy-init,visual-ffn,visual-norm
-    RUN_ID=s2nim10ccopy20260813
     ;;
   E)
     CONFIG=exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
     RUN="$ROOT/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy"
     JOB_TYPE=arm-e-attn-copy
-    NAME=arm-e-attn-copy/distillation
-    TAGS=imagenet,arm-e,training,vision-distill,siglip2-naflex,28-layer,10ep,text-copy-init,visual-attention
-    RUN_ID=s2nim10eattncopy20260813
     ;;
   *)
     echo "STAGE1_ARM must be C_COPY or E, got $STAGE1_ARM" >&2
@@ -45,7 +36,7 @@ case "$STAGE1_ARM" in
 esac
 
 cd "$REPO"
-source .venv/bin/activate
+source "$VLM_VENV/bin/activate"
 vlm_load_secrets
 vlm_load_modules
 
@@ -56,14 +47,9 @@ export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export WANDB_PROJECT=small-vlm
-export WANDB_RUN_GROUP=vd-imagenet-siglip2-naflex-10ep
-export WANDB_JOB_TYPE="$JOB_TYPE"
-export WANDB_NAME="$NAME"
-export WANDB_TAGS="$TAGS"
-export WANDB_RUN_ID="$RUN_ID"
-export WANDB_RESUME=allow
-export WANDB_DIR="$ROOT/wandb"
+# Named and tagged like every training run; the id follows the run directory,
+# so a requeued job resumes its own W&B run and no other.
+vlm_wandb_env "$ROOT/wandb" "$JOB_TYPE" vd-imagenet-siglip2-naflex-10ep
 mkdir -p "$RUN" "$WANDB_DIR" "$ROOT/logs"
 source devtools/launcher_provenance.sh
 write_provenance "$RUN"
@@ -73,5 +59,6 @@ nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
 python -u -m torch.distributed.run \
   --standalone \
   --nproc_per_node 4 \
-  -m vlm -cn "$CONFIG"
+  -m vlm -cn "$CONFIG" \
+  trainer.output_dir="$RUN" hydra.run.dir="$RUN/hydra"
 echo "[stage1-imagenet] end=$(date -Is)"

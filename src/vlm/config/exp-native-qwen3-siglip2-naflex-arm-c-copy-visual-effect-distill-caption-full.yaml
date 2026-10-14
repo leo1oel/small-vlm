@@ -1,0 +1,47 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1
+  - _self_
+
+# Strict-native caption training with exactly two simultaneous objectives:
+# ordinary autoregressive caption CE plus the successful external SigLIP2 VLM's
+# image-caused vocabulary effect on the same real caption prefixes. Each model's
+# shape-matched gray-image log probabilities are subtracted, canceling the LM
+# prior. The external teacher exists only during training; inference remains the
+# original 28-layer raw-patch + single Visual-FFN strict-native stack.
+# load_model checks both checkpoints by the sha256 of their model.safetensors
+# (vlm.utils.checkpoint_identity); devtools/fetch_azure_assets.py fetches them.
+model:
+  language_model:
+    plain_caption_terminal: eos
+  vision_distill_transplant:
+    checkpoint: ${oc.env:VLM_CHECKPOINTS,/gpfs/scrubbed/jiawei/vision-distill-stage1}/campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-w02-fixed/checkpoint-12520
+    continue_distillation: false
+  visual_effect_distill:
+    enabled: true
+    teacher_checkpoint: ${oc.env:VLM_CHECKPOINTS,/gpfs/scrubbed/jiawei/vision-distill-stage1}/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667
+    # Both terms are token means, so unit weight is the scale-free primary arm.
+    weight: 1.0
+    null_pixel_value: 0.4980392156862745
+    loss_chunk_size: 64
+
+dataset:
+  batch_token_budget: 16000
+
+trainer:
+  # Match the completed full caption controls in CE updates and data exposure.
+  max_steps: 22667
+  gradient_accumulation_steps: 1
+  loss_chunk_size: 256
+  save_steps: 5000
+  milestone_save_steps: [3, 4, 100, 500, 1000, 5000, 10000, 15000, 20000, 22667]
+  save_total_limit: 12
+  save_only_model: false
+  from_pretrained: null
+  resume_from_checkpoint: null
+  run_name: native-qwen3-arm-c-copy-visual-effect-distill-caption-full
+  # devtools/train_caption_distill.slurm sets the output directory of each run.
+  output_dir: ${oc.env:VLM_RUNS_ROOT,/gpfs/scrubbed/jiawei/vision-distill-stage1}/caption-native-visual-effect-distill/full
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

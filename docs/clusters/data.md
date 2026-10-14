@@ -1,8 +1,9 @@
 # Data an external cluster needs
 
-This page lists every external input that the current training and evaluation runs read, with its size and its Tillicum path, and how to point a run at a local copy on another cluster.
+This page lists every external input that the current training and evaluation runs and the distillation recipes read, with its size and its Tillicum path, and how to point a run at a local copy on another cluster.
 Copy what your experiment needs yourself; nobody copies data on your behalf.
-Everything a current Stage-2 run and its evaluation read is reachable from outside Tillicum: the training data and the two Tillicum-only inputs are in Azure ([below](#from-azure)), the Hugging Face models are public, and CAPEval is a public GitHub clone.
+Everything a current Stage-2 run and its evaluation read is reachable from outside Tillicum: the training data and the Tillicum-only checkpoints and COCO-1000 are in Azure ([below](#from-azure)), the Hugging Face models are public, and CAPEval is a public GitHub clone.
+The same holds for the distillation recipes in [Distillation](#distillation), except ImageNet-1k, which each runner obtains itself ([below](#imagenet-1k)).
 Sizes are apparent sizes measured on Tillicum on 2026-10-11.
 
 The current Stage-2 runs (every spec in `experiments/` and `benchmark_training_throughput.slurm`) use `exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full` or a config that inherits from it (the precision launcher's `conditional` arm, and caption-direct's `exp-native-direct-caption-full`).
@@ -26,14 +27,16 @@ Outside a launcher, export the variables yourself or pass the Hydra override in 
 
 ## From Azure
 
-The Azure storage account behind `AZURE_SAS_TOKEN` (container `data`) holds the Stage-2 training data and copies of the two inputs that otherwise exist only on Tillicum.
+The Azure storage account behind `AZURE_SAS_TOKEN` (container `data`) holds the Stage-2 training data and copies of the inputs that otherwise exist only on Tillicum.
 The copies were uploaded on 2026-10-14 and checked against the Tillicum originals by size and by the sha256 of a re-download.
+Each checkpoint holds only the files a run reads, never optimizer or trainer state.
 
-| Item                                                             | Azure location                                                                                                                                                                        | Size                  |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| encoder-recap-clean-v1                                           | `msc://azure/data/yiming/encoder-recap-clean-v1`                                                                                                                                      | 539 GB                |
-| ARM-E attention-copy Stage-1 checkpoint, the two files runs read | `msc://azure/data/yiming/small-vlm/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520/` (`model.safetensors`, `vision_distill_config.json`) | 2.47 GB               |
-| COCO-1000 held-out set                                           | `msc://azure/data/yiming/small-vlm/artifacts/paper-heldout-20261002-coco-val1000/` (`manifest.json`, `images/`)                                                                       | 161 MB (1,000 images) |
+| Item                                                                   | Azure location                                                                                                                                                                        | Size                  |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| encoder-recap-clean-v1                                                 | `msc://azure/data/yiming/encoder-recap-clean-v1`                                                                                                                                      | 539 GB                |
+| ARM-E attention-copy Stage-1 checkpoint, the two files runs read       | `msc://azure/data/yiming/small-vlm/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520/` (`model.safetensors`, `vision_distill_config.json`) | 2.47 GB               |
+| COCO-1000 held-out set                                                 | `msc://azure/data/yiming/small-vlm/artifacts/paper-heldout-20261002-coco-val1000/` (`manifest.json`, `images/`)                                                                       | 161 MB (1,000 images) |
+| The distillation students and teachers ([Distillation](#distillation)) | `msc://azure/data/yiming/small-vlm/vision-distill-stage1/<checkpoint>/`, the six checkpoints of the distillation table                                                                | 15.1 GB               |
 
 The `yiming/small-vlm/` copies keep their Tillicum layout: the checkpoint sits under `vision-distill-stage1/` as under Tillicum's `VLM_CHECKPOINTS`, and COCO-1000 under `artifacts/` as in the main checkout.
 `devtools/fetch_azure_assets.py` downloads both into your profile's `VLM_CHECKPOINTS` and `VLM_COCO1000`, one file at a time, checking every file's sha256 (pinned in the script for the checkpoint files and `manifest.json`, and read from `manifest.json` for each image) before moving it into place, and skipping files already there:
@@ -43,7 +46,7 @@ REPO=$PWD VLM_CLUSTER=<your profile> bash -c 'source devtools/cluster_env.sh &&
   vlm_load_secrets AZURE_SAS_TOKEN && uv run --no-sync python devtools/fetch_azure_assets.py'
 ```
 
-`--only checkpoint` or `--only coco1000` fetches one of them, and `--checkpoints-root` or `--coco1000` overrides a destination.
+`--only checkpoint` or `--only coco1000` fetches one of them, `--only <recipe>` fetches the checkpoints of one distillation recipe (`visual-effect`, `visual-credit`, `reverse-native`, `final-token-kd`, `kv-interface`, or `distill` for all six), `--only` may be repeated, and `--checkpoints-root` or `--coco1000` overrides a destination.
 From the Tillicum login node the whole fetch took about a minute.
 
 ## Training data
@@ -51,7 +54,7 @@ From the Tillicum login node the whole fetch took about a minute.
 | Item                                                                                        | Tillicum path                                                   | Size                                         | Used by                                                                                                   | Local copy                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | encoder-recap-clean-v1, the Stage-2 caption data (705 WebDataset shards, 7,046,382 records) | `/gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1`         | 539 GB                                       | every current Stage-2 and caption-direct run, through `exp-native-qwen3-siglip2-naflex-arm-c-vlm-s1.yaml` | `fetch_azure_assets.py --only encoder-recap` (below), or copy `shards/*.tar`, `shards/*.tar.idx`, `manifests/pipeline-state.json` and `manifests/shards/*.manifest.json` (`manifests/runs/` is not read); then `dataset.wds_path=/local/encoder-recap-clean-v1` unless it sits in `VLM_DATASETS` |
-| ImageNet-1k, for Stage-1 and the ImageNet probes                                            | `/gpfs/datasets/imagenet`                                       | 157 GB, of which `test/` (13 GB) is not read | `exp-native-qwen3-clip-distill-imagenet-s1.yaml` and every `stage1_imagenet_*.slurm`                      | `VLM_IMAGENET`, or `dataset.path=/local/imagenet`                                                                                                                                                                                                                                                |
+| ImageNet-1k, for Stage-1 and the ImageNet probes                                            | `/gpfs/datasets/imagenet`                                       | 157 GB, of which `test/` (13 GB) is not read | `exp-native-qwen3-clip-distill-imagenet-s1.yaml` and every `stage1_imagenet_*.slurm`                      | obtain it yourself ([ImageNet-1k](#imagenet-1k)), then `VLM_IMAGENET`, or `dataset.path=/local/imagenet`                                                                                                                                                                                         |
 | cc12m-wds                                                                                   | `/gpfs/scrubbed/jiawei/datasets/cc12m-wds`                      | 1.1 TB                                       | the E4 data configs only, not current                                                                     | `dataset.sources.cc12m=...`                                                                                                                                                                                                                                                                      |
 | dcvlm-baseline-200b                                                                         | `/gpfs/scrubbed/jiawei/datasets/dcvlm-baseline-200b/shards/000` | 2.2 TB                                       | the E4 data configs only, not current                                                                     | `dataset.wds_path=...` or `dataset.sources.dcvlm=...`                                                                                                                                                                                                                                            |
 
@@ -100,6 +103,32 @@ REPO=$PWD VLM_CLUSTER=<your profile> bash -c 'source devtools/cluster_env.sh &&
   vlm_load_secrets AZURE_SAS_TOKEN && uv run --no-sync python devtools/fetch_azure_assets.py --only encoder-recap'
 ```
 
+### ImageNet-1k
+
+ImageNet-1k is not on Azure: it is a third-party dataset whose terms bind each user, so a runner uses its own cluster's copy or downloads one with its own access.
+Stage-1 training reads only the train split, and the ImageNet probes also read the validation split, both in the layout of the Kaggle "ImageNet Object Localization Challenge" archive, which is the layout of Tillicum's `/gpfs/datasets/imagenet`:
+
+```text
+$VLM_IMAGENET/
+  ILSVRC/Data/CLS-LOC/train/<wnid>/<wnid>_<n>.JPEG        1,000 class directories, 1,281,167 images
+  ILSVRC/Data/CLS-LOC/val/ILSVRC2012_val_<8 digits>.JPEG  50,000 images, read by the probes only
+  LOC_val_solution.csv                                    columns ImageId,PredictionString, whose
+                                                          first token is the wnid; probes only
+```
+
+The Stage-1 loader (`src/vlm/data/imagenet_distill.py`) refuses a copy without exactly 1,000 class directories and 1,281,167 train JPEGs, and the probes (`devtools/imagenet_vision_distill_probe.py`) refuse one without exactly 50,000 validation rows whose images exist.
+The loader sorts the classes and then the file names within each class, so a copy whose file names differ from the originals feeds the images in a different order.
+
+- **The cluster's own copy.** Many clusters keep ImageNet in a shared datasets directory; point `VLM_IMAGENET` at it when it has this layout (look for `ILSVRC/Data/CLS-LOC/train` and `LOC_val_solution.csv`).
+- **Kaggle.** `kaggle competitions download -c imagenet-object-localization-challenge`, with an account that accepted the competition rules, unzips to exactly this layout, plus `test/` and annotations that runs do not read (157 GB in all on Tillicum).
+- **Hugging Face.** `ILSVRC/imagenet-1k` is gated, so accept its terms with your own account and download with your own token. It ships parquet shards of image bytes with integer labels, not this directory layout, so it needs converting: each train image into `train/<wnid>/` under its original file name, with label `i` meaning the `i`-th wnid in sorted order, and the validation images plus a `LOC_val_solution.csv`. The repository has no conversion script, and no converted copy has been checked against Tillicum's, so check yours as below and compare a few image hashes with a known copy when you can.
+
+Check a copy on a compute node before the first job, since it lists 1.3 million files; it prints `1281167`:
+
+```bash
+uv run --no-sync python -c "from vlm.data.imagenet_distill import ImageNetVisionDistillDataset as D; print(len(D('$VLM_IMAGENET')))"
+```
+
 ## Checkpoints
 
 | Item                                       | Tillicum path                                                                                                        | Size                                                                                          | Used by                                                                                                                                   | Local copy                                                                                                                   |
@@ -108,12 +137,56 @@ REPO=$PWD VLM_CLUSTER=<your profile> bash -c 'source devtools/cluster_env.sh &&
 | The same checkpoint as an external encoder | as above                                                                                                             | as above                                                                                      | `arm_e_encoder_caption.slurm`                                                                                                             | `ARME_ENCODER_CHECKPOINT`                                                                                                    |
 
 Caption-direct sets `vision_distill_transplant.enabled=false` and needs no Stage-1 checkpoint.
-The visual-effect and visual-credit distillation options check their student and teacher checkpoints against fixed Tillicum paths in `src/vlm/vlm.py`, so they only run on Tillicum until those checks compare contents instead of paths.
+The distillation recipes read the further checkpoints listed in [Distillation](#distillation).
+
+## Distillation
+
+Each distillation recipe an experiment may ask for, with its configs, its launcher and every input it reads besides the Stage-2 caption data (encoder-recap-clean-v1, read by every row except Stage-1) and `Qwen/Qwen3-0.6B`.
+Checkpoints are named by their path under `VLM_CHECKPOINTS`, which keeps Tillicum's layout, and `fetch_azure_assets.py --only <set>` fetches the checkpoints of the last column into it (sizes are of the files fetched).
+
+| Recipe                                                   | Configs                                                                                                                     | Launcher                                                                                                  | Reads                                                                                                                                                                                                                                                                                                                                                                                                                                                              | `--only`                                                 |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| Stage-1 vision distillation on ImageNet                  | `exp-native-qwen3-siglip2-naflex-*-imagenet-s1`, `exp-native-qwen3-arm-e-*-imagenet-s1`                                     | `stage1_imagenet_*.slurm`, `stage1_layer_target_ablations.slurm`                                          | ImageNet-1k ([above](#imagenet-1k)); the teacher `google/siglip2-so400m-patch16-naflex` and the student's base `Qwen/Qwen3-0.6B` (`Qwen/Qwen3-1.7B` for the 1.7B launcher) from Hugging Face; no caption data                                                                                                                                                                                                                                                      | none                                                     |
+| Continued distillation in Stage-2, the current baseline  | `exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full` and the configs inheriting from it         | `train_precision_control.slurm`                                                                           | the ARM-E checkpoint `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` (2.47 GB) as the student and its frozen readout; the SigLIP2 teacher from Hugging Face                                                                                                                                                                                                                                                                               | `checkpoint`                                             |
+| Visual effect                                            | `exp-native-qwen3-siglip2-naflex-arm-c-copy-visual-effect-distill-caption-full`                                             | `train_caption_distill.slurm visual-effect`                                                               | the student `campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-w02-fixed/checkpoint-12520` (2.83 GB); the teacher `caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667` (2.87 GB), whose vision tower is configured from the SigLIP2 Hugging Face repository                                                                                                                                                                                     | `visual-effect`                                          |
+| Visual credit and its control                            | `...-arm-c-copy-visual-credit-ce-caption-full`, `...-arm-c-copy-visual-credit-control-caption-full`                         | `train_caption_distill.slurm visual-credit` or `visual-credit-control`                                    | the same ARM-C student, or the ARM-E checkpoint through `model.vision_distill_transplant.checkpoint=...`; the teacher `caption-qwen3-0.6b-arm-c-encoder-1m/checkpoint-22667` (4.04 GB), whose ARM-C encoder is rebuilt from the manifest of `campaign-siglip2-naflex-imagenet-10ep-arm-c/checkpoint-12520` (2 KB, its weights are in the teacher); the SigLIP2 teacher of continued distillation from Hugging Face. The control reads only the student and SigLIP2 | `visual-credit`, plus `checkpoint` for the ARM-E student |
+| Reverse native                                           | `...-arm-c-copy-reverse-native-alternating-caption-full`                                                                    | `train_caption_distill.slurm reverse-native`                                                              | the ARM-C student, which is also its frozen teacher                                                                                                                                                                                                                                                                                                                                                                                                                | `reverse-native`                                         |
+| Caption-direct's distill arm                             | `exp-native-direct-caption-full` with `model.visual_distill.enabled=true`                                                   | `train_direct_caption.slurm distill`                                                                      | no Stage-1 checkpoint; the SigLIP2 teacher from Hugging Face                                                                                                                                                                                                                                                                                                                                                                                                       | none                                                     |
+| Final-token KD                                           | `exp-native-conditional-final-token-kd-pilot`                                                                               | `train_final_token_kd.slurm`                                                                              | the start `caption-native-arm-e-single-pass-output-readers-20260831/conditional-image-reader-full/checkpoint-22667` (1.68 GB); the visual-effect teacher                                                                                                                                                                                                                                                                                                           | `final-token-kd`                                         |
+| K/V-interface distillation                               | `exp-native-conditional-kv-interface-caption-full`                                                                          | `train_conditional_kv_interface.slurm`                                                                    | the ARM-E student; the teacher `deepstack-interface-20260913/external/full/checkpoint-22667` (3.69 GB), whose encoder is rebuilt from the ARM-E manifest                                                                                                                                                                                                                                                                                                           | `kv-interface`                                           |
+| Joint and two-stage read-aware, Q reallocation, E1 to E4 | `exp-joint-read-aware-*`, `exp-read-aware-*`, `exp-q-reallocation-*`, `exp-e1-*` to `exp-e4-*`, `exp-e1234-caption-matched` | `train_joint_read_aware.slurm`, `train_read_aware_q_reallocation.slurm`, `e1234_caption_completion.slurm` | ImageNet-1k for the joint and Q-reallocation stage 1; the SigLIP2 teacher; the E4 cases read the ARM-E checkpoint; each stage 2 reads the stage-1 checkpoint its launcher wrote under the same campaign root. `CASE=e2-full-trunk` reads `campaign-siglip2-naflex-imagenet-10ep-arm-a/checkpoint-12520`, which is not on Azure                                                                                                                                     | `checkpoint` for E4                                      |
+
+The visual-effect, visual-credit and reverse-native recipes hold only with the exact checkpoints their audits used, so `load_model` checks each student and teacher by the sha256 of its `model.safetensors` (`src/vlm/utils/checkpoint_identity.py`) and refuses any other checkpoint, including another step of the same run; a copy fetched from Azure passes wherever it sits.
+Encoder-backed teachers trained on Tillicum record their encoder's Tillicum path in `config.json`, and loading reads that path's copy under `VLM_CHECKPOINTS` instead whenever one is there, which is why the ARM-C and ARM-E manifests sit there too.
+Smoke a recipe on one GPU before a full run; `smoke` stops after four optimizer steps of the full schedule and saves a checkpoint, and the trailing Hydra override streams the caption data from Azure:
+
+```bash
+source devtools/clusters/$VLM_CLUSTER.sh
+REPO=$PWD CAPTION_DISTILL_ROOT=$VLM_RUNS_ROOT/<id> MSC_CONFIG=$PWD/src/vlm/data/msc_config_wds.yaml \
+  sbatch $VLM_SBATCH_EVAL --time=00:45:00 --output="$VLM_RUNS_ROOT/logs/%j.out" \
+  devtools/train_caption_distill.slurm visual-credit smoke dataset.wds_path=yiming/encoder-recap-clean-v1
+```
+
+`full` runs on `$VLM_SBATCH_TRAIN` with exactly 4 GPUs, the effective batch the recipes were run with.
+A visual-credit smoke holds the student, the encoder-backed teacher and SigLIP2 at once, which does not fit an 18 GB MIG slice, so on Tillicum, whose `VLM_SBATCH_EVAL` is a MIG slice, use one full H200 instead: `--account=video --qos=debug --gpus=1 --cpus-per-task=8 --mem=160G`.
 
 ## Hugging Face cache
 
 Runs set `HF_HUB_OFFLINE=1`, so the models must be in `VLM_HF_HOME` before the job starts.
-Copy whole `hub/models--<org>--<name>` directories so the `refs/`, `blobs/` and `snapshots/` links survive, or download the same revisions with `HF_HOME=$VLM_HF_HOME uv run --no-sync hf download <repo> --revision <sha>` on a node with network access (the locked `huggingface_hub` has no working `huggingface-cli`).
+Copy whole `hub/models--<org>--<name>` directories so the `refs/`, `blobs/` and `snapshots/` links survive, or download the revisions below with `hf` on a node with network access (the locked `huggingface_hub` has no working `huggingface-cli`).
+Runs load the models by name, which offline resolves through `refs/main`, and a download by commit writes no such ref, so pin it to the commit after downloading:
+
+```bash
+source devtools/clusters/$VLM_CLUSTER.sh
+for spec in Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca \
+  google/siglip2-so400m-patch16-naflex@cc24074f717b612951c2dead130904ab9b65a81e; do
+  repo=${spec%@*} sha=${spec#*@} cache=$VLM_HF_HOME/hub/models--${repo//\//--}
+  HF_HOME=$VLM_HF_HOME uv run --no-sync hf download "$repo" --revision "$sha" --max-workers 1
+  mkdir -p "$cache/refs" && printf %s "$sha" > "$cache/refs/main"
+done
+```
+
+Without the ref, the first job fails with "We couldn't connect to '<https://huggingface.co>' to load the files".
 
 | Repository                             | Revision                                   | Size   | Needed for                                                                      |
 | -------------------------------------- | ------------------------------------------ | ------ | ------------------------------------------------------------------------------- |
@@ -139,4 +212,5 @@ Fetching the set from Azure is simpler, and its `manifest.json` records the hash
 
 The launchers source the cluster profile for the Hugging Face cache, the CUDA modules and (in the current ones) the venv, output root, CAPEval and COCO-1000 paths, but older ones still name Tillicum paths directly.
 Before running one elsewhere, grep it for `/gpfs/` and override or edit what it finds: the `#SBATCH --output` log path (pass `--output`), and fixed campaign roots (`ROOT=/gpfs/...`); keys come from `vlm_load_secrets`, so no launcher needs the main checkout's `.env`.
+The distillation launchers of [Distillation](#distillation) name no Tillicum path or setting: they take the account, partition, QOS and log path from the sbatch line and every path from the profile.
 `caption_direction_validation.slurm`, `caption_fact_attentive.slurm`, `caption_fact_path.slurm`, `caption_same_fact_diagnostic.slurm`, `paper_heldout_eval.slurm` and `s2_bench_eval.slurm` do not source the profile at all.

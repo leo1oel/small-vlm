@@ -1,26 +1,24 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=s1-layer-target
-#SBATCH --partition=gpu-h200
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --gpus=h200:4
+#SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=256G
 #SBATCH --time=10:00:00
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/layer-target-%j.log
+# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
+# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
 set -euo pipefail
 
 ARM=${1:?intermediate-only|final-target|baseline}
 MODE=${2:?smoke|full|probe}
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-$SLURM_SUBMIT_DIR}
 source "$REPO/devtools/cluster_env.sh"
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
+ROOT=$VLM_RUNS_ROOT
 CAMPAIGN=$ROOT/stage1-layer-target-20260916
 case "$ARM" in intermediate-only|final-target|baseline) ;; *) exit 2 ;; esac
 cd "$REPO"
-source .venv/bin/activate
+source "$VLM_VENV/bin/activate"
 vlm_load_secrets
 vlm_load_modules
 export DS_SKIP_CUDA_CHECK=1 PYTHONPATH="$REPO/src" HF_HOME="$VLM_HF_HOME"
@@ -34,7 +32,7 @@ if [[ $MODE == probe ]]; then
     RUN=$ROOT/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise
   fi
   torchrun --standalone --nproc_per_node=4 devtools/imagenet_vision_distill_probe.py "$RUN" \
-    --step 12520 --imagenet-root /gpfs/datasets/imagenet \
+    --step 12520 --imagenet-root "$VLM_IMAGENET" \
     --output-dir "$CAMPAIGN/$ARM/imagenet-all-native-layers" --all-native-layers \
     --results-name results.json --state-name attentive_state.pt --epochs 1 \
     --batch-size 128 --val-batch-size 128 --gradient-accumulation-steps 8 \
@@ -46,21 +44,21 @@ if [[ $ARM == baseline ]]; then
   [[ $MODE == smoke ]] || exit 2
   CONFIG=exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-imagenet-s1
 fi
+RUN=$CAMPAIGN/$ARM/full
 EXTRA=()
 if [[ $MODE == smoke ]]; then
+  RUN=$CAMPAIGN/$ARM/smoke-no-cudnn
   EXTRA=(trainer.max_steps=4 trainer.save_steps=4 trainer.milestone_save_steps=[]
-    trainer.output_dir="$CAMPAIGN/$ARM/smoke-no-cudnn" trainer.report_to=none
-    model.visual_distill.visualization_steps=0)
+    trainer.report_to=none model.visual_distill.visualization_steps=0)
 elif [[ $MODE != full ]]; then
   exit 2
 fi
-export WANDB_PROJECT=small-vlm WANDB_RUN_GROUP=stage1-layer-target-20260916
-export WANDB_RUN_ID="s1layertarget20260916${ARM//-/}" WANDB_RESUME=allow
-export WANDB_NAME="stage1-layer-target/$ARM" WANDB_DIR="$ROOT/wandb"
+# Named and tagged like every training run; the id follows the run directory.
+vlm_wandb_env "$ROOT/wandb" "stage1-layer-target/$ARM" stage1-layer-target-20260916
 torchrun --standalone --nproc_per_node=4 devtools/run_vlm_with_sdpa_backend.py -cn "$CONFIG" \
-  'hydra.run.dir=${trainer.output_dir}/hydra' "${EXTRA[@]}"
+  trainer.output_dir="$RUN" hydra.run.dir="$RUN/hydra" "${EXTRA[@]}"
 if [[ $MODE == smoke ]]; then
-  python - "$CAMPAIGN/$ARM/smoke-no-cudnn/checkpoint-4" "$ARM" <<'PY'
+  python - "$RUN/checkpoint-4" "$ARM" <<'PY'
 import json
 import sys
 from pathlib import Path

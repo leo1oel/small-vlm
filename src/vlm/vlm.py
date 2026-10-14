@@ -26,6 +26,13 @@ from .models import VLMProcessor, get_dynamic_vlm
 from .models.image_processing_raw import RawImageProcessor
 from .train import get_training_args, train, validate_energon_args
 from .utils import conversation as conversation_lib
+from .utils.checkpoint_identity import (
+    ARM_C_COPY_LAYERWISE,
+    ARM_C_ENCODER_CAPTION_TEACHER,
+    ARM_E_ATTN_COPY,
+    SIGLIP2_CAPTION_TEACHER,
+    checkpoint_identity_error,
+)
 from .utils.precision import resolve_precision
 
 log: logging.Logger = logging.getLogger(name=__name__)
@@ -1052,17 +1059,12 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 "invalid source-routed attention config: " + "; ".join(source_routing_errors)
             )
     if reverse_native.enabled:
-        expected_teacher = (
-            "/gpfs/scrubbed/jiawei/vision-distill-stage1/"
-            "campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-w02-fixed/"
-            "checkpoint-12520"
-        )
         reverse_errors = []
-        if str(reverse_native.teacher_checkpoint or "") != expected_teacher:
-            reverse_errors.append(
-                "teacher_checkpoint must be the approved single-Visual-FFN layerwise "
-                f"Stage-1 checkpoint {expected_teacher}"
-            )
+        # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.
+        if error := checkpoint_identity_error(
+            reverse_native.teacher_checkpoint, [ARM_C_COPY_LAYERWISE], "teacher_checkpoint"
+        ):
+            reverse_errors.append(error)
         if model_cfg.visual_encoder.hf_name is not None or model_cfg.connector.type not in {
             "raw_patch",
             "vision_distill_patch",
@@ -1097,26 +1099,15 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 "invalid reverse-native alignment config: " + "; ".join(reverse_errors)
             )
     if visual_effect.enabled:
-        approved_student = (
-            "/gpfs/scrubbed/jiawei/vision-distill-stage1/"
-            "campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-w02-fixed/"
-            "checkpoint-12520"
-        )
-        approved_teacher = (
-            "/gpfs/scrubbed/jiawei/vision-distill-stage1/"
-            "caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667"
-        )
         effect_errors = []
-        if str(transplant.checkpoint or "") != approved_student:
-            effect_errors.append(
-                "student transplant must be the approved single-Visual-FFN layerwise "
-                f"Stage-1 checkpoint {approved_student}"
-            )
-        if str(visual_effect.teacher_checkpoint or "") != approved_teacher:
-            effect_errors.append(
-                "teacher_checkpoint must be the successful external SigLIP2 reference "
-                f"{approved_teacher}"
-            )
+        # The approved single-Visual-FFN layerwise Stage-1 student and the successful
+        # external SigLIP2 reference teacher, by content.
+        for checkpoint, approved, role in (
+            (transplant.checkpoint, [ARM_C_COPY_LAYERWISE], "student transplant"),
+            (visual_effect.teacher_checkpoint, [SIGLIP2_CAPTION_TEACHER], "teacher_checkpoint"),
+        ):
+            if error := checkpoint_identity_error(checkpoint, approved, role):
+                effect_errors.append(error)
         if model_cfg.visual_encoder.hf_name is not None or model_cfg.connector.type not in {
             "raw_patch",
             "vision_distill_patch",
@@ -1158,28 +1149,23 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 "invalid visual-effect distillation config: " + "; ".join(effect_errors)
             )
     if visual_credit.enabled:
-        approved_students = (
-            "/gpfs/scrubbed/jiawei/vision-distill-stage1/"
-            "campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-w02-fixed/"
-            "checkpoint-12520",
-            "/gpfs/scrubbed/jiawei/vision-distill-stage1/"
-            "campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520",
-        )
-        approved_teacher = (
-            "/gpfs/scrubbed/jiawei/vision-distill-stage1/"
-            "caption-qwen3-0.6b-arm-c-encoder-1m/checkpoint-22667"
-        )
         credit_errors = []
-        if str(transplant.checkpoint or "") not in approved_students:
-            credit_errors.append(
-                "student transplant must be an approved Visual-FFN or ARM-E "
-                f"Stage-1 checkpoint: {approved_students}"
-            )
-        if str(visual_credit.teacher_checkpoint or "") != approved_teacher:
-            credit_errors.append(
-                "teacher_checkpoint must match the encoder reference used by the "
-                f"visual-credit audit: {approved_teacher}"
-            )
+        # An approved Visual-FFN or ARM-E Stage-1 student and the encoder reference
+        # used by the visual-credit audit, by content.
+        for checkpoint, approved, role in (
+            (
+                transplant.checkpoint,
+                [ARM_C_COPY_LAYERWISE, ARM_E_ATTN_COPY],
+                "student transplant",
+            ),
+            (
+                visual_credit.teacher_checkpoint,
+                [ARM_C_ENCODER_CAPTION_TEACHER],
+                "teacher_checkpoint",
+            ),
+        ):
+            if error := checkpoint_identity_error(checkpoint, approved, role):
+                credit_errors.append(error)
         if model_cfg.visual_encoder.hf_name is not None or model_cfg.connector.type not in {
             "raw_patch",
             "vision_distill_patch",

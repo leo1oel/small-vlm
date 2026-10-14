@@ -7,12 +7,12 @@ defaults:
 model:
   final_token_distill:
     enabled: true
-    teacher_checkpoint: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667
+    teacher_checkpoint: ${oc.env:VLM_CHECKPOINTS,/gpfs/scrubbed/jiawei/vision-distill-stage1}/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667
     weight: 1.0
     loss_chunk_size: 64
 
 trainer:
-  from_pretrained: /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-native-arm-e-single-pass-output-readers-20260831/conditional-image-reader-full/checkpoint-22667
+  from_pretrained: ${oc.env:VLM_CHECKPOINTS,/gpfs/scrubbed/jiawei/vision-distill-stage1}/caption-native-arm-e-single-pass-output-readers-20260831/conditional-image-reader-full/checkpoint-22667
   resume_from_checkpoint: null
   max_steps: 1000
   warmup_steps: 30

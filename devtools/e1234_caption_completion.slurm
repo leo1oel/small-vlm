@@ -1,20 +1,17 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=e1234-caption
-#SBATCH --partition=gpu-h200
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gpus=h200:4
+#SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=500G
 #SBATCH --time=24:00:00
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/e1234-%j.log
-#SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/e1234-%j.log
+# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
+# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
 set -euo pipefail
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-$SLURM_SUBMIT_DIR}
 source "$REPO/devtools/cluster_env.sh"
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1/e1234-completion-20260923
+ROOT=$VLM_RUNS_ROOT/e1234-completion-20260923
 CASE=${CASE:?set CASE}
 case "$CASE" in
   e1-lambda01) CONFIG=exp-e1-joint-attention-matched; WEIGHT=0.1 ;;
@@ -28,7 +25,7 @@ case "$CASE" in
 esac
 cd "$REPO"
 vlm_load_modules
-source .venv/bin/activate
+source "$VLM_VENV/bin/activate"
 export PYTHONPATH="$REPO/src:$REPO/devtools"
 export HF_HOME="$VLM_HF_HOME" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false WANDB_MODE=offline

@@ -2216,13 +2216,19 @@ class ArmCVisionEncoder(nn.Module):
         load_weights: bool = True,
         num_layers: int | None = None,
     ) -> ArmCVisionEncoder:
-        checkpoint = Path(checkpoint).expanduser().resolve()
+        from ..utils.checkpoint_identity import relocate_recorded_checkpoint
+
+        # A saved VLM's config records its encoder's Tillicum path; read the profile's copy.
+        checkpoint = Path(relocate_recorded_checkpoint(str(checkpoint))).expanduser().resolve()
         manifest_path = checkpoint / "vision_distill_config.json"
         weights_path = checkpoint / "model.safetensors"
-        if not manifest_path.is_file() or not weights_path.is_file():
+        # Without load_weights (an encoder rebuilt inside a saved VLM, whose own
+        # checkpoint holds the weights) only the manifest is read.
+        if not manifest_path.is_file() or (load_weights and not weights_path.is_file()):
             raise FileNotFoundError(
-                "Stage-1 encoder checkpoint must contain vision_distill_config.json and "
-                f"model.safetensors: {checkpoint}"
+                "Stage-1 encoder checkpoint must contain vision_distill_config.json"
+                + (" and model.safetensors" if load_weights else "")
+                + f": {checkpoint}"
             )
         manifest = json.loads(manifest_path.read_text())
         arm = str(manifest.get("arm", "")).upper()

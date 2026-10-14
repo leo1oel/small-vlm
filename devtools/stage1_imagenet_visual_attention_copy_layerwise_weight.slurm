@@ -1,37 +1,31 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=vd-attn-copy-lww
-#SBATCH --partition=gpu-h200
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --requeue
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --gpus=h200:4
+#SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=700G
 #SBATCH --time=08:00:00
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-attention-copy-layerwise-weight-%j.log
-#SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-attention-copy-layerwise-weight-%j.log
+# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
+# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
 
 set -euo pipefail
 
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-$SLURM_SUBMIT_DIR}
 source "$REPO/devtools/cluster_env.sh"
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
+ROOT=$VLM_RUNS_ROOT
 : "${LAYERWISE_WEIGHT:?set LAYERWISE_WEIGHT to 0.1, 0.5, or 1.0}"
 
 case "$LAYERWISE_WEIGHT" in
   0.1)
     SUFFIX=w01
-    RUN_ID=s2nim10attncopylayerwisew0120260830
     ;;
   0.5)
     SUFFIX=w05
-    RUN_ID=s2nim10attncopylayerwisew0520260830
     ;;
   1|1.0)
     SUFFIX=w10
-    RUN_ID=s2nim10attncopylayerwisew1020260830
     ;;
   *)
     echo "LAYERWISE_WEIGHT must be 0.1, 0.5, or 1.0; got $LAYERWISE_WEIGHT" >&2
@@ -43,7 +37,7 @@ CONFIG="exp-native-qwen3-siglip2-naflex-visual-attention-copy-layerwise-$SUFFIX-
 RUN="$ROOT/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-$SUFFIX"
 
 cd "$REPO"
-source .venv/bin/activate
+source "$VLM_VENV/bin/activate"
 vlm_load_secrets
 vlm_load_modules
 
@@ -54,14 +48,9 @@ export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export WANDB_PROJECT=small-vlm
-export WANDB_RUN_GROUP=vd-imagenet-siglip2-naflex-attention-layerwise-weight
-export WANDB_JOB_TYPE="visual-attention-copy-layerwise-$SUFFIX"
-export WANDB_NAME="visual-attention-copy-layerwise-$SUFFIX/distillation"
-export WANDB_TAGS="imagenet,arm-e,training,vision-distill,siglip2-naflex,28-layer,10ep,text-copy-init,visual-attention,layerwise-distillation,layerwise-$SUFFIX"
-export WANDB_RUN_ID="$RUN_ID"
-export WANDB_RESUME=allow
-export WANDB_DIR="$ROOT/wandb"
+# Named and tagged like every training run; the id follows the run directory,
+# so a requeued job resumes its own W&B run and no other.
+vlm_wandb_env "$ROOT/wandb" "visual-attention-copy-layerwise-$SUFFIX" vd-imagenet-siglip2-naflex-attention-layerwise-weight
 mkdir -p "$RUN" "$WANDB_DIR" "$ROOT/logs"
 
 echo "[stage1-visual-attention-copy-layerwise-$SUFFIX] start=$(date -Is) node=$(hostname) layerwise_weight=$LAYERWISE_WEIGHT target_step=12520"
@@ -69,5 +58,6 @@ nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
 python -u -m torch.distributed.run \
   --standalone \
   --nproc_per_node 4 \
-  -m vlm -cn "$CONFIG"
+  -m vlm -cn "$CONFIG" \
+  trainer.output_dir="$RUN" hydra.run.dir="$RUN/hydra"
 echo "[stage1-visual-attention-copy-layerwise-$SUFFIX] end=$(date -Is)"

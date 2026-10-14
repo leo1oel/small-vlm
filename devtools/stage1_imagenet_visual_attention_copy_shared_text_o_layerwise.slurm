@@ -1,31 +1,28 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=vd-attn-sharedo-lw
-#SBATCH --partition=gpu-h200
-#SBATCH --account=video
-#SBATCH --qos=normal
 #SBATCH --requeue
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --gpus=h200:4
+#SBATCH --gpus=4
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=700G
 #SBATCH --time=12:00:00
 #SBATCH --signal=B:USR1@300
 #SBATCH --open-mode=append
-#SBATCH --output=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-attention-copy-shared-text-o-layerwise-%j.log
-#SBATCH --error=/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/visual-attention-copy-shared-text-o-layerwise-%j.log
+# Account, partition, QOS and the log path come from the sbatch line: $VLM_SBATCH_TRAIN
+# from the cluster profile plus --output (docs/clusters/TEMPLATE.md).
 
 set -euo pipefail
 
-REPO=${REPO:-/gpfs/projects/krishna/jiaweigu/small-vlm}
+REPO=${REPO:-$SLURM_SUBMIT_DIR}
 source "$REPO/devtools/cluster_env.sh"
-ROOT=/gpfs/scrubbed/jiawei/vision-distill-stage1
+ROOT=$VLM_RUNS_ROOT
 RUN="$ROOT/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-shared-text-o-layerwise"
 CONFIG=exp-native-qwen3-siglip2-naflex-visual-attention-copy-shared-text-o-layerwise-imagenet-s1
 MODE=${1:-full}
 
 cd "$REPO"
-source .venv/bin/activate
+source "$VLM_VENV/bin/activate"
 vlm_load_secrets
 vlm_load_modules
 
@@ -36,14 +33,9 @@ export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export WANDB_PROJECT=small-vlm
-export WANDB_RUN_GROUP=vd-imagenet-siglip2-naflex-10ep
-export WANDB_JOB_TYPE=visual-attention-copy-shared-text-o-layerwise
-export WANDB_NAME=visual-attention-copy-shared-text-o-layerwise/distillation
-export WANDB_TAGS=imagenet,arm-e,vision-distill,siglip2-naflex,28-layer,10ep,text-copy-init,visual-qkv,frozen-text-o,layerwise-distillation,write-compatible
-export WANDB_RUN_ID=s2nim10attncopysharedolw20260904
-export WANDB_RESUME=allow
-export WANDB_DIR="$ROOT/wandb"
+# Named and tagged like every training run; the id follows the run directory,
+# so a requeued job resumes its own W&B run and no other.
+vlm_wandb_env "$ROOT/wandb" visual-attention-copy-shared-text-o-layerwise vd-imagenet-siglip2-naflex-10ep
 
 EXTRA_ARGS=()
 TARGET_STEP=12520
@@ -58,8 +50,6 @@ case "$MODE" in
       trainer.save_steps="$TARGET_STEP"
       "trainer.milestone_save_steps=[$TARGET_STEP]"
       trainer.gradient_accumulation_steps=1
-      trainer.output_dir="$RUN"
-      hydra.run.dir="$RUN/hydra"
     )
     ;;
   *) echo "usage: sbatch $0 {smoke|full}" >&2; exit 2 ;;
@@ -78,5 +68,6 @@ nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
 python -u -m torch.distributed.run \
   --standalone \
   --nproc_per_node 4 \
-  -m vlm -cn "$CONFIG" "${EXTRA_ARGS[@]}"
+  -m vlm -cn "$CONFIG" \
+  trainer.output_dir="$RUN" hydra.run.dir="$RUN/hydra" "${EXTRA_ARGS[@]}"
 echo "[stage1-attn-copy-shared-o] end=$(date -Is)"
