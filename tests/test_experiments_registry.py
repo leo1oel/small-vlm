@@ -6,7 +6,9 @@ The rest pin validation, Slurm-driven status edges, and branch discovery on
 throwaway trees; none of them need Slurm, a GPU, or the network.
 """
 
+import gzip
 import importlib.util
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -83,6 +85,10 @@ def test_template_creates_a_valid_proposed_spec(tmp_path):
         ),
         (_spec_text("2026-10-11-a", pr="PR 12"), "full https:// URL"),
         (_spec_text("2026-10-11-a", jobs="[123]"), "mappings with an id"),
+        (
+            _spec_text("2026-10-11-a", return_checkpoints="{steps: [last], optimizer: no}"),
+            "return_checkpoints must be",
+        ),
         ("# no front matter\n", "missing YAML front matter"),
     ],
 )
@@ -222,3 +228,78 @@ def test_list_includes_specs_from_unmerged_exp_branches(tmp_path):
         "2026-10-12-branch": "worktree",
         "2026-10-13-linked": "exp/sma-12-2026-10-13-linked",
     }
+
+
+def _eval_dir(tmp_path: Path) -> Path:
+    """An evaluation and run directory as the launchers leave it."""
+    source = tmp_path / "eval"
+    (source / "judge").mkdir(parents=True)
+    (source / "checkpoint-4").mkdir()
+    (source / "wandb" / "run-x").mkdir(parents=True)
+    (source / "coco1000.json").write_text('{"nll": 1.5}')
+    (source / "env-torch-7.txt").write_text("commit=abc dirty=0\n")
+    (source / "judge" / "metrics.json").write_text('{"C": 30.1}')
+    (source / "judge" / "evaluate.jsonl").write_text('{"verdict": "yes"}\n' * 40000)
+    (source / "judge" / "prepared.jsonl").write_text("{}\n")
+    (source / "checkpoint-4" / "model.safetensors").write_bytes(b"weights")
+    (source / "checkpoint-4" / "trainer_state.json").write_text("{}")
+    (source / "wandb" / "run-x" / "config.yaml").write_text("a: 1\n")
+    (source / ".submitted").write_text("")
+    return source
+
+
+def test_collect_keeps_small_results_and_never_checkpoints(tmp_path):
+    root = _tree(tmp_path, {"2026-10-11-a": _spec_text("2026-10-11-a")})
+    source = _eval_dir(tmp_path)
+    written = experiments.collect(root, "2026-10-11-a", "control", source)
+    base = root / "experiments/2026-10-11-a/results/control"
+    assert sorted(str(Path(w).relative_to(base.relative_to(root))) for w in written) == [
+        "coco1000.json",
+        "collected.json",
+        "env-torch-7.txt",
+        "judge/evaluate.jsonl.gz",
+        "judge/metrics.json",
+    ]
+    original = (source / "judge/evaluate.jsonl").read_bytes()
+    assert gzip.decompress((base / "judge/evaluate.jsonl.gz").read_bytes()) == original
+    record = json.loads((base / "collected.json").read_text())
+    assert record["source"] == str(source.resolve())
+    assert record["files"]["judge/evaluate.jsonl.gz"]["bytes"] == len(original)
+    # Collecting again gives the same bytes, so a rerun leaves git clean.
+    before = (base / "judge/evaluate.jsonl.gz").read_bytes()
+    experiments.collect(root, "2026-10-11-a", "control", source)
+    assert (base / "judge/evaluate.jsonl.gz").read_bytes() == before
+    experiments.collect(root, "2026-10-11-a", "control", source / "judge", into="judge2")
+    assert (base / "judge2/metrics.json").is_file()
+    experiments.render(root)
+    assert experiments.check(root) == []
+
+
+def test_collect_refuses_files_and_experiments_over_the_caps(tmp_path, monkeypatch):
+    root = _tree(tmp_path, {"2026-10-11-a": _spec_text("2026-10-11-a")})
+    source = _eval_dir(tmp_path)
+    monkeypatch.setattr(experiments, "MAX_FILE_BYTES", 1000)
+    with pytest.raises(ValueError, match="file|cap"):
+        experiments.collect(root, "2026-10-11-a", "control", source)
+    monkeypatch.setattr(experiments, "MAX_FILE_BYTES", 5 << 20)
+    monkeypatch.setattr(experiments, "MAX_EXPERIMENT_BYTES", 2000)
+    with pytest.raises(ValueError, match="over the 2000-byte cap"):
+        experiments.collect(root, "2026-10-11-a", "control", source)
+    assert not (root / "experiments/2026-10-11-a/results").exists()
+    with pytest.raises(ValueError, match="lowercase"):
+        experiments.collect(root, "2026-10-11-a", "Control", source)
+
+
+def test_check_rejects_checkpoints_and_oversized_files_in_experiments(tmp_path, monkeypatch):
+    root = _tree(tmp_path, {"2026-10-11-a": _spec_text("2026-10-11-a")})
+    experiments.render(root)
+    results = root / "experiments/2026-10-11-a/results/control"
+    results.mkdir(parents=True)
+    (results / "model.safetensors").write_bytes(b"w")
+    (results / "optimizer.pt").write_bytes(b"o")
+    (results / "big.json").write_text("x" * 3000)
+    monkeypatch.setattr(experiments, "MAX_FILE_BYTES", 2000)
+    problems = experiments.check(root)
+    assert any("model.safetensors is a checkpoint" in p for p in problems)
+    assert any("optimizer.pt is a checkpoint" in p for p in problems)
+    assert any("big.json is 3000 bytes" in p for p in problems)

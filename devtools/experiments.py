@@ -16,6 +16,7 @@ approves it.
     uv run --no-sync python devtools/experiments.py new <slug> [--from-linear SMA-12 | --create-linear] [--runner NAME]
     uv run --no-sync python devtools/experiments.py link <id> (--issue SMA-12 | --create)
     uv run --no-sync python devtools/experiments.py wandb <id>... [--metric train/loss ...]
+    uv run --no-sync python devtools/experiments.py collect <id> <arm> <dir> [--into train]
 
 `list` also reads specs from unmerged `exp/*` branches (local and on every remote), so an
 experiment that only exists on an open PR still shows up. Fetch first to see other
@@ -42,15 +43,24 @@ names them `<id>/<arm>`, records each arm's run URL in the spec's `wandb.runs`, 
 and the links for this runner's running and results specs. The results comment on the
 Linear issue carries the W&B links and those figures. The W&B parts need `wandb` and a
 key (WANDB_API_KEY, or 1Password through devtools/op_secrets.py) and are skipped without.
+
+`collect` copies a run's small result files (evaluation JSON, captions, judge outputs,
+provenance) into `experiments/<id>/results/<arm>/` so they travel with the spec through
+git: text files only, gzipped above 256 KB, never checkpoints, and within a size cap per
+file and per experiment that `check` also enforces.
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime
+import fnmatch
+import gzip
+import hashlib
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 from collections.abc import Callable, Iterable
@@ -123,6 +133,24 @@ WANDB_REPORTED = ("results", "done")
 FIGURE_GLOB = "wandb-*.png"
 MAX_FIGURES = 3
 TABLE_ORDER = ("running", "approved", "proposed", "results", "done", "abandoned")
+# Small result files a runner commits under experiments/<id>/results/<arm>/ with `collect`,
+# so the captain can re-check, re-judge or anchor a result without the runner's cluster.
+RESULTS = "results"
+RESULT_SUFFIXES = (".json", ".jsonl", ".csv", ".tsv", ".txt", ".md", ".yaml")
+# Directories `collect` never enters: checkpoints, W&B run files, code copies, caches, logs.
+SKIPPED_DIRS = ("checkpoint-*", "wandb", "code", "cache", "msc-cache", "logs", "incomplete")
+# Files a result can be rebuilt from: the judge's prompts are the captions joined to the
+# CAPEval checklist.
+SKIPPED_FILES = ("prepared.jsonl",)
+GZIP_OVER = 256 << 10
+MAX_FILE_BYTES = 5 << 20
+MAX_EXPERIMENT_BYTES = 25 << 20
+# Never in git at any size: weights, optimizer, scheduler and RNG state, tensors, archives.
+# Checkpoints go to Azure with devtools/checkpoint_return.py instead.
+FORBIDDEN_SUFFIXES = frozenset(
+    {".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".pkl", ".npy", ".npz", ".h5", ".gguf"}
+    | {".onnx", ".tar", ".zip", ".idx"}
+)
 
 SacctFn = Callable[[list[int]], dict[int, str]]
 # Refreshes a spec's W&B runs: (spec, its text) -> (new text, changes).
@@ -311,7 +339,25 @@ def validate(spec: Spec) -> list[str]:
     if spec.status in ("results", "done") and not str(meta.get("result") or "").strip():
         errors.append(f"status {spec.status} needs a one-line result")
     errors += validate_wandb(meta.get("wandb"))
+    errors += validate_return_checkpoints(meta.get("return_checkpoints"))
     return errors
+
+
+def validate_return_checkpoints(section: object) -> list[str]:
+    if section is None:
+        return []
+    usage = "return_checkpoints must be {steps: [<int>, ...], optimizer: true|false}"
+    if not isinstance(section, dict) or set(section) - {"steps", "optimizer"}:
+        return [usage]
+    steps = section.get("steps") or []
+    optimizer = section.get("optimizer", False)
+    if not isinstance(steps, list) or not all(
+        isinstance(s, int) and not isinstance(s, bool) and s >= 0 for s in steps
+    ):
+        return [usage]
+    if optimizer is not None and not isinstance(optimizer, bool):
+        return [usage]
+    return []
 
 
 def validate_wandb(section: object) -> list[str]:
@@ -1183,6 +1229,7 @@ def check(root: Path = REPO) -> list[str]:
         if spec.id in specs:
             problems.append(f"{rel}: duplicate id {spec.id}")
         specs[spec.id] = spec
+        problems += [f"{rel}: {e}" for e in stored_problems(path.parent)]
     readme = (root / EXPERIMENTS / "README.md").read_text()
     try:
         if replace_registry(readme, render_table(specs.values())) != readme:
@@ -1192,6 +1239,112 @@ def check(root: Path = REPO) -> list[str]:
     except ValueError as error:
         problems.append(str(error))
     return problems
+
+
+def stored_problems(directory: Path) -> list[str]:
+    """Files in an experiment directory that must not be in git, or exceed the size caps."""
+    problems = []
+    total = 0
+    for path in sorted(p for p in directory.rglob("*") if p.is_file()):
+        rel = path.relative_to(directory)
+        size = path.stat().st_size
+        total += size
+        if FORBIDDEN_SUFFIXES & set(path.suffixes):
+            problems.append(f"{rel} is a checkpoint or binary file, which never goes in git")
+        elif size > MAX_FILE_BYTES:
+            problems.append(f"{rel} is {size} bytes, over the {MAX_FILE_BYTES}-byte file cap")
+    if total > MAX_EXPERIMENT_BYTES:
+        problems.append(f"{total} bytes in all, over the {MAX_EXPERIMENT_BYTES}-byte cap")
+    return problems
+
+
+def result_files(source: Path) -> list[Path]:
+    """The small text files under a run or evaluation directory that `collect` keeps."""
+    found = []
+    for directory, dirnames, filenames in os.walk(source):
+        dirnames[:] = sorted(
+            d for d in dirnames if not any(fnmatch.fnmatch(d, p) for p in SKIPPED_DIRS)
+        )
+        for name in sorted(filenames):
+            path = Path(directory, name)
+            if (
+                path.suffix in RESULT_SUFFIXES
+                and name not in SKIPPED_FILES
+                and path.is_file()
+                and not path.is_symlink()
+            ):
+                found.append(path)
+    return found
+
+
+def _sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def collect(root: Path, exp_id: str, arm: str, source: Path, into: str = "") -> list[str]:
+    """Copy `source`'s result files into experiments/<exp_id>/results/<arm>/[<into>/].
+
+    Files above GZIP_OVER are stored gzipped (`<name>.gz`, reproducible bytes), and
+    `collected.json` records the source directory and each original file's sha256 and
+    size. Nothing is written when a file or the experiment would exceed its cap.
+    """
+    if not NAME_RE.match(arm) or (into and not NAME_RE.match(into)):
+        raise ValueError("arm and --into must be lowercase names like control or train")
+    experiment = root / EXPERIMENTS / exp_id
+    if not (experiment / "README.md").is_file():
+        raise FileNotFoundError(f"no spec {experiment / 'README.md'}")
+    if not source.is_dir():
+        raise FileNotFoundError(f"{source} is not a directory")
+    dest = experiment / RESULTS / arm / into if into else experiment / RESULTS / arm
+    stored: dict[Path, bytes] = {}
+    record: dict[str, dict[str, Any]] = {}
+    for path in result_files(source):
+        data = path.read_bytes()
+        name = str(path.relative_to(source))
+        record_entry = {"sha256": _sha256(data), "bytes": len(data)}
+        if len(data) > GZIP_OVER:
+            data = gzip.compress(data, mtime=0)
+            name += ".gz"
+        if len(data) > MAX_FILE_BYTES:
+            raise ValueError(
+                f"{path} is {len(data)} bytes stored, over the {MAX_FILE_BYTES}-byte cap; "
+                "leave it on the cluster and say where in the Results"
+            )
+        stored[dest / name] = data
+        record[name] = record_entry
+    if not stored:
+        raise ValueError(f"no result files ({', '.join(RESULT_SUFFIXES)}) under {source}")
+    manifest = {
+        "source": str(source.resolve()),
+        "host": socket.gethostname(),
+        "collected": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
+        "files": record,
+    }
+    stored[dest / "collected.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
+    kept = sum(
+        p.stat().st_size for p in experiment.rglob("*") if p.is_file() and p not in stored
+    )
+    total = kept + sum(len(data) for data in stored.values())
+    if total > MAX_EXPERIMENT_BYTES:
+        raise ValueError(
+            f"{exp_id} would hold {total} bytes, over the {MAX_EXPERIMENT_BYTES}-byte cap; "
+            "collect fewer files"
+        )
+    for target, data in stored.items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    return [str(target.relative_to(root)) for target in stored]
+
+
+def cmd_collect(args: argparse.Namespace) -> int:
+    try:
+        written = collect(REPO, args.id, args.arm, Path(args.dir), args.into or "")
+    except (ValueError, FileNotFoundError) as error:
+        warn(str(error))
+        return 1
+    print("\n".join(written))
+    print(f"commit them: git add {EXPERIMENTS}/{args.id}/{RESULTS}")
+    return 0
 
 
 def cmd_check(_: argparse.Namespace) -> int:
@@ -1407,6 +1560,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--root", help="search this directory instead of the spec's output_root")
     p.add_argument("--no-upload", action="store_true", help="only refresh links from the W&B group")
     p.set_defaults(func=cmd_wandb)
+    p = sub.add_parser(
+        "collect",
+        help="copy a run's small result files into experiments/<id>/results/<arm>/ for git",
+    )
+    p.add_argument("id", help="experiment id (directory name)")
+    p.add_argument("arm", help="the arm, as in the spec's jobs: list")
+    p.add_argument("dir", help="the evaluation or run output directory to collect from")
+    p.add_argument("--into", help="subdirectory under results/<arm>/, e.g. train")
+    p.set_defaults(func=cmd_collect)
     args = parser.parse_args(argv)
     return args.func(args)
 

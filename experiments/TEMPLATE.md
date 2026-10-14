@@ -18,12 +18,15 @@ config: exp-... # primary Hydra config (-cn)
 launcher: devtools/....slurm <args>
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
-output_root: /gpfs/scrubbed/jiawei/vision-distill-stage1/YYYYMMDD-slug
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: /path/to/runs/YYYY-MM-DD-slug
 gpu_budget: N jobs x 4 H200 x H h
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
   runs: {}
@@ -48,12 +51,11 @@ Say why the step budget is enough to answer the question.
 
 ## Run
 
-Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`, modules `gcc/13.4.0 cuda/13.0.0`, account `video`, GPUs H200.
-On another cluster, name its profile, venv, GPU type and anything that differs from Tillicum.
+Environment: cluster `<profile>` ([docs/clusters/<profile>.md](../../docs/clusters/)), venv (torch, CUDA and transformers versions), GPU model and count, and anything that differs from Tillicum.
 
 ```bash
-# from a worktree checked out at `commit`; VLM_EXPERIMENT and VLM_ARM name the W&B run <id>/<arm>
-REPO=$PWD VLM_EXPERIMENT=YYYY-MM-DD-slug VLM_ARM=baseline sbatch devtools/....slurm baseline full
+# from a checkout at `commit`; VLM_EXPERIMENT and VLM_ARM name the W&B run <id>/<arm>
+VLM_EXPERIMENT=YYYY-MM-DD-slug VLM_ARM=baseline devtools/submit.sh train devtools/....slurm baseline full
 ```
 
 Smoke check before approval (job id and what it showed):
@@ -61,8 +63,9 @@ Smoke check before approval (job id and what it showed):
 ## Expected outputs
 
 - Checkpoints: `<output_root>/<arm>/checkpoint-*` (milestones: ...).
-- Logs: `<output_root>/logs/%j.out`.
-- Evaluation outputs: `<output_root>/<arm>/eval/`.
+- Logs: `<output_root>/logs/%x-%j.out`.
+- Evaluation outputs: `<output_root>/eval/<arm>/`, collected into `results/<arm>/` next to this file.
+- Returned checkpoints: Azure `data/yiming/small-vlm/runs/<runner>/<id>/<arm>/`, recorded in `results/<arm>/checkpoints.json`.
 
 ## Evaluation plan
 
@@ -73,7 +76,8 @@ Metrics, the checkpoints they run on, the launcher for each, and the decision ru
 Filled at the results stage.
 Lead with the answer to the question, then the table, then caveats.
 Link the W&B group and embed 1-3 key curves (`experiments.py wandb <id> --metric train/loss` writes `figures/wandb-<metric>.png`), which the Linear results comment also shows.
-Small figures go in `figures/` next to this file; large artifacts stay under `output_root` and are linked by path.
+Small figures go in `figures/` next to this file.
+The evaluation outputs the Results rely on go in `results/<arm>/` (`experiments.py collect`), and the checkpoints the spec returns are listed in `results/<arm>/checkpoints.json`; checkpoints themselves never go in git.
 
 ## Log
 
