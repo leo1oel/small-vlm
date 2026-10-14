@@ -7,7 +7,7 @@ owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: Does the natively trained language model read SigLIP2 features as well as the encoder-trained one, and are native image rows less readable even for a language model that learned to read?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/51
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-22
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
