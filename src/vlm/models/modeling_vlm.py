@@ -13114,6 +13114,7 @@ def create_dynamic_causal_vlm_class(
             "_set_cross_modal_value_image_mask": _set_cross_modal_value_image_mask,
             "_set_visual_bridge_mask": _set_visual_bridge_mask,
             "_set_visual_source": _set_visual_source,
+            "_continued_distill_weight": _continued_distill_weight,
             "_apply_caption_token_dropout": _apply_caption_token_dropout,
             "_build_cappa_mask_token": _build_cappa_mask_token,
             "_apply_cappa_parallel": _apply_cappa_parallel,

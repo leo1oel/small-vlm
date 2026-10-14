@@ -10104,6 +10104,24 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 if getattr(module, "_visual_lora_input_conditioned", False):
                     module._visual_source = source
 
+    def _continued_distill_weight(self: Any) -> float:
+        """The retention weight at the current optimizer step: the configured weight
+        times its schedule's factor (``retention_weight_factor``). A constant schedule
+        reads no step, so the default path is unchanged."""
+        weight = float(getattr(self.config, "vision_distill_continue_weight", 0.0) or 0.0)
+        schedule = str(
+            getattr(self.config, "vision_distill_continue_weight_schedule", "constant")
+            or "constant"
+        )
+        if weight <= 0.0 or schedule == "constant":
+            return weight
+        return weight * retention_weight_factor(
+            schedule,
+            int(self._caption_dropout_step),
+            int(getattr(self.config, "vision_distill_continue_schedule_steps", 0) or 0),
+            float(getattr(self.config, "vision_distill_continue_weight_fraction", 0.5)),
+        )
+
     def _apply_caption_token_dropout(
         self: Any, inputs_embeds: Tensor | None, labels: Tensor | None
     ) -> Tensor | None:
