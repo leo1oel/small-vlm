@@ -322,6 +322,17 @@ def test_flex_flag_sets_the_training_dial():
     assert model.config.flex_attention_training is False
 
 
+def test_source_routed_readers_keep_sdpa():
+    """The conditional reader's widened values overflow the flex backward kernel's
+    shared memory on an H200, so the lever skips every source-routed reader."""
+    model = control_arm_model()
+    model.config._attn_implementation = "sdpa_xmodal"
+    model.config.source_routed_attention_mode = "conditional_image_reader"
+    applied = configure_training_throughput(model, throughput_args(flex_attention=True))
+    assert model.config.flex_attention_training is False
+    assert "flex_attention" not in applied["applied"]
+
+
 def flex_attention_training_matches_sdpa_on_cuda():
     sdpa = control_arm_model(head_dim=16).cuda()
     sdpa.config._attn_implementation = "sdpa_xmodal"
