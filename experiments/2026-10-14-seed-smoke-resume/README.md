@@ -1,0 +1,131 @@
+---
+id: 2026-10-14-seed-smoke-resume
+title: "[P0-X] Smoke 4: a run stopped, killed mid-segment and resubmitted on the seed cluster resumes exactly, and its checkpoints return"
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-seed-smoke)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: On the seed cluster, does a Stage-2 run that saves at step 100, is killed mid-way through its next segment and is resubmitted continue at the same step and data position as an uninterrupted run, with losses inside the run-to-run band, and do its checkpoints (with optimizer state) return through Azure?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-50
+# Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-50-2026-10-14-seed-smoke-resume
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
+launcher: devtools/train_precision_control.slurm control fp32 full, in segments set by VLM_SEGMENT_STEPS (straight 200; resumed 100, then RESUME=1 twice)
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-14-seed-smoke-resume (the runner records the absolute path at launch)
+gpu_budget: 4 train jobs x 4 GPUs x 20-30 min each, about 6 GPU-hours at most (most of it start-up)
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# [P0-X] Smoke 4: a run stopped, killed mid-segment and resubmitted on the seed cluster resumes exactly, and its checkpoints return
+
+Smoke 4 of 6 for runner `seed`; run it after Smoke 1, whose setup it reuses.
+Follow [docs/onboarding-external-agent.md](../../docs/onboarding-external-agent.md) for every step; this spec says what runs and what counts as passing.
+
+## Question and hypothesis
+
+A full Stage-2 run takes 7-11 hours on four H200s and the campaign's larger rungs take longer than any wall limit, so every long run on the seed cluster will stop and resubmit (`RESUME=1`, runbook step 12), and some jobs will die between checkpoints.
+A resume must continue at the same optimizer step and the same place in the data, or the run silently trains on a different stream.
+On Tillicum a run resumed from step 150 matched the uninterrupted run's steps 151-170 exactly, step and data position included (docs/training-throughput.md); this checks the same on the seed cluster, adds a kill between checkpoints, and returns a checkpoint with optimizer state, which no other smoke does.
+
+## Design
+
+| Arm      | Invocations                                                                                                                                                                             | Ends with                          |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| straight | one: `VLM_SEGMENT_STEPS=200`                                                                                                                                                            | `checkpoint-200`                   |
+| resumed  | part 1: `VLM_SEGMENT_STEPS=100` (saves `checkpoint-100` and stops); part 2: `RESUME=1`, killed with `scancel` after it logs step 130; part 3: `RESUME=1`, resumes from `checkpoint-100` | `checkpoint-100`, `checkpoint-200` |
+
+Both arms run the fp32 control arm on 4 GPUs of one node with the full 22,667-step schedule horizon, seed 42 and the profile's data source, so they consume the same token stream.
+`VLM_SEGMENT_STEPS` counts steps per invocation from the loaded state and saves a full checkpoint (optimizer, scheduler, RNG and loader state) before it stops; the killed part 2 saves nothing, so part 3 must start again from `checkpoint-100` and replay steps 101-130.
+
+[`check_resume.py`](check_resume.py) (stdlib only) compares the two final `trainer_state.json` files and the killed invocation's log; on Tillicum it passes on the uninterrupted 300-step run against the run resumed at step 150 (every check true, steps 151-170 identical), and fails when told the wrong resume step.
+
+## Run
+
+Environment: the cluster profile from Smoke 1 (bring it onto this branch as runbook step 5 says; the approval covers it, see Smoke 1's Run section) and the same venv.
+
+Before launch (runbook step 10), the launcher's own resume check: its `resume-check` mode twice into a scratch root, the second with `RESUME=1`, on one GPU if your short QoS allows only one (`NPROC=1 --gpus=1`); the second log must start at step 5.
+
+After approval, from the launch checkout (runbook step 11):
+
+```bash
+ID=2026-10-14-seed-smoke-resume; ROOT=$VLM_RUNS_ROOT/$ID; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=$ID
+S=$(PRECISION_CONTROL_ROOT=$ROOT/straight VLM_ARM=straight VLM_SEGMENT_STEPS=200 \
+  devtools/submit.sh train --parsable --time=00:30:00 devtools/train_precision_control.slurm control fp32 full)
+R1=$(PRECISION_CONTROL_ROOT=$ROOT/resumed VLM_ARM=resumed VLM_SEGMENT_STEPS=100 \
+  devtools/submit.sh train --parsable --time=00:30:00 devtools/train_precision_control.slurm control fp32 full)
+R2=$(PRECISION_CONTROL_ROOT=$ROOT/resumed VLM_ARM=resumed VLM_SEGMENT_STEPS=100 RESUME=1 \
+  devtools/submit.sh train --parsable --time=00:30:00 --dependency=afterok:$R1 devtools/train_precision_control.slurm control fp32 full)
+echo "S=$S R1=$R1 R2=$R2"
+```
+
+Watch part 2's log (`tail -c 2000 $VLM_LOG_DIR/precision-control-$R2.out | tr '\r' '\n'`); once its progress bar shows step 130 or later, and before it reaches 200, kill it and submit part 3:
+
+```bash
+scancel $R2
+R3=$(PRECISION_CONTROL_ROOT=$ROOT/resumed VLM_ARM=resumed VLM_SEGMENT_STEPS=100 RESUME=1 \
+  devtools/submit.sh train --parsable --time=00:30:00 --dependency=afterany:$R2 devtools/train_precision_control.slurm control fp32 full)
+echo "  - {id: $S, arm: straight, kind: train}"; echo "  - {id: $R1, arm: resumed, kind: train}"; echo "  - {id: $R3, arm: resumed, kind: train}"
+```
+
+List `S`, `R1` and `R3` under `jobs:` (their completion finishes the run) and note `R2`, killed on purpose, in the Log; if `R2` reached step 200 before you killed it, delete `$ROOT/resumed`, note it, and repeat from `R1` with an earlier kill.
+Once the jobs completed, from the experiment checkout:
+
+```bash
+uv run --no-sync python experiments/$ID/check_resume.py \
+  $ROOT/straight/control/fp32/full/checkpoint-200/trainer_state.json \
+  $ROOT/resumed/control/fp32/full/checkpoint-200/trainer_state.json --resume-step 100 \
+  --killed-log $VLM_LOG_DIR/precision-control-$R2.out --out experiments/$ID/results/resumed/resume.json; echo "exit $?"
+uv run --no-sync python devtools/experiments.py collect $ID straight $ROOT/straight/control/fp32/full --into train
+uv run --no-sync python devtools/experiments.py collect $ID resumed $ROOT/resumed/control/fp32/full --into train
+export ID ROOT
+REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN &&
+  uv run --no-sync python devtools/checkpoint_return.py upload $ID straight $ROOT/straight/control/fp32/full &&
+  uv run --no-sync python devtools/checkpoint_return.py upload $ID resumed $ROOT/resumed/control/fp32/full --step 100 --optimizer'
+```
+
+The resumed arm returns `checkpoint-100` and `checkpoint-200` with their optimizer and resume state (about 10 GB in all), the straight arm its `checkpoint-200` without; the Results say how long each upload took.
+
+Smoke check before approval (job id and what it showed):
+
+## Expected outputs
+
+- `$ROOT/straight/control/fp32/full/checkpoint-200`, `$ROOT/resumed/control/fp32/full/checkpoint-{100,200}` (and the `checkpoint-0` milestone of each), logs under `$ROOT/logs/`.
+- `results/resumed/resume.json` from `check_resume.py`, and `results/<arm>/train/` with the provenance and composed config.
+- Returned checkpoints: Azure `data/yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/<arm>/`, recorded in `results/<arm>/checkpoints.json`.
+
+## Evaluation plan
+
+The smoke passes when `check_resume.py` exits 0, which needs every one of:
+
+1. The resumed run logs every step 1-200 exactly once and in order, with finite losses and grad norms.
+1. Its data position (`samples_seen`, `num_input_tokens_seen`) equals the straight run's at every step.
+1. The killed invocation, from its first step 101 to where it died, printed the straight run's `samples_seen` at every step.
+1. Over steps 101-200 the resumed run stays inside Smoke 2's limits against the straight run: mean relative loss difference at most 0.105%, max at most 0.605%, mean grad-norm difference at most 3.158%.
+
+And both uploads verified every blob's sha256 into `results/<arm>/checkpoints.json`.
+A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it is understood, since their resubmissions rely on it.
+
+## Results
+
+Filled at the results stage: `check_resume.py`'s checks and metrics, the step part 2 was killed at, and the upload sizes and times.
+
+## Log
+
+- 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 4 of the seed onboarding series; `check_resume.py` checked on Tillicum's 300-step run against its step-150 resume (pass) and with a wrong resume step (fail).
