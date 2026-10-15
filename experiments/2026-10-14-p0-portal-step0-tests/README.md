@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-portal-step0-tests
 title: "[P0] PT1/PT2 step-0 tests: PORTAL connectors and the native K/V moment match"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -22,7 +22,42 @@ cluster: tillicum
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-portal-step0-tests
 gpu_budget: 35 MIG jobs (5 PORTAL fits, 10 step-0 snapshots, 10 ReCap-256 scorings, 10 input-geometry passes) of 5-30 min, about 8 MIG-h at the time limits, about 1 H200-equivalent hour
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 362005, arm: portal-x-sig, kind: eval}
+  - {id: 362006, arm: step0-x-sig-baseline, kind: eval}
+  - {id: 362007, arm: recap-x-sig-baseline, kind: eval}
+  - {id: 362008, arm: geometry-x-sig-baseline, kind: eval}
+  - {id: 362009, arm: step0-x-sig-portal, kind: eval}
+  - {id: 362010, arm: recap-x-sig-portal, kind: eval}
+  - {id: 362011, arm: geometry-x-sig-portal, kind: eval}
+  - {id: 362012, arm: portal-x-dist, kind: eval}
+  - {id: 362013, arm: step0-x-dist-baseline, kind: eval}
+  - {id: 362014, arm: recap-x-dist-baseline, kind: eval}
+  - {id: 362015, arm: geometry-x-dist-baseline, kind: eval}
+  - {id: 362016, arm: step0-x-dist-portal, kind: eval}
+  - {id: 362017, arm: recap-x-dist-portal, kind: eval}
+  - {id: 362018, arm: geometry-x-dist-portal, kind: eval}
+  - {id: 362019, arm: portal-x-none, kind: eval}
+  - {id: 362020, arm: step0-x-none-baseline, kind: eval}
+  - {id: 362021, arm: recap-x-none-baseline, kind: eval}
+  - {id: 362022, arm: geometry-x-none-baseline, kind: eval}
+  - {id: 362023, arm: step0-x-none-portal, kind: eval}
+  - {id: 362024, arm: recap-x-none-portal, kind: eval}
+  - {id: 362025, arm: geometry-x-none-portal, kind: eval}
+  - {id: 362026, arm: portal-n-dist, kind: eval}
+  - {id: 362027, arm: step0-n-dist-baseline, kind: eval}
+  - {id: 362028, arm: recap-n-dist-baseline, kind: eval}
+  - {id: 362029, arm: geometry-n-dist-baseline, kind: eval}
+  - {id: 362030, arm: step0-n-dist-portal, kind: eval}
+  - {id: 362031, arm: recap-n-dist-portal, kind: eval}
+  - {id: 362032, arm: geometry-n-dist-portal, kind: eval}
+  - {id: 362033, arm: portal-n-none, kind: eval}
+  - {id: 362034, arm: step0-n-none-baseline, kind: eval}
+  - {id: 362035, arm: recap-n-none-baseline, kind: eval}
+  - {id: 362036, arm: geometry-n-none-baseline, kind: eval}
+  - {id: 362037, arm: step0-n-none-portal, kind: eval}
+  - {id: 362038, arm: recap-n-none-portal, kind: eval}
+  - {id: 362039, arm: geometry-n-none-portal, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
