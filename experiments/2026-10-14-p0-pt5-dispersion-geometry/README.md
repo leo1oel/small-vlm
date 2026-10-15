@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-pt5-dispersion-geometry
 title: "[P0] PT5 Cosine dispersion, effective dimension and norm spread along depth"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -29,8 +29,9 @@ jobs:
   - {id: 361944, arm: conditional, kind: eval}
   - {id: 361945, arm: control, kind: eval}
   - {id: 361946, arm: external-arm-e, kind: eval}
+  - {id: 362086, arm: stats, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Native visual messages sit farther from the text rows than external ones at L13-L20, mostly in norm spread (trimmed kappa 0.71 vs 0.22; control - external ARM-E +0.49 [+0.48, +0.51]) and slightly in omega (+0.015); native image rows are not farther in omega (-0.006); the conditional reader brings message kappa to the external level"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -136,10 +137,53 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 
 ## Results
 
-Filled at the results stage.
+**Yes for the visual messages, no for the image rows.** At the reading layers native visual messages sit farther from the text rows than external ones in both cosine dispersion and (above all) norm spread, while native image rows are as close to the text rows' omega as the external arms' are, or closer.
+On the primary pair, `control` - `external-arm-e` (the same ARM-E features inside vs behind a connector), the message distance is +0.015 [+0.013, +0.016] in omega and +0.49 [+0.48, +0.51] in trimmed kappa, the image-row distance -0.006 [-0.009, -0.004] in omega and +0.05 [+0.04, +0.07] in trimmed kappa.
+By the decision rule this motivates PT2 and supports a geometric reading of Section 5, but the effect lives in the norm spread of the messages, not in the direction of the image rows.
+
+Reading-layer means (L13-L20, COCO-1000, 1,000 images; 95% intervals in [results/stats/pt5.json.gz](results/stats/pt5.json.gz)):
+
+| Arm                | omega image / caption / message | kappa image / caption / message (trimmed) | write (message / residual) |
+| ------------------ | ------------------------------- | ----------------------------------------- | -------------------------- |
+| `control`          | 0.118 / 0.111 / 0.156           | 0.210 / 0.109 / 0.710                     | 0.046                      |
+| `conditional`      | 0.131 / 0.113 / 0.170           | 0.281 / 0.130 / 0.235                     | 0.040                      |
+| `direct-ce`        | 0.110 / 0.115 / 0.203           | 0.053 / 0.091 / 0.707                     | 0.033                      |
+| `direct-distill`   | 0.149 / 0.112 / 0.192           | 0.267 / 0.103 / 0.964                     | 0.018                      |
+| `external-arm-e`   | 0.089 / 0.097 / 0.126           | 0.063 / 0.111 / 0.219                     | 0.119                      |
+| `external-siglip2` | 0.073 / 0.097 / 0.127           | 0.057 / 0.090 / 0.212                     | 0.146                      |
+
+| Native - external (distance from the caption rows) | omega image             | omega message           | kappa image (trimmed)   | kappa message (trimmed) |
+| -------------------------------------------------- | ----------------------- | ----------------------- | ----------------------- | ----------------------- |
+| `control` - `external-arm-e`                       | -0.006 [-0.009, -0.004] | +0.015 [+0.013, +0.016] | +0.053 [+0.038, +0.069] | +0.494 [+0.477, +0.510] |
+| `control` - `external-siglip2`                     | -0.012 [-0.014, -0.010] | +0.014 [+0.012, +0.016] | +0.067 [+0.053, +0.083] | +0.479 [+0.463, +0.495] |
+| `conditional` - `external-arm-e`                   | -0.002 [-0.004, +0.002] | +0.026 [+0.024, +0.028] | +0.102 [+0.085, +0.118] | -0.003 [-0.019, +0.012] |
+| `conditional` - `external-siglip2`                 | -0.007 [-0.010, -0.004] | +0.026 [+0.024, +0.028] | +0.116 [+0.099, +0.132] | -0.017 [-0.033, -0.003] |
+| `direct-ce` - `external-arm-e`                     | -0.007 [-0.009, -0.005] | +0.057 [+0.055, +0.059] | -0.010 [-0.012, -0.007] | +0.508 [+0.499, +0.517] |
+| `direct-ce` - `external-siglip2`                   | -0.013 [-0.015, -0.011] | +0.057 [+0.055, +0.059] | +0.005 [+0.003, +0.007] | +0.494 [+0.485, +0.502] |
+| `direct-distill` - `external-arm-e`                | +0.017 [+0.013, +0.021] | +0.049 [+0.048, +0.051] | +0.116 [+0.102, +0.131] | +0.753 [+0.742, +0.764] |
+| `direct-distill` - `external-siglip2`              | +0.011 [+0.008, +0.014] | +0.049 [+0.048, +0.051] | +0.130 [+0.115, +0.145] | +0.739 [+0.728, +0.749] |
+
+Distances are |statistic of image rows or messages - statistic of the caption rows| at the same layer, averaged over L13-L20 within each of 2,000 paired image draws; positive differences mean the native arm sits farther from the text rows.
+
+What it shows:
+
+- **Native messages vary in norm about three times as much as external ones.** Trimmed kappa of the visual message is 0.71 (`control`), 0.71 (`direct-ce`) and 0.96 (`direct-distill`) against 0.22 and 0.21 for the two external arms, with caption rows at 0.09-0.13; the message RMS over the residual (`write`) is 1.8-4.6% in native arms against 11.9-14.6% in external arms, so native messages are both small and uneven, which is the geometric form of "messages are too weak".
+- **The conditional reader fixes the spread.** Its messages (mixed part plus the separate W_O) have trimmed kappa 0.235, the external arms' value (`conditional` - `external-arm-e` -0.003 [-0.019, +0.012]); its write stays small (4.0%), so the reader evens out message norms without making them larger.
+- **Direction is not the problem.** Message omega is 0.16-0.20 in native arms against 0.13 external, a real but small gap next to the input embeddings' 0.073; native image rows have omega 0.11-0.15, close to the caption rows' 0.11, and the external arms' image rows are the ones farther from the text (0.07-0.09 against 0.10).
+- **Where the attention sink sits.** Untrimmed kappa is dominated by a few massive-activation rows: in every native arm they are caption rows (caption kappa 2.7-3.0 at L13-L20, 0.09-0.13 once rows above 10x the layer median are dropped), in both external arms image rows (image kappa 4.0-4.6, 0.06 trimmed). The native models moved the sink from the first sequence position (an image row) into the text, which is why the decision uses the trimmed kappa.
+- **Image-row norm spread** is larger in the transplanted native arms (trimmed kappa 0.21-0.28) than external (0.06); `direct-ce` (raw patches, no Stage-1) is the exception at 0.05.
+
+What it implies for H\* and Phase 1b:
+
+- The geometry gives no sign that native image rows are unreadable in direction, which fits H\* (the gap is a visual-prior gap, not an interface gap); the interface-side anomaly is the size and unevenness of the messages, which the conditional reader repairs in spread but not in size.
+- PT2 (the native K/V moment match) is motivated by the message norm spread: matching image-row key and value statistics to the text rows' acts on exactly the quantities that make messages uneven; fund it at Gate A as planned, with PT5 rerun on its checkpoint as the direct check.
+- D2.8's readers (and PT6's moment-matched W_O) should be judged on message kappa as well as on image use: the existing conditional reader already brings kappa to the external level, so a reader that also raises `write` is the open question.
+
+Caveats: one seed per arm; bf16 inference, as tier A's geometry; the external SigLIP2 checkpoint is stored in bf16 and the external ARM-E arm's LM trained with bf16 masters (bug B1), so the external rows are not matched fp32 references (E1.1 provides those); 8 sampled rows per image and kind; intervals cover image sampling only.
 
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands, the bootstrap and the reader-aware message capture; jobs run under QoS `normal` on MIG slices per firstmate's instruction (the debug slot is shared).
 - 2026-10-14: the smoke showed that plain resampling doubles the weight of within-image pairs in omega; a draw now pairs two rows of one image once per draw of it.
+- 2026-10-14: SMA-15 Approved in Linear; `sync` recorded commit 86bd02c; `run.sh geometry` from a checkout at that commit submitted jobs 361941-361946 (MIG, QoS normal), all completed in 262-305 s each; the stats job 362086 (CPU) completed. The six geometry jobs started after the checkout had moved to SMA-13's approved commit 51a7d03 for the next launch (their provenance records it); the two commits are identical outside `experiments/`, so they ran the approved code. Results collected and written up.
