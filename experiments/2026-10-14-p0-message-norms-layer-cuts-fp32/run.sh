@@ -2,6 +2,11 @@
 # Launch P0.3 from a checkout at the approved commit (docs/running-experiments.md):
 #   experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/run.sh measure   # 26 MIG jobs
 #   experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/run.sh claims    # login node, after them
+#   experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/run.sh recap-cuts ARM...  # resubmit ReCap cuts
+# ReCap-256 cuts run with --validate-first 0: the script's repeat check compares two float32
+# sums of long captions' token losses at 1e-4 absolute, which their rounding alone exceeds
+# (SMA-17's jobs 361963-361975 stopped there while the repeat was exactly equal, diagnostic
+# job 362099); the COCO-1000 runs keep every runtime check.
 set -euo pipefail
 ID=2026-10-14-p0-message-norms-layer-cuts-fp32
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -21,7 +26,17 @@ declare -A CKPT=(
 ARMS=(control conditional control-bf16 direct-ce external-arm-e)
 declare -A SETS=([coco1000]=$VLM_COCO1000 [recap256]=$VLM_BENCHMARKS/evalset-recap256)
 job() { "$REPO/devtools/submit.sh" eval --parsable "$@"; }
-case "${1:?measure or claims}" in
+cuts() {
+  local arm=$1 set=$2 validate=()
+  [[ $set == recap256 ]] && validate=(--validate-first 0)
+  # A rerun resumes after the rows already written.
+  job --time=02:00:00 --job-name="p03-cuts-$arm-$set" "$REPO/devtools/analysis_job.slurm" \
+    "$ROOT/cuts-$set" caption_attention_cuts.py \
+    --checkpoint "$VLM_CHECKPOINTS/${CKPT[$arm]}/checkpoint-22667" \
+    --eval-set-dir "${SETS[$set]}" --output "$ROOT/cuts-$set/$arm.jsonl" \
+    --cuts prefix:7,14,21,28 --cuts suffix:14 "${validate[@]}"
+}
+case "${1:?measure, recap-cuts or claims}" in
   measure)
     for arm in "${ARMS[@]}" e5-control; do
       checkpoint=$VLM_CHECKPOINTS/${CKPT[$arm]}/checkpoint-22667
@@ -35,13 +50,13 @@ case "${1:?measure or claims}" in
         job --time=01:00:00 --job-name="p03-messages-$arm-$set" "$REPO/devtools/analysis_job.slurm" \
           "$ROOT/messages-$set/$arm" geometry_eval.py --checkpoint "$checkpoint" \
           --output-dir "$ROOT/messages-$set/$arm" --coco1000 "${SETS[$set]}" --tasks geometry --save-features
-        # A rerun resumes after the rows already written.
-        job --time=02:00:00 --job-name="p03-cuts-$arm-$set" "$REPO/devtools/analysis_job.slurm" \
-          "$ROOT/cuts-$set" caption_attention_cuts.py --checkpoint "$checkpoint" \
-          --eval-set-dir "${SETS[$set]}" --output "$ROOT/cuts-$set/$arm.jsonl" \
-          --cuts prefix:7,14,21,28 --cuts suffix:14
+        cuts "$arm" "$set"
       done
     done
+    ;;
+  recap-cuts)
+    shift
+    for arm in "$@"; do cuts "$arm" recap256; done
     ;;
   claims)
     cd "$REPO"

@@ -32,23 +32,23 @@ jobs:
   - {id: 361982, arm: messages-control-coco1000, kind: eval}
   - {id: 361983, arm: cuts-control-coco1000, kind: eval}
   - {id: 361984, arm: messages-control-recap256, kind: eval}
-  - {id: 361985, arm: cuts-control-recap256, kind: eval}
+  - {id: 362107, arm: cuts-control-recap256, kind: eval}
   - {id: 361986, arm: messages-conditional-coco1000, kind: eval}
   - {id: 361988, arm: cuts-conditional-coco1000, kind: eval}
   - {id: 361989, arm: messages-conditional-recap256, kind: eval}
-  - {id: 361991, arm: cuts-conditional-recap256, kind: eval}
+  - {id: 362108, arm: cuts-conditional-recap256, kind: eval}
   - {id: 361993, arm: messages-control-bf16-coco1000, kind: eval}
   - {id: 361994, arm: cuts-control-bf16-coco1000, kind: eval}
   - {id: 361995, arm: messages-control-bf16-recap256, kind: eval}
-  - {id: 361996, arm: cuts-control-bf16-recap256, kind: eval}
+  - {id: 362109, arm: cuts-control-bf16-recap256, kind: eval}
   - {id: 361997, arm: messages-direct-ce-coco1000, kind: eval}
   - {id: 361998, arm: cuts-direct-ce-coco1000, kind: eval}
   - {id: 361999, arm: messages-direct-ce-recap256, kind: eval}
-  - {id: 362000, arm: cuts-direct-ce-recap256, kind: eval}
+  - {id: 362110, arm: cuts-direct-ce-recap256, kind: eval}
   - {id: 362001, arm: messages-external-arm-e-coco1000, kind: eval}
   - {id: 362002, arm: cuts-external-arm-e-coco1000, kind: eval}
   - {id: 362003, arm: messages-external-arm-e-recap256, kind: eval}
-  - {id: 362004, arm: cuts-external-arm-e-recap256, kind: eval}
+  - {id: 362111, arm: cuts-external-arm-e-recap256, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -177,3 +177,5 @@ Filled at the results stage.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands and the claim table; Table 8 and 11 keep E5's ImageNet protocol (class information needs labels) and the caption-position message norms add COCO-1000 and ReCap-256; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
+- 2026-10-14: SMA-13 Approved in Linear; `sync` recorded commit 51a7d03; `run.sh measure` from a checkout at that commit submitted jobs 361976-362004 (MIG, QoS normal).
+- 2026-10-14: before they started, the five ReCap-256 cut jobs (361985, 361991, 361996, 362000, 362004) were cancelled: SMA-17's ReCap cuts had stopped on the script's repeat check, which compares two float32 sums of long captions' token losses at 1e-4 absolute, while diagnostic job 362099 found the repeat and the ordinary forward exactly equal. The code stays at the approved commit; `run.sh` (experiments/ only) passes `--validate-first 0` for ReCap-256, the COCO-1000 cuts keep every runtime check, and the five jobs were resubmitted as 362107-362111.
