@@ -60,3 +60,9 @@ Smoke1's completed results or grant permission to occupy GPUs while waiting.
 ## Attempt a02 live observation
 
 Started 2026-10-15 18:32:05.604238 UTC, PID 2256117, with the new `.upload-a02` destination. At 18:33:20 UTC it had advanced to `upload_shards`, after directory creation and manifest upload. This is a running transfer, not a verified mirror. A separate bounded `hdfs dfs -du -s` progress query timed out after 60 seconds; therefore no current throughput claim is made. The original canonical data and all frozen attempts remain intact.
+
+## Attempt a02 stopped after repeated connection failures
+
+At 18:48:08 UTC, a02 ended with failed status and wrapper exit 1. The upload log repeatedly reported `RpcChannel` connection timeouts and NameNode `FailoverFailedException` while querying destination metadata. The operator stopped only the verified owned HDFS upload process group (PID/PGID 2260808, parent 2256117); native child exit was -15, not a completed upload. Both processes were then confirmed gone. No source or partial destination was deleted. [Completion and stop evidence](evidence/hdfs-migration-20261015T1848Z/completion.json), [exact command/exit](evidence/hdfs-migration-20261015T1848Z/upload_shards.json), [connection log](evidence/hdfs-migration-20261015T1848Z/upload_shards.txt).
+
+The mirror is **not available**. This is the second transfer attempt affected by the same HDFS connection/failover problem; stop retries until external connectivity changes or an explicit reviewed recovery is available. Do not add a third blind attempt or start a second full source download into an unavailable destination. The canonical NAS data is retained. A question is pending in the operator chat about temporary reuse of the original NAS-to-local route versus waiting for HDFS; elapsed time is not an answer.

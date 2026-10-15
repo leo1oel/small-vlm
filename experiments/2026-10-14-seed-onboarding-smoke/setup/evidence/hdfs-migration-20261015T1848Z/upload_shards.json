@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/tiger/arnold/hdfs_client/hdfs",
+    "dfs",
+    "-put",
+    "-t",
+    "16",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1/shards",
+    "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1.upload-a02"
+  ],
+  "elapsed_seconds": 887.8827196964994,
+  "exit_code": -15,
+  "log": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hdfs-mirror-a02/upload_shards.log",
+  "timed_out": false
+}
