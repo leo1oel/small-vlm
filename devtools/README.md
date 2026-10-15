@@ -54,7 +54,7 @@ On another cluster, `fetch_azure_assets.py` downloads the ARM-E Stage-1 checkpoi
 
 ## Training campaign
 
-`campaign.py` launches every arm of the native-VLM training campaign by arm, model size and seed (`list`, `show`, `submit`, `portal`, `preflight`, `bench-summary`) through `train_campaign.slurm` and `train_campaign.py`, with multi-node slices started by `torchrun_slurm.sh`; `campaign_preflight.slurm` checks a cluster against the plan's hardware, `portal_init.py` writes PORTAL initial weights and `campaign_init_state.py` the N2 cross-wired ones.
+`campaign.py` launches every arm of the native-VLM training campaign by arm, model size and seed (`list`, `show`, `submit`, `portal`, `preflight`, `bench-summary`) through `train_campaign.slurm` and `train_campaign.py`, with multi-node slices started by `torchrun_slurm.sh`; `campaign_preflight.slurm` checks a cluster against the plan's hardware, `portal_init.py` writes PORTAL initial weights and `campaign_init_state.py` the N2 cross-wired ones; `campaign_step0.slurm` (`save_step0.py`) writes an arm's step-0 model, `checkpoint-0`, through its training entry without training, for the PT1/PT2 step-0 tests.
 [docs/campaign-training.md](../docs/campaign-training.md) has the command of each arm.
 
 ## Other launchers
