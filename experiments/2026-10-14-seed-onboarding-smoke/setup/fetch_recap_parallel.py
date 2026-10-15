@@ -244,7 +244,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-repo", type=Path, required=True)
     parser.add_argument("--dataset-root", type=Path, required=True)
-    parser.add_argument("--workers", type=int, default=16, choices=range(1, 17))
+    parser.add_argument("--workers", type=int, default=64, choices=range(1, 65))
     args = parser.parse_args()
     try:
         return acquire(args)
