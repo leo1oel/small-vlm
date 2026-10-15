@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-message-norms-layer-cuts-fp32
 title: "[P0] P0.3 Re-measure message norms, visual writing and layer cuts on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: results
+status: done
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum

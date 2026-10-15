@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-pt5-dispersion-geometry
 title: "[P0] PT5 Cosine dispersion, effective dimension and norm spread along depth"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: results
+status: done
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
