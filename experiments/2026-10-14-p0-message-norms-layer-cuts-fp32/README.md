@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-message-norms-layer-cuts-fp32
 title: "[P0] P0.3 Re-measure message norms, visual writing and layer cuts on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-13
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-13-2026-10-14-p0-message-norms-layer-cuts-fp32
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 51a7d0308f846ee53867e8df7fa7f63fba981714
 config: none (existing checkpoints)
 launcher: experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/run.sh (devtools/reader_handoff_audit.py, geometry_eval.py, caption_attention_cuts.py, then claims.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
