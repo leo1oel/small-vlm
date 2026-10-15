@@ -1,0 +1,91 @@
+{
+  "caption_count": 100,
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/control/fp32/full/checkpoint-300",
+  "coco_aggregate": {
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261002,
+    "caption_token_weighted_gaps_shuffle_blank": [
+      -0.03043433806285023,
+      0.5322175398342468
+    ],
+    "caption_token_weighted_nll": [
+      4.724852272933934,
+      4.694417934871084,
+      5.257069812768181
+    ],
+    "conditions": [
+      "correct",
+      "shuffled",
+      "blank"
+    ],
+    "image_weighted_gaps_shuffle_blank": [
+      -0.03325439301273203,
+      0.4689680332475117
+    ],
+    "image_weighted_nll": [
+      5.4688560955083565,
+      5.4356017024956245,
+      5.937824128755868
+    ],
+    "mean_eos_nll": [
+      13.514302396774292,
+      13.409856939315796,
+      12.959030799865722
+    ],
+    "n_pairs": 100,
+    "n_tokens": 1278,
+    "paired_image_bootstrap_caption_token_gap_95ci": [
+      [
+        -0.10232963247433136,
+        0.03551171411476401
+      ],
+      [
+        0.4167131292745635,
+        0.6443653555784488
+      ]
+    ],
+    "paired_image_bootstrap_gap_95ci": [
+      [
+        -0.10584085005228952,
+        0.034201302688803066
+      ],
+      [
+        0.35703805310388104,
+        0.5744822603884285
+      ]
+    ],
+    "paired_image_bootstrap_token_weighted_gap_95ci": [
+      [
+        -0.10699512995097611,
+        0.029858606368157285
+      ],
+      [
+        0.3368829950942225,
+        0.5521326188833765
+      ]
+    ],
+    "token_weighted_gaps_shuffle_blank": [
+      -0.03622550546470027,
+      0.4471244931407563
+    ],
+    "token_weighted_nll": [
+      5.41260267386041,
+      5.37637716839571,
+      5.859727167001166
+    ]
+  },
+  "coco_rows": 100,
+  "kind": "eval",
+  "limit": 100,
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/eval/control",
+  "output_sha256": {
+    "capeval-captions.json": "49b8b21e5d552847705e6327d8d762b69529ab867771fd537f637b7d23527def",
+    "capeval-captions.metadata.json": "3ec0137ac3230f87289fc114ae1725a3f94765900867794df20646e9b2424cb2",
+    "capeval-captions.provenance.json": "2b30de8e43c76fd0426d47dd45af1f0de4ebbd2a0c60851377c19505450a7886",
+    "checkpoint-sha256.txt": "1e7c141ebcf682f3ecbbf6813af9fc2819601558f1f9ba8c3f8ec40ca1d6f1b9",
+    "coco1000.json": "21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d",
+    "env-freeze-7eb74ba219ce98a1.txt": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+    "env-torch-7eb74ba219ce98a1.txt": "9cb8a476f56c52f6d78e7be67cf619c67afc42b5e8b91a2058cb005273c0f9b1"
+  },
+  "status": "passed"
+}

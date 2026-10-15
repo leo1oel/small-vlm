@@ -1,0 +1,48 @@
+{
+  "schema": "small-vlm-public-receipt-copy/v1",
+  "copied_at_utc": "2026-10-15T17:30:56.394954+00:00",
+  "files": [
+    {
+      "file": "full-eval-a02/completion.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-eval-a02/worker/completion.json",
+      "sha256": "c90f355689edf4bfc081c637145cb8f6d27a976d83650be43a09318340492745",
+      "size_bytes": 5481
+    },
+    {
+      "file": "full-eval-a02/execution-budget.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-eval-a02/worker/execution-budget.json",
+      "sha256": "c38b69cb95296b652bb36f82a8cada72b9af9c98ebc24d12414b446aa739b6ea",
+      "size_bytes": 65
+    },
+    {
+      "file": "full-eval-a02/prior-gate.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-eval-a02/worker/prior-gate.json",
+      "sha256": "3782424437a0275257a8fd7098a4dbb7f52244a06637384fb961bb2bbae12cb2",
+      "size_bytes": 769
+    },
+    {
+      "file": "full-eval-a02/result.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-eval-a02/worker/result.json",
+      "sha256": "e5d07ef2c0d7cacdb1634234576bd9ec55c954c0a990cfddfe7718bfef8695a6",
+      "size_bytes": 2694
+    },
+    {
+      "file": "full-eval-a02/runtime.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-eval-a02/worker/runtime.json",
+      "sha256": "3c77fa7bf55f0e995137e704c50f4df3004f3beacfa653c8ed786cac4413acef",
+      "size_bytes": 2308
+    },
+    {
+      "file": "full-eval-a02/start.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-eval-a02/worker/start.json",
+      "sha256": "ea8e5d8a8740e7ee11c319a99edb9b95067890787cc1fe3d94f49653dce1e16b",
+      "size_bytes": 4742
+    },
+    {
+      "file": "full-judge-a02/submission.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-judge-a02/submission.json",
+      "sha256": "8fb04bb50c86c2f758f7d7d91b66e509e8237962cab8d44c207a78489582fb64",
+      "size_bytes": 1564
+    }
+  ]
+}

@@ -27,6 +27,7 @@ jobs:
   - {id: "31093cc740454dc4", arm: control-precheck, kind: eval}
   - {id: "2a70c8501562f0c7", arm: control-precheck, kind: judge}
   - {id: "7eb74ba219ce98a1", arm: control, kind: eval}
+  - {id: "0658c08bea86c6ee", arm: control, kind: judge}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -125,6 +126,8 @@ Setup checks and the required pre-launch smoke (job ids and evidence):
 
 - Native retry a02 submitted at **2026-10-15 14:41:32 UTC**: **`4d8253a5de242374`**, one worker / four H100s / 32 CPUs / 512000 MiB. [Submission](setup/evidence/smoke1-local-allocation-a02/submission.json). Frozen launch HEAD `1bc1637e464ea0a835fafa54a9d5ed2c86790cf8`, recorded reviewed head `1453f6177b06bf697fd069a79de1601b376ca907`, scientific core `54d535b` unchanged. The exact YAML SHA256 is `c19965e3a1427ca5c84f0c9e1ca43d43d570913bb3c9a7b58b8fda757f4f9e8f`. Precheck/eval output is `$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-smoke-a02`; full output is the `output_root` above. No previous receipts/checkpoints were overwritten. This is submission only; actual steps and gates remain to be observed.
 
+- Formal a02 evaluation `7eb74ba219ce98a1` passed at **2026-10-15 17:27:28 UTC**, exit 0, with **100 finite COCO rows and 100 complete captions**, using the original **1024-token / MATH SDPA** protocol and checkpoint-300. [Completion](setup/evidence/full-eval-a02/completion.json), [result and output hashes](setup/evidence/full-eval-a02/result.json). The original CPU judge was submitted as **`0658c08bea86c6ee`** at **17:28:48 UTC**, from the same frozen `f369599560589a6045992e237389f693df5365d2`; [submission](setup/evidence/full-judge-a02/submission.json), [native snapshot at 17:30:57 UTC: queued](setup/evidence/full-judge-a02/platform-20261015T173057Z.json). Judge completion, evaluation collection and overall Smoke 1 acceptance remain pending; `status: running` records that native lifecycle.
+
 ## Expected outputs
 
 - Checkpoints: `<output_root>/control/fp32/full/checkpoint-0` (milestone) and `checkpoint-300`.
@@ -150,6 +153,8 @@ Filled at the results stage.
 Lead with pass or fail per item of the evaluation plan, then the cluster facts table, then the training and evaluation numbers beside Tillicum's.
 
 ## Log
+
+- 2026-10-15 17:30:57 UTC: archived exact public full-eval completion/result/artifact receipts and the actual full-judge submission, with a single allowlisted native status read. Full100 eval `7eb74ba219ce98a1` passed at **17:27:28 UTC**, exit 0: **100 COCO pairs / 100 captions**, checkpoint-300, **1024-token / MATH SDPA**. [Completion](setup/evidence/full-eval-a02/completion.json) SHA256 `c90f355689edf4bfc081c637145cb8f6d27a976d83650be43a09318340492745`; [result](setup/evidence/full-eval-a02/result.json) SHA256 `e5d07ef2c0d7cacdb1634234576bd9ec55c954c0a990cfddfe7718bfef8695a6`; [copy and hash inventory](setup/evidence/full-eval-a02/receipt-copy-20261015T173057Z.json). Full judge **`0658c08bea86c6ee`** was submitted at **17:28:48 UTC** from frozen `f369599560589a6045992e237389f693df5365d2`, manifest SHA256 `5440ee165f0dffe0520f8f2d135404376c639929c33302678e56cec15d1ad46d`; [submission](setup/evidence/full-judge-a02/submission.json). The [17:30:57 native snapshot](setup/evidence/full-judge-a02/platform-20261015T173057Z.json) is status 3 / queued. This confirms evaluation execution and completeness, not the still-pending judge or complete Smoke 1 acceptance. The metric-label distinction below remains explicit. Evaluation collection waits for the judge; training collection, checkpoint return and W&B verification were not repeated.
 
 - 2026-10-15 17:13 UTC: the original scorer has completed all 100 pairs while caption generation continues (29/100 at 17:12:41 UTC; no full-eval completion yet). A [preliminary metric audit](setup/evidence/full-eval-a02/metric-comparison.json) found a naming inconsistency in the evaluation-plan reference: the bundled Tillicum default-levers file's first 100 rows reproduce **5.394942 correct / 5.853586 blank** using total token NLL **including EOS**. Current values on identical ordered keys, donor keys, token counts and manifest are **5.412603 / 5.859727** using that same metric. Current caption-only NLL (excluding EOS) is **4.724852 / 5.257070**; the bundled reference lacks EOS components, so its caption-only values cannot be reconstructed. Both metrics will be reported separately; no threshold, scientific protocol or acceptance decision is changed by this audit. Only the bundled default-levers reference was checked. The captain should confirm the intended reference metric label before interpreting the final comparison.
 
