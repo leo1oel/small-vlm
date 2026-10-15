@@ -105,6 +105,12 @@ The bench weights are deleted (`--drop-weights`), so nothing goes back to Azure.
 
 Smoke check before approval (job id and what it showed):
 
+### Merlin preparation (2026-10-15)
+
+Runner `seed` prepared the mandatory campaign hardware preflight under [setup/native-preflight.md](setup/native-preflight.md). It maps the native two-worker/eight-GPU allocation and assigned rendezvous address/port to `torchrun`, then executes the unchanged `campaign_preflight.py` facts/NCCL/checker and original egress script. It does not synthesize Slurm metadata or alter original STOP thresholds. Smoke 7 training has not been submitted, and no hardware pass is claimed.
+
+The native queue's authoritative wall limit remains unverified; a requested timeout is not evidence of a >=24-hour policy. The original checker receives unknown until actual policy evidence is available and must STOP accordingly. External RDMA libraries are also checked on the assigned workers; missing libraries stop before collectives. No foreign-project libraries were copied or installed. The native preflight remains unsubmitted while these readiness facts are resolved. Python/shell/YAML syntax and the exact two-node/eight-GPU manifest identities were checked without launching a test job.
+
 ## Expected outputs
 
 - `$ROOT/{a,b}/n-none/4b/s42/cosine-bench/` with `trainer_state.json` of the stop checkpoint, `bench.json` and the campaign plan; logs under `$ROOT/logs/`.
@@ -127,5 +133,7 @@ A failure in arm a with arm b passing points at the two-node launch or the fabri
 Filled at the results stage: pass or fail per item, the placement of arm a, both arms' `bench.json` (step time, tokens per step, samples per step, peak memory, projected hours), and the 4B budget implied for E1.2.
 
 ## Log
+
+- 2026-10-15: read the full spec and live approval at `5bd49c9c11e7ddb75631396ca6f368d9de871ccc`; prepared the Merlin profile and experiment-only native hardware adapter. No jobs submitted, no original preflight run, no training or scientific result. Native >=24-hour wall policy remains unknown; keep the original STOP and resolve this fact before campaign release.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) as Smoke 7 of the seed onboarding series, on the captain's request once the multi-node and ZeRO-2 code reached `main` (`b055fde`).
