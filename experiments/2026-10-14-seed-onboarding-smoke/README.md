@@ -24,6 +24,7 @@ gpu_budget: 1 train job x 4 GPUs x under 45 min, 1 eval job x 1 GPU x under 90 m
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
   - {id: "4d8253a5de242374", arm: control, kind: train}
+  - {id: "31093cc740454dc4", arm: control-precheck, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -143,6 +144,8 @@ Filled at the results stage.
 Lead with pass or fail per item of the evaluation plan, then the cluster facts table, then the training and evaluation numbers beside Tillicum's.
 
 ## Log
+
+- 2026-10-15 16:13:51 UTC: original four-image evaluation submitted as `31093cc740454dc4` (one GPU), from immutable `1bc1637...`, after actual a02 four-step completion passed at 16:10:48 UTC. Precheck steps 1–4 losses are 12.1555767, 12.0426664, 12.2762432, 12.0312061 (all finite), with checkpoint-4. [Training completion](setup/evidence/train-precheck-local-a02/completion.json), [result](setup/evidence/train-precheck-local-a02/training-result.json), [actual eval submission](setup/evidence/four-image-eval-a02/submission.json). The eval/judge and 300-step continuation have not passed or been released. This precheck does not replace full Smoke 1 results.
 
 - 2026-10-15 16:03 UTC: a02 completed and verified the full NAS-to-node-local copy: 2,116 files / 575,135,408,302 bytes, 4,305.1 seconds copying, 863,346,761,728 bytes free afterward. [Actual staging receipt](setup/evidence/train-precheck-local-a02/data-stage.json), SHA256 `f6052f4958e69895ff3107f1e99f1521b1d30af37e8877d0f63cf1006662caca`. This completes input staging only; no four-step completion or later release is claimed.
 
