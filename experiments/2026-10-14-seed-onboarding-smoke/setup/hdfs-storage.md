@@ -42,8 +42,8 @@ Neither source data nor a training configuration is modified.
 
 - NAS source: `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1`.
 - Final HDFS destination: `hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1`.
-- Temporary HDFS directory: final destination plus `.upload-a01`.
-- Durable transfer receipts: `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hdfs-mirror-a01/`.
+- Temporary HDFS directory: final destination plus `.upload-a02` (a01 retained separately).
+- Durable transfer receipts: `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hdfs-mirror-a02/` (a01 failure retained separately).
 - Canonical download receipt SHA256: `309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694`.
 
 An upload start is not a ready mirror. Future launch preparation must require
@@ -56,3 +56,7 @@ contract. A missing or incomplete mirror must not silently release a training jo
 This change does not resolve PR50's stopped retries, Smoke2 numerical validation,
 or the outstanding hardware and experiment-spec requirements. It does not change
 Smoke1's completed results or grant permission to occupy GPUs while waiting.
+
+## Attempt a02 live observation
+
+Started 2026-10-15 18:32:05.604238 UTC, PID 2256117, with the new `.upload-a02` destination. At 18:33:20 UTC it had advanced to `upload_shards`, after directory creation and manifest upload. This is a running transfer, not a verified mirror. A separate bounded `hdfs dfs -du -s` progress query timed out after 60 seconds; therefore no current throughput claim is made. The original canonical data and all frozen attempts remain intact.
