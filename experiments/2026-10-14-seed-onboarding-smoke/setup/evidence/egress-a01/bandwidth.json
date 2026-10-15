@@ -1,0 +1,62 @@
+{
+  "aggregate_gbit_per_second": 0.8622656466110651,
+  "all_ranges_completed": true,
+  "bytes_retained": 0,
+  "canonical_blob": "yiming/small-vlm/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520/model.safetensors",
+  "container": "data",
+  "elapsed_seconds": 2.4905128210084513,
+  "ended_at_utc": "2026-10-15T05:29:27Z",
+  "host": "n124-253-235",
+  "job_id": "97a4a8855b841ba6",
+  "parallel_ranges": 4,
+  "ranges": [
+    {
+      "blob_bytes": 2474436008,
+      "elapsed_seconds": 2.3317969089839607,
+      "end": 67108863,
+      "http_status": 206,
+      "index": 0,
+      "received_bytes": 67108864,
+      "requested_bytes": 67108864,
+      "start": 0,
+      "status": "completed"
+    },
+    {
+      "blob_bytes": 2474436008,
+      "elapsed_seconds": 2.3024451000383124,
+      "end": 134217727,
+      "http_status": 206,
+      "index": 1,
+      "received_bytes": 67108864,
+      "requested_bytes": 67108864,
+      "start": 67108864,
+      "status": "completed"
+    },
+    {
+      "blob_bytes": 2474436008,
+      "elapsed_seconds": 2.4859769239556044,
+      "end": 201326591,
+      "http_status": 206,
+      "index": 2,
+      "received_bytes": 67108864,
+      "requested_bytes": 67108864,
+      "start": 134217728,
+      "status": "completed"
+    },
+    {
+      "blob_bytes": 2474436008,
+      "elapsed_seconds": 2.2775777319911867,
+      "end": 268435455,
+      "http_status": 206,
+      "index": 3,
+      "received_bytes": 67108864,
+      "requested_bytes": 67108864,
+      "start": 201326592,
+      "status": "completed"
+    }
+  ],
+  "received_bytes": 268435456,
+  "requested_bytes": 268435456,
+  "scope": "One host, four HTTPS ranges of the canonical ARM-E blob; includes TLS setup. Not a training-loader, sustained 4-GPU-node, or full-checkpoint integrity result.",
+  "started_at_utc": "2026-10-15T05:29:25Z"
+}

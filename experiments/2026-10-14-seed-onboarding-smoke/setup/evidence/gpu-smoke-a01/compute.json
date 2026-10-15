@@ -1,0 +1,54 @@
+{
+  "capability": [
+    9,
+    0
+  ],
+  "compute_device_uuid": "6a78d395-e79a-8c67-14b0-1ca8786f62fa",
+  "device": "NVIDIA H100 80GB HBM3",
+  "flash_attention_kernel": "passed",
+  "gpu_visibility": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "NVIDIA_VISIBLE_DEVICES": "GPU-6a78d395-e79a-8c67-14b0-1ca8786f62fa"
+  },
+  "loaded_driver_libraries": [
+    "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat/libcuda.so.580.178.04"
+  ],
+  "matching_nvidia_smi_row": [
+    "0",
+    "GPU-6a78d395-e79a-8c67-14b0-1ca8786f62fa",
+    "NVIDIA H100 80GB HBM3",
+    "81559 MiB",
+    "535.161.08"
+  ],
+  "matmul": {
+    "bf16": {
+      "max_abs_error": 0.03125,
+      "seconds": 0.09531593322753906,
+      "shape": [
+        64,
+        64
+      ]
+    },
+    "fp32": {
+      "max_abs_error": 0.0,
+      "seconds": 0.9892665855586529,
+      "shape": [
+        64,
+        64
+      ]
+    }
+  },
+  "python": "3.13.16",
+  "runtime_versions": {
+    "cuda": "13.0",
+    "deepspeed": "0.19.7",
+    "flash_attn": "2.8.3",
+    "torch": "2.14.1+cu130"
+  },
+  "status": "passed",
+  "versions": {
+    "deepspeed": "0.19.7",
+    "flash-attn": "2.8.3+cu130torch2.14",
+    "torch": "2.14.1"
+  }
+}

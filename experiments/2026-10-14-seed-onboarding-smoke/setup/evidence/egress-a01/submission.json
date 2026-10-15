@@ -1,0 +1,11 @@
+{
+  "attempt": "egress-a01",
+  "job_id": "97a4a8855b841ba6",
+  "job_ids": [
+    "97a4a8855b841ba6"
+  ],
+  "manifest_sha256": "f489d1b2a1932431ff83f532b18f02ca8c3a9f18287c40c0bd09f0735d49d125",
+  "exit_code": 0,
+  "status": "submitted",
+  "submitted_at_utc": "2026-10-15T05:22:41Z"
+}
