@@ -1,0 +1,177 @@
+{
+  "baseline": {
+    "caption_metric_unavailable_reason": "No per-row EOS losses or caption-only aggregate in the bundled baseline; cannot recover caption-only NLL from saved totals.",
+    "caption_token_weighted_nll_first100": null,
+    "comparison_subset": "first 100 saved rows",
+    "path": "/Users/bytedance/Desktop/code/pr-45/experiments/2026-10-14-seed-smoke-judge/results/tillicum-default-levers/coco1000.json",
+    "saved_n_pairs": 1000,
+    "sha256": "088858be1d32c904b69ca0b49e930c51a5497442e7592e9ba80aa4d7c21e14c5",
+    "token_weighted_nll_first100": [
+      5.394941673219111,
+      5.375194027203722,
+      5.8535860655639835
+    ]
+  },
+  "comparability": {
+    "actual_current_manifest_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/benchmarks/paper-heldout-20261002-coco-val1000/manifest.json",
+    "current_caption_tokens_excluding_eos": 1178,
+    "current_extra_row_keys": [
+      "correct_eos_nll",
+      "shuffled_eos_nll",
+      "blank_eos_nll"
+    ],
+    "current_keys_and_donors_match_actual_manifest_first100": true,
+    "manifest_sha256": "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67",
+    "matching_protocol_fields": {
+      "blank_rgb": [
+        128,
+        128,
+        128
+      ],
+      "caption_train_exclusion_proven": false,
+      "model_info": {
+        "audio_token": "<audio>",
+        "audio_token_index": -201,
+        "conversation_version": "plain",
+        "encoder_free": true,
+        "has_audio": false,
+        "image_end_token": "<im_end>",
+        "image_start_token": "<im_start>",
+        "image_token": "<image>",
+        "image_token_index": -200,
+        "use_start_end_tokens": false
+      },
+      "overlap_audit": {
+        "reason": "No caption-training membership/hash manifest supplied; COCO split disjointness does not exclude ReCap/web-data overlap.",
+        "status": "UNPROVEN"
+      },
+      "prompt_layout": "plain <image>; original reference target and EOS contract",
+      "sdpa_backend": "math"
+    },
+    "ordered_first100_key_donor_and_target_token_counts_match": true,
+    "saved_manifest_hashes_match_actual_current_manifest": true,
+    "scope_limit": "Matching manifest identity and row keys/protocol, not a new image-byte or full training-equivalence audit.",
+    "target_tokens_including_eos": 1278,
+    "top_level_keys_match": true
+  },
+  "conditions": [
+    "correct",
+    "shuffled",
+    "blank"
+  ],
+  "current": {
+    "aggregate": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261002,
+      "caption_token_weighted_gaps_shuffle_blank": [
+        -0.03043433806285023,
+        0.5322175398342468
+      ],
+      "caption_token_weighted_nll": [
+        4.724852272933934,
+        4.694417934871084,
+        5.257069812768181
+      ],
+      "conditions": [
+        "correct",
+        "shuffled",
+        "blank"
+      ],
+      "image_weighted_gaps_shuffle_blank": [
+        -0.03325439301273203,
+        0.4689680332475117
+      ],
+      "image_weighted_nll": [
+        5.4688560955083565,
+        5.4356017024956245,
+        5.937824128755868
+      ],
+      "mean_eos_nll": [
+        13.514302396774292,
+        13.409856939315796,
+        12.959030799865722
+      ],
+      "n_pairs": 100,
+      "n_tokens": 1278,
+      "paired_image_bootstrap_caption_token_gap_95ci": [
+        [
+          -0.10232963247433136,
+          0.03551171411476401
+        ],
+        [
+          0.4167131292745635,
+          0.6443653555784488
+        ]
+      ],
+      "paired_image_bootstrap_gap_95ci": [
+        [
+          -0.10584085005228952,
+          0.034201302688803066
+        ],
+        [
+          0.35703805310388104,
+          0.5744822603884285
+        ]
+      ],
+      "paired_image_bootstrap_token_weighted_gap_95ci": [
+        [
+          -0.10699512995097611,
+          0.029858606368157285
+        ],
+        [
+          0.3368829950942225,
+          0.5521326188833765
+        ]
+      ],
+      "token_weighted_gaps_shuffle_blank": [
+        -0.03622550546470027,
+        0.4471244931407563
+      ],
+      "token_weighted_nll": [
+        5.41260267386041,
+        5.37637716839571,
+        5.859727167001166
+      ]
+    },
+    "full_eval_completion_present_at_audit": false,
+    "n_pairs": 100,
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/eval/control/coco1000.json",
+    "sha256": "21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d"
+  },
+  "current_minus_baseline_total_nll_first100": [
+    0.01766100064129894,
+    0.001183141191987147,
+    0.006141101437182606
+  ],
+  "interpretation": {
+    "evidence": "The supplied default-levers first100 anchor is total token-weighted NLL including EOS: correct 5.394941673219111 rounds to 5.395 and blank 5.8535860655639835 rounds to 5.854. Current caption-only NLL has a different numerator and denominator and cannot be compared directly to those anchor numbers.",
+    "limit": "Only the bundled default-levers baseline was audited; the other two Tillicum baseline files were not inspected. No thresholds or pass/fail outcomes are changed.",
+    "spec_label": "PR40 Evaluation plan calls the 5.395-5.402 correct-image and 5.842-5.854 blank-image bands caption-token NLL."
+  },
+  "metric_definitions": {
+    "caption_token_weighted_nll": "sum(condition_nll_sum - condition_eos_nll) / sum(target_tokens - 1), excluding final EOS",
+    "token_weighted_nll": "sum(condition_nll_sum) / sum(target_tokens), including the final EOS target"
+  },
+  "observed_at_utc": "2026-10-15T17:12:39.339508+00:00",
+  "schema": "small-vlm-preliminary-metric-comparison/v1",
+  "scope": "Existing saved COCO scores only; no new evaluation, no completed full evaluation/judge claim, no pass/fail decision or threshold change.",
+  "source_definitions": {
+    "devtools/eval_precision_control.slurm": {
+      "matches_approved_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+      "sha256": "3b0f4637a01ef097b7194167e6313932daa84b8ea981beb8e092943e5eaa8dfa"
+    },
+    "devtools/paper_heldout_eval.py": {
+      "matches_approved_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+      "sha256": "a3e989e9bfd5278b9dac125afad39c3232bf4d0af09cc5197629547cc257324a"
+    },
+    "devtools/paper_heldout_score.py": {
+      "matches_approved_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+      "sha256": "82d5c6773668f31ab16dcca09569573ba609a828a4298cf1f2e8d53c7d17b643"
+    },
+    "docs/evaluation-harnesses.md": {
+      "matches_approved_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+      "sha256": "8940bec72e305a528f99fb8c3e9fe9fb588aa37ec30b13fcccd61af4c0dfe8c2"
+    }
+  },
+  "status": "preliminary_metric_audit"
+}
