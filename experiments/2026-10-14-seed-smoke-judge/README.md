@@ -27,6 +27,7 @@ jobs:
   - {id: "6176fe5d0dc87d06", arm: fixed-captions, kind: judge}
   - {id: "03059573ba9a2c9a", arm: tier-a, kind: eval}
   - {id: "d3bcf6bb20edc3e3", arm: tier-a, kind: eval}
+  - {id: "87b43f03b9cc5519", arm: tier-a, kind: judge}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -149,7 +150,7 @@ After its actual passed evidence was validated, the existing controller submitte
 | scores | `03059573ba9a2c9a` | 17:40:51 | 1 H100, 1 CPU, 30720 MiB, 90 min; first100 COCO and ReCap |
 | captions | `d3bcf6bb20edc3e3` | 17:41:08 | 1 H100, 1 CPU, 30720 MiB, 90 min; 100 images, 2048-token MATH captions |
 
-[Fixed-caption submission](setup/evidence/smoke6-fixed-captions-a01/submission.json), [scores submission](setup/evidence/smoke6-scores-a01/submission.json), [captions submission](setup/evidence/smoke6-captions-a01/submission.json). Each had a real predecessor gate before allocation; no GPU job waits for a predecessor. Submission does not establish execution or completion. Generated-caption judge and summary remain unsubmitted until their actual prerequisites finish.
+[Fixed-caption submission](setup/evidence/smoke6-fixed-captions-a01/submission.json), [scores submission](setup/evidence/smoke6-scores-a01/submission.json), [captions submission](setup/evidence/smoke6-captions-a01/submission.json). Each had a real predecessor gate before allocation; no GPU job waits for a predecessor. Submission does not establish execution or completion. The generated-caption judge was subsequently submitted after actual caption completion, as recorded below. Summary remains unsubmitted until its actual predecessors are terminal.
 
 ## Expected outputs
 
@@ -174,7 +175,7 @@ A pass-to-pass C spread above 3 points is flagged on the PR, because the campaig
 
 - **Fixed-caption judge criterion: pass.** Job `6176fe5d0dc87d06` completed at **18:04:29 UTC**, exit 0. Each of the three passes has **100 images / 5,169 items / zero failed images**, with actual response model `gpt-5.4-2026-03-05`. [Completion](setup/evidence/smoke6-fixed-captions-a01/completion.json), [result and output hashes](setup/evidence/smoke6-fixed-captions-a01/result.json).
 - **Consistency criterion: pass.** Scores job `03059573ba9a2c9a` completed at **17:59:14 UTC**, exit 0. The first 100 COCO file is byte-identical to Smoke 1's (`21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d`); correct-image caption-token NLL difference is **0.0**, within 0.01. ReCap was available and the scores job completed **100 ReCap rows**. [Completion](setup/evidence/smoke6-scores-a01/completion.json), [result](setup/evidence/smoke6-scores-a01/result.json).
-- **Tier-A completion criterion: pending.** The 2048-token captions job is still running. Its three-pass judge, summary/intervals, collection and final agreement calculation have not completed. No final result line or results label is set.
+- **Tier-A completion criterion: pending.** The 2048-token captions job has passed with 100 captions. Its three-pass judge was submitted at 18:29:54 UTC as `87b43f03b9cc5519`; summary/intervals, collection and final agreement calculation have not completed. No final result line or results label is set.
 
 | Fixed captions | C | P | Images / items / failed | Actual response model |
 | --- | ---: | ---: | --- | --- |
@@ -186,6 +187,8 @@ A pass-to-pass C spread above 3 points is flagged on the PR, because the campaig
 **Required flag: the C range is 3.1341 points, above 3.** This is the spec's judge-variation flag, not an additional failure gate or a reason to add passes. All three prescribed passes are retained. Per-item agreement and reference deltas will be computed with the original snippet when collecting the completed experiment. [Verified receipt inventory](setup/evidence/partial-results-20261015T1806Z.json).
 
 ## Log
+
+- 2026-10-15 18:29:54 UTC: captions job `d3bcf6bb20edc3e3` actually passed with **100 captions / 2048-token limit / MATH SDPA**, exit 0. [Completion](setup/evidence/smoke6-captions-a01/completion.json) SHA256 `07230c89e0b850b7eb459683ce9342640c75bf59f8b078acc6b551d9f10117a7`; [result and output hashes](setup/evidence/smoke6-captions-a01/result.json). The previously reviewed controller validated the actual source, completion and artifact evidence, then executed `python3 /tmp/small-vlm-smoke6-a01.py submit judge` once. Actual native judge job **`87b43f03b9cc5519`**, original **0 GPU / 2 CPU / 8192 MiB / 4-hour** shape, 100 images and three passes, immutable HEAD `4b3bd2775088da3b52d9a2690f60ba07f8a36655`; [submission](setup/evidence/smoke6-judge-a01/submission.json). Summary remains unsubmitted. This evaluation uses the existing checkpoint and does not depend on the operator's later training-corpus HDFS migration.
 
 - 2026-10-15 18:06 UTC: verified fixed-caption and scores completion, all frozen source hashes, completion artifacts and output hashes. Fixed captions finished 18:04:29 with three complete 100-image/5169-item/zero-failure passes; C 20.9905/23.8344/24.1246, P 6.7281/6.0065/6.5758. Reported C spread 3.1341 > 3 as required; no extra pass or retry. Scores finished 17:59:14, COCO byte-identical to Smoke 1 (caption-NLL delta 0.0), ReCap 100 rows complete. Their exact public receipts are archived in the experiment. Captions were 31/100 at 18:05 with no original-log error lines; no caption completion, generated-caption judge, summary or overall pass is claimed.
 
