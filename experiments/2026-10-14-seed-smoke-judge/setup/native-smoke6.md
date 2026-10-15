@@ -70,7 +70,8 @@ checks. Never submit against an uncommitted or mutable checkout.
 The independently reviewed root controller is now saved in
 `controllers/small-vlm-smoke6-a01.py`, SHA256
 `c710afe6ec929d0c7f9f6d084a12e51f6b27586792b128ed4a3795303393a23e`.
-It has not been executed. `publish` requires actual Smoke 1 setup, full300 and
+Its initial publication and judge-check submission are now complete; the README
+Run/Log and actual receipts are authoritative for spent modes. `publish` requires actual Smoke 1 setup, full300 and
 full100 completion and publishes the complete gate once. `submit <mode>` invokes
 the frozen mode validator, rejects existing attempt/output receipts, then submits
 exactly that manifest once. Copy the reviewed controller outside the frozen tree

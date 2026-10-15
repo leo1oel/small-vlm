@@ -24,6 +24,9 @@ gpu_budget: 2 tier-A GPU jobs x 1 GPU x under 90 min (about 2 GPU-hours at most)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
   - {id: "2733417ed7e3e2c4", arm: judge-check, kind: judge}
+  - {id: "6176fe5d0dc87d06", arm: fixed-captions, kind: judge}
+  - {id: "03059573ba9a2c9a", arm: tier-a, kind: eval}
+  - {id: "d3bcf6bb20edc3e3", arm: tier-a, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -134,7 +137,19 @@ Smoke 1's `2026-10-14-seed-onboarding-smoke-a02` run. The commands above retain 
 original scheduler form with those actual paths; Merlin uses the six native invocations
 documented in the linked contract.
 
-The five-image, one-pass CPU judge check was submitted at **2026-10-15 17:30:05 UTC** as **`2733417ed7e3e2c4`**, attempt `smoke6-judge-check-a01`, from immutable `4b3bd2775088da3b52d9a2690f60ba07f8a36655` (recorded head `3a9d8380b92228c7ff02c8e0c9fac639c8b44234`, approved core `b32c74ada2524b2a9137c7efd64d181832b4131f`). Shape: **0 GPUs / 1 worker / 2 CPUs / 8192 MiB, 15 minutes**, original `LIMIT=5 PASSES=1`; output is `<output_root>/judge-check`. [Actual prelaunch gate](setup/evidence/prelaunch-gate.json), [submission](setup/evidence/smoke6-judge-check-a01/submission.json), [native snapshot at 17:36:27 UTC: running](setup/evidence/smoke6-judge-check-a01/platform-20261015T173627Z.json). The snapshot confirms the native lifecycle only; no judge completion or Smoke 6 pass is claimed. The fixed-caption and tier-A jobs remain unsubmitted.
+The five-image, one-pass CPU judge check was submitted at **2026-10-15 17:30:05 UTC** as **`2733417ed7e3e2c4`**, attempt `smoke6-judge-check-a01`, from immutable `4b3bd2775088da3b52d9a2690f60ba07f8a36655` (recorded head `3a9d8380b92228c7ff02c8e0c9fac639c8b44234`, approved core `b32c74ada2524b2a9137c7efd64d181832b4131f`). Shape: **0 GPUs / 1 worker / 2 CPUs / 8192 MiB, 15 minutes**, original `LIMIT=5 PASSES=1`; output is `<output_root>/judge-check`. [Actual prelaunch gate](setup/evidence/prelaunch-gate.json), [submission](setup/evidence/smoke6-judge-check-a01/submission.json), [native snapshot at 17:36:27 UTC: running](setup/evidence/smoke6-judge-check-a01/platform-20261015T173627Z.json). The snapshot confirms the native lifecycle only; no judge completion or Smoke 6 pass is claimed. The later passed completion and main-arm submissions are recorded below.
+
+The precheck **passed at 2026-10-15 17:38:34 UTC**, original child exit 0: **5 images / 208 items**, response model **`gpt-5.4-2026-03-05`**, C 12.5 and P 3.8462 ([completion](setup/evidence/smoke6-judge-check-a01/completion.json), [result](setup/evidence/smoke6-judge-check-a01/result.json)). These five-image figures are technical precheck results, not the final fixed-caption arm.
+
+After its actual passed evidence was validated, the existing controller submitted the following exact modes from immutable `4b3bd2775088da3b52d9a2690f60ba07f8a36655`:
+
+| Mode | Native job | Submitted UTC | Original shape / protocol |
+| --- | --- | --- | --- |
+| fixed-captions | `6176fe5d0dc87d06` | 17:40:35 | 0 GPUs, 2 CPUs, 8192 MiB, 90 min; 100 fixed captions, 3 judge passes |
+| scores | `03059573ba9a2c9a` | 17:40:51 | 1 H100, 1 CPU, 30720 MiB, 90 min; first100 COCO and ReCap |
+| captions | `d3bcf6bb20edc3e3` | 17:41:08 | 1 H100, 1 CPU, 30720 MiB, 90 min; 100 images, 2048-token MATH captions |
+
+[Fixed-caption submission](setup/evidence/smoke6-fixed-captions-a01/submission.json), [scores submission](setup/evidence/smoke6-scores-a01/submission.json), [captions submission](setup/evidence/smoke6-captions-a01/submission.json). Each had a real predecessor gate before allocation; no GPU job waits for a predecessor. Submission does not establish execution or completion. Generated-caption judge and summary remain unsubmitted until their actual prerequisites finish.
 
 ## Expected outputs
 
@@ -158,6 +173,8 @@ A pass-to-pass C spread above 3 points is flagged on the PR, because the campaig
 Filled at the results stage: pass or fail per item, the table of C and P per fixed-caption pass beside Tillicum's, the verdict agreement, tier A's measurements and wall times, and whether ReCap-256 was available.
 
 ## Log
+
+- 2026-10-15 17:41:08 UTC: the five-image check completed at **17:38:34 UTC**, exit 0, using the required actual response model. Completion SHA256 `3adbc4f1069b722dc90d8093e4ed5ee33e1687a05ed441c7dedd1f8a17af5158`; result SHA256 `a181b8cbddaa1352c9e392a773f48d31239e1dd37ad9978d63d04f35581ea960`. Executed the already-reviewed controller once per mode: `python3 /tmp/small-vlm-smoke6-a01.py submit fixed-captions`, then `submit scores`, then `submit captions`. Actual native jobs are `6176fe5d0dc87d06`, `03059573ba9a2c9a` and `d3bcf6bb20edc3e3`. The original resources, pass counts, token limits and frozen source were unchanged. [Exact public receipt-copy inventory](setup/evidence/receipt-copy-20261015T1741Z.json). The root gate and judge-check were not rerun. Final generated-caption judge, summary, collection, agreement calculation and Smoke 6 acceptance remain pending.
 
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 6 of the seed onboarding series; Tillicum's evaluation of the step-300 default-levers checkpoint collected into `results/tillicum-default-levers/`, and the agreement snippet checked on it (agreement 1.0 against itself, and against a `verdicts.jsonl` written from it by `eval_capeval_judge.py`'s writer).
 - 2026-10-14: rebased onto `main` at `6b8e06b` before approval, to use the one-command tier-A evaluation and the three-pass judge launcher.
