@@ -191,6 +191,8 @@ Filled at the results stage.
 
 ## Log
 
+- 2026-10-15 06:30 UTC observation: six allocations failed before source-freeze completion (`phase=identity`, exit 2, `launch_commit=null`, no child/artifacts); four others reached start receipts. Failed jobs: `39f3202b980f574d`, `f94e0318e38d42b9`, `b245a8a654061dc6`, `8f776d00dd04ac4d`, `58524a6b9e571703`, `369b3108fb3ad022`. Sanitized receipts are in [identity-failures](setup/evidence/identity-failures/). Current immutable manifest/core checks pass, but original worker exception is unavailable because platform log retrieval fails with `websocket: bad handshake`. No failed allocation was resubmitted; PR50 release is held under the repeated-failure rule while other smokes continue.
+
 - 2026-10-15: queued the ten exact approved slices after explicit operator authorization to prequeue 40 GPUs. No release gate exists yet; training awaits real Smoke 1/2 and hardware evidence. Immutable checkout and receipts are listed above.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
