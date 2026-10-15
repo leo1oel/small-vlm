@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-message-norms-layer-cuts-fp32
 title: "[P0] P0.3 Re-measure message norms, visual writing and layer cuts on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -22,7 +22,33 @@ cluster: tillicum
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-message-norms-layer-cuts-fp32
 gpu_budget: 26 MIG jobs of 5-30 min (6 ImageNet handoff audits, 10 caption-position message measurements, 10 cut scorings), about 6 MIG-h at the time limits, under 1 H200-equivalent hour
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 361976, arm: handoff-control, kind: eval}
+  - {id: 361977, arm: handoff-conditional, kind: eval}
+  - {id: 361978, arm: handoff-control-bf16, kind: eval}
+  - {id: 361979, arm: handoff-direct-ce, kind: eval}
+  - {id: 361980, arm: handoff-external-arm-e, kind: eval}
+  - {id: 361981, arm: handoff-e5-control, kind: eval}
+  - {id: 361982, arm: messages-control-coco1000, kind: eval}
+  - {id: 361983, arm: cuts-control-coco1000, kind: eval}
+  - {id: 361984, arm: messages-control-recap256, kind: eval}
+  - {id: 361985, arm: cuts-control-recap256, kind: eval}
+  - {id: 361986, arm: messages-conditional-coco1000, kind: eval}
+  - {id: 361988, arm: cuts-conditional-coco1000, kind: eval}
+  - {id: 361989, arm: messages-conditional-recap256, kind: eval}
+  - {id: 361991, arm: cuts-conditional-recap256, kind: eval}
+  - {id: 361993, arm: messages-control-bf16-coco1000, kind: eval}
+  - {id: 361994, arm: cuts-control-bf16-coco1000, kind: eval}
+  - {id: 361995, arm: messages-control-bf16-recap256, kind: eval}
+  - {id: 361996, arm: cuts-control-bf16-recap256, kind: eval}
+  - {id: 361997, arm: messages-direct-ce-coco1000, kind: eval}
+  - {id: 361998, arm: cuts-direct-ce-coco1000, kind: eval}
+  - {id: 361999, arm: messages-direct-ce-recap256, kind: eval}
+  - {id: 362000, arm: cuts-direct-ce-recap256, kind: eval}
+  - {id: 362001, arm: messages-external-arm-e-coco1000, kind: eval}
+  - {id: 362002, arm: cuts-external-arm-e-coco1000, kind: eval}
+  - {id: 362003, arm: messages-external-arm-e-recap256, kind: eval}
+  - {id: 362004, arm: cuts-external-arm-e-recap256, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
