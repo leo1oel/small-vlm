@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n4-n10-depth-probe-cuts
 title: "[P0] N4/N10 first tests: encoding depth vs reading depth on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -22,7 +22,22 @@ cluster: tillicum
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-n4-n10-depth-probe-cuts
 gpu_budget: 15 MIG jobs (5 centroid probes of about 5 min, 10 sliding-window cut scorings of 0.5-2 h), about 10 MIG-h at the limits, under 1.5 H200-equivalent hours
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 361961, arm: probe-control, kind: eval}
+  - {id: 361962, arm: cuts-control-coco1000, kind: eval}
+  - {id: 361963, arm: cuts-control-recap256, kind: eval}
+  - {id: 361964, arm: probe-conditional, kind: eval}
+  - {id: 361965, arm: cuts-conditional-coco1000, kind: eval}
+  - {id: 361966, arm: cuts-conditional-recap256, kind: eval}
+  - {id: 361967, arm: probe-direct-ce, kind: eval}
+  - {id: 361968, arm: cuts-direct-ce-coco1000, kind: eval}
+  - {id: 361969, arm: cuts-direct-ce-recap256, kind: eval}
+  - {id: 361970, arm: probe-external-arm-e, kind: eval}
+  - {id: 361971, arm: cuts-external-arm-e-coco1000, kind: eval}
+  - {id: 361972, arm: cuts-external-arm-e-recap256, kind: eval}
+  - {id: 361973, arm: probe-external-siglip2, kind: eval}
+  - {id: 361974, arm: cuts-external-siglip2-coco1000, kind: eval}
+  - {id: 361975, arm: cuts-external-siglip2-recap256, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
