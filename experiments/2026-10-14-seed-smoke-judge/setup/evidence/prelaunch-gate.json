@@ -1,0 +1,42 @@
+{
+  "approval_sync": {
+    "evidence": [
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke6-a01/experiments/2026-10-14-seed-smoke-judge/setup/evidence/approval-sync.json",
+        "sha256": "2b809114de9b77c845f109a1508018e4d4207950753591ef601f848ea60334ba"
+      }
+    ],
+    "recorded_commit": "3a9d8380b92228c7ff02c8e0c9fac639c8b44234",
+    "status": "passed"
+  },
+  "approved_commit": "b32c74ada2524b2a9137c7efd64d181832b4131f",
+  "launch_commit": "4b3bd2775088da3b52d9a2690f60ba07f8a36655",
+  "output_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "schema": "small-vlm-merlin-smoke6-prelaunch/v1",
+  "smoke1_baseline": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-eval-a02/worker/completion.json",
+    "sha256": "c90f355689edf4bfc081c637145cb8f6d27a976d83650be43a09318340492745"
+  },
+  "smoke1_four_image_eval": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/four-image-eval-a02/worker/completion.json",
+    "sha256": "7fd367515b143673ed95f040f9b8fe1beec4e2b96eda89164073020f65e79377"
+  },
+  "smoke1_four_image_judge": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/four-image-judge-a02/worker/completion.json",
+    "sha256": "ee5baaafabbb258b8faafff18881c6120997a7d66fd491a41b886d1270bf6e59"
+  },
+  "smoke1_precheck": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a02/worker/completion.json",
+    "sha256": "d07151a68057246bcbca1697e954dc1cdb00b7419735e32fb587bf1a12f7e44b"
+  },
+  "smoke1_setup_gate": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-train-local-a02/prelaunch-gate.json",
+    "sha256": "aa9492f3e00b6aab0612f653ada0db5195da29299749ada0b87e64bab57729b9"
+  },
+  "smoke1_training": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-train-local-a02/worker/completion.json",
+    "sha256": "09659e58e16bf42f60bb1fbc41a8a78eaa0ba2a0ba16afbc25175794205d8a7e"
+  },
+  "status": "passed"
+}

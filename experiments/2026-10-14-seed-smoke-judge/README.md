@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-judge
 title: "[P0-X] Smoke 6: the evaluation path on the seed cluster, tier A in one command and three CAPEval judge passes"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -17,12 +17,13 @@ commit: 3a9d8380b92228c7ff02c8e0c9fac639c8b44234
 config: none (evaluation only)
 launcher: devtools/eval_capeval_judge.slurm (PASSES=3) on results/tillicum-default-levers/capeval-captions.json; LIMIT=100 devtools/eval_tier_a.sh on Smoke 1's checkpoint-300
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01
 gpu_budget: 2 tier-A GPU jobs x 1 GPU x under 90 min (about 2 GPU-hours at most); judge and summary jobs without GPU, 6 x 5,169-item judge passes in all
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: "2733417ed7e3e2c4", arm: judge-check, kind: judge}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -121,17 +122,19 @@ There is no checkpoint to return.
 
 Smoke check before approval (job id and what it showed):
 
-Native Merlin preparation (2026-10-16; **not submitted**): [native contract](setup/native-smoke6.md).
+Native Merlin preparation: [native contract](setup/native-smoke6.md). The actual pre-launch submission is recorded below.
 Six invocation manifests preserve the five-image/one-pass check, fixed 100-caption/three-pass arm,
 two separate single-GPU tier-A jobs (100 items, 2048-token MATH captions), three-pass tier-A judge,
 and CPU summary. Actual Smoke 1 setup evidence gates the judge check; the tier-A arm additionally
-requires its real checkpoint-300 and first-100 COCO baseline. No passed gates or job IDs are created.
+requires its real checkpoint-300 and first-100 COCO baseline. Preparation alone does not satisfy those gates.
 The copied cluster profile/page are the runbook's allowed setup addition; approved core is unchanged.
 The native output root is the absolute `output_root:` above (`$VLM_RUNS_ROOT/$ID-a01`),
 including `judge-check/`; its checkpoint input and first-100 COCO baseline come from
 Smoke 1's `2026-10-14-seed-onboarding-smoke-a02` run. The commands above retain the
 original scheduler form with those actual paths; Merlin uses the six native invocations
 documented in the linked contract.
+
+The five-image, one-pass CPU judge check was submitted at **2026-10-15 17:30:05 UTC** as **`2733417ed7e3e2c4`**, attempt `smoke6-judge-check-a01`, from immutable `4b3bd2775088da3b52d9a2690f60ba07f8a36655` (recorded head `3a9d8380b92228c7ff02c8e0c9fac639c8b44234`, approved core `b32c74ada2524b2a9137c7efd64d181832b4131f`). Shape: **0 GPUs / 1 worker / 2 CPUs / 8192 MiB, 15 minutes**, original `LIMIT=5 PASSES=1`; output is `<output_root>/judge-check`. [Actual prelaunch gate](setup/evidence/prelaunch-gate.json), [submission](setup/evidence/smoke6-judge-check-a01/submission.json), [native snapshot at 17:36:27 UTC: running](setup/evidence/smoke6-judge-check-a01/platform-20261015T173627Z.json). The snapshot confirms the native lifecycle only; no judge completion or Smoke 6 pass is claimed. The fixed-caption and tier-A jobs remain unsubmitted.
 
 ## Expected outputs
 
@@ -161,3 +164,5 @@ Filled at the results stage: pass or fail per item, the table of C and P per fix
 
 - 2026-10-16: prepared native Merlin adapters only. Added the missing `LIMIT=100` to the fixed-caption Run command: the approved Design requires 100 captions, while the unchanged judge guard defaults to 300 without this argument. This preserves the specified input/count and the original guard. Tier-A captions remain 2048 tokens; both three-pass judges remain separate from Smoke 1's 1024-token/single-pass evaluation. No approval sync, remote checkout, submission, API call or passing result is claimed.
 - 2026-10-16: aligned the documented output/checkpoint paths with native attempt a01 and Smoke 1 attempt a02. Replaced the historical ReCap-256 availability assumption with its completed setup fetch; the approved missing-set exception and all scientific criteria remain unchanged.
+
+- 2026-10-15 17:36:27 UTC: recorded actual pre-launch judge submission `2733417ed7e3e2c4` at **17:30:05 UTC**, frozen HEAD `4b3bd2775088da3b52d9a2690f60ba07f8a36655`, unchanged original five-image/one-pass command and 0-GPU / 2-CPU / 8192-MiB / 15-minute shape. The [published gate](setup/evidence/prelaunch-gate.json) SHA256 is `a0ae8755d09bd529c43a08106602701b2119127b8d85ee2f9e28a71cdaaeed5f`; [submission](setup/evidence/smoke6-judge-check-a01/submission.json) SHA256 `21e47dd7ee0c425f3bdf58afaf2ea14e820d833e314c07ca24d316d57235a7f5`; manifest SHA256 `b2b2287b0d60a4136020a6c5c4bda61742d5000f2460d610f449b18351be721e`. The gate binds actual Smoke 1 setup, checkpoint-300 and full100 evidence; the frozen worker validates the subset required by each mode. [Exact receipt-copy inventory](setup/evidence/receipt-copy-20261015T173627Z.json). One [allowlisted native status read](setup/evidence/smoke6-judge-check-a01/platform-20261015T173627Z.json) at **17:36:27 UTC** reports status 8 / running. Set native lifecycle `status: running`, cluster `merlin`, and the actual judge-check job; preserve approval. This is not a passing judge result. Fixed-caption/tier-A jobs, result collection and Smoke 6 acceptance remain pending; no controller or job was executed by this bookkeeping update.
