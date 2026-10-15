@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -178,27 +177,18 @@ class ReaderCapture(AttentionBridgeCapture):
         return hook
 
 
-# The textual-manifold helpers live with an untracked report, so they are loaded
-# only by the CLI; the capture utilities stay importable on a clean checkout.
-REPORT = Path(__file__).resolve().parents[1] / "neo_report/visual-forgetting-underuse-two-figure"
-
-
 @torch.inference_mode()
 def main():
-    sys.path.insert(0, str(REPORT))
-    try:
-        from analyze_textual_manifold import bootstrap_mean, heldout_nearest_centroid
-        from extract_textual_manifold import (
-            atomic_npz,
-            class_balanced_samples,
-            loader,
-            sha256,
-            shared_batch,
-        )
-    except ModuleNotFoundError as error:
-        raise SystemExit(
-            f"reader_handoff_audit needs the report modules in {REPORT}: {error}"
-        ) from error
+    from handoff_protocol import (
+        atomic_npz,
+        bootstrap_mean,
+        class_balanced_samples,
+        heldout_nearest_centroid,
+        loader,
+        sha256,
+        shared_batch,
+    )
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
