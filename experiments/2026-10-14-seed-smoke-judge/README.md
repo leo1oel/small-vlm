@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-judge
 title: "[P0-X] Smoke 6: the evaluation path on the seed cluster, tier A in one command and three CAPEval judge passes"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-52
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-52-2026-10-14-seed-smoke-judge
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 3a9d8380b92228c7ff02c8e0c9fac639c8b44234
 config: none (evaluation only)
 launcher: devtools/eval_capeval_judge.slurm (PASSES=3) on results/tillicum-default-levers/capeval-captions.json; LIMIT=100 devtools/eval_tier_a.sh on Smoke 1's checkpoint-300
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.

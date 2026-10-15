@@ -1,0 +1,42 @@
+{
+  "schema": "small-vlm-approval-audit/v1",
+  "status": "passed",
+  "observed_at_utc": "2026-10-15T16:48:44.027188+00:00",
+  "pr": "https://github.com/leo1oel/small-vlm/pull/45",
+  "runner": "seed",
+  "approved_core": "b32c74ada2524b2a9137c7efd64d181832b4131f",
+  "recorded_commit": "3a9d8380b92228c7ff02c8e0c9fac639c8b44234",
+  "approval_comment": {
+    "author": "leo1oel",
+    "body": "🤖 firstmate\n\napproved: the captain moved SMA-52 to Approved in Linear (https://linear.app/leonardo6/issue/SMA-52/p0-x-smoke-6-the-evaluation-path-on-the-seed-cluster-tier-a-in-one), which approves running this PR's head b32c74ada2524b2a9137c7efd64d181832b4131f. `devtools/experiments.py sync` copied that approval here as `exp:approved`; the runner records the head as `commit:` and launches it.",
+    "url": "https://github.com/leo1oel/small-vlm/pull/45#issuecomment-6175853121"
+  },
+  "labels": [
+    "experiment",
+    "exp:approved"
+  ],
+  "sync": {
+    "command": "VLM_RUNNER=seed uv run --no-project --with pyyaml python devtools/experiments.py sync --no-linear --no-wandb",
+    "exit_code": 0,
+    "stdout": "2026-10-14-seed-smoke-judge: proposed -> approved (PR label exp:approved)\n2026-10-14-seed-smoke-judge: commit 3a9d8380b92228c7ff02c8e0c9fac639c8b44234 (approved PR head)\n",
+    "stderr": ""
+  },
+  "allowed_change_check": {
+    "argv": [
+      "git",
+      "diff",
+      "--name-only",
+      "b32c74ada2524b2a9137c7efd64d181832b4131f",
+      "3a9d8380b92228c7ff02c8e0c9fac639c8b44234",
+      "--",
+      ".",
+      ":!experiments/2026-10-14-seed-smoke-judge",
+      ":!experiments/README.md",
+      ":!devtools/clusters/merlin.sh",
+      ":!docs/clusters/merlin.md"
+    ],
+    "exit_code": 0,
+    "stdout": ""
+  },
+  "execution": "prepared only; no native job or passing prelaunch gate"
+}
