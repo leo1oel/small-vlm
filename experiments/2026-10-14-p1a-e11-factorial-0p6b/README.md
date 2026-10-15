@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-e11-factorial-0p6b
 title: "[P1a] E1.1 0.6B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: proposed
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-10
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-10-2026-10-14-p1a-e11-factorial-0p6b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit: e9093bb7608de0bfc606823f13f3ac1d50045199
+commit:
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -22,17 +22,7 @@ cluster: merlin
 output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs:
-  - {id: "49a57f74369dfa00", arm: n-dist-s42, kind: train}
-  - {id: "674910a802a60b39", arm: n-dist-s43, kind: train}
-  - {id: "a2c2e3a8e1492e20", arm: n-none-s42, kind: train}
-  - {id: "39f3202b980f574d", arm: n-none-s43, kind: train}
-  - {id: "f94e0318e38d42b9", arm: x-dist-s42, kind: train}
-  - {id: "b245a8a654061dc6", arm: x-dist-s43, kind: train}
-  - {id: "8f776d00dd04ac4d", arm: x-none-s42, kind: train}
-  - {id: "38817cce35bedb75", arm: x-none-s43, kind: train}
-  - {id: "58524a6b9e571703", arm: x-sig-s42, kind: train}
-  - {id: "369b3108fb3ad022", arm: x-sig-s43, kind: train}
+jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -74,7 +64,7 @@ It also carries the external-baseline rerun the captain approved (section 14 dec
 | Data and order            | encoder-recap-clean-v1 (7,046,382 records, the three contaminated records skipped), streamed from Azure `yiming/encoder-recap-clean-v1` (`VLM_RECAP_WDS`); the seed also shifts the stream (`dataset.stream_seed_offset` = seed - 42), so arms with the same seed and slice shape see the identical sample order and seed 42 keeps the order of every earlier run |
 | Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count                                                                                                                                                                                                    |
 | Native front end          | linear patch stem without a per-patch LayerNorm; bidirectional attention among an image's own tokens (`image_encoder` mask); 2D mixed MRoPE                                                                                                                                                                                                                       |
-| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                                                                                                                                                                                                                                  |
+| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable; the ARM-E towers (X-none, X-dist) run the language model's own FFN                                                                                                                                                                              |
 | Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                                                                                                                                                                                                                          |
 | Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                                                                                                                                                                                                                                 |
 | Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                                                                                                                                                                                                                                |
@@ -85,16 +75,22 @@ Native rows apply to N-none and N-dist, the external interface to X-none, X-dist
 
 ### Arms
 
-| Arm    | Interface                                                                          | Visual prior and init                                                                                                                                                                                                                                                  | Trainable (fp32 masters)          | LR   | Teacher (compute)                       | Seeds  | Launcher arm / config            | GPU-h  |
-| ------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---- | --------------------------------------- | ------ | -------------------------------- | ------ |
-| N-none | inside the backbone: ARM-E (image rows use their own Q/K/V/O, shared FFN)          | none: visual Q/K/V/O copied from the language weights, new linear stem (random, seeded)                                                                                                                                                                                | LM, visual Q/K/V/O (+176M), stem  | 2e-5 | none                                    | 42, 43 | `n-none` / `exp-campaign-n-none` | 2 x 11 |
-| N-dist | inside the backbone: ARM-E                                                         | ImageNet-distilled: Stage-1 ARM-E checkpoint `/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` (ARM-E attention-copy, ImageNet 10 epochs, fp32-trained, bf16-computed teacher: label-noise note B3) | LM, visual Q/K/V/O, stem          | 2e-5 | none (CE-only twin of the fp32 control) | 42, 43 | `n-dist` / `exp-campaign-n-dist` | 2 x 11 |
-| X-none | external tower with the ARM-E student's architecture + 2-layer MLP connector       | none: tower attention copied from the language weights as in N-none, random connector                                                                                                                                                                                  | tower (442M), connector, LM       | 2e-5 | none                                    | 42, 43 | `x-none` / `exp-campaign-x-none` | 2 x 12 |
-| X-dist | external ARM-E tower (the Stage-1 student run as a separate tower) + MLP connector | ImageNet-distilled: the same Stage-1 checkpoint as N-dist, random connector                                                                                                                                                                                            | tower (442M), connector, LM       | 2e-5 | none                                    | 42, 43 | `x-dist` / `exp-campaign-x-dist` | 2 x 12 |
-| X-sig  | external SigLIP2-so400m-naflex tower + MLP connector                               | pretrained SigLIP2 `google/siglip2-so400m-patch16-naflex` at `cc24074f717b612951c2dead130904ab9b65a81e`, random connector                                                                                                                                              | tower (about 400M), connector, LM | 2e-5 | none                                    | 42, 43 | `x-sig` / `exp-campaign-x-sig`   | 2 x 15 |
+| Arm    | Interface                                                                                                                          | Visual prior and init                                                                                                                                                                                                                                                  | Trainable (fp32 masters)                                                                         | LR   | Teacher (compute)                       | Seeds  | Launcher arm / config            | GPU-h  |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | --------------------------------------- | ------ | -------------------------------- | ------ |
+| N-none | inside the backbone: ARM-E (image rows use their own Q/K/V/O, shared FFN)                                                          | none: visual Q/K/V/O copied from the language weights, new linear stem (random, seeded)                                                                                                                                                                                | LM, visual Q/K/V/O (+176M), stem                                                                 | 2e-5 | none                                    | 42, 43 | `n-none` / `exp-campaign-n-none` | 2 x 11 |
+| N-dist | inside the backbone: ARM-E                                                                                                         | ImageNet-distilled: Stage-1 ARM-E checkpoint `/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` (ARM-E attention-copy, ImageNet 10 epochs, fp32-trained, bf16-computed teacher: label-noise note B3) | LM, visual Q/K/V/O, stem                                                                         | 2e-5 | none (CE-only twin of the fp32 control) | 42, 43 | `n-dist` / `exp-campaign-n-dist` | 2 x 11 |
+| X-none | external tower with the ARM-E student's architecture, running the LM's own FFN (`model.arm_e_shared_ffn`), + 2-layer MLP connector | none: tower attention copied from the language weights as in N-none, random connector                                                                                                                                                                                  | LM (FFN shared with the tower), tower visual Q/K/V/O (+176M), stem, readout and norms, connector | 2e-5 | none                                    | 42, 43 | `x-none` / `exp-campaign-x-none` | 2 x 12 |
+| X-dist | external ARM-E tower (the Stage-1 student run as a separate tower), running the LM's own FFN, + MLP connector                      | ImageNet-distilled: the same Stage-1 checkpoint as N-dist, random connector                                                                                                                                                                                            | LM (FFN shared with the tower), tower visual Q/K/V/O (+176M), stem, readout and norms, connector | 2e-5 | none                                    | 42, 43 | `x-dist` / `exp-campaign-x-dist` | 2 x 12 |
+| X-sig  | external SigLIP2-so400m-naflex tower + MLP connector                                                                               | pretrained SigLIP2 `google/siglip2-so400m-patch16-naflex` at `cc24074f717b612951c2dead130904ab9b65a81e`, random connector                                                                                                                                              | tower (about 400M), connector, LM                                                                | 2e-5 | none                                    | 42, 43 | `x-sig` / `exp-campaign-x-sig`   | 2 x 15 |
 
 Everything not in the arm table is held fixed, including the data order per seed and the slice shape.
-Parameter counts and FLOPs cannot be matched across interfaces, so the Results report trainable parameters, decoder FLOPs and total FLOPs per arm.
+The ARM-E tower arms share the language model's FFN: each tower layer calls the FFN module of the language-model layer at the same depth (`model.arm_e_shared_ffn: true` in `exp-campaign-x-none` and `exp-campaign-x-dist`), so the tower has no private FFN and both paths train the one set of FFN weights.
+Stage-1 kept the tower's FFN frozen at the Qwen3-0.6B weights the language model starts from, so sharing leaves X-dist's initial tower output unchanged, and X-none starts from the same weights either way.
+The visual-specific trainable parameters are then matched between the native and tower arms: visual Q/K/V/O (176.2M) and the patch stem (0.8M) in all four, plus, in the tower arms, the 1024-to-1152 readout (1.2M), the connector (2.2M) and the tower's own RMSNorm gains (0.07M).
+The norms are not shared: native image rows use the language model's norms, while the tower keeps its own copies, initialized to the same Qwen values.
+Without sharing, each tower carried a private 28-layer FFN (264.2M trainable parameters) that the native arms do not have, which confounded both interface terms.
+What still differs between the interfaces is where the image is processed (a separate 28-layer pre-pass whose output enters the language model as input embeddings, against image rows that evolve inside the language model's stream next to the text) and the extra depth and FLOPs of that pre-pass: image tokens pass through 56 layers in a tower arm and 28 in a native arm.
+X-sig's SigLIP2 tower has its own parameters (about 400M) and is not matched, so the Results report trainable parameters, decoder FLOPs and total FLOPs per arm.
 References without new cost, reported but not part of the comparison: the fp32 ARM-E control (retention on) and the fp32 direct pair (read-token contract).
 22,667 steps is the length of every existing fp32 reference, so the factorial lands on the same exposure as the evidence it tests.
 
@@ -128,7 +124,7 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 | Piece                                                                                                                                 | Owner                                              | Status                                                                          |
 | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- |
-| arm configs `exp-campaign-<arm>` and launcher `uv run --no-sync python devtools/campaign.py submit` (`devtools/train_campaign.slurm`) | svlm-campaign-train-code                           | on main (b055fde)                                                               |
+| arm configs `exp-campaign-<arm>` and launcher `uv run --no-sync python devtools/campaign.py submit` (`devtools/train_campaign.slurm`) | svlm-campaign-train-code                           | on main (b055fde); the shared FFN of `x-none` and `x-dist` is on this PR branch |
 | N7 training-dynamics logging                                                                                                          | svlm-campaign-train-code / svlm-campaign-eval-code | not in the committed code: attention mass and gradient share are not logged yet |
 | tier-A evaluation `devtools/eval_tier_a.sh` and three judge passes                                                                    | svlm-campaign-eval-code                            | on main (6b8e06b)                                                               |
 | `experiments.py collect`, `checkpoint_return.py`                                                                                      | exists                                             | main                                                                            |
@@ -141,23 +137,22 @@ The operator explicitly authorized prequeueing all ten independent four-GPU jobs
 
 Submitted 06:19:57–06:20:35 UTC from immutable checkout `small-vlm-launch-pr50-a01` at `a17700a74f879da9e98feab2c40e15369a45d6a1`; recorded approval is `e9093bb7608de0bfc606823f13f3ac1d50045199`. Each job requested one node, 4 H100s, 32 CPUs and 500 GiB. All ten were queued on the first platform check. The 14:25:30–37 UTC [platform snapshot](setup/evidence/release-wait-failures/platform-20261015T142530Z.json) confirms all ten are now terminal: six failed and four killed, **zero active PR50 allocations and no training started**. The retained `status: running` records the submitted campaign lifecycle; it does not indicate active allocations or scientific progress. Release and retries remain held. Exact manifest commands, bounded waits, release-gate schema and known-fault refusal are in [native-prequeue.md](setup/native-prequeue.md).
 
-| Arm / seed | Native job | First observed state | Platform state at 14:25 UTC |
-| --- | --- | --- | --- |
-| n-dist-s42 | `49a57f74369dfa00` | queued | killed; reason unrecorded |
-| n-dist-s43 | `674910a802a60b39` | queued | killed; reason unrecorded |
-| n-none-s42 | `a2c2e3a8e1492e20` | queued | killed; worker recorded SIGTERM while waiting for release |
-| n-none-s43 | `39f3202b980f574d` | queued | failed at identity; exact cause unknown |
-| x-dist-s42 | `f94e0318e38d42b9` | queued | failed at identity; exact cause unknown |
-| x-dist-s43 | `b245a8a654061dc6` | queued | failed at identity; exact cause unknown |
-| x-none-s42 | `8f776d00dd04ac4d` | queued | failed at identity; exact cause unknown |
-| x-none-s43 | `38817cce35bedb75` | queued | killed; reason unrecorded |
-| x-sig-s42 | `58524a6b9e571703` | queued | failed at identity; exact cause unknown |
-| x-sig-s43 | `369b3108fb3ad022` | queued | failed at identity; exact cause unknown |
+| Arm / seed | Native job         | First observed state | Platform state at 14:25 UTC                               |
+| ---------- | ------------------ | -------------------- | --------------------------------------------------------- |
+| n-dist-s42 | `49a57f74369dfa00` | queued               | killed; reason unrecorded                                 |
+| n-dist-s43 | `674910a802a60b39` | queued               | killed; reason unrecorded                                 |
+| n-none-s42 | `a2c2e3a8e1492e20` | queued               | killed; worker recorded SIGTERM while waiting for release |
+| n-none-s43 | `39f3202b980f574d` | queued               | failed at identity; exact cause unknown                   |
+| x-dist-s42 | `f94e0318e38d42b9` | queued               | failed at identity; exact cause unknown                   |
+| x-dist-s43 | `b245a8a654061dc6` | queued               | failed at identity; exact cause unknown                   |
+| x-none-s42 | `8f776d00dd04ac4d` | queued               | failed at identity; exact cause unknown                   |
+| x-none-s43 | `38817cce35bedb75` | queued               | killed; reason unrecorded                                 |
+| x-sig-s42  | `58524a6b9e571703` | queued               | failed at identity; exact cause unknown                   |
+| x-sig-s43  | `369b3108fb3ad022` | queued               | failed at identity; exact cause unknown                   |
 
 The 14:27 UTC worker-receipt audit found a further terminal preparation failure: N-none seed 42 (`a2c2e3a8e1492e20`) ended at 10:11:24 UTC in `waiting_for_release`, with exit 143 (the wrapper's SIGTERM path). Its preceding data-stage child exited 0; hardware passed and all 2,116 files (575,135,408,302 bytes) were verified locally. The receipt does not identify the signal sender or reason. No release gate, input-check log or training log existed at the observation; this job did not enter training. See [sanitized evidence](setup/evidence/release-wait-failures/). The initial six identity failures remain unexplained, and PR50 release and retries remain held.
 
 The other three killed jobs also left passed hardware and verified local-data receipts, but no completion receipt, input-check log or training log at the 14:26 UTC NAS observation. Their platform state establishes termination; it does not establish the terminating signal or reason. No idle-reclamation, timeout or hardware-fault explanation is inferred.
-
 
 Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
@@ -195,7 +190,9 @@ Filled at the results stage.
 
 ## Log
 
-- 2026-10-15 15:13 UTC: The operator forwarded Merlin bot low-utilization warnings for `a2c2e3a8e1492e20`, `38817cce35bedb75`, `49a57f74369dfa00`, `674910a802a60b39`. The notices report 0% GPU/SM activity over two hours, warning after two hours and termination after three hours (GPU <=30%, SM <=20%). All four PR50 jobs were already confirmed killed; the N-none seed-42 worker records SIGTERM while waiting for release. These warnings support watchdog exposure during dependency waiting but are not a final kill-event audit, and do not explain the separate six identity failures. Retries/release remain held. Early allocation cannot guarantee a reservation; future actual training must meet the existing prerequisites without artificial GPU work or suppression of the rules. [Deduplicated operator evidence](setup/evidence/operator-alerts-20261015.json).
+- 2026-10-15: back to `proposed`, `commit:` cleared. The captain asked on 2026-10-15 to match FFN capacity between the native and ARM-E tower arms: X-none and X-dist now set `model.arm_e_shared_ffn: true`, so the tower runs the language model's FFN instead of a private copy (264.2M fewer trainable parameters per tower arm; Design, Arms). This is a config change after approval, so the approval of `e9093bb` no longer holds and nothing may launch from it; the PR needs a new approval of its new head. The ten jobs submitted at that approval (`49a57f74369dfa00`, `674910a802a60b39`, `a2c2e3a8e1492e20`, `39f3202b980f574d`, `f94e0318e38d42b9`, `b245a8a654061dc6`, `8f776d00dd04ac4d`, `38817cce35bedb75`, `58524a6b9e571703`, `369b3108fb3ad022`) are all terminal without training (Run) and left `jobs:`.
+
+- 2026-10-15 15:13 UTC: The operator forwarded Merlin bot low-utilization warnings for `a2c2e3a8e1492e20`, `38817cce35bedb75`, `49a57f74369dfa00`, `674910a802a60b39`. The notices report 0% GPU/SM activity over two hours, warning after two hours and termination after three hours (GPU \<=30%, SM \<=20%). All four PR50 jobs were already confirmed killed; the N-none seed-42 worker records SIGTERM while waiting for release. These warnings support watchdog exposure during dependency waiting but are not a final kill-event audit, and do not explain the separate six identity failures. Retries/release remain held. Early allocation cannot guarantee a reservation; future actual training must meet the existing prerequisites without artificial GPU work or suppression of the rules. [Deduplicated operator evidence](setup/evidence/operator-alerts-20261015.json).
 
 - 2026-10-15 14:25:30–37 UTC platform observation: the four previously preparing jobs (`49a57f74369dfa00`, `674910a802a60b39`, `a2c2e3a8e1492e20`, `38817cce35bedb75`) are `killed` (native status 7); the original six remain `failed` (status 5). [Allowlisted snapshot](setup/evidence/release-wait-failures/platform-20261015T142530Z.json) records each job's observation timestamp. There are zero active PR50 allocations; none entered training. Only N-none seed 42 has a later worker completion receipt (details below); the other three termination reasons remain unrecorded. Release and retries remain held, and no new job or release gate was created.
 
@@ -206,4 +203,5 @@ Filled at the results stage.
 - 2026-10-15: queued the ten exact approved slices after explicit operator authorization to prequeue 40 GPUs. No release gate exists yet; training awaits real Smoke 1/2 and hardware evidence. Immutable checkout and receipts are listed above.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+
 - 2026-10-15: local command correction: added `--no-eval` to the training submission so `TRAIN` captures the raw parsable job id instead of the campaign's job-list output, and the existing explicit final and milestone evaluation commands remain the only evaluation submissions. No training settings or evaluation criteria changed.

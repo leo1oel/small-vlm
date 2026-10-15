@@ -189,7 +189,7 @@ def _arms() -> list[Arm]:
             "exp-campaign-x-none",
             "E1.1",
             "1a",
-            "external untrained ARM-E tower (language-copy init) + MLP connector",
+            "external untrained ARM-E tower (language-copy init, the LM's own FFN) + MLP connector",
             TOWER_NONE,
         ),
         Arm(
@@ -197,7 +197,7 @@ def _arms() -> list[Arm]:
             "exp-campaign-x-dist",
             "E1.1",
             "1a",
-            "external ARM-E Stage-1 tower + MLP connector",
+            "external ARM-E Stage-1 tower (the LM's own FFN) + MLP connector",
             TOWER_DIST,
             stage1="tower",
         ),
