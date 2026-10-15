@@ -131,7 +131,7 @@ Environment: the external cluster's profile (`docs/clusters/seed.md`, written by
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p1a-e11-factorial-0p6b; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1a-e11-factorial-0p6b
 for SEED in 42 43; do for ARM in n-none n-dist x-none x-dist x-sig; do
   RUN=$ARM-s$SEED; OUT=$ROOT/$ARM/0.6b/s$SEED/cosine
-  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --sbatch=--parsable)
+  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --no-eval --sbatch=--parsable)
   # the final checkpoint's tier A (scores, captions, 3 judge passes, summary), then the milestone subset
   devtools/eval_tier_a.sh $OUT/checkpoint-22667 $ROOT/eval/$RUN --name 2026-10-14-p1a-e11-factorial-0p6b-$RUN --after $TRAIN
   for STEP in 1000 2500 5000 10000; do devtools/eval_tier_a.sh $OUT/checkpoint-$STEP $ROOT/eval/$RUN-$STEP --milestone --after $TRAIN; done
@@ -162,3 +162,4 @@ Filled at the results stage.
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-15: local command correction: added `--no-eval` to the training submission so `TRAIN` captures the raw parsable job id instead of the campaign's job-list output, and the existing explicit final and milestone evaluation commands remain the only evaluation submissions. No training settings or evaluation criteria changed.
