@@ -130,3 +130,5 @@ Lead with pass or fail per item of the evaluation plan, then the cluster facts t
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 1 of the seed onboarding series.
+- 2026-10-15: runner seed prepared independent local and submission-host clones and a draft Merlin cluster profile. Setup audit is in `docs/clusters/merlin.md`. No small-vlm jobs have been submitted: native scheduler mapping and the R580/locked-stack GPU gate remain unresolved; no experiment result or passing smoke is claimed.
+- 2026-10-15 05:10 UTC: frozen Python/CUDA runtime archive verified by local tar comparison and NAS SHA256 readback. Prepared one native 1-H100 compatibility precheck and the gated original 4-GPU/four-update training precheck in `setup/`; core launchers and lock are unchanged. Compatibility libraries do not upgrade the R535 kernel driver. GPU submission/results follow separately.
