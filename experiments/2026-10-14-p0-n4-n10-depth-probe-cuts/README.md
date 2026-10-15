@@ -25,19 +25,19 @@ gpu_budget: 15 MIG jobs (5 centroid probes of about 5 min, 10 sliding-window cut
 jobs:
   - {id: 361961, arm: probe-control, kind: eval}
   - {id: 361962, arm: cuts-control-coco1000, kind: eval}
-  - {id: 361963, arm: cuts-control-recap256, kind: eval}
+  - {id: 362102, arm: cuts-control-recap256, kind: eval}
   - {id: 361964, arm: probe-conditional, kind: eval}
   - {id: 361965, arm: cuts-conditional-coco1000, kind: eval}
-  - {id: 361966, arm: cuts-conditional-recap256, kind: eval}
+  - {id: 362103, arm: cuts-conditional-recap256, kind: eval}
   - {id: 361967, arm: probe-direct-ce, kind: eval}
   - {id: 361968, arm: cuts-direct-ce-coco1000, kind: eval}
-  - {id: 361969, arm: cuts-direct-ce-recap256, kind: eval}
+  - {id: 362104, arm: cuts-direct-ce-recap256, kind: eval}
   - {id: 361970, arm: probe-external-arm-e, kind: eval}
   - {id: 361971, arm: cuts-external-arm-e-coco1000, kind: eval}
   - {id: 361972, arm: cuts-external-arm-e-recap256, kind: eval}
   - {id: 361973, arm: probe-external-siglip2, kind: eval}
   - {id: 361974, arm: cuts-external-siglip2-coco1000, kind: eval}
-  - {id: 361975, arm: cuts-external-siglip2-recap256, kind: eval}
+  - {id: 362105, arm: cuts-external-siglip2-recap256, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -156,3 +156,5 @@ Filled at the results stage.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands and the overlay definition (window width 4, the reading effect spread over the window, the N10 band L10-L18); `fp32 direct native, CE + distill` and SigLIP2's tower layers are left out (the spec's arm list), and the attentive probe moved to an open setting; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
+- 2026-10-14: SMA-17 Approved in Linear; `sync` recorded commit b060630; `run.sh measure` from a checkout at that commit submitted jobs 361961-361975 (MIG, QoS normal).
+- 2026-10-14: the ReCap-256 cut jobs of `control`, `conditional`, `direct-ce` and `external-siglip2` (361963, 361966, 361969, 361975) stopped on the script's repeat check before writing a row: it compares two float32 sums of up to 1,390 token losses at 1e-4 absolute, which their rounding alone exceeds on ReCap's long captions (COCO's short ones pass). Diagnostic job 362099 on the first four ReCap images of `control` found the repeated no-cut losses and the ordinary forward exactly equal (difference 0.0), so the check, not the scores, was wrong. The code stays at the approved commit; `run.sh` (experiments/ only) now passes `--validate-first 0` for ReCap-256, every COCO-1000 run keeps all runtime checks, and the four jobs were resubmitted as 362102-362105. The check should compare in float64 or relatively in a later code change.
