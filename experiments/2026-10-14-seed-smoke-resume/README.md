@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-resume
 title: "[P0-X] Smoke 4: a run stopped, killed mid-segment and resubmitted on the seed cluster resumes exactly, and its checkpoints return"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -17,12 +17,13 @@ commit: 9a941f44a89e3df9f6ae67d3e697fc73381eedab
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/train_precision_control.slurm control fp32 full, in segments set by VLM_SEGMENT_STEPS (straight 200; resumed 100, then RESUME=1 twice)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: $VLM_RUNS_ROOT/2026-10-14-seed-smoke-resume (the runner records the absolute path at launch)
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a01
 gpu_budget: 4 train jobs x 4 GPUs x 20-30 min each, about 6 GPU-hours at most (most of it start-up)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: af7c19b6b40d756a, arm: resume-check, kind: smoke}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -104,7 +105,7 @@ The resumed arm returns `checkpoint-100` and `checkpoint-200` with their optimiz
 
 Smoke check before approval (job id and what it showed):
 
-Native Merlin preparation (2026-10-15; **not submitted**):
+Native Merlin execution (2026-10-15; first resume check submitted):
 [the native run contract](setup/native-smoke4.md) preserves the two four-step
 resume checks and all four full-mode invocations above. Each invocation requests
 one node and four H100s, with the original seed, token budget, accumulation and
@@ -112,10 +113,20 @@ schedule. The native interruption targets only the resumed invocation's own
 process group after its actual progress reaches step 130 and before step 200.
 It preserves the killed output and original checkpoint-100 for the final resume.
 
-The six manifests and worker adapter are prepared under `setup/`; no job IDs,
-passing gates, resume results or returned checkpoints are claimed. Submission
-waits for Smoke 1's actual four-step/four-image eval/judge setup evidence and each
-required predecessor. Persistent data and outputs use NAS; training data and
+The first `resume-check` invocation, `smoke4-resume-first-a01`, was submitted at
+**2026-10-15 16:45:42 UTC** as native job **`af7c19b6b40d756a`**, requesting one
+worker and four H100s. [The exact submission receipt](setup/evidence/smoke4-resume-first-a01/submission.json)
+binds frozen launch HEAD `85c572dff66fd94034ee1f202549ca4064977e24`, the reviewed
+four-GPU manifest and [the actual prelaunch gate](setup/evidence/prelaunch-gate.json)
+(SHA256 `8718ecf245934ae155d48d7e5025205f2f00c5dfe4a6973d2b60284a30c6d689`).
+That gate verifies Smoke 1 a02's passed four-step training, four-image evaluation,
+four-image judge and released setup gate, plus this PR's actual approval evidence.
+The recorded approval remains `9a941f44a89e3df9f6ae67d3e697fc73381eedab` and the
+scientific core remains `8adf5a5b585891cbe1b07426694882eeb29830a4`.
+
+Only this first invocation has been submitted. Its resume-check result is pending;
+the second check and the four full-mode invocations still require their actual
+predecessor receipts. Persistent data and outputs use NAS; training data and
 compilation caches use verified node-local copies. Missing prerequisites stop
 before allocation submission rather than waiting on idle GPUs.
 
@@ -149,3 +160,11 @@ Filled at the results stage: `check_resume.py`'s checks and metrics, the step pa
   sequence in [setup/native-smoke4.md](setup/native-smoke4.md). The approved
   launcher, trainer and resume checker remain unchanged. No native job submitted;
   no passing scientific result or checkpoint-return receipt yet.
+
+- 2026-10-15 16:45:42 UTC: submitted only the first four-rank/four-update
+  `resume-check`, native job `af7c19b6b40d756a`, after the actual Smoke 1 a02 setup
+  gate passed. The [submission receipt](setup/evidence/smoke4-resume-first-a01/submission.json)
+  has SHA256 `c9461d4477c95abbf2f5f3932cab32802ba8d826001265351920facd8d0b12d0`.
+  At 16:48:11 UTC the [allowlisted native query](setup/evidence/smoke4-resume-first-a01/native-status-20261015T164811Z.json)
+  reported status `3`. This records submission and platform state, not a passed
+  resume check, final comparison or checkpoint return.
