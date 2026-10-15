@@ -53,6 +53,7 @@ class ReaderCapture(AttentionBridgeCapture):
         self.extra = {}
         self.o_calls = defaultdict(list)
         self.write = {}
+        self.messages = {}
         self.closure = {}
         self.gain = 1.0
         self.gain_layers = {28}
@@ -87,6 +88,7 @@ class ReaderCapture(AttentionBridgeCapture):
         self.o_calls = defaultdict(list)
         self.residual = {}
         self.write = {}
+        self.messages = {}
         self.closure = {}
 
     def _residual_hook(self, index):
@@ -147,6 +149,9 @@ class ReaderCapture(AttentionBridgeCapture):
                     f"attention decomposition mismatch L{index + 1}: {self.closure[index]}"
                 )
             residual = self.residual[index]
+            # The whole visual update at the selected queries: the mixed attention's
+            # image-V part through text O plus any reader's own output.
+            self.messages[index] = total_image.detach()
             self.write[index] = (
                 total_image.norm(dim=-1) / residual.float().norm(dim=-1).clamp_min(1e-8)
             ).detach()
