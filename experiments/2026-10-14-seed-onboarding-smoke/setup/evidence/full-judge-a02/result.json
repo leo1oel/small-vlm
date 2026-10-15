@@ -1,0 +1,22 @@
+{
+  "checklist_items": 5169,
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/control/fp32/full/checkpoint-300",
+  "judge_metadata_file": "judge_metadata.json",
+  "judged_images": 100,
+  "kind": "judge",
+  "limit": 100,
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/eval/control/judge",
+  "output_sha256": {
+    "2026-10-14-seed-onboarding-smoke-control.json": "393b502e86371945fe32c54b6a174277376fc6dea7838dd600a0b80e5105acc5",
+    "evaluate.jsonl": "833f4a935f9bb1ebf8b4ecf1f04ed87eb9174dc2c678701b20507a65ab06c35c",
+    "judge_metadata.json": "24690020a91afba28d2bcce95d9748d5ba21ce40a2b81e41e445bcc6efb84b7f",
+    "metrics.json": "01fa982232e650ded6268bd09c6a8b49613b2f42055f6eccd34f384c5ad75726",
+    "per_category.csv": "88651cb02fbd947c87e76c304bfd08f6574b83634923cad07623fd3c2e0f1744",
+    "per_tag.csv": "86880aa30d74c6943ebc377eca2e6c7382b6edf2d0794b5fe58171e390bd5493",
+    "prepared.jsonl": "da1f104d4be585d3e691dca5cd4b9f14c77428b0230cec6b202b91ce66446205",
+    "report.md": "78d4fe0166787055f1bd80ad3156c4b6d61a2f079763c442e2cfdbba4094e956",
+    "results_summary.json": "b92bbf9a4d6144edd4fa55ba7ece88607ed213fe9d8ed3180ba07f718c57fe41",
+    "summary.csv": "942bfea14fee722bc5170c011e9ca476175a4ccf9d28977e51ad069f33abdc7a"
+  },
+  "status": "passed"
+}

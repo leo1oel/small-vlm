@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-onboarding-smoke
 title: "[P0-X] Smoke 1: the whole runbook loop on the seed cluster, from setup to a returned 300-step checkpoint"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -29,7 +29,7 @@ jobs:
   - {id: "7eb74ba219ce98a1", arm: control, kind: eval}
   - {id: "0658c08bea86c6ee", arm: control, kind: judge}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Training/eval/return pass; native automatic lifecycle not reproduced (manual bookkeeping); last50 loss 2.747587, CAPEval C23.9505/P7.0275 on100 images; EOS reference-label caveat."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -149,10 +149,56 @@ The smoke passes when every one of these holds, and the Results say which did no
 
 ## Results
 
-Filled at the results stage.
-Lead with pass or fail per item of the evaluation plan, then the cluster facts table, then the training and evaluation numbers beside Tillicum's.
+**Training, the prescribed 100-image evaluation/judge, collection, checkpoint return and online W&B are complete.** The quantitative checks pass. The automatic lifecycle-bookkeeping criterion was not reproduced on Merlin: approval-head and native status transitions were recorded manually, with successful original sync audits. This is a completed result with a documented workflow deviation, not a claim that all six literal criteria or the campaign's strict numerical/hardware validation passed.
+
+| Evaluation-plan item | Pass/fail and evidence |
+| --- | --- |
+| Runbook steps or documented deviations | **Pass with documented deviations.** The original training/evaluation/judge commands ran through the native wrappers; NAS persistence and verified worker-local reads follow the operator's chosen route. a01's NAS Triton load failed; a02 moved compilation/temp to local disk and completed the original four-step/four-image gates followed by full 300-step run. Commands, identities and deviations are in Run/Log and the cluster page. |
+| Approval-head sync and label lifecycle | **Fail for the literal automatic-bookkeeping criterion; native workflow documented.** The live original `sync --no-linear --no-wandb` audit exited 0 with `no status changes`; the retry's reviewed `commit:` and native lifecycle were recorded manually. The approved scientific core stayed unchanged. The operator explicitly requires retaining `exp:approved`, so it is preserved while `exp:running` changes to `exp:results`; marked PR comments document the native transitions. This is a workflow limitation, not a numerical training failure. |
+| 300-step training and loss checks | **Pass.** All 300 losses finite; step 1 **12.1555767059** is within 12.16 ± 0.05. Mean steps 251–300 **2.7475867987** differs from 2.747 by **+0.0213614%**, within 2%. Marker and trainer state confirm step 300 / world size 4. [Completion](setup/evidence/smoke1-train-local-a02/completion.json), [summary](setup/evidence/smoke1-train-local-a02/training-summary.json). |
+| 100-image evaluation and judge | **Pass, with the reference-label caveat below.** Original eval produced 100 finite COCO rows and 100 captions, 1024-token MATH SDPA; original single judge pass completed **100 images / 5,169 items**, actual model `gpt-5.4-2026-03-05`. **C=23.9505, P=7.0275**. C is within 17–35; matched total-NLL differences are below 0.05. [Eval completion](setup/evidence/full-eval-a02/completion.json), [judge completion](setup/evidence/full-judge-a02/completion.json), [metrics](results/control/judge/metrics.json). |
+| Collection, checkpoint return and branch check | **Pass.** Original eval collection stores 16 files plus its manifest; training provenance stores 8 files plus its manifest. Returned checkpoint-300 records **10 files / 3,108,471,088 bytes**, without optimizer, verified by original per-file size/SHA256 readback or a previously readback-verified identical blob. Final branch `experiments.py check` and allowed-source diff pass. [Eval manifest](results/control/collected.json), [train manifest](results/control/train/collected.json), [return record](results/control/checkpoints.json), [collect completion](setup/evidence/smoke1-eval-collect-a02/completion.json). |
+| W&B project/name/tags | **Pass.** Actual online control run is finished in `small-vlm`, named `2026-10-14-seed-onboarding-smoke/control`, grouped by the ID, tagged `runner:seed` and `cluster:merlin`. Original `wandb --no-upload` refreshed its link; no offline upload was needed. [Run](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2fd02e47bacecb90), [verification](setup/evidence/smoke1-train-local-a02/wandb-online.json). |
+
+| Cluster fact | Observed result and campaign limitation |
+| --- | --- |
+| Scheduler and shape | Merlin/Arnold, with one worker / 4 H100 GPUs / 32 CPUs / 512000 MiB for a02 training. Actual native IDs are mapped only for original provenance filenames; no Slurm allocation is claimed. |
+| GPU model and memory | NVIDIA H100 80GB HBM3; setup query reports 81,559 MiB. The completed four-rank training establishes this workload on the actual allocated shape. |
+| GPUs per node and intra-node link | Four assigned GPUs were used successfully. The retained topology evidence is from a one-GPU check and does not establish the assumed eight-GPU/NVLink topology. Whole-node topology remains unverified in this evidence set. |
+| Inter-node network | Nine `mlx5` devices were exposed in the setup check. Link type, active bandwidth and current-stack multi-node behavior are not established by this single-node smoke. |
+| Wall time and QoS | Native platform wall/QoS support for at least 24 hours has not been confirmed. Wrapper deadlines are local execution bounds, not a queue reservation or a guaranteed platform wall limit. |
+| Azure / judge egress | The setup check found Azure Blob, Azure OpenAI and W&B reachable. Four 64-MiB ranges returned 268,435,456 bytes in 2.4905 seconds: 0.8623 Gbit/s aggregate. This exceeds 0.5 Gbit/s for that bounded one-host sample; sustained bandwidth on the four-GPU shape is unmeasured. The completed four-image and 100-image judges supply actual API execution results. |
+| Scratch and data | Complete corpus: 705 shards / 2,116 files / 575,135,408,302 bytes. a02 copied and verified it on worker-local overlay storage in 4,305.1 seconds (about 133.6 MB/s), with 1,410,475,716,608 bytes free before and 863,346,761,728 bytes free after the initial verified copy. Full300 reused that same-worker copy in 9.35 seconds; its later reuse receipt measured 862,489,604,096 bytes free. This establishes sufficient space for this run, not a guaranteed personal NAS quota or 1 TB of free local scratch after staging. |
+| Software and driver | Python 3.13.16, torch 2.14.1+cu130, CUDA 13.0, FlashAttention 2.8.3 and DeepSpeed 0.19.7. The kernel driver is **535.161.08**, below the runbook's R580 assumption. The isolated CUDA forward-compatibility library is `libcuda.so.580.178.04`; the host driver was not upgraded. Actual fp32/bf16 matmul, FlashAttention and subsequently four-rank training passed. This is observed compatibility for this workload, not universal compatibility or strict numerical parity. |
+
+Hardware and runtime evidence: [hardware](setup/evidence/gpu-smoke-a01/hardware.json), [compute](setup/evidence/gpu-smoke-a01/compute.json), [egress](setup/evidence/egress-a01/bandwidth.json), [a02 local data receipt](setup/evidence/smoke1-train-local-a02/data-stage.json).
+
+
+The scientific settings remained control/fp32, seed 42, 4 ranks × 8,000 tokens × GA2, default throughput levers, a 22,667-step schedule horizon and a 300-update stop. The full 300-step run wrapper ran 16:43:51–16:49:42 UTC. The a02 allocation, including first local staging and waiting for external precheck evaluation/judge, ran 14:48:48–16:49:42 UTC: approximately **8.06 GPU-hours from requested shape × wrapper elapsed time**, before separate evaluations or other attempts. This is not billing and does not establish the initial approximately 4-GPU-hour estimate was met.
+
+| Measurement | Seed / Merlin | Tillicum step300 reference | Comparison |
+| --- | ---: | ---: | --- |
+| Step1 loss | 12.1555767059 | 12.155; criterion 12.16±0.05 | Pass |
+| Mean loss steps 251–300 | 2.7475867987 | 2.747–2.748 | +0.0213614% vs 2.747 |
+| First 100 correct-image NLL, **including EOS** | 5.412602674 | 5.395–5.402; audited default 5.394941673 | +0.017661001 vs audited default |
+| First 100 shuffled-image NLL, **including EOS** | 5.376377168 | Audited default 5.375194027 | +0.001183141 |
+| First 100 blank-image NLL, **including EOS** | 5.859727167 | 5.842–5.854; audited default 5.853586066 | +0.006141101 vs audited default |
+| Correct-image caption-only NLL, **excluding EOS** | 4.724852273 | Not reconstructable from the bundled reference | Reported separately |
+| Shuffled-image caption-only NLL, **excluding EOS** | 4.694417935 | Not reconstructable from the bundled reference | Reported separately |
+| Blank-image caption-only NLL, **excluding EOS** | 5.257069813 | Not reconstructable from the bundled reference | Reported separately |
+| CAPEval C | 23.9505 | 24.0–28.2 | Within original flag range 17–35 |
+| CAPEval P | 7.0275 | 5.5–6.1 | Above reference range; no P failure threshold specified |
+| Judged images / checklist items | 100 / 5169 | 100 / 5169 | Complete; yes 87 / no 1151 / not mentioned 3931 |
+
+The [metric audit](setup/evidence/full-eval-a02/metric-comparison.json) found that the plan's approximately 5.395/5.854 anchors reproduce **total token-weighted NLL including EOS**, despite its caption-token label. The audited default-levers reference and current scores match ordered first 100 keys, donor keys and target-token counts, with the same current manifest. Only that bundled reference was audited; the three-run ranges above are the spec's reported ranges. The reference has no EOS loss components, so a caption-only baseline cannot be reconstructed. Both current metrics are reported separately; no threshold, image subset or scorer was changed, and no repeat evaluation was added. The original comparable-NLL 0.05 and C 17–35 flag rules produce no flag. The captain should resolve the reference naming before broader interpretation; this is not a new completion or launch gate.
+
+Full 100-image eval passed at **17:27:28 UTC**; the final judge passed at **17:41:44 UTC**, exit0, native job `0658c08bea86c6ee`, confirmed finished. Original eval collection passed at **17:44:09 UTC**; manifest SHA256 `6ce23c2ed4f9b3ca4242b0e3098b0877832ddd34d4e9cb3ec596b4fb06b06645`. All copied original bytes were checked against that manifest, including decompression before SHA256 checks for stored gzip files; [copy inventory](setup/evidence/smoke1-eval-collect-a02/copy-inventory.json).
+
+The final checkpoint is returned to Azure `data/yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/`; record SHA256 `700ecea820c3e0763b1f6b63e15c6955c0714d262fc2ef5bc9ec34b248a57891`. Keep a01/a02 run directories and optimizer/checkpoint outputs until captain receipt acknowledgement. Training read local data. The launcher-created streaming-cache directories for the completed a01/a02 allocations were inspected and removed; run directories and checkpoints remain. The completed four-step/four-image technical results remain distinct from the checkpoint-300 measurements. Smoke 2 is still the strict numerical-parity test, and multi-node/wall-policy validation remains separate.
 
 ## Log
+
+- 2026-10-15 17:44:09 UTC: final100 judge `0658c08bea86c6ee` passed at17:41:44, native finished,100images/5169items,C23.9505/P7.0275; completion SHA256 `27b131554f6067991cc2cecf5ea7e3f9ba8558c164e78ae852d818520d0be07f`. Original command `uv run --no-sync python devtools/experiments.py collect 2026-10-14-seed-onboarding-smoke control /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/eval/control` passed in the separate writable results checkout. Archived hash-verified outputs; no training collection, checkpoint upload or W&B call was repeated. Results separate quantitative passes from the literal automatic-bookkeeping deviation and the EOS reference-label caveat. No extra evaluation or benchmark was run.
 
 - 2026-10-15 17:30:57 UTC: archived exact public full-eval completion/result/artifact receipts and the actual full-judge submission, with a single allowlisted native status read. Full100 eval `7eb74ba219ce98a1` passed at **17:27:28 UTC**, exit 0: **100 COCO pairs / 100 captions**, checkpoint-300, **1024-token / MATH SDPA**. [Completion](setup/evidence/full-eval-a02/completion.json) SHA256 `c90f355689edf4bfc081c637145cb8f6d27a976d83650be43a09318340492745`; [result](setup/evidence/full-eval-a02/result.json) SHA256 `e5d07ef2c0d7cacdb1634234576bd9ec55c954c0a990cfddfe7718bfef8695a6`; [copy and hash inventory](setup/evidence/full-eval-a02/receipt-copy-20261015T173057Z.json). Full judge **`0658c08bea86c6ee`** was submitted at **17:28:48 UTC** from frozen `f369599560589a6045992e237389f693df5365d2`, manifest SHA256 `5440ee165f0dffe0520f8f2d135404376c639929c33302678e56cec15d1ad46d`; [submission](setup/evidence/full-judge-a02/submission.json). The [17:30:57 native snapshot](setup/evidence/full-judge-a02/platform-20261015T173057Z.json) is status 3 / queued. This confirms evaluation execution and completeness, not the still-pending judge or complete Smoke 1 acceptance. The metric-label distinction below remains explicit. Evaluation collection waits for the judge; training collection, checkpoint return and W&B verification were not repeated.
 

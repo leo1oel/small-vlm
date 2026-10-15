@@ -1,0 +1,74 @@
+{
+  "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "attempt": "full-judge-a02",
+  "auto_retry": false,
+  "checkout_commit": "f369599560589a6045992e237389f693df5365d2",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/control/fp32/full/checkpoint-300",
+  "deadlines_seconds": {
+    "original_launcher_max": 2700,
+    "outer": 2700,
+    "receipt_reserve": 45,
+    "runtime_staging": 900,
+    "staging_counts_toward_outer": true
+  },
+  "host": "n124-174-031",
+  "job_id": "0658c08bea86c6ee",
+  "kind": "judge",
+  "launcher_job_id_mapping": {
+    "SLURM_JOB_ID": "0658c08bea86c6ee",
+    "scheduler_is_slurm": false,
+    "source": "actual Merlin submission id; legacy identity/provenance only"
+  },
+  "limit": 100,
+  "max_new_tokens": 1024,
+  "native_ids": {
+    "ARNOLD_ID": "0",
+    "ARNOLD_TRIAL_ID": "303718418",
+    "ARNOLD_WORKER_NUM": "1"
+  },
+  "paths": {
+    "CAPTIONS": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/eval/control/capeval-captions.json",
+    "CUDA_CACHE_PATH": "/tmp/small-vlm-seed-jobs/0658c08bea86c6ee/full-judge-a02/cuda-cache",
+    "OUTPUT_DIR": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/eval/control/judge",
+    "REPO": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-full-judge-a02",
+    "TMPDIR": "/tmp/small-vlm-seed-jobs/0658c08bea86c6ee/full-judge-a02/tmp",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/small-vlm-seed-jobs/0658c08bea86c6ee/full-judge-a02/inductor-cache",
+    "TORCH_EXTENSIONS_DIR": "/tmp/small-vlm-seed-jobs/0658c08bea86c6ee/full-judge-a02/torch-extensions",
+    "TRITON_CACHE_DIR": "/tmp/small-vlm-seed-jobs/0658c08bea86c6ee/full-judge-a02/triton-cache",
+    "VLM_FULL_EVAL_COMPLETION": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-eval-a02/worker/completion.json",
+    "VLM_FULL_TRAIN_COMPLETION": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-train-local-a02/worker/completion.json",
+    "VLM_LOCAL_JOB_ROOT": "/tmp/small-vlm-seed-jobs/0658c08bea86c6ee/full-judge-a02",
+    "VLM_RUNTIME_ARCHIVE": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+    "VLM_RUNTIME_SHA256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+    "VLM_SUBMISSION_RECEIPT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/full-judge-a02/submission.json",
+    "VLM_VENV": "/tmp/small-vlm-seed-runtime/venvs/small-vlm",
+    "XDG_CACHE_HOME": "/tmp/small-vlm-seed-jobs/0658c08bea86c6ee/full-judge-a02/cache"
+  },
+  "requested_resources": {
+    "cpus": 2,
+    "gpus": 0,
+    "memory_mib": 8192
+  },
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-full-judge/v1",
+  "scope": "Smoke 1 prescribed 100-image evaluation of checkpoint-300; numerical acceptance and collection remain separate.",
+  "sdpa_backend": "math",
+  "source_sha256": {
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/eval_capeval_caption.py": "aa176e669c723c39451f3a875aeb09171c8eb06ba282c47e78317009b21c5c4e",
+    "devtools/eval_capeval_judge.py": "3a1c8fc8da79264fcc1ee3eee4670c015876628465fd3f42d929dfc1e6f1eec3",
+    "devtools/eval_capeval_judge.slurm": "2c3af2178f5ac8c42e681dc5fc245cd2ded31a87298fc43102b66f143661ac65",
+    "devtools/eval_precision_control.slurm": "3b0f4637a01ef097b7194167e6313932daa84b8ea981beb8e092943e5eaa8dfa",
+    "devtools/launcher_provenance.sh": "4aca48505adb0ea9801f238fed45fefeb4daba4f927c6b24da0ad70f2859a958",
+    "devtools/paper_heldout_score.py": "82d5c6773668f31ab16dcca09569573ba609a828a4298cf1f2e8d53c7d17b643",
+    "devtools/runner-secrets.env": "8e3347ba6c5530c5a91b059f8ada126b7883434b5ac8f66b10342b5bb6e0b56f",
+    "devtools/secrets.sh": "f1822541ab17918f379ec8aa6e59882b975fe1686805cc5060e0e96181f4c616",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/full_eval_receipt.py": "f7313fae772654560a17d26aa9620586d6c80d89f09bd8542f38cc3224db7936",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/gpu_compute_smoke.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin-full-judge.yaml": "5440ee165f0dffe0520f8f2d135404376c639929c33302678e56cec15d1ad46d",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_full_eval.sh": "dccb1ea09f41a057e7785c1d9817c9cb79acdfe0a3a4dba0aecbedc71688d02e",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "started_at_utc": "2026-10-15T17:36:03Z"
+}
