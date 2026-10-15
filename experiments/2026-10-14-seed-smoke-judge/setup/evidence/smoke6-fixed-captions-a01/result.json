@@ -1,0 +1,73 @@
+{
+  "C_spread": 3.1341,
+  "mode": "fixed-captions",
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/fixed-captions",
+  "output_sha256": {
+    "pass-1/2026-10-14-seed-smoke-judge-fixed-captions.json": "bfb1d037fb56823d48d6aac1d42eb6af66a8e2aba154e909718ff5d0e367a083",
+    "pass-1/evaluate.jsonl": "ca53cf661aa544ecec5112aec101b1fd6dbc654ca93e163b63e29db3c9e7e9cb",
+    "pass-1/judge_metadata.json": "da93aeaf17fb7b90fcb6e8d7b1f3b011ddb9780fc4abd824eb0e40d8a9ce7f0f",
+    "pass-1/metrics.json": "cb06ba09ec9bb0992cd5f05732ee52fe14ba03b062711b7884050ca9b340c590",
+    "pass-1/per_category.csv": "19f4f5b1aa46e441d7c7de2018ee3d2b2c5ea30c42fc782fc83dd6d812834eff",
+    "pass-1/per_tag.csv": "219018bf1cca7544d5bba35707c9ac8e32da87d2815cdc73f6db73c4e4c248d0",
+    "pass-1/prepared.jsonl": "5e35408ebef65ee153ea29c4d7b18bf1a21977c65131feec16fcb9e0f9d6c791",
+    "pass-1/report.md": "a4f5c925bdacc95ba2c0f4d8b1e26d3941938591ab19780b4e485374d5c04806",
+    "pass-1/results_summary.json": "f9fc6f6c8febbef0d9525e6f0e94c21194a523c734abf65644421f77a9334523",
+    "pass-1/summary.csv": "07b58e31595a012bc76e4324a3075bd018d5adc4c0bca9967fce6da2aeff04a7",
+    "pass-1/verdicts.jsonl": "6c258763ec9fb57a9fff605dbf439662291e1a468c7fc3127a5f300f54911a5b",
+    "pass-2/2026-10-14-seed-smoke-judge-fixed-captions.json": "6d3103bb688efc9cf2466d25de7ddfb030084e6d7252f11e4817909203b53d81",
+    "pass-2/evaluate.jsonl": "f6d742e651c62186e0fd30fd105116204ab7ea449f9a53d3e674f9193d115c80",
+    "pass-2/judge_metadata.json": "da93aeaf17fb7b90fcb6e8d7b1f3b011ddb9780fc4abd824eb0e40d8a9ce7f0f",
+    "pass-2/metrics.json": "ffc2407a47d292219ecb24506d7bc5313a45194cfca74d1cacc9ac2231e1acf9",
+    "pass-2/per_category.csv": "8242e234bf9abba2960aeeb9f2521f5abf9c437fa0ee83e9995349fbd7bbe222",
+    "pass-2/per_tag.csv": "fef14489fec0a197bdd5f6a4918e7d48e6178164b51fa9d4ac98799d810c8ef4",
+    "pass-2/prepared.jsonl": "5e35408ebef65ee153ea29c4d7b18bf1a21977c65131feec16fcb9e0f9d6c791",
+    "pass-2/report.md": "01a3671ad676752d4aaea1bf115cf189ac8eca132086daebe8bbce2cc278b37f",
+    "pass-2/results_summary.json": "d0534b382c9e6f034612d06b168e568e75748bf279ebbe402d0149433097ea7d",
+    "pass-2/summary.csv": "c56dc342e475e12622a2bebb77adc97a0937d4d0032f186f2344f29498cdadcf",
+    "pass-2/verdicts.jsonl": "ec0e5a54586d962aada4da2f0bf7a8f9eaa89d350e0363cf5d6768b1a9bf01ce",
+    "pass-3/2026-10-14-seed-smoke-judge-fixed-captions.json": "886c629a12b83b314e476bdfaa1cad4a6397246697e53483974dca889c443b0a",
+    "pass-3/evaluate.jsonl": "2887beb05319d24b529248a121f24fff9bd8f49836bbc51461fc3a369e517b87",
+    "pass-3/judge_metadata.json": "da93aeaf17fb7b90fcb6e8d7b1f3b011ddb9780fc4abd824eb0e40d8a9ce7f0f",
+    "pass-3/metrics.json": "38611867415bdfc8a590807675b81cc48cbfe333831773a663c4b7adbf4e5513",
+    "pass-3/per_category.csv": "de0c95ea535152d80315a2115f4a452d1ba47c37fe3cf1ca161796adba4208b8",
+    "pass-3/per_tag.csv": "2c40f77903e9c5b7aca8ea7d7e3b2ac1c3d8f7fcd442573b2cc88e55095e41ad",
+    "pass-3/prepared.jsonl": "5e35408ebef65ee153ea29c4d7b18bf1a21977c65131feec16fcb9e0f9d6c791",
+    "pass-3/report.md": "733cc88f0f513d5a2ec0ffe52f5e55adfbc3d1d10b3dfe29ba4452ec85a2f8fb",
+    "pass-3/results_summary.json": "39630934a5aae5470d2ea20b341b1295de1eee4e5fd05fd2189f112d9c09ec31",
+    "pass-3/summary.csv": "4fe68050918d6fb0977385567626a6c3e2569db9f44151a7e1623c6eb92c7511",
+    "pass-3/verdicts.jsonl": "95ea8ca8a96d4e3443b1444ecb2664a18c13d51456b7512177cf67f9c78e22f4"
+  },
+  "passes": [
+    {
+      "C": 20.9905,
+      "P": 6.7281,
+      "images": 100,
+      "items": 5169,
+      "pass": 1,
+      "response_models": [
+        "gpt-5.4-2026-03-05"
+      ]
+    },
+    {
+      "C": 23.8344,
+      "P": 6.0065,
+      "images": 100,
+      "items": 5169,
+      "pass": 2,
+      "response_models": [
+        "gpt-5.4-2026-03-05"
+      ]
+    },
+    {
+      "C": 24.1246,
+      "P": 6.5758,
+      "images": 100,
+      "items": 5169,
+      "pass": 3,
+      "response_models": [
+        "gpt-5.4-2026-03-05"
+      ]
+    }
+  ],
+  "status": "passed"
+}

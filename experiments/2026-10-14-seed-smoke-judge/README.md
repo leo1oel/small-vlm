@@ -170,9 +170,24 @@ A pass-to-pass C spread above 3 points is flagged on the PR, because the campaig
 
 ## Results
 
-Filled at the results stage: pass or fail per item, the table of C and P per fixed-caption pass beside Tillicum's, the verdict agreement, tier A's measurements and wall times, and whether ReCap-256 was available.
+**Partial results at 2026-10-15 18:06 UTC; the overall experiment remains running.**
+
+- **Fixed-caption judge criterion: pass.** Job `6176fe5d0dc87d06` completed at **18:04:29 UTC**, exit 0. Each of the three passes has **100 images / 5,169 items / zero failed images**, with actual response model `gpt-5.4-2026-03-05`. [Completion](setup/evidence/smoke6-fixed-captions-a01/completion.json), [result and output hashes](setup/evidence/smoke6-fixed-captions-a01/result.json).
+- **Consistency criterion: pass.** Scores job `03059573ba9a2c9a` completed at **17:59:14 UTC**, exit 0. The first 100 COCO file is byte-identical to Smoke 1's (`21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d`); correct-image caption-token NLL difference is **0.0**, within 0.01. ReCap was available and the scores job completed **100 ReCap rows**. [Completion](setup/evidence/smoke6-scores-a01/completion.json), [result](setup/evidence/smoke6-scores-a01/result.json).
+- **Tier-A completion criterion: pending.** The 2048-token captions job is still running. Its three-pass judge, summary/intervals, collection and final agreement calculation have not completed. No final result line or results label is set.
+
+| Fixed captions | C | P | Images / items / failed | Actual response model |
+| --- | ---: | ---: | --- | --- |
+| Tillicum reference (spec values, rounded) | 24.03 | 6.12 | 100 / 5169 / 0 | gpt-5.4-2026-03-05 |
+| Seed pass 1 | 20.9905 | 6.7281 | 100 / 5169 / 0 | gpt-5.4-2026-03-05 |
+| Seed pass 2 | 23.8344 | 6.0065 | 100 / 5169 / 0 | gpt-5.4-2026-03-05 |
+| Seed pass 3 | 24.1246 | 6.5758 | 100 / 5169 / 0 | gpt-5.4-2026-03-05 |
+
+**Required flag: the C range is 3.1341 points, above 3.** This is the spec's judge-variation flag, not an additional failure gate or a reason to add passes. All three prescribed passes are retained. Per-item agreement and reference deltas will be computed with the original snippet when collecting the completed experiment. [Verified receipt inventory](setup/evidence/partial-results-20261015T1806Z.json).
 
 ## Log
+
+- 2026-10-15 18:06 UTC: verified fixed-caption and scores completion, all frozen source hashes, completion artifacts and output hashes. Fixed captions finished 18:04:29 with three complete 100-image/5169-item/zero-failure passes; C 20.9905/23.8344/24.1246, P 6.7281/6.0065/6.5758. Reported C spread 3.1341 > 3 as required; no extra pass or retry. Scores finished 17:59:14, COCO byte-identical to Smoke 1 (caption-NLL delta 0.0), ReCap 100 rows complete. Their exact public receipts are archived in the experiment. Captions were 31/100 at 18:05 with no original-log error lines; no caption completion, generated-caption judge, summary or overall pass is claimed.
 
 - 2026-10-15 17:41:08 UTC: the five-image check completed at **17:38:34 UTC**, exit 0, using the required actual response model. Completion SHA256 `3adbc4f1069b722dc90d8093e4ed5ee33e1687a05ed441c7dedd1f8a17af5158`; result SHA256 `a181b8cbddaa1352c9e392a773f48d31239e1dd37ad9978d63d04f35581ea960`. Executed the already-reviewed controller once per mode: `python3 /tmp/small-vlm-smoke6-a01.py submit fixed-captions`, then `submit scores`, then `submit captions`. Actual native jobs are `6176fe5d0dc87d06`, `03059573ba9a2c9a` and `d3bcf6bb20edc3e3`. The original resources, pass counts, token limits and frozen source were unchanged. [Exact public receipt-copy inventory](setup/evidence/receipt-copy-20261015T1741Z.json). The root gate and judge-check were not rerun. Final generated-caption judge, summary, collection, agreement calculation and Smoke 6 acceptance remain pending.
 
