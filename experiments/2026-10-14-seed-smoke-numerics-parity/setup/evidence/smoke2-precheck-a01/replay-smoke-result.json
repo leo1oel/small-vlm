@@ -1,0 +1,9 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-precheck-a01/throughput-benchmarks/replay-smoke-7ffc512e9a2fd9b5/out/checkpoint-4",
+  "checkpoint_complete_sha256": "96b74d204f81712a9de716a96b4b6f70a37afd966a4a3944f3f9ac28067a5d29",
+  "global_step": 4,
+  "status": "completed",
+  "step1_loss": 11.889800071716309,
+  "trainer_state_sha256": "304f69bbf399a693d270d8bf6599df8aaa6f956bdef8f0a7c21a36767a670503",
+  "world_size": 1
+}

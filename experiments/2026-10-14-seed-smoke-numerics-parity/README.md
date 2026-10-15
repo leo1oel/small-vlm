@@ -150,6 +150,9 @@ Filled at the results stage: pass or fail, the four metrics beside the band, the
 
 ## Log
 
+- 2026-10-15 18:33:05 UTC: the original 1-GPU four-step precheck `7ffc512e9a2fd9b5` actually passed (exit 0). [Completion](setup/evidence/smoke2-precheck-a01/completion.json) SHA256 `dbaf436d7579b184f7cd6e2d99866103a41887255c37bc0aaaf1b680f6f4f7f8`; [result](setup/evidence/smoke2-precheck-a01/replay-smoke-result.json) records complete checkpoint-4/world_size 1 and step-1 loss 11.889800071716309. This is not the 4-GPU 300-step parity result. No replay gate or job was submitted. The operator has requested HDFS distribution for future jobs; preserve this completed NAS/local attempt and reconcile the future staging route without editing its frozen checkout or repeating this successful check.
+
+
 - 2026-10-15 16:52:34 UTC: submitted only the required one-H100/four-step precheck as native Merlin `7ffc512e9a2fd9b5`, frozen HEAD `43ba215e24a0c2847ee5b4760e489bac5b4c3f7f`, after the actual Smoke 1 300-step completion passed its reviewed gate. At 16:54:45 UTC it was still queued (native status 3, no worker files). Archived the exact public submission/gate receipts and an allowlisted platform snapshot under `setup/evidence/smoke2-precheck-a01/`. The native lifecycle is marked running; no precheck result, 300-step replay submission or parity result is claimed. This supersedes the earlier preparation-only status while preserving the approved core and frozen worker checkout.
 
 - 2026-10-15: prepared native launch-check/replay wrappers and imported the current Merlin profile from PR40. Isolated compiled caches and temporary files on each actual job's local disk without modifying the original throughput launcher. No GPU test, new submission, approval bypass or experiment result is represented by this preparation.
