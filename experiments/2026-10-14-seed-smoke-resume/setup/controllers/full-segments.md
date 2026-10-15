@@ -21,5 +21,23 @@ STOP, existing output or any spent/ambiguous attempt refuse execution.
 
 After both checks actually pass, these two independent full segments may be
 submitted in parallel. Do not execute them as negative tests or create placeholder
-completion receipts. The later resumed-kill and resumed-final controllers are not
-part of this preparation.
+completion receipts.
+
+
+## Kill and final resume (prepared only)
+
+- `small-vlm-submit-smoke4-resumed-kill-a01.py`: SHA256
+  `3288896753563abcb6f7b6fa0012f8479bac90d3794b314e9d537d7e1f0cbe0a`.
+  Requires both actual resume checks, passed first100, and unchanged checkpoint100.
+  It submits the original worker, which observes steps 130–199 and signals only
+  its own training process group; the controller itself sends no kill signal.
+- `small-vlm-submit-smoke4-resumed-final-a01.py`: SHA256
+  `a042dee075b0fa7db9c8a0f1615b4547d707e10d6578104c6df7403b379ac430`.
+  Additionally requires the witnessed intentional kill, preserved checkpoint100,
+  and completed straight200. The unchanged worker resumes from 100 to 200 and
+  runs the original comparison checker.
+
+Both received independent read-only review. Neither has been executed or
+submitted. They preserve the same frozen source and exact shape, validate all
+actual predecessors before the exclusive submission marker, and refuse spent
+or ambiguous attempts. Do not use execution as a missing-evidence test.
