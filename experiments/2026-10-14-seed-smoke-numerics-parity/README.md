@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-numerics-parity
 title: "[P0-X] Smoke 2: the first 300 fp32-control steps on the seed cluster against Tillicum's run-to-run band"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -17,12 +17,13 @@ commit: 34e6c5f8f7aaa2f79a9f2893784aca7692b9f2ce
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/benchmark_training_throughput.slurm replay 300 (KEEP_CKPT=1), the launcher of Tillicum's reference runs
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: $VLM_RUNS_ROOT/throughput-benchmarks/replay-<train job id> (the launcher's fixed root; the runner records the absolute path at launch)
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-precheck-a01/throughput-benchmarks/replay-smoke-7ffc512e9a2fd9b5
 gpu_budget: 1 train job x 4 GPUs x under 45 min (about 3 GPU-hours at most), plus a one-GPU launch smoke
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 7ffc512e9a2fd9b5, arm: replay-smoke, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -101,15 +102,34 @@ export ID; REPO=$PWD RUN=$RUN bash -c 'source devtools/cluster_env.sh && vlm_loa
 Smoke check before approval (job id and what it showed):
 
 Native Merlin preparation (2026-10-15): [adapter and gates](setup/native-smoke2.md).
-The separate one-H100/four-step launch check and four-H100/300-step replay are
-prepared, with no job submitted and no passing result claimed. Both wait for the
-actual successful Smoke 1 300-step receipt; replay additionally requires this
-experiment's one-GPU launch check. The original launcher, seed 42, GA 2,
-8,000-token budget and 22,667-step horizon are unchanged. Every worker verifies
-its NAS-to-local dataset copy. Each attempt sets its own NAS `VLM_RUNS_ROOT`
-under `$VLM_SCRATCH/runs/$ID/<attempt>`; its `throughput-benchmarks/cache` points to
-the actual job's local compilation cache, while logs and checkpoints stay on NAS.
-The exact absolute `output_root` and native IDs will be recorded on submission.
+The separate one-H100/four-step launch check was submitted at **2026-10-15
+16:52:34 UTC** as Merlin job **`7ffc512e9a2fd9b5`**, attempt
+`smoke2-precheck-a01`, from frozen launch HEAD
+`43ba215e24a0c2847ee5b4760e489bac5b4c3f7f` (recorded code commit
+`34e6c5f8f7aaa2f79a9f2893784aca7692b9f2ce`). Its reviewed gate binds the actual
+successful Smoke 1 300-step completion, SHA256
+`09659e58e16bf42f60bb1fbc41a8a78eaa0ba2a0ba16afbc25175794205d8a7e`.
+At **16:54:45 UTC**, the platform reported `queued` (native status `3`), with no
+worker files yet. `status: running` records the submitted native lifecycle;
+training has not been observed and no Smoke2 pass or parity result is claimed.
+The four-H100/300-step replay remains unsubmitted and requires this separate
+one-GPU check to pass first.
+
+Public, byte-identical receipts are under
+[`setup/evidence/smoke2-precheck-a01/`](setup/evidence/smoke2-precheck-a01/):
+[submission](setup/evidence/smoke2-precheck-a01/submission.json),
+[root gate](setup/evidence/smoke2-precheck-a01/prelaunch-gate.json), and
+[allowlisted platform snapshot](setup/evidence/smoke2-precheck-a01/platform-20261015T165445Z.json).
+The root gate SHA256 is
+`2b6c2132f4d181a84e82f349cc713c67da8817f65f95b5732a2670f20d2e491a`.
+The original launcher, seed 42, GA 2, 8,000-token budget and 22,667-step horizon
+are unchanged. Every worker verifies its NAS-to-local dataset copy. Each attempt
+sets its own NAS `VLM_RUNS_ROOT` under `$VLM_SCRATCH/runs/$ID/<attempt>`; its
+`throughput-benchmarks/cache` points to the actual job's local compilation cache,
+while logs and checkpoints stay on NAS. The metadata `output_root` currently
+identifies this precheck; its checkpoint, once produced, is
+`$VLM_SCRATCH/runs/$ID/smoke2-precheck-a01/throughput-benchmarks/replay-smoke-7ffc512e9a2fd9b5/out/checkpoint-4`.
+The replay's absolute run root and native ID will be recorded when it is submitted.
 
 ## Expected outputs
 
@@ -129,6 +149,8 @@ A NaN, a step-1 loss above 12.3 or a diverging curve fails the smoke and blocks 
 Filled at the results stage: pass or fail, the four metrics beside the band, the step-1 and step 251-300 mean losses, and the GPU model the replay ran on.
 
 ## Log
+
+- 2026-10-15 16:52:34 UTC: submitted only the required one-H100/four-step precheck as native Merlin `7ffc512e9a2fd9b5`, frozen HEAD `43ba215e24a0c2847ee5b4760e489bac5b4c3f7f`, after the actual Smoke 1 300-step completion passed its reviewed gate. At 16:54:45 UTC it was still queued (native status 3, no worker files). Archived the exact public submission/gate receipts and an allowlisted platform snapshot under `setup/evidence/smoke2-precheck-a01/`. The native lifecycle is marked running; no precheck result, 300-step replay submission or parity result is claimed. This supersedes the earlier preparation-only status while preserving the approved core and frozen worker checkout.
 
 - 2026-10-15: prepared native launch-check/replay wrappers and imported the current Merlin profile from PR40. Isolated compiled caches and temporary files on each actual job's local disk without modifying the original throughput launcher. No GPU test, new submission, approval bypass or experiment result is represented by this preparation.
 
