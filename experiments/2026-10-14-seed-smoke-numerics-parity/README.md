@@ -100,6 +100,17 @@ export ID; REPO=$PWD RUN=$RUN bash -c 'source devtools/cluster_env.sh && vlm_loa
 
 Smoke check before approval (job id and what it showed):
 
+Native Merlin preparation (2026-10-15): [adapter and gates](setup/native-smoke2.md).
+The separate one-H100/four-step launch check and four-H100/300-step replay are
+prepared, with no job submitted and no passing result claimed. Both wait for the
+actual successful Smoke 1 300-step receipt; replay additionally requires this
+experiment's one-GPU launch check. The original launcher, seed 42, GA 2,
+8,000-token budget and 22,667-step horizon are unchanged. Every worker verifies
+its NAS-to-local dataset copy. Each attempt sets its own NAS `VLM_RUNS_ROOT`
+under `$VLM_SCRATCH/runs/$ID/<attempt>`; its `throughput-benchmarks/cache` points to
+the actual job's local compilation cache, while logs and checkpoints stay on NAS.
+The exact absolute `output_root` and native IDs will be recorded on submission.
+
 ## Expected outputs
 
 - `$RUN/out/checkpoint-300/` with `trainer_state.json` (every step's loss and grad norm), logs under `$VLM_RUNS_ROOT/$ID/logs/`.
@@ -118,5 +129,7 @@ A NaN, a step-1 loss above 12.3 or a diverging curve fails the smoke and blocks 
 Filled at the results stage: pass or fail, the four metrics beside the band, the step-1 and step 251-300 mean losses, and the GPU model the replay ran on.
 
 ## Log
+
+- 2026-10-15: prepared native launch-check/replay wrappers and imported the current Merlin profile from PR40. Isolated compiled caches and temporary files on each actual job's local disk without modifying the original throughput launcher. No GPU test, new submission, approval bypass or experiment result is represented by this preparation.
 
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 2 of the seed onboarding series; `compare_band.py` checked on Tillicum against the default-levers run's own `trainer_state.json` (all four metrics 0) and the reference CSV.
