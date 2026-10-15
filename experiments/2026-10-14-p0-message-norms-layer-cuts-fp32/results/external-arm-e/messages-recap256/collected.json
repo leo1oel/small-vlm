@@ -1,0 +1,19 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-message-norms-layer-cuts-fp32/messages-recap256/external-arm-e",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T05:18:11+00:00",
+  "files": {
+    "env-freeze-362003.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-362003.txt": {
+      "sha256": "7fbc53657b21a0b8a283fc362a22c8ad8196a0d5c83c07bb1d6065701351780d",
+      "bytes": 189
+    },
+    "geometry.json": {
+      "sha256": "99eca0da1159e90e647804525ddebd6e73ae675550d2a3d878efc9757cccd2db",
+      "bytes": 62246
+    }
+  }
+}

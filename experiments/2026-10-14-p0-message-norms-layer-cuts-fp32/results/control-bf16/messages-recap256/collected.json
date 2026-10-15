@@ -1,0 +1,19 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-message-norms-layer-cuts-fp32/messages-recap256/control-bf16",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T05:18:10+00:00",
+  "files": {
+    "env-freeze-361995.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-361995.txt": {
+      "sha256": "87b448d7aabc9c593215ddf39fbea23c66588b1b901524d951e6d963658e2928",
+      "bytes": 189
+    },
+    "geometry.json": {
+      "sha256": "d44b50c33793bfd0a65dbd2f6d470e451569be64a91d186d1dec905936538fb2",
+      "bytes": 61611
+    }
+  }
+}
