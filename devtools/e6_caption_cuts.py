@@ -40,7 +40,16 @@ def cut_layer_indices(direction: str, boundary: int, depth: int = DEPTH) -> tupl
 def install_text_image_cut(
     model: Any, batch: PreparedBackboneBatch, direction: str, boundary: int
 ) -> torch.Tensor:
-    """Intersect original per-layer masks with the edge cut.
+    """Intersect original per-layer masks with the edge cut of [0,d) or [d,depth)."""
+    selected = set(cut_layer_indices(direction, boundary, len(model.model.layers)))
+    return install_text_image_cut_layers(model, batch, selected)
+
+
+def install_text_image_cut_layers(
+    model: Any, batch: PreparedBackboneBatch, selected: set[int]
+) -> torch.Tensor:
+    """Intersect original per-layer masks with the edge cut at the zero-based layers
+    in `selected`.
 
     Starting from the checkpoint's installed mask is essential: ARM-E image
     rows may use non-causal visual construction, which E6 must leave intact.
@@ -62,7 +71,6 @@ def install_text_image_cut(
         )
     cut = build_delayed_vision_mask(batch.attention_mask, batch.image_block_ids)
     causal = build_base_mask(batch.attention_mask)
-    selected = set(cut_layer_indices(direction, boundary, len(layers)))
     # An all-ones 2D mask may be optimized to attention_mask=None by HF. The
     # xmodal attention hook intentionally requires a real mask before replacing
     # it, so an external checkpoint (native mode "none") needs this explicit
@@ -89,6 +97,12 @@ def validate_installed_cut(
 ) -> None:
     """Prove selected masks remove exactly text-query/image-key edges."""
     selected = set(cut_layer_indices(direction, boundary, len(model.model.layers)))
+    validate_installed_cut_layers(model, batch, selected)
+
+
+def validate_installed_cut_layers(
+    model: Any, batch: PreparedBackboneBatch, selected: set[int]
+) -> None:
     image = batch.image_mask
     text_image_edges = (~image)[:, None, :, None] & image[:, None, None, :]
     for index, layer in enumerate(model.model.layers):
@@ -100,10 +114,19 @@ def validate_installed_cut(
 def score_prepared(
     model: Any, batch: PreparedBackboneBatch, direction: str, boundary: int
 ) -> tuple[float, int]:
+    selected = set(cut_layer_indices(direction, boundary, len(model.model.layers)))
+    losses = token_losses_with_cut(model, batch, selected)
+    return float(losses.mean()), int(losses.numel())
+
+
+def token_losses_with_cut(
+    model: Any, batch: PreparedBackboneBatch, selected: set[int]
+) -> torch.Tensor:
+    """Per-target NLL (fp32, target order) with text-to-image attention cut at `selected`."""
     if batch.labels is None:
         raise RuntimeError("teacher-forced splice dropped labels")
-    attention_mask = install_text_image_cut(model, batch, direction, boundary)
-    validate_installed_cut(model, batch, direction, boundary)
+    attention_mask = install_text_image_cut_layers(model, batch, selected)
+    validate_installed_cut_layers(model, batch, selected)
     scalar = batch.attention_mask.long().cumsum(-1).sub(1).clamp_min(0)
     positions = None
     if bool(
@@ -134,7 +157,7 @@ def score_prepared(
     finally:
         model._set_visual_mask(None)
         model._set_cross_modal_value_image_mask(None, clear_cache=True)
-    return float(losses.mean()), int(losses.numel())
+    return losses
 
 
 def score_normal_forward(

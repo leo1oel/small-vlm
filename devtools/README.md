@@ -67,4 +67,5 @@ Each one names its Hydra config with `-cn`, so `grep -l <config> devtools/*.slur
 - `benchmark_*.py` / `.slurm` time the reader and SDPA variants; `benchmark_training_throughput.slurm` times (and with `BENCH_PROFILE` profiles) real Stage-2 training steps, see [docs/training-throughput.md](../docs/training-throughput.md).
 - `caption_*.py`, `e2_*`–`e7_*`, `reader_*`, `region_key_read_audit.py`, and `retention_projection_audit.py` are mechanism probes of trained caption checkpoints.
     `attention_bridge_common.py` and `caption_gradient_geometry.py` hold the shared backbone-replay helpers they import.
+    `caption_attention_cuts.py` applies E6's text-to-image attention cuts (prefix, suffix, sliding windows, single layers) to any image set with caption-token NLL, and `cuts_stats.py` gives their intervals and N4's encoding-vs-reading overlay.
 - `lint.py` is the CI lint gate (`make lint`).
