@@ -139,6 +139,8 @@ Lead with pass or fail per item of the evaluation plan, then the cluster facts t
 
 ## Log
 
+- 2026-10-15 06:33 UTC: actual download parallelism increased16→64; two subsequent windows measured140.4 and83.2MB/s of actual file growth (prior16-worker short window25.8MB/s). This demonstrates a material method effect but does not establish Azure maximum throughput. One bounded same-host128MiB diagnostic under ongoing load measured defaultSDK23.19MiB/s, larger32MiBchunks1.00MiB/s, NASread+SHA13.75MiB/s, NASwrite+SHA+fsync97.81MiB/s. These sequential loaded samples do not isolate causality; retained default chunking and64fileparallelism. Evidence: [download windows](setup/evidence/download-20261015/actual-download-windows.json), [bounded diagnostic](setup/evidence/download-20261015/same-host-small-diagnostic.json). No additional benchmark planned; actual acquisition continues.
+
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 1 of the seed onboarding series.
 - 2026-10-15: runner seed prepared independent local and submission-host clones and a draft Merlin cluster profile. Setup audit is in `docs/clusters/merlin.md`. No small-vlm jobs have been submitted: native scheduler mapping and the R580/locked-stack GPU gate remain unresolved; no experiment result or passing smoke is claimed.
 - 2026-10-15 05:10 UTC: frozen Python/CUDA runtime archive verified by local tar comparison and NAS SHA256 readback. Prepared one native 1-H100 compatibility precheck and the gated original 4-GPU/four-update training precheck in `setup/`; core launchers and lock are unchanged. Compatibility libraries do not upgrade the R535 kernel driver. GPU submission/results follow separately.
