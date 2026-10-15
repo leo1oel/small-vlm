@@ -24,12 +24,22 @@
      reconstructed in fp32 by attention_bridge_common.AttentionBridgeCapture, which
      checks its reconstruction against the real attention output.
 
+The visual message is reader_handoff_audit.ReaderCapture's: the mixed attention's
+image-V part through the text output projection plus a reader's own output (a
+conditional reader's separate W_O), checked against the real attention output; its
+L2 norm over the residual entering the layer is the per-layer `write`.
+
+--save-features also writes geometry_features.npz (every image's pooled states, the
+sampled token rows, and the per-image attention and write values) and
+centroid_correct.json (each validation image's hit per layer), from which
+devtools/geometry_stats.py bootstraps intervals over images and pairs arms.
+
 `centroid` (milestones): a 100-class nearest-centroid probe of the mean image-row state
 at every layer, centroids from 50 training images per class, accuracy on the 50
 validation images per class of ImageNet-100 (every tenth synset).
 
   python devtools/geometry_eval.py --checkpoint <ckpt> --output-dir <eval dir> \
-      [--tasks geometry,centroid] [--limit N]
+      [--tasks geometry,centroid] [--limit N] [--save-features]
 
 Writes geometry.json and centroid_probe.json, each with a compact `summary` that
 eval_stats.py summarize copies into tier_a.json.
@@ -369,15 +379,17 @@ def _sample_rows(count: int, k: int, generator: torch.Generator) -> torch.Tensor
 
 @torch.inference_mode()
 def run_geometry(
-    scorer: Any, coco_dir: Path, limit: int, tokens_per_image: int, fosc_layers: str
+    scorer: Any,
+    coco_dir: Path,
+    limit: int,
+    tokens_per_image: int,
+    fosc_layers: str,
+    features_path: Path | None = None,
 ) -> dict:
-    from attention_bridge_common import (
-        AttentionBridgeCapture,
-        prepare_backbone_batch,
-        run_prepared_backbone,
-    )
+    from attention_bridge_common import prepare_backbone_batch, run_prepared_backbone
     from caption_gradient_geometry import reference_inputs
     from PIL import Image
+    from reader_handoff_audit import ReaderCapture
 
     from vlm.inference.eval import prepare_media_inputs
 
@@ -396,15 +408,20 @@ def run_geometry(
     tower_tokens: list[torch.Tensor] = []
     intra = {name: [] for name in names}
     records: list[list[dict]] = []
+    writes: list[list[float]] = []
+    bridge_closure = np.zeros(n_layers)
+    token_owner: dict[str, list[int]] = {"image": [], "caption": []}
     blocks = PostBlockCapture(model, tower=external)
-    bridge: AttentionBridgeCapture | None = None
+    bridge: ReaderCapture | None = None
     start = time.time()
     try:
         for index, sample in enumerate(samples):
             generator = torch.Generator().manual_seed(index)
             # The attention capture hooks every layer, so it exists only around the
             # image forward and never sees the text-only forward below.
-            bridge = AttentionBridgeCapture(model, query_mode="caption")
+            bridge = ReaderCapture(
+                model, query_mode="caption", capture_layers=set(range(1, n_layers + 1))
+            )
             with Image.open(coco_dir / sample["image"]) as handle:
                 image = handle.convert("RGB")
             input_ids, labels, data_args = reference_inputs(model, processor, sample["reference"])
@@ -424,6 +441,12 @@ def run_geometry(
             states = [batch.inputs_embeds[0]] + [layer[0] for layer in blocks.layers]  # type: ignore[index]
             img_pick = _sample_rows(int(image_mask.sum()), tokens_per_image, generator)
             cap_pick = _sample_rows(len(caption_positions), tokens_per_image, generator)
+            token_owner["image"] += [index] * len(img_pick)
+            token_owner["caption"] += [index] * len(cap_pick)
+            writes.append([float(bridge.write[i].float().mean()) for i in range(n_layers)])
+            bridge_closure = np.maximum(
+                bridge_closure, [bridge.closure[i] for i in range(n_layers)]
+            )
             for layer, (name, state) in enumerate(zip(names, states, strict=True)):
                 normed = output.last_hidden_state[0] if layer == n_layers else _norm(model, state)
                 rows = state[image_mask]
@@ -434,7 +457,7 @@ def run_geometry(
                 )
                 intra[name].append(intra_image_omega(rows))
                 if layer > 0:
-                    message = bridge.image_outputs[layer - 1][0]
+                    message = bridge.messages[layer - 1][0]
                     token_sample["message"][name].append(
                         message[cap_pick.to(message.device)].half().cpu()
                     )
@@ -475,6 +498,35 @@ def run_geometry(
 
     x = {name: np.stack(v) for name, v in image_pooled.items()}
     y = {name: np.stack(v) for name, v in caption_pooled.items()}
+    if features_path is not None:
+        save_geometry_features(
+            features_path,
+            keys=[str(sample["key"]) for sample in samples],
+            names=names,
+            pooled_image=x,
+            pooled_caption=y,
+            tokens={
+                kind: {n: torch.cat(v).numpy() for n, v in per.items() if v}
+                for kind, per in token_sample.items()
+            },
+            token_owner={
+                "image": token_owner["image"],
+                "caption": token_owner["caption"],
+                "message": token_owner["caption"],
+            },
+            intra=intra,
+            per_image={
+                "write": np.asarray(writes),
+                "attention_image_mass": np.asarray(
+                    [[r["attention_image_mass"] for r in rec] for rec in records]
+                ),
+                "image_output_over_residual": np.asarray(
+                    [[r["image_output_over_residual"] for r in rec] for rec in records]
+                ),
+            },
+            pooled_tower=np.stack(tower_pooled) if tower_pooled else None,
+            tokens_tower=torch.cat(tower_tokens).numpy() if tower_tokens else None,
+        )
     cka = cka_matrix([x[n] for n in names], [y[n] for n in names])
     result: dict[str, Any] = {
         "n_pairs": len(samples),
@@ -518,6 +570,8 @@ def run_geometry(
                 )
                 if key in records[0][layer - 1]
             }
+            entry["attention"]["write"] = float(np.mean([w[layer - 1] for w in writes]))
+            entry["attention"]["reader_closure_max"] = float(bridge_closure[layer - 1])
         result["per_layer"][name] = entry
     if tower_pooled:
         t = np.stack(tower_pooled)
@@ -556,6 +610,7 @@ def run_geometry(
         "message_over_residual": [
             round(layers[n]["attention"]["image_output_over_residual"], 5) for n in names[1:]
         ],
+        "write_over_residual": [round(layers[n]["attention"]["write"], 5) for n in names[1:]],
         "omega_input_embeddings": round(result["input_embedding_reference"]["omega"], 4),
     }
     if "tower" in result:
@@ -572,6 +627,7 @@ def run_centroid(
     val_per_class: int,
     batch_size: int,
     limit: int,
+    correct_path: Path | None = None,
 ) -> dict:
     from attention_bridge_common import (
         padded_image_rows,
@@ -639,6 +695,7 @@ def run_centroid(
     train_labels = np.asarray([s["label"] for s in train])
     val_labels = np.asarray([s["label"] for s in val])
     accuracy = {}
+    hits: dict[str, str] = {}
     for name, xs in train_features.items():
         mean = xs.mean(0, keepdims=True)
 
@@ -649,7 +706,18 @@ def run_centroid(
         tr, va = unit(xs), unit(val_features[name])
         centroids = np.stack([tr[train_labels == c].mean(0) for c in range(len(classes))])
         centroids /= np.linalg.norm(centroids, axis=1, keepdims=True).clip(1e-12)
-        accuracy[name] = float(((va @ centroids.T).argmax(1) == val_labels).mean())
+        hit = (va @ centroids.T).argmax(1) == val_labels
+        accuracy[name] = float(hit.mean())
+        hits[name] = "".join("1" if h else "0" for h in hit)
+    if correct_path is not None:
+        write_json(
+            correct_path,
+            {
+                "val_images": [s["image"] for s in val],
+                "val_labels": val_labels.tolist(),
+                "hit_by_layer": hits,
+            },
+        )
     layers = [k for k in accuracy if k.startswith("L")]
     best = max(layers, key=accuracy.__getitem__)
     return {
@@ -667,6 +735,46 @@ def run_centroid(
             "chance": 0.01,
         },
     }
+
+
+def save_geometry_features(
+    path: Path,
+    *,
+    keys: list[str],
+    names: list[str],
+    pooled_image: dict[str, np.ndarray],
+    pooled_caption: dict[str, np.ndarray],
+    tokens: dict[str, dict[str, np.ndarray]],
+    token_owner: dict[str, list[int]],
+    intra: dict[str, list[float]],
+    per_image: dict[str, np.ndarray],
+    pooled_tower: np.ndarray | None = None,
+    tokens_tower: np.ndarray | None = None,
+) -> None:
+    """The per-image material behind geometry.json, for geometry_stats.py's bootstrap.
+
+    Pooled states are (layers, images, d) and token rows (layers, tokens, d), both
+    fp16 as sampled; `owner_<kind>` names each token row's image; messages exist from
+    L01 on, so `tokens_message` has one layer fewer than the names."""
+    arrays: dict[str, np.ndarray] = {
+        "keys": np.asarray(keys),
+        "layers": np.asarray(names),
+        "pooled_image": np.stack([pooled_image[n] for n in names]).astype(np.float16),
+        "pooled_caption": np.stack([pooled_caption[n] for n in names]).astype(np.float16),
+        "intra_image_omega": np.asarray([intra[n] for n in names], dtype=np.float32),
+    }
+    for kind, per in tokens.items():
+        arrays[f"tokens_{kind}"] = np.stack([per[n] for n in names if n in per])
+        arrays[f"owner_{kind}"] = np.asarray(token_owner[kind], dtype=np.int32)
+    for name, value in per_image.items():
+        arrays[f"per_image_{name}"] = value.astype(np.float32).T  # (layers, images)
+    if pooled_tower is not None:
+        arrays["pooled_tower"] = pooled_tower.astype(np.float16)
+    if tokens_tower is not None:
+        arrays["tokens_tower"] = tokens_tower
+    temporary = path.with_name(path.name + ".tmp.npz")
+    np.savez(temporary, **arrays)
+    temporary.replace(path)
 
 
 def _json_default(value: Any) -> Any:
@@ -698,6 +806,11 @@ def main() -> None:
     parser.add_argument("--centroid-train-per-class", type=int, default=50)
     parser.add_argument("--centroid-val-per-class", type=int, default=50)
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument(
+        "--save-features",
+        action="store_true",
+        help="also write geometry_features.npz and centroid_correct.json (geometry_stats.py)",
+    )
     args = parser.parse_args()
     from likelihood_suite import CaptionScorer
 
@@ -710,7 +823,12 @@ def main() -> None:
         start = time.time()
         if task == "geometry":
             result = run_geometry(
-                scorer, args.coco1000, args.limit, args.tokens_per_image, args.foscttm_layers
+                scorer,
+                args.coco1000,
+                args.limit,
+                args.tokens_per_image,
+                args.foscttm_layers,
+                args.output_dir / "geometry_features.npz" if args.save_features else None,
             )
             name = "geometry.json"
         else:
@@ -721,6 +839,7 @@ def main() -> None:
                 args.centroid_val_per_class,
                 args.batch_size,
                 args.limit,
+                args.output_dir / "centroid_correct.json" if args.save_features else None,
             )
             name = "centroid_probe.json"
         result["checkpoint"] = str(args.checkpoint.resolve())

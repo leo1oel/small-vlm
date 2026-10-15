@@ -13,6 +13,7 @@ Older scripts were removed in the 2026-10-10 cleanup; recover them with `git sho
 - The current launchers (every one a spec names, and those [docs/clusters/data.md](../docs/clusters/data.md#launchers-that-still-hard-code-tillicum) lists as converted) take every path from the profile and carry only cluster-neutral `#SBATCH` lines; older ones still target Tillicum (account `video`) and fix their output roots under `/gpfs/scrubbed/jiawei/`.
     For a new campaign, copy a current launcher and give it its own root under `$VLM_RUNS_ROOT`.
 - Launchers activate `VLM_VENV` (on Tillicum `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`).
+- `analysis_job.slurm <output dir> <script.py> [args]` runs one analysis script of this directory with provenance; it requests no GPU itself, so `submit.sh eval` gives it a MIG slice and `submit.sh api` none.
 
 ## Experiment registry
 
@@ -42,16 +43,19 @@ On another cluster, `fetch_azure_assets.py` downloads the ARM-E Stage-1 checkpoi
 ## Evaluation
 
 - The campaign suite, one command per checkpoint ([docs/evaluation-harnesses.md](../docs/evaluation-harnesses.md#the-campaign-suite)): `eval_tier_a.sh` submits `eval_tier_a.slurm` (COCO-1000, ReCap-256, `likelihood_suite.py`, `geometry_eval.py`, CAPEval captions), the judge and the `eval_stats.py` summary, and optionally `eval_imagenet_attentive_probe.slurm`; `eval_tier_b.sh` runs `s2_bench_eval.slurm` under three image conditions after the `train_sft_probe.slurm` instruct probe, in the env `build_eval_venv.slurm` builds; `materialize_eval_sets.py` builds the POPE and SugarCrepe sets and caches the benchmark datasets; `eval_stats.py compare` and `decide` give paired intervals and the seed rule.
+    `teacher_geometry.py` puts a frozen vision teacher's COCO-1000 features against the base language model's caption states in the same format, for N3's teacher row.
+    `geometry_eval.py --save-features` also keeps each image's pooled states and sampled rows, from which `geometry_stats.py` gives image-bootstrap intervals and paired arm differences of the N3 and PT5 measures.
 - CAPEval: `eval_capeval_caption.py` writes captions and `eval_capeval_judge.py` scores them (`eval_capeval_*.slurm`; `diagnose_capeval_pair.py` compares two runs).
 - COCO-1000 held-out captions: `paper_heldout_score.py` / `paper_heldout_eval.py` (`paper_heldout_eval.slurm`); `paper_heldout_eval.py materialize` builds the evaluation set, which the launchers read from `$VLM_COCO1000` (on Tillicum `artifacts/paper-heldout-20261002-coco-val1000` in the main checkout); `materialize_coco_caption_eval_set.py` builds the older 128-image Karpathy-test NLL set.
 - Recaption and grounding: `eval_recap_caption.py`, `final_caption_grounding_eval.slurm`, `e1234_caption_eval.slurm`.
-- Caption eval sets from the training shards: `materialize_caption_eval_set.py` (the read-shock control's 256-image `evalset-recap256`, [docs/clusters/data.md](../docs/clusters/data.md#evaluation-data)).
+- Caption eval sets from the training shards: `materialize_caption_eval_set.py` (the read-shock control's 256-image `evalset-recap256`, [docs/clusters/data.md](../docs/clusters/data.md#evaluation-data)); `stream_heldout.py` replays energon's sample order to list the samples a training stream reads, so a set can leave them out.
+- Per-token image gain of a teacher and a native model's per-token deficit (N6): `token_image_gain.py`.
 - Retrieval and probes: `coco_karpathy_retrieval_probe.py`, `ade20k_vision_distill_probe.py`, `imagenet_*_probe.py`, `mmvp_native_fusion_window.py`.
 - Benchmarks through lmms-eval: `s2_bench_eval.slurm`, `run_lmms_eval.py`, `s2_collect.py`.
 
 ## Training campaign
 
-`campaign.py` launches every arm of the native-VLM training campaign by arm, model size and seed (`list`, `show`, `submit`, `portal`, `preflight`, `bench-summary`) through `train_campaign.slurm` and `train_campaign.py`, with multi-node slices started by `torchrun_slurm.sh`; `campaign_preflight.slurm` checks a cluster against the plan's hardware, `portal_init.py` writes PORTAL initial weights and `campaign_init_state.py` the N2 cross-wired ones.
+`campaign.py` launches every arm of the native-VLM training campaign by arm, model size and seed (`list`, `show`, `submit`, `portal`, `preflight`, `bench-summary`) through `train_campaign.slurm` and `train_campaign.py`, with multi-node slices started by `torchrun_slurm.sh`; `campaign_preflight.slurm` checks a cluster against the plan's hardware, `portal_init.py` writes PORTAL initial weights and `campaign_init_state.py` the N2 cross-wired ones; `campaign_step0.slurm` (`save_step0.py`) writes an arm's step-0 model, `checkpoint-0`, through its training entry without training, for the PT1/PT2 step-0 tests.
 [docs/campaign-training.md](../docs/campaign-training.md) has the command of each arm.
 
 ## Other launchers
@@ -65,4 +69,6 @@ Each one names its Hydra config with `-cn`, so `grep -l <config> devtools/*.slur
 - `benchmark_*.py` / `.slurm` time the reader and SDPA variants; `benchmark_training_throughput.slurm` times (and with `BENCH_PROFILE` profiles) real Stage-2 training steps, see [docs/training-throughput.md](../docs/training-throughput.md).
 - `caption_*.py`, `e2_*`–`e7_*`, `reader_*`, `region_key_read_audit.py`, and `retention_projection_audit.py` are mechanism probes of trained caption checkpoints.
     `attention_bridge_common.py` and `caption_gradient_geometry.py` hold the shared backbone-replay helpers they import.
+    `handoff_protocol.py` holds E5's ImageNet handoff protocol (the 100 x 20 images, the shared NaFlex preprocessing, the held-out centroid probe) that `reader_handoff_audit.py` runs.
+    `caption_attention_cuts.py` applies E6's text-to-image attention cuts (prefix, suffix, sliding windows, single layers) to any image set with caption-token NLL, and `cuts_stats.py` gives their intervals and N4's encoding-vs-reading overlay.
 - `lint.py` is the CI lint gate (`make lint`).
