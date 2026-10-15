@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-e11-factorial-0p6b
 title: "[P1a] E1.1 0.6B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-10
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-10-2026-10-14-p1a-e11-factorial-0p6b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 0b42da3877cccc7e6d3770793d2fc101b8dbf217
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -131,11 +131,19 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
-### Native prequeue on Merlin (2026-10-15)
+### Current approval and launch status (2026-10-15)
+
+The captain approved shared-FFN head `0b42da3877cccc7e6d3770793d2fc101b8dbf217` in [comment 6200650740](https://github.com/leo1oel/small-vlm/pull/50#issuecomment-6200650740). A live `sync --no-linear --no-wandb` recorded this head as `commit:` and moved the spec to `approved`; `jobs:` remains empty. The [approval audit](setup/evidence/reapproval-20261015T1951Z.json) records the exact approval, label observation and source-change explanation.
+
+Before submission, Smoke 2 and Smoke 4 must actually pass; Smoke 6 has passed. The captain also requires one job to diagnose the earlier identity failure before the full batch. No allocation will be prequeued to wait for those dependencies. The old `e9093bb` approval, `a17700a` launch checkout, a01 manifests and preparation/release controllers are historical only and must not be launched or released. A new source chain and the original launch smoke are still required for the approved shared-FFN source; no new launch checkout, gate or job has been created.
+
+The captain accepted the verified NAS-to-local route in [PR41 comment 6200600342](https://github.com/leo1oel/small-vlm/pull/41#issuecomment-6200600342) and [PR43 comment 6200600898](https://github.com/leo1oel/small-vlm/pull/43#issuecomment-6200600898). The operator's pending choice between temporary NAS fallback and waiting for HDFS has not yet been answered. That storage choice is separate from the captain's scientific approval; neither a failed HDFS mirror nor elapsed time is treated as consent. No data was deleted or transfer restarted during this approval update.
+
+### Historical native prequeue on Merlin (2026-10-15)
 
 The operator explicitly authorized prequeueing all ten independent four-GPU jobs before Smoke 1 and Smoke 2 finish. This is allocation and preparation only: actual training is gated on their passing results, the required hardware facts, and recorded approval. For this task, Smoke 2 passing is Phase-0 external validation; a separate throughput benchmark is not a prerequisite. Data uses the operator-selected NAS-to-node-local route while retaining the canonical shards, order, seeds and slice shape.
 
-Submitted 06:19:57–06:20:35 UTC from immutable checkout `small-vlm-launch-pr50-a01` at `a17700a74f879da9e98feab2c40e15369a45d6a1`; recorded approval is `e9093bb7608de0bfc606823f13f3ac1d50045199`. Each job requested one node, 4 H100s, 32 CPUs and 500 GiB. All ten were queued on the first platform check. The 14:25:30–37 UTC [platform snapshot](setup/evidence/release-wait-failures/platform-20261015T142530Z.json) confirms all ten are now terminal: six failed and four killed, **zero active PR50 allocations and no training started**. The retained `status: running` records the submitted campaign lifecycle; it does not indicate active allocations or scientific progress. Release and retries remain held. Exact manifest commands, bounded waits, release-gate schema and known-fault refusal are in [native-prequeue.md](setup/native-prequeue.md).
+Submitted 06:19:57–06:20:35 UTC from immutable checkout `small-vlm-launch-pr50-a01` at `a17700a74f879da9e98feab2c40e15369a45d6a1`; recorded approval is `e9093bb7608de0bfc606823f13f3ac1d50045199`. Each job requested one node, 4 H100s, 32 CPUs and 500 GiB. All ten were queued on the first platform check. The 14:25:30–37 UTC [platform snapshot](setup/evidence/release-wait-failures/platform-20261015T142530Z.json) confirms all ten are now terminal: six failed and four killed, **zero active PR50 allocations and no training started**. At that observation, `status: running` recorded the submitted campaign lifecycle; it did not indicate active allocations or scientific progress. The old jobs have since moved out of `jobs:` and the replacement source is approved above. Release and retries remain held. Exact manifest commands, bounded waits, release-gate schema and known-fault refusal are in [native-prequeue.md](setup/native-prequeue.md).
 
 | Arm / seed | Native job         | First observed state | Platform state at 14:25 UTC                               |
 | ---------- | ------------------ | -------------------- | --------------------------------------------------------- |
@@ -189,6 +197,8 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 Filled at the results stage.
 
 ## Log
+
+- 2026-10-15 19:51 UTC: observed the new shared-FFN approval in comment 6200650740 and the captain's NAS acceptance on PR41/43. Synced only this PR's metadata to `approved`, with recorded commit `0b42da3877cccc7e6d3770793d2fc101b8dbf217`; no jobs, gates, source checkouts, GPU/API runs or data transfers were created. Smoke 2/4, the requested single-job identity diagnosis, the new-source launch smoke and the operator's pending storage choice remain explicit prerequisites. Old a01 launches remain forbidden. [Evidence](setup/evidence/reapproval-20261015T1951Z.json).
 
 - 2026-10-15: back to `proposed`, `commit:` cleared. The captain asked on 2026-10-15 to match FFN capacity between the native and ARM-E tower arms: X-none and X-dist now set `model.arm_e_shared_ffn: true`, so the tower runs the language model's FFN instead of a private copy (264.2M fewer trainable parameters per tower arm; Design, Arms). This is a config change after approval, so the approval of `e9093bb` no longer holds and nothing may launch from it; the PR needs a new approval of its new head. The ten jobs submitted at that approval (`49a57f74369dfa00`, `674910a802a60b39`, `a2c2e3a8e1492e20`, `39f3202b980f574d`, `f94e0318e38d42b9`, `b245a8a654061dc6`, `8f776d00dd04ac4d`, `38817cce35bedb75`, `58524a6b9e571703`, `369b3108fb3ad022`) are all terminal without training (Run) and left `jobs:`.
 

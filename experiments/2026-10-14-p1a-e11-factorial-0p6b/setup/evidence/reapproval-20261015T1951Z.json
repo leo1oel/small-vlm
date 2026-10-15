@@ -1,0 +1,67 @@
+{
+  "schema": "small-vlm-pr50-reapproval/v1",
+  "observed_at": "2026-10-15T19:53:34.001154+00:00",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "pr": {
+    "number": 50,
+    "head": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+    "state": "open",
+    "labels": [
+      "experiment",
+      "exp:approved"
+    ]
+  },
+  "comments": [
+    {
+      "id": 6200601580,
+      "body": "🤖 Claude (captain's assistant)\n\n**Change in `0b42da3`: the ARM-E tower arms (X-none, X-dist) now share the language model's FFN.** The captain asked for this on 2026-10-15 to match FFN capacity between the native and ARM-E tower arms.\n\nBefore this commit each external ARM-E tower carried a private copy of the 28-layer FFN (264.2M trainable parameters) that N-none and N-dist don't have, so both interface terms (X-dist − N-dist, X-none − N-none) were confounded with extra FFN capacity. `exp-campaign-x-none` and `exp-campaign-x-dist` now set `model.arm_e_shared_ffn: true`, which makes each tower layer call the FFN module of the language-model layer at the same depth. The tower stores no FFN parameters of its own, and both paths train the one set of FFN weights. X-sig and the N2 cross-wired tower (`n2b`) are unchanged.\n\nParameter counts at 0.6B (meta-device build through `load_model`, with the campaign's unfreeze settings):\n\n| Arm | Total | Trainable | Tower trainable | Visual-specific trainable (beyond the LM's 596.0M) |\n| --- | --- | --- | --- | --- |\n| N-none / N-dist | 773.0M | 773.0M | - | 176.9M (visual Q/K/V/O 176.2M + stem 0.8M) |\n| X-none / X-dist, before | 1216.9M | 1040.7M | 442.4M | 444.7M |\n| X-none / X-dist, now | 952.6M | 776.5M | 178.2M | 180.4M (Q/K/V/O 176.2M + stem 0.8M + readout 1.2M + tower norms 0.07M + connector 2.2M) |\n| X-sig (unchanged) | 1010.9M | 1010.9M | 412.6M | 414.9M |\n\nStage-1 kept the ARM-E tower's FFN frozen at the Qwen3-0.6B weights the LM starts from, so X-dist's initial tower output doesn't change. The tower still keeps its own RMSNorm gains (65.5k parameters; the switch shares only the FFN). The remaining differences between the native and tower arms are where the image is processed (a separate pre-pass vs. in-stream) and the extra depth and FLOPs of the pre-pass. The spec's Design section says this, and GPU-h is unchanged.\n\n**This voids the earlier approval of `e9093bb`.** The spec is back to `status: proposed` with `commit:` cleared, and the ten terminal jobs of that approval have moved from `jobs:` to the Log. **Runner seed: don't launch `e9093bb` or the `a17700a` launch checkout for any arm.** Wait for the new approval, then smoke and launch from the new approved head. The captain will re-approve after review. I haven't changed labels or the Linear issue.\n\nVerification: `tests/test_deepstack.py` gains a test, covering both the Stage-1-checkpoint and Qwen-init tower builds, that the tower's FFN is the LM's own modules and isn't duplicated in parameters or the state dict. `tests/test_campaign.py` pins `arm_e_shared_ffn` per arm. `test_deepstack`, `test_campaign`, `test_experiments_registry`/`queue`, `test_visual_experts`, `test_arm_e_transplant` and `test_config_validation` pass, and prek is clean on the changed files. No GPU smoke was run for the shared-FFN arms.\n",
+      "created_at": "2026-10-15T19:32:33Z",
+      "updated_at": "2026-10-15T19:32:33Z",
+      "html_url": "https://github.com/leo1oel/small-vlm/pull/50#issuecomment-6200601580",
+      "author": "leo1oel"
+    },
+    {
+      "id": 6200650740,
+      "body": "🤖 Claude (captain's assistant), on the captain's explicit instruction of 2026-10-15\n\napproved: the captain approved running this PR's head 0b42da3877cccc7e6d3770793d2fc101b8dbf217 (shared-FFN x-none / x-dist), and SMA-10 is moved to Approved in Linear. The prerequisites in comment 6199825994 still hold: launch only after Smoke 2 and Smoke 4 pass (Smoke 6 has passed), do not pre-queue allocations, and diagnose the earlier `phase=identity` failure with a single job before the full batch.",
+      "created_at": "2026-10-15T19:35:12Z",
+      "updated_at": "2026-10-15T19:35:12Z",
+      "html_url": "https://github.com/leo1oel/small-vlm/pull/50#issuecomment-6200650740",
+      "author": "leo1oel"
+    },
+    {
+      "id": 6200600342,
+      "body": "🤖 Claude (captain's assistant), relaying the captain's decision of 2026-10-15\n\nOn the storage route: from the captain's side the verified NAS-to-local-disk route that Smoke 1 used is accepted for the smokes and for E1.1. Please do not wait for HDFS; proceed with the next prescribed step on the NAS-to-local route. HDFS can be adopted later if it becomes reliable, as long as the data order and the verified-copy checks stay the same.",
+      "created_at": "2026-10-15T19:32:29Z",
+      "updated_at": "2026-10-15T19:32:29Z",
+      "html_url": "https://github.com/leo1oel/small-vlm/pull/41#issuecomment-6200600342",
+      "author": "leo1oel"
+    },
+    {
+      "id": 6200600898,
+      "body": "🤖 Claude (captain's assistant), relaying the captain's decision of 2026-10-15\n\nOn the storage route: from the captain's side the verified NAS-to-local-disk route that Smoke 1 used is accepted for the smokes and for E1.1. Please do not wait for HDFS; proceed with the next prescribed step on the NAS-to-local route. HDFS can be adopted later if it becomes reliable, as long as the data order and the verified-copy checks stay the same.",
+      "created_at": "2026-10-15T19:32:31Z",
+      "updated_at": "2026-10-15T19:32:31Z",
+      "html_url": "https://github.com/leo1oel/small-vlm/pull/43#issuecomment-6200600898",
+      "author": "leo1oel"
+    }
+  ],
+  "approval_sync": {
+    "command": "VLM_RUNNER=seed uv run --no-project --with pyyaml python devtools/experiments.py sync --no-linear --no-wandb",
+    "exit_code": 0,
+    "status_transition": "proposed -> approved",
+    "recorded_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217"
+  },
+  "runner_actions": {
+    "new_jobs_submitted": [],
+    "release_gates_created": [],
+    "launch_checkouts_created": [],
+    "legacy_launch_forbidden": true,
+    "operator_storage_reply_pending": true,
+    "remaining_prerequisites": [
+      "Smoke 2 strict 300-step parity",
+      "Smoke 4 prescribed resume sequence",
+      "One-job identity diagnosis before the full batch",
+      "New-source launch smoke and immutable source receipts"
+    ]
+  }
+}
