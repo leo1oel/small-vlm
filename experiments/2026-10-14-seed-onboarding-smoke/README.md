@@ -23,7 +23,7 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 1 train job x 4 GPUs x under 45 min, 1 eval job x 1 GPU x under 90 min, 1 judge job without GPU; about 4 GPU-hours with the pre-launch smoke
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: "69753752c1ccc42e", arm: control, kind: train}
+  - {id: "4d8253a5de242374", arm: control, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -116,6 +116,8 @@ Setup checks and the required pre-launch smoke (job ids and evidence):
 - Verified storage and first training failure (observed 2026-10-15 14:25 UTC): the NAS download finished at **07:52:10 UTC**, with **705 shards / 2,116 files / 575,135,408,302 bytes** verified. Completion receipt SHA256 `309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694`. The a01 worker copied and verified the full corpus on local disk in **3,769.3 seconds (152.6 MB/s)**, with 1,223,742,115,840 bytes free afterwards. This is measured copy time, not a separate benchmark. [Data/failure evidence](setup/evidence/train-precheck-local-a01/failure-and-data.json).
 - Smoke 1 allocation `69753752c1ccc42e` then failed at **09:03:32 UTC**, exit 1; [native state](setup/evidence/train-precheck-local-a01/platform-latest.json) is failed. Original command `bash "$REPO/devtools/train_precision_control.slurm" control fp32 smoke` reached the first model forward, where rank 2 raised `ImportError: .../worker/triton-cache/.../cuda_utils.cpython-313-x86_64-linux-gnu.so: cannot read file data: No such file or directory`. Only checkpoint-0 exists; checkpoint-4, four-image evaluation/judge and the full 300-step run are absent. The observed failure is loading a compiled library from NAS; a transient visibility or shared-cache race is plausible but not established. Preserve a01 output. The necessary a02 change moves compilation/temp directories to job-specific worker-local storage; it does not change the approved core, dataset, ranks, seeds, token budget or gates. No repeat of the passed optional compatibility/egress checks is planned.
 
+- Native retry a02 submitted at **2026-10-15 14:41:32 UTC**: **`4d8253a5de242374`**, one worker / four H100s / 32 CPUs / 512000 MiB. [Submission](setup/evidence/smoke1-local-allocation-a02/submission.json). Frozen launch HEAD `1bc1637e464ea0a835fafa54a9d5ed2c86790cf8`, recorded reviewed head `1453f6177b06bf697fd069a79de1601b376ca907`, scientific core `54d535b` unchanged. The exact YAML SHA256 is `c19965e3a1427ca5c84f0c9e1ca43d43d570913bb3c9a7b58b8fda757f4f9e8f`. Precheck/eval output is `$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-smoke-a02`; full output is the `output_root` above. No previous receipts/checkpoints were overwritten. This is submission only; actual steps and gates remain to be observed.
+
 ## Expected outputs
 
 - Checkpoints: `<output_root>/control/fp32/full/checkpoint-0` (milestone) and `checkpoint-300`.
@@ -141,6 +143,8 @@ Filled at the results stage.
 Lead with pass or fail per item of the evaluation plan, then the cluster facts table, then the training and evaluation numbers beside Tillicum's.
 
 ## Log
+
+- 2026-10-15 14:41:32 UTC: submitted a02 `4d8253a5de242374` from immutable HEAD `1bc1637e464ea0a835fafa54a9d5ed2c86790cf8`. Replaced the failed a01 native ID in `jobs:`; a01 `69753752c1ccc42e` and checkpoint-0 remain preserved. Moved compilation/temp files to node-local per-job paths, kept all training shape and pass criteria unchanged, and prepared separate immutable eval/judge/full checkouts at the same HEAD. Eval/judge/full have not been released.
 
 - 2026-10-15 14:39 UTC: prepared a02 with node-local compilation/temp paths and distinct precheck/full output roots. `sync --no-linear --no-wandb` reported no lifecycle change for this already-running native experiment; recorded the reviewed retry setup head `1453f6177b06bf697fd069a79de1601b376ca907` as `commit:` manually. The approval comment's scientific core `54d535b` is unchanged; the allowed-path diff is empty. The earlier a01 recorded head remains `c668a0fd8e333994df15408f0cf0d13692658f46`. Submission is recorded separately only after a native receipt exists.
 
