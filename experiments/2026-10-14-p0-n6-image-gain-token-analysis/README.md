@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n6-image-gain-token-analysis
 title: "[P0] N6 first test: where the native model's per-token deficit sits relative to the encoder's image gain"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-18
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-18-2026-10-14-p0-n6-image-gain-token-analysis
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: de8ba997d4428b3cd4dbe0dc01f1ad5091ca6fa3
 config: none (existing checkpoints)
 launcher: experiments/2026-10-14-p0-n6-image-gain-token-analysis/run.sh (devtools/stream_heldout.py, materialize_caption_eval_set.py, token_image_gain.py score / summarize)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
