@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-portal-step0-tests
 title: "[P0] PT1/PT2 step-0 tests: PORTAL connectors and the native K/V moment match"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-16
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-16-2026-10-14-p0-portal-step0-tests
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 3a56fdf14eea24cb4fa75a6e6be6702e78699a96
 config: the E1.1 0.6B arm configs at step 0 (exp-campaign-x-sig, -x-dist, -x-none, -n-dist, -n-none), with and without PORTAL init
 launcher: experiments/2026-10-14-p0-portal-step0-tests/run.sh (devtools/campaign.py portal, campaign_step0.slurm, read_shock_score.py, geometry_eval.py, then summarize.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
