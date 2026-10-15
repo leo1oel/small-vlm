@@ -32,8 +32,11 @@ pass must report actual response model `gpt-5.4-2026-03-05`; labels cannot subst
 for that response metadata. Judge `WORKERS=8` and default API/output retry behavior
 are unchanged; the native adapter never retries an allocation or original command.
 
-Planned frozen checkout: `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke6-a01`.
-This directory has not been created by this preparation.
+Frozen checkout: `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke6-a01`,
+created and verified clean at `4b3bd2775088da3b52d9a2690f60ba07f8a36655` after actual
+approval sync recorded `3a9d8380b92228c7ff02c8e0c9fac639c8b44234`. The approval audit
+is `setup/evidence/approval-sync.json`, SHA256
+`2b809114de9b77c845f109a1508018e4d4207950753591ef601f848ea60334ba`.
 Let `SCRATCH=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed` and
 `ID=2026-10-14-seed-smoke-judge`:
 
@@ -63,6 +66,16 @@ No job waits for a predecessor; the only receipt propagation wait is at most 30 
 for that job's own real submission ID. The controller remains root-owned and is not
 part of this preparation; do not directly submit YAMLs without its gate/one-attempt
 checks. Never submit against an uncommitted or mutable checkout.
+
+The independently reviewed root controller is now saved in
+`controllers/small-vlm-smoke6-a01.py`, SHA256
+`c710afe6ec929d0c7f9f6d084a12e51f6b27586792b128ed4a3795303393a23e`.
+It has not been executed. `publish` requires actual Smoke 1 setup, full300 and
+full100 completion and publishes the complete gate once. `submit <mode>` invokes
+the frozen mode validator, rejects existing attempt/output receipts, then submits
+exactly that manifest once. Copy the reviewed controller outside the frozen tree
+and verify its hash before use. Missing evidence is not a reason to execute it as
+a test. No future completion hashes, gates or submissions are prepared in advance.
 
 The root gate is JSON with the following required fields (all paths absolute):
 
