@@ -70,7 +70,7 @@ After approval, from the launch checkout (runbook step 11):
 ```bash
 ID=2026-10-14-seed-smoke-judge; ROOT=$VLM_RUNS_ROOT/$ID; export VLM_LOG_DIR=$ROOT/logs
 FIXED=$(CAPTIONS=$PWD/experiments/$ID/results/tillicum-default-levers/capeval-captions.json MODEL_NAME=$ID-fixed-captions \
-  OUTPUT_DIR=$ROOT/fixed-captions PASSES=3 devtools/submit.sh api --parsable --time=01:30:00 devtools/eval_capeval_judge.slurm)
+  OUTPUT_DIR=$ROOT/fixed-captions LIMIT=100 PASSES=3 devtools/submit.sh api --parsable --time=01:30:00 devtools/eval_capeval_judge.slurm)
 echo "  - {id: $FIXED, arm: fixed-captions, kind: judge}"
 CKPT=$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke/control/fp32/full/checkpoint-300   # Smoke 1's
 LIMIT=100 devtools/eval_tier_a.sh "$CKPT" "$ROOT/tier-a" --name $ID-tier-a --time=01:30:00
@@ -121,6 +121,13 @@ There is no checkpoint to return.
 
 Smoke check before approval (job id and what it showed):
 
+Native Merlin preparation (2026-10-16; **not submitted**): [native contract](setup/native-smoke6.md).
+Six invocation manifests preserve the five-image/one-pass check, fixed 100-caption/three-pass arm,
+two separate single-GPU tier-A jobs (100 items, 2048-token MATH captions), three-pass tier-A judge,
+and CPU summary. Actual Smoke 1 setup evidence gates the judge check; the tier-A arm additionally
+requires its real checkpoint-300 and first-100 COCO baseline. No passed gates or job IDs are created.
+The copied cluster profile/page are the runbook's allowed setup addition; approved core is unchanged.
+
 ## Expected outputs
 
 - `$ROOT/fixed-captions/pass-{1,2,3}/`, collected into `results/fixed-captions/` (each pass's `verdicts.jsonl`, metrics and metadata), and `results/fixed-captions/agreement.json`: images, failed images, items, C, P and the response model of each pass and of Tillicum's, and the share of checklist items with the same verdict for every pair.
@@ -146,3 +153,5 @@ Filled at the results stage: pass or fail per item, the table of C and P per fix
 
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 6 of the seed onboarding series; Tillicum's evaluation of the step-300 default-levers checkpoint collected into `results/tillicum-default-levers/`, and the agreement snippet checked on it (agreement 1.0 against itself, and against a `verdicts.jsonl` written from it by `eval_capeval_judge.py`'s writer).
 - 2026-10-14: rebased onto `main` at `6b8e06b` before approval, to use the one-command tier-A evaluation and the three-pass judge launcher.
+
+- 2026-10-16: prepared native Merlin adapters only. Added the missing `LIMIT=100` to the fixed-caption Run command: the approved Design requires 100 captions, while the unchanged judge guard defaults to 300 without this argument. This preserves the specified input/count and the original guard. Tier-A captions remain 2048 tokens; both three-pass judges remain separate from Smoke 1's 1024-token/single-pass evaluation. No approval sync, remote checkout, submission, API call or passing result is claimed.
