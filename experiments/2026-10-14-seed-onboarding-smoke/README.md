@@ -144,6 +144,8 @@ Lead with pass or fail per item of the evaluation plan, then the cluster facts t
 
 ## Log
 
+- 2026-10-15 15:10 UTC: prepared the prescribed 100-image evaluation and judge as separate native jobs ([launch protocol](setup/full-eval.md)), gated by the actual successful a02 checkpoint-300 and hash-bound receipts. Static review preserves original launchers, 1024-token/MATH-SDPA settings and 1-GPU evaluation / CPU judge shapes. These files do not alter the running allocation or frozen four-image helpers; neither full evaluation nor judge has been submitted.
+
 - 2026-10-15 14:41:32 UTC: submitted a02 `4d8253a5de242374` from immutable HEAD `1bc1637e464ea0a835fafa54a9d5ed2c86790cf8`. Replaced the failed a01 native ID in `jobs:`; a01 `69753752c1ccc42e` and checkpoint-0 remain preserved. Moved compilation/temp files to node-local per-job paths, kept all training shape and pass criteria unchanged, and prepared separate immutable eval/judge/full checkouts at the same HEAD. Eval/judge/full have not been released.
 
 - 2026-10-15 14:39 UTC: prepared a02 with node-local compilation/temp paths and distinct precheck/full output roots. `sync --no-linear --no-wandb` reported no lifecycle change for this already-running native experiment; recorded the reviewed retry setup head `1453f6177b06bf697fd069a79de1601b376ca907` as `commit:` manually. The approval comment's scientific core `54d535b` is unchanged; the allowed-path diff is empty. The earlier a01 recorded head remains `c668a0fd8e333994df15408f0cf0d13692658f46`. Submission is recorded separately only after a native receipt exists.
