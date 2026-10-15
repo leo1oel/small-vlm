@@ -64,6 +64,32 @@ def files(path):
     return {str(p.relative_to(path)): sha(p) for p in paths}
 
 
+def numeric_training_row(text):
+    """Accept the pinned Transformers callback's finite numeric display strings."""
+    row = ast.literal_eval(text)
+    if not isinstance(row, dict) or "loss" not in row:
+        raise RuntimeError("invalid numeric training log")
+    converted = {}
+    for key, value in row.items():
+        if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", key):
+            raise RuntimeError("invalid numeric training log")
+        if isinstance(value, str):
+            if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", value):
+                raise RuntimeError("nonfinite or nonnumeric training log")
+            value = float(value)
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise RuntimeError("nonfinite or nonnumeric training log")
+        converted[key] = value
+    return converted, isinstance(row["loss"], str)
+
+
+def console_loss_matches(logged_loss, state_loss, display_string):
+    # Transformers 5.19.0 ProgressCallback/PrinterCallback renders float values
+    # with .4g. Scientific comparisons continue to use full trainer_state values.
+    expected = float(f"{state_loss:.4g}") if display_string else state_loss
+    return logged_loss == expected
+
+
 def main():
     repo, scratch = Path(os.environ["REPO"]), Path(os.environ["VLM_SCRATCH"])
     setup = repo / "experiments" / EXPERIMENT / "setup"
@@ -124,6 +150,7 @@ def main():
         began = time.time(); end = min(began + seconds, deadline - 60)
         env = dict(os.environ); env.update(extra or {})
         lines = queue.Queue()
+        child_exit = None  # Never report a preceding preparation child's exit for this invocation.
         active = subprocess.Popen(command, cwd=repo, env=env, stdout=subprocess.PIPE,
                                   stderr=subprocess.STDOUT, start_new_session=True)
         process = active
@@ -137,6 +164,7 @@ def main():
                 lines.put(None)
         reader = threading.Thread(target=pump, daemon=True); reader.start()
         done, suppressed, progress, losses, kill_sent = False, 0, set(), [], False
+        loss_display_strings = []
         with (worker / log).open("x") as output:
             try:
                 while not done or process.poll() is None:
@@ -164,16 +192,12 @@ def main():
                         # Suppress arbitrary library/API exception text and all secret values.
                         match = re.search(r"\{'loss': [^}]*\}", line)
                         if match:
-                            row = ast.literal_eval(match[0])
+                            row, display_string = numeric_training_row(match[0])
                             keys = ("loss", "grad_norm", "learning_rate", "epoch", "total_flos",
                                     "samples_seen", "samples_seen_session", "num_input_tokens_seen")
                             safe = {k: row[k] for k in keys if k in row and isinstance(row[k], (int, float))}
-                            if ("loss" not in safe or any(not math.isfinite(v) for v in safe.values())
-                                    or any(not isinstance(k, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", k)
-                                           or not isinstance(v, (int, float)) or not math.isfinite(v)
-                                           for k, v in row.items())):
-                                raise RuntimeError("nonfinite or nonnumeric training log")
                             losses.append(safe)
+                            loss_display_strings.append(display_string)
                             output.write(match[0] + "\n")  # Original validated dictionary text, not reconstructed.
                         plain = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", line)
                         bar = re.fullmatch(r"\s*\d{1,3}%\|[ 0-9#\u2580-\u259f.]*\|\s*(\d+)\s*/\s*22667\s*"
@@ -234,9 +258,10 @@ def main():
                       "first_logged_step": loaded + 1 if losses else None,
                       "first_progress_update": min((s for s in progress if s > loaded), default=None),
                       "loss_records": losses, "progress_steps": sorted(progress),
+                      "loss_display_strings": loss_display_strings,
                       "child_exit_code": child_exit, "intentional_kill": kill_sent,
                       "suppressed_unstructured_lines": suppressed,
-                      "log_policy": "validated original numeric dictionaries and tqdm text retained verbatim"}
+                      "log_policy": "finite numeric values/display strings validated; original dictionaries and tqdm retained verbatim"}
             write(worker / "training-trace.json", record)
             return record
         if child_exit not in allowed:
@@ -534,7 +559,8 @@ def main():
             phase = "checkpoint"
             ckpt, state, hashes = checkpoint(target)
             if (len(trace["loss_records"]) != target - loaded or trace["first_progress_update"] != loaded + 1
-                    or any(trace["loss_records"][i]["loss"] != row["loss"] for i, row in enumerate(
+                    or any(not console_loss_matches(trace["loss_records"][i]["loss"], row["loss"],
+                                                    trace["loss_display_strings"][i]) for i, row in enumerate(
                         [r for r in state["log_history"] if "loss" in r and loaded < r["step"] <= target]))):
                 raise RuntimeError("original log did not begin at the expected resumed optimizer step")
             result = {"status": "completed", "global_step": target, "world_size": 4,
