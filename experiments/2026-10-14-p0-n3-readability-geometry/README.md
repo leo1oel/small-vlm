@@ -3,7 +3,7 @@ id: 2026-10-14-p0-n3-readability-geometry
 title: "[P0] N3 Readability geometry (CKA, mutual k-NN, FOSCTTM) on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
 status: proposed
-owner: firstmate (svlm-campaign-linear)
+owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Does cross-modal CKA between image representations and the language model's caption states at the reading layers predict each arm's image-use gap better than its ImageNet probe accuracy?
@@ -15,12 +15,12 @@ branch: exp/sma-14-2026-10-14-p0-n3-readability-geometry
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: none (existing checkpoints and frozen teachers)
-launcher: geometry script from svlm-campaign-eval-code (TBD-in-code)
+launcher: experiments/2026-10-14-p0-n3-readability-geometry/run.sh (devtools/geometry_eval.py, read_shock_score.py, teacher_geometry.py, then geometry_stats.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-n3-readability-geometry
-gpu_budget: 3-5 MIG-h
+gpu_budget: 14 MIG jobs of 5-20 min (6 geometry + probe, 6 ReCap-256 scorings, 2 teacher passes), about 3 MIG-h at the limits, under 0.5 H200-equivalent hours, plus one CPU job
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -36,9 +36,9 @@ wandb:
 # [P0] N3 Readability geometry (CKA, mutual k-NN, FOSCTTM) on fp32 checkpoints
 
 **Phase 0, approved in the design report's section 14 (decision 1).**
-Analysis only: no training, existing checkpoints, MIG slices and judge API calls.
-Runs on Tillicum (runner `tillicum`), short `--qos=debug` jobs on `gpu-h200-mig`.
-Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+Analysis only: no training, existing checkpoints and a frozen teacher, forward-only MIG jobs and one CPU job.
+Runs on Tillicum (runner `tillicum`), `gpu-h200-mig` slices under QoS `normal`.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (section 8, N3); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
 
 ## Question and hypothesis
 
@@ -50,70 +50,90 @@ It also ranks SigLIP2 (language-aligned) against DINOv3 (self-supervised) as dis
 
 ### Units
 
-| Representation                           | Source                                                                   | Pooled states compared with                         |
-| ---------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------- |
-| native image rows, every layer           | fp32 control, fp32 conditional, fp32 direct CE and CE + distill          | the same model's pooled caption states, every layer |
-| external tower outputs (after connector) | external ARM-E, external SigLIP2                                         | the same model's pooled caption states              |
-| teacher features                         | SigLIP2-so400m-naflex (pinned), DINOv3 if its gated weights are obtained | Qwen3-0.6B caption states (text-only forward)       |
+| Representation                                                                                   | Source                                                                                                          | Compared with                                                   |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| native image rows, every layer (pooled per image)                                                | `control`, `conditional`, `direct-ce`, `direct-distill`                                                         | the same model's text-only caption states, every layer (pooled) |
+| external image rows after the connector, every layer, and the tower output (the connector input) | `external-arm-e`, `external-siglip2`                                                                            | the same model's text-only caption states                       |
+| teacher features                                                                                 | SigLIP2-so400m-naflex (pinned, 256 patches): mean of the final patch tokens, and the attention-pooled embedding | Qwen3-0.6B's text-only caption states (base model, every layer) |
 
-Measures on COCO-1000 pairs: linear CKA, mutual k-NN (k = 10), and the unpaired Wasserstein-Procrustes alignment's FOSCTTM (0.5 is chance).
+Measures on the 1,000 COCO-1000 pairs (tier A's `geometry_eval.py`): linear CKA, mutual k-NN (k = 10) at matched layers, and the unpaired Wasserstein-Procrustes alignment's FOSCTTM (0.5 is chance, quartile layers) with the paired-Procrustes oracle beside it.
+Pooling is the mean over a sample's image rows or caption tokens through the final RMSNorm, as the ImageNet probes read them.
+Per arm also: the ImageNet-100 nearest-centroid probe of the mean image row at every layer (50 training and 50 validation images per class) and ReCap-256 image use (`read_shock_score.py`, fp32, correct / shuffled / no image).
 
-Existing fp32 reference checkpoints (Tillicum; copied to Azure by svlm-campaign-data because `/gpfs/scrubbed` purges after 60 idle days):
+The six fp32 references (Tillicum; copied to Azure by svlm-campaign-data because `/gpfs/scrubbed` purges after 60 idle days), under `$VLM_CHECKPOINTS = /gpfs/scrubbed/jiawei/vision-distill-stage1`:
 
-| Checkpoint                                     | Path                                                                                                                  |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| fp32 ARM-E control (continued distillation)    | `/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/control/fp32/full/checkpoint-22667`          |
-| fp32 ARM-E conditional reader                  | `/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/conditional/fp32/full/checkpoint-22667`      |
-| fp32 direct native, CE                         | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007/ce/full/checkpoint-22667`           |
-| fp32 direct native, CE + distill               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007/distill/full/checkpoint-22667`      |
-| external ARM-E encoder (tower fp32, LM bf16)   | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667` |
-| external SigLIP2-so400m (storage not verified) | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667`            |
+| Arm                | Checkpoint                                                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `control`          | fp32 ARM-E control (continued distillation): `precision-controls-20261006/control/fp32/full/checkpoint-22667`           |
+| `conditional`      | fp32 ARM-E conditional reader: `precision-controls-20261006/conditional/fp32/full/checkpoint-22667`                     |
+| `direct-ce`        | fp32 direct native, CE: `caption-direct-matched-fp32-20261007/ce/full/checkpoint-22667`                                 |
+| `direct-distill`   | fp32 direct native, CE + distill: `caption-direct-matched-fp32-20261007/distill/full/checkpoint-22667`                  |
+| `external-arm-e`   | external ARM-E encoder (tower fp32, LM bf16): `caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667` |
+| `external-siglip2` | external SigLIP2-so400m (checkpoint dtype bf16): `caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667`         |
 
 ### Evaluation and decision rule
 
-| Setting        | Value                                                                                                                                                                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Primary metric | Spearman correlation across arms between CKA at the reading layers (0.46-0.71 of depth) and the ReCap-256 shuffled-minus-correct image gap                                                                                             |
-| Decision rule  | if CKA ranks arms by image use and the ImageNet probe does not, readability geometry enters the paper and D2.3 is funded at Gate A when SigLIP2 targets beat DINOv3 on CKA; if CKA and probe agree, N3 is reported as descriptive only |
-| Statistics     | bootstrap over COCO-1000 pairs for each CKA value; with six arms the correlation is descriptive, not a test                                                                                                                            |
+| Setting        | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reading layers | L13-L20 (0.46-0.71 of depth); `cka_matched` is the debiased linear CKA (unbiased HSIC, Nguyen et al. 2021) of image layer l with caption layer l, averaged over them within each draw; tier A's biased CKA stays in each arm's `geometry.json`                                                                                                                                                                                                                                                                                                                      |
+| Primary metric | Spearman correlation across the six arms between reading-layer CKA and the ReCap-256 shuffled - correct gap (caption NLL per token), against the same correlation for the best-layer centroid probe accuracy                                                                                                                                                                                                                                                                                                                                                        |
+| Decision rule  | if CKA ranks arms by image use (rho >= 0.8) and the probe does not (rho < 0.5), readability geometry enters the paper, and D2.3 is funded at Gate A when SigLIP2 targets beat DINOv3 on CKA; if CKA and probe agree, N3 is reported as descriptive only                                                                                                                                                                                                                                                                                                             |
+| Statistics     | 2,000 draws shared by every arm: random halves of the COCO-1000 images without replacement for CKA (a duplicated image reads as extra similarity, so resampling with replacement inflates CKA: on the 16-image smoke the draws sat at 0.97-0.99 against a point value of 0.53), the image bootstrap for k-NN, the probe (ImageNet-100 validation images) and the gap (ReCap-256 images), each resampled independently; with six arms the correlation is descriptive, not a test, so the share of draws in which CKA's rho exceeds the probe's is reported beside it |
+| Teacher row    | CKA and mutual k-NN of the teacher feature against every Qwen3-0.6B caption layer, with the same COCO draws                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 ### Cost and placement
 
-| Setting | Value                                  |
-| ------- | -------------------------------------- |
-| GPU-h   | 3-5 MIG-h                              |
-| Where   | Tillicum `gpu-h200-mig`, `--qos=debug` |
+| Setting | Value                                                                                                                         |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | 6 geometry + centroid jobs (about 15 min each), 6 ReCap-256 jobs (about 6 min), 2 teacher jobs (about 5 min): about 2.5 MIG-h |
+| CPU     | one job of 4 CPUs and 32 GB, about 20 min                                                                                     |
+| Where   | Tillicum `gpu-h200-mig`, QoS `normal`; the CPU job on the default partition with no GPU                                       |
 
 ### Open settings for review
 
-- DINOv3 weights are gated on Hugging Face and not cached; the run proceeds without them unless the captain obtains access (proposed variant: `facebook/dinov3-vitl16-pretrain-lvd1689m`, 16-px patches to match the 256-patch grid).
+- DINOv3 weights are gated on Hugging Face and not cached on Tillicum (`$VLM_HF_HOME` has only the SigLIP2 and Qwen3 models); the run proceeds without them, so the SigLIP2-vs-DINOv3 ranking for D2.3 stays open unless the captain obtains access (proposed variant: `facebook/dinov3-vitl16-pretrain-lvd1689m`, 16-px patches to match the 256-patch grid; `teacher_geometry.py --teacher` takes it as is).
 
 ### Code status
 
-Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
-
-| Piece                                                          | Owner                   | Status      |
-| -------------------------------------------------------------- | ----------------------- | ----------- |
-| N3 geometry (CKA, mutual k-NN, Wasserstein-Procrustes FOSCTTM) | svlm-campaign-eval-code | TBD-in-code |
+| Piece                                                                                                                   | Status            |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| N3 geometry (CKA, mutual k-NN, Wasserstein-Procrustes FOSCTTM) and the centroid probe (`devtools/geometry_eval.py`)     | on main (cd046ea) |
+| per-image feature dump (`--save-features`), bootstrap and Spearman across arms (`devtools/geometry_stats.py`)           | this PR           |
+| teacher features against the base LM (`devtools/teacher_geometry.py`), generic launcher (`devtools/analysis_job.slurm`) | this PR           |
 
 ## Run
 
-Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), modules `gcc/13.4.0 cuda/13.0.0`, account `video`, `gpu-h200-mig` slices under `--qos=debug`.
+Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), one `gpu-h200-mig` slice (1g.18gb) per job; geometry in bf16 as tier A, ReCap-256 and the teacher in fp32.
+From a checkout at `commit`:
 
 ```bash
-# one MIG debug job per checkpoint (TBD-in-code)
+# 14 MIG jobs: geometry + centroid probe and ReCap-256 per arm, the two teacher features
+experiments/2026-10-14-p0-n3-readability-geometry/run.sh measure
+# after all completed: one CPU job, geometry_stats.py -> $ROOT/stats/n3.json
+experiments/2026-10-14-p0-n3-readability-geometry/run.sh stats
 ```
 
-Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
+`ROOT` is `$VLM_RUNS_ROOT/2026-10-14-p0-n3-readability-geometry`.
+
+Smoke check before approval:
+
+- MIG job 361726 (QoS debug, 2026-10-14): `geometry_eval.py --tasks geometry,centroid --save-features --limit 16` on `conditional` and `--tasks geometry` on `external-siglip2`, 6 s of measurement each after loading (tier A's full 1,000 pairs took 514 s); the reader-aware message capture closes on the real attention output within 0.35% (conditional) and 0.25% (SigLIP2) per layer, and the conditional reader's caption-position write is 2.5-3.8% of the residual at L12-L18 where its mixed part alone is 0.4-0.9%.
+- `geometry_stats.py` on those two smoke arms: after this smoke showed that resampling with replacement inflates CKA (draws 0.97-0.99 against a point value of 0.53), CKA now uses half-samples and omega never pairs copies of one image; every point estimate then lies inside its interval except a few absolute distances near zero.
+- CPU job 361761: the bootstrap of two full-size synthetic arms (1,000 images, 29 layers, 8 rows of 1,024 dims per image and kind, 2,000 draws) took 218 s and 4.4 GB, so six arms fit the 1 h, 32 GB request.
+- MIG job 361775: `teacher_geometry.py --limit 16` (the first attempt in 361726 failed on a keyword, `pixel_attention_mask`, fixed here): SigLIP2 mean patch features reach CKA 0.87 with Qwen3-0.6B's L26 caption states on 16 pairs.
+- MIG job 361780: `read_shock_score.py --conditions image,text_only,shuffled --limit 8` through `analysis_job.slurm` completed in 24 s.
+- `pytest tests/test_geometry_stats.py tests/test_geometry_eval.py tests/test_cuts_stats.py tests/test_token_image_gain.py tests/test_e6_caption_cuts.py tests/test_e5_reader_handoff_layers.py tests/test_launcher_contracts.py tests/test_experiments_registry.py tests/test_campaign.py`: 235 passed.
 
 ## Expected outputs
 
-- `<output_root>/<checkpoint>/geometry.json` per layer
+- `<output_root>/<arm>/{geometry.json, centroid_probe.json, centroid_correct.json, geometry_features.npz}` and `<output_root>/<arm>/recap256.jsonl`
+- `<output_root>/teacher-siglip2-{mean,pooler}/{teacher_geometry.json, geometry_features.npz}`
+- `<output_root>/stats/n3.json`: per arm the CKA, k-NN, probe and gap with intervals, and the Spearman correlations
 
 ## Evaluation plan
 
 The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
-Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+`experiments.py collect` copies each arm's JSON outputs, the ReCap-256 rows and the stats file into `results/`.
 
 ## Results
 
@@ -121,4 +141,6 @@ Filled at the results stage.
 
 ## Log
 
-- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
+- 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands, the bootstrap and the teacher pass; the rho thresholds of the decision rule (0.8 and 0.5) were added here to make "ranks" and "does not" concrete; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
+- 2026-10-14: the smoke showed that plain image resampling inflates CKA, so the bootstrapped CKA is the debiased estimator over half-samples; tier A's biased CKA stays in `geometry.json`.
