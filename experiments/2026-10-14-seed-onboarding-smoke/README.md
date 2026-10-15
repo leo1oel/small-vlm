@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-onboarding-smoke
 title: "[P0-X] Smoke 1: the whole runbook loop on the seed cluster, from setup to a returned 300-step checkpoint"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-47
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-47-2026-10-14-seed-onboarding-smoke
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: c668a0fd8e333994df15408f0cf0d13692658f46
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/train_precision_control.slurm control fp32 full, stopped at step 300 by VLM_SEGMENT_STEPS=300
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
