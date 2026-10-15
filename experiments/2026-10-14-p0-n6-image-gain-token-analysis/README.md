@@ -3,7 +3,7 @@ id: 2026-10-14-p0-n6-image-gain-token-analysis
 title: "[P0] N6 first test: where the native model's per-token deficit sits relative to the encoder's image gain"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
 status: proposed
-owner: firstmate (svlm-campaign-linear)
+owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Does a native model's per-token caption-CE deficit, relative to an encoder model, concentrate on the tokens whose prediction depends most on the image?
@@ -15,12 +15,12 @@ branch: exp/sma-18-2026-10-14-p0-n6-image-gain-token-analysis
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: none (existing checkpoints)
-launcher: per-token gain scorer (TBD-in-code)
+launcher: experiments/2026-10-14-p0-n6-image-gain-token-analysis/run.sh (devtools/stream_heldout.py, materialize_caption_eval_set.py, token_image_gain.py score / summarize)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-n6-image-gain-token-analysis
-gpu_budget: about 3 MIG-h
+gpu_budget: 24 MIG scoring jobs of about 45 min (16 teacher shards with two images per caption, 8 native shards), about 17 MIG-h, about 2.5 H200-equivalent hours, plus three CPU jobs
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -36,9 +36,9 @@ wandb:
 # [P0] N6 first test: where the native model's per-token deficit sits relative to the encoder's image gain
 
 **Phase 0, approved in the design report's section 14 (decision 1).**
-Analysis only: no training, existing checkpoints, MIG slices and judge API calls.
-Runs on Tillicum (runner `tillicum`), short `--qos=debug` jobs on `gpu-h200-mig`.
-Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+Analysis only: no training, existing checkpoints, forward-only MIG jobs and CPU jobs.
+Runs on Tillicum (runner `tillicum`), `gpu-h200-mig` slices under QoS `normal`.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (section 8, N6); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
 
 ## Question and hypothesis
 
@@ -49,55 +49,83 @@ If the native deficit sits on the tokens with high image gain under the encoder 
 
 ### Units
 
-| Role    | Checkpoint                                                                                                                                                                                            | Per-token quantity                                                        |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| teacher | external SigLIP2 reference (`/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667`); the E1.1 X-sig seed-42 checkpoint replaces it once it exists | image gain = log p(token \| right image) - log p(token \| shuffled image) |
-| native  | fp32 ARM-E control (`/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/control/fp32/full/checkpoint-22667`)                                                                     | deficit = teacher log p - native log p, right image                       |
+| Role    | Checkpoint (under `$VLM_CHECKPOINTS = /gpfs/scrubbed/jiawei/vision-distill-stage1`)                                                                                              | Per-token quantity                                                        |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| teacher | external SigLIP2 reference, `caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667` (checkpoint dtype bf16); the E1.1 X-sig seed-42 checkpoint replaces it once it exists | image gain = log p(token \| right image) - log p(token \| shuffled image) |
+| native  | fp32 ARM-E control, `precision-controls-20261006/control/fp32/full/checkpoint-22667`                                                                                             | deficit = teacher log p - native log p, right image                       |
 
-Data: 50,000 encoder-recap samples outside the first 1.33M of the seed-42 order (held out from every Phase-1 run).
+Both models score every caption target in fp32 (`devtools/token_image_gain.py score`, the forward of tier A's ReCap-256 scorer, the first caption token predicted by the last image row); the shuffled image is the next sample's image resized to this one's size, as in `read_shock_score.py`.
+The two models' targets are joined on the token ids they share; each caption's final target is left out, since the SigLIP2 reference's newline terminal merges into the last caption token while the native model ends with EOS.
+
+**Data: 50,000 encoder-recap samples that no analysed or Phase-1 stream reads.**
+`devtools/stream_heldout.py` replays energon's sample order without reading the shards (each worker's slice of the index, its sequences of 100 samples and its seeded draw order) and lists every sample these streams read:
+
+| Stream                                                                                     | How it is covered                                                                                                             |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| the fp32 control (4 ranks x 8 workers, seed 42)                                            | its final `energon_state_rank*.pt`: each worker replayed for exactly the samples it read, and checked to stand where it stood |
+| the SigLIP2 reference (2 ranks x 8 workers, seed 42)                                       | the same, from its checkpoint                                                                                                 |
+| Phase-1a E1.1 at 0.6B, seed 42 and seed 43 (4 ranks x 8 workers, 331,450 samples per rank) | the planned layout with 15% margin per worker, plus the 2,000-sample shuffle buffer and 500 samples of slack                  |
+
+The smoke replay (job 361728, 72 s on 2 CPUs) reproduced the saved state of all 48 workers of the two finished runs exactly and marked 3,451,886 of the 7,046,382 samples (49.0%) as read; ReCap-256 is excluded as well.
+`materialize_caption_eval_set.py` then draws 50,000 of the rest, balanced over the 705 shards (seed 20261014).
+Phase-1b and Phase-2 runs on other slice shapes read other orders, which this set does not cover.
 
 ### Evaluation and decision rule
 
-| Setting        | Value                                                                                                 |
-| -------------- | ----------------------------------------------------------------------------------------------------- |
-| Primary metric | share of the total native deficit carried by the top 20% of tokens by teacher image gain              |
-| Decision rule  | a share above 50% (more than 2.5x its token share) funds N6 full at Gate A; a share near 20% drops it |
-| Statistics     | bootstrap over samples                                                                                |
+| Setting          | Value                                                                                                                                                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Primary metric   | share of the native model's positive deficit (summed over the tokens it predicts worse than the teacher) carried by the top 20% of tokens by teacher image gain (threshold: the 80th percentile of gain over all scored tokens); under no relation it is about 20% |
+| Decision rule    | a share above 50% (more than 2.5x its token share) funds N6 full at Gate A; a share near 20% drops it                                                                                                                                                              |
+| Statistics       | bootstrap over samples, 10,000 draws (the threshold is fixed at the full set's percentile; with millions of tokens its sampling error is negligible)                                                                                                               |
+| Reported as well | the share of the signed total deficit (meaningful only when the total is positive), the mean deficit and gain per token, and the deficit share, mean deficit and mean gain per gain quintile                                                                       |
 
 ### Cost and placement
 
-| Setting | Value                                  |
-| ------- | -------------------------------------- |
-| GPU-h   | about 3 MIG-h                          |
-| Where   | Tillicum `gpu-h200-mig`, `--qos=debug` |
+| Setting | Value                                                                                                                                                                                                                                  |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | fp32 scoring at tier A's measured ReCap rate (about 0.4 s per forward on a MIG slice): 100,000 teacher and 50,000 native forwards, in 24 shards of about 45 min, about 17 MIG-h (the design report's 3 MIG-h assumed a faster forward) |
+| CPU     | the replay (minutes), the materialization (about 50,000 images, 4 GB, under `output_root`), the summary                                                                                                                                |
+| Where   | Tillicum `gpu-h200-mig`, QoS `normal`; CPU jobs on the default partition with no GPU                                                                                                                                                   |
 
 ### Code status
 
-Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
-
-| Piece                                   | Owner                   | Status      |
-| --------------------------------------- | ----------------------- | ----------- |
-| per-token image-gain and deficit scorer | svlm-campaign-eval-code | TBD-in-code |
+| Piece                                                                                                    | Status  |
+| -------------------------------------------------------------------------------------------------------- | ------- |
+| held-out selection by stream replay (`devtools/stream_heldout.py`)                                       | this PR |
+| image set from shards outside a key list (`devtools/materialize_caption_eval_set.py --exclude-manifest`) | on main |
+| per-token image-gain and deficit scorer and summary (`devtools/token_image_gain.py`)                     | this PR |
 
 ## Run
 
-Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), modules `gcc/13.4.0 cuda/13.0.0`, account `video`, `gpu-h200-mig` slices under `--qos=debug`.
+Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), one `gpu-h200-mig` slice (1g.18gb) per scoring job; the local encoder-recap copy under `$VLM_DATASETS`.
+From a checkout at `commit`:
 
 ```bash
-# two MIG debug jobs (teacher pass, native pass) and a CPU summary (TBD-in-code)
+# CPU: the replay and the 50,000-sample set; then 24 MIG scoring shards (afterok on the set)
+experiments/2026-10-14-p0-n6-image-gain-token-analysis/run.sh submit
+# after every shard completed: one CPU job, token_image_gain.py summarize -> $ROOT/summary.json
+experiments/2026-10-14-p0-n6-image-gain-token-analysis/run.sh summary
 ```
 
-Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
+`ROOT` is `$VLM_RUNS_ROOT/2026-10-14-p0-n6-image-gain-token-analysis`.
+
+Smoke check before approval:
+
+- CPU job 361728 (2026-10-14): the replay above, 72 s on 2 CPUs.
+- MIG jobs 361749 and 361750: `token_image_gain.py score` on 8 ReCap-256 samples, teacher with `--shuffled` and native, 6 s each after loading (about 0.4 s per forward, as the budget assumes); `summarize` joined them on 4,720 shared targets.
+- What the smoke changed: on those 8 samples the native control predicts the captions better than the SigLIP2 reference overall (mean deficit -0.22 nats/token) and worse only on the top gain quintile (+0.16 against -0.79 on the lowest), so the share of the signed total deficit is undefined in sign; the primary metric is therefore the share of the positive deficit, with the signed share and the quintile table beside it.
+- `pytest tests/test_geometry_stats.py tests/test_geometry_eval.py tests/test_cuts_stats.py tests/test_token_image_gain.py tests/test_e6_caption_cuts.py tests/test_e5_reader_handoff_layers.py tests/test_launcher_contracts.py tests/test_experiments_registry.py tests/test_campaign.py`: 235 passed.
 
 ## Expected outputs
 
-- `<output_root>/tokens.parquet` (per-token gain and deficit)
-- `<output_root>/summary.json`
+- `<output_root>/seen.json` (the keys the streams read, with the replay record) and `<output_root>/evalset-heldout50k/` (images and `manifest.json`)
+- `<output_root>/scores/{teacher,native}/shard-<i>.npz` (per-token NLL; not collected)
+- `<output_root>/summary.json`: the share with its interval, the quintile table
 
 ## Evaluation plan
 
 The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
-Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+`experiments.py collect` copies the summary and the replay record (`seen.json` without its key list) into `results/`.
 
 ## Results
 
@@ -105,4 +133,6 @@ Filled at the results stage.
 
 ## Log
 
-- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
+- 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands, the held-out selection by stream replay and the budget measured from tier A's scoring rate; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
+- 2026-10-14: the smoke found the native control ahead of the SigLIP2 reference on most tokens, so the primary metric became the share of the positive deficit (the signed share is kept beside it); the decision thresholds (above 50% funds N6, near 20% drops it) are unchanged.
