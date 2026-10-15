@@ -168,3 +168,8 @@ Filled at the results stage: `check_resume.py`'s checks and metrics, the step pa
   At 16:48:11 UTC the [allowlisted native query](setup/evidence/smoke4-resume-first-a01/native-status-20261015T164811Z.json)
   reported status `3`. This records submission and platform state, not a passed
   resume check, final comparison or checkpoint return.
+- 2026-10-15 16:52:00 UTC: the [next native snapshot](setup/evidence/smoke4-resume-first-a01/native-status-20261015T165200Z.json)
+  reported status `8`. At 16:52:49 UTC the [worker observation](setup/evidence/smoke4-resume-first-a01/worker-observation-20261015T165249Z.json)
+  found `start.json` bound to the actual job, frozen launch/core and runtime;
+  `completion.json` was absent. Worker preparation has started; training steps
+  and a passed resume check are not yet established by these receipts.
