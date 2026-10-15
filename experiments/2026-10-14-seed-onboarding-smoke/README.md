@@ -33,7 +33,9 @@ result: # one line, filled at the results stage
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs:
+    control: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2fd02e47bacecb90
+    control-smoke: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/eeec74c3f199aeba
   report:
 ---
 
@@ -148,6 +150,8 @@ Filled at the results stage.
 Lead with pass or fail per item of the evaluation plan, then the cluster facts table, then the training and evaluation numbers beside Tillicum's.
 
 ## Log
+
+- 2026-10-15 17:02 UTC: original training `collect` and `checkpoint_return.py upload` completed with exit 0 in the writable results checkout. [Collected training provenance](results/control/train/collected.json) records eight files; [returned checkpoint record](results/control/checkpoints.json) records **10 files / 3,108,471,088 bytes**, only the complete checkpoint-300, without optimizer state. Original per-file size/SHA256 readback succeeded (or confirmed a previously readback-verified identical blob); [upload completion](setup/evidence/smoke1-train-local-a02/checkpoint-return.json), record SHA256 `700ecea820c3e0763b1f6b63e15c6955c0714d262fc2ef5bc9ec34b248a57891`. Original `experiments.py wandb 2026-10-14-seed-onboarding-smoke --no-upload` refreshed the links above. The actual online control run is `finished`, with the expected experiment group, name and `runner:seed` / `cluster:merlin` tags ([API verification](setup/evidence/smoke1-train-local-a02/wandb-online.json)); no offline upload was needed. Full100 evaluation `7eb74ba219ce98a1` is running; its judge and evaluation collection remain pending. Preserve both run directories until the captain confirms checkpoint receipt.
 
 - 2026-10-15 16:51:27 UTC: submitted the prescribed one-GPU 100-image evaluation as `7eb74ba219ce98a1`, from frozen `f369599560589a6045992e237389f693df5365d2`, after the actual 300-step child passed at **16:49:42 UTC**, exit 0. [Full training completion](setup/evidence/smoke1-train-local-a02/completion.json) SHA256 `09659e58e16bf42f60bb1fbc41a8a78eaa0ba2a0ba16afbc25175794205d8a7e`; [training result](setup/evidence/smoke1-train-local-a02/training-result.json), [summary](setup/evidence/smoke1-train-local-a02/training-summary.json), [eval submission](setup/evidence/full-eval-a02/submission.json). Checkpoint-300 is complete. All 300 losses are finite; step 1 is **12.1555767059**, mean steps 251–300 is **2.7475867987**, **+0.0213614%** from the 2.747 reference and within the specified 2% band. These training criteria pass; strict Smoke 2 parity and Smoke 1's final evaluation/return/collection criteria remain pending. The parent allocation also completed successfully. The independent Smoke 2 precheck and Smoke 4 resume check are tracked only on their own PRs.
 

@@ -1,0 +1,58 @@
+{
+  "actual": {
+    "entity": "leonardo666-tsinghua-university",
+    "group": "2026-10-14-seed-onboarding-smoke",
+    "id": "2fd02e47bacecb90",
+    "name": "2026-10-14-seed-onboarding-smoke/control",
+    "project": "small-vlm",
+    "state": "finished",
+    "tags": [
+      "2026-10-14-seed-onboarding-smoke",
+      "arm:control",
+      "cluster:merlin",
+      "runner:seed"
+    ],
+    "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2fd02e47bacecb90"
+  },
+  "after_sha256": {
+    "registry": "cb4e1913511973f7e55e93e6a837879f7912e643a5baa83f01a81b6b57f20f58",
+    "spec": "6e73b419cff19606bdf73e4ea07a7b56de0fb8c88855149bfec31c8a5189a426"
+  },
+  "before_sha256": {
+    "registry": "cb4e1913511973f7e55e93e6a837879f7912e643a5baa83f01a81b6b57f20f58",
+    "spec": "3ee89ef6266cf470dbe75d0394feafb04bb84f664a4b45a14ec502c25e8193dc"
+  },
+  "checks": {
+    "entity": true,
+    "group": true,
+    "id": true,
+    "name": true,
+    "project": true,
+    "state": true,
+    "tags": true,
+    "url": true
+  },
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "python",
+    "devtools/experiments.py",
+    "wandb",
+    "2026-10-14-seed-onboarding-smoke",
+    "--no-upload"
+  ],
+  "command_exit_code": 0,
+  "experiment": "2026-10-14-seed-onboarding-smoke",
+  "native_job_id": "4d8253a5de242374",
+  "observed_at_utc": "2026-10-15T17:02:10Z",
+  "offline_upload": false,
+  "remote_run_mutated": false,
+  "run_id": "2fd02e47bacecb90",
+  "schema": "small-vlm-online-wandb-verification/v1",
+  "status": "verified",
+  "wandb_runs": {
+    "control": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2fd02e47bacecb90",
+    "control-smoke": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/eeec74c3f199aeba"
+  }
+}

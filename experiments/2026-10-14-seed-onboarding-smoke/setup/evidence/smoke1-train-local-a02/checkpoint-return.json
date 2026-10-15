@@ -1,0 +1,25 @@
+{
+  "automatic_retry": false,
+  "checkpoint": "checkpoint-300",
+  "collect_exit_code": 0,
+  "completion_sha256": "09659e58e16bf42f60bb1fbc41a8a78eaa0ba2a0ba16afbc25175794205d8a7e",
+  "ended_epoch": 1792083740.6058943,
+  "error_class": null,
+  "optimizer": false,
+  "phase": "complete",
+  "pid": 2190609,
+  "private_logs": [
+    "collect.private.log",
+    "upload.private.log"
+  ],
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr40-a02/experiments/2026-10-14-seed-onboarding-smoke/results/control/checkpoints.json",
+  "record_sha256": "700ecea820c3e0763b1f6b63e15c6955c0714d262fc2ef5bc9ec34b248a57891",
+  "schema": "small-vlm-checkpoint-return/v1",
+  "started_epoch": 1792083350.0650587,
+  "status": "verified",
+  "training_result_sha256": "4715b1b84a09dc7bba97aeddb933da71466afa7752835e28bcb6a287cf8ccb42",
+  "upload_exit_code": 0,
+  "uploaded_bytes": 3108471088,
+  "uploaded_files": 10,
+  "verification": "original uploader returned zero after per-file size and SHA256 readback or a previously readback-verified identical blob"
+}
