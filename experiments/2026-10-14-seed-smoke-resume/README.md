@@ -154,6 +154,9 @@ Filled at the results stage: `check_resume.py`'s checks and metrics, the step pa
 
 ## Log
 
+- 2026-10-15 18:32:30 UTC: `smoke4-resume-first-a01` / `af7c19b6b40d756a` failed during `training`, wrapper exit 2 / `RuntimeError`. Exact worker call: `bash experiments/2026-10-14-seed-smoke-resume/setup/merlin_smoke4.sh --train`, invoking unchanged `devtools/train_precision_control.slurm control fp32 resume-check`. [Completion](setup/evidence/smoke4-resume-first-a01/completion.json) SHA256 `d256cb78ce79dc96a8b6d8436c0c33f6e39d777f72b26c316d0ab946914fb506`. Runtime/hardware/full local staging succeeded. The preserved 54-byte original-training log contains only progress step 1/22667; no training trace or successful training-result receipt exists. The recorded child_exit_code 0 is the last completed preparation child, not evidence that training exited successfully. The wrapper retained exception class only, so the exact RuntimeError message is not recoverable from this receipt. Keep all outputs and source unchanged; do not classify this as a GPU fault or a successful four-step check. No retry or dependent second invocation was submitted. Read-only diagnosis continues before any new attempt.
+
+
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 4 of the seed onboarding series; `check_resume.py` checked on Tillicum's 300-step run against its step-150 resume (pass) and with a wrong resume step (fail).
 
 - 2026-10-15: prepared native Merlin manifests and adapters for the exact resume
