@@ -5,7 +5,7 @@ training launcher. No Azure streaming benchmark is a prerequisite. The user
 selected this route and requested allocation early; the allocation supervisor
 is described in `smoke1-local-allocation.md`.
 
-The child attempt is `train-precheck-local-a01`. It runs the original
+The child attempt is `train-precheck-local-a02`. It runs the original
 `train_precision_control.slurm control fp32 smoke`: four H100s, 32 CPUs,
 512000 MiB RAM, NPROC=4, GA=2, 8,000 tokens per rank, seed 42, full 22,667-step
 schedule horizon and exactly four updates. Core stays at
@@ -44,14 +44,14 @@ the original training process at 1,800 seconds. The child aggregate limit is
 not guarantees of platform lifetime. No dummy GPU work or retry is performed.
 
 The create-only worker directory is
-`$VLM_SCRATCH/setup/train-precheck-local-a01/worker`. Its completion schema stays
+`$VLM_SCRATCH/setup/train-precheck-local-a02/worker`. Its completion schema stays
 `small-vlm-merlin-train-precheck/v1`; passed means exit zero and the original
 checkpoint-4 with global_step 4. Artifacts include `compatibility-gate.json`,
 `runtime.json`, `data-stage.json`, `data-files.json`, `inputs.json`, `cuda.json`,
 `train-precheck.log`, `training-result.json` and `completion.json`.
 
-The canonical output remains
-`$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-smoke/control/fp32/smoke/checkpoint-4`.
+The new a02 checkpoint path is
+`$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-smoke-a02/control/fp32/smoke/checkpoint-4`.
 Existing run or worker roots are never overwritten. Under the supervisor,
 completion is published when this child finishes, while the native allocation
 stays alive for external four-image evaluation/judge. Both child receipts use

@@ -4,26 +4,26 @@ set -euo pipefail
 umask 077
 export VLM_FOUR_IMAGE_KIND=${1:?usage: merlin_four_image.sh eval|judge [--original]}
 [[ "$VLM_FOUR_IMAGE_KIND" == eval || "$VLM_FOUR_IMAGE_KIND" == judge ]] || exit 2
-export REPO=${REPO:-/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-four-image-$VLM_FOUR_IMAGE_KIND-a01}
+export REPO=${REPO:-/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-four-image-$VLM_FOUR_IMAGE_KIND-a02}
 export VLM_CLUSTER=merlin VLM_RUNNER=seed
 export VLM_APPROVED_COMMIT=54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1
 export VLM_SCRATCH=${VLM_SCRATCH:-/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed}
 export VLM_RUNTIME_ROOT=${VLM_RUNTIME_ROOT:-/tmp/small-vlm-seed-runtime}
 export VLM_VENV=${VLM_VENV:-$VLM_RUNTIME_ROOT/venvs/small-vlm}
-export VLM_SMOKE_ATTEMPT=${VLM_SMOKE_ATTEMPT:-four-image-$VLM_FOUR_IMAGE_KIND-a01}
+export VLM_SMOKE_ATTEMPT=${VLM_SMOKE_ATTEMPT:-four-image-$VLM_FOUR_IMAGE_KIND-a02}
 export VLM_SMOKE_DIR=$VLM_SCRATCH/setup/$VLM_SMOKE_ATTEMPT/worker
 export VLM_SUBMISSION_RECEIPT=${VLM_SUBMISSION_RECEIPT:-$VLM_SCRATCH/setup/$VLM_SMOKE_ATTEMPT/submission.json}
-export VLM_TRAIN_PRECHECK_COMPLETION=${VLM_TRAIN_PRECHECK_COMPLETION:-$VLM_SCRATCH/setup/train-precheck-local-a01/worker/completion.json}
-export VLM_FOUR_IMAGE_EVAL_COMPLETION=${VLM_FOUR_IMAGE_EVAL_COMPLETION:-$VLM_SCRATCH/setup/four-image-eval-a01/worker/completion.json}
+export VLM_TRAIN_PRECHECK_COMPLETION=${VLM_TRAIN_PRECHECK_COMPLETION:-$VLM_SCRATCH/setup/train-precheck-local-a02/worker/completion.json}
+export VLM_FOUR_IMAGE_EVAL_COMPLETION=${VLM_FOUR_IMAGE_EVAL_COMPLETION:-$VLM_SCRATCH/setup/four-image-eval-a02/worker/completion.json}
 export VLM_OP=${VLM_OP:-$VLM_SCRATCH/runtime/op-2.41.0}
 export VLM_OP_TOKEN_FILE=${VLM_OP_TOKEN_FILE:-$VLM_SCRATCH/private/runners-token}
 export LIMIT=4 MAX_NEW_TOKENS=1024 WORKERS=8
-export MODEL_NAME=2026-10-14-seed-onboarding-smoke-smoke
+export MODEL_NAME=2026-10-14-seed-onboarding-smoke-smoke-a02
 export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 SETUP=$REPO/experiments/2026-10-14-seed-onboarding-smoke/setup
 HELPER=$SETUP/four_image_receipt.py
 source "$REPO/devtools/cluster_env.sh"
-export SMOKE_ROOT=$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-smoke
+export SMOKE_ROOT=$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-smoke-a02
 export CHECKPOINT=$SMOKE_ROOT/control/fp32/smoke/checkpoint-4
 export EVAL_OUTPUT=$SMOKE_ROOT/eval CAPTIONS=$SMOKE_ROOT/eval/capeval-captions.json
 export OUTPUT_DIR=$EVAL_OUTPUT
@@ -69,6 +69,15 @@ VLM_JOB_ID=$(python3 "$HELPER" job-id)
 VLM_MERLIN_JOB_ID=$VLM_JOB_ID
 SLURM_JOB_ID=$VLM_JOB_ID  # Actual native id; original judge/provenance requires this alias.
 export MSC_CACHE_DIR=$VLM_SCRATCH/msc-cache/job-$VLM_JOB_ID
+# Keep compiled libraries and temporary files off NAS, isolated by actual job and attempt.
+export VLM_LOCAL_JOB_ROOT=/tmp/small-vlm-seed-jobs/$VLM_JOB_ID/$VLM_SMOKE_ATTEMPT
+export TORCH_EXTENSIONS_DIR=$VLM_LOCAL_JOB_ROOT/torch-extensions
+export TRITON_CACHE_DIR=$VLM_LOCAL_JOB_ROOT/triton-cache
+export TORCHINDUCTOR_CACHE_DIR=$VLM_LOCAL_JOB_ROOT/inductor-cache
+export XDG_CACHE_HOME=$VLM_LOCAL_JOB_ROOT/cache
+export TMPDIR=$VLM_LOCAL_JOB_ROOT/tmp
+export TMP=$TMPDIR TEMP=$TMPDIR
+mkdir -p "$TORCH_EXTENSIONS_DIR" "$TRITON_CACHE_DIR" "$TORCHINDUCTOR_CACHE_DIR" "$XDG_CACHE_HOME" "$TMPDIR"
 cd "$REPO"
 git diff --quiet "$VLM_APPROVED_COMMIT" HEAD -- . ':!experiments' ':!devtools/clusters/merlin.sh' ':!docs/clusters/merlin.md'
 git diff --quiet HEAD -- . ':!experiments' ':!devtools/clusters/merlin.sh' ':!docs/clusters/merlin.md'
@@ -87,10 +96,6 @@ if [[ "$VLM_FOUR_IMAGE_KIND" == eval ]]; then
 fi
 export PYTHONPATH=$REPO/src:$REPO/devtools HF_HOME=$VLM_HF_HOME
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled
-export XDG_CACHE_HOME=$VLM_SCRATCH/cache/$VLM_SMOKE_ATTEMPT
-export TORCH_EXTENSIONS_DIR=$VLM_SMOKE_DIR/torch-extensions TRITON_CACHE_DIR=$VLM_SMOKE_DIR/triton-cache
-export TMPDIR=$VLM_SMOKE_DIR/tmp
-mkdir "$TMPDIR"
 mkdir "$OUTPUT_DIR"  # Refuse to resume or mix any previous output.
 python3 "$HELPER" run
 python3 "$HELPER" result

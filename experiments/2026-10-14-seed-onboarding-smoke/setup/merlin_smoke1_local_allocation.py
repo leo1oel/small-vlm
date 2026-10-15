@@ -13,15 +13,15 @@ import time
 
 PREFIX = 'experiments/2026-10-14-seed-onboarding-smoke/setup'
 CORE = '54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1'
-ATTEMPT = 'smoke1-local-allocation-a01'
+ATTEMPT = 'smoke1-local-allocation-a02'
 SCRATCH = Path(os.environ['VLM_SCRATCH'])
 REPO = Path(os.environ['REPO'])
 ROOT = SCRATCH / 'setup' / ATTEMPT
 WORKER = ROOT / 'worker'
 SUBMISSION = ROOT / 'submission.json'
-PRECHECK = SCRATCH / 'setup/train-precheck-local-a01/worker/completion.json'
-TRAIN = SCRATCH / 'setup/smoke1-train-local-a01/worker/completion.json'
-GATE = SCRATCH / 'setup/smoke1-train-local-a01/prelaunch-gate.json'
+PRECHECK = SCRATCH / 'setup/train-precheck-local-a02/worker/completion.json'
+TRAIN = SCRATCH / 'setup/smoke1-train-local-a02/worker/completion.json'
+GATE = SCRATCH / 'setup/smoke1-train-local-a02/prelaunch-gate.json'
 
 
 def sha(path):
@@ -117,7 +117,7 @@ def main():
                                                 'precheck_training': 1800, 'continuation_wait': 7200, 'full_training': 1800}})
         fault_check()
         wait_file(Path(os.environ['VLM_DATA_RECEIPT']), 7200, 'verified NAS dataset completion')
-        child(REPO, 'train-precheck-local-a01', 'merlin_train_precheck.sh')
+        child(REPO, 'train-precheck-local-a02', 'merlin_train_precheck.sh')
         completion(PRECHECK, 'small-vlm-merlin-train-precheck/v1', job)
         save('precheck-ready.json', {'status': 'ready_for_external_eval', 'job_id': job,
                                     'completion_path': str(PRECHECK), 'completion_sha256': sha(PRECHECK)})
@@ -142,7 +142,7 @@ def main():
         if directive.get('training_wrapper_sha256') != sha(checkout / PREFIX / 'merlin_smoke1_train.sh'):
             raise RuntimeError('continuation training wrapper hash mismatch')
         save('accepted-continuation.json', {**directive, 'status': 'accepted', 'directive_sha256': sha(directive_path)})
-        child(checkout, 'smoke1-train-local-a01', 'merlin_smoke1_train.sh')
+        child(checkout, 'smoke1-train-local-a02', 'merlin_smoke1_train.sh')
         completion(TRAIN, 'small-vlm-merlin-smoke1-train/v1', job)
         code = 0
     except Exception as error:

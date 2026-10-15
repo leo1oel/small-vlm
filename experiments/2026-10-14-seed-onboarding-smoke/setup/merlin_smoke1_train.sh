@@ -3,18 +3,18 @@
 set -euo pipefail
 umask 077
 
-export REPO=${REPO:-/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke1-train-local-a01}
+export REPO=${REPO:-/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke1-train-local-a02}
 export VLM_CLUSTER=${VLM_CLUSTER:-merlin} VLM_RUNNER=${VLM_RUNNER:-seed}
 export VLM_SCRATCH=${VLM_SCRATCH:-/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed}
 export VLM_RUNTIME_ROOT=${VLM_RUNTIME_ROOT:-/tmp/small-vlm-seed-runtime}
 export VLM_VENV=${VLM_VENV:-$VLM_RUNTIME_ROOT/venvs/small-vlm}
-export VLM_SMOKE_ATTEMPT=${VLM_SMOKE_ATTEMPT:-smoke1-train-local-a01}
+export VLM_SMOKE_ATTEMPT=${VLM_SMOKE_ATTEMPT:-smoke1-train-local-a02}
 export VLM_SUBMISSION_RECEIPT=${VLM_SUBMISSION_RECEIPT:-$VLM_SCRATCH/setup/$VLM_SMOKE_ATTEMPT/submission.json}
-export VLM_TRAIN_PRECHECK_COMPLETION=${VLM_TRAIN_PRECHECK_COMPLETION:-$VLM_SCRATCH/setup/train-precheck-local-a01/worker/completion.json}
+export VLM_TRAIN_PRECHECK_COMPLETION=${VLM_TRAIN_PRECHECK_COMPLETION:-$VLM_SCRATCH/setup/train-precheck-local-a02/worker/completion.json}
 export VLM_NAS_RECAP=${VLM_NAS_RECAP:-$VLM_SCRATCH/datasets/encoder-recap-clean-v1}
 export VLM_DATA_RECEIPT=${VLM_DATA_RECEIPT:-$VLM_NAS_RECAP/download-completion.json}
-export VLM_FOUR_IMAGE_EVAL_COMPLETION=${VLM_FOUR_IMAGE_EVAL_COMPLETION:-$VLM_SCRATCH/setup/four-image-eval-a01/worker/completion.json}
-export VLM_FOUR_IMAGE_JUDGE_COMPLETION=${VLM_FOUR_IMAGE_JUDGE_COMPLETION:-$VLM_SCRATCH/setup/four-image-judge-a01/worker/completion.json}
+export VLM_FOUR_IMAGE_EVAL_COMPLETION=${VLM_FOUR_IMAGE_EVAL_COMPLETION:-$VLM_SCRATCH/setup/four-image-eval-a02/worker/completion.json}
+export VLM_FOUR_IMAGE_JUDGE_COMPLETION=${VLM_FOUR_IMAGE_JUDGE_COMPLETION:-$VLM_SCRATCH/setup/four-image-judge-a02/worker/completion.json}
 export VLM_PRELAUNCH_GATE=${VLM_PRELAUNCH_GATE:-$VLM_SCRATCH/setup/$VLM_SMOKE_ATTEMPT/prelaunch-gate.json}
 export VLM_SMOKE_DIR=${VLM_SMOKE_DIR:-$VLM_SCRATCH/setup/$VLM_SMOKE_ATTEMPT/worker}
 export VLM_APPROVED_COMMIT=54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1
@@ -110,7 +110,9 @@ def base():
                    "VLM_SUBMISSION_RECEIPT", "VLM_TRAIN_PRECHECK_COMPLETION",
                    "VLM_NAS_RECAP", "VLM_DATA_RECEIPT", "VLM_FOUR_IMAGE_EVAL_COMPLETION", "VLM_FOUR_IMAGE_JUDGE_COMPLETION",
                    "VLM_PRELAUNCH_GATE", "VLM_SMOKE_DIR",
-                   "PRECISION_CONTROL_ROOT", "VLM_HF_HOME", "VLM_CHECKPOINTS", "VLM_DATASETS")},
+                   "PRECISION_CONTROL_ROOT", "VLM_HF_HOME", "VLM_CHECKPOINTS", "VLM_DATASETS",
+                   "VLM_LOCAL_JOB_ROOT", "TORCH_EXTENSIONS_DIR", "TRITON_CACHE_DIR",
+                   "TORCHINDUCTOR_CACHE_DIR", "XDG_CACHE_HOME", "TMPDIR")},
         "source_sha256": {name: digest(repo / name) for name in sources},
         "data_source": os.environ["VLM_RECAP_WDS"],
         "data_route": "nas-to-node-local",
@@ -145,7 +147,7 @@ elif mode == "gate":
             or local_data.get("data_files_sha256") != digest(path.parent / "data-files.json")):
         raise RuntimeError("four-step precheck did not use this complete verified local corpus")
     native_checks = {"data_choice": (path, prior, "data-stage.json")}
-    eval_root = Path(os.environ["VLM_RUNS_ROOT"]) / "2026-10-14-seed-onboarding-smoke-smoke/eval"
+    eval_root = Path(os.environ["VLM_RUNS_ROOT"]) / "2026-10-14-seed-onboarding-smoke-smoke-a02/eval"
     for kind in ("eval", "judge"):
         item_path = Path(os.environ[f"VLM_FOUR_IMAGE_{kind.upper()}_COMPLETION"])
         item = completion(item_path, f"small-vlm-merlin-four-image-{kind}/v1")
@@ -321,14 +323,11 @@ if [[ ${1:-} == --run ]]; then
   export PYTHONPATH=$REPO/src:$REPO/devtools
   export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
   export VLM_WANDB_MODE=online WANDB_MODE=online
-  export TORCH_EXTENSIONS_DIR=$VLM_SMOKE_DIR/torch-extensions TRITON_CACHE_DIR=$VLM_SMOKE_DIR/triton-cache
-  export TMPDIR=$VLM_SMOKE_DIR/tmp
-  mkdir -p "$TMPDIR"
   [[ -x "$VLM_RUNTIME_ROOT/bin/uv" ]]
   [[ -x $VLM_CUDA_HOME/bin/nvcc && -r $VLM_CUDA_COMPAT_DIR/libcuda.so.1 ]]
   "$VLM_CUDA_HOME/bin/nvcc" --version
   source "$REPO/devtools/cluster_env.sh"
-  [[ "$PRECISION_CONTROL_ROOT" == "$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke" ]]
+  [[ "$PRECISION_CONTROL_ROOT" == "$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-a02" ]]
   cpu_record credential-file
   vlm_load_secrets WANDB_API_KEY
   cpu_record inputs
@@ -357,7 +356,7 @@ fi
 [[ $VLM_SMOKE_ATTEMPT =~ ^[a-zA-Z0-9_-]+$ ]] || { echo 'invalid attempt name' >&2; exit 2; }
 source "$REPO/devtools/clusters/merlin.sh"
 export VLM_HF_HOME VLM_CHECKPOINTS VLM_DATASETS VLM_RUNS_ROOT
-export PRECISION_CONTROL_ROOT=$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke
+export PRECISION_CONTROL_ROOT=$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-a02
 mkdir -p "$(dirname "$VLM_SMOKE_DIR")"
 mkdir "$VLM_SMOKE_DIR"
 export VLM_SMOKE_STARTED_AT
@@ -382,6 +381,15 @@ SLURM_JOB_ID=$VLM_JOB_ID
 # The legacy variable is only an alias of the actual native receipt ID.
 # No Slurm allocation, node, rank or restart metadata is synthesized.
 export MSC_CACHE_DIR=$VLM_SCRATCH/msc-cache/job-$VLM_JOB_ID
+# Keep compiled libraries and temporary files off NAS, isolated by actual job and attempt.
+export VLM_LOCAL_JOB_ROOT=/tmp/small-vlm-seed-jobs/$VLM_JOB_ID/$VLM_SMOKE_ATTEMPT
+export TORCH_EXTENSIONS_DIR=$VLM_LOCAL_JOB_ROOT/torch-extensions
+export TRITON_CACHE_DIR=$VLM_LOCAL_JOB_ROOT/triton-cache
+export TORCHINDUCTOR_CACHE_DIR=$VLM_LOCAL_JOB_ROOT/inductor-cache
+export XDG_CACHE_HOME=$VLM_LOCAL_JOB_ROOT/cache
+export TMPDIR=$VLM_LOCAL_JOB_ROOT/tmp
+export TMP=$TMPDIR TEMP=$TMPDIR
+mkdir -p "$TORCH_EXTENSIONS_DIR" "$TRITON_CACHE_DIR" "$TORCHINDUCTOR_CACHE_DIR" "$XDG_CACHE_HOME" "$TMPDIR"
 cpu_record start
 mkdir -p "$VLM_RUNS_ROOT"
 mkdir "$PRECISION_CONTROL_ROOT"

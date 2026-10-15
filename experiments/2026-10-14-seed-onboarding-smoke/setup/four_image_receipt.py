@@ -164,7 +164,9 @@ def base():
                                   "outer": 3000 if mode == "eval" else 2400},
             "paths": {key: os.environ.get(key) for key in
                       ("REPO", "VLM_VENV", "VLM_RUNTIME_SHA256", "VLM_RUNTIME_ARCHIVE", "VLM_SUBMISSION_RECEIPT",
-                       "VLM_TRAIN_PRECHECK_COMPLETION", "VLM_FOUR_IMAGE_EVAL_COMPLETION", "OUTPUT_DIR", "CAPTIONS")},
+                       "VLM_TRAIN_PRECHECK_COMPLETION", "VLM_FOUR_IMAGE_EVAL_COMPLETION", "OUTPUT_DIR", "CAPTIONS",
+                       "VLM_LOCAL_JOB_ROOT", "TORCH_EXTENSIONS_DIR", "TRITON_CACHE_DIR",
+                       "TORCHINDUCTOR_CACHE_DIR", "XDG_CACHE_HOME", "TMPDIR")},
             "source_sha256": {name: digest(repo / name) for name in sources}, "auto_retry": False,
             "scope": "Runbook step10 four-image smoke, not a full evaluation or experiment result."}
 

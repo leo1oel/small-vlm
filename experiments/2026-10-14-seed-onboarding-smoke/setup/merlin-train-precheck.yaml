@@ -1,6 +1,6 @@
 # Prepared only. Root reviews, provisions inputs and freezes before submission.
 # Original four-step training smoke: one node, four H100s, 32 CPUs, 500 GiB.
-caption: small_vlm_seed_train_precheck_local_a01
+caption: small_vlm_seed_train_precheck_local_a02
 namespace: /user/choiszt.liu
 jobType: Evaluation
 isContainTiktokData: "no"
@@ -9,7 +9,7 @@ complianceUserFilledInData:
     trainingFramework: pytorch
     isNotSupportedFileType: NOT_SUPPORT
 jobDefVersion:
-  name: small_vlm_seed_train_precheck_local_a01
+  name: small_vlm_seed_train_precheck_local_a02
   entrypointMode: FULL_SCRIPT
   lazyDownloadCode: true
   imageMeta:
@@ -42,13 +42,13 @@ jobDefVersion:
 jobRunParams:
   entrypointFullScript: |
     set -euo pipefail
-    exec timeout --signal=TERM --kill-after=30s 10800s bash /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-train-precheck-local-a01/experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_train_precheck.sh
+    exec timeout --signal=TERM --kill-after=30s 10800s bash /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-train-precheck-local-a02/experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_train_precheck.sh
   envsList:
     MERLIN_JOB_INSTANCE_TYPE: Evaluation
     ML_FRAMEWORK: pytorch
     STORAGE_TYPE: ByteNAS
     NVIDIA_DRIVER_CAPABILITIES: compute,utility
-    REPO: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-train-precheck-local-a01
+    REPO: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-train-precheck-local-a02
     VLM_CLUSTER: merlin
     VLM_RUNNER: seed
     VLM_SCRATCH: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed
@@ -56,8 +56,8 @@ jobRunParams:
     VLM_VENV: /tmp/small-vlm-seed-runtime/venvs/small-vlm
     VLM_RUNTIME_ARCHIVE: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar
     VLM_RUNTIME_SHA256: "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180"
-    VLM_SMOKE_ATTEMPT: train-precheck-local-a01
-    VLM_SUBMISSION_RECEIPT: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a01/submission.json
+    VLM_SMOKE_ATTEMPT: train-precheck-local-a02
+    VLM_SUBMISSION_RECEIPT: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a02/submission.json
     VLM_GPU_COMPLETION: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/gpu-smoke-a01/worker/completion.json
     VLM_CUDA_HOME: /tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0
     VLM_CUDA_COMPAT_DIR: /tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat

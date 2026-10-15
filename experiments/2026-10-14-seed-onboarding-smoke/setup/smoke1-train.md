@@ -8,29 +8,29 @@ It runs from a separately frozen approved launch checkout, with approved core
 `54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1`. The selected data route is the verified
 NAS corpus copied to node-local disk, as described in `train-precheck.md`.
 
-The new child attempt is `smoke1-train-local-a01`. The canonical output root
-stays `$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke`; it and the worker directory
+The new child attempt is `smoke1-train-local-a02`. The new output root
+is `$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-a02`; it and the worker directory
 are create-only. Completion requires checkpoint-300, global_step 300,
 checkpoint_complete.json world_size 4 and the original checkpoint-0 milestone.
 
 Before model loading, this wrapper checks the actual passed four-step result at
-`$VLM_SCRATCH/setup/train-precheck-local-a01/worker/completion.json`, its exact
+`$VLM_SCRATCH/setup/train-precheck-local-a02/worker/completion.json`, its exact
 training shape/core/runtime/source hashes, and its hash-bound `data-stage.json`
 and `data-files.json`. The latter must cover the same complete NAS downloader
 receipt and local corpus. The same allocation reuses that verified local copy;
 no second NAS tar read is needed.
 
 Four-image evaluation and CPU judge remain mandatory. Defaults are
-`setup/four-image-eval-a01/worker/completion.json` and
-`setup/four-image-judge-a01/worker/completion.json` under scratch. Both must pass,
+`setup/four-image-eval-a02/worker/completion.json` and
+`setup/four-image-judge-a02/worker/completion.json` under scratch. Both must pass,
 bind the same checkpoint-4/training completion and frozen sources, and retain
 hash-verified result/prior-gate/output files. Evaluation needs four COCO rows
 and four captions; judge needs four judged images and a positive checklist
 count. Judge also binds the actual evaluation completion. Their setup YAMLs
-must use the new `train-precheck-local-a01` completion path.
+must use the new `train-precheck-local-a02` completion path.
 
 Root reviews these results and approval sync, then creates (never fabricates)
-`$VLM_SCRATCH/setup/smoke1-train-local-a01/prelaunch-gate.json`:
+`$VLM_SCRATCH/setup/smoke1-train-local-a02/prelaunch-gate.json`:
 
 | Field | Value |
 | --- | --- |
@@ -62,7 +62,7 @@ allocation supervisor, waits occur outside the training deadline. Online W&B
 is preserved, secrets are loaded only in the child from the private path, and
 no credential value enters manifests or receipts.
 
-Worker receipts live at `$VLM_SCRATCH/setup/smoke1-train-local-a01/worker` with
+Worker receipts live at `$VLM_SCRATCH/setup/smoke1-train-local-a02/worker` with
 schema `small-vlm-merlin-smoke1-train/v1`. The actual native allocation ID is
 retained, with an explicit filename-only SLURM_JOB_ID alias. Passing training
 still requires later loss/reference review, original 100-image evaluation and
