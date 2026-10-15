@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-resume
 title: "[P0-X] Smoke 4: a run stopped, killed mid-segment and resubmitted on the seed cluster resumes exactly, and its checkpoints return"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-50
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-50-2026-10-14-seed-smoke-resume
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 9a941f44a89e3df9f6ae67d3e697fc73381eedab
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/train_precision_control.slurm control fp32 full, in segments set by VLM_SEGMENT_STEPS (straight 200; resumed 100, then RESUME=1 twice)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
