@@ -3,7 +3,7 @@ id: 2026-10-14-p0-portal-step0-tests
 title: "[P0] PT1/PT2 step-0 tests: PORTAL connectors and the native K/V moment match"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
 status: proposed
-owner: firstmate (svlm-campaign-linear)
+owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Does a training-free PORTAL initialization remove the worse-than-blind step-0 penalty of the external arms (PT1) and of the native ARM-E transplant (PT2)?
@@ -14,13 +14,13 @@ linear: SMA-16
 branch: exp/sma-16-2026-10-14-p0-portal-step0-tests
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
-config: the E1.1 0.6B arm configs at step 0, with and without PORTAL init
-launcher: PORTAL construction and step-0 scorer (TBD-in-code)
+config: the E1.1 0.6B arm configs at step 0 (exp-campaign-x-sig, -x-dist, -x-none, -n-dist, -n-none), with and without PORTAL init
+launcher: experiments/2026-10-14-p0-portal-step0-tests/run.sh (devtools/campaign.py portal, campaign_step0.slurm, read_shock_score.py, geometry_eval.py, then summarize.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-portal-step0-tests
-gpu_budget: about 1-2 MIG-h
+gpu_budget: 35 MIG jobs (5 PORTAL fits, 10 step-0 snapshots, 10 ReCap-256 scorings, 10 input-geometry passes) of 5-30 min, about 8 MIG-h at the time limits, about 1 H200-equivalent hour
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -36,10 +36,9 @@ wandb:
 # [P0] PT1/PT2 step-0 tests: PORTAL connectors and the native K/V moment match
 
 **Phase 0, approved in the design report's section 14 (decision 1).**
-Analysis only: no training, existing checkpoints, MIG slices and judge API calls.
-Runs on Tillicum (runner `tillicum`), short `--qos=debug` jobs on `gpu-h200-mig`.
-Step-0 forward passes only.
-Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+Analysis only: step-0 models and forward passes, no optimizer step; MIG slices only.
+Runs on Tillicum (runner `tillicum`), `gpu-h200-mig` slices under QoS `normal`.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (section 7.2, PT1 and PT2); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
 
 ## Question and hypothesis
 
@@ -51,30 +50,34 @@ If the penalty disappears, PT1/PT2 full runs (Phase 1b) test whether it changes 
 
 ### Units
 
-| Arm at step 0                                   | Baseline init        | PORTAL init                                                               | Statistics source                                                                        |
-| ----------------------------------------------- | -------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| X-sig (SigLIP2 tower + MLP)                     | random MLP connector | PT1 closed-form connector                                                 | 1,024 unlabeled encoder-recap images through the tower; Qwen3-0.6B input-embedding table |
-| X-dist (ARM-E Stage-1 tower + MLP)              | random MLP connector | PT1 closed-form connector                                                 | same                                                                                     |
-| X-none (ARM-E-shaped tower, language-copy init) | random MLP connector | PT1 closed-form connector                                                 | same                                                                                     |
-| N-dist (ARM-E transplant)                       | Stage-1 visual K/V   | PT2 per-layer, per-KV-head K/V moment match                               | a few hundred captioned images: image-row vs text-row K and V statistics                 |
-| N-none (language-copy visual Q/K/V/O, new stem) | default linear stem  | PT2 PORTAL stem matched to input-embedding statistics, plus the K/V match | same                                                                                     |
+| Arm at step 0                                   | Baseline init (`campaign.py` arm, checkpoint-0) | PORTAL init (`campaign.py portal`, merged through `model.init_state`)                              | Statistics source                                                                                                          |
+| ----------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| X-sig (SigLIP2 tower + MLP)                     | `x-sig`: random MLP connector                   | PT1 closed-form connector (`--target connector`)                                                   | the first 1,024 images of the arm's own seed-42 encoder-recap stream through the tower; Qwen3-0.6B's input-embedding table |
+| X-dist (ARM-E Stage-1 tower + MLP)              | `x-dist`: random MLP connector                  | PT1 closed-form connector                                                                          | same                                                                                                                       |
+| X-none (ARM-E-shaped tower, language-copy init) | `x-none`: random MLP connector                  | PT1 closed-form connector                                                                          | same                                                                                                                       |
+| N-dist (ARM-E transplant)                       | `n-dist`: Stage-1 visual K/V                    | PT2 per-layer, per-KV-head K/V moment match (`--target kv`)                                        | the same 1,024 captioned images: image-row vs text-row K and V statistics, layer by layer                                  |
+| N-none (language-copy visual Q/K/V/O, new stem) | `n-none`: default linear stem                   | PT2 PORTAL stem matched to the input-embedding statistics, then the K/V match (`--target stem-kv`) | same                                                                                                                       |
 
-Measure: ReCap-256 caption CE with the correct image minus text-only CE (nats/token) at step 0, plus omega and kappa of the first-layer inputs.
+Each step-0 model is the arm's own `checkpoint-0`, written by its training entry exactly as a run's initialization milestone (`devtools/save_step0.py`: the arm's smoke plan, `trainer.milestone_save_steps=[0]`, and a stop where the first optimizer step would run), so it carries the arm's config, Stage-1 transplant or tower, and the PORTAL tensors when given.
+
+Measures on ReCap-256 (`read_shock_score.py`, fp32): caption CE per token with the correct image, with no image, and with a shuffled image, on the same targets (every caption token after the first plus EOS); and on the first 256 COCO-1000 pairs (`geometry_eval.py --tasks geometry`), omega and kappa of the first-layer inputs (L00 image rows) against the input-embedding table's.
 
 ### Evaluation and decision rule
 
-| Setting        | Value                                                                                                                                                                            |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Primary metric | step-0 ReCap-256 image-minus-text-only CE (nats/token)                                                                                                                           |
-| Decision rule  | PORTAL init enters the PT1/PT2 full runs for an arm when it brings the step-0 gap to zero or below (no worse than blind); an arm where it does not is dropped from the full test |
-| Statistics     | paired bootstrap over the 256 images                                                                                                                                             |
+| Setting        | Value                                                                                                                                                                                                                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primary metric | step-0 ReCap-256 image - text-only CE (nats/token; positive is worse than blind), and PORTAL - baseline of it                                                                                                                                                                                        |
+| Decision rule  | PORTAL init enters the PT1/PT2 full runs for an arm when it brings the step-0 gap to zero or below (the CI of PORTAL's image - text-only CE reaches zero or lies below it) and improves on the baseline init with a paired CI excluding zero; an arm where it does not is dropped from the full test |
+| Statistics     | paired bootstrap over the 256 images, 10,000 draws (`eval_stats.ratio_bootstrap` and `paired_ratio_difference`)                                                                                                                                                                                      |
+| Reproduction   | the baseline inits should reproduce the read-shock scout's step-0 values (+1.98 X-sig, +3.22 ARM-E tower, +8.32 N-dist) up to the config differences between those runs and E1.1                                                                                                                     |
 
 ### Cost and placement
 
-| Setting | Value                                  |
-| ------- | -------------------------------------- |
-| GPU-h   | about 1-2 MIG-h                        |
-| Where   | Tillicum `gpu-h200-mig`, `--qos=debug` |
+| Setting | Value                                                                                                                                                                                                      |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | 5 PORTAL fits (1,024 images; up to 2 h for the 28 per-layer K/V passes), 10 step-0 snapshots (minutes), 10 ReCap-256 scorings (about 5 min), 10 geometry passes (about 3 min): about 8 MIG-h at the limits |
+| Disk    | ten step-0 checkpoints of about 3 GB under `output_root`, deleted after the results are collected                                                                                                          |
+| Where   | Tillicum `gpu-h200-mig`, QoS `normal`, chained with `afterok` dependencies; the summary on the login node                                                                                                  |
 
 ### Open settings for review
 
@@ -82,32 +85,44 @@ Measure: ReCap-256 caption CE with the correct image minus text-only CE (nats/to
 
 ### Code status
 
-Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
-
-| Piece                                                                                                                                     | Owner                                       | Status            |
-| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------------- |
-| PORTAL construction: `devtools/campaign.py portal <arm> --target connector\|kv\|stem-kv` (`devtools/portal_init.py`, `vlm.models.portal`) | svlm-campaign-train-code                    | on main (b055fde) |
-| E1.1 0.6B arm configs (`exp-campaign-n-none`, `exp-campaign-x-none` in particular)                                                        | svlm-campaign-train-code                    | on main (b055fde) |
-| step-0 ReCap-256 scorer                                                                                                                   | svlm-campaign-eval-code (ReCap-256 re-land) | TBD-in-code       |
+| Piece                                                                                                                                     | Status                                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| PORTAL construction: `devtools/campaign.py portal <arm> --target connector\|kv\|stem-kv` (`devtools/portal_init.py`, `vlm.models.portal`) | on main (b055fde)                                                 |
+| E1.1 0.6B arm configs (`exp-campaign-n-none`, `exp-campaign-x-none` in particular)                                                        | on main (b055fde)                                                 |
+| step-0 snapshot of any arm (`devtools/save_step0.py`, `devtools/campaign_step0.slurm`)                                                    | this PR                                                           |
+| step-0 ReCap-256 scorer                                                                                                                   | `read_shock_score.py` on main (the read-shock scorer tier A uses) |
+| summary (`summarize.py` next to this file)                                                                                                | this PR                                                           |
 
 ## Run
 
-Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), modules `gcc/13.4.0 cuda/13.0.0`, account `video`, `gpu-h200-mig` slices under `--qos=debug`.
+Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), one `gpu-h200-mig` slice (1g.18gb) per job; the encoder-recap stream from the local copy under `$VLM_DATASETS`.
+From a checkout at `commit`:
 
 ```bash
-# one MIG debug job per arm, each scoring both inits (TBD-in-code)
+# PORTAL fits, then the ten step-0 snapshots, then their scorings, chained with afterok
+experiments/2026-10-14-p0-portal-step0-tests/run.sh submit
+# after every job completed (login node, seconds): $ROOT/summary.{md,json}
+experiments/2026-10-14-p0-portal-step0-tests/run.sh summary
 ```
 
-Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
+`ROOT` is `$VLM_RUNS_ROOT/2026-10-14-p0-portal-step0-tests`.
+
+Smoke check before approval (2026-10-14, MIG slices):
+
+- Step 0 of `x-sig` (job 361779, 21 s; the first attempt, 361744, wrote checkpoint-0 but exited 1 because Hydra turns the planned stop into `sys.exit(1)`, fixed in `save_step0.py`): ReCap-256 on 8 images (361780) gives image - text-only +2.55 nats/token and shuffled - image -1.05, so the random-connector start is worse than blind as the read-shock scout found (+1.98 on its config); the L00 image rows have omega 0.080 against the input embeddings' 0.068 (361781, 8 pairs).
+- PORTAL K/V fit of `n-dist` from 16 images (361746, 54 s: per layer 4,008 image and 10,504 text rows, 56 tensors), then its step-0 snapshot with `model.init_state` (361747: "model.init_state: 56 tensors, 7.6% of the parameters") and ReCap-256 on 4 images (361748): image - text-only +6.79 nats/token, against the scout's +8.32 for the transplant without the match. Hydra still prints "Error executing job" for the planned stop; the job exits 0 with the snapshot written.
+- `pytest tests/test_geometry_stats.py tests/test_geometry_eval.py tests/test_cuts_stats.py tests/test_token_image_gain.py tests/test_e6_caption_cuts.py tests/test_e5_reader_handoff_layers.py tests/test_launcher_contracts.py tests/test_experiments_registry.py tests/test_campaign.py`: 235 passed.
 
 ## Expected outputs
 
-- `<output_root>/<arm>/step0-{baseline,portal}.json`
+- `<output_root>/portal/<arm>.safetensors` (and `.json`, the fit record)
+- `<output_root>/<arm>-{baseline,portal}/checkpoint-0/`, `recap256.jsonl`, `geometry.json`
+- `<output_root>/summary.{md,json}`: per arm and init the step-0 image - text-only and shuffled - correct CE with intervals, PORTAL - baseline, and the L00 omega and kappa
 
 ## Evaluation plan
 
 The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
-Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+`experiments.py collect` copies the scores, geometry and summary into `results/`; the step-0 checkpoints are not returned (they are rebuilt from the configs and the PORTAL files in seconds).
 
 ## Results
 
@@ -115,4 +130,5 @@ Filled at the results stage.
 
 ## Log
 
-- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
+- 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands: the step-0 models are each arm's own checkpoint-0 from its training entry, the scorer is `read_shock_score.py`, and "zero or below" became the CI rule above; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
