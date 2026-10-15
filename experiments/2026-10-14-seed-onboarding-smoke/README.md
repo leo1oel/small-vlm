@@ -26,6 +26,7 @@ jobs:
   - {id: "4d8253a5de242374", arm: control, kind: train}
   - {id: "31093cc740454dc4", arm: control-precheck, kind: eval}
   - {id: "2a70c8501562f0c7", arm: control-precheck, kind: judge}
+  - {id: "7eb74ba219ce98a1", arm: control, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -147,6 +148,8 @@ Filled at the results stage.
 Lead with pass or fail per item of the evaluation plan, then the cluster facts table, then the training and evaluation numbers beside Tillicum's.
 
 ## Log
+
+- 2026-10-15 16:51:27 UTC: submitted the prescribed one-GPU 100-image evaluation as `7eb74ba219ce98a1`, from frozen `f369599560589a6045992e237389f693df5365d2`, after the actual 300-step child passed at **16:49:42 UTC**, exit 0. [Full training completion](setup/evidence/smoke1-train-local-a02/completion.json) SHA256 `09659e58e16bf42f60bb1fbc41a8a78eaa0ba2a0ba16afbc25175794205d8a7e`; [training result](setup/evidence/smoke1-train-local-a02/training-result.json), [summary](setup/evidence/smoke1-train-local-a02/training-summary.json), [eval submission](setup/evidence/full-eval-a02/submission.json). Checkpoint-300 is complete. All 300 losses are finite; step 1 is **12.1555767059**, mean steps 251–300 is **2.7475867987**, **+0.0213614%** from the 2.747 reference and within the specified 2% band. These training criteria pass; strict Smoke 2 parity and Smoke 1's final evaluation/return/collection criteria remain pending. The parent allocation also completed successfully. The independent Smoke 2 precheck and Smoke 4 resume check are tracked only on their own PRs.
 
 - 2026-10-15 16:43:51 UTC: the existing four-H100 allocation `4d8253a5de242374` accepted the hash-bound continuation and started its original 300-step child from immutable `1bc1637...`. The required four-image judge `2a70c8501562f0c7` passed at 16:41:42 UTC, exit 0, with four images and 158 complete checklist items; [completion](setup/evidence/four-image-judge-a02/completion.json) SHA256 `ee5baaafabbb258b8faafff18881c6120997a7d66fd491a41b886d1270bf6e59`, [result](setup/evidence/four-image-judge-a02/result.json). Root validated the actual train/eval/judge/approval evidence before publishing [prelaunch gate](setup/evidence/smoke1-train-local-a02/prelaunch-gate.json) SHA256 `aa9492f3e00b6aab0612f653ada0db5195da29299749ada0b87e64bab57729b9` and [continuation](setup/evidence/smoke1-local-allocation-a02/continue.json) SHA256 `90dc1febbf2af098e6d32949da94169ee80e09cfcc016f1c47d1c7de5b4eb370`. [Acceptance](setup/evidence/smoke1-local-allocation-a02/accepted-continuation.json), [child start](setup/evidence/smoke1-train-local-a02/start.json), and [reused local dataset](setup/evidence/smoke1-train-local-a02/data-stage.json) are retained. This launches the prescribed 300 steps; completion, final evaluation, return and full Smoke 1 acceptance remain pending. No second allocation was submitted.
 
