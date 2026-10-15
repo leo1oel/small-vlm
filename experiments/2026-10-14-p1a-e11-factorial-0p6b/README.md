@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-e11-factorial-0p6b
 title: "[P1a] E1.1 0.6B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -17,12 +17,22 @@ commit: e9093bb7608de0bfc606823f13f3ac1d50045199
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: $VLM_RUNS_ROOT/2026-10-14-p1a-e11-factorial-0p6b
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: "49a57f74369dfa00", arm: n-dist-s42, kind: train}
+  - {id: "674910a802a60b39", arm: n-dist-s43, kind: train}
+  - {id: "a2c2e3a8e1492e20", arm: n-none-s42, kind: train}
+  - {id: "39f3202b980f574d", arm: n-none-s43, kind: train}
+  - {id: "f94e0318e38d42b9", arm: x-dist-s42, kind: train}
+  - {id: "b245a8a654061dc6", arm: x-dist-s43, kind: train}
+  - {id: "8f776d00dd04ac4d", arm: x-none-s42, kind: train}
+  - {id: "38817cce35bedb75", arm: x-none-s43, kind: train}
+  - {id: "58524a6b9e571703", arm: x-sig-s42, kind: train}
+  - {id: "369b3108fb3ad022", arm: x-sig-s43, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -125,6 +135,26 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
+### Native prequeue on Merlin (2026-10-15)
+
+The operator explicitly authorized prequeueing all ten independent four-GPU jobs before Smoke 1 and Smoke 2 finish. This is allocation and preparation only: actual training is gated on their passing results, the required hardware facts, and recorded approval. For this task, Smoke 2 passing is Phase-0 external validation; a separate throughput benchmark is not a prerequisite. Data uses the operator-selected NAS-to-node-local route while retaining the canonical shards, order, seeds and slice shape.
+
+Submitted 06:19:57–06:20:35 UTC from immutable checkout `small-vlm-launch-pr50-a01` at `a17700a74f879da9e98feab2c40e15369a45d6a1`; recorded approval is `e9093bb7608de0bfc606823f13f3ac1d50045199`. Each job requests one node, 4 H100s, 32 CPUs and 500 GiB. All ten were queued on the first platform check; none had started training. `status: running` records the submitted native lifecycle, not scientific progress. Exact manifest commands, bounded waits, release-gate schema and known-fault refusal are in [native-prequeue.md](setup/native-prequeue.md).
+
+| Arm / seed | Native job | First observed state |
+| --- | --- | --- |
+| n-dist-s42 | `49a57f74369dfa00` | queued |
+| n-dist-s43 | `674910a802a60b39` | queued |
+| n-none-s42 | `a2c2e3a8e1492e20` | queued |
+| n-none-s43 | `39f3202b980f574d` | queued |
+| x-dist-s42 | `f94e0318e38d42b9` | queued |
+| x-dist-s43 | `b245a8a654061dc6` | queued |
+| x-none-s42 | `8f776d00dd04ac4d` | queued |
+| x-none-s43 | `38817cce35bedb75` | queued |
+| x-sig-s42 | `58524a6b9e571703` | queued |
+| x-sig-s43 | `369b3108fb3ad022` | queued |
+
+
 Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
 
 ```bash
@@ -160,6 +190,8 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 Filled at the results stage.
 
 ## Log
+
+- 2026-10-15: queued the ten exact approved slices after explicit operator authorization to prequeue 40 GPUs. No release gate exists yet; training awaits real Smoke 1/2 and hardware evidence. Immutable checkout and receipts are listed above.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
 - 2026-10-15: local command correction: added `--no-eval` to the training submission so `TRAIN` captures the raw parsable job id instead of the campaign's job-list output, and the existing explicit final and milestone evaluation commands remain the only evaluation submissions. No training settings or evaluation criteria changed.
