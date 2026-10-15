@@ -3,7 +3,7 @@ id: 2026-10-14-p0-n4-n10-depth-probe-cuts
 title: "[P0] N4/N10 first tests: encoding depth vs reading depth on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
 status: proposed
-owner: firstmate (svlm-campaign-linear)
+owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: In fp32 native models, does text read image rows mostly at layers where those rows are not yet near their peak probe accuracy, unlike external models?
@@ -15,12 +15,12 @@ branch: exp/sma-17-2026-10-14-p0-n4-n10-depth-probe-cuts
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: none (existing checkpoints)
-launcher: per-layer probe and attention-cut scripts (TBD-in-code)
+launcher: experiments/2026-10-14-p0-n4-n10-depth-probe-cuts/run.sh (devtools/geometry_eval.py --tasks centroid, caption_attention_cuts.py, then cuts_stats.py depth)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-n4-n10-depth-probe-cuts
-gpu_budget: about 5 MIG-h
+gpu_budget: 15 MIG jobs (5 centroid probes of about 5 min, 10 sliding-window cut scorings of 0.5-2 h), about 10 MIG-h at the limits, under 1.5 H200-equivalent hours
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -36,9 +36,9 @@ wandb:
 # [P0] N4/N10 first tests: encoding depth vs reading depth on fp32 checkpoints
 
 **Phase 0, approved in the design report's section 14 (decision 1).**
-Analysis only: no training, existing checkpoints, MIG slices and judge API calls.
-Runs on Tillicum (runner `tillicum`), short `--qos=debug` jobs on `gpu-h200-mig`.
-Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+Analysis only: no training, existing checkpoints, forward-only MIG jobs.
+Runs on Tillicum (runner `tillicum`), `gpu-h200-mig` slices under QoS `normal`.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (section 8, N4 and N10); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
 
 ## Question and hypothesis
 
@@ -50,69 +50,88 @@ If native reading concentrates where image rows are below 90% of their peak, the
 
 ### Units
 
-| Curve                                     | Checkpoints                                                                     | Method                                                                                                          |
-| ----------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| encoding depth: image-row probe per layer | fp32 control, conditional, direct CE; external ARM-E and SigLIP2 (tower layers) | ImageNet 100-class nearest-centroid per layer; the full attentive probe at the reading layers                   |
-| reading depth: attention cuts             | same                                                                            | caption-token NLL on COCO-1000 and ReCap-256 with text-to-image attention removed in a sliding window of layers |
-| overlay                                   | same                                                                            | fraction of the cut effect located at layers where the probe is below 90% of its peak                           |
+| Curve                                | Arms                                                                                        | Method                                                                                                                                                                                                                                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| encoding depth p(l): image-row probe | native `control`, `conditional`, `direct-ce`; external `external-arm-e`, `external-siglip2` | ImageNet-100 nearest-centroid probe of the mean image row at every layer (`geometry_eval.py --tasks centroid`, 50 training and 50 validation images per class); layer `L{l}` is the input of block l + 1, the rows that block's attention reads, so for an external arm L00 is the connector output |
+| reading depth r(l): attention cuts   | same                                                                                        | caption-token NLL on COCO-1000 and ReCap-256 with text-to-image attention removed in a sliding window of 4 layers, \[l, l + 4) for l = 0..24 (`caption_attention_cuts.py --cuts window:4`), correct and shuffled image                                                                              |
+| overlay                              | same                                                                                        | r(l) = each window's correct-image NLL increase over no cut, spread evenly over its 4 layers and averaged over the windows covering l; share = sum of r(l) over layers with p(l) < 0.9 max p, over sum of r(l)                                                                                      |
 
-Existing fp32 reference checkpoints (Tillicum; copied to Azure by svlm-campaign-data because `/gpfs/scrubbed` purges after 60 idle days):
+The cuts follow E6 exactly (`e6_caption_cuts.py`, now `token_losses_with_cut`): only text-query -> image-key edges are removed, on top of each checkpoint's own masks, so image rows, their construction and text-to-text attention are unchanged, and a conditional reader loses its additive message with its mixed one; bf16 weights and math SDPA.
+Caption-token NLL here sums the caption tokens that text rows predict, every one after the first: the first is predicted by the last image row, which no cut touches (the EOS and first-token terms are kept apart in each row).
+The first four images of each set also check that no cut equals the ordinary forward, that a repeat is identical, and that the full cut makes every text-row loss invariant to the image embeddings.
 
-| Checkpoint                                     | Path                                                                                                                  |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| fp32 ARM-E control (continued distillation)    | `/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/control/fp32/full/checkpoint-22667`          |
-| fp32 ARM-E conditional reader                  | `/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/conditional/fp32/full/checkpoint-22667`      |
-| fp32 direct native, CE                         | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007/ce/full/checkpoint-22667`           |
-| fp32 direct native, CE + distill               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007/distill/full/checkpoint-22667`      |
-| external ARM-E encoder (tower fp32, LM bf16)   | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667` |
-| external SigLIP2-so400m (storage not verified) | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667`            |
+The arms (Tillicum; copied to Azure by svlm-campaign-data), under `$VLM_CHECKPOINTS = /gpfs/scrubbed/jiawei/vision-distill-stage1`:
+
+| Arm                | Checkpoint                                                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `control`          | fp32 ARM-E control (continued distillation): `precision-controls-20261006/control/fp32/full/checkpoint-22667`           |
+| `conditional`      | fp32 ARM-E conditional reader: `precision-controls-20261006/conditional/fp32/full/checkpoint-22667`                     |
+| `direct-ce`        | fp32 direct native, CE: `caption-direct-matched-fp32-20261007/ce/full/checkpoint-22667`                                 |
+| `external-arm-e`   | external ARM-E encoder (tower fp32, LM bf16): `caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667` |
+| `external-siglip2` | external SigLIP2-so400m (checkpoint dtype bf16): `caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667`         |
 
 ### Evaluation and decision rule
 
-| Setting        | Value                                                                                                                                                             |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Primary metric | share of the reading effect located below 90% of peak encoding, native vs external                                                                                |
-| Decision rule  | a native share above one half with a CI excluding the external share funds N4 full at Gate A (if E1.1 also shows a large interface term); otherwise N4 is dropped |
-| Statistics     | bootstrap over images for both curves                                                                                                                             |
+| Setting          | Value                                                                                                                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primary metric   | share of the reading effect located below 90% of peak encoding, on COCO-1000, native vs external; ReCap-256 is the replication                                                                                             |
+| Primary pair     | `control` - `external-arm-e` (the same ARM-E features inside vs behind a connector)                                                                                                                                        |
+| Decision rule    | a native share above one half with a paired CI excluding the external share funds N4 full at Gate A (if E1.1 also shows a large interface term); otherwise N4 is dropped                                                   |
+| N10              | the reading curve's centre of mass (in layers) and peak per arm: "reading in the middle layers" holds for an arm when the centre lies in L10-L18 with its CI inside that band                                              |
+| Statistics       | image bootstrap, 10,000 draws: the cut images (COCO or ReCap) and the probe's validation images are resampled independently, each with draws shared by every arm, so arm differences are paired (`devtools/cuts_stats.py`) |
+| Reported as well | the per-window shuffle gap removed, the probe peak layer, the layers below 90% of peak                                                                                                                                     |
 
 ### Cost and placement
 
-| Setting | Value                                  |
-| ------- | -------------------------------------- |
-| GPU-h   | about 5 MIG-h                          |
-| Where   | Tillicum `gpu-h200-mig`, `--qos=debug` |
+| Setting | Value                                                                                                                                                |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | 5 centroid jobs (about 5 min), 10 cut scorings (26 cuts x 2 images per caption; measured rate in the smoke below), about 10 MIG-h at the time limits |
+| Where   | Tillicum `gpu-h200-mig`, QoS `normal`; the summary on the login node (numpy, seconds)                                                                |
 
 ### Open settings for review
 
+- The full attentive probe at the reading layers is not run here: `eval_imagenet_attentive_probe.slurm` is a one-epoch ImageNet-1k probe on the 4-GPU training shape (hours per checkpoint, full H200s), far above this issue's budget; the centroid probe is the encoding curve of the decision, as tier A uses it at milestones. If the share lands near one half, the attentive probe of `control` and `external-arm-e` would settle it at about 2 x 4 H200 x a few hours.
 - N10 on the E1.1 checkpoints runs later as part of their tier-A evaluation (encoding-depth probe and reading cuts), not as a separate issue.
 
 ### Code status
 
-Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
-
-| Piece                                                                                       | Owner                   | Status      |
-| ------------------------------------------------------------------------------------------- | ----------------------- | ----------- |
-| per-layer nearest-centroid probe                                                            | svlm-campaign-eval-code | TBD-in-code |
-| sliding-window attention cuts on COCO-1000 / ReCap-256 (from `devtools/e6_caption_cuts.py`) | svlm-campaign-eval-code | TBD-in-code |
+| Piece                                                                                                                    | Status            |
+| ------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| per-layer nearest-centroid probe (`devtools/geometry_eval.py --tasks centroid`)                                          | on main (cd046ea) |
+| per-image probe hits (`--save-features` writes `centroid_correct.json`)                                                  | this PR           |
+| sliding-window attention cuts on COCO-1000 / ReCap-256 (`devtools/caption_attention_cuts.py`, from `e6_caption_cuts.py`) | this PR           |
+| overlay, share and reading centre with the bootstrap (`devtools/cuts_stats.py depth`)                                    | this PR           |
 
 ## Run
 
-Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), modules `gcc/13.4.0 cuda/13.0.0`, account `video`, `gpu-h200-mig` slices under `--qos=debug`.
+Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), one `gpu-h200-mig` slice (1g.18gb) per job.
+From a checkout at `commit`:
 
 ```bash
-# one MIG debug job per checkpoint and curve (TBD-in-code)
+# 15 MIG jobs: the centroid probe per arm, sliding-window cuts per arm on COCO-1000 and ReCap-256
+experiments/2026-10-14-p0-n4-n10-depth-probe-cuts/run.sh measure
+# after all completed (login node, seconds): $ROOT/stats/depth-{coco1000,recap256}.json
+experiments/2026-10-14-p0-n4-n10-depth-probe-cuts/run.sh stats
 ```
 
-Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
+`ROOT` is `$VLM_RUNS_ROOT/2026-10-14-p0-n4-n10-depth-probe-cuts`.
+
+Smoke check before approval:
+
+- MIG job 361726 (QoS debug, 2026-10-14): `caption_attention_cuts.py` on `conditional`, COCO-1000, 3 images, `--cuts prefix:7,14,21,28 --cuts suffix:14 --cuts window:4` (31 cuts x 2 images): 3.3 s per image with every runtime check passing (no cut = ordinary forward, repeat identical, full-cut invariance), so COCO-1000 takes about an hour per arm; on `external-siglip2`, ReCap-256, 2 images (newline terminal, no EOS term) the checks pass too.
+- MIG job 361775: on `control` the full cut leaves a caption-token gap of at most 0.012 nats/token once the first caption token, which the last image row predicts and no cut touches, is kept apart (it left -0.03 to +0.06 when included in 361726).
+- The same job's centroid probe with `--save-features --limit 16` (100 training, 100 validation images) wrote `centroid_correct.json`.
+- `pytest tests/test_geometry_stats.py tests/test_geometry_eval.py tests/test_cuts_stats.py tests/test_token_image_gain.py tests/test_e6_caption_cuts.py tests/test_e5_reader_handoff_layers.py tests/test_launcher_contracts.py tests/test_experiments_registry.py tests/test_campaign.py`: 235 passed.
 
 ## Expected outputs
 
-- `<output_root>/<checkpoint>/{probe,cuts}.json`
+- `<output_root>/<arm>/{centroid_probe.json, centroid_correct.json}` and `<output_root>/<arm>/cuts-{coco1000,recap256}.jsonl` (per image: caption-token NLL sums and the EOS term per cut and image condition)
+- `<output_root>/stats/depth-{coco1000,recap256}.json`: per arm the reading and probe curves, the share below 90% of peak, the reading centre, with intervals, and the paired native - external differences
 
 ## Evaluation plan
 
 The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
-Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+`experiments.py collect` copies the probe JSONs, the cut rows and the stats files into `results/`.
 
 ## Results
 
@@ -120,4 +139,5 @@ Filled at the results stage.
 
 ## Log
 
-- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
+- 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands and the overlay definition (window width 4, the reading effect spread over the window, the N10 band L10-L18); `fp32 direct native, CE + distill` and SigLIP2's tower layers are left out (the spec's arm list), and the attentive probe moved to an open setting; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
