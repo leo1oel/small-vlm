@@ -144,6 +144,8 @@ Lead with pass or fail per item of the evaluation plan, then the cluster facts t
 
 ## Log
 
+- 2026-10-15 16:03 UTC: a02 completed and verified the full NAS-to-node-local copy: 2,116 files / 575,135,408,302 bytes, 4,305.1 seconds copying, 863,346,761,728 bytes free afterward. [Actual staging receipt](setup/evidence/train-precheck-local-a02/data-stage.json), SHA256 `f6052f4958e69895ff3107f1e99f1521b1d30af37e8877d0f63cf1006662caca`. This completes input staging only; no four-step completion or later release is claimed.
+
 - 2026-10-15 15:13 UTC: The operator forwarded Merlin bot low-utilization warnings for `69753752c1ccc42e`. The notices report 0% GPU/SM activity over two hours, warning after two hours and termination after three hours (GPU <=30%, SM <=20%). This notice concerns the old a01. Its recorded failure remains the first-forward NAS Triton ImportError; the notice alone does not replace that observed cause with a watchdog kill. Current a02 is a different job (`4d8253a5de242374`), observed running at 15:11:50 UTC with no error lines and 157,437,597,726/575,135,408,302 bytes staged locally. It still needs the prescribed four-step/eval/judge/300-step sequence and is subject to the same utilization policy. [Deduplicated operator evidence](setup/evidence/operator-alerts-20261015.json).
 
 - 2026-10-15 15:10 UTC: prepared the prescribed 100-image evaluation and judge as separate native jobs ([launch protocol](setup/full-eval.md)), gated by the actual successful a02 checkpoint-300 and hash-bound receipts. Static review preserves original launchers, 1024-token/MATH-SDPA settings and 1-GPU evaluation / CPU judge shapes. These files do not alter the running allocation or frozen four-image helpers; neither full evaluation nor judge has been submitted.
