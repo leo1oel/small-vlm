@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n6-image-gain-token-analysis
 title: "[P0] N6 first test: where the native model's per-token deficit sits relative to the encoder's image gain"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -22,7 +22,33 @@ cluster: tillicum
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-n6-image-gain-token-analysis
 gpu_budget: 24 MIG scoring jobs of about 45 min (16 teacher shards with two images per caption, 8 native shards), about 17 MIG-h, about 2.5 H200-equivalent hours, plus three CPU jobs
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 362040, arm: heldout, kind: eval}
+  - {id: 362041, arm: materialize, kind: eval}
+  - {id: 362042, arm: teacher-0, kind: eval}
+  - {id: 362043, arm: teacher-1, kind: eval}
+  - {id: 362044, arm: teacher-2, kind: eval}
+  - {id: 362045, arm: teacher-3, kind: eval}
+  - {id: 362046, arm: teacher-4, kind: eval}
+  - {id: 362047, arm: teacher-5, kind: eval}
+  - {id: 362048, arm: teacher-6, kind: eval}
+  - {id: 362049, arm: teacher-7, kind: eval}
+  - {id: 362050, arm: teacher-8, kind: eval}
+  - {id: 362051, arm: teacher-9, kind: eval}
+  - {id: 362052, arm: teacher-10, kind: eval}
+  - {id: 362053, arm: teacher-11, kind: eval}
+  - {id: 362054, arm: teacher-12, kind: eval}
+  - {id: 362055, arm: teacher-13, kind: eval}
+  - {id: 362056, arm: teacher-14, kind: eval}
+  - {id: 362057, arm: teacher-15, kind: eval}
+  - {id: 362058, arm: native-0, kind: eval}
+  - {id: 362059, arm: native-1, kind: eval}
+  - {id: 362060, arm: native-2, kind: eval}
+  - {id: 362061, arm: native-3, kind: eval}
+  - {id: 362062, arm: native-4, kind: eval}
+  - {id: 362063, arm: native-5, kind: eval}
+  - {id: 362064, arm: native-6, kind: eval}
+  - {id: 362065, arm: native-7, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
