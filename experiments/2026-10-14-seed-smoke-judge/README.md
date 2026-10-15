@@ -19,7 +19,7 @@ launcher: devtools/eval_capeval_judge.slurm (PASSES=3) on results/tillicum-defau
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: $VLM_RUNS_ROOT/2026-10-14-seed-smoke-judge (the runner records the absolute path at launch)
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01
 gpu_budget: 2 tier-A GPU jobs x 1 GPU x under 90 min (about 2 GPU-hours at most); judge and summary jobs without GPU, 6 x 5,169-item judge passes in all
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
@@ -55,24 +55,24 @@ The fixed captions are the 100 CAPEval captions of Tillicum's step-300 default-l
 That evaluation directory was brought in with `experiments.py collect`, so the captions, Tillicum's per-item verdicts (`judge/evaluate.jsonl.gz`) and its metrics travel with this spec, recorded with their sha256 in `collected.json`.
 `LIMIT=100` runs every tier-A measurement on its first 100 items (COCO-1000 pairs, ReCap-256 samples, CAPEval images), which exercises every job of the command at about a third of a full evaluation's cost.
 
-ReCap-256 is not on Azure: tier A reads it from `$VLM_BENCHMARKS/evalset-recap256`, which another cluster rebuilds from a full local copy of encoder-recap-clean-v1 ([docs/clusters/data.md](../../docs/clusters/data.md#evaluation-data)).
-If Smoke 3 left you a local copy, rebuild the set as that page says before launch; if not, launch anyway: the `scores` job then writes `coco1000.json` and fails at ReCap-256, the other jobs and the summary still run, and the Results report the missing set, which the campaign must resolve before tier A runs on this cluster.
+The proposal's statement that ReCap-256 was not on Azure is superseded by the Smoke 1 setup: current-main `fetch_azure_assets.py` at `61b51460eb2b46eb62b53c34e41e7900539db9f7` fetched it successfully, and `$VLM_BENCHMARKS/evalset-recap256` is already present ([setup asset receipt](https://github.com/leo1oel/small-vlm/blob/d17b8bd4674883962ff4a33cfc56191e8cc50d52/experiments/2026-10-14-seed-onboarding-smoke/setup/evidence/assets-fetch-receipt.json)). Use that original benchmark set; no Smoke 3 rebuild is needed.
+The approved missing-set outcome remains unchanged if the set is unavailable when this run executes: the `scores` job writes `coco1000.json` and fails at ReCap-256, the other jobs and the summary still run, and the Results report the missing set, which the campaign must resolve before tier A runs on this cluster.
 
 ## Run
 
 Environment: the cluster profile from Smoke 1 (bring it onto this branch as runbook step 5 says; the approval covers it, see Smoke 1's Run section) and the same venv.
 The judge runs on the nodes of the profile's `api` shape; when Smoke 1 found `azure-openai-egress` unreachable there, run it with the shape that reaches the endpoint and say which in the Log.
 
-Before launch (runbook step 10), a five-image, one-pass judge run: `CAPTIONS=$PWD/experiments/$ID/results/tillicum-default-levers/capeval-captions.json MODEL_NAME=$ID-smoke OUTPUT_DIR=$VLM_RUNS_ROOT/$ID-smoke LIMIT=5 PASSES=1 devtools/submit.sh api --time=00:15:00 devtools/eval_capeval_judge.slurm`.
+Before launch (runbook step 10), a five-image, one-pass judge run: `CAPTIONS=$PWD/experiments/$ID/results/tillicum-default-levers/capeval-captions.json MODEL_NAME=$ID-smoke OUTPUT_DIR=$VLM_RUNS_ROOT/$ID-a01/judge-check LIMIT=5 PASSES=1 devtools/submit.sh api --time=00:15:00 devtools/eval_capeval_judge.slurm`.
 
 After approval, from the launch checkout (runbook step 11):
 
 ```bash
-ID=2026-10-14-seed-smoke-judge; ROOT=$VLM_RUNS_ROOT/$ID; export VLM_LOG_DIR=$ROOT/logs
+ID=2026-10-14-seed-smoke-judge; ROOT=$VLM_RUNS_ROOT/$ID-a01; export VLM_LOG_DIR=$ROOT/logs
 FIXED=$(CAPTIONS=$PWD/experiments/$ID/results/tillicum-default-levers/capeval-captions.json MODEL_NAME=$ID-fixed-captions \
   OUTPUT_DIR=$ROOT/fixed-captions LIMIT=100 PASSES=3 devtools/submit.sh api --parsable --time=01:30:00 devtools/eval_capeval_judge.slurm)
 echo "  - {id: $FIXED, arm: fixed-captions, kind: judge}"
-CKPT=$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke/control/fp32/full/checkpoint-300   # Smoke 1's
+CKPT=$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-a02/control/fp32/full/checkpoint-300   # Smoke 1's actual a02 run
 LIMIT=100 devtools/eval_tier_a.sh "$CKPT" "$ROOT/tier-a" --name $ID-tier-a --time=01:30:00
 ```
 
@@ -127,6 +127,11 @@ two separate single-GPU tier-A jobs (100 items, 2048-token MATH captions), three
 and CPU summary. Actual Smoke 1 setup evidence gates the judge check; the tier-A arm additionally
 requires its real checkpoint-300 and first-100 COCO baseline. No passed gates or job IDs are created.
 The copied cluster profile/page are the runbook's allowed setup addition; approved core is unchanged.
+The native output root is the absolute `output_root:` above (`$VLM_RUNS_ROOT/$ID-a01`),
+including `judge-check/`; its checkpoint input and first-100 COCO baseline come from
+Smoke 1's `2026-10-14-seed-onboarding-smoke-a02` run. The commands above retain the
+original scheduler form with those actual paths; Merlin uses the six native invocations
+documented in the linked contract.
 
 ## Expected outputs
 
@@ -155,3 +160,4 @@ Filled at the results stage: pass or fail per item, the table of C and P per fix
 - 2026-10-14: rebased onto `main` at `6b8e06b` before approval, to use the one-command tier-A evaluation and the three-pass judge launcher.
 
 - 2026-10-16: prepared native Merlin adapters only. Added the missing `LIMIT=100` to the fixed-caption Run command: the approved Design requires 100 captions, while the unchanged judge guard defaults to 300 without this argument. This preserves the specified input/count and the original guard. Tier-A captions remain 2048 tokens; both three-pass judges remain separate from Smoke 1's 1024-token/single-pass evaluation. No approval sync, remote checkout, submission, API call or passing result is claimed.
+- 2026-10-16: aligned the documented output/checkpoint paths with native attempt a01 and Smoke 1 attempt a02. Replaced the historical ReCap-256 availability assumption with its completed setup fetch; the approved missing-set exception and all scientific criteria remain unchanged.
