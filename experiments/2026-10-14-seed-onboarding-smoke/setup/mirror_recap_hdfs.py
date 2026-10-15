@@ -6,16 +6,20 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
+import sys
 import threading
 import time
 from datetime import datetime, timezone
 
 ROOT = Path('/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed')
 SOURCE = ROOT / 'datasets/encoder-recap-clean-v1'
-ATTEMPT = ROOT / 'setup/hdfs-mirror-a01'
+SUFFIX = sys.argv[1] if len(sys.argv) == 2 else 'a01'
+assert len(sys.argv) <= 2 and SUFFIX in ('a01', 'a02'), 'expected optional a01 or a02'
+ATTEMPT = ROOT / ('setup/hdfs-mirror-' + SUFFIX)
 DEST = 'hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1'
-STAGING = DEST + '.upload-a01'
+STAGING = DEST + '.upload-' + SUFFIX
 RECEIPT_SHA = '309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694'
 STATE_SHA = 'ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3'
 HDFS = '/opt/tiger/arnold/hdfs_client/hdfs'
@@ -44,13 +48,20 @@ def run(args, label, timeout=7200):
     command = [HDFS, 'dfs', *args]
     log = ATTEMPT / (label + '.log')
     started = time.monotonic()
+    timed_out = False
     with log.open('x') as f:
-        result = subprocess.run(command, stdout=f, stderr=subprocess.STDOUT, timeout=timeout)
-    value = {'command': command, 'exit_code': result.returncode,
+        child = subprocess.Popen(command, stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            code = child.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            os.killpg(child.pid, signal.SIGKILL)
+            code = child.wait(timeout=30)
+    value = {'command': command, 'exit_code': code, 'timed_out': timed_out,
              'elapsed_seconds': time.monotonic() - started, 'log': str(log)}
     write(ATTEMPT / (label + '.json'), value)
-    if result.returncode:
-        raise RuntimeError(f'{label} failed with exit {result.returncode}; see {log}')
+    if code or timed_out:
+        raise RuntimeError(f'{label} failed: exit={code}, timed_out={timed_out}; see {log}')
     return value
 
 
@@ -116,7 +127,9 @@ def main():
         assert actual == expected, 'unexpected source payload files'
         absent(DEST)
         absent(STAGING)
-        run(['-mkdir', '-p', STAGING], 'mkdir', 60)
+        phase = 'create_directory'
+        write(ATTEMPT / 'progress.json', {'status': 'running', 'phase': phase, 'updated_at': utc()}, True)
+        run(['-mkdir', '-p', STAGING], 'mkdir', 180)
         for directory in ('manifests', 'shards'):
             phase = 'upload_' + directory
             write(ATTEMPT / 'progress.json', {'status': 'running', 'phase': phase, 'updated_at': utc()}, True)
@@ -146,11 +159,11 @@ def main():
                  'total_bytes': total, 'parallel_files': 16,
                  'verification': 'all canonical files read back through HDFS and SHA256 matched'}
         write(ATTEMPT / 'hdfs-complete.json', ready)
-        run(['-put', str(ATTEMPT / 'hdfs-complete.json'), STAGING + '/.hdfs-complete.json'], 'publish_marker', 60)
-        run(['-put', str(receipt), STAGING + '/download-completion.json'], 'publish_receipt', 60)
+        run(['-put', str(ATTEMPT / 'hdfs-complete.json'), STAGING + '/.hdfs-complete.json'], 'publish_marker', 180)
+        run(['-put', str(receipt), STAGING + '/download-completion.json'], 'publish_receipt', 180)
         phase = 'publish'
         absent(DEST)
-        run(['-mv', STAGING, DEST], 'publish_directory', 60)
+        run(['-mv', STAGING, DEST], 'publish_directory', 180)
         value = {**ready, 'finished_at': utc(), 'exit_code': 0,
                  'elapsed_seconds': time.monotonic() - started}
         write(ATTEMPT / 'completion.json', value)

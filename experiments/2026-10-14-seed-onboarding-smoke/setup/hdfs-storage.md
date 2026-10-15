@@ -15,6 +15,23 @@ HDFS improvement from actual staging, without an additional GPU benchmark.
 
 ## Mirror attempt a01
 
+Attempt a01 started at 18:27:33 UTC and failed at 18:28:44 UTC before any payload
+copy: native HDFS `mkdir -p` exceeded its 60-second bound. A separate read observed
+NameNode failover/connect timeouts and the new root still absent; no owned HDFS
+process remained. Attempt a02 preserves a01's receipts and uses a new temporary
+directory, with one 180-second metadata-operation bound and explicit process-group
+termination on timeout. This is one diagnosed retry, not an automatic loop. A
+second identical failure stops this transfer step; downloading again cannot fix
+an unavailable HDFS destination.
+
+The operator additionally authorized direct source download if mirroring proves
+slow and deletion of unused copies. Compare actual transfer progress with the
+previous Azure download's approximately 83–140 MB/s before changing approach.
+Do not run redundant full transfers simultaneously. Delete redundant training
+payload only after the HDFS copy is verified and no active or future frozen
+attempt depends on the NAS source. Keep required receipts and checkpoint/run
+retention rules separate. No source payload has been deleted.
+
 `mirror_recap_hdfs.py` runs on the transfer host without GPU allocation. It copies
 only the canonical 2,116 payload files from the completed NAS download, using
 native HDFS `put -t 16`. It rejects existing destinations, preserves partial
