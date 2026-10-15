@@ -13,6 +13,7 @@ Older scripts were removed in the 2026-10-10 cleanup; recover them with `git sho
 - The current launchers (every one a spec names, and those [docs/clusters/data.md](../docs/clusters/data.md#launchers-that-still-hard-code-tillicum) lists as converted) take every path from the profile and carry only cluster-neutral `#SBATCH` lines; older ones still target Tillicum (account `video`) and fix their output roots under `/gpfs/scrubbed/jiawei/`.
     For a new campaign, copy a current launcher and give it its own root under `$VLM_RUNS_ROOT`.
 - Launchers activate `VLM_VENV` (on Tillicum `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`).
+- `analysis_job.slurm <output dir> <script.py> [args]` runs one analysis script of this directory with provenance; it requests no GPU itself, so `submit.sh eval` gives it a MIG slice and `submit.sh api` none.
 
 ## Experiment registry
 
