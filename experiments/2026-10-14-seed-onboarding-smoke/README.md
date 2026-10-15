@@ -103,6 +103,8 @@ REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_
 
 Smoke check before approval (job id and what it showed):
 
+- Native GPU compatibility setup: Merlin `747b1c2517dfb2fe`, submitted 2026-10-15 05:12:11 UTC; last observed queued. One H100, approved core `54d535b`, profile/setup `5d137c3`. Command: `mlx job submitv2 --path /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-gpu-a01/experiments/2026-10-14-seed-onboarding-smoke/setup/merlin-gpu-smoke.yaml`. The actual four-update train/eval/judge precheck remains pending; this setup job is not an experiment result.
+
 ## Expected outputs
 
 - Checkpoints: `<output_root>/control/fp32/full/checkpoint-0` (milestone) and `checkpoint-300`.
@@ -132,3 +134,4 @@ Lead with pass or fail per item of the evaluation plan, then the cluster facts t
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 1 of the seed onboarding series.
 - 2026-10-15: runner seed prepared independent local and submission-host clones and a draft Merlin cluster profile. Setup audit is in `docs/clusters/merlin.md`. No small-vlm jobs have been submitted: native scheduler mapping and the R580/locked-stack GPU gate remain unresolved; no experiment result or passing smoke is claimed.
 - 2026-10-15 05:10 UTC: frozen Python/CUDA runtime archive verified by local tar comparison and NAS SHA256 readback. Prepared one native 1-H100 compatibility precheck and the gated original 4-GPU/four-update training precheck in `setup/`; core launchers and lock are unchanged. Compatibility libraries do not upgrade the R535 kernel driver. GPU submission/results follow separately.
+- 2026-10-15 05:12 UTC: submitted GPU compatibility setup job `747b1c2517dfb2fe` from immutable checkout; manifest and runtime hashes are in the setup submission PR comment. No 4-GPU training has been submitted. Before choosing streaming, compute-node egress and measured bandwidth must be recorded; submission-host manifest access is insufficient.
