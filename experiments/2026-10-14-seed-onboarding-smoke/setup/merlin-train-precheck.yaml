@@ -59,9 +59,11 @@ jobRunParams:
     VLM_SMOKE_ATTEMPT: train-precheck-a01
     VLM_SUBMISSION_RECEIPT: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-a01/submission.json
     VLM_GPU_COMPLETION: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/gpu-smoke-a01/worker/completion.json
+    VLM_LOADER_COMPLETION: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/loader-a01/worker/completion.json
     VLM_CUDA_HOME: /tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0
     VLM_CUDA_COMPAT_DIR: /tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat
     VLM_RECAP_WDS: yiming/encoder-recap-clean-v1
     VLM_OP_TOKEN_FILE: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/private/runners-token
     VLM_OP: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/op-2.41.0
-    VLM_WANDB_MODE: offline
+    VLM_WANDB_MODE: online
+    WANDB_MODE: online

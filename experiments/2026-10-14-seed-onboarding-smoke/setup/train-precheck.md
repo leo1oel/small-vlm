@@ -40,6 +40,14 @@ the attempt/output handling; never delete prior evidence to reuse this one.
    VLM_GPU_COMPLETION to that actual completed attempt. Root also verifies the
    predecessor's terminal native platform state; the wrapper only reads its
    durable completion. This does not assert R580 kernel-driver compliance.
+   Also require the actual loader benchmark completion at
+   VLM_LOADER_COMPLETION (default setup/loader-a01/worker/completion.json).
+   The gate checks status measured/exit 0, actual native job id, approved core,
+   runtime and source hashes, and the completion's benchmark-result.json hash.
+   Its config must match the original 1-rank/world-size-4 benchmark with eight
+   workers, 600 seconds and 240 seconds warmup, and finite positive steady
+   samples/s. Root reviews the measured rate for adequacy before submission;
+   this gate introduces no throughput threshold or automatic approval.
 2. Finish and hash the runtime tar, then fill VLM_RUNTIME_SHA256 in this manifest.
    The GPU helper is reused read-only for stage and runtime-path. Its manifest
    still requires approved_commit, uv_lock_sha256, and paths for venv,
@@ -53,6 +61,9 @@ the attempt/output handling; never delete prior evidence to reuse this one.
    $VLM_SCRATCH/private/runners-token, mode 600, and the public op executable at
    $VLM_SCRATCH/runtime/op-2.41.0. The YAML contains paths only. Credential values
    never belong in manifests, commands, logs or git.
+   Egress passed, so both VLM_WANDB_MODE and WANDB_MODE are online as the runbook
+   requires. The original secret loader resolves WANDB_API_KEY; no key value is
+   embedded in the manifest or receipts.
 4. Finish the runbook-pinned Qwen3-0.6B and SigLIP2 cache snapshots, refs/main,
    metadata and all referenced weight shards under VLM_HF_HOME. Finish the
    ARM-E Stage-1 checkpoint under VLM_CHECKPOINTS; the wrapper reuses its two
@@ -62,8 +73,10 @@ the attempt/output handling; never delete prior evidence to reuse this one.
    selects msc_config_wds.yaml with 8 MB cache lines. The cache stays under NAS
    $VLM_SCRATCH/msc-cache/job-<actual-id>. Before torchrun, the wrapper resolves
    credentials and reads the pipeline manifest, checking its approved pinned
-   SHA256. It does not download the 575 GB corpus or impose a bandwidth test;
-   sustained data-path throughput belongs to Smoke 3. HF, checkpoint, dataset
+   SHA256. inputs.json includes the prior loader's actual steady-state rates,
+   original shape, native job id, completion hash and result hash. That one-rank
+   measurement does not establish four-rank throughput or training success.
+   It does not download the 575 GB corpus or run another bandwidth test. HF, checkpoint, dataset
    and run roots stay under the dedicated NAS profile root.
 6. Freeze the manifest, wrapper, reused GPU helper and profile while queued.
    Save the actual native submission response, then create, never overwrite:
@@ -84,14 +97,15 @@ scheduler_is_slurm: false, and record Arnold trial/worker identifiers separately
 No Slurm node, rank, allocation or restart facts are fabricated.
 
 Before the original launcher runs, the wrapper verifies source integrity,
-the preceding compatibility result, runtime/lock consistency, required inputs,
+the preceding compatibility and loader results, runtime/lock consistency, required inputs,
 the CUDA toolkit, and exactly four CUDA-visible devices. It records device
 names/UUIDs and torch/CUDA versions without adding model math tests.
 
 The execution subprocess has a **2,400-second (40-minute)** limit including
 runtime staging, input checks and training, followed by a 20-second termination
-grace. Runtime staging itself has a 900-second limit because observed NAS
-archive reads/hash verification run at about 20 MB/s. That staging time remains
+grace. Runtime staging itself has a 900-second limit; the shared helper copies
+16 independent NAS ranges at a time and verifies the pinned SHA256 on the full
+local archive before extraction. That staging time remains
 inside the same 40-minute aggregate budget. The native entrypoint has
 a **2,700-second (45-minute)** outer limit and 30-second hard-kill grace, leaving
 CPU receipt-writing time. These are enforced process deadlines, not claims
@@ -99,7 +113,7 @@ about the platform's maximum walltime. Neither boundary retries.
 
 Create-only receipts live under
 $VLM_SCRATCH/setup/train-precheck-a01/worker/: start.json,
-compatibility-gate.json, runtime.json, inputs.json, cuda.json,
+compatibility-gate.json, loader-gate.json, runtime.json, inputs.json, cuda.json,
 train-precheck.log, training-result.json and completion.json. The final
 receipt preserves the actual execution exit code, identities, deadlines,
 source/artifact hashes, stream source and cache policy.

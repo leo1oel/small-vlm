@@ -11,12 +11,14 @@ export VLM_VENV=${VLM_VENV:-$VLM_RUNTIME_ROOT/venvs/small-vlm}
 export VLM_SMOKE_ATTEMPT=${VLM_SMOKE_ATTEMPT:-train-precheck-a01}
 export VLM_SUBMISSION_RECEIPT=${VLM_SUBMISSION_RECEIPT:-$VLM_SCRATCH/setup/$VLM_SMOKE_ATTEMPT/submission.json}
 export VLM_GPU_COMPLETION=${VLM_GPU_COMPLETION:-$VLM_SCRATCH/setup/gpu-smoke-a01/worker/completion.json}
+export VLM_LOADER_COMPLETION=${VLM_LOADER_COMPLETION:-$VLM_SCRATCH/setup/loader-a01/worker/completion.json}
 export VLM_SMOKE_DIR=${VLM_SMOKE_DIR:-$VLM_SCRATCH/setup/$VLM_SMOKE_ATTEMPT/worker}
 export VLM_APPROVED_COMMIT=54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1
 export VLM_OP_TOKEN_FILE=${VLM_OP_TOKEN_FILE:-$VLM_SCRATCH/private/runners-token}
 export VLM_OP=${VLM_OP:-$VLM_SCRATCH/runtime/op-2.41.0}
 export VLM_RECAP_WDS=${VLM_RECAP_WDS:-yiming/encoder-recap-clean-v1}
 export VLM_EXPERIMENT=2026-10-14-seed-onboarding-smoke VLM_ARM=control-smoke
+export VLM_WANDB_MODE=online WANDB_MODE=online
 export NPROC=4 RESUME=0 AUTO_REQUEUE=0
 SETUP=$REPO/experiments/$VLM_EXPERIMENT/setup
 HELPER=$SETUP/gpu_compute_smoke.py
@@ -24,7 +26,7 @@ HELPER=$SETUP/gpu_compute_smoke.py
 # All receipt operations are CPU-only; authenticated errors are sanitized below.
 cpu_record() {
   python3 - "$@" <<'PY'
-import hashlib, importlib.util, json, os, re, socket, stat, sys, time
+import hashlib, importlib.util, json, math, os, re, socket, stat, sys, time
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -44,6 +46,51 @@ def write(name, value):
         handle.write("\n")
         handle.flush()
         os.fsync(handle.fileno())
+def loader_measurement():
+    path = Path(os.environ["VLM_LOADER_COMPLETION"])
+    completion_bytes = path.read_bytes()
+    prior = json.loads(completion_bytes)
+    if (prior.get("schema") != "small-vlm-merlin-loader-benchmark/v1"
+            or prior.get("scheduler") != "merlin/arnold"
+            or prior.get("status") != "measured" or prior.get("exit_code") != 0
+            or not re.fullmatch(r"[0-9a-f]{16}", str(prior.get("job_id", "")))
+            or prior.get("approved_commit") != os.environ["VLM_APPROVED_COMMIT"]
+            or prior.get("paths", {}).get("VLM_RUNTIME_SHA256") != os.environ["VLM_RUNTIME_SHA256"]):
+        raise RuntimeError("preceding loader benchmark did not complete on the approved core/runtime")
+    expected_benchmark = {"ranks": 1, "world_size": 4, "duration": 600, "warmup": 240,
+                          "interval": 30,
+                          "config": "exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full"}
+    if prior.get("benchmark") != expected_benchmark:
+        raise RuntimeError("preceding loader benchmark config or measurement shape mismatch")
+    sources = ["uv.lock", "devtools/benchmark_data_loader.slurm", "devtools/benchmark_data_loader.py",
+               "devtools/cluster_env.sh", "devtools/secrets.sh", "devtools/clusters/merlin.sh",
+               "src/vlm/data/msc_config_wds.yaml"]
+    sources += [str((setup / name).relative_to(repo)) for name in
+                ("merlin-loader-benchmark.yaml", "merlin_loader_benchmark.sh",
+                 "loader_benchmark_receipt.py", "gpu_compute_smoke.py")]
+    for name in sources:
+        if prior.get("source_sha256", {}).get(name) != digest(repo / name):
+            raise RuntimeError("preceding loader source hash mismatch: " + name)
+    result_bytes = (path.parent / "benchmark-result.json").read_bytes()
+    result_sha = hashlib.sha256(result_bytes).hexdigest()
+    if prior.get("artifact_sha256", {}).get("benchmark-result.json") != result_sha:
+        raise RuntimeError("preceding loader result hash mismatch")
+    result = json.loads(result_bytes)
+    expected_configuration = {"ranks": 1, "world_size": 4, "num_workers_per_rank": 8,
+                              "wds_path": "yiming/encoder-recap-clean-v1"}
+    if (result.get("status") != "measured" or result.get("launcher_exit_code") != 0
+            or result.get("validation_errors") != [] or result.get("all_rank_exit_codes") != [0]
+            or result.get("configuration") != expected_configuration):
+        raise RuntimeError("preceding loader result is incomplete or has the wrong rank/data shape")
+    steady = result.get("steady_state")
+    rate = steady.get("samples_per_s") if isinstance(steady, dict) else None
+    if type(rate) not in (int, float) or not math.isfinite(rate) or rate <= 0:
+        raise RuntimeError("preceding loader result lacks finite positive steady samples/s")
+    return {"status": "measured", "job_id": prior["job_id"],
+            "completion_path": str(path), "completion_sha256": hashlib.sha256(completion_bytes).hexdigest(),
+            "result_sha256": result_sha, "benchmark": expected_benchmark,
+            "steady_state": steady, "overall": result.get("overall"),
+            "scope": "Prior one-rank loader measurement; root reviews adequacy before submission. No throughput approval threshold."}
 def identity():
     receipt = json.loads(Path(os.environ["VLM_SUBMISSION_RECEIPT"]).read_text())
     job = str(receipt.get("job_id", ""))
@@ -79,14 +126,16 @@ def base():
         "deadlines_seconds": {"runtime_staging": 900, "execution": 2400, "outer": 2700},
         "training": {"launcher": "devtools/train_precision_control.slurm",
                      "arguments": ["control", "fp32", "smoke"], "nproc": 4,
+                     "gradient_accumulation_steps": 2, "tokens_per_rank": 8000,
                      "schedule_horizon": 22667, "stop_after_updates": 4},
         "paths": {key: os.environ.get(key) for key in
                   ("REPO", "VLM_VENV", "VLM_RUNTIME_ARCHIVE", "VLM_RUNTIME_SHA256",
-                   "VLM_SUBMISSION_RECEIPT", "VLM_GPU_COMPLETION", "VLM_SMOKE_DIR",
+                   "VLM_SUBMISSION_RECEIPT", "VLM_GPU_COMPLETION", "VLM_LOADER_COMPLETION", "VLM_SMOKE_DIR",
                    "PRECISION_CONTROL_ROOT", "VLM_HF_HOME", "VLM_CHECKPOINTS", "VLM_DATASETS")},
         "source_sha256": {name: digest(repo / name) for name in sources},
         "data_source": os.environ["VLM_RECAP_WDS"],
         "cache_policy": {"line_size": "8M", "location": os.environ.get("MSC_CACHE_DIR")},
+        "wandb_mode": os.environ["VLM_WANDB_MODE"],
         "auto_retry": False,
     }
 if mode == "job-id":
@@ -109,6 +158,7 @@ elif mode == "gate":
         raise RuntimeError("preceding CUDA computation did not pass")
     write("compatibility-gate.json", {"status": "passed", "job_id": prior["job_id"],
                                      "completion_sha256": digest(path)})
+    write("loader-gate.json", loader_measurement())
 elif mode == "start":
     write("start.json", base())
 elif mode == "credential-file":
@@ -169,7 +219,7 @@ elif mode == "inputs":
     write("inputs.json", {"status": "ready", "hf_models": models,
                           "stage1_sha256": checkpoint_hashes, "stream_manifest_sha256": manifest_hash,
                           "stream_source": os.environ["VLM_RECAP_WDS"], "cache_line_size": "8M",
-                          "bandwidth_measured": False})
+                          "loader_measurement": json.loads((worker / "loader-gate.json").read_text())})
 elif mode == "checkpoint":
     checkpoint = Path(os.environ["PRECISION_CONTROL_ROOT"]) / "control/fp32/smoke/checkpoint-4"
     state = json.loads((checkpoint / "trainer_state.json").read_text())
@@ -212,7 +262,7 @@ if [[ ${1:-} == --run ]]; then
   export LD_LIBRARY_PATH=$VLM_CUDA_COMPAT_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
   export PYTHONPATH=$REPO/src:$REPO/devtools
   export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-  export VLM_WANDB_MODE=offline WANDB_MODE=offline
+  export VLM_WANDB_MODE=online WANDB_MODE=online
   export TORCH_EXTENSIONS_DIR=$VLM_SMOKE_DIR/torch-extensions TRITON_CACHE_DIR=$VLM_SMOKE_DIR/triton-cache
   export TMPDIR=$VLM_SMOKE_DIR/tmp
   mkdir -p "$TMPDIR"
@@ -222,7 +272,7 @@ if [[ ${1:-} == --run ]]; then
   source "$REPO/devtools/cluster_env.sh"
   [[ "$PRECISION_CONTROL_ROOT" == "$VLM_RUNS_ROOT/2026-10-14-seed-onboarding-smoke-smoke" ]]
   cpu_record credential-file
-  vlm_load_secrets AZURE_SAS_TOKEN
+  vlm_load_secrets AZURE_SAS_TOKEN WANDB_API_KEY
   cpu_record inputs
   "$VLM_VENV/bin/python" - <<'PY'
 import json, os
