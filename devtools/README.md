@@ -48,7 +48,8 @@ On another cluster, `fetch_azure_assets.py` downloads the ARM-E Stage-1 checkpoi
 - CAPEval: `eval_capeval_caption.py` writes captions and `eval_capeval_judge.py` scores them (`eval_capeval_*.slurm`; `diagnose_capeval_pair.py` compares two runs).
 - COCO-1000 held-out captions: `paper_heldout_score.py` / `paper_heldout_eval.py` (`paper_heldout_eval.slurm`); `paper_heldout_eval.py materialize` builds the evaluation set, which the launchers read from `$VLM_COCO1000` (on Tillicum `artifacts/paper-heldout-20261002-coco-val1000` in the main checkout); `materialize_coco_caption_eval_set.py` builds the older 128-image Karpathy-test NLL set.
 - Recaption and grounding: `eval_recap_caption.py`, `final_caption_grounding_eval.slurm`, `e1234_caption_eval.slurm`.
-- Caption eval sets from the training shards: `materialize_caption_eval_set.py` (the read-shock control's 256-image `evalset-recap256`, [docs/clusters/data.md](../docs/clusters/data.md#evaluation-data)).
+- Caption eval sets from the training shards: `materialize_caption_eval_set.py` (the read-shock control's 256-image `evalset-recap256`, [docs/clusters/data.md](../docs/clusters/data.md#evaluation-data)); `stream_heldout.py` replays energon's sample order to list the samples a training stream reads, so a set can leave them out.
+- Per-token image gain of a teacher and a native model's per-token deficit (N6): `token_image_gain.py`.
 - Retrieval and probes: `coco_karpathy_retrieval_probe.py`, `ade20k_vision_distill_probe.py`, `imagenet_*_probe.py`, `mmvp_native_fusion_window.py`.
 - Benchmarks through lmms-eval: `s2_bench_eval.slurm`, `run_lmms_eval.py`, `s2_collect.py`.
 
