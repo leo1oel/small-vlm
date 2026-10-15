@@ -139,20 +139,24 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 The operator explicitly authorized prequeueing all ten independent four-GPU jobs before Smoke 1 and Smoke 2 finish. This is allocation and preparation only: actual training is gated on their passing results, the required hardware facts, and recorded approval. For this task, Smoke 2 passing is Phase-0 external validation; a separate throughput benchmark is not a prerequisite. Data uses the operator-selected NAS-to-node-local route while retaining the canonical shards, order, seeds and slice shape.
 
-Submitted 06:19:57–06:20:35 UTC from immutable checkout `small-vlm-launch-pr50-a01` at `a17700a74f879da9e98feab2c40e15369a45d6a1`; recorded approval is `e9093bb7608de0bfc606823f13f3ac1d50045199`. Each job requests one node, 4 H100s, 32 CPUs and 500 GiB. All ten were queued on the first platform check; none had started training. `status: running` records the submitted native lifecycle, not scientific progress. Exact manifest commands, bounded waits, release-gate schema and known-fault refusal are in [native-prequeue.md](setup/native-prequeue.md).
+Submitted 06:19:57–06:20:35 UTC from immutable checkout `small-vlm-launch-pr50-a01` at `a17700a74f879da9e98feab2c40e15369a45d6a1`; recorded approval is `e9093bb7608de0bfc606823f13f3ac1d50045199`. Each job requested one node, 4 H100s, 32 CPUs and 500 GiB. All ten were queued on the first platform check. The 14:25:30–37 UTC [platform snapshot](setup/evidence/release-wait-failures/platform-20261015T142530Z.json) confirms all ten are now terminal: six failed and four killed, **zero active PR50 allocations and no training started**. The retained `status: running` records the submitted campaign lifecycle; it does not indicate active allocations or scientific progress. Release and retries remain held. Exact manifest commands, bounded waits, release-gate schema and known-fault refusal are in [native-prequeue.md](setup/native-prequeue.md).
 
-| Arm / seed | Native job | First observed state |
-| --- | --- | --- |
-| n-dist-s42 | `49a57f74369dfa00` | queued |
-| n-dist-s43 | `674910a802a60b39` | queued |
-| n-none-s42 | `a2c2e3a8e1492e20` | queued |
-| n-none-s43 | `39f3202b980f574d` | queued |
-| x-dist-s42 | `f94e0318e38d42b9` | queued |
-| x-dist-s43 | `b245a8a654061dc6` | queued |
-| x-none-s42 | `8f776d00dd04ac4d` | queued |
-| x-none-s43 | `38817cce35bedb75` | queued |
-| x-sig-s42 | `58524a6b9e571703` | queued |
-| x-sig-s43 | `369b3108fb3ad022` | queued |
+| Arm / seed | Native job | First observed state | Platform state at 14:25 UTC |
+| --- | --- | --- | --- |
+| n-dist-s42 | `49a57f74369dfa00` | queued | killed; reason unrecorded |
+| n-dist-s43 | `674910a802a60b39` | queued | killed; reason unrecorded |
+| n-none-s42 | `a2c2e3a8e1492e20` | queued | killed; worker recorded SIGTERM while waiting for release |
+| n-none-s43 | `39f3202b980f574d` | queued | failed at identity; exact cause unknown |
+| x-dist-s42 | `f94e0318e38d42b9` | queued | failed at identity; exact cause unknown |
+| x-dist-s43 | `b245a8a654061dc6` | queued | failed at identity; exact cause unknown |
+| x-none-s42 | `8f776d00dd04ac4d` | queued | failed at identity; exact cause unknown |
+| x-none-s43 | `38817cce35bedb75` | queued | killed; reason unrecorded |
+| x-sig-s42 | `58524a6b9e571703` | queued | failed at identity; exact cause unknown |
+| x-sig-s43 | `369b3108fb3ad022` | queued | failed at identity; exact cause unknown |
+
+The 14:27 UTC worker-receipt audit found a further terminal preparation failure: N-none seed 42 (`a2c2e3a8e1492e20`) ended at 10:11:24 UTC in `waiting_for_release`, with exit 143 (the wrapper's SIGTERM path). Its preceding data-stage child exited 0; hardware passed and all 2,116 files (575,135,408,302 bytes) were verified locally. The receipt does not identify the signal sender or reason. No release gate, input-check log or training log existed at the observation; this job did not enter training. See [sanitized evidence](setup/evidence/release-wait-failures/). The initial six identity failures remain unexplained, and PR50 release and retries remain held.
+
+The other three killed jobs also left passed hardware and verified local-data receipts, but no completion receipt, input-check log or training log at the 14:26 UTC NAS observation. Their platform state establishes termination; it does not establish the terminating signal or reason. No idle-reclamation, timeout or hardware-fault explanation is inferred.
 
 
 Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
@@ -190,6 +194,10 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 Filled at the results stage.
 
 ## Log
+
+- 2026-10-15 14:25:30–37 UTC platform observation: the four previously preparing jobs (`49a57f74369dfa00`, `674910a802a60b39`, `a2c2e3a8e1492e20`, `38817cce35bedb75`) are `killed` (native status 7); the original six remain `failed` (status 5). [Allowlisted snapshot](setup/evidence/release-wait-failures/platform-20261015T142530Z.json) records each job's observation timestamp. There are zero active PR50 allocations; none entered training. Only N-none seed 42 has a later worker completion receipt (details below); the other three termination reasons remain unrecorded. Release and retries remain held, and no new job or release gate was created.
+
+- 2026-10-15 14:27 UTC observation: N-none seed 42, native job `a2c2e3a8e1492e20`, has a failed worker receipt ending at 10:11:24 UTC: `phase=waiting_for_release`, exit 143, previous child exit 0. The native wrapper maps SIGTERM to 143; the sender/reason is not recorded. Hardware and the full local corpus copy passed, but no release gate or training artifacts were present. Added the create-only [completion, start and prerequisite summaries](setup/evidence/release-wait-failures/); no job was resubmitted and no release gate was created. This later signal termination does not establish a cause for the six earlier identity failures.
 
 - 2026-10-15 06:30 UTC observation: six allocations failed before source-freeze completion (`phase=identity`, exit 2, `launch_commit=null`, no child/artifacts); four others reached start receipts. Failed jobs: `39f3202b980f574d`, `f94e0318e38d42b9`, `b245a8a654061dc6`, `8f776d00dd04ac4d`, `58524a6b9e571703`, `369b3108fb3ad022`. Sanitized receipts are in [identity-failures](setup/evidence/identity-failures/). Current immutable manifest/core checks pass, but original worker exception is unavailable because platform log retrieval fails with `websocket: bad handshake`. No failed allocation was resubmitted; PR50 release is held under the repeated-failure rule while other smokes continue.
 
