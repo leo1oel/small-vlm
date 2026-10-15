@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n4-n10-depth-probe-cuts
 title: "[P0] N4/N10 first tests: encoding depth vs reading depth on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-17
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-17-2026-10-14-p0-n4-n10-depth-probe-cuts
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: b06063081440f43c7591c25407ed1b0705e921f3
 config: none (existing checkpoints)
 launcher: experiments/2026-10-14-p0-n4-n10-depth-probe-cuts/run.sh (devtools/geometry_eval.py --tasks centroid, caption_attention_cuts.py, then cuts_stats.py depth)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
