@@ -19,3 +19,23 @@ The controller uses the existing native manifest and does not change the
 subsequent four-GPU replay or its numerical acceptance test.
 
 Controller SHA256: `49ceb91fc581a137434622cc1b95bce28de4a4a4e8f8676c936a048665485b1c`.
+
+The separately prepared `small-vlm-publish-smoke2-precheck-gate-a01.py` creates
+that gate once, without submitting a job. Put it and the exact reviewed submission
+controller above in `/tmp` on the submission host, then explicitly run:
+
+```bash
+python3 /tmp/small-vlm-publish-smoke2-precheck-gate-a01.py
+```
+
+It requires actual Smoke1 a02 full300 completion/checkpoint evidence and the
+existing `$VLM_SCRATCH/setup/smoke2-precheck-a01/approval-sync-audit.json` with
+SHA256 `121362161a19853edb911d7ae160f88e54a6f008d56b4db9875c5a44c971ac06`.
+It validates the real captain comment, recorded/frozen commits, empty allowed-path
+diffs and the successful idempotent sync audit. It evaluates the reviewed submission
+controller's validation functions and frozen worker prior-gate code against the
+candidate in memory. Missing evidence fails immediately; no polling occurs.
+Only after every source/artifact/shape/checkpoint check passes does it publish the
+complete gate atomically, without overwriting an existing path. An interrupted
+publication must be inspected before retrying. Preparation of this publisher does
+not assert that Smoke1 has completed or that any gate has been published.
