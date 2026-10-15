@@ -3,7 +3,7 @@ id: 2026-10-14-p0-message-norms-layer-cuts-fp32
 title: "[P0] P0.3 Re-measure message norms, visual writing and layer cuts on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
 status: proposed
-owner: firstmate (svlm-campaign-linear)
+owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Do the draft's Section-5 mechanisms (visual messages at 0.7-1.6% of the text-state norm, gain x64 recovering class information, the layer-cut and writing tables) still hold on fp32-trained checkpoints?
@@ -15,12 +15,12 @@ branch: exp/sma-13-2026-10-14-p0-message-norms-layer-cuts-fp32
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: none (existing checkpoints)
-launcher: the scripts behind Tables 8, 11 and 12, rerun on COCO-1000 and ReCap-256 (TBD-in-code)
+launcher: experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/run.sh (devtools/reader_handoff_audit.py, geometry_eval.py, caption_attention_cuts.py, then claims.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-message-norms-layer-cuts-fp32
-gpu_budget: about 1 H200-equivalent hour on MIG
+gpu_budget: 26 MIG jobs of 5-30 min (6 ImageNet handoff audits, 10 caption-position message measurements, 10 cut scorings), about 6 MIG-h at the time limits, under 1 H200-equivalent hour
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -36,79 +36,112 @@ wandb:
 # [P0] P0.3 Re-measure message norms, visual writing and layer cuts on fp32 checkpoints
 
 **Phase 0, approved in the design report's section 14 (decision 1).**
-Analysis only: no training, existing checkpoints, MIG slices and judge API calls.
-Runs on Tillicum (runner `tillicum`), short `--qos=debug` jobs on `gpu-h200-mig`.
-Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+Analysis only: no training, existing checkpoints, forward-only MIG jobs.
+Runs on Tillicum (runner `tillicum`), `gpu-h200-mig` slices under QoS `normal`.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections 3.2 and 4); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
 
 ## Question and hypothesis
 
-Tables 8, 11 and 12 (Appendices I, L, M) were measured on bf16-era checkpoints over a fixed 12-image set, so they carry B1.
+Tables 8, 11 and 12 (Appendices I, L, M) were measured on bf16-era checkpoints over a fixed 12-image set (Table 12) or 500 held-out ImageNet images (Tables 8 and 11), so they carry B1.
 If the fp32 messages are still a small fraction of the text-state norm and a gain still recovers class information, the "messages are too weak" mechanism survives; if not, Section 5 is rewritten around the visual prior (H\*).
-PT5's dispersion and norm-spread measurements (separate issue) add the geometric view.
+PT5's dispersion and norm-spread measurements (SMA-15) add the geometric view.
 
 ## Design
 
 ### Units
 
-| Unit                             | Checkpoints                                  | Measurement                                                                              | Eval set                |
-| -------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| Message norms and gain (Table 8) | fp32 control, fp32 conditional, bf16 control | visual-message norm / text-state norm per layer; text-state class accuracy at gains 1-64 | COCO-1000 and ReCap-256 |
-| Visual writing (Table 11)        | same                                         | per-layer writing of image information into text states                                  | COCO-1000               |
-| Layer cuts (Table 12)            | same plus fp32 direct CE                     | caption-token NLL with text-to-image attention cut from layer l onward                   | COCO-1000 and ReCap-256 |
+| Unit                                     | Arms                                                                                         | Measurement                                                                                                                                                                                                                                                                                                             | Eval set                                                                                     |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Message norms and gain (Table 8, App. I) | `control`, `conditional`, `control-bf16`, `external-arm-e`, `direct-ce`, anchor `e5-control` | E5's handoff audit (`reader_handoff_audit.py`, every layer): the visual message's L2 norm over the residual it enters (`write`), text-to-image attention mass, and held-out nearest-centroid class accuracy of the message and of the text state; the L28 message scaled by gains 0-64 and replayed through the L28 FFN | ImageNet, 100 classes x 20 images (15 fit, 5 held out), prompt "A photo of", last text query |
+| Message norms at caption positions       | the same five fp32 / bf16 arms                                                               | `write` and attention mass per layer at every caption position (`geometry_eval.py` with the reader-aware message capture)                                                                                                                                                                                               | COCO-1000 and ReCap-256                                                                      |
+| Visual writing (Table 11, App. L)        | the handoff audit above                                                                      | per-layer `write` and class readout of the message and the text state                                                                                                                                                                                                                                                   | as Table 8                                                                                   |
+| Layer cuts (Table 12, App. M)            | `control`, `conditional`, `control-bf16`, `direct-ce`, `external-arm-e`                      | caption-token NLL with text-to-image attention cut in layers \[0, d) for d = 7, 14, 21, 28 and in \[14, 28), correct and shuffled image (`caption_attention_cuts.py`, E6's interventions and checks)                                                                                                                    | COCO-1000 and ReCap-256                                                                      |
 
-Existing fp32 reference checkpoints (Tillicum; copied to Azure by svlm-campaign-data because `/gpfs/scrubbed` purges after 60 idle days):
+Arms, under `$VLM_CHECKPOINTS = /gpfs/scrubbed/jiawei/vision-distill-stage1`:
 
-| Checkpoint                                     | Path                                                                                                                  |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| fp32 ARM-E control (continued distillation)    | `/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/control/fp32/full/checkpoint-22667`          |
-| fp32 ARM-E conditional reader                  | `/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/conditional/fp32/full/checkpoint-22667`      |
-| fp32 direct native, CE                         | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007/ce/full/checkpoint-22667`           |
-| fp32 direct native, CE + distill               | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007/distill/full/checkpoint-22667`      |
-| external ARM-E encoder (tower fp32, LM bf16)   | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667` |
-| external SigLIP2-so400m (storage not verified) | `/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667`            |
+| Arm              | Checkpoint                                                                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `control`        | fp32 ARM-E control (continued distillation): `precision-controls-20261006/control/fp32/full/checkpoint-22667`                                                            |
+| `conditional`    | fp32 ARM-E conditional reader: `precision-controls-20261006/conditional/fp32/full/checkpoint-22667`                                                                      |
+| `control-bf16`   | the same control with bf16 master weights: `precision-controls-20261006/control/bf16_legacy/full/checkpoint-22667`                                                       |
+| `direct-ce`      | fp32 direct native, CE: `caption-direct-matched-fp32-20261007/ce/full/checkpoint-22667`                                                                                  |
+| `external-arm-e` | external ARM-E encoder (tower fp32, LM bf16): `caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667`                                                  |
+| `e5-control`     | the bf16-era control E5 measured: `caption-native-arm-e-attn-copy-continued-distill-20260828/attempt-2/full/checkpoint-22667`, rerun to check the protocol reproduces E5 |
 
-### Evaluation and decision rule
+The bf16-era references are E5's existing outputs for the bf16-era control, conditional reader and external ARM-E (`$VLM_RUNS_ROOT/capeval/analysis/reader-handoff-e5-complete-20260923/{control,conditional,external}/`, jobs 324105\_[0-2]) and E6's fixed-12 cuts (`artifacts/e6-validated-summary-20260923.json` in the main checkout); `claims.py` scores both eras with the same code.
 
-| Setting        | Value                                                                                                                                         |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Primary metric | visual-message norm ratio at the reading layers, and the caption-token NLL increase under layer cuts                                          |
-| Decision rule  | a Section-5 claim survives when its fp32 value keeps the bf16 direction with a paired CI excluding zero; otherwise it is dropped or rewritten |
-| Statistics     | paired image-level bootstrap, 10,000 draws                                                                                                    |
+### Claims and decision rule
+
+Each claim of Tables 8, 11 and 12 is a signed difference in [claims.json](claims.json), with the bf16-era value it was published with:
+
+| Claim | Difference (b - a)                                                                                        | bf16-era value                                                   |
+| ----- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| T8.1  | L28 write: `external-arm-e` - `control` (native messages are small)                                       | E5: +2.5 pts (4.04% vs 1.50%)                                    |
+| T8.2  | `control` L28: message class accuracy - text-state accuracy (the message carries more)                    | E5: +23.6 pts (55.6 vs 32.0)                                     |
+| T8.3  | `control` L28: text-state accuracy at gain 64 - at gain 1                                                 | E5: +12.4 pts (44.4 vs 32.0)                                     |
+| T8.4  | caption-position write at the reading layers L13-L20: `external-arm-e` - `control` (COCO-1000, ReCap-256) | not measured in the bf16 era (new)                               |
+| T11.1 | write at L14, L21, L28: `conditional` - `control`                                                         | E5: +9.3, +13.8, +11.6 pts                                       |
+| T11.2 | text-state accuracy at L21, L28: `conditional` - `control`                                                | E5: +17.8, +34.4 pts                                             |
+| T11.3 | attention image mass at L14: `conditional` - `control` (the reader writes more while attending less)      | E5: -3.0 pts (0.52% vs 3.51%)                                    |
+| T12.1 | no-cut shuffle gap: `conditional` - `control`                                                             | E6 fixed-12: +0.377 nats/token                                   |
+| T12.2 | per arm, the share of the no-cut gap lost by cutting \[0, 14) and by cutting \[14, 28) (both halves read) | E6: control 73% / 56%, conditional 82% / 88%, external 53% / 92% |
+| T12.3 | the full cut \[0, 28) leaves no gap (sanity: removes the whole image dependence of text rows)             | E6: about 0 for every arm                                        |
+
+| Setting       | Value                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Decision rule | a Section-5 claim survives when its fp32 value keeps the bf16 direction with a paired CI excluding zero; one whose CI covers zero is unsupported (dropped or rewritten); one with the opposite sign and a CI excluding zero is reversed                                                                                                                                   |
+| Statistics    | paired bootstrap, 10,000 draws: over the 100 classes for class accuracy, over the 2,000 ImageNet images for write and attention mass, over images for COCO-1000 and ReCap-256 (`eval_stats`, `geometry_stats`, `cuts_stats`)                                                                                                                                              |
+| Precision     | bf16 inference in the handoff audit and the cuts, as E5 and E6 ran them, so the eras differ only in the checkpoint; the cuts' NLL sums the caption tokens text rows predict, every one after the first (the first is predicted by the last image row, which no cut touches; the EOS and first-token terms are kept apart), whereas E6 averaged over every target with EOS |
 
 ### Cost and placement
 
-| Setting | Value                                  |
-| ------- | -------------------------------------- |
-| GPU-h   | about 1 (MIG)                          |
-| Where   | Tillicum `gpu-h200-mig`, `--qos=debug` |
+| Setting | Value                                                                                                                                         |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | 6 handoff audits, 10 caption-position measurements, 10 cut scorings, 5-30 min each: about 6 MIG-h at the limits, under 1 H200-equivalent hour |
+| Where   | Tillicum `gpu-h200-mig`, QoS `normal`; the claim table on the login node (numpy, seconds)                                                     |
 
 ### Code status
 
-Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
-
-| Piece                                                                                                                                                                                    | Owner                   | Status            |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
-| Table 8/11/12 scripts pointed at COCO-1000 / ReCap-256 (candidates: `devtools/reader_gain_caption_audit.py`, `devtools/e6_caption_cuts.py`, `devtools/caption_reader_layer_ablation.py`) | svlm-campaign-eval-code | TBD-in-code       |
-| ReCap-256 image-use scorer re-landed                                                                                                                                                     | svlm-campaign-eval-code | on main (6b8e06b) |
+| Piece                                                                                                                                         | Status  |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| E5 handoff audit runs from any checkout: its data and probe helpers move from the untracked `neo_report/` into `devtools/handoff_protocol.py` | this PR |
+| reader-aware messages at caption positions and per-image dumps (`geometry_eval.py --save-features`), bootstrap (`geometry_stats.py`)          | this PR |
+| E6's cuts on COCO-1000 / ReCap-256 with caption-token NLL (`caption_attention_cuts.py`, `cuts_stats.py table`)                                | this PR |
+| claim table over both eras (`claims.py`, `claims.json` next to this file)                                                                     | this PR |
 
 ## Run
 
-Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), modules `gcc/13.4.0 cuda/13.0.0`, account `video`, `gpu-h200-mig` slices under `--qos=debug`.
+Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), one `gpu-h200-mig` slice (1g.18gb) per job.
+From a checkout at `commit`:
 
 ```bash
-# one MIG debug job per checkpoint and unit; commands are filled in once the scripts land (TBD-in-code)
+# 26 MIG jobs: the handoff audit per arm, caption-position messages and cuts per arm and set
+experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/run.sh measure
+# after all completed (login node, seconds): $ROOT/claims/claims.{md,json}
+experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/run.sh claims
 ```
 
-Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
+`ROOT` is `$VLM_RUNS_ROOT/2026-10-14-p0-message-norms-layer-cuts-fp32`.
+
+Smoke check before approval:
+
+- MIG job 361775 (QoS debug, 2026-10-14): the full E5 handoff audit (`--capture-layers 1-28`, 2,000 ImageNet images) on `control` ran in 145 s from this checkout with the ported helpers; fp32 L28 write 7.59% of the residual (E5's bf16-era control: 1.50%), L28 message class accuracy 65.0% vs text state 52.2%, gain 64: 65.0%, L14 attention image mass 3.73%.
+- `claims.py` on E5's bf16-era outputs (with synthetic stand-ins for the fp32 directories) reproduces every published E5 value of the claim table: T8.1 +0.025, T8.2 +0.236, T8.3 +0.124, T11.1 +0.093 / +0.138 / +0.116, T11.2 +0.178 / +0.344, T11.3 -0.030.
+- MIG jobs 361726 and 361775: the cuts as in SMA-17's smoke; on `control`, COCO-1000, 3 images, the prefix 7 / 14 / 21 / 28 and suffix 14 cuts pass every check and the full cut leaves at most 0.012 nats/token.
+- MIG job 361726: `geometry_eval.py --save-features` on `conditional` (caption-position write, reader closure within 0.35%).
+- `pytest tests/test_geometry_stats.py tests/test_geometry_eval.py tests/test_cuts_stats.py tests/test_token_image_gain.py tests/test_e6_caption_cuts.py tests/test_e5_reader_handoff_layers.py tests/test_launcher_contracts.py tests/test_experiments_registry.py tests/test_campaign.py`: 235 passed.
 
 ## Expected outputs
 
-- `<output_root>/<unit>/<checkpoint>/` JSON per layer
+- `<output_root>/handoff/<arm>/{summary.json, features.npz}` (E5's format)
+- `<output_root>/messages-{coco1000,recap256}/<arm>/{geometry.json, geometry_features.npz}`
+- `<output_root>/cuts-{coco1000,recap256}/<arm>.jsonl` and `<output_root>/stats/cuts-{coco1000,recap256}.json`
+- `<output_root>/claims/claims.{md,json}`: one row per claim with the bf16-era and fp32 values, paired CIs and status
 
 ## Evaluation plan
 
-The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
-Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+The claims, checkpoints and decision rule are in the Design section, fixed before launch as the workflow requires.
+`experiments.py collect` copies the summaries, stats and claim table into `results/` (the `features.npz` files stay under `output_root`).
 
 ## Results
 
@@ -116,4 +149,5 @@ Filled at the results stage.
 
 ## Log
 
-- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
+- 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands and the claim table; Table 8 and 11 keep E5's ImageNet protocol (class information needs labels) and the caption-position message norms add COCO-1000 and ReCap-256; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
