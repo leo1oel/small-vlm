@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n3-readability-geometry
 title: "[P0] N3 Readability geometry (CKA, mutual k-NN, FOSCTTM) on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-14
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-14-2026-10-14-p0-n3-readability-geometry
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: f994147ab92118b146ce8e97c6abf20f8893e5ac
 config: none (existing checkpoints and frozen teachers)
 launcher: experiments/2026-10-14-p0-n3-readability-geometry/run.sh (devtools/geometry_eval.py, read_shock_score.py, teacher_geometry.py, then geometry_stats.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
