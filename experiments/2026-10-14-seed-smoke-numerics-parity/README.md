@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-numerics-parity
 title: "[P0-X] Smoke 2: the first 300 fp32-control steps on the seed cluster against Tillicum's run-to-run band"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-48
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-48-2026-10-14-seed-smoke-numerics-parity
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 34e6c5f8f7aaa2f79a9f2893784aca7692b9f2ce
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/benchmark_training_throughput.slurm replay 300 (KEEP_CKPT=1), the launcher of Tillicum's reference runs
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
