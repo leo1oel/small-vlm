@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n3-readability-geometry
 title: "[P0] N3 Readability geometry (CKA, mutual k-NN, FOSCTTM) on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -22,7 +22,21 @@ cluster: tillicum
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-n3-readability-geometry
 gpu_budget: 14 MIG jobs of 5-20 min (6 geometry + probe, 6 ReCap-256 scorings, 2 teacher passes), about 3 MIG-h at the limits, under 0.5 H200-equivalent hours, plus one CPU job
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 361947, arm: geometry-control, kind: eval}
+  - {id: 361948, arm: recap-control, kind: eval}
+  - {id: 361949, arm: geometry-conditional, kind: eval}
+  - {id: 361950, arm: recap-conditional, kind: eval}
+  - {id: 361951, arm: geometry-direct-ce, kind: eval}
+  - {id: 361952, arm: recap-direct-ce, kind: eval}
+  - {id: 361953, arm: geometry-direct-distill, kind: eval}
+  - {id: 361954, arm: recap-direct-distill, kind: eval}
+  - {id: 361955, arm: geometry-external-arm-e, kind: eval}
+  - {id: 361956, arm: recap-external-arm-e, kind: eval}
+  - {id: 361957, arm: geometry-external-siglip2, kind: eval}
+  - {id: 361958, arm: recap-external-siglip2, kind: eval}
+  - {id: 361959, arm: teacher-mean, kind: eval}
+  - {id: 361960, arm: teacher-pooler, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
