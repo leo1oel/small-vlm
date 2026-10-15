@@ -25,6 +25,7 @@ gpu_budget: 1 train job x 4 GPUs x under 45 min, 1 eval job x 1 GPU x under 90 m
 jobs:
   - {id: "4d8253a5de242374", arm: control, kind: train}
   - {id: "31093cc740454dc4", arm: control-precheck, kind: eval}
+  - {id: "2a70c8501562f0c7", arm: control-precheck, kind: judge}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -86,12 +87,14 @@ TRAIN=$(PRECISION_CONTROL_ROOT=$ROOT VLM_ARM=control VLM_SEGMENT_STEPS=300 \
   devtools/submit.sh train --parsable --time=00:45:00 devtools/train_precision_control.slurm control fp32 full)
 EVAL=$(LIMIT=100 devtools/submit.sh eval --parsable --time=01:30:00 --dependency=afterok:$TRAIN \
   devtools/eval_precision_control.slurm "$ROOT/control/fp32/full/checkpoint-300" "$ROOT/eval/control")
-JUDGE=$(CAPTIONS=$ROOT/eval/control/capeval-captions.json MODEL_NAME=$ID-control OUTPUT_DIR=$ROOT/eval/control/judge \
+JUDGE=$(LIMIT=100 CAPTIONS=$ROOT/eval/control/capeval-captions.json MODEL_NAME=$ID-control OUTPUT_DIR=$ROOT/eval/control/judge \
   devtools/submit.sh api --parsable --time=00:45:00 --dependency=afterok:$EVAL devtools/eval_capeval_judge.slurm)
 echo "  - {id: $TRAIN, arm: control, kind: train}"; echo "  - {id: $EVAL, arm: control, kind: eval}"; echo "  - {id: $JUDGE, arm: control, kind: judge}"
 ```
 
 Then the results (runbook step 12), from the experiment checkout:
+
+The judge command explicitly carries `LIMIT=100`, matching this experiment's prescribed 100-image evaluation. The preceding evaluation's command-local environment does not carry over; omitting the judge limit would make its unchanged completeness guard expect 300 images. The frozen native full100 wrapper already sets this value.
 
 ```bash
 uv run --no-sync python devtools/experiments.py collect $ID control $ROOT/eval/control
@@ -144,6 +147,8 @@ Filled at the results stage.
 Lead with pass or fail per item of the evaluation plan, then the cluster facts table, then the training and evaluation numbers beside Tillicum's.
 
 ## Log
+
+- 2026-10-15 16:30:16 UTC: submitted the original CPU four-image judge as `2a70c8501562f0c7`, from unchanged frozen HEAD `1bc1637e464ea0a835fafa54a9d5ed2c86790cf8`. The actual four-image evaluation `31093cc740454dc4` passed at 16:29:21 UTC with exit 0: four finite COCO rows and four complete greedy captions, MATH SDPA / 1024-token limit. [Eval completion](setup/evidence/four-image-eval-a02/completion.json), [validated result and hashes](setup/evidence/four-image-eval-a02/result.json), [judge submission](setup/evidence/four-image-judge-a02/submission.json). Eval completion SHA256 `7fd367515b143673ed95f040f9b8fe1beec4e2b96eda89164073020f65e79377`. This is checkpoint-4 technical validation; it is not a checkpoint-300 quality result. The parent allocation remains awaiting actual judge success and the hash-bound release; 300-step training has not started.
 
 - 2026-10-15 16:13:51 UTC: original four-image evaluation submitted as `31093cc740454dc4` (one GPU), from immutable `1bc1637...`, after actual a02 four-step completion passed at 16:10:48 UTC. Precheck steps 1–4 losses are 12.1555767, 12.0426664, 12.2762432, 12.0312061 (all finite), with checkpoint-4. [Training completion](setup/evidence/train-precheck-local-a02/completion.json), [result](setup/evidence/train-precheck-local-a02/training-result.json), [actual eval submission](setup/evidence/four-image-eval-a02/submission.json). The eval/judge and 300-step continuation have not passed or been released. This precheck does not replace full Smoke 1 results.
 
