@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-pt5-dispersion-geometry
 title: "[P0] PT5 Cosine dispersion, effective dimension and norm spread along depth"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -22,7 +22,13 @@ cluster: tillicum
 output_root: $VLM_RUNS_ROOT/2026-10-14-p0-pt5-dispersion-geometry
 gpu_budget: 6 MIG jobs of about 10 min (1 h limit each), under 0.2 H200-equivalent hours, plus one CPU job
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 361941, arm: external-siglip2, kind: eval}
+  - {id: 361942, arm: direct-ce, kind: eval}
+  - {id: 361943, arm: direct-distill, kind: eval}
+  - {id: 361944, arm: conditional, kind: eval}
+  - {id: 361945, arm: control, kind: eval}
+  - {id: 361946, arm: external-arm-e, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
