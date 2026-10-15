@@ -39,3 +39,47 @@ Only after every source/artifact/shape/checkpoint check passes does it publish t
 complete gate atomically, without overwriting an existing path. An interrupted
 publication must be inspected before retrying. Preparation of this publisher does
 not assert that Smoke1 has completed or that any gate has been published.
+
+## Replay controller (prepared only; not executed)
+
+`small-vlm-submit-smoke2-replay-a01.py` prepares the single four-H100/300-step
+replay submission through the existing `merlin-smoke2-replay.yaml`, frozen at
+`43ba215e24a0c2847ee5b4760e489bac5b4c3f7f` in
+`small-vlm-launch-smoke2-local-a01`. Manifest SHA256:
+`178c114a25f5f36abb147a1340ef270e2bf1f0b50cb4e2598a980701c8fad1e2`.
+Controller SHA256:
+`24be35075d554a672cddf8c76b159dae453b4b39f3d3c481d77862abe9ced07a`.
+
+The root-authored gate must already exist at
+`$VLM_SCRATCH/setup/smoke2-local-a01/prelaunch-gate.json`. In addition to the
+existing contract, it must bind the real one-GPU job `7ffc512e9a2fd9b5` through
+`precheck_completion` at `setup/smoke2-precheck-a01/worker/completion.json` and
+its actual SHA256. That completion must pass, with the original one-rank/four-step
+shape, complete checkpoint-4, unchanged artifact/source hashes and the exact
+submitted precheck receipt. The replay retains the same actual Smoke1 full300
+completion (`09659e58e16bf42f60bb1fbc41a8a78eaa0ba2a0ba16afbc25175794205d8a7e`),
+verified data receipt and approval evidence consumed by the precheck. No
+precheck completion hash or passing replay gate is invented here.
+
+Before the sole submission call, the controller evaluates the frozen worker's
+original replay `prior_gate` block in memory, including its exact source-map
+comparison. It checks STOP/fresh-attempt/source/evidence identity first and
+rechecks observed hashes before creating its exclusive submission-attempt
+receipt. Missing or failed prerequisites stop immediately; no waiting,
+retry, model call, dataset stage or GPU work runs on the submission host.
+Raw submission output stays in a mode-600 private log, while the public receipt
+records actual IDs, manifest/launch identity and bound upstream hashes.
+The original one-node/4-GPU/32-CPU/500-GiB manifest, 2,700-second training budget,
+300 steps, seed42, GA2, 8,000 tokens/rank, 22,667-step horizon, local compiled
+cache and unchanged numerical-band checker remain in the frozen worker.
+Root review, actual precheck completion and a separately published replay gate
+remain necessary before explicit execution. This preparation publishes no gate
+and submits no job.
+
+The independently reviewed `small-vlm-publish-smoke2-replay-gate-a01.py`
+(SHA256 `eee0cd6db62b668de27808c7410700a325b4afcebac51a915330accf4f757ac8`)
+loads only the pinned replay controller's definitions and read-only validator.
+After the actual one-GPU precheck passes, it binds that measured completion hash,
+the actual full300 completion, data and approval evidence, then atomically creates
+the root gate. Its submission tail is never executed. Both scripts are prepared
+only; copy them outside the frozen checkout and verify their hashes before use.
