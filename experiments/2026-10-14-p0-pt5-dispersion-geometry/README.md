@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-pt5-dispersion-geometry
 title: "[P0] PT5 Cosine dispersion, effective dimension and norm spread along depth"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-15
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-15-2026-10-14-p0-pt5-dispersion-geometry
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 86bd02c10dd6142d8eea70218a01c83a7f6308b1
 config: none (existing checkpoints)
 launcher: experiments/2026-10-14-p0-pt5-dispersion-geometry/run.sh (devtools/geometry_eval.py --save-features, then devtools/geometry_stats.py)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
