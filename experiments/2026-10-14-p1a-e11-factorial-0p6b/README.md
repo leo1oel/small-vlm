@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-e11-factorial-0p6b
 title: "[P1a] E1.1 0.6B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-10
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-10-2026-10-14-p1a-e11-factorial-0p6b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: e9093bb7608de0bfc606823f13f3ac1d50045199
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
