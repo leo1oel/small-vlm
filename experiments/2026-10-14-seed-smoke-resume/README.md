@@ -104,6 +104,21 @@ The resumed arm returns `checkpoint-100` and `checkpoint-200` with their optimiz
 
 Smoke check before approval (job id and what it showed):
 
+Native Merlin preparation (2026-10-15; **not submitted**):
+[the native run contract](setup/native-smoke4.md) preserves the two four-step
+resume checks and all four full-mode invocations above. Each invocation requests
+one node and four H100s, with the original seed, token budget, accumulation and
+schedule. The native interruption targets only the resumed invocation's own
+process group after its actual progress reaches step 130 and before step 200.
+It preserves the killed output and original checkpoint-100 for the final resume.
+
+The six manifests and worker adapter are prepared under `setup/`; no job IDs,
+passing gates, resume results or returned checkpoints are claimed. Submission
+waits for Smoke 1's actual four-step/four-image eval/judge setup evidence and each
+required predecessor. Persistent data and outputs use NAS; training data and
+compilation caches use verified node-local copies. Missing prerequisites stop
+before allocation submission rather than waiting on idle GPUs.
+
 ## Expected outputs
 
 - `$ROOT/straight/control/fp32/full/checkpoint-200`, `$ROOT/resumed/control/fp32/full/checkpoint-{100,200}` (and the `checkpoint-0` milestone of each), logs under `$ROOT/logs/`.
@@ -129,3 +144,8 @@ Filled at the results stage: `check_resume.py`'s checks and metrics, the step pa
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 4 of the seed onboarding series; `check_resume.py` checked on Tillicum's 300-step run against its step-150 resume (pass) and with a wrong resume step (fail).
+
+- 2026-10-15: prepared native Merlin manifests and adapters for the exact resume
+  sequence in [setup/native-smoke4.md](setup/native-smoke4.md). The approved
+  launcher, trainer and resume checker remain unchanged. No native job submitted;
+  no passing scientific result or checkpoint-return receipt yet.
