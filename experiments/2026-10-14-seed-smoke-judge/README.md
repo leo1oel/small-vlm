@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-judge
 title: "[P0-X] Smoke 6: the evaluation path on the seed cluster, tier A in one command and three CAPEval judge passes"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -30,7 +30,7 @@ jobs:
   - {id: "87b43f03b9cc5519", arm: tier-a, kind: judge}
   - {id: "278a3bd30c62b0d6", arm: tier-a, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "PASS: all 3 criteria; fixed C spread 3.1341 flagged; tier-A C 25.9173 [20.3952,32.2081], P 6.1088 [4.2357,8.5029]; COCO NLL delta 0.0."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -172,22 +172,73 @@ A pass-to-pass C spread above 3 points is flagged on the PR, because the campaig
 
 ## Results
 
-**Partial results at 2026-10-15 18:06 UTC; the overall experiment remains running.**
+**PASS — all three evaluation criteria are satisfied.** Final summary completed **2026-10-15 19:21:18 UTC**; original collection and agreement calculation completed **19:22:21 UTC**. These are the prescribed first-100 smoke measurements, not a full campaign evaluation.
 
-- **Fixed-caption judge criterion: pass.** Job `6176fe5d0dc87d06` completed at **18:04:29 UTC**, exit 0. Each of the three passes has **100 images / 5,169 items / zero failed images**, with actual response model `gpt-5.4-2026-03-05`. [Completion](setup/evidence/smoke6-fixed-captions-a01/completion.json), [result and output hashes](setup/evidence/smoke6-fixed-captions-a01/result.json).
-- **Consistency criterion: pass.** Scores job `03059573ba9a2c9a` completed at **17:59:14 UTC**, exit 0. The first 100 COCO file is byte-identical to Smoke 1's (`21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d`); correct-image caption-token NLL difference is **0.0**, within 0.01. ReCap was available and the scores job completed **100 ReCap rows**. [Completion](setup/evidence/smoke6-scores-a01/completion.json), [result](setup/evidence/smoke6-scores-a01/result.json).
-- **Tier-A completion criterion: pending.** Captions and all three generated-caption judge passes completed; judge `87b43f03b9cc5519` passed at **2026-10-15 18:56:05 UTC**, exit 0. Each pass has 100 images / 5169 items and the required response model. C = **27.4521 / 26.0399 / 24.2600**, P = **5.8492 / 6.0178 / 6.4593**; generated-caption C range **3.1921** is also reported as judge variation. [Completion](setup/evidence/smoke6-judge-a01/completion.json), [result and output hashes](setup/evidence/smoke6-judge-a01/result.json). The CPU summary was submitted as `278a3bd30c62b0d6` at 19:07:01 UTC; intervals, collection and final agreement calculation remain pending; no final result line or results label is set.
+1. **Judge: PASS.** The fixed-caption arm completed exactly three passes, each with **100 images / 5,169 checklist items / zero failed images**. All actual response models are **`gpt-5.4-2026-03-05`**, matching Tillicum. [Agreement and counts](results/fixed-captions/agreement.json), [completion](setup/evidence/smoke6-fixed-captions-a01/completion.json).
+2. **Tier A: PASS.** Scores, 2048-token MATH captions, three generated-caption judge passes, and summary all completed with exit 0. COCO, ReCap and CAPEval measurements and their intervals are present in [tier_a.json](results/tier-a/tier_a.json); ReCap was available, so no missing-set exception was used. [Summary completion](setup/evidence/smoke6-summary-a01/completion.json), [summary result](setup/evidence/smoke6-summary-a01/result.json). Original GPU timings and separately derived judge timings are reported below; no measurement was rerun to obtain them.
+3. **Consistency: PASS.** Correct-image COCO **caption-token NLL = 4.724852272933934**, identical to Smoke 1 on the same checkpoint and first 100 ordered pairs: **absolute difference 0.0 <= 0.01**. The entire `coco1000.json` is byte-identical, SHA256 `21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d`. This is the EOS-excluded primary metric; the separate EOS-inclusive value is 5.41260267386041. [Scores evidence](setup/evidence/smoke6-scores-a01/result.json).
 
-| Fixed captions | C | P | Images / items / failed | Actual response model |
-| --- | ---: | ---: | --- | --- |
-| Tillicum reference (spec values, rounded) | 24.03 | 6.12 | 100 / 5169 / 0 | gpt-5.4-2026-03-05 |
-| Seed pass 1 | 20.9905 | 6.7281 | 100 / 5169 / 0 | gpt-5.4-2026-03-05 |
-| Seed pass 2 | 23.8344 | 6.0065 | 100 / 5169 / 0 | gpt-5.4-2026-03-05 |
-| Seed pass 3 | 24.1246 | 6.5758 | 100 / 5169 / 0 | gpt-5.4-2026-03-05 |
+### Fixed-caption judge variation
 
-**Required flag: the C range is 3.1341 points, above 3.** This is the spec's judge-variation flag, not an additional failure gate or a reason to add passes. All three prescribed passes are retained. Per-item agreement and reference deltas will be computed with the original snippet when collecting the completed experiment. [Verified receipt inventory](setup/evidence/partial-results-20261015T1806Z.json).
+Deltas below use Tillicum's full stored values **C 24.0279 / P 6.1192** (the spec rounds these to 24.03 / 6.12). Every row has 100 images, 5169 items, zero failed images and the required response model.
+
+| Fixed captions | C | P | Delta C vs Tillicum | Delta P vs Tillicum |
+| --- | ---: | ---: | ---: | ---: |
+| Tillicum reference | 24.0279 | 6.1192 | 0.0000 | 0.0000 |
+| Seed pass 1 | 20.9905 | 6.7281 | -3.0374 | +0.6089 |
+| Seed pass 2 | 23.8344 | 6.0065 | -0.1935 | -0.1127 |
+| Seed pass 3 | 24.1246 | 6.5758 | +0.0967 | +0.4566 |
+
+**Required flag: fixed-caption C range = 3.1341 points (> 3).** P range = 0.7216. This is the prescribed judge-noise flag, not an additional failure criterion. Exactly the original three passes are retained. [Fixed-caption collection manifest](results/fixed-captions/collected.json).
+
+| Verdict comparison | Agreement across 5,169 items |
+| --- | ---: |
+| Tillicum vs pass 1 | 86.79% |
+| Tillicum vs pass 2 | 87.23% |
+| Tillicum vs pass 3 | 88.80% |
+| Pass 1 vs pass 2 | 87.13% |
+| Pass 1 vs pass 3 | 86.67% |
+| Pass 2 vs pass 3 | 88.84% |
+
+These are the original README snippet's calculations, rounded to four decimal places in [agreement.json](results/fixed-captions/agreement.json). They measure variation for one fixed caption set; they do not establish a training-arm difference.
+
+### Tier-A measurements
+
+All measurements use the original Smoke 1 checkpoint-300. COCO and ReCap each contain the first 100 samples; CAPEval contains 100 captions at the original 2048-token cap, greedy MATH SDPA. Intervals are the unchanged `eval_stats.py` bootstrap output. CAPEval uses **10,000 two-level image/pass draws**.
+
+| Measurement | Value | 95% interval |
+| --- | ---: | --- |
+| COCO caption-token NLL, correct | 4.724852 | [4.529219, 4.927376] |
+| COCO shuffled minus correct NLL | -0.030434 | [-0.102790, 0.033686] |
+| COCO blank minus correct NLL | 0.532218 | [0.417194, 0.640114] |
+| ReCap image NLL | 2.251429 | [2.206352, 2.298216] |
+| ReCap shuffled minus image NLL | 0.003319 | [-0.001356, 0.007902] |
+| ReCap text-only minus image NLL | -0.004294 | [-0.010020, 0.001389] |
+| ReCap gray minus image NLL | -0.001023 | [-0.006735, 0.004515] |
+| ReCap text-blocked minus image NLL | -0.004294 | [-0.010020, 0.001389] |
+| CAPEval C, mean over three passes | 25.9173 | [20.3952, 32.2081] |
+| CAPEval P, mean over three passes | 6.1088 | [4.2357, 8.5029] |
+
+Generated-caption judge passes have C **27.4521 / 26.0399 / 24.2600**, P **5.8492 / 6.0178 / 6.4593**, each with 100 images / 5169 items / zero failures and the required model. Its C range **3.1921 > 3** is also flagged; P range is 0.6101. Caption statistics: mean **554.85 tokens / 356.84 words**, **10/100 at cap**, **7/100 looping** by the original 12-gram rule. These are measurements, not new rejection thresholds. [Full summary](results/tier-a/tier_a.json), [caption statistics](results/tier-a/capeval-caption-stats.json), [tier-A collection manifest](results/tier-a/collected.json).
+
+### Observed wall times
+
+| Measurement | Seconds | Evidence |
+| --- | ---: | --- |
+| COCO scores | 93 | Original `timings-scores.tsv` |
+| ReCap scores | 71 | Original `timings-scores.tsv` |
+| CAPEval caption generation | 1589 | Original `timings-captions.tsv` |
+| Caption statistics | 13 | Original `timings-captions.tsv` |
+| Fixed-caption judge passes 1 / 2 / 3 | 332 / 280 / 339 | Original pass-start/end timestamps; derived |
+| Generated-caption judge passes 1 / 2 / 3 | 188 / 383 / 293 | Original pass-start/end timestamps; derived |
+
+The unchanged judge launcher logs timestamps but does not write a timing TSV. [Judge timing evidence](setup/evidence/judge-timings-derived.json) retains those exact lines and verifies each original log against its completion hash. The two clearly named derived files, [fixed-caption timings](results/fixed-captions/timings-judge-derived.tsv) and [tier-A judge timings](results/tier-a/timings-judge-derived.tsv), use adjacent pass-start/end differences at one-second resolution, including per-pass Python startup/output writing and excluding native setup. They are post-run analysis, not original launcher files. [Original score timings](results/tier-a/timings-scores.tsv), [original caption timings](results/tier-a/timings-captions.tsv).
+
+The native adapter preserves each original invocation and resources; it does not claim a Slurm allocation. Final CPU summary job **278a3bd30c62b0d6** is natively finished, exit 0. Original collect retained **27 fixed-caption files and 42 tier-A files**, plus manifests; the unmodified agreement snippet also succeeded. Every transferred file was checked against its stored SHA256, and gzip files were decompressed to verify the collector's original-byte hashes and sizes. [Collection completion](setup/evidence/smoke6-collect-a01/completion.json), [copy verification](setup/evidence/collected-copy-20261015T192309Z.json). There is no checkpoint return or training W&B upload for this evaluation-only PR. Run directories remain available.
 
 ## Log
+
+- 2026-10-15 19:23 UTC: original CPU summary completed at 19:21:18, exit 0; native job `278a3bd30c62b0d6` was verified finished at 19:21:33. Completion SHA256 `796875f666736e5092082f998f36bdea9d0979cf72fa0e76e681041bfea6b4a1`; summary `tier_a.json` SHA256 `04182290cc2c4faba09f31aa1c60908abe50dd3292d9c2dda72a366a378f8771`. Verified immutable source/artifact/output hashes, then executed the original two collect commands and exact README agreement snippet once in the separate writable results checkout, all exit 0 at 19:22:21. Original-byte hashes and sizes of all collected files passed readback verification. Added explicitly derived judge timing TSVs from existing timestamp lines; no GPU/API job, judge pass or measurement was rerun. All three criteria pass; both C-spread flags are reported. No checkpoint or W&B upload is applicable.
 
 - 2026-10-15 18:56:05 UTC: generated-caption judge completed all three original passes, exit 0, required response model `gpt-5.4-2026-03-05`, 100 images / 5169 items per pass. C range 3.1921 is reported alongside the fixed-caption range 3.1341; no additional pass is scheduled. Completion SHA256 `e27ec57adaa75ab82ef44de280a8081a373340c9a6d1b829443209b98c5dc4d9`. Invoked the existing `python3 /tmp/small-vlm-smoke6-a01.py submit summary` controller once after all three actual predecessor completions; its read-only evidence/source/output verification passed, and it submitted CPU summary **`278a3bd30c62b0d6`** at **19:07:01 UTC** from the unchanged frozen checkout. Original shape: 0 GPUs / 2 CPUs / 8192 MiB / 1200 seconds. [Submission](setup/evidence/smoke6-summary-a01/submission.json). All six modes are now submitted; do not invoke the controller again. Submission does not establish summary completion.
 

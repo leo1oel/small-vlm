@@ -1,0 +1,331 @@
+{
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "formulas": {
+    "C": "100 * (yes + no) / total",
+    "P": "100 * yes / (yes + no)"
+  },
+  "models": {
+    "2026-10-14-seed-smoke-judge-tier-a": {
+      "summary": {
+        "C": 24.26,
+        "P": 6.4593,
+        "yes1": 81,
+        "no1": 1173,
+        "not_mentioned1": 3915,
+        "total1": 5169,
+        "n_images": 100
+      },
+      "per_category": {
+        "People & Activity": {
+          "C": 28.5546,
+          "P": 5.3498,
+          "yes1": 39,
+          "no1": 690,
+          "not_mentioned1": 1824,
+          "total1": 2553,
+          "n_images": 48
+        },
+        "Design & Knowledge": {
+          "C": 20.0688,
+          "P": 8.0,
+          "yes1": 42,
+          "no1": 483,
+          "not_mentioned1": 2091,
+          "total1": 2616,
+          "n_images": 52
+        }
+      },
+      "per_tag": {
+        "animal": {
+          "yes1": 0,
+          "total1": 18
+        },
+        "apps_name": {
+          "yes1": 0,
+          "total1": 8
+        },
+        "arrangement": {
+          "yes1": 0,
+          "total1": 68
+        },
+        "art_style": {
+          "yes1": 4,
+          "total1": 55
+        },
+        "border_information": {
+          "yes1": 0,
+          "total1": 23
+        },
+        "brand_name": {
+          "yes1": 0,
+          "total1": 30
+        },
+        "building": {
+          "yes1": 0,
+          "total1": 40
+        },
+        "characters": {
+          "yes1": 4,
+          "total1": 75
+        },
+        "characters_name": {
+          "yes1": 0,
+          "total1": 24
+        },
+        "chart": {
+          "yes1": 0,
+          "total1": 21
+        },
+        "color": {
+          "yes1": 8,
+          "total1": 513
+        },
+        "combining_images": {
+          "yes1": 0,
+          "total1": 11
+        },
+        "comparative": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "composition": {
+          "yes1": 0,
+          "total1": 99
+        },
+        "emotions_and_atmosphere": {
+          "yes1": 0,
+          "total1": 29
+        },
+        "event_name": {
+          "yes1": 0,
+          "total1": 19
+        },
+        "food": {
+          "yes1": 0,
+          "total1": 15
+        },
+        "food_drink_name": {
+          "yes1": 0,
+          "total1": 11
+        },
+        "hue_temperature": {
+          "yes1": 0,
+          "total1": 50
+        },
+        "human_action_position": {
+          "yes1": 0,
+          "total1": 90
+        },
+        "human_age": {
+          "yes1": 0,
+          "total1": 15
+        },
+        "human_body_shape": {
+          "yes1": 0,
+          "total1": 6
+        },
+        "human_country": {
+          "yes1": 0,
+          "total1": 4
+        },
+        "human_dressing": {
+          "yes1": 1,
+          "total1": 126
+        },
+        "human_facial_expression": {
+          "yes1": 0,
+          "total1": 21
+        },
+        "human_gender": {
+          "yes1": 1,
+          "total1": 30
+        },
+        "human_hair": {
+          "yes1": 1,
+          "total1": 55
+        },
+        "human_jewelry": {
+          "yes1": 0,
+          "total1": 10
+        },
+        "human_limbs": {
+          "yes1": 0,
+          "total1": 23
+        },
+        "human_role": {
+          "yes1": 1,
+          "total1": 41
+        },
+        "image_noise": {
+          "yes1": 2,
+          "total1": 23
+        },
+        "image_quality": {
+          "yes1": 0,
+          "total1": 11
+        },
+        "interaction": {
+          "yes1": 0,
+          "total1": 82
+        },
+        "landmarks": {
+          "yes1": 0,
+          "total1": 14
+        },
+        "lens_information": {
+          "yes1": 0,
+          "total1": 10
+        },
+        "light_effect": {
+          "yes1": 10,
+          "total1": 103
+        },
+        "logos_name": {
+          "yes1": 0,
+          "total1": 38
+        },
+        "material": {
+          "yes1": 1,
+          "total1": 66
+        },
+        "object": {
+          "yes1": 5,
+          "total1": 708
+        },
+        "occlusion": {
+          "yes1": 0,
+          "total1": 43
+        },
+        "orientation": {
+          "yes1": 0,
+          "total1": 76
+        },
+        "photography_style": {
+          "yes1": 6,
+          "total1": 29
+        },
+        "picture_composition": {
+          "yes1": 2,
+          "total1": 78
+        },
+        "plant": {
+          "yes1": 0,
+          "total1": 26
+        },
+        "possible_ways_of_image_create": {
+          "yes1": 6,
+          "total1": 33
+        },
+        "posture": {
+          "yes1": 0,
+          "total1": 35
+        },
+        "product_name": {
+          "yes1": 0,
+          "total1": 51
+        },
+        "quantity": {
+          "yes1": 0,
+          "total1": 102
+        },
+        "relative_size": {
+          "yes1": 1,
+          "total1": 53
+        },
+        "saturation_contrast": {
+          "yes1": 0,
+          "total1": 13
+        },
+        "scene_information": {
+          "yes1": 5,
+          "total1": 79
+        },
+        "shape": {
+          "yes1": 3,
+          "total1": 216
+        },
+        "shooting_angle": {
+          "yes1": 0,
+          "total1": 31
+        },
+        "shot_size": {
+          "yes1": 0,
+          "total1": 23
+        },
+        "spatial": {
+          "yes1": 3,
+          "total1": 552
+        },
+        "synthesizing_images": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "text_characteristics": {
+          "yes1": 2,
+          "total1": 84
+        },
+        "text_color": {
+          "yes1": 1,
+          "total1": 88
+        },
+        "text_content": {
+          "yes1": 0,
+          "total1": 337
+        },
+        "text_language": {
+          "yes1": 2,
+          "total1": 56
+        },
+        "text_layout": {
+          "yes1": 1,
+          "total1": 56
+        },
+        "text_position": {
+          "yes1": 2,
+          "total1": 92
+        },
+        "text_size": {
+          "yes1": 2,
+          "total1": 28
+        },
+        "text_texture": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "texture": {
+          "yes1": 1,
+          "total1": 99
+        },
+        "titles": {
+          "yes1": 1,
+          "total1": 36
+        },
+        "ui_content": {
+          "yes1": 3,
+          "total1": 80
+        },
+        "ui_elements_color": {
+          "yes1": 0,
+          "total1": 32
+        },
+        "ui_elements_shape": {
+          "yes1": 1,
+          "total1": 56
+        },
+        "ui_layout": {
+          "yes1": 1,
+          "total1": 46
+        },
+        "vector_diagram_logo_diagram": {
+          "yes1": 0,
+          "total1": 25
+        },
+        "watermark_information": {
+          "yes1": 0,
+          "total1": 16
+        }
+      }
+    }
+  }
+}
