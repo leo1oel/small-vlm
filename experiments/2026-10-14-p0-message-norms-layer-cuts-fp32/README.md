@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-message-norms-layer-cuts-fp32
 title: "[P0] P0.3 Re-measure message norms, visual writing and layer cuts on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -50,7 +50,7 @@ jobs:
   - {id: 362003, arm: messages-external-arm-e-recap256, kind: eval}
   - {id: 362111, arm: cuts-external-arm-e-recap256, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Partly: with fp32 masters the native L28 message is 7.6% of the residual (bf16 masters: 1.5%), above the external arm's 4.0% (T8.1 reversed), but the message stays 12.8 points more class-readable than the text state and gain x64 still adds 12.8; 11 of 15 Table 8/11/12 claims hold, T8.1 and T11.1c (L28 write) reverse"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -171,7 +171,74 @@ The claims, checkpoints and decision rule are in the Design section, fixed befor
 
 ## Results
 
-Filled at the results stage.
+**Partly. "Native visual messages are tiny" was largely a bf16 artifact, but the class information they carry still does not fully reach the text state, and the reading and cut structure of Tables 11 and 12 survives.**
+With fp32 master weights the native control's L28 message is 7.6% of the residual on E5's ImageNet probe (bf16 masters: 1.5%), larger than the external ARM-E arm's 4.0%, so claim T8.1 reverses (-0.035 [-0.037, -0.034]); at the caption positions of COCO-1000 and ReCap-256 the external messages are still larger (reading layers L13-L20: +0.073 and +0.059 of the residual), so "smaller than an external arm's" holds while reading captions, not at the probe's last token.
+The message still carries more class information than the text state it enters (T8.2: +12.8 points, half the bf16-era +23.6), and a gain of 64 still raises the text state's class accuracy by +12.8 points (T8.3), so the handoff loss is real in fp32 but smaller.
+Of 15 claims, 11 hold (one of them, T12.2, in every arm and set), 2 reverse (T8.1, T11.1c), 2 are new measurements (T8.4a and b), and the full-cut sanity row is exactly zero; the anchor rerun of E5's own bf16-era control reproduced all 206 of E5's metrics exactly, so the protocol and the ported helpers are unchanged.
+
+| Claim  | Table | What                                                                                                   | bf16 era                | fp32                                                                                                                                                                                                                                                                                                                       | Status        |
+| ------ | ----- | ------------------------------------------------------------------------------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| T8.1   | 8     | native visual messages are small: L28 write of external ARM-E minus native control                     | +0.025 [+0.025, +0.026] | -0.035 [-0.037, -0.034]                                                                                                                                                                                                                                                                                                    | reversed      |
+| T8.2   | 8     | the native L28 message carries more class information than the text state it enters                    | +0.236 [+0.176, +0.296] | +0.128 [+0.082, +0.176]                                                                                                                                                                                                                                                                                                    | holds         |
+| T8.3   | 8     | scaling the native L28 message by 64 raises text-state class accuracy                                  | +0.124 [+0.074, +0.174] | +0.128 [+0.078, +0.178]                                                                                                                                                                                                                                                                                                    | holds         |
+| T8.4a  | 8     | at caption positions of COCO-1000 the native message is smaller than the external one (reading layers) | -                       | +0.073 [+0.072, +0.073]                                                                                                                                                                                                                                                                                                    | new, positive |
+| T8.4b  | 8     | the same on ReCap-256                                                                                  | -                       | +0.059 [+0.059, +0.060]                                                                                                                                                                                                                                                                                                    | new, positive |
+| T11.1a | 11    | the conditional reader writes more than the control at L14                                             | +0.093 [+0.093, +0.094] | +0.026 [+0.025, +0.026]                                                                                                                                                                                                                                                                                                    | holds         |
+| T11.1b | 11    | the conditional reader writes more than the control at L21                                             | +0.138 [+0.137, +0.139] | +0.087 [+0.086, +0.088]                                                                                                                                                                                                                                                                                                    | holds         |
+| T11.1c | 11    | the conditional reader writes more than the control at L28                                             | +0.116 [+0.115, +0.116] | -0.016 [-0.017, -0.015]                                                                                                                                                                                                                                                                                                    | reversed      |
+| T11.2a | 11    | the conditional reader's L21 text state is more class-readable                                         | +0.178 [+0.124, +0.232] | +0.042 [+0.006, +0.080]                                                                                                                                                                                                                                                                                                    | holds         |
+| T11.2b | 11    | the conditional reader's L28 text state is more class-readable                                         | +0.344 [+0.286, +0.402] | +0.184 [+0.140, +0.232]                                                                                                                                                                                                                                                                                                    | holds         |
+| T11.3  | 11    | the conditional reader's mixed attention puts less mass on the image at L14                            | -0.030 [-0.030, -0.030] | -0.033 [-0.033, -0.032]                                                                                                                                                                                                                                                                                                    | holds         |
+| T12.1a | 12    | the conditional reader reads the image more: no-cut shuffle gap, COCO-1000                             | +0.377 (published)      | +0.201 [+0.178, +0.225]                                                                                                                                                                                                                                                                                                    | holds         |
+| T12.1b | 12    | the same on ReCap-256                                                                                  | +0.377 (published)      | +0.083 [+0.079, +0.088]                                                                                                                                                                                                                                                                                                    | holds         |
+| T12.2  | 12    | both halves read: cutting either \[0, 14) or \[14, 28) loses part of the no-cut gap                    | see claims.json         | coco1000/control 0.76/0.90; coco1000/conditional 0.84/0.96; coco1000/control-bf16 0.73/0.90; coco1000/direct-ce 0.42/0.74; coco1000/external-arm-e 0.70/0.79; recap256/control 0.71/0.76; recap256/conditional 0.68/0.83; recap256/control-bf16 0.73/0.68; recap256/direct-ce 0.38/0.70; recap256/external-arm-e 0.53/0.94 | holds         |
+| T12.3  | 12    | the full cut leaves no shuffle gap                                                                     | see claims.json         | coco1000/control +0.000; coco1000/conditional +0.000; coco1000/control-bf16 +0.000; coco1000/direct-ce -0.000; coco1000/external-arm-e +0.000; recap256/control -0.000; recap256/conditional +0.000; recap256/control-bf16 +0.000; recap256/direct-ce -0.000; recap256/external-arm-e +0.000                               | sanity        |
+
+| Contrast                                    | Difference [95% CI]     |
+| ------------------------------------------- | ----------------------- |
+| write L14: control - control-bf16           | +0.006 [+0.006, +0.007] |
+| write L21: control - control-bf16           | +0.028 [+0.027, +0.029] |
+| write L28: control - control-bf16           | +0.061 [+0.060, +0.062] |
+| no-cut gap coco1000: control - control-bf16 | +0.664 [+0.620, +0.708] |
+| no-cut gap recap256: control - control-bf16 | +0.232 [+0.221, +0.244] |
+
+Differences are b - a with paired bootstrap 95% intervals (10,000 draws over the 100 classes for class accuracy, over the 2,000 ImageNet images for write and attention mass, over images for COCO-1000 and ReCap-256); T12.2 lists, per set and arm, the share of the no-cut shuffle gap lost by cutting \[0, 14) and \[14, 28) (all with intervals above zero); T12.3 is the gap left by cutting every layer.
+Full table with intervals: [results/claims/claims.md](results/claims/claims.md) and [results/claims/claims.json](results/claims/claims.json); per-cut tables: [results/stats/](results/stats/).
+
+Levels (ImageNet handoff, E5's protocol):
+
+| Arm                                     | write L14 / L21 / L28 | L28 message / text-state class accuracy | text state at gain 8 / 64 |
+| --------------------------------------- | --------------------- | --------------------------------------- | ------------------------- |
+| `control` (fp32)                        | 1.9% / 3.0% / 7.6%    | 65.0% / 52.2%                           | 62.6% / 65.0%             |
+| `control-bf16` (same run, bf16 masters) | 1.2% / 0.2% / 1.5%    | 57.8% / 31.6%                           | 36.2% / 45.0%             |
+| `conditional` (fp32)                    | 4.5% / 11.7% / 6.0%   | 68.4% / 70.6%                           | 70.4% / 67.8%             |
+| `external-arm-e`                        | 11.7% / 29.0% / 4.0%  | 49.8% / 53.2%                           | 54.4% / 55.6%             |
+| `direct-ce` (fp32)                      | 3.7% / 8.0% / 0.1%    | 14.2% / 18.0%                           | 18.0% / 18.4%             |
+
+COCO-1000 shuffle gap (caption tokens after the first, nats/token) with no cut and with each cut:
+
+| Arm              | no cut | cut \[0, 7) | cut \[0, 14) | cut \[0, 21) | cut \[14, 28) |
+| ---------------- | ------ | ----------- | ------------ | ------------ | ------------- |
+| `control`        | 0.817  | 0.624       | 0.198        | 0.002        | 0.079         |
+| `conditional`    | 1.018  | 0.771       | 0.166        | 0.065        | 0.045         |
+| `control-bf16`   | 0.153  | 0.108       | 0.042        | 0.000        | 0.015         |
+| `direct-ce`      | 0.295  | 0.183       | 0.171        | 0.084        | 0.077         |
+| `external-arm-e` | 0.917  | 0.495       | 0.273        | 0.109        | 0.193         |
+
+What it shows:
+
+- **bf16 masters, not the native design, made messages tiny.** The same control config with bf16 masters reproduces the bf16-era Table 8 picture (1.5% write at L28, text state 31.6%), and fp32 masters raise the write fivefold and the text state's class accuracy by 20.6 points; reading the image (COCO no-cut gap) rises from 0.153 to 0.817 (+0.664 [+0.620, +0.708]).
+- **The handoff still leaks in fp32.** The L28 message is 12.8 points more class-readable than the text state and a gain closes that gap (65.0% at gain 64), so the text path does not take all of what the message carries; for `external-arm-e` the text state is already at the message's level (53.2% vs 49.8%).
+- **The conditional reader's advantage moved to the middle layers.** It writes more at L14 and L21 (+2.6 and +8.7 points) but less at L28 than the fp32 control (-1.6), and its text state is the most class-readable (70.6%, +18.4 over the control); it reads the image more under no cut (T12.1: +0.201 COCO, +0.083 ReCap).
+- **Both halves of the depth read, in every arm**, and the middle third matters most: cutting \[0, 14) removes 70-84% of the COCO gap in the transplanted and external arms; cutting \[0, 21) leaves nearly nothing for the native control (0.002) but 0.109 for the external arm, whose reading extends further into the late layers.
+
+What it implies for H\* and Phase 1b:
+
+- Section 5's "messages are too weak" mechanism must be rewritten: in fp32 the native message is not small at the probe position, and the remaining deficit is a partial handoff (message more readable than the text state) plus smaller messages at caption positions; with SMA-15's finding that native messages are uneven in norm, the fp32 story is about message spread and handoff, not message size.
+- This supports H\* (the in-backbone connection costs little once training is numerically sound) and argues against funding interface fixes on the strength of the bf16-era Table 8: D2.8's readers and PT6 stay secondary, to be judged on E1.1's interface term.
+- The cut structure (reading spread over the depth, concentrated in the middle third) carries over to fp32, so the Section 3 reading-in-the-middle-layers observation has a controlled counterpart (SMA-17 measures where reading sits relative to encoding).
+
+Caveats: one seed per arm; bf16 inference in the handoff audit and the cuts, as E5 and E6 ran them; the external ARM-E arm's LM trained with bf16 masters (bug B1), so the external rows are not a matched fp32 reference; the bf16-era references are E5 (ImageNet) and E6 (fixed 12 images, all targets with EOS), so T12's published values are on a different set and metric than the fp32 values; the ReCap-256 cuts ran without the per-image runtime checks (see the Log), which the COCO-1000 cuts of every arm passed.
 
 ## Log
 
@@ -179,3 +246,4 @@ Filled at the results stage.
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands and the claim table; Table 8 and 11 keep E5's ImageNet protocol (class information needs labels) and the caption-position message norms add COCO-1000 and ReCap-256; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
 - 2026-10-14: SMA-13 Approved in Linear; `sync` recorded commit 51a7d03; `run.sh measure` from a checkout at that commit submitted jobs 361976-362004 (MIG, QoS normal).
 - 2026-10-14: before they started, the five ReCap-256 cut jobs (361985, 361991, 361996, 362000, 362004) were cancelled: SMA-17's ReCap cuts had stopped on the script's repeat check, which compares two float32 sums of long captions' token losses at 1e-4 absolute, while diagnostic job 362099 found the repeat and the ordinary forward exactly equal. The code stays at the approved commit; `run.sh` (experiments/ only) passes `--validate-first 0` for ReCap-256, the COCO-1000 cuts keep every runtime check, and the five jobs were resubmitted as 362107-362111.
+- 2026-10-14: all 26 jobs completed (the five ReCap-256 cuts as 362107-362111); the claim table ran on the login node; E5's own bf16-era control, rerun as the anchor `e5-control`, reproduced all 206 of E5's metrics exactly. Because the shared checkout moved on to other experiments' records while jobs waited in the queue, their provenance records the commit checked out when each started (51a7d03's later records df95bef and 57e225a, and other experiments' records 86bd02c, 1e4a488, 6a2e603 and ad92df1); every one is identical to the approved 51a7d03 outside `experiments/`, so all jobs ran the approved code. Results collected and written up.
