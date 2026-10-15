@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n3-readability-geometry
 title: "[P0] N3 Readability geometry (CKA, mutual k-NN, FOSCTTM) on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -37,8 +37,9 @@ jobs:
   - {id: 361958, arm: recap-external-siglip2, kind: eval}
   - {id: 361959, arm: teacher-mean, kind: eval}
   - {id: 361960, arm: teacher-pooler, kind: eval}
+  - {id: 362114, arm: stats, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "No: across the six arms reading-layer CKA ranks image use worse than the ImageNet probe (Spearman 0.20 vs 0.66, CKA ahead in 0% of draws); the native control and external ARM-E match in CKA and image use; N3 stays descriptive"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -151,10 +152,48 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 
 ## Results
 
-Filled at the results stage.
+**No: cross-modal CKA does not predict image use across the arms, and the ImageNet probe predicts it better.**
+Across the six arms, the Spearman correlation of reading-layer debiased CKA with the ReCap-256 shuffled - correct gap is 0.20 [-0.03, 0.26], against 0.66 [0.54, 0.71] for the best-layer centroid probe; CKA's rho beats the probe's in 0% of the 2,000 draws (difference -0.46 [-0.69, -0.29]).
+By the decision rule (CKA rho at least 0.8 and the probe's below 0.5) readability geometry does not enter the paper as an explanation; N3 is reported as descriptive only, and the SigLIP2-vs-DINOv3 ranking for D2.3 stays open because DINOv3 was not available.
+
+| Arm                | debiased CKA, L13-L20 | mutual 10-NN, L13-L20 | best centroid probe        | ReCap-256 shuffled - correct (nats/token) |
+| ------------------ | --------------------- | --------------------- | -------------------------- | ----------------------------------------- |
+| `control`          | 0.278 [0.259, 0.297]  | 0.087 [0.082, 0.092]  | 0.840 [0.830, 0.850] (L26) | 0.250 [0.239, 0.262]                      |
+| `conditional`      | 0.259 [0.240, 0.279]  | 0.083 [0.078, 0.088]  | 0.842 [0.832, 0.852] (L26) | 0.328 [0.315, 0.343]                      |
+| `direct-ce`        | 0.153 [0.136, 0.172]  | 0.040 [0.036, 0.044]  | 0.191 [0.180, 0.202] (L27) | 0.078 [0.074, 0.083]                      |
+| `direct-distill`   | 0.307 [0.286, 0.329]  | 0.062 [0.058, 0.067]  | 0.292 [0.279, 0.305] (L28) | 0.065 [0.061, 0.070]                      |
+| `external-arm-e`   | 0.264 [0.246, 0.282]  | 0.082 [0.076, 0.088]  | 0.599 [0.586, 0.613] (L00) | 0.257 [0.244, 0.269]                      |
+| `external-siglip2` | 0.320 [0.301, 0.338]  | 0.101 [0.095, 0.107]  | 0.734 [0.722, 0.746] (L00) | 0.571 [0.547, 0.594]                      |
+
+With six arms the correlations are descriptive; the intervals are bootstrap intervals over images (half-samples for CKA), with every arm on the same draws ([results/stats/n3.json.gz](results/stats/n3.json.gz)).
+Mutual 10-NN, reported but not part of the decision rule, has rho 0.77 [0.71, 0.77].
+
+| Tower or teacher feature                             | best caption layer | debiased CKA         |
+| ---------------------------------------------------- | ------------------ | -------------------- |
+| `external-arm-e` tower output (caption-trained)      | L23                | 0.453 [0.431, 0.475] |
+| `external-siglip2` tower output (caption-trained)    | L23                | 0.503 [0.483, 0.523] |
+| frozen SigLIP2, mean patch, vs base Qwen3-0.6B       | L23                | 0.465 [0.447, 0.484] |
+| frozen SigLIP2, pooled embedding, vs base Qwen3-0.6B | L23                | 0.453 [0.435, 0.472] |
+
+What it shows:
+
+- **The same features inside and behind a connector have the same geometry and the same image use.** `control` and `external-arm-e` differ by +0.014 [+0.002, +0.026] in CKA, +0.005 [+0.001, +0.009] in 10-NN and -0.007 [-0.013, +0.000] in the ReCap gap; only the probe differs (+0.241 [+0.228, +0.253]), because the native rows are read after 26 layers of the backbone and the external ones at the connector output.
+- **CKA fails on the direct pair.** `direct-distill` has one of the highest CKAs (0.307) and the smallest image use (0.065 nats/token), while `direct-ce` has the lowest CKA and nearly the same gap; distillation from SigLIP2 made the raw-patch model's pooled rows text-like without making them read.
+- **SigLIP2 features are the most text-aligned and the most used:** `external-siglip2` leads in CKA, 10-NN and image use (over `external-arm-e`: CKA +0.056 [+0.046, +0.066], ReCap gap +0.314 [+0.299, +0.331]); the frozen SigLIP2 teacher's features reach CKA 0.465 with the base Qwen3-0.6B's L23 caption states, about what the caption-trained SigLIP2 tower reaches with its own LM, so caption training adds little cross-modal alignment to the SigLIP2 tower.
+- **The conditional reader raises image use without changing geometry** (+0.072 [+0.065, +0.079] gap over `external-arm-e` at -0.005 [-0.017, +0.007] CKA), so the reader's gain is a reading effect, not a representation effect.
+- The unpaired Wasserstein-Procrustes FOSCTTM stays at 0.37-0.64 (chance 0.5) for every arm and layer, as the tier-A smoke found; it does not separate arms and is not used.
+
+What it implies for H\* and Phase 1b:
+
+- The geometric similarity of image rows to text states is not what limits native image use at our scale: the native control and the external ARM-E arm match in both, and the large differences in use (SigLIP2 vs ARM-E, distilled vs raw patches) follow the visual prior, which fits H\*.
+- D2.3 (teacher choice) is not supported by a geometry argument: SigLIP2's alignment with the LM is already high, and a DINOv3 comparison needs its gated weights; fund D2.3 only if E1.1's prior term is large and the captain obtains DINOv3.
+- PT1/PT2 should be judged on use, not CKA: a moment match that changes CKA without changing image use would not count as success.
+
+Caveats: six arms, one seed each; CKA is debiased linear CKA on pooled states (tier A's biased CKA is in each arm's `geometry.json` and gives the same ordering within 0.03); external arms are not fp32-matched references (bug B1 in their LMs; E1.1 replaces them); ReCap-256 overlaps the training stream, as everywhere in tier A.
 
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands, the bootstrap and the teacher pass; the rho thresholds of the decision rule (0.8 and 0.5) were added here to make "ranks" and "does not" concrete; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
 - 2026-10-14: the smoke showed that plain image resampling inflates CKA, so the bootstrapped CKA is the debiased estimator over half-samples; tier A's biased CKA stays in `geometry.json`.
+- 2026-10-14: SMA-14 Approved in Linear; `sync` recorded commit f994147; `run.sh measure` from a checkout at that commit submitted jobs 361947-361960 (MIG, QoS normal), all completed; the stats job 362114 (CPU) completed. Most jobs started after the checkout had moved to SMA-13's approved commit 51a7d03 or its `running` record df95bef (their provenance records it); those commits are identical to f994147 outside `experiments/`, so they ran the approved code. Results collected and written up.
