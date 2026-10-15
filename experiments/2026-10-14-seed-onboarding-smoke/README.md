@@ -13,7 +13,7 @@ linear: SMA-47
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-47-2026-10-14-seed-onboarding-smoke
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit: c668a0fd8e333994df15408f0cf0d13692658f46
+commit: 1453f6177b06bf697fd069a79de1601b376ca907
 config: exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-continued-distill-caption-full
 launcher: devtools/train_precision_control.slurm control fp32 full, stopped at step 300 by VLM_SEGMENT_STEPS=300
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -141,6 +141,8 @@ Filled at the results stage.
 Lead with pass or fail per item of the evaluation plan, then the cluster facts table, then the training and evaluation numbers beside Tillicum's.
 
 ## Log
+
+- 2026-10-15 14:39 UTC: prepared a02 with node-local compilation/temp paths and distinct precheck/full output roots. `sync --no-linear --no-wandb` reported no lifecycle change for this already-running native experiment; recorded the reviewed retry setup head `1453f6177b06bf697fd069a79de1601b376ca907` as `commit:` manually. The approval comment's scientific core `54d535b` is unchanged; the allowed-path diff is empty. The earlier a01 recorded head remains `c668a0fd8e333994df15408f0cf0d13692658f46`. Submission is recorded separately only after a native receipt exists.
 
 - 2026-10-15 14:25 UTC: verified the complete NAS dataset and a01 local-stage receipts, then native terminal failure of Smoke 1. The four-step child failed loading a Triton CUDA helper from the NAS cache; only checkpoint-0 was produced. Preparing one new immutable a02 attempt with worker-local compilation/temp directories and distinct run paths. The a01 checkout, receipts and output remain preserved; no four-step or 300-step pass is claimed.
 
