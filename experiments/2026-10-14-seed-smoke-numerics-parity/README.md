@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-numerics-parity
 title: "[P0-X] Smoke 2: the first 300 fp32-control steps on the seed cluster against Tillicum's run-to-run band"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -25,12 +25,12 @@ gpu_budget: 1 train job x 4 GPUs x under 45 min (about 3 GPU-hours at most), plu
 jobs:
   - {id: 48e6d7cea306f72f, arm: replay, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "PASS: all 300 steps finite and all four original Tillicum-band tests pass; checkpoint-300 returned with size/SHA256 verification and W&B finished."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs: {replay: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/e861b56a49a89276}
   report:
 ---
 
@@ -146,9 +146,26 @@ A NaN, a step-1 loss above 12.3 or a diverging curve fails the smoke and blocks 
 
 ## Results
 
-Filled at the results stage: pass or fail, the four metrics beside the band, the step-1 and step 251-300 mean losses, and the GPU model the replay ran on.
+**PASS:** the seed-cluster 300-step fp32 replay is inside the original Tillicum run-to-run limits for all four metrics. All 300 loss and grad-norm records are finite. This supports the matched-workload cross-cluster comparison allowed by this spec; it does not assert bitwise equality or full-campaign completion.
+
+| Metric (percent; worst against the four references) | Replay | Original limit | Result |
+| --- | ---: | ---: | --- |
+| Mean relative loss difference | 0.063240863 | 0.104555428 | PASS |
+| Maximum relative loss difference | 0.396422726 | 0.604853327 | PASS |
+| Step 251–300 mean-loss difference | 0.017366108 | 0.035296864 | PASS |
+| Mean grad-norm difference after step 50 | 2.732303691 | 3.157455990 | PASS |
+
+Values are the unchanged original checker's [band output](results/replay/band.json); displayed values are rounded, and the checker used the full-precision limits. The replay used four NVIDIA H100 80GB HBM3 GPUs, seed 42, GA2, 8000 tokens/rank and the full 22667-step schedule horizon, stopped after 300 updates. Step-1 loss was **12.155576705932617**; the mean for steps 251–300 was **2.747586798667908**. The complete [trainer state](results/replay/checkpoint-300-trainer-state.json.gz) and [checkpoint marker](results/replay/checkpoint-300-complete.json) are supplemental exact text artifacts; the original collect's five files and manifest are under [results/replay/train](results/replay/train/collected.json).
+
+Native job `48e6d7cea306f72f` finished with status 4. The [worker completion](setup/evidence/smoke2-local-a01/worker/completion.json) passed at 2026-10-16 07:22:33 UTC with exit 0, frozen launch `43ba215e24a0c2847ee5b4760e489bac5b4c3f7f`, recorded approval `34e6c5f8f7aaa2f79a9f2893784aca7692b9f2ce` and core `96acd24f5f3a0c6f599b05359d83a2d842eb29e3`. Its full-corpus local stage verified 2116 files / 575135408302 bytes in 4560.53 seconds; that preparation overhead is separate from the 300-step training time.
+
+The [closeout receipt](setup/evidence/smoke2-closeout-a01/completion.json) passed at **2026-10-16 07:48:15 UTC**. The original `collect` completed; the already-produced original band output was copied byte-for-byte. The final checkpoint was returned through the original uploader: **10 files / 3,108,471,196 bytes**, without optimizer state, with each Azure blob's size and SHA256 verified by full readback. The [return record](results/replay/checkpoints.json) identifies every blob/hash; [upload output](setup/evidence/smoke2-closeout-a01/checkpoint-return.log) preserves the per-file verifications. No run or checkpoint was deleted; only this finished job's empty NAS stream-cache directory was removed.
+
+[W&B replay](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/e861b56a49a89276) was verified online as `finished`, with the correct experiment group and replay name ([receipt](setup/evidence/smoke2-closeout-a01/wandb-verified.json)); no offline re-upload was needed. The successful one-GPU precheck and GPU training were not repeated. Smoke4 and the formal experiments remain separate pending work.
 
 ## Log
+
+- 2026-10-16 07:48:15 UTC: completed the actual 300-step parity result, original collect, checkpoint-300 Azure return and online W&B verification. Worker completion SHA256 `747183cdef973b8c44be93c31076929e8a5d0c089d675340602e998de0459ac8`; band SHA256 `2cb44933ed04cd11490e3b69fe7d1b1bc104bbe070de5f672804606bd58fe6d6`; checkpoint-return record SHA256 `ecf10b378575b5e9b1a373789c5cfee08d77caab3be875152ceec7325faad035`. The single-use closeout controller ran in separate writable `small-vlm-results-pr41-a01`; the frozen launch checkout remains unchanged. Results and public receipts were transferred with original/stored hash verification.
 
 - 2026-10-16 05:42:44 UTC: submitted the original 4-H100/300-step replay as native job `48e6d7cea306f72f`, attempt `smoke2-local-a01`, from unchanged frozen HEAD `43ba215e24a0c2847ee5b4760e489bac5b4c3f7f`. The operator requested proceeding with the proven NAS-to-node-local route after the HDFS failure; this supersedes the earlier wait-HDFS execution choice. The captain had accepted this route in comment 6200600342. The previously unused publisher/controller verified the real passed precheck and Smoke1 completion before their single use. [Submission](setup/evidence/smoke2-local-a01/submission.json) and [gate](setup/evidence/smoke2-local-a01/prelaunch-gate.json) are exact returned bytes; gate SHA256 `b239188b313044de7bbcdb133b4d7a58b70d0ffd89c2574bd803e1a1d9751a73`. Native observation after submission was queued/status3, trial303731018. This is submission, not a passed parity result. Every worker still verifies its own complete local corpus; GA2/8000/seed42/horizon22667 and the original band remain unchanged. The passed one-GPU job remains historical evidence and was not repeated.
 

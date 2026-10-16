@@ -1,0 +1,52 @@
+{
+  "approved_commit": "96acd24f5f3a0c6f599b05359d83a2d842eb29e3",
+  "attempt": "smoke2-local-a01",
+  "deadline_epoch": 1792144211.0,
+  "deviation": "H100; CUDA13 forward compatibility; native scheduler",
+  "host": "n124-254-096",
+  "job_id": "48e6d7cea306f72f",
+  "launch_commit": "43ba215e24a0c2847ee5b4760e489bac5b4c3f7f",
+  "local_cache_paths": {
+    "TMPDIR": "/tmp/small-vlm-seed-jobs/48e6d7cea306f72f/smoke2-local-a01/tmp",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/small-vlm-seed-jobs/48e6d7cea306f72f/smoke2-local-a01/benchmark-cache/inductor",
+    "TORCH_EXTENSIONS_DIR": "/tmp/small-vlm-seed-jobs/48e6d7cea306f72f/smoke2-local-a01/torch-extensions",
+    "TRITON_CACHE_DIR": "/tmp/small-vlm-seed-jobs/48e6d7cea306f72f/smoke2-local-a01/benchmark-cache/triton",
+    "XDG_CACHE_HOME": "/tmp/small-vlm-seed-jobs/48e6d7cea306f72f/smoke2-local-a01/xdg"
+  },
+  "mode": "replay",
+  "run_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-local-a01",
+  "runtime_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-smoke2/v1",
+  "shape": {
+    "cpus": 32,
+    "gpus": 4,
+    "memory_mib": 512000,
+    "nodes": 1
+  },
+  "source_sha256": {
+    "devtools/benchmark_training_throughput.py": "74ada5bed1e55983c88afb5e7d1d98c9b3a41866505a448fbcfe53ca9fa8e5fd",
+    "devtools/benchmark_training_throughput.slurm": "0c5a9410199aae6496003aaf41a7f13868a9866a6990f35cd43d893921a4c03b",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/train_precision_control.py": "4329e1356599d392657c8480f5837da70d2b628f472d030efc3ea31e62f5d481",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/compare_band.py": "ed84a2ee3b562f5d8a15ae457ce444ae3b191e1d39b7578934a18fd48a7c997c",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/setup/merlin-smoke2-precheck.yaml": "5d19dba45dfd8ab08d6f2f52d2ba88adee13615c6f61793c7b434a77af94a4b4",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/setup/merlin-smoke2-replay.yaml": "178c114a25f5f36abb147a1340ef270e2bf1f0b50cb4e2598a980701c8fad1e2",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/setup/merlin_smoke2.sh": "a3a9a1587524e73ed9d1c5aa2d77d3150e2b2b17156384280238a1c82e57481c",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/setup/native-smoke2.md": "a88854f05b339f0fefb0b2500581582c181573b50ff47c50a78c86a35fee942a",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/setup/native_smoke2.py": "ee8357d642c7a4b357834de0ca145eb0a781c053474c9e6d5fa4123a8e8d8304",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/setup/stage_local_dataset.py": "3c2da9c3fa646c30298a36829f5048fd345c200e376774ecf9e1ab960c735912",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/setup/worker_precheck.py": "9df677fa07c8b139fa548bb4c2a2159cc71ba5a4416455e31b6743756e31c7bb",
+    "experiments/2026-10-14-seed-smoke-numerics-parity/tillicum-300-step-reference.csv": "79ef6de2f118930e8ce451f17117ee19e99ffe6c1df4f5b049fc8930e27d1e67",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "started_epoch": 1792129812.5838928,
+  "training": {
+    "gradient_accumulation_steps": 2,
+    "schedule_horizon": 22667,
+    "steps": 300,
+    "tokens_per_rank": 8000
+  }
+}

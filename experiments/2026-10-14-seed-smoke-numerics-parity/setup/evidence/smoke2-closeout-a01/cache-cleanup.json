@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "absent",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/msc-cache/job-48e6d7cea306f72f"
+    },
+    {
+      "action": "removed_empty_directory",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke2-local-a01/worker/msc-cache"
+    }
+  ],
+  "job_id": "48e6d7cea306f72f",
+  "node_local_tmp": "worker allocation ended; not inspected from login host",
+  "runs_and_checkpoints": "retained",
+  "time_utc": "2026-10-16T07:46:13.084724+00:00"
+}
