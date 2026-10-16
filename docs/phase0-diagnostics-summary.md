@@ -3,13 +3,13 @@
 Cross-experiment summary of the five Phase-0 diagnostics that have reached `results`, written for the draft revision and for the Gate-A funding decisions.
 All five are analysis-only runs on existing checkpoints: no new training, one seed per arm, and no claim here is a statement about a matched fp32 comparison (E1.1 / SMA-10 provides those).
 
-| Experiment | Question | PR | Status |
-| --- | --- | --- | --- |
-| [2026-10-14-p0-coco1000-caption-token-rederive](../experiments/2026-10-14-p0-coco1000-caption-token-rederive/README.md) (SMA-11) | Do the COCO-1000 claims keep their sign on caption tokens only? | [PR 46](https://github.com/leo1oel/small-vlm/pull/46) | results |
-| [2026-10-14-p0-message-norms-layer-cuts-fp32](../experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/README.md) (SMA-13) | Do the Section-5 message-norm and layer-cut tables hold on fp32 checkpoints? | [PR 57](https://github.com/leo1oel/small-vlm/pull/57) | results |
-| [2026-10-14-p0-n3-readability-geometry](../experiments/2026-10-14-p0-n3-readability-geometry/README.md) (SMA-14) | Does cross-modal CKA predict image use better than the ImageNet probe? | [PR 55](https://github.com/leo1oel/small-vlm/pull/55) | results |
-| [2026-10-14-p0-pt5-dispersion-geometry](../experiments/2026-10-14-p0-pt5-dispersion-geometry/README.md) (SMA-15) | Do native image rows and visual messages sit far from the text rows' dispersion? | [PR 54](https://github.com/leo1oel/small-vlm/pull/54) | results |
-| [2026-10-14-p0-portal-step0-tests](../experiments/2026-10-14-p0-portal-step0-tests/README.md) (SMA-16) | Does a training-free PORTAL init remove the worse-than-blind step-0 penalty? | [PR 59](https://github.com/leo1oel/small-vlm/pull/59) | results |
+| Experiment                                                                                                                       | Question                                                                         | PR                                                    | Status  |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------- | ------- |
+| [2026-10-14-p0-coco1000-caption-token-rederive](../experiments/2026-10-14-p0-coco1000-caption-token-rederive/README.md) (SMA-11) | Do the COCO-1000 claims keep their sign on caption tokens only?                  | [PR 46](https://github.com/leo1oel/small-vlm/pull/46) | results |
+| [2026-10-14-p0-message-norms-layer-cuts-fp32](../experiments/2026-10-14-p0-message-norms-layer-cuts-fp32/README.md) (SMA-13)     | Do the Section-5 message-norm and layer-cut tables hold on fp32 checkpoints?     | [PR 57](https://github.com/leo1oel/small-vlm/pull/57) | results |
+| [2026-10-14-p0-n3-readability-geometry](../experiments/2026-10-14-p0-n3-readability-geometry/README.md) (SMA-14)                 | Does cross-modal CKA predict image use better than the ImageNet probe?           | [PR 55](https://github.com/leo1oel/small-vlm/pull/55) | results |
+| [2026-10-14-p0-pt5-dispersion-geometry](../experiments/2026-10-14-p0-pt5-dispersion-geometry/README.md) (SMA-15)                 | Do native image rows and visual messages sit far from the text rows' dispersion? | [PR 54](https://github.com/leo1oel/small-vlm/pull/54) | results |
+| [2026-10-14-p0-portal-step0-tests](../experiments/2026-10-14-p0-portal-step0-tests/README.md) (SMA-16)                           | Does a training-free PORTAL init remove the worse-than-blind step-0 penalty?     | [PR 59](https://github.com/leo1oel/small-vlm/pull/59) | results |
 
 Metrics, as the specs use them: the **shuffle gap** is the shuffled-image minus correct-image caption NLL (the image-specific term), the **blank gap** the no-image minus correct-image NLL, and **write** the visual message's RMS over the residual; larger shuffle gap means more image use.
 Two recorded bugs drive most of the changes: **B4**, the EOS target counted in every published COCO-1000 number (18-23% of the tokens), and **B1**, bf16 AdamW updates in the pre-fp32 checkpoints.
@@ -26,14 +26,14 @@ Two recorded bugs drive most of the changes: **B4**, the EOS target counted in e
 
 ### Reversed claims
 
-| Claim | Where | As published | Phase-0 value | Source |
-| --- | --- | --- | --- | --- |
-| T3.6 gated reader - external ARM-E, shuffle gap | Table 3 context | +0.040 [-0.001, +0.079] | **-0.142 [-0.182, -0.102]** | SMA-11 |
-| PC.1 fp32 conditional - fp32 control, blank gap | precision controls | +0.089 [+0.067, +0.110] | **-0.052 [-0.076, -0.029]** | SMA-11 |
-| PC.3 fp32 control - bf16_legacy control, correct NLL | precision controls | -0.109 [-0.152, -0.069] | **+0.072 [+0.028, +0.115]** | SMA-11 |
-| T8.1 native messages are small: L28 write, external ARM-E - native control | Table 8 | +0.025 [+0.025, +0.026] | **-0.035 [-0.037, -0.034]** | SMA-13 |
-| T11.1c conditional reader writes more than the control at L28 | Table 11 | +0.116 [+0.115, +0.116] | **-0.016 [-0.017, -0.015]** | SMA-13 |
-| T3.1 learned gains - no reader, shuffle gap ("no difference") | Table 3 | +0.005 [-0.001, +0.011] | +0.007 [+0.000, +0.014] (detectable) | SMA-11 |
+| Claim                                                                      | Where              | As published            | Phase-0 value                        | Source |
+| -------------------------------------------------------------------------- | ------------------ | ----------------------- | ------------------------------------ | ------ |
+| T3.6 gated reader - external ARM-E, shuffle gap                            | Table 3 context    | +0.040 [-0.001, +0.079] | **-0.142 [-0.182, -0.102]**          | SMA-11 |
+| PC.1 fp32 conditional - fp32 control, blank gap                            | precision controls | +0.089 [+0.067, +0.110] | **-0.052 [-0.076, -0.029]**          | SMA-11 |
+| PC.3 fp32 control - bf16_legacy control, correct NLL                       | precision controls | -0.109 [-0.152, -0.069] | **+0.072 [+0.028, +0.115]**          | SMA-11 |
+| T8.1 native messages are small: L28 write, external ARM-E - native control | Table 8            | +0.025 [+0.025, +0.026] | **-0.035 [-0.037, -0.034]**          | SMA-13 |
+| T11.1c conditional reader writes more than the control at L28              | Table 11           | +0.116 [+0.115, +0.116] | **-0.016 [-0.017, -0.015]**          | SMA-13 |
+| T3.1 learned gains - no reader, shuffle gap ("no difference")              | Table 3            | +0.005 [-0.001, +0.011] | +0.007 [+0.000, +0.014] (detectable) | SMA-11 |
 
 Per claim, what to write instead:
 
@@ -63,23 +63,23 @@ Also an artifact to remove rather than a claim to reverse: the **external ARM-E 
 
 ## What holds
 
-| Claim | Where | Published | Phase-0 |
-| --- | --- | --- | --- |
-| T2.1 frozen external - native FFN, shuffle gap | Table 2 | +0.557 [+0.521, +0.592] | unchanged (no EOS target) |
-| T2.2 trained external - native FFN, shuffle gap | Table 2 | +0.410 [+0.376, +0.443] | unchanged (no EOS target) |
-| T3.3 separate W_O - no reader | Table 3 | +0.430 [+0.392, +0.467] | +0.479 [+0.438, +0.518] |
-| T3.5 gated - ungated reader | Table 3 | +0.078 [+0.058, +0.101] | +0.081 [+0.060, +0.106] |
-| PC.2 fp32 conditional - fp32 control, shuffle gap | precision controls | +0.162 [+0.142, +0.182] | +0.179 [+0.158, +0.201] |
-| PC.4 fp32 - bf16_legacy control, shuffle gap | precision controls | +0.531 [+0.494, +0.567] | +0.605 [+0.565, +0.644] |
-| DP.1 direct CE + distill - CE | direct pair | +0.053 [+0.040, +0.066] | +0.060 [+0.046, +0.075] |
-| T8.2 the L28 message is more class-readable than the text state | Table 8 | +0.236 | +0.128 [+0.082, +0.176] |
-| T8.3 gain 64 raises text-state class accuracy | Table 8 | +0.124 | +0.128 [+0.078, +0.178] |
-| T11.1a/b the reader writes more at L14 / L21 | Table 11 | +0.093 / +0.138 | +0.026 / +0.087 |
-| T11.2a/b the reader's L21 / L28 text state is more class-readable | Table 11 | +0.178 / +0.344 | +0.042 / +0.184 |
-| T11.3 the reader puts less attention mass on the image at L14 | Table 11 | -0.030 | -0.033 [-0.033, -0.032] |
-| T12.1a/b the reader reads the image more, no cut | Table 12 | +0.377 (published) | +0.201 COCO / +0.083 ReCap |
-| T12.2 both depth halves read | Table 12 | - | holds in every arm and both sets |
-| T12.3 the full cut leaves no gap | Table 12 | - | +-0.000 everywhere (sanity) |
+| Claim                                                             | Where              | Published               | Phase-0                          |
+| ----------------------------------------------------------------- | ------------------ | ----------------------- | -------------------------------- |
+| T2.1 frozen external - native FFN, shuffle gap                    | Table 2            | +0.557 [+0.521, +0.592] | unchanged (no EOS target)        |
+| T2.2 trained external - native FFN, shuffle gap                   | Table 2            | +0.410 [+0.376, +0.443] | unchanged (no EOS target)        |
+| T3.3 separate W_O - no reader                                     | Table 3            | +0.430 [+0.392, +0.467] | +0.479 [+0.438, +0.518]          |
+| T3.5 gated - ungated reader                                       | Table 3            | +0.078 [+0.058, +0.101] | +0.081 [+0.060, +0.106]          |
+| PC.2 fp32 conditional - fp32 control, shuffle gap                 | precision controls | +0.162 [+0.142, +0.182] | +0.179 [+0.158, +0.201]          |
+| PC.4 fp32 - bf16_legacy control, shuffle gap                      | precision controls | +0.531 [+0.494, +0.567] | +0.605 [+0.565, +0.644]          |
+| DP.1 direct CE + distill - CE                                     | direct pair        | +0.053 [+0.040, +0.066] | +0.060 [+0.046, +0.075]          |
+| T8.2 the L28 message is more class-readable than the text state   | Table 8            | +0.236                  | +0.128 [+0.082, +0.176]          |
+| T8.3 gain 64 raises text-state class accuracy                     | Table 8            | +0.124                  | +0.128 [+0.078, +0.178]          |
+| T11.1a/b the reader writes more at L14 / L21                      | Table 11           | +0.093 / +0.138         | +0.026 / +0.087                  |
+| T11.2a/b the reader's L21 / L28 text state is more class-readable | Table 11           | +0.178 / +0.344         | +0.042 / +0.184                  |
+| T11.3 the reader puts less attention mass on the image at L14     | Table 11           | -0.030                  | -0.033 [-0.033, -0.032]          |
+| T12.1a/b the reader reads the image more, no cut                  | Table 12           | +0.377 (published)      | +0.201 COCO / +0.083 ReCap       |
+| T12.2 both depth halves read                                      | Table 12           | -                       | holds in every arm and both sets |
+| T12.3 the full cut leaves no gap                                  | Table 12           | -                       | +-0.000 everywhere (sanity)      |
 
 Two structural findings survive the move to fp32 and are worth keeping as they are:
 
