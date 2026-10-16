@@ -95,11 +95,11 @@ def main():
     setup = repo / "experiments" / EXPERIMENT / "setup"
     mode = os.environ["VLM_SMOKE4_MODE"]
     family, original_mode, resume, loaded, target, segment, train_seconds = MODES[mode]
-    attempt = "smoke4-" + mode + "-a01"
-    root = scratch / "setup" / EXPERIMENT
+    attempt = "smoke4-" + mode + "-a02"
+    root = scratch / "setup" / EXPERIMENT / "a02"
     worker = root / attempt / "worker"
     worker.mkdir(parents=True, exist_ok=False)
-    run_root = scratch / "runs" / (EXPERIMENT + "-a01")
+    run_root = scratch / "runs" / (EXPERIMENT + "-a02")
     out = run_root / family / "control/fp32" / original_mode
     outer = 12000 if original_mode == "resume-check" else 10800
     started = float(os.environ["VLM_ALLOCATION_STARTED_EPOCH"])
@@ -118,7 +118,7 @@ def main():
                       VLM_STOP_AT=str(int(deadline - 300)))
 
     def stopped():
-        if (root / "STOP").exists() or (worker.parent / "STOP").exists() or (scratch / "setup/STOP").exists():
+        if (root.parent / "STOP").exists() or (root / "STOP").exists() or (worker.parent / "STOP").exists() or (scratch / "setup/STOP").exists():
             raise RuntimeError("STOP requested")
         if time.time() >= deadline - 60:
             raise TimeoutError("allocation deadline")
@@ -295,7 +295,7 @@ def main():
         return read(path)
 
     def prior(prior_mode, expected_status="passed"):
-        prior_attempt = "smoke4-" + prior_mode + "-a01"
+        prior_attempt = "smoke4-" + prior_mode + "-a02"
         path = root / prior_attempt / "worker/completion.json"
         value = read(path)
         submitted = read(path.parent.parent / "submission.json")
@@ -569,7 +569,7 @@ def main():
         write(worker / "training-result.json", result)
         if mode == "resumed-final":
             phase = "resume_comparison"
-            killed_log = root / "smoke4-resumed-kill-a01/worker/original-training.log"
+            killed_log = root / "smoke4-resumed-kill-a02/worker/original-training.log"
             straight_state = run_root / "straight/control/fp32/full/checkpoint-200/trainer_state.json"
             killed_completion = killed_log.parent / "completion.json"
             if (sha(killed_completion) != prior_hashes["resumed-kill"]
