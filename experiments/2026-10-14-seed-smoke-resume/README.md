@@ -23,7 +23,8 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 4 train jobs x 4 GPUs x 20-30 min each, about 6 GPU-hours at most (most of it start-up)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 22e465e5cd6a3489, arm: resume-check, kind: smoke}
+  - {id: 5bec68137d796aa6, arm: straight, kind: train}
+  - {id: eb16749b077d80bc, arm: resumed, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -148,10 +149,30 @@ binds that actual predecessor and requires first new step 5 / checkpoint-8.
 At [07:46:52 UTC](setup/evidence/smoke4-resume-second-a02/native-status-20261016T0747Z.json),
 it was queued/status 3, trial `303733201`; no worker result existed. The
 [controller](setup/controllers/a02/small-vlm-submit-smoke4-resume-second-a02.py)
-was consumed once and must not be run again. This is **one completed segment of six**;
-the second and four full-mode invocations have not passed. The four full-mode jobs
-remain unsubmitted and require their actual predecessors. Each new worker verifies
-its own local data; no cross-container cache reuse is assumed.
+was consumed once and must not be run again. The second invocation subsequently
+**passed at 09:50:51 UTC**: checkpoint-8, four ranks and first new step 5 are verified
+in the [completion](setup/evidence/smoke4-resume-second-a02/worker/completion.json)
+and [training result](setup/evidence/smoke4-resume-second-a02/worker/training-result.json).
+Native finished/status 4 was observed at 09:51 UTC.
+
+After this real predecessor passed, straight200 and resumed-first100 were submitted
+independently at 10:03 UTC, each retaining the original one-node/four-H100 shape.
+**Both passed**: straight job `5bec68137d796aa6` reached checkpoint-200 at 11:42:42 UTC,
+and resumed-first job `eb16749b077d80bc` reached checkpoint-100 at 11:41:35 UTC.
+Their original [straight](setup/evidence/smoke4-straight-a02/worker/completion.json)
+and [resumed-first](setup/evidence/smoke4-resumed-first-a02/worker/completion.json)
+receipts, full-precision training traces and complete checkpoint state inventories
+are archived with original hashes.
+
+This is **four completed segments of six**, not a completed Smoke4. The new
+[resumed-kill controller](setup/controllers/a02/small-vlm-submit-smoke4-resumed-kill-a02.py)
+was reviewed and invoked once at approximately 12:20 UTC; at 12:32 UTC it was still
+reading predecessor checkpoint files during full hash validation and had no
+submission receipt. Do not invoke it again. The final segment requires actual
+kill proof, unchanged checkpoint-100 and the passed straight200 result; it has not
+been submitted. Original comparison, collection and checkpoint returns remain
+outstanding. Each new worker verifies its own local data; no cross-container
+cache reuse is assumed.
 
 ## Expected outputs
 
@@ -176,6 +197,8 @@ A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it
 Filled at the results stage: `check_resume.py`'s checks and metrics, the step part 2 was killed at, and the upload sizes and times.
 
 ## Log
+
+- 2026-10-16 12:32 UTC: four of six a02 segments have real passing completion receipts. Second completion SHA256 `3da93c82b7a5b9ddb1f789c341c39d0e397a8266de1ae255d54c6cf1c34d008f`; straight200 `9ed3a3e5ff3041317d0ba83cf84e37b1463cbb5c9b1d84d40fdca5d50018eb5c`; resumed-first100 `0555cc620ffb8a2b2ec880ba9d6deddb3263c04437e436a23978611ff16736a1`. Straight and resumed-first submission receipts survived the SSH disconnect; both jobs completed normally, and neither controller was rerun. Reviewed kill controller SHA256 `634babc5a7f25bc470c2660a4264652badfa3ad63e6f2b8998a1a9afffdb6c6d` was invoked once and is still validating predecessor hashes, with no submission receipt yet. Original numerical thresholds, kill window (130–199 and at least 30 new loss rows), STOP guards and frozen source remain unchanged. The operator separately authorized PR50 early formal launch while this smoke finishes; that authorization does not assert a Smoke4 pass.
 
 - 2026-10-16 07:45:45 UTC: after `smoke4-resume-first-a02` / `0b20acc864ad3572` actually passed and checkpoint-4's entire model/optimizer/RNG/data-loader inventory was rehashed, submitted only the original 4→8 check as `smoke4-resume-second-a02` / `22e465e5cd6a3489`. New controller SHA256 `3a63c2e839af892c6745b3e3e435c0b4aeb14c21e4c75f41317d4a96190a38a7`; submission SHA256 `ef6a0c1c2268f9ddccb9e33b52b14cd4c8398627c6ca3da4031ed6b9768b8c39`. First completion SHA256 `1c5453c4a9f007b4f87b04abb33e3f83ebb3d2a21b14e0bda72cd14fcc081512`; first training-result SHA256 `0beb3272ea3bb14f0fd65c22019710dee5b50e64ef051e91b0519d4a92d3a2c0`. Original a02 frozen source/resources/numerics/STOPs remain unchanged; no old a01 controller was invoked. Final comparison and checkpoint returns remain outstanding.
 

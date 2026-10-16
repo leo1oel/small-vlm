@@ -1,0 +1,9 @@
+{
+  "status": "reviewed",
+  "reviewer": "runner seed",
+  "at_utc": "2026-10-16T12:18:57.269936+00:00",
+  "controller_sha256": "634babc5a7f25bc470c2660a4264652badfa3ad63e6f2b8998a1a9afffdb6c6d",
+  "predecessor_job": "eb16749b077d80bc",
+  "completion_sha256": "0555cc620ffb8a2b2ec880ba9d6deddb3263c04437e436a23978611ff16736a1",
+  "changes": "a02 immutable identity/path/manifest linkage; exact reviewed first/second/first100 hashes; same original full checkpoint validation and own-process-group kill gate; no threshold or original launcher changes"
+}
