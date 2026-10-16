@@ -1,0 +1,92 @@
+[
+  {
+    "attempt": "x-dist-s43-a03",
+    "job_id": "0b5d21e3cd5c1494",
+    "observed_at_utc": "2026-10-16T16:48:48.785194+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741515",
+    "worker_started": false,
+    "worker_completion_exists": false
+  },
+  {
+    "attempt": "x-none-s42-a03",
+    "job_id": "d8f20bc7be5e0ee8",
+    "observed_at_utc": "2026-10-16T16:48:51.289340+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741517",
+    "worker_started": false,
+    "worker_completion_exists": false
+  },
+  {
+    "attempt": "x-none-s43-a03",
+    "job_id": "8bd64fd6ed448c7a",
+    "observed_at_utc": "2026-10-16T16:48:53.858626+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741520",
+    "worker_started": false,
+    "worker_completion_exists": false
+  },
+  {
+    "attempt": "n-dist-s42-a03",
+    "job_id": "58d8658890d74def",
+    "observed_at_utc": "2026-10-16T16:48:56.317990+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741521",
+    "worker_started": false,
+    "worker_completion_exists": false
+  },
+  {
+    "attempt": "n-dist-s43-a03",
+    "job_id": "ac73e8d172e42d7f",
+    "observed_at_utc": "2026-10-16T16:48:58.783863+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741522",
+    "worker_started": false,
+    "worker_completion_exists": false
+  },
+  {
+    "attempt": "n-none-s42-a03",
+    "job_id": "33476f9fe23e5d6c",
+    "observed_at_utc": "2026-10-16T16:49:01.427048+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741523",
+    "worker_started": false,
+    "worker_completion_exists": false
+  },
+  {
+    "attempt": "n-none-s43-a03",
+    "job_id": "8b6da01c960ecc6c",
+    "observed_at_utc": "2026-10-16T16:49:03.850264+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741526",
+    "worker_started": false,
+    "worker_completion_exists": false
+  },
+  {
+    "attempt": "x-sig-s42-a03",
+    "job_id": "348ca184da4ebd2d",
+    "observed_at_utc": "2026-10-16T16:49:06.214148+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741528",
+    "worker_started": false,
+    "worker_completion_exists": false
+  },
+  {
+    "attempt": "x-sig-s43-a03",
+    "job_id": "fcf0d30ed9c71610",
+    "observed_at_utc": "2026-10-16T16:49:08.615126+00:00",
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303741529",
+    "worker_started": false,
+    "worker_completion_exists": false
+  }
+]

@@ -24,6 +24,15 @@ gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation 
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
   - {id: 69f17e0385cc6aec, arm: x-dist-s42, kind: train}
+  - {id: 0b5d21e3cd5c1494, arm: x-dist-s43, kind: train}
+  - {id: d8f20bc7be5e0ee8, arm: x-none-s42, kind: train}
+  - {id: 8bd64fd6ed448c7a, arm: x-none-s43, kind: train}
+  - {id: 58d8658890d74def, arm: n-dist-s42, kind: train}
+  - {id: ac73e8d172e42d7f, arm: n-dist-s43, kind: train}
+  - {id: 33476f9fe23e5d6c, arm: n-none-s42, kind: train}
+  - {id: 8b6da01c960ecc6c, arm: n-none-s43, kind: train}
+  - {id: 348ca184da4ebd2d, arm: x-sig-s42, kind: train}
+  - {id: fcf0d30ed9c71610, arm: x-sig-s43, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -138,7 +147,29 @@ The pilot `69f17e0385cc6aec` published [pilot-ready.json](setup/evidence/a03/pil
 
 The original X-dist four-image evaluation and one judge pass passed their unchanged validators: four scored COCO rows, four complete captions, four judged images and all 158 checklist items. The [evaluation receipt](setup/evidence/a03/pilot-release/worker/launch-smoke-evaluation.json) binds the outputs, and the [archive manifest](setup/evidence/a03/pilot-release/archive-manifest.json) records exact SSH-transferred public bytes. These are launch checks, not final scientific results. The read-only identity replay did not reproduce the old failure; its historical cause remains unresolved.
 
-The same allocation then started the separate **22,667-step X-dist/seed42 formal run**; [actual progress](setup/evidence/a03/pilot-release/formal-progress-20261016T1630Z.json) reached step **1,109** with 1,109 numeric loss records and a complete four-rank `checkpoint-1000` at 16:29:33 UTC. No extra allocation or second dataset copy was used. The [read-only verifier](setup/controllers/verify-pr50-pilot-a03.py) is independently rehashing all checkpoint/evaluation evidence before the remaining nine jobs can be submitted. The [remainder controller draft](setup/controllers/submit-pr50-remainder-a03.py) excludes X-dist/seed42, stops on unknown outcomes and cannot run until its audit hash is pinned after verification. It has not been invoked and no remainder job has been submitted. Smoke4 remains independent and incomplete; PR51 still requires actual final parent checkpoints.
+The same allocation then started the separate **22,667-step X-dist/seed42 formal run**. [Progress at 16:49:09 UTC](setup/evidence/a03/remainder-submit/pilot-progress-20261016T1649Z.json) reached **2,567 steps**, with complete four-rank checkpoint markers at 1,000, 2,000 and 2,500. No extra pilot allocation or second dataset copy was used. The [read-only verifier](setup/controllers/verify-pr50-pilot-a03.py) completed at **16:37:48 UTC**: [all 125 files, 50,803,895,702 bytes](setup/evidence/a03/pilot-release/pilot-verification-20261016T1614Z.json) matched their original hashes; the original pure evaluation/judge validators also passed without rerunning evaluation or judging. File sizes and modification times were checked again before submission.
+
+### All ten formal training pairs submitted (2026-10-16 16:48 UTC)
+
+The [remainder controller](setup/controllers/submit-pr50-remainder-a03.py) was pinned to the completed audit SHA `8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af`, [reviewed](setup/evidence/a03/pilot-release/remainder-controller-final-review.json), and passed [read-only prevalidation](setup/evidence/a03/pilot-release/remainder-controller-prevalidation.json). It was invoked **once at 16:47:44 UTC** and submitted only the nine missing pairs, excluding the existing X-dist/seed42 pilot. [The batch completion](setup/evidence/a03/remainder-submit/batch-completion.json) records nine successful submissions and ten formal pairs in total. The controller has exited and is consumed; do not rerun it.
+
+At the [16:48:48–16:49:08 UTC platform observation](setup/evidence/a03/remainder-submit/native-20261016T1649Z.json), all nine new jobs were **queued/status 3**, with no worker start or training evidence yet. Each requests 4 H100s on one worker, 32 CPUs and 512,000 MiB, then independently verifies its complete NAS-to-node-local corpus before running the original 22,667-step launcher. The original two seeds, GA2, 8,000 tokens/rank, fp32 master/bf16 compute, checkpoint returns and final/milestone evaluation protocol are unchanged.
+
+| Arm / seed | Job | Trial | State at observation |
+| --- | --- | --- | --- |
+| X-dist / 42 | `69f17e0385cc6aec` | `303739063` | Actual training, step 2,567; existing pilot |
+| x-dist / 43 | `0b5d21e3cd5c1494` | `303741515` | Queued |
+| x-none / 42 | `d8f20bc7be5e0ee8` | `303741517` | Queued |
+| x-none / 43 | `8bd64fd6ed448c7a` | `303741520` | Queued |
+| n-dist / 42 | `58d8658890d74def` | `303741521` | Queued |
+| n-dist / 43 | `ac73e8d172e42d7f` | `303741522` | Queued |
+| n-none / 42 | `33476f9fe23e5d6c` | `303741523` | Queued |
+| n-none / 43 | `8b6da01c960ecc6c` | `303741526` | Queued |
+| x-sig / 42 | `348ca184da4ebd2d` | `303741528` | Queued |
+| x-sig / 43 | `fcf0d30ed9c71610` | `303741529` | Queued |
+
+Smoke4 remains independent and incomplete. PR51 still waits for actual final step-22,667 parent checkpoints. No old a01/a02 source, release controller or terminal job was reused.
+
 
 ### Current pilot retry, a03 (2026-10-16)
 

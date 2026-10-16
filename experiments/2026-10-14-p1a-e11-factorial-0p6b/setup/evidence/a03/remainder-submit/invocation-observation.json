@@ -1,0 +1,11 @@
+{
+  "observed_at_utc": "2026-10-16T16:49:58.716838+00:00",
+  "controller_sha256": "d84c3f3a975db838a5b1106cb5e8badb34b4352489f8a358be312738f2bd6363",
+  "invoked_at_utc": "2026-10-16T16:47:44.324975+00:00",
+  "controller_pid": 575395,
+  "pid_exited": true,
+  "submission_count": 9,
+  "formal_pair_count": 10,
+  "no_retry": true,
+  "receipt_bindings_validated": true
+}

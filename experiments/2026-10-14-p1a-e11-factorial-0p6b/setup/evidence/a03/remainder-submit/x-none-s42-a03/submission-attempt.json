@@ -1,0 +1,19 @@
+{
+  "attempt": "x-none-s42-a03",
+  "arm": "x-none",
+  "seed": 42,
+  "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "manifest_sha256": "d7841e201fc21180c8e73be752d257c6027329a531927901d17d4d8462c8e830",
+  "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+  "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+  "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a03/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/manifests-a03/x-none-s42-a03.yaml"
+  ],
+  "started_at_utc": "2026-10-16T16:47:53Z"
+}
