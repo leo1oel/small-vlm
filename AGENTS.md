@@ -14,6 +14,7 @@ Put new durable knowledge in the matching `docs/` file, and add a line here only
 | An agent running experiments on a cluster other than Tillicum | [docs/onboarding-external-agent.md](docs/onboarding-external-agent.md)                                    |
 | Proposing, running and recording an experiment (Linear + PR)  | [docs/experiment-workflow.md](docs/experiment-workflow.md)                                                |
 | Which experiments exist, are running, or finished             | [experiments/README.md](experiments/README.md) and `uv run --no-sync python devtools/experiments.py list` |
+| What Phase-0's finished diagnostics changed in the draft      | [docs/phase0-diagnostics-summary.md](docs/phase0-diagnostics-summary.md)                                  |
 | Launchers, evaluation scripts, probes                         | [devtools/README.md](devtools/README.md)                                                                  |
 | Model and trainer invariants that fail silently               | [docs/model-invariants.md](docs/model-invariants.md)                                                      |
 | Energon loading and data sharp edges                          | [docs/data-pipeline.md](docs/data-pipeline.md)                                                            |
