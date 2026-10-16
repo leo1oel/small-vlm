@@ -1,0 +1,14 @@
+{
+  "pid": 822782,
+  "marker_sha256": "4bb237d91502bdcc12e56c9de1d69d233ad8ac95b0704d3009624d94acb20921",
+  "public_log": "/tmp/small-vlm-submit-tier-a-n-none-s42-a01.controller.log",
+  "invoked_at_utc": "2026-10-16T22:09:35.040356+00:00",
+  "head": "63fe3afa935b706d3bdacb873bfb332014284167",
+  "controller_sha256": "d7b11e9a7b1325f607526a5db013a165dd7441db988a4489529edcac57f04252",
+  "command": [
+    "/tmp/small-vlm-seed-runtime/venvs/small-vlm/bin/python",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-n-none-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/controllers/post-train/submit-tier-a-n-none-s42-a01.py",
+    "63fe3afa935b706d3bdacb873bfb332014284167"
+  ],
+  "no_auto_retry": true
+}

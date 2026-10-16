@@ -153,6 +153,12 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
+### N-none evaluation release controllers invoked once (2026-10-16 22:10 UTC)
+
+The two N-none evaluation sources are frozen at `63fe3afa935b706d3bdacb873bfb332014284167` in separate seed42/seed43 launch clones. Both passed source, manifest, unchanged-core and clean-checkout validation with `training_ready: false`. The source bundle transfer was verified byte-for-byte (11,048,780 bytes; SHA256 `3d297ac2b0805ef65fade1f4ffcb36f1e14ac6111be9ac3c8c5edf6581ba52dc`). The seed42 release controller was invoked once at 22:09:35 UTC (PID822782), and seed43 once at 22:09:42 UTC (PID822807). Both external exclusive markers and original batch invocation receipts are archived; these controllers are consumed and must not be rerun, including validation mode. Each waits up to two hours for its own complete return-file byte verification and train collect before submitting the six original evaluations. No N-none evaluation job ID is claimed yet.
+
+At 22:07:59 UTC, all five existing CPU closeouts were alive: X-dist42 and N-dist42 were awaiting verified Azure returns, while N-dist43 and both N-none groups had no complete byte-verification or collect receipt yet. No final CPU completion was present. PR50 remains running, all five unfinished original training jobs remain in the polling set, and PR51 remains unlaunched. Original three judge passes and statistical summaries still require the actual evaluation outputs. All original runs, checkpoints, partial results clones and private logs remain on NAS.
+
 ### N-none seeds42/43 training completed; N-dist seed42 evaluation released (2026-10-16 22:06 UTC)
 
 Both original N-none training jobs completed all 22,667 updates with exit0/child0, then reached native finished/status4 at the 22:02:28–31 UTC observation. Each original completion binds fourteen worker artifacts, whose hashes passed read-only validation. Each checkpoint-22667 trainer state contains exactly 22,667 ordered, unique and finite loss/gradient rows. The fp32 master/bf16 autocast contract, all five checkpoint markers and optimizer/scheduler/RNG/Energon presence passed. This is training completion; checkpoint return and evaluation remain unfinished.
