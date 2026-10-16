@@ -19,11 +19,11 @@ launcher: devtools/benchmark_training_throughput.slurm replay 300 (KEEP_CKPT=1),
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-precheck-a01/throughput-benchmarks/replay-smoke-7ffc512e9a2fd9b5
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-local-a01/throughput-benchmarks/replay-48e6d7cea306f72f
 gpu_budget: 1 train job x 4 GPUs x under 45 min (about 3 GPU-hours at most), plus a one-GPU launch smoke
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 7ffc512e9a2fd9b5, arm: replay-smoke, kind: train}
+  - {id: 48e6d7cea306f72f, arm: replay, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -149,6 +149,8 @@ A NaN, a step-1 loss above 12.3 or a diverging curve fails the smoke and blocks 
 Filled at the results stage: pass or fail, the four metrics beside the band, the step-1 and step 251-300 mean losses, and the GPU model the replay ran on.
 
 ## Log
+
+- 2026-10-16 05:42:44 UTC: submitted the original 4-H100/300-step replay as native job `48e6d7cea306f72f`, attempt `smoke2-local-a01`, from unchanged frozen HEAD `43ba215e24a0c2847ee5b4760e489bac5b4c3f7f`. The operator requested proceeding with the proven NAS-to-node-local route after the HDFS failure; this supersedes the earlier wait-HDFS execution choice. The captain had accepted this route in comment 6200600342. The previously unused publisher/controller verified the real passed precheck and Smoke1 completion before their single use. [Submission](setup/evidence/smoke2-local-a01/submission.json) and [gate](setup/evidence/smoke2-local-a01/prelaunch-gate.json) are exact returned bytes; gate SHA256 `b239188b313044de7bbcdb133b4d7a58b70d0ffd89c2574bd803e1a1d9751a73`. Native observation after submission was queued/status3, trial303731018. This is submission, not a passed parity result. Every worker still verifies its own complete local corpus; GA2/8000/seed42/horizon22667 and the original band remain unchanged. The passed one-GPU job remains historical evidence and was not repeated.
 
 - 2026-10-15 18:33:05 UTC: the original 1-GPU four-step precheck `7ffc512e9a2fd9b5` actually passed (exit 0). [Completion](setup/evidence/smoke2-precheck-a01/completion.json) SHA256 `dbaf436d7579b184f7cd6e2d99866103a41887255c37bc0aaaf1b680f6f4f7f8`; [result](setup/evidence/smoke2-precheck-a01/replay-smoke-result.json) records complete checkpoint-4/world_size 1 and step-1 loss 11.889800071716309. This is not the 4-GPU 300-step parity result. No replay gate or job was submitted. The operator has requested HDFS distribution for future jobs; preserve this completed NAS/local attempt and reconcile the future staging route without editing its frozen checkout or repeating this successful check.
 
