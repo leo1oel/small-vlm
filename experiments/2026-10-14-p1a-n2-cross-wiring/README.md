@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-n2-cross-wiring
 title: "[P1a] N2 Cross-wiring: which side cannot read and which cannot see"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,13 +13,13 @@ linear: SMA-22
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-22-2026-10-14-p1a-n2-cross-wiring
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 579e71c75ebfce3601e2cf2353458844e201b165
 config: exp-campaign-n2-cross-wiring
 launcher: uv run --no-sync python devtools/campaign.py submit <n2a-sig-tower-ndist-lm|n2b-ndist-tower-sig-lm> --size 0.6b --seed <42|43> --init-state <file>
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: $VLM_RUNS_ROOT/2026-10-14-p1a-n2-cross-wiring
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring
 gpu_budget: 4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs that assemble the cross-wired initial weights
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
@@ -135,7 +135,7 @@ for SEED in 42 43; do
     BASE=$ROOT/init/${ARM:0:3}-s$SEED.safetensors
     PORTAL=$(uv run --no-sync python devtools/campaign.py portal $ARM --size 0.6b --seed $SEED --target connector \
       --base-init-state $BASE --out $BASE.portal.safetensors --sbatch=--parsable)
-    TRAIN=$(VLM_ARM=$ARM-s$SEED uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --init-state $BASE.portal.safetensors \
+    TRAIN=$(VLM_ARM=$ARM-s$SEED uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed $SEED --init-state $BASE.portal.safetensors --no-eval \
       --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL)
     devtools/eval_tier_a.sh $ROOT/$ARM/0.6b/s$SEED/cosine/checkpoint-2000 $ROOT/eval/$ARM-s$SEED --name 2026-10-14-p1a-n2-cross-wiring-$ARM-s$SEED --after $TRAIN
     for STEP in 500 1000; do devtools/eval_tier_a.sh $ROOT/$ARM/0.6b/s$SEED/cosine/checkpoint-$STEP $ROOT/eval/$ARM-s$SEED-$STEP --milestone --after $TRAIN; done
@@ -163,3 +163,6 @@ Filled at the results stage.
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-15: local command correction: added `--no-eval` to the training submission so `TRAIN` captures the raw parsable job id instead of the campaign's job-list output, and the existing explicit final and milestone evaluation commands remain the only evaluation submissions. No training settings or evaluation criteria changed.
+
+- 2026-10-16 23:51 UTC: the four same-seed E1.1 final model audits are now available. Pinned the actual N-dist/X-sig seed-42/43 completion and model size/SHA/mtime, and the unchanged Stage-1 readout identity in `setup/assembly-inputs-a01.json`. Prepared two 0-GPU/8-CPU/64-GiB native assembly workers, one per seed, running the original approved `campaign_init_state.py n2a` and `n2b`, with CPU tensor equality/finite validation and full-byte output return. No optimizer/RNG byte gate was added. PORTAL, actual-source launch smoke and formal training follow only their real prerequisites; none has been submitted yet. The existing local `--no-eval` command correction is preserved.
