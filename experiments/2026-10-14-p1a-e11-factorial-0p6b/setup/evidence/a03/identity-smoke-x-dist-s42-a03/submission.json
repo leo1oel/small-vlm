@@ -1,0 +1,14 @@
+{
+  "attempt": "identity-smoke-x-dist-s42-a03",
+  "job_id": "69f17e0385cc6aec",
+  "job_ids": [
+    "69f17e0385cc6aec"
+  ],
+  "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "manifest_sha256": "40d30993a1701116fe68b5fb9244ee944c08292d7fe1e01bf0c3b2ebe25070d3",
+  "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+  "exit_code": 0,
+  "status": "submitted",
+  "submitted_at_utc": "2026-10-16T14:09:20Z"
+}

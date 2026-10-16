@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-e11-factorial-0p6b
 title: "[P1a] E1.1 0.6B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -22,7 +22,8 @@ cluster: merlin
 output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 69f17e0385cc6aec, arm: x-dist-s42, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -137,7 +138,7 @@ The a02 pilot `31bba3509d277822` ended at 2026-10-16T13:58:32.180178+00:00 with 
 
 New a03 sources replace only the experiment-local plan lock with atomic directory creation, a unique owner token, STOP checks and a 120-second bounded wait. Existing locks are never reclaimed automatically. A [CPU probe on NAS](setup/evidence/plan-lock-validation-a03.json) passed concurrent exclusion, child-failure cleanup, STOP refusal and timeout preservation of another owner. The login-node flock probe itself succeeded; the observed incompatibility belongs to the worker environment. [Source review](setup/evidence/source-review-a03.json) confirms that the original campaign planner, training launcher, configs, numeric checks, five-arm four-step smoke and four-image evaluation/judging remain unchanged.
 
-The a03 pilot is prepared here, not yet submitted. It uses a new immutable launch checkout and new smoke/receipt roots. The original ten arm/seed pairs remain unchanged, and the other nine require a03's actual `pilot-ready.json`. The failed a02 controller is consumed and must not be invoked again. Smoke4 continues independently under the operator's early-formal authorization.
+The a03 pilot was submitted at **14:09:20 UTC** as **`69f17e0385cc6aec`**, trial `303739063`, and observed queued/status 3 at 14:09:46 UTC. The [actual submission](setup/evidence/a03/identity-smoke-x-dist-s42-a03/submission.json) and [prelaunch gate](setup/evidence/a03/prelaunch-gate.json) bind the new immutable launch commit `f312b0d3cb4d1d304d0446a31b7d0443719c0906`, with fresh smoke and receipt roots. There was no worker receipt or training evidence at that observation. The original ten arm/seed pairs remain unchanged, and the other nine require a03's actual `pilot-ready.json`. The failed a02 controller is consumed and must not be invoked again. The first a03 submit controller also stopped during prevalidation because it mistakenly referenced `smoke1-train-local-a03`; it published no gate and made no mlx submission. The separately reviewed [a03b controller](setup/controllers/submit-pr50-pilot-a03b.py) restores the actual `smoke1-train-local-a02` reference and passed read-only validation before its single submission. Both controller invocations are consumed; [the guard failure](setup/evidence/controller-prevalidation-a03.json) remains recorded. Smoke4 continues independently under the operator's early-formal authorization.
 
 ### Operator-authorized early launch, a02 (2026-10-16)
 

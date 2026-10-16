@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/tmp/small-vlm-submit-pr50-pilot-a03.py", line 89, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/tmp/small-vlm-submit-pr50-pilot-a03.py", line 70, in main
+    gate=validate()
+         ^^^^^^^^^^
+  File "/tmp/small-vlm-submit-pr50-pilot-a03.py", line 60, in validate
+    p=SCRATCH/rel;d=read(p)
+                    ^^^^^^^
+  File "/tmp/small-vlm-submit-pr50-pilot-a03.py", line 26, in read
+    def read(path):return json.loads(Path(path).read_text())
+                                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-train-local-a03/worker/completion.json'
