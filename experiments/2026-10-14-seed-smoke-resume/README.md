@@ -23,8 +23,7 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 4 train jobs x 4 GPUs x 20-30 min each, about 6 GPU-hours at most (most of it start-up)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 5bec68137d796aa6, arm: straight, kind: train}
-  - {id: eb16749b077d80bc, arm: resumed, kind: train}
+  - {id: 5020fb286d926cd0, arm: resumed, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -166,11 +165,15 @@ are archived with original hashes.
 
 This is **four completed segments of six**, not a completed Smoke4. The new
 [resumed-kill controller](setup/controllers/a02/small-vlm-submit-smoke4-resumed-kill-a02.py)
-was reviewed and invoked once at approximately 12:20 UTC; at 12:32 UTC it was still
-reading predecessor checkpoint files during full hash validation and had no
-submission receipt. Do not invoke it again. The final segment requires actual
-kill proof, unchanged checkpoint-100 and the passed straight200 result; it has not
-been submitted. Original comparison, collection and checkpoint returns remain
+was reviewed and invoked once at approximately 12:20 UTC. After its full
+predecessor checkpoint hash validation completed, it submitted **`5020fb286d926cd0`**
+at **12:44:10 UTC**, trial `303738016`; the [submission receipt](setup/evidence/smoke4-resumed-kill-a02/submission.json)
+binds the unchanged a02 source and manifest. At [12:49:48 UTC](setup/evidence/smoke4-resumed-kill-a02/native-status-20261016T1249Z.json)
+the platform reported running/status 8 and the worker had `start.json`; no new
+training step or successful kill receipt had been observed. The controller has
+exited after successful submission and must never be rerun. The final segment
+requires actual kill proof, unchanged checkpoint-100 and the passed straight200
+result; it has not been submitted. Original comparison, collection and checkpoint returns remain
 outstanding. Each new worker verifies its own local data; no cross-container
 cache reuse is assumed.
 
@@ -197,6 +200,8 @@ A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it
 Filled at the results stage: `check_resume.py`'s checks and metrics, the step part 2 was killed at, and the upload sizes and times.
 
 ## Log
+
+- 2026-10-16 12:44:10 UTC: the already-invoked kill controller finished predecessor validation and submitted `smoke4-resumed-kill-a02` as job `5020fb286d926cd0` / trial `303738016`. Submission SHA256 `bd2c038dcaa7b116d7e06de9846b25d71effc471e0e884bb7a91f41438a98a2d`; original manifest SHA256 `ff8533f24fd69fc9bfbe9f39b95aad95f94b11e2604e76583fab1285e309508e`. Native running/status8 and worker start were observed at 12:49:48 UTC. Submission is not evidence of a completed kill or resume; final segment, original comparison, collection and checkpoint returns remain pending.
 
 - 2026-10-16 12:32 UTC: four of six a02 segments have real passing completion receipts. Second completion SHA256 `3da93c82b7a5b9ddb1f789c341c39d0e397a8266de1ae255d54c6cf1c34d008f`; straight200 `9ed3a3e5ff3041317d0ba83cf84e37b1463cbb5c9b1d84d40fdca5d50018eb5c`; resumed-first100 `0555cc620ffb8a2b2ec880ba9d6deddb3263c04437e436a23978611ff16736a1`. Straight and resumed-first submission receipts survived the SSH disconnect; both jobs completed normally, and neither controller was rerun. Reviewed kill controller SHA256 `634babc5a7f25bc470c2660a4264652badfa3ad63e6f2b8998a1a9afffdb6c6d` was invoked once and is still validating predecessor hashes, with no submission receipt yet. Original numerical thresholds, kill window (130–199 and at least 30 new loss rows), STOP guards and frozen source remain unchanged. The operator separately authorized PR50 early formal launch while this smoke finishes; that authorization does not assert a Smoke4 pass.
 
