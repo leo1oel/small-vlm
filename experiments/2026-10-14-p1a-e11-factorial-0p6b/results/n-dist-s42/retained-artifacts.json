@@ -1,0 +1,59 @@
+{
+  "reason": "Original duplicate checkpoint states and tokenizer retained on NAS and in verified local copies under the unchanged 25 MiB experiment cap. Run-root full-precision state stays in Git; no NAS removal, collect or upload repeated.",
+  "files": [
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2308Z/n-dist-s42/checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "bytes": 109405,
+      "sha256": "24a1ea61dd89dca3a4a93446568b8c0aab77ff6bd9eaeed041ef75af3453a5f5",
+      "original_bytes": 557157,
+      "original_sha256": "eb6187d3e76630e5b4d8235b2670fa0dde676ca8497e0061241426ffb10b7603"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2308Z/n-dist-s42/checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "bytes": 1066579,
+      "sha256": "d4b165232d9bb241becb87c3dfe8a0b04b92eebc0257c0900762456cf64e27d8",
+      "original_bytes": 5612256,
+      "original_sha256": "640499c1cc78729014ff63c72a4d2795fd388256bde65d28fc0fd43759999d22"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2308Z/n-dist-s42/checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "bytes": 2398841,
+      "sha256": "03fdb54b804978408a26295a23ac216d8c744e92efa26e9fcfa56b3ce950f6b3",
+      "original_bytes": 12751029,
+      "original_sha256": "8f2d418a5a3ddeb43a61462ec82db38b21158d910511e9e6dcd4b7d48935cad0"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2308Z/n-dist-s42/checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "bytes": 270139,
+      "sha256": "248c65bf58d2dce457195cdc648ac3cd23bcfca340058d491876824ee05cbf08",
+      "original_bytes": 1397037,
+      "original_sha256": "e9dd202f582d3b03634719c2c88e73b1b0785a818f93c70a89a6764954c707a3"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2308Z/n-dist-s42/checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "bytes": 536801,
+      "sha256": "c26692bdd30948d92d26e4044a4cd2a1262b089886f54887413b67d468cc7644",
+      "original_bytes": 2801590,
+      "original_sha256": "d94bcb8c7acbd5e518e3a52963f089a8d2fe0dd3c92be5b3f2c063d718539e2b"
+    },
+    {
+      "result_relative_path": "train/tokenizer.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2308Z/n-dist-s42/train/tokenizer.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/train/tokenizer.json.gz",
+      "bytes": 2059786,
+      "sha256": "854afa524c8c12ec1c5eb942dc128c4477337c43faf7d235d43d45e98b4b4e8a",
+      "original_bytes": 11422650,
+      "original_sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    }
+  ]
+}

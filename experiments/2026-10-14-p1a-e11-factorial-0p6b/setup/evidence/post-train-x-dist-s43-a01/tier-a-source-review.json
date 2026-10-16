@@ -1,0 +1,29 @@
+{
+  "changes": "identity, paths, verified terminal hashes and CPU producer SHA only; original runtime, six evaluation pairs, resource shape and scientific parameters unchanged",
+  "closeout_controller_sha256": "4709b5e0ac6c4227a55938e7b4ce6822f1b674c0cad13a0c1113f72f2dc721ab",
+  "fixed_original_eval_inputs_sha256": "3194c93b460ed7b13edb8b154132a011154b630f4e26112e8a38052fa18fa358",
+  "manifest_hashes": {
+    "x-dist-s43-1000-milestone-a01.yaml": "e726a7c43047fca51a535b8bb8de8774e414ce9b871adfb79e1509d60229672a",
+    "x-dist-s43-10000-milestone-a01.yaml": "31b3942f8d08d9a9d6dd4de94bf7e6b148505642b83f4c47f4d98911429a9fe5",
+    "x-dist-s43-22667-captions-a01.yaml": "8deaa04ec81c84dfe97335aacf62bd1828f769d0e205998231cbe4c1d964a88a",
+    "x-dist-s43-22667-scores-a01.yaml": "d4a78c8a9c8469cf8fa788b61b7c9dc73cc954eafc4e598e6043f854babc91df",
+    "x-dist-s43-2500-milestone-a01.yaml": "d0f4955ad944a8891783e94b4a66b93ba8871ff7f9a349d362d6c891f750f79a",
+    "x-dist-s43-5000-milestone-a01.yaml": "9f8b4cb1a4111a88a828fc82a893b4dee1334aa07b6f984f53ffbfe476dc359c"
+  },
+  "new_completion_sha256": "1d2103efac8810b1e75ac7121e7c5eded2253a6b9981f1b2b7dc0cc12dd7a308",
+  "source_hashes": {
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/eval_capeval_caption.py": "aa176e669c723c39451f3a875aeb09171c8eb06ba282c47e78317009b21c5c4e",
+    "devtools/eval_stats.py": "749609046160761f96bb7d4bb9e5e4330a23dea75c17e0dd7fbf56d65b41631e",
+    "devtools/eval_tier_a.sh": "bb56cf864dd5767ac1e6a16c54b077cbd4928a2636fc6c7278787a121221fa70",
+    "devtools/eval_tier_a.slurm": "7924e7645e317c3d48b384179cd0be75ec9c444bda2d5477a4ac90218c5cf865",
+    "devtools/paper_heldout_score.py": "82d5c6773668f31ab16dcca09569573ba609a828a4298cf1f2e8d53c7d17b643",
+    "devtools/read_shock_score.py": "c9dc8dd2139bf9230f97394677ff79fa970a6d2bcc2a0516f1ab3ce9ac535550",
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/controllers/post-train/submit-tier-a-x-dist-s43-a01.py": "eb5793d473b06e590f5c34600f5ab9ffe24cc3b6978191f5f7022e8a4e83bd2f",
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/merlin_tier_a_x_dist_s43_a01.sh": "b5b0b699e3daabcb07abe442b3f079b81d19d12071568c9de972ad66709c4a06",
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/native_tier_a_x_dist_s43_a01.py": "335fa4a9b25b10667445213d5fd80304bb300ab1fd8dc6a3647ae5bf778708b8",
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "status": "passed"
+}

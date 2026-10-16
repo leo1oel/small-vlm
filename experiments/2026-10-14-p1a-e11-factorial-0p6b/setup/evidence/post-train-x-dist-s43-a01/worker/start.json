@@ -1,0 +1,59 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "arm": "x-dist",
+  "attempt": "x-dist-s43-a03",
+  "deadline_epoch": 1792255955.0,
+  "host": "n124-173-178",
+  "job_id": "0b5d21e3cd5c1494",
+  "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+  "local_cache_paths": {
+    "CUDA_CACHE_PATH": "/tmp/small-vlm-seed-jobs/0b5d21e3cd5c1494/x-dist-s43-a03/cuda",
+    "MSC_CACHE_DIR": "/tmp/small-vlm-seed-jobs/0b5d21e3cd5c1494/x-dist-s43-a03/msc",
+    "TMPDIR": "/tmp/small-vlm-seed-jobs/0b5d21e3cd5c1494/x-dist-s43-a03/tmp",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/small-vlm-seed-jobs/0b5d21e3cd5c1494/x-dist-s43-a03/inductor",
+    "TORCH_EXTENSIONS_DIR": "/tmp/small-vlm-seed-jobs/0b5d21e3cd5c1494/x-dist-s43-a03/torch-extensions",
+    "TRITON_CACHE_DIR": "/tmp/small-vlm-seed-jobs/0b5d21e3cd5c1494/x-dist-s43-a03/triton",
+    "XDG_CACHE_HOME": "/tmp/small-vlm-seed-jobs/0b5d21e3cd5c1494/x-dist-s43-a03/cache"
+  },
+  "native_ids": {
+    "ARNOLD_ID": "0",
+    "ARNOLD_TRIAL_ID": "303741515",
+    "ARNOLD_WORKER_GPU": "4",
+    "ARNOLD_WORKER_NUM": "1"
+  },
+  "no_auto_retry": true,
+  "phase_limits_seconds": {
+    "local_data_stage": 7200,
+    "release_wait": 7200,
+    "verified_corpus_wait": 7200
+  },
+  "pilot": false,
+  "prelaunch_gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+  "profile_sha256": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+  "runtime_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-pr50/v1",
+  "seed": 43,
+  "shape": {
+    "cpus": 32,
+    "gpus": 4,
+    "memory_mib": 512000,
+    "nodes": 1
+  },
+  "source_sha256": {
+    "launch_smoke_validation.py": "e3dee333786ba4a6996e61cea8d359b91af1bc7a4fd1277f401ab0e65ff8ddfd",
+    "merlin_campaign_a03.sh": "8a44539ff6b912415efd19411ab872bc4205e58b1bcf72063374cb71085e5949",
+    "native_campaign_a03.py": "505d60f04181cb234ec1cd4abb22bf103f521566a05e5fb6307432070190a915",
+    "runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "stage_local_dataset.py": "3c2da9c3fa646c30298a36829f5048fd345c200e376774ecf9e1ab960c735912",
+    "worker_precheck.py": "59609e43a0f508f83fb71f93cca022fb7ac18c02454918450fcce8ecc89832ed"
+  },
+  "started_epoch": 1792169555.0,
+  "stop_at_epoch": 1792254155,
+  "training": {
+    "gradient_accumulation": 2,
+    "steps": 22667,
+    "tokens_per_rank": 8000
+  }
+}

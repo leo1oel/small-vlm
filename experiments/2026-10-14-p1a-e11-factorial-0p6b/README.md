@@ -23,6 +23,18 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: 96647b6847f987d8, arm: x-sig-s42-22667-scores-a01, kind: eval}
+  - {id: fce963d089f07b9e, arm: x-sig-s42-22667-captions-a01, kind: eval}
+  - {id: 67cf13dfd2be287d, arm: x-sig-s42-1000-milestone-a01, kind: eval}
+  - {id: a4d51bb7e38047da, arm: x-sig-s42-2500-milestone-a01, kind: eval}
+  - {id: f415073766947a70, arm: x-sig-s42-5000-milestone-a01, kind: eval}
+  - {id: ab17d9f2a6da6797, arm: x-sig-s42-10000-milestone-a01, kind: eval}
+  - {id: d6100561ce4be264, arm: x-none-s42-22667-scores-a01, kind: eval}
+  - {id: 8ef76a172fe38aa0, arm: x-none-s42-22667-captions-a01, kind: eval}
+  - {id: 65ff361578b04995, arm: x-none-s42-1000-milestone-a01, kind: eval}
+  - {id: 3b44a0d8b6fad6da, arm: x-none-s42-2500-milestone-a01, kind: eval}
+  - {id: 20a5b2e0a67b544b, arm: x-none-s42-5000-milestone-a01, kind: eval}
+  - {id: 804d6ec93f4f97d2, arm: x-none-s42-10000-milestone-a01, kind: eval}
   - {id: 69f17e0385cc6aec, arm: x-dist-s42, kind: train}
   - {id: 0b5d21e3cd5c1494, arm: x-dist-s43, kind: train}
   - {id: d8f20bc7be5e0ee8, arm: x-none-s42, kind: train}
@@ -170,6 +182,21 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 | `experiments.py collect`, `checkpoint_return.py`                                                                                      | exists                                             | main                                                                            |
 
 ## Run
+
+### Continued original training/evaluation closeout, 2026-10-16 23:09 UTC
+
+X-sig seed43 reached original training terminal completed/exit0/child0 at 22:54:33 UTC, with all 22,667 loss/gradient rows ordered, unique and finite. Its final loss/gradient were 1.2268648147583008 / 2.3727378845214844, samples 1,280,694 and input tokens 783,823,235. Four-rank checkpoint markers, fp32 trainable master weights/bf16 autocast and required optimizer/scheduler/RNG/Energon state presence passed. All 14 original public worker artifact hashes and 16 transferred originals passed validation. Its new identity-bound CPU closeout was invoked once at 23:06:24 UTC (PID850089); requested-file verification, collect and return continue in that one controller. The controller is consumed and must not be invoked again. X-dist seed43 also has an original completed/exit0/child0 wrapper and native finished4 at the 23:08 observation; all original 22,667 ordered finite loss/gradient rows, four-rank markers, precision and required full-state presence passed, as did all 14 public artifact hashes and 16 transferred files. Its unique CPU closeout was invoked once at 23:09:11 UTC (PID851529), with requested-file verification/collect/return pending. Final loss/gradient were 1.3708043098449707 / 1.77926766872406, samples 1,280,694 and tokens 783,823,235. X-none seed43 is the only original training run still nonterminal in that observation (22,210 / 22,667). These observations do not establish a complete experiment result.
+
+N-dist seed43's original checkpoint return completed at 22:56:47 UTC, passed/exit0: 50 files / 15,540,557,560 bytes across the original five checkpoints without optimizer. Original upload plus complete Azure blob readback took 2682.938 seconds. The independent validation matched every original inventory entry and blob path, size, SHA and current NAS mtime, collect manifest and frozen training source. Completion SHA `41e68ca6da1fe56167a65e3fe55b5a3b1b54cd56f881c39b2ef48884a88e99b1`; return-verified SHA `b0092cf64310d7db5c692c231d510c8bead381cf08770ae2249796d3d4ab281e`. Original records are in `results/n-dist-s43/checkpoints.json` and `setup/evidence/post-train-n-dist-s43-a01/return-complete/`. No repeat hash/collect/upload was run. Full optimizer/RNG state presence was checked, not full state bytes. This is the third completed original train-return closeout; its exited PID812201 is excluded from polling.
+
+Eight further original score workers passed: N-none seed42 milestones 1000/5000/10000, and N-none seed43 final plus all four milestones. Their 72 public original worker/output files passed exact transfer hashes, COCO1000/ReCap256 counts and all numeric finite checks. All 25 original score terminals are now excluded from native polling. Two new once-only CPU controllers completed N-none seeds42/43 original four-milestone summaries and collects at 23:06:27–28 UTC. The unchanged `eval_stats.py summarize` and `experiments.collect` produced 98 public files / 1,482,303 stored bytes; transfer and original collect decompression hashes passed. The two controllers (PIDs848865/848866) are consumed and terminal: no further invocation or polling. Zero GPU reruns and zero judge calls. Results and original confidence intervals are in `results/n-none-s{42,43}-{1000,2500,5000,10000}/`.
+
+The existing X-sig42 and X-none42 CPU closeouts completed original requested-file verification and collect, and their original release controllers each submitted all six tier-A jobs exactly once. X-sig42 verified 45 files / 20,299,357,619 bytes; X-none42 verified 45 files / 19,133,463,969 bytes. Twelve actual new job IDs are registered above. Their 82 original release/result files passed transfer hashes, original collect decompression hashes and checkpoint metadata checks. The completed release PIDs839118/839147 are excluded from polling. Their CPU upload/readback stages remain pending; new queued/running entries are not evaluation results. Five older captions jobs still have no terminal output, so no original three-pass judge has been started.
+
+Original NAS files are retained. To comply with the unchanged 25 MiB experiment cap, each new X-sig42/X-none42 result set retains seven large full-precision state/tokenizer files outside Git with exact source/size/SHA indices in `retained-artifacts.json`; their verified local copies are under `/tmp/small-vlm-pr50-retained-results-20261016T2308Z/`. Six already-verified duplicate N-dist42 checkpoint-state/tokenizer files (6,441,551 bytes) are retained similarly; its run-root full-precision state stays committed. No NAS removal or repeated collect occurred. A local broad source-string check caught the old arm only in a new release controller docstring; it was corrected and source hashes refreshed before freeze/invocation, with no experiment or controller retry.
+
+PR51's four parent runs now have actual final terminals, but the latest parent's original checkpoint byte audit remains pending. No PR51 job has been submitted. PR50 remains running pending complete returns, final captions/judge/statistics, W&B checks and the original two-seed comparisons. Scientific parameters, approved core and frozen sources are unchanged.
+
 
 ### Verified checkpoint returns and N-dist milestone summaries, 2026-10-16 22:55 UTC
 
@@ -367,6 +394,20 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
 
 ## Results
+
+Additional descriptive milestone results, 2026-10-16 23:09 UTC. Each row is one original run; original confidence intervals and other gaps remain in its `tier_a.json`. No cross-arm scientific conclusion is drawn.
+
+| Arm / seed | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| N-none / 42 | 1000 | 4.849092 | 0.025256 | 1.925462 | 0.006439 |
+| N-none / 42 | 2500 | 4.872285 | 0.065881 | 1.742655 | 0.017260 |
+| N-none / 42 | 5000 | 4.924292 | 0.129295 | 1.627723 | 0.034607 |
+| N-none / 42 | 10000 | 4.955980 | 0.233079 | 1.513932 | 0.081000 |
+| N-none / 43 | 1000 | 4.724439 | 0.013371 | 1.919921 | 0.006039 |
+| N-none / 43 | 2500 | 4.886640 | 0.062510 | 1.742817 | 0.016517 |
+| N-none / 43 | 5000 | 4.969793 | 0.120599 | 1.625299 | 0.039486 |
+| N-none / 43 | 10000 | 4.948570 | 0.247979 | 1.512409 | 0.084934 |
+
 
 Additional descriptive milestone results, 2026-10-16 22:55 UTC. Each row is one original run; the complete original bootstrap intervals and blank/gray/text-only gaps remain in its `tier_a.json`. No final cross-arm scientific conclusion is drawn here.
 

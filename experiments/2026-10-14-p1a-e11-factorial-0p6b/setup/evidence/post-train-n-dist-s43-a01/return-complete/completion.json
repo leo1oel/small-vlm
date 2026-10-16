@@ -1,0 +1,67 @@
+{
+  "collect_manifest_sha256": "ce3dcd86a7f7e7572554a3e7e1477885a034ee70690e1c11fefad8342fd32fa5",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a03",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01"
+      ],
+      "exit_code": 0,
+      "label": "clone",
+      "seconds": 3.0247671604156494
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "f312b0d3cb4d1d304d0446a31b7d0443719c0906"
+      ],
+      "exit_code": 0,
+      "label": "checkout",
+      "seconds": 13.791648626327515
+    },
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "devtools/experiments.py",
+        "collect",
+        "2026-10-14-p1a-e11-factorial-0p6b",
+        "n-dist-s43",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/n-dist/0.6b/s43/cosine",
+        "--into",
+        "train"
+      ],
+      "exit_code": 0,
+      "label": "collect",
+      "seconds": 9.486018419265747
+    },
+    {
+      "command": [
+        "bash",
+        "-c",
+        "source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && exec /home/tiger/.local/bin/uv run --no-sync python devtools/checkpoint_return.py upload 2026-10-14-p1a-e11-factorial-0p6b n-dist-s43 /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/n-dist/0.6b/s43/cosine"
+      ],
+      "exit_code": 0,
+      "label": "return",
+      "seconds": 2682.9383478164673
+    }
+  ],
+  "ended_epoch": 1792191407.8656528,
+  "exit_code": 0,
+  "returned": {
+    "all_original_azure_readbacks_verified": true,
+    "bytes": 15540557560,
+    "files": 50,
+    "record_sha256": "ef9dfde27db9253935f21fe8cd8755afcffbcc36d68c2cc6779e52679e46f14e"
+  },
+  "status": "passed",
+  "training_verification_sha256": "e197b5f9271f7d809ac34390b305eb4674d70f24935ab533c75f94a394adac34"
+}
