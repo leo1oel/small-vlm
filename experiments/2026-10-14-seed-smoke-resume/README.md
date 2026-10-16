@@ -23,7 +23,7 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 4 train jobs x 4 GPUs x 20-30 min each, about 6 GPU-hours at most (most of it start-up)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 0b20acc864ad3572, arm: resume-check, kind: smoke}
+  - {id: 22e465e5cd6a3489, arm: resume-check, kind: smoke}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -136,12 +136,22 @@ and [new gate](setup/evidence/smoke4-resume-first-a02/prelaunch-gate.json) bind 
 passed Smoke1 dependencies, unchanged original core and exact four-GPU shape.
 The [a02 contract](setup/native-smoke4-a02.md) isolates all new receipts and output
 without changing the original sequence, data order, numerical thresholds or STOP
-checks. At 05:53:01 UTC, native status was **3 / queued**, trial `303731185`, with
-no worker files yet. This is actual submission, not a passed resume check.
-The a02 second check and four full-mode invocations remain unsubmitted and
-require their actual predecessor receipts. Persistent data and outputs use NAS; training data and
-compilation caches use verified node-local copies. Missing prerequisites stop
-before allocation submission rather than waiting on idle GPUs.
+checks. The first invocation **passed at 07:27:28 UTC**, with checkpoint-4,
+four ranks and finite full-precision steps 1–4. Its [completion](setup/evidence/smoke4-resume-first-a02/worker/completion.json)
+and [training result](setup/evidence/smoke4-resume-first-a02/worker/training-result.json)
+are archived with verified original hashes; native status was finished/4 at 07:28:38 UTC.
+
+The reviewed a02 successor verified the complete checkpoint-4 inventory, published
+gate, retry approval and unchanged frozen sources before submitting **`22e465e5cd6a3489`**
+at **07:45:45 UTC**, attempt `smoke4-resume-second-a02`. The [submission](setup/evidence/smoke4-resume-second-a02/submission.json)
+binds that actual predecessor and requires first new step 5 / checkpoint-8.
+At [07:46:52 UTC](setup/evidence/smoke4-resume-second-a02/native-status-20261016T0747Z.json),
+it was queued/status 3, trial `303733201`; no worker result existed. The
+[controller](setup/controllers/a02/small-vlm-submit-smoke4-resume-second-a02.py)
+was consumed once and must not be run again. This is **one completed segment of six**;
+the second and four full-mode invocations have not passed. The four full-mode jobs
+remain unsubmitted and require their actual predecessors. Each new worker verifies
+its own local data; no cross-container cache reuse is assumed.
 
 ## Expected outputs
 
@@ -166,6 +176,8 @@ A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it
 Filled at the results stage: `check_resume.py`'s checks and metrics, the step part 2 was killed at, and the upload sizes and times.
 
 ## Log
+
+- 2026-10-16 07:45:45 UTC: after `smoke4-resume-first-a02` / `0b20acc864ad3572` actually passed and checkpoint-4's entire model/optimizer/RNG/data-loader inventory was rehashed, submitted only the original 4→8 check as `smoke4-resume-second-a02` / `22e465e5cd6a3489`. New controller SHA256 `3a63c2e839af892c6745b3e3e435c0b4aeb14c21e4c75f41317d4a96190a38a7`; submission SHA256 `ef6a0c1c2268f9ddccb9e33b52b14cd4c8398627c6ca3da4031ed6b9768b8c39`. First completion SHA256 `1c5453c4a9f007b4f87b04abb33e3f83ebb3d2a21b14e0bda72cd14fcc081512`; first training-result SHA256 `0beb3272ea3bb14f0fd65c22019710dee5b50e64ef051e91b0519d4a92d3a2c0`. Original a02 frozen source/resources/numerics/STOPs remain unchanged; no old a01 controller was invoked. Final comparison and checkpoint returns remain outstanding.
 
 - 2026-10-16 05:52:18 UTC: actually submitted `smoke4-resume-first-a02` / `0b20acc864ad3572` after the operator authorized NAS→node-local continuation, superseding the earlier HDFS wait. Frozen source `66f28f1b422a778b33faa98cfbe104203faf7d62` includes approved parser fix `c14abeb` plus only attempt/output isolation and preservation of the original experiment STOP. All six manifests retain original resources/protocol; only attempt names and checkout paths changed. New first-stage publisher/submitter were consumed once; old a01 successors remain forbidden. Submission SHA256 `80008b24f900028b7393f47e30334d9c18c494369d35705cbfb2370f926f775d`; root gate SHA256 `ffeb3e97260a15e813e31aec79e850dfef227d4e3e4fb7b414e856d50f3a659a`. No GPU precheck was repeated, no scientific pass is claimed, and final comparison/collection/checkpoint return remain outstanding.
 

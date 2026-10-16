@@ -1,0 +1,71 @@
+{
+  "files": {
+    "completion.json": {
+      "bytes": 1960,
+      "sha256": "1c5453c4a9f007b4f87b04abb33e3f83ebb3d2a21b14e0bda72cd14fcc081512",
+      "stored_bytes": 1960,
+      "stored_sha256": "1c5453c4a9f007b4f87b04abb33e3f83ebb3d2a21b14e0bda72cd14fcc081512"
+    },
+    "data-files.json.gz": {
+      "bytes": 582580,
+      "sha256": "9579e55aa8d2f63ed75de3c3c11f0a8b5fbe07583518c1aad20f22bff2e2a48b",
+      "stored_bytes": 124793,
+      "stored_sha256": "ed2e8187f8aaef96806eb3b1b79ce0c2043917630ab74718b510017c96454611"
+    },
+    "data-stage.json": {
+      "bytes": 1268,
+      "sha256": "eff322869fe34374aa61197f50808c84dbde5e92ed01bae114c2153d53b1531c",
+      "stored_bytes": 1268,
+      "stored_sha256": "eff322869fe34374aa61197f50808c84dbde5e92ed01bae114c2153d53b1531c"
+    },
+    "hardware.json": {
+      "bytes": 1031,
+      "sha256": "360dd9b86a6d8607fa7618882882c0b65a11c83aef2b425e101dd0288008f797",
+      "stored_bytes": 1031,
+      "stored_sha256": "360dd9b86a6d8607fa7618882882c0b65a11c83aef2b425e101dd0288008f797"
+    },
+    "inputs.json": {
+      "bytes": 767,
+      "sha256": "357bc6096d372ac6da7de48616f7d0ca2b0f82b7286885c2bfd93c69003979cf",
+      "stored_bytes": 767,
+      "stored_sha256": "357bc6096d372ac6da7de48616f7d0ca2b0f82b7286885c2bfd93c69003979cf"
+    },
+    "original-training.log": {
+      "bytes": 2705,
+      "sha256": "82e8ffeea8dcff3ff5ed03e8268a2624f3b31300ca23bbac73a9e003bb9489fc",
+      "stored_bytes": 2705,
+      "stored_sha256": "82e8ffeea8dcff3ff5ed03e8268a2624f3b31300ca23bbac73a9e003bb9489fc"
+    },
+    "prelaunch-gate.json": {
+      "bytes": 2195,
+      "sha256": "31dbd3feb53070fb12d30fc8de80c3360c29a6d15241c8e6139909a4dc4f83ae",
+      "stored_bytes": 2195,
+      "stored_sha256": "31dbd3feb53070fb12d30fc8de80c3360c29a6d15241c8e6139909a4dc4f83ae"
+    },
+    "runtime.json": {
+      "bytes": 2306,
+      "sha256": "51a54ef7df156aacfbdc7dbf43b7b7b88352e7a8d08ac78a47a5a1887fe9d991",
+      "stored_bytes": 2306,
+      "stored_sha256": "51a54ef7df156aacfbdc7dbf43b7b7b88352e7a8d08ac78a47a5a1887fe9d991"
+    },
+    "start.json": {
+      "bytes": 4567,
+      "sha256": "a9998a49efd0912533409745dc1982bb6bd9303f97b33163f5d729aa780fcb47",
+      "stored_bytes": 4567,
+      "stored_sha256": "a9998a49efd0912533409745dc1982bb6bd9303f97b33163f5d729aa780fcb47"
+    },
+    "training-result.json": {
+      "bytes": 2298,
+      "sha256": "0beb3272ea3bb14f0fd65c22019710dee5b50e64ef051e91b0519d4a92d3a2c0",
+      "stored_bytes": 2298,
+      "stored_sha256": "0beb3272ea3bb14f0fd65c22019710dee5b50e64ef051e91b0519d4a92d3a2c0"
+    },
+    "training-trace.json": {
+      "bytes": 1370,
+      "sha256": "1c972b647bf3511156bbb5851e3d59982fe0c07a6b28623c0e0048b4d1bcaefc",
+      "stored_bytes": 1370,
+      "stored_sha256": "1c972b647bf3511156bbb5851e3d59982fe0c07a6b28623c0e0048b4d1bcaefc"
+    }
+  },
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/smoke4-resume-first-a02/worker"
+}
