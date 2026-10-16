@@ -141,6 +141,14 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
+### Two formal training completions; post-training controllers active (2026-10-16 21:38 UTC)
+
+N-dist seed42 (`58d8658890d74def`) also completed at 21:31:10 UTC, with completed/exit0/child0 and native finished/status4 observed at 21:35:49 UTC. Its original 22,667 ordered loss/gradient rows are all finite; final loss is 1.3654325008392334 and gradient norm 1.7184903621673584. It reports 1,279,113 samples and 783,757,445 input tokens. All five checkpoint markers have matching global step and world4, and the fp32 master / bf16 compute contract remains intact. Its separate CPU closeout was invoked once (PID809152) after read-only validation of the original fourteen worker artifact hashes and these training checks. Full checkpoint byte verification, original collect and Azure returns are pending.
+
+The X-dist seed42 CPU closeout (PID801790) remains in checkpoint byte verification. Its independent tier-A source is frozen at `cd42d7fa66c613ad969af0f3867596d469e47a0a`; source/manifests/core/clean validation passed. The single-use release controller (PID807531, invoked 21:35:42 UTC) is waiting for verified training files and the original train collect, with a two-hour bound. Only then can it submit the six prepared GPU evaluations. It must not be invoked again. The matching six N-dist seed42 tier-A manifests and a separate single-use release controller are also prepared, with the same training-verification/collect dependency; no N-dist evaluation has yet been submitted at this source commit.
+
+The 21:35 observation found the remaining eight training jobs still native running with no completion receipt. PR51 has one actual parent final (N-dist seed42), still awaiting its byte verification and the other three finals. No PR51 job was submitted. PR50 remains running, with 2/10 training runs completed and the full scientific comparison still pending. All runs, full state, frozen clones and partial results remain preserved.
+
 ### First formal training completion and post-training handoff (2026-10-16 21:17 UTC)
 
 X-dist seed42 (`69f17e0385cc6aec`) completed the original **22,667 steps** at 21:07:49 UTC; its worker receipt records completed/exit0/child0, and the native platform was finished/status4 at 21:17:13 UTC. The full-precision trainer state contains 22,667 ordered loss/gradient rows (steps 1 through 22,667, all finite), final loss 1.3347365856170654, gradient norm 1.7988649606704712, 1,279,113 samples seen and 783,757,445 input tokens. The fp32 trainable-master / bf16 autocast contract is unchanged. Checkpoint markers at 1k, 2.5k, 5k, 10k and 22,667 all record the matching step and world size four. These are training facts, not a completed factorial comparison.

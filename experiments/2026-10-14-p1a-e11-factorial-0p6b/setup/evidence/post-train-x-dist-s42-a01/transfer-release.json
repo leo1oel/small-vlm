@@ -1,0 +1,20 @@
+[
+  {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-submit-x-dist-s42-a01/invoked.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s42-a01/eval-release-invoked.json",
+    "sha256": "bf08c9a13476107c49e8c3dd4483b9ec924e1ab0747f6fd37cdea55ec94c50e3",
+    "bytes": 488
+  },
+  {
+    "source": "/tmp/small-vlm-submit-tier-a-x-dist-s42-a01.invoked.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s42-a01/eval-release-external-invoked.json",
+    "sha256": "c7cd32ed18b1d9444ecac0864ca58e770a7af4b8a276fdb6b6804ac725a92e7b",
+    "bytes": 187
+  },
+  {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/n-dist-s42-a03/worker/completion.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-dist-s42-a01/training-completion.json",
+    "sha256": "0f26822a464ead69b701b1f03156d04d31e1d0d5fbf94d8431f35ed9a4705a69",
+    "bytes": 1750
+  }
+]
