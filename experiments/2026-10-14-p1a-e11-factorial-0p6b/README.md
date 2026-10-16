@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-e11-factorial-0p6b
 title: "[P1a] E1.1 0.6B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: approved
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -22,8 +22,7 @@ cluster: merlin
 output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs:
-  - {id: 31bba3509d277822, arm: x-dist-s42, kind: train}
+jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -131,6 +130,14 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 | `experiments.py collect`, `checkpoint_return.py`                                                                                      | exists                                             | main                                                                            |
 
 ## Run
+
+### Current pilot retry, a03 (2026-10-16)
+
+The a02 pilot `31bba3509d277822` ended at 2026-10-16T13:58:32.180178+00:00 with exit 2 (child exit 1); the native platform confirmed failed/status 5. Its runtime, hardware, all 2,116 local data files (575,135,408,302 bytes) and inputs passed. Before the first training launch, inline line 9 called `fcntl.flock` on the worker's NAS mount and raised `OSError: [Errno 38] Function not implemented`. No launch-smoke checkpoint, pilot-ready receipt or formal training was produced. The [original public worker receipts](setup/evidence/a02/identity-smoke-x-dist-s42-a02/worker/) and [diagnosis](setup/evidence/plan-lock-failure-a02.json) are retained. The old a01 identity failure remains a separate unresolved historical failure.
+
+New a03 sources replace only the experiment-local plan lock with atomic directory creation, a unique owner token, STOP checks and a 120-second bounded wait. Existing locks are never reclaimed automatically. A [CPU probe on NAS](setup/evidence/plan-lock-validation-a03.json) passed concurrent exclusion, child-failure cleanup, STOP refusal and timeout preservation of another owner. The login-node flock probe itself succeeded; the observed incompatibility belongs to the worker environment. [Source review](setup/evidence/source-review-a03.json) confirms that the original campaign planner, training launcher, configs, numeric checks, five-arm four-step smoke and four-image evaluation/judging remain unchanged.
+
+The a03 pilot is prepared here, not yet submitted. It uses a new immutable launch checkout and new smoke/receipt roots. The original ten arm/seed pairs remain unchanged, and the other nine require a03's actual `pilot-ready.json`. The failed a02 controller is consumed and must not be invoked again. Smoke4 continues independently under the operator's early-formal authorization.
 
 ### Operator-authorized early launch, a02 (2026-10-16)
 

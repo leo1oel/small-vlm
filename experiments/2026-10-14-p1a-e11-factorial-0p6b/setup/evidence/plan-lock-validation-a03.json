@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "validated_at_utc": "2026-10-16T14:03:07.900218+00:00",
+  "validation_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03-lock-validation-20261016T140254Z",
+  "production_lock_block_sha256": "1dfb958813077294b001c996e34ed7e4671268c3f7ccde82af23558217547146",
+  "original_flock_probe": {
+    "status": "supported_here"
+  },
+  "checks": {
+    "two_processes_serialized_on_NAS": true,
+    "child_failure_releases_owned_lock": true,
+    "STOP_refuses_plan": true,
+    "timeout_preserves_other_owner": true
+  },
+  "timeout_test": "same block with deadline moved into past; production remains 120s",
+  "gpu_or_training_executed": false
+}
