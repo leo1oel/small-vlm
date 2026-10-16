@@ -17,5 +17,10 @@
       "out_exists": false
     }
   ],
-  "no_controller_or_training_or_upload_retry": true
+  "no_controller_or_training_or_upload_retry": true,
+  "local_reproduction_of_first_dispatch_source": {
+    "class": "SyntaxError",
+    "message": "EOL while scanning string literal",
+    "line": 9
+  }
 }
