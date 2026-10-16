@@ -201,7 +201,7 @@ are archived; all 29 completion artifact hashes were verified, including prior
 run metadata. Native finished/status 4 was observed at 17:47:24 UTC.
 
 **All six segments are complete and the original numerical/data-position
-checker passed. Smoke4 is still awaiting collection and verified Azure returns.**
+checker passed. Collection is complete; Smoke4 is still awaiting verified Azure returns.**
 The original [comparison](setup/evidence/smoke4-resumed-final-a02/worker/resume.json)
 passes every check: steps 1–200 once and in order, finite loss/gradients, identical
 per-step sample/token positions and the killed segment's 30 steps beginning at
