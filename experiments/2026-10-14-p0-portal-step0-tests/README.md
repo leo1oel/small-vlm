@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-portal-step0-tests
 title: "[P0] PT1/PT2 step-0 tests: PORTAL connectors and the native K/V moment match"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -59,7 +59,7 @@ jobs:
   - {id: 362038, arm: recap-n-none-portal, kind: eval}
   - {id: 362039, arm: geometry-n-none-portal, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Yes outside, no inside: a PORTAL connector brings X-sig from +1.98 to +0.016 and X-dist from +3.23 to +0.006 nats/token over blind (X-dist enters PT1 full runs; X-sig misses the rule by 0.010), X-none to +0.54; the native K/V match removes only 2.2 of N-dist's 8.33 and makes N-none worse (+0.96), so PT2 is dropped"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -161,9 +161,43 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 
 ## Results
 
-Filled at the results stage.
+**Yes for the external arms with a trained tower, no inside the native backbone.**
+A PORTAL connector removes the worse-than-blind start of X-sig (+1.975 to +0.016 nats/token) and X-dist (+3.225 to +0.006), and most of X-none's (+4.502 to +0.538); the per-layer K/V moment match removes only a quarter of the native transplant's penalty (N-dist +8.328 to +6.126), and the stem-plus-K/V match makes N-none worse (+3.138 to +4.101).
+By the pre-registered rule (PORTAL's step-0 interval reaches zero or below, and it beats the baseline init with a paired interval excluding zero), **X-dist enters the PT1 full runs; X-sig misses by 0.010 nats/token** (its interval is [+0.010, +0.022], a residual of 0.8% of its baseline penalty), and X-none, N-dist and N-none are dropped.
+
+| Arm    | Init     | image - text-only       | shuffled - image        | L00 omega / kappa (embeddings) | PORTAL - baseline       | Enters full test |
+| ------ | -------- | ----------------------- | ----------------------- | ------------------------------ | ----------------------- | ---------------- |
+| x-sig  | baseline | +1.975 [+1.795, +2.160] | -0.148 [-0.373, +0.074] | 0.092 / 0.113 (0.068 / 0.137)  |                         |                  |
+| x-sig  | portal   | +0.016 [+0.010, +0.022] | -0.001 [-0.005, +0.004] | 0.073 / 0.089 (0.068 / 0.137)  | -1.959 [-2.145, -1.778] | no               |
+| x-dist | baseline | +3.225 [+3.010, +3.449] | +0.315 [+0.003, +0.625] | 0.152 / 0.180 (0.068 / 0.137)  |                         |                  |
+| x-dist | portal   | +0.006 [-0.000, +0.012] | -0.005 [-0.011, +0.002] | 0.085 / 0.249 (0.068 / 0.137)  | -3.219 [-3.445, -3.004] | yes              |
+| x-none | baseline | +4.502 [+4.262, +4.753] | +0.018 [-0.321, +0.341] | 0.123 / 0.059 (0.068 / 0.137)  |                         |                  |
+| x-none | portal   | +0.538 [+0.515, +0.562] | -0.001 [-0.032, +0.030] | 0.077 / 0.204 (0.068 / 0.137)  | -3.964 [-4.214, -3.726] | no               |
+| n-dist | baseline | +8.328 [+8.184, +8.477] | -0.216 [-0.425, -0.016] | 0.224 / 0.350 (0.068 / 0.137)  |                         |                  |
+| n-dist | portal   | +6.126 [+5.875, +6.379] | +0.021 [-0.233, +0.280] | 0.224 / 0.350 (0.068 / 0.137)  | -2.203 [-2.493, -1.908] | no               |
+| n-none | baseline | +3.138 [+3.040, +3.240] | -0.056 [-0.168, +0.059] | 0.133 / 0.441 (0.068 / 0.137)  |                         |                  |
+| n-none | portal   | +4.101 [+3.842, +4.372] | +0.221 [-0.153, +0.587] | 0.173 / 0.600 (0.068 / 0.137)  | +0.963 [+0.681, +1.247] | no               |
+
+image - text-only is ReCap-256 caption CE per token with the correct image minus with no image (positive: worse than blind); shuffled - image is the image-specific term; intervals are image bootstraps over the 256 images, and PORTAL - baseline is paired (10,000 draws, `eval_stats`); the last column applies the decision rule.
+The baselines reproduce the read-shock scout's step-0 values (+1.98 for SigLIP2, +3.22 for the ARM-E tower, +8.32 for the transplant) to the second decimal, so the step-0 snapshots are the runs' own initializations.
+Per-arm scores, geometry and composed configs: [results/](results/); the fit records (images, tensors, seconds): [results/summary/](results/summary/).
+
+What it shows:
+
+- **A closed-form connector makes an external arm blind, not informed.** With PORTAL the shuffled - image term is zero for every external arm (-0.005 to -0.001): the start-up penalty disappears because the image tokens stop disturbing the language model, not because they carry caption information yet; that is the whole of what a step-0 test can show, and it is what PT1 claims.
+- **The native read shock is not a moment mismatch.** Matching every layer's image-row key and value statistics to the text rows' (per KV head, top 128 directions) removes 2.2 of 8.3 nats/token, so most of the transplant's penalty comes from what the transplanted K/V carry rather than from their first and second moments; for N-none the PORTAL stem plus the match adds a penalty (+0.96 [+0.68, +1.25]), and its L00 image rows end up farther from the embedding table in omega (0.173 vs 0.133) and kappa (0.600 vs 0.441).
+- The first-layer inputs of the external arms move toward the input-embedding table's omega (0.068) under PORTAL (X-sig 0.092 to 0.073, X-dist 0.152 to 0.085, X-none 0.123 to 0.077), as 2610.18598 reports for CLIP; the native transplant's L00 rows do not change, since PT2 acts on K/V only.
+
+What it implies for H\* and Phase 1b:
+
+- PT1 full runs: fund X-dist with a PORTAL connector as planned; X-sig's residual (+0.016) is far inside any training effect, so including it is a captain's call against the rule as written (recommended: include it, since every Phase-2 external arm would use the same init); X-none needs more than a connector.
+- PT2 full runs: drop as specified for N-dist and N-none; the native read shock needs a different fix (the delayed or ramped gates of the read-shock control already reduce it at a cost in final image use), and PT7's "mostly unpaired native pipeline" loses its PT2 component.
+- For H\*: the step-0 penalties are initialization effects that a closed-form map removes on the external side, so they do not explain the final native-vs-encoder gap, which fits H\*; the native transplant's large start-up penalty stays unexplained by moments and is worth one more diagnostic only if E1.1's interface term turns out large.
+
+Caveats: step 0 only, one seed per arm (the seed-42 stream gives both the PORTAL statistics and nothing else, since no step is taken); PORTAL statistics from 1,024 images of the arm's own stream with k = 512 (connectors) and 128 per KV head; ReCap-256 overlaps the training stream, which does not matter before training.
 
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands: the step-0 models are each arm's own checkpoint-0 from its training entry, the scorer is `read_shock_score.py`, and "zero or below" became the CI rule above; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
+- 2026-10-14: SMA-16 Approved in Linear; `sync` recorded commit 3a56fdf; `run.sh submit` from a checkout at that commit submitted jobs 362005-362039 (MIG, QoS normal, chained with afterok), all 35 completed (PORTAL fits 31-1,277 s); the summary ran on the login node. Jobs started at whatever commit the shared checkout held then (other experiments' records), each identical to 3a56fdf outside `experiments/`. Results collected and written up; the ten step-0 checkpoints (about 40 GB) are deleted from `output_root` as planned.
