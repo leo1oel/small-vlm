@@ -141,6 +141,10 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
+### Both evaluation release controllers invoked once (2026-10-16 21:41 UTC)
+
+N-dist seed42's separate tier-A source is frozen at `61e55bc11b5cec9928b2a84e896ac2fb8d5457d2`. Source/manifests/core/clean validation passed with `training_ready: false`, and its single-use release controller was then invoked (PID810163). Like the X-dist controller (PID807531), it waits up to two hours for its own full checkpoint byte verification and original train collect before submitting its six original GPU evaluation jobs. The two CPU closeouts (PID801790 and PID809152) were still active in byte verification at 21:40:56 UTC, with no collect, return or completion receipt. No GPU evaluation is claimed as submitted from these waiting controllers; their actual submission receipts will determine that state. All four controllers are consumed and must not be re-run.
+
 ### Two formal training completions; post-training controllers active (2026-10-16 21:38 UTC)
 
 N-dist seed42 (`58d8658890d74def`) also completed at 21:31:10 UTC, with completed/exit0/child0 and native finished/status4 observed at 21:35:49 UTC. Its original 22,667 ordered loss/gradient rows are all finite; final loss is 1.3654325008392334 and gradient norm 1.7184903621673584. It reports 1,279,113 samples and 783,757,445 input tokens. All five checkpoint markers have matching global step and world4, and the fp32 master / bf16 compute contract remains intact. Its separate CPU closeout was invoked once (PID809152) after read-only validation of the original fourteen worker artifact hashes and these training checks. Full checkpoint byte verification, original collect and Azure returns are pending.
