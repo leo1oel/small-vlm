@@ -23,6 +23,18 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: a2720d8f619cdb0c, arm: x-sig-s43-22667-scores-a01, kind: eval}
+  - {id: 5504c9b1e16d0e74, arm: x-sig-s43-22667-captions-a01, kind: eval}
+  - {id: 03291bc8cb63c4cb, arm: x-sig-s43-1000-milestone-a01, kind: eval}
+  - {id: dc3814416f5f7823, arm: x-sig-s43-2500-milestone-a01, kind: eval}
+  - {id: 73b015bcd578cfe2, arm: x-sig-s43-5000-milestone-a01, kind: eval}
+  - {id: f94013d778118ea5, arm: x-sig-s43-10000-milestone-a01, kind: eval}
+  - {id: b4956ffea00b54d0, arm: x-dist-s43-22667-scores-a01, kind: eval}
+  - {id: fdcb9fd54bb4becb, arm: x-dist-s43-22667-captions-a01, kind: eval}
+  - {id: 91c9b6b960930be2, arm: x-dist-s43-1000-milestone-a01, kind: eval}
+  - {id: c203a189ced8a22b, arm: x-dist-s43-2500-milestone-a01, kind: eval}
+  - {id: ff24422ce2668cc8, arm: x-dist-s43-5000-milestone-a01, kind: eval}
+  - {id: f8b4fe9095f1e4ef, arm: x-dist-s43-10000-milestone-a01, kind: eval}
   - {id: 96647b6847f987d8, arm: x-sig-s42-22667-scores-a01, kind: eval}
   - {id: fce963d089f07b9e, arm: x-sig-s42-22667-captions-a01, kind: eval}
   - {id: 67cf13dfd2be287d, arm: x-sig-s42-1000-milestone-a01, kind: eval}
@@ -532,3 +544,5 @@ Original five arms, seeds 42/43, 4 GPUs per job, GA2, 8,000 tokens per rank,
 22,667-step horizon and original trainer/launcher remain unchanged. Every worker
 fully verifies its own NAS-to-node-local corpus. Existing a01 outputs and frozen
 checkout remain preserved; a01 training/release controllers are not reused.
+
+- 2026-10-16 23:46–47 UTC: X-sig43 and X-dist43 original CPU closeouts passed the five-checkpoint requested-file byte audits (45 files / 20,299,357,000 and 19,133,461,286 bytes), then their original collect and consumed release controllers each submitted six actual evaluation jobs from frozen source `16f654894c5d3df8e133bb6053e1398bd4b10559`. All 12 have worker/start and native running receipts, with no inputs/outputs/completion at the first observation. The 82 public release/train-result originals were SSH-transferred and SHA-checked; each 13-item collect and 10 checkpoint metadata files match their original hashes. Seven large gzip originals per group remain on NAS and in verified local retained copies under `/tmp/small-vlm-pr50-retained-results-20261016T2347Z/`, indexed in `results/<name>/retained-artifacts.json`. These two releases are terminal/consumed and their PIDs must not be polled or restarted. Five train CPU returns remain active; X-none43 verification/release remains pending. Seven prior captions remain pending, with no judge passes started. All four PR51 parent model audits are now available; its original Stage1/assembly prerequisites are being handled under PR51. No duplicate training/evaluation/collect/upload or scientific parameter change.
