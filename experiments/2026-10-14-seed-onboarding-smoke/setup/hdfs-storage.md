@@ -104,8 +104,41 @@ file, checks the exact inventory, publishes the marker and original receipt,
 atomically renames the directory, and reads the final marker/receipt back.
 There are no automatic retries and no concurrent download pipeline.
 
-This attempt is **running, not verified**. No new training job has been submitted.
+At the initial observation this attempt was **running, not verified**. No new training job had been submitted.
 PR41/43 and subsequent PR50/51 continue to require actual mirror completion,
 new HDFS transport/source audit/immutable launch checkouts, and their original
 scientific gates. Completed GPU checks remain valid; no optional benchmark or
 duplicate precheck is added. All old attempts, data, runs and checkpoints remain.
+
+## Attempt a04 stopped: full upload still encounters NameNode failures
+
+The small read/write recovery check did not establish sustained availability for
+the complete upload. The a04 upload log again reported `FailoverFailedException`,
+`ConnectTimeoutException` and `No route to host` for NameNode endpoint
+`fdbd:dc61:a:14::107:65212`. Thirty matching error lines were present before stop.
+At 04:21 UTC a bounded listing succeeded and found 1,024 canonical files with
+matching sizes, totaling 131,522,662,318 bytes, plus 536,870,912 partial-copy bytes.
+Those are an intermediate inventory observation, **not SHA256-verified files or
+a final mirror**.
+
+At 04:23:48 UTC only the verified owned upload process group 2875461 (parent
+2708916) received SIGTERM. The native wrapper had exec'd `hdfs_cli hdfs`; the
+first stop guard sent no signal because argv differed, then the exact actual
+argv, all source arguments, destination, parent and process group were checked.
+The [stop receipt](evidence/hdfs-a04-stopped-20261016/operator-stop.json) preserves
+the complete command and error observations. Native upload exit was **-15**;
+the mirror wrapper recorded **failed / exit 1**, elapsed 2,018.08 seconds. This
+was an operator stop after repeated errors, not a successful upload or a natural
+native failure. [Completion](evidence/hdfs-a04-stopped-20261016/completion.json),
+[native command/exit](evidence/hdfs-a04-stopped-20261016/upload_shards.json),
+[original upload log](evidence/hdfs-a04-stopped-20261016/upload_shards.txt.gz), and
+[process exit verification](evidence/hdfs-a04-stopped-20261016/processes.json)
+are retained with transfer hashes. The original log is stored as deterministic gzip;
+decompression reproduces its original bytes and SHA256, including trailing spaces.
+
+No verified HDFS mirror or new training submission exists. Do not start a05 or
+another full download without new evidence that the NameNode connectivity issue
+is resolved and a reviewed recovery. All old partial directories and the canonical
+NAS corpus remain intact. PR41/43 HDFS stager drafts bound to a04 were never
+committed, frozen, gated, or executed; those draft files were removed after a04
+failed. PR41/43 launch checkouts and original passed dependencies are unchanged.
