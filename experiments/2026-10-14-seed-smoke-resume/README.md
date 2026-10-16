@@ -19,11 +19,11 @@ launcher: devtools/train_precision_control.slurm control fp32 full, in segments 
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a01
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02
 gpu_budget: 4 train jobs x 4 GPUs x 20-30 min each, about 6 GPU-hours at most (most of it start-up)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: af7c19b6b40d756a, arm: resume-check, kind: smoke}
+  - {id: 0b20acc864ad3572, arm: resume-check, kind: smoke}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -105,7 +105,7 @@ The resumed arm returns `checkpoint-100` and `checkpoint-200` with their optimiz
 
 Smoke check before approval (job id and what it showed):
 
-Native Merlin execution (2026-10-15; first resume check submitted):
+Native Merlin execution (a01 historical submission, followed by a02 below):
 [the native run contract](setup/native-smoke4.md) preserves the two four-step
 resume checks and all four full-mode invocations above. Each invocation requests
 one node and four H100s, with the original seed, token budget, accumulation and
@@ -124,9 +124,22 @@ four-image judge and released setup gate, plus this PR's actual approval evidenc
 The recorded approval remains `9a941f44a89e3df9f6ae67d3e697fc73381eedab` and the
 scientific core remains `8adf5a5b585891cbe1b07426694882eeb29830a4`.
 
-Only this first invocation has been submitted. Its resume-check result is pending;
-the second check and the four full-mode invocations still require their actual
-predecessor receipts. Persistent data and outputs use NAS; training data and
+The a01 first invocation failed on 2026-10-15 because its experiment-local
+parser rejected the callback's finite numeric strings. Its source, output and
+receipts remain preserved; none of its dependent controllers may be used.
+
+The fixed, isolated `smoke4-resume-first-a02` was submitted at **2026-10-16
+05:52:18 UTC** as native job **`0b20acc864ad3572`**, frozen at
+`66f28f1b422a778b33faa98cfbe104203faf7d62`. Its [submission receipt](setup/evidence/smoke4-resume-first-a02/submission.json)
+and [new gate](setup/evidence/smoke4-resume-first-a02/prelaunch-gate.json) bind the
+[retry approval/source audit](setup/evidence/retry-a02-approval.json), existing
+passed Smoke1 dependencies, unchanged original core and exact four-GPU shape.
+The [a02 contract](setup/native-smoke4-a02.md) isolates all new receipts and output
+without changing the original sequence, data order, numerical thresholds or STOP
+checks. At 05:53:01 UTC, native status was **3 / queued**, trial `303731185`, with
+no worker files yet. This is actual submission, not a passed resume check.
+The a02 second check and four full-mode invocations remain unsubmitted and
+require their actual predecessor receipts. Persistent data and outputs use NAS; training data and
 compilation caches use verified node-local copies. Missing prerequisites stop
 before allocation submission rather than waiting on idle GPUs.
 
@@ -153,6 +166,8 @@ A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it
 Filled at the results stage: `check_resume.py`'s checks and metrics, the step part 2 was killed at, and the upload sizes and times.
 
 ## Log
+
+- 2026-10-16 05:52:18 UTC: actually submitted `smoke4-resume-first-a02` / `0b20acc864ad3572` after the operator authorized NAS→node-local continuation, superseding the earlier HDFS wait. Frozen source `66f28f1b422a778b33faa98cfbe104203faf7d62` includes approved parser fix `c14abeb` plus only attempt/output isolation and preservation of the original experiment STOP. All six manifests retain original resources/protocol; only attempt names and checkout paths changed. New first-stage publisher/submitter were consumed once; old a01 successors remain forbidden. Submission SHA256 `80008b24f900028b7393f47e30334d9c18c494369d35705cbfb2370f926f775d`; root gate SHA256 `ffeb3e97260a15e813e31aec79e850dfef227d4e3e4fb7b414e856d50f3a659a`. No GPU precheck was repeated, no scientific pass is claimed, and final comparison/collection/checkpoint return remain outstanding.
 
 - 2026-10-15 18:48 UTC diagnosis: the preserved W&B [console output](setup/evidence/smoke4-resume-first-a01/wandb-training-output.txt) contains the actual first loss dictionary with finite numeric strings (`loss: "12.16"`, `samples_seen: "60"`). The installed Transformers 5.19.0 callback formats floats with `.4g`; its source excerpt/hash are in [diagnosis evidence](setup/evidence/smoke4-resume-first-a01/log-parser-diagnosis.json). The native wrapper rejected these strings and raised its numeric-log RuntimeError. Prepared an experiment-only parser correction: accept strictly lexical finite numeric strings, retain the original dictionary text, compare console loss to the exact `.4g` rendering of full checkpoint loss, and reset child exit state for each invocation. Original trainer, launcher, checkpoint/state validation, kill window, data-position comparison and numerical thresholds remain unchanged. Validation used the real failing row and seven malformed/nonfinite cases; no GPU or API rerun. This is a prepared fix only: a01 frozen source/output remain unchanged; no new attempt, retry gate or dependent submission exists.
 
