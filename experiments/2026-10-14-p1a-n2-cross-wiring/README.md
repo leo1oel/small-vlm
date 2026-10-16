@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-n2-cross-wiring
 title: "[P1a] N2 Cross-wiring: which side cannot read and which cannot see"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -22,7 +22,9 @@ cluster: merlin
 output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring
 gpu_budget: 4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs that assemble the cross-wired initial weights
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: ec7e6722b31099e4, arm: assembly-s42-a01, kind: cpu-assembly}
+  - {id: 79b2a5542ae1edcf, arm: assembly-s43-a01, kind: cpu-assembly}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -166,3 +168,4 @@ Filled at the results stage.
 - 2026-10-15: local command correction: added `--no-eval` to the training submission so `TRAIN` captures the raw parsable job id instead of the campaign's job-list output, and the existing explicit final and milestone evaluation commands remain the only evaluation submissions. No training settings or evaluation criteria changed.
 
 - 2026-10-16 23:51 UTC: the four same-seed E1.1 final model audits are now available. Pinned the actual N-dist/X-sig seed-42/43 completion and model size/SHA/mtime, and the unchanged Stage-1 readout identity in `setup/assembly-inputs-a01.json`. Prepared two 0-GPU/8-CPU/64-GiB native assembly workers, one per seed, running the original approved `campaign_init_state.py n2a` and `n2b`, with CPU tensor equality/finite validation and full-byte output return. No optimizer/RNG byte gate was added. PORTAL, actual-source launch smoke and formal training follow only their real prerequisites; none has been submitted yet. The existing local `--no-eval` command correction is preserved.
+- 2026-10-16 23:54 UTC: the two original CPU assembly jobs were each submitted once with exit 0 from immutable source `a7a1cd209730573fbc2f70cc8c44b412ac2ad2cf`: seed 42 `ec7e6722b31099e4`, seed 43 `79b2a5542ae1edcf`. Batch receipt `69c127f94b19b21a53fec8a348f8170be5b195cd78b28128d68dfab83b181a1b` confirms both submissions. The submit controller is consumed and complete; never invoke or validate it again. Eight original public receipts/logs were transferred with matching SHA; source freeze, invocation and native observations are in `setup/evidence/assembly-submit-a01/`. Submission is not assembly completion. PORTAL, actual-source smoke and four formal training jobs remain unsubmitted pending verified assembly outputs.
