@@ -39,6 +39,12 @@ jobs:
   - {id: 82cec979669f2a13, arm: x-dist-s42-2500, kind: eval-scores}
   - {id: 38d33db4bd5cbfe1, arm: x-dist-s42-5000, kind: eval-scores}
   - {id: e9924325a5218b2d, arm: x-dist-s42-10000, kind: eval-scores}
+  - {id: 44e144e67afb4c8f, arm: n-dist-s42, kind: eval-scores}
+  - {id: a39178fbdc60c392, arm: n-dist-s42, kind: eval-captions}
+  - {id: 982c7df6b7c823a9, arm: n-dist-s42-1000, kind: eval-scores}
+  - {id: 6a07df160b577753, arm: n-dist-s42-2500, kind: eval-scores}
+  - {id: d4b9bf3d22faa6e0, arm: n-dist-s42-5000, kind: eval-scores}
+  - {id: 72b8c90edf7f8d1f, arm: n-dist-s42-10000, kind: eval-scores}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -146,6 +152,21 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 | `experiments.py collect`, `checkpoint_return.py`                                                                                      | exists                                             | main                                                                            |
 
 ## Run
+
+### N-none seeds42/43 training completed; N-dist seed42 evaluation released (2026-10-16 22:06 UTC)
+
+Both original N-none training jobs completed all 22,667 updates with exit0/child0, then reached native finished/status4 at the 22:02:28–31 UTC observation. Each original completion binds fourteen worker artifacts, whose hashes passed read-only validation. Each checkpoint-22667 trainer state contains exactly 22,667 ordered, unique and finite loss/gradient rows. The fp32 master/bf16 autocast contract, all five checkpoint markers and optimizer/scheduler/RNG/Energon presence passed. This is training completion; checkpoint return and evaluation remain unfinished.
+
+| Arm / seed | Job | Completion UTC | Final loss | Final gradient norm | Samples | Input tokens |
+| --- | --- | --- | --- | --- | --- | --- |
+| N-none / 42 | `33476f9fe23e5d6c` | 2026-10-16T22:01:54.074796+00:00 | 1.3974719047546387 | 1.7408429384231567 | 1279113 | 783757445 |
+| N-none / 43 | `8b6da01c960ecc6c` | 2026-10-16T22:01:48.746004+00:00 | 1.4370863437652588 | 1.7300602197647095 | 1280694 | 783823235 |
+
+The two independent CPU closeouts were invoked once at 22:04:24 UTC (seed42, PID818122) and 22:04:31 UTC (seed43, PID818139). Both invocations are consumed. They preserve the original five-checkpoint return selection without optimizer, complete byte verification of those requested files, original train collect and verified Azure return. Six original tier-A evaluations per group are prepared here with separate immutable-source paths and release controllers; these controllers have not yet been invoked at this source commit. They wait for each group's complete return-file byte verification and collect. No new training, scientific change or retry was introduced. Evidence: `setup/evidence/post-train-n-none-s42-a01/` and `post-train-n-none-s43-a01/`.
+
+N-dist seed42's original CPU controller completed return-file byte verification (50 files / 15,540,555,541 bytes; SHA256 `21ad2f9bc8c68ff1fe7a7ecdb970ee538750b70d14c616e925d2f720c2766573`) and original train collect. Its existing release controller then submitted all six original evaluations at 21:59:30–51 UTC, from frozen source `61e55bc11b5cec9928b2a84e896ac2fb8d5457d2`, with six distinct actual job IDs now listed in `jobs:`. At 22:05:14–17 UTC, final scores was native running with a worker start; the other five were queued. None had input-verification, output or completion receipts. Native running is not evidence of evaluation completion. The original release and 26 collected result/metadata files were transferred with matching hashes; all fourteen collect entries and ten checkpoint metadata files match their original source hashes. Root and checkpoint trainer states were each validated against their own source, preserving the root's terminal-summary row.
+
+X-dist seed42's six eval workers had started by 22:01, with no input-verification/output/completion receipts then. Its Azure return and N-dist seed42's Azure return remain pending. N-dist seed43's original closeout and release continue independently. All consumed controllers and existing frozen sources remain untouched. PR50 has **5/10 actual training completions**, with five other original training jobs still active at 22:01. PR51 still waits for both X-sig finals and complete parent evidence; no PR51 job exists.
 
 ### X-dist seed42 tier-A released; N-dist seed43 release controller invoked (2026-10-16 21:52 UTC)
 
