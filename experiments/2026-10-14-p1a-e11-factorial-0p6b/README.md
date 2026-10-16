@@ -51,6 +51,18 @@ jobs:
   - {id: 3d4db3ae6a5bb27e, arm: n-dist-s43-2500, kind: eval-scores}
   - {id: efddd147c78e701f, arm: n-dist-s43-5000, kind: eval-scores}
   - {id: 7e715bffcd4b68f0, arm: n-dist-s43-10000, kind: eval-scores}
+  - {id: 2a370fdf9d7c90de, arm: n-none-s42, kind: eval-scores}
+  - {id: e93c727a64085b7f, arm: n-none-s42, kind: eval-captions}
+  - {id: 3ec49eda9e783ee1, arm: n-none-s42-1000, kind: eval-scores}
+  - {id: 87bc359c8a2b87ad, arm: n-none-s42-2500, kind: eval-scores}
+  - {id: e13a0274f2401965, arm: n-none-s42-5000, kind: eval-scores}
+  - {id: c63b3236b690f57b, arm: n-none-s42-10000, kind: eval-scores}
+  - {id: 76603fbc1af848b6, arm: n-none-s43, kind: eval-scores}
+  - {id: dfcd6e1f6e7adbac, arm: n-none-s43, kind: eval-captions}
+  - {id: 00c1484f8063f362, arm: n-none-s43-1000, kind: eval-scores}
+  - {id: aa4ac6ba7bea1f5d, arm: n-none-s43-2500, kind: eval-scores}
+  - {id: 9af392a33029aab8, arm: n-none-s43-5000, kind: eval-scores}
+  - {id: e6eb65124dec4754, arm: n-none-s43-10000, kind: eval-scores}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -356,6 +368,14 @@ The final 22,667 score outputs have passed the same row-count, finite-value and 
 
 
 ## Log
+
+- 2026-10-16 22:37 UTC: N-dist seed42 milestone 1000 and 5000 GPU workers are terminal passed/exit0. Each original COCO-1000/ReCap-256 output and six public worker receipts passed exact-byte hashes, expected counts and finite-value checks. Raw evidence is in `setup/evidence/post-eval-n-dist-s42-milestone-{1000,5000}-a01/`; summaries and collection wait for the remaining two original milestone jobs. No GPU or judge rerun.
+
+- 2026-10-16 22:37 UTC: seven original training runs are terminal. X-sig seed42 and X-none seed42 each completed all 22,667 steps with ordered unique finite loss/gradient rows, fp32 masters/bf16 autocast, world4 and all five complete checkpoint markers. Original public worker artifact hashes and full-state presence passed; the two new unique CPU closeouts were invoked once and are consumed. Their original requested-file byte verification, collect and Azure return are in progress; separate six-job tier-A sources are prepared with unchanged scientific parameters. Evidence: `setup/evidence/post-train-x-sig-s42-a01/` and `post-train-x-none-s42-a01/`. An invocation-driver string escaping error occurred before any remote marker/output or controller execution; corrected source was compiled before its first successful dispatch, with zero training/collect/upload retries.
+
+- 2026-10-16 22:29 UTC: N-none seeds42/43 each passed the original requested five-checkpoint return-file byte verification (50 files, 15,540,551,007 / 15,540,550,882 bytes), original training collect and automatic six-job tier-A release. Twelve unique submissions are registered above. These file inventories exclude optimizer/resume state: full-state presence is verified but full-state bytes are not hashed. The original Azure returns remain pending. All 84 public release/result files were transferred and byte-verified; each group's seven large full-precision state/tokenizer files remain in original NAS results and verified local retained copies indexed by `results/n-none-s42/retained-artifacts.json` and `results/n-none-s43/retained-artifacts.json`, respecting the original 25 MiB experiment cap.
+
+- 2026-10-16 22:29 UTC: N-dist seed42 final scores passed with the original COCO-1000 and ReCap-256 outputs; all nine public artifacts/output files passed exact hashes, row counts and finite-value checks. Archived under `setup/evidence/post-eval-n-dist-s42-scores-a01/`. Final collection and summary still wait for captions and three original judge passes; no scores were rerun.
 
 - 2026-10-15 19:51 UTC: observed the new shared-FFN approval in comment 6200650740 and the captain's NAS acceptance on PR41/43. Synced only this PR's metadata to `approved`, with recorded commit `0b42da3877cccc7e6d3770793d2fc101b8dbf217`; no jobs, gates, source checkouts, GPU/API runs or data transfers were created. Smoke 2/4, the requested single-job identity diagnosis, the new-source launch smoke and the operator's pending storage choice remain explicit prerequisites. Old a01 launches remain forbidden. [Evidence](setup/evidence/reapproval-20261015T1951Z.json).
 
