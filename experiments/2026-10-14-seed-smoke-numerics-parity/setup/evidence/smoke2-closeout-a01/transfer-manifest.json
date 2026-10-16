@@ -11,9 +11,12 @@
     "bytes": 3342,
     "sha256": "ecf10b378575b5e9b1a373789c5cfee08d77caab3be875152ceec7325faad035"
   },
-  "collect.log": {
+  "collect.log.gz": {
     "bytes": 651,
-    "sha256": "2def056c2be48d20abe4d0ca53d2f0ea7e6df2be6bbc073d1e305d5e048232d4"
+    "encoding": "gzip",
+    "sha256": "2def056c2be48d20abe4d0ca53d2f0ea7e6df2be6bbc073d1e305d5e048232d4",
+    "stored_bytes": 184,
+    "stored_sha256": "11285eb71f20ac112b04348a1d7fe5bd13a90c10390b87cbc726d69d491af036"
   },
   "completion.json": {
     "bytes": 3074,

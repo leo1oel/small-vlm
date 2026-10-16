@@ -1,8 +1,0 @@
-experiments/2026-10-14-seed-smoke-numerics-parity/results/replay/train/actual-update-audit.jsonl.gz
-experiments/2026-10-14-seed-smoke-numerics-parity/results/replay/train/precision-contract.json
-experiments/2026-10-14-seed-smoke-numerics-parity/results/replay/train/hydra/.hydra/config.yaml
-experiments/2026-10-14-seed-smoke-numerics-parity/results/replay/train/hydra/.hydra/hydra.yaml
-experiments/2026-10-14-seed-smoke-numerics-parity/results/replay/train/hydra/.hydra/overrides.yaml
-experiments/2026-10-14-seed-smoke-numerics-parity/results/replay/train/collected.json
-commit them: git add experiments/2026-10-14-seed-smoke-numerics-parity/results
-
