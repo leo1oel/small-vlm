@@ -1,0 +1,178 @@
+{
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "formulas": {
+    "C": "100 * (yes + no) / total",
+    "P": "100 * yes / (yes + no)"
+  },
+  "models": {
+    "2026-10-14-p1a-e11-factorial-0p6b-x-dist-launch-smoke-a03": {
+      "summary": {
+        "C": 0.0,
+        "P": 0.0,
+        "yes1": 0,
+        "no1": 0,
+        "not_mentioned1": 158,
+        "total1": 158,
+        "n_images": 4
+      },
+      "per_category": {
+        "Design & Knowledge": {
+          "C": 0.0,
+          "P": 0.0,
+          "yes1": 0,
+          "no1": 0,
+          "not_mentioned1": 158,
+          "total1": 158,
+          "n_images": 4
+        }
+      },
+      "per_tag": {
+        "arrangement": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "art_style": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "border_information": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "brand_name": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "building": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "chart": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "color": {
+          "yes1": 0,
+          "total1": 10
+        },
+        "composition": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "human_action_position": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "human_role": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "interaction": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "logos_name": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "material": {
+          "yes1": 0,
+          "total1": 7
+        },
+        "object": {
+          "yes1": 0,
+          "total1": 20
+        },
+        "orientation": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "picture_composition": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "plant": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "possible_ways_of_image_create": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "product_name": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "quantity": {
+          "yes1": 0,
+          "total1": 8
+        },
+        "scene_information": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "shape": {
+          "yes1": 0,
+          "total1": 8
+        },
+        "shooting_angle": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "spatial": {
+          "yes1": 0,
+          "total1": 17
+        },
+        "synthesizing_images": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "text_characteristics": {
+          "yes1": 0,
+          "total1": 4
+        },
+        "text_color": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "text_content": {
+          "yes1": 0,
+          "total1": 25
+        },
+        "text_language": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "text_layout": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "text_position": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "texture": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "titles": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "ui_elements_shape": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "vector_diagram_logo_diagram": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "watermark_information": {
+          "yes1": 0,
+          "total1": 1
+        }
+      }
+    }
+  }
+}
