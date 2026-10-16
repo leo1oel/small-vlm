@@ -131,6 +131,15 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
+### Operator-authorized early launch, a02 (2026-10-16)
+
+The operator explicitly requested starting the approved formal experiments now, ahead of the unfinished Smoke4 closeout; [the exact request and scope](setup/evidence/early-formal-20261016.json) supersede only that wait. Smoke1 technical checks, Smoke2 parity and Smoke6 are complete. The original ten runs remain five arms × seeds 42/43, 4 H100s on one node, GA2, 8,000 tokens/rank and 22,667 updates. PR51 still requires actual final parent checkpoints.
+
+New a02 sources preserve the approved `0b42da3` core. One x-dist seed42 allocation first performs a read-only replay of the old identity Git checks and records exact command labels, return codes and timeouts; no old source is trained or changed. The historical cause remains unknown unless evidence establishes it. It then verifies its own four GPUs and complete local corpus, runs each arm's original four-step campaign smoke with the full horizon, and the original four-image evaluation and one judge pass on the shared-FFN x-dist checkpoint. All outputs must validate before it publishes `pilot-ready.json` and starts x-dist seed42 full training in a separate fresh directory. The other nine formal submissions require that actual receipt. This avoids allocating jobs merely to wait for prerequisites. The pilot is one of the ten formal slices, not an eleventh formal run.
+
+No a02 job has been submitted at this preparation commit. STOP files, exclusive submission markers, immutable source and original runtime/input checks remain active. Each later allocation independently verifies its full node-local corpus. All compiled/temp/stream caches use its actual job-specific `/tmp` directory. Original trainers, campaign plan, configs, scientific thresholds and old attempts are unchanged.
+
+
 ### Current approval and launch status (2026-10-15)
 
 The captain approved shared-FFN head `0b42da3877cccc7e6d3770793d2fc101b8dbf217` in [comment 6200650740](https://github.com/leo1oel/small-vlm/pull/50#issuecomment-6200650740). A live `sync --no-linear --no-wandb` recorded this head as `commit:` and moved the spec to `approved`; `jobs:` remains empty. The [approval audit](setup/evidence/reapproval-20261015T1951Z.json) records the exact approval, label observation and source-change explanation.
