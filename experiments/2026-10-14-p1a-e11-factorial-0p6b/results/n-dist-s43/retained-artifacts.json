@@ -1,0 +1,48 @@
+{
+  "reason": "Original collect files retained outside Git to meet the existing 25 MiB experiment cap. No NAS files removed. The full-precision run-root trainer state remains committed.",
+  "files": [
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2225Z/n-dist-s43/checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "bytes": 109467,
+      "sha256": "445dfafefcd5a64876d204386504e5812a8450d87a0e660810e9b18523861375",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/checkpoint-metadata/checkpoint-1000/trainer_state.json.gz"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2225Z/n-dist-s43/checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "bytes": 1068327,
+      "sha256": "51c6d039424f0144377d99181612651f3b1d24c09dc3a3b339e8477a2066e838",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/checkpoint-metadata/checkpoint-10000/trainer_state.json.gz"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2225Z/n-dist-s43/checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "bytes": 2402120,
+      "sha256": "84ba09117a4d49117c224f6a2a4cb18327391a013f71260477265f27206f7811",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/checkpoint-metadata/checkpoint-22667/trainer_state.json.gz"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2225Z/n-dist-s43/checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "bytes": 270676,
+      "sha256": "a3b3746c119bdddcd4a8ab1b69e6e698067b669d5b0425cc2bdfc971d457ec6b",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/checkpoint-metadata/checkpoint-2500/trainer_state.json.gz"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2225Z/n-dist-s43/checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "bytes": 537680,
+      "sha256": "1d57404d5706422710889678d091155fffcd60331d6905d8f04239a4221fe50d",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/checkpoint-metadata/checkpoint-5000/trainer_state.json.gz"
+    },
+    {
+      "result_relative_path": "train/tokenizer.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2225Z/n-dist-s43/train/tokenizer.json.gz",
+      "bytes": 2059786,
+      "sha256": "854afa524c8c12ec1c5eb942dc128c4477337c43faf7d235d43d45e98b4b4e8a",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/train/tokenizer.json.gz"
+    }
+  ],
+  "nas_and_local_bytes_verified": true
+}

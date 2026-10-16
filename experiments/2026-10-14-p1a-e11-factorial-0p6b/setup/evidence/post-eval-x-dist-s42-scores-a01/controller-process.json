@@ -1,0 +1,11 @@
+{
+  "pid": 827065,
+  "marker": {
+    "at": "2026-10-16T22:23:20.439370+00:00",
+    "script": "/tmp/small-vlm-closeout-pr50-x-dist-s42-milestones-a01.py",
+    "sha256": "dc24ffd72f6f1f2707220ed3c43f06000cd8176280e50a35e78a64c79c20a794",
+    "single_use": true
+  },
+  "marker_sha256": "02374fa15069637506c016575c64acfb427571c5990f29d568c81e1d3c802e4b",
+  "log": "/tmp/small-vlm-closeout-pr50-x-dist-s42-milestones-a01.controller.log"
+}

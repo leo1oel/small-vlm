@@ -45,6 +45,12 @@ jobs:
   - {id: 6a07df160b577753, arm: n-dist-s42-2500, kind: eval-scores}
   - {id: d4b9bf3d22faa6e0, arm: n-dist-s42-5000, kind: eval-scores}
   - {id: 72b8c90edf7f8d1f, arm: n-dist-s42-10000, kind: eval-scores}
+  - {id: 33cbfb03fbdb461a, arm: n-dist-s43, kind: eval-scores}
+  - {id: 7431a1e520225885, arm: n-dist-s43, kind: eval-captions}
+  - {id: 97a11ef4cd13048e, arm: n-dist-s43-1000, kind: eval-scores}
+  - {id: 3d4db3ae6a5bb27e, arm: n-dist-s43-2500, kind: eval-scores}
+  - {id: efddd147c78e701f, arm: n-dist-s43-5000, kind: eval-scores}
+  - {id: 7e715bffcd4b68f0, arm: n-dist-s43-10000, kind: eval-scores}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -152,6 +158,19 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 | `experiments.py collect`, `checkpoint_return.py`                                                                                      | exists                                             | main                                                                            |
 
 ## Run
+
+### Verified score outputs and N-dist43 evaluation release, 2026-10-16 22:24 UTC
+
+X-dist seed42's original final-score worker and all four milestone-score workers completed with `passed`, phase `completed`, exit 0 and child exit 0. Final scores ended at 22:17:24 UTC; milestone 1000/10000 at 22:19:16 and 2500/5000 at 22:19:40. Each output contains the original 1,000 COCO rows and 256 ReCap rows, with finite numerical values. All five workers' original public artifact hashes and all fifteen score-output file hashes were independently verified. At the 22:19 native snapshot, final/1000/10000 were finished; 2500/5000 still showed running immediately before their completion receipts appeared. All five wrapper-terminal jobs have left native polling. Captions had verified inputs but no completion at that observation, so final CAPEval, its three judge passes and the final tier-A summary remain pending.
+
+A separate, once-only CPU controller invoked at 22:23:20 UTC (PID827065) ran the unchanged `eval_stats.py summarize` and original `experiments.collect` for the four completed milestones in an independent results directory. It completed at 22:23:36 UTC with exit 0, all four summaries and collects passed, zero GPU reruns and zero judge calls. This controller is consumed and must not be invoked or polled again. The 81 original public worker/control/output/result files (849,054 stored bytes) were transferred by SSH and individually hash-verified; all milestone collect files also match their original decompressed hashes. Evidence: `setup/evidence/post-eval-x-dist-s42-scores-a01/`; milestone results: `results/x-dist-s42-{1000,2500,5000,10000}/`. Final score files are retained in the evidence directory until the full final evaluation is ready for collect.
+
+N-dist seed43's existing CPU controller completed verification of the requested files from all five checkpoints: 50 files / 15,540,557,560 bytes, audit SHA256 `e197b5f9271f7d809ac34390b305eb4674d70f24935ab533c75f94a394adac34`. Original train collect passed (receipt SHA256 `3174c659504562cdbf5d70f418e90efc1da0c67d1f8865bb380f7be9328ebb1b`). The consumed release controller then submitted its six original evaluations at 22:12:12–33 UTC, with six actual unique job IDs listed above, source `4fa6c3570e221ee5c1c827f0319f6635103f3dbe`, and batch SHA256 `128e0801f38097897cb3f669f60172a07e20b6633577c09dff9a595f27365c77`. Its release PID813083 is no longer polled. The new allowlisted observation shows four native running and two queued; only final scores had a worker start, and no group had input or output completion at that observation. No N-dist43 evaluation pass is claimed.
+
+N-dist43's 26 collected result/metadata files and 16 release receipts (8,921,505 stored bytes) were transferred and verified against all fourteen original collect entries and ten checkpoint metadata hashes. To respect the existing 25 MiB per-experiment Git cap, six large duplicate metadata/tokenizer files remain at their original NAS locations and a separately verified local retained copy, indexed in `results/n-dist-s43/retained-artifacts.json`; no NAS file was removed. The complete full-precision run-root trainer state remains in Git, while the original collect manifest and all source hashes are preserved. This is an archive storage choice, not a collect retry or a change to training evidence.
+
+At 22:19, all five train-return CPU controllers were alive without final return/completion receipts; X-dist42 and both N-dist groups had train collect, while both N-none groups were still awaiting verification/collect. PR50 remains running with five training terminals, five unfinished original training jobs and thirteen nonterminal submitted evaluation jobs after removing these five score workers. PR51 still waits for both X-sig parent finals and the original parent validation. All checkpoint return, remaining evaluation, judge, W&B and final scientific acceptance requirements remain unchanged.
+
 
 ### N-none evaluation release controllers invoked once (2026-10-16 22:10 UTC)
 
@@ -324,7 +343,17 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 
 ## Results
 
-Filled at the results stage.
+Partial technical results, 2026-10-16 22:24 UTC: the four X-dist seed42 milestone score evaluations, original summaries and collects are complete. Each uses COCO-1000 and ReCap-256. These are single-run descriptive results; no cross-arm scientific decision is made before both original seeds and all required evaluations are complete. Original paired-bootstrap intervals are in each `tier_a.json`.
+
+| Checkpoint | COCO caption-token NLL (correct image) | COCO shuffled-image gap | ReCap image NLL | ReCap shuffled-image gap |
+| --- | --- | --- | --- | --- |
+| 1,000 | 4.508464 | 0.594388 | 1.901474 | 0.076172 |
+| 2,500 | 4.415121 | 0.850403 | 1.682690 | 0.185431 |
+| 5,000 | 4.437505 | 0.935405 | 1.557205 | 0.224940 |
+| 10,000 | 4.516463 | 1.019252 | 1.446898 | 0.260107 |
+
+The final 22,667 score outputs have passed the same row-count, finite-value and exact-hash checks. Final captions, three judge passes, complete tier-A summary, checkpoint returns and overall experiment analysis remain pending.
+
 
 ## Log
 
