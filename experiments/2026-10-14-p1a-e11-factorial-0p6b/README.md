@@ -171,6 +171,19 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
+### Verified checkpoint returns and N-dist milestone summaries, 2026-10-16 22:55 UTC
+
+The original X-dist seed42 and N-dist seed42 CPU closeouts completed with `passed` / exit 0 at 22:49:43 and 22:47:43 UTC respectively. X-dist returned 45 files / 19,133,463,436 bytes; N-dist returned 50 files / 15,540,555,541 bytes. Both cover the original five checkpoints (1000, 2500, 5000, 10000, 22667) without optimizer. Original upload plus full Azure blob readback took 3552.400 and 2903.316 seconds respectively. Independent checks matched the original return records to every inventory path, SHA256, byte size and current NAS modification time, the original collect manifests, and the clean frozen training source. Completion hashes are `61ada57b52d5c78a4ffc6a912a586b49bbfc4217dd2cc64d4bc402a4e16de382` and `3810dde4cfc529ba3dbefe3647e0134c726daed032670fb7abd64fea1ffa7232`. The two CPU PIDs have exited and are excluded from future polling. There was no repeated upload, collect or training. Original return records are `results/{x-dist,n-dist}-s42/checkpoints.json`, with public completion/return receipts and independent audits under each `setup/evidence/post-train-<name>-a01/return-complete/`. Full optimizer/RNG state presence was verified; those state bytes were not included in this no-optimizer return audit.
+
+Nine additional original GPU score jobs reached passed/phase-completed/exit0/child0: N-dist seed42 milestones 2500 and 10000; N-dist seed43 final scores and all four milestones; N-none seed42 final scores and milestone 2500. All 81 original public worker/output files were transferred with exact hashes. Every output retains all 1000 COCO and 256 ReCap rows with finite numerical values. These nine jobs are excluded from native polling, bringing the recorded score terminals to 17. Their raw evidence is in the corresponding `setup/evidence/post-eval-<name>-scores-a01/` or `post-eval-<name>-milestone-<step>-a01/` directories. Final scores remain pending complete captions and the three original judge passes before final collection.
+
+Both N-dist groups now have all four milestone scores. Two new identity-bound CPU controllers were invoked exactly once at 22:54:24 UTC: seed42 PID843604 and seed43 PID843605. They used the unchanged original `eval_stats.py summarize` and `experiments.collect` with their original frozen evaluation sources and independent results directories. Both completed at 22:54:43–44 with passed/exit0, all four summaries and collects, zero GPU reruns and zero judge calls. These controllers are consumed and must not be invoked or polled again. Their 98 public result/control files (1,482,516 stored bytes) passed SSH transfer hashes and original collect decompression/hash validation. Results are `results/n-dist-s{42,43}-{1000,2500,5000,10000}/`; receipts and validation are `setup/evidence/post-eval-n-dist-s{42,43}-milestones-closeout-a01/`.
+
+To retain headroom under the unchanged 25 MiB experiment cap, six previously verified X-dist seed42 duplicate checkpoint-state/tokenizer files (6,436,155 stored bytes) are indexed in `results/x-dist-s42/retained-artifacts.json`. Their full original compressed and decompressed bytes were checked before retention outside Git; both NAS originals and local copies remain, and the full-precision run-root trainer state remains committed. No source data was deleted or recollected.
+
+At the 22:51–52 observations, seven original training runs were terminal and the remaining three were active (X-dist43 step 21595, X-none43 step 21000, X-sig43 step 22437, each of 22667). Thirteen submitted evaluations remained nonterminal, including all five captions jobs; no three-pass judge had been started. Five train-return closeouts remained active, including the original X-sig42/X-none42 byte verification and their consumed evaluation-release waiters. PR50 remains running. PR51 still requires the X-sig43 final and the original full parent validation; no PR51 job exists. Original protocol, approved core, frozen sources and labels remain unchanged.
+
+
 ### Verified score outputs and N-dist43 evaluation release, 2026-10-16 22:24 UTC
 
 X-dist seed42's original final-score worker and all four milestone-score workers completed with `passed`, phase `completed`, exit 0 and child exit 0. Final scores ended at 22:17:24 UTC; milestone 1000/10000 at 22:19:16 and 2500/5000 at 22:19:40. Each output contains the original 1,000 COCO rows and 256 ReCap rows, with finite numerical values. All five workers' original public artifact hashes and all fifteen score-output file hashes were independently verified. At the 22:19 native snapshot, final/1000/10000 were finished; 2500/5000 still showed running immediately before their completion receipts appeared. All five wrapper-terminal jobs have left native polling. Captions had verified inputs but no completion at that observation, so final CAPEval, its three judge passes and the final tier-A summary remain pending.
@@ -354,6 +367,22 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
 
 ## Results
+
+Additional descriptive milestone results, 2026-10-16 22:55 UTC. Each row is one original run; the complete original bootstrap intervals and blank/gray/text-only gaps remain in its `tier_a.json`. No final cross-arm scientific conclusion is drawn here.
+
+| Arm / seed | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| N-dist / 42 | 1000 | 4.737878 | 0.275375 | 1.917415 | 0.042777 |
+| N-dist / 42 | 2500 | 4.728282 | 0.472672 | 1.714552 | 0.114727 |
+| N-dist / 42 | 5000 | 4.759900 | 0.581091 | 1.588033 | 0.164806 |
+| N-dist / 42 | 10000 | 4.807917 | 0.674691 | 1.476526 | 0.210948 |
+| N-dist / 43 | 1000 | 4.664271 | 0.285529 | 1.911785 | 0.044718 |
+| N-dist / 43 | 2500 | 4.660879 | 0.456560 | 1.714730 | 0.114164 |
+| N-dist / 43 | 5000 | 4.773033 | 0.596920 | 1.588271 | 0.170868 |
+| N-dist / 43 | 10000 | 4.789017 | 0.693479 | 1.477760 | 0.212776 |
+
+X-dist42 and N-dist42 now have verified original Azure checkpoint returns. All final caption/judge summaries, remaining returns, W&B terminal checks and the original experiment-level comparisons remain incomplete.
+
 
 Partial technical results, 2026-10-16 22:24 UTC: the four X-dist seed42 milestone score evaluations, original summaries and collects are complete. Each uses COCO-1000 and ReCap-256. These are single-run descriptive results; no cross-arm scientific decision is made before both original seeds and all required evaluations are complete. Original paired-bootstrap intervals are in each `tier_a.json`.
 
