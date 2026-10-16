@@ -23,7 +23,8 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 4 train jobs x 4 GPUs x 20-30 min each, about 6 GPU-hours at most (most of it start-up)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 5020fb286d926cd0, arm: resumed, kind: train}
+  - {id: 5bec68137d796aa6, arm: straight, kind: train}
+  - {id: eb16749b077d80bc, arm: resumed, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -163,19 +164,35 @@ and [resumed-first](setup/evidence/smoke4-resumed-first-a02/worker/completion.js
 receipts, full-precision training traces and complete checkpoint state inventories
 are archived with original hashes.
 
-This is **four completed segments of six**, not a completed Smoke4. The new
-[resumed-kill controller](setup/controllers/a02/small-vlm-submit-smoke4-resumed-kill-a02.py)
-was reviewed and invoked once at approximately 12:20 UTC. After its full
-predecessor checkpoint hash validation completed, it submitted **`5020fb286d926cd0`**
-at **12:44:10 UTC**, trial `303738016`; the [submission receipt](setup/evidence/smoke4-resumed-kill-a02/submission.json)
-binds the unchanged a02 source and manifest. At [12:49:48 UTC](setup/evidence/smoke4-resumed-kill-a02/native-status-20261016T1249Z.json)
-the platform reported running/status 8 and the worker had `start.json`; no new
-training step or successful kill receipt had been observed. The controller has
-exited after successful submission and must never be rerun. The final segment
-requires actual kill proof, unchanged checkpoint-100 and the passed straight200
-result; it has not been submitted. Original comparison, collection and checkpoint returns remain
-outstanding. Each new worker verifies its own local data; no cross-container
-cache reuse is assumed.
+The resumed-kill controller submitted **`5020fb286d926cd0`** at **12:44:10 UTC**,
+trial `303738016`. It completed **as intentionally killed at 14:48:12 UTC**:
+the actual first new step was **101**, progress reached **130** with **30 new
+numeric loss rows**, and SIGTERM targeted its own child process group `1991`.
+The child exited `-15`; the wrapper completed with `killed_as_requested` / exit 0.
+[Completion](setup/evidence/smoke4-resumed-kill-a02/worker/completion.json),
+[kill proof](setup/evidence/smoke4-resumed-kill-a02/worker/kill-request.json),
+[training result](setup/evidence/smoke4-resumed-kill-a02/worker/training-result.json)
+and [validation](setup/evidence/smoke4-resumed-kill-a02/kill-validation-20261016T1450Z.json)
+bind the actual job and unchanged checkpoint-100 inventory. All 24 completion
+artifact hashes were verified, including preserved prior-run metadata. The 16
+flat public worker files are archived; original logs use deterministic gzip with
+the decompressed bytes and hashes preserved. Native finished/status 4 was
+observed at 14:48:49 UTC. This job and its controller are terminal and must not
+be rerun.
+
+This is **five completed segments of six**, not a completed Smoke4. The new
+[final controller](setup/controllers/a02/small-vlm-submit-smoke4-resumed-final-a02.py)
+was [reviewed](setup/evidence/smoke4-resumed-final-a02-controller-review.json) and
+[invoked once at 14:52:41 UTC](setup/evidence/smoke4-resumed-final-a02/controller-invoked.json).
+At [14:53:31 UTC](setup/evidence/smoke4-resumed-final-a02/controller-observation-20261016T1453Z.json),
+PID `3732851` was reading checkpoint-100 during full prerequisite hash validation;
+**no submission receipt or final native job existed yet**. Do not invoke this
+controller again. It must verify the actual kill proof, unchanged checkpoint-100,
+passed straight200, frozen source and original STOP guards before its create-only
+submission. The final invocation resumes from 100 to 200 with first new step 101,
+using the unchanged four-H100 resources and original scientific parameters.
+Original comparison, collection and checkpoint returns remain outstanding. Each
+new worker verifies its own local data; no cross-container cache reuse is assumed.
 
 ## Expected outputs
 
@@ -200,6 +217,10 @@ A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it
 Filled at the results stage: `check_resume.py`'s checks and metrics, the step part 2 was killed at, and the upload sizes and times.
 
 ## Log
+
+- 2026-10-16 14:52:41 UTC: reviewed and invoked the new final controller once, SHA256 `520bc003e7a2cc8b5f9e007434d2a2b73defff67b4569d448f379840af14b79d`, detached PID `3732851`. At 14:53:31 UTC it was validating full predecessor checkpoint hashes with no submission attempt or job receipt yet. The final manifest remains `f9f8dc412be00a80f8ffcf70986f075346ac7fbe589e0a194cf3929bb779b917`; original resources, source, STOP guards, numerical thresholds and create-only submission are retained. Preparation is not submission; never rerun this consumed controller.
+
+- 2026-10-16 14:48:12 UTC: resumed-kill job `5020fb286d926cd0` completed `killed_as_requested` / wrapper exit 0, child exit `-15`. Actual first new step 101, progress 130 and 30 new numeric loss rows preceded SIGTERM to its own PGID 1991. Completion SHA256 `a9977f2496eb42f2fa2617f4e3f3d0aac113c1ddffee084aab3b60326265185d`; kill-request `4f8bf296194c470e1221cb8261d894879ec9463b7f36ffcf46ca1fcfe6196cf4`; training-result `2e273f355ca0c16682522fabe53668fa1555f6110b620764ec5bdeb3044b607f`. The checkpoint-100 inventory matches resumed-first100. All 24 artifact hashes were verified; public worker files and byte-preserving compressed original logs are archived. Native finished/status 4 at 14:48:49 UTC. Five of six prescribed segments are complete; final resume, original checker, collection and checkpoint returns remain pending.
 
 - 2026-10-16 12:44:10 UTC: the already-invoked kill controller finished predecessor validation and submitted `smoke4-resumed-kill-a02` as job `5020fb286d926cd0` / trial `303738016`. Submission SHA256 `bd2c038dcaa7b116d7e06de9846b25d71effc471e0e884bb7a91f41438a98a2d`; original manifest SHA256 `ff8533f24fd69fc9bfbe9f39b95aad95f94b11e2604e76583fab1285e309508e`. Native running/status8 and worker start were observed at 12:49:48 UTC. Submission is not evidence of a completed kill or resume; final segment, original comparison, collection and checkpoint returns remain pending.
 
