@@ -25,6 +25,7 @@ gpu_budget: 4 train jobs x 4 GPUs x 20-30 min each, about 6 GPU-hours at most (m
 jobs:
   - {id: 5bec68137d796aa6, arm: straight, kind: train}
   - {id: eb16749b077d80bc, arm: resumed, kind: train}
+  - {id: e9075da951da25a4, arm: resumed, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -184,15 +185,19 @@ This is **five completed segments of six**, not a completed Smoke4. The new
 [final controller](setup/controllers/a02/small-vlm-submit-smoke4-resumed-final-a02.py)
 was [reviewed](setup/evidence/smoke4-resumed-final-a02-controller-review.json) and
 [invoked once at 14:52:41 UTC](setup/evidence/smoke4-resumed-final-a02/controller-invoked.json).
-At [14:53:31 UTC](setup/evidence/smoke4-resumed-final-a02/controller-observation-20261016T1453Z.json),
-PID `3732851` was reading checkpoint-100 during full prerequisite hash validation;
-**no submission receipt or final native job existed yet**. Do not invoke this
-controller again. It must verify the actual kill proof, unchanged checkpoint-100,
-passed straight200, frozen source and original STOP guards before its create-only
-submission. The final invocation resumes from 100 to 200 with first new step 101,
+After its full prerequisite checkpoint hash validation, it **submitted at
+15:33:50 UTC** as **`e9075da951da25a4`**, trial `303740532`. The original
+[submission receipt](setup/evidence/smoke4-resumed-final-a02/submission.json) and
+[submission attempt](setup/evidence/smoke4-resumed-final-a02/submission-attempt.json)
+bind the actual passed checks, witnessed kill, unchanged checkpoint-100,
+straight200 and immutable source. At [15:34:56 UTC](setup/evidence/smoke4-resumed-final-a02/native-status-20261016T1535Z.json)
+the native platform reported **queued/status 3**, with no worker receipt yet.
+The controller has exited after successful submission and must never be invoked
+again. The final invocation resumes from 100 to 200 with first new step 101,
 using the unchanged four-H100 resources and original scientific parameters.
-Original comparison, collection and checkpoint returns remain outstanding. Each
-new worker verifies its own local data; no cross-container cache reuse is assumed.
+Submission is not evidence of resumed training or a passed comparison. Original
+comparison, collection and checkpoint returns remain outstanding. Each new
+worker verifies its own local data; no cross-container cache reuse is assumed.
 
 ## Expected outputs
 
@@ -217,6 +222,8 @@ A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it
 Filled at the results stage: `check_resume.py`'s checks and metrics, the step part 2 was killed at, and the upload sizes and times.
 
 ## Log
+
+- 2026-10-16 15:33:50 UTC: the already-invoked final controller completed full prerequisite validation and submitted `smoke4-resumed-final-a02` exactly once as job `e9075da951da25a4` / trial `303740532`. Submission SHA256 `dcfa406b0caee223e59bd05ea5247079e934be6041856d673cd43d7c28c747df`; attempt SHA256 `215a60d5f62368617db56a5448bf0179ab9f087231925147e60e46baaccc8649`. At 15:34:56 UTC native status was queued/3 with no worker receipt. Source, manifest, original 100→200 resume, resources, numeric thresholds and STOP guards are unchanged. The controller exited and is consumed; final training/checker, collection and checkpoint returns remain pending.
 
 - 2026-10-16 14:52:41 UTC: reviewed and invoked the new final controller once, SHA256 `520bc003e7a2cc8b5f9e007434d2a2b73defff67b4569d448f379840af14b79d`, detached PID `3732851`. At 14:53:31 UTC it was validating full predecessor checkpoint hashes with no submission attempt or job receipt yet. The final manifest remains `f9f8dc412be00a80f8ffcf70986f075346ac7fbe589e0a194cf3929bb779b917`; original resources, source, STOP guards, numerical thresholds and create-only submission are retained. Preparation is not submission; never rerun this consumed controller.
 
