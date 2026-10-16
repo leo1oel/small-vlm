@@ -1,0 +1,104 @@
+{
+  "collect_manifest_sha256": {
+    "resumed": "5f3eac844ce188a862de2480418da33b5a4186eb943b0f4b1f4f39673dd58a8a",
+    "straight": "f9c273c8144d6f60a0e156f96e4a5bc6174c2468a8df7cb66e6ea2d81b628a8b"
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke4-a02",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr43-a02b"
+      ],
+      "exit_code": 0,
+      "label": "clone",
+      "seconds": 3.5259649753570557
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "66f28f1b422a778b33faa98cfbe104203faf7d62"
+      ],
+      "exit_code": 0,
+      "label": "checkout",
+      "seconds": 12.689801216125488
+    },
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "devtools/experiments.py",
+        "collect",
+        "2026-10-14-seed-smoke-resume",
+        "straight",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/straight/control/fp32/full",
+        "--into",
+        "train"
+      ],
+      "exit_code": 0,
+      "label": "collect-straight",
+      "seconds": 2.974870443344116
+    },
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "devtools/experiments.py",
+        "collect",
+        "2026-10-14-seed-smoke-resume",
+        "resumed",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/resumed/control/fp32/full",
+        "--into",
+        "train"
+      ],
+      "exit_code": 0,
+      "label": "collect-resumed",
+      "seconds": 2.823185682296753
+    },
+    {
+      "command": [
+        "bash",
+        "-c",
+        "source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && exec /home/tiger/.local/bin/uv run --no-sync python devtools/checkpoint_return.py upload 2026-10-14-seed-smoke-resume straight /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/straight/control/fp32/full"
+      ],
+      "exit_code": 0,
+      "label": "return-straight",
+      "seconds": 491.92401576042175
+    },
+    {
+      "command": [
+        "bash",
+        "-c",
+        "source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && exec /home/tiger/.local/bin/uv run --no-sync python devtools/checkpoint_return.py upload 2026-10-14-seed-smoke-resume resumed /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/resumed/control/fp32/full --step 100 --optimizer"
+      ],
+      "exit_code": 0,
+      "label": "return-resumed",
+      "seconds": 3189.520222902298
+    }
+  ],
+  "ended_epoch": 1792177041.013035,
+  "exit_code": 0,
+  "resume_sha256": "8c2d12b881e62791076716f35f61938ff91527e48078fbd4a1e764e73ccc4336",
+  "returned": {
+    "resumed": {
+      "bytes": 18591778780,
+      "files": 42,
+      "record_sha256": "b62aa2f46d741760aefa7758e32e275bab417f2f19694df4771eb5955546720c"
+    },
+    "straight": {
+      "bytes": 3108384566,
+      "files": 10,
+      "record_sha256": "de5f50034ec2b75e8d82d076ab4906326ebd3f34719af8f2697aad72fb0cbf7c"
+    }
+  },
+  "status": "passed"
+}

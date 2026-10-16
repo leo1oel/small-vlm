@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-smoke-resume
 title: "[P0-X] Smoke 4: a run stopped, killed mid-segment and resubmitted on the seed cluster resumes exactly, and its checkpoints return"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -27,12 +27,14 @@ jobs:
   - {id: eb16749b077d80bc, arm: resumed, kind: train}
   - {id: e9075da951da25a4, arm: resumed, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "PASS: exact step/data-position replay after kill; original loss/gradient bounds pass; straight 200 and resumed 100/200 checkpoints returned with all 52 blobs verified."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs:
+    straight: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b76bcc7dd7e7be6a
+    resumed: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/112481a8522051a1
   report:
 ---
 
@@ -200,8 +202,8 @@ and [training result](setup/evidence/smoke4-resumed-final-a02/worker/training-re
 are archived; all 29 completion artifact hashes were verified, including prior
 run metadata. Native finished/status 4 was observed at 17:47:24 UTC.
 
-**All six segments are complete and the original numerical/data-position
-checker passed. Collection is complete; Smoke4 is still awaiting verified Azure returns.**
+**Smoke4 passed. All six segments are complete, the original numerical/data-position
+checker passed, collection is complete, and both Azure returns finished with every blob verified.**
 The original [comparison](setup/evidence/smoke4-resumed-final-a02/worker/resume.json)
 passes every check: steps 1–200 once and in order, finite loss/gradients, identical
 per-step sample/token positions and the killed segment's 30 steps beginning at
@@ -220,8 +222,11 @@ checkpoint-200 with optimizer, scheduler, RNG and Energon state. Returned file
 names, sizes and SHA256 values must match the original checkpoint inventories.
 The first CPU closeout stopped at the results checkout after the 60-second git timeout, before any collect or upload; its [failure](setup/evidence/smoke4-closeout-a02/completion.json) and partial checkout are preserved. The controller is consumed. A separately [reviewed CPU successor](setup/evidence/smoke4-closeout-a02b-review.json) changes only the checkout timeout to 600 seconds and uses new results/output directories, while retaining the original guards and tools. It was [invoked once at 17:55:33 UTC](setup/evidence/smoke4-closeout-a02b/invocation.json), PID `642457`, and is also consumed. If checkout times out again, no further blind retry is allowed.
 The successor completed checkout in 12.69 seconds and both original collect
-commands (straight: 2.97 seconds; resumed: 2.82 seconds). At 17:59:35 UTC it was
-returning straight checkpoint-200; no final return receipt was available yet.
+commands (straight: 2.97 seconds; resumed: 2.82 seconds). It completed both returns
+and wrote its [passed completion](setup/evidence/smoke4-closeout-a02b/completion.json)
+at **18:57:21 UTC**. Straight returned in **491.924 seconds**, resumed in
+**3189.520 seconds**, including the original size/SHA256 read-back checks.
+The process has exited; neither closeout controller may be invoked again.
 The [collected files and public phase receipts](setup/evidence/smoke4-closeout-a02b/transfer-manifest-20261016T1800Z.json)
 were transferred with matching hashes. All Smoke4 training jobs and training submission controllers are terminal/consumed;
 no training or evaluation was rerun for this closeout.
@@ -246,12 +251,54 @@ A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it
 
 ## Results
 
-The original resume comparison and both original collection commands passed with
-the evidence above. Checkpoint return
-sizes, times and final experiment status remain pending the CPU closeout's
-actual completion and original Azure read-back records.
+**PASS:** on Merlin, the stopped and deliberately killed run resumed from checkpoint-100
+at step 101, completed step 200, and reproduced the uninterrupted run's exact
+per-step sample/token positions. The original numerical bounds all pass. The
+original collect and Azure return tools completed, including every returned
+blob's size and full-byte SHA256 read-back.
+
+| Original acceptance check | Observed result | Outcome |
+| --- | --- | --- |
+| Final history and finite values | Steps 1–200 exactly once, ordered; all losses/gradients finite | PASS |
+| Straight/resumed data position | Identical `samples_seen` and `num_input_tokens_seen` at every step | PASS |
+| Killed invocation replay | First step 101; 30 logged steps through 130; sample positions match | PASS |
+| Mean / max relative loss difference, steps 101–200 | 0.024345177456520446% / 0.05485929039672396%; limits 0.105% / 0.605% | PASS |
+| Mean relative gradient difference | 1.0876866198260422%; limit 3.158% | PASS |
+| Azure return verification | 52 files, 21,700,163,346 bytes, exact original checkpoint inventories | PASS |
+
+The [original checker output](results/resumed/resume.json), collected
+[straight provenance](results/straight/train/collected.json) and
+[resumed provenance](results/resumed/train/collected.json) retain the full-precision
+state and configuration used for these checks. Both
+[W&B runs are finished](setup/evidence/smoke4-wandb-20261016T1752Z.json).
+
+| Returned checkpoint | Optimizer and resume state | Files | Bytes | Return and verification time |
+| --- | --- | ---: | ---: | ---: |
+| [straight / 200](results/straight/checkpoints.json) | Excluded, as specified | 10 | 3,108,384,566 | 491.924 s |
+| [resumed / 100](results/resumed/checkpoints.json) | Included: optimizer, scheduler, RNG, Energon | 21 | 9,295,845,963 | 3189.520 s for both resumed checkpoints |
+| [resumed / 200](results/resumed/checkpoints.json) | Included: optimizer, scheduler, RNG, Energon | 21 | 9,295,932,817 | Included above |
+
+The [closeout completion](setup/evidence/smoke4-closeout-a02b/completion.json)
+(SHA256 `95a768cd050d9c671f8ea7174b922c0e7a3600bd4652c99d3acbc78ed435147d`)
+binds both original collect manifests, the unchanged resume checker output and
+both checkpoint return records. An
+[independent read-only archive validation](setup/evidence/smoke4-closeout-a02b/final-validation-20261016T1907Z.json)
+verified the eight transferred public files byte-for-byte, the exact original
+checkpoint file hashes and current NAS sizes, and both frozen launch checkouts.
+It did not repeat training, evaluation, collection or uploads.
+
+This is the approved four-H100 Merlin resume smoke with seed 42, GA 2,
+8000 tokens per rank and the full 22,667-step schedule horizon; the actual
+segments stop at 200. Five segments passed and the deliberate kill segment
+ended `killed_as_requested`. No scientific parameter, checker or threshold was
+changed. The earlier a01 parser failure and the CPU closeout's initial checkout
+timeout remain in the Log and evidence. All runs, checkpoints and partial
+checkouts remain retained until the captain confirms receipt. Results await
+captain review; this does not mark the PR merged or the full campaign complete.
 
 ## Log
+
+- 2026-10-16 18:57:21 UTC: CPU closeout a02b completed with status `passed` / exit 0. Both original collect commands and original checkpoint returns succeeded; straight 10 files / 3,108,384,566 bytes, resumed 42 files / 18,591,778,780 bytes, all original Azure size/SHA read-backs passed. The original checker and both W&B runs were already complete. Final records were independently validated and archived; status is `results`. All training and closeout controllers are consumed. Retain all run/checkpoint directories until captain acknowledgment.
 
 - 2026-10-16 17:55:33 UTC: invoked CPU closeout a02b once, SHA256 `9918a34d83f8b69041d2121580ce46ebaed48cdc431e3d11ae0056965ad7199e`, PID `642457`. Its read-only validation passed and pins the original closeout failure `33ed75b5d9a6babaa9e3e226d47b220aaf8aeb2edd27693363a11dd34e10e971`. The previous process exited and no git process or collected result existed; its partial checkout and index.lock remain untouched. The successor has a fresh clone/output and a 600-second checkout limit. This is CPU closeout recovery, with zero training submissions or retries.
 
