@@ -141,6 +141,15 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
+### N-dist seed43 training completed; separate closeout invoked (2026-10-16 21:49 UTC)
+
+N-dist seed43 (job `ac73e8d172e42d7f`, trial 303741522) completed at 2026-10-16T21:38:28.524014+00:00, with completed/exit0/child0 and native finished/status4 observed at 21:47:21 UTC. Its completion SHA256 is `cc432589b266c4315051bb2d5901364559872a250fa4fcf4c9eb4e2daba71111`. All fourteen original worker artifacts matched their recorded hashes. The full-precision trainer state contains exactly 22,667 ordered, finite loss/gradient rows; final loss is 1.4043095111846924, gradient norm 1.7054624557495117, samples 1280694, and input tokens 783823235. The fp32-master/bf16-compute contract and all five checkpoint markers (1000/2500/5000/10000/22667, world4) passed the original checks. Full optimizer/scheduler/RNG/Energon state remains present on NAS.
+
+The separate once-only CPU closeout was invoked at 2026-10-16T21:49:18.579317+00:00 (PID812201) after read-only validation. It is consumed. Full return-file byte verification, original train collect and all original Azure checkpoint returns remain pending. Its six original tier-A GPU evaluations are prepared with identical settings and a separate release controller, which has not been invoked at this source commit; it can release them only after the complete verification and collect receipts. No GPU evaluation or full experiment result is claimed here.
+
+At 21:47, the other seven training jobs remained native running with no completion. PR50 has 3/10 actual training completions, while PR51 still waits for both X-sig finals and complete parent verification. No PR51 job, scientific change, extra training or retry was introduced. Original core and all existing frozen clones remain unchanged. Evidence: `setup/evidence/post-train-n-dist-s43-a01/`.
+
+
 ### Both evaluation release controllers invoked once (2026-10-16 21:41 UTC)
 
 N-dist seed42's separate tier-A source is frozen at `61e55bc11b5cec9928b2a84e896ac2fb8d5457d2`. Source/manifests/core/clean validation passed with `training_ready: false`, and its single-use release controller was then invoked (PID810163). Like the X-dist controller (PID807531), it waits up to two hours for its own full checkpoint byte verification and original train collect before submitting its six original GPU evaluation jobs. The two CPU closeouts (PID801790 and PID809152) were still active in byte verification at 21:40:56 UTC, with no collect, return or completion receipt. No GPU evaluation is claimed as submitted from these waiting controllers; their actual submission receipts will determine that state. All four controllers are consumed and must not be re-run.
