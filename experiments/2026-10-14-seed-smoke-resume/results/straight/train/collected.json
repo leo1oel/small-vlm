@@ -1,0 +1,39 @@
+{
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/straight/control/fp32/full",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "collected": "2026-10-16T17:55:55+00:00",
+  "files": {
+    "actual-update-audit.jsonl.gz": {
+      "sha256": "c2596c7fa3d38668b4e2025af4a68c45dfd9433a61ed39e54992aace14bbcaa3",
+      "bytes": 432933
+    },
+    "env-freeze-5bec68137d796aa6.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-5bec68137d796aa6.txt": {
+      "sha256": "db60c2aacb16c6c373aba0e52b15a084781330c9e5a1a10f7816782b19b9995a",
+      "bytes": 206
+    },
+    "precision-contract.json": {
+      "sha256": "d0c8f8c9510b3e2d1aac3da30209314da151d061ae55bf49f46dfe70a105f464",
+      "bytes": 260
+    },
+    "source-sha256-5bec68137d796aa6.txt": {
+      "sha256": "0f095cab6033cabbd63e8732f6663923bff3e5c0721b2eb39fb39766197563de",
+      "bytes": 771
+    },
+    "hydra/.hydra/config.yaml": {
+      "sha256": "f4199e903dd6cbd17cdc6bc21cd917791ee75ce4b5fe2931ea2abe668a56d0c5",
+      "bytes": 14237
+    },
+    "hydra/.hydra/hydra.yaml": {
+      "sha256": "4b383eee177ac27c9be453ad51bdf9e4d455f86be656c01f5f74d198d29cb0f2",
+      "bytes": 5045
+    },
+    "hydra/.hydra/overrides.yaml": {
+      "sha256": "2a889346914acf34a41bca8b59d6a3848f9df5a914ea75267693dd8938521d7e",
+      "bytes": 342
+    }
+  }
+}

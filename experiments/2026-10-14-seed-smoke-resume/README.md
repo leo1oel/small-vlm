@@ -181,7 +181,7 @@ the decompressed bytes and hashes preserved. Native finished/status 4 was
 observed at 14:48:49 UTC. This job and its controller are terminal and must not
 be rerun.
 
-This is **five completed segments of six**, not a completed Smoke4. The new
+The new
 [final controller](setup/controllers/a02/small-vlm-submit-smoke4-resumed-final-a02.py)
 was [reviewed](setup/evidence/smoke4-resumed-final-a02-controller-review.json) and
 [invoked once at 14:52:41 UTC](setup/evidence/smoke4-resumed-final-a02/controller-invoked.json).
@@ -193,11 +193,38 @@ bind the actual passed checks, witnessed kill, unchanged checkpoint-100,
 straight200 and immutable source. At [15:34:56 UTC](setup/evidence/smoke4-resumed-final-a02/native-status-20261016T1535Z.json)
 the native platform reported **queued/status 3**, with no worker receipt yet.
 The controller has exited after successful submission and must never be invoked
-again. The final invocation resumes from 100 to 200 with first new step 101,
-using the unchanged four-H100 resources and original scientific parameters.
-Submission is not evidence of resumed training or a passed comparison. Original
-comparison, collection and checkpoint returns remain outstanding. Each new
-worker verifies its own local data; no cross-container cache reuse is assumed.
+again. The final invocation subsequently **passed at 17:37:50 UTC**, resuming
+from 100 to 200 with first new step 101, world size four and the original
+scientific parameters. Its [completion](setup/evidence/smoke4-resumed-final-a02/worker/completion.json)
+and [training result](setup/evidence/smoke4-resumed-final-a02/worker/training-result.json)
+are archived; all 29 completion artifact hashes were verified, including prior
+run metadata. Native finished/status 4 was observed at 17:47:24 UTC.
+
+**All six segments are complete and the original numerical/data-position
+checker passed. Smoke4 is still awaiting collection and verified Azure returns.**
+The original [comparison](setup/evidence/smoke4-resumed-final-a02/worker/resume.json)
+passes every check: steps 1–200 once and in order, finite loss/gradients, identical
+per-step sample/token positions and the killed segment's 30 steps beginning at
+101. Mean relative loss difference is **0.024345177456520446%** (limit 0.105%),
+maximum **0.05485929039672396%** (limit 0.605%), and mean gradient difference
+**1.0876866198260422%** (limit 3.158%). No threshold or checker changed.
+Both [W&B runs](setup/evidence/smoke4-wandb-20261016T1752Z.json) are verified
+finished. Each worker verified its own complete local data corpus.
+
+The [CPU closeout controller](setup/controllers/a02/small-vlm-closeout-smoke4-a02.py)
+was [reviewed](setup/evidence/smoke4-closeout-a02-review.json), passed read-only
+prevalidation and was [invoked exactly once at 17:52:07 UTC](setup/evidence/smoke4-closeout-a02/invocation.json).
+It uses a separate results checkout and the unchanged original collect/upload
+tools: straight checkpoint-200 without optimizer, resumed checkpoint-100 and
+checkpoint-200 with optimizer, scheduler, RNG and Energon state. Returned file
+names, sizes and SHA256 values must match the original checkpoint inventories.
+The first CPU closeout stopped at the results checkout after the 60-second git timeout, before any collect or upload; its [failure](setup/evidence/smoke4-closeout-a02/completion.json) and partial checkout are preserved. The controller is consumed. A separately [reviewed CPU successor](setup/evidence/smoke4-closeout-a02b-review.json) changes only the checkout timeout to 600 seconds and uses new results/output directories, while retaining the original guards and tools. It was [invoked once at 17:55:33 UTC](setup/evidence/smoke4-closeout-a02b/invocation.json), PID `642457`, and is also consumed. If checkout times out again, no further blind retry is allowed.
+The successor completed checkout in 12.69 seconds and both original collect
+commands (straight: 2.97 seconds; resumed: 2.82 seconds). At 17:59:35 UTC it was
+returning straight checkpoint-200; no final return receipt was available yet.
+The [collected files and public phase receipts](setup/evidence/smoke4-closeout-a02b/transfer-manifest-20261016T1800Z.json)
+were transferred with matching hashes. All Smoke4 training jobs and training submission controllers are terminal/consumed;
+no training or evaluation was rerun for this closeout.
 
 ## Expected outputs
 
@@ -219,9 +246,16 @@ A failure of check 2 or 3 blocks long campaign runs on the seed cluster until it
 
 ## Results
 
-Filled at the results stage: `check_resume.py`'s checks and metrics, the step part 2 was killed at, and the upload sizes and times.
+The original resume comparison and both original collection commands passed with
+the evidence above. Checkpoint return
+sizes, times and final experiment status remain pending the CPU closeout's
+actual completion and original Azure read-back records.
 
 ## Log
+
+- 2026-10-16 17:55:33 UTC: invoked CPU closeout a02b once, SHA256 `9918a34d83f8b69041d2121580ce46ebaed48cdc431e3d11ae0056965ad7199e`, PID `642457`. Its read-only validation passed and pins the original closeout failure `33ed75b5d9a6babaa9e3e226d47b220aaf8aeb2edd27693363a11dd34e10e971`. The previous process exited and no git process or collected result existed; its partial checkout and index.lock remain untouched. The successor has a fresh clone/output and a 600-second checkout limit. This is CPU closeout recovery, with zero training submissions or retries.
+
+- 2026-10-16 17:52:07 UTC: after final job `e9075da951da25a4` passed at 17:37:50 UTC and all 29 public artifact hashes were checked, invoked the reviewed CPU closeout once (PID `638260`; controller SHA256 `bbfe86e5902f4e3a9e19ca3abd5c357c2dba7ea8350027c059457e94b879c142`). Original checker SHA256 `8c2d12b881e62791076716f35f61938ff91527e48078fbd4a1e764e73ccc4336` passes every numerical and data-position check; final completion SHA256 `19732c9e900e3696de96781fd497a7745aa83f92a0e7e0fef5a4505e5b704b20`. Both W&B runs are finished. Collection/returns remain pending; labels and overall running status are retained. Do not poll the now-terminal final training job or invoke any consumed controller again.
 
 - 2026-10-16 15:33:50 UTC: the already-invoked final controller completed full prerequisite validation and submitted `smoke4-resumed-final-a02` exactly once as job `e9075da951da25a4` / trial `303740532`. Submission SHA256 `dcfa406b0caee223e59bd05ea5247079e934be6041856d673cd43d7c28c747df`; attempt SHA256 `215a60d5f62368617db56a5448bf0179ab9f087231925147e60e46baaccc8649`. At 15:34:56 UTC native status was queued/3 with no worker receipt. Source, manifest, original 100→200 resume, resources, numeric thresholds and STOP guards are unchanged. The controller exited and is consumed; final training/checker, collection and checkpoint returns remain pending.
 
