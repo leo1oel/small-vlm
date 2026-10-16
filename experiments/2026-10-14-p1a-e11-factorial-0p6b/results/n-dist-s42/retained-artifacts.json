@@ -1,5 +1,5 @@
 {
-  "reason": "Original duplicate checkpoint states and tokenizer retained on NAS and in verified local copies under the unchanged 25 MiB experiment cap. Run-root full-precision state stays in Git; no NAS removal, collect or upload repeated.",
+  "reason": "Original full-precision run and checkpoint states and tokenizer retained on NAS and in verified local copies under the unchanged 25 MiB experiment cap. All original bytes and source hashes are preserved; no NAS removal, collect or upload repeated.",
   "files": [
     {
       "result_relative_path": "checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
@@ -54,6 +54,15 @@
       "sha256": "854afa524c8c12ec1c5eb942dc128c4477337c43faf7d235d43d45e98b4b4e8a",
       "original_bytes": 11422650,
       "original_sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "result_relative_path": "train/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2338Z/n-dist-s42/train/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/train/trainer_state.json.gz",
+      "bytes": 2398896,
+      "sha256": "68eec79e75659aef36ad0ecc36d74445c2f82cd6373444e44dec76f38d15bba1",
+      "original_bytes": 12751342,
+      "original_sha256": "ab3a36abd02a16bcbfd47d35ace99196816446dcced4ed911e30478f95fc2c8a"
     }
   ]
 }

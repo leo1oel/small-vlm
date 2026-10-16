@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "at": "2026-10-16T23:37:05.543262+00:00",
+  "file": {
+    "result_relative_path": "train/trainer_state.json.gz",
+    "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2338Z/n-dist-s42/train/trainer_state.json.gz",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/train/trainer_state.json.gz",
+    "bytes": 2398896,
+    "sha256": "68eec79e75659aef36ad0ecc36d74445c2f82cd6373444e44dec76f38d15bba1",
+    "original_bytes": 12751342,
+    "original_sha256": "ab3a36abd02a16bcbfd47d35ace99196816446dcced4ed911e30478f95fc2c8a"
+  },
+  "retained_copy_bytes_verified": true,
+  "original_collect_bytes_verified": true,
+  "nas_files_deleted": 0,
+  "collect_retries": 0,
+  "upload_retries": 0
+}

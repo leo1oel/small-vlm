@@ -183,6 +183,21 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 
 ## Run
 
+### X-sig42 and X-none42 scores and milestone closeout complete, 2026-10-16 23:37 UTC
+
+Ten original score workers (final22667 plus milestones1000/2500/5000/10000 for each group) are terminal passed/phase-completed/exit0/child0, with native finished4 observed at23:33–34 UTC. All90 original public worker/output files passed SHA256 transfer checks, original COCO1000/ReCap256 row counts and finite-value checks. Their raw outputs are archived in the corresponding `setup/evidence/post-eval-<name>-scores-a01/` and `post-eval-<name>-milestone-<step>-a01/` directories. No original GPU evaluation was repeated.
+
+Two new once-only CPU controllers validated the original frozen source `b0506857a3a69281c07dd5e15af4f7dba805b4f5`, approved core and all five original score receipts before running the original four-milestone `eval_stats.py summarize` and `experiments.collect`:
+
+- `x-sig-s42`: controller PID859214, invoked at 2026-10-16T23:35:53.619732+00:00; completed at 2026-10-16T23:36:12.448370+00:00, passed/exit0. Verification SHA `81f087ae7a5dc60bcf5518aeaa0aba67af3d2d56870258b69e52c146cb9783f5`.
+- `x-none-s42`: controller PID859215, invoked at 2026-10-16T23:35:53.621887+00:00; completed at 2026-10-16T23:36:11.857684+00:00, passed/exit0. Verification SHA `4ecca7876d58f802a24c3e77d1ebacf19a6895fa25363ec55b556858936904eb`.
+
+Both controllers are consumed and terminal; never invoke them again (including `--validate`), poll their PIDs, or repeat summaries/collects. Their98 original public result/control files (1,324,312 stored bytes) passed SSH hashes and original collect decompression hashes. Results and confidence intervals are in `results/x-{sig,none}-s42-{1000,2500,5000,10000}/`; controller evidence is in `setup/evidence/post-eval-<name>-milestones-closeout-a01/`. Zero GPU reruns and zero judge calls.
+
+All35 original score workers observed so far are now terminal, and seven groups have their original milestone summaries/collects. Only seven submitted caption jobs remained nonterminal at23:33–34; all had verified301-file inputs and no output/completion receipt. They alone remain in the current GPU monitor until actual new seed43 submission receipts appear. All original training jobs are terminal and excluded. Five train-return CPU closeouts remain active; the three seed43 release controllers are consumed and still wait for their own verification/collect. PR51 remains unsubmitted because X-sig43 required parent file verification was not yet complete at23:33. No three-pass judge has started.
+
+To stay within the unchanged25MiB experiment cap, the previously verified N-dist42 run-root full-precision state (2,398,896 compressed bytes) is also retained in its original NAS result and a complete local copy under `/tmp/small-vlm-pr50-retained-results-20261016T2338Z/n-dist-s42/`. `results/n-dist-s42/retained-artifacts.json` now indexes all seven retained state/tokenizer files, with original source, size and SHA256; the original collect manifest remains in Git. Original compressed and decompressed hashes were rechecked before retaining the copy. No NAS file was removed and no collect/upload was repeated.
+
 ### All original training completed; N-none returns verified, 2026-10-16 23:25 UTC
 
 All ten original factorial training runs now have actual completed/phase-completed/exit0/child0 receipts. The final run, X-none seed43, ended at 23:13:51.851798 UTC and was native finished4 at 23:23:24 UTC. Its original 22,667 loss/gradient rows are ordered, unique and finite; final loss/gradient are 1.468982219696045 / 1.6942975521087646, samples 1,280,694 and input tokens 783,823,235. The original fp32-master/bf16-autocast contract, five checkpoint global-step/world4 markers and optimizer/scheduler/RNG/Energon presence passed. All 14 original public worker artifact hashes and 16 transferred originals passed validation. No original training job remains in native polling, and none was resubmitted. Completion SHA: `244f420e142d26f18ee8808b86b8be41740940e045975c7e51aa6ce62a946676`.
@@ -406,6 +421,20 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
 
 ## Results
+
+Additional descriptive milestone results, 2026-10-16 23:37 UTC. Each row is one original run; complete original confidence intervals and other gaps remain in its `tier_a.json`. No cross-arm scientific conclusion is drawn.
+
+| Arm / seed | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| X-sig / 42 | 1000 | 4.242912 | 1.143138 | 1.816933 | 0.229502 |
+| X-sig / 42 | 2500 | 4.230277 | 1.408608 | 1.547033 | 0.442864 |
+| X-sig / 42 | 5000 | 4.239066 | 1.442680 | 1.417646 | 0.496662 |
+| X-sig / 42 | 10000 | 4.373392 | 1.461882 | 1.301704 | 0.551252 |
+| X-none / 42 | 1000 | 4.824904 | 0.009413 | 1.925537 | 0.004888 |
+| X-none / 42 | 2500 | 4.967253 | 0.073008 | 1.744012 | 0.012956 |
+| X-none / 42 | 5000 | 4.979986 | 0.079857 | 1.634794 | 0.021558 |
+| X-none / 42 | 10000 | 4.999315 | 0.197541 | 1.521136 | 0.064566 |
+
 
 Additional descriptive milestone results, 2026-10-16 23:09 UTC. Each row is one original run; original confidence intervals and other gaps remain in its `tier_a.json`. No cross-arm scientific conclusion is drawn.
 

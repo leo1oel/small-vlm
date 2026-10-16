@@ -1,0 +1,42 @@
+{
+  "files": {
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/checkpoint-sha256.txt": {
+      "bytes": 1097,
+      "sha256": "77e5fae223e792b160913837e0bd45175a64928605cf89e36defd1256a455a85"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/coco1000.json.gz": {
+      "bytes": 70446,
+      "sha256": "2ce0b251189e4adeb54cda1cf72b97386336320ce01e85ef64e10b3b90896414"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/collected.json": {
+      "bytes": 1391,
+      "sha256": "9d4bc0391e0d544f500022d08d6d87982dd0ec4c44abd211a6505d8de13df8cf"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/env-freeze-804d6ec93f4f97d2.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/env-torch-804d6ec93f4f97d2.txt": {
+      "bytes": 206,
+      "sha256": "7de0f9c2910a8c655e659e46b9126c508aea85172c1f7f2cfd28b4fefa6f097d"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/recap256.header.json": {
+      "bytes": 456,
+      "sha256": "88c98ca091bb12002dc6d43be5409ec64aea8920f54ec5cf916c9b1eed64e7c5"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/recap256.jsonl": {
+      "bytes": 81635,
+      "sha256": "0e794dd7de78f1e1613e9277be8ef791514c320ced306e80cea05e8e7e7d8811"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/tier_a.json": {
+      "bytes": 1880,
+      "sha256": "ca39479734f260d14c793efbe15e8215934ed70f362cce7c17fdc0fea0757780"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42-10000/timings-milestone.tsv": {
+      "bytes": 25,
+      "sha256": "1983faec80e1cb450c5324ad806a7eaa8e2d17bc0c20d6ddd25f152435e27e30"
+    }
+  },
+  "original_collect": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-none-s42-a01/devtools/experiments.py",
+  "status": "passed"
+}
