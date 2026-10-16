@@ -1,0 +1,9 @@
+{
+  "status": "started",
+  "script": "/tmp/small-vlm-mirror-recap-hdfs-a03.py",
+  "sha256": "c650b92c683f7ae2d19146499eea1ce70d491045d31c5703952fbea017c4b898",
+  "reserved_at": "2026-10-16T03:48:06.885616+00:00",
+  "pid": 2707273,
+  "log": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hdfs-mirror-a03-launch.log",
+  "started_at": "2026-10-16T03:48:06.898311+00:00"
+}

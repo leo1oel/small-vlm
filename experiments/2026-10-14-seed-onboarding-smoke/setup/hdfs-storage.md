@@ -65,4 +65,47 @@ Started 2026-10-15 18:32:05.604238 UTC, PID 2256117, with the new `.upload-a02` 
 
 At 18:48:08 UTC, a02 ended with failed status and wrapper exit 1. The upload log repeatedly reported `RpcChannel` connection timeouts and NameNode `FailoverFailedException` while querying destination metadata. The operator stopped only the verified owned HDFS upload process group (PID/PGID 2260808, parent 2256117); native child exit was -15, not a completed upload. Both processes were then confirmed gone. No source or partial destination was deleted. [Completion and stop evidence](evidence/hdfs-migration-20261015T1848Z/completion.json), [exact command/exit](evidence/hdfs-migration-20261015T1848Z/upload_shards.json), [connection log](evidence/hdfs-migration-20261015T1848Z/upload_shards.txt).
 
-The mirror is **not available**. This is the second transfer attempt affected by the same HDFS connection/failover problem; stop retries until external connectivity changes or an explicit reviewed recovery is available. Do not add a third blind attempt or start a second full source download into an unavailable destination. The canonical NAS data is retained. A question is pending in the operator chat about temporary reuse of the original NAS-to-local route versus waiting for HDFS; elapsed time is not an answer.
+At that point the mirror was **not available**. This was the second transfer attempt affected by the same HDFS connection/failover problem; retries stopped until an actual connectivity change and reviewed recovery. The operator subsequently chose to wait for HDFS, then explicitly requested a recovery check and continuation after complete data verification on October 16. The canonical NAS data is retained; no NAS-to-local training fallback is authorized.
+
+## October 16 recovery and retained-partial transfer
+
+At 03:39:38 UTC the native client successfully listed the dataset parent, created
+an isolated probe directory, uploaded 52 public bytes, and read those exact bytes
+back with matching SHA256. This is a bounded read/write recovery check, not a
+claim that the complete corpus is available. The [actual recovery receipt](evidence/hdfs-recovery-20261016T033938Z/hdfs-recovery-check-20261016T033938Z/completion.json)
+has SHA256 `69f8b87a2a9665dfdb89229b6c49f862ac2a9f6084829255610b81f36302f4c7`.
+
+The retained `.upload-a02` contains 985 canonical, size-matching candidate files
+(109,554,004,302 bytes). The other 1,131 files (465,581,404,000 bytes) need uploading
+from the original NAS corpus. Size matches are only reuse candidates: **all 2,116
+files still require complete HDFS readback and SHA256/size verification**. Partial
+`_COPYING_` files are excluded, and the old directory is preserved.
+
+Attempt a03 started at 03:48:07 UTC and stopped at 03:48:22 before copying any
+payload. Its absence guard rejected the native client's normal nonexistent-path
+response: exit 1, empty stdout and exactly `exit status 1\n` on stderr. The
+[failure receipt](evidence/hdfs-recovery-20261016T033938Z/hdfs-mirror-a03/completion.json)
+and [bounded diagnosis](evidence/hdfs-recovery-20261016T033938Z/hdfs-mirror-a03/existence-diagnosis.json)
+are retained. This is an adapter check failure, not evidence of a new NameNode
+outage. The a03 process exited; it was not restarted or edited.
+
+`mirror_recap_hdfs_a04.py` changes only the attempt identity and the absence
+guard: it accepts that exact native response while still rejecting existing
+destinations, RPC/failover diagnostics, and unexpected output. Five focused CPU
+cases passed in [guard validation](evidence/hdfs-recovery-20261016T033938Z/a04-absence-guard-validation.json).
+Script SHA256: `5c59be14a527766b5086ea1d29039c29db206ff01509b5a801522106381af4d0`.
+
+The [a04 launch receipt](evidence/hdfs-recovery-20261016T033938Z/hdfs-mirror-a04-launch.json)
+records the single launch at 03:50:10 UTC, PID 2708916, with zero GPUs.
+Durable state is `$VLM_SCRATCH/setup/hdfs-mirror-a04/`; the new destination is
+`.upload-a04`. It copies the old candidates without deleting them, uploads only
+the missing canonical files with native `put -t 16`, verifies every destination
+file, checks the exact inventory, publishes the marker and original receipt,
+atomically renames the directory, and reads the final marker/receipt back.
+There are no automatic retries and no concurrent download pipeline.
+
+This attempt is **running, not verified**. No new training job has been submitted.
+PR41/43 and subsequent PR50/51 continue to require actual mirror completion,
+new HDFS transport/source audit/immutable launch checkouts, and their original
+scientific gates. Completed GPU checks remain valid; no optional benchmark or
+duplicate precheck is added. All old attempts, data, runs and checkpoints remain.
