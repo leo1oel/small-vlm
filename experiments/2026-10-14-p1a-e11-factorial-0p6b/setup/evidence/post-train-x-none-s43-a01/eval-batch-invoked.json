@@ -1,0 +1,10 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "controller_sha256": "40e838c5cfbcbb7a4253da49bde18a2c220b97101fd9b8caa91c5fd0cbe3cefd",
+  "initial_status": "waiting_for_original_training_verification_and_collect",
+  "invoked_at_utc": "2026-10-16T23:28:12Z",
+  "launch_commit": "453c5bffa7f2a16b5aaac5cdf781fbbfb0992a1a",
+  "no_auto_retry": true,
+  "train_completion_sha256": "244f420e142d26f18ee8808b86b8be41740940e045975c7e51aa6ce62a946676",
+  "wait_seconds": 7200
+}
