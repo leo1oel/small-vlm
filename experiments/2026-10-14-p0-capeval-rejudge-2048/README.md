@@ -24,17 +24,11 @@ gpu_budget: 12 MIG jobs (tier-A scores and captions for 6 checkpoints, about 1-1
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
   - {id: 361089, arm: external-siglip2-2048, kind: eval}  # scores
-  - {id: 361090, arm: external-siglip2-2048, kind: eval}  # captions
-  - {id: 361091, arm: external-siglip2-2048, kind: judge}  # judge
-  - {id: 361092, arm: external-siglip2-2048, kind: eval}  # summary
   - {id: 361093, arm: control-fp32-2048, kind: eval}  # scores
   - {id: 361094, arm: control-fp32-2048, kind: eval}  # captions
   - {id: 361095, arm: control-fp32-2048, kind: judge}  # judge
   - {id: 361096, arm: control-fp32-2048, kind: eval}  # summary
   - {id: 361097, arm: conditional-fp32-2048, kind: eval}  # scores
-  - {id: 361098, arm: conditional-fp32-2048, kind: eval}  # captions
-  - {id: 361099, arm: conditional-fp32-2048, kind: judge}  # judge
-  - {id: 361100, arm: conditional-fp32-2048, kind: eval}  # summary
   - {id: 361101, arm: conditional-bf16-2048, kind: eval}  # scores
   - {id: 361102, arm: conditional-bf16-2048, kind: eval}  # captions
   - {id: 361103, arm: conditional-bf16-2048, kind: judge}  # judge
@@ -51,6 +45,12 @@ jobs:
   - {id: 361150, arm: control-fp32-1024, kind: judge}
   - {id: 361129, arm: direct-distill-2048, kind: judge}
   - {id: 361130, arm: conditional-fp32-1024, kind: judge}
+  - {id: 362549, arm: external-siglip2-2048, kind: eval}  # captions (resumes 361090)
+  - {id: 362550, arm: external-siglip2-2048, kind: judge}  # judge
+  - {id: 362551, arm: external-siglip2-2048, kind: eval}  # summary
+  - {id: 362552, arm: conditional-fp32-2048, kind: eval}  # captions (resumes 361098)
+  - {id: 362553, arm: conditional-fp32-2048, kind: judge}  # judge
+  - {id: 362554, arm: conditional-fp32-2048, kind: eval}  # summary
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -168,3 +168,5 @@ Filled at the results stage.
 - 2026-10-14: SMA-12 Approved in Linear; `sync` recorded commit 9f1627a; from a checkout at that commit `run.sh regenerate` submitted tier A for six checkpoints (361089-361112) and `run.sh rejudge` the three-pass judges of the four existing sets (361114-361117). The existing sets' caption stats: at the cap 60 / 55 (fp32 control / conditional, 1024) and 17 / 26 (direct CE / distill, 2048), matching the earlier counts.
 - 2026-10-14: judge jobs 361116 (direct-distill-2048) and 361117 (conditional-fp32-1024) failed on one Azure 408 timeout each during pass 1; resubmitted once from the approved checkout as 361129 and 361130, which resume the unfinished pass.
 - 2026-10-14: judge jobs 361114 (direct-ce-2048) and 361115 (control-fp32-1024) finished pass 1 and failed in pass 2 on one Azure 408 timeout each; resubmitted from the approved checkout as 361149 and 361150. `eval_capeval_judge.py` treats 408 as fatal instead of retrying it like 429 and 5xx; the fix goes to main separately (fm/svlm-p0-rejudge), since a code change here would need a new approval and only the retry policy is affected.
+- 2026-10-14: caption jobs 361090 (external-siglip2-2048, 214 of 300 captions) and 361098 (conditional-fp32-2048, 283 of 300) were cancelled together on node g024 at 22:26, inside their 4 h limit, so their judges 361091 and 361099 and summaries 361092 and 361100 never ran; those four were cancelled on 2026-10-16.
+- 2026-10-16: from a checkout whose code matches the approved commit (later commits touch only experiments/), the two caption jobs were resubmitted as 362549 and 362552 (the caption script resumes from the partial file), with judges 362550 and 362553 and summaries 362551 and 362554; control-fp32-2048, control-bf16-2048, conditional-bf16-2048 and external-arm-e-2048 finished and were collected.
