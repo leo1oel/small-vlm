@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-e11-factorial-0p6b
 title: "[P1a] E1.1 0.6B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -22,7 +22,8 @@ cluster: merlin
 output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 31bba3509d277822, arm: x-dist-s42, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -224,3 +225,30 @@ Filled at the results stage.
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
 
 - 2026-10-15: local command correction: added `--no-eval` to the training submission so `TRAIN` captures the raw parsable job id instead of the campaign's job-list output, and the existing explicit final and milestone evaluation commands remain the only evaluation submissions. No training settings or evaluation criteria changed.
+
+### Early formal launch: actual pilot submission, 2026-10-16 12:31 UTC
+
+The operator explicitly requested early formal submission while Smoke4 completes.
+The reviewed single pilot was submitted at **12:31:32 UTC**, native job
+**`31bba3509d277822`**, trial `303737907`, attempt
+`identity-smoke-x-dist-s42-a02`. The [submission receipt](setup/evidence/a02/identity-smoke-x-dist-s42-a02/submission.json)
+binds approved shared-FFN core `0b42da3877cccc7e6d3770793d2fc101b8dbf217`,
+immutable launch commit `fb3b2ae35aae53f126c5f9efc1674fff3934cb98`, exact original
+4-H100/one-worker resources and [the actual prelaunch gate](setup/evidence/a02/prelaunch-gate.json).
+At [12:32:17 UTC](setup/evidence/a02/identity-smoke-x-dist-s42-a02/native-status-20261016T1233Z.json)
+the platform reported queued/status 3; no worker receipt or training step existed.
+
+This one allocation performs the original identity diagnosis, four-step launch
+smokes for all five arms, and four-image X-dist evaluation/judging. Only actual
+passing receipts permit it to continue directly into X-dist seed42 full training
+(22,667 steps). The remaining nine original arm/seed pairs are prepared but
+**not submitted**; they require the actual `pilot-ready.json` and its verified
+evidence. No allocation waits for a prerequisite gate. Smoke4 remains incomplete;
+the operator's early launch authorization does not turn it into a scientific pass.
+The [pilot controller](setup/controllers/submit-pr50-pilot-a02.py) was consumed
+once and must never be rerun, including after an uncertain transport outcome.
+
+Original five arms, seeds 42/43, 4 GPUs per job, GA2, 8,000 tokens per rank,
+22,667-step horizon and original trainer/launcher remain unchanged. Every worker
+fully verifies its own NAS-to-node-local corpus. Existing a01 outputs and frozen
+checkout remain preserved; a01 training/release controllers are not reused.
