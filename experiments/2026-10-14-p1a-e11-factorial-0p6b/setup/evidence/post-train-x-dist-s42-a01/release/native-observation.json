@@ -1,0 +1,74 @@
+[
+  {
+    "at": "2026-10-16T21:52:08.118447+00:00",
+    "attempt": "x-dist-s42-22667-scores-a01",
+    "completion": null,
+    "job_id": "9de39791c30eaa7b",
+    "native": {
+      "arnold_trial_id": "303745023",
+      "arnold_trial_status": "queued",
+      "status": 3
+    },
+    "worker_started": false
+  },
+  {
+    "at": "2026-10-16T21:52:08.118670+00:00",
+    "attempt": "x-dist-s42-22667-captions-a01",
+    "completion": null,
+    "job_id": "536a725c5ea5de57",
+    "native": {
+      "arnold_trial_id": "303745024",
+      "arnold_trial_status": "queued",
+      "status": 3
+    },
+    "worker_started": false
+  },
+  {
+    "at": "2026-10-16T21:52:08.118888+00:00",
+    "attempt": "x-dist-s42-1000-milestone-a01",
+    "completion": null,
+    "job_id": "a173fdba8399d380",
+    "native": {
+      "arnold_trial_id": "303745026",
+      "arnold_trial_status": "queued",
+      "status": 3
+    },
+    "worker_started": false
+  },
+  {
+    "at": "2026-10-16T21:52:10.656369+00:00",
+    "attempt": "x-dist-s42-2500-milestone-a01",
+    "completion": null,
+    "job_id": "82cec979669f2a13",
+    "native": {
+      "arnold_trial_id": "303745027",
+      "arnold_trial_status": "queued",
+      "status": 3
+    },
+    "worker_started": false
+  },
+  {
+    "at": "2026-10-16T21:52:10.677386+00:00",
+    "attempt": "x-dist-s42-5000-milestone-a01",
+    "completion": null,
+    "job_id": "38d33db4bd5cbfe1",
+    "native": {
+      "arnold_trial_id": "303745028",
+      "arnold_trial_status": "queued",
+      "status": 3
+    },
+    "worker_started": false
+  },
+  {
+    "at": "2026-10-16T21:52:10.694600+00:00",
+    "attempt": "x-dist-s42-10000-milestone-a01",
+    "completion": null,
+    "job_id": "e9924325a5218b2d",
+    "native": {
+      "arnold_trial_id": "303745030",
+      "arnold_trial_status": "queued",
+      "status": 3
+    },
+    "worker_started": false
+  }
+]

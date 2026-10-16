@@ -33,6 +33,12 @@ jobs:
   - {id: 8b6da01c960ecc6c, arm: n-none-s43, kind: train}
   - {id: 348ca184da4ebd2d, arm: x-sig-s42, kind: train}
   - {id: fcf0d30ed9c71610, arm: x-sig-s43, kind: train}
+  - {id: 9de39791c30eaa7b, arm: x-dist-s42, kind: eval-scores}
+  - {id: 536a725c5ea5de57, arm: x-dist-s42, kind: eval-captions}
+  - {id: a173fdba8399d380, arm: x-dist-s42-1000, kind: eval-scores}
+  - {id: 82cec979669f2a13, arm: x-dist-s42-2500, kind: eval-scores}
+  - {id: 38d33db4bd5cbfe1, arm: x-dist-s42-5000, kind: eval-scores}
+  - {id: e9924325a5218b2d, arm: x-dist-s42-10000, kind: eval-scores}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -140,6 +146,15 @@ Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are 
 | `experiments.py collect`, `checkpoint_return.py`                                                                                      | exists                                             | main                                                                            |
 
 ## Run
+
+### X-dist seed42 tier-A released; N-dist seed43 release controller invoked (2026-10-16 21:52 UTC)
+
+X-dist seed42 completed its full-byte verification of all five original checkpoint return inventories: 45 files / 19133463436 bytes, with audit SHA256 `97a3ec65ad778b3815b524a3c6ebd89834c9b57acd2bcc9e7ac06bc88fac0cbd`. Original train collect then completed with exit 0. This verifies the requested return files; optimizer/scheduler/RNG/Energon presence is separately verified, and their full bytes were not hashed by this audit. Azure return and final CPU completion remain pending.
+
+The original single-use release controller submitted exactly six tier-A GPU jobs at 21:50:43–21:51:04 UTC from frozen source `cd42d7fa66c613ad969af0f3867596d469e47a0a`. Each submission returned exit 0 and a unique job ID, now listed in `jobs:`. At 21:52:08–10 UTC all six were native queued/status3, with no worker start or completion. The original final scores, final 300-image captions and four milestone-score protocols are unchanged; no evaluation pass or scientific result is yet claimed. Readiness, batch completion, all twelve submission/attempt receipts and allowlisted native observations are archived in `setup/evidence/post-train-x-dist-s42-a01/release/`. The original 25 train-collect and checkpoint-metadata files (8,880,209 stored bytes) were transferred with matching SHA256; decompressed metadata also matches the original checkpoint inventories and collect manifest. Both the checkpoint state and the run-root state are preserved, including the latter's extra terminal summary row. A local assertion initially compared those two distinct source states; correcting the comparison to each original source passed all checks, with zero collect/upload/training retries.
+
+N-dist seed43's separate evaluation source is frozen at `4fa6c3570e221ee5c1c827f0319f6635103f3dbe`. Source/manifests/core/clean validation passed with training_ready=false. Its release controller was invoked once at 2026-10-16T21:51:40.999374+00:00 (PID813083), and is consumed. It waits for its own complete byte verification and collect before submitting its six original evaluations, with the same two-hour bound. At 21:51:15 the N-dist seed42 and seed43 CPU controllers were still active without verification/collect/return/completion receipts. No evaluation job for either N-dist group is yet claimed.
+
 
 ### N-dist seed43 training completed; separate closeout invoked (2026-10-16 21:49 UTC)
 
