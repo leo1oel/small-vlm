@@ -60,6 +60,19 @@ jobs:
   - {id: 362039, arm: geometry-n-none-portal, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: "Yes outside, no inside: a PORTAL connector brings X-sig from +1.98 to +0.016 and X-dist from +3.23 to +0.006 nats/token over blind (X-dist enters PT1 full runs; X-sig misses the rule by 0.010), X-none to +0.54; the native K/V match removes only 2.2 of N-dist's 8.33 and makes N-none worse (+0.96), so PT2 is dropped"
+tldr:
+  question: Can a training-free initialization (PORTAL) remove the worse-than-blind start that images cause at step 0, for the external-tower arms (PT1) and for the native transplant (PT2)?
+  answer: "Yes for external towers, no inside the native model. PORTAL takes X-dist from +3.23 to +0.006 [-0.000, +0.012] and X-sig from +1.98 to +0.016 [+0.010, +0.022] nats/token over blind, and X-none to +0.54; the native K/V moment match removes only 2.2 of N-dist's 8.33 and makes N-none worse (+0.96 [+0.68, +1.25])."
+  meaning: "The step-0 penalties are initialization effects, so they do not explain the final native-vs-encoder gap. PT1 full runs go ahead with PORTAL connectors for X-dist and, by the captain's decisions, X-sig and X-none; PT2 is dropped and the native read shock needs a different fix."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Kind: step-0 analysis of fresh initializations, no training
+    Arms: "external towers X-sig (SigLIP2), X-dist (distilled ARM-E), X-none (no prior); native N-dist, N-none; each at its baseline init and with PORTAL (closed-form connector, or per-layer K/V moment match for the native arms)"
+    Eval set: "ReCap-256 caption loss with the correct image vs no image (penalty over blind) and vs a shuffled image; image bootstrap, 10,000 draws"
+    Rule: "an arm enters the PT1/PT2 full runs when PORTAL's interval reaches zero and beats the baseline init; the captain admitted X-sig despite its 0.010 miss, and X-none despite its +0.54 residual, since a step-0 penalty before training is expected"
+    Compute: "Tillicum MIG slices, about 8 MIG-h (1 H200-h)"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -165,6 +178,14 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 A PORTAL connector removes the worse-than-blind start of X-sig (+1.975 to +0.016 nats/token) and X-dist (+3.225 to +0.006), and most of X-none's (+4.502 to +0.538); the per-layer K/V moment match removes only a quarter of the native transplant's penalty (N-dist +8.328 to +6.126), and the stem-plus-K/V match makes N-none worse (+3.138 to +4.101).
 By the pre-registered rule (PORTAL's step-0 interval reaches zero or below, and it beats the baseline init with a paired interval excluding zero), **X-dist enters the PT1 full runs; X-sig misses by 0.010 nats/token** (its interval is [+0.010, +0.022], a residual of 0.8% of its baseline penalty), and X-none, N-dist and N-none are dropped.
 
+**Captain's decision, 2026-10-17: X-sig also enters the PT1 full runs, alongside X-dist.**
+In the captain's words: "without training, images causing confusion at step 0 seems normal, so there should not be this restriction or threshold; X-sig can be added."
+This overrides the pre-registered step-0 rule for X-sig only; X-none, N-dist and N-none stay dropped.
+
+**Captain's decision, 2026-10-17: X-none also enters the PT1 full runs, on the same reasoning as X-sig.**
+A step-0 penalty before training is expected and should not be a gate that excludes an arm, so X-none's PORTAL residual (+0.538 [+0.515, +0.562] nats/token over blind) does not keep it out.
+This overrides the step-0 rule for X-none as well; N-dist and N-none stay dropped with PT2.
+
 | Arm    | Init     | image - text-only       | shuffled - image        | L00 omega / kappa (embeddings) | PORTAL - baseline       | Enters full test |
 | ------ | -------- | ----------------------- | ----------------------- | ------------------------------ | ----------------------- | ---------------- |
 | x-sig  | baseline | +1.975 [+1.795, +2.160] | -0.148 [-0.373, +0.074] | 0.092 / 0.113 (0.068 / 0.137)  |                         |                  |
@@ -190,7 +211,7 @@ What it shows:
 
 What it implies for H\* and Phase 1b:
 
-- PT1 full runs: fund X-dist with a PORTAL connector as planned; X-sig's residual (+0.016) is far inside any training effect, so including it is a captain's call against the rule as written (recommended: include it, since every Phase-2 external arm would use the same init); X-none needs more than a connector.
+- PT1 full runs: fund X-dist with a PORTAL connector as planned, and X-sig too by the captain's decision above (its +0.016 residual is far inside any training effect, and every Phase-2 external arm uses the same init), and X-none too by the second decision above (a step-0 penalty before training is expected, so its +0.54 residual is no gate).
 - PT2 full runs: drop as specified for N-dist and N-none; the native read shock needs a different fix (the delayed or ramped gates of the read-shock control already reduce it at a cost in final image use), and PT7's "mostly unpaired native pipeline" loses its PT2 component.
 - For H\*: the step-0 penalties are initialization effects that a closed-form map removes on the external side, so they do not explain the final native-vs-encoder gap, which fits H\*; the native transplant's large start-up penalty stays unexplained by moments and is worth one more diagnostic only if E1.1's interface term turns out large.
 
@@ -198,6 +219,8 @@ Caveats: step 0 only, one seed per arm (the seed-42 stream gives both the PORTAL
 
 ## Log
 
+- 2026-10-17: the captain decided X-none also enters the PT1 full runs, on the same reasoning as X-sig: a step-0 penalty before training is expected and should not be a gate that excludes an arm; this overrides the step-0 rule for X-none (PORTAL residual +0.54); recorded in Results and the TL;DR. The native arms are unchanged; no PT1 run issue is created or approved here.
+- 2026-10-17: the captain decided X-sig enters the PT1 full runs alongside X-dist, overriding the step-0 rule for X-sig ("without training, images causing confusion at step 0 seems normal, so there should not be this restriction or threshold; X-sig can be added."); recorded in Results and the TL;DR. X-none and the native arms are unchanged; no PT1 run issue is created or approved here.
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands: the step-0 models are each arm's own checkpoint-0 from its training entry, the scorer is `read_shock_score.py`, and "zero or below" became the CI rule above; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
 - 2026-10-14: SMA-16 Approved in Linear; `sync` recorded commit 3a56fdf; `run.sh submit` from a checkout at that commit submitted jobs 362005-362039 (MIG, QoS normal, chained with afterok), all 35 completed (PORTAL fits 31-1,277 s); the summary ran on the login node. Jobs started at whatever commit the shared checkout held then (other experiments' records), each identical to 3a56fdf outside `experiments/`. Results collected and written up; the ten step-0 checkpoints (about 40 GB) are deleted from `output_root` as planned.
