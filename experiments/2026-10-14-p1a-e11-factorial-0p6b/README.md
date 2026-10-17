@@ -23,6 +23,7 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: d7da8049dd04ecea, arm: x-dist-s42, kind: judge}
   - {id: d19ded62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval}
   - {id: 6701cc54fd1e3a0d, arm: x-none-s43-22667-captions-a01, kind: eval}
   - {id: d2bd0376c2ce094c, arm: x-none-s43-1000-milestone-a01, kind: eval}
@@ -577,3 +578,7 @@ To maintain the original 25 MiB cap, the already verified X-dist42 and N-dist43 
 | x-dist-s43 / 2500 | 4.443620 | 0.799021 | 1.680624 | 0.189437 |
 | x-dist-s43 / 5000 | 4.467366 | 0.945921 | 1.556227 | 0.229248 |
 | x-dist-s43 / 10000 | 4.473757 | 0.999382 | 1.446906 | 0.269216 |
+
+At 2026-10-17 00:15:55 UTC the new X-dist42 judge controller was invoked once (PID874056), after source/manifest/core/clean/input validation. It submitted native CPU job `d7da8049dd04ecea` at 00:16:00 UTC (exit0), batch submitted/count1. The controller is consumed and terminal; do not invoke it again or poll its PID. Frozen source HEAD `905a2dbc1f194afad8641d58d1554f51e8a76162`, bundle35,766,792 bytes / SHA `cc9e256428d88a75c47e9b04a2445d5571bab9641df2845e289858814f213799`. The worker will run the unchanged original three judge passes and verify 300 images / 14965 checklist items per pass. Submission is not judge completion. No API judge retry was made. A local bundle transport source substitution initially failed AST parsing before any SSH/remote action; corrected single-payload construction compiled and transferred the same bundle successfully, recorded in the freeze audit.
+
+First judge observation at 00:16:53 UTC: native queued/status3, trial303746756, no worker start/inputs/outputs/completion. All final summaries remain pending the original successful judge outputs.
