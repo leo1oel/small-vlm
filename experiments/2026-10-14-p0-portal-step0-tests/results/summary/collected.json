@@ -1,0 +1,35 @@
+{
+  "source": "/tmp/claude-1716110/-gpfs-home-jiaweigu--treehouse-small-vlm-41da10-3-small-vlm/55b8ac94-eb6b-42d3-a57c-4a708c00726e/scratchpad/pt-summary",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T05:23:40+00:00",
+  "files": {
+    "n-dist.json": {
+      "sha256": "fc3ad7f02eed1d221c6d3595292b3830351e9124cbac955fdd172087642ab75a",
+      "bytes": 3445
+    },
+    "n-none.json": {
+      "sha256": "1e71612bfd443e3b4f0e7191b9372e238bcbc6818a7230d5b824a242d6d63996",
+      "bytes": 3542
+    },
+    "summary.json": {
+      "sha256": "b94cb62d51d588a9061cc3fb65658d91d5729a5b830bff6b30f280fd4d7c931f",
+      "bytes": 8302
+    },
+    "summary.md": {
+      "sha256": "a208dc0e7f27f751e578a27336fbeb9525458c476fd8155b92748ce98f88e4e9",
+      "bytes": 1404
+    },
+    "x-dist.json": {
+      "sha256": "f6b3e2c830d700436ac3c24cc9cfde7f416efa7f5f1436d0bf25080f16a5e45d",
+      "bytes": 358
+    },
+    "x-none.json": {
+      "sha256": "0718cca3481c825e4dea5377a2131c33ec8ae8f4b5fb336594ced6e31c541302",
+      "bytes": 358
+    },
+    "x-sig.json": {
+      "sha256": "3cc4142594d1842ecf4b290dcd959d96b824645c0039ffce7e4c09f77bee59b5",
+      "bytes": 358
+    }
+  }
+}
