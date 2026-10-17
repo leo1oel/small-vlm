@@ -1,0 +1,14 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "n-dist-s42-judge-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/manifests-judge-a01/n-dist-s42-judge-a01.yaml"
+  ],
+  "launch_commit": "ff73ba6e6ed7efeeabbd6cb3edbb2617904c2a42",
+  "manifest_sha256": "5b94608d3d2fb09c5571b2a914308b4ac08ce7bf0efed4891f3d50bb2a3894ea",
+  "started_epoch": 1792197302.3073318
+}

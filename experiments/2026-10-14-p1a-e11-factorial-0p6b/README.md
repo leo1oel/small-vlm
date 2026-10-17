@@ -23,6 +23,7 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: c62c769452c7c254, arm: n-dist-s42, kind: judge}
   - {id: d7da8049dd04ecea, arm: x-dist-s42, kind: judge}
   - {id: d19ded62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval}
   - {id: 6701cc54fd1e3a0d, arm: x-none-s43-22667-captions-a01, kind: eval}
@@ -590,3 +591,5 @@ The last five original X-none43 score workers are passed/exit0; all original 100
 N-dist42 original CAP300 captions passed/exit0; all 300 nonempty caption dict entries and nine public artifacts/output hashes are verified. The original three-pass CPU judge is prepared with immutable input/source/manifest identities, WORKERS8 and LIMIT unset. No caption or score rerun. Eight original caption workers remain nonterminal in the 00:25 observation; X-dist42 judge is running with inputs verified, and three seed43 checkpoint returns remain active. Complete final evaluation and cross-arm inference remain pending.
 
 Original per-step descriptive measurements and confidence intervals: [`1000`](results/x-none-s43-1000/tier_a.json), [`2500`](results/x-none-s43-2500/tier_a.json), [`5000`](results/x-none-s43-5000/tier_a.json), [`10000`](results/x-none-s43-10000/tier_a.json). No cross-arm scientific conclusion is drawn.
+
+At 2026-10-17T00:35:00.246506+00:00 the N-dist42 three-pass judge controller was invoked exactly once (PID879887), after immutable source/core/manifest/input validation. All 1 actual submissions returned exit0; batch completion SHA `7293585e055426d165917e854e72e0b3466cbdd2544f202cddd4698bd0992f78`. The submit controller is consumed and terminal: never invoke it again, including --validate, or poll its PID. Actual jobs: `n-dist-s42-judge-a01` = `c62c769452c7c254`. Original public receipts were SSH-transferred and hash verified. See `setup/evidence/judge-n-dist-s42-a01/native-observation.json` for the first native status; submission is not worker completion. Full final summary/collect still requires all three original judge passes.

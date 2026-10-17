@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "head": "ff73ba6e6ed7efeeabbd6cb3edbb2617904c2a42",
+  "clone": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-n-dist-s42-a01",
+  "bundle_sha256": "ae57f67f062214a22cc67c4daf337b3abaa5a6c1df313eab0314aa156f1b7d4c",
+  "bundle_bytes": 36553297,
+  "source_manifest_core_clean_validation": "passed",
+  "controller_sha256": "e48df9968c7e87807047d3664b5489e929a12a8e4f4b83c765e84c728517b223"
+}
