@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-10-14-p0-capeval-rejudge-2048-direct-ce-2048,Scene & Object,29.3223,26.6473,148,550,1514,7039
+2026-10-14-p0-capeval-rejudge-2048-direct-ce-2048,People & Activity,32.3957,16.7805,60,172,853,3164
+2026-10-14-p0-capeval-rejudge-2048-direct-ce-2048,Text & Interface,29.124,20.8,40,130,495,2146
+2026-10-14-p0-capeval-rejudge-2048-direct-ce-2048,Design & Knowledge,25.8792,19.6455,52,133,544,2616
