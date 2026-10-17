@@ -41,6 +41,22 @@ return_checkpoints: {steps: [500, 1000], optimizer: false}
 wandb:
   runs: {}
   report:
+tldr:
+  question: Is the native model's weaker image use a reading problem in its language model or a readability problem in its image rows?
+  answer: not yet
+  meaning: not yet
+  needs_decision:
+  progress: smoke passed; operator authorized formal submission; 0 of 4 submitted
+  setup:
+    Method: "Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains."
+    Decision rule: "On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig's means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist's while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread."
+    Arms: "a: native LM reads SigLIP2 (compared with X-sig); b: encoder LM reads native rows (compared with N-dist)"
+    Model: Qwen3-0.6B from the E1.1 final checkpoints; language model and visual source frozen, connector fp32 with bf16 autocast
+    Training: 2,000 steps x 64k tokens (about 117k samples), connector LR 1e-3, 3% warmup then cosine, CE only
+    Data: encoder-recap-clean-v1, the seed's sample order (same for both arms of a seed)
+    Seeds: "42, 43 (each arm built from that seed's E1.1 pair)"
+    Evaluation: "ReCap-256 image-use gap (primary), COCO-1000 caption NLL, CAPEval C / P (300 images, 3 judge passes); 500 and 1,000-step milestones on ReCap-256"
+    Compute: merlin, 4 runs x 4 GPUs x under 1 h, about 6 GPU-h
 ---
 
 # [P1a] N2 Cross-wiring: which side cannot read and which cannot see
