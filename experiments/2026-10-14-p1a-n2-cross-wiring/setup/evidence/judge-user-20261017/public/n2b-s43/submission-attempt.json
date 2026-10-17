@@ -1,0 +1,14 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "n2b-s43-judge-user-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-judge-user-20261017-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/manifests-judge-user-a01/n2b-s43-judge-user-a01.yaml"
+  ],
+  "launch_commit": "3210e4ed7a7086f7e7e439f1a78614540410dc99",
+  "manifest_sha256": "b8600f935378fdb5e65e19932170a8f207656826d0d0058c5e74c504ec163287",
+  "started_epoch": 1792235000.0324428
+}

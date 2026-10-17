@@ -23,6 +23,10 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs that assemble the cross-wired initial weights
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: 1397f86707a79cf7, arm: n2a-s42, kind: smoke-judge}
+  - {id: 8efeda9a63621076, arm: n2b-s42, kind: smoke-judge}
+  - {id: bfea825507639044, arm: n2a-s43, kind: smoke-judge}
+  - {id: 294be1f1ff195d87, arm: n2b-s43, kind: smoke-judge}
   - {id: a9f5e07b7d7dc93a, arm: n2a-s42, kind: init}
   - {id: 3cbd6e03ec11fa2c, arm: n2a-s43, kind: init}
   - {id: f4a601b43cc2fd82, arm: n2b-s42, kind: init}
@@ -186,3 +190,21 @@ At 2026-10-17T01:08:25.985575+00:00 the GPU smoke submit controller was invoked 
 - 2026-10-17 01:24 UTC observation: the original GPU smoke jobs for n2a seed43 (`49783aab23c802cd`) and n2b seed43 (`65196d7fa1de6c7e`) are terminal passed/completed/exit0/child0, native finished. Each passed the original four ordered finite training steps with the 2000-step schedule, CP4/global4/world1, fp32 parameters and bf16 autocast, then the four-image COCO and CAPEval checks (greedy MATH SDPA/cap1024). Thirty-four original public files, 85319 bytes, were SSH-transferred with exact SHA. Independent checks matched trainer state/precision/marker, original model hashes with evaluation provenance, finite COCO rows, exact caption image identities and all output hashes; full optimizer/RNG/Energon state presence was checked without claiming those state bytes were hashed. Evidence: `setup/evidence/smoke-gpu-s43-complete-a01/`. Both jobs are removed from native monitoring and must not be rerun. Only the two seed42 GPU smoke jobs remain active as of the observation, with inputs verified and no completion. The required one-pass judge is still held after the two upstream judge failures: `judge_pending:true`, `formal_allowed:false`. No new judge or formal training was submitted, and this GPU-only completion is not a full launch-smoke pass. The canonical remaining monitor and fresh PR/other-active-job snapshots are in `setup/evidence/heartbeat-20261017T0128Z/`.
 
 - 2026-10-17 01:34 UTC observation: the remaining n2a seed42 (`1d3e284a4f4b501a`) and n2b seed42 (`1f5185eaa4a964a4`) original GPU smoke jobs are terminal passed/completed/exit0/child0, native finished. Both passed four ordered finite training steps, CP4/global4/world1, the original 2000-step schedule and precision contract, and four COCO plus four CAPEval images. Thirty-four original public files (95691 bytes) were SSH-transferred and independently validated against their original hashes, training state/markers, model-hash evaluation provenance, exact evaluation image identities and metadata. Evidence: `setup/evidence/smoke-gpu-s42-complete-a01/`. All four original GPU smoke jobs are now complete; their monitors are disabled. Full-state presence is verified without claiming optimizer/RNG bytes were hashed. The original one-pass judge requirement is unchanged and remains held pending a determined cause and targeted recovery for the upstream failures; `judge_pending:true`, `formal_allowed:false`. No judge API call, repeated training/evaluation, or formal submission occurred.
+
+
+### 2026-10-17 manual judge submission
+
+The user requested judge submission and then explicitly limited this round to submission and verification, keeping the existing automation PAUSED. This authorizes the previously unsubmitted judges listed below; it does not retry the two failed PR50 judges. At 11:02–11:04 UTC, 4 new create-only CPU judge controllers each submitted once with exit 0 from immutable source `3210e4ed7a7086f7e7e439f1a78614540410dc99`. Each job keeps one original judge pass over the four existing smoke captions (158 checklist items), WORKERS=8 and the original judge core, using zero GPUs / two CPUs / 8192 MiB. Existing captions, successful evaluations and training are reused unchanged.
+
+| Arm/seed | New native job | Trial | Initial native status |
+| --- | --- | --- | --- |
+| n2a-s42 | `1397f86707a79cf7` | `303756525` | queued (3) |
+| n2b-s42 | `8efeda9a63621076` | `303756526` | queued (3) |
+| n2a-s43 | `bfea825507639044` | `303756537` | queued (3) |
+| n2b-s43 | `294be1f1ff195d87` | `303756542` | queued (3) |
+
+Native readback at 2026-10-17T11:04:51.174789+00:00 confirms the exact nine-job submission inventory across PR50/51; these 4 jobs are queued, with no worker completion. All public submission/controller receipts were transferred by SSH and verified byte-for-byte against their SHA256; evidence: `setup/evidence/judge-user-20261017/initial-observation.json` and `public/`. All new submission controllers are consumed; never invoke them again, including `--validate`. A new worker wrapper records only allowlisted error categories and numeric HTTP status from new child output, without reading any private log or altering scientific parameters. There is no automatic retry.
+
+The four GPU smoke segments were already complete and reported. Full smoke acceptance still requires all four judge results to pass; `judge_pending:true`, `formal_allowed:false`, and all four formal training jobs remain unsubmitted. This round will not submit formal training.
+
+The ten-minute automation remains PAUSED at the user's explicit request. No training, GPU evaluation, completed judge, summary, collection or prior controller was rerun.

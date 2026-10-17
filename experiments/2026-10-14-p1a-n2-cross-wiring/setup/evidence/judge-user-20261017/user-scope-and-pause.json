@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-17T11:04:44.687233+00:00",
+  "human_reply": "保持暂停，本轮只提交并核验",
+  "automation_id": "small-vlm-seed",
+  "automation_status": "PAUSED",
+  "formal_training_this_round": false,
+  "retry_previous_failed_judges": false,
+  "submission_count": 4,
+  "controllers_consumed": true,
+  "no_further_invoke_including_validate": true
+}
