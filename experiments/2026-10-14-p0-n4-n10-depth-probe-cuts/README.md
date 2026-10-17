@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n4-n10-depth-probe-cuts
 title: "[P0] N4/N10 first tests: encoding depth vs reading depth on fp32 checkpoints"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
