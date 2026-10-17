@@ -47,8 +47,9 @@ jobs:
   - {id: 362061, arm: native-3, kind: eval}
   - {id: 362062, arm: native-4, kind: eval}
   - {id: 362063, arm: native-5, kind: eval}
-  - {id: 362064, arm: native-6, kind: eval}
-  - {id: 362065, arm: native-7, kind: eval}
+  - {id: 362564, arm: native-6, kind: eval}
+  - {id: 362565, arm: native-7, kind: eval}
+  - {id: 365044, arm: summary, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
@@ -162,3 +163,4 @@ Filled at the results stage.
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands, the held-out selection by stream replay and the budget measured from tier A's scoring rate; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
 - 2026-10-14: the smoke found the native control ahead of the SigLIP2 reference on most tokens, so the primary metric became the share of the positive deficit (the signed share is kept beside it); the decision thresholds (above 50% funds N6, near 20% drops it) are unchanged.
+- 2026-10-14: a node event on g024 at 22:26:50 killed native shards 6 and 7 (362064-362065, signal 15, after about 30 min); the same commands resubmitted them on 2026-10-15 as 362564-362565, which completed on 2026-10-16 (6,250 samples each); `run.sh summary` then ran as CPU job 365044.
