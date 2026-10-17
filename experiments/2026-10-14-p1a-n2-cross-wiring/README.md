@@ -23,17 +23,10 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs that assemble the cross-wired initial weights
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 1397f86707a79cf7, arm: n2a-s42, kind: smoke-judge}
-  - {id: 8efeda9a63621076, arm: n2b-s42, kind: smoke-judge}
-  - {id: bfea825507639044, arm: n2a-s43, kind: smoke-judge}
-  - {id: 294be1f1ff195d87, arm: n2b-s43, kind: smoke-judge}
-  - {id: a9f5e07b7d7dc93a, arm: n2a-s42, kind: init}
-  - {id: 3cbd6e03ec11fa2c, arm: n2a-s43, kind: init}
-  - {id: f4a601b43cc2fd82, arm: n2b-s42, kind: init}
-  - {id: b135ba161642cf82, arm: n2b-s43, kind: init}
-  - {id: ec7e6722b31099e4, arm: assembly-s42-a01, kind: cpu-assembly}
-  - {id: 79b2a5542ae1edcf, arm: assembly-s43-a01, kind: cpu-assembly}
-#  - {id: 123456, arm: baseline, kind: train}
+  - {id: 694d7e1735ffd9ec, arm: n2a-s42, kind: train}
+  - {id: 2322eab431dde1a4, arm: n2a-s43, kind: train}
+  - {id: fda3f9d49dc55b98, arm: n2b-s42, kind: train}
+  - {id: 5f7d1ede0349b013, arm: n2b-s43, kind: train}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [500, 1000], optimizer: false}
@@ -46,7 +39,7 @@ tldr:
   answer: not yet
   meaning: not yet
   needs_decision:
-  progress: smoke passed; operator authorized formal submission; 0 of 4 submitted
+  progress: complete smoke passed; 4 of 4 formal training jobs submitted; native queued at 2026-10-17 19:30 UTC
   setup:
     Method: "Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains."
     Decision rule: "On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig's means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist's while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread."
@@ -242,3 +235,23 @@ All original public worker files and all complete judge outputs were SSH-transfe
 The captain identified upstream fix `1c9c013909744a6936f0f91c155a960dc4b1f113`, already merged through PR61 as `5a340e9fcefcb4f335d275f340317a6c9a37db13`. Because this was a squash, the original fix is not a literal ancestor; both commits contain byte-identical `devtools/eval_capeval_judge.py` (SHA256 `072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7`). The user explicitly requested the fix and rerun. Only that judge file and its original regression test were backported; the remaining approved model/training core is unchanged. Four upstream offline cases pass (retry 408/429/503, reject 400); two additional offline resume cases on PR50 prove missing-image-only requests, preserved old JSONL bytes, and rejection of changed captions. No live API test was used.
 
 Each judge completed the original one pass over four images and 158 checklist items, with WORKERS=8 and LIMIT=4. Together with the already-verified four original GPU smokes, the complete original smoke gate is now passed: `judge_pending:false`, `smoke_gate_passed:true`. All four formal training jobs remain unsubmitted because the current manual round is limited to repair/submission/verification. Successful smoke jobs will not be rerun to pick up the retry fix. Automation stays PAUSED.
+
+
+### 2026-10-17 19:30 UTC — four formal training runs submitted
+
+The operator explicitly requested formal submission after the complete original smoke passed. The four original GPU smoke completions, four judge completions and 100 pinned public artifacts were rechecked; the four PORTAL inputs retain their original size/mtime and worker-side full-byte copy checks. No previous GPU smoke, judge, assembly or PORTAL job was rerun.
+
+| Arm | Seed | Merlin job | Arnold trial | Native state at observation |
+| --- | --- | --- | --- | --- |
+| n2a | 42 | `694d7e1735ffd9ec` | 303762658 | queued (3) |
+| n2a | 43 | `2322eab431dde1a4` | 303762660 | queued (3) |
+| n2b | 42 | `fda3f9d49dc55b98` | 303762662 | queued (3) |
+| n2b | 43 | `5f7d1ede0349b013` | 303762665 | queued (3) |
+
+Each run retains the approved 4-H100/32-CPU/512000-MiB/one-worker shape, 2,000-step horizon, GA 2, 8,000 tokens/rank, connector-only LR 1e-3, frozen language model and visual source, same-seed PORTAL input and fresh seed sample order. The complete pinned NAS dataset is staged and verified on worker-local disk; checkpoint milestones remain 500/1,000/final 2,000, with no optimizer return. The native manifest retains the established Merlin `Evaluation` routing enum used by the prior formal campaign; the command is full training. This submission does not start duplicate automatic evaluation. Original milestone/final evaluation and model return remain subsequent work.
+
+Launch source is `ec41e527eb0ef7a3324b46559b97360b02f16bba` at `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-20261018-a01`; approved training core `579e71c75ebfce3601e2cf2353458844e201b165` is unchanged. The previously approved two-file upstream HTTP408 judge backport is pinned separately. Four actual campaign show plans, nested adapter syntax, manifest entrypoints/resource shape, source hashes, frozen cleanliness and experiment checks passed before submission. The new controller was invoked once, returned exit 0 and recorded four actual job IDs; it is now consumed, including `--validate`. All earlier controllers stay consumed.
+
+Evidence and byte-verified public originals: `setup/evidence/formal-submit-20261018-a01/`. The first native checks at 19:29:53–19:30:01 UTC found all four jobs queued; there were no worker start receipts yet. Submission is not training progress or completion. Automation remains **PAUSED** at the original ten-minute interval; this was a manual submission and verification round.
+
+Historical completed frontmatter jobs moved out of the active list: `1397f86707a79cf7`, `8efeda9a63621076`, `bfea825507639044`, `294be1f1ff195d87` (smoke judges); `a9f5e07b7d7dc93a`, `3cbd6e03ec11fa2c`, `f4a601b43cc2fd82`, `b135ba161642cf82` (PORTAL); `ec7e6722b31099e4`, `79b2a5542ae1edcf` (assembly). Their original records above remain historical; never query or invoke them again.

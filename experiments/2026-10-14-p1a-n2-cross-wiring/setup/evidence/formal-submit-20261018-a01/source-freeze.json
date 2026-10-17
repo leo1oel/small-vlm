@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-17T19:27:53.670827+00:00",
+  "status": "passed",
+  "head": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+  "clone": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-20261018-a01",
+  "bundle_bytes": 12412958,
+  "bundle_sha256": "471df52d450a7f70cded2ca9890d0b9ff498fb747b4cca03cf5ff407f174b5a9",
+  "controller_sha256": "f0cad21d9ac76cfcf9d2ed9aafd466a07b3133cc18b6ecb49be41f6fe4b64851",
+  "mode": "read_only_source_parent_manifest_full_smoke_validation",
+  "no_submission": true,
+  "frozen_clean": true
+}
