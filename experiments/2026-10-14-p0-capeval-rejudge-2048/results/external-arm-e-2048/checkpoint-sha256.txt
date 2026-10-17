@@ -1,0 +1,5 @@
+b9f1771a5228e13af2237a70116405819a0f95f51140b016cc1390da9099fb3c  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667/model.safetensors
+9806091fa53485023d7caa9e9f3e0344e4d1769cb4901d749b2355d586b108dc  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667/config.json
+0cbc4e58f8b8588db06c0e976ef3d0f659971ece22ab09854e014574a308a49e  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667/generation_config.json
+db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667/processor_config.json
+6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667/tokenizer_config.json

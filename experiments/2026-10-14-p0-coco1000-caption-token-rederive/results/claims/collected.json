@@ -1,0 +1,15 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-coco1000-caption-token-rederive/claims",
+  "host": "tillicum-login01",
+  "collected": "2026-10-14T19:36:01+00:00",
+  "files": {
+    "claims.json": {
+      "sha256": "fc431a89f3c0a7aa94f0af81ce4f0303ed84627095087580c3631a84ee58de3e",
+      "bytes": 45416
+    },
+    "claims.md": {
+      "sha256": "78a713cbe15ed2c903fd23d0aee4db4c2651c74c7c520d1c5c5b732bd7b80a31",
+      "bytes": 8257
+    }
+  }
+}
