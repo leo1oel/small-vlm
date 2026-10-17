@@ -40,6 +40,19 @@ jobs:
   - {id: 362114, arm: stats, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: "No: across the six arms reading-layer CKA ranks image use worse than the ImageNet probe (Spearman 0.20 vs 0.66, CKA ahead in 0% of draws); the native control and external ARM-E match in CKA and image use; N3 stays descriptive"
+tldr:
+  question: Does how text-like a model's image representations are (cross-modal CKA at the reading layers) predict how much it uses the image better than its ImageNet probe accuracy?
+  answer: "No: across six models, reading-layer CKA ranks image use far worse than the ImageNet probe (Spearman 0.20 [-0.03, 0.26] vs 0.66 [0.54, 0.71]; CKA ahead in 0% of 2,000 draws). The native control and the external ARM-E arm match in both CKA and image use."
+  meaning: "Readability geometry does not explain native image use and stays descriptive (N3); the big differences in use follow the visual prior, which fits the main hypothesis. Geometry gives no case for D2.3 (teacher choice), and PT1/PT2 should be judged on image use, not CKA."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Kind: analysis of existing checkpoints and frozen teachers, no training
+    Checkpoints: "six fp32 references: native control, conditional reader, direct CE, direct CE + distillation, external ARM-E, external SigLIP2; plus frozen SigLIP2 against the base Qwen3-0.6B"
+    Eval sets: "COCO-1000 (1,000 image-caption pairs) for CKA and mutual k-NN; ImageNet-100 centroid probe (50 train and 50 validation images per class); ReCap-256 image use"
+    Rule: "CKA rho at least 0.8 and probe rho below 0.5 puts readability geometry in the paper"
+    Compute: "Tillicum, 14 MIG jobs, about 3 MIG-h, plus one CPU job"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.

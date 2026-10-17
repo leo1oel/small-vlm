@@ -51,6 +51,19 @@ jobs:
   - {id: 362111, arm: cuts-external-arm-e-recap256, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: "Partly: with fp32 masters the native L28 message is 7.6% of the residual (bf16 masters: 1.5%), above the external arm's 4.0% (T8.1 reversed), but the message stays 12.8 points more class-readable than the text state and gain x64 still adds 12.8; 11 of 15 Table 8/11/12 claims hold, T8.1 and T11.1c (L28 write) reverse"
+tldr:
+  question: "Do the draft's Section-5 mechanisms (tiny visual messages, gain x64 recovering class information, the layer-cut and writing tables) still hold on fp32-trained checkpoints?"
+  answer: "Partly. With fp32 training the native control's last-layer visual message is 7.6% of the residual (1.5% with bf16), larger than the external ARM-E arm's 4.0%, so 'native messages are small' reverses at the probe (-0.035 [-0.037, -0.034]). The message still carries 12.8 points more class information than the text state it enters, and gain x64 still adds 12.8 points. 11 of 15 claims hold; T8.1 and T11.1c reverse."
+  meaning: "'Messages are too weak' was largely a bf16 artifact: Section 5 must be rewritten as a partial handoff plus uneven messages, which supports the main hypothesis. Interface fixes (D2.8 readers, PT6) stay secondary until E1.1 measures the interface term."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Kind: analysis of existing checkpoints, no training
+    Checkpoints: "fp32 native control, fp32 conditional reader, fp32 direct native, the same control with bf16 master weights, the external ARM-E reference, and the bf16-era control as a reproduction anchor"
+    Eval sets: "ImageNet probe (100 classes x 20 images); COCO-1000 and ReCap-256 for caption-position messages and layer cuts"
+    Claims: "15 signed claims from Tables 8, 11 and 12; paired bootstrap, 10,000 draws"
+    Compute: "Tillicum, 26 MIG jobs, about 6 MIG-h (under 1 H200-equivalent hour)"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
