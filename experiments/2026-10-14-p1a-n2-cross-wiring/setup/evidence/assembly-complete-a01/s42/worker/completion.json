@@ -1,0 +1,54 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "artifact_sha256": {
+    "inputs.json": "ae3e8c9818060cc741112a3a46ced84bdece51b3123ecc8633ca267d4cc3058c",
+    "n2a-assembly.log": "746e3f46dd4f968121147ecaec05d99e7269cbd7ce1f6bfb7c480e3ef5bd70c3",
+    "n2a-validation.json": "b42ac43b4b0c15ea102b59a11cc83c35a95fc6c554d1d8799d556597e4623765",
+    "n2a-validation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n2b-assembly.log": "0f55284e4abe5ba24d90fe7ce8121e6f06c582037cf8a3b8df38f75978a342d0",
+    "n2b-validation.json": "4ca4182448517750c70e67fe0a0bd0e37b56d8e65732a5e61229d997ed6f2f40",
+    "n2b-validation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-stage.log": "a0ae0cb34aa4a5e344ba08d16bb827325ee416ad6a8e20484e6df20101beea40",
+    "runtime.json": "5fdbc99212547fa3ea53164cc962c946d32dff2650d300e28ba11f2fc96df76d",
+    "start.json": "0bde7ad4aeed4d435d18eb499fb2189ac54f0e2e6fca3a9aca2aaa726a867ebf"
+  },
+  "attempt": "assembly-s42-a01",
+  "ended_epoch": 1792196484.9049683,
+  "error_class": null,
+  "exit_code": 0,
+  "job_id": "ec7e6722b31099e4",
+  "launch_commit": "a7a1cd209730573fbc2f70cc8c44b412ac2ad2cf",
+  "outputs": {
+    "n2a-s42.json": {
+      "bytes": 202,
+      "local_copy": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/init/n2a-s42.json",
+      "sha256": "07fab48968e4f154b9e367aca4a658aa45e5dc7d320a7788c9d6f27281368216",
+      "source": "/tmp/small-vlm-pr51-assembly/ec7e6722b31099e4/n2a-s42.json",
+      "source_mtime_ns": 1792196366682620112
+    },
+    "n2a-s42.safetensors": {
+      "bytes": 4034890664,
+      "local_copy": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/init/n2a-s42.safetensors",
+      "sha256": "e86818086e9748b721c1f507510d5ac6c8bbab35497a6366f4623865eabd7a58",
+      "source": "/tmp/small-vlm-pr51-assembly/ec7e6722b31099e4/n2a-s42.safetensors",
+      "source_mtime_ns": 1792196366681620091
+    },
+    "n2b-s42.json": {
+      "bytes": 273,
+      "local_copy": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/init/n2b-s42.json",
+      "sha256": "aaedb3e23e8a7439376c6fd3a4b29a8986bcec94280e7772186c89c366f38c72",
+      "source": "/tmp/small-vlm-pr51-assembly/ec7e6722b31099e4/n2b-s42.json",
+      "source_mtime_ns": 1792196425832812656
+    },
+    "n2b-s42.safetensors": {
+      "bytes": 4858682424,
+      "local_copy": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/init/n2b-s42.safetensors",
+      "sha256": "cddffc497153dbdf01ebdd9dc09528507a7394841a6729dfa15ec075b1f1012d",
+      "source": "/tmp/small-vlm-pr51-assembly/ec7e6722b31099e4/n2b-s42.safetensors",
+      "source_mtime_ns": 1792196425830812616
+    }
+  },
+  "phase": "completed",
+  "seed": 42,
+  "status": "passed"
+}
