@@ -160,12 +160,19 @@ A person deciding what to run next reads the top of the Linear issue, not the th
 `sync` keeps a fixed block there, between the `🤖 firstmate` marker and a horizontal rule, rewritten in place (never appended) whenever it changes:
 
 ```markdown
-**TL;DR** · results in, waiting for review
+**TL;DR**
 
+- **Status:** running on tillicum: 12 of 28 jobs done, 16 running or queued; ETA about 6 h
 - **Question:** what the experiment answers, in one sentence
 - **Answer:** the current result with its key number and interval
 - **Meaning:** what it implies for the paper or the next experiments
 - **Needs you:** the decision the captain must make, or "none"
+
+| Setup | |
+| --- | --- |
+| Arms | N-none, N-dist (image inside the LM); X-none, X-dist, X-sig (separate tower) |
+| Model | Qwen3-0.6B, fully trainable |
+| ... | ... |
 
 ---
 ```
@@ -178,17 +185,27 @@ tldr:
   answer: Yes, narrowly; the top fifth of image-dependent tokens carries 53% [52.9, 53.1] of the deficit.
   meaning: Weighting those tokens (N6 full) is funded at Gate A; elsewhere the native model already leads.
   needs_decision:
+  setup:
+    Checkpoints: native fp32 ARM-E control; external SigLIP2 reference (both Qwen3-0.6B, 22,667 steps)
+    Eval set: 50,000 held-out encoder-recap captions (30.5M tokens)
+    Compute: Tillicum MIG slices, about 3 MIG-h
 ```
 
 - **Write it for a researcher reading for 15 seconds.**
     Plain sentences, numbers with their interval and unit, no Slurm job ids, file paths or internal arm names; the Results section holds the detail.
 - **Fill `answer` and `meaning` when you write the Results**, in the same commit that sets `result:`; `sync` warns about a `results` spec that lacks them.
     Until then the block falls back to the spec's `question`, the one-line `result`, and the stage (for example "not yet; 26 jobs running").
+- **Status is computed**: the stage, the PR, and while running the Slurm job counts (`sacct`, this runner's jobs only).
+    A runner off Slurm, or one whose jobs say little (evaluation and judge groups), writes `progress` (for example "training 10 of 10 done; judging 3 of 10 arms"), and `eta` while it runs.
+- **`setup` is the key configuration at a glance**, rendered as a two-column table, one row per setting.
+    For training: the arms and what differs between them, model size, data or mixture, steps and tokens or batch, LR schedule, precision, seeds, and the cluster with its GPU-h.
+    For analysis: the checkpoints, evaluation sets and sample counts, and the compute.
+    Fill it when you write the spec, since it holds from proposal to results.
 - **`needs_decision` names a decision only the captain can make**, phrased as the question with the options and your recommendation (for example "Include X-sig in the PT1 full runs? It misses the pre-registered rule by 0.010 nats/token; the report recommends including it.").
     While it is set, `sync` labels the issue `needs-decision`, so it shows in the SMA team's **Needs decision** view; empty it once the captain decides, and the next `sync` removes the label.
     Approval of a proposal is not a `needs_decision`: Todo already means "waiting for approval".
 - **`sync` owns the block.**
-    Edit the spec, not the issue; `sync` rewrites the block on the next run and leaves the rest of the description alone.
+    Edit the spec, not the issue; `sync` rewrites the block on the next run and leaves the rest of the description alone, except the "Spec and record" and "PR" lines under the question, which it keeps pointing at the open PR and the current record.
     A captain's issue that no agent adopted yet only gets the label, since writing above the captain's text would mark it as the agent's.
 
 ## Results and figures

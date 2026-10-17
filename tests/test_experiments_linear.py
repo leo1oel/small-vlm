@@ -965,7 +965,8 @@ def test_sync_keeps_one_tldr_block_on_top_and_rewrites_it_in_place(tmp_path, cli
     assert changes[:2] == ["SMA-1: Running -> In Review", "SMA-1: TL;DR updated"]
     description = server.issues["SMA-1"]["description"]
     head, block_end, tail = description.partition("\n---\n")
-    assert head.startswith(f"{linear_api.MARKER}\n\n**TL;DR** · results in, waiting for review")
+    assert head.startswith(f"{linear_api.MARKER}\n\n**TL;DR**\n\n- **Status:** results in")
+    assert "waiting for review (PR #7)" in head
     assert "- **Question:** Does the test pass?" in head
     assert "- **Answer:** Yes, by 3 points." in head  # the result line until tldr is filled
     assert "- **Meaning:** not written yet" in head and "- **Needs you:** none" in head
@@ -1058,6 +1059,9 @@ def test_sync_only_touches_the_named_experiments(tmp_path, client, server):
         ("{answer: a, verdict: b}", False),
         ("[a, b]", False),
         ("{answer: [a]}", False),
+        ("{progress: p, eta: tomorrow, setup: {Model: Qwen3-0.6B, Steps: 22667}}", True),
+        ("{setup: [Model, Steps]}", False),
+        ("{setup: {Arms: [a, b]}}", False),
     ],
 )
 def test_validate_checks_the_tldr_block(tldr, ok):
@@ -1066,3 +1070,77 @@ def test_validate_checks_the_tldr_block(tldr, ok):
     )
     problems = [p for p in experiments.validate(spec) if p.startswith("tldr")]
     assert (problems == []) is ok
+
+
+def test_the_tldr_shows_status_with_job_counts_eta_and_a_setup_table(tmp_path, client, server):
+    description = (
+        f"{linear_api.MARKER}\n\nExperiment `2026-10-11-a`: q?\n\n"
+        "Spec and record: `experiments/2026-10-11-a/README.md` (pushed with the PR)\n"
+        "PR: not open yet\n\n## Design\n\nPR: this line is the captain's and stays."
+    )
+    server.add(1, state="Running", labels=["experiment"], description=description)
+    exp_id = "2026-10-11-a"
+    tldr = (
+        "tldr:\n  eta: about 6 h\n  setup:\n    Model: Qwen3-0.6B, fully trainable\n"
+        "    Steps x batch: 22,667 x 64k tokens\n    Seeds: '42, 43'\n"
+    )
+    root = _tree(
+        tmp_path,
+        {
+            exp_id: _spec_text(
+                exp_id,
+                status="running",
+                pr=PR,
+                linear="SMA-1",
+                branch=f"exp/sma-1-{exp_id}",
+                commit="abc1234",
+                cluster="tillicum",
+                jobs="[{id: 11}, {id: 12}, {id: 13}, {id: 14}]",
+            ).replace("---\n\n#", f"{tldr}---\n\n#", 1)
+        },
+    )
+    states = {11: "COMPLETED", 12: "RUNNING", 13: "PENDING", 14: "FAILED"}
+    experiments.sync(root, sacct=lambda ids: states, linear=client)
+    text = server.issues["SMA-1"]["description"]
+    assert (
+        "- **Status:** running on tillicum: 1 of 4 jobs done, 2 running or queued, 1 failed; "
+        "ETA about 6 h"
+    ) in text
+    assert "| Setup | |\n| --- | --- |\n| Model | Qwen3-0.6B, fully trainable |" in text
+    assert "| Steps x batch | 22,667 x 64k tokens |\n| Seeds | 42, 43 |\n\n---" in text
+    # The record and PR lines catch up with the open PR; text elsewhere is left alone.
+    assert f"Spec and record: https://github.com/leo1oel/small-vlm/blob/exp/sma-1-{exp_id}/" in text
+    assert f"\nPR: {PR}\n" in text and "not open yet" not in text
+    assert text.endswith("PR: this line is the captain's and stays.")
+
+    states[12] = states[13] = "COMPLETED"
+    assert experiments.sync(root, sacct=lambda ids: states, linear=client) == [
+        "SMA-1: TL;DR updated"
+    ]
+    assert "3 of 4 jobs done, 1 failed; ETA" in server.issues["SMA-1"]["description"]
+    assert experiments.sync(root, sacct=lambda ids: states, linear=client) == []
+
+
+def test_another_runners_running_spec_shows_its_own_progress(tmp_path, client, server, monkeypatch):
+    server.add(
+        2, state="Running", labels=["experiment", "runner:seed"], description=linear_api.MARKER
+    )
+    spec = _branch_spec(
+        "2026-10-11-run",
+        status="running",
+        runner="seed",
+        cluster="merlin",
+        linear="SMA-2",
+        pr=PR,
+        branch="exp/sma-2-2026-10-11-run",
+        commit="abc1234",
+        jobs="[{id: 11}, {id: a1b2}]",
+        tldr="{progress: 'training done; judging 3 of 10 arms'}",
+    )
+    monkeypatch.setattr(experiments, "branch_specs", lambda root: [spec])
+    root = _tree(tmp_path, {})
+    experiments.sync(root, sacct=lambda ids: {11: "RUNNING"}, linear=client, branches=True)
+    assert (
+        "- **Status:** running on merlin: training done; judging 3 of 10 arms\n"
+        in server.issues["SMA-2"]["description"]
+    )
