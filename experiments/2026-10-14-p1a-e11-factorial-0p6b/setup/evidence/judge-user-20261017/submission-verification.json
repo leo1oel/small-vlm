@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-17T11:05:17.939925+00:00",
+  "submitted": 5,
+  "native_queued": 5,
+  "gpu_jobs_submitted": 0,
+  "judge_first_submissions_only": true,
+  "old_failed_retried": false,
+  "formal_submitted": false,
+  "automation_status": "PAUSED",
+  "public_files": 20,
+  "public_bytes": 9618,
+  "public_bytes_sha256_verified": true,
+  "all_controllers_consumed": true,
+  "source_core_unchanged": true,
+  "private_logs_read": false
+}

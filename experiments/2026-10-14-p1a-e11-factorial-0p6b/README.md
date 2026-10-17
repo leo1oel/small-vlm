@@ -23,6 +23,11 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: 8013b505535c99cc, arm: x-none-s42, kind: judge}
+  - {id: 82e5c44c7cf6cf5e, arm: x-sig-s42, kind: judge}
+  - {id: 5b70d4f76d681ec6, arm: x-dist-s43, kind: judge}
+  - {id: 1dbe9c329de5b36f, arm: x-none-s43, kind: judge}
+  - {id: 767f16eb16ad9352, arm: x-sig-s43, kind: judge}
   - {id: 85e69d7c54a6ede7, arm: n-dist-s43, kind: judge}
   - {id: 7266baea60d316a1, arm: n-none-s42, kind: judge}
   - {id: f3b52bc1e17502a6, arm: n-none-s43, kind: judge}
@@ -642,3 +647,22 @@ The delegated alert reported two-hour mean SM 4.5% at 10:02 Asia/Singapore and a
 All nine original public artifacts passed SSH transfer and raw/stored SHA verification. The full 1,429,952-byte caption file (337,411-byte deterministic gzip) remains on NAS and in `/tmp/small-vlm-pr50-retained-captions-20261017T0210Z/x-sig-s43/`; its exact index is in `setup/evidence/post-eval-x-sig-s43-captions-a01/retained-artifacts.json`. Alert provenance, original timings and completion evidence are in `setup/evidence/alert-low-sm-last-caption-20261017T0210Z/`. The original 25 MiB Git cap remains unchanged.
 
 There are now no active native or PID monitors. The two earlier judge failures remain unresolved, so the five new judge submissions, retries and PR51 smoke judge/formal remain on hold. PR50 final evaluation, statistics and W&B are not complete.
+
+
+### 2026-10-17 manual judge submission
+
+The user requested judge submission and then explicitly limited this round to submission and verification, keeping the existing automation PAUSED. This authorizes the previously unsubmitted judges listed below; it does not retry the two failed PR50 judges. At 11:02–11:04 UTC, 5 new create-only CPU judge controllers each submitted once with exit 0 from immutable source `a03c4df34ea74dd5ee2b3cb5ecdb28e5fc92a9a7`. Each job keeps three original judge passes over the 300 existing final captions (14965 checklist items per pass), WORKERS=8 and the original judge core, using zero GPUs / two CPUs / 8192 MiB. Existing captions, successful evaluations and training are reused unchanged.
+
+| Arm/seed | New native job | Trial | Initial native status |
+| --- | --- | --- | --- |
+| x-none-s42 | `8013b505535c99cc` | `303756546` | queued (3) |
+| x-sig-s42 | `82e5c44c7cf6cf5e` | `303756549` | queued (3) |
+| x-dist-s43 | `5b70d4f76d681ec6` | `303756555` | queued (3) |
+| x-none-s43 | `1dbe9c329de5b36f` | `303756559` | queued (3) |
+| x-sig-s43 | `767f16eb16ad9352` | `303756561` | queued (3) |
+
+Native readback at 2026-10-17T11:04:51.174789+00:00 confirms the exact nine-job submission inventory across PR50/51; these 5 jobs are queued, with no worker completion. All public submission/controller receipts were transferred by SSH and verified byte-for-byte against their SHA256; evidence: `setup/evidence/judge-user-20261017/initial-observation.json` and `public/`. All new submission controllers are consumed; never invoke them again, including `--validate`. A new worker wrapper records only allowlisted error categories and numeric HTTP status from new child output, without reading any private log or altering scientific parameters. There is no automatic retry.
+
+All ten original formal training runs and all 50 score / 10 caption GPU evaluations were already complete. Judge accounting is now three complete, two failed with their valid partial rows retained, and these five first submissions queued. The previous X-dist42 / N-dist42 failures remain unretried; their root causes are still unestablished. Campaign statistics, remaining final summaries/collects and W&B completion remain pending, so this PR is still running.
+
+The ten-minute automation remains PAUSED at the user's explicit request. No training, GPU evaluation, completed judge, summary, collection or prior controller was rerun.

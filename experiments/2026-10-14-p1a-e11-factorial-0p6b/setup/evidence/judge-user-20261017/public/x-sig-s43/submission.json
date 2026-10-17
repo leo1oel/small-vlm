@@ -1,0 +1,10 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "x-sig-s43-judge-user-a01",
+  "exit_code": 0,
+  "job_id": "767f16eb16ad9352",
+  "launch_commit": "a03c4df34ea74dd5ee2b3cb5ecdb28e5fc92a9a7",
+  "manifest_sha256": "d271cd9564c7fd3e3f3101122427aec824afdc16b496c99845efd1de1ae51f47",
+  "status": "submitted",
+  "submitted_epoch": 1792235069.6477177
+}

@@ -1,0 +1,21 @@
+{
+  "pr": 50,
+  "name": "x-sig-s42",
+  "head": "a03c4df34ea74dd5ee2b3cb5ecdb28e5fc92a9a7",
+  "controller_sha256": "962bdbeaa05b02b5e8ab9df1b054c809279eee83e3b3e589a47fd2d725e3eddd",
+  "invoked_at": "2026-10-17T11:03:45.951831+00:00",
+  "controller": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-user-20261017-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/controllers/post-train/submit-judge-x-sig-s42-user-a01.py",
+  "controller_exit_code": 0,
+  "submission": {
+    "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+    "attempt": "x-sig-s42-judge-user-a01",
+    "exit_code": 0,
+    "job_id": "82e5c44c7cf6cf5e",
+    "launch_commit": "a03c4df34ea74dd5ee2b3cb5ecdb28e5fc92a9a7",
+    "manifest_sha256": "65b4c8683acf76985479dd230312bf6a9c1944dd075b5b98bd66c048a52e0dcb",
+    "status": "submitted",
+    "submitted_epoch": 1792235031.3943946
+  },
+  "submission_sha256": "f45c871f23b782596e725797d87915a97e762ba6725c1a01f279b71583221a4b",
+  "checked_at": "2026-10-17T11:03:51.425627+00:00"
+}
