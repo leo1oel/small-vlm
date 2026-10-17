@@ -52,6 +52,20 @@ jobs:
   - {id: 365051, arm: summary, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: "Yes, narrowly: the top 20% of tokens by the SigLIP2 reference's image gain carry 0.530 [0.529, 0.531] of the native control's positive deficit (rule: above 0.50 funds N6 full); the native model trails the reference only on the top-gain quintile (+0.020 nats/token) and leads elsewhere (mean -0.303)"
+tldr:
+  question: Is the native model's caption loss, compared with an encoder model, concentrated on the words that depend most on the image?
+  answer: "Yes, narrowly: the 20% most image-dependent tokens carry 53.0% [52.9, 53.1] of the native model's losses, just past the pre-registered 50% bar. Overall the native model predicts captions better (by 0.30 nats/token) and falls behind only on that top fifth (+0.020 [0.016, 0.023] nats/token)."
+  meaning: "The native model is short of image information, not of language, which fits the paper's main hypothesis. N6 full (training that weights image-dependent tokens) is funded at Gate A; re-scoring with the E1.1 X-sig teacher before that run is a cheap check that the result is not teacher-specific."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Kind: analysis of existing checkpoints, no training
+    Checkpoints: "native fp32 ARM-E control vs the external SigLIP2 encoder reference (both Qwen3-0.6B, 22,667 steps)"
+    Eval set: "50,000 held-out encoder-recap captions (30.5M tokens), unseen by every Phase-1 run"
+    Measure: "per token: the reference's image gain (right vs shuffled image) and the native model's loss deficit; sample bootstrap, 10,000 draws"
+    Rule: "top-20% gain tokens carry over 50% of the deficit: fund N6 full"
+    Compute: "Tillicum MIG slices, about 17 MIG-h (2.5 H200-h)"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
