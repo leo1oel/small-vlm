@@ -1,0 +1,205 @@
+{
+  "benchmark_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/benchmarks/CAPEval",
+  "files": {
+    "data/gt_caption.jsonl": {
+      "bytes": 672836,
+      "sha256": "1a37ec266dd6ddeb09d8ff0a6c649d2e9054ba6c6c2112e7e4c1502b0e698e9b"
+    },
+    "data/checklist.jsonl": {
+      "bytes": 1621701,
+      "sha256": "dba184d9bf7957abac8d342951231a093d3a913ca3fc2a88bf462c2a3f8fb547"
+    },
+    "capeval/__init__.py": {
+      "bytes": 398,
+      "sha256": "bea8d81036bd2b5eff1e645555afc68614f2f6b9e2d6717badf0d52dfd28aec2"
+    },
+    "capeval/api.py": {
+      "bytes": 7626,
+      "sha256": "686e70622460522a6c507832e787be21bccbce982b5c0e719e6abc180ed25022"
+    },
+    "capeval/benchmark.py": {
+      "bytes": 3763,
+      "sha256": "0f627c301124053a3f8d4c70334d834267204bcda5b6fa16414068fee3336edd"
+    },
+    "capeval/caption/__init__.py": {
+      "bytes": 887,
+      "sha256": "bc14f17fc7fc4c503e9b8662ac6421b305b5ab6b28f92918190473e68ef13828"
+    },
+    "capeval/caption/__main__.py": {
+      "bytes": 76,
+      "sha256": "14a783093f8a49a7331cbb7706de2075302d93de3fea4ee7107d09b70604116b"
+    },
+    "capeval/caption/cli.py": {
+      "bytes": 11088,
+      "sha256": "899738f91bf8a2e15efb92cd7b23890151406fcdafeda2b3981465730acddba3"
+    },
+    "capeval/caption/engine.py": {
+      "bytes": 34795,
+      "sha256": "f3eff2330c6a12d80b7fc21b743181075a47295824d1d7cbcc4b73f5d593db03"
+    },
+    "capeval/caption/images.py": {
+      "bytes": 3472,
+      "sha256": "9930ec2ef652c559c738508d2fbe0129c4450fc2771375d50e462dfb15f5e177"
+    },
+    "capeval/caption/store.py": {
+      "bytes": 2444,
+      "sha256": "cd0039e5df74431d24b631803d17bb9dd5aed1bc129995c6e27266a9c4bbcc03"
+    },
+    "capeval/cli/__init__.py": {
+      "bytes": 237,
+      "sha256": "9d9aa61748011664ac75793d5b88c5ef122acf5ca7612385344949a418f47477"
+    },
+    "capeval/cli/caption_launcher.py": {
+      "bytes": 12527,
+      "sha256": "0702aa72e1cecd17b21a98f4e51b03fc64580afd736c6c119ed83a0d5a828262"
+    },
+    "capeval/cli/evaluate_submission.py": {
+      "bytes": 3339,
+      "sha256": "a4733dce9c332967ee4e058c57e92aaf89fa94dfaef254098ac07117e1ff9079"
+    },
+    "capeval/cli/score_launcher.py": {
+      "bytes": 3517,
+      "sha256": "8991f8f66408f2e2e15f712c48eaae5fa0951af58d6ca196e072d058e5de4200"
+    },
+    "capeval/config.py": {
+      "bytes": 5461,
+      "sha256": "432f2e9de413631c0c6aaae580adc537945916b9dba28cbfa8495aee94ad666b"
+    },
+    "capeval/io.py": {
+      "bytes": 569,
+      "sha256": "7f48b06eb8e39aac3adb7cc73021705f0f45630e5f2c1975142eac9f1408065a"
+    },
+    "capeval/judge.py": {
+      "bytes": 834,
+      "sha256": "d38905027ed4795114d639c68b72b7206352e65890ed37dbb10420722c611c8c"
+    },
+    "capeval/llm/__init__.py": {
+      "bytes": 2318,
+      "sha256": "aace3d53768556a418c487c036156dfe25609c6a1268614a3c09c0f5e3393af4"
+    },
+    "capeval/llm/cloud.py": {
+      "bytes": 8331,
+      "sha256": "8ae4ad16a25341e9b55fe72d913116bb5632ce99981f561ac8054d4fbf5bfa54"
+    },
+    "capeval/llm/common.py": {
+      "bytes": 5318,
+      "sha256": "5f8b6eff6a049aa318f62eb3b08918eb9d5ccc347de388e0797d95c319a9c3dd"
+    },
+    "capeval/llm/internvl_glm.py": {
+      "bytes": 24966,
+      "sha256": "56cae7787e644ca60a88444d5900c8dda9d8a8a0d5ca0408271684b71a23edac"
+    },
+    "capeval/llm/qwenvl.py": {
+      "bytes": 34953,
+      "sha256": "5f2f335638cf7308a66ed985fb5525a47d872c835128e5eaf2fcc5d511f740c7"
+    },
+    "capeval/llm/transformers_vl.py": {
+      "bytes": 4840,
+      "sha256": "01ab0e5b7586e80beff0cb43affcd399ea46e6059a669c01e3a2fb71d7899959"
+    },
+    "capeval/llm/vllm_local.py": {
+      "bytes": 20585,
+      "sha256": "5b003480b4ec5500d6fb43bb26df461844b1b851f132dffe44677685fa6fb83c"
+    },
+    "capeval/llm/vllm_server.py": {
+      "bytes": 5812,
+      "sha256": "b91f51277a3c3089c032581313d961d87dceac54fb73fc1e8edcb47664533ad2"
+    },
+    "capeval/metrics/__init__.py": {
+      "bytes": 327,
+      "sha256": "81e22f7174617470f9fa73aca8faea2775effa6beb0b878d8360ba2068c9e9ba"
+    },
+    "capeval/metrics/aggregate.py": {
+      "bytes": 4749,
+      "sha256": "a4296de8c9207e43362b2f34b21059dbf17e0ba2834e8f4f3f1ab363ed117e02"
+    },
+    "capeval/metrics/report.py": {
+      "bytes": 7894,
+      "sha256": "a2de424828869028244b718c2d7b87afc9ff1000e236e749a54dd46e754562c6"
+    },
+    "capeval/models.py": {
+      "bytes": 12441,
+      "sha256": "d97611bb33be106a35b9475ace66fa5d0a14fcc8fc47d69e8d888b8e8a6d7902"
+    },
+    "capeval/prompts.py": {
+      "bytes": 1397,
+      "sha256": "6bec6cbd4388727df4b52b569bdfcec7c68339a34bce5bb40ea5dbb2e9249aae"
+    },
+    "capeval/schema.py": {
+      "bytes": 1015,
+      "sha256": "710728fbe7077a69a0d07b3adb5caa8d27e734d07d9c7f1de6553d31362ef647"
+    },
+    "capeval/score/__init__.py": {
+      "bytes": 703,
+      "sha256": "430a9a1b169e54a44ea2c0417b17743b8674cc3ab79e8729dbb620719ecc8228"
+    },
+    "capeval/score/cli.py": {
+      "bytes": 5942,
+      "sha256": "9e93e0206a7e195114a20cefe99fd5856a0456d9ab31cc6140e91ccadbd95b3f"
+    },
+    "capeval/score/evaluate.py": {
+      "bytes": 13984,
+      "sha256": "f3cfbf70217ad9b338af9641cf5b1ff3558e5c5683babfddb8c4712e4f9149b0"
+    },
+    "capeval/score/io.py": {
+      "bytes": 12995,
+      "sha256": "2b5dc2c1c27939aa743df6beb214eca1309f687b340c4f49f91ece9ee9fdb86c"
+    },
+    "capeval/score/prepare.py": {
+      "bytes": 4514,
+      "sha256": "53e406054b21fb4837e9568f822aedf4a60e9dc784ec6ba1f160569b170af6da"
+    },
+    "capeval/submission.py": {
+      "bytes": 4499,
+      "sha256": "45d0b5491d87bc59893884c299d600dad0708e3ebd2090d940ac55b52a02ad12"
+    },
+    "capeval/tags.py": {
+      "bytes": 463,
+      "sha256": "1900fd4f776619eaac6dbbe4935d09fc6b4402d1e4d39dbca0f7aecfbe6cb45d"
+    },
+    "capeval/tools/__init__.py": {
+      "bytes": 40,
+      "sha256": "f6b235006f5b408450f091143d759bd851ad9be3dcbce3530dbc1a42f559605d"
+    },
+    "capeval/tools/merge_shards.py": {
+      "bytes": 1662,
+      "sha256": "edc20b3590d7c4db464c0d5e67e3822bc7c5d229441229f1d923e014e5b1b307"
+    },
+    "capeval/tools/plot_cp_scatter.py": {
+      "bytes": 2713,
+      "sha256": "c54057e51a9a699365d76c240a65e5a174cd4e8ba03a6e4f4c77f8c7c87b0178"
+    },
+    "capeval/util/__init__.py": {
+      "bytes": 693,
+      "sha256": "82b4222ac090668e041584876d960d3bb8b0c51f375486ca5a6153fc671f1dd4"
+    },
+    "capeval/util/caption_store.py": {
+      "bytes": 2546,
+      "sha256": "d3fc4b893ca151f3ef41b58c03bbd6ca349270e839d559b833e8c95a043be39b"
+    },
+    "capeval/util/env.py": {
+      "bytes": 845,
+      "sha256": "af3be13956affa3b2db2f0933573077481110aa678521c4cdb87ed26f76fb095"
+    },
+    "capeval/util/names.py": {
+      "bytes": 754,
+      "sha256": "03aa958e1e1e91016ce0d1c5983ecdb5a30876e50554a5625e6530096183b2d2"
+    },
+    "capeval/util/paths.py": {
+      "bytes": 5086,
+      "sha256": "0f5437e9a6598004e10d7547fa6b61517aedee4a7da3d1e876274512adf0b7ce"
+    }
+  },
+  "token_mode600": true,
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "caption_worker": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-a01/x-none-s42-22667-captions-a01/worker",
+  "completion_sha256": "18a954e9b2189794b3b5353193c4d4bcf2f4bddae700e67cb3a1045060cdd348",
+  "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-none-s42/capeval-captions.json",
+  "captions_sha256": "cd3b0f498f315d9c4cd65b1be53216be0a338925d8feb66d470e9734e2f425d1",
+  "expected_images": 300,
+  "expected_items": 14965,
+  "expected_job_id": "8ef76a172fe38aa0",
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-none-s42/judge",
+  "passes": 3,
+  "limit": null
+}
