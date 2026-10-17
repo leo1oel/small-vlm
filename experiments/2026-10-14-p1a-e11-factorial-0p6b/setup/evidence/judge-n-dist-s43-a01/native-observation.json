@@ -1,0 +1,22 @@
+{
+  "attempt": "n-dist-s43-judge-a01",
+  "job_id": "85e69d7c54a6ede7",
+  "at": "2026-10-17T00:54:14.266013+00:00",
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "303747379"
+  },
+  "start.json": {
+    "exists": false
+  },
+  "inputs.json": {
+    "exists": false
+  },
+  "outputs.json": {
+    "exists": false
+  },
+  "completion.json": {
+    "exists": false
+  }
+}

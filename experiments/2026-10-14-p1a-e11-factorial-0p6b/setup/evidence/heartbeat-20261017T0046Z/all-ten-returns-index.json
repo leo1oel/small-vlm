@@ -1,0 +1,93 @@
+{
+  "at": "2026-10-17T00:50:32.471746+00:00",
+  "status": "passed",
+  "groups": [
+    {
+      "name": "n-dist-s42",
+      "files": 50,
+      "bytes": 15540555541,
+      "completion_sha256": "3810dde4cfc529ba3dbefe3647e0134c726daed032670fb7abd64fea1ffa7232",
+      "record_sha256": "ed333a04a4b1d0833277862be5b91b8a1555c5e88b4a1ca01af25a4edaedc554",
+      "evidence": "setup/evidence/post-train-n-dist-s42-a01/return-complete"
+    },
+    {
+      "name": "n-dist-s43",
+      "files": 50,
+      "bytes": 15540557560,
+      "completion_sha256": "41e68ca6da1fe56167a65e3fe55b5a3b1b54cd56f881c39b2ef48884a88e99b1",
+      "record_sha256": "ef9dfde27db9253935f21fe8cd8755afcffbcc36d68c2cc6779e52679e46f14e",
+      "evidence": "setup/evidence/post-train-n-dist-s43-a01/return-complete"
+    },
+    {
+      "name": "n-none-s42",
+      "files": 50,
+      "bytes": 15540551007,
+      "completion_sha256": "0d44c6c6d83df929bc969cf28de868a64b8869d7079debf523d7452eaa0f859f",
+      "record_sha256": "c05ae356b831034cd4ebca8f91a8e7a0068cdc18ddea869a65d8ab0f1a86e614",
+      "evidence": "setup/evidence/post-train-n-none-s42-a01/return-complete"
+    },
+    {
+      "name": "n-none-s43",
+      "files": 50,
+      "bytes": 15540550882,
+      "completion_sha256": "dc67d220c128e1e6f7b1ccf3d2c7ea25e4e11e8427a58687cd4dc8e051e202a4",
+      "record_sha256": "7824300e4f2ae3d3ed1286252d144a252a6ae6f7347ec28c5874dae9d51cfa7f",
+      "evidence": "setup/evidence/post-train-n-none-s43-a01/return-complete"
+    },
+    {
+      "name": "x-dist-s42",
+      "files": 45,
+      "bytes": 19133463436,
+      "completion_sha256": "61ada57b52d5c78a4ffc6a912a586b49bbfc4217dd2cc64d4bc402a4e16de382",
+      "record_sha256": "125e760ad090cde660e1be755bf19dbf4543552930ffb65a7e7a6d6bf3777125",
+      "evidence": "setup/evidence/post-train-x-dist-s42-a01/return-complete"
+    },
+    {
+      "name": "x-dist-s43",
+      "files": 45,
+      "bytes": 19133461286,
+      "completion_sha256": "ced887e308983eda0b44b3c782c2e7e442a7df448ff64350fcb70029e2d21ae6",
+      "record_sha256": "c34617b9b5502e074dd5c10d303dcfce9f3363d11b41be6831ff5f641d9b7ffb",
+      "evidence": "setup/evidence/post-train-x-dist-s43-a01/return-complete"
+    },
+    {
+      "name": "x-none-s42",
+      "files": 45,
+      "bytes": 19133463969,
+      "completion_sha256": "4384ebd2bd41f7bf965653b7bf311a202676fc4fd12d811bb11890ca5b7edcde",
+      "record_sha256": "021c4670707d3b118a99c7207562d52a7e4032af395a3ca817c2ddd458fb9d7a",
+      "evidence": "setup/evidence/post-train-x-none-s42-a01/return-complete"
+    },
+    {
+      "name": "x-none-s43",
+      "files": 45,
+      "bytes": 19133461925,
+      "completion_sha256": "d5972de2665b90e8a16c0e65ae7aeba56319c62b5ad9cc34f480f9449a15ff1c",
+      "record_sha256": "ca89b36bb249518c92b7abf3f6e90090e98af92ad53a89753a7e2649d4ef03ce",
+      "evidence": "setup/evidence/post-train-x-none-s43-a01/return-complete"
+    },
+    {
+      "name": "x-sig-s42",
+      "files": 45,
+      "bytes": 20299357619,
+      "completion_sha256": "15324de253763fc8b34ff67f6fae6e88c18f59298ebfa054b7123ba22e9e5e21",
+      "record_sha256": "4a03415e4e13245f6edb3e0fd8dd2ea2150ccae3b55f355e26d3bbc9f43953bd",
+      "evidence": "setup/evidence/post-train-x-sig-s42-a01/return-complete"
+    },
+    {
+      "name": "x-sig-s43",
+      "files": 45,
+      "bytes": 20299357000,
+      "completion_sha256": "cfa92f0d6d2cc883eb6a2a504183f5807a23d8b2b377471e8cac0066148dd58e",
+      "record_sha256": "83f9b4a2bdd8052f92745e191568b8f395af53c2cbcd40dee33fadcd2118a956",
+      "evidence": "setup/evidence/post-train-x-sig-s43-a01/return-complete"
+    }
+  ],
+  "total_groups": 10,
+  "total_files": 470,
+  "total_bytes": 179294780225,
+  "all_original_return_closeouts_terminal": true,
+  "new_model_hashes_or_uploads_or_collects": 0,
+  "full_state_bytes_hashed": false,
+  "basis": "original completed controller whole-blob readbacks and independently verified public records; no new remote operation"
+}

@@ -23,6 +23,9 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: 85e69d7c54a6ede7, arm: n-dist-s43, kind: judge}
+  - {id: 7266baea60d316a1, arm: n-none-s42, kind: judge}
+  - {id: f3b52bc1e17502a6, arm: n-none-s43, kind: judge}
   - {id: c62c769452c7c254, arm: n-dist-s42, kind: judge}
   - {id: d7da8049dd04ecea, arm: x-dist-s42, kind: judge}
   - {id: d19ded62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval}
@@ -599,3 +602,5 @@ At 2026-10-17T00:35:00.246506+00:00 the N-dist42 three-pass judge controller was
 The final original X-sig43, X-dist43 and X-none43 checkpoint returns passed at 00:31:10, 00:31:55 and 00:41:03 UTC. All 135 requested files / 58,566,280,211 bytes, original Azure whole-blob readbacks, inventory paths/size/SHA and current NAS mtime checks match; fifteen public return originals were transferred and hashed. All ten original return closeouts are now terminal, and all return CPU monitors are disabled. No model rehash, collect or upload retry. The original no-optimizer request still means full_state_presence_verified=true / full_state_bytes_hashed=false.
 
 N-dist43, N-none42 and N-none43 original CAP300 workers passed/exit0 and native finished. Their 27 public artifact/output originals, three 300-item caption dicts, metadata/decoding/finite stats and exact hashes passed validation. No captions were regenerated. Their three original three-pass CPU judges are prepared with new immutable source/input/manifest identities; the original WORKERS8/PASSES3/LIMIT unset and 300 images/14965 items per pass are unchanged. Five captions remain active; the two earlier judges have verified inputs and no completion in the 00:43 snapshot. PR51's four original PORTAL workers have started but have no successful outputs yet; no smoke/formal is claimed.
+
+Three additional original judge jobs were each submitted exactly once after their immutable source/core/manifest/caption validation: `n-dist-s43-judge-a01` = `85e69d7c54a6ede7`, `n-none-s42-judge-a01` = `7266baea60d316a1`, `n-none-s43-judge-a01` = `f3b52bc1e17502a6`. Each batch submitted/count1 and exit0 is archived in its judge evidence directory; all three submit controllers are consumed and terminal and must not be invoked, validated or PID-polled again. The first native observations are in `setup/evidence/heartbeat-20261017T0046Z/new-three-judges-native.json`; queued/running is not judge completion. Five original judge jobs are now submitted, and five groups still await original captions. All original checkpoint-return CPU monitors are disabled.

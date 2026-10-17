@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "head": "7e82e6b9ea4011c9ac00497128ce3fc46a72a746",
+  "clone": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-n-none-s43-a01",
+  "bundle": "/tmp/small-vlm-pr50-judge-three-n-a01.bundle",
+  "bundle_bytes": 37276891,
+  "bundle_sha256": "8310274ae920aad3c769ec803862e32bcb500b39bd3de933834e3fa5300efb42",
+  "controller_sha256": "d79f9d4f60de64439c8836cd7ef616e5daf2a09dd8f8f386c5c1d731b809bf96",
+  "source_manifest_core_clean_validation": "passed"
+}

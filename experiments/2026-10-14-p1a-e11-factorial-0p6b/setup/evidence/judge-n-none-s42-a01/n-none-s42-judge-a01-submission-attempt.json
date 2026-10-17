@@ -1,0 +1,14 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "n-none-s42-judge-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-n-none-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/manifests-judge-a01/n-none-s42-judge-a01.yaml"
+  ],
+  "launch_commit": "7e82e6b9ea4011c9ac00497128ce3fc46a72a746",
+  "manifest_sha256": "2edac9432e3315dd2b542a9374bcf8201c37d056ef4249b06f545fff347ce607",
+  "started_epoch": 1792198403.1519225
+}
