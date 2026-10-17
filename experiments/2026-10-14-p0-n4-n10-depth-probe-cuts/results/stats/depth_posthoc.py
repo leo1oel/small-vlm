@@ -69,7 +69,10 @@ def main():
         probe = probe_curve(centroid, data[name]["depth"], DRAWS, SEED)
         r = reading_curve(data[name], counts)
         g = gap_curve(data[name], counts)
-        raw[name] = {"nll": summaries(r, probe, args.threshold), "gap": summaries(g, probe, args.threshold)}
+        raw[name] = {
+            "nll": summaries(r, probe, args.threshold),
+            "gap": summaries(g, probe, args.threshold),
+        }
         out["arms"][name] = {
             kind: {k: interval(v) for k, v in s.items()} for kind, s in raw[name].items()
         }
