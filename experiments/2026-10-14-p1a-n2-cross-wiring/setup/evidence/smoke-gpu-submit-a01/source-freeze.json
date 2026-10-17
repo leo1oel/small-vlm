@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "head": "091441738e61470927f68e2e4891f2a6fe5d3429",
+  "clone": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-smoke-gpu-a01",
+  "bundle_sha256": "f35ec600851495b321f1433001a517026a7013a899c7908901becf57079ea5e0",
+  "bundle_bytes": 12302494,
+  "source_manifest_core_clean_validation": "passed",
+  "controller_sha256": "d971a9e224cf5db1a00d0327a1666ba289a5a9dcdcfb189e3944f6a882984af9"
+}
