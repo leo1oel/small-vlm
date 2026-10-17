@@ -11,8 +11,9 @@ def response(status, body=None):
         status_code=status,
         headers={},
         text="",
-        json=lambda: body
-        or {"error": {"code": "Timeout", "message": "The operation was timeout."}},
+        json=lambda: (
+            body or {"error": {"code": "Timeout", "message": "The operation was timeout."}}
+        ),
     )
 
 
