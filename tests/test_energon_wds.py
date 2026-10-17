@@ -639,3 +639,13 @@ def test_pre_7ae2b2e_bucket_state_restores_without_losing_samples(tmp_path, monk
     every = sorted(f"{index:04d}{row:06d}" for index in range(2) for row in range(30))
     emitted = before + after
     assert sorted(key.rsplit("/", 1)[-1] for key in emitted) == every
+
+
+def test_stream_seed_offset_reseeds_energon_and_zero_keeps_the_old_order():
+    from types import SimpleNamespace
+
+    from vlm.data.energon_dataset import stream_worker_config
+
+    assert stream_worker_config(SimpleNamespace(num_workers=2)).seed_offset == 0
+    config = stream_worker_config(SimpleNamespace(num_workers=2, stream_seed_offset=1))
+    assert config.seed_offset == 1 and config.num_workers == 2

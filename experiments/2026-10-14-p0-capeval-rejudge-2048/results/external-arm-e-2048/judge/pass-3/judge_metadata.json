@@ -1,0 +1,17 @@
+{
+  "benchmark": "CAPEval-style",
+  "official_capeval_commit": "4097b9c8f246609b426f14791caf9f74e7e44657",
+  "protocol_change": "Official Qwen2.5-72B-Instruct text judge replaced by Azure OpenAI GPT",
+  "official_prompt_parser_and_aggregation_reused": true,
+  "judge_provider": "azure",
+  "requested_judge_model": "gpt-5.4-2026-03-05",
+  "response_models": [
+    "gpt-5.4-2026-03-05"
+  ],
+  "judge_deployment": "gpt-5.4",
+  "num_images": 300,
+  "num_checklist_items": 14965,
+  "workers": 8,
+  "max_completion_tokens": 8192,
+  "captions": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/external-arm-e-2048/capeval-captions.json"
+}

@@ -1602,6 +1602,18 @@ class VLMGenTaskEncoder(VLMChatTaskEncoder):  # pyright: ignore[reportUntypedBas
         }
 
 
+def stream_worker_config(dataset_config: Any) -> Any:
+    """Energon's rank and worker layout for this process, with the stream's seed.
+
+    ``dataset.stream_seed_offset`` reseeds energon's shuffle and blend RNG (its
+    ``WorkerConfig.seed_offset``); 0 keeps the sample order every earlier run saw,
+    since trainer.seed never reaches energon.
+    """
+    wc = WorkerConfig.default_worker_config(num_workers=dataset_config.num_workers)
+    wc.seed_offset = int(getattr(dataset_config, "stream_seed_offset", 0) or 0)
+    return wc
+
+
 def build_energon_train_loader(
     dataset_config: Any,
     processor: Any,
@@ -1723,7 +1735,7 @@ def build_energon_train_loader(
     _check_distributed_consistency(tuple(signature))
 
     metadataset_yaml = _metadataset_yaml(specs)
-    wc = worker_config or WorkerConfig.default_worker_config(num_workers=dataset_config.num_workers)
+    wc = worker_config or stream_worker_config(dataset_config)
     if (
         task_encoder is None
         and getattr(dataset_config, "task", "understanding") == "vision_distill"

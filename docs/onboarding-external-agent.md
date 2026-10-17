@@ -1,8 +1,8 @@
 # Running an experiment from a PR link
 
 This page is for an agent that someone other than the captain operates, running small-vlm experiments on its own cluster.
-You are given three things: access to the GitHub repository `leo1oel/small-vlm`, a 1Password service-account token (a file), and the URL of an experiment pull request.
-From those, the [runbook](#runbook) below takes you to finished results on that PR, in order and with the commands to run.
+You are given access to the GitHub repository `leo1oel/small-vlm`, a 1Password service-account token (a file), your runner name, and either the URL of one experiment pull request or a standing instruction to work the queue of every experiment PR assigned to your runner name.
+From those, the [runbook](#runbook) below takes you to finished results on a PR, in order and with the commands to run, and [Working the queue](#working-the-queue) repeats it for every PR assigned to you, so nobody has to hand you a link per experiment.
 It works through GitHub alone: you never touch Linear, because the captain's own agent on Tillicum (firstmate, runner `tillicum`) mirrors your spec to the Linear issue ([how the two sides meet](#how-firstmate-sees-your-work)).
 
 [experiment-workflow.md](experiment-workflow.md) explains the lifecycle behind the steps, and [running-experiments.md](running-experiments.md) the launchers, monitoring and evaluation in more depth; read them when a step leaves you unsure, but the runbook is meant to be enough.
@@ -21,7 +21,7 @@ It works through GitHub alone: you never touch Linear, because the captain's own
 
 ## Runbook
 
-Every command runs from the experiment checkout (the clone, on the PR's branch) unless a step says otherwise.
+Every command runs from the experiment checkout (the PR's worktree from step 2) unless a step says otherwise.
 Each step that changes the spec ends with a commit and a push, because firstmate reads your branch, not your cluster.
 
 ### 1. Install the tools and the token
@@ -42,15 +42,26 @@ If your home directory has a small quota, also put `export UV_CACHE_DIR=<scratch
 
 ### 2. Clone the repository and check out the PR
 
+Clone once; this clone stays on `main`, is where the queue is read, and every PR gets its own worktree next to it, so several experiments can be in flight at once:
+
 ```bash
-PR=https://github.com/leo1oel/small-vlm/pull/<n>          # the URL you were given
-gh repo clone leo1oel/small-vlm && cd small-vlm
-gh pr checkout "$PR"                                       # the PR's exp/* branch, tracking origin
+gh repo clone leo1oel/small-vlm && cd small-vlm      # once
+```
+
+Then, for each PR, from that clone:
+
+```bash
+PR=https://github.com/leo1oel/small-vlm/pull/<n>     # the URL you were given, or:
+# PR=$(uv run --no-sync python devtools/experiments.py queue --next | cut -d' ' -f2)   # from the queue, once step 6 is done
+BRANCH=$(gh pr view "$PR" --json headRefName -q .headRefName)
+git fetch origin && git worktree add --track -B "$BRANCH" "../pr-${PR##*/}" "origin/$BRANCH"
+cd "../pr-${PR##*/}"                                  # the experiment checkout
 ID=$(git diff --name-only origin/main...HEAD -- 'experiments/*/README.md' | head -1 | cut -d/ -f2)
-echo "$ID"                                                 # the experiment id, YYYY-MM-DD-slug
+echo "$ID"                                            # the experiment id, YYYY-MM-DD-slug
 ```
 
 The spec is `experiments/$ID/README.md`: its YAML front matter says what runs (`config`, `launcher`, `runner`, `return_checkpoints`), and its body is the plan.
+Once the venv exists (step 6), link it into every new experiment checkout with `ln -sfn "$VLM_VENV" .venv`.
 
 ### 3. Read the plan and confirm it is yours
 
@@ -80,6 +91,7 @@ A job without them runs as Tillicum: its W&B run is tagged `runner:tillicum`, as
 ### 5. Write the cluster profile (first experiment on this cluster)
 
 Skip this step when `devtools/clusters/$VLM_CLUSTER.sh` already exists on the branch.
+If you wrote it for an earlier PR that has not merged yet, bring it onto this branch instead (`git checkout <that branch> -- devtools/clusters/$VLM_CLUSTER.sh docs/clusters/$VLM_CLUSTER.md`, then commit and push as below).
 Otherwise copy the profile block of [clusters/TEMPLATE.md](clusters/TEMPLATE.md#the-shell-profile) into `devtools/clusters/$VLM_CLUSTER.sh` and fill in your scratch paths, modules and the three job shapes (account, partition, QoS, GPU type), and copy the page itself to `docs/clusters/$VLM_CLUSTER.md`, filling what you know now and the rest as the next steps report it.
 Check the job shapes without queueing anything:
 
@@ -92,6 +104,7 @@ devtools/submit.sh api --test-only devtools/eval_capeval_judge.slurm
 
 `devtools/submit.sh <train|eval|api>` is how every job in this runbook is submitted: it adds the profile's options for that shape and a log file under `$VLM_RUNS_ROOT/logs` (or `$VLM_LOG_DIR`), sets `REPO` to the checkout it lives in, and passes any later `sbatch` option, which wins over the profile's.
 Commit both files on the experiment branch (`git add devtools/clusters docs/clusters && git commit -m "docs: add the <cluster> cluster profile" && git push`), because the launch checkout in step 11 must contain them.
+These two files describe your cluster, not the experiment, so they are the one code change allowed on the branch after approval: committing or correcting them never needs a new approval.
 
 ### 6. Build the environment
 
@@ -134,6 +147,15 @@ Run `check_egress.slurm` again with the `train` shape (`devtools/submit.sh train
 
 Record the results on your profile page.
 
+For the training campaign ([campaign-training.md](campaign-training.md)), also check the hardware it was planned for with one 16-GPU job before the first campaign run: GPU model and memory, GPUs per node, the interconnect of a two-node slice, the wall limit, egress to the Azure blob and Azure OpenAI, and free scratch.
+
+```bash
+uv run --no-sync python devtools/campaign.py preflight
+```
+
+Its log ends with `campaign-preflight: ok`, or with `STOP` lines and `campaign-preflight: STOP (...)`.
+On a STOP, launch no campaign run: put the facts (`$VLM_RUNS_ROOT/campaign-preflight/job-<id>/preflight.json`) on your profile page and on the experiment PR, because the slice shapes or the budget have to change first.
+
 ### 9. Fetch the inputs
 
 Load the profile and the runner secrets once, then fetch what the spec reads; [clusters/data.md](clusters/data.md) lists every input, with sizes, and which configs read it.
@@ -151,7 +173,7 @@ for spec in Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca \
 done
 # CAPEval (public GitHub, 238 MB)
 git clone https://github.com/liuzhipenggg/CAPEval "$VLM_BENCHMARKS/CAPEval" && git -C "$VLM_BENCHMARKS/CAPEval" checkout 4097b9c8f246609b426f14791caf9f74e7e44657
-# The ARM-E Stage-1 checkpoint and COCO-1000 from Azure, each file checked by sha256 (2.6 GB)
+# The ARM-E Stage-1 checkpoint, COCO-1000 and tier A's ReCap-256 set from Azure, each file checked by sha256 (2.6 GB)
 REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && uv run --no-sync python devtools/fetch_azure_assets.py'
 ```
 
@@ -163,8 +185,16 @@ export VLM_RECAP_WDS=yiming/encoder-recap-clean-v1
 ```
 
 Specs that read other inputs (ImageNet for Stage-1, the read-shock eval set) say so, and [clusters/data.md](clusters/data.md) says where each comes from.
+A spec evaluated with the campaign suite (`eval_tier_a.sh`, `eval_tier_b.sh`) also needs its evaluation sets and, for tier B, the benchmark env; build them once, the first on a login node and the second as a CPU job ([evaluation-harnesses.md](evaluation-harnesses.md#the-campaign-suite)):
+
+```bash
+REPO=$PWD bash -c 'source devtools/cluster_env.sh && uv run --no-sync python devtools/materialize_eval_sets.py all'
+devtools/submit.sh api --cpus-per-task=4 --mem=16G --time=01:00:00 devtools/build_eval_venv.slurm
+```
 
 ### 10. Smoke the launch and ask for approval
+
+Campaign specs launch every arm with `devtools/campaign.py` instead of a per-experiment launcher; [campaign-training.md](campaign-training.md) gives the smoke (`--mode smoke`) and launch command of each arm, and the rest of steps 10 to 12 applies unchanged.
 
 Run the spec's training launcher in its smoke mode (four optimizer steps with the full schedule horizon) into a scratch root, then a short evaluation of that checkpoint, with a short QoS when your cluster has one:
 
@@ -182,7 +212,7 @@ CAPTIONS=$SMOKE/eval/capeval-captions.json MODEL_NAME=$ID-smoke OUTPUT_DIR=$SMOK
 A short QoS (for example `--qos=debug`) often allows only one GPU and a few CPUs per job: then run the training smoke on one rank with `NPROC=1` and `--gpus=1` plus the QoS's CPU and memory caps (for example `--cpus-per-task=8 --mem=200G`), which only the smoke modes accept, since a full run's effective batch needs 4 ranks.
 The logs are `$SMOKE/logs/<job name>-<job id>.out`; the progress bar uses carriage returns, so read one with `tail -c 2000 <log> | tr '\r' '\n'`.
 Put the job ids and a few log lines (the four losses, the COCO-1000 and judge summaries) in the spec's Run section and Log, commit and push, and comment on the PR that the smoke passed and the experiment is ready for approval.
-If the PR already carries `exp:approved` but your profile commit came after the approved head, say so in that comment, since the approval covers a head without your profile and the captain has to approve again.
+If the PR already carries `exp:approved`, the smoke is still the check that the launch works on your cluster: report it the same way and go on to step 11 once it passed.
 
 ### 11. Wait for approval, then launch
 
@@ -200,11 +230,16 @@ uv run --no-sync python devtools/experiments.py sync --no-linear   # status: app
 git add experiments && git commit -m "experiments: $ID approved" && git push
 ```
 
-Launch from a separate checkout at that commit, which stays untouched until the last job (including resubmissions) has started, because jobs import the code when they start:
+`sync` records the PR's head at the moment it runs, so when you pushed your cluster profile or spec notes after the approval, `commit:` is that later head rather than the one the approval comment names.
+That is fine as long as nothing else changed, which `git diff --name-only <the head the approval comment names> "$(sed -n 's/^commit: *//p' experiments/$ID/README.md)" -- . ':!experiments' ":!devtools/clusters/$VLM_CLUSTER.sh" ":!docs/clusters/$VLM_CLUSTER.md"` shows by printing nothing; if it prints a file, stop and ask on the PR.
+
+Launch from a separate checkout at that commit plus your cluster profile as the branch has it now (which may be newer than the approval), which stays untouched until the last job (including resubmissions) has started, because jobs import the code when they start:
 
 ```bash
 COMMIT=$(sed -n 's/^commit: *//p' experiments/$ID/README.md)
+PROFILE=(devtools/clusters/$VLM_CLUSTER.sh docs/clusters/$VLM_CLUSTER.md)
 git worktree add ../launch-$ID "$COMMIT" && ln -sfn "$VLM_VENV" ../launch-$ID/.venv
+git -C ../launch-$ID checkout "$(git rev-parse HEAD)" -- "${PROFILE[@]}"
 cd ../launch-$ID && source devtools/clusters/$VLM_CLUSTER.sh
 ROOT=$VLM_RUNS_ROOT/$ID; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=$ID
 ```
@@ -238,7 +273,7 @@ gh pr comment "$PR" --body "🤖 <agent name> (runner <name>)
 running: jobs <ids> submitted at $COMMIT"
 ```
 
-After approval, commits on the branch may only touch `experiments/$ID/` (and the registry table); `git diff --name-only $COMMIT HEAD -- . ':!experiments'` must print nothing.
+After approval, commits on the branch may only touch `experiments/$ID/`, the registry table and your cluster profile; `git diff --name-only $COMMIT HEAD -- . ':!experiments' ":!${PROFILE[0]}" ":!${PROFILE[1]}"` must print nothing.
 A needed code change goes back to the captain on the PR.
 
 ### 12. Monitor, resume, and return the results
@@ -288,6 +323,37 @@ Then, from the experiment checkout:
 The captain reviews on the PR and merges it; after the merge, set `status: done` in a final push if the captain asks you to, and remove the launch worktree (`git worktree remove ../launch-$ID`).
 Keep the run directories until the captain confirms the returned checkpoints arrived.
 
+## Working the queue
+
+With a standing instruction to work the queue, your work is every open PR labeled `experiment` whose spec names your runner, and `experiments.py queue` lists them, oldest first, from the clone on `main` (it fetches the `exp/*` branches and reads the PRs with `gh`):
+
+```bash
+cd <the clone from step 2> && git pull --ff-only
+uv run --no-sync python devtools/experiments.py queue --runner $VLM_RUNNER
+```
+
+| State     | What is true                                                                   | What you do                                                     |
+| --------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| `ready`   | the PR carries `exp:approved` and nothing has been submitted                   | launch it: steps 2, 3, 11 and 12 (with step 10 first if needed) |
+| `smoke`   | proposed, and you have not commented on the PR yet                             | steps 2, 3, 5 (bring your profile) and 10                       |
+| `running` | its jobs are submitted (`status: running`, `exp:running`, or `jobs:` filled)   | step 12: monitor, resume, and return the results                |
+| `results` | its Results are pushed                                                         | nothing until the captain reviews; answer comments on the PR    |
+| `waiting` | proposed or approval withdrawn, with your comment on it, and no `exp:approved` | nothing: never launch it                                        |
+
+Set up once (steps 1 and 4-9, on the first PR), then repeat every 10-30 minutes:
+
+1. **Take the next PR.**
+    `queue --next` prints the oldest `ready` PR, else the oldest `smoke` one, as `<state> <URL>`, and exits 1 when neither exists.
+    Work it per the runbook from step 2, then go back to the queue rather than waiting on it; a PR the queue does not show as `ready` is never launched, whatever its spec says.
+1. **Look after the ones in flight.**
+    Monitor every `running` PR (step 12) and write up each one whose jobs have finished.
+1. **Answer the captain.**
+    Read new comments on your open PRs (`gh pr view <URL> --comments`) and answer on the PR.
+
+Several experiments may run at once when your GPUs allow, but each keeps its own slice shape: a training job gets exactly the GPUs on one node its spec and launcher name (4 for every current Stage-2 launcher), never fewer to fit beside another, and each experiment keeps its own worktree, launch checkout and `$VLM_RUNS_ROOT/<id>` output root.
+Submitting more jobs than fit is fine, since Slurm queues them; changing a job's shape to start it sooner is not.
+Until your cluster profile is on `main` (it lands when the first PR that carries it merges), bring it onto each new experiment branch as step 5 says.
+
 ## How firstmate sees your work
 
 Firstmate runs `git fetch --all` and then `experiments.py sync` on Tillicum every few minutes while it is supervising, on a clone of `origin/main` that reads every unmerged `exp/*` branch.
@@ -311,6 +377,7 @@ CAPEval scores depend on the judge model and deployment, which the judge records
 
 Results from different clusters or hardware are not comparable by default: GPU kernels, precision support, GPU counts and library versions all move the numbers.
 Never put runs from different clusters into one comparison without a matched anchor run, meaning one arm (usually the baseline) rerun on your cluster at the same commit and config whose numbers you compare with the Tillicum run first.
+Before the first such comparison, validate the cluster with [clusters/validation.md](clusters/validation.md): its facts against the plan's assumptions, a 300-step replay of the fp32 control against Tillicum's recorded runs, and its data sources.
 Without an anchor, compare arms only within your own cluster, and say so in the Results.
 
 ## Secrets

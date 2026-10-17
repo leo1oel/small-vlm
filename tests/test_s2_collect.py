@@ -222,3 +222,18 @@ def test_lmms_eval_provenance_mismatch_flagged(tmp_path, monkeypatch):
     monkeypatch.setattr(s2_collect, "installed_lmms_eval_version", lambda: "0.7.2")
     row = s2_collect.build_row(str(rd), "mdv2-ce", 11905, str(ck), "0.9.9")
     assert any("provenance mismatch" in x for x in row["leaks"])
+
+
+def test_r0_is_intact_minus_swapped_per_metric():
+    rows = [
+        {"arm": "a", "step": 5, "image_condition": "intact", "POPE": 0.8, "CVBench": 0.6},
+        {"arm": "a", "step": 5, "image_condition": "swapped", "POPE": 0.5, "CVBench": 0.55},
+        {"arm": "a", "step": 5, "image_condition": "blank", "POPE": 0.52, "CVBench": None},
+        {"arm": "b", "step": 5, "image_condition": "swapped", "POPE": 0.1},
+    ]
+    out = s2_collect.r0_summary(rows, "a", 5)
+    assert out["conditions"] == ["blank", "intact", "swapped"]
+    assert abs(out["metrics"]["POPE"]["R0"] - 0.3) < 1e-9
+    assert abs(out["metrics"]["POPE"]["intact_minus_blank"] - 0.28) < 1e-9
+    assert abs(out["metrics"]["CVBench"]["R0"] - 0.05) < 1e-9
+    assert "intact_minus_blank" not in out["metrics"]["CVBench"]

@@ -1,0 +1,74 @@
+defaults:
+  - sft-transplant-recap-caption
+  - override model: qwen3-0.6b-native-arm-e-text-init
+  - _self_
+
+# Shared Stage-2 contract of the "How native are native VLMs" training campaign
+# (design report section 5.1; docs/campaign-training.md). Every campaign arm
+# inherits this file and differs only in where vision is computed and how it is
+# initialized, plus the factor its experiment varies. devtools/campaign.py sets
+# the model size, the slice shape (GPUs x GA x tokens per GPU = 64k tokens per
+# step), the seed, the schedule and the run directory on top of it.
+model:
+  language_model:
+    plain_caption_terminal: eos
+    plain_caption_read_token: false
+
+dataset:
+  # encoder-recap-clean-v1, local or streamed from Azure (VLM_RECAP_WDS).
+  wds_path: ${oc.env:VLM_RECAP_WDS,${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/encoder-recap-clean-v1}
+  num_workers: 8
+  # 0.6B slice: 4 GPUs x GA 2 x 8k tokens; the launcher sets the other sizes.
+  batch_token_budget: 8000
+  stream_seed_offset: 0
+
+trainer:
+  deepspeed: null
+  attn_implementation: sdpa_xmodal
+  bf16: true
+  tf32: true
+  # Frozen teachers (retention, distillation, KD arms) compute their targets in fp32.
+  teacher_compute: fp32
+  gradient_checkpointing: false
+  optim: adamw_torch_fused
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1e-8
+  max_grad_norm: 1.0
+  unfreeze:
+    train_vision_model: true
+    train_language_model: true
+    train_connector: true
+  learning_rate:
+    language_model_learning_rate: 2e-5
+    connector_learning_rate: 2e-5
+    visual_encoder_learning_rate: 2e-5
+    default_lr: 2e-5
+  weight_decay:
+    language_model_weight_decay: 0.0
+    connector_weight_decay: 0.0
+    visual_encoder_weight_decay: 0.0
+    default_wd: 0.0
+  lr_scheduler_type: cosine
+  lr_scheduler_kwargs: {}
+  warmup_steps: 0.03
+  max_steps: 22667
+  gradient_accumulation_steps: 2
+  loss_chunk_size: 256
+  seed: 42
+  save_steps: 1000
+  save_total_limit: 3
+  save_only_model: false
+  milestone_save_steps: [0, 1000, 2500, 5000, 10000, 22667]
+  from_pretrained: null
+  resume_from_checkpoint: null
+  branch_from_checkpoint: null
+  logging_steps: 1
+  include_num_input_tokens_seen: non_padding
+  report_to: wandb
+  run_name: campaign
+  output_dir: ${oc.env:VLM_RUNS_ROOT,/gpfs/scrubbed/jiawei/vision-distill-stage1}/campaign-unnamed
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

@@ -1,0 +1,51 @@
+{
+  "model_id": "2026-10-14-p0-capeval-rejudge-2048-conditional-fp32-2048",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 42.3588,
+  "P": 45.4173,
+  "per_category": {
+    "Scene & Object": {
+      "C": 44.3245,
+      "P": 50.3205,
+      "yes1": 1570,
+      "no1": 1550,
+      "not_mentioned1": 3919,
+      "total1": 7039,
+      "n_images": 148
+    },
+    "People & Activity": {
+      "C": 43.268,
+      "P": 42.3667,
+      "yes1": 580,
+      "no1": 789,
+      "not_mentioned1": 1795,
+      "total1": 3164,
+      "n_images": 60
+    },
+    "Text & Interface": {
+      "C": 38.7698,
+      "P": 38.2212,
+      "yes1": 318,
+      "no1": 514,
+      "not_mentioned1": 1314,
+      "total1": 2146,
+      "n_images": 40
+    },
+    "Design & Knowledge": {
+      "C": 38.9144,
+      "P": 40.3733,
+      "yes1": 411,
+      "no1": 607,
+      "not_mentioned1": 1598,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 2879,
+  "no": 3460,
+  "not_mentioned": 8626,
+  "total": 14965,
+  "n_images": 300,
+  "n_error": 0
+}

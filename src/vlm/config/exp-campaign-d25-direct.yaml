@@ -1,0 +1,22 @@
+defaults:
+  - exp-campaign-n-none
+  - _self_
+
+# D2.5 direct distillation: N-none plus final-layer SigLIP2 feature distillation from
+# step 0 (a fresh readout head; the Stage-1 ARM-E loss, 0.9 direction + 0.1 amplitude),
+# no Stage-1. Compare with N-dist at equal total compute by setting --max-steps.
+model:
+  visual_distill:
+    enabled: true
+    method: siglip2_final
+    native_stage1_recipe: true
+    layerwise_weight: 0.0
+    teacher_kind: siglip2
+    teacher_name: google/siglip2-so400m-patch16-naflex
+    teacher_revision: cc24074f717b612951c2dead130904ab9b65a81e
+    teacher_output_layer: -1
+    layers: null
+
+trainer:
+  visual_distill_weight: 1.0
+  run_name: campaign-d25-direct

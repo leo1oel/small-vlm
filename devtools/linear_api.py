@@ -13,6 +13,9 @@ captain's own Linear user:
   firstmate's poller and the captain can tell agent text from captain text;
 - no issue is ever moved or created into `APPROVED`, which only the captain may set.
 
+It also keeps the `needs-decision` label and the team view listing the issues that carry it,
+which `experiments.py sync` sets from a spec's `tldr.needs_decision`.
+
 It also reads the `runner:<name>` label that says which agent runs an approved experiment
 (docs/experiment-workflow.md#runners); an issue without one belongs to `DEFAULT_RUNNER`,
 the captain's own agent on Tillicum. Only that agent holds a Linear key: agents on other
@@ -40,6 +43,11 @@ MARKER = "🤖 firstmate"
 RUNNER_PREFIX = "runner:"
 DEFAULT_RUNNER = "tillicum"
 RUNNER_COLOR = "#4cb782"
+# The label on issues waiting for a human decision, and the team view that lists them.
+DECISION_LABEL = "needs-decision"
+DECISION_COLOR = "#f2994a"
+DECISION_VIEW = "Needs decision"
+VIEW_URL = "https://linear.app/leonardo6/view/{}"
 APPROVED = "Approved"
 KEY_FILE = Path("~/.config/linear/api_key")
 TIMEOUT_S = 20
@@ -180,7 +188,7 @@ class Linear:
             raise LinearError(f"Linear team {self.team_key} has no state {state!r}")
         return states[state]
 
-    def _label_id(self, name: str, create: bool = False) -> str:
+    def _label_id(self, name: str, create: bool = False, color: str = RUNNER_COLOR) -> str:
         labels = self.team()["labels"]
         if name not in labels:
             if not create:
@@ -188,7 +196,7 @@ class Linear:
             data = self.query(
                 "mutation($input: IssueLabelCreateInput!) { issueLabelCreate(input: $input) {"
                 " issueLabel { id name } } }",
-                {"input": {"teamId": self.team()["id"], "name": name, "color": RUNNER_COLOR}},
+                {"input": {"teamId": self.team()["id"], "name": name, "color": color}},
             )
             labels[name] = data["issueLabelCreate"]["issueLabel"]["id"]
         return labels[name]
@@ -245,15 +253,56 @@ class Linear:
         issue.title = fields.get("title", issue.title)
         issue.description = fields.get("description", issue.description)
 
-    def add_label(self, issue: Issue, name: str = LABEL, create: bool = False) -> None:
+    def add_label(
+        self, issue: Issue, name: str = LABEL, create: bool = False, color: str = RUNNER_COLOR
+    ) -> None:
         if name in issue.labels:
             return
         self.query(
             "mutation($id: String!, $label: String!) {"
             " issueAddLabel(id: $id, labelId: $label) { success } }",
-            {"id": issue.id, "label": self._label_id(name, create=create)},
+            {"id": issue.id, "label": self._label_id(name, create=create, color=color)},
         )
         issue.labels.append(name)
+
+    def remove_label(self, issue: Issue, name: str) -> None:
+        if name not in issue.labels:
+            return
+        self.query(
+            "mutation($id: String!, $label: String!) {"
+            " issueRemoveLabel(id: $id, labelId: $label) { success } }",
+            {"id": issue.id, "label": self._label_id(name)},
+        )
+        issue.labels.remove(name)
+
+    def ensure_label_view(self, name: str, label: str) -> str:
+        """The URL of the shared team view listing the issues labeled `label`, created once."""
+        team = self.team()
+        if "view" not in team:
+            data = self.query(
+                "query { customViews(first: 250) { nodes { name slugId team { id } } } }"
+            )
+            found = [
+                node["slugId"]
+                for node in data["customViews"]["nodes"]
+                if node["name"] == name and (node.get("team") or {}).get("id") == team["id"]
+            ]
+            if not found:
+                data = self.query(
+                    "mutation($input: CustomViewCreateInput!) { customViewCreate(input: $input) {"
+                    " customView { slugId } } }",
+                    {
+                        "input": {
+                            "name": name,
+                            "teamId": team["id"],
+                            "shared": True,
+                            "filterData": {"labels": {"name": {"eq": label}}},
+                        }
+                    },
+                )
+                found = [data["customViewCreate"]["customView"]["slugId"]]
+            team["view"] = VIEW_URL.format(found[0])
+        return team["view"]
 
     def set_runner(self, issue: Issue, runner: str) -> None:
         """Label an issue that has no runner yet with `runner:<runner>`, creating the label.

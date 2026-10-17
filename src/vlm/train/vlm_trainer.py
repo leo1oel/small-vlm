@@ -1,5 +1,6 @@
 import json
 import logging
+import math
 import os
 import shutil
 import time
@@ -369,10 +370,16 @@ class TrainingSegmentCallback(TrainerCallback):
     ``args.max_steps`` (and therefore the scheduler horizon) remains untouched.
     """
 
-    def __init__(self, segment_steps: int):
-        if segment_steps <= 0:
+    def __init__(self, segment_steps: int | None = None, end_step: int | None = None):
+        if segment_steps is None and end_step is None:
+            raise ValueError("TrainingSegmentCallback needs segment_steps or end_step")
+        if segment_steps is not None and segment_steps <= 0:
             raise ValueError("segment_steps must be a positive integer")
-        self.segment_steps = int(segment_steps)
+        if end_step is not None and end_step <= 0:
+            raise ValueError("end_step must be a positive integer")
+        self.segment_steps = None if segment_steps is None else int(segment_steps)
+        # An absolute global step to stop at (VLM_SEGMENT_END_STEP), e.g. a pass boundary.
+        self.end_step = None if end_step is None else int(end_step)
         self.start_step: int | None = None
 
     @override
@@ -384,10 +391,67 @@ class TrainingSegmentCallback(TrainerCallback):
     def on_step_end(self, args: Any, state: Any, control: Any, **kwargs: Any):
         if self.start_step is None:
             raise RuntimeError("TrainingSegmentCallback did not receive on_train_begin")
-        if int(state.global_step) >= self.start_step + self.segment_steps:
+        step = int(state.global_step)
+        relative = self.segment_steps is not None and step >= self.start_step + self.segment_steps
+        absolute = self.end_step is not None and step >= self.end_step
+        if relative or absolute:
             # Trainer calls _maybe_log_save_evaluate immediately after
             # on_step_end and before honoring should_training_stop. Thus this is
             # a normal full checkpoint, including EnergonStateCallback.on_save.
+            control.should_save = True
+            control.should_training_stop = True
+        return control
+
+
+def parse_stop_at(value: str | None) -> float | None:
+    """Validate VLM_STOP_AT, a Unix time after which training saves and stops."""
+    if value is None or value == "":
+        return None
+    try:
+        stop_at = float(value)
+    except ValueError as exc:
+        raise ValueError("VLM_STOP_AT must be a Unix time in seconds") from exc
+    if not math.isfinite(stop_at) or stop_at <= 0:
+        raise ValueError("VLM_STOP_AT must be a Unix time in seconds")
+    return stop_at
+
+
+class WallClockStopCallback(TrainerCallback):
+    """Save a full checkpoint and stop once the wall clock passes ``stop_at``.
+
+    A launcher sets VLM_STOP_AT a margin before its Slurm time limit, so a run
+    longer than one job ends each job on a fresh resumable checkpoint instead of
+    losing the steps since the last periodic save. Every rank must take the
+    same decision or the checkpoint barrier deadlocks, so the ranks agree on the
+    largest clock (an all-reduce of one flag per optimizer step).
+    """
+
+    def __init__(self, stop_at: float, clock: Any = time.time):
+        self.stop_at = float(stop_at)
+        self.clock = clock
+        self.stopped = False
+
+    def _passed(self) -> bool:
+        passed = self.clock() >= self.stop_at
+        if torch.distributed.is_available() and torch.distributed.is_initialized():
+            device = (
+                torch.device("cuda", torch.cuda.current_device())
+                if torch.cuda.is_available()
+                else torch.device("cpu")
+            )
+            flag = torch.tensor([1.0 if passed else 0.0], device=device)
+            torch.distributed.all_reduce(flag, op=torch.distributed.ReduceOp.MAX)
+            passed = bool(flag.item() > 0)
+        return passed
+
+    @override
+    def on_step_end(self, args: Any, state: Any, control: Any, **kwargs: Any):
+        if not self.stopped and self._passed():
+            log.warning(
+                f"VLM_STOP_AT reached at step {state.global_step}: saving and stopping; "
+                "the run continues on resume"
+            )
+            self.stopped = True
             control.should_save = True
             control.should_training_stop = True
         return control

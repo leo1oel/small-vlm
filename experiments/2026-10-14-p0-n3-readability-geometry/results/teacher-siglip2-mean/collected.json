@@ -1,0 +1,19 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-n3-readability-geometry/teacher-siglip2-mean",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T04:27:09+00:00",
+  "files": {
+    "env-freeze-361959.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-361959.txt": {
+      "sha256": "06195433bcc5944573526bdb4d1f282611ddf33e2d3f4e9928d88eebebcc9779",
+      "bytes": 189
+    },
+    "teacher_geometry.json": {
+      "sha256": "d64c8303cd7b6a9073e7cd200612e8859600b49b567188918f4c1a2b3f93a319",
+      "bytes": 860
+    }
+  }
+}
