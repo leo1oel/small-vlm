@@ -8,6 +8,7 @@ idempotent comments) without the network or an API key.
 import importlib.util
 import io
 import json
+import re
 import sys
 import urllib.error
 from pathlib import Path
@@ -1112,6 +1113,11 @@ def test_the_tldr_shows_status_with_job_counts_eta_and_a_setup_table(tmp_path, c
     assert f"Spec and record: https://github.com/leo1oel/small-vlm/blob/exp/sma-1-{exp_id}/" in text
     assert f"\nPR: {PR}\n" in text and "not open yet" not in text
     assert text.endswith("PR: this line is the captain's and stays.")
+
+    # Linear stores bare URLs as [url](<url>); that is not a change to rewrite.
+    linked = re.sub(r"(https://\S+)", r"[\1](<\1>)", text)
+    server.issues["SMA-1"]["description"] = linked
+    assert experiments.sync(root, sacct=lambda ids: states, linear=client) == []
 
     states[12] = states[13] = "COMPLETED"
     assert experiments.sync(root, sacct=lambda ids: states, linear=client) == [

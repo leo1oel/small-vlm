@@ -672,6 +672,16 @@ def _normalized(text: str) -> str:
     return re.sub(r"[^0-9a-z]+", "", text.lower())
 
 
+def _unlinked(text: str) -> str:
+    # Linear stores a bare URL as [url](<url>); compare the link text only.
+    return re.sub(r"\[([^\]]*)\]\(<?[^)>\s]*>?\)", r"\1", text)
+
+
+def same_text(a: str, b: str) -> bool:
+    """Whether two Markdown texts say the same once Linear's re-rendering is undone."""
+    return _normalized(_unlinked(a)) == _normalized(_unlinked(b))
+
+
 def already_said(message: str, texts: Iterable[str]) -> bool:
     needle = _normalized(message)
     return any(needle in _normalized(text) for text in texts)
@@ -776,7 +786,7 @@ def with_header(description: str, spec: Spec) -> str:
     """The description with its record and PR lines brought up to date, if it has them."""
     anchor = description.find(f"Experiment `{spec.id}`")
     match = HEADER_RE.search(description, anchor) if anchor >= 0 else None
-    if match is None:
+    if match is None or same_text(match.group(0), header_lines(spec)):
         return description
     return description[: match.start()] + header_lines(spec) + description[match.end() :]
 
@@ -975,7 +985,7 @@ def mirror_tldr(
     actions = []
     if issue.description.startswith(MARKER):
         description = with_tldr(with_header(issue.description, spec), tldr_block(spec, states))
-        if _normalized(description) != _normalized(issue.description):
+        if not same_text(description, issue.description):
             linear.update_issue(issue, description=description)
             actions.append(f"{issue.identifier}: TL;DR updated")
     elif issue.description.strip():
