@@ -23,6 +23,8 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: 48cdcb96916d893c, arm: x-dist-s42, kind: judge-recovery}
+  - {id: 2a6054d472041997, arm: n-dist-s42, kind: judge-recovery}
   - {id: 8013b505535c99cc, arm: x-none-s42, kind: judge}
   - {id: 82e5c44c7cf6cf5e, arm: x-sig-s42, kind: judge}
   - {id: 5b70d4f76d681ec6, arm: x-dist-s43, kind: judge}
@@ -31,8 +33,6 @@ jobs:
   - {id: 85e69d7c54a6ede7, arm: n-dist-s43, kind: judge}
   - {id: 7266baea60d316a1, arm: n-none-s42, kind: judge}
   - {id: f3b52bc1e17502a6, arm: n-none-s43, kind: judge}
-  - {id: c62c769452c7c254, arm: n-dist-s42, kind: judge}
-  - {id: d7da8049dd04ecea, arm: x-dist-s42, kind: judge}
   - {id: d19ded62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval}
   - {id: 6701cc54fd1e3a0d, arm: x-none-s43-22667-captions-a01, kind: eval}
   - {id: d2bd0376c2ce094c, arm: x-none-s43-1000-milestone-a01, kind: eval}
@@ -666,3 +666,35 @@ Native readback at 2026-10-17T11:04:51.174789+00:00 confirms the exact nine-job 
 All ten original formal training runs and all 50 score / 10 caption GPU evaluations were already complete. Judge accounting is now three complete, two failed with their valid partial rows retained, and these five first submissions queued. The previous X-dist42 / N-dist42 failures remain unretried; their root causes are still unestablished. Campaign statistics, remaining final summaries/collects and W&B completion remain pending, so this PR is still running.
 
 The ten-minute automation remains PAUSED at the user's explicit request. No training, GPU evaluation, completed judge, summary, collection or prior controller was rerun.
+
+
+### 2026-10-17 upstream judge repair and completed manual judges
+
+The first submissions recorded above are now terminal: all 5 workers passed/completed with exit 0 and child exit 0. Public completion, source identity, every output byte/hash, unique image IDs, caption identity, status, finite metrics, and original metadata were verified. This is actual worker completion, not an inference from a queued native status; no later native query was made for these terminal jobs.
+
+| Arm/seed | Job | Worker finished (UTC) | Verified passes |
+| --- | --- | --- | --- |
+| x-none-s42 | `8013b505535c99cc` | 2026-10-17T11:42:33.686854+00:00 | 3 |
+| x-sig-s42 | `82e5c44c7cf6cf5e` | 2026-10-17T11:42:01.422712+00:00 | 3 |
+| x-dist-s43 | `5b70d4f76d681ec6` | 2026-10-17T11:39:29.789222+00:00 | 3 |
+| x-none-s43 | `1dbe9c329de5b36f` | 2026-10-17T11:40:02.443166+00:00 | 3 |
+| x-sig-s43 | `767f16eb16ad9352` | 2026-10-17T11:40:12.899241+00:00 | 3 |
+
+All original public worker files and all complete judge outputs were SSH-transferred, SHA256-checked, and retained as deterministic gzip with both compressed and uncompressed hashes. Originals remain on NAS. The exact source paths, raw/stored sizes and hashes, and local retained paths are in `setup/evidence/judge-user-complete-20261017/retained-originals.json`; semantic validation is in `validation.json`. Large originals are retained outside Git to preserve the existing artifact cap, not missing or re-evaluated.
+
+The captain identified upstream fix `1c9c013909744a6936f0f91c155a960dc4b1f113`, already merged through PR61 as `5a340e9fcefcb4f335d275f340317a6c9a37db13`. Because this was a squash, the original fix is not a literal ancestor; both commits contain byte-identical `devtools/eval_capeval_judge.py` (SHA256 `072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7`). The user explicitly requested the fix and rerun. Only that judge file and its original regression test were backported; the remaining approved model/training core is unchanged. Four upstream offline cases pass (retry 408/429/503, reject 400); two additional offline resume cases on PR50 prove missing-image-only requests, preserved old JSONL bytes, and rejection of changed captions. No live API test was used.
+
+Each new judge completed all three original passes of 300 images and 14965 checklist items (WORKERS=8, no LIMIT). Combined with the previous three completed judges, eight of ten groups are fully complete. The two original failed groups are the only recovery targets; their retained 1198 valid image-pass records will be kept, and only 602 missing image-pass evaluations are requested. The old failures exposed only RuntimeError in public evidence: HTTP 408 remains a plausible explanation, not a confirmed original error. No private log was read. Final campaign summaries/statistics/collection remain incomplete; this is not yet a results-stage report.
+
+#### Two original failed judges: manual partial recovery
+
+At 12:40 UTC two new create-only CPU jobs were submitted once from immutable source `8e1cb09062077d0e069e2a85b76163dc0d054277`. Source, manifest, the exact upstream fix, original core with only the approved two-file exception, original caption/benchmark hashes, and every retained partial byte were checked before submission. Each job requests zero GPUs / two CPUs / 8192 MiB / one worker; original API WORKERS=8, three total passes, 300 images, 14965 items and no LIMIT remain unchanged. No prior controller was invoked.
+
+| Group | New job | Trial | Native readback | Missing image-pass evaluations |
+| --- | --- | --- | --- | --- |
+| x-dist-s42 | `48cdcb96916d893c` | 303758122 | queued (3) at 2026-10-17T12:41:12.403601+00:00 | 1 |
+| n-dist-s42 | `2a6054d472041997` | 303758129 | queued (3) at 2026-10-17T12:41:22.064475+00:00 | 601 |
+
+Recovery output is separate: `eval/<name>/judge-resume408-a01/`. All 18 original public partial files stay unchanged in the original `judge/` directories. X-dist42 passes 1–2 are copied byte-identically and never invoked; pass 3 appends only its missing image. N-dist42 resumes the one missing image in pass 1 and runs its previously unstarted passes 2–3. The worker verifies old successful JSONL prefixes and original file hashes afterward.
+
+The old failed jobs `d7da8049dd04ecea` and `c62c769452c7c254` remain terminal historical attempts, not active jobs. The new submission controllers are also consumed; never invoke them again, including `--validate`. All public submission/controller receipts were transferred and SHA-verified in `setup/evidence/judge-resume408-20261017/`. This records successful submission and queued readback, not recovery completion. The user-requested ten-minute automation stays PAUSED; no formal training or successful judge was rerun.

@@ -1,0 +1,10 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "n-dist-s42-judge-resume408-a01",
+  "exit_code": 0,
+  "job_id": "2a6054d472041997",
+  "launch_commit": "8e1cb09062077d0e069e2a85b76163dc0d054277",
+  "manifest_sha256": "44147605f04cdab67dd70d99ef8cf3d1832d654a7df494caaa144ba28b3305f0",
+  "status": "submitted",
+  "submitted_epoch": 1792240816.349704
+}
