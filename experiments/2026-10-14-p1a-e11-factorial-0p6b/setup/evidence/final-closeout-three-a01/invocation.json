@@ -1,0 +1,32 @@
+{
+  "n-dist-s43": {
+    "at": "2026-10-17T01:43:17.569993+00:00",
+    "script": "/tmp/small-vlm-closeout-pr50-n-dist-s43-final-a01.py",
+    "sha256": "04c5f68098822d36002926154a38e2d5d50f62baf1749c1b5ff9dd1f6a68f0d5",
+    "source_commit": "613b3bb9748c3e7a9b2bc20852ed14df118fea1a",
+    "read_only_prevalidation": "passed",
+    "pid": 899880,
+    "external_marker_sha256": "187ada4327fc5bdfe74bdff043906de3cd547bfa71938313c095cd05eb848e02",
+    "public_log": "/tmp/small-vlm-closeout-pr50-n-dist-s43-final-a01.controller.log"
+  },
+  "n-none-s42": {
+    "at": "2026-10-17T01:43:17.574235+00:00",
+    "script": "/tmp/small-vlm-closeout-pr50-n-none-s42-final-a01.py",
+    "sha256": "9ae207e3102926c1a424be0b2124c34887eb1d65a794f89811653c3193bb84d1",
+    "source_commit": "613b3bb9748c3e7a9b2bc20852ed14df118fea1a",
+    "read_only_prevalidation": "passed",
+    "pid": 899881,
+    "external_marker_sha256": "ed5bd216ee34de4b7f96e87af1109637b13201d804f7301daef55cc6bb76d1d8",
+    "public_log": "/tmp/small-vlm-closeout-pr50-n-none-s42-final-a01.controller.log"
+  },
+  "n-none-s43": {
+    "at": "2026-10-17T01:43:17.577890+00:00",
+    "script": "/tmp/small-vlm-closeout-pr50-n-none-s43-final-a01.py",
+    "sha256": "12b4e02e005771fac11c4f9f7f96996cd6c9ef864f93423100e4783518952af5",
+    "source_commit": "613b3bb9748c3e7a9b2bc20852ed14df118fea1a",
+    "read_only_prevalidation": "passed",
+    "pid": 899882,
+    "external_marker_sha256": "80a1c5899745542872f726a87b94548183aaee327fff38793e76cf3cf88ce113",
+    "public_log": "/tmp/small-vlm-closeout-pr50-n-none-s43-final-a01.controller.log"
+  }
+}
