@@ -1,0 +1,47 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-n4-n10-depth-probe-cuts/external-arm-e",
+  "host": "tillicum-login01",
+  "collected": "2026-10-17T05:37:46+00:00",
+  "files": {
+    "centroid_correct.json.gz": {
+      "sha256": "55ea1de6a2b6e1073fa18ffc65f6f4c15a1f9834eee61b1cce653c3a04930576",
+      "bytes": 490023
+    },
+    "centroid_probe.json": {
+      "sha256": "337f2041b1924bb96ff0d77bf3219d6e729270a1425bcc66785c66d1ff7a5952",
+      "bytes": 1124
+    },
+    "cuts-coco1000.jsonl.gz": {
+      "sha256": "63a392821bb5f5c4fc9b20b18d24cb9a8094fdf05a3476abba72081de2eeb66b",
+      "bytes": 4036721
+    },
+    "cuts-recap256.jsonl.gz": {
+      "sha256": "4062d29755cf9262dfab17d5b8a3ec1fee102912a76e093aab322e8d5c6fe776",
+      "bytes": 1035973
+    },
+    "env-freeze-361970.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-361971.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-361972.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-361970.txt": {
+      "sha256": "ec9a3815fe63c7b3143443b13f89782f79f6512eee00a0df80c90be9955eeb58",
+      "bytes": 189
+    },
+    "env-torch-361971.txt": {
+      "sha256": "ec9a3815fe63c7b3143443b13f89782f79f6512eee00a0df80c90be9955eeb58",
+      "bytes": 189
+    },
+    "env-torch-361972.txt": {
+      "sha256": "ec9a3815fe63c7b3143443b13f89782f79f6512eee00a0df80c90be9955eeb58",
+      "bytes": 189
+    }
+  }
+}
