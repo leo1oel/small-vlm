@@ -53,16 +53,17 @@ case "$SHAPE" in
     ;;
 esac
 LOG_DIR=${VLM_LOG_DIR:-$VLM_RUNS_ROOT/logs}
-OUTPUT=(--output="$LOG_DIR/%x-%j.out")
+# Not named OUTPUT: launchers such as paper_heldout_eval.slurm read an exported OUTPUT.
+LOG_OPTION=(--output="$LOG_DIR/%x-%j.out")
 # Only the sbatch options before the launcher (or --wrap) can name the log file.
 for arg in "$@"; do
   case "$arg" in
-    --output=* | -o*) OUTPUT=() ;;
+    --output=* | -o*) LOG_OPTION=() ;;
     --wrap | --wrap=* | *.slurm) break ;;
   esac
 done
-[[ ${#OUTPUT[@]} -eq 0 ]] || mkdir -p "$LOG_DIR"
+[[ ${#LOG_OPTION[@]} -eq 0 ]] || mkdir -p "$LOG_DIR"
 # shellcheck disable=SC2086 # the profile's option string is a space-separated list
-set -- $OPTIONS "${OUTPUT[@]}" "$@"
+set -- $OPTIONS "${LOG_OPTION[@]}" "$@"
 echo "REPO=$REPO VLM_CLUSTER=$VLM_CLUSTER VLM_RUNNER=${VLM_RUNNER:-} sbatch $*" >&2
 exec sbatch "$@"

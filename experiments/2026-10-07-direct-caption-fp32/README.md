@@ -27,6 +27,19 @@ jobs:
   - {id: 352448, arm: distill, kind: eval-2048}
   - {id: 352449, arm: distill, kind: judge-2048}
 result: CE+distill matches CE on precision (P 23.0 vs 23.0) and adds about +3 coverage (C 32.2 vs 28.9 at 2048 tokens), roughly one judge-noise margin; the fp32 fix itself is worth +5 C / +10 P.
+tldr:
+  question: With fp32 master weights, does adding SigLIP2 distillation to caption training improve caption quality over caption loss alone?
+  answer: "No harm, at most a small gain: CE + distillation matches CE on precision (+0.00 [-2.90, +2.82]) and adds +3.27 coverage [+0.19, +6.56] at 2048 tokens, about one judge rerun's swing. The old bf16 run's precision penalty (-2.46) does not reproduce; the fp32 fix itself is worth about +5 C / +10 P."
+  meaning: "The earlier verdict that joint caption and distillation training does not work was a bf16 artifact and is withdrawn. SMA-12's three-pass re-judge later found the pair differs in neither coverage nor precision."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Arms: "direct native model trained with caption loss only vs caption loss + SigLIP2 distillation"
+    Training: "22,667 steps, same config, data, schedule and seed as the earlier bf16 pair; fp32 master weights"
+    Seeds: one per arm
+    Evaluation: "CAPEval C and P at 2048 tokens (also 1024), paired image bootstrap for distill minus CE"
+    Compute: "Tillicum, 2 jobs x 4 H200 x 4 h, plus 8 MIG evaluation and judge jobs"
 wandb:
   runs:
     direct-fp32-ce-smoke: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/w5ebir5h

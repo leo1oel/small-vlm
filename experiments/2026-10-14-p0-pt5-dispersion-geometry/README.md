@@ -32,6 +32,19 @@ jobs:
   - {id: 362086, arm: stats, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: "Native visual messages sit farther from the text rows than external ones at L13-L20, mostly in norm spread (trimmed kappa 0.71 vs 0.22; control - external ARM-E +0.49 [+0.48, +0.51]) and slightly in omega (+0.015); native image rows are not farther in omega (-0.006); the conditional reader brings message kappa to the external level"
+tldr:
+  question: Do native image rows and visual messages sit farther from the text rows in direction (cosine dispersion) and norm spread than external arms' do after their connector?
+  answer: "Yes for the visual messages, no for the image rows. Native messages vary in norm about three times as much as external ones (trimmed kappa 0.71 vs 0.22; control minus external ARM-E +0.494 [+0.477, +0.510]) and differ slightly in direction (+0.015 [+0.013, +0.016]); native image rows are not farther from the text (-0.006 [-0.009, -0.004]). The conditional reader brings message spread to the external level."
+  meaning: "The native interface's anomaly is small, uneven messages, not unreadable image directions, which fits the main hypothesis. It motivated PT2 (the native K/V moment match), which SMA-16 then found does not remove the penalty, so the norm-spread anomaly stays open."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Kind: analysis of existing checkpoints, no training
+    Checkpoints: "six fp32 references: native control, conditional reader, direct CE, direct CE + distillation, external ARM-E, external SigLIP2"
+    Eval set: "COCO-1000, 1,000 images with reference captions, every layer, 8 sampled rows per image and kind; reading layers L13-L20"
+    Statistics: "cosine dispersion (omega), norm spread (kappa, trimmed of massive-activation rows), effective dimension; 2,000 paired image draws"
+    Compute: "Tillicum, 6 MIG jobs of about 10 min (under 0.2 H200-equivalent hours), plus one CPU job"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.

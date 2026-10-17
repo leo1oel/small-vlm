@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-10-14-p0-capeval-rejudge-2048-external-arm-e-2048,Scene & Object,41.1848,49.9138,148,1447,1452,7039
+2026-10-14-p0-capeval-rejudge-2048-external-arm-e-2048,People & Activity,38.4008,41.3169,60,502,713,3164
+2026-10-14-p0-capeval-rejudge-2048-external-arm-e-2048,Text & Interface,39.562,32.8622,40,279,570,2146
+2026-10-14-p0-capeval-rejudge-2048-external-arm-e-2048,Design & Knowledge,32.1483,45.6599,52,384,457,2616
