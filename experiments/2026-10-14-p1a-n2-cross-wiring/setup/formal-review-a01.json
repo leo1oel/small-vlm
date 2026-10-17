@@ -1,0 +1,54 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "manifest_sha256": {
+    "formal-n2a-s42-20261018-a01.yaml": "15559331b9696de808f76c26373250c92227327d3f9c1174a036230597b69a1b",
+    "formal-n2a-s43-20261018-a01.yaml": "8715a754354b9756c1a9a8bac688d445d1a03949d18c63efe74e78a8a6ec44e4",
+    "formal-n2b-s42-20261018-a01.yaml": "f19d511b6886f37510b8fab7e14af2f88a520652cfac884234729fd7e76a4d9d",
+    "formal-n2b-s43-20261018-a01.yaml": "9b776c74dfacffbb4c6809f9f2d77f41351c9f4bac226b9ac3e27377e3b1f208"
+  },
+  "protocol": {
+    "automatic_eval": false,
+    "automatic_retry": false,
+    "automation": "PAUSED",
+    "checkpoint_steps": [
+      500,
+      1000,
+      2000
+    ],
+    "cpus": 32,
+    "gradient_accumulation": 2,
+    "jobs": 4,
+    "max_steps": 2000,
+    "memory_mib": 512000,
+    "optimizer_return": false,
+    "reuse_original_PORTAL": true,
+    "seeds": [
+      42,
+      43
+    ],
+    "tokens_per_rank": 8000,
+    "training_core_unchanged": true,
+    "world": 4
+  },
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "source_sha256": {
+    "devtools/campaign.py": "4549b8d8d5f4036d46ce5284adef35f64931f13d49f17d80970054be8c0c3ceb",
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/eval_capeval_judge.py": "072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7",
+    "devtools/run_dir_guard.sh": "68b413227946c5bf096a1953d2ba175250ed6e641700c7e8cf2d614ecb9ade8c",
+    "devtools/torchrun_slurm.sh": "129bd6ac4c0384462253de3f4cfb074382fe1222d38c9f4f5f2b3db66c5bc08f",
+    "devtools/train_campaign.py": "950919e372d946ae0c02a4197b393781958566790ca7d147a69501b41fd4d703",
+    "devtools/train_campaign.slurm": "3c0cf468327963f9447493756f07dd0c58322dfbe7a474c77006584fdc6cc73d",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/submit-formal-20261018-a01.py": "f0cad21d9ac76cfcf9d2ed9aafd466a07b3133cc18b6ecb49be41f6fe4b64851",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/formal-authorization-20261018-a01.json": "c67300bdeec1085f39fe1ab87e6ae10d9a3a4ab559787e8100effb3e94b39421",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/formal_gate_a01.py": "d391371f6aca66b0b58e8993915f2b23ecdef25df1f17fe59a5c8dc0733f6b27",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/merlin_formal_a01.sh": "96d2f407158409f671e50d3ae2b82e9fba10742e7b62d9fc9bd63811472a6cd4",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/native_formal_a01.py": "006ddb868ce02c083f5fc1beb31d1e06d7e820719c6fd7ddfdf07f697ec06735",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/smoke-gpu-inputs-a01.json": "b3c7fdafc1357d541b8dd424ffae7c8506138558a3a9d1fd94549ef7512e71e1",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/stage_formal_dataset_a01.py": "3c2da9c3fa646c30298a36829f5048fd345c200e376774ecf9e1ab960c735912",
+    "tests/test_capeval_judge_retry.py": "aab90d3b46695659b83c003d976391caa9e2c034fbce55ce10874eeb6f5d20af",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  }
+}

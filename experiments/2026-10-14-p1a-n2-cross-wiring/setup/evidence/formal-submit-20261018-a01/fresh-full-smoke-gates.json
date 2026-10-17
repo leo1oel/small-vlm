@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-17T19:26:43.796672+00:00",
+  "status": "passed",
+  "full_smoke": 4,
+  "gpu_completions": 4,
+  "judge_completions": 4,
+  "pinned_public_files": 100,
+  "portal_size_mtime": 4,
+  "no_formal_existing": true,
+  "no_stop": true,
+  "dataset_completion": "pinned SHA passed",
+  "native_polls": 0,
+  "private_reads": 0
+}
