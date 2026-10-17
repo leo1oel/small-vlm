@@ -1,0 +1,46 @@
+{
+  "dataset": "/gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1",
+  "selection_kind": "samples training streams read (stream_heldout.py)",
+  "total_samples": 7046382,
+  "streams": [
+    {
+      "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/control/fp32/full/checkpoint-22667",
+      "world": 4,
+      "workers": 8,
+      "stream_seed_offset": 0,
+      "samples_read": 1364516,
+      "replay_checked": true,
+      "new_keys": 1364516
+    },
+    {
+      "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667",
+      "world": 2,
+      "workers": 8,
+      "stream_seed_offset": 0,
+      "samples_read": 1021633,
+      "replay_checked": true,
+      "new_keys": 824514
+    },
+    {
+      "world": 4,
+      "workers": 8,
+      "stream_seed_offset": 0,
+      "samples_per_rank": 331450,
+      "read_per_worker": 50146,
+      "new_keys": 206275
+    },
+    {
+      "world": 4,
+      "workers": 8,
+      "stream_seed_offset": 1,
+      "samples_per_rank": 331450,
+      "read_per_worker": 50146,
+      "new_keys": 1056581
+    }
+  ],
+  "max_samples_per_sequence": 100,
+  "shuffle_buffer": 2000,
+  "margin": 0.15,
+  "seen_fraction": 0.4899,
+  "keys_read": 3451886
+}
