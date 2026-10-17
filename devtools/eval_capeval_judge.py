@@ -87,7 +87,8 @@ def request_judgment(
             detail = f"{error.get('code')}: {error.get('message')}"
         except (ValueError, AttributeError):
             detail = response.text[:500]
-        if response.status_code not in {429, 500, 502, 503, 504}:
+        # 408 is Azure's per-request timeout: transient like 429 and 5xx, so retry it too.
+        if response.status_code not in {408, 429, 500, 502, 503, 504}:
             raise RuntimeError(f"judge request failed ({response.status_code}): {detail}")
         if attempt == max_retries:
             raise RuntimeError(

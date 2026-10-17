@@ -1,0 +1,242 @@
+{
+  "arms": {
+    "control-fp32": {
+      "path": "eos-control-fp32.json",
+      "label": "fp32 ARM-E control (continued distillation)"
+    },
+    "conditional-fp32": {
+      "path": "eos-conditional-fp32.json",
+      "label": "fp32 ARM-E conditional reader"
+    },
+    "control-bf16": {
+      "path": "eos-control-bf16.json",
+      "label": "bf16_legacy ARM-E control"
+    },
+    "conditional-bf16": {
+      "path": "conditional-bf16.json",
+      "label": "bf16_legacy ARM-E conditional reader"
+    },
+    "direct-ce": {
+      "path": "eos-direct-ce.json",
+      "label": "fp32 direct native, CE"
+    },
+    "direct-distill": {
+      "path": "eos-direct-distill.json",
+      "label": "fp32 direct native, CE + distill"
+    },
+    "external-arm-e": {
+      "path": "eos-external.json",
+      "label": "external ARM-E encoder (Table 3 external; tower fp32, LM bf16)"
+    },
+    "external-siglip2": {
+      "path": "external-siglip2.json",
+      "label": "external SigLIP2-so400m"
+    },
+    "t2-native-ffn": {
+      "path": "t2-native-ffn.json",
+      "label": "Table 2 native visual FFN (bf16 era)"
+    },
+    "t2-external-frozen": {
+      "path": "t2-external-frozen.json",
+      "label": "Table 2 frozen external (bf16 era)"
+    },
+    "t2-external-trained": {
+      "path": "t2-external-trained.json",
+      "label": "Table 2 trained external (bf16 era)"
+    },
+    "t3-control": {
+      "path": "t3-control.json",
+      "label": "Table 3 no reader (bf16 era)"
+    },
+    "t3-gains": {
+      "path": "t3-gains.json",
+      "label": "Table 3 learned gains only (bf16 era)"
+    },
+    "t3-kv": {
+      "path": "t3-kv.json",
+      "label": "Table 3 separate K/V only (bf16 era)"
+    },
+    "t3-o": {
+      "path": "t3-o.json",
+      "label": "Table 3 separate W_O only (bf16 era)"
+    },
+    "t3-conditional": {
+      "path": "t3-conditional.json",
+      "label": "Table 3 reader without gating (bf16 era)"
+    },
+    "t3-gated": {
+      "path": "eos-gated.json",
+      "label": "Table 3 adaptive visual reader, query-gated (bf16 era)"
+    }
+  },
+  "claims": [
+    {
+      "id": "T2.1",
+      "draft": "Table 2: frozen external connection reads the image more than native (+0.235 vs +0.042)",
+      "a": "t2-native-ffn",
+      "b": "t2-external-frozen",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "T2.2",
+      "draft": "Table 2: trained external reads more than native (+0.178 vs +0.042)",
+      "a": "t2-native-ffn",
+      "b": "t2-external-trained",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "T2.3",
+      "draft": "Table 2: frozen external above trained external (+0.235 vs +0.178)",
+      "a": "t2-external-trained",
+      "b": "t2-external-frozen",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "T3.1",
+      "draft": "Table 3: learned gains alone do not raise the image gap (0.032 vs 0.031)",
+      "a": "t3-control",
+      "b": "t3-gains",
+      "metric": "shuffle_gap",
+      "draft_sign": 0
+    },
+    {
+      "id": "T3.2",
+      "draft": "Table 3: separate K/V alone does not raise the image gap (0.029 vs 0.031)",
+      "a": "t3-control",
+      "b": "t3-kv",
+      "metric": "shuffle_gap",
+      "draft_sign": 0
+    },
+    {
+      "id": "T3.3",
+      "draft": "Table 3: separate W_O raises the image gap (0.317 vs 0.031)",
+      "a": "t3-control",
+      "b": "t3-o",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "T3.4",
+      "draft": "Table 3: separate W_O beats separate K/V",
+      "a": "t3-kv",
+      "b": "t3-o",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "T3.5",
+      "draft": "Table 3: adaptive gating raises the image gap (0.351 vs 0.317)",
+      "a": "t3-conditional",
+      "b": "t3-gated",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "T3.6",
+      "draft": "Supplements: gated reader at or above the matched external on the shuffle gap (+0.040)",
+      "a": "external-arm-e",
+      "b": "t3-gated",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "PC.1",
+      "draft": "Precision controls: fp32 conditional reader has a larger blank gap than fp32 control (+0.089)",
+      "a": "control-fp32",
+      "b": "conditional-fp32",
+      "metric": "blank_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "PC.2",
+      "draft": "Precision controls: fp32 conditional reader has a larger shuffle gap than fp32 control",
+      "a": "control-fp32",
+      "b": "conditional-fp32",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "PC.3",
+      "draft": "Precision controls: fp32 control has lower correct-image NLL than bf16_legacy (-0.110)",
+      "a": "control-bf16",
+      "b": "control-fp32",
+      "metric": "correct",
+      "draft_sign": -1
+    },
+    {
+      "id": "PC.4",
+      "draft": "Precision controls: fp32 control reads the image more than bf16_legacy (shuffle gap)",
+      "a": "control-bf16",
+      "b": "control-fp32",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "PC.5",
+      "draft": "Precision controls: fp32 control reads the image more than bf16_legacy (blank gap)",
+      "a": "control-bf16",
+      "b": "control-fp32",
+      "metric": "blank_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "PC.6",
+      "draft": "Precision controls: fp32 conditional reads the image more than bf16_legacy conditional (shuffle gap)",
+      "a": "conditional-bf16",
+      "b": "conditional-fp32",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "DP.1",
+      "draft": "Direct pair: CE + distill reads the image more than CE (shuffle gap)",
+      "a": "direct-ce",
+      "b": "direct-distill",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "DP.2",
+      "draft": "Direct pair: CE + distill reads the image more than CE (blank gap)",
+      "a": "direct-ce",
+      "b": "direct-distill",
+      "metric": "blank_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "R4.1",
+      "draft": "Design report section 4: external ARM-E shuffle gap above the fp32 native control (0.830 vs 0.734)",
+      "a": "control-fp32",
+      "b": "external-arm-e",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "R4.2",
+      "draft": "Design report section 4: fp32 conditional reader shuffle gap above external ARM-E (0.914 vs 0.830)",
+      "a": "external-arm-e",
+      "b": "conditional-fp32",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "R4.3",
+      "draft": "Design report section 4: distilled native reads more than raw-patch native (fp32 control vs direct CE)",
+      "a": "direct-ce",
+      "b": "control-fp32",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    },
+    {
+      "id": "R4.4",
+      "draft": "Design report section 4: SigLIP2 features read more than ARM-E features (external arms)",
+      "a": "external-arm-e",
+      "b": "external-siglip2",
+      "metric": "shuffle_gap",
+      "draft_sign": 1
+    }
+  ]
+}

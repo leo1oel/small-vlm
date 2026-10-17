@@ -1,0 +1,116 @@
+{
+  "eval_dir": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/external-siglip2-2048",
+  "measurements": [
+    "coco1000",
+    "recap256",
+    "capeval"
+  ],
+  "coco1000": {
+    "n_images": 1000,
+    "with_eos": {
+      "nll_correct": 4.713705820123045,
+      "nll_shuffled": 5.784171924021206,
+      "nll_blank": 5.753077869445612,
+      "nll_correct_ci95": [
+        4.6565376488858155,
+        4.770290710273894
+      ],
+      "gap_shuffled": 1.070466103898161,
+      "gap_shuffled_ci95": [
+        1.0271360760639041,
+        1.112948127461484
+      ],
+      "gap_blank": 1.0393720493225664,
+      "gap_blank_ci95": [
+        1.0007872907232336,
+        1.076944057348712
+      ]
+    },
+    "primary": "with_eos"
+  },
+  "recap256": {
+    "n_images": 256,
+    "nll_image": {
+      "value": 1.6992021770554486,
+      "ci95": [
+        1.6643528105989247,
+        1.734047853683238
+      ]
+    },
+    "gap_shuffled": {
+      "value": 0.5706712681732403,
+      "ci95": [
+        0.5475940046581006,
+        0.5940507758726731
+      ]
+    },
+    "gap_text_only": {
+      "value": 0.5003947503719746,
+      "ci95": [
+        0.4801342231688806,
+        0.5202506513788255
+      ]
+    },
+    "gap_gray": {
+      "value": 0.5097924277143319,
+      "ci95": [
+        0.48970678671831913,
+        0.5299384880113929
+      ]
+    }
+  },
+  "capeval": {
+    "n_images": 300,
+    "n_passes": 3,
+    "draws": 10000,
+    "C": {
+      "mean_over_passes": 52.23521550283996,
+      "per_pass": [
+        52.2152,
+        51.9211,
+        52.5693
+      ],
+      "pass_spread": 0.6481790845305682,
+      "ci95_two_level": [
+        50.086105748831685,
+        54.37522247299641
+      ]
+    },
+    "P": {
+      "mean_over_passes": 67.87860214038822,
+      "per_pass": [
+        67.9038,
+        68.0824,
+        67.6497
+      ],
+      "pass_spread": 0.43269222117575623,
+      "ci95_two_level": [
+        65.95034096915151,
+        69.81573424390447
+      ]
+    },
+    "yes_rate": {
+      "mean_over_passes": 35.45606414968259,
+      "per_pass": [
+        35.4561,
+        35.3491,
+        35.563
+      ],
+      "pass_spread": 0.21383227530905202,
+      "ci95_two_level": [
+        33.785861696630604,
+        37.13593097333011
+      ]
+    },
+    "captions": {
+      "n_captions": 300,
+      "max_new_tokens": 2048,
+      "looping": 71,
+      "looping_rule": "a word 12-gram occurs >= 5 times",
+      "mean_words": 715.5633333333334,
+      "at_cap": 37,
+      "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+      "mean_tokens": 1001.1233333333333
+    }
+  }
+}

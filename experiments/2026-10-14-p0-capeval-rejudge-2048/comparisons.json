@@ -1,0 +1,76 @@
+{
+  "arms": {
+    "control-fp32-2048": "fp32 ARM-E control (continued distillation), regenerated at 2048",
+    "conditional-fp32-2048": "fp32 ARM-E conditional reader, regenerated at 2048",
+    "control-bf16-2048": "bf16_legacy ARM-E control, regenerated at 2048",
+    "conditional-bf16-2048": "bf16_legacy ARM-E conditional reader, regenerated at 2048",
+    "external-arm-e-2048": "external ARM-E encoder (tower fp32, LM bf16), regenerated at 2048",
+    "external-siglip2-2048": "external SigLIP2-so400m, regenerated at 2048",
+    "direct-ce-2048": "fp32 direct native, CE (existing 2048 captions)",
+    "direct-distill-2048": "fp32 direct native, CE + distill (existing 2048 captions)",
+    "control-fp32-1024": "fp32 ARM-E control (existing 1024 captions)",
+    "conditional-fp32-1024": "fp32 ARM-E conditional reader (existing 1024 captions)"
+  },
+  "comparisons": [
+    {
+      "id": "R1",
+      "a": "control-fp32-2048",
+      "b": "conditional-fp32-2048",
+      "note": "separate W_O reader vs control, fp32"
+    },
+    {
+      "id": "R2",
+      "a": "control-bf16-2048",
+      "b": "control-fp32-2048",
+      "note": "fp32 vs bf16_legacy storage, control"
+    },
+    {
+      "id": "R3",
+      "a": "conditional-bf16-2048",
+      "b": "conditional-fp32-2048",
+      "note": "fp32 vs bf16_legacy storage, conditional reader"
+    },
+    {
+      "id": "R4",
+      "a": "control-fp32-2048",
+      "b": "external-arm-e-2048",
+      "note": "external ARM-E vs native fp32 control"
+    },
+    {
+      "id": "R5",
+      "a": "conditional-fp32-2048",
+      "b": "external-arm-e-2048",
+      "note": "external ARM-E vs fp32 conditional reader"
+    },
+    {
+      "id": "R6",
+      "a": "external-arm-e-2048",
+      "b": "external-siglip2-2048",
+      "note": "SigLIP2 vs ARM-E features, both external"
+    },
+    {
+      "id": "R7",
+      "a": "direct-ce-2048",
+      "b": "direct-distill-2048",
+      "note": "direct pair: CE + distill vs CE"
+    },
+    {
+      "id": "R8",
+      "a": "direct-ce-2048",
+      "b": "control-fp32-2048",
+      "note": "distilled native vs raw-patch native"
+    },
+    {
+      "id": "K1",
+      "a": "control-fp32-1024",
+      "b": "control-fp32-2048",
+      "note": "cap 2048 vs 1024, fp32 control"
+    },
+    {
+      "id": "K2",
+      "a": "conditional-fp32-1024",
+      "b": "conditional-fp32-2048",
+      "note": "cap 2048 vs 1024, fp32 conditional reader"
+    }
+  ]
+}

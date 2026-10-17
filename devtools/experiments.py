@@ -9,7 +9,7 @@ approves it.
 
     uv run --no-sync python devtools/experiments.py list [--runner NAME]  # every experiment, live Slurm and Linear state
     uv run --no-sync python devtools/experiments.py queue [--runner NAME] [--next]  # a runner's open PRs and what to do next
-    uv run --no-sync python devtools/experiments.py sync         # read approval, advance status from sacct, mirror to Linear
+    uv run --no-sync python devtools/experiments.py sync [--only SMA-12]  # read approval, advance status from sacct, mirror to Linear
     uv run --no-sync python devtools/experiments.py render       # re-render the experiments/README.md table
     uv run --no-sync python devtools/experiments.py check        # validate specs and the table
     uv run --no-sync python devtools/experiments.py adopt SMA-12 --title "<precise title>" [--plan plan.md]
@@ -25,8 +25,11 @@ agents' branches. `sync` moves status forward along three edges: proposed -> app
 when the captain moved the Linear issue to Approved or labeled the PR `exp:approved`
 (recording the PR head as `commit:`), approved -> running when a listed job exists, and
 running -> results when every listed job COMPLETED. results -> done stays manual. It then
-mirrors the status to the Linear issue state and posts a short comment for each new
-stage. Linear and GitHub are optional: without a key, network or `gh`, those steps are
+mirrors the status to the Linear issue state, posts a short comment for each new stage,
+and rewrites the TL;DR block at the top of the issue description from the spec's `tldr:`
+(question, answer, meaning, needs_decision), labeling the issue `needs-decision` while
+`needs_decision` is set. A spec copy older than a stage comment already on the issue (a
+stale checkout) is left out of the mirror instead of moving the issue back. Linear and GitHub are optional: without a key, network or `gh`, those steps are
 skipped with a warning. Stdlib plus PyYAML only, so it is safe on the login node.
 
 Each experiment has one runner, the agent that launches it once approved: the
@@ -78,6 +81,9 @@ import wandb_runs
 import yaml
 from linear_api import (
     APPROVED,
+    DECISION_COLOR,
+    DECISION_LABEL,
+    DECISION_VIEW,
     DEFAULT_RUNNER,
     MARKER,
     Issue,
@@ -131,6 +137,37 @@ ACTIVE_STATES = {
     "COMPLETING",
 }
 START, END = "<!-- registry:start -->", "<!-- registry:end -->"
+# How far along the lifecycle each status is, and the stage each sync comment announces;
+# `mirror` never lets a spec copy behind the newest stage comment move the issue back.
+PROGRESS = {
+    "proposed": 0,
+    "approved": 1,
+    "running": 2,
+    "results": 3,
+    "done": 4,
+    "abandoned": 4,
+}
+STAGE_COMMENT_RE = re.compile(r"(proposed|running|jobs finished|results|done|abandoned):")
+COMMENT_STAGE = {"jobs finished": "results"}
+# The TL;DR block `sync` keeps at the top of the Linear description: a bold heading, one
+# bullet per line (Status, Question, Answer, Meaning, Needs you), the Setup table, and a
+# horizontal rule that ends it (docs/experiment-workflow.md#the-tldr). `progress` and
+# `eta` feed the Status line; `setup` maps each setting to its value.
+# How `jobs:` kinds group for the Status line: formal runs first, then smoke, preparation
+# and evaluation jobs as a qualifier. Kinds are free text (train, eval, judge, smoke-judge,
+# init, cpu-assembly, ...); `job_group` maps them, and an unknown kind counts as preparation.
+JOB_GROUPS = {"formal": "formal", "smoke": "smoke", "prep": "preparation", "eval": "evaluation"}
+FORMAL_KINDS = ("train", "formal", "run", "resume")
+EVAL_KINDS = ("eval", "judge", "score", "caption", "probe")
+PLANNED_RE = re.compile(r"\s*(\d+)\s+(?:formal\s+|training\s+)?(?:jobs|runs)\b")
+TLDR_FIELDS = ("question", "answer", "meaning", "needs_decision", "progress", "eta")
+TLDR_SETUP = "setup"
+TLDR_HEADING = "**TL;DR**"
+TLDR_START_RE = re.compile(r"(?m)^\\?\*\\?\*TL;DR")
+RULE_RE = re.compile(r"(?m)^ *(?:-{3,}|\*{3,}|_{3,}) *$")
+# The record and PR lines `issue_description` writes under the experiment's question;
+# sync refreshes them once the PR opens or the record moves to main.
+HEADER_RE = re.compile(r"(?m)^Spec and record: [^\n]*(\\?\n+)PR: [^\n]*$")
 WANDB_URL = "https://wandb.ai/"
 # Statuses whose W&B runs `sync` refreshes, and those whose Linear comments carry them.
 WANDB_REFRESH = ("running", "results")
@@ -224,6 +261,22 @@ class Spec:
         section = self.meta.get("wandb")
         runs = section.get("runs") if isinstance(section, dict) else None
         return {str(k): str(v) for k, v in runs.items() if v} if isinstance(runs, dict) else {}
+
+    @property
+    def tldr(self) -> dict[str, str]:
+        """The spec's `tldr:` fields, each stripped (empty when unset)."""
+        section = self.meta.get("tldr")
+        section = section if isinstance(section, dict) else {}
+        return {key: " ".join(str(section.get(key) or "").split()) for key in TLDR_FIELDS}
+
+    @property
+    def setup(self) -> dict[str, str]:
+        """The spec's `tldr.setup` table: {setting: value}, in the spec's order."""
+        section = self.meta.get("tldr")
+        rows = section.get(TLDR_SETUP) if isinstance(section, dict) else None
+        if not isinstance(rows, dict):
+            return {}
+        return {_cell(key): _cell(value) for key, value in rows.items() if _cell(value)}
 
     @property
     def wandb_report(self) -> str:
@@ -350,7 +403,28 @@ def validate(spec: Spec) -> list[str]:
         errors.append(f"status {spec.status} needs a one-line result")
     errors += validate_wandb(meta.get("wandb"))
     errors += validate_return_checkpoints(meta.get("return_checkpoints"))
+    errors += validate_tldr(meta.get("tldr"))
     return errors
+
+
+def validate_tldr(section: object) -> list[str]:
+    if section is None:
+        return []
+    usage = (
+        f"tldr must map {', '.join(TLDR_FIELDS)} to one-line text and {TLDR_SETUP} to "
+        "{setting: value}"
+    )
+    if not isinstance(section, dict) or set(section) - {*TLDR_FIELDS, TLDR_SETUP}:
+        return [usage]
+    setup = section.get(TLDR_SETUP)
+    texts = [v for k, v in section.items() if k != TLDR_SETUP]
+    if setup is not None:
+        if not isinstance(setup, dict):
+            return [usage]
+        texts += list(setup.values())
+    if not all(value is None or isinstance(value, str | int | float) for value in texts):
+        return [usage]
+    return []
 
 
 def validate_return_checkpoints(section: object) -> list[str]:
@@ -465,12 +539,19 @@ def sacct_states(job_ids: list[int]) -> dict[int, str]:
 
 
 def next_status(spec: Spec, states: dict[int, str]) -> str:
-    """The Slurm-driven status for a spec, or its current status when no edge applies."""
+    """The Slurm-driven status for a spec, or its current status when no edge applies.
+
+    In a spec whose jobs record kinds, smoke and preparation jobs alone neither start the
+    run nor finish it: a formal run must be listed.
+    """
     seen = [states[j] for j in spec.job_ids if j in states]
-    if spec.status == "approved" and seen:
+    groups = grouped_jobs(spec)
+    formal = spec.job_ids if groups is None else [j["id"] for j in groups["formal"]]
+    if spec.status == "approved" and any(j in states for j in formal):
         return "running"
     if (
         spec.status == "running"
+        and formal
         and spec.job_ids
         and len(seen) == len(spec.job_ids)
         and all(s == "COMPLETED" for s in seen)
@@ -605,26 +686,251 @@ def _normalized(text: str) -> str:
     return re.sub(r"[^0-9a-z]+", "", text.lower())
 
 
+def _unlinked(text: str) -> str:
+    # Linear stores a bare URL as [url](<url>); compare the link text only.
+    return re.sub(r"\[([^\]]*)\]\(<?[^)>\s]*>?\)", r"\1", text)
+
+
+def same_text(a: str, b: str) -> bool:
+    """Whether two Markdown texts say the same once Linear's re-rendering is undone."""
+    return _normalized(_unlinked(a)) == _normalized(_unlinked(b))
+
+
 def already_said(message: str, texts: Iterable[str]) -> bool:
     needle = _normalized(message)
     return any(needle in _normalized(text) for text in texts)
 
 
-def issue_description(spec: Spec) -> str:
+def pr_name(spec: Spec) -> str:
+    pr = str(spec.meta.get("pr") or "")
+    return f"PR #{pr.rstrip('/').rsplit('/', 1)[-1]}" if "/pull/" in pr else "no PR yet"
+
+
+def job_group(job: object) -> str | None:
+    """Which part of the run a `jobs:` entry is, from its `kind`: formal, smoke, prep or eval.
+
+    None when the entry gives no kind; a kind the table does not know counts as preparation
+    (weight assembly, connector init, conversions), never as a formal run.
+    """
+    kind = str(job.get("kind") or "").strip().lower() if isinstance(job, dict) else ""
+    if not kind:
+        return None
+    if "smoke" in kind:
+        return "smoke"
+    if kind.startswith(FORMAL_KINDS):
+        return "formal"
+    if any(word in kind for word in EVAL_KINDS):
+        return "eval"
+    return "prep"
+
+
+def grouped_jobs(spec: Spec) -> dict[str, list[dict[str, Any]]] | None:
+    """The spec's jobs by group, or None when no job records a kind (all count as runs then).
+
+    In a spec that records kinds, an entry without one counts as a formal run.
+    """
+    jobs = [job for job in spec.meta.get("jobs") or [] if isinstance(job, dict)]
+    if all(job_group(job) is None for job in jobs):
+        return None
+    groups: dict[str, list[dict[str, Any]]] = {group: [] for group in JOB_GROUPS}
+    for job in jobs:
+        groups[job_group(job) or "formal"].append(job)
+    return groups
+
+
+def planned_runs(spec: Spec) -> int | None:
+    """The formal run count `gpu_budget` plans ("4 jobs x 4 GPUs ..." -> 4), if it says."""
+    match = PLANNED_RE.match(str(spec.meta.get("gpu_budget") or ""))
+    return int(match.group(1)) if match else None
+
+
+def formal_progress(
+    spec: Spec, groups: dict[str, list[dict[str, Any]]], states: dict[int, str]
+) -> str:
+    """'formal runs 3 of 10 done, 5 running or queued (plus 4 smoke jobs)', or '0 of 4 submitted'."""
+    formal = groups["formal"]
+    planned = planned_runs(spec)
+    seen = [
+        states[job["id"]]
+        for job in formal
+        if isinstance(job.get("id"), int) and job["id"] in states
+    ]
+    if not formal:
+        text = (
+            f"formal runs 0 of {planned} submitted" if planned else "no formal runs submitted yet"
+        )
+    elif not seen:
+        total = f"{len(formal)} of {planned}" if planned and planned >= len(formal) else len(formal)
+        text = f"formal runs {total} submitted"
+    else:
+        done = sum(state == "COMPLETED" for state in seen)
+        active = sum(state in ACTIVE_STATES for state in seen)
+        parts = [f"formal runs {done} of {len(formal)} done"]
+        if active:
+            parts.append(f"{active} running or queued")
+        if failed := len(seen) - done - active:
+            parts.append(f"{failed} failed")
+        text = ", ".join(parts)
+    others = [
+        f"{len(groups[g])} {JOB_GROUPS[g]}" for g in JOB_GROUPS if g != "formal" and groups[g]
+    ]
+    if others:
+        listed = others[0] if len(others) == 1 else ", ".join(others[:-1]) + f" and {others[-1]}"
+        count = sum(len(groups[g]) for g in JOB_GROUPS if g != "formal")
+        text += f" (plus {listed} job{'s' * (count != 1)})"
+    return text
+
+
+def job_progress(spec: Spec, states: dict[int, str]) -> str:
+    """'3 of 8 jobs done, 4 running, 1 failed' from Slurm, or the count off Slurm."""
+    seen = [states[j] for j in spec.job_ids if j in states]
+    if not seen:
+        return f"{len(spec.jobs)} jobs" if spec.jobs else "no jobs listed yet"
+    done = sum(state == "COMPLETED" for state in seen)
+    active = sum(state in ACTIVE_STATES for state in seen)
+    parts = [f"{done} of {len(spec.jobs)} jobs done"]
+    if active:
+        parts.append(f"{active} running or queued")
+    if failed := len(seen) - done - active:
+        parts.append(f"{failed} failed")
+    return ", ".join(parts)
+
+
+def status_line(spec: Spec, states: dict[int, str] | None = None) -> str:
+    """Where the experiment stands, in a phrase: stage, jobs, ETA."""
+    tldr = spec.tldr
+    where = str(spec.meta.get("cluster") or spec.runner)
+    groups = None
+    if spec.status == "proposed":
+        text = (
+            f"proposed, waiting for approval ({pr_name(spec)})"
+            if spec.meta.get("pr")
+            else "being planned (no PR yet)"
+        )
+    elif spec.status in ("approved", "running") and (groups := grouped_jobs(spec)):
+        # Smoke and preparation jobs are not the experiment running: lead with formal runs.
+        stage = f"running on {where}" if groups["formal"] else f"approved, preparing on {where}"
+        text = f"{stage}: {formal_progress(spec, groups, states or {})}"
+    elif spec.status == "approved":
+        text = f"approved, launching on {where}"
+    elif spec.status == "running":
+        text = f"running on {where}: {tldr['progress'] or job_progress(spec, states or {})}"
+    elif spec.status == "results":
+        text = f"results in, waiting for review ({pr_name(spec)})"
+    elif spec.status == "done":
+        text = "done; the record is on main"
+    else:
+        text = spec.status
+    if tldr["progress"] and (spec.status != "running" or groups):
+        text += f"; {tldr['progress']}"
+    if tldr["eta"] and spec.status in ("approved", "running"):
+        text += f"; ETA {tldr['eta']}"
+    return text
+
+
+def tldr_lines(spec: Spec, states: dict[int, str] | None = None) -> dict[str, str]:
+    """The TL;DR lines: the spec's `tldr:`, with plain fallbacks for unset fields."""
+    tldr = spec.tldr
+    result = _cell(spec.meta.get("result"))
+    finished = spec.status in ("results", "done")
+    if spec.status == "abandoned":
+        answer, meaning = "none; the run was stopped (the Log says why)", "none"
+    elif finished:
+        answer = result or "the jobs finished; the evaluation is being written up"
+        meaning = "not written yet"
+    else:
+        answer, meaning = "not yet", "known once the results are in"
+    return {
+        "Status": status_line(spec, states),
+        "Question": tldr["question"] or _cell(spec.meta.get("question")),
+        "Answer": tldr["answer"] or answer,
+        "Meaning": tldr["meaning"] or meaning,
+        "Needs you": tldr["needs_decision"] or "none",
+    }
+
+
+def summary_block(lines: dict[str, str], setup: dict[str, str]) -> str:
+    """A TL;DR block: the bullets, the Setup table when there is one, and the closing rule."""
+    out = [TLDR_HEADING, ""]
+    out += [f"- **{name}:** {text}" for name, text in lines.items()]
+    if setup:
+        out += ["", "| Setup | |", "| --- | --- |"]
+        out += [f"| {_cell(name)} | {_cell(value)} |" for name, value in setup.items()]
+    return "\n".join([*out, "", "---"])
+
+
+def tldr_block(spec: Spec, states: dict[int, str] | None = None) -> str:
+    """The TL;DR block for the top of the issue description, ending with a rule."""
+    return summary_block(tldr_lines(spec, states), spec.setup)
+
+
+def header_lines(spec: Spec) -> str:
+    """The spec-record and PR lines under the experiment's question in the description."""
     pr = spec.meta.get("pr")
     # An unpushed proposal has no GitHub URL yet; its PR comment will carry the links.
     if pr or spec.status in ("done", "abandoned"):
         record = spec_url(spec)
     else:
         record = f"`{spec.path}` (pushed with the PR)"
-    lines = [
-        f"Experiment `{spec.id}`: {_cell(spec.meta.get('question'))}",
-        "",
-        f"Spec and record: {record}",
-        f"PR: {pr or ('not open yet' if spec.status == 'proposed' else 'none')}",
-    ]
+    pr_text = pr or ("not open yet" if spec.status == "proposed" else "none")
+    return f"Spec and record: {record}\nPR: {pr_text}"
+
+
+def with_header(description: str, spec: Spec) -> str:
+    """The description with its record and PR lines brought up to date, if it has them."""
+    anchor = description.find(f"Experiment `{spec.id}`")
+    match = HEADER_RE.search(description, anchor) if anchor >= 0 else None
+    if match is None or same_text(match.group(0), header_lines(spec)):
+        return description
+    return description[: match.start()] + header_lines(spec) + description[match.end() :]
+
+
+def with_tldr(description: str, block: str) -> str:
+    """The marked description with `block` at its top, replacing any earlier TL;DR block."""
+    rest = description.removeprefix(MARKER)
+    start = TLDR_START_RE.search(rest)
+    end = RULE_RE.search(rest, start.end()) if start else None
+    if start and end:
+        rest = rest[: start.start()] + rest[end.end() :]
+    rest = rest.strip()
+    return f"{MARKER}\n\n{block}" + (f"\n\n{rest}" if rest else "")
+
+
+def tldr_of(description: str) -> str | None:
+    """The TL;DR block at the top of a description, or None when it has none."""
+    start = TLDR_START_RE.search(description)
+    end = RULE_RE.search(description, start.end()) if start else None
+    return description[start.start() : end.end()] if start and end else None
+
+
+def comment_stage(text: str) -> str | None:
+    """The stage a marked sync comment announces (`results: ...` -> results), else None."""
+    if not text.startswith(MARKER):
+        return None
+    match = STAGE_COMMENT_RE.match(text.removeprefix(MARKER).lstrip())
+    return COMMENT_STAGE.get(match.group(1), match.group(1)) if match else None
+
+
+def stale_against(spec: Spec, comments: Iterable[str]) -> str | None:
+    """The newest stage already announced on the issue when this spec copy is behind it.
+
+    A proposal without a PR counts as before `proposed`, since the proposed comment is
+    only posted once the PR exists: a checkout of main whose copy predates the branch's
+    PR is behind an issue that already carries it.
+    """
+    stages = [stage for text in comments if (stage := comment_stage(text))]
+    newest = max(stages, key=PROGRESS.__getitem__, default=None)
+    progress = PROGRESS.get(spec.status, 0)
+    if spec.status == "proposed" and not spec.meta.get("pr"):
+        progress = -1
+    return newest if newest is not None and PROGRESS[newest] > progress else None
+
+
+def issue_description(spec: Spec) -> str:
+    lines = [f"Experiment `{spec.id}`: {_cell(spec.meta.get('question'))}", "", header_lines(spec)]
     message = status_message(spec)
-    return "\n".join(lines) + (f"\n\n{message}" if message else "")
+    body = "\n".join(lines) + (f"\n\n{message}" if message else "")
+    return with_tldr(body, tldr_block(spec))
 
 
 def github_pr(url: str) -> dict[str, Any] | None:
@@ -705,16 +1011,35 @@ def with_figures(linear: Linear, message: str, paths: list[Path]) -> str:
     return "\n\n".join([message, *images]) if images else message
 
 
-def mirror(linear: Linear, spec: Spec, issue: Issue, root: Path = REPO) -> list[str]:
-    """Move the issue to the spec's state and post the stage comment once; return actions.
+def mirror(
+    linear: Linear,
+    spec: Spec,
+    issue: Issue,
+    root: Path = REPO,
+    states: dict[int, str] | None = None,
+) -> list[str]:
+    """Move the issue to the spec's state, refresh its TL;DR, post the stage comment once.
 
+    Returns the actions taken. A spec copy behind the newest stage comment on the issue
+    (an old checkout, or main before the branch merged) is not mirrored at all, so it
+    cannot move the issue back or re-post an older stage over a newer one. `states` (the
+    Slurm states of this runner's jobs) feed the TL;DR's job counts.
     At results and done, the W&B links and the key-curve figures are posted once: below
     the stage comment when it is posted, else in a comment of their own, so links that
     change after the results comment still reach the issue without repeating it.
     """
-    actions = []
+    actions: list[str] = []
     if spec.status == "proposed" and issue.state == APPROVED:
         # Approved, but the runner has not recorded it in the spec yet; leave it Approved.
+        return actions
+    comments = linear.comments(issue)
+    newer = stale_against(spec, comments)
+    if newer is not None:
+        warn(
+            f"{spec.id}: this copy ({spec.source}) is {spec.status} but {issue.identifier} "
+            f"already has the {newer} comment; leaving the issue alone (sync from the "
+            "newest copy of the spec)"
+        )
         return actions
     target = linear_state(spec)
     if target and issue.state != target:
@@ -728,7 +1053,8 @@ def mirror(linear: Linear, spec: Spec, issue: Issue, root: Path = REPO) -> list[
         old = issue.state
         linear.set_state(issue, target)
         actions.append(f"{issue.identifier}: {old} -> {target}")
-    said = [issue.description, *linear.comments(issue)]
+    actions += mirror_tldr(linear, spec, issue, states)
+    said = [issue.description, *comments]
     message = status_message(spec)
     links = wandb_message(spec) if spec.status in WANDB_REPORTED else None
     if message and not already_said(message, said):
@@ -739,6 +1065,33 @@ def mirror(linear: Linear, spec: Spec, issue: Issue, root: Path = REPO) -> list[
     if links and not already_said(links, said):
         linear.comment(issue, with_figures(linear, links, figures(root, spec)))
         actions.append(f"{issue.identifier}: commented W&B links")
+    return actions
+
+
+def mirror_tldr(
+    linear: Linear, spec: Spec, issue: Issue, states: dict[int, str] | None = None
+) -> list[str]:
+    """Rewrite the TL;DR block and the record and PR lines, and set `needs-decision`.
+
+    Only an agent-written (marked) description is rewritten: the block above a captain's
+    own text would mark it as the agent's, so an unadopted issue only gets the label.
+    """
+    actions = []
+    if issue.description.startswith(MARKER):
+        description = with_tldr(with_header(issue.description, spec), tldr_block(spec, states))
+        if not same_text(description, issue.description):
+            linear.update_issue(issue, description=description)
+            actions.append(f"{issue.identifier}: TL;DR updated")
+    elif issue.description.strip():
+        warn(f"{spec.id}: {issue.identifier} is not adopted yet; adopt it to show the TL;DR")
+    decision = spec.tldr["needs_decision"]
+    if decision and DECISION_LABEL not in issue.labels:
+        linear.add_label(issue, DECISION_LABEL, create=True, color=DECISION_COLOR)
+        linear.ensure_label_view(DECISION_VIEW, DECISION_LABEL)
+        actions.append(f"{issue.identifier}: labeled {DECISION_LABEL}")
+    elif not decision and DECISION_LABEL in issue.labels:
+        linear.remove_label(issue, DECISION_LABEL)
+        actions.append(f"{issue.identifier}: removed {DECISION_LABEL}")
     return actions
 
 
@@ -809,6 +1162,9 @@ def adopt(
     original, old_plan = split_request(issue)
     plan = (plan or old_plan or PLAN_PLACEHOLDER).strip()
     description = f"{ORIGINAL_HEADING}\n\n{original}\n\n{PLAN_HEADING}\n\n{plan}"
+    if block := tldr_of(issue.description):
+        # The TL;DR is sync's; adopting again keeps it on top until the next sync.
+        description = with_tldr(description, block)
     linear.update_issue(
         issue,
         title=title if title and title != issue.title else None,
@@ -1057,6 +1413,7 @@ def sync(
     runner: str | None = None,
     branches: bool = False,
     wandb: WandbFn | None = None,
+    only: Iterable[str] = (),
 ) -> list[str]:
     """Apply approval and the Slurm edges to this runner's specs, mirror all to Linear, re-render.
 
@@ -1068,10 +1425,14 @@ def sync(
     With `wandb`, this runner's running and results specs also get their offline runs
     uploaded and `wandb.runs` refreshed before the Linear comments go out.
     Linear, GitHub and W&B are only consulted when a client is passed, so library callers
-    and tests stay offline unless they opt in. Returns the changes made.
+    and tests stay offline unless they opt in. `only` (issue identifiers or experiment
+    ids) limits the sync to those experiments; the table is still re-rendered in full.
+    Returns the changes made.
     """
     me = runner or my_runner()
     specs = sync_specs(root, me, branches)
+    if only := set(only):
+        specs = [spec for spec in specs if only & {spec.id, spec.linear}]
     mine = [s for s in specs if s.source == "worktree" and s.runner == me]
     states = sacct(sorted({j for s in mine for j in s.job_ids}))
     changes = []
@@ -1123,8 +1484,17 @@ def sync(
             if text != spec.text:
                 (root / spec.path).write_text(text)
         if linear is not None and issue is not None:
+            synced = parse_spec(spec.path, text, spec.source)
+            if synced.status == "results" and not (
+                synced.tldr["answer"] and synced.tldr["meaning"]
+            ):
+                warn(
+                    f"{spec.id}: fill tldr.answer and tldr.meaning so {spec.linear}'s TL;DR "
+                    "says what the result means (docs/experiment-workflow.md#the-tldr)"
+                )
             try:
-                changes += mirror(linear, parse_spec(spec.path, text, spec.source), issue, root)
+                mine_here = spec.source == "worktree" and runs == me
+                changes += mirror(linear, synced, issue, root, states if mine_here else {})
             except LinearError as error:
                 warn(f"{spec.id}: Linear update failed: {error}")
     render(root)
@@ -1340,6 +1710,7 @@ def cmd_sync(args: argparse.Namespace) -> int:
         # Only the agent with Linear mirrors other runners' branches there.
         branches=linear is not None and not args.no_branches,
         wandb=None if args.no_wandb else wandb_refresher(),
+        only=args.only,
     )
     print("\n".join(changes) or "no status changes")
     return 0
@@ -1638,6 +2009,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument(
         "--no-wandb", action="store_true", help="skip uploading offline runs and W&B links"
+    )
+    p.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        metavar="ISSUE",
+        help="only sync this experiment (Linear issue like SMA-12, or experiment id; repeat)",
     )
     p.set_defaults(func=cmd_sync)
     sub.add_parser("render", help="re-render the experiments/README.md table").set_defaults(

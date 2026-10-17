@@ -28,6 +28,19 @@ jobs:
   - {id: 354212, arm: default-levers, kind: judge}
   - {id: 354220, arm: baseline-c, kind: judge}
 result: The default levers give 1.79x steady-state tokens/s (93.1k vs 52.0k on 4xH200, peak memory 37.8 to 31.1 GiB) inside the baseline noise band on every numerics metric and step-300 COCO/CAPEval; compiled decoder layers reach 2.11x but sit just outside the band, so they stay opt-in.
+tldr:
+  question: Do the Stage-2 throughput levers speed up caption training while keeping loss, gradients and caption quality inside the run-to-run noise of the unchanged code?
+  answer: "Yes for the five default levers: 1.79x faster (93.1k vs 52.0k tokens/s on 4 H200, peak memory 37.8 to 31.1 GiB) and inside the baseline noise band on every numerics metric and on step-300 caption quality. Compiled decoder layers reach 2.11x but sit just outside the band."
+  meaning: "The default levers are on for Stage-2 training (trainer.throughput_levers=false restores the old path); compiled layers stay opt-in. Stage-1 distillation uses none of them, since it gained 1.54x but failed the numerics rule."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Arms: "baseline with every lever off (3 runs); the five default levers (1 run plus a resume); default levers plus compiled decoder layers (2 runs plus a resume)"
+    Workload: "the precision-control control arm, fp32 master weights, 8000-token budget per GPU, grad-accum 2, identical token stream in every run"
+    Steps: 300 per run on 4 H200
+    Evaluation: "tokens/s and step time; loss and grad-norm differences against the baseline-vs-baseline band; COCO-1000 and CAPEval (first 100 images) at step 300"
+    Compute: "Tillicum, 8 jobs x 4 H200 x about 4 min (about 1.6 H200 GPU-h), plus MIG evaluation and judge jobs"
 wandb:
   runs:
     base-1g-prof-353944: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/7i4ucgxu
