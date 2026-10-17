@@ -153,6 +153,13 @@ COMMENT_STAGE = {"jobs finished": "results"}
 # bullet per line (Status, Question, Answer, Meaning, Needs you), the Setup table, and a
 # horizontal rule that ends it (docs/experiment-workflow.md#the-tldr). `progress` and
 # `eta` feed the Status line; `setup` maps each setting to its value.
+# How `jobs:` kinds group for the Status line: formal runs first, then smoke, preparation
+# and evaluation jobs as a qualifier. Kinds are free text (train, eval, judge, smoke-judge,
+# init, cpu-assembly, ...); `job_group` maps them, and an unknown kind counts as preparation.
+JOB_GROUPS = {"formal": "formal", "smoke": "smoke", "prep": "preparation", "eval": "evaluation"}
+FORMAL_KINDS = ("train", "formal", "run", "resume")
+EVAL_KINDS = ("eval", "judge", "score", "caption", "probe")
+PLANNED_RE = re.compile(r"\s*(\d+)\s+(?:formal\s+|training\s+)?(?:jobs|runs)\b")
 TLDR_FIELDS = ("question", "answer", "meaning", "needs_decision", "progress", "eta")
 TLDR_SETUP = "setup"
 TLDR_HEADING = "**TL;DR**"
@@ -532,12 +539,19 @@ def sacct_states(job_ids: list[int]) -> dict[int, str]:
 
 
 def next_status(spec: Spec, states: dict[int, str]) -> str:
-    """The Slurm-driven status for a spec, or its current status when no edge applies."""
+    """The Slurm-driven status for a spec, or its current status when no edge applies.
+
+    In a spec whose jobs record kinds, smoke and preparation jobs alone neither start the
+    run nor finish it: a formal run must be listed.
+    """
     seen = [states[j] for j in spec.job_ids if j in states]
-    if spec.status == "approved" and seen:
+    groups = grouped_jobs(spec)
+    formal = spec.job_ids if groups is None else [j["id"] for j in groups["formal"]]
+    if spec.status == "approved" and any(j in states for j in formal):
         return "running"
     if (
         spec.status == "running"
+        and formal
         and spec.job_ids
         and len(seen) == len(spec.job_ids)
         and all(s == "COMPLETED" for s in seen)
@@ -692,6 +706,81 @@ def pr_name(spec: Spec) -> str:
     return f"PR #{pr.rstrip('/').rsplit('/', 1)[-1]}" if "/pull/" in pr else "no PR yet"
 
 
+def job_group(job: object) -> str | None:
+    """Which part of the run a `jobs:` entry is, from its `kind`: formal, smoke, prep or eval.
+
+    None when the entry gives no kind; a kind the table does not know counts as preparation
+    (weight assembly, connector init, conversions), never as a formal run.
+    """
+    kind = str(job.get("kind") or "").strip().lower() if isinstance(job, dict) else ""
+    if not kind:
+        return None
+    if "smoke" in kind:
+        return "smoke"
+    if kind.startswith(FORMAL_KINDS):
+        return "formal"
+    if any(word in kind for word in EVAL_KINDS):
+        return "eval"
+    return "prep"
+
+
+def grouped_jobs(spec: Spec) -> dict[str, list[dict[str, Any]]] | None:
+    """The spec's jobs by group, or None when no job records a kind (all count as runs then).
+
+    In a spec that records kinds, an entry without one counts as a formal run.
+    """
+    jobs = [job for job in spec.meta.get("jobs") or [] if isinstance(job, dict)]
+    if all(job_group(job) is None for job in jobs):
+        return None
+    groups: dict[str, list[dict[str, Any]]] = {group: [] for group in JOB_GROUPS}
+    for job in jobs:
+        groups[job_group(job) or "formal"].append(job)
+    return groups
+
+
+def planned_runs(spec: Spec) -> int | None:
+    """The formal run count `gpu_budget` plans ("4 jobs x 4 GPUs ..." -> 4), if it says."""
+    match = PLANNED_RE.match(str(spec.meta.get("gpu_budget") or ""))
+    return int(match.group(1)) if match else None
+
+
+def formal_progress(
+    spec: Spec, groups: dict[str, list[dict[str, Any]]], states: dict[int, str]
+) -> str:
+    """'formal runs 3 of 10 done, 5 running or queued (plus 4 smoke jobs)', or '0 of 4 submitted'."""
+    formal = groups["formal"]
+    planned = planned_runs(spec)
+    seen = [
+        states[job["id"]]
+        for job in formal
+        if isinstance(job.get("id"), int) and job["id"] in states
+    ]
+    if not formal:
+        text = (
+            f"formal runs 0 of {planned} submitted" if planned else "no formal runs submitted yet"
+        )
+    elif not seen:
+        total = f"{len(formal)} of {planned}" if planned and planned >= len(formal) else len(formal)
+        text = f"formal runs {total} submitted"
+    else:
+        done = sum(state == "COMPLETED" for state in seen)
+        active = sum(state in ACTIVE_STATES for state in seen)
+        parts = [f"formal runs {done} of {len(formal)} done"]
+        if active:
+            parts.append(f"{active} running or queued")
+        if failed := len(seen) - done - active:
+            parts.append(f"{failed} failed")
+        text = ", ".join(parts)
+    others = [
+        f"{len(groups[g])} {JOB_GROUPS[g]}" for g in JOB_GROUPS if g != "formal" and groups[g]
+    ]
+    if others:
+        listed = others[0] if len(others) == 1 else ", ".join(others[:-1]) + f" and {others[-1]}"
+        count = sum(len(groups[g]) for g in JOB_GROUPS if g != "formal")
+        text += f" (plus {listed} job{'s' * (count != 1)})"
+    return text
+
+
 def job_progress(spec: Spec, states: dict[int, str]) -> str:
     """'3 of 8 jobs done, 4 running, 1 failed' from Slurm, or the count off Slurm."""
     seen = [states[j] for j in spec.job_ids if j in states]
@@ -711,12 +800,17 @@ def status_line(spec: Spec, states: dict[int, str] | None = None) -> str:
     """Where the experiment stands, in a phrase: stage, jobs, ETA."""
     tldr = spec.tldr
     where = str(spec.meta.get("cluster") or spec.runner)
+    groups = None
     if spec.status == "proposed":
         text = (
             f"proposed, waiting for approval ({pr_name(spec)})"
             if spec.meta.get("pr")
             else "being planned (no PR yet)"
         )
+    elif spec.status in ("approved", "running") and (groups := grouped_jobs(spec)):
+        # Smoke and preparation jobs are not the experiment running: lead with formal runs.
+        stage = f"running on {where}" if groups["formal"] else f"approved, preparing on {where}"
+        text = f"{stage}: {formal_progress(spec, groups, states or {})}"
     elif spec.status == "approved":
         text = f"approved, launching on {where}"
     elif spec.status == "running":
@@ -727,7 +821,7 @@ def status_line(spec: Spec, states: dict[int, str] | None = None) -> str:
         text = "done; the record is on main"
     else:
         text = spec.status
-    if tldr["progress"] and spec.status != "running":
+    if tldr["progress"] and (spec.status != "running" or groups):
         text += f"; {tldr['progress']}"
     if tldr["eta"] and spec.status in ("approved", "running"):
         text += f"; ETA {tldr['eta']}"
