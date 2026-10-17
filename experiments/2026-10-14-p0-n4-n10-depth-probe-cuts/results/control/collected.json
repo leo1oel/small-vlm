@@ -1,0 +1,63 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-n4-n10-depth-probe-cuts/control",
+  "host": "tillicum-login01",
+  "collected": "2026-10-17T05:37:44+00:00",
+  "files": {
+    "centroid_correct.json.gz": {
+      "sha256": "e06e34b63d401446866419e6d3779ce30ea0dcd306f24f0a2a1069b2807df443",
+      "bytes": 485006
+    },
+    "centroid_probe.json": {
+      "sha256": "f391395bc3f70419ec0df6db727fa26a1eb761032a08c3e574aa02031b73a46e",
+      "bytes": 1087
+    },
+    "cuts-coco1000.jsonl.gz": {
+      "sha256": "83b7e0b487eb26c11bad7f930d6bd023093e9ac839021d52ce1ee4ca07883f07",
+      "bytes": 4019335
+    },
+    "cuts-recap256.jsonl.gz": {
+      "sha256": "0b2f24ef363fa0c6522371d8305b038ef0a27919fa53cb78cf72b5a8f4e578f1",
+      "bytes": 1053531
+    },
+    "env-freeze-361961.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-361962.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-361963.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-362102.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-362560.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-361961.txt": {
+      "sha256": "06195433bcc5944573526bdb4d1f282611ddf33e2d3f4e9928d88eebebcc9779",
+      "bytes": 189
+    },
+    "env-torch-361962.txt": {
+      "sha256": "06195433bcc5944573526bdb4d1f282611ddf33e2d3f4e9928d88eebebcc9779",
+      "bytes": 189
+    },
+    "env-torch-361963.txt": {
+      "sha256": "ec9a3815fe63c7b3143443b13f89782f79f6512eee00a0df80c90be9955eeb58",
+      "bytes": 189
+    },
+    "env-torch-362102.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362560.txt": {
+      "sha256": "e83224108c62ce7d970736773221ab29e38d0ac6cfba4cd8dd62a4d2b59cd0a8",
+      "bytes": 189
+    }
+  }
+}

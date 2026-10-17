@@ -39,7 +39,7 @@ jobs:
   - {id: 361974, arm: cuts-external-siglip2-coco1000, kind: eval}
   - {id: 362563, arm: cuts-external-siglip2-recap256, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Yes: native text reads image rows at about half their peak readability, external text reads finished rows (ReCap-256 share below 90% of peak 0.98 vs 0.32, paired +0.65 [+0.51, +0.69]), at no image-use cost; N4 full waits on E1.1's interface term; middle-layer reading (N10) holds on ReCap-256"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -150,7 +150,52 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 
 ## Results
 
-Filled at the results stage.
+**Yes: native text reads image rows that are about half encoded, external text reads finished ones, and that costs the native model no image use for the same ARM-E features.**
+On ReCap-256, where every arm's reading curve is positive at every layer, the pre-registered measure works as specified: the native `control` puts 0.98 [0.97, 0.98] of its reading effect at layers where its image rows are below 90% of their peak probe accuracy, against 0.32 [0.29, 0.47] for `external-arm-e` (paired +0.65 [+0.51, +0.69]) and 0.03 for `external-siglip2` (+0.94 [+0.91, +0.95]).
+On COCO-1000, the primary set, the native share is the same (0.98 [0.95, 1.03]), but the external shares are ratios over a curve that changes sign: cutting text-to-image attention in any window of L0-L16 lowers the external arms' correct-image NLL on these short captions, so `external-arm-e`'s share is 1.21 and `external-siglip2`'s interval spans -1.91 to 1.08, and the paired `control` - `external-arm-e` difference, -0.23 [-0.59, -0.11], excludes zero in a direction that says nothing about depth alignment.
+The post-hoc image-specific curve (each window's drop in the shuffled - correct gap), which is positive in the native arms on both sets, gives the comparison the rule intended on COCO-1000 too: text reads where `control`'s rows are at 0.47 [0.45, 0.48] of their peak class readability and `external-arm-e`'s at 0.92 [0.91, 0.93] (paired -0.46 [-0.47, -0.44]), with shares below 90% of peak of 0.94 against 0.23 (+0.72 [+0.47, +0.78]).
+So the depth condition of the decision rule holds, cleanly on the replication set; the rule makes funding conditional on E1.1's interface term as well, and since `control` and `external-arm-e` use the image equally (ReCap shuffled - correct +0.250 vs +0.257, SMA-14: -0.007 [-0.013, +0.000]), reading half-finished rows costs no image use at this scale, which predicts that term small.
+N10's "reading in the middle layers" holds for every arm on ReCap-256 (centres 12.1-15.7 with intervals inside L10-L18), and on COCO-1000 strictly only for `conditional`.
+
+COCO-1000 (1,000 images; 10,000 paired image draws, the probe's 5,000 ImageNet-100 validation images resampled independently):
+
+| Arm                | Probe peak (layer) | Share below 90% (pre-registered) | Reading centre (pre-registered) | Encoding at read, gap curve | Share below 90%, gap curve | Reading centre, gap curve |
+| ------------------ | ------------------ | -------------------------------- | ------------------------------- | --------------------------- | -------------------------- | ------------------------- |
+| `control`          | 0.840 (L26)        | 0.98 [0.95, 1.03]                | 17.6 [16.6, 18.9]               | 0.47 [0.45, 0.48]           | 0.94 [0.94, 0.95]          | 13.5 [13.3, 13.6]         |
+| `conditional`      | 0.842 (L26)        | 0.79 [0.75, 0.83]                | 14.6 [13.6, 15.7]               | 0.57 [0.56, 0.58]           | 0.77 [0.76, 0.77]          | 15.6 [15.4, 15.7]         |
+| `direct-ce`        | 0.191 (L27)        | 0.60 [0.55, 0.67]                | 10.4 [9.4, 11.4]                | 0.82 [0.78, 0.83]           | 0.43 [0.40, 0.54]          | 13.2 [12.7, 13.8]         |
+| `external-arm-e`   | 0.599 (L00)        | 1.21 [1.09, 1.57]                | 34.9 (outside the depth)        | 0.92 [0.91, 0.93]           | 0.23 [0.17, 0.47]          | 15.2 [14.9, 15.6]         |
+| `external-siglip2` | 0.734 (L00)        | -0.17 [-1.91, 1.08]              | undefined                       | 0.94 [0.93, 0.95]           | 0.04 [0.04, 0.09]          | 20.1 [19.9, 20.3]         |
+
+ReCap-256 (256 images, the replication; same probe draws):
+
+| Arm                | Share below 90% (pre-registered) | Reading centre (pre-registered) | Reading total (nats/token) | Encoding at read, gap curve | Share below 90%, gap curve | Reading centre, gap curve |
+| ------------------ | -------------------------------- | ------------------------------- | -------------------------- | --------------------------- | -------------------------- | ------------------------- |
+| `control`          | 0.98 [0.97, 0.98]                | 13.4 [13.3, 13.5]               | 0.238 [0.227, 0.250]       | 0.45 [0.44, 0.46]           | 0.97 [0.96, 0.97]          | 13.2 [13.2, 13.3]         |
+| `conditional`      | 0.76 [0.75, 0.77]                | 15.0 [14.9, 15.2]               | 0.283 [0.270, 0.297]       | 0.57 [0.56, 0.58]           | 0.74 [0.74, 0.75]          | 15.6 [15.5, 15.7]         |
+| `direct-ce`        | 0.57 [0.46, 0.70]                | 12.1 [11.8, 12.5]               | 0.044 [0.041, 0.047]       | 0.84 [0.81, 0.85]           | 0.44 [0.36, 0.58]          | 13.9 [13.6, 14.2]         |
+| `external-arm-e`   | 0.32 [0.29, 0.47]                | 15.6 [15.5, 15.6]               | 3.428 [3.343, 3.513]       | 0.92 [0.90, 0.93]           | 0.26 [0.20, 0.50]          | 16.3 [16.2, 16.5]         |
+| `external-siglip2` | 0.03 [0.03, 0.07]                | 15.7 [15.7, 15.8]               | 3.717 [3.631, 3.804]       | 0.94 [0.93, 0.95]           | 0.06 [0.06, 0.12]          | 16.5 [16.3, 16.6]         |
+
+Paired native - external share below 90% (pre-registered), ReCap-256: `control` +0.65 [+0.51, +0.69] and +0.94 [+0.91, +0.95], `conditional` +0.44 [+0.29, +0.47] and +0.73 [+0.69, +0.74], `direct-ce` +0.24 [+0.08, +0.38] and +0.54 [+0.42, +0.66] (vs `external-arm-e` and `external-siglip2`).
+
+The pre-registered columns are `cuts_stats.py depth` on the correct-image NLL increase r(l), as specified; the gap-curve columns are a post-hoc companion added at the results stage because r(l) changes sign in the external arms on COCO-1000: g(l) is each window's drop in the shuffled - correct gap, spread over its layers like r(l), its positive part is used for the ratios, "encoding at read" is the g-weighted mean of p(l) / max p, and the draws are the same ([results/stats/](results/stats/), script `depth_posthoc.py` there).
+"Reading total" is the sum of r(l) over the depth.
+
+What it shows:
+
+- **Native text reads unfinished image rows.** The native control's centroid probe climbs from 5% at L00 to 84% at L26 (below 90% of its peak through L21), and its image-specific reading covers L0-L20 and peaks at L17, where the rows are at 47% probe accuracy; the conditional reader reads a little later and keeps reading through the late layers (its gap curve stays at 0.08-0.12 nats/token per layer from L10 to L27 on COCO-1000).
+- **External text reads finished rows.** The external arms' rows are most class-readable at the connector output and slowly lose that through the backbone (ARM-E 0.60 to 0.51, SigLIP2 0.73 to 0.70), so almost every layer is within 90% of peak; on ReCap-256 they read at every depth (r(l) 0.02-0.21 nats/token per layer), about 14x the native control's total, which is concentrated in L10-L20.
+- **Early cuts help the external arms on short captions only.** On COCO-1000, cutting any window in L0-L16 lowers their correct-image NLL (r(l) down to -0.10 for ARM-E and -0.26 for SigLIP2) and their late windows carry the reading (up to 0.33 and 0.38 per layer); on ReCap-256's long captions every window raises it. In both external arms the massive-activation sink rows are image rows (SMA-15), so the early COCO windows likely remove a sink read rather than image content, which this assay cannot separate.
+- **The raw-patch native model has nothing to wait for.** `direct-ce`'s probe peaks at 19%, so its rows are as finished early as late, its relative encoding at read is high (0.82-0.84), and its image use is the smallest (reading total 0.044 on ReCap-256).
+
+What it implies for H\* and Phase 1b:
+
+- Depth misalignment is real in the native arms (the decision rule's depth condition holds), but it does not show up as an image-use cost for the same ARM-E features, which fits H\* (the interface costs little). N4 full is funded at Gate A only if E1.1's interface term (X-dist - N-dist) turns out large, as the rule requires; this result predicts it will not be.
+- N10: reading in the middle layers has a controlled counterpart in every arm on ReCap-256; on COCO-1000 the pre-registered centre places `control` at 17.6 with an interval reaching 18.9 and `direct-ce` at 10.4 reaching 9.4, and the external arms' centres are undefined there, so the strict rule passes only for `conditional` on that set.
+- The external arms' early sink reads on short captions are worth logging in N7's training-dynamics instrumentation of the E1.1 arms.
+
+Caveats: one seed per arm; bf16 inference with math SDPA, as E6; the external rows are not matched fp32 references (bf16 masters in the ARM-E arm's LM, a bf16-stored SigLIP2 checkpoint); the probe is the nearest-centroid probe, not the attentive probe (the spec's open setting); the gap-curve measures were chosen after seeing the COCO-1000 data; ReCap-256 cuts ran without the per-image runtime checks (see the Log), which every COCO-1000 run passed.
 
 ## Log
 
