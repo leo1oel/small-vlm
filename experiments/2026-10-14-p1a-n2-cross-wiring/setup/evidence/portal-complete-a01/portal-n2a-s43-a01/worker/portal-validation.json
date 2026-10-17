@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "unchanged_parent_tensors": 747,
+  "connector_tensors": [
+    "model.connector.projection_layer.0.bias",
+    "model.connector.projection_layer.0.weight",
+    "model.connector.projection_layer.2.bias",
+    "model.connector.projection_layer.2.weight"
+  ],
+  "all_finite": true,
+  "metadata": {
+    "target": "connector",
+    "images": 1024,
+    "rank": 512,
+    "kv_rank": 128,
+    "min_scale": 0.001,
+    "base_init_state": "/tmp/small-vlm-pr51-portal/3cbd6e03ec11fa2c/assembled.safetensors",
+    "tensors": [
+      "model.connector.projection_layer.0.bias",
+      "model.connector.projection_layer.0.weight",
+      "model.connector.projection_layer.2.bias",
+      "model.connector.projection_layer.2.weight"
+    ],
+    "seconds": 52.7
+  }
+}
