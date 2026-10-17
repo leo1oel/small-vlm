@@ -48,6 +48,8 @@ class FakeLinear:
         self.headers: list[dict[str, str]] = []
         self.fail: Exception | None = None
         self.uploads: list[tuple[str, bytes, dict[str, str]]] = []
+        self.views: list[tuple[str, str]] = []
+        self.view_filters: list[dict[str, Any]] = []
 
     def add(self, number: int, state: str = "Todo", **extra: Any) -> dict[str, Any]:
         issue = {
@@ -126,6 +128,20 @@ class FakeLinear:
             label_id = f"l-{spec['name'].replace(':', '-')}"
             self.labels[label_id] = spec["name"]
             data = {"issueLabelCreate": {"issueLabel": {"id": label_id, "name": spec["name"]}}}
+        elif "customViews(" in query:
+            nodes = [{"name": n, "slugId": v, "team": {"id": "team-1"}} for n, v in self.views]
+            data = {"customViews": {"nodes": nodes}}
+        elif "customViewCreate" in query:
+            spec = var["input"]
+            assert spec["teamId"] == "team-1" and spec["shared"] is True
+            self.views.append((spec["name"], f"view-{len(self.views)}"))
+            self.view_filters.append(spec["filterData"])
+            data = {"customViewCreate": {"customView": {"slugId": self.views[-1][1]}}}
+        elif "issueRemoveLabel" in query:
+            issue = self._find(var["id"])
+            assert issue is not None
+            issue["labels"].remove(self.labels[var["label"]])
+            data = {"issueRemoveLabel": {"success": True}}
         elif "issueAddLabel" in query:
             issue = self._find(var["id"])
             assert issue is not None
@@ -884,3 +900,169 @@ def test_links_added_after_the_done_comment_get_a_comment_of_their_own(tmp_path,
     assert comment.startswith(linear_api.MARKER) and "W&B: group" in comment
     assert "done:" not in comment and comment.count("![") == 2
     assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+
+
+# --- the TL;DR block, needs-decision, and stale copies ------------------------------------
+
+
+def _results_spec(exp_id: str, **extra: str) -> str:
+    return _spec_text(
+        exp_id,
+        status="results",
+        pr=PR,
+        linear="SMA-1",
+        branch=f"exp/sma-1-{exp_id}",
+        commit="abc1234",
+        cluster="tillicum",
+        jobs="[{id: 11}]",
+        result="Yes, by 3 points.",
+        **extra,
+    )
+
+
+def test_a_stale_proposed_copy_never_reposts_over_a_newer_stage(tmp_path, client, server, capsys):
+    # SMA-47: after the results comment, a sync from an old copy of the spec re-sent the
+    # proposed comment (and would move the issue back to Todo), burying the result.
+    issue = server.add(1, state="In Review", labels=["experiment"])
+    issue["comments"] = [
+        f"{linear_api.MARKER}\n\nproposed: spec x, PR {PR}. Runner seed runs it from the PR.",
+        f"{linear_api.MARKER}\n\nresults: Yes, by 3 points.\n\nResults section: x",
+    ]
+    exp_id = "2026-10-11-a"
+    root = _tree(
+        tmp_path,
+        {exp_id: _spec_text(exp_id, pr=PR, linear="SMA-1", branch=f"exp/sma-1-{exp_id}")},
+    )
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+    assert server.issues["SMA-1"]["state"] == "In Review"
+    assert len(server.issues["SMA-1"]["comments"]) == 2
+    assert "already has the results comment" in capsys.readouterr().err
+    assert not server.mutations("issueUpdate")
+
+
+def test_main_copy_without_a_pr_is_behind_an_issue_with_the_proposed_comment(
+    tmp_path, client, server
+):
+    description = f"{linear_api.MARKER}\n\nExperiment `x`: q?"
+    issue = server.add(1, state="Todo", labels=["experiment"], description=description)
+    issue["comments"] = [f"{linear_api.MARKER}\n\nproposed: spec x, PR {PR}."]
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _spec_text(exp_id, linear="SMA-1")})
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+    assert server.issues["SMA-1"]["description"] == description
+
+
+def test_sync_keeps_one_tldr_block_on_top_and_rewrites_it_in_place(tmp_path, client, server):
+    rest = "Experiment `x`: q?\n\n## Design\n\n| a | b |\n| -- | -- |\n| 1 | 2 |\n\n---\n\nafter"
+    server.add(
+        1, state="Running", labels=["experiment"], description=f"{linear_api.MARKER}\n\n{rest}"
+    )
+    exp_id = "2026-10-11-a"
+    path = tmp_path / "repo" / "experiments" / exp_id / "README.md"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id)})
+
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client)
+    assert changes[:2] == ["SMA-1: Running -> In Review", "SMA-1: TL;DR updated"]
+    description = server.issues["SMA-1"]["description"]
+    head, block_end, tail = description.partition("\n---\n")
+    assert head.startswith(f"{linear_api.MARKER}\n\n**TL;DR** · results in, waiting for review")
+    assert "- **Question:** Does the test pass?" in head
+    assert "- **Answer:** Yes, by 3 points." in head  # the result line until tldr is filled
+    assert "- **Meaning:** not written yet" in head and "- **Needs you:** none" in head
+    assert tail.strip() == rest  # everything below the block is left as it was
+
+    text = path.read_text().replace(
+        "result:", "tldr: {answer: 'Yes: +3.0 points [1.2, 4.8].', meaning: 'Use it.'}\nresult:", 1
+    )
+    path.write_text(text)
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == ["SMA-1: TL;DR updated"]
+    description = server.issues["SMA-1"]["description"]
+    assert description.count("TL;DR") == 1
+    assert "- **Answer:** Yes: +3.0 points [1.2, 4.8]." in description
+    assert description.endswith(rest)
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []  # idempotent
+
+    # Linear re-renders the Markdown it stores; an escaped copy of the same block is current.
+    server.issues["SMA-1"]["description"] = description.replace("[1.2", "\\[1.2").replace(
+        "**TL;DR**", "\\*\\*TL;DR\\*\\*"
+    )
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+
+
+def test_needs_decision_labels_the_issue_and_keeps_one_view(tmp_path, client, server):
+    server.add(1, state="In Review", labels=["experiment"], description=linear_api.MARKER)
+    exp_id = "2026-10-11-a"
+    path = tmp_path / "repo" / "experiments" / exp_id / "README.md"
+    decision = "tldr: {needs_decision: 'Include X-sig in the PT1 full runs?'}\nresult:"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id).replace("result:", decision, 1)})
+
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client)
+    assert "SMA-1: labeled needs-decision" in changes
+    assert "needs-decision" in server.issues["SMA-1"]["labels"]
+    assert (
+        "- **Needs you:** Include X-sig in the PT1 full runs?"
+        in server.issues["SMA-1"]["description"]
+    )
+    assert server.views == [("Needs decision", "view-0")]
+    assert server.view_filters == [{"labels": {"name": {"eq": "needs-decision"}}}]
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+
+    path.write_text(path.read_text().replace(decision, "result:"))
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client)
+    assert changes == ["SMA-1: TL;DR updated", "SMA-1: removed needs-decision"]
+    assert "needs-decision" not in server.issues["SMA-1"]["labels"]
+    assert len(server.views) == 1
+
+
+def test_tldr_never_marks_a_captains_unadopted_description(tmp_path, client, server, capsys):
+    server.add(1, state="In Review", labels=["experiment"], description="captain's words")
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id)})
+    experiments.sync(root, sacct=_no_slurm, linear=client)
+    assert server.issues["SMA-1"]["description"] == "captain's words"
+    assert "not adopted yet" in capsys.readouterr().err
+
+
+def test_adopting_again_keeps_the_tldr_block(client, server):
+    block = "**TL;DR** · running\n\n- **Question:** q\n\n---"
+    description = (
+        f"{linear_api.MARKER}\n\n{block}\n\n{experiments.ORIGINAL_HEADING}\n\nDo X.\n\n"
+        f"{experiments.PLAN_HEADING}\n\nold plan"
+    )
+    server.add(12, description=description)
+    experiments.adopt(client, "SMA-12", plan="new plan")
+    new = server.issues["SMA-12"]["description"]
+    assert new.startswith(f"{linear_api.MARKER}\n\n{block}\n\n{experiments.ORIGINAL_HEADING}")
+    assert new.endswith("new plan") and "Do X." in new
+
+
+def test_sync_only_touches_the_named_experiments(tmp_path, client, server):
+    for n in (1, 2):
+        server.add(n, state="Running", labels=["experiment"])
+    root = _tree(
+        tmp_path,
+        {
+            "2026-10-11-a": _results_spec("2026-10-11-a"),
+            "2026-10-11-b": _results_spec("2026-10-11-b").replace("SMA-1", "SMA-2"),
+        },
+    )
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client, only=["SMA-2"])
+    assert changes and all(c.startswith("SMA-2") for c in changes)
+    assert server.issues["SMA-1"]["state"] == "Running"
+
+
+@pytest.mark.parametrize(
+    "tldr, ok",
+    [
+        ("{question: q, answer: a, meaning: m, needs_decision: ''}", True),
+        ("{answer: a, verdict: b}", False),
+        ("[a, b]", False),
+        ("{answer: [a]}", False),
+    ],
+)
+def test_validate_checks_the_tldr_block(tldr, ok):
+    spec = experiments.parse_spec(
+        "experiments/2026-10-11-a/README.md", _spec_text("2026-10-11-a", tldr=tldr)
+    )
+    problems = [p for p in experiments.validate(spec) if p.startswith("tldr")]
+    assert (problems == []) is ok
