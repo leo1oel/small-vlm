@@ -1,0 +1,15 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-n4-n10-depth-probe-cuts/stats",
+  "host": "tillicum-login01",
+  "collected": "2026-10-17T05:37:47+00:00",
+  "files": {
+    "depth-coco1000.json": {
+      "sha256": "acaf654568dacfce8db85d981c1114248a22e2992aaed8936022914d525bea67",
+      "bytes": 33681
+    },
+    "depth-recap256.json": {
+      "sha256": "3000ee9554ba253b1adbca47d0bcec2b50fa833be77932f640cca311188cd294",
+      "bytes": 33592
+    }
+  }
+}
