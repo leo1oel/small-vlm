@@ -1,0 +1,37 @@
+{
+  "benchmark": "CAPEval",
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667",
+  "checklist_jsonl": "/gpfs/scrubbed/jiawei/benchmarks/CAPEval/data/checklist.jsonl",
+  "images_dir": "/gpfs/scrubbed/jiawei/benchmarks/CAPEval/data/image",
+  "num_images": 300,
+  "disabled_reader_layers": [],
+  "conversation_mode": "plain",
+  "plain_caption_terminal": "newline",
+  "requested_query": "Analyze the image in a comprehensive and detailed manner.",
+  "effective_query": "",
+  "plain_template_drops_query_text": true,
+  "decoding": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_new_tokens": 2048,
+    "stop_strings": [],
+    "plain_terminal_separator_postprocess": true
+  },
+  "caption_words": {
+    "mean": 715.5633333333334,
+    "min": 1,
+    "max": 1829
+  },
+  "model_info": {
+    "image_token_index": -200,
+    "image_start_token": "<im_start>",
+    "image_end_token": "<im_end>",
+    "image_token": "<image>",
+    "use_start_end_tokens": false,
+    "audio_token": "<audio>",
+    "audio_token_index": -201,
+    "conversation_version": "plain",
+    "encoder_free": false,
+    "has_audio": false
+  }
+}

@@ -1,11 +1,47 @@
 {
   "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/compare",
   "host": "tillicum-login01",
-  "collected": "2026-10-14T20:25:20+00:00",
+  "collected": "2026-10-17T05:36:33+00:00",
   "files": {
+    "K1.json": {
+      "sha256": "f056e3f003fd50cc03185bcba4b21f6775b4e5d846e2d04531385183c706e20c",
+      "bytes": 830
+    },
+    "K2.json": {
+      "sha256": "d3c2b82d535903fefd319f03d5aa74e1d02c54fd30720cc85bd6c043b39478c8",
+      "bytes": 839
+    },
+    "R1.json": {
+      "sha256": "c2227520d193e8c2a048bf824a537127394dfc8d8b21cf6e538c319ee94c7f20",
+      "bytes": 3215
+    },
+    "R2.json": {
+      "sha256": "e99cfc5562641cb62b3fb2a3fa28a6253af23b19555590c5da5baa82ef6c4e05",
+      "bytes": 3414
+    },
+    "R3.json": {
+      "sha256": "d3952fa2ca720654d633c10a08eaedc19ee1ca9b41397825806e869f7d3135f4",
+      "bytes": 3207
+    },
+    "R4.json": {
+      "sha256": "c3ca41031c5ea1c4bfc1052edfb40f8d89b6d5b3a4096fc2fd849106ed8e7f51",
+      "bytes": 3211
+    },
+    "R5.json": {
+      "sha256": "facc4c6401f214a399ba7704cdebb16282e8f9c3c8459ba1f1feb0518018c3d0",
+      "bytes": 3224
+    },
+    "R6.json": {
+      "sha256": "836e11f4333f54c12f8bfa860bc7a0be1d92b22efe1237ddae0fa382fe706735",
+      "bytes": 2460
+    },
     "R7.json": {
       "sha256": "ec7e1e7a0817c7958575eb37a00133d399f99b3f422b02f3dee91dcd939069d0",
       "bytes": 824
+    },
+    "R8.json": {
+      "sha256": "43c4f4bbc219e08262d36bb2d41d4d2d358cd29afea132896088d8013580900f",
+      "bytes": 813
     },
     "S1-reader-1024.json": {
       "sha256": "4782baf07739ef1ca0974937f378072ae640b417f22884bfafdab58779fc72b7",
