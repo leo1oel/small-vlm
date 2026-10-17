@@ -1150,3 +1150,72 @@ def test_another_runners_running_spec_shows_its_own_progress(tmp_path, client, s
         "- **Status:** running on merlin: training done; judging 3 of 10 arms\n"
         in server.issues["SMA-2"]["description"]
     )
+
+
+def _running(jobs: str, **extra: str) -> Any:
+    text = _spec_text(
+        "2026-10-11-run", status="running", cluster="merlin", runner="seed", jobs=jobs, **extra
+    )
+    return experiments.parse_spec("experiments/2026-10-11-run/README.md", text)
+
+
+def test_status_line_does_not_count_smoke_and_preparation_jobs_as_the_run():
+    spec = _running(
+        "[{id: a1, arm: n2a-s42, kind: smoke-judge}, {id: a2, arm: n2a-s42, kind: init},"
+        " {id: a3, arm: assembly-s42, kind: cpu-assembly}]",
+        gpu_budget="4 jobs x 4 GPUs x about 0.4 h",
+        tldr="{progress: 'smoke passed; formal runs paused by the runner'}",
+    )
+    assert experiments.status_line(spec) == (
+        "approved, preparing on merlin: formal runs 0 of 4 submitted "
+        "(plus 1 smoke and 2 preparation jobs); smoke passed; formal runs paused by the runner"
+    )
+    # Without a planned count in gpu_budget the line still says no formal run is in.
+    spec.meta.pop("gpu_budget")
+    assert experiments.status_line(spec).startswith(
+        "approved, preparing on merlin: no formal runs submitted yet (plus 1 smoke"
+    )
+
+
+def test_status_line_leads_with_formal_runs_and_their_slurm_states():
+    spec = _running(
+        "[{id: 11, kind: train}, {id: 12, kind: train}, {id: 13, kind: eval},"
+        " {id: 14, kind: judge}, {id: 15, kind: smoke}]",
+        gpu_budget="2 jobs x 4 GPUs",
+    )
+    assert experiments.status_line(spec) == (
+        "running on merlin: formal runs 2 of 2 submitted (plus 1 smoke and 2 evaluation jobs)"
+    )
+    states = {11: "COMPLETED", 12: "RUNNING", 13: "PENDING"}
+    assert experiments.status_line(spec, states) == (
+        "running on merlin: formal runs 1 of 2 done, 1 running or queued "
+        "(plus 1 smoke and 2 evaluation jobs)"
+    )
+
+
+def test_status_line_without_job_kinds_keeps_the_plain_job_count():
+    spec = _running("[{id: 11}, {id: 12}]", tldr="{progress: 'training 1 of 2 done'}")
+    assert experiments.status_line(spec) == "running on merlin: training 1 of 2 done"
+    spec.meta["tldr"] = {}
+    assert experiments.status_line(spec, {11: "COMPLETED"}) == "running on merlin: 1 of 2 jobs done"
+    # In a spec that records kinds, an entry without one counts as a formal run.
+    spec.meta["jobs"] = [{"id": 11}, {"id": 12, "kind": "smoke"}]
+    assert experiments.status_line(spec) == (
+        "running on merlin: formal runs 1 submitted (plus 1 smoke job)"
+    )
+
+
+def test_smoke_jobs_alone_neither_start_nor_finish_the_run():
+    smoke = "[{id: 11, kind: smoke}, {id: 12, kind: init}]"
+    done = {11: "COMPLETED", 12: "COMPLETED"}
+    approved = experiments.parse_spec(
+        "experiments/2026-10-11-run/README.md",
+        _spec_text("2026-10-11-run", status="approved", jobs=smoke),
+    )
+    assert experiments.next_status(approved, done) == "approved"
+    assert experiments.next_status(_running(smoke), done) == "running"
+    formal = _running("[{id: 11, kind: smoke}, {id: 13, kind: train}]")
+    assert experiments.next_status(formal, {**done, 13: "RUNNING"}) == "running"
+    assert experiments.next_status(formal, {**done, 13: "COMPLETED"}) == "results"
+    approved.meta["jobs"] = formal.meta["jobs"]
+    assert experiments.next_status(approved, {13: "PENDING"}) == "running"

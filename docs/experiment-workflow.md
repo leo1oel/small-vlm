@@ -147,6 +147,7 @@ The YAML front matter is the machine-readable part and the Markdown body is the 
 - `commit`, `config`, `launcher`, `output_root` and `gpu_budget` say exactly what runs, where it writes, and what it costs.
 - `cluster` names the cluster profile the jobs ran on (`docs/clusters/<name>.md`), required from `running` on; `check` fails when the profile page is missing.
 - `jobs` lists the Slurm jobs whose completion finishes the run, as `{id: <jobid>, arm: <name>, kind: train|eval|judge}`; add evaluation jobs as soon as they are submitted, and when a job fails and is resubmitted, replace it and note the failed id in the Log.
+    Give smoke and preparation jobs a kind that says so (`smoke`, `smoke-judge`, `init`, `cpu-assembly`): only `train` jobs count as formal runs, so smoke and preparation jobs alone neither move the spec to `running` or `results` nor read as the experiment running.
     On a cluster without Slurm, any id that identifies the launch works, and the runner moves the status by hand.
 - `result` is the one-line answer, filled at the `results` stage and shown in the registry and on the Linear issue.
 - `tldr` is the plain-language summary at the top of the Linear issue: `question`, `answer`, `meaning` and `needs_decision` (see [The TL;DR](#the-tldr)).
@@ -196,7 +197,9 @@ tldr:
 - **Fill `answer` and `meaning` when you write the Results**, in the same commit that sets `result:`; `sync` warns about a `results` spec that lacks them.
     Until then the block falls back to the spec's `question`, the one-line `result`, and the stage (for example "not yet; 26 jobs running").
 - **Status is computed**: the stage, the PR, and while running the Slurm job counts (`sacct`, this runner's jobs only).
-    A runner off Slurm, or one whose jobs say little (evaluation and judge groups), writes `progress` (for example "training 10 of 10 done; judging 3 of 10 arms"), and `eta` while it runs.
+    When the jobs record a `kind`, the line leads with the formal runs (`train` jobs, out of the count that opens `gpu_budget`, such as "4 jobs x 4 GPUs") and puts smoke, preparation and evaluation jobs in a short qualifier: "approved, preparing on merlin: formal runs 0 of 4 submitted (plus 4 smoke and 6 preparation jobs); smoke passed; paused by the runner".
+    A spec whose jobs give no kind keeps the plain count of all jobs.
+    A runner off Slurm, or one whose jobs say little (evaluation and judge groups), writes `progress` (for example "training 10 of 10 done; judging 3 of 10 arms"), and `eta` while it runs; with kinds recorded, `progress` follows the formal-run count instead of replacing it.
 - **`setup` is the key configuration at a glance**, rendered as a two-column table, one row per setting.
     For training: the arms and what differs between them, model size, data or mixture, steps and tokens or batch, LR schedule, precision, seeds, and the cluster with its GPU-h.
     For analysis: the checkpoints, evaluation sets and sample counts, and the compute.
