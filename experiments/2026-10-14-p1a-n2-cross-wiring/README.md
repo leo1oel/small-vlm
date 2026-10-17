@@ -208,3 +208,21 @@ Native readback at 2026-10-17T11:04:51.174789+00:00 confirms the exact nine-job 
 The four GPU smoke segments were already complete and reported. Full smoke acceptance still requires all four judge results to pass; `judge_pending:true`, `formal_allowed:false`, and all four formal training jobs remain unsubmitted. This round will not submit formal training.
 
 The ten-minute automation remains PAUSED at the user's explicit request. No training, GPU evaluation, completed judge, summary, collection or prior controller was rerun.
+
+
+### 2026-10-17 upstream judge repair and completed manual judges
+
+The first submissions recorded above are now terminal: all 4 workers passed/completed with exit 0 and child exit 0. Public completion, source identity, every output byte/hash, unique image IDs, caption identity, status, finite metrics, and original metadata were verified. This is actual worker completion, not an inference from a queued native status; no later native query was made for these terminal jobs.
+
+| Arm/seed | Job | Worker finished (UTC) | Verified passes |
+| --- | --- | --- | --- |
+| n2a-s42 | `1397f86707a79cf7` | 2026-10-17T11:12:21.673336+00:00 | 1 |
+| n2b-s42 | `8efeda9a63621076` | 2026-10-17T11:12:11.883928+00:00 | 1 |
+| n2a-s43 | `bfea825507639044` | 2026-10-17T11:12:14.170395+00:00 | 1 |
+| n2b-s43 | `294be1f1ff195d87` | 2026-10-17T11:12:09.677572+00:00 | 1 |
+
+All original public worker files and all complete judge outputs were SSH-transferred, SHA256-checked, and retained as deterministic gzip with both compressed and uncompressed hashes. Originals remain on NAS. The exact source paths, raw/stored sizes and hashes, and local retained paths are in `setup/evidence/judge-user-complete-20261017/retained-originals.json`; semantic validation is in `validation.json`. Large originals are retained outside Git to preserve the existing artifact cap, not missing or re-evaluated.
+
+The captain identified upstream fix `1c9c013909744a6936f0f91c155a960dc4b1f113`, already merged through PR61 as `5a340e9fcefcb4f335d275f340317a6c9a37db13`. Because this was a squash, the original fix is not a literal ancestor; both commits contain byte-identical `devtools/eval_capeval_judge.py` (SHA256 `072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7`). The user explicitly requested the fix and rerun. Only that judge file and its original regression test were backported; the remaining approved model/training core is unchanged. Four upstream offline cases pass (retry 408/429/503, reject 400); two additional offline resume cases on PR50 prove missing-image-only requests, preserved old JSONL bytes, and rejection of changed captions. No live API test was used.
+
+Each judge completed the original one pass over four images and 158 checklist items, with WORKERS=8 and LIMIT=4. Together with the already-verified four original GPU smokes, the complete original smoke gate is now passed: `judge_pending:false`, `smoke_gate_passed:true`. All four formal training jobs remain unsubmitted because the current manual round is limited to repair/submission/verification. Successful smoke jobs will not be rerun to pick up the retry fix. Automation stays PAUSED.
