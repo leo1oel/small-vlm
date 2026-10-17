@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-17T01:53:28.549678+00:00",
+  "terminal_caption_jobs": [
+    "fce963d089f07b9e",
+    "fdcb9fd54bb4becb",
+    "6701cc54fd1e3a0d"
+  ],
+  "remaining_active_native_jobs": [
+    "5504c9b1e16d0e74"
+  ],
+  "canonical_monitor": "/tmp/small-vlm-readonly-tier-a-one-caption-active-20261017T0153Z.py",
+  "canonical_monitor_sha256": "1524758e220d1daab3c0de21d6bb5494268aebb6adfacf815686688fd4f5eb4d",
+  "old_four_caption_monitor_disabled": true,
+  "new_judge_hold": true,
+  "PR51_formal_allowed": false
+}

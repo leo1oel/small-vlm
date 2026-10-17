@@ -622,3 +622,13 @@ These are single-run descriptive final measurements over three judge passes; the
 | n-none-s43 | 33.7989 | 27.9575 | 0.4210 | 0.8478 |
 
 The campaign is still incomplete: four original caption jobs await outputs; three judge groups and their final summary/collect are complete, two earlier judge groups failed with valid partial outputs retained, and five judge groups have not been submitted under the existing hold. No judge remains active. The ten original trainings, fifty scores, ten milestone groups and ten checkpoint returns remain terminal. W&B/final campaign statistics and remaining evaluations are not declared complete; labels stay running.
+
+- 2026-10-17 01:51 UTC observation: X-sig seed42 (`fce963d089f07b9e`), X-dist seed43 (`fdcb9fd54bb4becb`) and X-none seed43 (`6701cc54fd1e3a0d`) original caption jobs are terminal passed/completed/exit0/child0, native finished. All 27 public worker/output files were SSH-transferred with exact hashes; each original caption dict has 300 nonempty strings, original metadata matches the actual checkpoint and greedy/cap2048 settings, and original stats are finite. Frozen source/core and original submission pins pass. Original looping/cap flags are retained without regeneration:
+
+| Run | Original caption JSON bytes | Looping captions | At cap |
+|---|---:|---:|---:|
+| x-sig-s42 | 1405945 | 46 | 45 |
+| x-dist-s43 | 1201465 | 48 | 31 |
+| x-none-s43 | 998899 | 33 | 27 |
+
+The three complete caption files (3606309 raw bytes / 869983 deterministic gzip bytes) remain on NAS and in `/tmp/small-vlm-pr50-retained-captions-20261017T0153Z/`; each `setup/evidence/post-eval-NAME-captions-a01/retained-artifacts.json` records exact source/raw and stored hashes/local paths. Compression and decompression hashes were independently checked; this preserves the unchanged 25 MiB cap. Small original public artifacts and metadata are in Git. No captions, scores, collect, upload, or API judge were repeated. These three jobs are removed from monitoring; only X-sig seed43 (`5504c9b1e16d0e74`) remained running with inputs verified and no output at 01:51 UTC. The old four-caption monitor is disabled; the new single-job monitor is pinned in `setup/evidence/heartbeat-20261017T0153Z/`. Nine of ten captions are now complete. The five not-yet-submitted judge groups remain held, including these newly completed captions; the two prior failed judges have no determined public root cause. PR51's required smoke judge and formal training remain held.
