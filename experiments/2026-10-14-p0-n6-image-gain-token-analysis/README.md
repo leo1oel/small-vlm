@@ -49,9 +49,9 @@ jobs:
   - {id: 362063, arm: native-5, kind: eval}
   - {id: 362564, arm: native-6, kind: eval}
   - {id: 362565, arm: native-7, kind: eval}
-  - {id: 365044, arm: summary, kind: eval}
+  - {id: 365051, arm: summary, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Yes, narrowly: the top 20% of tokens by the SigLIP2 reference's image gain carry 0.530 [0.529, 0.531] of the native control's positive deficit (rule: above 0.50 funds N6 full); the native model trails the reference only on the top-gain quintile (+0.020 nats/token) and leads elsewhere (mean -0.303)"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -156,7 +156,33 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 
 ## Results
 
-Filled at the results stage.
+**Yes, narrowly: the native control's losses to the encoder reference sit on the image-dependent tokens.**
+On 50,000 held-out encoder-recap captions (30.5 million scored tokens), the top 20% of tokens by the SigLIP2 reference's image gain carry 0.530 [0.529, 0.531] of the native fp32 control's positive deficit, 2.65 times their token share and just past the pre-registered 50% that funds N6 full at Gate A.
+The signed picture is sharper: the native control predicts the captions better than the reference overall (mean deficit -0.303 [-0.304, -0.302] nats/token) and in every gain quintile but the top one, where it is behind by +0.020 [+0.016, +0.023] nats/token while the reference gains 2.74 nats/token from the right image.
+The signed total is therefore negative and its top-20% share (-0.013 [-0.015, -0.011]) carries no meaning, as the smoke anticipated.
+
+| Gain quintile (reference) | Mean image gain | Mean deficit (native - reference NLL) | Share of the signed total deficit |
+| ------------------------- | --------------- | ------------------------------------- | --------------------------------- |
+| 1 (lowest)                | -0.659          | -0.920 [-0.921, -0.919]               | 0.607                             |
+| 2                         | -0.009          | -0.100 [-0.101, -0.100]               | 0.066                             |
+| 3                         | +0.155          | -0.190 [-0.191, -0.189]               | 0.126                             |
+| 4                         | +0.653          | -0.324 [-0.325, -0.323]               | 0.214                             |
+| 5 (highest)               | +2.742          | +0.020 [+0.016, +0.023]               | -0.013                            |
+
+Nats per token; 10,000 sample-bootstrap draws (seed 20261014); the top-20% threshold is a gain of 1.116 nats, the quintile edges -0.094, 0.035, 0.326 and 1.116 ([results/summary/summary.json](results/summary/summary.json)).
+All 50,000 drawn samples scored under both models; the replay marked 3,451,886 of 7,046,382 encoder-recap samples (49.0%) as read by the analysed and Phase-1a streams ([results/summary/seen-record.json](results/summary/seen-record.json)).
+
+What it shows:
+
+- **The native advantage is the language prior.** It is largest where the image matters least: on the lowest quintile the reference predicts better with the shuffled image than with the right one (gain -0.66) and the native control is ahead by 0.92 nats/token there. The reference's caption prior is the weaker one; the native control read 1.36 million training captions to the reference's 1.02 million.
+- **The native model falls behind only where the image decides the token.** On the top gain quintile the advantage turns into a small deficit, and the tokens it predicts worse are concentrated there (53% of its positive deficit on 20% of the tokens).
+
+What it implies for H\* and Phase 1b:
+
+- H\*: the native deficit is a deficit of image information on image-dependent tokens, not of language, which fits H\* but does not separate the visual prior from the interface; E1.1 does that.
+- N6 full passes its pre-registered rule and is funded at Gate A, with a 3-point margin over the threshold and a teacher whose language prior is weaker than the student's. The spec already swaps in E1.1's X-sig seed-42 checkpoint as the teacher once it exists; re-scoring only the teacher shards (16 MIG jobs, about 11 MIG-h) on it and re-checking the share before the N6 full run is cheap insurance against a teacher-specific result.
+
+Caveats: one seed per model; the reference checkpoint is stored in bf16 (scored in fp32) and is not a matched fp32 encoder arm; the bootstrap covers sample noise only, not the choice of teacher or held-out set; the summary ran through `summarize.py` in this directory, `token_image_gain.py summarize` with a loader that reads each shard array once (see the Log), the same alignment, threshold and bootstrap.
 
 ## Log
 
@@ -164,3 +190,4 @@ Filled at the results stage.
 - 2026-10-14: firstmate (svlm-phase0-diagnostics) filled in the commands, the held-out selection by stream replay and the budget measured from tier A's scoring rate; jobs run under QoS `normal` on MIG slices per firstmate's instruction.
 - 2026-10-14: the smoke found the native control ahead of the SigLIP2 reference on most tokens, so the primary metric became the share of the positive deficit (the signed share is kept beside it); the decision thresholds (above 50% funds N6, near 20% drops it) are unchanged.
 - 2026-10-14: a node event on g024 at 22:26:50 killed native shards 6 and 7 (362064-362065, signal 15, after about 30 min); the same commands resubmitted them on 2026-10-15 as 362564-362565, which completed on 2026-10-16 (6,250 samples each); `run.sh summary` then ran as CPU job 365044.
+- 2026-10-16: 365044 was OOM-killed at 16 GB within seconds: the approved `token_image_gain.py` loader reads a shard's `ids` from the npz again for every sample and keeps a view of it, so each of the 50,000 samples pinned a whole shard's ids (8-15 MB). The code stays at the approved commit; `summarize.py` here (experiments/ only) replaces just the loader with one that reads each array once, `run.sh summary` calls it with 24 GB, and CPU job 365051 wrote the summary in 15 s. The loader should be fixed in a later code change.

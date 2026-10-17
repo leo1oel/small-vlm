@@ -42,8 +42,11 @@ case "${1:?submit or summary}" in
     done
     ;;
   summary)
-    analysis api --time=01:00:00 --mem=16G --job-name=n6-summary "$REPO/devtools/analysis_job.slurm" \
-      "$ROOT" token_image_gain.py summarize --teacher "$ROOT/scores/teacher/shard-*.npz" \
+    # summarize.py (this directory) is token_image_gain.py summarize with a loader that reads
+    # each shard array once: the approved one pinned a shard's ids per sample (job 365044, OOM).
+    # The bootstrap's 10,000 x 50,000 count matrix and its draws take about 8 GB.
+    analysis api --time=01:00:00 --mem=24G --job-name=n6-summary "$REPO/devtools/analysis_job.slurm" \
+      "$ROOT" "../experiments/$ID/summarize.py" summarize --teacher "$ROOT/scores/teacher/shard-*.npz" \
       --native "$ROOT/scores/native/shard-*.npz" --output "$ROOT/summary.json"
     ;;
 esac
