@@ -23,6 +23,12 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h, plus tier-A evaluation (about 1-2 GPU-h per final checkpoint) and 30 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: d19ded62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval}
+  - {id: 6701cc54fd1e3a0d, arm: x-none-s43-22667-captions-a01, kind: eval}
+  - {id: d2bd0376c2ce094c, arm: x-none-s43-1000-milestone-a01, kind: eval}
+  - {id: 2d911328d6dee828, arm: x-none-s43-2500-milestone-a01, kind: eval}
+  - {id: 2c8b695b6c822bf8, arm: x-none-s43-5000-milestone-a01, kind: eval}
+  - {id: 4b7b463fbd7008e3, arm: x-none-s43-10000-milestone-a01, kind: eval}
   - {id: a2720d8f619cdb0c, arm: x-sig-s43-22667-scores-a01, kind: eval}
   - {id: 5504c9b1e16d0e74, arm: x-sig-s43-22667-captions-a01, kind: eval}
   - {id: 03291bc8cb63c4cb, arm: x-sig-s43-1000-milestone-a01, kind: eval}
@@ -546,3 +552,28 @@ fully verifies its own NAS-to-node-local corpus. Existing a01 outputs and frozen
 checkout remain preserved; a01 training/release controllers are not reused.
 
 - 2026-10-16 23:46–47 UTC: X-sig43 and X-dist43 original CPU closeouts passed the five-checkpoint requested-file byte audits (45 files / 20,299,357,000 and 19,133,461,286 bytes), then their original collect and consumed release controllers each submitted six actual evaluation jobs from frozen source `16f654894c5d3df8e133bb6053e1398bd4b10559`. All 12 have worker/start and native running receipts, with no inputs/outputs/completion at the first observation. The 82 public release/train-result originals were SSH-transferred and SHA-checked; each 13-item collect and 10 checkpoint metadata files match their original hashes. Seven large gzip originals per group remain on NAS and in verified local retained copies under `/tmp/small-vlm-pr50-retained-results-20261016T2347Z/`, indexed in `results/<name>/retained-artifacts.json`. These two releases are terminal/consumed and their PIDs must not be polled or restarted. Five train CPU returns remain active; X-none43 verification/release remains pending. Seven prior captions remain pending, with no judge passes started. All four PR51 parent model audits are now available; its original Stage1/assembly prerequisites are being handled under PR51. No duplicate training/evaluation/collect/upload or scientific parameter change.
+
+### 2026-10-17 00:16 UTC — original returns, scores, captions and first formal judge preparation
+
+All ten original training jobs remain terminal. X-sig42 and X-none42 original CPU closeouts now passed: all five requested checkpoints, 90 files / 39,432,821,588 bytes, including original Azure whole-blob readback. Their two terminal PIDs are excluded. Seven groups have complete returns; the three seed43 X arms retain their original active closeouts. No model rehash, collect, upload or training retry was started. The no-optimizer return request still means full_state_presence_verified=true and full_state_bytes_hashed=false.
+
+X-none43 original model-file verification and collect passed; its consumed release submitted its six actual eval jobs, now registered above. All ten releases are terminal, total 60 GPU eval submissions. Its 41 public release/train-result files transferred with exact SHA; 13 collect entries verified after decompression and ten checkpoint metadata files matched inventory. Seven large gzip originals (8,820,890 bytes) are retained on NAS and in `/tmp/small-vlm-pr50-retained-results-20261017T0005Z/x-none-s43/`, with the exact retained-artifacts index.
+
+X-sig43 and X-dist43 each completed all five original score workers; all 1000 COCO and 256 ReCap rows, numeric finiteness and original public hashes passed. Original milestone summary and collect ran exactly once per group and passed at 00:09:45 and 00:09:55 UTC; both controllers are consumed, with no further PID polling. Nine groups now have complete four-milestone summaries. These are single-run descriptive statistics, not cross-arm conclusions.
+
+X-dist42 original CAP300 captions passed (300 image-name-to-caption entries; cap2048/greedy). All nine public artifact/output files and hashes were verified. Original statistics record 48 looping captions and 29 at cap; no caption was regenerated. One read-only archive validator initially expected a list instead of the original dict schema, failed before writing the archive, and was corrected after schema-only inspection. This was not an experiment retry. Evidence: `setup/evidence/post-eval-x-dist-s42-captions-a01/`. Original three judge passes are prepared as one native CPU job (0 GPU, 2 CPU, 8192 MiB, one worker), WORKERS=8, PASSES=3, LIMIT unset, using the unchanged original launcher. It has not yet been submitted at this source commit.
+
+At the 00:03 snapshot, eight other captions remained active; the six new X-none43 evals were active with verified inputs at 00:09. The canonical next monitor has only these fourteen IDs. PR51's two actual CPU assembly workers were active with start receipts at 00:03, without assembly output/completion; no PORTAL/smoke/formal job is claimed. The two latest return CPUs and eleven new terminal eval workers are excluded from subsequent polling.
+
+To maintain the original 25 MiB cap, the already verified X-dist42 and N-dist43 full-precision root trainer states are now retained at `/tmp/small-vlm-pr50-retained-results-20261017T0016Z/<name>/train/trainer_state.json.gz`, together with unchanged NAS originals and precise retained-artifacts indices. Compressed bytes matched prior Git bytes; decompressed bytes matched original collect manifests. No NAS file was deleted. Final judge/statistics/W&B and all returns are not yet complete; running/approved labels remain.
+
+| Group / step | COCO correct NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
+| --- | ---: | ---: | ---: | ---: |
+| x-sig-s43 / 1000 | 4.304814 | 1.176369 | 1.798672 | 0.272894 |
+| x-sig-s43 / 2500 | 4.232947 | 1.317625 | 1.547347 | 0.440722 |
+| x-sig-s43 / 5000 | 4.295502 | 1.451901 | 1.416787 | 0.495899 |
+| x-sig-s43 / 10000 | 4.378963 | 1.435400 | 1.305328 | 0.550568 |
+| x-dist-s43 / 1000 | 4.482517 | 0.602642 | 1.889245 | 0.099423 |
+| x-dist-s43 / 2500 | 4.443620 | 0.799021 | 1.680624 | 0.189437 |
+| x-dist-s43 / 5000 | 4.467366 | 0.945921 | 1.556227 | 0.229248 |
+| x-dist-s43 / 10000 | 4.473757 | 0.999382 | 1.446906 | 0.269216 |

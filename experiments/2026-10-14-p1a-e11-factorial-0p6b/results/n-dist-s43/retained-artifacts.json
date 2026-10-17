@@ -1,5 +1,5 @@
 {
-  "reason": "Original collect files retained outside Git to meet the existing 25 MiB experiment cap. No NAS files removed. The full-precision run-root trainer state remains committed.",
+  "reason": "Complete original collect bytes retained on NAS and in verified local copies to preserve the original 25 MiB experiment cap; full-precision root and checkpoint states are indexed here.",
   "files": [
     {
       "result_relative_path": "checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
@@ -42,6 +42,18 @@
       "bytes": 2059786,
       "sha256": "854afa524c8c12ec1c5eb942dc128c4477337c43faf7d235d43d45e98b4b4e8a",
       "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/train/tokenizer.json.gz"
+    },
+    {
+      "result_relative_path": "train/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261017T0016Z/n-dist-s43/train/trainer_state.json.gz",
+      "bytes": 2402174,
+      "sha256": "ee17ba8009105cbbedb7d9b41ad26dda798f0fd53de0352c7fa489a31cbe5170",
+      "original": {
+        "sha256": "9c51ce4ee826adb8242c6132b0b723f2b34e0081bd7423e61208780219e394cc",
+        "bytes": 12752766
+      },
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/train/trainer_state.json.gz",
+      "original_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/n-dist/0.6b/s43/cosine/trainer_state.json"
     }
   ],
   "nas_and_local_bytes_verified": true
