@@ -1,0 +1,36 @@
+{
+  "a": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/direct-ce-2048",
+  "b": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/control-fp32-2048",
+  "capeval": {
+    "C": {
+      "difference": 11.364294464862457,
+      "ci95": [
+        8.2234183662029,
+        14.525196966477102
+      ],
+      "excludes_zero": true
+    },
+    "P": {
+      "difference": 17.768261718514946,
+      "ci95": [
+        14.673998248919633,
+        20.822684182584585
+      ],
+      "excludes_zero": true
+    },
+    "yes_rate": {
+      "difference": 9.831829825147569,
+      "ci95": [
+        8.828365008333602,
+        10.87317736741464
+      ],
+      "excludes_zero": true
+    },
+    "n_images": 300,
+    "passes": [
+      3,
+      3
+    ],
+    "draws": 10000
+  }
+}

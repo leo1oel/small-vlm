@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-10-14-p0-capeval-rejudge-2048-control-fp32-1024,Scene & Object,42.5345,44.322,148,1327,1667,7039
+2026-10-14-p0-capeval-rejudge-2048-control-fp32-1024,People & Activity,38.2111,40.1985,60,486,723,3164
+2026-10-14-p0-capeval-rejudge-2048-control-fp32-1024,Text & Interface,39.1892,37.931,40,319,522,2146
+2026-10-14-p0-capeval-rejudge-2048-control-fp32-1024,Design & Knowledge,36.0092,35.0318,52,330,612,2616

@@ -1,0 +1,1 @@
+/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-direct-matched-fp32-20261007/ce/eval-2048/capeval-captions.json

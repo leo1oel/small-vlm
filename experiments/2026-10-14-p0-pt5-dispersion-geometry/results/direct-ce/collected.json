@@ -1,0 +1,19 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-pt5-dispersion-geometry/direct-ce",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T04:16:58+00:00",
+  "files": {
+    "env-freeze-361942.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-361942.txt": {
+      "sha256": "9c4e39c37f0eddc5eb8208666fb5ec3f8d23a395454b30ad03af781ba7d62e07",
+      "bytes": 189
+    },
+    "geometry.json": {
+      "sha256": "b9312ce3e5fc66c4c5ee55138b4806262aafeba2db7c38097bbba4b4990fd238",
+      "bytes": 61365
+    }
+  }
+}

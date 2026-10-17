@@ -1,0 +1,41 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/control/bf16_legacy/full/checkpoint-22667",
+  "files": {
+    "config.json": [
+      15936,
+      1791494934492981000
+    ],
+    "generation_config.json": [
+      188,
+      1791494934493372446
+    ],
+    "model.safetensors": [
+      1549983352,
+      1791494935401349390
+    ],
+    "preprocessor_config.json": [
+      341,
+      1791494935479434700
+    ],
+    "processor_config.json": [
+      437,
+      1791494935479112944
+    ],
+    "tokenizer.json": [
+      11422650,
+      1791494935476467800
+    ],
+    "tokenizer_config.json": [
+      754,
+      1791494935423128230
+    ],
+    "trainer_state.json": [
+      17619109,
+      1791494937146925283
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048
+  }
+}
