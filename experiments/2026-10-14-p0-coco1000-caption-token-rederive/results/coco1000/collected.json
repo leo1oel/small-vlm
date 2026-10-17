@@ -1,0 +1,79 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-coco1000-caption-token-rederive/coco1000",
+  "host": "tillicum-login01",
+  "collected": "2026-10-14T19:36:01+00:00",
+  "files": {
+    "audit-decompositions-sha256.txt": {
+      "sha256": "80ab13dcf8729decbee72f0ea97afce125a62a46282a6cfa9d27092204451dcb",
+      "bytes": 608
+    },
+    "conditional-bf16.json.gz": {
+      "sha256": "014dca22f5ffac1e531eb4143560d0b221622434e996e3335de4aa838d5b9602",
+      "bytes": 355856
+    },
+    "eos-conditional-fp32.json.gz": {
+      "sha256": "b930fbaf88fbe5007fdd94b53c499df922dc22b5b93fef18be5d7f8a038df34e",
+      "bytes": 303261
+    },
+    "eos-control-bf16.json.gz": {
+      "sha256": "b6540c227d18843380f29e164465dda40079cbcdf4465883b58c923107ba3848",
+      "bytes": 303093
+    },
+    "eos-control-fp32.json.gz": {
+      "sha256": "8fc042e66456c68b9a7c80d3d48d3ee4a00d3e372a3ae0f3150829d1df591aed",
+      "bytes": 302884
+    },
+    "eos-direct-ce.json.gz": {
+      "sha256": "63a46acb46b5ff4d90fc6607406fd769c42a891cc64e5c5f2207740030a567d2",
+      "bytes": 303988
+    },
+    "eos-direct-distill.json.gz": {
+      "sha256": "35b9d5f303576239a0b1fec19b4f434a586d208b64cde739150579eab696656a",
+      "bytes": 303891
+    },
+    "eos-external.json.gz": {
+      "sha256": "64dfc6bd3bd1a6c2a2e1228b132bff3311bb8672f587b86350e6f8d27124df0b",
+      "bytes": 303740
+    },
+    "eos-gated.json.gz": {
+      "sha256": "17346f111022bcbfb1a1d2a78e40bbd3b522f9992ab8c58e83c4ed1147425382",
+      "bytes": 303230
+    },
+    "external-siglip2.json": {
+      "sha256": "81c4f984c38a1fa180de36fed8a849a9a403b00ba3ce83b404022c1817e566ab",
+      "bytes": 222483
+    },
+    "t2-external-frozen.json": {
+      "sha256": "d201befd87b69e46ced1de7296838be208489a682eb91a874b7a3c39aac8f4b8",
+      "bytes": 222381
+    },
+    "t2-external-trained.json": {
+      "sha256": "89846ec2ef89dff9facbe1e415e9ff2accc45b151795cced92f3a0490e096dcb",
+      "bytes": 222353
+    },
+    "t2-native-ffn.json": {
+      "sha256": "e9d6621506a5217c7b03a213ee3c8b32903f628b3bb99bf7d2b8ed72812b825b",
+      "bytes": 222517
+    },
+    "t3-conditional.json.gz": {
+      "sha256": "0609d06232c0751d9fbefa18f249989f209cf746e62ca15a7d1979170f06cb3a",
+      "bytes": 355880
+    },
+    "t3-control.json.gz": {
+      "sha256": "d2bb71bbcde5c4a750bd6b2371e980bb0fb3902c10048975344ae35622764aae",
+      "bytes": 355866
+    },
+    "t3-gains.json.gz": {
+      "sha256": "3de9df5e996078b7a3f452909d787e908f41142561827db3d603c887a8200072",
+      "bytes": 384900
+    },
+    "t3-kv.json.gz": {
+      "sha256": "5274911bb36fad25e301fdd6b2262cf6ea679228abcd329c1923497be4b37003",
+      "bytes": 383056
+    },
+    "t3-o.json.gz": {
+      "sha256": "021dcc2394452f085cc99eec5b83a9c3cbfbd7e4d4c0f8b6eda9c72a446e0739",
+      "bytes": 355839
+    }
+  }
+}

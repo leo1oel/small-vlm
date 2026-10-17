@@ -1,0 +1,49 @@
+defaults:
+  - _self_
+
+# Native ARM-E with no visual prior (campaign arm N-none): image and text rows share
+# the 28-layer decoder; image rows use their own Q/K/V/O, copied from the language
+# weights at build time, and the shared FFN and norms. A fresh linear patch stem
+# (no per-patch LayerNorm) embeds SigLIP2 NaFlex 16-px patches, at most 256 per
+# image; image rows attend bidirectionally within their image (image_encoder mask)
+# under 2D mixed M-RoPE. No Stage-1 checkpoint is read.
+native_image_rope: true
+
+language_model:
+  hf_name: Qwen/Qwen3-0.6B
+  max_seq_length: 4096
+
+visual_encoder:
+  hf_name: null
+  patch_size: 16
+  pooling_kernel_size: 1
+  max_soft_tokens: 256
+  fixed_grid_size: null
+  pad_to_square: false
+  crop_to_square: false
+
+connector:
+  name: vision_distill_patch
+  type: vision_distill_patch
+
+audio:
+  enabled: false
+
+visual_expert:
+  enabled: true
+  ffn: false
+  norm: false
+  attention: true
+  init_from_text: true
+  layers: null
+
+vision_distill_transplant:
+  enabled: false
+  checkpoint: null
+
+cross_modal_mask:
+  mode: image_encoder
+  window: [1, 28]
+  text_fusion_start_layer: 1
+
+name: qwen3-0.6b-native-arm-e-text-init

@@ -1,0 +1,14 @@
+defaults:
+  - qwen3-0.6b-native-arm-e-text-init
+  - _self_
+
+# Campaign arm N-none on Qwen3-1.7B (28 decoder layers).
+language_model:
+  hf_name: Qwen/Qwen3-1.7B
+  # Every Qwen3 size shares the 0.6B tokenizer; weight-only snapshots lack one.
+  tokenizer_hf_name: Qwen/Qwen3-0.6B
+
+cross_modal_mask:
+  window: [1, 28]
+
+name: qwen3-1.7b-native-arm-e-text-init

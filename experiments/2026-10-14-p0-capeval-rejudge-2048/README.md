@@ -190,18 +190,18 @@ Full per-arm and paired tables: [results/summary.md](results/summary.md); per-ar
 
 Spread is the max minus min of the three passes; at cap is a re-tokenized length of at least 99.5% of the cap, looping a word 12-gram occurring at least 5 times (300 captions per arm).
 
-| Comparison (b - a)                                    | dC [two-level CI]     | dP [two-level CI]     | CI excludes zero |
-| ----------------------------------------------------- | --------------------- | --------------------- | ---------------- |
-| R1 fp32 conditional reader - fp32 control             | +1.47 [-1.02, +3.92]  | +5.15 [+2.34, +7.96]  | P                |
-| R2 fp32 control - bf16_legacy control                 | +12.18 [+9.07, +15.29] | +20.85 [+17.57, +24.13] | C, P          |
-| R3 fp32 conditional - bf16_legacy conditional         | +9.07 [+6.42, +11.62] | +6.70 [+3.49, +9.92]  | C, P             |
-| R4 external ARM-E - fp32 control                      | -1.14 [-3.96, +1.66]  | +3.77 [+0.84, +6.68]  | P                |
-| R5 external ARM-E - fp32 conditional reader           | -2.60 [-5.45, +0.18]  | -1.38 [-4.61, +1.75]  | neither          |
-| R6 external SigLIP2 - external ARM-E                  | +12.25 [+9.55, +14.85] | +24.15 [+21.07, +27.24] | C, P          |
-| R7 direct CE + distill - direct CE                    | +2.94 [-0.36, +6.42]  | +0.70 [-2.18, +3.58]  | neither          |
-| R8 fp32 control - direct CE (distilled vs raw-patch)  | +11.36 [+8.22, +14.53] | +17.77 [+14.67, +20.82] | C, P          |
-| K1 fp32 control, cap 2048 - 1024                      | -0.47 [-2.44, +1.39]  | +0.36 [-1.43, +2.33]  | neither          |
-| K2 fp32 conditional reader, cap 2048 - 1024           | -0.70 [-2.28, +0.89]  | +0.67 [-1.01, +2.35]  | neither          |
+| Comparison (b - a)                                   | dC [two-level CI]      | dP [two-level CI]       | CI excludes zero |
+| ---------------------------------------------------- | ---------------------- | ----------------------- | ---------------- |
+| R1 fp32 conditional reader - fp32 control            | +1.47 [-1.02, +3.92]   | +5.15 [+2.34, +7.96]    | P                |
+| R2 fp32 control - bf16_legacy control                | +12.18 [+9.07, +15.29] | +20.85 [+17.57, +24.13] | C, P             |
+| R3 fp32 conditional - bf16_legacy conditional        | +9.07 [+6.42, +11.62]  | +6.70 [+3.49, +9.92]    | C, P             |
+| R4 external ARM-E - fp32 control                     | -1.14 [-3.96, +1.66]   | +3.77 [+0.84, +6.68]    | P                |
+| R5 external ARM-E - fp32 conditional reader          | -2.60 [-5.45, +0.18]   | -1.38 [-4.61, +1.75]    | neither          |
+| R6 external SigLIP2 - external ARM-E                 | +12.25 [+9.55, +14.85] | +24.15 [+21.07, +27.24] | C, P             |
+| R7 direct CE + distill - direct CE                   | +2.94 [-0.36, +6.42]   | +0.70 [-2.18, +3.58]    | neither          |
+| R8 fp32 control - direct CE (distilled vs raw-patch) | +11.36 [+8.22, +14.53] | +17.77 [+14.67, +20.82] | C, P             |
+| K1 fp32 control, cap 2048 - 1024                     | -0.47 [-2.44, +1.39]   | +0.36 [-1.43, +2.33]    | neither          |
+| K2 fp32 conditional reader, cap 2048 - 1024          | -0.70 [-2.28, +0.89]   | +0.67 [-1.01, +2.35]    | neither          |
 
 What this changes in the draft and the design report:
 

@@ -229,6 +229,12 @@ def configure_training_throughput(model: nn.Module, args: Any) -> dict[str, Any]
             "flex_attention (needs sdpa_xmodal with cross_modal_mask.mode=image_encoder)"
         )
         flex = False
+    if flex and str(getattr(model.config, "source_routed_attention_mode", "none")) != "none":
+        # Source-routed readers widen each head's values ([V, I*V, I] for the
+        # conditional reader); the compiled backward then needs more shared memory
+        # than an H200 has (240 KB vs 227 KB), so they keep SDPA.
+        skipped.append("flex_attention (source-routed attention readers keep SDPA)")
+        flex = False
     model.config.flex_attention_training = flex
     if flex:
         applied["flex_attention"] = 1
