@@ -53,6 +53,19 @@ jobs:
   - {id: 362554, arm: conditional-fp32-2048, kind: eval}  # summary
 #  - {id: 123456, arm: baseline, kind: train}
 result: "3 judge passes at a 2048 cap: fp32 control P 39.96, conditional reader +5.15 P [+2.34, +7.96], external ARM-E +3.77 P [+0.84, +6.68] over the control; direct pair and the 2048-vs-1024 cap differ in neither C nor P; P pass spread median 0.79, max 3.02"
+tldr:
+  question: With longer captions (2048 tokens) and three judge passes, how big are the real fp32 caption-quality (CAPEval) gaps between our reference models, and which ones survive judge noise?
+  answer: "Judge noise is about 1 precision point per pass (up to 3), and the old 1024-token cap did not bias scores. In fp32 the native model trails the external ARM-E reference by only 3.8 precision points [0.8, 6.7], not the 24 the bf16 runs showed; the separate reader adds 5.2 points [2.3, 8.0]; CE versus CE plus distillation no longer differ."
+  meaning: "The paper's 'optic aphasia' gap shrinks from 24 to about 4 precision points but stays real. Existing 1024-cap numbers stay usable, and every later caption evaluation should use three judge passes and treat about 1 point as noise."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Kind: analysis of existing checkpoints, no training
+    Checkpoints: "8 existing Qwen3-0.6B captioners (22,667 steps each): native control and conditional reader in fp32 and bf16, direct CE and CE + distillation, external ARM-E and external SigLIP2 references"
+    Eval set: "CAPEval, 300 images, greedy captions up to 2048 tokens; the fp32 control and reader also at 1024 to test the cap"
+    Judge: 3 passes per arm; two-level bootstrap over images and passes, 10,000 draws
+    Compute: "Tillicum MIG slices, about 12 MIG-h (1.7 H200-h), plus 30 API judge passes"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
