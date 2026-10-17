@@ -35,6 +35,19 @@ jobs:
   - {id: 361069, arm: t3-o, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: "Three COCO-1000 claims reverse on caption tokens (gated vs external shuffle gap -0.142, fp32 conditional vs control blank gap -0.052, fp32 vs bf16_legacy control correct NLL +0.072); the other 18 keep their sign, gains-only vs control turns into a +0.007 difference"
+tldr:
+  question: Do the paper draft's COCO-1000 comparisons keep their direction when the caption loss counts only caption tokens, without the end-of-caption (EOS) token?
+  answer: "Mostly: 18 of 21 claims keep their sign, so the Table 2 and Table 3 orderings survive. Three reverse because they rested on the EOS token: gated reader vs external ARM-E shuffle gap goes from +0.040 to -0.142 [-0.182, -0.102], fp32 reader vs control blank gap from +0.089 to -0.052 [-0.076, -0.029], and fp32 vs bf16 control correct-image loss from -0.109 to +0.072 [+0.028, +0.115]."
+  meaning: "The draft drops 'the gated reader catches up with the external encoder', cites the shuffle gap rather than the blank gap for the reader, and says the bf16 control's lower loss is a stronger caption prior, not better image use. 'Gains alone change nothing' becomes 'detectable but negligible' (+0.007 [+0.000, +0.014]); the paper cites caption-token numbers only."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Kind: analysis of existing checkpoints, no training
+    Checkpoints: "17 existing Qwen3-0.6B captioners: the precision controls (fp32 and bf16), the direct CE pair, the external ARM-E and SigLIP2 references, and the bf16-era Table 2 and Table 3 checkpoints"
+    Eval set: "COCO-1000, 1,000 image-caption pairs, scored with the correct, a shuffled and a blank image"
+    Rule: "a claim whose caption-token interval excludes zero with the opposite sign is reversed; paired image bootstrap, 10,000 draws"
+    Compute: "Tillicum MIG slices, 10 short scoring jobs, under 0.2 H200-h"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
