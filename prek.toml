@@ -6,7 +6,8 @@ rev = "v6.0.0"
 hooks = [
     # experiments/<id>/results/ holds evaluation outputs that `devtools/experiments.py
     # collect` copies byte for byte (model captions, judge verdicts) under its own size
-    # caps; no hook may rewrite them, so every fixer and the 500 KB file gate skip them.
+    # caps; no hook may rewrite them, so every fixer and the 500 KB file gate skip them,
+    # and so does check-json, since raw outputs may hold Python's NaN and Infinity.
     { id = "trailing-whitespace", exclude = "^experiments/[^/]+/results/" },
     { id = "check-added-large-files", exclude = "^experiments/[^/]+/results/" },
     { id = "check-case-conflict" },
@@ -15,7 +16,7 @@ hooks = [
     # formatters below, so the dir is not reformatted on every run.
     { id = "end-of-file-fixer", exclude = "^(neo_report/|experiments/[^/]+/results/)" },
     { id = "fix-byte-order-marker" },
-    { id = "check-json" },
+    { id = "check-json", exclude = "^experiments/[^/]+/results/" },
     { id = "check-toml" },
     { id = "check-yaml" },
     { id = "check-xml" },
