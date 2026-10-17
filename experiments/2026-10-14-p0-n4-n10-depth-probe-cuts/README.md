@@ -40,6 +40,19 @@ jobs:
   - {id: 362563, arm: cuts-external-siglip2-recap256, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: "Yes: native text reads image rows at about half their peak readability, external text reads finished rows (ReCap-256 share below 90% of peak 0.98 vs 0.32, paired +0.65 [+0.51, +0.69]), at no image-use cost; N4 full waits on E1.1's interface term; middle-layer reading (N10) holds on ReCap-256"
+tldr:
+  question: In fp32 native models, does the text read image rows at layers where those rows are not yet fully encoded, unlike in external-encoder models?
+  answer: "Yes: native text reads image rows while they are about half encoded, external text reads finished rows. On ReCap-256, 0.98 [0.97, 0.98] of the native control's reading happens where its rows are below 90% of their peak readability, against 0.32 [0.29, 0.47] for the external ARM-E model (paired +0.65 [+0.51, +0.69]), yet both use the image equally (+0.250 vs +0.257 nats/token)."
+  meaning: "The depth mismatch is real but costs no image use for the same features, which fits the paper's main hypothesis and predicts a small interface term in E1.1; N4 full is funded at Gate A only if E1.1's interface term turns out large. Middle-layer reading (N10) holds for every model on ReCap-256, but on COCO-1000 strictly only for the conditional reader."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Kind: analysis of existing checkpoints, no training
+    Checkpoints: "5 Qwen3-0.6B captioners: native fp32 control, conditional reader, raw-patch direct CE, and the external ARM-E and SigLIP2 references"
+    Eval set: "COCO-1000 (1,000 images, primary) and ReCap-256 (256 images, replication); ImageNet-100 probe on 5,000 validation images"
+    Measure: "per layer, how class-readable the image rows are (centroid probe) against where cutting text-to-image attention hurts the caption; 10,000 paired draws"
+    Compute: "Tillicum MIG slices, about 10 MIG-h (under 1.5 H200-h)"
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
