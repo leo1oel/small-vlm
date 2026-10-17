@@ -73,7 +73,7 @@ def main():
         out["arms"][name] = {
             kind: {k: interval(v) for k, v in s.items()} for kind, s in raw[name].items()
         }
-        out["arms"][name]["gap_curve"] = [interval(g[:, l]) for l in range(g.shape[1])]
+        out["arms"][name]["gap_curve"] = [interval(g[:, layer]) for layer in range(g.shape[1])]
     out["pairs"] = {}
     for p in args.pair:
         a, b = p.split(":", 1)
