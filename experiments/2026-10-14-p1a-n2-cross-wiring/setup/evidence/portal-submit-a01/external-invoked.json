@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-17T00:35:10.394719+00:00",
+  "script": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-portal-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/submit-portal-a01.py",
+  "sha256": "29692c89d868a52fe3af6c0e0d0220ec83a3c61f89aefaeb4c96a67686a31061",
+  "head": "11a071a59279c94a57e144ae8c131714c9f2409f",
+  "read_only_prevalidation": "passed"
+}
