@@ -1,0 +1,13 @@
+{
+  "coco_caption_token_nll_delta": 0.0,
+  "mode": "scores",
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/tier-a",
+  "output_sha256": {
+    "coco1000.json": "21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d",
+    "recap256.header.json": "12690d33777d734a3aa5db5ee02f1c3208ecac57aaf7bed8fa7aa380007903e3",
+    "recap256.jsonl": "6540fa577c7bbe0bfc63b1e11f80701819e66715386d7c5653d5f9895414b7aa",
+    "timings-scores.tsv": "0c956e44be12afbcb5b39154181dccd666f665189769f8b66b453c20b532a633"
+  },
+  "recap256_rows": 100,
+  "status": "passed"
+}

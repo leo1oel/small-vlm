@@ -1,0 +1,59 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-speedup/eval/V1",
+  "host": "tillicum-login01",
+  "collected": "2026-10-14T18:41:06+00:00",
+  "files": {
+    "capeval-captions.json": {
+      "sha256": "52423e630b4124756ba18956e4f85c926e4055b7d0a69468f19db8f085d65328",
+      "bytes": 202728
+    },
+    "capeval-captions.metadata.json": {
+      "sha256": "ab0f86378c881060a2dd77a5ef93ef6688364985dfce1e2384e37528a925024a",
+      "bytes": 1140
+    },
+    "capeval-captions.provenance.json": {
+      "sha256": "06042f5f356fe000f9c8bae14025817d274f67a75ce78373f97322e4acb36d3b",
+      "bytes": 794
+    },
+    "coco1000.json": {
+      "sha256": "088858be1d32c904b69ca0b49e930c51a5497442e7592e9ba80aa4d7c21e14c5",
+      "bytes": 222240
+    },
+    "judge/evaluate.jsonl.gz": {
+      "sha256": "18e2d32e6d613d4a1c2916a87ab6f62ecb240a5affba78b45a03e1224bfa82ac",
+      "bytes": 2492633
+    },
+    "judge/judge_metadata.json": {
+      "sha256": "346b7e9aa351573c5e5ea2ab11e002036044e4336a69c569b38012269f39201c",
+      "bytes": 606
+    },
+    "judge/metrics.json": {
+      "sha256": "9fb3cbbf8f11b736c402ee77b6ca08a4877845ba6413fdfd5d025f984811386a",
+      "bytes": 6778
+    },
+    "judge/per_category.csv": {
+      "sha256": "b92d5f9cb569f5c0e5132993f9acaa44693e0fc508bb9a6a6a4a0bca377ce021",
+      "bytes": 166
+    },
+    "judge/per_tag.csv": {
+      "sha256": "4e96e25061772f01a82dd576a43cf045acd89243bd53dd5894cee38a17461337",
+      "bytes": 2214
+    },
+    "judge/report.md": {
+      "sha256": "a084a3a91ba71a4b0a1ea813798e2a269172a7ef2fb84f38db106139e7cfeebc",
+      "bytes": 637
+    },
+    "judge/results_summary.json": {
+      "sha256": "9413caa30030837b7302af7aba8800f6b8a91087e59bf6bfee24f4ce736f4459",
+      "bytes": 644
+    },
+    "judge/speedup-V1.json": {
+      "sha256": "6180f26bfe321c8aed557576f99fdfebd3af9c595737f4ba4542dbe514527fe5",
+      "bytes": 548
+    },
+    "judge/summary.csv": {
+      "sha256": "47aa41781f83e25d73290c135b9dbb00a0b269bb023171d536ffd6642674db3d",
+      "bytes": 61
+    }
+  }
+}

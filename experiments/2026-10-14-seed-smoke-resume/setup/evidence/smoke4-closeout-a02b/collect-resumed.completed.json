@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/home/tiger/.local/bin/uv",
+    "run",
+    "--no-sync",
+    "python",
+    "devtools/experiments.py",
+    "collect",
+    "2026-10-14-seed-smoke-resume",
+    "resumed",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/resumed/control/fp32/full",
+    "--into",
+    "train"
+  ],
+  "exit_code": 0,
+  "label": "collect-resumed",
+  "seconds": 2.823185682296753
+}

@@ -1,0 +1,26 @@
+{
+  "smoke6-judge-a01/submission.json": {
+    "bytes": 5497,
+    "sha256": "f465f9a4ab17117e8981fcef498bde538d48e72f4a9be40e28a4878f74de650e"
+  },
+  "smoke6-judge-a01/start.json": {
+    "bytes": 3105,
+    "sha256": "e19a2d879d69d95d0c232555dcbaa817dd8a3b5726eaa01a5fb1eb15d2853059"
+  },
+  "smoke6-judge-a01/prior-gate.json": {
+    "bytes": 4926,
+    "sha256": "ef614751463d405572793682a028c20e2ddf0a6d1c677fc00b5c4ed9c88fe2b8"
+  },
+  "smoke6-judge-a01/runtime.json": {
+    "bytes": 2307,
+    "sha256": "c9c171e88dd8b8c37c62fa2ec87dac626e3df0730c0401bfc6488814b8952c1c"
+  },
+  "smoke6-judge-a01/completion.json": {
+    "bytes": 4351,
+    "sha256": "e27ec57adaa75ab82ef44de280a8081a373340c9a6d1b829443209b98c5dc4d9"
+  },
+  "smoke6-judge-a01/result.json": {
+    "bytes": 4032,
+    "sha256": "896198f5b18ff6d4d21c0eb16b8592e0f81495c31c5391fc2b9f4b2fad20e91f"
+  }
+}

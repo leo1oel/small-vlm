@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -53,6 +52,7 @@ class ReaderCapture(AttentionBridgeCapture):
         self.extra = {}
         self.o_calls = defaultdict(list)
         self.write = {}
+        self.messages = {}
         self.closure = {}
         self.gain = 1.0
         self.gain_layers = {28}
@@ -87,6 +87,7 @@ class ReaderCapture(AttentionBridgeCapture):
         self.o_calls = defaultdict(list)
         self.residual = {}
         self.write = {}
+        self.messages = {}
         self.closure = {}
 
     def _residual_hook(self, index):
@@ -147,6 +148,9 @@ class ReaderCapture(AttentionBridgeCapture):
                     f"attention decomposition mismatch L{index + 1}: {self.closure[index]}"
                 )
             residual = self.residual[index]
+            # The whole visual update at the selected queries: the mixed attention's
+            # image-V part through text O plus any reader's own output.
+            self.messages[index] = total_image.detach()
             self.write[index] = (
                 total_image.norm(dim=-1) / residual.float().norm(dim=-1).clamp_min(1e-8)
             ).detach()
@@ -173,27 +177,18 @@ class ReaderCapture(AttentionBridgeCapture):
         return hook
 
 
-# The textual-manifold helpers live with an untracked report, so they are loaded
-# only by the CLI; the capture utilities stay importable on a clean checkout.
-REPORT = Path(__file__).resolve().parents[1] / "neo_report/visual-forgetting-underuse-two-figure"
-
-
 @torch.inference_mode()
 def main():
-    sys.path.insert(0, str(REPORT))
-    try:
-        from analyze_textual_manifold import bootstrap_mean, heldout_nearest_centroid
-        from extract_textual_manifold import (
-            atomic_npz,
-            class_balanced_samples,
-            loader,
-            sha256,
-            shared_batch,
-        )
-    except ModuleNotFoundError as error:
-        raise SystemExit(
-            f"reader_handoff_audit needs the report modules in {REPORT}: {error}"
-        ) from error
+    from handoff_protocol import (
+        atomic_npz,
+        bootstrap_mean,
+        class_balanced_samples,
+        heldout_nearest_centroid,
+        loader,
+        sha256,
+        shared_batch,
+    )
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

@@ -1,0 +1,60 @@
+{
+  "eval_dir": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/direct-distill-2048",
+  "measurements": [
+    "capeval"
+  ],
+  "capeval": {
+    "n_images": 300,
+    "n_passes": 3,
+    "draws": 10000,
+    "C": {
+      "mean_over_passes": 32.69183650740617,
+      "per_pass": [
+        32.5426,
+        32.5159,
+        33.017
+      ],
+      "pass_spread": 0.5011693952555945,
+      "ci95_two_level": [
+        29.759251319027253,
+        35.704666502446244
+      ]
+    },
+    "P": {
+      "mean_over_passes": 22.89458888284516,
+      "per_pass": [
+        23.0801,
+        23.0374,
+        22.5663
+      ],
+      "pass_spread": 0.5138000063999542,
+      "ci95_two_level": [
+        20.415855641441762,
+        25.65925669887891
+      ]
+    },
+    "yes_rate": {
+      "mean_over_passes": 7.484129635816906,
+      "per_pass": [
+        7.5109,
+        7.4908,
+        7.4507
+      ],
+      "pass_spread": 0.06014032743067155,
+      "ci95_two_level": [
+        6.766991302435282,
+        8.248182127276197
+      ]
+    },
+    "captions": {
+      "n_captions": 300,
+      "max_new_tokens": 2048,
+      "looping": 28,
+      "looping_rule": "a word 12-gram occurs >= 5 times",
+      "mean_words": 523.7233333333334,
+      "at_cap": 26,
+      "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+      "mean_tokens": 707.3
+    }
+  }
+}

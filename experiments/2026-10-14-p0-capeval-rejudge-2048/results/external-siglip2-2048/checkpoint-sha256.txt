@@ -1,0 +1,5 @@
+4d01592b10774c6798f5e9bc4952d072a0ce3f1c4e88387b37a07e463e423814  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667/model.safetensors
+4069feac9a4c1587999d7d547e50f33c745118feb9851af08cb007532272e4cf  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667/config.json
+0cbc4e58f8b8588db06c0e976ef3d0f659971ece22ab09854e014574a308a49e  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667/generation_config.json
+db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667/processor_config.json
+6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5  /gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667/tokenizer_config.json

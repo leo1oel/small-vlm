@@ -10,7 +10,8 @@ the slice shapes, the ZeRO stage or the budget would have to change first:
 Inside that job every rank runs `facts` (its GPU, an all-reduce over the whole slice
 and over its own node), rank 0 writes them with the job's scheduler, egress and scratch
 facts to <out>/preflight.json, and `check` compares them with ASSUMPTIONS, printing
-one line per assumption and ending with `campaign-preflight: ok` or
+one line per assumption (with the worker filesystem probe of devtools/worker_preflight.py)
+and ending with `campaign-preflight: ok` or
 `campaign-preflight: STOP (<n> assumptions do not hold)`, with exit status 1.
 """
 
@@ -26,6 +27,8 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from worker_preflight import probe_environment
 
 GIB = 1024**3
 
@@ -142,6 +145,19 @@ def check(facts: dict[str, Any], assumptions: dict[str, Any] = ASSUMPTIONS) -> l
             f"(plan: torch {assumptions['torch']}, cuda {assumptions['cuda']})",
         )
     )
+    if "worker_fs" in facts:
+        # Probed on the worker: a login-node probe misses worker NAS without flock or exec.
+        bad = sorted(name for name, entry in facts["worker_fs"].items() if not entry.get("ok"))
+        results.append(
+            Result(
+                "worker filesystem",
+                not bad,
+                f"{', '.join(bad)} cannot hold what the job writes there "
+                "(devtools/worker_preflight.py)"
+                if bad
+                else f"{len(facts['worker_fs'])} directories hold locks and compiled helpers",
+            )
+        )
     return results
 
 
@@ -252,6 +268,7 @@ def job_facts(out: Path, scratch: str, egress_log: Path | None, wall_limit: str 
         "scratch_free_tib": round(usage.free / 1024**4, 2),
         "scratch_total_tib": round(usage.total / 1024**4, 2),
         "node_gpus": node_gpus,
+        "worker_fs": probe_environment(),
     }
     out.mkdir(parents=True, exist_ok=True)
     (out / "job-facts.json").write_text(json.dumps(facts, indent=2, sort_keys=True) + "\n")

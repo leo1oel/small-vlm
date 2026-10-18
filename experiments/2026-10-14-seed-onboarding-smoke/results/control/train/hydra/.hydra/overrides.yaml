@@ -1,0 +1,6 @@
+- trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/control/fp32/full
+- trainer.run_name=2026-10-14-seed-onboarding-smoke/control
+- trainer.max_steps=22667
+- trainer.save_steps=1000
+- trainer.milestone_save_steps=[0,1000,5000,10000,20000,22667]
+- trainer.save_total_limit=3

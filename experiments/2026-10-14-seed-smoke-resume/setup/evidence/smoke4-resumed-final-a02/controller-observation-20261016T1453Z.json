@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-10-16T14:53:31.557930+00:00",
+  "pid": 3732851,
+  "process_exists": true,
+  "controller_log_bytes": 0,
+  "submission_exists": false,
+  "submission_attempt_exists": false,
+  "submission_error_exists": false,
+  "controller_command_verified": true,
+  "process_state": "D",
+  "cpu_ticks": 69,
+  "open_checkpoint_files": [
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/resumed/control/fp32/full/checkpoint-100/model.safetensors"
+  ],
+  "controller_refused": false,
+  "invoked_at": "2026-10-16T14:52:41.645365+00:00",
+  "controller_sha256": "520bc003e7a2cc8b5f9e007434d2a2b73defff67b4569d448f379840af14b79d"
+}

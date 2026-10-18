@@ -1,0 +1,16 @@
+{
+  "resumed": {
+    "group": "2026-10-14-seed-smoke-resume",
+    "id": "112481a8522051a1",
+    "name": "2026-10-14-seed-smoke-resume/resumed",
+    "state": "finished",
+    "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/112481a8522051a1"
+  },
+  "straight": {
+    "group": "2026-10-14-seed-smoke-resume",
+    "id": "b76bcc7dd7e7be6a",
+    "name": "2026-10-14-seed-smoke-resume/straight",
+    "state": "finished",
+    "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b76bcc7dd7e7be6a"
+  }
+}

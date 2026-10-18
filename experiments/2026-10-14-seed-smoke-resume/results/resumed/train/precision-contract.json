@@ -1,0 +1,9 @@
+{
+  "parameter_storage": "fp32",
+  "trainable_elements_by_dtype": {
+    "torch.float32": 772998144
+  },
+  "promoted_elements": 155583488,
+  "compute": "BF16 autocast in both arms",
+  "note": "legacy arm deliberately reproduces old direct BF16 AdamW updates"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "diagnosed",
+  "reason": "wrapper rejected the original finite numeric strings emitted by Transformers 5.19.0 console formatting",
+  "source_output": "wandb/run-20261015_183112-666fda2380886447/files/output.log",
+  "original_launcher_or_trainer_changed": false,
+  "retry_submitted": false,
+  "log_sha256": "4dbe24752388b506c859d7ada04f4a2d3b4dba4aaf28b7a4840f2c867e039f6a",
+  "formatter_sha256": "a9703b60f3d585627054ed976eca3dbea69fddcfd4eb01b1cc19bff67bccf00a",
+  "formatter_excerpt": "    def on_log(self, args, state, control, logs=None, **kwargs):\n        if state.is_world_process_zero and self.training_bar is not None:\n            # make a shallow copy of logs so we can mutate the fields copied\n            # but avoid doing any value pickling.\n            shallow_logs = {}\n            for k, v in logs.items():\n                if isinstance(v, str) and len(v) > self.max_str_len:\n                    shallow_logs[k] = (\n                        f\"[String too long to display, length: {len(v)} > {self.max_str_len}. \"\n                        \"Consider increasing `max_str_len` if needed.]\"\n                    )\n                elif isinstance(v, float):\n                    # Format floats for better readability\n                    shallow_logs[k] = f\"{v:.4g}\"\n                else:\n                    shallow_logs[k] = v\n            _ = shallow_logs.pop(\"total_flos\", None)\n            self.training_bar.write(str(shallow_logs))\n\n    def on_train_end(self, args, state, control, **kwargs):\n        if state.is_world_process_zero:\n            self.training_bar.close()\n            self.training_bar = None\n\n\nclass PrinterCallback(TrainerCallback):\n    \"\"\"\n    A bare [`TrainerCallback`] that just prints the logs.\n    \"\"\"\n\n    def on_log(self, args, state, control, logs=None, **kwargs):\n        _ = logs.pop(\"total_flos\", None)\n        if state.is_local_process_zero:\n            if logs is not None:\n                logs = {k: (f\"{v:.4g}\" if isinstance(v, float) else v) for k, v in logs.items()}\n            print(logs)"
+}

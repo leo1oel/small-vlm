@@ -1,0 +1,13 @@
+{
+  "host": "n124-174-065",
+  "ips": [
+    "10.124.174.65",
+    "169.254.1.1",
+    "172.18.0.1",
+    "fdbd:dccd:cdd2:2001::241",
+    "fdbd:fdbd:fdbd:fdbd:ffff:ffff:0:1"
+  ],
+  "gpu_uuid": "GPU-6a78d395-e79a-8c67-14b0-1ca8786f62fa",
+  "gpu_name": "NVIDIA H100 80GB HBM3",
+  "visible_gpus": 1
+}

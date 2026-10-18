@@ -1,0 +1,197 @@
+{
+  "completion_exists": false,
+  "files": [
+    {
+      "bytes": 690,
+      "path": "setup/evidence/smoke4-closeout-a02b/start.json",
+      "sha256": "2c8c6f6b2bcb6d3718ee91de46dc894631b4e916d52b5bc352748c12b606ec08"
+    },
+    {
+      "bytes": 310,
+      "path": "setup/evidence/smoke4-closeout-a02b/clone.completed.json",
+      "sha256": "05175de65739e9be0f83f7084dc35186376e92aa4eeabef116db7cd66bee300b"
+    },
+    {
+      "bytes": 187,
+      "path": "setup/evidence/smoke4-closeout-a02b/checkout.completed.json",
+      "sha256": "a2ea70426510ce58f496398e0d41b93b9ecbce7e18020d655f8ce9abeb9bc79f"
+    },
+    {
+      "bytes": 430,
+      "path": "setup/evidence/smoke4-closeout-a02b/collect-straight.completed.json",
+      "sha256": "85732e786fe3072d30372672f61c91cf3b663db324ae38d52f55c93d67436b58"
+    },
+    {
+      "bytes": 427,
+      "path": "setup/evidence/smoke4-closeout-a02b/collect-resumed.completed.json",
+      "sha256": "68bfda07b6acbc8f6107818477535a7e4410b1a060ad1f2f67f771b77278b9fc"
+    },
+    {
+      "bytes": 288,
+      "path": "setup/evidence/smoke4-closeout-a02b/controller-invoked.json",
+      "sha256": "aa992e49655852d9078400193550f5385d416962b6d96f4db2c41ec0c3735097"
+    },
+    {
+      "bytes": 705,
+      "path": "setup/evidence/smoke4-closeout-a02b/controller-20261016T1800Z.log",
+      "sha256": "34cf39ebbc08dd80f89647e7083e4ae4f4f2f6fe12a64969ac32e7e95bab99e5"
+    },
+    {
+      "bytes": 37,
+      "path": "results/resumed/checkpoint-metadata/checkpoint-100/checkpoint_complete.json",
+      "sha256": "cc5cde90ba54790b54b111e23fa7cfe1830515ff525f13f402f6a602938f36ab"
+    },
+    {
+      "bytes": 86716,
+      "path": "results/resumed/checkpoint-metadata/checkpoint-100/trainer_state.json",
+      "sha256": "e23ddfd49832369db64845a8bbc5057d3585a139159ec99b2bed244b748c40c5"
+    },
+    {
+      "bytes": 37,
+      "path": "results/resumed/checkpoint-metadata/checkpoint-200/checkpoint_complete.json",
+      "sha256": "7475170fbbe57370882fdad86b3cf8d2fb2377e9a89e00396db4e83427a0c838"
+    },
+    {
+      "bytes": 173058,
+      "path": "results/resumed/checkpoint-metadata/checkpoint-200/trainer_state.json",
+      "sha256": "cd9cb1a55bababc7b4e364f1cdccff5496110865ae57d19a624c4e15a1c78280"
+    },
+    {
+      "bytes": 675,
+      "path": "results/resumed/resume.json",
+      "sha256": "8c2d12b881e62791076716f35f61938ff91527e48078fbd4a1e764e73ccc4336"
+    },
+    {
+      "bytes": 28679,
+      "path": "results/resumed/train/actual-update-audit.jsonl.gz",
+      "sha256": "d7b64ce331a0b78294a92df59fac4a97616debeeba3a708a7923234cef900492"
+    },
+    {
+      "bytes": 2362,
+      "path": "results/resumed/train/collected.json",
+      "sha256": "5f3eac844ce188a862de2480418da33b5a4186eb943b0f4b1f4f39673dd58a8a"
+    },
+    {
+      "bytes": 3787,
+      "path": "results/resumed/train/env-freeze-5020fb286d926cd0.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 3787,
+      "path": "results/resumed/train/env-freeze-e9075da951da25a4.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 3787,
+      "path": "results/resumed/train/env-freeze-eb16749b077d80bc.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "results/resumed/train/env-torch-5020fb286d926cd0.txt",
+      "sha256": "309966049166b7685ed8c9ac50ff86bdc0d2097ad8953eba5d509095bf5f70a8"
+    },
+    {
+      "bytes": 206,
+      "path": "results/resumed/train/env-torch-e9075da951da25a4.txt",
+      "sha256": "a42227049c02999f5b42a9d7916a590414064cf36319ecf2aa8595a4f3b8eed7"
+    },
+    {
+      "bytes": 206,
+      "path": "results/resumed/train/env-torch-eb16749b077d80bc.txt",
+      "sha256": "429de0c6912c3eb0a8da85f358cc93f7eb434a25356194bf734e83e4210b1838"
+    },
+    {
+      "bytes": 14235,
+      "path": "results/resumed/train/hydra/.hydra/config.yaml",
+      "sha256": "8e1a6e8c7151d9f1bf7a0e638bd97646dd0fd4efdec20042f9783448bb118983"
+    },
+    {
+      "bytes": 5038,
+      "path": "results/resumed/train/hydra/.hydra/hydra.yaml",
+      "sha256": "1a047ddca92bf9eca60effd1e716f20d3974254f250510c0edc69b3ef9a3ff7e"
+    },
+    {
+      "bytes": 340,
+      "path": "results/resumed/train/hydra/.hydra/overrides.yaml",
+      "sha256": "2755d47af5dc4a0c373aab68b0f99cd9291522da45311241cd6e3aa74f0dac23"
+    },
+    {
+      "bytes": 260,
+      "path": "results/resumed/train/precision-contract.json",
+      "sha256": "d0c8f8c9510b3e2d1aac3da30209314da151d061ae55bf49f46dfe70a105f464"
+    },
+    {
+      "bytes": 771,
+      "path": "results/resumed/train/source-sha256-5020fb286d926cd0.txt",
+      "sha256": "0f095cab6033cabbd63e8732f6663923bff3e5c0721b2eb39fb39766197563de"
+    },
+    {
+      "bytes": 771,
+      "path": "results/resumed/train/source-sha256-e9075da951da25a4.txt",
+      "sha256": "0f095cab6033cabbd63e8732f6663923bff3e5c0721b2eb39fb39766197563de"
+    },
+    {
+      "bytes": 771,
+      "path": "results/resumed/train/source-sha256-eb16749b077d80bc.txt",
+      "sha256": "0f095cab6033cabbd63e8732f6663923bff3e5c0721b2eb39fb39766197563de"
+    },
+    {
+      "bytes": 37,
+      "path": "results/straight/checkpoint-metadata/checkpoint-200/checkpoint_complete.json",
+      "sha256": "7475170fbbe57370882fdad86b3cf8d2fb2377e9a89e00396db4e83427a0c838"
+    },
+    {
+      "bytes": 173252,
+      "path": "results/straight/checkpoint-metadata/checkpoint-200/trainer_state.json",
+      "sha256": "ad7854981d4a75edb40f0dd7033e2e4c7cdc938a61e43597ff6114c0d4a854c2"
+    },
+    {
+      "bytes": 22016,
+      "path": "results/straight/train/actual-update-audit.jsonl.gz",
+      "sha256": "c9b6f47e57b5888f2c68ae352f6cc8563f0ecbf68624202ecdda93a006e94a36"
+    },
+    {
+      "bytes": 1451,
+      "path": "results/straight/train/collected.json",
+      "sha256": "f9c273c8144d6f60a0e156f96e4a5bc6174c2468a8df7cb66e6ea2d81b628a8b"
+    },
+    {
+      "bytes": 3787,
+      "path": "results/straight/train/env-freeze-5bec68137d796aa6.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "results/straight/train/env-torch-5bec68137d796aa6.txt",
+      "sha256": "db60c2aacb16c6c373aba0e52b15a084781330c9e5a1a10f7816782b19b9995a"
+    },
+    {
+      "bytes": 14237,
+      "path": "results/straight/train/hydra/.hydra/config.yaml",
+      "sha256": "f4199e903dd6cbd17cdc6bc21cd917791ee75ce4b5fe2931ea2abe668a56d0c5"
+    },
+    {
+      "bytes": 5045,
+      "path": "results/straight/train/hydra/.hydra/hydra.yaml",
+      "sha256": "4b383eee177ac27c9be453ad51bdf9e4d455f86be656c01f5f74d198d29cb0f2"
+    },
+    {
+      "bytes": 342,
+      "path": "results/straight/train/hydra/.hydra/overrides.yaml",
+      "sha256": "2a889346914acf34a41bca8b59d6a3848f9df5a914ea75267693dd8938521d7e"
+    },
+    {
+      "bytes": 260,
+      "path": "results/straight/train/precision-contract.json",
+      "sha256": "d0c8f8c9510b3e2d1aac3da30209314da151d061ae55bf49f46dfe70a105f464"
+    },
+    {
+      "bytes": 771,
+      "path": "results/straight/train/source-sha256-5bec68137d796aa6.txt",
+      "sha256": "0f095cab6033cabbd63e8732f6663923bff3e5c0721b2eb39fb39766197563de"
+    }
+  ],
+  "observed_at": "2026-10-16T18:00:09.300419+00:00",
+  "pid_exists": true
+}

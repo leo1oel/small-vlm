@@ -158,3 +158,19 @@ def test_names_are_checked_and_sas_queries_redacted(tmp_path):
     message = "403 for https://acct.blob.core.windows.net/data/x?sv=2024&sp=rw&sig=SECRET%3D end"
     assert "SECRET" not in checkpoint_return.redact(message)
     assert checkpoint_return.redact(message).endswith("/data/x?<sas> end")
+
+
+def test_a_failure_prints_a_public_receipt_without_the_sdk_text(monkeypatch, capsys):
+    class HttpResponseError(Exception):
+        status_code = 403
+
+    def refuse():
+        raise HttpResponseError("AuthorizationFailure for https://a.blob/x?sv=1&sig=SECRET")
+
+    monkeypatch.setattr(checkpoint_return, "container_from_env", refuse)
+    assert checkpoint_return.main(["fetch", EXP, "--dest", "/nonexistent"]) == 1
+    receipt = capsys.readouterr().err.splitlines()[-1]
+    assert receipt == (
+        'public-error: {"category": "http_error", "error_class": "HttpResponseError", '
+        '"http_status": 403}'
+    )

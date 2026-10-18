@@ -1,0 +1,10 @@
+{
+  "command": [
+    "bash",
+    "-c",
+    "source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && exec /home/tiger/.local/bin/uv run --no-sync python devtools/checkpoint_return.py upload 2026-10-14-seed-smoke-resume straight /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/straight/control/fp32/full"
+  ],
+  "exit_code": 0,
+  "label": "return-straight",
+  "seconds": 491.92401576042175
+}

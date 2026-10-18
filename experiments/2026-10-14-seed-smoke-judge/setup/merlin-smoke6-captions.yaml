@@ -1,0 +1,57 @@
+# Preparation only; validate actual gates before native submission.
+caption: small_vlm_seed_smoke6_captions_a01
+namespace: /user/choiszt.liu
+jobType: Evaluation
+isContainTiktokData: "no"
+complianceUserFilledInData:
+  enforcementServiceUserFilledInData:
+    trainingFramework: pytorch
+    isNotSupportedFileType: NOT_SUPPORT
+jobDefVersion:
+  name: small_vlm_seed_smoke6_captions_a01
+  entrypointMode: FULL_SCRIPT
+  lazyDownloadCode: true
+  imageMeta:
+    imageSource: url
+    imageUrl: aliyun-va-hub.byted.org/base/devbox.pytorch2:8697e2e48a19ad3a776df5b94fcf00a9
+    imageVid: d8vk90s7ebmldi46dnm0
+  resource:
+    backend: ARNOLD
+    arnoldConfig:
+      clusterId: 4
+      clusterName: cloudnative-maliva
+      groupIds: [430]
+      keepMins: 0
+      preemptible: false
+      roles:
+        - name: worker
+          num: 1
+          gpu: 1
+          gpuv: H100-SXM-80GB
+          cpu: 1
+          memory: 30720
+          ports: 10
+          queueName: compute-590-aliyun.va-cloudnative-aiazure2-azure.test-guarantee
+          schedulingOptions: '{"__PLATFORM_preemptible":false}'
+      bytenasVolumes:
+        - name: tiktok-mm-5
+          accessMode: RW
+          roles: [worker]
+          subPath: /
+jobRunParams:
+  entrypointFullScript: |
+    set -euo pipefail
+    export VLM_ALLOCATION_STARTED_EPOCH=$(date +%s)
+    exec timeout --signal=TERM --kill-after=30s 5400s bash /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke6-a01/experiments/2026-10-14-seed-smoke-judge/setup/merlin_smoke6.sh
+  envsList:
+    MERLIN_JOB_INSTANCE_TYPE: Evaluation
+    ML_FRAMEWORK: pytorch
+    STORAGE_TYPE: ByteNAS
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    REPO: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke6-a01
+    VLM_CLUSTER: merlin
+    VLM_RUNNER: seed
+    VLM_SCRATCH: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed
+    VLM_SMOKE6_MODE: captions
+    VLM_WANDB_MODE: disabled
+    WANDB_MODE: disabled

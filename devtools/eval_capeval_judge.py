@@ -1,4 +1,12 @@
-"""Run CAPEval scoring with an Azure OpenAI text judge."""
+"""Run CAPEval scoring with an Azure OpenAI text judge.
+
+Each judged image is appended to evaluate.jsonl as it finishes, so a rerun judges only
+the missing images: it checks every kept record against the prepared captions (a changed
+caption refuses to mix), drops a last line a killed job left unfinished, and leaves a
+finished pass's outputs untouched. Failures go to the log in full and to
+judge_errors.json as public receipts: image, category, HTTP status and error class, never
+the API's text, the caption or a key (devtools/api_errors.py).
+"""
 
 from __future__ import annotations
 
@@ -15,6 +23,7 @@ from typing import Any
 from urllib.parse import quote
 
 import requests
+from api_errors import RETRYABLE_STATUSES, ApiError, public_error, summarize, write_receipt
 
 
 def parse_args() -> argparse.Namespace:
@@ -74,7 +83,9 @@ def request_judgment(
             response = requests.post(url, headers=headers, json=payload, timeout=240)
         except requests.RequestException as error:
             if attempt == max_retries:
-                raise RuntimeError("judge transport retries exhausted") from error
+                raise ApiError(
+                    "judge transport retries exhausted", "transport_retries_exhausted"
+                ) from error
             delay = min(2 ** (attempt - 1), 30)
             time.sleep(delay)
             continue
@@ -88,11 +99,17 @@ def request_judgment(
         except (ValueError, AttributeError):
             detail = response.text[:500]
         # 408 is Azure's per-request timeout: transient like 429 and 5xx, so retry it too.
-        if response.status_code not in {408, 429, 500, 502, 503, 504}:
-            raise RuntimeError(f"judge request failed ({response.status_code}): {detail}")
+        if response.status_code not in RETRYABLE_STATUSES:
+            raise ApiError(
+                f"judge request failed ({response.status_code}): {detail}",
+                "http_nonretryable",
+                response.status_code,
+            )
         if attempt == max_retries:
-            raise RuntimeError(
-                f"judge request retries exhausted ({response.status_code}): {detail}"
+            raise ApiError(
+                f"judge request retries exhausted ({response.status_code}): {detail}",
+                "http_retries_exhausted",
+                response.status_code,
             )
         delay = min(2 ** (attempt - 1), 30)
         try:
@@ -123,6 +140,30 @@ def validate_exact_response(raw: str, n_items: int) -> None:
             raise ValueError("empty reasoning")
     if sorted(indices) != list(range(n_items)) or len(indices) != len(set(indices)):
         raise ValueError("item_index values are not exact and unique")
+
+
+def drop_torn_tail(path: Path) -> int:
+    """Cut an unfinished last line (a job killed mid-write) off evaluate.jsonl.
+
+    Every record is written with its newline in one flushed write, so a last line without
+    one never finished; its image is judged again. Returns the bytes dropped.
+    """
+    if not path.is_file():
+        return 0
+    data = path.read_bytes()
+    keep = data.rfind(b"\n") + 1
+    if keep == len(data):
+        return 0
+    with path.open("r+b") as handle:
+        handle.truncate(keep)
+    return len(data) - keep
+
+
+def pass_complete(output_dir: Path, done: int, expected: int) -> bool:
+    """Whether an earlier run already judged every image and wrote the metrics."""
+    return done == expected and all(
+        (output_dir / name).is_file() for name in ("judge_metadata.json", "verdicts.jsonl")
+    )
 
 
 def main() -> None:
@@ -183,6 +224,8 @@ def main() -> None:
         raise ValueError(f"expected 14965 checklist items, found {expected_items}")
 
     evaluate_path = args.output_dir / "evaluate.jsonl"
+    if torn := drop_torn_tail(evaluate_path):
+        print(f"[evaluate] dropped an unfinished last record ({torn} bytes)", flush=True)
     expected_by_id = {unit["image_id"]: unit for unit in units}
     done: set[str] = set()
     if evaluate_path.is_file():
@@ -204,6 +247,9 @@ def main() -> None:
         f"todo={len(todo)} items={expected_items}",
         flush=True,
     )
+    if not todo and pass_complete(args.output_dir, len(done), expected_images):
+        print("[evaluate] pass already complete; outputs left untouched", flush=True)
+        return
 
     url = azure_chat_url()
     headers = {
@@ -256,8 +302,9 @@ def main() -> None:
                 }
             except (TypeError, ValueError, json.JSONDecodeError) as error:
                 last_error = error
-        raise RuntimeError(
-            f"judge returned invalid output {args.output_retries} times for {unit['image_id']}"
+        raise ApiError(
+            f"judge returned invalid output {args.output_retries} times for {unit['image_id']}",
+            "invalid_output_retries_exhausted",
         ) from last_error
 
     failures = []
@@ -270,7 +317,7 @@ def main() -> None:
                     try:
                         record = future.result()
                     except Exception as error:  # Keep successful work resumable.
-                        failures.append((unit["image_id"], repr(error)))
+                        failures.append({"image_id": unit["image_id"], **public_error(error)})
                         print(
                             f"[{completed}/{len(todo)}] ERROR {unit['image_id']}: {error}",
                             flush=True,
@@ -279,8 +326,25 @@ def main() -> None:
                     sink.write(json.dumps(record, ensure_ascii=False) + "\n")
                     sink.flush()
                     print(f"[{completed}/{len(todo)}] {unit['image_id']} ok", flush=True)
+    if todo:
+        failures.sort(key=lambda event: event["image_id"])
+        write_receipt(
+            args.output_dir / "judge_errors.json",
+            {
+                "model_name": args.model_name,
+                "images": len(units),
+                "kept_before_run": len(done),
+                "attempted": len(todo),
+                "failed": len(failures),
+                "counts": summarize(failures),
+                "failures": failures,
+            },
+        )
     if failures:
-        raise RuntimeError(f"{len(failures)} image(s) failed; rerun to resume: {failures[:3]}")
+        raise RuntimeError(
+            f"{len(failures)} image(s) failed ({summarize(failures)}); rerun to judge only "
+            f"the missing ones; receipts in {args.output_dir / 'judge_errors.json'}"
+        )
 
     rows = list(iter_jsonl(str(evaluate_path)))
     if len(rows) != expected_images or sum(int(row["total1"]) for row in rows) != expected_items:

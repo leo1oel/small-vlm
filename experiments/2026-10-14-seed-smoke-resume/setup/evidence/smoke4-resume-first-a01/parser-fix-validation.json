@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "helper_sha256": "20b97247dfef6ccfa88259831d4b019d6cdb0991fe2095b7027ee19760055862",
+  "real_original_row": "wandb-training-output.txt",
+  "old_guard_rejects_numeric_strings": true,
+  "new_parser_accepts_finite_original_row": true,
+  "pinned_display_format": ".4g",
+  "negative_cases_rejected": 7,
+  "gpu_jobs_launched": 0,
+  "original_core_changed": false,
+  "retry_submitted": false,
+  "original_full_precision_resume_checker_unchanged": true
+}

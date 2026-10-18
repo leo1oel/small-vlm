@@ -1,0 +1,6 @@
+- trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-local-a01/throughput-benchmarks/replay-48e6d7cea306f72f/out
+- trainer.run_name=2026-10-14-seed-smoke-numerics-parity/replay
+- trainer.max_steps=22667
+- trainer.save_steps=100000
+- trainer.milestone_save_steps=[]
+- trainer.save_total_limit=3

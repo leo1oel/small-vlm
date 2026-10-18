@@ -1,0 +1,59 @@
+{
+  "checkpoint_state_note": "Supplemental exact checkpoint text; not emitted by collect.",
+  "files": {
+    "band.json": {
+      "bytes": 3172,
+      "sha256": "2cb44933ed04cd11490e3b69fe7d1b1bc104bbe070de5f672804606bd58fe6d6",
+      "stored_bytes": 3172,
+      "stored_sha256": "2cb44933ed04cd11490e3b69fe7d1b1bc104bbe070de5f672804606bd58fe6d6"
+    },
+    "checkpoint-300-complete.json": {
+      "bytes": 37,
+      "sha256": "6a930840f2da6ee2b8e892394346c7ebfa211e32127cbcb4fc67d6688bf651bf",
+      "stored_bytes": 37,
+      "stored_sha256": "6a930840f2da6ee2b8e892394346c7ebfa211e32127cbcb4fc67d6688bf651bf"
+    },
+    "checkpoint-300-trainer-state.json.gz": {
+      "bytes": 259882,
+      "sha256": "09204f11ccafeca686a5fba183704b41a4b3f0a03c1f4f55ea3a9b0a56f993b3",
+      "stored_bytes": 47554,
+      "stored_sha256": "d36adaa3518dfcce2d091c459a93ca120e5067df1ef7793ee9cbbe05fb145280"
+    },
+    "train/actual-update-audit.jsonl.gz": {
+      "bytes": 22016,
+      "sha256": "c9b6f47e57b5888f2c68ae352f6cc8563f0ecbf68624202ecdda93a006e94a36",
+      "stored_bytes": 22016,
+      "stored_sha256": "c9b6f47e57b5888f2c68ae352f6cc8563f0ecbf68624202ecdda93a006e94a36"
+    },
+    "train/collected.json": {
+      "bytes": 1040,
+      "sha256": "cf74ec2f2d4dddd224223a0bc32f6cdbd3d017a69d1cb92d47e672d03930ebaf",
+      "stored_bytes": 1040,
+      "stored_sha256": "cf74ec2f2d4dddd224223a0bc32f6cdbd3d017a69d1cb92d47e672d03930ebaf"
+    },
+    "train/hydra/.hydra/config.yaml": {
+      "bytes": 14240,
+      "sha256": "b7a6e962237e3ac78457fa70d1b331aae0dd16d61121974ed3e2c51d7678edef",
+      "stored_bytes": 14240,
+      "stored_sha256": "b7a6e962237e3ac78457fa70d1b331aae0dd16d61121974ed3e2c51d7678edef"
+    },
+    "train/hydra/.hydra/hydra.yaml": {
+      "bytes": 5426,
+      "sha256": "b09f17aafe5ae1b308b093ef014b2ce2b9c2c20571d91a73928be7faf2a6d112",
+      "stored_bytes": 5426,
+      "stored_sha256": "b09f17aafe5ae1b308b093ef014b2ce2b9c2c20571d91a73928be7faf2a6d112"
+    },
+    "train/hydra/.hydra/overrides.yaml": {
+      "bytes": 367,
+      "sha256": "9f3e1e66161a21f4e80c9af33f920798b0a8def265620f892b0cbde005ffd3dc",
+      "stored_bytes": 367,
+      "stored_sha256": "9f3e1e66161a21f4e80c9af33f920798b0a8def265620f892b0cbde005ffd3dc"
+    },
+    "train/precision-contract.json": {
+      "bytes": 260,
+      "sha256": "d0c8f8c9510b3e2d1aac3da30209314da151d061ae55bf49f46dfe70a105f464",
+      "stored_bytes": 260,
+      "stored_sha256": "d0c8f8c9510b3e2d1aac3da30209314da151d061ae55bf49f46dfe70a105f464"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"group": "2026-10-14-seed-smoke-numerics-parity", "id": "e861b56a49a89276", "name": "2026-10-14-seed-smoke-numerics-parity/replay", "state": "finished", "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/e861b56a49a89276"}
+
+vlm_load_secrets: exported 9 secrets from 1Password (/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr41-a01/devtools/runner-secrets.env)
+wandb: [wandb.Api()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.

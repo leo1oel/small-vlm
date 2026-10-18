@@ -13,7 +13,9 @@
 #     devtools/submit.sh api devtools/eval_capeval_judge.slurm
 # PASSES (default 3) independent judge passes go to OUTPUT_DIR/pass-<k>/, one after the
 # other; a single pass moves C and P by 1-2 points, so eval_stats.py averages the passes
-# and folds judge noise into its intervals. A rerun resumes every unfinished pass.
+# and folds judge noise into its intervals. A rerun resumes every unfinished pass,
+# judging only its missing images, and leaves finished passes untouched; each pass
+# records failed images as public receipts in pass-<k>/judge_errors.json.
 # LIMIT=<n> judges only the first n captions, for a smoke run.
 
 set -euo pipefail

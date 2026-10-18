@@ -26,10 +26,16 @@ Use `: "${VAR:=value}"` for each, as `tillicum.sh` does, so a job can still over
 : "${VLM_BENCHMARKS:=$VLM_SCRATCH/benchmarks}"
 : "${VLM_COCO1000:=$VLM_SCRATCH/benchmarks/paper-heldout-20261002-coco-val1000}"
 : "${VLM_VENV:=$VLM_SCRATCH/venvs/small-vlm}"
+# the tier-B benchmark env (lmms-eval), built by devtools/build_eval_venv.slurm
+: "${VLM_EVAL_VENV:=$VLM_SCRATCH/venvs/small-vlm-eval}"
 : "${VLM_MODULES:=}"     # e.g. "gcc/13 cuda/12.8"; empty when nvcc is already on PATH
 : "${VLM_MODULE_INIT:=}" # the script that defines `module` (and MODULEPATH) in a batch shell
 # online once devtools/check_egress.slurm says wandb-egress: reachable
 : "${VLM_WANDB_MODE:=offline}"
+# worker-local disk for compiled-helper caches and temporary files, one directory per job;
+# set it (for example to /tmp) when devtools/worker_preflight.slurm says the scratch cannot
+# load compiled helpers, and leave it unset when it can
+: "${VLM_LOCAL_CACHE:=}"
 # sbatch options per job shape, read by devtools/submit.sh in the submitting shell: the
 # account, partition, QoS and GPU type the launchers leave out. Use --gpus, not --gres,
 # because the launchers' own #SBATCH --gpus line conflicts with a --gres GPU request; drop

@@ -1,0 +1,23 @@
+{
+  "schema": "small-vlm-smoke4-controller-review/v1",
+  "reviewed_at": "2026-10-16T14:52:09.043845+00:00",
+  "status": "reviewed_for_single_invocation",
+  "controller_sha256": "520bc003e7a2cc8b5f9e007434d2a2b73defff67b4569d448f379840af14b79d",
+  "source_controller": "small-vlm-submit-smoke4-resumed-kill-a02.py",
+  "source_controller_sha256": "634babc5a7f25bc470c2660a4264652badfa3ad63e6f2b8998a1a9afffdb6c6d",
+  "original_final_contract": "setup/controllers/small-vlm-submit-smoke4-resumed-final-a01.py (read only; never invoked)",
+  "frozen_launch_commit": "66f28f1b422a778b33faa98cfbe104203faf7d62",
+  "manifest_sha256": "f9f8dc412be00a80f8ffcf70986f075346ac7fbe589e0a194cf3929bb779b917",
+  "checks": [
+    "AST parses",
+    "final invocation retains original shape/protocol",
+    "retains all a02 approval/STOP/source/create-only submission guards",
+    "binds exact first100, kill130 and straight200 native receipts and hashes",
+    "requires first new step101 and actual own process-group SIGTERM proof with >=30 new losses at130-199",
+    "frozen worker gate verifies complete checkpoint100 inventory and no later checkpoint",
+    "full checksum validation executes before single native submit, not bypassed",
+    "no model/GPU/data staging on login node"
+  ],
+  "predecessor_kill_completion_sha256": "a9977f2496eb42f2fa2617f4e3f3d0aac113c1ddffee084aab3b60326265185d",
+  "submission_state": "not invoked at review time"
+}

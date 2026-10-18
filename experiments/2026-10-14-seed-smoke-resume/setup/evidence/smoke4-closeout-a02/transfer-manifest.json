@@ -1,0 +1,27 @@
+[
+  {
+    "name": "start.json",
+    "sha256": "0f3c62ede2d1fd7c0d055baed816f0dd4e2b279927ab624933739cab6648c065",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/closeout-a02/start.json"
+  },
+  {
+    "name": "completion.json",
+    "sha256": "33ed75b5d9a6babaa9e3e226d47b220aaf8aeb2edd27693363a11dd34e10e971",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/closeout-a02/completion.json"
+  },
+  {
+    "name": "clone.completed.json",
+    "sha256": "7880313c0139201bcdcc2b8e41522d3d2016c0a644c495916604b68fb9c65a87",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/closeout-a02/clone.completed.json"
+  },
+  {
+    "name": "controller-invoked.json",
+    "sha256": "0a3c169d22e9d822617fc6b85248d0f84a53d9fce23d10c658bdcb5a38b3862e",
+    "source": "/tmp/small-vlm-closeout-smoke4-a02.invoked.json"
+  },
+  {
+    "name": "controller.log",
+    "sha256": "5cf8ea0854665c1b7b97dcdd4936f58dec7eea70e0120ebf75f13f972f22d60c",
+    "source": "/tmp/small-vlm-closeout-smoke4-a02.controller.log"
+  }
+]

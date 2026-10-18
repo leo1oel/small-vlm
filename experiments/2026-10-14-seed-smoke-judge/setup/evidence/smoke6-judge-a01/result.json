@@ -1,0 +1,73 @@
+{
+  "C_spread": 3.1921,
+  "mode": "judge",
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/tier-a/judge",
+  "output_sha256": {
+    "pass-1/2026-10-14-seed-smoke-judge-tier-a.json": "be3f9ad0ce38214dcd726a6b65871952ae93b4f1b1857f9635208a6aeded8490",
+    "pass-1/evaluate.jsonl": "4447fffee66952652781410ed9572dee70ceec2393d09721c334ae333c091944",
+    "pass-1/judge_metadata.json": "5942dcecc17ed9ca699b9757782be2e542831cc675ce805a2c246d52ff813930",
+    "pass-1/metrics.json": "b283a83972e6fef8b6ea94ab2f4dbe6f8e57044ca5a987a5e71f3aea64378415",
+    "pass-1/per_category.csv": "b495bc2dc4e439abe412b139144d93cbf6b43323919d7b87776282045dbf9336",
+    "pass-1/per_tag.csv": "8f38e31f4f48e2f909681d9ed0864822b1a6e27c783edaf1c8b5cc3772eaa7d1",
+    "pass-1/prepared.jsonl": "00ee1b5c7d0dff742fce21b0b9077296828497deccecbb746a59311e686b379e",
+    "pass-1/report.md": "a25f2d6a0be3c504e71db4b967ab52996b4f5d0780087b9c9cd7fa3d0e0385e1",
+    "pass-1/results_summary.json": "2c0f9e37798c28a1e4ca1c0545aa85da196b7713f8773037b49d521868dbe19b",
+    "pass-1/summary.csv": "0c8012e4209a9a854abe3344597da4a472b6ad735bb79bbd9642caee08a0dfcf",
+    "pass-1/verdicts.jsonl": "1363bddb3fc60080d31f9db0f6723011f5b33a1735641b53f105a11cc57e32f1",
+    "pass-2/2026-10-14-seed-smoke-judge-tier-a.json": "d15a712d2f3639065bb3b649729deccebb7d0436b5056b75071abe97cbe3ad3a",
+    "pass-2/evaluate.jsonl": "614539a23a09c04ae3dfd5e7c6bdf80e851076e341c6fc459d734bb921e09b4b",
+    "pass-2/judge_metadata.json": "5942dcecc17ed9ca699b9757782be2e542831cc675ce805a2c246d52ff813930",
+    "pass-2/metrics.json": "cfc3f7fba45a77dd1d934fba8f6593969839a10579fd0f42bced1bffc90aa325",
+    "pass-2/per_category.csv": "9899fd2f92e1f8aa52ebcf79a7c6da3e1744e5182765a26a39b4d0c1722f2714",
+    "pass-2/per_tag.csv": "6400cf7d7521ee410ca8d1420d4cf65449d4151155ef6bb19d0edaa8202f8d92",
+    "pass-2/prepared.jsonl": "00ee1b5c7d0dff742fce21b0b9077296828497deccecbb746a59311e686b379e",
+    "pass-2/report.md": "d9bacda1621d95afbf2bfc1e8cfb1d7c9e2ed3b7bf4dffa90f9b443a67e56b69",
+    "pass-2/results_summary.json": "ae2c958390abd4f4b9aff35f2bdea71ed95050b4b34c4db4d89e8e4b30679bac",
+    "pass-2/summary.csv": "ab36c5e56e904ef10fc91b73e5f81ed5c075579466e8569193d8675c72b85797",
+    "pass-2/verdicts.jsonl": "58bb3ea19a8756f791ba6c6236b5f464a796a8a4e819ccdbceb2350578deb31c",
+    "pass-3/2026-10-14-seed-smoke-judge-tier-a.json": "6bcf3b087a04a40dd9907c0f501a285702c0e305ff6ee817f8d2eb091c56249f",
+    "pass-3/evaluate.jsonl": "08548bc53a3c4b0dbce6d08c99e1e1be93782c314d9e18bd9f734782422d362a",
+    "pass-3/judge_metadata.json": "5942dcecc17ed9ca699b9757782be2e542831cc675ce805a2c246d52ff813930",
+    "pass-3/metrics.json": "3920091ce32fabdf1b2d347ad204af425378dc346b197acbaff2cda319dd6bff",
+    "pass-3/per_category.csv": "5e0c7dae177d799e4a1904c0d54b28fd95de8d6c7193fe55d53c5c735a9fd7ee",
+    "pass-3/per_tag.csv": "80f3c70bc808beb1f5954b4481656974d796eb6bdb2438bd0e52f3a7cbf512f1",
+    "pass-3/prepared.jsonl": "00ee1b5c7d0dff742fce21b0b9077296828497deccecbb746a59311e686b379e",
+    "pass-3/report.md": "d6bd0f1480bbbaf75b783766486591871d93a154c91644a5948cc7eddd231195",
+    "pass-3/results_summary.json": "991ec82a6b15572679d4395007573d79ebfc82bec1b101fb3ae76c2f4bdf7cef",
+    "pass-3/summary.csv": "7ce20cc0ae0dc181b062bd89f85f5831426155a082d687b9bc92fbb090f1d11c",
+    "pass-3/verdicts.jsonl": "0a5ff0ab5553e30a802caed01dc47e5f4a83821f82729bf082933893f9bdb52c"
+  },
+  "passes": [
+    {
+      "C": 27.4521,
+      "P": 5.8492,
+      "images": 100,
+      "items": 5169,
+      "pass": 1,
+      "response_models": [
+        "gpt-5.4-2026-03-05"
+      ]
+    },
+    {
+      "C": 26.0399,
+      "P": 6.0178,
+      "images": 100,
+      "items": 5169,
+      "pass": 2,
+      "response_models": [
+        "gpt-5.4-2026-03-05"
+      ]
+    },
+    {
+      "C": 24.26,
+      "P": 6.4593,
+      "images": 100,
+      "items": 5169,
+      "pass": 3,
+      "response_models": [
+        "gpt-5.4-2026-03-05"
+      ]
+    }
+  ],
+  "status": "passed"
+}

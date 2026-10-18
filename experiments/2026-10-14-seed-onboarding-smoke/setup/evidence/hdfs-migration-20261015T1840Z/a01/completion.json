@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 70.66627978440374,
+  "error": "Command '['/opt/tiger/arnold/hdfs_client/hdfs', 'dfs', '-mkdir', '-p', 'hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1.upload-a01']' timed out after 59.999986913986504 seconds",
+  "exit_code": 1,
+  "finished_at": "2026-10-15T18:28:44.181521+00:00",
+  "phase": "validate_source",
+  "status": "failed"
+}

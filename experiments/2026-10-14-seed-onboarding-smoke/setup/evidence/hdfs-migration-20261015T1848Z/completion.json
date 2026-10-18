@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 962.7090862169862,
+  "error": "upload_shards failed: exit=-15, timed_out=False; see /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hdfs-mirror-a02/upload_shards.log",
+  "exit_code": 1,
+  "finished_at": "2026-10-15T18:48:08.465555+00:00",
+  "phase": "upload_shards",
+  "status": "failed"
+}

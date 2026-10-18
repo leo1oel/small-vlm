@@ -9,11 +9,15 @@
 # so run that rather than this file:
 #   devtools/submit.sh eval devtools/eval_tier_a.slurm <checkpoint> <output dir> <part>
 # <part> is one of
-#   scores     COCO-1000 caption-token NLL (coco1000.json) and ReCap-256 image use
-#              (recap256.jsonl)
+#   scores     COCO-1000 caption-token NLL (coco1000.json), ReCap-256 image use
+#              (recap256.jsonl), the likelihood suite (likelihood/: POPE statements,
+#              SugarCrepe, zero-shot ImageNet-100), geometry (geometry.json) and the
+#              ImageNet-100 nearest-centroid probe (centroid_probe.json)
 #   captions   CAPEval captions at MAX_NEW_TOKENS (default 2048; MATH SDPA, greedy) and
 #              their cap and looping counts (capeval-caption-stats.json)
-#   milestone  the cheap subset for training milestones: COCO-1000 and ReCap-256
+#   milestone  the cheap subset for training milestones: COCO-1000, ReCap-256, the
+#              centroid probe, and the per-layer attention and dispersion of geometry on
+#              the first 256 COCO-1000 pairs
 # LIMIT=<n> runs every measurement on n items, for a smoke run. RECAP256 overrides where
 # the ReCap-256 set lives ($VLM_BENCHMARKS/evalset-recap256, docs/clusters/data.md).
 set -euo pipefail
@@ -63,6 +67,10 @@ case "$PART" in
   scores)
     coco1000
     recap256
+    timed likelihood python -u devtools/likelihood_suite.py --checkpoint "$CHECKPOINT" \
+      --output-dir "$OUTPUT_DIR/likelihood" "${LIMIT_ARGS[@]}"
+    timed geometry python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
+      --output-dir "$OUTPUT_DIR" --tasks geometry,centroid "${LIMIT_ARGS[@]}"
     ;;
   captions)
     # All captions use the MATH backend and the original full-caption protocol.
@@ -81,6 +89,11 @@ with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
   milestone)
     coco1000
     recap256
+    MILESTONE_LIMIT=${LIMIT:-256}
+    timed geometry python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
+      --output-dir "$OUTPUT_DIR" --tasks geometry --limit "$MILESTONE_LIMIT"
+    timed centroid python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
+      --output-dir "$OUTPUT_DIR" --tasks centroid "${LIMIT_ARGS[@]}"
     ;;
   *)
     echo "unknown part $PART: scores, captions or milestone" >&2

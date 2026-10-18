@@ -1,0 +1,24 @@
+/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-local-a01/throughput-benchmarks/replay-48e6d7cea306f72f/out/checkpoint-300 -> data/yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-numerics-parity/replay/checkpoint-300/
+  chat_template.jinja: uploading 4168 bytes
+  chat_template.jinja: verified (size and sha256)
+  checkpoint_complete.json: uploading 37 bytes
+  checkpoint_complete.json: verified (size and sha256)
+  config.json: uploading 16457 bytes
+  config.json: verified (size and sha256)
+  generation_config.json: uploading 214 bytes
+  generation_config.json: verified (size and sha256)
+  model.safetensors: uploading 3096766256 bytes
+  model.safetensors: verified (size and sha256)
+  preprocessor_config.json: uploading 341 bytes
+  preprocessor_config.json: verified (size and sha256)
+  processor_config.json: uploading 437 bytes
+  processor_config.json: verified (size and sha256)
+  tokenizer.json: uploading 11422650 bytes
+  tokenizer.json: verified (size and sha256)
+  tokenizer_config.json: uploading 754 bytes
+  tokenizer_config.json: verified (size and sha256)
+  trainer_state.json: uploading 259882 bytes
+  trainer_state.json: verified (size and sha256)
+recorded in experiments/2026-10-14-seed-smoke-numerics-parity/results/replay/checkpoints.json; commit it with the results
+
+vlm_load_secrets: exported 9 secrets from 1Password (/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr41-a01/devtools/runner-secrets.env)

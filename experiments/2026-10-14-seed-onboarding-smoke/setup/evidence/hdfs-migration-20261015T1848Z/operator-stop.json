@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-10-15T18:48:08.444191+00:00",
+  "reason": "repeated NameNode connection/failover timeouts; no verified mirror; preserve source and partial transfer",
+  "parent_pid": 2256117,
+  "child_pid": 2260808,
+  "child_pgid": 2260808,
+  "signal": "SIGTERM",
+  "payload_deleted": false
+}
