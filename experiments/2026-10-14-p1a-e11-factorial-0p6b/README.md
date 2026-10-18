@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-e11-factorial-0p6b
 title: "[P1a] E1.1 0.6B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -104,12 +104,33 @@ jobs:
   - {id: 9af392a33029aab8, arm: n-none-s43-5000, kind: eval-scores}
   - {id: e6eb65124dec4754, arm: n-none-s43-10000, kind: eval-scores}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "No: the distilled interface term is large on the primary COCO caption NLL (-0.2942), exceeding twice the seed spread; visual prior and teacher fidelity also matter."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+tldr:
+  question: Is the native-versus-encoder gap mostly visual prior, with little interface cost?
+  answer: 'No: the distilled interface term is large on the primary COCO caption NLL (-0.2942), exceeding twice the seed spread; visual prior and teacher fidelity also matter.'
+  meaning: Retain the reading/interface hypothesis under this matched recipe. The tower arms still have an extra visual pre-pass; this does not isolate topology from depth or compute.
+  needs_decision: Captain review of the original third-seed rule for X-none versus N-none; separate decoder/total FLOPs were not instrumented. No extra seed, profile or follow-up experiment launched.
+  progress: All 10 original trainings, 60 GPU evals, 30 complete judge passes, 50 checkpoint returns and final summaries collected; 10 W&B runs finished; zero active PR50 jobs. Results await captain review.
+  setup:
+    Training: 5 arms x seeds 42/43, 22667 steps, original shared-FFN and fp32-master/bf16-autocast contract
+    Evaluation: COCO1000, ReCap256, CAP300 greedy max_new_tokens=2048; 3 judge passes per run
+    Statistics: Original eval_stats.py decide, 10000 paired image bootstrap draws and two-level CAPEval bootstrap, seed 20261014; matched seeds 42/43
+    Compute: Merlin H100; original training checkpoints and NAS outputs preserved
+  runs:
+    x-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/bef5b8a753ea8acb
+    x-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/aa3da62e696d5ce4
+    x-dist-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/eab720fd23202d25
+    x-none-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/17d1236fb4c438bf
+    n-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/fdf6c5c48a153c7d
+    n-dist-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b53b3302a4c032e9
+    x-sig-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8d882d84f4563406
+    n-none-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8ca4ae4b0558e170
+    n-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/c7debd5dba4a5b74
+    x-sig-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/135380642aa4f5c3
   report:
 ---
 
@@ -449,6 +470,64 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
 
 ## Results
+
+### Final factorial results (2026-10-18)
+
+**H* is not supported on the prespecified primary metric.** X-dist minus N-dist improves COCO caption-token NLL by **0.294193** (lower is better), versus a largest within-arm seed spread of **0.005948**. Both paired seed CIs exclude zero, and the effect exceeds twice that spread. Visual prior (N-dist minus N-none, -0.124185) and teacher fidelity (X-sig minus X-dist, -0.099964) also count under the original rule. The reading/interface story remains relevant; the contrast still includes the tower's extra visual pre-pass and is not a topology-only causal estimate.
+
+Final checkpoint 22667; each row is the mean of seeds 42/43, and C/P first average the original three passes within each run. Complete per-run intervals and all original pass values remain in `results/<arm>-s<seed>/tier_a.json`.
+
+| Arm | COCO caption NLL (lower) | COCO shuffled gap | ReCap shuffled gap | CAPEval C (%) | CAPEval P (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| n-none | 4.987323 | 0.343858 | 0.128001 | 34.601849 | 27.408218 |
+| n-dist | 4.863138 | 0.756531 | 0.250340 | 42.919033 | 38.542840 |
+| x-none | 5.011567 | 0.288451 | 0.092002 | 32.511416 | 23.803936 |
+| x-dist | 4.568945 | 1.077138 | 0.303315 | 47.173405 | 46.206688 |
+| x-sig | 4.468981 | 1.507922 | 0.610402 | 61.610424 | 69.427304 |
+
+The original [four comparisons](results/campaign-statistics-20261018-a02/) retain each seed's paired 95% CI, seed spread and verdict. No additional seed was launched.
+
+| Difference B - A | Primary NLL difference | Seed-pair CI95: seed42; seed43 | Original verdict |
+| --- | ---: | --- | --- |
+| visual-prior | -0.124185 | [-0.132260, -0.096984]; [-0.151459, -0.116169] | counts |
+| interface-dist | -0.294193 | [-0.320417, -0.259785]; [-0.327627, -0.266910] | counts |
+| interface-none | 0.024244 | [0.015314, 0.040901]; [0.002394, 0.039174] | add a seed |
+| teacher-fidelity | -0.099964 | [-0.138605, -0.082858]; [-0.117457, -0.062354] | counts |
+
+X-none versus N-none is unresolved by the original noise gate: primary NLL and COCO shuffled gap say `add a seed`, while ReCap shuffled gap and CAPEval P say `noise`. This is a decision for the captain, not a claim of an accepted null. Blank/text-only gaps are less stable (notably X-dist blank and X-none seed43 text-only); their original values are retained, without substituting or regenerating results.
+
+| Run | C pass spread | P pass spread | Looping / 300 | At cap / 300 |
+| --- | ---: | ---: | ---: | ---: |
+| n-none-s42 | 1.650518 | 0.984174 | 36 | 29 |
+| n-none-s43 | 0.420982 | 0.847785 | 38 | 30 |
+| n-dist-s42 | 3.033745 | 2.562617 | 47 | 28 |
+| n-dist-s43 | 0.955563 | 0.692345 | 52 | 36 |
+| x-none-s42 | 0.975610 | 0.907328 | 26 | 27 |
+| x-none-s43 | 1.577013 | 0.745671 | 33 | 27 |
+| x-dist-s42 | 1.683929 | 1.666530 | 48 | 29 |
+| x-dist-s43 | 0.875376 | 0.248524 | 48 | 31 |
+| x-sig-s42 | 0.320748 | 0.626431 | 46 | 45 |
+| x-sig-s43 | 0.273973 | 0.369944 | 47 | 51 |
+
+These are the original generation statistics, not failure thresholds. All captions, including looping/capped ones, remain retained. Two partial judge failures were recovered only from their missing images with original valid rows/passes preserved; no training, score or caption was rerun. Recovery originals: [index](setup/evidence/judge-recovery-complete-20261018-a01/retained-originals.json). Seven final collections added here: [170-file byte/decompression validation](setup/evidence/final-seven-complete-20261018-a01/transfer-and-validation.json); the three earlier final collections remain unchanged.
+
+All ten original checkpoint returns already passed their whole-blob Azure readback (470 files, 179,294,780,225 bytes); no return was repeated. Optimizer/RNG/Energon state presence is verified, while full bytes of those unrequested states are not claimed. Original 25 MiB cap is unchanged. Full source originals remain on NAS; seven final caption gzip copies and five public training-log gzip copies are retained locally with exact source/raw/stored hashes in [closeout retention indexes](setup/evidence/closeout-20261018-a01/). Their absence from Git is intentional retention, not missing output.
+
+| Arm | Trainable parameters | Logged total_flos proxy, seed42 / seed43 (EFLOP) | Decoder-only measured FLOPs |
+| --- | ---: | ---: | --- |
+| n-none | 772,998,144 | 3.408073 / 3.407825 | not instrumented |
+| n-dist | 772,998,144 | 3.408073 / 3.407825 | not instrumented |
+| x-none | 776,474,752 | 4.399653 / 4.399333 | not instrumented |
+| x-dist | 776,474,752 | 4.399653 / 4.399333 | not instrumented |
+| x-sig | 1,010,929,904 | 4.719805 / 4.719462 | not instrumented |
+
+The original trainer's `total_flos` is its 6×tokens×parameter-count proxy, not a measured decoder/tower decomposition. Separate decoder and total FLOPs requested in the design are unavailable from these records; no profiling run was added. [Source hashes, parameter counts and runtime](results/campaign-statistics-20261018-a02/training-cost.json) preserve this limitation for review.
+
+All ten original online [W&B runs](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-14-p1a-e11-factorial-0p6b/workspace) were verified finished at step 22667, with exact original job/launch identities. Names now follow `<id>/<arm>`; no duplicate upload. [Online evidence and sampled history](setup/evidence/wandb-closeout-20261018-a01/).
+
+![Formal training loss](figures/formal-training-loss.png)
+
+Curves use 2,000 W&B samples per run, displayed as 20-sample bin means; the displayed y range omits early high loss, while sampled values remain in the evidence. `results` means ready for captain review, not merged or scientifically accepted. There are **zero active PR50 jobs/controllers**; all listed jobs are terminal history and must not be polled. The automation remains PAUSED. Additional probe families named as later campaign increments were not launched by this closeout.
 
 Additional descriptive milestone results, 2026-10-16 23:37 UTC. Each row is one original run; complete original confidence intervals and other gaps remain in its `tier_a.json`. No cross-arm scientific conclusion is drawn.
 

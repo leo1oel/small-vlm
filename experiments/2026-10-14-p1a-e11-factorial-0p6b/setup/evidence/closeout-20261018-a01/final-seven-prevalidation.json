@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-18T08:46:52.415416+00:00",
+  "status": "passed",
+  "validation": {
+    "status": "passed",
+    "mode": "readonly_unconsumed"
+  },
+  "files": [
+    {
+      "path": "/tmp/small-vlm-pr50-final-seven-controller-20261018.py",
+      "sha256": "7378803bcc8e83be66988a306610bbc8deca41b04c94e796f8bd5b28045e5349"
+    },
+    {
+      "path": "/tmp/small-vlm-pr50-final-seven-inputs-20261018.json",
+      "sha256": "dafa1718cc32a345fe69e9c9d2808729e0cad26159ce104995402e3e8b926f65"
+    }
+  ]
+}

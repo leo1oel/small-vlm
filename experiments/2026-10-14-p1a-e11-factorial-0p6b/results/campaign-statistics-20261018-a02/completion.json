@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-18T08:53:35.068775+00:00",
+  "status": "passed",
+  "comparisons": 4,
+  "gpu_calls": 0,
+  "judge_calls": 0,
+  "files": {
+    "interface-none.json": "5e45de4c6e688d8b1b536d9d36a41ecc562336a802474ec7c6ab1448de4bdc47",
+    "teacher-fidelity.json": "d8246bb8c60128f0ea89798dea699e223724e456c60343cb5463f34034a19605",
+    "interface-dist.json": "523333875351ac6a27fea32fee9c3a41b5d9a2cb69bcf58b6cc04371116eb9f5",
+    "visual-prior.json": "31d29e2f3c13991eb6d538573fb6d58bf2e18b89cd0eaf5732aca0611e580088",
+    "invoked.json": "4b6c369cbd03a51f903e94cc29d8ea5cd009cf4b7f9aba6d43651371126b8cb3"
+  }
+}
