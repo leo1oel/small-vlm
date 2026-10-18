@@ -1,0 +1,23 @@
+{
+  "status": "ongoing",
+  "windows": [
+    {
+      "start_utc": "2026-10-15T06:28:52.262251+00:00",
+      "end_utc": "2026-10-15T06:29:59.323026+00:00",
+      "seconds": 67.06077527999878,
+      "actual_file_growth_MB_s": 140.4131169179673,
+      "process_write_MB_s": 139.13442964299966,
+      "workers": 64
+    },
+    {
+      "start_utc": "2026-10-15T06:29:59.323026+00:00",
+      "end_utc": "2026-10-15T06:33:15.954097+00:00",
+      "seconds": 196.63107132911682,
+      "actual_file_growth_MB_s": 83.19023788778881,
+      "process_write_MB_s": 83.54136335098909,
+      "workers": 64
+    }
+  ],
+  "prior_16_worker_window_MB_s": 25.8,
+  "scope": "Actual corpus download; source client checks unchanged; windows are not controlled simultaneous comparisons."
+}

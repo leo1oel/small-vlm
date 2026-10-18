@@ -33,6 +33,8 @@ import argparse
 import io
 import json
 import multiprocessing as mp
+import os
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -289,3 +291,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    # The measurements leave loaders they stopped early with live worker processes, which
+    # keep the interpreter from exiting; everything is written by now.
+    sys.stdout.flush()
+    os._exit(0)

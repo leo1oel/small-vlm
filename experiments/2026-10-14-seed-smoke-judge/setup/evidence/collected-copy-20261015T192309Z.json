@@ -1,0 +1,298 @@
+{
+  "results/fixed-captions/agreement.json": {
+    "bytes": 943,
+    "sha256": "120c97a662cb12ad36805bea11f740dfb316dea1758fd21783decb2e163a634e"
+  },
+  "results/fixed-captions/collected.json": {
+    "bytes": 4166,
+    "sha256": "c7ef08f9dbc8a0f8830c54d090bcb634dea33860c141a7623b905a0a180a7f72"
+  },
+  "results/fixed-captions/pass-1/2026-10-14-seed-smoke-judge-fixed-captions.json": {
+    "bytes": 548,
+    "sha256": "bfb1d037fb56823d48d6aac1d42eb6af66a8e2aba154e909718ff5d0e367a083"
+  },
+  "results/fixed-captions/pass-1/judge_metadata.json": {
+    "bytes": 703,
+    "sha256": "da93aeaf17fb7b90fcb6e8d7b1f3b011ddb9780fc4abd824eb0e40d8a9ce7f0f"
+  },
+  "results/fixed-captions/pass-1/metrics.json": {
+    "bytes": 6810,
+    "sha256": "cb06ba09ec9bb0992cd5f05732ee52fe14ba03b062711b7884050ca9b340c590"
+  },
+  "results/fixed-captions/pass-1/per_category.csv": {
+    "bytes": 230,
+    "sha256": "19f4f5b1aa46e441d7c7de2018ee3d2b2c5ea30c42fc782fc83dd6d812834eff"
+  },
+  "results/fixed-captions/pass-1/per_tag.csv": {
+    "bytes": 4518,
+    "sha256": "219018bf1cca7544d5bba35707c9ac8e32da87d2815cdc73f6db73c4e4c248d0"
+  },
+  "results/fixed-captions/pass-1/report.md": {
+    "bytes": 733,
+    "sha256": "a4f5c925bdacc95ba2c0f4d8b1e26d3941938591ab19780b4e485374d5c04806"
+  },
+  "results/fixed-captions/pass-1/results_summary.json": {
+    "bytes": 676,
+    "sha256": "f9fc6f6c8febbef0d9525e6f0e94c21194a523c734abf65644421f77a9334523"
+  },
+  "results/fixed-captions/pass-1/summary.csv": {
+    "bytes": 93,
+    "sha256": "07b58e31595a012bc76e4324a3075bd018d5adc4c0bca9967fce6da2aeff04a7"
+  },
+  "results/fixed-captions/pass-1/verdicts.jsonl": {
+    "bytes": 18343,
+    "sha256": "6c258763ec9fb57a9fff605dbf439662291e1a468c7fc3127a5f300f54911a5b"
+  },
+  "results/fixed-captions/pass-2/2026-10-14-seed-smoke-judge-fixed-captions.json": {
+    "bytes": 547,
+    "sha256": "6d3103bb688efc9cf2466d25de7ddfb030084e6d7252f11e4817909203b53d81"
+  },
+  "results/fixed-captions/pass-2/judge_metadata.json": {
+    "bytes": 703,
+    "sha256": "da93aeaf17fb7b90fcb6e8d7b1f3b011ddb9780fc4abd824eb0e40d8a9ce7f0f"
+  },
+  "results/fixed-captions/pass-2/metrics.json": {
+    "bytes": 6809,
+    "sha256": "ffc2407a47d292219ecb24506d7bc5313a45194cfca74d1cacc9ac2231e1acf9"
+  },
+  "results/fixed-captions/pass-2/per_category.csv": {
+    "bytes": 229,
+    "sha256": "8242e234bf9abba2960aeeb9f2521f5abf9c437fa0ee83e9995349fbd7bbe222"
+  },
+  "results/fixed-captions/pass-2/per_tag.csv": {
+    "bytes": 4518,
+    "sha256": "fef14489fec0a197bdd5f6a4918e7d48e6178164b51fa9d4ac98799d810c8ef4"
+  },
+  "results/fixed-captions/pass-2/report.md": {
+    "bytes": 732,
+    "sha256": "01a3671ad676752d4aaea1bf115cf189ac8eca132086daebe8bbce2cc278b37f"
+  },
+  "results/fixed-captions/pass-2/results_summary.json": {
+    "bytes": 675,
+    "sha256": "d0534b382c9e6f034612d06b168e568e75748bf279ebbe402d0149433097ea7d"
+  },
+  "results/fixed-captions/pass-2/summary.csv": {
+    "bytes": 93,
+    "sha256": "c56dc342e475e12622a2bebb77adc97a0937d4d0032f186f2344f29498cdadcf"
+  },
+  "results/fixed-captions/pass-2/verdicts.jsonl": {
+    "bytes": 18343,
+    "sha256": "ec0e5a54586d962aada4da2f0bf7a8f9eaa89d350e0363cf5d6768b1a9bf01ce"
+  },
+  "results/fixed-captions/pass-3/2026-10-14-seed-smoke-judge-fixed-captions.json": {
+    "bytes": 547,
+    "sha256": "886c629a12b83b314e476bdfaa1cad4a6397246697e53483974dca889c443b0a"
+  },
+  "results/fixed-captions/pass-3/judge_metadata.json": {
+    "bytes": 703,
+    "sha256": "da93aeaf17fb7b90fcb6e8d7b1f3b011ddb9780fc4abd824eb0e40d8a9ce7f0f"
+  },
+  "results/fixed-captions/pass-3/metrics.json": {
+    "bytes": 6809,
+    "sha256": "38611867415bdfc8a590807675b81cc48cbfe333831773a663c4b7adbf4e5513"
+  },
+  "results/fixed-captions/pass-3/per_category.csv": {
+    "bytes": 229,
+    "sha256": "de0c95ea535152d80315a2115f4a452d1ba47c37fe3cf1ca161796adba4208b8"
+  },
+  "results/fixed-captions/pass-3/per_tag.csv": {
+    "bytes": 4518,
+    "sha256": "2c40f77903e9c5b7aca8ea7d7e3b2ac1c3d8f7fcd442573b2cc88e55095e41ad"
+  },
+  "results/fixed-captions/pass-3/report.md": {
+    "bytes": 732,
+    "sha256": "733cc88f0f513d5a2ec0ffe52f5e55adfbc3d1d10b3dfe29ba4452ec85a2f8fb"
+  },
+  "results/fixed-captions/pass-3/results_summary.json": {
+    "bytes": 675,
+    "sha256": "39630934a5aae5470d2ea20b341b1295de1eee4e5fd05fd2189f112d9c09ec31"
+  },
+  "results/fixed-captions/pass-3/summary.csv": {
+    "bytes": 93,
+    "sha256": "4fe68050918d6fb0977385567626a6c3e2569db9f44151a7e1623c6eb92c7511"
+  },
+  "results/fixed-captions/pass-3/verdicts.jsonl": {
+    "bytes": 18341,
+    "sha256": "95ea8ca8a96d4e3443b1444ecb2664a18c13d51456b7512177cf67f9c78e22f4"
+  },
+  "results/tier-a/capeval-caption-stats.json": {
+    "bytes": 245,
+    "sha256": "1f4d393b7e858f57efb0d78f81fed53e64b0402ecef0a0df3d1fefbf7468a338"
+  },
+  "results/tier-a/capeval-captions.json": {
+    "bytes": 241063,
+    "sha256": "78c6e10d1a0e8c1dd7010164e7d4706f49fb91c614ecdffbb63f0846580abbd5"
+  },
+  "results/tier-a/capeval-captions.metadata.json": {
+    "bytes": 1261,
+    "sha256": "e651a9552045faf9b783c2f4b097fa8c548256f87ce1b263ec7c802882a39629"
+  },
+  "results/tier-a/capeval-captions.provenance.json": {
+    "bytes": 925,
+    "sha256": "09a4f054318b11b427f46e16d2f65937f0af2c2420c864a90bbb66b6a6cae455"
+  },
+  "results/tier-a/checkpoint-sha256.txt": {
+    "bytes": 1298,
+    "sha256": "1e7c141ebcf682f3ecbbf6813af9fc2819601558f1f9ba8c3f8ec40ca1d6f1b9"
+  },
+  "results/tier-a/coco1000.json": {
+    "bytes": 38146,
+    "sha256": "21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d"
+  },
+  "results/tier-a/collected.json": {
+    "bytes": 6454,
+    "sha256": "82dc883f554a448313eb57e4a61f7dbc28395966a029e6e182cde87c6c73e0c6"
+  },
+  "results/tier-a/env-freeze-03059573ba9a2c9a.txt": {
+    "bytes": 3787,
+    "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+  },
+  "results/tier-a/env-freeze-d3bcf6bb20edc3e3.txt": {
+    "bytes": 3787,
+    "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+  },
+  "results/tier-a/env-torch-03059573ba9a2c9a.txt": {
+    "bytes": 206,
+    "sha256": "64bbba27b66ea576bf7de519742d8820457ee7c242bf9d5795097738c49962c8"
+  },
+  "results/tier-a/env-torch-d3bcf6bb20edc3e3.txt": {
+    "bytes": 206,
+    "sha256": "96ae0bb972586fb4ee457a9af3dcdd2919f78a09e73137dec5e1a1ab3099b2f8"
+  },
+  "results/tier-a/recap256.header.json": {
+    "bytes": 473,
+    "sha256": "12690d33777d734a3aa5db5ee02f1c3208ecac57aaf7bed8fa7aa380007903e3"
+  },
+  "results/tier-a/recap256.jsonl": {
+    "bytes": 39477,
+    "sha256": "6540fa577c7bbe0bfc63b1e11f80701819e66715386d7c5653d5f9895414b7aa"
+  },
+  "results/tier-a/tier_a.json": {
+    "bytes": 3248,
+    "sha256": "04182290cc2c4faba09f31aa1c60908abe50dd3292d9c2dda72a366a378f8771"
+  },
+  "results/tier-a/timings-captions.tsv": {
+    "bytes": 39,
+    "sha256": "b926b4607ae48ed34dad3d1175f83b972227d8ab71abd8b677b20cd4e03148e2"
+  },
+  "results/tier-a/timings-scores.tsv": {
+    "bytes": 24,
+    "sha256": "0c956e44be12afbcb5b39154181dccd666f665189769f8b66b453c20b532a633"
+  },
+  "results/tier-a/judge/pass-1/2026-10-14-seed-smoke-judge-tier-a.json": {
+    "bytes": 548,
+    "sha256": "be3f9ad0ce38214dcd726a6b65871952ae93b4f1b1857f9635208a6aeded8490"
+  },
+  "results/tier-a/judge/pass-1/judge_metadata.json": {
+    "bytes": 662,
+    "sha256": "5942dcecc17ed9ca699b9757782be2e542831cc675ce805a2c246d52ff813930"
+  },
+  "results/tier-a/judge/pass-1/metrics.json": {
+    "bytes": 6802,
+    "sha256": "b283a83972e6fef8b6ea94ab2f4dbe6f8e57044ca5a987a5e71f3aea64378415"
+  },
+  "results/tier-a/judge/pass-1/per_category.csv": {
+    "bytes": 214,
+    "sha256": "b495bc2dc4e439abe412b139144d93cbf6b43323919d7b87776282045dbf9336"
+  },
+  "results/tier-a/judge/pass-1/per_tag.csv": {
+    "bytes": 3942,
+    "sha256": "8f38e31f4f48e2f909681d9ed0864822b1a6e27c783edaf1c8b5cc3772eaa7d1"
+  },
+  "results/tier-a/judge/pass-1/report.md": {
+    "bytes": 709,
+    "sha256": "a25f2d6a0be3c504e71db4b967ab52996b4f5d0780087b9c9cd7fa3d0e0385e1"
+  },
+  "results/tier-a/judge/pass-1/results_summary.json": {
+    "bytes": 668,
+    "sha256": "2c0f9e37798c28a1e4ca1c0545aa85da196b7713f8773037b49d521868dbe19b"
+  },
+  "results/tier-a/judge/pass-1/summary.csv": {
+    "bytes": 85,
+    "sha256": "0c8012e4209a9a854abe3344597da4a472b6ad735bb79bbd9642caee08a0dfcf"
+  },
+  "results/tier-a/judge/pass-1/verdicts.jsonl": {
+    "bytes": 18343,
+    "sha256": "1363bddb3fc60080d31f9db0f6723011f5b33a1735641b53f105a11cc57e32f1"
+  },
+  "results/tier-a/judge/pass-2/2026-10-14-seed-smoke-judge-tier-a.json": {
+    "bytes": 547,
+    "sha256": "d15a712d2f3639065bb3b649729deccebb7d0436b5056b75071abe97cbe3ad3a"
+  },
+  "results/tier-a/judge/pass-2/judge_metadata.json": {
+    "bytes": 662,
+    "sha256": "5942dcecc17ed9ca699b9757782be2e542831cc675ce805a2c246d52ff813930"
+  },
+  "results/tier-a/judge/pass-2/metrics.json": {
+    "bytes": 6801,
+    "sha256": "cfc3f7fba45a77dd1d934fba8f6593969839a10579fd0f42bced1bffc90aa325"
+  },
+  "results/tier-a/judge/pass-2/per_category.csv": {
+    "bytes": 213,
+    "sha256": "9899fd2f92e1f8aa52ebcf79a7c6da3e1744e5182765a26a39b4d0c1722f2714"
+  },
+  "results/tier-a/judge/pass-2/per_tag.csv": {
+    "bytes": 3942,
+    "sha256": "6400cf7d7521ee410ca8d1420d4cf65449d4151155ef6bb19d0edaa8202f8d92"
+  },
+  "results/tier-a/judge/pass-2/report.md": {
+    "bytes": 708,
+    "sha256": "d9bacda1621d95afbf2bfc1e8cfb1d7c9e2ed3b7bf4dffa90f9b443a67e56b69"
+  },
+  "results/tier-a/judge/pass-2/results_summary.json": {
+    "bytes": 667,
+    "sha256": "ae2c958390abd4f4b9aff35f2bdea71ed95050b4b34c4db4d89e8e4b30679bac"
+  },
+  "results/tier-a/judge/pass-2/summary.csv": {
+    "bytes": 85,
+    "sha256": "ab36c5e56e904ef10fc91b73e5f81ed5c075579466e8569193d8675c72b85797"
+  },
+  "results/tier-a/judge/pass-2/verdicts.jsonl": {
+    "bytes": 18345,
+    "sha256": "58bb3ea19a8756f791ba6c6236b5f464a796a8a4e819ccdbceb2350578deb31c"
+  },
+  "results/tier-a/judge/pass-3/2026-10-14-seed-smoke-judge-tier-a.json": {
+    "bytes": 543,
+    "sha256": "6bcf3b087a04a40dd9907c0f501a285702c0e305ff6ee817f8d2eb091c56249f"
+  },
+  "results/tier-a/judge/pass-3/judge_metadata.json": {
+    "bytes": 662,
+    "sha256": "5942dcecc17ed9ca699b9757782be2e542831cc675ce805a2c246d52ff813930"
+  },
+  "results/tier-a/judge/pass-3/metrics.json": {
+    "bytes": 6798,
+    "sha256": "3920091ce32fabdf1b2d347ad204af425378dc346b197acbaff2cda319dd6bff"
+  },
+  "results/tier-a/judge/pass-3/per_category.csv": {
+    "bytes": 211,
+    "sha256": "5e0c7dae177d799e4a1904c0d54b28fd95de8d6c7193fe55d53c5c735a9fd7ee"
+  },
+  "results/tier-a/judge/pass-3/per_tag.csv": {
+    "bytes": 3943,
+    "sha256": "80f3c70bc808beb1f5954b4481656974d796eb6bdb2438bd0e52f3a7cbf512f1"
+  },
+  "results/tier-a/judge/pass-3/report.md": {
+    "bytes": 704,
+    "sha256": "d6bd0f1480bbbaf75b783766486591871d93a154c91644a5948cc7eddd231195"
+  },
+  "results/tier-a/judge/pass-3/results_summary.json": {
+    "bytes": 663,
+    "sha256": "991ec82a6b15572679d4395007573d79ebfc82bec1b101fb3ae76c2f4bdf7cef"
+  },
+  "results/tier-a/judge/pass-3/summary.csv": {
+    "bytes": 83,
+    "sha256": "7ce20cc0ae0dc181b062bd89f85f5831426155a082d687b9bc92fbb090f1d11c"
+  },
+  "results/tier-a/judge/pass-3/verdicts.jsonl": {
+    "bytes": 18347,
+    "sha256": "0a5ff0ab5553e30a802caed01dc47e5f4a83821f82729bf082933893f9bdb52c"
+  },
+  "setup/evidence/smoke6-collect-a01/start.json": {
+    "bytes": 1730,
+    "sha256": "78a1996a22220e5f4331df02804c5ebac0a2a974e28f32110a3697d842b908e9"
+  },
+  "setup/evidence/smoke6-collect-a01/completion.json": {
+    "bytes": 1848,
+    "sha256": "a4f13f8dcffb3645f05751ab64b687db934d36d22d2005434f9bafcc91f48d32"
+  }
+}

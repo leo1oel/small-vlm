@@ -1,0 +1,80 @@
+{
+  "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "artifact_sha256": {
+    "original.log": "cc1fe27e6cc2d12ec9c263b0fbaccb260b39072835dd1f59461dface43f79938",
+    "prior-gate.json": "c5df16d536e9d63dc221e87ec917a7dedeab4dee83539fdcf6f3304f916212da",
+    "result.json": "bcb441e1d7a0d672252de1b4c2a4e4a41bfd7e4eedb4596f126a71b736f98f9b",
+    "runtime-stage.log": "1af0ddf59f4ff5db483f6e3e9c63f4bdd8b76bb0c14ecb68fc2f177cec275574",
+    "runtime.json": "20a6890229d3709cf4bcdb5ea22ce6e3e4844667d2fd57bf3b95f01ff4f90c70",
+    "start.json": "39f32847acfc63b177603173753e73e2e53789ec2eda6693822c5fcab7750636"
+  },
+  "attempt": "four-image-eval-a02",
+  "auto_retry": false,
+  "checkout_commit": "1bc1637e464ea0a835fafa54a9d5ed2c86790cf8",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-smoke-a02/control/fp32/smoke/checkpoint-4",
+  "deadlines_seconds": {
+    "original_launcher": 1800,
+    "outer": 3000,
+    "runtime_staging": 900
+  },
+  "ended_at_utc": "2026-10-15T16:29:21Z",
+  "exit_code": 0,
+  "host": "n124-174-065",
+  "job_id": "31093cc740454dc4",
+  "kind": "eval",
+  "launcher_job_id_mapping": {
+    "SLURM_JOB_ID": "31093cc740454dc4",
+    "scheduler_is_slurm": false,
+    "source": "actual Merlin submission id; legacy identity/provenance only"
+  },
+  "limit": 4,
+  "max_new_tokens": 1024,
+  "native_ids": {
+    "ARNOLD_ID": "0",
+    "ARNOLD_TRIAL_ID": "303717155",
+    "ARNOLD_WORKER_NUM": "1"
+  },
+  "paths": {
+    "CAPTIONS": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-smoke-a02/eval/capeval-captions.json",
+    "OUTPUT_DIR": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-smoke-a02/eval",
+    "REPO": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-four-image-eval-a02",
+    "TMPDIR": "/tmp/small-vlm-seed-jobs/31093cc740454dc4/four-image-eval-a02/tmp",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/small-vlm-seed-jobs/31093cc740454dc4/four-image-eval-a02/inductor-cache",
+    "TORCH_EXTENSIONS_DIR": "/tmp/small-vlm-seed-jobs/31093cc740454dc4/four-image-eval-a02/torch-extensions",
+    "TRITON_CACHE_DIR": "/tmp/small-vlm-seed-jobs/31093cc740454dc4/four-image-eval-a02/triton-cache",
+    "VLM_FOUR_IMAGE_EVAL_COMPLETION": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/four-image-eval-a02/worker/completion.json",
+    "VLM_LOCAL_JOB_ROOT": "/tmp/small-vlm-seed-jobs/31093cc740454dc4/four-image-eval-a02",
+    "VLM_RUNTIME_ARCHIVE": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+    "VLM_RUNTIME_SHA256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+    "VLM_SUBMISSION_RECEIPT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/four-image-eval-a02/submission.json",
+    "VLM_TRAIN_PRECHECK_COMPLETION": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a02/worker/completion.json",
+    "VLM_VENV": "/tmp/small-vlm-seed-runtime/venvs/small-vlm",
+    "XDG_CACHE_HOME": "/tmp/small-vlm-seed-jobs/31093cc740454dc4/four-image-eval-a02/cache"
+  },
+  "requested_resources": {
+    "cpus": 1,
+    "gpus": 1,
+    "memory_mib": 30720
+  },
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-four-image-eval/v1",
+  "scope": "Runbook step10 four-image smoke, not a full evaluation or experiment result.",
+  "sdpa_backend": "math",
+  "source_sha256": {
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/eval_capeval_caption.py": "aa176e669c723c39451f3a875aeb09171c8eb06ba282c47e78317009b21c5c4e",
+    "devtools/eval_capeval_judge.py": "3a1c8fc8da79264fcc1ee3eee4670c015876628465fd3f42d929dfc1e6f1eec3",
+    "devtools/eval_capeval_judge.slurm": "2c3af2178f5ac8c42e681dc5fc245cd2ded31a87298fc43102b66f143661ac65",
+    "devtools/eval_precision_control.slurm": "3b0f4637a01ef097b7194167e6313932daa84b8ea981beb8e092943e5eaa8dfa",
+    "devtools/paper_heldout_score.py": "82d5c6773668f31ab16dcca09569573ba609a828a4298cf1f2e8d53c7d17b643",
+    "devtools/secrets.sh": "f1822541ab17918f379ec8aa6e59882b975fe1686805cc5060e0e96181f4c616",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/four_image_receipt.py": "c8a4a76ff8b28933f9c7d708ec6ca7f6a6781206a3e38e11c6bfd8a779f7ad24",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/gpu_compute_smoke.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin-four-image-eval.yaml": "9541d31b045335ef06fe7c8efdf3b094b4846568ca1ce9a7aa96d6adb28ae2f2",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_four_image.sh": "8bd02732c82135a7bb276e10f94878f971f45f50ee9acdfb56528300031e95e4",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "started_at_utc": "2026-10-15T16:21:23Z",
+  "status": "passed"
+}

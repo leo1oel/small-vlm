@@ -1,0 +1,54 @@
+{
+  "agreement_sha256": "120c97a662cb12ad36805bea11f740dfb316dea1758fd21783decb2e163a634e",
+  "commands": [
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "devtools/experiments.py",
+        "collect",
+        "2026-10-14-seed-smoke-judge",
+        "fixed-captions",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/fixed-captions"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "devtools/experiments.py",
+        "collect",
+        "2026-10-14-seed-smoke-judge",
+        "tier-a",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/tier-a"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr45-a01/experiments/2026-10-14-seed-smoke-judge/results/tillicum-default-levers/judge",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/fixed-captions/pass-1",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/fixed-captions/pass-2",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/fixed-captions/pass-3"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "ended_epoch": 1792092141.6133115,
+  "exit_code": 0,
+  "manifests_sha256": {
+    "fixed-captions": "c7ef08f9dbc8a0f8830c54d090bcb634dea33860c141a7623b905a0a180a7f72",
+    "tier-a": "82dc883f554a448313eb57e4a61f7dbc28395966a029e6e182cde87c6c73e0c6"
+  },
+  "status": "passed"
+}

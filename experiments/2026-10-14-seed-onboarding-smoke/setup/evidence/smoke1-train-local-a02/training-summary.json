@@ -1,0 +1,11 @@
+{
+  "global_step": 300,
+  "logged_losses": 300,
+  "all_finite": true,
+  "step1_loss": 12.155576705932617,
+  "mean_loss_251_300": 2.747586798667908,
+  "reference_mean": 2.747,
+  "relative_difference_percent": 0.02136143676403357,
+  "within_2_percent": true,
+  "source_sha256": "4715b1b84a09dc7bba97aeddb933da71466afa7752835e28bcb6a287cf8ccb42"
+}

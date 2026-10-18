@@ -1,0 +1,11 @@
+{
+  "actual_submission_sha256": "ef6a0c1c2268f9ddccb9e33b52b14cd4c8398627c6ca3da4031ed6b9768b8c39",
+  "controller_sha256": "3a63c2e839af892c6745b3e3e435c0b4aeb14c21e4c75f41317d4a96190a38a7",
+  "launch_commit": "66f28f1b422a778b33faa98cfbe104203faf7d62",
+  "manifest_sha256": "36ec597574be595d3a7b348bbe13f7db8059b05ed8dae666f0b2a102767977ba",
+  "predecessor_completion_sha256": "1c5453c4a9f007b4f87b04abb33e3f83ebb3d2a21b14e0bda72cd14fcc081512",
+  "predecessor_job": "0b20acc864ad3572",
+  "recorded_at_utc": "2026-10-16T07:47:35.036638+00:00",
+  "review_scope": "New a02 binding of original resume-second controller; added retry-audit and original experiment STOP checks; original native gate and complete checkpoint validation unchanged. Reviewed before the single submission.",
+  "reviewer": "seed root"
+}

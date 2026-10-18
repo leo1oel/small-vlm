@@ -1,0 +1,11 @@
+{
+  "child_pid": 1991,
+  "job_id": "5020fb286d926cd0",
+  "loaded_checkpoint_step": 100,
+  "numeric_loss_records": 30,
+  "observed_at_epoch": 1792162077.1321232,
+  "observed_progress_step": 130,
+  "process_group": 1991,
+  "signal": "SIGTERM",
+  "status": "signal_sent"
+}

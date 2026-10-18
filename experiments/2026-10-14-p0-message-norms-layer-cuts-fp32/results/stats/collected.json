@@ -1,0 +1,15 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-message-norms-layer-cuts-fp32/stats",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T05:18:11+00:00",
+  "files": {
+    "cuts-coco1000.json": {
+      "sha256": "e9712bbbf7f26d6ce4702a71d522523de258be40a86f14365b9b8ebc9aafd9ad",
+      "bytes": 30924
+    },
+    "cuts-recap256.json": {
+      "sha256": "4f2df06277c0fcc9cbfb0c47d267c6cb54575c6d6adff435a7e9d901ec396013",
+      "bytes": 31045
+    }
+  }
+}

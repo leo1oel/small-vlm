@@ -1,0 +1,145 @@
+---
+id: 2026-10-14-p1b-pt1-portal-connectors
+title: "[P1b · Gate A] PT1 PORTAL-initialized connectors for the external arms"
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-campaign-linear)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: Does a closed-form PORTAL connector initialization change the final metrics of the external arms beyond seed noise?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-32
+# Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-32-2026-10-14-p1b-pt1-portal-connectors
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-<arm> (one config per arm; the model file follows --size)
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed <n> [--mode smoke|full]
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-14-p1b-pt1-portal-connectors
+gpu_budget: 4 jobs x 4 GPUs x 3-4 h, about 54 GPU-h
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# [P1b · Gate A] PT1 PORTAL-initialized connectors for the external arms
+
+**Phase 1b candidate, gated on Gate A.**
+It stays proposed until the captain reads the E1.1 0.6B gap decomposition and funds this item; approving the overall plan did not approve this run.
+It also needs the Phase-0 PT1/PT2 step-0 test to have passed for the arms it runs.
+Runs on the external cluster (runner `seed`); the Linear issue carries `runner:seed`.
+Every arm of the comparison runs on that cluster with one slice shape.
+Before approval it needs a PR from its `exp/*` branch once the code it names has landed on main, and the runner's smoke evidence on that PR.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+
+## Question and hypothesis
+
+PORTAL (2610.18598) reaches 96-106% of a 558k-trained projector with no paired data and removes the start-up penalty that a random connector gives.
+If the final metrics of X-sig and X-dist move by more than seed noise, connector initialization is a confound of every encoder-vs-native comparison, and every Phase-2 external arm uses PORTAL init (Gate B).
+
+## Design
+
+### Settings shared by every arm
+
+| Setting                   | Value                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model            | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                                                                                                                                                                                                                      |
+| Steps and samples         | 22,667 optimizer steps, about 1.33M image-caption samples; the run reports `samples_seen` and `num_input_tokens_seen`                                                                                                                                                                                                                                             |
+| Tokens per step and slice | 4 GPUs (one node) x GA 2 x 8,000 tokens per GPU = 64k tokens per step                                                                                                                                                                                                                                                                                             |
+| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0; LR 2e-5 for every trainable group; 3% linear warmup (680 steps), cosine to 0 over 22,667 steps                                                                                                                                                                                                                 |
+| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                                                                                                                                                                                                                        |
+| Teacher                   | none (CE only)                                                                                                                                                                                                                                                                                                                                                    |
+| Data and order            | encoder-recap-clean-v1 (7,046,382 records, the three contaminated records skipped), streamed from Azure `yiming/encoder-recap-clean-v1` (`VLM_RECAP_WDS`); the seed also shifts the stream (`dataset.stream_seed_offset` = seed - 42), so arms with the same seed and slice shape see the identical sample order and seed 42 keeps the order of every earlier run |
+| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count                                                                                                                                                                                                    |
+| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                                                                                                                                                                                                                                  |
+| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                                                                                                                                                                                                                          |
+| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                                                                                                                                                                                                                                 |
+| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                                                                                                                                                                                                                                |
+| Checkpoints               | milestones outside rotation at 1k, 2.5k, 5k, 10k and 22,667 steps; the final checkpoint and the milestones go back to Azure with `checkpoint_return.py`                                                                                                                                                                                                           |
+
+### Arms
+
+| Arm             | Interface                    | Visual prior and init                                                                  | Trainable (fp32 masters) | LR   | Teacher (compute) | Seeds  | Launcher arm / config | GPU-h  |
+| --------------- | ---------------------------- | -------------------------------------------------------------------------------------- | ------------------------ | ---- | ----------------- | ------ | --------------------- | ------ |
+| X-sig + PORTAL  | external SigLIP2 tower + MLP | pretrained SigLIP2; connector W1/b1 in closed form (top-512 PCA, 1,024 images), W2 = I | tower, connector, LM     | 2e-5 | none              | 42, 43 | `pt1-x-sig`           | 2 x 15 |
+| X-dist + PORTAL | external ARM-E tower + MLP   | ImageNet-distilled tower; PORTAL connector                                             | tower, connector, LM     | 2e-5 | none              | 42, 43 | `pt1-x-dist`          | 2 x 12 |
+
+### Evaluation and decision rule
+
+| Setting               | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Checkpoints evaluated | the final checkpoint of every run with the full tier-A suite; the milestones with the `--milestone` subset (COCO-1000 and ReCap-256)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Metrics               | with `devtools/eval_tier_a.sh` (summary in `tier_a.json`): COCO-1000 caption-token NLL with shuffle and blank gaps (with-EOS numbers kept for the appendix), ReCap-256 image-use gaps (text-only, gray, shuffled), CAPEval C / P / yes-rate; added by later svlm-campaign-eval-code increments and run on the returned checkpoints from the commit that adds them (recorded in the Log): ImageNet attentive probe per layer and 100-class nearest-centroid probe, POPE object statements (AUROC of the image-conditional log-likelihood ratio), SugarCrepe, zero-shot ImageNet-100 by caption likelihood, geometry (N3 CKA and mutual k-NN, PT5 cosine dispersion, effective dimension, norm spread) |
+| CAPEval               | 300 images, `max_new_tokens=2048`, greedy, three judge passes; report the mean, the pass-to-pass spread, captions at the cap and looping captions per arm                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Primary metric        | COCO-1000 caption-token NLL on the correct image; key secondaries: COCO-1000 caption-token shuffled-minus-correct gap, ReCap-256 shuffled-minus-image gap, CAPEval P and C                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Decision rule         | a final-metric difference from the E1.1 random-connector arm larger than twice the seed spread adopts PORTAL init for every external arm in Phase 2; otherwise random init stays                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Statistics            | paired image-level bootstrap (10,000 draws) for every arm difference, two-level for CAPEval (images, then one of the three judge passes); a difference counts only when its CI excludes zero and it exceeds twice the seed spread, and a third seed is added when it falls between one and two seed spreads                                                                                                                                                                                                                                                                                                                                                                                          |
+
+### Cost and placement
+
+| Setting | Value                                                                                                         |
+| ------- | ------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | about 54                                                                                                      |
+| Wall    | 2.5-4 h, all runs in parallel                                                                                 |
+| Where   | external cluster, runner `seed`, 4-GPU slices like the E1.1 0.6B factorial, so its arms are valid comparators |
+
+### Code status
+
+Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
+
+| Piece                                               | Owner                    | Status            |
+| --------------------------------------------------- | ------------------------ | ----------------- |
+| PORTAL connector construction and its config switch | svlm-campaign-train-code | on main (b055fde) |
+
+## Run
+
+Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-pt1-portal-connectors; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-pt1-portal-connectors; mkdir -p $ROOT/init
+for SEED in 42 43; do
+  INIT=$ROOT/init/pt1-x-sig-s$SEED.safetensors
+  PORTAL=$(uv run --no-sync python devtools/campaign.py portal pt1-x-sig --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
+  TRAIN=$(VLM_ARM=pt1-x-sig-s$SEED uv run --no-sync python devtools/campaign.py submit pt1-x-sig --size 0.6b --seed $SEED --init-state $INIT \
+    --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL); echo "  - {id: $TRAIN, arm: pt1-x-sig-s$SEED, kind: train}";
+done
+for SEED in 42 43; do
+  INIT=$ROOT/init/pt1-x-dist-s$SEED.safetensors
+  PORTAL=$(uv run --no-sync python devtools/campaign.py portal pt1-x-dist --size 0.6b --seed $SEED --target connector --out $INIT --sbatch=--parsable)
+  TRAIN=$(VLM_ARM=pt1-x-dist-s$SEED uv run --no-sync python devtools/campaign.py submit pt1-x-dist --size 0.6b --seed $SEED --init-state $INIT \
+    --sbatch=--parsable --sbatch=--dependency=afterok:$PORTAL); echo "  - {id: $TRAIN, arm: pt1-x-dist-s$SEED, kind: train}";
+done
+# then `devtools/eval_tier_a.sh <final checkpoint> $ROOT/eval/<run> --name 2026-10-14-p1b-pt1-portal-connectors-<run> --after $TRAIN` per run, as in E1.1
+```
+
+Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
+
+## Expected outputs
+
+- Checkpoints: `<output_root>/<arm>/<size>/s<seed>/<schedule>/checkpoint-{0,1000,2500,5000,10000,22667}` (milestones outside rotation), returned to Azure with `checkpoint_return.py upload` (or `RETURN_CHECKPOINTS=1` at the end of the job).
+- Logs: `<output_root>/logs/<job name>-<job id>.out`; W&B runs `<id>/<arm>-s<seed>`.
+- Evaluation: `<output_root>/eval/<arm>-s<seed>/` (tier A) and `.../judge/pass-{1,2,3}/`, collected into `results/<arm>-s<seed>/` with `experiments.py collect`.
+
+## Evaluation plan
+
+The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
+Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
+
+## Results
+
+Filled at the results stage.
+
+## Log
+
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.

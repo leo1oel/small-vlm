@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "scope": "CPU-only absence guard, captured native stderr and rejection cases; no transfer or GPU",
+  "source_sha256": "5c59be14a527766b5086ea1d29039c29db206ff01509b5a801522106381af4d0",
+  "cases": [
+    {
+      "case": "native_absent",
+      "accepted_absence": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "case": "silent_absent",
+      "accepted_absence": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "case": "existing",
+      "accepted_absence": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "case": "rpc_failure",
+      "accepted_absence": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "case": "unexpected_output",
+      "accepted_absence": false,
+      "expected": false,
+      "passed": true
+    }
+  ]
+}

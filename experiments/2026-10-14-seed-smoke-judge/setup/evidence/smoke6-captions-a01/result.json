@@ -1,0 +1,15 @@
+{
+  "caption_count": 100,
+  "max_new_tokens": 2048,
+  "mode": "captions",
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/tier-a",
+  "output_sha256": {
+    "capeval-caption-stats.json": "1f4d393b7e858f57efb0d78f81fed53e64b0402ecef0a0df3d1fefbf7468a338",
+    "capeval-captions.json": "78c6e10d1a0e8c1dd7010164e7d4706f49fb91c614ecdffbb63f0846580abbd5",
+    "capeval-captions.metadata.json": "e651a9552045faf9b783c2f4b097fa8c548256f87ce1b263ec7c802882a39629",
+    "capeval-captions.provenance.json": "09a4f054318b11b427f46e16d2f65937f0af2c2420c864a90bbb66b6a6cae455",
+    "timings-captions.tsv": "b926b4607ae48ed34dad3d1175f83b972227d8ab71abd8b677b20cd4e03148e2"
+  },
+  "sdpa_backend": "math",
+  "status": "passed"
+}

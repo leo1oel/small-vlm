@@ -1,0 +1,111 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-phase0-diagnostics/analysis/sma18-collect/scores",
+  "host": "tillicum-login01",
+  "collected": "2026-10-17T05:41:47+00:00",
+  "files": {
+    "env-torch-362042.txt": {
+      "sha256": "7fbc53657b21a0b8a283fc362a22c8ad8196a0d5c83c07bb1d6065701351780d",
+      "bytes": 189
+    },
+    "env-torch-362043.txt": {
+      "sha256": "7fbc53657b21a0b8a283fc362a22c8ad8196a0d5c83c07bb1d6065701351780d",
+      "bytes": 189
+    },
+    "env-torch-362044.txt": {
+      "sha256": "7fbc53657b21a0b8a283fc362a22c8ad8196a0d5c83c07bb1d6065701351780d",
+      "bytes": 189
+    },
+    "env-torch-362045.txt": {
+      "sha256": "7fbc53657b21a0b8a283fc362a22c8ad8196a0d5c83c07bb1d6065701351780d",
+      "bytes": 189
+    },
+    "env-torch-362046.txt": {
+      "sha256": "7fbc53657b21a0b8a283fc362a22c8ad8196a0d5c83c07bb1d6065701351780d",
+      "bytes": 189
+    },
+    "env-torch-362047.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362048.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362049.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362050.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362051.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362052.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362053.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362054.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362055.txt": {
+      "sha256": "064018effb8d9ffd520d14fec95a2886ad7a514bf01d99963fd724183f085407",
+      "bytes": 189
+    },
+    "env-torch-362056.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362057.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362058.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362059.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362060.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362061.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362062.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362063.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362064.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362065.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362564.txt": {
+      "sha256": "e83224108c62ce7d970736773221ab29e38d0ac6cfba4cd8dd62a4d2b59cd0a8",
+      "bytes": 189
+    },
+    "env-torch-362565.txt": {
+      "sha256": "e83224108c62ce7d970736773221ab29e38d0ac6cfba4cd8dd62a4d2b59cd0a8",
+      "bytes": 189
+    }
+  }
+}

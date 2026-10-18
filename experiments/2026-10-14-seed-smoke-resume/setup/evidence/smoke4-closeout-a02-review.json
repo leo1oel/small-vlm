@@ -1,0 +1,24 @@
+{
+  "controller_sha256": "bbfe86e5902f4e3a9e19ca3abd5c357c2dba7ea8350027c059457e94b879c142",
+  "guards": [
+    "new exclusive invocation marker; new output and results clone",
+    "source HEAD and clean immutable launch",
+    "pinned completion, submission, root gate, retry approval and original checker",
+    "all 29 completion artifacts verified including nested prior metadata",
+    "original STOP checks before every command",
+    "original collect and checkpoint_return.py unmodified",
+    "straight200 without optimizer; resumed100+200 with all resume state",
+    "returned file names, sizes and hashes must equal original worker checkpoint inventories",
+    "no native terminal-job polling, retries, deletions, shared-GPU actions, or secret output"
+  ],
+  "limitations": "whole Smoke4 remains running until actual return completion and archived records",
+  "read_only_discovery_errors": [
+    "rg devtools/runner_secrets.py: absent; used existing devtools/secrets.sh via cluster_env.sh",
+    "rg setup/native_smoke4_a02.py: absent; used actual unchanged setup/native_smoke4.py"
+  ],
+  "remote_path": "/tmp/small-vlm-closeout-smoke4-a02.py",
+  "resource": "original runtime Python, streaming uploader max concurrency 1",
+  "reviewed_at": "2026-10-16T17:51:12.432881+00:00",
+  "scope": "PR43 a02 CPU collection and original checkpoint-return only; no training submission",
+  "status": "reviewed"
+}

@@ -1,0 +1,60 @@
+{
+  "eval_dir": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/control-fp32-1024",
+  "measurements": [
+    "capeval"
+  ],
+  "capeval": {
+    "n_images": 300,
+    "n_passes": 3,
+    "draws": 10000,
+    "C": {
+      "mean_over_passes": 41.58592270854215,
+      "per_pass": [
+        43.154,
+        40.0,
+        41.6037
+      ],
+      "pass_spread": 3.1540260608085546,
+      "ci95_two_level": [
+        39.00380296508659,
+        44.13182380636321
+      ]
+    },
+    "P": {
+      "mean_over_passes": 39.60434891328444,
+      "per_pass": [
+        38.1078,
+        41.1293,
+        39.576
+      ],
+      "pass_spread": 3.0215283995473214,
+      "ci95_two_level": [
+        36.73335787415664,
+        42.48264857137083
+      ]
+    },
+    "yes_rate": {
+      "mean_over_passes": 16.453948101124848,
+      "per_pass": [
+        16.445,
+        16.4517,
+        16.4651
+      ],
+      "pass_spread": 0.020046775810225625,
+      "ci95_two_level": [
+        15.275465785820948,
+        17.680735184950485
+      ]
+    },
+    "captions": {
+      "n_captions": 300,
+      "max_new_tokens": 1024,
+      "looping": 42,
+      "looping_rule": "a word 12-gram occurs >= 5 times",
+      "mean_words": 577.2,
+      "at_cap": 60,
+      "at_cap_rule": "re-tokenized caption has >= 1018 tokens",
+      "mean_tokens": 743.7333333333333
+    }
+  }
+}

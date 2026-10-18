@@ -1,0 +1,14 @@
+- model=qwen3-0.6b-siglip2-naflex
+- dataset.batch_token_budget=8000
+- trainer.gradient_accumulation_steps=2
+- trainer.deepspeed=null
+- trainer.max_steps=22667
+- trainer.seed=42
+- dataset.stream_seed_offset=0
+- trainer.save_steps=1000000
+- trainer.milestone_save_steps=[0]
+- trainer.report_to=none
+- trainer.deepspeed=null
+- trainer.run_name=step0-x-sig-portal
+- trainer.output_dir=/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-portal-step0-tests/x-sig-portal
+- model.init_state=/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-portal-step0-tests/portal/x-sig.safetensors

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 from campaign_preflight import _wall_hours, check, job_facts, report
+from worker_preflight import DIRECTORIES
 
 DEVTOOLS = Path(__file__).resolve().parents[1] / "devtools"
 
@@ -86,6 +87,9 @@ def test_job_facts_reads_the_egress_summary_and_node_gres(tmp_path, monkeypatch)
         "azure-blob-egress: unreachable\nazure-openai-egress: skipped (no AZURE_OPENAI_ENDPOINT)\n"
     )
     monkeypatch.setenv("VLM_NODE_GRES", "gpu:h200:8(S:0-1)")
+    for name in DIRECTORIES:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("MSC_CACHE_DIR", str(tmp_path / "msc"))
     job_facts(tmp_path / "out", str(tmp_path), log, "1-00:00:00")
     facts = json.loads((tmp_path / "out/job-facts.json").read_text())
     assert facts["egress"] == {
@@ -95,6 +99,9 @@ def test_job_facts_reads_the_egress_summary_and_node_gres(tmp_path, monkeypatch)
     }
     assert facts["node_gpus"] == 8 and facts["wall_limit"] == "1-00:00:00"
     assert facts["scratch_free_tib"] >= 0
+    assert (
+        list(facts["worker_fs"]) == ["MSC_CACHE_DIR"] and facts["worker_fs"]["MSC_CACHE_DIR"]["ok"]
+    )
 
 
 def _torchrun(env):

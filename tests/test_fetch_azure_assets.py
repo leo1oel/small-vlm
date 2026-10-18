@@ -124,9 +124,18 @@ def test_checkpoint_lands_under_the_profile_layout(
     assert (checkpoint / "model.safetensors").read_bytes() == b"weights"
 
 
-def test_distill_sets_cover_every_pinned_checkpoint() -> None:
+def test_sets_cover_every_pinned_checkpoint() -> None:
     sets = fetch_azure_assets.CHECKPOINT_SETS
-    assert set(sets["distill"]) == set(fetch_azure_assets.CHECKPOINTS)
+    recipes = {
+        "checkpoint",
+        "visual-effect",
+        "visual-credit",
+        "reverse-native",
+        "final-token-kd",
+        "kv-interface",
+    }
+    assert set(sets["distill"]) == {name for key in recipes for name in sets[key]}
+    assert set(sets["distill"]) | set(sets["phase0"]) == set(fetch_azure_assets.CHECKPOINTS)
     assert all(name in fetch_azure_assets.CHECKPOINTS for names in sets.values() for name in names)
 
 
@@ -218,3 +227,23 @@ def test_prepared_dataset_checks_shards_and_indexes_by_size(
     (root / "00001.tar.idx").unlink()
     with pytest.raises(ValueError, match="00001.tar.idx: size 8 does not match 16"):
         fetch_azure_assets.fetch_dataset(container, tmp_path, "prepared")
+
+
+def test_eval_set_checks_every_file_against_its_pinned_sums(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    prefix = f"{fetch_azure_assets.ARTIFACTS_PREFIX}/evalset-test"
+    files = {"manifest.json": b"{}", "00001-a.jpg": b"one", "00002-b.jpg": b"two"}
+    sums = json.dumps({name: sha256(data) for name, data in files.items()}).encode()
+    monkeypatch.setitem(fetch_azure_assets.EVAL_SETS, "test", ("evalset-test", sha256(sums)))
+    blobs = {f"{prefix}/{name}": data for name, data in files.items()}
+    blobs[f"{prefix}/sha256sums.json"] = sums
+    blobs[f"{prefix}/00002-b.jpg"] = b"tampered"
+    container = FakeContainer(blobs)
+
+    with pytest.raises(ValueError, match="00002-b.jpg"):
+        fetch_azure_assets.fetch_eval_set(container, tmp_path, "test")
+    blobs[f"{prefix}/00002-b.jpg"] = b"two"
+    fetch_azure_assets.fetch_eval_set(container, tmp_path, "test")
+    assert (tmp_path / "evalset-test/00002-b.jpg").read_bytes() == b"two"
+    assert "recap256" in fetch_azure_assets.EVAL_SETS

@@ -1,0 +1,43 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-n3-readability-geometry/direct-ce",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T04:27:08+00:00",
+  "files": {
+    "centroid_correct.json.gz": {
+      "sha256": "9dfb511ad8f09dfb358a2b6204e001e0188c79887f91d36b62867b916966cbff",
+      "bytes": 485006
+    },
+    "centroid_probe.json": {
+      "sha256": "7550551a12d188940dba2d0ae5b425e5c30da7f9e19d461326229aac7603a7b4",
+      "bytes": 1090
+    },
+    "env-freeze-361951.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-361952.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-361951.txt": {
+      "sha256": "9c4e39c37f0eddc5eb8208666fb5ec3f8d23a395454b30ad03af781ba7d62e07",
+      "bytes": 189
+    },
+    "env-torch-361952.txt": {
+      "sha256": "9c4e39c37f0eddc5eb8208666fb5ec3f8d23a395454b30ad03af781ba7d62e07",
+      "bytes": 189
+    },
+    "geometry.json": {
+      "sha256": "ef6a14a5fae95ea09347397b3b7a2ecf887404570a65fab79a8e01110f2ebcfd",
+      "bytes": 61366
+    },
+    "recap256.header.json": {
+      "sha256": "3c75e7b8edb85e9e175795e60222cad46309cdfcecd91d1315c05667529e6b54",
+      "bytes": 419
+    },
+    "recap256.jsonl": {
+      "sha256": "1c6548b8676cfe0babfa8b380b921c7da2c2692a7ef051b77c11cd362df9a27f",
+      "bytes": 65691
+    }
+  }
+}

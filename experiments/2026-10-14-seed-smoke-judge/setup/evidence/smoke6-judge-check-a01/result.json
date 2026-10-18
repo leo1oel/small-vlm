@@ -1,0 +1,31 @@
+{
+  "C_spread": 0.0,
+  "mode": "judge-check",
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/judge-check",
+  "output_sha256": {
+    "pass-1/2026-10-14-seed-smoke-judge-smoke.json": "4b2b5a808ee433c5580139513f64c9c9d40da0dc34f1b2e655900d5f84ddf79d",
+    "pass-1/evaluate.jsonl": "c598add6b80232a0437375c81c48f0f9236a1606e7b58483b68b7b678c7f6696",
+    "pass-1/judge_metadata.json": "fd76a62644cdbb0d03f79e0ae2a94d5e0c9fef5a732f9ba5d3deea96c8c5bf1f",
+    "pass-1/metrics.json": "313d436ed049982b524d5602cba384a91ce149bd307c692685f6c24585bfa3dd",
+    "pass-1/per_category.csv": "f68a55d351726ba86a8e6db3d629d7a37fbecf6ef7983f7acb91a6d16d05f219",
+    "pass-1/per_tag.csv": "092d1deead650dfde185ec298a4ffc6b665e450ab549588813ec31d585e2a584",
+    "pass-1/prepared.jsonl": "88ae643628386f66aa674cd84663f4b2841555d7d97f097a310bfd4b9f4c35f1",
+    "pass-1/report.md": "1236d378ab656369de81b899b4ed0a471c4bcbda5eb2a0dfe7cec994b81de8ff",
+    "pass-1/results_summary.json": "f8dc1b31fac7a7d03564e6a6c2114d064f8a9fc3b3637f631b54998594cab119",
+    "pass-1/summary.csv": "3e77eaa7cae8b1a06f628b607aae145b04ae80a16e76f10c26647e9bf06682f9",
+    "pass-1/verdicts.jsonl": "13155c5654ba5ea14db0f25f9296acc0ea6faa7368832d146d75aceda26b3cf4"
+  },
+  "passes": [
+    {
+      "C": 12.5,
+      "P": 3.8462,
+      "images": 5,
+      "items": 208,
+      "pass": 1,
+      "response_models": [
+        "gpt-5.4-2026-03-05"
+      ]
+    }
+  ],
+  "status": "passed"
+}

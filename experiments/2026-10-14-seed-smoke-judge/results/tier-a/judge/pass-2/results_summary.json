@@ -1,0 +1,33 @@
+{
+  "model_id": "2026-10-14-seed-smoke-judge-tier-a",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 26.0399,
+  "P": 6.0178,
+  "per_category": {
+    "People & Activity": {
+      "C": 28.633,
+      "P": 5.0616,
+      "yes1": 37,
+      "no1": 694,
+      "not_mentioned1": 1822,
+      "total1": 2553,
+      "n_images": 48
+    },
+    "Design & Knowledge": {
+      "C": 23.5092,
+      "P": 7.1545,
+      "yes1": 44,
+      "no1": 571,
+      "not_mentioned1": 2001,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 81,
+  "no": 1265,
+  "not_mentioned": 3823,
+  "total": 5169,
+  "n_images": 100,
+  "n_error": 0
+}

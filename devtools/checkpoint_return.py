@@ -45,6 +45,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from api_errors import public_error
 from fetch_azure_assets import CONTAINER, Container, container_from_env, fetch, sha256_file
 
 REPO = Path(__file__).resolve().parents[1]
@@ -273,6 +274,8 @@ def main(argv: list[str] | None = None) -> int:
             fetch_returned(container_from_env(), REPO, args.id, args.dest, args.run, args.file)
     except Exception as error:  # noqa: BLE001  # report without a traceback that could quote the SAS
         print(f"{type(error).__name__}: {redact(str(error))}", file=sys.stderr)
+        # The receipt to quote on a PR: status and classes, none of the SDK's text.
+        print(f"public-error: {json.dumps(public_error(error), sort_keys=True)}", file=sys.stderr)
         return 1
     return 0
 

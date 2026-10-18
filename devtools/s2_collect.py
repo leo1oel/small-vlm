@@ -57,7 +57,15 @@ CAMPAIGN_METRICS = {
     "mmstar": ("average", "MMStar"),
     "pope": ("pope_accuracy", "POPE"),
     "mmvp": ("mmvp_accuracy", "MMVP"),
+    # CV-Bench (tier B of the 2026-10 campaign); its two halves are separate tasks,
+    # and the CVBench column is their mean, as the benchmark reports it.
+    "cv_bench_2d": ("cv_bench_acc", "CVBench_2D"),
+    "cv_bench_3d": ("cv_bench_acc", "CVBench_3D"),
 }
+# The tier-B image conditions (devtools/eval_tier_b.sh): the real image, a gray image of
+# the same size, and another item's image. R0 = intact minus swapped accuracy.
+IMAGE_CONDITIONS = ("intact", "blank", "swapped")
+METRIC_COLUMNS = [col for _, col in CAMPAIGN_METRICS.values()] + ["CVBench"]
 
 # im5: the five VMCBench SOURCE-dataset categories (fine-grained d["category"],
 # NOT VMCBench's coarse general/reason/doc/ocr grouping). item-pooled.
@@ -179,12 +187,19 @@ def compute_im5(results_path: str) -> tuple[float | None, int, int]:
     return ((hit / n) if n else None, n, len(samples))
 
 
-def build_row(result_dir: str, arm: str, step: int, ckpt: str, lmms_eval_pin: str | None) -> dict:
+def build_row(
+    result_dir: str,
+    arm: str,
+    step: int,
+    ckpt: str,
+    lmms_eval_pin: str | None,
+    image_condition: str = "intact",
+) -> dict:
     data, results_path = load_latest_results(result_dir)
     results = data.get("results", {})
     configs = data.get("configs", {})
 
-    row: dict = {"arm": arm, "step": int(step), "ckpt": ckpt}
+    row: dict = {"arm": arm, "step": int(step), "ckpt": ckpt, "image_condition": image_condition}
     # provenance / reproducibility. lmms_eval_version = the INSTALLED framework
     # version (authoritative); fall back to the run's required pin when the package
     # is not importable (e.g. an analysis-only env). eval_code_ref/git_hash are
@@ -203,6 +218,8 @@ def build_row(result_dir: str, arm: str, step: int, ckpt: str, lmms_eval_pin: st
     # campaign metric columns
     for task, (key, col) in CAMPAIGN_METRICS.items():
         row[col] = _metric(results.get(task, {}), key)
+    halves = [row["CVBench_2D"], row["CVBench_3D"]]
+    row["CVBench"] = None if None in halves else sum(halves) / 2
     # VMCBench sub-categories (the vmc_* breakdown behind the S2 VMC headline)
     vmc = results.get("vmcbench", {})
     for sub in ("general", "reason", "doc", "ocr"):
@@ -232,19 +249,56 @@ def build_row(result_dir: str, arm: str, step: int, ckpt: str, lmms_eval_pin: st
     return row
 
 
+def r0_summary(rows: list[dict], arm: str, step: int) -> dict:
+    """Per metric: the accuracy under each image condition, and R0 = intact - swapped
+    (and intact - blank), from the newest row of each condition for this arm and step."""
+    latest: dict[str, dict] = {}
+    for row in rows:
+        if row.get("arm") == arm and int(row.get("step", -1)) == int(step):
+            latest[row.get("image_condition", "intact")] = row
+    out: dict = {"arm": arm, "step": int(step), "conditions": sorted(latest), "metrics": {}}
+    for col in METRIC_COLUMNS:
+        values = {c: latest[c].get(col) for c in IMAGE_CONDITIONS if c in latest}
+        entry: dict = dict(values)
+        intact = values.get("intact")
+        for other, name in (("swapped", "R0"), ("blank", "intact_minus_blank")):
+            if intact is not None and values.get(other) is not None:
+                entry[name] = intact - values[other]
+        out["metrics"][col] = entry
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--result-dir", required=True)
+    ap.add_argument("--result-dir")
     ap.add_argument("--arm", required=True)
     ap.add_argument("--step", required=True)
-    ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--ckpt")
     ap.add_argument(
         "--lmms-eval-pin", default=None, help="expected lmms-eval version (provenance check)"
     )
+    ap.add_argument("--image-condition", choices=IMAGE_CONDITIONS, default="intact")
     ap.add_argument("--append", default=None, help="append the row as JSONL here")
+    ap.add_argument(
+        "--r0-from",
+        help="instead of collecting, summarize this campaign.jsonl's rows of --arm/--step "
+        "across image conditions (R0) into --output",
+    )
+    ap.add_argument("--output", help="where --r0-from writes its JSON")
     args = ap.parse_args()
 
-    row = build_row(args.result_dir, args.arm, args.step, args.ckpt, args.lmms_eval_pin)
+    if args.r0_from:
+        rows = [json.loads(line) for line in Path(args.r0_from).read_text().splitlines() if line]
+        summary = r0_summary(rows, args.arm, int(args.step))
+        print(json.dumps(summary, indent=2))
+        if args.output:
+            Path(args.output).write_text(json.dumps(summary, indent=2) + "\n")
+        return
+    if not args.result_dir or not args.ckpt:
+        ap.error("--result-dir and --ckpt are required unless --r0-from is given")
+    row = build_row(
+        args.result_dir, args.arm, args.step, args.ckpt, args.lmms_eval_pin, args.image_condition
+    )
     print(json.dumps(row, indent=2))
     if args.append:
         Path(args.append).parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-10-14-p0-capeval-rejudge-2048-external-siglip2-2048,Scene & Object,54.6384,70.9308,148,2728,1118,7039
+2026-10-14-p0-capeval-rejudge-2048-external-siglip2-2048,People & Activity,52.6233,67.7477,60,1128,537,3164
+2026-10-14-p0-capeval-rejudge-2048-external-siglip2-2048,Text & Interface,46.0857,61.6785,40,610,379,2146
+2026-10-14-p0-capeval-rejudge-2048-external-siglip2-2048,Design & Knowledge,50.2294,63.9269,52,840,474,2616

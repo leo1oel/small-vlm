@@ -1,0 +1,118 @@
+{
+  "files": [
+    {
+      "original": "completion.json",
+      "original_sha256": "a9977f2496eb42f2fa2617f4e3f3d0aac113c1ddffee084aab3b60326265185d",
+      "stored": "completion.json",
+      "stored_sha256": "a9977f2496eb42f2fa2617f4e3f3d0aac113c1ddffee084aab3b60326265185d",
+      "original_bytes": 3153
+    },
+    {
+      "original": "start.json",
+      "original_sha256": "14e09fa1b2ca32fc34426250f5e188140adbb5ae514a0f5da57a32e0e6974c0d",
+      "stored": "start.json",
+      "stored_sha256": "14e09fa1b2ca32fc34426250f5e188140adbb5ae514a0f5da57a32e0e6974c0d",
+      "original_bytes": 4548
+    },
+    {
+      "original": "runtime.json",
+      "original_sha256": "9c80f9ae7f6bb742c48bd2bb18cb06fe22e89b58b4ed7498ef8c0b6deb8bbf0a",
+      "stored": "runtime.json",
+      "stored_sha256": "9c80f9ae7f6bb742c48bd2bb18cb06fe22e89b58b4ed7498ef8c0b6deb8bbf0a",
+      "original_bytes": 2307
+    },
+    {
+      "original": "hardware.json",
+      "original_sha256": "57430472862720432bb3a24952f0940179ed3d5e50ab11c054027c24177dc4e4",
+      "stored": "hardware.json",
+      "stored_sha256": "57430472862720432bb3a24952f0940179ed3d5e50ab11c054027c24177dc4e4",
+      "original_bytes": 1030
+    },
+    {
+      "original": "data-stage.json",
+      "original_sha256": "dfa3d37ca9c84e9efc0419807082f86fffbf2c9b7841ef5cc33a7cf9a7214874",
+      "stored": "data-stage.json",
+      "stored_sha256": "dfa3d37ca9c84e9efc0419807082f86fffbf2c9b7841ef5cc33a7cf9a7214874",
+      "original_bytes": 1269
+    },
+    {
+      "original": "data-files.json",
+      "original_sha256": "a0ad95a0c57419dc06b310d777105e409e13595b9b070a7f692e691ed3795b5a",
+      "stored": "data-files.json",
+      "stored_sha256": "a0ad95a0c57419dc06b310d777105e409e13595b9b070a7f692e691ed3795b5a",
+      "original_bytes": 582580
+    },
+    {
+      "original": "inputs.json",
+      "original_sha256": "9f88b457d175f92096f41dc19ae48bf392059d34ed931061b1b1cc54329a2a77",
+      "stored": "inputs.json",
+      "stored_sha256": "9f88b457d175f92096f41dc19ae48bf392059d34ed931061b1b1cc54329a2a77",
+      "original_bytes": 762
+    },
+    {
+      "original": "prelaunch-gate.json",
+      "original_sha256": "77ae68da8f95fcc5472b86c82fd65cad59c5c3cede2b2e8e7aa17b2a5553e9a7",
+      "stored": "prelaunch-gate.json",
+      "stored_sha256": "77ae68da8f95fcc5472b86c82fd65cad59c5c3cede2b2e8e7aa17b2a5553e9a7",
+      "original_bytes": 2375
+    },
+    {
+      "original": "kill-request.json",
+      "original_sha256": "4f8bf296194c470e1221cb8261d894879ec9463b7f36ffcf46ca1fcfe6196cf4",
+      "stored": "kill-request.json",
+      "stored_sha256": "4f8bf296194c470e1221cb8261d894879ec9463b7f36ffcf46ca1fcfe6196cf4",
+      "original_bytes": 270
+    },
+    {
+      "original": "training-trace.json",
+      "original_sha256": "819a0e7476746b9618d297caf25fac2f8b314eeb73016dc530cde93fbb267f85",
+      "stored": "training-trace.json",
+      "stored_sha256": "819a0e7476746b9618d297caf25fac2f8b314eeb73016dc530cde93fbb267f85",
+      "original_bytes": 7779
+    },
+    {
+      "original": "training-result.json",
+      "original_sha256": "2e273f355ca0c16682522fabe53668fa1555f6110b620764ec5bdeb3044b607f",
+      "stored": "training-result.json",
+      "stored_sha256": "2e273f355ca0c16682522fabe53668fa1555f6110b620764ec5bdeb3044b607f",
+      "original_bytes": 2525
+    },
+    {
+      "original": "original-training.log",
+      "original_sha256": "78f2941ccf9ad75f8efa5add4ba9245d73dea65a03f15935b2a786960e2340e3",
+      "stored": "original-training.log.gz",
+      "stored_sha256": "ab62065a22e0da385ec25e73b21c74be1a48c95cfd939aab30f253f913891a30",
+      "original_bytes": 20084
+    },
+    {
+      "original": "data-stage.log",
+      "original_sha256": "0b86d324c649708cbe928a0f759064302ae3ab7be2db66e9a535d525a66bfaf7",
+      "stored": "data-stage.log.gz",
+      "stored_sha256": "2f0e45d342ee79ab11b09e05c3927788ce42008b5ed4ed9dff8eaab5422bfa2b",
+      "original_bytes": 9861
+    },
+    {
+      "original": "hardware.log",
+      "original_sha256": "67bf994607c7dc69a8f3b4de3dd53b28f2cf6535da06e849d147d1a7bae9723a",
+      "stored": "hardware.log.gz",
+      "stored_sha256": "80ff0d9c54302c1add889de6d2b4035b445dd7a2c7c7321210fdcb0b484d7833",
+      "original_bytes": 37
+    },
+    {
+      "original": "inputs.log",
+      "original_sha256": "67bf994607c7dc69a8f3b4de3dd53b28f2cf6535da06e849d147d1a7bae9723a",
+      "stored": "inputs.log.gz",
+      "stored_sha256": "80ff0d9c54302c1add889de6d2b4035b445dd7a2c7c7321210fdcb0b484d7833",
+      "original_bytes": 37
+    },
+    {
+      "original": "runtime-stage.log",
+      "original_sha256": "e6cc8b29aeb54135e4006d335893d40e2318858e4ae3c35149056dff3e55e26e",
+      "stored": "runtime-stage.log.gz",
+      "stored_sha256": "f6fa9a7c45b66e58b3af99a66bda6c6a492dd9aeac59bebcd4e08434440cab99",
+      "original_bytes": 3850
+    }
+  ],
+  "all_remote_completion_artifacts_verified": true,
+  "scope": "flat public worker artifacts archived; prior-run-metadata preserved on NAS and its hashes verified"
+}

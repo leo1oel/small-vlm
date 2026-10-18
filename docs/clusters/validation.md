@@ -68,12 +68,12 @@ Values come from the trainer's console records (four significant digits), as the
 
 **Recorded Tillicum runs** (`devtools/replay_reference/control-fp32-300.json`):
 
-| Shape     | Runs                                                                                                                                                                                                                          | Reference |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 4xgpu-ga2 | jobs 354162, 354163 and 354177 (levers off, today's `trainer.throughput_levers=false`) and 354164 (default levers), 4xH200, 2026-10-10: the validation runs of [training-throughput.md](../training-throughput.md#validation) | 354164    |
-| 1xgpu-ga8 | jobs 360986 (at `acfb51d`) and 360987 (at this branch on `main` `bef9607`), 1xH200, 2026-10-14; bitwise identical in every logged loss and grad norm, so the shape takes the 4xgpu-ga2 band (`band_from`)                     | 360986    |
+| Shape     | Runs                                                                                                                                                                                                                                                                                   | Reference |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 4xgpu-ga2 | jobs 354162, 354163 and 354177 (levers off, today's `trainer.throughput_levers=false`) and 354164 (default levers), 4xH200, 2026-10-10: the validation runs of [training-throughput.md](../training-throughput.md#validation); job 361023 at `main` on 2026-10-14, identical to 354164 | 354164    |
+| 1xgpu-ga8 | jobs 360986 (at `acfb51d`) and 360987 (at this branch on `main` `bef9607`), 1xH200, 2026-10-14; bitwise identical in every logged loss and grad norm, so the shape takes the 4xgpu-ga2 band (`band_from`)                                                                              | 360986    |
 
-The 4-GPU runs were made on the throughput-lever branch (`afcc263`), whose Stage-2 computation is the one on `main`: later commits on that path changed formatting, typing, launchers, logging and an opt-in attention gate that defaults off, so a replay at `main` should reproduce them.
+The 4-GPU runs were made on the throughput-lever branch (`afcc263`), whose Stage-2 computation is the one on `main`: later commits on that path changed formatting, typing, launchers, logging and an opt-in attention gate that defaults off, and a replay at `main` reproduces them (job 361023, below).
 Tillicum's 1-GPU replays are deterministic, identical to the last bit across two jobs and two commits, so their own spread is zero and the 1-GPU shape is judged by the 4-GPU band, Stage-2's measured run-to-run noise.
 Each recorded run, compared with the others, passes the rule, which is how the band was chosen: three levers-off runs alone give a 0.0138% moving-average band that the accepted default-lever run exceeds against one of them (0.0255%).
 `compare_replay_curves.py record <train.log> --shape <shape> --name <name> [--band] [--reference]` adds a run to the reference file, which is how these were recorded.
@@ -102,3 +102,24 @@ Results land in `$VLM_RUNS_ROOT/streaming-sources/<job>/` (`azure.jsonl`, `hf.js
 
 The verdict applies the design's rule: Hugging Face streaming is acceptable for training only if one rank sustains at least twice what it consumes (38 samples/s per GPU for the 0.6B default-lever run, `--consumption`) with no HTTP 429, and resume is exact.
 Otherwise the data come from Azure, staged once as our WebDataset ([data.md](data.md#campaign-datasets)), streamed or downloaded.
+
+## Tillicum's own results
+
+Run on 2026-10-14 at this repository's `main`, as the reference an external cluster's numbers sit beside.
+
+**Facts** (job 361022, `gpu-h200`): every assumption holds: NVIDIA H200 with 143,771 MiB, 8 GPUs per node, 18 active NVLink links per GPU, eight 400 Gb/s NDR InfiniBand ports per node, the partition unlimited with the `normal` QoS at 24 hours, and 258 TB free under `/gpfs/scrubbed`.
+
+**Replay**: the 4-GPU replay at `main` (job 361023, 3 minutes in all) logged the same loss, grad norm and token count at every step as the recorded reference run 354164 from four days earlier, so it passes with every metric at 0, and the two 1-GPU replays (jobs 360986 and 360987) were identical to each other in full precision.
+
+**Data sources** (job 361016, one rank on 8 CPUs of a `gpu-h200` node, 1 GbE):
+
+| Step         | Result                                                                                                                                                                                                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `azure`      | 372 samples/s per rank after a 4-minute warm-up at 59 MB/s (job 361086), as [data.md](data.md#streaming-or-downloading) measured; the same step in job 361016 stopped after a minute on `Unexpected end of tar file` for shard 22, whose Azure copy matches its manifest, so a read failed transiently |
+| `throughput` | 1,583 samples/s per rank after the first 2 minutes (49 KB of image and caption per sample, 78 MB/s, two thirds of the 1 GbE link), 42 times what a 0.6B rank consumes; 2,098 Hub requests in those 6 minutes (about 350 a minute), no HTTP 429                                                         |
+| `resume`     | not exact: without `.shuffle()` 99.84% of the 5,000 resumed samples match the uninterrupted run, with `.shuffle()` only 37-38%; none repeats the first half                                                                                                                                            |
+| `split`      | 943 files divide by none of 4, 8 or 16 ranks, so rank 0 is given all 943 and keeps one sample in N: 305, 542 and 1,104 KB downloaded per kept sample at 4, 8 and 16 ranks, against 50 KB of payload                                                                                                    |
+
+So Hugging Face streaming fails the rule on resume alone, as the design expected: a requeued job would not see the samples an uninterrupted one sees.
+Its request rate is the other risk: one rank's 350 requests a minute are about 1,750 per 5-minute window, against Hugging Face's 3,000 for anonymous clients per IP, so a node of ranks sharing one address would be throttled.
+The campaign stages its data to Azure instead ([data.md](data.md#campaign-datasets)).

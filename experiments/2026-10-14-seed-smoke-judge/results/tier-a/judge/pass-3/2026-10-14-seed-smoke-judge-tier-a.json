@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "C": 24.26,
+    "P": 6.4593,
+    "yes1": 81,
+    "no1": 1173,
+    "not_mentioned1": 3915,
+    "total1": 5169,
+    "n_images": 100
+  },
+  "per_category": {
+    "People & Activity": {
+      "C": 28.5546,
+      "P": 5.3498,
+      "yes1": 39,
+      "no1": 690,
+      "not_mentioned1": 1824,
+      "total1": 2553,
+      "n_images": 48
+    },
+    "Design & Knowledge": {
+      "C": 20.0688,
+      "P": 8.0,
+      "yes1": 42,
+      "no1": 483,
+      "not_mentioned1": 2091,
+      "total1": 2616,
+      "n_images": 52
+    }
+  }
+}

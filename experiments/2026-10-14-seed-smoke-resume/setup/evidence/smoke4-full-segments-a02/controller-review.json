@@ -1,0 +1,24 @@
+{
+  "schema": "small-vlm-smoke4-controller-review/v1",
+  "reviewed_at_utc": "2026-10-16T09:53:24.500883+00:00",
+  "reviewer": "seed root",
+  "status": "reviewed",
+  "scope": "new a02 straight200 and resumed-first100 controllers only",
+  "launch_commit": "66f28f1b422a778b33faa98cfbe104203faf7d62",
+  "predecessor_job": "22e465e5cd6a3489",
+  "predecessor_completion_sha256": "3da93c82b7a5b9ddb1f789c341c39d0e397a8266de1ae255d54c6cf1c34d008f",
+  "predecessor_result_sha256": "968887ad1b515f93cd2d1d4292ebfe76fcce7afc5acbfec1f87d5d5466c5aeaa",
+  "checks": [
+    "entire a01 templates read; old a01 controllers are not invoked",
+    "a02 diff reviewed; only attempt/source paths, actual predecessor identities/hashes, existing retry audit and original STOP binding added",
+    "AST equality of require/sha/read/git/frozen/upstream_evidence/exact_worker_gate/create_json/main to original templates",
+    "original exact worker gate and full checkpoint8 hashing remain required before native submission",
+    "original four H100s, one node,32CPU,512000MiB,GA2,8000tokens,seed42,22667 horizon and 1800s training limit unchanged",
+    "straight200 and resumed-first100 outputs/receipts are disjoint and both actual predecessor checks passed",
+    "no scientific threshold/checker/trainer/launcher/stager changes"
+  ],
+  "controllers": {
+    "small-vlm-submit-smoke4-straight-a02.py": "a9e6a516a5f9f73f615cd8749f73a17d739aa8c3a6e28eaab094366a4af04aaf",
+    "small-vlm-submit-smoke4-resumed-first-a02.py": "81d8bef99ceab94a3258662b4ae72f221d4659fe14af92fa5a6bfe312dfd61fe"
+  }
+}

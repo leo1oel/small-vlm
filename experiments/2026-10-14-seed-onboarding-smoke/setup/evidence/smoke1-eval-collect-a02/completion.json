@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "completed_at_utc": "2026-10-15T17:44:09Z",
+  "collected_manifest": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr40-a02/experiments/2026-10-14-seed-onboarding-smoke/results/control/collected.json",
+  "collected_sha256": "6ce23c2ed4f9b3ca4242b0e3098b0877832ddd34d4e9cb3ec596b4fb06b06645",
+  "judge_completion_sha256": "27b131554f6067991cc2cecf5ea7e3f9ba8558c164e78ae852d818520d0be07f"
+}

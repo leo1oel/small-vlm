@@ -8,6 +8,9 @@ idempotent comments) without the network or an API key.
 import importlib.util
 import io
 import json
+import os
+import re
+import subprocess
 import sys
 import urllib.error
 from pathlib import Path
@@ -48,6 +51,8 @@ class FakeLinear:
         self.headers: list[dict[str, str]] = []
         self.fail: Exception | None = None
         self.uploads: list[tuple[str, bytes, dict[str, str]]] = []
+        self.views: list[tuple[str, str]] = []
+        self.view_filters: list[dict[str, Any]] = []
 
     def add(self, number: int, state: str = "Todo", **extra: Any) -> dict[str, Any]:
         issue = {
@@ -126,6 +131,20 @@ class FakeLinear:
             label_id = f"l-{spec['name'].replace(':', '-')}"
             self.labels[label_id] = spec["name"]
             data = {"issueLabelCreate": {"issueLabel": {"id": label_id, "name": spec["name"]}}}
+        elif "customViews(" in query:
+            nodes = [{"name": n, "slugId": v, "team": {"id": "team-1"}} for n, v in self.views]
+            data = {"customViews": {"nodes": nodes}}
+        elif "customViewCreate" in query:
+            spec = var["input"]
+            assert spec["teamId"] == "team-1" and spec["shared"] is True
+            self.views.append((spec["name"], f"view-{len(self.views)}"))
+            self.view_filters.append(spec["filterData"])
+            data = {"customViewCreate": {"customView": {"slugId": self.views[-1][1]}}}
+        elif "issueRemoveLabel" in query:
+            issue = self._find(var["id"])
+            assert issue is not None
+            issue["labels"].remove(self.labels[var["label"]])
+            data = {"issueRemoveLabel": {"success": True}}
         elif "issueAddLabel" in query:
             issue = self._find(var["id"])
             assert issue is not None
@@ -884,3 +903,470 @@ def test_links_added_after_the_done_comment_get_a_comment_of_their_own(tmp_path,
     assert comment.startswith(linear_api.MARKER) and "W&B: group" in comment
     assert "done:" not in comment and comment.count("![") == 2
     assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+
+
+# --- the TL;DR block, needs-decision, and stale copies ------------------------------------
+
+
+def _results_spec(exp_id: str, **extra: str) -> str:
+    return _spec_text(
+        exp_id,
+        status="results",
+        pr=PR,
+        linear="SMA-1",
+        branch=f"exp/sma-1-{exp_id}",
+        commit="abc1234",
+        cluster="tillicum",
+        jobs="[{id: 11}]",
+        result="Yes, by 3 points.",
+        **extra,
+    )
+
+
+def test_a_stale_proposed_copy_never_reposts_over_a_newer_stage(tmp_path, client, server, capsys):
+    # SMA-47: after the results comment, a sync from an old copy of the spec re-sent the
+    # proposed comment (and would move the issue back to Todo), burying the result.
+    issue = server.add(1, state="In Review", labels=["experiment"])
+    issue["comments"] = [
+        f"{linear_api.MARKER}\n\nproposed: spec x, PR {PR}. Runner seed runs it from the PR.",
+        f"{linear_api.MARKER}\n\nresults: Yes, by 3 points.\n\nResults section: x",
+    ]
+    exp_id = "2026-10-11-a"
+    root = _tree(
+        tmp_path,
+        {exp_id: _spec_text(exp_id, pr=PR, linear="SMA-1", branch=f"exp/sma-1-{exp_id}")},
+    )
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+    assert server.issues["SMA-1"]["state"] == "In Review"
+    assert len(server.issues["SMA-1"]["comments"]) == 2
+    assert "already has the results comment" in capsys.readouterr().err
+    assert not server.mutations("issueUpdate")
+
+
+def test_main_copy_without_a_pr_is_behind_an_issue_with_the_proposed_comment(
+    tmp_path, client, server
+):
+    description = f"{linear_api.MARKER}\n\nExperiment `x`: q?"
+    issue = server.add(1, state="Todo", labels=["experiment"], description=description)
+    issue["comments"] = [f"{linear_api.MARKER}\n\nproposed: spec x, PR {PR}."]
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _spec_text(exp_id, linear="SMA-1")})
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+    assert server.issues["SMA-1"]["description"] == description
+
+
+def test_sync_keeps_one_tldr_block_on_top_and_rewrites_it_in_place(tmp_path, client, server):
+    rest = "Experiment `x`: q?\n\n## Design\n\n| a | b |\n| -- | -- |\n| 1 | 2 |\n\n---\n\nafter"
+    server.add(
+        1, state="Running", labels=["experiment"], description=f"{linear_api.MARKER}\n\n{rest}"
+    )
+    exp_id = "2026-10-11-a"
+    path = tmp_path / "repo" / "experiments" / exp_id / "README.md"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id)})
+
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client)
+    assert changes[:2] == ["SMA-1: Running -> In Review", "SMA-1: TL;DR updated"]
+    description = server.issues["SMA-1"]["description"]
+    head, block_end, tail = description.partition("\n---\n")
+    assert head.startswith(f"{linear_api.MARKER}\n\n**TL;DR**\n\n- **Status:** results in")
+    assert "waiting for review (PR #7)" in head
+    assert "- **Question:** Does the test pass?" in head
+    assert "- **Answer:** Yes, by 3 points." in head  # the result line until tldr is filled
+    assert "- **Meaning:** not written yet" in head and "- **Needs you:** none" in head
+    assert tail.strip() == rest  # everything below the block is left as it was
+
+    text = path.read_text().replace(
+        "result:", "tldr: {answer: 'Yes: +3.0 points [1.2, 4.8].', meaning: 'Use it.'}\nresult:", 1
+    )
+    path.write_text(text)
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == ["SMA-1: TL;DR updated"]
+    description = server.issues["SMA-1"]["description"]
+    assert description.count("TL;DR") == 1
+    assert "- **Answer:** Yes: +3.0 points [1.2, 4.8]." in description
+    assert description.endswith(rest)
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []  # idempotent
+
+    # Linear re-renders the Markdown it stores; an escaped copy of the same block is current.
+    server.issues["SMA-1"]["description"] = description.replace("[1.2", "\\[1.2").replace(
+        "**TL;DR**", "\\*\\*TL;DR\\*\\*"
+    )
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+
+
+def test_needs_decision_labels_the_issue_and_keeps_one_view(tmp_path, client, server):
+    server.add(1, state="In Review", labels=["experiment"], description=linear_api.MARKER)
+    exp_id = "2026-10-11-a"
+    path = tmp_path / "repo" / "experiments" / exp_id / "README.md"
+    decision = "tldr: {needs_decision: 'Include X-sig in the PT1 full runs?'}\nresult:"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id).replace("result:", decision, 1)})
+
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client)
+    assert "SMA-1: labeled needs-decision" in changes
+    assert "needs-decision" in server.issues["SMA-1"]["labels"]
+    assert (
+        "- **Needs you:** Include X-sig in the PT1 full runs?"
+        in server.issues["SMA-1"]["description"]
+    )
+    assert server.views == [("Needs decision", "view-0")]
+    assert server.view_filters == [{"labels": {"name": {"eq": "needs-decision"}}}]
+    assert experiments.sync(root, sacct=_no_slurm, linear=client) == []
+
+    path.write_text(path.read_text().replace(decision, "result:"))
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client)
+    assert changes == ["SMA-1: TL;DR updated", "SMA-1: removed needs-decision"]
+    assert "needs-decision" not in server.issues["SMA-1"]["labels"]
+    assert len(server.views) == 1
+
+
+def test_tldr_never_marks_a_captains_unadopted_description(tmp_path, client, server, capsys):
+    server.add(1, state="In Review", labels=["experiment"], description="captain's words")
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id)})
+    experiments.sync(root, sacct=_no_slurm, linear=client)
+    assert server.issues["SMA-1"]["description"] == "captain's words"
+    assert "not adopted yet" in capsys.readouterr().err
+
+
+def test_adopting_again_keeps_the_tldr_block(client, server):
+    block = "**TL;DR** · running\n\n- **Question:** q\n\n---"
+    description = (
+        f"{linear_api.MARKER}\n\n{block}\n\n{experiments.ORIGINAL_HEADING}\n\nDo X.\n\n"
+        f"{experiments.PLAN_HEADING}\n\nold plan"
+    )
+    server.add(12, description=description)
+    experiments.adopt(client, "SMA-12", plan="new plan")
+    new = server.issues["SMA-12"]["description"]
+    assert new.startswith(f"{linear_api.MARKER}\n\n{block}\n\n{experiments.ORIGINAL_HEADING}")
+    assert new.endswith("new plan") and "Do X." in new
+
+
+def test_sync_only_touches_the_named_experiments(tmp_path, client, server):
+    for n in (1, 2):
+        server.add(n, state="Running", labels=["experiment"])
+    root = _tree(
+        tmp_path,
+        {
+            "2026-10-11-a": _results_spec("2026-10-11-a"),
+            "2026-10-11-b": _results_spec("2026-10-11-b").replace("SMA-1", "SMA-2"),
+        },
+    )
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client, only=["SMA-2"])
+    assert changes and all(c.startswith("SMA-2") for c in changes)
+    assert server.issues["SMA-1"]["state"] == "Running"
+
+
+@pytest.mark.parametrize(
+    "tldr, ok",
+    [
+        ("{question: q, answer: a, meaning: m, needs_decision: ''}", True),
+        ("{answer: a, verdict: b}", False),
+        ("[a, b]", False),
+        ("{answer: [a]}", False),
+        ("{progress: p, eta: tomorrow, setup: {Model: Qwen3-0.6B, Steps: 22667}}", True),
+        ("{setup: [Model, Steps]}", False),
+        ("{setup: {Arms: [a, b]}}", False),
+    ],
+)
+def test_validate_checks_the_tldr_block(tldr, ok):
+    spec = experiments.parse_spec(
+        "experiments/2026-10-11-a/README.md", _spec_text("2026-10-11-a", tldr=tldr)
+    )
+    problems = [p for p in experiments.validate(spec) if p.startswith("tldr")]
+    assert (problems == []) is ok
+
+
+def test_the_tldr_shows_status_with_job_counts_eta_and_a_setup_table(tmp_path, client, server):
+    description = (
+        f"{linear_api.MARKER}\n\nExperiment `2026-10-11-a`: q?\n\n"
+        "Spec and record: `experiments/2026-10-11-a/README.md` (pushed with the PR)\n"
+        "PR: not open yet\n\n## Design\n\nPR: this line is the captain's and stays."
+    )
+    server.add(1, state="Running", labels=["experiment"], description=description)
+    exp_id = "2026-10-11-a"
+    tldr = (
+        "tldr:\n  eta: about 6 h\n  setup:\n    Model: Qwen3-0.6B, fully trainable\n"
+        "    Steps x batch: 22,667 x 64k tokens\n    Seeds: '42, 43'\n"
+    )
+    root = _tree(
+        tmp_path,
+        {
+            exp_id: _spec_text(
+                exp_id,
+                status="running",
+                pr=PR,
+                linear="SMA-1",
+                branch=f"exp/sma-1-{exp_id}",
+                commit="abc1234",
+                cluster="tillicum",
+                jobs="[{id: 11}, {id: 12}, {id: 13}, {id: 14}]",
+            ).replace("---\n\n#", f"{tldr}---\n\n#", 1)
+        },
+    )
+    states = {11: "COMPLETED", 12: "RUNNING", 13: "PENDING", 14: "FAILED"}
+    experiments.sync(root, sacct=lambda ids: states, linear=client)
+    text = server.issues["SMA-1"]["description"]
+    assert (
+        "- **Status:** running on tillicum: 1 of 4 jobs done, 2 running or queued, 1 failed; "
+        "ETA about 6 h"
+    ) in text
+    assert "| Setup | |\n| --- | --- |\n| Model | Qwen3-0.6B, fully trainable |" in text
+    assert "| Steps x batch | 22,667 x 64k tokens |\n| Seeds | 42, 43 |\n\n---" in text
+    # The record and PR lines catch up with the open PR; text elsewhere is left alone.
+    assert f"Spec and record: https://github.com/leo1oel/small-vlm/blob/exp/sma-1-{exp_id}/" in text
+    assert f"\nPR: {PR}\n" in text and "not open yet" not in text
+    assert text.endswith("PR: this line is the captain's and stays.")
+
+    # Linear stores bare URLs as [url](<url>); that is not a change to rewrite.
+    linked = re.sub(r"(https://\S+)", r"[\1](<\1>)", text)
+    server.issues["SMA-1"]["description"] = linked
+    assert experiments.sync(root, sacct=lambda ids: states, linear=client) == []
+
+    states[12] = states[13] = "COMPLETED"
+    assert experiments.sync(root, sacct=lambda ids: states, linear=client) == [
+        "SMA-1: TL;DR updated"
+    ]
+    assert "3 of 4 jobs done, 1 failed; ETA" in server.issues["SMA-1"]["description"]
+    assert experiments.sync(root, sacct=lambda ids: states, linear=client) == []
+
+
+def test_another_runners_running_spec_shows_its_own_progress(tmp_path, client, server, monkeypatch):
+    server.add(
+        2, state="Running", labels=["experiment", "runner:seed"], description=linear_api.MARKER
+    )
+    spec = _branch_spec(
+        "2026-10-11-run",
+        status="running",
+        runner="seed",
+        cluster="merlin",
+        linear="SMA-2",
+        pr=PR,
+        branch="exp/sma-2-2026-10-11-run",
+        commit="abc1234",
+        jobs="[{id: 11}, {id: a1b2}]",
+        tldr="{progress: 'training done; judging 3 of 10 arms'}",
+    )
+    monkeypatch.setattr(experiments, "branch_specs", lambda root: [spec])
+    root = _tree(tmp_path, {})
+    experiments.sync(root, sacct=lambda ids: {11: "RUNNING"}, linear=client, branches=True)
+    assert (
+        "- **Status:** running on merlin: training done; judging 3 of 10 arms\n"
+        in server.issues["SMA-2"]["description"]
+    )
+
+
+def _running(jobs: str, **extra: str) -> Any:
+    text = _spec_text(
+        "2026-10-11-run", status="running", cluster="merlin", runner="seed", jobs=jobs, **extra
+    )
+    return experiments.parse_spec("experiments/2026-10-11-run/README.md", text)
+
+
+def test_status_line_does_not_count_smoke_and_preparation_jobs_as_the_run():
+    spec = _running(
+        "[{id: a1, arm: n2a-s42, kind: smoke-judge}, {id: a2, arm: n2a-s42, kind: init},"
+        " {id: a3, arm: assembly-s42, kind: cpu-assembly}]",
+        gpu_budget="4 jobs x 4 GPUs x about 0.4 h",
+        tldr="{progress: 'smoke passed; formal runs paused by the runner'}",
+    )
+    assert experiments.status_line(spec) == (
+        "approved, preparing on merlin: formal runs 0 of 4 submitted "
+        "(plus 1 smoke and 2 preparation jobs); smoke passed; formal runs paused by the runner"
+    )
+    # Without a planned count in gpu_budget the line still says no formal run is in.
+    spec.meta.pop("gpu_budget")
+    assert experiments.status_line(spec).startswith(
+        "approved, preparing on merlin: no formal runs submitted yet (plus 1 smoke"
+    )
+
+
+def test_status_line_leads_with_formal_runs_and_their_slurm_states():
+    spec = _running(
+        "[{id: 11, kind: train}, {id: 12, kind: train}, {id: 13, kind: eval},"
+        " {id: 14, kind: judge}, {id: 15, kind: smoke}]",
+        gpu_budget="2 jobs x 4 GPUs",
+    )
+    assert experiments.status_line(spec) == (
+        "running on merlin: formal runs 2 of 2 submitted (plus 1 smoke and 2 evaluation jobs)"
+    )
+    states = {11: "COMPLETED", 12: "RUNNING", 13: "PENDING"}
+    assert experiments.status_line(spec, states) == (
+        "running on merlin: formal runs 1 of 2 done, 1 running or queued "
+        "(plus 1 smoke and 2 evaluation jobs)"
+    )
+
+
+def test_status_line_without_job_kinds_keeps_the_plain_job_count():
+    spec = _running("[{id: 11}, {id: 12}]", tldr="{progress: 'training 1 of 2 done'}")
+    assert experiments.status_line(spec) == "running on merlin: training 1 of 2 done"
+    spec.meta["tldr"] = {}
+    assert experiments.status_line(spec, {11: "COMPLETED"}) == "running on merlin: 1 of 2 jobs done"
+    # In a spec that records kinds, an entry without one counts as a formal run.
+    spec.meta["jobs"] = [{"id": 11}, {"id": 12, "kind": "smoke"}]
+    assert experiments.status_line(spec) == (
+        "running on merlin: formal runs 1 submitted (plus 1 smoke job)"
+    )
+
+
+def test_smoke_jobs_alone_neither_start_nor_finish_the_run():
+    smoke = "[{id: 11, kind: smoke}, {id: 12, kind: init}]"
+    done = {11: "COMPLETED", 12: "COMPLETED"}
+    approved = experiments.parse_spec(
+        "experiments/2026-10-11-run/README.md",
+        _spec_text("2026-10-11-run", status="approved", jobs=smoke),
+    )
+    assert experiments.next_status(approved, done) == "approved"
+    assert experiments.next_status(_running(smoke), done) == "running"
+    formal = _running("[{id: 11, kind: smoke}, {id: 13, kind: train}]")
+    assert experiments.next_status(formal, {**done, 13: "RUNNING"}) == "running"
+    assert experiments.next_status(formal, {**done, 13: "COMPLETED"}) == "results"
+    approved.meta["jobs"] = formal.meta["jobs"]
+    assert experiments.next_status(approved, {13: "PENDING"}) == "running"
+
+
+def test_formal_runs_moved_to_the_log_still_count_as_done():
+    # SMA-22 on seed's branch: the four finished trainings left `jobs:` for the Log, and
+    # only the formal judges that read their checkpoints stay listed.
+    spec = _running(
+        "[{id: 3ebfd1386290c638, arm: n2a-s42, kind: judge},"
+        " {id: 5c4683c83001ccb9, arm: n2a-s43, kind: judge},"
+        " {id: 27d30acbb2cba6c6, arm: n2b-s42, kind: judge},"
+        " {id: c50b08afd19cb626, arm: n2b-s43, kind: judge}]",
+        gpu_budget="4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs",
+        tldr="{progress: 'four 2000-step trainings and 12 judge passes collected'}",
+    )
+    assert experiments.status_line(spec) == (
+        "running on merlin: formal runs 4 of 4 done (plus 4 evaluation jobs); "
+        "four 2000-step trainings and 12 judge passes collected"
+    )
+    spec.meta.pop("gpu_budget")
+    assert experiments.status_line(spec).startswith("running on merlin: formal runs done (plus 4")
+    # On Slurm the same record finishes the run once its evaluation jobs complete.
+    slurm = _running("[{id: 21, kind: judge}, {id: 22, kind: eval-scores}]")
+    assert experiments.next_status(slurm, {21: "COMPLETED", 22: "RUNNING"}) == "running"
+    assert experiments.next_status(slurm, {21: "COMPLETED", 22: "COMPLETED"}) == "results"
+    # Before approval, evaluation jobs alone are no formal run.
+    approved = experiments.parse_spec(
+        spec.path, spec.text.replace("status: running", "status: approved")
+    )
+    assert experiments.status_line(approved).startswith("approved, preparing on merlin")
+
+
+def test_seed_job_kinds_group_into_formal_evaluation_and_smoke():
+    # SMA-10 on seed's branch: judge-recovery and eval-scores are evaluation, train formal.
+    spec = _running(
+        "[{id: 48cdcb96916d893c, arm: x-dist-s42, kind: judge-recovery},"
+        " {id: 8013b505535c99cc, arm: x-none-s42, kind: judge},"
+        " {id: d19dead62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval},"
+        " {id: 9de39791c30eaa7b, arm: x-dist-s42, kind: eval-scores},"
+        " {id: 536a725c5ea5de57, arm: x-dist-s42, kind: eval-captions},"
+        " {id: 69f17e0385cc6aec, arm: x-dist-s42, kind: train},"
+        " {id: 0b5d21e3cd5c1494, arm: x-dist-s43, kind: train},"
+        " {id: 1397f86707a79cf7, arm: n2a-s42, kind: smoke-judge},"
+        " {id: ec7e6722b31099e4, arm: assembly-s42, kind: cpu-assembly}]",
+        gpu_budget="10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h",
+    )
+    groups = experiments.grouped_jobs(spec)
+    assert groups is not None
+    assert {g: len(jobs) for g, jobs in groups.items()} == {
+        "formal": 2,
+        "smoke": 1,
+        "prep": 1,
+        "eval": 5,
+    }
+    assert experiments.status_line(spec) == (
+        "running on merlin: formal runs 2 of 10 submitted "
+        "(plus 1 smoke, 1 preparation and 5 evaluation jobs)"
+    )
+
+
+# --- results -> done once the PR merged ---------------------------------------------------
+
+
+def _merged(state: str) -> Any:
+    return lambda url: {"labels": ["experiment", "exp:results"], "head": HEAD, "state": state}
+
+
+def test_sync_marks_merged_results_done_for_every_runner(tmp_path, client, server):
+    # SMA-11 (tillicum) and SMA-47 (seed) kept "results in, waiting for review" on main
+    # after their PRs merged, and the issue never got the record-on-main comment.
+    server.add(1, state="Done", labels=["experiment"], description=f"{linear_api.MARKER}\n\nx")
+    server.add(2, state="In Review", labels=["experiment", "runner:seed"])
+    seed = _results_spec("2026-10-11-b", runner="seed")
+    root = _tree(
+        tmp_path,
+        {
+            "2026-10-11-a": _results_spec("2026-10-11-a"),
+            "2026-10-11-b": seed.replace("linear: SMA-1", "linear: SMA-2"),
+        },
+    )
+
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client, github=_merged("MERGED"))
+
+    assert changes == [
+        "2026-10-11-a: results -> done (PR #7 merged)",
+        "2026-10-11-b: results -> done (PR #7 merged)",
+        "SMA-1: TL;DR updated",
+        "SMA-1: commented done",
+        "SMA-2: In Review -> Done",
+        "SMA-2: commented done",
+    ]
+    assert _meta(root, "2026-10-11-a")["status"] == "done"
+    assert _meta(root, "2026-10-11-b")["status"] == "done"
+    assert "- **Status:** done; the record is on main" in server.issues["SMA-1"]["description"]
+    done = server.issues["SMA-2"]["comments"][-1]
+    assert done.startswith(linear_api.MARKER) and "done: Yes, by 3 points." in done
+    assert "/blob/main/experiments/2026-10-11-b/README.md" in done
+    assert experiments.sync(root, sacct=_no_slurm, linear=client, github=_merged("MERGED")) == []
+
+
+def test_an_open_or_unmerged_results_pr_stays_in_review(tmp_path):
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id)})
+    for state in ("OPEN", "CLOSED"):
+        assert experiments.sync(root, sacct=_no_slurm, github=_merged(state)) == []
+        assert _meta(root, exp_id)["status"] == "results"
+
+
+def _git_repo(root: Path) -> None:
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t"}
+    env |= {
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@t",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+    }
+    for args in (
+        ["init", "-q", "-b", "main"],
+        ["add", "-A"],
+        ["commit", "-q", "-m", "results"],
+        ["update-ref", "refs/remotes/origin/main", "HEAD"],
+    ):
+        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, env=env)
+
+
+def test_a_replacement_pr_that_put_the_results_on_main_marks_it_done(
+    tmp_path, client, server, monkeypatch
+):
+    # SMA-47's PR #40 was closed when #64 squashed its branch into main with the
+    # conflicts resolved; the spec still names #40.
+    server.add(1, state="Done", labels=["experiment", "runner:seed"])
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id, runner="seed")})
+    _git_repo(root)
+    # The runner's unmerged branch copy, still at results, does not win over main's done.
+    branch = experiments.parse_spec(
+        f"experiments/{exp_id}/README.md",
+        _results_spec(exp_id, runner="seed"),
+        source=f"origin/exp/sma-1-{exp_id}",
+    )
+    monkeypatch.setattr(experiments, "branch_specs", lambda root: [branch])
+    changes = experiments.sync(
+        root, sacct=_no_slurm, linear=client, github=_merged("CLOSED"), branches=True
+    )
+    assert changes[0] == f"{exp_id}: results -> done (the record is on main)"
+    assert _meta(root, exp_id)["status"] == "done"
+    assert server.issues["SMA-1"]["comments"][-1].count("/blob/main/") == 1
+    # Without GitHub the record on main is enough.
+    (root / "experiments" / exp_id / "README.md").write_text(_results_spec(exp_id, runner="seed"))
+    assert experiments.sync(root, sacct=_no_slurm) == [
+        f"{exp_id}: results -> done (the record is on main)"
+    ]

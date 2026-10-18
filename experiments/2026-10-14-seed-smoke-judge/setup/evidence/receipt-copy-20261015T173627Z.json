@@ -1,0 +1,18 @@
+{
+  "schema": "small-vlm-public-receipt-copy/v1",
+  "copied_at_utc": "2026-10-15T17:36:27Z",
+  "files": [
+    {
+      "file": "prelaunch-gate.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-judge/prelaunch-gate.json",
+      "sha256": "a0ae8755d09bd529c43a08106602701b2119127b8d85ee2f9e28a71cdaaeed5f",
+      "size_bytes": 2196
+    },
+    {
+      "file": "smoke6-judge-check-a01/submission.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-judge/smoke6-judge-check-a01/submission.json",
+      "sha256": "21e47dd7ee0c425f3bdf58afaf2ea14e820d833e314c07ca24d316d57235a7f5",
+      "size_bytes": 1692
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "killed_completion_sha256": "a9977f2496eb42f2fa2617f4e3f3d0aac113c1ddffee084aab3b60326265185d",
+  "killed_log": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/smoke4-resumed-kill-a02/worker/original-training.log",
+  "killed_log_sha256": "78f2941ccf9ad75f8efa5add4ba9245d73dea65a03f15935b2a786960e2340e3",
+  "resumed_state_sha256": "cd9cb1a55bababc7b4e364f1cdccff5496110865ae57d19a624c4e15a1c78280",
+  "straight_state": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/straight/control/fp32/full/checkpoint-200/trainer_state.json",
+  "straight_state_sha256": "ad7854981d4a75edb40f0dd7033e2e4c7cdc938a61e43597ff6114c0d4a854c2"
+}

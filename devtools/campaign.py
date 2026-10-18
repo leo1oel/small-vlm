@@ -39,6 +39,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from worker_preflight import DirLock
+
 REPO = Path(__file__).resolve().parents[1]
 TOKENS_PER_STEP = 64_000
 SEED_ORIGIN = 42  # seed 42 keeps the energon sample order of every earlier run
@@ -942,11 +944,12 @@ def check_slice(root: Path, plan: Plan, cluster: str) -> None:
     record = slice_record(plan, cluster)
     path = root / "slices" / f"{plan.size}{'-stage1' if plan.token_budget is None else ''}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        with open(path, "x") as handle:
-            json.dump({**record, "first_run": plan.out}, handle, indent=2, sort_keys=True)
+    # Slices of one size start together; the lock keeps a second job from reading the
+    # first's record half-written, and needs no flock, which some worker NAS lacks.
+    with DirLock(path.with_name(f".{path.name}.lock")):
+        if not path.exists():
+            path.write_text(json.dumps({**record, "first_run": plan.out}, indent=2, sort_keys=True))
             return
-    except FileExistsError:
         saved = json.loads(path.read_text())
     differ = {
         key: (saved.get(key), value) for key, value in record.items() if saved.get(key) != value

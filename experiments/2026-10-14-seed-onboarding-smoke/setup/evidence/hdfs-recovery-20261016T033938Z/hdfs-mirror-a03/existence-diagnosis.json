@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-10-16T03:48:51.314398+00:00",
+  "command": [
+    "/opt/tiger/arnold/hdfs_client/hdfs",
+    "dfs",
+    "-test",
+    "-e",
+    "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 0.35282999090850353,
+  "stdout": "",
+  "stderr": "exit status 1\n"
+}

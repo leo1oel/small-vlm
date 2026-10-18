@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-16T17:54:42.439715+00:00",
+  "changes": [
+    "new output and new results checkout; prior partial preserved including index.lock",
+    "git checkout timeout 60 to 600 seconds; original command unchanged",
+    "pin actual prior failure, require exited controller and no collected results",
+    "all original completion/source/STOP/return guards retained"
+  ],
+  "controller_sha256": "9918a34d83f8b69041d2121580ce46ebaed48cdc431e3d11ae0056965ad7199e",
+  "diagnosis": {
+    "collect_started": false,
+    "git_processes": [],
+    "index_lock_preserved": true,
+    "original_pid_exited": true,
+    "partial_head": "66f28f1b422a778b33faa98cfbe104203faf7d62",
+    "partial_origin": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke4-a02",
+    "upload_started": false
+  },
+  "prior_failure_sha256": "33ed75b5d9a6babaa9e3e226d47b220aaf8aeb2edd27693363a11dd34e10e971",
+  "retry_limit": "If checkout times out again, preserve evidence and stop; never rerun either controller",
+  "scope": "single CPU closeout retry after diagnosed git checkout timeout; no GPU or training retry",
+  "status": "reviewed"
+}

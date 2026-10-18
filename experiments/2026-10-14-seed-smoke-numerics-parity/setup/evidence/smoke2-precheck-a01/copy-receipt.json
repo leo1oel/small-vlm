@@ -1,0 +1,32 @@
+{
+  "schema": "small-vlm-public-receipt-copy/v1",
+  "copied_at_utc": "2026-10-15T16:55:40.194598+00:00",
+  "job_id": "7ffc512e9a2fd9b5",
+  "attempt": "smoke2-precheck-a01",
+  "files": [
+    {
+      "file": "prelaunch-gate.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke2-precheck-a01/prelaunch-gate.json",
+      "sha256": "2b6c2132f4d181a84e82f349cc713c67da8817f65f95b5732a2670f20d2e491a",
+      "size_bytes": 1006
+    },
+    {
+      "file": "submission-attempt.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke2-precheck-a01/submission-attempt.json",
+      "sha256": "95b57d21b376469175de50e720eb775ee670bbdccb8561accb898f3594971de5",
+      "size_bytes": 1440
+    },
+    {
+      "file": "submission.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke2-precheck-a01/submission.json",
+      "sha256": "7f78dea113c9cf8cbb3f11932c3794605f2b64b86097657b8c4742f100c28a06",
+      "size_bytes": 1306
+    },
+    {
+      "file": "platform-20261015T165445Z.json",
+      "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke2-precheck-a01/platform-latest.json",
+      "sha256": "e3179a1453ad994efb8fa5fcf1b11b085922f315795a9dfcb2dced6a7171f37b",
+      "size_bytes": 159
+    }
+  ]
+}

@@ -10,11 +10,15 @@
 : "${VLM_BENCHMARKS:=$VLM_SCRATCH/benchmarks}"
 : "${VLM_COCO1000:=/gpfs/projects/krishna/jiaweigu/small-vlm/artifacts/paper-heldout-20261002-coco-val1000}"
 : "${VLM_VENV:=$VLM_SCRATCH/venvs/small-vlm-t214}"
+: "${VLM_EVAL_VENV:=$VLM_SCRATCH/venvs/small-vlm-t214-eval}"
 : "${VLM_MODULES:=gcc/13.4.0 cuda/13.0.0}"
 : "${VLM_MODULE_INIT:=/opt/ohpc/admin/lmod/lmod/init/bash}"
 # Compute nodes reach api.wandb.ai (the W&B probe of devtools/check_egress.slurm on
 # gpu-h200 and gpu-h200-mig, 2026-10-11), so runs log online.
 : "${VLM_WANDB_MODE:=online}"
+# GPFS scratch loads compiled helpers and supports flock (devtools/worker_preflight.slurm),
+# so the caches stay where the launchers put them.
+: "${VLM_LOCAL_CACHE:=}"
 # sbatch options for each job shape, read by the submitting shell (source this file there):
 # 4-GPU training, one-GPU evaluation (a MIG slice) and API-only jobs such as the CAPEval
 # judge (no GPU: Tillicum bills GPU hours only, and its default partition takes the job).

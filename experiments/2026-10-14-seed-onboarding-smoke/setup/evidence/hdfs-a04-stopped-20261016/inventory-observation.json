@@ -1,0 +1,11 @@
+{
+  "observed_at_utc_minute": "2026-10-16T04:21Z",
+  "source": "bounded native hdfs dfs -ls -R of .upload-a04; counts computed against canonical transfer-plan rows",
+  "native_exit_code": 0,
+  "elapsed_seconds": 2.8848533453419805,
+  "canonical_size_matching_files": 1024,
+  "canonical_size_matching_bytes": 131522662318,
+  "partial_copying_bytes": 536870912,
+  "sha256_verified": false,
+  "final_inventory": false
+}

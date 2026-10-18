@@ -1,0 +1,33 @@
+{
+  "model_id": "speedup-V1",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 24.0279,
+  "P": 6.1192,
+  "per_category": {
+    "People & Activity": {
+      "C": 24.0501,
+      "P": 8.4691,
+      "yes1": 52,
+      "no1": 562,
+      "not_mentioned1": 1939,
+      "total1": 2553,
+      "n_images": 48
+    },
+    "Design & Knowledge": {
+      "C": 24.0061,
+      "P": 3.8217,
+      "yes1": 24,
+      "no1": 604,
+      "not_mentioned1": 1988,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 76,
+  "no": 1166,
+  "not_mentioned": 3927,
+  "total": 5169,
+  "n_images": 100,
+  "n_error": 0
+}
