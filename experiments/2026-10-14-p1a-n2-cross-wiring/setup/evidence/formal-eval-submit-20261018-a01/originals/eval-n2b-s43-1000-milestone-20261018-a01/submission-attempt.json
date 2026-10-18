@@ -1,0 +1,14 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "eval-n2b-s43-1000-milestone-20261018-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-eval-20261018-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/manifests-formal-eval-a01/eval-n2b-s43-1000-milestone-20261018-a01.yaml"
+  ],
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "manifest_sha256": "36e27260fa654e4cadc7a316f5cb584d1463b95ad9250ec34e3a254642ac2a07",
+  "started_epoch": 1792301471.5776749
+}

@@ -23,10 +23,22 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs that assemble the cross-wired initial weights
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 694d7e1735ffd9ec, arm: n2a-s42, kind: train}
-  - {id: 2322eab431dde1a4, arm: n2a-s43, kind: train}
-  - {id: fda3f9d49dc55b98, arm: n2b-s42, kind: train}
-  - {id: 5f7d1ede0349b013, arm: n2b-s43, kind: train}
+  - {id: 1775d3b16f68c5a8, arm: n2a-s42-500-milestone, kind: eval-scores}
+  - {id: de13ce75a14a7a83, arm: n2a-s42-1000-milestone, kind: eval-scores}
+  - {id: 6776ff953400a494, arm: n2a-s42-2000-scores, kind: eval-scores}
+  - {id: 56c170228de6bded, arm: n2a-s42-2000-captions, kind: eval-captions}
+  - {id: 213557aed8ed51a7, arm: n2a-s43-500-milestone, kind: eval-scores}
+  - {id: 16751b682cdedc43, arm: n2a-s43-1000-milestone, kind: eval-scores}
+  - {id: 45b04e1aba308ee2, arm: n2a-s43-2000-scores, kind: eval-scores}
+  - {id: c50cff6dd316a786, arm: n2a-s43-2000-captions, kind: eval-captions}
+  - {id: a3ad0c277f6ee76b, arm: n2b-s42-500-milestone, kind: eval-scores}
+  - {id: 73d358a1705a4f70, arm: n2b-s42-1000-milestone, kind: eval-scores}
+  - {id: 9855a73135c218e4, arm: n2b-s42-2000-scores, kind: eval-scores}
+  - {id: 97ef3255050b3160, arm: n2b-s42-2000-captions, kind: eval-captions}
+  - {id: dd882f86aa98c6bb, arm: n2b-s43-500-milestone, kind: eval-scores}
+  - {id: 0d75bf1da31fd149, arm: n2b-s43-1000-milestone, kind: eval-scores}
+  - {id: eea00a88bd8c1609, arm: n2b-s43-2000-scores, kind: eval-scores}
+  - {id: 8a83d57e15d27adc, arm: n2b-s43-2000-captions, kind: eval-captions}
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [500, 1000], optimizer: false}
@@ -39,7 +51,7 @@ tldr:
   answer: not yet
   meaning: not yet
   needs_decision:
-  progress: all 4 formal runs passed at 2000 steps; 16 original GPU evaluations prepared; automation paused
+  progress: all 4 formal runs passed at 2000 steps; all 16 original GPU evaluations submitted; automation paused
   setup:
     Method: "Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains."
     Decision rule: "On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig's means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist's while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread."
@@ -273,3 +285,17 @@ The 104 public worker/checkpoint/training-state originals were transferred via S
 Evidence: `setup/evidence/formal-complete-20261018-a01/{validation,retained-originals}.json`, with all originals retained on NAS. These are training results, not the original evaluation decision or a scientifically accepted result.
 
 Prepared the original 16 one-H100/8-CPU/128000-MiB GPU evaluation jobs, each with a distinct create-only output and no automatic retry: eight ReCap-256 milestone evaluations at 500/1,000, four final COCO-1000 plus ReCap-256 score jobs, and four final CAPEval caption jobs (300 images, greedy MATH SDPA, cap 2,048). Milestones follow this PR's explicit ReCap-only specification: an experiment-local copy of the original launcher omits only its milestone COCO invocation. Final scores and captions use the unchanged original core launcher. All checkpoint/model identities, successful training parents and the original benchmark manifest are pinned. No old controller is invoked, no training is repeated, and no judge API call is made by this submission. Original three-pass judges follow verified final captions; summary/collection, statistics, W&B closeout and model return remain pending. Automation remains PAUSED.
+
+
+At 2026-10-18 05:30–05:31 UTC (13:30–13:31 Singapore), the new evaluation controller was invoked once and all 16 actual submissions returned exit 0. The controller is terminal and consumed, including `--validate`; never invoke it again or poll a controller PID. Immutable launch source: `d9fcc6cd4771aa5504719c21a6085006be73850d`, clone `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-eval-20261018-a01`. Source/core/input/manifest checks passed on that clean frozen clone before invocation. Actual public submission receipts, external one-shot marker and controller completion were SSH-transferred and SHA-verified in `setup/evidence/formal-eval-submit-20261018-a01/`.
+
+| Run | ReCap CP500 | ReCap CP1000 | Final scores | Final captions |
+| --- | --- | --- | --- | --- |
+| n2a-s42 | `1775d3b16f68c5a8` | `de13ce75a14a7a83` | `6776ff953400a494` | `56c170228de6bded` |
+| n2a-s43 | `213557aed8ed51a7` | `16751b682cdedc43` | `45b04e1aba308ee2` | `c50cff6dd316a786` |
+| n2b-s42 | `a3ad0c277f6ee76b` | `73d358a1705a4f70` | `9855a73135c218e4` | `97ef3255050b3160` |
+| n2b-s43 | `dd882f86aa98c6bb` | `0d75bf1da31fd149` | `eea00a88bd8c1609` | `8a83d57e15d27adc` |
+
+All four training IDs in the preceding log remain terminal historical records and are no longer frontmatter jobs. Only the newly submitted evaluation IDs can be queried while nonterminal; first read their public worker completion and skip native queries once complete. Final caption verification must precede the original three-pass judge submission. No judge API call or automatic follow-up was started by this batch.
+
+First native observations at **2026-10-18 05:31:52–05:31:59 UTC** found all 16 jobs at native status 3 (15 Arnold queued, one staging), with no worker start receipt yet. This confirms submission and queue state only; no GPU evaluation completion is claimed. Automation remains PAUSED.

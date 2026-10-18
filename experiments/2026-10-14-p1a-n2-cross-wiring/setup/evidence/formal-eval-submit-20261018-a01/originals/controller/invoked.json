@@ -1,0 +1,8 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "controller_sha256": "f6ca3fbc5cdbe597b835e93be952a470662751165e85f2f71a0812d4a9f09fc6",
+  "count": 16,
+  "invoked_epoch": 1792301399.6487224,
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "no_auto_retry": true
+}
