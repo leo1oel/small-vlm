@@ -15,13 +15,13 @@ Inputs are:
 
 - NAS corpus: `$VLM_SCRATCH/datasets/encoder-recap-clean-v1`.
 - Downloader receipt: that directory's `download-completion.json`, with
-    `status=verified`, pinned `pipeline_state_sha256`, and exactly 2,116
-    `files` records containing original relative `path`, `size_bytes`, `sha256`.
+  `status=verified`, pinned `pipeline_state_sha256`, and exactly 2,116
+  `files` records containing original relative `path`, `size_bytes`, `sha256`.
 - Local corpus: `/tmp/small-vlm-seed-data/encoder-recap-clean-v1`.
 - Pinned runtime archive SHA256:
-    `b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180`.
+  `b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180`.
 - Existing passed GPU compatibility completion, pinned HF snapshots and ARM-E
-    checkpoint; online W&B via the private mode-600 token path already in YAML.
+  checkpoint; online W&B via the private mode-600 token path already in YAML.
 
 `stage_local_dataset.py stage` runs after runtime staging. It refuses network
 or RAM-backed destination storage and requires the full corpus byte size plus

@@ -2,10 +2,12 @@
 """Bounded compute checks and allowlisted, create-only Merlin smoke receipts."""
 
 import csv
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import hashlib
 import importlib.metadata
 import json
 import os
+from pathlib import Path
 import re
 import shutil
 import socket
@@ -15,17 +17,12 @@ import sys
 import tarfile
 import threading
 import time
-from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from pathlib import Path
 
 
 def command(args, timeout=20):
     result = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
-    return {
-        "exit_code": result.returncode,
-        "stdout": result.stdout.strip(),
-        "stderr": result.stderr.strip(),
-    }
+    return {"exit_code": result.returncode, "stdout": result.stdout.strip(),
+            "stderr": result.stderr.strip()}
 
 
 def sha256(path):
@@ -47,9 +44,7 @@ def setup_dir():
 def receipt_id():
     source = Path(os.environ["VLM_SUBMISSION_RECEIPT"])
     if not source.is_file():
-        raise RuntimeError(
-            "missing_submission_receipt: save the actual Merlin submission result first"
-        )
+        raise RuntimeError("missing_submission_receipt: save the actual Merlin submission result first")
     receipt = json.loads(source.read_text())
     job_id = str(receipt.get("job_id", ""))
     if not re.fullmatch(r"[0-9a-f]{16}", job_id):
@@ -72,36 +67,21 @@ def basic_receipt():
     return {
         "schema": "small-vlm-merlin-gpu-smoke/v1",
         "attempt": os.environ["VLM_SMOKE_ATTEMPT"],
-        "scheduler": "merlin/arnold",
-        "job_id": os.environ.get("VLM_JOB_ID") or None,
+        "scheduler": "merlin/arnold", "job_id": os.environ.get("VLM_JOB_ID") or None,
         # These values are distinct identities, not substitutes for a Merlin job id.
-        "native_ids": {
-            key: os.environ.get(key)
-            for key in ("ARNOLD_ID", "ARNOLD_TRIAL_ID", "ARNOLD_WORKER_NUM")
-        },
-        "gpu_visibility": {
-            key: os.environ.get(key) for key in ("CUDA_VISIBLE_DEVICES", "NVIDIA_VISIBLE_DEVICES")
-        },
-        "host": socket.gethostname(),
-        "runner": os.environ["VLM_RUNNER"],
+        "native_ids": {key: os.environ.get(key) for key in
+                       ("ARNOLD_ID", "ARNOLD_TRIAL_ID", "ARNOLD_WORKER_NUM")},
+        "gpu_visibility": {key: os.environ.get(key) for key in
+                           ("CUDA_VISIBLE_DEVICES", "NVIDIA_VISIBLE_DEVICES")},
+        "host": socket.gethostname(), "runner": os.environ["VLM_RUNNER"],
         "cluster": os.environ["VLM_CLUSTER"],
         "started_at_utc": os.environ["VLM_SMOKE_STARTED_AT"],
         "approved_commit": os.environ["VLM_APPROVED_COMMIT"],
         "checkout_commit": command(["git", "-C", str(repo), "rev-parse", "HEAD"]),
-        "paths": {
-            key: os.environ.get(key)
-            for key in (
-                "REPO",
-                "VLM_VENV",
-                "VLM_CUDA_HOME",
-                "VLM_CUDA_COMPAT_DIR",
-                "VLM_RUNTIME_ROOT",
-                "VLM_RUNTIME_ARCHIVE",
-                "VLM_RUNTIME_SHA256",
-                "VLM_SUBMISSION_RECEIPT",
-                "VLM_SMOKE_DIR",
-            )
-        },
+        "paths": {key: os.environ.get(key) for key in
+                  ("REPO", "VLM_VENV", "VLM_CUDA_HOME", "VLM_CUDA_COMPAT_DIR",
+                   "VLM_RUNTIME_ROOT", "VLM_RUNTIME_ARCHIVE", "VLM_RUNTIME_SHA256",
+                   "VLM_SUBMISSION_RECEIPT", "VLM_SMOKE_DIR")},
         "source_sha256": {name: sha256(repo / name) for name in sources if (repo / name).is_file()},
         "deviation": "H100 instead of H200; CUDA 13 forward-compatibility user libraries on the reported kernel driver; native Merlin scheduler",
         "secrets_required": False,
@@ -109,9 +89,7 @@ def basic_receipt():
 
 
 def runtime_manifest():
-    return json.loads(
-        (Path(os.environ["VLM_RUNTIME_ROOT"]) / "setup/runtime-manifest.json").read_text()
-    )
+    return json.loads((Path(os.environ["VLM_RUNTIME_ROOT"]) / "setup/runtime-manifest.json").read_text())
 
 
 def validate_runtime():
@@ -127,11 +105,8 @@ def validate_runtime():
     for key in ("venv", "python_root", "cuda_home", "cuda_compat_dir"):
         if not Path(paths[key]).resolve().is_relative_to(root):
             raise RuntimeError(f"runtime {key} escapes the fixed local runtime root")
-    for key, relative in (
-        ("venv", "bin/python"),
-        ("cuda_home", "bin/nvcc"),
-        ("cuda_compat_dir", "libcuda.so.1"),
-    ):
+    for key, relative in (("venv", "bin/python"), ("cuda_home", "bin/nvcc"),
+                          ("cuda_compat_dir", "libcuda.so.1")):
         if not (Path(paths[key]) / relative).exists():
             raise RuntimeError(f"runtime missing {key}/{relative}")
     for key, env in (("cuda_home", "VLM_CUDA_HOME"), ("cuda_compat_dir", "VLM_CUDA_COMPAT_DIR")):
@@ -140,20 +115,10 @@ def validate_runtime():
     return manifest
 
 
-def copy_runtime_archive(
-    source,
-    cached,
-    expected,
-    workers=16,
-    range_bytes=128 * 1024 * 1024,
-    buffer_bytes=4 * 1024 * 1024,
-):
+def copy_runtime_archive(source, cached, expected, workers=16,
+                         range_bytes=128 * 1024 * 1024, buffer_bytes=4 * 1024 * 1024):
     """Copy bounded independent NAS ranges, then verify the complete local file."""
-    if (
-        not 1 <= workers <= 16
-        or not 1 <= range_bytes <= 128 * 1024 * 1024
-        or not 1 <= buffer_bytes <= 4 * 1024 * 1024
-    ):
+    if not 1 <= workers <= 16 or not 1 <= range_bytes <= 128 * 1024 * 1024 or not 1 <= buffer_bytes <= 4 * 1024 * 1024:
         raise ValueError("runtime copy exceeds its worker/range/buffer bounds")
     source, cached = Path(source), Path(cached)
     original = source.stat()
@@ -180,16 +145,10 @@ def copy_runtime_archive(
         with lock:
             transferred = copied
         elapsed = time.monotonic() - started
-        value = {
-            "phase": phase,
-            "source": str(source),
-            "destination": str(cached),
-            "source_bytes": original.st_size,
-            "copied_bytes": transferred,
-            "elapsed_seconds": round(elapsed, 3),
-            "workers": actual_workers,
-            **extra,
-        }
+        value = {"phase": phase, "source": str(source), "destination": str(cached),
+                 "source_bytes": original.st_size, "copied_bytes": transferred,
+                 "elapsed_seconds": round(elapsed, 3),
+                 "workers": actual_workers, **extra}
         print("runtime-stage-progress: " + json.dumps(value, sort_keys=True), flush=True)
 
     # Exclusive creation keeps interrupted or unverified copies fail-closed.
@@ -225,9 +184,8 @@ def copy_runtime_archive(
 
         progress("copy-start", range_bytes=range_bytes, buffer_bytes=buffer_bytes)
         with ThreadPoolExecutor(max_workers=actual_workers) as pool:
-            pending = {
-                pool.submit(copy_range, begin) for begin in range(0, original.st_size, range_bytes)
-            }
+            pending = {pool.submit(copy_range, begin)
+                       for begin in range(0, original.st_size, range_bytes)}
             next_progress = started + 30
             try:
                 while pending:
@@ -270,20 +228,12 @@ def copy_runtime_archive(
         raise RuntimeError("runtime archive SHA256 mismatch")
     hash_seconds = time.monotonic() - hash_started
     progress("sha256-local-verified", hashed_bytes=hashed, sha256_seconds=round(hash_seconds, 3))
-    return {
-        "method": "parallel_nas_ranges_then_local_sha256",
-        "source_bytes": original.st_size,
-        "copied_bytes": copied,
-        "hashed_local_bytes": hashed,
-        "workers": actual_workers,
-        "ranges": count,
-        "range_bytes": range_bytes,
-        "buffer_bytes": buffer_bytes,
-        "copy_seconds": round(copy_seconds, 3),
-        "copy_mb_per_second": round(copied / max(copy_seconds, 1e-9) / 1e6, 3),
-        "sha256_seconds": round(hash_seconds, 3),
-        "source_unchanged": True,
-    }
+    return {"method": "parallel_nas_ranges_then_local_sha256", "source_bytes": original.st_size,
+            "copied_bytes": copied, "hashed_local_bytes": hashed, "workers": actual_workers,
+            "ranges": count, "range_bytes": range_bytes, "buffer_bytes": buffer_bytes,
+            "copy_seconds": round(copy_seconds, 3),
+            "copy_mb_per_second": round(copied / max(copy_seconds, 1e-9) / 1e6, 3),
+            "sha256_seconds": round(hash_seconds, 3), "source_unchanged": True}
 
 
 def stage():
@@ -291,22 +241,16 @@ def stage():
     source = os.environ.get("VLM_RUNTIME_ARCHIVE", "")
     expected = os.environ.get("VLM_RUNTIME_SHA256", "")
     if not source or not re.fullmatch(r"[0-9a-f]{64}", expected):
-        raise RuntimeError(
-            "missing_runtime_bundle: set VLM_RUNTIME_ARCHIVE and its verified VLM_RUNTIME_SHA256"
-        )
+        raise RuntimeError("missing_runtime_bundle: set VLM_RUNTIME_ARCHIVE and its verified VLM_RUNTIME_SHA256")
     root = Path(os.environ["VLM_RUNTIME_ROOT"])
     if str(root) != "/tmp/small-vlm-seed-runtime":
-        raise RuntimeError(
-            "this archive preserves absolute interpreter links; use /tmp/small-vlm-seed-runtime"
-        )
+        raise RuntimeError("this archive preserves absolute interpreter links; use /tmp/small-vlm-seed-runtime")
     ready = root / ".verified-bundle.sha256"
     reused = root.exists()
     staging = {"method": "reuse_verified_runtime"}
     if reused:
         if not ready.is_file() or ready.read_text().strip() != expected:
-            raise RuntimeError(
-                "runtime path already exists without this verified bundle; refusing to overwrite"
-            )
+            raise RuntimeError("runtime path already exists without this verified bundle; refusing to overwrite")
     else:
         root.mkdir(mode=0o700)
         cached = root / ".runtime.tar"
@@ -322,30 +266,15 @@ def stage():
                     raise RuntimeError("runtime archive contains an unsupported special file")
                 if member.issym() or member.islnk():
                     link = Path(member.linkname)
-                    resolved = (
-                        link
-                        if link.is_absolute()
-                        else (target.parent if member.issym() else root) / link
-                    )
+                    resolved = link if link.is_absolute() else (target.parent if member.issym() else root) / link
                     if not resolved.resolve().is_relative_to(root):
                         raise RuntimeError("runtime archive link escapes the fixed root")
             if sum(member.size for member in members) > shutil.disk_usage(root).free:
                 raise RuntimeError("insufficient worker-local space to extract runtime bundle")
         extract_started = time.monotonic()
         print("runtime-stage-progress: " + json.dumps({"phase": "extract-local-tar"}), flush=True)
-        subprocess.run(
-            [
-                "tar",
-                "--extract",
-                "--file",
-                str(cached),
-                "--directory",
-                str(root),
-                "--no-same-owner",
-            ],
-            check=True,
-            timeout=240,
-        )
+        subprocess.run(["tar", "--extract", "--file", str(cached), "--directory", str(root),
+                        "--no-same-owner"], check=True, timeout=240)
         staging["extract_seconds"] = round(time.monotonic() - extract_started, 3)
         validate_runtime()
         with ready.open("x") as handle:
@@ -353,13 +282,8 @@ def stage():
         cached.unlink()
     manifest = validate_runtime()
     staging["total_seconds"] = round(time.monotonic() - started, 3)
-    result = {
-        "archive": source,
-        "sha256": expected,
-        "reused": reused,
-        "manifest": manifest,
-        "staging": staging,
-    }
+    result = {"archive": source, "sha256": expected, "reused": reused, "manifest": manifest,
+              "staging": staging}
     create_json(Path(os.environ["VLM_SMOKE_DIR"]) / "runtime.json", result)
     print("runtime-stage: " + json.dumps(result, sort_keys=True), flush=True)
 
@@ -368,28 +292,19 @@ def preflight():
     nvcc = command([str(Path(os.environ["VLM_CUDA_HOME"]) / "bin/nvcc"), "--version"])
     if nvcc["exit_code"] or not re.search(r"release 13\.0(?:[,\s]|$)", nvcc["stdout"]):
         raise RuntimeError("VLM_CUDA_HOME must provide the prepared CUDA 13.0 toolkit")
-    smi = command(
-        [
-            "nvidia-smi",
-            "--query-gpu=index,uuid,name,memory.total,driver_version",
-            "--format=csv,noheader",
-        ]
-    )
+    smi = command(["nvidia-smi", "--query-gpu=index,uuid,name,memory.total,driver_version", "--format=csv,noheader"])
     if smi["exit_code"]:
         raise RuntimeError("nvidia-smi failed")
     rows = smi["stdout"].splitlines()
     if not any("H100" in row for row in rows):
         raise RuntimeError("nvidia-smi telemetry contains no H100")
     probes = {
-        "nvcc": nvcc,
-        "nvidia_smi": smi,
+        "nvcc": nvcc, "nvidia_smi": smi,
         "topology": command(["nvidia-smi", "topo", "-m"]),
         "scratch": command(["df", "-h", os.environ["VLM_SCRATCH"]]),
         "kernel_driver": command(["cat", "/proc/driver/nvidia/version"]),
         "infiniband_devices": sorted(p.name for p in Path("/sys/class/infiniband").glob("*")),
-        "compat_libcuda_realpath": str(
-            (Path(os.environ["VLM_CUDA_COMPAT_DIR"]) / "libcuda.so.1").resolve()
-        ),
+        "compat_libcuda_realpath": str((Path(os.environ["VLM_CUDA_COMPAT_DIR"]) / "libcuda.so.1").resolve()),
         "note": "Telemetry may expose more GPUs than the compute allocation; torch must see exactly one. This smoke does not measure whole-node NVLink or cross-node bandwidth.",
     }
     create_json(Path(os.environ["VLM_SMOKE_DIR"]) / "hardware.json", probes)
@@ -399,9 +314,7 @@ def preflight():
 def compute():
     if sys.version_info[:2] != (3, 13):
         raise RuntimeError("the pinned FlashAttention wheel requires CPython 3.13")
-    versions = {
-        name: importlib.metadata.version(name) for name in ("torch", "deepspeed", "flash-attn")
-    }
+    versions = {name: importlib.metadata.version(name) for name in ("torch", "deepspeed", "flash-attn")}
     expected = {"deepspeed": "0.19.7", "flash-attn": "2.8.3+cu130torch2.14"}
     if versions["torch"] not in ("2.14.1", "2.14.1+cu130"):
         raise RuntimeError(f"torch pin mismatch: {versions['torch']}")
@@ -409,15 +322,13 @@ def compute():
         if versions[name] != version:
             raise RuntimeError(f"{name} pin mismatch: {versions[name]}")
     # Import all three: metadata alone does not test extension ABI compatibility.
+    import torch
     import deepspeed
     import flash_attn
-    import torch
     from flash_attn import flash_attn_func
 
     if torch.__version__ != "2.14.1+cu130" or torch.version.cuda != "13.0":
-        raise RuntimeError(
-            f"runtime mismatch: torch={torch.__version__}, CUDA={torch.version.cuda}"
-        )
+        raise RuntimeError(f"runtime mismatch: torch={torch.__version__}, CUDA={torch.version.cuda}")
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("exactly one visible CUDA device is required")
     properties = torch.cuda.get_device_properties(0)
@@ -425,27 +336,18 @@ def compute():
     uuid_pattern = r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})"
     runtime_uuid = re.search(uuid_pattern, device_uuid)
     hardware = json.loads((Path(os.environ["VLM_SMOKE_DIR"]) / "hardware.json").read_text())
-    telemetry = list(
-        csv.reader(hardware["nvidia_smi"]["stdout"].splitlines(), skipinitialspace=True)
-    )
-    matching = [
-        row
-        for row in telemetry
-        if len(row) == 5 and runtime_uuid and runtime_uuid.group(1).lower() in row[1].lower()
-    ]
+    telemetry = list(csv.reader(hardware["nvidia_smi"]["stdout"].splitlines(), skipinitialspace=True))
+    matching = [row for row in telemetry if len(row) == 5 and runtime_uuid
+                and runtime_uuid.group(1).lower() in row[1].lower()]
     if len(matching) != 1 or "H100" not in matching[0][2]:
-        raise RuntimeError(
-            "cannot match the sole CUDA compute device UUID to one H100 in nvidia-smi telemetry"
-        )
+        raise RuntimeError("cannot match the sole CUDA compute device UUID to one H100 in nvidia-smi telemetry")
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.set_float32_matmul_precision("highest")
     a = ((torch.arange(64 * 64, dtype=torch.float32).reshape(64, 64) % 17) - 8) / 8
     b = a.flip(0).contiguous()
     metrics = {}
-    for label, dtype, atol, rtol in (
-        ("fp32", torch.float32, 1e-5, 1e-5),
-        ("bf16", torch.bfloat16, 0.08, 0.02),
-    ):
+    for label, dtype, atol, rtol in (("fp32", torch.float32, 1e-5, 1e-5),
+                                    ("bf16", torch.bfloat16, 0.08, 0.02)):
         left, right = a.to(dtype), b.to(dtype)
         reference = left.float() @ right.float()
         start = time.monotonic()
@@ -454,11 +356,8 @@ def compute():
         torch.testing.assert_close(actual, reference, atol=atol, rtol=rtol)
         if not torch.isfinite(actual).all().item():
             raise RuntimeError(f"{label} matmul returned nonfinite values")
-        metrics[label] = {
-            "max_abs_error": (actual - reference).abs().max().item(),
-            "seconds": time.monotonic() - start,
-            "shape": [64, 64],
-        }
+        metrics[label] = {"max_abs_error": (actual - reference).abs().max().item(),
+                          "seconds": time.monotonic() - start, "shape": [64, 64]}
     # This is a kernel execution smoke, not a performance or numerics benchmark.
     torch.manual_seed(0)
     q, k, v = [torch.randn(1, 32, 2, 64, device="cuda", dtype=torch.bfloat16) for _ in range(3)]
@@ -469,34 +368,20 @@ def compute():
     mapped = set()
     for line in Path("/proc/self/maps").read_text().splitlines():
         path = line.split()[-1]
-        if path.startswith("/") and any(
-            name in path for name in ("libcuda.so", "libnvidia-ptxjitcompiler", "libnvidia-nvvm")
-        ):
+        if path.startswith("/") and any(name in path for name in ("libcuda.so", "libnvidia-ptxjitcompiler", "libnvidia-nvvm")):
             mapped.add(path)
     expected_libcuda = (Path(os.environ["VLM_CUDA_COMPAT_DIR"]) / "libcuda.so.1").resolve()
     if not any(Path(path).resolve() == expected_libcuda for path in mapped):
         raise RuntimeError("CUDA computation did not load the requested compatibility libcuda")
-    result = {
-        "python": sys.version.split()[0],
-        "versions": versions,
-        "runtime_versions": {
-            "torch": torch.__version__,
-            "cuda": torch.version.cuda,
-            "deepspeed": deepspeed.__version__,
-            "flash_attn": flash_attn.__version__,
-        },
-        "device": torch.cuda.get_device_name(0),
-        "capability": list(torch.cuda.get_device_capability(0)),
-        "compute_device_uuid": device_uuid,
-        "matching_nvidia_smi_row": matching[0],
-        "gpu_visibility": {
-            key: os.environ.get(key) for key in ("CUDA_VISIBLE_DEVICES", "NVIDIA_VISIBLE_DEVICES")
-        },
-        "matmul": metrics,
-        "flash_attention_kernel": "passed",
-        "loaded_driver_libraries": sorted(mapped),
-        "status": "passed",
-    }
+    result = {"python": sys.version.split()[0], "versions": versions,
+              "runtime_versions": {"torch": torch.__version__, "cuda": torch.version.cuda,
+                                   "deepspeed": deepspeed.__version__, "flash_attn": flash_attn.__version__},
+              "device": torch.cuda.get_device_name(0), "capability": list(torch.cuda.get_device_capability(0)),
+              "compute_device_uuid": device_uuid, "matching_nvidia_smi_row": matching[0],
+              "gpu_visibility": {key: os.environ.get(key) for key in
+                                 ("CUDA_VISIBLE_DEVICES", "NVIDIA_VISIBLE_DEVICES")},
+              "matmul": metrics, "flash_attention_kernel": "passed",
+              "loaded_driver_libraries": sorted(mapped), "status": "passed"}
     create_json(Path(os.environ["VLM_SMOKE_DIR"]) / "compute.json", result)
     print(json.dumps(result, sort_keys=True), flush=True)
     print("compute-smoke: ok", flush=True)
@@ -520,12 +405,9 @@ def main():
     elif mode == "receipt":
         status = int(sys.argv[2])
         receipt = basic_receipt()
-        receipt.update(
-            exit_code=status,
-            status="passed" if status == 0 else "failed",
-            ended_at_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            artifact_sha256={p.name: sha256(p) for p in root.iterdir() if p.is_file()},
-        )
+        receipt.update(exit_code=status, status="passed" if status == 0 else "failed",
+                       ended_at_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                       artifact_sha256={p.name: sha256(p) for p in root.iterdir() if p.is_file()})
         if status == 0 and not (root / "compute.json").is_file():
             raise RuntimeError("cannot record a passing smoke without compute.json")
         create_json(root / "completion.json", receipt)

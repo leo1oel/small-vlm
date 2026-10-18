@@ -16,12 +16,13 @@ import importlib.util
 import json
 import logging
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
 import threading
 import time
-from pathlib import Path
+
 
 SOURCE_COMMIT = "61b51460eb2b46eb62b53c34e41e7900539db9f7"
 STATE_SHA256 = "ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3"
@@ -32,7 +33,7 @@ FILES = 1 + SHARDS * 3
 
 
 def utc():
-    return dt.datetime.now(dt.UTC).isoformat()
+    return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
 def atomic_json(path, value):
@@ -48,10 +49,8 @@ def atomic_json(path, value):
 def load_utility(repo):
     def git(*args):
         return subprocess.run(
-            ["git", "-C", str(repo), *args],
-            check=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
+            ["git", "-C", str(repo), *args], check=True,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         ).stdout
 
     if git("rev-parse", "HEAD").decode().strip() != SOURCE_COMMIT:
@@ -97,21 +96,14 @@ def acquire(args):
     def report(status, error_class=None):
         with mutex:
             value = {
-                "status": status,
-                "started_at": started_at,
-                "updated_at": utc(),
+                "status": status, "started_at": started_at, "updated_at": utc(),
                 "elapsed_seconds": round(time.monotonic() - started, 3),
-                "source_commit": SOURCE_COMMIT,
-                "source_script_sha256": source_sha,
-                "pipeline_state_sha256": STATE_SHA256,
-                "dataset_root": str(root),
-                "expected_files": FILES,
-                "verified_files": len(verified),
+                "source_commit": SOURCE_COMMIT, "source_script_sha256": source_sha,
+                "pipeline_state_sha256": STATE_SHA256, "dataset_root": str(root),
+                "expected_files": FILES, "verified_files": len(verified),
                 "verified_bytes": sum(item["size_bytes"] for item in verified.values()),
-                "completed_shards": len(completed_shards),
-                "expected_shards": SHARDS,
-                "workers": args.workers,
-                **counters,
+                "completed_shards": len(completed_shards), "expected_shards": SHARDS,
+                "workers": args.workers, **counters,
             }
             if error_class:
                 value["error_class"] = error_class
@@ -123,9 +115,7 @@ def acquire(args):
         if completion_path.exists():
             # Preserve an earlier receipt, but never expose stale success while
             # revalidating/recovering an interrupted acquisition.
-            os.replace(
-                completion_path, root / f"download-completion.previous-{time.time_ns()}.json"
-            )
+            os.replace(completion_path, root / f"download-completion.previous-{time.time_ns()}.json")
         if receipt_path.exists():
             with receipt_path.open("r+b") as handle:
                 while line := handle.readline():
@@ -140,10 +130,8 @@ def acquire(args):
                         handle.flush()
                         os.fsync(handle.fileno())
                         break
-                    if (
-                        row.get("source_commit") == SOURCE_COMMIT
-                        and row.get("pipeline_state_sha256") == STATE_SHA256
-                    ):
+                    if (row.get("source_commit") == SOURCE_COMMIT
+                            and row.get("pipeline_state_sha256") == STATE_SHA256):
                         prior[row["path"]] = row
         container = utility.container_from_env()
         sizes = {
@@ -159,15 +147,11 @@ def acquire(args):
             destination = root / relative
             saved = prior.get(relative)
             reused = bool(
-                saved
-                and destination.is_file()
+                saved and destination.is_file()
                 and destination.stat().st_size == saved.get("size_bytes")
                 and re.fullmatch(r"[0-9a-f]{64}", saved.get("sha256", ""))
-                and (
-                    saved["size_bytes"] == expected
-                    if isinstance(expected, int)
-                    else saved["sha256"] == expected
-                )
+                and (saved["size_bytes"] == expected if isinstance(expected, int)
+                     else saved["sha256"] == expected)
             )
             # Small metadata are cheap to recheck; never reread a receipt-verified tar.
             if reused and small:
@@ -185,11 +169,8 @@ def acquire(args):
             if relative in sizes and size != sizes[relative]:
                 raise ValueError("published size mismatch")
             row = {
-                "path": relative,
-                "size_bytes": size,
-                "sha256": digest,
-                "source_commit": SOURCE_COMMIT,
-                "pipeline_state_sha256": STATE_SHA256,
+                "path": relative, "size_bytes": size, "sha256": digest,
+                "source_commit": SOURCE_COMMIT, "pipeline_state_sha256": STATE_SHA256,
                 "verified_at": utc(),
             }
             with mutex:
@@ -220,9 +201,7 @@ def acquire(args):
         with futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             pending = {pool.submit(shard, index) for index in range(SHARDS)}
             while pending:
-                done, pending = futures.wait(
-                    pending, timeout=30, return_when=futures.FIRST_EXCEPTION
-                )
+                done, pending = futures.wait(pending, timeout=30, return_when=futures.FIRST_EXCEPTION)
                 for future in done:
                     if future.cancelled():
                         continue
@@ -239,17 +218,12 @@ def acquire(args):
             raise ValueError("incomplete publication")
         receipt.close()
         completion = {
-            "status": "verified",
-            "source_commit": SOURCE_COMMIT,
-            "source_script_sha256": source_sha,
-            "pipeline_state_sha256": STATE_SHA256,
-            "dataset_root": str(root),
-            "source_prefix": PREFIX,
-            "started_at": started_at,
-            "completed_at": utc(),
+            "status": "verified", "source_commit": SOURCE_COMMIT,
+            "source_script_sha256": source_sha, "pipeline_state_sha256": STATE_SHA256,
+            "dataset_root": str(root), "source_prefix": PREFIX,
+            "started_at": started_at, "completed_at": utc(),
             "shard_count": SHARDS,
-            "total_files": FILES,
-            "total_bytes": sum(row["size_bytes"] for row in verified.values()),
+            "total_files": FILES, "total_bytes": sum(row["size_bytes"] for row in verified.values()),
             "files": [verified[path] for path in sorted(verified)],
             "verification": "original fetch SHA256 for tars/state; blob size plus SHA256 receipt for metadata",
             "resume_policy": "exclusive lock; fsynced receipt plus size; metadata rehashed; worker copy hashes all files",
