@@ -148,12 +148,12 @@ A NaN, a step-1 loss above 12.3 or a diverging curve fails the smoke and blocks 
 
 **PASS:** the seed-cluster 300-step fp32 replay is inside the original Tillicum run-to-run limits for all four metrics. All 300 loss and grad-norm records are finite. This supports the matched-workload cross-cluster comparison allowed by this spec; it does not assert bitwise equality or full-campaign completion.
 
-| Metric (percent; worst against the four references) | Replay | Original limit | Result |
-| --- | ---: | ---: | --- |
-| Mean relative loss difference | 0.063240863 | 0.104555428 | PASS |
-| Maximum relative loss difference | 0.396422726 | 0.604853327 | PASS |
-| Step 251–300 mean-loss difference | 0.017366108 | 0.035296864 | PASS |
-| Mean grad-norm difference after step 50 | 2.732303691 | 3.157455990 | PASS |
+| Metric (percent; worst against the four references) |      Replay | Original limit | Result |
+| --------------------------------------------------- | ----------: | -------------: | ------ |
+| Mean relative loss difference                       | 0.063240863 |    0.104555428 | PASS   |
+| Maximum relative loss difference                    | 0.396422726 |    0.604853327 | PASS   |
+| Step 251–300 mean-loss difference                   | 0.017366108 |    0.035296864 | PASS   |
+| Mean grad-norm difference after step 50             | 2.732303691 |    3.157455990 | PASS   |
 
 Values are the unchanged original checker's [band output](results/replay/band.json); displayed values are rounded, and the checker used the full-precision limits. The replay used four NVIDIA H100 80GB HBM3 GPUs, seed 42, GA2, 8000 tokens/rank and the full 22667-step schedule horizon, stopped after 300 updates. Step-1 loss was **12.155576705932617**; the mean for steps 251–300 was **2.747586798667908**. The complete [trainer state](results/replay/checkpoint-300-trainer-state.json.gz) and [checkpoint marker](results/replay/checkpoint-300-complete.json) are supplemental exact text artifacts; the original collect's five files and manifest are under [results/replay/train](results/replay/train/collected.json).
 
@@ -170,7 +170,6 @@ The [closeout receipt](setup/evidence/smoke2-closeout-a01/completion.json) passe
 - 2026-10-16 05:42:44 UTC: submitted the original 4-H100/300-step replay as native job `48e6d7cea306f72f`, attempt `smoke2-local-a01`, from unchanged frozen HEAD `43ba215e24a0c2847ee5b4760e489bac5b4c3f7f`. The operator requested proceeding with the proven NAS-to-node-local route after the HDFS failure; this supersedes the earlier wait-HDFS execution choice. The captain had accepted this route in comment 6200600342. The previously unused publisher/controller verified the real passed precheck and Smoke1 completion before their single use. [Submission](setup/evidence/smoke2-local-a01/submission.json) and [gate](setup/evidence/smoke2-local-a01/prelaunch-gate.json) are exact returned bytes; gate SHA256 `b239188b313044de7bbcdb133b4d7a58b70d0ffd89c2574bd803e1a1d9751a73`. Native observation after submission was queued/status3, trial303731018. This is submission, not a passed parity result. Every worker still verifies its own complete local corpus; GA2/8000/seed42/horizon22667 and the original band remain unchanged. The passed one-GPU job remains historical evidence and was not repeated.
 
 - 2026-10-15 18:33:05 UTC: the original 1-GPU four-step precheck `7ffc512e9a2fd9b5` actually passed (exit 0). [Completion](setup/evidence/smoke2-precheck-a01/completion.json) SHA256 `dbaf436d7579b184f7cd6e2d99866103a41887255c37bc0aaaf1b680f6f4f7f8`; [result](setup/evidence/smoke2-precheck-a01/replay-smoke-result.json) records complete checkpoint-4/world_size 1 and step-1 loss 11.889800071716309. This is not the 4-GPU 300-step parity result. No replay gate or job was submitted. The operator has requested HDFS distribution for future jobs; preserve this completed NAS/local attempt and reconcile the future staging route without editing its frozen checkout or repeating this successful check.
-
 
 - 2026-10-15 16:52:34 UTC: submitted only the required one-H100/four-step precheck as native Merlin `7ffc512e9a2fd9b5`, frozen HEAD `43ba215e24a0c2847ee5b4760e489bac5b4c3f7f`, after the actual Smoke 1 300-step completion passed its reviewed gate. At 16:54:45 UTC it was still queued (native status 3, no worker files). Archived the exact public submission/gate receipts and an allowlisted platform snapshot under `setup/evidence/smoke2-precheck-a01/`. The native lifecycle is marked running; no precheck result, 300-step replay submission or parity result is claimed. This supersedes the earlier preparation-only status while preserving the approved core and frozen worker checkout.
 
