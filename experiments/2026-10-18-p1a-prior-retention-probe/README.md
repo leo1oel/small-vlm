@@ -54,7 +54,7 @@ wandb:
 
 Requested in [SMA-55](https://linear.app/leonardo6/issue/SMA-55), whose description holds the design table, the checkpoints, the statistics and the reading-the-result table this spec follows; nothing here adds seeds or checkpoints beyond it.
 Runs on the external cluster (runner `seed`), which holds the E1.1 checkpoints; the Linear issue carries `runner:seed`.
-It needs the code of the prerequisite PR (https://github.com/leo1oel/small-vlm/pull/71) on `main` (the tower layers in `geometry_eval.py`'s centroid task, the `centroid` part of `eval_tier_a.slurm`, centroid-only arms in `geometry_stats.py`, and `fetch_azure_assets.py --only imagenet100`).
+It needs the code of the prerequisite PR (<https://github.com/leo1oel/small-vlm/pull/71>) on `main` (the tower layers in `geometry_eval.py`'s centroid task, the `centroid` part of `eval_tier_a.slurm`, centroid-only arms in `geometry_stats.py`, and `fetch_azure_assets.py --only imagenet100`).
 
 ## Question and hypothesis
 
@@ -71,13 +71,13 @@ Prior evidence: the bf16 draft (Part 2, feature-retention figure) saw CE-only pr
 
 ## Design
 
-| Setting     | Value                                                                                                                                                                                                                                                                                                       |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kind        | analysis of existing checkpoints, no training                                                                                                                                                                                                                                                               |
+| Setting     | Value                                                                                                                                                                                                                                                                                                      |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kind        | analysis of existing checkpoints, no training                                                                                                                                                                                                                                                              |
 | Checkpoints | step 0: the Stage-1 checkpoint built as `n-dist` and as `x-dist`, seed 42 (`devtools/campaign_step0.slurm`); E1.1 `n-dist` and `x-dist`, seeds 42 and 43, at 1k / 2.5k / 5k / 10k / 22,667 steps; E1.1 `n-none` and `x-none`, seed 42, at the same steps, as the no-prior reference: 32 checkpoints in all |
-| Measure     | `geometry_eval.py --tasks centroid --save-features`: 100-class nearest-centroid probe of the mean image-row state per layer; N arms: LM layers `L00` to `L28`; X arms: tower layers `T00` (patch projection) to `T28`, the tower output (`tower`), and the LM layers                                         |
-| Data        | ImageNet-100 (every tenth synset): the first 50 train images per class for the centroids, the 50 validation images per class for accuracy (10,000 images); from `VLM_IMAGENET`, which `fetch_azure_assets.py --only imagenet100` fills on a cluster without ImageNet-1k                                     |
-| Statistics  | image bootstrap per checkpoint and layer (`geometry_stats.py`, 2,000 draws shared by every checkpoint), paired differences of each milestone against its arm's step 0 at every layer; seeds 42 and 43 reported separately and as a spread                                                                 |
+| Measure     | `geometry_eval.py --tasks centroid --save-features`: 100-class nearest-centroid probe of the mean image-row state per layer; N arms: LM layers `L00` to `L28`; X arms: tower layers `T00` (patch projection) to `T28`, the tower output (`tower`), and the LM layers                                       |
+| Data        | ImageNet-100 (every tenth synset): the first 50 train images per class for the centroids, the 50 validation images per class for accuracy (10,000 images); from `VLM_IMAGENET`, which `fetch_azure_assets.py --only imagenet100` fills on a cluster without ImageNet-1k                                    |
+| Statistics  | image bootstrap per checkpoint and layer (`geometry_stats.py`, 2,000 draws shared by every checkpoint), paired differences of each milestone against its arm's step 0 at every layer; seeds 42 and 43 reported separately and as a spread                                                                  |
 | Compute     | 34 single-GPU jobs (32 probes and 2 step-0 builds), all independent once the step-0 models exist                                                                                                                                                                                                           |
 
 The probe reads every layer through the final RMSNorm of the stack it belongs to (the language model's `model.norm` for `L*`, the tower's own `model.norm` for `T*`) and averages over the image's valid rows, so `T28` is the tower's normed output before its distillation projection and `tower` is the connector's input.
@@ -134,11 +134,11 @@ Smoke check before approval, on Tillicum (one 1/7 H200 MIG slice, the `small-vlm
 The figure: probe accuracy against layer, one panel per arm (N-dist LM layers; X-dist tower layers with its LM layers alongside; N-none and X-none as the no-prior reference), one line per step, seeds 42 and 43 as two lines or a band; and accuracy against step at three depths (early, middle, last) per arm.
 Read N-dist's step-0 `L*` curve against X-dist's step-0 `T*` curve first: they hold the same Stage-1 weights, so where they differ at step 0 is the splice and the untrained reader, not training.
 
-| Outcome                                                            | Meaning                                                                                                  |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| N-dist drops at all layers, X-dist's tower stays                   | (a) erosion; E1.1's interface term is largely prior loss under joint training                            |
-| N-dist drops only at the last layers, middle layers stay           | (b) division of labour; rerun N2b reading a middle layer                                                 |
-| Neither drops                                                      | both explanations fail; the gap is in what the probe does not see                                       |
+| Outcome                                                  | Meaning                                                                       |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| N-dist drops at all layers, X-dist's tower stays         | (a) erosion; E1.1's interface term is largely prior loss under joint training |
+| N-dist drops only at the last layers, middle layers stay | (b) division of labour; rerun N2b reading a middle layer                      |
+| Neither drops                                            | both explanations fail; the gap is in what the probe does not see             |
 
 A drop counts when the paired step-k minus step-0 difference at that layer excludes zero for both seeds; "stays" means the interval for both seeds includes zero or lies above it.
 Absolute numbers are not comparable with the bf16 draft (an ImageNet-1K trained probe there, an ImageNet-100 nearest-centroid probe here); compare within this experiment only.
