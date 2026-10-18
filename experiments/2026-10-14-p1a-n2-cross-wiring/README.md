@@ -39,7 +39,7 @@ tldr:
   answer: not yet
   meaning: not yet
   needs_decision:
-  progress: complete smoke passed; 4 of 4 formal training jobs submitted; native queued at 2026-10-17 19:30 UTC
+  progress: all 4 formal runs passed at 2000 steps; 16 original GPU evaluations prepared; automation paused
   setup:
     Method: "Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains."
     Decision rule: "On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig's means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist's while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread."
@@ -255,3 +255,21 @@ Launch source is `ec41e527eb0ef7a3324b46559b97360b02f16bba` at `/mnt/bn/tiktok-m
 Evidence and byte-verified public originals: `setup/evidence/formal-submit-20261018-a01/`. The first native checks at 19:29:53–19:30:01 UTC found all four jobs queued; there were no worker start receipts yet. Submission is not training progress or completion. Automation remains **PAUSED** at the original ten-minute interval; this was a manual submission and verification round.
 
 Historical completed frontmatter jobs moved out of the active list: `1397f86707a79cf7`, `8efeda9a63621076`, `bfea825507639044`, `294be1f1ff195d87` (smoke judges); `a9f5e07b7d7dc93a`, `3cbd6e03ec11fa2c`, `f4a601b43cc2fd82`, `b135ba161642cf82` (PORTAL); `ec7e6722b31099e4`, `79b2a5542ae1edcf` (assembly). Their original records above remain historical; never query or invoke them again.
+
+
+### 2026-10-18 05:22 UTC — all four formal training runs passed
+
+All four original formal jobs now have successful worker completions: `passed/completed`, exit 0 and child exit 0. They have been removed from active monitoring and must never be resubmitted or queried natively again. The original source is `ec41e527eb0ef7a3324b46559b97360b02f16bba`, with approved PR51 core `579e71c75ebfce3601e2cf2353458844e201b165` unchanged.
+
+| Run | Completed (UTC) | Final step | Final logged loss | Final logged gradient norm |
+| --- | --- | --- | --- | --- |
+| n2a-s42 | 2026-10-17 21:25:47 | 2000 | 1.3011581 | 0.0949665 |
+| n2a-s43 | 2026-10-17 21:26:16 | 2000 | 1.2614956 | 0.1018586 |
+| n2b-s42 | 2026-10-17 22:09:13 | 2000 | 1.4638300 | 0.1247298 |
+| n2b-s43 | 2026-10-17 22:18:45 | 2000 | 1.4263359 | 0.1429399 |
+
+The 104 public worker/checkpoint/training-state originals were transferred via SSH and checked byte-for-byte against SHA256 (3,173,771 stored bytes, larger JSON files as lossless gzip). Independent checks confirm the original four-GPU/2,000-step/GA2/8,000-token plan, connector-only LR 1e-3, same-seed original PORTAL weights, 2,116 verified dataset files, fp32 master parameters and bf16 autocast. All 12 checkpoints at 500/1,000/2,000 have correct step/world markers and ordered finite loss/gradient history. Full model hashes are from the original successful workers and are pinned with current size/mtime; no login-node model rehash was performed. Optimizer, scheduler, RNG and Energon state presence is verified; their full bytes were not hashed or returned.
+
+Evidence: `setup/evidence/formal-complete-20261018-a01/{validation,retained-originals}.json`, with all originals retained on NAS. These are training results, not the original evaluation decision or a scientifically accepted result.
+
+Prepared the original 16 one-H100/8-CPU/128000-MiB GPU evaluation jobs, each with a distinct create-only output and no automatic retry: eight ReCap-256 milestone evaluations at 500/1,000, four final COCO-1000 plus ReCap-256 score jobs, and four final CAPEval caption jobs (300 images, greedy MATH SDPA, cap 2,048). Milestones follow this PR's explicit ReCap-only specification: an experiment-local copy of the original launcher omits only its milestone COCO invocation. Final scores and captions use the unchanged original core launcher. All checkpoint/model identities, successful training parents and the original benchmark manifest are pinned. No old controller is invoked, no training is repeated, and no judge API call is made by this submission. Original three-pass judges follow verified final captions; summary/collection, statistics, W&B closeout and model return remain pending. Automation remains PAUSED.

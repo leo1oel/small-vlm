@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "tasks": 16,
+  "parents": 4,
+  "checkpoint_identities": 12,
+  "manifests": 16,
+  "source_hashes": 19,
+  "AST_and_nested_hardware_source": "passed",
+  "shell_and_manifest_entrypoint_syntax": "passed",
+  "original_CORE51_and_exact_prior_two_file_judge_fix": "passed",
+  "milestone_adapter_exact_single_change": "passed",
+  "benchmark_counts": {
+    "captions": 301,
+    "scores": 1259,
+    "milestone": 258
+  },
+  "experiment_bytes_before_this_receipt": 4489909,
+  "cap_bytes": 26214400,
+  "render_check": "passed",
+  "private_reads": 0,
+  "scientific_reruns": 0,
+  "local_validation_adjustments": [
+    {
+      "commands": [
+        "experiments.py render ID",
+        "experiments.py check ID"
+      ],
+      "error": "unrecognized positional ID",
+      "attempts": 2,
+      "resolution": "stopped guessing, read parser; both subcommands accept no positional ID; corrected commands passed"
+    },
+    {
+      "command": "experiments.py check",
+      "error": "running spec requires jobs",
+      "attempts": 1,
+      "resolution": "retain four terminal training IDs as historical frontmatter until actual new evaluation IDs exist; never poll them"
+    }
+  ]
+}

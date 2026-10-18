@@ -1,0 +1,16 @@
+{
+  "data_stage_sha256": "9673f44c71a4266162c2e14b4be6328f000addc31e96659c4471ccd36a59856b",
+  "dataset_completion_sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694",
+  "dataset_files": 2116,
+  "dataset_transport": "verified NAS to worker local disk",
+  "no_dataset_download": true,
+  "portal_completion_sha256": "36c059dfd2735dee82e1257286d701466bb6ac035f13c678d866447429c43630",
+  "portal_model": {
+    "bytes": 4043812192,
+    "local_copy": "/tmp/small-vlm-pr51-formal/2322eab431dde1a4/portal.safetensors",
+    "sha256": "d42bc7e5d696d1d46ec8e24594a873eb968daaaef3b682be2bf037bf4a2b56b1",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/init/n2a-s43-portal.safetensors",
+    "source_mtime_ns": 1792198161790447000
+  },
+  "status": "verified"
+}

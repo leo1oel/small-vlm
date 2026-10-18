@@ -1,0 +1,111 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "arm": "n2b",
+  "artifact_sha256": {
+    "campaign-plan.json": "c29f0472156ca21250239a021165255ef33047e59641e306478ab320aa460e66",
+    "data-files.json": "77e745bb4e73501470399bafb2ffba14262a592872119dc25a98bf6f089b7c4d",
+    "data-stage.json": "08b4fd442fdcc5a9c44c2280c006a2bd9fcf5af2dfe3cd77584893c671abeabb",
+    "dataset-stage-started.json": "2df9a1607d1fcbcb37a181b277e5abf11fbc2529d752209d8d0cc2aa0180ea17",
+    "dataset-verify-started.json": "6337d15e6302d6e786a5e122ead14cbb5e4bec24678ae8314863e9765f331ac4",
+    "hardware-started.json": "cdddc0f7d968541cfa67df6bc6679a78901982212a696699a6433b368f6630f9",
+    "hardware.json": "d1e63d63bced8480b05c0f5c7a2a4b02e344aeef5da763ac4381ffecb22db1ab",
+    "inputs.json": "893adb95237fca0c915acf96d228410d4725b5b3697c0fa10ef568b418e3f585",
+    "runtime-stage.log-started.json": "ac892ff9d340dfd8513e0da7c6682968c681c3871d89e8f41ce2999c49057563",
+    "runtime.json": "78e4982d2646b979ba050179ef205b0a9952078edb1de51df95686b19f0c4892",
+    "start.json": "f44a6a0330c3689aa9e368d0d6466888fe70ae9e2a93b261d091957d0fbe2d04",
+    "train-started.json": "205acc2cc5d68502e273fd9c393427f6495506aa94222c3ca53cd6914d503559",
+    "training-validation.json": "a50ea6674f307167658e207bd4e34cd404bfb374f78e257a2c653295b6bdda80",
+    "verify-plan-started.json": "d8b76c92ceb924e0c71d456ffbc5cdf8fa90a8fc48ff7d9cc62ea6dfc73fa476"
+  },
+  "attempt": "formal-n2b-s42-20261018-a01",
+  "child_exit_code": 0,
+  "ended_epoch": 1792274953.5487,
+  "error_class": null,
+  "exit_code": 0,
+  "job_id": "fda3f9d49dc55b98",
+  "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+  "outputs": {
+    "checkpoints": {
+      "1000": {
+        "full_state_bytes_hashed": false,
+        "global_step": 1000,
+        "last_loss_row": {
+          "epoch": 0.0011353340947640662,
+          "grad_norm": 0.19058719277381897,
+          "learning_rate": 0.0005250898123909587,
+          "loss": 1.407564640045166,
+          "num_input_tokens_seen": 34591304,
+          "peak_memory_allocated_gib": 18.072744846343994,
+          "samples_seen": 56167.0,
+          "samples_seen_session": 56167.0,
+          "step": 1000,
+          "step_time_s": 0.46962409117259085,
+          "tflops_per_gpu": 126.57063650837195,
+          "total_flos": 2.585887957235794e+17,
+          "train_runtime": 532.0776,
+          "train_tokens_per_second": 65011.761
+        },
+        "model_bytes": 4867604360,
+        "model_sha256": "d8b100bdc46f60721a723130f59deeade8f32d85931c76a03fcee53f9f478e6d",
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-1000",
+        "state_presence_verified": true,
+        "world_size": 4
+      },
+      "2000": {
+        "full_state_bytes_hashed": false,
+        "global_step": 2000,
+        "last_loss_row": {
+          "epoch": 0.0022706681895281323,
+          "grad_norm": 0.12472981214523315,
+          "learning_rate": 6.555958553255969e-10,
+          "loss": 1.4638299942016602,
+          "num_input_tokens_seen": 69220226,
+          "peak_memory_allocated_gib": 18.77834939956665,
+          "samples_seen": 112813.0,
+          "samples_seen_session": 112813.0,
+          "step": 2000,
+          "step_time_s": 0.49070029403083026,
+          "tflops_per_gpu": 126.81647531852222,
+          "total_flos": 5.172245282422784e+17,
+          "train_runtime": 1040.9508,
+          "train_tokens_per_second": 66497.119
+        },
+        "model_bytes": 4867604360,
+        "model_sha256": "07bf455504da27b4247964188f5c678e1192964f8cc282e411cd678293c02cb0",
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-2000",
+        "state_presence_verified": true,
+        "world_size": 4
+      },
+      "500": {
+        "full_state_bytes_hashed": false,
+        "global_step": 500,
+        "last_loss_row": {
+          "epoch": 0.0005676670473820331,
+          "grad_norm": 0.2712072730064392,
+          "learning_rate": 0.0008788852435777961,
+          "loss": 1.4915812015533447,
+          "num_input_tokens_seen": 17291809,
+          "peak_memory_allocated_gib": 18.035577297210693,
+          "samples_seen": 28042.0,
+          "samples_seen_session": 28042.0,
+          "step": 500,
+          "step_time_s": 0.49815853498876095,
+          "tflops_per_gpu": 132.83120215342092,
+          "total_flos": 1.2929486282555392e+17,
+          "train_runtime": 264.6865,
+          "train_tokens_per_second": 65329.401
+        },
+        "model_bytes": 4867604360,
+        "model_sha256": "3c20b1b4dd352f9c98c2ed66ee44c3d3cd50f59a8628023465b545db11aedefd",
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-500",
+        "state_presence_verified": true,
+        "world_size": 4
+      }
+    },
+    "evaluation_pending": true,
+    "scope": "formal training only; original tier A and checkpoint return follow separately"
+  },
+  "phase": "completed",
+  "seed": 42,
+  "status": "passed"
+}

@@ -1,0 +1,1 @@
+{"names": ["NVIDIA H100 80GB HBM3", "NVIDIA H100 80GB HBM3", "NVIDIA H100 80GB HBM3", "NVIDIA H100 80GB HBM3"], "uuids": ["b238f466-0818-f1e8-f45b-27a40986e51a", "d6ca3a46-7911-1619-8407-931f5d22c901", "6e196524-f1eb-a660-77cc-c9b84b207ca3", "64742248-e1aa-f5dc-82b1-b3bd8161d95f"], "count": 4, "torch": "2.14.1+cu130", "cuda": "13.0"}
