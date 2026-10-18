@@ -1,0 +1,52 @@
+{
+  "runs": {
+    "tillicum": {
+      "images": 100,
+      "failed": 0,
+      "items": 5169,
+      "C": 24.0279,
+      "P": 6.1192,
+      "model": [
+        "gpt-5.4-2026-03-05"
+      ]
+    },
+    "pass1": {
+      "images": 100,
+      "failed": 0,
+      "items": 5169,
+      "C": 20.9905,
+      "P": 6.7281,
+      "model": [
+        "gpt-5.4-2026-03-05"
+      ]
+    },
+    "pass2": {
+      "images": 100,
+      "failed": 0,
+      "items": 5169,
+      "C": 23.8344,
+      "P": 6.0065,
+      "model": [
+        "gpt-5.4-2026-03-05"
+      ]
+    },
+    "pass3": {
+      "images": 100,
+      "failed": 0,
+      "items": 5169,
+      "C": 24.1246,
+      "P": 6.5758,
+      "model": [
+        "gpt-5.4-2026-03-05"
+      ]
+    }
+  },
+  "verdict_agreement": {
+    "tillicum vs pass1": 0.8679,
+    "tillicum vs pass2": 0.8723,
+    "tillicum vs pass3": 0.888,
+    "pass1 vs pass2": 0.8713,
+    "pass1 vs pass3": 0.8667,
+    "pass2 vs pass3": 0.8884
+  }
+}

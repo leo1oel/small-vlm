@@ -1,0 +1,38 @@
+{
+  "fixed-captions": {
+    "original_log": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-judge/smoke6-fixed-captions-a01/worker/original.log",
+    "original_log_sha256": "ca392cd6256a8adadede112d243f14de296b347c56e9689e64259b4802310177",
+    "timing_lines": [
+      "node=n124-253-202 job=6176fe5d0dc87d06 model=2026-10-14-seed-smoke-judge-fixed-captions start=2026-10-15T17:48:19+00:00",
+      "pass 1 of 3 start=2026-10-15T17:48:19+00:00",
+      "pass 2 of 3 start=2026-10-15T17:53:51+00:00",
+      "pass 3 of 3 start=2026-10-15T17:58:31+00:00",
+      "end=2026-10-15T18:04:10+00:00"
+    ],
+    "pass_elapsed_seconds": [
+      332,
+      280,
+      339
+    ],
+    "total_three_pass_seconds": 951,
+    "method": "Difference of original launcher pass-start and next-pass-start/end timestamps; 1-second resolution, includes per-pass Python startup and output writing; excludes native setup."
+  },
+  "judge": {
+    "original_log": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-judge/smoke6-judge-a01/worker/original.log",
+    "original_log_sha256": "8e6cf78ba69433bf6a0da1f4fe2475daa77a689a45f26cb1c3607541c1762d67",
+    "timing_lines": [
+      "node=n124-174-031 job=87b43f03b9cc5519 model=2026-10-14-seed-smoke-judge-tier-a start=2026-10-15T18:41:23+00:00",
+      "pass 1 of 3 start=2026-10-15T18:41:23+00:00",
+      "pass 2 of 3 start=2026-10-15T18:44:31+00:00",
+      "pass 3 of 3 start=2026-10-15T18:50:54+00:00",
+      "end=2026-10-15T18:55:47+00:00"
+    ],
+    "pass_elapsed_seconds": [
+      188,
+      383,
+      293
+    ],
+    "total_three_pass_seconds": 864,
+    "method": "Difference of original launcher pass-start and next-pass-start/end timestamps; 1-second resolution, includes per-pass Python startup and output writing; excludes native setup."
+  }
+}

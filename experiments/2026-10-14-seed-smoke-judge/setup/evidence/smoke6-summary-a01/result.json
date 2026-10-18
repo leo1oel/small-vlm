@@ -1,0 +1,14 @@
+{
+  "measurements": [
+    "coco1000",
+    "recap256",
+    "capeval"
+  ],
+  "mode": "summary",
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-judge-a01/tier-a",
+  "output_sha256": {
+    "tier_a.json": "04182290cc2c4faba09f31aa1c60908abe50dd3292d9c2dda72a366a378f8771"
+  },
+  "recap256_missing": false,
+  "status": "passed"
+}

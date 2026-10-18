@@ -1,0 +1,39 @@
+{
+  "attempt": "smoke6-scores-a01",
+  "deadline_epoch": 1792091869.0,
+  "job_id": "03059573ba9a2c9a",
+  "launch_commit": "4b3bd2775088da3b52d9a2690f60ba07f8a36655",
+  "mode": "scores",
+  "resources": {
+    "cpus": 1,
+    "gpus": 1,
+    "memory_mib": 30720,
+    "nodes": 1
+  },
+  "source_sha256": {
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/eval_capeval_caption.py": "aa176e669c723c39451f3a875aeb09171c8eb06ba282c47e78317009b21c5c4e",
+    "devtools/eval_capeval_judge.py": "b9a8f8bfceced0dc51d31d155a7cabffe54bdaa565562bfed1205f3555aff5b0",
+    "devtools/eval_capeval_judge.slurm": "1442348ae88a9230f466cbb9df89c2d72f3a19932e4163b642042f82764e12a1",
+    "devtools/eval_stats.py": "749609046160761f96bb7d4bb9e5e4330a23dea75c17e0dd7fbf56d65b41631e",
+    "devtools/eval_tier_a.slurm": "7924e7645e317c3d48b384179cd0be75ec9c444bda2d5477a4ac90218c5cf865",
+    "devtools/paper_heldout_eval.py": "a3e989e9bfd5278b9dac125afad39c3232bf4d0af09cc5197629547cc257324a",
+    "devtools/paper_heldout_score.py": "82d5c6773668f31ab16dcca09569573ba609a828a4298cf1f2e8d53c7d17b643",
+    "devtools/read_shock_score.py": "c9dc8dd2139bf9230f97394677ff79fa970a6d2bcc2a0516f1ab3ce9ac535550",
+    "devtools/runner-secrets.env": "8e3347ba6c5530c5a91b059f8ada126b7883434b5ac8f66b10342b5bb6e0b56f",
+    "devtools/secrets.sh": "f1822541ab17918f379ec8aa6e59882b975fe1686805cc5060e0e96181f4c616",
+    "experiments/2026-10-14-seed-smoke-judge/setup/merlin-smoke6-captions.yaml": "6e6157dcc7cb749828a6381648ad830aea5fcb8363ef06d94e7e07a85dbdcb2c",
+    "experiments/2026-10-14-seed-smoke-judge/setup/merlin-smoke6-fixed-captions.yaml": "1c100e2bbc22c07995ae9fc475c5545fa20076b858174075fff805a683cbd983",
+    "experiments/2026-10-14-seed-smoke-judge/setup/merlin-smoke6-judge-check.yaml": "b2b2287b0d60a4136020a6c5c4bda61742d5000f2460d610f449b18351be721e",
+    "experiments/2026-10-14-seed-smoke-judge/setup/merlin-smoke6-judge.yaml": "7254ceb69ff7b4cdc69f6935d7f78930cf4c0b62aec3d610ef0de96f9cb380c9",
+    "experiments/2026-10-14-seed-smoke-judge/setup/merlin-smoke6-scores.yaml": "2a2736defda680225329ece16e9cde1b7a47680e48b5998baaa1d34f3cf81ccc",
+    "experiments/2026-10-14-seed-smoke-judge/setup/merlin-smoke6-summary.yaml": "7f49d36542401a3c1fc6452335419053f949c0c73a15f91e0aeee53232cd4631",
+    "experiments/2026-10-14-seed-smoke-judge/setup/merlin_smoke6.sh": "d81732f127116810d9c0a7130452b5940df3643c3745db99ad904ef7040f4c87",
+    "experiments/2026-10-14-seed-smoke-judge/setup/native-smoke6.md": "d2cce5f92864d58952ca14fcd8dbf7195c3e39983f1b8e37077dfb4268b158eb",
+    "experiments/2026-10-14-seed-smoke-judge/setup/native_smoke6.py": "170ae328a113aa75cec8dba28eee91cf197d9e1973e7cf8399e0900465c4fdb5",
+    "experiments/2026-10-14-seed-smoke-judge/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "started_epoch": 1792086469.0
+}
