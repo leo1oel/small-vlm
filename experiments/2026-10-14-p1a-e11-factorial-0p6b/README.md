@@ -120,29 +120,18 @@ wandb:
     n-none-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8ca4ae4b0558e170
     n-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/c7debd5dba4a5b74
     x-sig-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/135380642aa4f5c3
+  report:
 tldr:
   question: Is the native-versus-encoder gap mostly visual prior, with little interface cost?
   answer: 'No: the distilled interface term is large on the primary COCO caption NLL (-0.2942), exceeding twice the seed spread; visual prior and teacher fidelity also matter.'
   meaning: Retain the reading/interface hypothesis under this matched recipe. The tower arms still have an extra visual pre-pass; this does not isolate topology from depth or compute.
-  needs_decision: Captain review of the original third-seed rule for X-none versus N-none; separate decoder/total FLOPs were not instrumented. No extra seed, profile or follow-up experiment launched.
+  needs_decision:
   progress: All 10 original trainings, 60 GPU evals, 30 complete judge passes, 50 checkpoint returns and final summaries collected; 10 W&B runs finished; zero active PR50 jobs. Results await captain review.
   setup:
     Training: 5 arms x seeds 42/43, 22667 steps, original shared-FFN and fp32-master/bf16-autocast contract
     Evaluation: COCO1000, ReCap256, CAP300 greedy max_new_tokens=2048; 3 judge passes per run
     Statistics: Original eval_stats.py decide, 10000 paired image bootstrap draws and two-level CAPEval bootstrap, seed 20261014; matched seeds 42/43
     Compute: Merlin H100; original training checkpoints and NAS outputs preserved
-  runs:
-    x-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/bef5b8a753ea8acb
-    x-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/aa3da62e696d5ce4
-    x-dist-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/eab720fd23202d25
-    x-none-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/17d1236fb4c438bf
-    n-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/fdf6c5c48a153c7d
-    n-dist-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b53b3302a4c032e9
-    x-sig-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8d882d84f4563406
-    n-none-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8ca4ae4b0558e170
-    n-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/c7debd5dba4a5b74
-    x-sig-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/135380642aa4f5c3
-  report:
 ---
 
 # [P1a] E1.1 0.6B interface x visual-prior factorial
@@ -507,6 +496,8 @@ The original [four comparisons](results/campaign-statistics-20261018-a02/) retai
 
 X-none versus N-none is unresolved by the original noise gate: primary NLL and COCO shuffled gap say `add a seed`, while ReCap shuffled gap and CAPEval P say `noise`. This is a decision for the captain, not a claim of an accepted null. Blank/text-only gaps are less stable (notably X-dist blank and X-none seed43 text-only); their original values are retained, without substituting or regenerating results.
 
+**Decision (project owner, 2026-10-18):** no third seed for X-none versus N-none. The noise-gate flag on that comparison is dropped and no defensive extra runs are made; the interface-none term stays reported as above, a small difference that the two seeds do not settle. E1.1 closes with these results.
+
 | Run | C pass spread | P pass spread | Looping / 300 | At cap / 300 |
 | --- | ---: | ---: | ---: | ---: |
 | n-none-s42 | 1.650518 | 0.984174 | 36 | 29 |
@@ -597,6 +588,8 @@ The final 22,667 score outputs have passed the same row-count, finite-value and 
 
 
 ## Log
+
+- 2026-10-18: the project owner reviewed the results and closed E1.1: no third seed for X-none versus N-none (the noise-gate flag is dropped, no defensive extra runs), so `tldr.needs_decision` is cleared and the experiment goes to Done when this record merges.
 
 - 2026-10-16 22:37 UTC: N-dist seed42 milestone 1000 and 5000 GPU workers are terminal passed/exit0. Each original COCO-1000/ReCap-256 output and six public worker receipts passed exact-byte hashes, expected counts and finite-value checks. Raw evidence is in `setup/evidence/post-eval-n-dist-s42-milestone-{1000,5000}-a01/`; summaries and collection wait for the remaining two original milestone jobs. No GPU or judge rerun.
 
