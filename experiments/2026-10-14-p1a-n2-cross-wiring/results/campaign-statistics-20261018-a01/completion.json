@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-18T10:33:40.855658+00:00",
+  "status": "passed",
+  "comparisons": 6,
+  "gpu_calls": 0,
+  "judge_calls": 0,
+  "files": {
+    "image-use-fractions.json": "d9b3bc6bf8725fb530af1299c74dc007747e7e56b1774e0321e338ba5041d176",
+    "descriptive-results.json": "2d06fbfd5c62b4d23c78744a0b2f794d0dad78469521bd94605e86c7a250e595",
+    "n2b-500-to-1000.json": "2b740d8770c3362603fb3a0b5a6994fb250cbcdd0f519144d7ab6b4ddb673e8b",
+    "n2a-500-to-1000.json": "5c243534650a587baebd4df25e3893a4cd348038be5510c2d08a25113a062d57",
+    "n2a-reference.json": "c96fac6b2d5c3ec042dee5ec02781f9dfd7b02449eec78528a9b7104b906ff3c",
+    "n2b-1000-to-2000.json": "bbac2a2e8c7d642d526e77804920d3826c1889183b98b183d4f13cf9b9c2e1e6",
+    "n2b-reference.json": "668a963e2eb365254e463bea8952038cf906bf9829f20da0ac5ba0f07c3b4ca8",
+    "n2a-1000-to-2000.json": "a4c981f82f2eaa464f7280fd53ffbcad3421bf5da6484b9bb7b27e06511159c3",
+    "invoked.json": "98d69b71325a72d88aa99e26cfd89e91c3455cf6bd7711c84d227cfa073aac28"
+  }
+}

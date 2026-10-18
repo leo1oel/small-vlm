@@ -1,0 +1,17 @@
+{
+  "artifact_sha256": {
+    "inputs.json": "3dd7a87b6066f62abbc09f794a5eab9b6f063291bc26ae83a713d446eb531131",
+    "outputs.json": "857bf16ae7841d170c6b6dc9b52f79084d298ea85d7558ea67904241561f0b57",
+    "runtime.json": "b28972d108ef31aac2ae926c1dcae09bfa77e3443af2e62f8ea48e1a95a4c236",
+    "start.json": "ab2a3e9873ef01f8cd081f776d14f7626f6759305e50ad0d998b10745f07f55b"
+  },
+  "attempt": "n2b-s42-formal-judge-20261018-a01",
+  "child_exit_code": 0,
+  "ended_epoch": 1792315224.726229,
+  "error_class": null,
+  "exit_code": 0,
+  "job_id": "27d30acbb2cba6c6",
+  "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+  "phase": "completed",
+  "status": "passed"
+}

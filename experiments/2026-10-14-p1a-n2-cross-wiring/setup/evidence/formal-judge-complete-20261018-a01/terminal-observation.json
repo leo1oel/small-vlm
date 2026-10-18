@@ -1,0 +1,1795 @@
+{
+  "at": "2026-10-18T10:23:51.572060+00:00",
+  "rows": [
+    {
+      "name": "n2a-s42",
+      "job_id": "3ebfd1386290c638",
+      "worker": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-judge-20261018-a01/n2a-s42-formal-judge-20261018-a01/worker",
+      "at": "2026-10-18T10:23:32.556614+00:00",
+      "public": {
+        "completion.json": {
+          "sha256": "30d27b476ec0ad2081b355254209ba06920fa9ebf129e113c528d37f4494b3ec",
+          "body": {
+            "artifact_sha256": {
+              "inputs.json": "1497904ff724c81d568e5d743b979c5a11527e7c9116d44a4d1e624903654311",
+              "outputs.json": "bd6626efb9cb3a7943389feb27d1650ccc879ceb62c15fa3e1a23fd958b14103",
+              "runtime.json": "bf3b49b048023610b034aa9852e2ae1cf4ae823a04fd6889a7c4c4980c184135",
+              "start.json": "6ff0b9c4d8f57ba53bd820883d444981d1b19d92fb9adc0ddf10fbd37daa5a35"
+            },
+            "attempt": "n2a-s42-formal-judge-20261018-a01",
+            "child_exit_code": 0,
+            "ended_epoch": 1792315235.400198,
+            "error_class": null,
+            "exit_code": 0,
+            "job_id": "3ebfd1386290c638",
+            "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+            "phase": "completed",
+            "status": "passed"
+          }
+        },
+        "start.json": {
+          "sha256": "6ff0b9c4d8f57ba53bd820883d444981d1b19d92fb9adc0ddf10fbd37daa5a35",
+          "body": {
+            "api_workers": 8,
+            "at_epoch": 1792313358.261177,
+            "attempt": "n2a-s42-formal-judge-20261018-a01",
+            "host": "n124-254-085",
+            "job_id": "3ebfd1386290c638",
+            "judge_passes": 3,
+            "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+            "limit": null,
+            "shape": {
+              "cpu": 2,
+              "gpu": 0,
+              "memory_mib": 8192,
+              "workers": 1
+            }
+          }
+        },
+        "inputs.json": {
+          "sha256": "1497904ff724c81d568e5d743b979c5a11527e7c9116d44a4d1e624903654311",
+          "body": {
+            "benchmark_source_files": {
+              "capeval/__init__.py": {
+                "bytes": 398,
+                "sha256": "bea8d81036bd2b5eff1e645555afc68614f2f6b9e2d6717badf0d52dfd28aec2"
+              },
+              "capeval/api.py": {
+                "bytes": 7626,
+                "sha256": "686e70622460522a6c507832e787be21bccbce982b5c0e719e6abc180ed25022"
+              },
+              "capeval/benchmark.py": {
+                "bytes": 3763,
+                "sha256": "0f627c301124053a3f8d4c70334d834267204bcda5b6fa16414068fee3336edd"
+              },
+              "capeval/caption/__init__.py": {
+                "bytes": 887,
+                "sha256": "bc14f17fc7fc4c503e9b8662ac6421b305b5ab6b28f92918190473e68ef13828"
+              },
+              "capeval/caption/__main__.py": {
+                "bytes": 76,
+                "sha256": "14a783093f8a49a7331cbb7706de2075302d93de3fea4ee7107d09b70604116b"
+              },
+              "capeval/caption/cli.py": {
+                "bytes": 11088,
+                "sha256": "899738f91bf8a2e15efb92cd7b23890151406fcdafeda2b3981465730acddba3"
+              },
+              "capeval/caption/engine.py": {
+                "bytes": 34795,
+                "sha256": "f3eff2330c6a12d80b7fc21b743181075a47295824d1d7cbcc4b73f5d593db03"
+              },
+              "capeval/caption/images.py": {
+                "bytes": 3472,
+                "sha256": "9930ec2ef652c559c738508d2fbe0129c4450fc2771375d50e462dfb15f5e177"
+              },
+              "capeval/caption/store.py": {
+                "bytes": 2444,
+                "sha256": "cd0039e5df74431d24b631803d17bb9dd5aed1bc129995c6e27266a9c4bbcc03"
+              },
+              "capeval/cli/__init__.py": {
+                "bytes": 237,
+                "sha256": "9d9aa61748011664ac75793d5b88c5ef122acf5ca7612385344949a418f47477"
+              },
+              "capeval/cli/caption_launcher.py": {
+                "bytes": 12527,
+                "sha256": "0702aa72e1cecd17b21a98f4e51b03fc64580afd736c6c119ed83a0d5a828262"
+              },
+              "capeval/cli/evaluate_submission.py": {
+                "bytes": 3339,
+                "sha256": "a4733dce9c332967ee4e058c57e92aaf89fa94dfaef254098ac07117e1ff9079"
+              },
+              "capeval/cli/score_launcher.py": {
+                "bytes": 3517,
+                "sha256": "8991f8f66408f2e2e15f712c48eaae5fa0951af58d6ca196e072d058e5de4200"
+              },
+              "capeval/config.py": {
+                "bytes": 5461,
+                "sha256": "432f2e9de413631c0c6aaae580adc537945916b9dba28cbfa8495aee94ad666b"
+              },
+              "capeval/io.py": {
+                "bytes": 569,
+                "sha256": "7f48b06eb8e39aac3adb7cc73021705f0f45630e5f2c1975142eac9f1408065a"
+              },
+              "capeval/judge.py": {
+                "bytes": 834,
+                "sha256": "d38905027ed4795114d639c68b72b7206352e65890ed37dbb10420722c611c8c"
+              },
+              "capeval/llm/__init__.py": {
+                "bytes": 2318,
+                "sha256": "aace3d53768556a418c487c036156dfe25609c6a1268614a3c09c0f5e3393af4"
+              },
+              "capeval/llm/cloud.py": {
+                "bytes": 8331,
+                "sha256": "8ae4ad16a25341e9b55fe72d913116bb5632ce99981f561ac8054d4fbf5bfa54"
+              },
+              "capeval/llm/common.py": {
+                "bytes": 5318,
+                "sha256": "5f8b6eff6a049aa318f62eb3b08918eb9d5ccc347de388e0797d95c319a9c3dd"
+              },
+              "capeval/llm/internvl_glm.py": {
+                "bytes": 24966,
+                "sha256": "56cae7787e644ca60a88444d5900c8dda9d8a8a0d5ca0408271684b71a23edac"
+              },
+              "capeval/llm/qwenvl.py": {
+                "bytes": 34953,
+                "sha256": "5f2f335638cf7308a66ed985fb5525a47d872c835128e5eaf2fcc5d511f740c7"
+              },
+              "capeval/llm/transformers_vl.py": {
+                "bytes": 4840,
+                "sha256": "01ab0e5b7586e80beff0cb43affcd399ea46e6059a669c01e3a2fb71d7899959"
+              },
+              "capeval/llm/vllm_local.py": {
+                "bytes": 20585,
+                "sha256": "5b003480b4ec5500d6fb43bb26df461844b1b851f132dffe44677685fa6fb83c"
+              },
+              "capeval/llm/vllm_server.py": {
+                "bytes": 5812,
+                "sha256": "b91f51277a3c3089c032581313d961d87dceac54fb73fc1e8edcb47664533ad2"
+              },
+              "capeval/metrics/__init__.py": {
+                "bytes": 327,
+                "sha256": "81e22f7174617470f9fa73aca8faea2775effa6beb0b878d8360ba2068c9e9ba"
+              },
+              "capeval/metrics/aggregate.py": {
+                "bytes": 4749,
+                "sha256": "a4296de8c9207e43362b2f34b21059dbf17e0ba2834e8f4f3f1ab363ed117e02"
+              },
+              "capeval/metrics/report.py": {
+                "bytes": 7894,
+                "sha256": "a2de424828869028244b718c2d7b87afc9ff1000e236e749a54dd46e754562c6"
+              },
+              "capeval/models.py": {
+                "bytes": 12441,
+                "sha256": "d97611bb33be106a35b9475ace66fa5d0a14fcc8fc47d69e8d888b8e8a6d7902"
+              },
+              "capeval/prompts.py": {
+                "bytes": 1397,
+                "sha256": "6bec6cbd4388727df4b52b569bdfcec7c68339a34bce5bb40ea5dbb2e9249aae"
+              },
+              "capeval/schema.py": {
+                "bytes": 1015,
+                "sha256": "710728fbe7077a69a0d07b3adb5caa8d27e734d07d9c7f1de6553d31362ef647"
+              },
+              "capeval/score/__init__.py": {
+                "bytes": 703,
+                "sha256": "430a9a1b169e54a44ea2c0417b17743b8674cc3ab79e8729dbb620719ecc8228"
+              },
+              "capeval/score/cli.py": {
+                "bytes": 5942,
+                "sha256": "9e93e0206a7e195114a20cefe99fd5856a0456d9ab31cc6140e91ccadbd95b3f"
+              },
+              "capeval/score/evaluate.py": {
+                "bytes": 13984,
+                "sha256": "f3cfbf70217ad9b338af9641cf5b1ff3558e5c5683babfddb8c4712e4f9149b0"
+              },
+              "capeval/score/io.py": {
+                "bytes": 12995,
+                "sha256": "2b5dc2c1c27939aa743df6beb214eca1309f687b340c4f49f91ece9ee9fdb86c"
+              },
+              "capeval/score/prepare.py": {
+                "bytes": 4514,
+                "sha256": "53e406054b21fb4837e9568f822aedf4a60e9dc784ec6ba1f160569b170af6da"
+              },
+              "capeval/submission.py": {
+                "bytes": 4499,
+                "sha256": "45d0b5491d87bc59893884c299d600dad0708e3ebd2090d940ac55b52a02ad12"
+              },
+              "capeval/tags.py": {
+                "bytes": 463,
+                "sha256": "1900fd4f776619eaac6dbbe4935d09fc6b4402d1e4d39dbca0f7aecfbe6cb45d"
+              },
+              "capeval/tools/__init__.py": {
+                "bytes": 40,
+                "sha256": "f6b235006f5b408450f091143d759bd851ad9be3dcbce3530dbc1a42f559605d"
+              },
+              "capeval/tools/merge_shards.py": {
+                "bytes": 1662,
+                "sha256": "edc20b3590d7c4db464c0d5e67e3822bc7c5d229441229f1d923e014e5b1b307"
+              },
+              "capeval/tools/plot_cp_scatter.py": {
+                "bytes": 2713,
+                "sha256": "c54057e51a9a699365d76c240a65e5a174cd4e8ba03a6e4f4c77f8c7c87b0178"
+              },
+              "capeval/util/__init__.py": {
+                "bytes": 693,
+                "sha256": "82b4222ac090668e041584876d960d3bb8b0c51f375486ca5a6153fc671f1dd4"
+              },
+              "capeval/util/caption_store.py": {
+                "bytes": 2546,
+                "sha256": "d3fc4b893ca151f3ef41b58c03bbd6ca349270e839d559b833e8c95a043be39b"
+              },
+              "capeval/util/env.py": {
+                "bytes": 845,
+                "sha256": "af3be13956affa3b2db2f0933573077481110aa678521c4cdb87ed26f76fb095"
+              },
+              "capeval/util/names.py": {
+                "bytes": 754,
+                "sha256": "03aa958e1e1e91016ce0d1c5983ecdb5a30876e50554a5625e6530096183b2d2"
+              },
+              "capeval/util/paths.py": {
+                "bytes": 5086,
+                "sha256": "0f5437e9a6598004e10d7547fa6b61517aedee4a7da3d1e876274512adf0b7ce"
+              },
+              "data/checklist.jsonl": {
+                "bytes": 1621701,
+                "sha256": "dba184d9bf7957abac8d342951231a093d3a913ca3fc2a88bf462c2a3f8fb547"
+              },
+              "data/gt_caption.jsonl": {
+                "bytes": 672836,
+                "sha256": "1a37ec266dd6ddeb09d8ff0a6c649d2e9054ba6c6c2112e7e4c1502b0e698e9b"
+              }
+            },
+            "caption_completion_sha256": "72d9ede391215c2fb949f31cdbb92e3f5bdebb2ae0df6130ce97f17ed48b0f51",
+            "caption_count": 300,
+            "captions_sha256": "e49720e26c2d0f9d1cbe0f84b87e11825910f6f8627ca96547b0ede2f9d86100",
+            "no_gpu_rerun": true,
+            "status": "verified"
+          }
+        },
+        "runtime.json": {
+          "sha256": "bf3b49b048023610b034aa9852e2ae1cf4ae823a04fd6889a7c4c4980c184135",
+          "body": {
+            "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+            "manifest": {
+              "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+              "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+              "created_utc": "2026-10-15T04:55:24.801781+00:00",
+              "external_symlinks": [],
+              "packages": {
+                "deepspeed": "0.19.7",
+                "flash-attn": "2.8.3+cu130torch2.14",
+                "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+                "multi-storage-client": "0.49.0",
+                "small-vlm": "0.9.3.dev302+54d535b",
+                "torch": "2.14.1",
+                "transformers": "5.19.0",
+                "triton": "3.8.0"
+              },
+              "paths": {
+                "bin": "/tmp/small-vlm-seed-runtime/bin",
+                "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+                "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+                "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+                "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+                "python_root": "/tmp/small-vlm-seed-runtime/python",
+                "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+              },
+              "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+              "python_version": "3.13.16",
+              "symlink_count": 1065,
+              "torch_build_metadata": {
+                "__version__": "2.14.1+cu130",
+                "cuda": "13.0"
+              },
+              "uv": {
+                "bytes": 39437000,
+                "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+                "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+              },
+              "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+            },
+            "reused": false,
+            "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+            "staging": {
+              "buffer_bytes": 4194304,
+              "copied_bytes": 8320860160,
+              "copy_mb_per_second": 186.684,
+              "copy_seconds": 44.572,
+              "extract_seconds": 13.095,
+              "hashed_local_bytes": 8320860160,
+              "method": "parallel_nas_ranges_then_local_sha256",
+              "range_bytes": 134217728,
+              "ranges": 62,
+              "sha256_seconds": 10.457,
+              "source_bytes": 8320860160,
+              "source_unchanged": true,
+              "total_seconds": 72.684,
+              "workers": 16
+            }
+          }
+        },
+        "outputs.json": {
+          "sha256": "bd6626efb9cb3a7943389feb27d1650ccc879ceb62c15fa3e1a23fd958b14103",
+          "body": {
+            "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/eval/n2a-s42/judge",
+            "passes": {
+              "1": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2a-s42.json": {
+                    "bytes": 920,
+                    "sha256": "afeb8edbbffd08418d498fc91bd9e4dfc7aa2b8b798be8f951a49c7320c3acfa"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8187081,
+                    "sha256": "6a905cfdaadf5691e7cdd5ce026184971726a12c2874a898c0172e1bd8bf52e3"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642"
+                  },
+                  "metrics.json": {
+                    "bytes": 7656,
+                    "sha256": "81ff0f90889cafefcd954a155e183175fc839b1badd3fe8ca7e1c7a4ae76636b"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4133899,
+                    "sha256": "74df80ced42652f13e69a07e06b0389f586d2fb071e13279e35d4eb4b98c237e"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1044,
+                    "sha256": "12ff90b79f8419958adb4d38ad5b7e23e7bd242b7da5015a846ebf55e23dfcf1"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54733,
+                    "sha256": "80d8aee12196e140fd1f05f01cb42fe44d7f7ec9701a98e28c61622c6ba06458"
+                  }
+                },
+                "images": 300
+              },
+              "2": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2a-s42.json": {
+                    "bytes": 922,
+                    "sha256": "303dcefe57a0c28171857861e3e9e9c6b4bbdafcd154fdd6b895a3fe93deede2"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8193406,
+                    "sha256": "ca9e3c03b3a4cdb8f23642b19f304e2f9701fbb82ec5859e640664c95863d658"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642"
+                  },
+                  "metrics.json": {
+                    "bytes": 7658,
+                    "sha256": "495484807c0828a4edb60f072e69a0f6969a9a0e0529868054ac9e78b7508478"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4133899,
+                    "sha256": "74df80ced42652f13e69a07e06b0389f586d2fb071e13279e35d4eb4b98c237e"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1046,
+                    "sha256": "38280ad4c0c8a2e8e9e2ff0813f36ef6ca5b1aa0deea176527f638cc317acd35"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54733,
+                    "sha256": "0468bda987e5e471097cb9e27c8372ccc2eab87ba01cf0a728c63c3694f4828c"
+                  }
+                },
+                "images": 300
+              },
+              "3": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2a-s42.json": {
+                    "bytes": 923,
+                    "sha256": "fae2403d245f155f1402a9fc1b8b9fd9f7bf6e0b7588317ea76c2b154ff5b0d1"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8179986,
+                    "sha256": "76204efa7d626de567d023ab7ceb4272c87d488c49ba69079d5b2d9a10157d21"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642"
+                  },
+                  "metrics.json": {
+                    "bytes": 7659,
+                    "sha256": "e9a3de034dc551b17fadf633aaaddadf204957912b495f9e82704a8dee387580"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4133899,
+                    "sha256": "74df80ced42652f13e69a07e06b0389f586d2fb071e13279e35d4eb4b98c237e"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1047,
+                    "sha256": "deb2a098c54f40e4c6fb0ef0de0b922dbcb8a6cc6d51e2a81a1b83305e9cca47"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54736,
+                    "sha256": "2a013bd10dd4679925dcb63fd39de671a7627294eec9bd133b22174df61f1ded"
+                  }
+                },
+                "images": 300
+              }
+            },
+            "status": "passed"
+          }
+        }
+      },
+      "native_skipped": "worker terminal",
+      "passes": [
+        {
+          "pass": 1,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        },
+        {
+          "pass": 2,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        },
+        {
+          "pass": 3,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        }
+      ]
+    },
+    {
+      "name": "n2a-s43",
+      "job_id": "5c4683c83001ccb9",
+      "worker": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-judge-20261018-a01/n2a-s43-formal-judge-20261018-a01/worker",
+      "at": "2026-10-18T10:23:37.312543+00:00",
+      "public": {
+        "completion.json": {
+          "sha256": "58138c437e210644477f5c201016a421fe8d471ef900f1facb4b83e5b88fec09",
+          "body": {
+            "artifact_sha256": {
+              "inputs.json": "4f841327d27a3b66f5da89cfac1d209aec5771596ad6bcaa809fb03942ef4234",
+              "outputs.json": "224583fde2491690b2a0df9f0ea78c2efb6f28539dd10fe62a0cd80d75d45aa3",
+              "runtime.json": "6186ef87b48376fbf7c81335e15218cef5726596ad4501ddc632f9aa58f65060",
+              "start.json": "54eb808b5a93ea96a863c5115f71517d59f22747cc0e6cd0415bbc2cda95debf"
+            },
+            "attempt": "n2a-s43-formal-judge-20261018-a01",
+            "child_exit_code": 0,
+            "ended_epoch": 1792315244.6650422,
+            "error_class": null,
+            "exit_code": 0,
+            "job_id": "5c4683c83001ccb9",
+            "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+            "phase": "completed",
+            "status": "passed"
+          }
+        },
+        "start.json": {
+          "sha256": "54eb808b5a93ea96a863c5115f71517d59f22747cc0e6cd0415bbc2cda95debf",
+          "body": {
+            "api_workers": 8,
+            "at_epoch": 1792313358.2622643,
+            "attempt": "n2a-s43-formal-judge-20261018-a01",
+            "host": "n124-173-206",
+            "job_id": "5c4683c83001ccb9",
+            "judge_passes": 3,
+            "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+            "limit": null,
+            "shape": {
+              "cpu": 2,
+              "gpu": 0,
+              "memory_mib": 8192,
+              "workers": 1
+            }
+          }
+        },
+        "inputs.json": {
+          "sha256": "4f841327d27a3b66f5da89cfac1d209aec5771596ad6bcaa809fb03942ef4234",
+          "body": {
+            "benchmark_source_files": {
+              "capeval/__init__.py": {
+                "bytes": 398,
+                "sha256": "bea8d81036bd2b5eff1e645555afc68614f2f6b9e2d6717badf0d52dfd28aec2"
+              },
+              "capeval/api.py": {
+                "bytes": 7626,
+                "sha256": "686e70622460522a6c507832e787be21bccbce982b5c0e719e6abc180ed25022"
+              },
+              "capeval/benchmark.py": {
+                "bytes": 3763,
+                "sha256": "0f627c301124053a3f8d4c70334d834267204bcda5b6fa16414068fee3336edd"
+              },
+              "capeval/caption/__init__.py": {
+                "bytes": 887,
+                "sha256": "bc14f17fc7fc4c503e9b8662ac6421b305b5ab6b28f92918190473e68ef13828"
+              },
+              "capeval/caption/__main__.py": {
+                "bytes": 76,
+                "sha256": "14a783093f8a49a7331cbb7706de2075302d93de3fea4ee7107d09b70604116b"
+              },
+              "capeval/caption/cli.py": {
+                "bytes": 11088,
+                "sha256": "899738f91bf8a2e15efb92cd7b23890151406fcdafeda2b3981465730acddba3"
+              },
+              "capeval/caption/engine.py": {
+                "bytes": 34795,
+                "sha256": "f3eff2330c6a12d80b7fc21b743181075a47295824d1d7cbcc4b73f5d593db03"
+              },
+              "capeval/caption/images.py": {
+                "bytes": 3472,
+                "sha256": "9930ec2ef652c559c738508d2fbe0129c4450fc2771375d50e462dfb15f5e177"
+              },
+              "capeval/caption/store.py": {
+                "bytes": 2444,
+                "sha256": "cd0039e5df74431d24b631803d17bb9dd5aed1bc129995c6e27266a9c4bbcc03"
+              },
+              "capeval/cli/__init__.py": {
+                "bytes": 237,
+                "sha256": "9d9aa61748011664ac75793d5b88c5ef122acf5ca7612385344949a418f47477"
+              },
+              "capeval/cli/caption_launcher.py": {
+                "bytes": 12527,
+                "sha256": "0702aa72e1cecd17b21a98f4e51b03fc64580afd736c6c119ed83a0d5a828262"
+              },
+              "capeval/cli/evaluate_submission.py": {
+                "bytes": 3339,
+                "sha256": "a4733dce9c332967ee4e058c57e92aaf89fa94dfaef254098ac07117e1ff9079"
+              },
+              "capeval/cli/score_launcher.py": {
+                "bytes": 3517,
+                "sha256": "8991f8f66408f2e2e15f712c48eaae5fa0951af58d6ca196e072d058e5de4200"
+              },
+              "capeval/config.py": {
+                "bytes": 5461,
+                "sha256": "432f2e9de413631c0c6aaae580adc537945916b9dba28cbfa8495aee94ad666b"
+              },
+              "capeval/io.py": {
+                "bytes": 569,
+                "sha256": "7f48b06eb8e39aac3adb7cc73021705f0f45630e5f2c1975142eac9f1408065a"
+              },
+              "capeval/judge.py": {
+                "bytes": 834,
+                "sha256": "d38905027ed4795114d639c68b72b7206352e65890ed37dbb10420722c611c8c"
+              },
+              "capeval/llm/__init__.py": {
+                "bytes": 2318,
+                "sha256": "aace3d53768556a418c487c036156dfe25609c6a1268614a3c09c0f5e3393af4"
+              },
+              "capeval/llm/cloud.py": {
+                "bytes": 8331,
+                "sha256": "8ae4ad16a25341e9b55fe72d913116bb5632ce99981f561ac8054d4fbf5bfa54"
+              },
+              "capeval/llm/common.py": {
+                "bytes": 5318,
+                "sha256": "5f8b6eff6a049aa318f62eb3b08918eb9d5ccc347de388e0797d95c319a9c3dd"
+              },
+              "capeval/llm/internvl_glm.py": {
+                "bytes": 24966,
+                "sha256": "56cae7787e644ca60a88444d5900c8dda9d8a8a0d5ca0408271684b71a23edac"
+              },
+              "capeval/llm/qwenvl.py": {
+                "bytes": 34953,
+                "sha256": "5f2f335638cf7308a66ed985fb5525a47d872c835128e5eaf2fcc5d511f740c7"
+              },
+              "capeval/llm/transformers_vl.py": {
+                "bytes": 4840,
+                "sha256": "01ab0e5b7586e80beff0cb43affcd399ea46e6059a669c01e3a2fb71d7899959"
+              },
+              "capeval/llm/vllm_local.py": {
+                "bytes": 20585,
+                "sha256": "5b003480b4ec5500d6fb43bb26df461844b1b851f132dffe44677685fa6fb83c"
+              },
+              "capeval/llm/vllm_server.py": {
+                "bytes": 5812,
+                "sha256": "b91f51277a3c3089c032581313d961d87dceac54fb73fc1e8edcb47664533ad2"
+              },
+              "capeval/metrics/__init__.py": {
+                "bytes": 327,
+                "sha256": "81e22f7174617470f9fa73aca8faea2775effa6beb0b878d8360ba2068c9e9ba"
+              },
+              "capeval/metrics/aggregate.py": {
+                "bytes": 4749,
+                "sha256": "a4296de8c9207e43362b2f34b21059dbf17e0ba2834e8f4f3f1ab363ed117e02"
+              },
+              "capeval/metrics/report.py": {
+                "bytes": 7894,
+                "sha256": "a2de424828869028244b718c2d7b87afc9ff1000e236e749a54dd46e754562c6"
+              },
+              "capeval/models.py": {
+                "bytes": 12441,
+                "sha256": "d97611bb33be106a35b9475ace66fa5d0a14fcc8fc47d69e8d888b8e8a6d7902"
+              },
+              "capeval/prompts.py": {
+                "bytes": 1397,
+                "sha256": "6bec6cbd4388727df4b52b569bdfcec7c68339a34bce5bb40ea5dbb2e9249aae"
+              },
+              "capeval/schema.py": {
+                "bytes": 1015,
+                "sha256": "710728fbe7077a69a0d07b3adb5caa8d27e734d07d9c7f1de6553d31362ef647"
+              },
+              "capeval/score/__init__.py": {
+                "bytes": 703,
+                "sha256": "430a9a1b169e54a44ea2c0417b17743b8674cc3ab79e8729dbb620719ecc8228"
+              },
+              "capeval/score/cli.py": {
+                "bytes": 5942,
+                "sha256": "9e93e0206a7e195114a20cefe99fd5856a0456d9ab31cc6140e91ccadbd95b3f"
+              },
+              "capeval/score/evaluate.py": {
+                "bytes": 13984,
+                "sha256": "f3cfbf70217ad9b338af9641cf5b1ff3558e5c5683babfddb8c4712e4f9149b0"
+              },
+              "capeval/score/io.py": {
+                "bytes": 12995,
+                "sha256": "2b5dc2c1c27939aa743df6beb214eca1309f687b340c4f49f91ece9ee9fdb86c"
+              },
+              "capeval/score/prepare.py": {
+                "bytes": 4514,
+                "sha256": "53e406054b21fb4837e9568f822aedf4a60e9dc784ec6ba1f160569b170af6da"
+              },
+              "capeval/submission.py": {
+                "bytes": 4499,
+                "sha256": "45d0b5491d87bc59893884c299d600dad0708e3ebd2090d940ac55b52a02ad12"
+              },
+              "capeval/tags.py": {
+                "bytes": 463,
+                "sha256": "1900fd4f776619eaac6dbbe4935d09fc6b4402d1e4d39dbca0f7aecfbe6cb45d"
+              },
+              "capeval/tools/__init__.py": {
+                "bytes": 40,
+                "sha256": "f6b235006f5b408450f091143d759bd851ad9be3dcbce3530dbc1a42f559605d"
+              },
+              "capeval/tools/merge_shards.py": {
+                "bytes": 1662,
+                "sha256": "edc20b3590d7c4db464c0d5e67e3822bc7c5d229441229f1d923e014e5b1b307"
+              },
+              "capeval/tools/plot_cp_scatter.py": {
+                "bytes": 2713,
+                "sha256": "c54057e51a9a699365d76c240a65e5a174cd4e8ba03a6e4f4c77f8c7c87b0178"
+              },
+              "capeval/util/__init__.py": {
+                "bytes": 693,
+                "sha256": "82b4222ac090668e041584876d960d3bb8b0c51f375486ca5a6153fc671f1dd4"
+              },
+              "capeval/util/caption_store.py": {
+                "bytes": 2546,
+                "sha256": "d3fc4b893ca151f3ef41b58c03bbd6ca349270e839d559b833e8c95a043be39b"
+              },
+              "capeval/util/env.py": {
+                "bytes": 845,
+                "sha256": "af3be13956affa3b2db2f0933573077481110aa678521c4cdb87ed26f76fb095"
+              },
+              "capeval/util/names.py": {
+                "bytes": 754,
+                "sha256": "03aa958e1e1e91016ce0d1c5983ecdb5a30876e50554a5625e6530096183b2d2"
+              },
+              "capeval/util/paths.py": {
+                "bytes": 5086,
+                "sha256": "0f5437e9a6598004e10d7547fa6b61517aedee4a7da3d1e876274512adf0b7ce"
+              },
+              "data/checklist.jsonl": {
+                "bytes": 1621701,
+                "sha256": "dba184d9bf7957abac8d342951231a093d3a913ca3fc2a88bf462c2a3f8fb547"
+              },
+              "data/gt_caption.jsonl": {
+                "bytes": 672836,
+                "sha256": "1a37ec266dd6ddeb09d8ff0a6c649d2e9054ba6c6c2112e7e4c1502b0e698e9b"
+              }
+            },
+            "caption_completion_sha256": "3efdbd2e51db72c32538a7a637eb7b1f1794ac132fd175c93ab9704eedd2ff24",
+            "caption_count": 300,
+            "captions_sha256": "adf8ad3e9f8cd930f292c6c22ef91489b8da30d04a6ac07d2dff5f4ed7fd267a",
+            "no_gpu_rerun": true,
+            "status": "verified"
+          }
+        },
+        "runtime.json": {
+          "sha256": "6186ef87b48376fbf7c81335e15218cef5726596ad4501ddc632f9aa58f65060",
+          "body": {
+            "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+            "manifest": {
+              "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+              "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+              "created_utc": "2026-10-15T04:55:24.801781+00:00",
+              "external_symlinks": [],
+              "packages": {
+                "deepspeed": "0.19.7",
+                "flash-attn": "2.8.3+cu130torch2.14",
+                "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+                "multi-storage-client": "0.49.0",
+                "small-vlm": "0.9.3.dev302+54d535b",
+                "torch": "2.14.1",
+                "transformers": "5.19.0",
+                "triton": "3.8.0"
+              },
+              "paths": {
+                "bin": "/tmp/small-vlm-seed-runtime/bin",
+                "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+                "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+                "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+                "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+                "python_root": "/tmp/small-vlm-seed-runtime/python",
+                "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+              },
+              "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+              "python_version": "3.13.16",
+              "symlink_count": 1065,
+              "torch_build_metadata": {
+                "__version__": "2.14.1+cu130",
+                "cuda": "13.0"
+              },
+              "uv": {
+                "bytes": 39437000,
+                "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+                "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+              },
+              "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+            },
+            "reused": false,
+            "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+            "staging": {
+              "buffer_bytes": 4194304,
+              "copied_bytes": 8320860160,
+              "copy_mb_per_second": 179.832,
+              "copy_seconds": 46.27,
+              "extract_seconds": 14.043,
+              "hashed_local_bytes": 8320860160,
+              "method": "parallel_nas_ranges_then_local_sha256",
+              "range_bytes": 134217728,
+              "ranges": 62,
+              "sha256_seconds": 10.391,
+              "source_bytes": 8320860160,
+              "source_unchanged": true,
+              "total_seconds": 75.65,
+              "workers": 16
+            }
+          }
+        },
+        "outputs.json": {
+          "sha256": "224583fde2491690b2a0df9f0ea78c2efb6f28539dd10fe62a0cd80d75d45aa3",
+          "body": {
+            "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/eval/n2a-s43/judge",
+            "passes": {
+              "1": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2a-s43.json": {
+                    "bytes": 923,
+                    "sha256": "b825e963ca79bb0344c95a1473aeb719806df343ce72e2774397235128e2735e"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8190203,
+                    "sha256": "49d77c07370ef8003eccf0d8a6b16293f61bc8cf84e5b5cf91b874b42e5d8129"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119"
+                  },
+                  "metrics.json": {
+                    "bytes": 7661,
+                    "sha256": "a8f7e9e37507ad5c090eb9b02a05cde25edeaf0051fdd8a64cb8d4d84981e9f2"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4149297,
+                    "sha256": "adc1d95e7fe28215bf19903bdd916f9f07ef16025844cdc066273d81976278ee"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1047,
+                    "sha256": "08cef0ff4e3d34de8062dd8d4f6a2ba274413fc5197da723d5278187e93cd8f3"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54735,
+                    "sha256": "d7c25c1aa0abac0a7a1647541dae0f8bad598248ec89fe5c293152747c5c5916"
+                  }
+                },
+                "images": 300
+              },
+              "2": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2a-s43.json": {
+                    "bytes": 922,
+                    "sha256": "ab89f6e2b13ec1f54753702fc9e4e7931da56198c827a4e5a799b930d758a578"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8196931,
+                    "sha256": "c924696b5c0eaae4d4bcebd4a91c4427f3889222ad45ed0bc761bf02993f50dd"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119"
+                  },
+                  "metrics.json": {
+                    "bytes": 7662,
+                    "sha256": "216199cce3ed9d9559e0e9a1570eb4218548062f54ece316af2a224d226bda48"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4149297,
+                    "sha256": "adc1d95e7fe28215bf19903bdd916f9f07ef16025844cdc066273d81976278ee"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1046,
+                    "sha256": "c3ee07ab0b854af4dc42b691ecd741394b9ca876aa6394050ca3a23cbdb92bb3"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54737,
+                    "sha256": "a652183281f09b559f8af52ab380206f60661b56d5937a06f6be04a38a6897c0"
+                  }
+                },
+                "images": 300
+              },
+              "3": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2a-s43.json": {
+                    "bytes": 923,
+                    "sha256": "96a0955f39f30c42f35b427b5e7f938c542efdff469013a33bfc37dc5dda4a28"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8202134,
+                    "sha256": "7329c1b36ae200e8ad36d47c24d9c8a6a7f2f1b2381f339c0ff147f4a1fe2120"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119"
+                  },
+                  "metrics.json": {
+                    "bytes": 7663,
+                    "sha256": "bb1faa68c23435b16a59aa02fc0ec2827e40b37beb7f55968010cde6116f5e2b"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4149297,
+                    "sha256": "adc1d95e7fe28215bf19903bdd916f9f07ef16025844cdc066273d81976278ee"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1047,
+                    "sha256": "3e2e7f61cf3f7eea689a00d156fb59bbf6b61ec872963988d1fe7f82f62e394a"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54732,
+                    "sha256": "34999fd8775507a3dbf87e2b46f136bac063d2bc9f221977a210cf24ca67cfae"
+                  }
+                },
+                "images": 300
+              }
+            },
+            "status": "passed"
+          }
+        }
+      },
+      "native_skipped": "worker terminal",
+      "passes": [
+        {
+          "pass": 1,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        },
+        {
+          "pass": 2,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        },
+        {
+          "pass": 3,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        }
+      ]
+    },
+    {
+      "name": "n2b-s42",
+      "job_id": "27d30acbb2cba6c6",
+      "worker": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-judge-20261018-a01/n2b-s42-formal-judge-20261018-a01/worker",
+      "at": "2026-10-18T10:23:42.191173+00:00",
+      "public": {
+        "completion.json": {
+          "sha256": "7fe268c13ffbf6daa329fae7febdcf1b5495f84b4a67687174cda59bd99b3b18",
+          "body": {
+            "artifact_sha256": {
+              "inputs.json": "3dd7a87b6066f62abbc09f794a5eab9b6f063291bc26ae83a713d446eb531131",
+              "outputs.json": "857bf16ae7841d170c6b6dc9b52f79084d298ea85d7558ea67904241561f0b57",
+              "runtime.json": "b28972d108ef31aac2ae926c1dcae09bfa77e3443af2e62f8ea48e1a95a4c236",
+              "start.json": "ab2a3e9873ef01f8cd081f776d14f7626f6759305e50ad0d998b10745f07f55b"
+            },
+            "attempt": "n2b-s42-formal-judge-20261018-a01",
+            "child_exit_code": 0,
+            "ended_epoch": 1792315224.726229,
+            "error_class": null,
+            "exit_code": 0,
+            "job_id": "27d30acbb2cba6c6",
+            "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+            "phase": "completed",
+            "status": "passed"
+          }
+        },
+        "start.json": {
+          "sha256": "ab2a3e9873ef01f8cd081f776d14f7626f6759305e50ad0d998b10745f07f55b",
+          "body": {
+            "api_workers": 8,
+            "at_epoch": 1792313358.2622604,
+            "attempt": "n2b-s42-formal-judge-20261018-a01",
+            "host": "n124-173-206",
+            "job_id": "27d30acbb2cba6c6",
+            "judge_passes": 3,
+            "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+            "limit": null,
+            "shape": {
+              "cpu": 2,
+              "gpu": 0,
+              "memory_mib": 8192,
+              "workers": 1
+            }
+          }
+        },
+        "inputs.json": {
+          "sha256": "3dd7a87b6066f62abbc09f794a5eab9b6f063291bc26ae83a713d446eb531131",
+          "body": {
+            "benchmark_source_files": {
+              "capeval/__init__.py": {
+                "bytes": 398,
+                "sha256": "bea8d81036bd2b5eff1e645555afc68614f2f6b9e2d6717badf0d52dfd28aec2"
+              },
+              "capeval/api.py": {
+                "bytes": 7626,
+                "sha256": "686e70622460522a6c507832e787be21bccbce982b5c0e719e6abc180ed25022"
+              },
+              "capeval/benchmark.py": {
+                "bytes": 3763,
+                "sha256": "0f627c301124053a3f8d4c70334d834267204bcda5b6fa16414068fee3336edd"
+              },
+              "capeval/caption/__init__.py": {
+                "bytes": 887,
+                "sha256": "bc14f17fc7fc4c503e9b8662ac6421b305b5ab6b28f92918190473e68ef13828"
+              },
+              "capeval/caption/__main__.py": {
+                "bytes": 76,
+                "sha256": "14a783093f8a49a7331cbb7706de2075302d93de3fea4ee7107d09b70604116b"
+              },
+              "capeval/caption/cli.py": {
+                "bytes": 11088,
+                "sha256": "899738f91bf8a2e15efb92cd7b23890151406fcdafeda2b3981465730acddba3"
+              },
+              "capeval/caption/engine.py": {
+                "bytes": 34795,
+                "sha256": "f3eff2330c6a12d80b7fc21b743181075a47295824d1d7cbcc4b73f5d593db03"
+              },
+              "capeval/caption/images.py": {
+                "bytes": 3472,
+                "sha256": "9930ec2ef652c559c738508d2fbe0129c4450fc2771375d50e462dfb15f5e177"
+              },
+              "capeval/caption/store.py": {
+                "bytes": 2444,
+                "sha256": "cd0039e5df74431d24b631803d17bb9dd5aed1bc129995c6e27266a9c4bbcc03"
+              },
+              "capeval/cli/__init__.py": {
+                "bytes": 237,
+                "sha256": "9d9aa61748011664ac75793d5b88c5ef122acf5ca7612385344949a418f47477"
+              },
+              "capeval/cli/caption_launcher.py": {
+                "bytes": 12527,
+                "sha256": "0702aa72e1cecd17b21a98f4e51b03fc64580afd736c6c119ed83a0d5a828262"
+              },
+              "capeval/cli/evaluate_submission.py": {
+                "bytes": 3339,
+                "sha256": "a4733dce9c332967ee4e058c57e92aaf89fa94dfaef254098ac07117e1ff9079"
+              },
+              "capeval/cli/score_launcher.py": {
+                "bytes": 3517,
+                "sha256": "8991f8f66408f2e2e15f712c48eaae5fa0951af58d6ca196e072d058e5de4200"
+              },
+              "capeval/config.py": {
+                "bytes": 5461,
+                "sha256": "432f2e9de413631c0c6aaae580adc537945916b9dba28cbfa8495aee94ad666b"
+              },
+              "capeval/io.py": {
+                "bytes": 569,
+                "sha256": "7f48b06eb8e39aac3adb7cc73021705f0f45630e5f2c1975142eac9f1408065a"
+              },
+              "capeval/judge.py": {
+                "bytes": 834,
+                "sha256": "d38905027ed4795114d639c68b72b7206352e65890ed37dbb10420722c611c8c"
+              },
+              "capeval/llm/__init__.py": {
+                "bytes": 2318,
+                "sha256": "aace3d53768556a418c487c036156dfe25609c6a1268614a3c09c0f5e3393af4"
+              },
+              "capeval/llm/cloud.py": {
+                "bytes": 8331,
+                "sha256": "8ae4ad16a25341e9b55fe72d913116bb5632ce99981f561ac8054d4fbf5bfa54"
+              },
+              "capeval/llm/common.py": {
+                "bytes": 5318,
+                "sha256": "5f8b6eff6a049aa318f62eb3b08918eb9d5ccc347de388e0797d95c319a9c3dd"
+              },
+              "capeval/llm/internvl_glm.py": {
+                "bytes": 24966,
+                "sha256": "56cae7787e644ca60a88444d5900c8dda9d8a8a0d5ca0408271684b71a23edac"
+              },
+              "capeval/llm/qwenvl.py": {
+                "bytes": 34953,
+                "sha256": "5f2f335638cf7308a66ed985fb5525a47d872c835128e5eaf2fcc5d511f740c7"
+              },
+              "capeval/llm/transformers_vl.py": {
+                "bytes": 4840,
+                "sha256": "01ab0e5b7586e80beff0cb43affcd399ea46e6059a669c01e3a2fb71d7899959"
+              },
+              "capeval/llm/vllm_local.py": {
+                "bytes": 20585,
+                "sha256": "5b003480b4ec5500d6fb43bb26df461844b1b851f132dffe44677685fa6fb83c"
+              },
+              "capeval/llm/vllm_server.py": {
+                "bytes": 5812,
+                "sha256": "b91f51277a3c3089c032581313d961d87dceac54fb73fc1e8edcb47664533ad2"
+              },
+              "capeval/metrics/__init__.py": {
+                "bytes": 327,
+                "sha256": "81e22f7174617470f9fa73aca8faea2775effa6beb0b878d8360ba2068c9e9ba"
+              },
+              "capeval/metrics/aggregate.py": {
+                "bytes": 4749,
+                "sha256": "a4296de8c9207e43362b2f34b21059dbf17e0ba2834e8f4f3f1ab363ed117e02"
+              },
+              "capeval/metrics/report.py": {
+                "bytes": 7894,
+                "sha256": "a2de424828869028244b718c2d7b87afc9ff1000e236e749a54dd46e754562c6"
+              },
+              "capeval/models.py": {
+                "bytes": 12441,
+                "sha256": "d97611bb33be106a35b9475ace66fa5d0a14fcc8fc47d69e8d888b8e8a6d7902"
+              },
+              "capeval/prompts.py": {
+                "bytes": 1397,
+                "sha256": "6bec6cbd4388727df4b52b569bdfcec7c68339a34bce5bb40ea5dbb2e9249aae"
+              },
+              "capeval/schema.py": {
+                "bytes": 1015,
+                "sha256": "710728fbe7077a69a0d07b3adb5caa8d27e734d07d9c7f1de6553d31362ef647"
+              },
+              "capeval/score/__init__.py": {
+                "bytes": 703,
+                "sha256": "430a9a1b169e54a44ea2c0417b17743b8674cc3ab79e8729dbb620719ecc8228"
+              },
+              "capeval/score/cli.py": {
+                "bytes": 5942,
+                "sha256": "9e93e0206a7e195114a20cefe99fd5856a0456d9ab31cc6140e91ccadbd95b3f"
+              },
+              "capeval/score/evaluate.py": {
+                "bytes": 13984,
+                "sha256": "f3cfbf70217ad9b338af9641cf5b1ff3558e5c5683babfddb8c4712e4f9149b0"
+              },
+              "capeval/score/io.py": {
+                "bytes": 12995,
+                "sha256": "2b5dc2c1c27939aa743df6beb214eca1309f687b340c4f49f91ece9ee9fdb86c"
+              },
+              "capeval/score/prepare.py": {
+                "bytes": 4514,
+                "sha256": "53e406054b21fb4837e9568f822aedf4a60e9dc784ec6ba1f160569b170af6da"
+              },
+              "capeval/submission.py": {
+                "bytes": 4499,
+                "sha256": "45d0b5491d87bc59893884c299d600dad0708e3ebd2090d940ac55b52a02ad12"
+              },
+              "capeval/tags.py": {
+                "bytes": 463,
+                "sha256": "1900fd4f776619eaac6dbbe4935d09fc6b4402d1e4d39dbca0f7aecfbe6cb45d"
+              },
+              "capeval/tools/__init__.py": {
+                "bytes": 40,
+                "sha256": "f6b235006f5b408450f091143d759bd851ad9be3dcbce3530dbc1a42f559605d"
+              },
+              "capeval/tools/merge_shards.py": {
+                "bytes": 1662,
+                "sha256": "edc20b3590d7c4db464c0d5e67e3822bc7c5d229441229f1d923e014e5b1b307"
+              },
+              "capeval/tools/plot_cp_scatter.py": {
+                "bytes": 2713,
+                "sha256": "c54057e51a9a699365d76c240a65e5a174cd4e8ba03a6e4f4c77f8c7c87b0178"
+              },
+              "capeval/util/__init__.py": {
+                "bytes": 693,
+                "sha256": "82b4222ac090668e041584876d960d3bb8b0c51f375486ca5a6153fc671f1dd4"
+              },
+              "capeval/util/caption_store.py": {
+                "bytes": 2546,
+                "sha256": "d3fc4b893ca151f3ef41b58c03bbd6ca349270e839d559b833e8c95a043be39b"
+              },
+              "capeval/util/env.py": {
+                "bytes": 845,
+                "sha256": "af3be13956affa3b2db2f0933573077481110aa678521c4cdb87ed26f76fb095"
+              },
+              "capeval/util/names.py": {
+                "bytes": 754,
+                "sha256": "03aa958e1e1e91016ce0d1c5983ecdb5a30876e50554a5625e6530096183b2d2"
+              },
+              "capeval/util/paths.py": {
+                "bytes": 5086,
+                "sha256": "0f5437e9a6598004e10d7547fa6b61517aedee4a7da3d1e876274512adf0b7ce"
+              },
+              "data/checklist.jsonl": {
+                "bytes": 1621701,
+                "sha256": "dba184d9bf7957abac8d342951231a093d3a913ca3fc2a88bf462c2a3f8fb547"
+              },
+              "data/gt_caption.jsonl": {
+                "bytes": 672836,
+                "sha256": "1a37ec266dd6ddeb09d8ff0a6c649d2e9054ba6c6c2112e7e4c1502b0e698e9b"
+              }
+            },
+            "caption_completion_sha256": "f5213dce3e722d9a7e989b96c44af1958eb663ee1f47b16e212ad01d9c74ae40",
+            "caption_count": 300,
+            "captions_sha256": "9a8383470a32030636a62449d2f66f292784746a68ad06ecd42f2673d4a1d2e0",
+            "no_gpu_rerun": true,
+            "status": "verified"
+          }
+        },
+        "runtime.json": {
+          "sha256": "b28972d108ef31aac2ae926c1dcae09bfa77e3443af2e62f8ea48e1a95a4c236",
+          "body": {
+            "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+            "manifest": {
+              "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+              "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+              "created_utc": "2026-10-15T04:55:24.801781+00:00",
+              "external_symlinks": [],
+              "packages": {
+                "deepspeed": "0.19.7",
+                "flash-attn": "2.8.3+cu130torch2.14",
+                "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+                "multi-storage-client": "0.49.0",
+                "small-vlm": "0.9.3.dev302+54d535b",
+                "torch": "2.14.1",
+                "transformers": "5.19.0",
+                "triton": "3.8.0"
+              },
+              "paths": {
+                "bin": "/tmp/small-vlm-seed-runtime/bin",
+                "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+                "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+                "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+                "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+                "python_root": "/tmp/small-vlm-seed-runtime/python",
+                "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+              },
+              "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+              "python_version": "3.13.16",
+              "symlink_count": 1065,
+              "torch_build_metadata": {
+                "__version__": "2.14.1+cu130",
+                "cuda": "13.0"
+              },
+              "uv": {
+                "bytes": 39437000,
+                "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+                "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+              },
+              "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+            },
+            "reused": false,
+            "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+            "staging": {
+              "buffer_bytes": 4194304,
+              "copied_bytes": 8320860160,
+              "copy_mb_per_second": 179.767,
+              "copy_seconds": 46.287,
+              "extract_seconds": 14.841,
+              "hashed_local_bytes": 8320860160,
+              "method": "parallel_nas_ranges_then_local_sha256",
+              "range_bytes": 134217728,
+              "ranges": 62,
+              "sha256_seconds": 10.711,
+              "source_bytes": 8320860160,
+              "source_unchanged": true,
+              "total_seconds": 76.64,
+              "workers": 16
+            }
+          }
+        },
+        "outputs.json": {
+          "sha256": "857bf16ae7841d170c6b6dc9b52f79084d298ea85d7558ea67904241561f0b57",
+          "body": {
+            "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/eval/n2b-s42/judge",
+            "passes": {
+              "1": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2b-s42.json": {
+                    "bytes": 919,
+                    "sha256": "8905f463c4c5bc3e91ca74cc4364af3e1def71dcbf64411f0137c19efa4231bd"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8038203,
+                    "sha256": "061a8cad87ca92a923ef59e78b47a374786a428627dd863e37c678f4a62cc432"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+                  },
+                  "metrics.json": {
+                    "bytes": 7637,
+                    "sha256": "01dc7c813f29acc363f3b3fa655a2feedc8591174a4ba7c7f5b08851003f6ef1"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4059954,
+                    "sha256": "b62c75f5a9811ce04f9309ac445dc9ff9a452d2b689269dcb75490ba53e070ee"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1043,
+                    "sha256": "cdeff00fd61aa2ea79e48d3b10278e44fb840e505d654371ca365b58dba8df14"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54606,
+                    "sha256": "aab8c9bbc2632a4c731b6bf0b99386dc9f3e8b3bf9b09319d2d3e5f033729570"
+                  }
+                },
+                "images": 300
+              },
+              "2": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2b-s42.json": {
+                    "bytes": 923,
+                    "sha256": "e8ef967c609c7e850485432b63fa6f707b13993ecef7af343d9ef7abcef682fe"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8041033,
+                    "sha256": "ca0debaae8c11d68bfca2c925cd2be9153916a473d257e3d0268c5442e9020bb"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+                  },
+                  "metrics.json": {
+                    "bytes": 7641,
+                    "sha256": "998e8c9da0d152757e29588afb1fb5556b91fdba6ea2edf1740d80fa700e72fc"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4059954,
+                    "sha256": "b62c75f5a9811ce04f9309ac445dc9ff9a452d2b689269dcb75490ba53e070ee"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1047,
+                    "sha256": "a51a98a3950ef02b6bcb41ae4a2e7c2705cb3ccabac00dd4f88dacf6e5f6ce91"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54592,
+                    "sha256": "5200ee1e188a7adee624491c17712135f06348ce047b3e792932f257ca0d480c"
+                  }
+                },
+                "images": 300
+              },
+              "3": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2b-s42.json": {
+                    "bytes": 922,
+                    "sha256": "08797d4682ab06e9d6386bfe92a9c4a11d4322e28aaa59909569aa5092fc7fa3"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 8036055,
+                    "sha256": "d407f5823cc43f1fb011dc4cfec871467356c07e7dc7202e26725258918735cb"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+                  },
+                  "metrics.json": {
+                    "bytes": 7640,
+                    "sha256": "95897991811e28f0b1e0228bffac7e3b50e257bdf7ba66c7f413a0b39d7417d4"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4059954,
+                    "sha256": "b62c75f5a9811ce04f9309ac445dc9ff9a452d2b689269dcb75490ba53e070ee"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1046,
+                    "sha256": "d489321ed1925f5fdcaff1e926b8c49fa15b9faa4f0e1643c11b0cbe5dc22475"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54598,
+                    "sha256": "72c34908519b54777cf70985c3ffa38e11b3d54f9b5c1dd0850e2d0df834876b"
+                  }
+                },
+                "images": 300
+              }
+            },
+            "status": "passed"
+          }
+        }
+      },
+      "native_skipped": "worker terminal",
+      "passes": [
+        {
+          "pass": 1,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        },
+        {
+          "pass": 2,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        },
+        {
+          "pass": 3,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        }
+      ]
+    },
+    {
+      "name": "n2b-s43",
+      "job_id": "c50b08afd19cb626",
+      "worker": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-judge-20261018-a01/n2b-s43-formal-judge-20261018-a01/worker",
+      "at": "2026-10-18T10:23:46.917713+00:00",
+      "public": {
+        "completion.json": {
+          "sha256": "db9bdfceca49f634c77a669b9612273b9e2f8d28cdd8ced727b17a4d505e2e33",
+          "body": {
+            "artifact_sha256": {
+              "inputs.json": "7ffb20e1fa55daf25fecaf74626f14514d428b2414a76f77daaf9faaf2a55fbb",
+              "outputs.json": "069d55964903a4a56632ca1842ebec032244b8d67ded3390c681eaa34e88805a",
+              "runtime.json": "ee783e090d84cd6b0abbf5bf671593d979d4b9d1e2acd65b4b7b29ec4ecd9f89",
+              "start.json": "ad16436aa545224ec1d0b18e2dcd303abfcbf78cc03c5ebbaaa68372b499c8e0"
+            },
+            "attempt": "n2b-s43-formal-judge-20261018-a01",
+            "child_exit_code": 0,
+            "ended_epoch": 1792315195.7267957,
+            "error_class": null,
+            "exit_code": 0,
+            "job_id": "c50b08afd19cb626",
+            "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+            "phase": "completed",
+            "status": "passed"
+          }
+        },
+        "start.json": {
+          "sha256": "ad16436aa545224ec1d0b18e2dcd303abfcbf78cc03c5ebbaaa68372b499c8e0",
+          "body": {
+            "api_workers": 8,
+            "at_epoch": 1792313365.0406651,
+            "attempt": "n2b-s43-formal-judge-20261018-a01",
+            "host": "n124-173-251",
+            "job_id": "c50b08afd19cb626",
+            "judge_passes": 3,
+            "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+            "limit": null,
+            "shape": {
+              "cpu": 2,
+              "gpu": 0,
+              "memory_mib": 8192,
+              "workers": 1
+            }
+          }
+        },
+        "inputs.json": {
+          "sha256": "7ffb20e1fa55daf25fecaf74626f14514d428b2414a76f77daaf9faaf2a55fbb",
+          "body": {
+            "benchmark_source_files": {
+              "capeval/__init__.py": {
+                "bytes": 398,
+                "sha256": "bea8d81036bd2b5eff1e645555afc68614f2f6b9e2d6717badf0d52dfd28aec2"
+              },
+              "capeval/api.py": {
+                "bytes": 7626,
+                "sha256": "686e70622460522a6c507832e787be21bccbce982b5c0e719e6abc180ed25022"
+              },
+              "capeval/benchmark.py": {
+                "bytes": 3763,
+                "sha256": "0f627c301124053a3f8d4c70334d834267204bcda5b6fa16414068fee3336edd"
+              },
+              "capeval/caption/__init__.py": {
+                "bytes": 887,
+                "sha256": "bc14f17fc7fc4c503e9b8662ac6421b305b5ab6b28f92918190473e68ef13828"
+              },
+              "capeval/caption/__main__.py": {
+                "bytes": 76,
+                "sha256": "14a783093f8a49a7331cbb7706de2075302d93de3fea4ee7107d09b70604116b"
+              },
+              "capeval/caption/cli.py": {
+                "bytes": 11088,
+                "sha256": "899738f91bf8a2e15efb92cd7b23890151406fcdafeda2b3981465730acddba3"
+              },
+              "capeval/caption/engine.py": {
+                "bytes": 34795,
+                "sha256": "f3eff2330c6a12d80b7fc21b743181075a47295824d1d7cbcc4b73f5d593db03"
+              },
+              "capeval/caption/images.py": {
+                "bytes": 3472,
+                "sha256": "9930ec2ef652c559c738508d2fbe0129c4450fc2771375d50e462dfb15f5e177"
+              },
+              "capeval/caption/store.py": {
+                "bytes": 2444,
+                "sha256": "cd0039e5df74431d24b631803d17bb9dd5aed1bc129995c6e27266a9c4bbcc03"
+              },
+              "capeval/cli/__init__.py": {
+                "bytes": 237,
+                "sha256": "9d9aa61748011664ac75793d5b88c5ef122acf5ca7612385344949a418f47477"
+              },
+              "capeval/cli/caption_launcher.py": {
+                "bytes": 12527,
+                "sha256": "0702aa72e1cecd17b21a98f4e51b03fc64580afd736c6c119ed83a0d5a828262"
+              },
+              "capeval/cli/evaluate_submission.py": {
+                "bytes": 3339,
+                "sha256": "a4733dce9c332967ee4e058c57e92aaf89fa94dfaef254098ac07117e1ff9079"
+              },
+              "capeval/cli/score_launcher.py": {
+                "bytes": 3517,
+                "sha256": "8991f8f66408f2e2e15f712c48eaae5fa0951af58d6ca196e072d058e5de4200"
+              },
+              "capeval/config.py": {
+                "bytes": 5461,
+                "sha256": "432f2e9de413631c0c6aaae580adc537945916b9dba28cbfa8495aee94ad666b"
+              },
+              "capeval/io.py": {
+                "bytes": 569,
+                "sha256": "7f48b06eb8e39aac3adb7cc73021705f0f45630e5f2c1975142eac9f1408065a"
+              },
+              "capeval/judge.py": {
+                "bytes": 834,
+                "sha256": "d38905027ed4795114d639c68b72b7206352e65890ed37dbb10420722c611c8c"
+              },
+              "capeval/llm/__init__.py": {
+                "bytes": 2318,
+                "sha256": "aace3d53768556a418c487c036156dfe25609c6a1268614a3c09c0f5e3393af4"
+              },
+              "capeval/llm/cloud.py": {
+                "bytes": 8331,
+                "sha256": "8ae4ad16a25341e9b55fe72d913116bb5632ce99981f561ac8054d4fbf5bfa54"
+              },
+              "capeval/llm/common.py": {
+                "bytes": 5318,
+                "sha256": "5f8b6eff6a049aa318f62eb3b08918eb9d5ccc347de388e0797d95c319a9c3dd"
+              },
+              "capeval/llm/internvl_glm.py": {
+                "bytes": 24966,
+                "sha256": "56cae7787e644ca60a88444d5900c8dda9d8a8a0d5ca0408271684b71a23edac"
+              },
+              "capeval/llm/qwenvl.py": {
+                "bytes": 34953,
+                "sha256": "5f2f335638cf7308a66ed985fb5525a47d872c835128e5eaf2fcc5d511f740c7"
+              },
+              "capeval/llm/transformers_vl.py": {
+                "bytes": 4840,
+                "sha256": "01ab0e5b7586e80beff0cb43affcd399ea46e6059a669c01e3a2fb71d7899959"
+              },
+              "capeval/llm/vllm_local.py": {
+                "bytes": 20585,
+                "sha256": "5b003480b4ec5500d6fb43bb26df461844b1b851f132dffe44677685fa6fb83c"
+              },
+              "capeval/llm/vllm_server.py": {
+                "bytes": 5812,
+                "sha256": "b91f51277a3c3089c032581313d961d87dceac54fb73fc1e8edcb47664533ad2"
+              },
+              "capeval/metrics/__init__.py": {
+                "bytes": 327,
+                "sha256": "81e22f7174617470f9fa73aca8faea2775effa6beb0b878d8360ba2068c9e9ba"
+              },
+              "capeval/metrics/aggregate.py": {
+                "bytes": 4749,
+                "sha256": "a4296de8c9207e43362b2f34b21059dbf17e0ba2834e8f4f3f1ab363ed117e02"
+              },
+              "capeval/metrics/report.py": {
+                "bytes": 7894,
+                "sha256": "a2de424828869028244b718c2d7b87afc9ff1000e236e749a54dd46e754562c6"
+              },
+              "capeval/models.py": {
+                "bytes": 12441,
+                "sha256": "d97611bb33be106a35b9475ace66fa5d0a14fcc8fc47d69e8d888b8e8a6d7902"
+              },
+              "capeval/prompts.py": {
+                "bytes": 1397,
+                "sha256": "6bec6cbd4388727df4b52b569bdfcec7c68339a34bce5bb40ea5dbb2e9249aae"
+              },
+              "capeval/schema.py": {
+                "bytes": 1015,
+                "sha256": "710728fbe7077a69a0d07b3adb5caa8d27e734d07d9c7f1de6553d31362ef647"
+              },
+              "capeval/score/__init__.py": {
+                "bytes": 703,
+                "sha256": "430a9a1b169e54a44ea2c0417b17743b8674cc3ab79e8729dbb620719ecc8228"
+              },
+              "capeval/score/cli.py": {
+                "bytes": 5942,
+                "sha256": "9e93e0206a7e195114a20cefe99fd5856a0456d9ab31cc6140e91ccadbd95b3f"
+              },
+              "capeval/score/evaluate.py": {
+                "bytes": 13984,
+                "sha256": "f3cfbf70217ad9b338af9641cf5b1ff3558e5c5683babfddb8c4712e4f9149b0"
+              },
+              "capeval/score/io.py": {
+                "bytes": 12995,
+                "sha256": "2b5dc2c1c27939aa743df6beb214eca1309f687b340c4f49f91ece9ee9fdb86c"
+              },
+              "capeval/score/prepare.py": {
+                "bytes": 4514,
+                "sha256": "53e406054b21fb4837e9568f822aedf4a60e9dc784ec6ba1f160569b170af6da"
+              },
+              "capeval/submission.py": {
+                "bytes": 4499,
+                "sha256": "45d0b5491d87bc59893884c299d600dad0708e3ebd2090d940ac55b52a02ad12"
+              },
+              "capeval/tags.py": {
+                "bytes": 463,
+                "sha256": "1900fd4f776619eaac6dbbe4935d09fc6b4402d1e4d39dbca0f7aecfbe6cb45d"
+              },
+              "capeval/tools/__init__.py": {
+                "bytes": 40,
+                "sha256": "f6b235006f5b408450f091143d759bd851ad9be3dcbce3530dbc1a42f559605d"
+              },
+              "capeval/tools/merge_shards.py": {
+                "bytes": 1662,
+                "sha256": "edc20b3590d7c4db464c0d5e67e3822bc7c5d229441229f1d923e014e5b1b307"
+              },
+              "capeval/tools/plot_cp_scatter.py": {
+                "bytes": 2713,
+                "sha256": "c54057e51a9a699365d76c240a65e5a174cd4e8ba03a6e4f4c77f8c7c87b0178"
+              },
+              "capeval/util/__init__.py": {
+                "bytes": 693,
+                "sha256": "82b4222ac090668e041584876d960d3bb8b0c51f375486ca5a6153fc671f1dd4"
+              },
+              "capeval/util/caption_store.py": {
+                "bytes": 2546,
+                "sha256": "d3fc4b893ca151f3ef41b58c03bbd6ca349270e839d559b833e8c95a043be39b"
+              },
+              "capeval/util/env.py": {
+                "bytes": 845,
+                "sha256": "af3be13956affa3b2db2f0933573077481110aa678521c4cdb87ed26f76fb095"
+              },
+              "capeval/util/names.py": {
+                "bytes": 754,
+                "sha256": "03aa958e1e1e91016ce0d1c5983ecdb5a30876e50554a5625e6530096183b2d2"
+              },
+              "capeval/util/paths.py": {
+                "bytes": 5086,
+                "sha256": "0f5437e9a6598004e10d7547fa6b61517aedee4a7da3d1e876274512adf0b7ce"
+              },
+              "data/checklist.jsonl": {
+                "bytes": 1621701,
+                "sha256": "dba184d9bf7957abac8d342951231a093d3a913ca3fc2a88bf462c2a3f8fb547"
+              },
+              "data/gt_caption.jsonl": {
+                "bytes": 672836,
+                "sha256": "1a37ec266dd6ddeb09d8ff0a6c649d2e9054ba6c6c2112e7e4c1502b0e698e9b"
+              }
+            },
+            "caption_completion_sha256": "49bab7fd4fc3c70761e161370331840c26c9f6c79bd4bc69e1fbf306744eabf7",
+            "caption_count": 300,
+            "captions_sha256": "857139aafc97a96d88a58fef8d50c8cdc113a67529a913f06288d22198a86e50",
+            "no_gpu_rerun": true,
+            "status": "verified"
+          }
+        },
+        "runtime.json": {
+          "sha256": "ee783e090d84cd6b0abbf5bf671593d979d4b9d1e2acd65b4b7b29ec4ecd9f89",
+          "body": {
+            "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+            "manifest": {
+              "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+              "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+              "created_utc": "2026-10-15T04:55:24.801781+00:00",
+              "external_symlinks": [],
+              "packages": {
+                "deepspeed": "0.19.7",
+                "flash-attn": "2.8.3+cu130torch2.14",
+                "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+                "multi-storage-client": "0.49.0",
+                "small-vlm": "0.9.3.dev302+54d535b",
+                "torch": "2.14.1",
+                "transformers": "5.19.0",
+                "triton": "3.8.0"
+              },
+              "paths": {
+                "bin": "/tmp/small-vlm-seed-runtime/bin",
+                "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+                "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+                "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+                "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+                "python_root": "/tmp/small-vlm-seed-runtime/python",
+                "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+              },
+              "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+              "python_version": "3.13.16",
+              "symlink_count": 1065,
+              "torch_build_metadata": {
+                "__version__": "2.14.1+cu130",
+                "cuda": "13.0"
+              },
+              "uv": {
+                "bytes": 39437000,
+                "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+                "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+              },
+              "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+            },
+            "reused": false,
+            "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+            "staging": {
+              "buffer_bytes": 4194304,
+              "copied_bytes": 8320860160,
+              "copy_mb_per_second": 220.081,
+              "copy_seconds": 37.808,
+              "extract_seconds": 13.091,
+              "hashed_local_bytes": 8320860160,
+              "method": "parallel_nas_ranges_then_local_sha256",
+              "range_bytes": 134217728,
+              "ranges": 62,
+              "sha256_seconds": 9.601,
+              "source_bytes": 8320860160,
+              "source_unchanged": true,
+              "total_seconds": 65.103,
+              "workers": 16
+            }
+          }
+        },
+        "outputs.json": {
+          "sha256": "069d55964903a4a56632ca1842ebec032244b8d67ded3390c681eaa34e88805a",
+          "body": {
+            "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/eval/n2b-s43/judge",
+            "passes": {
+              "1": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2b-s43.json": {
+                    "bytes": 923,
+                    "sha256": "b188d721c5be49de8c44f5a1bb1c60e0d6d92f8ce2fba1e13a9774768c21c8ee"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 7987107,
+                    "sha256": "f144fb4192798894506650d81c6071493eb0d37644aee41c8c1a60c028120176"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1"
+                  },
+                  "metrics.json": {
+                    "bytes": 7641,
+                    "sha256": "fb7e0b90720485c4e587a7afe3e5a44b62635ac275eb3e047b1cead93939533b"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4014811,
+                    "sha256": "303d7d6bd65f7c78736af307141390d516b938ba39dd82b7fdea1c292404e3ac"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1047,
+                    "sha256": "5b817ca2555b41097879f074c294d9c6b40d65d3782155cc48868b2776a6c6cf"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54605,
+                    "sha256": "7d2d950ca3850d0bb0b9563bb4ce9a2f97861fb677592dfe2b941cb2004e3765"
+                  }
+                },
+                "images": 300
+              },
+              "2": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2b-s43.json": {
+                    "bytes": 923,
+                    "sha256": "2399e2e051a59539134b60487a0a53e44e01ddccca406f61cb3924abf2f81861"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 7987762,
+                    "sha256": "3ca2358457afbbd5a737e622e3a3cfce1838442adbd36aaa4f615a103a1b81c7"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1"
+                  },
+                  "metrics.json": {
+                    "bytes": 7641,
+                    "sha256": "5b72e778459e173fd9986889f0177d04e9289627ce45319e1f75291556ff4015"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4014811,
+                    "sha256": "303d7d6bd65f7c78736af307141390d516b938ba39dd82b7fdea1c292404e3ac"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1047,
+                    "sha256": "d6c9ceb665f42dbc0dc99868028919f6adb944ede1871b293ddcc7a1b29cb558"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54606,
+                    "sha256": "4bf11fcd41890e0745dfb780592f6dafaac0e043282487aecbcdfa041b477dc1"
+                  }
+                },
+                "images": 300
+              },
+              "3": {
+                "checklist_items": 14965,
+                "files": {
+                  "2026-10-14-p1a-n2-cross-wiring-n2b-s43.json": {
+                    "bytes": 920,
+                    "sha256": "fa037a5e99fd0ab36f7678228c9ffe8f9a6c77c74f82a31a00284a731a63f88a"
+                  },
+                  "evaluate.jsonl": {
+                    "bytes": 7988363,
+                    "sha256": "b52521a75143515f59ed9dd41c8f8e7b21cfb8c0e84a6068dd7cbad9262ae68a"
+                  },
+                  "judge_metadata.json": {
+                    "bytes": 677,
+                    "sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1"
+                  },
+                  "metrics.json": {
+                    "bytes": 7638,
+                    "sha256": "135050477fd79be3c192e579cff36d82f4b886b2bd1350d79bc4ac0c1270c6c7"
+                  },
+                  "prepared.jsonl": {
+                    "bytes": 4014811,
+                    "sha256": "303d7d6bd65f7c78736af307141390d516b938ba39dd82b7fdea1c292404e3ac"
+                  },
+                  "results_summary.json": {
+                    "bytes": 1044,
+                    "sha256": "26a469e4c48477875e0e4cc476c21ab875d1fc041b5666596d11d3f93292e34a"
+                  },
+                  "verdicts.jsonl": {
+                    "bytes": 54611,
+                    "sha256": "b2cee82388c0efaa90d0c7e160e98579b8698a49fac57ada08557097c8be4e23"
+                  }
+                },
+                "images": 300
+              }
+            },
+            "status": "passed"
+          }
+        }
+      },
+      "native_skipped": "worker terminal",
+      "passes": [
+        {
+          "pass": 1,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        },
+        {
+          "pass": 2,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        },
+        {
+          "pass": 3,
+          "rows": 300,
+          "metadata": true,
+          "unique_images": 300,
+          "all_status_ok": true,
+          "items": 14965
+        }
+      ]
+    }
+  ],
+  "private_reads": 0,
+  "gpu_queries": 0
+}

@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-18T10:37:38.663151+00:00",
+  "active_native_jobs": [],
+  "terminal_formal_judges": [
+    "3ebfd1386290c638",
+    "5c4683c83001ccb9",
+    "27d30acbb2cba6c6",
+    "c50b08afd19cb626"
+  ],
+  "final_summary_controller_terminal": {
+    "pid": 3476049,
+    "completion_at": "2026-10-18T10:31:31.046480+00:00",
+    "controller_sha256": "80c404cdd54ff89ad75c2493dff182466c10810f89b9f19bf0454086148a3f13",
+    "completion_sha256": "5cb9988929c73503ab1d8a17ef8cd35aa5d825d8681f904b5caa101359f0a5e2"
+  },
+  "only_active_cpu": {
+    "pid": 3291957,
+    "purpose": "original model return",
+    "controller_consumed": true,
+    "observation": "public receipt files only until global terminal"
+  },
+  "old_monitors_must_not_run": true,
+  "all_terminal_controllers_no_reinvoke_including_validate": true,
+  "automation": "PAUSED",
+  "gpu_submissions": 0,
+  "judge_submissions": 0,
+  "longer_training_pending": "Both arms trigger original saturation condition; horizon and restart/schedule contract need review; no extra jobs submitted."
+}

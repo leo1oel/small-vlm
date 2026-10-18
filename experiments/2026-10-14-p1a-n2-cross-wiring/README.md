@@ -48,10 +48,10 @@ wandb:
   report:
 tldr:
   question: Is the native model's weaker image use a reading problem in its language model or a readability problem in its image rows?
-  answer: not yet
-  meaning: not yet
-  needs_decision:
-  progress: All 4 formal trainings and 16 GPU evals passed; 8 milestone summaries collected; 4 formal judges submitted and producing scores; model return active; automation PAUSED
+  answer: At 2000 steps, n2a recovers 67.6% of X-sig image use and n2b 100.6% of N-dist; both are still rising, so the causal question remains unresolved.
+  meaning: The original saturation condition requires longer training for both arms; current results cannot distinguish a lasting reading bottleneck from incomplete connector adaptation.
+  needs_decision: Fix the longer horizon and restart/LR-schedule contract for both arms; review original secondary third-seed flags. No new GPU work submitted.
+  progress: Four 2000-step trainings, 16 GPU evals, 12 formal judge passes and all original final/milestone summaries collected; statistics complete; 2/4 returns done; longer-training decision pending; automation PAUSED
   setup:
     Method: Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains.
     Decision rule: 'On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig''s means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist''s while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread.'
@@ -189,32 +189,67 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 
 ## Results
 
-### GPU evaluation complete and formal judges submitted (2026-10-18)
+### Original 2,000-step runs complete; saturation condition requires review (2026-10-18)
 
-All **16 original GPU evaluations are terminal passed**, including the last n2a-s42/s43 captions. The latter worker completed at 08:01:13 UTC shortly after the 08:01:01 low-SM alarm; no restart, GPU rerun, resource increase or watchdog-rule change occurred. There is no active GPU work for this experiment. [252 original public files, 1,958,802 stored bytes](setup/evidence/formal-eval-complete-20261018-a01/validation.json) passed source/parent/CP/count/finite/protocol and full transfer SHA checks. All original 300-image captions remain retained.
+All four formal training runs and all 16 original GPU evaluations passed. All four formal judges are now terminal **passed/completed, exit0/child0**, with three passes of 300 unique images and 14,965 checklist items per pass, WORKERS8 and LIMIT unset. Worker completions occurred at 09:19:55–09:20:44 UTC. No post-terminal native query, GPU rerun, new judge call or caption regeneration was used for this closeout.
 
-Four **original formal CPU/API judges** were submitted once, from immutable source `0f1a09fc57515f754279a09b8583c5340467aa02`: original three passes, 300 images/14,965 items per pass, WORKERS8, LIMIT unset, zero GPUs. They include the exact already-approved upstream two-file judge retry fix; no caption was regenerated and no prior successful judge was rerun.
+The four final summaries/collections completed at 10:31:31 UTC with zero GPU/API calls. All 130 public result/control files (2,722,521 stored bytes) passed SSH full-byte transfer and original collect decompression SHA checks. [Final collection evidence](setup/evidence/final-four-complete-20261018-a01/transfer-and-validation.json). Twenty public judge worker files and all 84 full judge outputs (147,081,706 raw bytes; 22,143,082 retained gzip bytes) passed original artifact/output hashes and semantic checks. [Judge validation](setup/evidence/formal-judge-complete-20261018-a01/transfer-and-validation.json), [exact retained originals index](setup/evidence/formal-judge-complete-20261018-a01/retained-originals.json). NAS originals and complete local gzip copies remain retained.
 
-| Run | Formal judge job |
-| --- | --- |
-| n2a-s42 | `3ebfd1386290c638` |
-| n2a-s43 | `5c4683c83001ccb9` |
-| n2b-s42 | `27d30acbb2cba6c6` |
-| n2b-s43 | `c50b08afd19cb626` |
+**The original saturation condition is triggered for both arms.** From 1,000 to 2,000 steps, the primary ReCap shuffled-minus-image gap still rises in both seeds; each paired 95% CI excludes zero, and each mean increase exceeds twice the within-arm seed spread. The approved decision rule says an arm still rising at this point is rerun longer. The present 2,000-step measurements therefore do not settle the reading-versus-representation question. The longer horizon and restart/schedule contract have not been fixed; no additional training is submitted by this closeout.
 
-At the initial 08:52:27–33 UTC observation all four were native running and had 25/23/42/25 valid first-pass rows, respectively. These are partial scores, not completed three-pass judgments. [Submission receipts, frozen source and initial observation](setup/evidence/formal-judge-submit-20261018-a01/). All submission controllers are consumed, including `--validate`; only these four newly submitted jobs may be observed until their worker terminal receipts.
+### Primary metric and same-seed references
 
-Eight original ReCap-only milestone summaries/collects (CP500/1000) passed at 08:56:37 UTC, zero GPU/judge calls. [74 original result/control files, 728,890 stored bytes](setup/evidence/formal-milestones-complete-20261018-a01/transfer-and-validation.json) passed SSH hashes and original collect decompression hashes. The controller is terminal and consumed. Final collection/statistics still await the four formal judges.
+Fractions are N2 gap divided by its matching E1.1 same-seed reference, with paired image-bootstrap 95% CIs (10,000 draws). The mean of seed fractions is 67.5630% for n2a and 100.5726% for n2b; the ratios of arm mean gaps are 67.5611% and 100.5706%, respectively. These across-seed summaries are descriptive.
 
-The separate model-return CPU controller was invoked once at 08:48:52 UTC (PID3291957), requesting the original CP500/1000/final2000 and no optimizer state. It performs requested-file hashes, original train collection and original Azure upload/readback for each run. [Controller and public receipts](setup/evidence/model-return-20261018-a01/) record an invocation, **not completed returns**. Do not invoke this controller again, including `--validate`; originals remain on NAS.
+| Run | ReCap gap | Same-seed reference gap | Recovered fraction (95% CI) |
+| --- | ---: | ---: | ---: |
+| n2a-s42 | 0.409874 | 0.612257 | 66.94% [65.81, 68.12] |
+| n2a-s43 | 0.414914 | 0.608547 | 68.18% [67.09, 69.30] |
+| n2b-s42 | 0.251140 | 0.251183 | 99.98% [98.06, 101.95] |
+| n2b-s43 | 0.252397 | 0.249497 | 101.16% [99.20, 103.18] |
 
-All four original [W&B formal training runs](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-14-p1a-n2-cross-wiring/workspace) were verified finished at step2000 with their exact training job and launch identities. Names now follow `<id>/<arm>` and no duplicate upload occurred. [Readback and sampled histories](setup/evidence/wandb-closeout-20261018-a01/).
+At 2,000 steps, n2a is below the pre-specified 80% threshold; n2b is near its native reference and does not meet the below-50% condition. This does not establish a permanent reading failure in n2a: both arms are still improving. The “both high” and “a high, b low” causal interpretations are not supported at this horizon. [Fractions and method](results/campaign-statistics-20261018-a01/image-use-fractions.json).
+
+| Comparison (B minus A) | Mean primary difference | Seed spread | Seed42 paired 95% CI | Seed43 paired 95% CI | Original verdict |
+| --- | ---: | ---: | --- | --- | --- |
+| n2a minus X-sig | -0.198008 | 0.005040 | [-0.212155, -0.192862] | [-0.202873, -0.184466] | counts |
+| n2b minus N-dist | +0.001428 | 0.001686 | [-0.004953, +0.004810] | [-0.002025, +0.007839] | noise |
+| n2a CP2000 minus CP1000 | +0.025622 | 0.009108 | [+0.025730, +0.029586] | [+0.021779, +0.025555] | counts |
+| n2b CP2000 minus CP1000 | +0.025674 | 0.006960 | [+0.026591, +0.030572] | [+0.021278, +0.024401] | counts |
+
+All six comparisons use the unchanged original `eval_stats.decide` implementation, fixed bootstrap seed20261014, 10,000 paired image draws and two-level CAPEval resampling. [Inputs, source hashes and outputs](results/campaign-statistics-20261018-a01/). Original secondary-metric `add a seed` flags are retained: n2a versus X-sig COCO shuffled gap and CAPEval P, and n2b versus N-dist CAPEval C. Their interpretation and any extra seed await captain review; none was added. The exploratory CP500→1000 comparisons also retain their original seed-noise flags.
+
+### Checkpoint trajectory
+
+| Run | CP500 ReCap gap | CP1000 | CP2000 |
+| --- | ---: | ---: | ---: |
+| n2a-s42 | 0.264657 | 0.382218 | 0.409874 |
+| n2a-s43 | 0.344407 | 0.391326 | 0.414914 |
+| n2b-s42 | 0.195705 | 0.222614 | 0.251140 |
+| n2b-s43 | 0.210963 | 0.229574 | 0.252397 |
+
+Eight CP500/1000 ReCap summaries/collections were already completed once and remain unchanged. [Original milestone evidence](setup/evidence/formal-milestones-complete-20261018-a01/transfer-and-validation.json).
+
+### Final COCO and CAPEval measurements
+
+| Run | COCO caption-token NLL | CAPEval C mean / pass range | CAPEval P mean / pass range | Looping / 300 | At cap / 300 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| n2a-s42 | 4.468052 | 55.9550 / 0.4611 | 65.4279 / 0.5958 | 53 | 40 |
+| n2a-s43 | 4.469995 | 55.4984 / 0.8286 | 67.8429 / 1.1679 | 47 | 37 |
+| n2b-s42 | 4.617302 | 39.2605 / 0.5546 | 39.5904 / 0.4914 | 47 | 24 |
+| n2b-s43 | 4.631013 | 40.9244 / 0.6415 | 38.0634 / 0.8574 | 49 | 23 |
+
+“Pass range” is maximum minus minimum of the three original passes. All per-pass values, two-level CIs and COCO gaps are in [descriptive results](results/campaign-statistics-20261018-a01/descriptive-results.json) and each run’s `tier_a.json`. Looping/capped captions are preserved, not excluded or treated as a new failure threshold.
+
+### Return and reporting status
+
+At 10:35:06 UTC, n2a-s42 and n2a-s43 model returns are complete: each has CP500/1000/2000, 27 requested files, and full original Azure readback. Their sizes are 12,167,724,271 and 12,167,724,364 bytes. n2b-s42 has completed its inventory/train collection and its return started at 10:11:55 UTC; its completion is not yet present. n2b-s43 has no start receipt yet. The original once-only return controller remains active, and no return/upload is repeated. [Public observation](setup/evidence/closeout-progress-20261018T1035Z/model-return-observation.json). The return scope excludes optimizer state; full-state presence verification is not a claim that every optimizer/RNG byte was hashed.
+
+All four original W&B runs were already verified finished at step2000. [Original W&B evidence](setup/evidence/wandb-closeout-20261018-a01/).
 
 ![Formal training loss](figures/formal-training-loss.png)
 
-The figure bins 2,000 sampled points per run into groups of20; early high losses lie above the displayed y range and remain in the raw sampled evidence. This PR remains **running**, pending formal judge completion, final collection/statistics and completed model return. The user-requested ten-minute automation remains **PAUSED**. Existing GPU/training/assembly/PORTAL/smoke jobs and consumed controllers remain excluded from polling and reruns.
-
-Filled at the results stage.
+This PR remains **running** pending complete model returns and review of the triggered longer-training condition. There are zero active GPU or judge jobs. All terminal jobs and consumed controllers are excluded from polling/reinvocation. The user-requested automation remains **PAUSED**. No all-nine completion table or automation deletion has occurred.
 
 ## Log
 
@@ -332,3 +367,5 @@ All eight ReCap-256 milestone evaluations, four COCO-1000/ReCap-256 final score 
 The n2a-s43 caption task generated a low-SM alarm (4.07%, two-hour condition) at 16:01:01 Singapore and completed successfully at 16:01:13; Merlin showed completion at 16:01:27. No cancellation, restart or watchdog-rule change was made. The exact low utilization cause is unproven.
 
 The operator requested completion and PR closeout. Four first-submission formal CPU/API judges are prepared with the original 300 images, 14,965 checklist items, three passes, WORKERS=8 and no LIMIT. The approved two-file upstream judge backport is independently pinned; model/training core, captions and all scientific parameters remain unchanged. Each job uses zero GPUs, two CPUs and 8,192 MiB, with create-only output and no controller retry. Statistics, collection, model return, W&B and final scientific interpretation still follow these judges. Automation remains PAUSED.
+
+- 2026-10-18 10:35 UTC: all four original formal judges and final summaries/collections are terminal passed; full-byte original archives and six fixed-seed bootstrap comparisons are recorded above. Both arms still improve from CP1000 to CP2000, triggering the original longer-training condition. Two model returns are complete, two remain pending. No GPU/API job was added, terminal job queried, old controller reinvoked, label changed or automation resumed.
