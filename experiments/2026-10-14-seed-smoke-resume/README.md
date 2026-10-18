@@ -207,7 +207,7 @@ checker passed, collection is complete, and both Azure returns finished with eve
 The original [comparison](setup/evidence/smoke4-resumed-final-a02/worker/resume.json)
 passes every check: steps 1–200 once and in order, finite loss/gradients, identical
 per-step sample/token positions and the killed segment's 30 steps beginning at
-101. Mean relative loss difference is **0.024345177456520446%** (limit 0.105%),
+101\. Mean relative loss difference is **0.024345177456520446%** (limit 0.105%),
 maximum **0.05485929039672396%** (limit 0.605%), and mean gradient difference
 **1.0876866198260422%** (limit 3.158%). No threshold or checker changed.
 Both [W&B runs](setup/evidence/smoke4-wandb-20261016T1752Z.json) are verified
@@ -257,14 +257,14 @@ per-step sample/token positions. The original numerical bounds all pass. The
 original collect and Azure return tools completed, including every returned
 blob's size and full-byte SHA256 read-back.
 
-| Original acceptance check | Observed result | Outcome |
-| --- | --- | --- |
-| Final history and finite values | Steps 1–200 exactly once, ordered; all losses/gradients finite | PASS |
-| Straight/resumed data position | Identical `samples_seen` and `num_input_tokens_seen` at every step | PASS |
-| Killed invocation replay | First step 101; 30 logged steps through 130; sample positions match | PASS |
-| Mean / max relative loss difference, steps 101–200 | 0.024345177456520446% / 0.05485929039672396%; limits 0.105% / 0.605% | PASS |
-| Mean relative gradient difference | 1.0876866198260422%; limit 3.158% | PASS |
-| Azure return verification | 52 files, 21,700,163,346 bytes, exact original checkpoint inventories | PASS |
+| Original acceptance check                          | Observed result                                                       | Outcome |
+| -------------------------------------------------- | --------------------------------------------------------------------- | ------- |
+| Final history and finite values                    | Steps 1–200 exactly once, ordered; all losses/gradients finite        | PASS    |
+| Straight/resumed data position                     | Identical `samples_seen` and `num_input_tokens_seen` at every step    | PASS    |
+| Killed invocation replay                           | First step 101; 30 logged steps through 130; sample positions match   | PASS    |
+| Mean / max relative loss difference, steps 101–200 | 0.024345177456520446% / 0.05485929039672396%; limits 0.105% / 0.605%  | PASS    |
+| Mean relative gradient difference                  | 1.0876866198260422%; limit 3.158%                                     | PASS    |
+| Azure return verification                          | 52 files, 21,700,163,346 bytes, exact original checkpoint inventories | PASS    |
 
 The [original checker output](results/resumed/resume.json), collected
 [straight provenance](results/straight/train/collected.json) and
@@ -272,11 +272,11 @@ The [original checker output](results/resumed/resume.json), collected
 state and configuration used for these checks. Both
 [W&B runs are finished](setup/evidence/smoke4-wandb-20261016T1752Z.json).
 
-| Returned checkpoint | Optimizer and resume state | Files | Bytes | Return and verification time |
-| --- | --- | ---: | ---: | ---: |
-| [straight / 200](results/straight/checkpoints.json) | Excluded, as specified | 10 | 3,108,384,566 | 491.924 s |
-| [resumed / 100](results/resumed/checkpoints.json) | Included: optimizer, scheduler, RNG, Energon | 21 | 9,295,845,963 | 3189.520 s for both resumed checkpoints |
-| [resumed / 200](results/resumed/checkpoints.json) | Included: optimizer, scheduler, RNG, Energon | 21 | 9,295,932,817 | Included above |
+| Returned checkpoint                                 | Optimizer and resume state                   | Files |         Bytes |            Return and verification time |
+| --------------------------------------------------- | -------------------------------------------- | ----: | ------------: | --------------------------------------: |
+| [straight / 200](results/straight/checkpoints.json) | Excluded, as specified                       |    10 | 3,108,384,566 |                               491.924 s |
+| [resumed / 100](results/resumed/checkpoints.json)   | Included: optimizer, scheduler, RNG, Energon |    21 | 9,295,845,963 | 3189.520 s for both resumed checkpoints |
+| [resumed / 200](results/resumed/checkpoints.json)   | Included: optimizer, scheduler, RNG, Energon |    21 | 9,295,932,817 |                          Included above |
 
 The [closeout completion](setup/evidence/smoke4-closeout-a02b/completion.json)
 (SHA256 `95a768cd050d9c671f8ea7174b922c0e7a3600bd4652c99d3acbc78ed435147d`)
@@ -320,26 +320,25 @@ captain review; this does not mark the PR merged or the full campaign complete.
 
 - 2026-10-15 18:48 UTC diagnosis: the preserved W&B [console output](setup/evidence/smoke4-resume-first-a01/wandb-training-output.txt) contains the actual first loss dictionary with finite numeric strings (`loss: "12.16"`, `samples_seen: "60"`). The installed Transformers 5.19.0 callback formats floats with `.4g`; its source excerpt/hash are in [diagnosis evidence](setup/evidence/smoke4-resume-first-a01/log-parser-diagnosis.json). The native wrapper rejected these strings and raised its numeric-log RuntimeError. Prepared an experiment-only parser correction: accept strictly lexical finite numeric strings, retain the original dictionary text, compare console loss to the exact `.4g` rendering of full checkpoint loss, and reset child exit state for each invocation. Original trainer, launcher, checkpoint/state validation, kill window, data-position comparison and numerical thresholds remain unchanged. Validation used the real failing row and seven malformed/nonfinite cases; no GPU or API rerun. This is a prepared fix only: a01 frozen source/output remain unchanged; no new attempt, retry gate or dependent submission exists.
 
-
 - 2026-10-15 18:32:30 UTC: `smoke4-resume-first-a01` / `af7c19b6b40d756a` failed during `training`, wrapper exit 2 / `RuntimeError`. Exact worker call: `bash experiments/2026-10-14-seed-smoke-resume/setup/merlin_smoke4.sh --train`, invoking unchanged `devtools/train_precision_control.slurm control fp32 resume-check`. [Completion](setup/evidence/smoke4-resume-first-a01/completion.json) SHA256 `d256cb78ce79dc96a8b6d8436c0c33f6e39d777f72b26c316d0ab946914fb506`. Runtime/hardware/full local staging succeeded. The preserved 54-byte original-training log contains only progress step 1/22667; no training trace or successful training-result receipt exists. The recorded child_exit_code 0 is the last completed preparation child, not evidence that training exited successfully. The wrapper retained exception class only, so the exact RuntimeError message is not recoverable from this receipt. Keep all outputs and source unchanged; do not classify this as a GPU fault or a successful four-step check. No retry or dependent second invocation was submitted. Read-only diagnosis continues before any new attempt.
-
 
 - 2026-10-14: proposed by firstmate (svlm-seed-smoke) as Smoke 4 of the seed onboarding series; `check_resume.py` checked on Tillicum's 300-step run against its step-150 resume (pass) and with a wrong resume step (fail).
 
 - 2026-10-15: prepared native Merlin manifests and adapters for the exact resume
-  sequence in [setup/native-smoke4.md](setup/native-smoke4.md). The approved
-  launcher, trainer and resume checker remain unchanged. No native job submitted;
-  no passing scientific result or checkpoint-return receipt yet.
+    sequence in [setup/native-smoke4.md](setup/native-smoke4.md). The approved
+    launcher, trainer and resume checker remain unchanged. No native job submitted;
+    no passing scientific result or checkpoint-return receipt yet.
 
 - 2026-10-15 16:45:42 UTC: submitted only the first four-rank/four-update
-  `resume-check`, native job `af7c19b6b40d756a`, after the actual Smoke 1 a02 setup
-  gate passed. The [submission receipt](setup/evidence/smoke4-resume-first-a01/submission.json)
-  has SHA256 `c9461d4477c95abbf2f5f3932cab32802ba8d826001265351920facd8d0b12d0`.
-  At 16:48:11 UTC the [allowlisted native query](setup/evidence/smoke4-resume-first-a01/native-status-20261015T164811Z.json)
-  reported status `3`. This records submission and platform state, not a passed
-  resume check, final comparison or checkpoint return.
+    `resume-check`, native job `af7c19b6b40d756a`, after the actual Smoke 1 a02 setup
+    gate passed. The [submission receipt](setup/evidence/smoke4-resume-first-a01/submission.json)
+    has SHA256 `c9461d4477c95abbf2f5f3932cab32802ba8d826001265351920facd8d0b12d0`.
+    At 16:48:11 UTC the [allowlisted native query](setup/evidence/smoke4-resume-first-a01/native-status-20261015T164811Z.json)
+    reported status `3`. This records submission and platform state, not a passed
+    resume check, final comparison or checkpoint return.
+
 - 2026-10-15 16:52:00 UTC: the [next native snapshot](setup/evidence/smoke4-resume-first-a01/native-status-20261015T165200Z.json)
-  reported status `8`. At 16:52:49 UTC the [worker observation](setup/evidence/smoke4-resume-first-a01/worker-observation-20261015T165249Z.json)
-  found `start.json` bound to the actual job, frozen launch/core and runtime;
-  `completion.json` was absent. Worker preparation has started; training steps
-  and a passed resume check are not yet established by these receipts.
+    reported status `8`. At 16:52:49 UTC the [worker observation](setup/evidence/smoke4-resume-first-a01/worker-observation-20261015T165249Z.json)
+    found `start.json` bound to the actual job, frozen launch/core and runtime;
+    `completion.json` was absent. Worker preparation has started; training steps
+    and a passed resume check are not yet established by these receipts.
