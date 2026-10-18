@@ -1,0 +1,19 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-n3-readability-geometry/stats",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T04:27:09+00:00",
+  "files": {
+    "env-freeze-362114.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-362114.txt": {
+      "sha256": "0f24de7ddf7b9426cf69071626d3268e5e1ae8a1c7495aa1c5da15a9590ac657",
+      "bytes": 172
+    },
+    "n3.json.gz": {
+      "sha256": "2b5d99f0b5ba06c0b725f2c6c3a96dace6e3e92ef51c313d44099051ee285d19",
+      "bytes": 788159
+    }
+  }
+}

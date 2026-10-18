@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-10-14-p0-capeval-rejudge-2048-control-bf16-2048,Scene & Object,29.5781,21.7579,148,453,1629,7039
+2026-10-14-p0-capeval-rejudge-2048-control-bf16-2048,People & Activity,27.9077,17.8935,60,158,725,3164
+2026-10-14-p0-capeval-rejudge-2048-control-bf16-2048,Text & Interface,27.3532,14.3101,40,84,503,2146
+2026-10-14-p0-capeval-rejudge-2048-control-bf16-2048,Design & Knowledge,29.396,17.2952,52,133,636,2616

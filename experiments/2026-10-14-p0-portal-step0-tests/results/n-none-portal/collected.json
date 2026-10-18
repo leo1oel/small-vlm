@@ -1,0 +1,55 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-portal-step0-tests/n-none-portal",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T05:23:40+00:00",
+  "files": {
+    "env-freeze-362037.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-362038.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-362039.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-362037.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362038.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "env-torch-362039.txt": {
+      "sha256": "aabc69c10c90e12bba279102d65805ec29284e6d0518550a9b5cf3482f81e82e",
+      "bytes": 189
+    },
+    "geometry.json": {
+      "sha256": "e00a48bb6009d8a197e9f122e038298ae27c80610f24980f5d4a309cbf14c56f",
+      "bytes": 61252
+    },
+    "recap256.header.json": {
+      "sha256": "956b6959dc0c8cb878fc2ae6f98eb49d9148e8f5fe62fb77ee800c776e552b74",
+      "bytes": 414
+    },
+    "recap256.jsonl": {
+      "sha256": "d7dfb246a297368b25325783d99ee274ddbe9daf0cfd53944b2a3237aec0f080",
+      "bytes": 65136
+    },
+    "hydra/.hydra/config.yaml": {
+      "sha256": "eb36ab22b603a5ce178e66ed282b3f3d859fddcee28b79d50d8079613a0c3283",
+      "bytes": 14428
+    },
+    "hydra/.hydra/hydra.yaml": {
+      "sha256": "8e2abe36f5c9a7e7f9329b54231a03e6103ba7e5b860f13e8e4e301f2ae0e03f",
+      "bytes": 5402
+    },
+    "hydra/.hydra/overrides.yaml": {
+      "sha256": "33d7006ce61375681d180c4d210376b5d5732de4d9de88b33e71bed912320184",
+      "bytes": 603
+    }
+  }
+}

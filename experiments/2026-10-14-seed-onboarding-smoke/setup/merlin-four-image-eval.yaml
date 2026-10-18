@@ -1,0 +1,67 @@
+# Preparation only: original runbook step10 four-image eval.
+caption: small_vlm_seed_four_image_eval_a02
+namespace: /user/choiszt.liu
+jobType: Evaluation
+isContainTiktokData: "no"
+complianceUserFilledInData:
+  enforcementServiceUserFilledInData:
+    trainingFramework: pytorch
+    isNotSupportedFileType: NOT_SUPPORT
+jobDefVersion:
+  name: small_vlm_seed_four_image_eval_a02
+  entrypointMode: FULL_SCRIPT
+  lazyDownloadCode: true
+  imageMeta:
+    imageSource: url
+    imageUrl: aliyun-va-hub.byted.org/base/devbox.pytorch2:8697e2e48a19ad3a776df5b94fcf00a9
+    imageVid: d8vk90s7ebmldi46dnm0
+  resource:
+    backend: ARNOLD
+    arnoldConfig:
+      clusterId: 4
+      clusterName: cloudnative-maliva
+      groupIds: [430]
+      keepMins: 0
+      preemptible: false
+      roles:
+        - name: worker
+          num: 1
+          gpu: 1
+          gpuv: H100-SXM-80GB
+          cpu: 1
+          memory: 30720
+          ports: 10
+          queueName: compute-590-aliyun.va-cloudnative-aiazure2-azure.test-guarantee
+          schedulingOptions: '{"__PLATFORM_preemptible":false}'
+      bytenasVolumes:
+        - name: tiktok-mm-5
+          accessMode: RW
+          roles: [worker]
+          subPath: /
+jobRunParams:
+  entrypointFullScript: |
+    set -euo pipefail
+    exec timeout --signal=TERM --kill-after=30s 3000s bash /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-four-image-eval-a02/experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_four_image.sh eval
+  envsList:
+    MERLIN_JOB_INSTANCE_TYPE: Evaluation
+    ML_FRAMEWORK: pytorch
+    STORAGE_TYPE: ByteNAS
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    REPO: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-four-image-eval-a02
+    VLM_CLUSTER: merlin
+    VLM_RUNNER: seed
+    VLM_SCRATCH: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed
+    VLM_RUNTIME_ROOT: /tmp/small-vlm-seed-runtime
+    VLM_VENV: /tmp/small-vlm-seed-runtime/venvs/small-vlm
+    VLM_RUNTIME_ARCHIVE: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar
+    VLM_RUNTIME_SHA256: "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180"
+    VLM_SMOKE_ATTEMPT: four-image-eval-a02
+    VLM_SUBMISSION_RECEIPT: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/four-image-eval-a02/submission.json
+    VLM_TRAIN_PRECHECK_COMPLETION: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a02/worker/completion.json
+    VLM_FOUR_IMAGE_EVAL_COMPLETION: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/four-image-eval-a02/worker/completion.json
+    VLM_CUDA_HOME: /tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0
+    VLM_CUDA_COMPAT_DIR: /tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat
+    VLM_OP_TOKEN_FILE: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/private/runners-token
+    VLM_OP: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/op-2.41.0
+    VLM_WANDB_MODE: disabled
+    WANDB_MODE: disabled

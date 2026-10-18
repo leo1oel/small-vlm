@@ -1,0 +1,347 @@
+{
+  "child_exit_code": -15,
+  "first_logged_step": 101,
+  "first_progress_update": 101,
+  "intentional_kill": true,
+  "loaded_step": 100,
+  "log_policy": "finite numeric values/display strings validated; original dictionaries and tqdm retained verbatim",
+  "loss_display_strings": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "loss_records": [
+    {
+      "epoch": 1.135e-06,
+      "grad_norm": 4.519,
+      "learning_rate": 2.937e-06,
+      "loss": 3.533,
+      "num_input_tokens_seen": 3506927,
+      "samples_seen": 5617.0,
+      "samples_seen_session": 69.0
+    },
+    {
+      "epoch": 2.271e-06,
+      "grad_norm": 4.167,
+      "learning_rate": 2.966e-06,
+      "loss": 3.529,
+      "num_input_tokens_seen": 3543707,
+      "samples_seen": 5680.0,
+      "samples_seen_session": 132.0
+    },
+    {
+      "epoch": 3.406e-06,
+      "grad_norm": 4.265,
+      "learning_rate": 2.996e-06,
+      "loss": 3.494,
+      "num_input_tokens_seen": 3577558,
+      "samples_seen": 5733.0,
+      "samples_seen_session": 185.0
+    },
+    {
+      "epoch": 4.541e-06,
+      "grad_norm": 4.017,
+      "learning_rate": 3.025e-06,
+      "loss": 3.448,
+      "num_input_tokens_seen": 3612616,
+      "samples_seen": 5794.0,
+      "samples_seen_session": 246.0
+    },
+    {
+      "epoch": 5.677e-06,
+      "grad_norm": 4.388,
+      "learning_rate": 3.054e-06,
+      "loss": 3.517,
+      "num_input_tokens_seen": 3648203,
+      "samples_seen": 5842.0,
+      "samples_seen_session": 294.0
+    },
+    {
+      "epoch": 6.812e-06,
+      "grad_norm": 4.107,
+      "learning_rate": 3.084e-06,
+      "loss": 3.514,
+      "num_input_tokens_seen": 3682700,
+      "samples_seen": 5898.0,
+      "samples_seen_session": 350.0
+    },
+    {
+      "epoch": 7.947e-06,
+      "grad_norm": 3.922,
+      "learning_rate": 3.113e-06,
+      "loss": 3.424,
+      "num_input_tokens_seen": 3717739,
+      "samples_seen": 5939.0,
+      "samples_seen_session": 391.0
+    },
+    {
+      "epoch": 9.083e-06,
+      "grad_norm": 4.598,
+      "learning_rate": 3.142e-06,
+      "loss": 3.459,
+      "num_input_tokens_seen": 3751503,
+      "samples_seen": 5985.0,
+      "samples_seen_session": 437.0
+    },
+    {
+      "epoch": 1.022e-05,
+      "grad_norm": 3.895,
+      "learning_rate": 3.172e-06,
+      "loss": 3.497,
+      "num_input_tokens_seen": 3784103,
+      "samples_seen": 6046.0,
+      "samples_seen_session": 498.0
+    },
+    {
+      "epoch": 1.135e-05,
+      "grad_norm": 3.516,
+      "learning_rate": 3.201e-06,
+      "loss": 3.416,
+      "num_input_tokens_seen": 3820960,
+      "samples_seen": 6099.0,
+      "samples_seen_session": 551.0
+    },
+    {
+      "epoch": 1.249e-05,
+      "grad_norm": 3.495,
+      "learning_rate": 3.231e-06,
+      "loss": 3.403,
+      "num_input_tokens_seen": 3857189,
+      "samples_seen": 6149.0,
+      "samples_seen_session": 601.0
+    },
+    {
+      "epoch": 1.362e-05,
+      "grad_norm": 3.661,
+      "learning_rate": 3.26e-06,
+      "loss": 3.458,
+      "num_input_tokens_seen": 3890987,
+      "samples_seen": 6196.0,
+      "samples_seen_session": 648.0
+    },
+    {
+      "epoch": 1.476e-05,
+      "grad_norm": 6.654,
+      "learning_rate": 3.289e-06,
+      "loss": 3.356,
+      "num_input_tokens_seen": 3926522,
+      "samples_seen": 6256.0,
+      "samples_seen_session": 708.0
+    },
+    {
+      "epoch": 1.589e-05,
+      "grad_norm": 3.367,
+      "learning_rate": 3.319e-06,
+      "loss": 3.322,
+      "num_input_tokens_seen": 3960550,
+      "samples_seen": 6322.0,
+      "samples_seen_session": 774.0
+    },
+    {
+      "epoch": 1.703e-05,
+      "grad_norm": 3.664,
+      "learning_rate": 3.348e-06,
+      "loss": 3.247,
+      "num_input_tokens_seen": 3992458,
+      "samples_seen": 6388.0,
+      "samples_seen_session": 840.0
+    },
+    {
+      "epoch": 1.817e-05,
+      "grad_norm": 4.365,
+      "learning_rate": 3.377e-06,
+      "loss": 3.38,
+      "num_input_tokens_seen": 4026005,
+      "samples_seen": 6444.0,
+      "samples_seen_session": 896.0
+    },
+    {
+      "epoch": 1.93e-05,
+      "grad_norm": 3.033,
+      "learning_rate": 3.407e-06,
+      "loss": 3.301,
+      "num_input_tokens_seen": 4062615,
+      "samples_seen": 6498.0,
+      "samples_seen_session": 950.0
+    },
+    {
+      "epoch": 2.044e-05,
+      "grad_norm": 3.432,
+      "learning_rate": 3.436e-06,
+      "loss": 3.391,
+      "num_input_tokens_seen": 4096181,
+      "samples_seen": 6549.0,
+      "samples_seen_session": 1001.0
+    },
+    {
+      "epoch": 2.157e-05,
+      "grad_norm": 2.791,
+      "learning_rate": 3.465e-06,
+      "loss": 3.294,
+      "num_input_tokens_seen": 4131049,
+      "samples_seen": 6607.0,
+      "samples_seen_session": 1059.0
+    },
+    {
+      "epoch": 2.271e-05,
+      "grad_norm": 2.992,
+      "learning_rate": 3.495e-06,
+      "loss": 3.291,
+      "num_input_tokens_seen": 4167724,
+      "samples_seen": 6664.0,
+      "samples_seen_session": 1116.0
+    },
+    {
+      "epoch": 2.384e-05,
+      "grad_norm": 3.163,
+      "learning_rate": 3.524e-06,
+      "loss": 3.288,
+      "num_input_tokens_seen": 4203758,
+      "samples_seen": 6707.0,
+      "samples_seen_session": 1159.0
+    },
+    {
+      "epoch": 2.498e-05,
+      "grad_norm": 2.879,
+      "learning_rate": 3.554e-06,
+      "loss": 3.275,
+      "num_input_tokens_seen": 4239991,
+      "samples_seen": 6760.0,
+      "samples_seen_session": 1212.0
+    },
+    {
+      "epoch": 2.611e-05,
+      "grad_norm": 2.852,
+      "learning_rate": 3.583e-06,
+      "loss": 3.199,
+      "num_input_tokens_seen": 4275495,
+      "samples_seen": 6821.0,
+      "samples_seen_session": 1273.0
+    },
+    {
+      "epoch": 2.725e-05,
+      "grad_norm": 2.803,
+      "learning_rate": 3.612e-06,
+      "loss": 3.246,
+      "num_input_tokens_seen": 4310487,
+      "samples_seen": 6884.0,
+      "samples_seen_session": 1336.0
+    },
+    {
+      "epoch": 2.838e-05,
+      "grad_norm": 2.804,
+      "learning_rate": 3.642e-06,
+      "loss": 3.205,
+      "num_input_tokens_seen": 4344386,
+      "samples_seen": 6940.0,
+      "samples_seen_session": 1392.0
+    },
+    {
+      "epoch": 2.952e-05,
+      "grad_norm": 2.991,
+      "learning_rate": 3.671e-06,
+      "loss": 3.222,
+      "num_input_tokens_seen": 4378411,
+      "samples_seen": 7000.0,
+      "samples_seen_session": 1452.0
+    },
+    {
+      "epoch": 3.065e-05,
+      "grad_norm": 3.042,
+      "learning_rate": 3.7e-06,
+      "loss": 3.211,
+      "num_input_tokens_seen": 4412470,
+      "samples_seen": 7048.0,
+      "samples_seen_session": 1500.0
+    },
+    {
+      "epoch": 3.179e-05,
+      "grad_norm": 2.746,
+      "learning_rate": 3.73e-06,
+      "loss": 3.25,
+      "num_input_tokens_seen": 4449408,
+      "samples_seen": 7099.0,
+      "samples_seen_session": 1551.0
+    },
+    {
+      "epoch": 3.292e-05,
+      "grad_norm": 2.74,
+      "learning_rate": 3.759e-06,
+      "loss": 3.159,
+      "num_input_tokens_seen": 4483956,
+      "samples_seen": 7168.0,
+      "samples_seen_session": 1620.0
+    },
+    {
+      "epoch": 3.406e-05,
+      "grad_norm": 2.709,
+      "learning_rate": 3.789e-06,
+      "loss": 3.167,
+      "num_input_tokens_seen": 4517321,
+      "samples_seen": 7219.0,
+      "samples_seen_session": 1671.0
+    }
+  ],
+  "progress_steps": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130
+  ],
+  "status": "observed",
+  "suppressed_unstructured_lines": 2495,
+  "target_step": 200
+}

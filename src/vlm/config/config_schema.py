@@ -21,6 +21,14 @@ class VisualEncoderConfig:
     # checkpoint stack; e.g. 16 constructs blocks 0..15 while keeping the same
     # final norm, distillation projection, and ordinary VLM connector.
     armc_num_layers: int | None = None
+    # Build the same ARM-E tower without any Stage-1 training: "qwen" copies the
+    # first armc_num_layers (default all) decoder layers of armc_init_source
+    # (default: language_model.hf_name) into the tower, copies each text Q/K/V/O
+    # into its visual sibling, and draws a fresh patch stem and 1152-wide readout,
+    # the state a Stage-1 run of arm E starts from. It is the external "no visual
+    # prior" arm, so armc_checkpoint must be null. None keeps the checkpoint tower.
+    armc_init: str | None = None
+    armc_init_source: str | None = None
     output_layer: int | None = None
     use_cls_token: bool = False
     use_all_tokens: bool = False
@@ -813,6 +821,12 @@ class VisionDistillTransplantConfig:
     continue_distillation_all_layers: bool = False
     continue_distillation_exact_readout: bool = False
     distillation_weight: float = 1.0
+    # Per-step factor on distillation_weight over trainer.max_steps: "constant"
+    # (always 1), "cosine" (1 -> 0 along a half cosine) or "first_fraction" (1 for the
+    # first distillation_weight_fraction of training, then 0, when the teacher and
+    # readout stop running).
+    distillation_weight_schedule: str = "constant"
+    distillation_weight_fraction: float = 0.5
     freeze_visual_ffn: bool = False
 
 
@@ -919,6 +933,10 @@ class VisualCreditCEConfig:
 
     enabled: bool = False
     teacher_checkpoint: str | None = None
+    # Accept a teacher outside the audited allow-list when its model.safetensors has
+    # exactly this sha256 (a new external VLM such as a campaign X-sig run, pinned by
+    # content); null accepts only the allow-listed ARM-C encoder teacher.
+    teacher_sha256: str | None = None
     loss_chunk_size: int = 64
 
 
@@ -1292,6 +1310,10 @@ class ModelConfig:
     name: str = MISSING
     # Same mixed image XY/text 1D RoPE without requiring Stage1 transplantation.
     native_image_rope: bool = False
+    # Optional safetensors of initial weights, named by this model's state-dict keys,
+    # copied over a fresh build after every other initialization (vlm.utils.init_state):
+    # PORTAL closed-form inits and cross-wired models. Null builds as before.
+    init_state: str | None = None
     visual_encoder: VisualEncoderConfig = field(default_factory=VisualEncoderConfig)
     language_model: LanguageModelConfig = field(default_factory=LanguageModelConfig)
     connector: ConnectorConfig = field(default_factory=ConnectorConfig)
@@ -1407,6 +1429,10 @@ class DatasetConfig:
     # unclassified mixtures).
     conversation_kind: str = "auto"
     shuffle_buffer_size: int = 10000
+    # Energon's shuffle and blend seed (WorkerConfig.seed_offset). trainer.seed does
+    # not change the stream, so a seed replicate that should also see a different
+    # sample order sets this; 0 is the order every earlier run saw.
+    stream_seed_offset: int = 0
     max_samples_per_sequence: int | None = 100
     # energon owns DataLoader workers AND rank sharding; the HF trainer's
     # dataloader_num_workers must stay 0 for this dataset type.
@@ -1606,6 +1632,15 @@ class TrainerConfig:
     # accepts a float < 1 interpreted as a ratio of total training steps.
     warmup_steps: float = 0.0
     lr_scheduler_type: str = "linear"
+    # Extra arguments of the HF scheduler named by lr_scheduler_type, e.g. for
+    # warmup_stable_decay {num_decay_steps: 18134, decay_type: linear}; empty keeps
+    # each scheduler's defaults.
+    lr_scheduler_kwargs: dict[str, Any] = field(default_factory=dict)
+    # AdamW moments and global gradient-norm clipping, as the HF Trainer applies them.
+    adam_beta1: float = 0.9
+    adam_beta2: float = 0.999
+    adam_epsilon: float = 1e-8
+    max_grad_norm: float = 1.0
     gradient_accumulation_steps: int = 1
     # transformers v5 default is the string "none"; passing None yields [None] in
     # post_init (not []), which breaks reporting-integration resolution.
@@ -1619,6 +1654,14 @@ class TrainerConfig:
     gradient_checkpointing: bool = False
     run_name: str = "small-vlm"
     resume_from_checkpoint: str | None = None
+    # Start a new run from another run's full checkpoint (weights, optimizer,
+    # scheduler position, RNG and data-stream state), for example a WSD cooldown
+    # branch off a long run's stable phase. Unlike resume_from_checkpoint it is
+    # used only while trainer.output_dir holds no resumable checkpoint, so a
+    # requeued branch continues from its own saves. The branch keeps the source's
+    # optimizer groups and base learning rates; its own max_steps and scheduler
+    # arguments set the schedule from the source's step on.
+    branch_from_checkpoint: str | None = None
     from_pretrained: str | None = None
     seed: int = 42
     attn_implementation: str | None = "flash_attention_2"

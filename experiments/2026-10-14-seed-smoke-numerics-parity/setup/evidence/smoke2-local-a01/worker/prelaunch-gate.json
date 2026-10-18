@@ -1,0 +1,25 @@
+{
+  "approval_sync": {
+    "evidence": [
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke2-precheck-a01/approval-sync-audit.json",
+        "sha256": "121362161a19853edb911d7ae160f88e54a6f008d56b4db9875c5a44c971ac06"
+      }
+    ],
+    "recorded_commit": "34e6c5f8f7aaa2f79a9f2893784aca7692b9f2ce",
+    "status": "passed"
+  },
+  "approved_commit": "96acd24f5f3a0c6f599b05359d83a2d842eb29e3",
+  "data_receipt_sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694",
+  "gate_sha256": "b239188b313044de7bbcdb133b4d7a58b70d0ffd89c2574bd803e1a1d9751a73",
+  "launch_commit": "43ba215e24a0c2847ee5b4760e489bac5b4c3f7f",
+  "mode": "replay",
+  "precheck_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke2-precheck-a01/worker/completion.json",
+  "precheck_completion_sha256": "dbaf436d7579b184f7cd6e2d99866103a41887255c37bc0aaaf1b680f6f4f7f8",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "schema": "small-vlm-merlin-smoke2-prelaunch/v1",
+  "smoke1_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-train-local-a02/worker/completion.json",
+  "smoke1_completion_sha256": "09659e58e16bf42f60bb1fbc41a8a78eaa0ba2a0ba16afbc25175794205d8a7e",
+  "smoke1_job_id": "4d8253a5de242374",
+  "status": "passed"
+}

@@ -1,0 +1,12 @@
+{
+  "attempt": "smoke1-local-allocation-a02",
+  "job_id": "4d8253a5de242374",
+  "job_ids": [
+    "4d8253a5de242374"
+  ],
+  "manifest_sha256": "c19965e3a1427ca5c84f0c9e1ca43d43d570913bb3c9a7b58b8fda757f4f9e8f",
+  "launch_commit": "1bc1637e464ea0a835fafa54a9d5ed2c86790cf8",
+  "exit_code": 0,
+  "status": "submitted",
+  "submitted_at_utc": "2026-10-15T14:41:32Z"
+}

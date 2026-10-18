@@ -1,0 +1,61 @@
+{
+  "child_exit_code": 0,
+  "first_logged_step": 5,
+  "first_progress_update": 5,
+  "intentional_kill": false,
+  "loaded_step": 4,
+  "log_policy": "finite numeric values/display strings validated; original dictionaries and tqdm retained verbatim",
+  "loss_display_strings": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "loss_records": [
+    {
+      "epoch": 1.135e-06,
+      "grad_norm": 209.3,
+      "learning_rate": 1.175e-07,
+      "loss": 12.19,
+      "num_input_tokens_seen": 178574,
+      "samples_seen": 272.0,
+      "samples_seen_session": 56.0
+    },
+    {
+      "epoch": 2.271e-06,
+      "grad_norm": 230.3,
+      "learning_rate": 1.468e-07,
+      "loss": 12.29,
+      "num_input_tokens_seen": 214834,
+      "samples_seen": 328.0,
+      "samples_seen_session": 112.0
+    },
+    {
+      "epoch": 3.406e-06,
+      "grad_norm": 201.3,
+      "learning_rate": 1.762e-07,
+      "loss": 12.35,
+      "num_input_tokens_seen": 250070,
+      "samples_seen": 390.0,
+      "samples_seen_session": 174.0
+    },
+    {
+      "epoch": 4.541e-06,
+      "grad_norm": 212.8,
+      "learning_rate": 2.056e-07,
+      "loss": 12.32,
+      "num_input_tokens_seen": 284651,
+      "samples_seen": 440.0,
+      "samples_seen_session": 224.0
+    }
+  ],
+  "progress_steps": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "status": "observed",
+  "suppressed_unstructured_lines": 2424,
+  "target_step": 8
+}

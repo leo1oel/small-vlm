@@ -1,0 +1,13 @@
+{"phase": "clone", "status": "started", "at_epoch": 1792173337.0011292}
+{"phase": "clone", "status": "completed", "seconds": 3.5259649753570557}
+{"phase": "checkout", "status": "started", "at_epoch": 1792173340.546035}
+{"phase": "checkout", "status": "completed", "seconds": 12.689801216125488}
+{"phase": "collect-straight", "status": "started", "at_epoch": 1792173353.2545907}
+{"phase": "collect-straight", "status": "completed", "seconds": 2.974870443344116}
+{"phase": "collect-resumed", "status": "started", "at_epoch": 1792173356.250973}
+{"phase": "collect-resumed", "status": "completed", "seconds": 2.823185682296753}
+{"phase": "return-straight", "status": "started", "at_epoch": 1792173359.221673}
+{"phase": "return-straight", "status": "completed", "seconds": 491.92401576042175}
+{"phase": "return-resumed", "status": "started", "at_epoch": 1792173851.3570998}
+{"phase": "return-resumed", "status": "completed", "seconds": 3189.520222902298}
+{"status": "passed", "completion_sha256": "95a768cd050d9c671f8ea7174b922c0e7a3600bd4652c99d3acbc78ed435147d"}

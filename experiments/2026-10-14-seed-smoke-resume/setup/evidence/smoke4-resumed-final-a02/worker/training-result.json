@@ -1,0 +1,31 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/resumed/control/fp32/full/checkpoint-200",
+  "checkpoint_files_sha256": {
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "checkpoint_complete.json": "7475170fbbe57370882fdad86b3cf8d2fb2377e9a89e00396db4e83427a0c838",
+    "config.json": "e307ff11e29f5863296ed4bfc29717f2974c7866de4794000bc18d9dfc15a67c",
+    "energon_state_rank0.pt": "cf4764c11c2cc511494543e6420c6af09a0bb8cf9378d9f0bbbf174c07bf1bd8",
+    "energon_state_rank1.pt": "b68b68f128b0d885ba9624c343e80ff3cbb37eb9a041d8f8d22265021fdc8ff2",
+    "energon_state_rank2.pt": "c28130741c5cd8cfc7feb92196172dea02f088f93029368d3e2d0f68c3871cc0",
+    "energon_state_rank3.pt": "ac2a4d1b444d881143347a16ab8b3e81c433066e45e1d86b45f53aced3af2636",
+    "generation_config.json": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+    "model.safetensors": "1b0e4444e16a003ea085e41e0d41b0e9a24adfa2c5b8e14fa1741b8ca3fc43c9",
+    "optimizer.pt": "41d51325fc6a1930043519586c2a31d606b660e6766ee410d9d14e698ffc8cd9",
+    "preprocessor_config.json": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+    "processor_config.json": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+    "rng_state_0.pth": "06a0e869d1ba4ed98f79cc023ad99fadc744e6215595222bbbf5f22664866318",
+    "rng_state_1.pth": "13db4dd10b22b5464f5ef0b539152b46390eae6a827b355108cb54b1af2eb830",
+    "rng_state_2.pth": "06e293f13fb6e873e8081636b6b07115410b397c55f1ed08b8772b059c8eb74e",
+    "rng_state_3.pth": "c595c077664f94b7f91088561951be20e39483e01865774a83bc46f3971a3152",
+    "scheduler.pt": "904f236c4421d07de47e03e2b3153a07d423b2bb2fee3619e456cc98380070de",
+    "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "tokenizer_config.json": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+    "trainer_state.json": "cd9cb1a55bababc7b4e364f1cdccff5496110865ae57d19a624c4e15a1c78280",
+    "training_args.bin": "d3028b8ac5fbd2cdd6a3fd045b4c88068e08da0f98d385d8b7466236bf042b07"
+  },
+  "first_logged_step": 101,
+  "first_progress_update": 101,
+  "global_step": 200,
+  "status": "completed",
+  "world_size": 4
+}

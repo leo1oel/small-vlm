@@ -1,0 +1,192 @@
+hydra:
+  run:
+    dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-portal-step0-tests/x-dist-baseline/hydra
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
+  launcher:
+    _target_: hydra._internal.core_plugins.basic_launcher.BasicLauncher
+  sweeper:
+    _target_: hydra._internal.core_plugins.basic_sweeper.BasicSweeper
+    max_batch_size: null
+    params: null
+  help:
+    app_name: ${hydra.job.name}
+    header: '${hydra.help.app_name} is powered by Hydra.
+
+      '
+    footer: 'Powered by Hydra (https://hydra.cc)
+
+      Use --hydra-help to view Hydra specific help
+
+      '
+    template: '${hydra.help.header}
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (group=option)
+
+
+      $APP_CONFIG_GROUPS
+
+
+      == Config ==
+
+      Override anything in the config (foo.bar=value)
+
+
+      $CONFIG
+
+
+      ${hydra.help.footer}
+
+      '
+  hydra_help:
+    template: 'Hydra (${hydra.runtime.version})
+
+      See https://hydra.cc for more info.
+
+
+      == Flags ==
+
+      $FLAGS_HELP
+
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (For example, append hydra/job_logging=disabled
+      to command line)
+
+
+      $HYDRA_CONFIG_GROUPS
+
+
+      Use ''--cfg hydra'' to Show the Hydra config.
+
+      '
+    hydra_help: ???
+  hydra_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][HYDRA] %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+    root:
+      level: INFO
+      handlers:
+      - console
+    loggers:
+      logging_example:
+        level: DEBUG
+    disable_existing_loggers: false
+  job_logging:
+    version: 1
+    formatters:
+      simple:
+        (): vlm.utils.logging_utils.ColoredFormatter
+        format: '%(message)s'
+      detailed:
+        format: '[%(asctime)s][%(name)s][%(levelname)s] - %(message)s'
+    filters:
+      rank_zero_filter:
+        (): vlm.utils.logging_utils.RankZeroFilter
+    handlers:
+      console:
+        class: rich.logging.RichHandler
+        formatter: simple
+        rich_tracebacks: true
+        markup: true
+        show_time: false
+        show_level: true
+        show_path: true
+        filters:
+        - rank_zero_filter
+      file:
+        class: logging.FileHandler
+        formatter: detailed
+        filename: ${hydra:job.name}.log
+        mode: w
+    root:
+      level: INFO
+      handlers:
+      - console
+      - file
+    disable_existing_loggers: false
+  env: {}
+  mode: RUN
+  searchpath: []
+  callbacks: {}
+  output_subdir: .hydra
+  overrides:
+    hydra:
+    - hydra.run.dir=/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-portal-step0-tests/x-dist-baseline/hydra
+    - hydra.mode=RUN
+    task:
+    - model=qwen3-0.6b-arm-e-encoder
+    - model.visual_encoder.armc_checkpoint=/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520
+    - dataset.batch_token_budget=8000
+    - trainer.gradient_accumulation_steps=2
+    - trainer.deepspeed=null
+    - trainer.max_steps=22667
+    - trainer.seed=42
+    - dataset.stream_seed_offset=0
+    - trainer.save_steps=1000000
+    - trainer.milestone_save_steps=[0]
+    - trainer.report_to=none
+    - trainer.deepspeed=null
+    - trainer.run_name=step0-x-dist-baseline
+    - trainer.output_dir=/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-portal-step0-tests/x-dist-baseline
+  job:
+    name: vlm
+    chdir: true
+    override_dirname: dataset.batch_token_budget=8000,dataset.stream_seed_offset=0,model.visual_encoder.armc_checkpoint=/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520,model=qwen3-0.6b-arm-e-encoder,trainer.deepspeed=null,trainer.deepspeed=null,trainer.gradient_accumulation_steps=2,trainer.max_steps=22667,trainer.milestone_save_steps=[0],trainer.output_dir=/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-portal-step0-tests/x-dist-baseline,trainer.report_to=none,trainer.run_name=step0-x-dist-baseline,trainer.save_steps=1000000,trainer.seed=42
+    id: ???
+    num: ???
+    config_name: exp-campaign-x-dist
+    env_set: {}
+    env_copy: []
+    config:
+      override_dirname:
+        kv_sep: '='
+        item_sep: ','
+        exclude_keys: []
+  runtime:
+    version: 1.3.2
+    version_base: '1.3'
+    cwd: /gpfs/home/jiaweigu/.treehouse/small-vlm-41da10/3/small-vlm
+    config_sources:
+    - path: hydra.conf
+      schema: pkg
+      provider: hydra
+    - path: /gpfs/home/jiaweigu/.treehouse/small-vlm-41da10/3/small-vlm/src/vlm/config
+      schema: file
+      provider: main
+    - path: ''
+      schema: msc
+      provider: msc-universal
+    - path: ''
+      schema: structured
+      provider: schema
+    output_dir: /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-portal-step0-tests/x-dist-baseline/hydra
+    choices:
+      dataset: energon-bee-stage2-wds
+      inference: default
+      trainer: finetune
+      trainer/weight_decay: default
+      trainer/learning_rate: llava-finetune
+      trainer/unfreeze: finetune
+      model: qwen3-0.6b-arm-e-encoder
+      hydra/env: default
+      hydra/callbacks: null
+      hydra/job_logging: rich
+      hydra/hydra_logging: default
+      hydra/hydra_help: default
+      hydra/help: default
+      hydra/sweeper: basic
+      hydra/launcher: basic
+      hydra/output: default
+  verbose: false

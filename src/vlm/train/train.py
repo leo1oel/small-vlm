@@ -20,8 +20,10 @@ from .vlm_trainer import (
     MilestoneSaveCallback,
     TrainingSegmentCallback,
     VLMTrainer,
+    WallClockStopCallback,
     checkpoint_cumulative_local_samples,
     checkpoint_incomplete_reason,
+    parse_stop_at,
     parse_training_segment_steps,
     restore_energon_state,
 )
@@ -428,6 +430,23 @@ def _validate_explicit_resume_checkpoint(checkpoint: str) -> str:
             "full checkpoint or leave resume_from_checkpoint unset"
         )
     return checkpoint
+
+
+def _validate_branch_checkpoint(checkpoint: str, energon: bool) -> str:
+    """A branch source must be a complete full checkpoint of another run."""
+    path = os.path.normpath(checkpoint)
+    _validate_explicit_resume_checkpoint(path)
+    if not os.path.isdir(path):
+        raise FileNotFoundError(f"trainer.branch_from_checkpoint {path} does not exist")
+    reason = checkpoint_incomplete_reason(path, energon=energon, marker_required=True)
+    if reason is not None:
+        raise ValueError(f"trainer.branch_from_checkpoint {path} is incomplete: {reason}")
+    if not _checkpoint_is_resumable(path):
+        raise ValueError(
+            f"trainer.branch_from_checkpoint {path} has no optimizer state; a branch "
+            "continues the source run's optimizer, scheduler and data stream"
+        )
+    return path
 
 
 def train(
@@ -924,12 +943,21 @@ def train(
     segment_steps = parse_training_segment_steps(
         os.environ.get("VLM_SEGMENT_STEPS"), training_args.save_only_model
     )
-    if segment_steps is not None:
-        trainer.add_callback(TrainingSegmentCallback(segment_steps))
+    segment_end = parse_training_segment_steps(
+        os.environ.get("VLM_SEGMENT_END_STEP"), training_args.save_only_model
+    )
+    if segment_steps is not None or segment_end is not None:
+        trainer.add_callback(TrainingSegmentCallback(segment_steps, end_step=segment_end))
         log.info(
-            f"VLM_SEGMENT_STEPS={segment_steps}: this invocation will save and stop "
-            "after that many optimizer steps"
+            f"VLM_SEGMENT_STEPS={segment_steps} VLM_SEGMENT_END_STEP={segment_end}: this "
+            "invocation will save and stop after that many optimizer steps or at that step"
         )
+    stop_at = parse_stop_at(os.environ.get("VLM_STOP_AT"))
+    wall_clock_stop = None
+    if stop_at is not None:
+        wall_clock_stop = WallClockStopCallback(stop_at)
+        trainer.add_callback(wall_clock_stop)
+        log.info(f"VLM_STOP_AT={stop_at:.0f}: this invocation saves and stops at that time")
     if energon_loader is not None:
         trainer.add_callback(EnergonStateCallback(energon_loader, energon_num_workers, trainer))
 
@@ -962,6 +990,11 @@ def train(
         )
         if resume_ckpt is not None:
             log.info(f"Auto-resuming from last checkpoint: {resume_ckpt} (requeued job?)")
+        elif training_args.branch_from_checkpoint:
+            resume_ckpt = _validate_branch_checkpoint(
+                training_args.branch_from_checkpoint, energon=energon_loader is not None
+            )
+            log.info(f"Branching a new run from {resume_ckpt}")
         else:
             log.info("Training from scratch (no resumable checkpoint in output_dir)")
 
@@ -1019,7 +1052,12 @@ def train(
         warn_if_levers_change_a_resumed_run(resume_ckpt, throughput)
     trainer.train(resume_from_checkpoint=resume_ckpt)
 
-    if segment_steps is not None and trainer.state.global_step < training_args.max_steps:
+    stopped_early = (
+        segment_steps is not None
+        or segment_end is not None
+        or (wall_clock_stop is not None and wall_clock_stop.stopped)
+    )
+    if stopped_early and trainer.state.global_step < training_args.max_steps:
         # The segment checkpoint is already saved; the run root holds only the
         # final model, which a segment stop at step N < max_steps is not.
         log.info(f"Segment stop at step {trainer.state.global_step}; the run continues on resume")

@@ -1,0 +1,65 @@
+{
+  "checkpoints": {
+    "checkpoint-200": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/checkpoint_complete.json",
+          "bytes": 37,
+          "sha256": "7475170fbbe57370882fdad86b3cf8d2fb2377e9a89e00396db4e83427a0c838"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/config.json",
+          "bytes": 16457,
+          "sha256": "e307ff11e29f5863296ed4bfc29717f2974c7866de4794000bc18d9dfc15a67c"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/model.safetensors",
+          "bytes": 3096766256,
+          "sha256": "5671d3be10f0fe048ae6a525cb27bc2ba869c15fa851a89ef9591441b43a267f"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight/checkpoint-200/trainer_state.json",
+          "bytes": 173252,
+          "sha256": "ad7854981d4a75edb40f0dd7033e2e4c7cdc938a61e43597ff6114c0d4a854c2"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-10-14-seed-smoke-resume",
+  "prefix": "yiming/small-vlm/runs/seed/2026-10-14-seed-smoke-resume/straight",
+  "run": "straight",
+  "runner": "seed",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/straight/control/fp32/full"
+}

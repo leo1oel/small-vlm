@@ -1,0 +1,65 @@
+W2026-10-15 18:35:32.237523 RpcChannel.cpp:412 p2260823-t2260823] Failed to setup RPC connection to "fdbd:dc61:a:318::91:65212" caused by:
+TcpSocket.cpp: 344: java.util.concurrent.TimeoutException: Connect to "fdbd:dc61:a:318::91:65212" timeout
+	at 0x7f7966f05cff: (void Hdfs::Internal::ThrowException<Hdfs::HdfsTimeoutException>(bool, bool, char const*, int, char const*, char const*, ...)+0x2ef)
+	at 0x7f7966f088f0: (Hdfs::Internal::TcpSocketImpl::connect(addrinfo*, char const*, char const*, int)+0x290)
+	at 0x7f7966f073a7: (Hdfs::Internal::TcpSocketImpl::connect(char const*, char const*, int)+0x337)
+	at 0x7f7966f158b1: (Hdfs::Internal::RpcChannelImpl::connect()+0xe1)
+	at 0x7f7966f164f8: (Hdfs::Internal::RpcChannelImpl::invokeInternal(std::shared_ptr<Hdfs::Internal::RpcRemoteCall>)+0x378)
+	at 0x7f7966f16ac9: (Hdfs::Internal::RpcChannelImpl::invoke(Hdfs::Internal::RpcCall const&, int)+0x249)
+	at 0x7f7966f3304f: (Hdfs::Internal::NamenodeImpl::invoke(Hdfs::Internal::RpcCall const&)+0x1ef)
+	at 0x7f7966f3ccc5: (Hdfs::Internal::NamenodeImpl::getFileInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool*)+0x145)
+	at 0x7f7966df130e: (Hdfs::Internal::FileSystemImpl::getFileStatus(char const*)+0x4e)
+	at 0x7f7966de9aa1: (Hdfs::FileSystem::getFileStatus(char const*) const+0x21)
+	at 0x7f7966dac340: (hdfsGetPathInfo+0x410)
+	at 0x4e499a: (UploadHandler::UploadHandler(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x19a)
+	at 0x4ab17d: (Cmd::SetApp(CLI::App&)::{lambda()#6}::operator()() const+0x1fd)
+	at 0x47563d: (CLI::App::run_callback(bool, bool)+0x18d)
+	at 0x4a1912: (CLI::App::parse(int, char const* const*)+0x2f2)
+	at 0x463d12: (main+0x492)
+
+W2026-10-15 18:37:43.311059 RpcChannel.cpp:412 p2260823-t2260823] Failed to setup RPC connection to "fdbd:dc61:a:318::91:65212" caused by:
+TcpSocket.cpp: 344: java.util.concurrent.TimeoutException: Connect to "fdbd:dc61:a:318::91:65212" timeout
+	at 0x7f7966f05cff: (void Hdfs::Internal::ThrowException<Hdfs::HdfsTimeoutException>(bool, bool, char const*, int, char const*, char const*, ...)+0x2ef)
+	at 0x7f7966f088f0: (Hdfs::Internal::TcpSocketImpl::connect(addrinfo*, char const*, char const*, int)+0x290)
+	at 0x7f7966f073a7: (Hdfs::Internal::TcpSocketImpl::connect(char const*, char const*, int)+0x337)
+	at 0x7f7966f158b1: (Hdfs::Internal::RpcChannelImpl::connect()+0xe1)
+	at 0x7f7966f164f8: (Hdfs::Internal::RpcChannelImpl::invokeInternal(std::shared_ptr<Hdfs::Internal::RpcRemoteCall>)+0x378)
+	at 0x7f7966f16ac9: (Hdfs::Internal::RpcChannelImpl::invoke(Hdfs::Internal::RpcCall const&, int)+0x249)
+	at 0x7f7966f3304f: (Hdfs::Internal::NamenodeImpl::invoke(Hdfs::Internal::RpcCall const&)+0x1ef)
+	at 0x7f7966f3ccc5: (Hdfs::Internal::NamenodeImpl::getFileInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool*)+0x145)
+	at 0x7f7966df130e: (Hdfs::Internal::FileSystemImpl::getFileStatus(char const*)+0x4e)
+	at 0x7f7966de9aa1: (Hdfs::FileSystem::getFileStatus(char const*) const+0x21)
+	at 0x7f7966dac340: (hdfsGetPathInfo+0x410)
+	at 0x4e499a: (UploadHandler::UploadHandler(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x19a)
+	at 0x4ab17d: (Cmd::SetApp(CLI::App&)::{lambda()#6}::operator()() const+0x1fd)
+	at 0x47563d: (CLI::App::run_callback(bool, bool)+0x18d)
+	at 0x4a1912: (CLI::App::parse(int, char const* const*)+0x2f2)
+	at 0x463d12: (main+0x492)
+
+W2026-10-15 18:37:44.311191 RpcChannel.cpp:426 p2260823-t2260823] RpcChannelImpl connect failed
+W2026-10-15 18:37:44.311357 RpcChannel.cpp:800 p2260823-t2260823] RpcChannel is marked broken, addr=fdbd:dc61:a:318::91:65212, failed = 1
+W2026-10-15 18:37:44.311382 RpcChannel.cpp:561 p2260823-t2260823] Failed to invoke RPC call "getFileInfo" on server "fdbd:dc61:a:318::91:65212": 
+RpcChannel.cpp: 518: org.apache.hadoop.ha.FailoverFailedException: java.util.concurrent.TimeoutException
+Caused by
+TcpSocket.cpp: 344: java.util.concurrent.TimeoutException: Connect to "fdbd:dc61:a:318::91:65212" timeout
+	at 0x7f7966f05cff: (void Hdfs::Internal::ThrowException<Hdfs::HdfsTimeoutException>(bool, bool, char const*, int, char const*, char const*, ...)+0x2ef)
+	at 0x7f7966f088f0: (Hdfs::Internal::TcpSocketImpl::connect(addrinfo*, char const*, char const*, int)+0x290)
+	at 0x7f7966f073a7: (Hdfs::Internal::TcpSocketImpl::connect(char const*, char const*, int)+0x337)
+	at 0x7f7966f158b1: (Hdfs::Internal::RpcChannelImpl::connect()+0xe1)
+	at 0x7f7966f164f8: (Hdfs::Internal::RpcChannelImpl::invokeInternal(std::shared_ptr<Hdfs::Internal::RpcRemoteCall>)+0x378)
+	at 0x7f7966f16ac9: (Hdfs::Internal::RpcChannelImpl::invoke(Hdfs::Internal::RpcCall const&, int)+0x249)
+	at 0x7f7966f3304f: (Hdfs::Internal::NamenodeImpl::invoke(Hdfs::Internal::RpcCall const&)+0x1ef)
+	at 0x7f7966f3ccc5: (Hdfs::Internal::NamenodeImpl::getFileInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool*)+0x145)
+	at 0x7f7966df130e: (Hdfs::Internal::FileSystemImpl::getFileStatus(char const*)+0x4e)
+	at 0x7f7966de9aa1: (Hdfs::FileSystem::getFileStatus(char const*) const+0x21)
+	at 0x7f7966dac340: (hdfsGetPathInfo+0x410)
+	at 0x4e499a: (UploadHandler::UploadHandler(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)+0x19a)
+	at 0x4ab17d: (Cmd::SetApp(CLI::App&)::{lambda()#6}::operator()() const+0x1fd)
+	at 0x47563d: (CLI::App::run_callback(bool, bool)+0x18d)
+	at 0x4a1912: (CLI::App::parse(int, char const* const*)+0x2f2)
+	at 0x463d12: (main+0x492)
+
+W2026-10-15 18:37:44.312573 NamenodeImpl.cpp:460 p2260823-t2260823] Invoke failed, Method: getFileInfo, Request: src: "/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1.upload-a02", Response: 
+W2026-10-15 18:37:44.312608 NamenodeImpl.cpp:469 p2260823-t2260823] java.lang.Exception
+W2026-10-15 18:37:44.312623 NamenodeImpl.cpp:507 p2260823-t2260823] NamenodeImpl: exception that allows failover is detected [fail=0,count=0,max=256]: org.apache.hadoop.ha.FailoverFailedException: java.util.concurrent.TimeoutException
+W2026-10-15 18:37:44.312636 NamenodeImpl.cpp:405 p2260823-t2260823] HAStrategy: sleep time(ms)=223 and try to failover next namenode

@@ -1,0 +1,37 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-qwen3-0.6b-siglip2-so400m-naflex-1m/checkpoint-22667",
+  "files": {
+    "config.json": [
+      8392,
+      1786652713104559000
+    ],
+    "generation_config.json": [
+      188,
+      1786652713105015215
+    ],
+    "model.safetensors": [
+      2851712240,
+      1786652714690400624
+    ],
+    "processor_config.json": [
+      422,
+      1786652714756641860
+    ],
+    "tokenizer.json": [
+      11422650,
+      1786652714753918633
+    ],
+    "tokenizer_config.json": [
+      754,
+      1786652714695170665
+    ],
+    "trainer_state.json": [
+      10585612,
+      1786652718153566114
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048
+  }
+}

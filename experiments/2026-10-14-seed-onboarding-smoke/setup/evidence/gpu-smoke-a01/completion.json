@@ -1,0 +1,60 @@
+{
+  "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "artifact_sha256": {
+    "checks.log": "956952c6dc7f0550026987ab42fff055e6ee9d89a64e051625e0e080616573da",
+    "compute.json": "1ea5b45cb1105db835e53f2bc5d0c3359c9e7a2483bfaece42c5e1c9a0c4d921",
+    "hardware.json": "640afff850d6cfaaa4f0088c9053871b8531f257074aafe2386df0ff92239575",
+    "runtime.json": "25882e1121b96c30363cb7d3c0bb2cca5d3f65437705f26664e23dcd113c0eef",
+    "start.json": "a9b22680b0a068408a6689a7baf816ffc44fe89e5803fa1705b83d1fcf7898c5"
+  },
+  "attempt": "gpu-smoke-a01",
+  "checkout_commit": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1"
+  },
+  "cluster": "merlin",
+  "deviation": "H100 instead of H200; CUDA 13 forward-compatibility user libraries on the reported kernel driver; native Merlin scheduler",
+  "ended_at_utc": "2026-10-15T05:28:27Z",
+  "exit_code": 0,
+  "gpu_visibility": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "NVIDIA_VISIBLE_DEVICES": "GPU-6a78d395-e79a-8c67-14b0-1ca8786f62fa"
+  },
+  "host": "n124-174-065",
+  "job_id": "747b1c2517dfb2fe",
+  "native_ids": {
+    "ARNOLD_ID": "0",
+    "ARNOLD_TRIAL_ID": "303706122",
+    "ARNOLD_WORKER_NUM": "1"
+  },
+  "paths": {
+    "REPO": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-gpu-a01",
+    "VLM_CUDA_COMPAT_DIR": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+    "VLM_CUDA_HOME": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+    "VLM_RUNTIME_ARCHIVE": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+    "VLM_RUNTIME_ROOT": "/tmp/small-vlm-seed-runtime",
+    "VLM_RUNTIME_SHA256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+    "VLM_SMOKE_DIR": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/gpu-smoke-a01/worker",
+    "VLM_SUBMISSION_RECEIPT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/gpu-smoke-a01/submission.json",
+    "VLM_VENV": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+  },
+  "runner": "seed",
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-gpu-smoke/v1",
+  "secrets_required": false,
+  "source_sha256": {
+    "devtools/check_gpu.slurm": "9028f2ffcc80367809f3b5ffa5a081c6a4879503cd6f92c5a4eecfcad8b89479",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/README.md": "ff055367f1e7faa7e87ce58111196e11a7e38c16b45fc3885ccce9785a762ab8",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/gpu_compute_smoke.py": "f0a0213238cad00afa8f606a133eb41aec3ffe1cfa325d79c62cc1ee23e7e24c",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin-gpu-smoke.yaml": "a7af0f4a0a7cf19da2e9367a9705386f7be076cf97ae17e6eae9b14429b1ce67",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin-train-precheck.yaml": "460b64e0091f468d3c88bcc1a045e6d4a59f309646ebd8d1687c1b97ec7f3bca",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_gpu_smoke.sh": "369805b51d318efa7d2672c22584d87d53b995d7f196ef116095109355db58db",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_train_precheck.sh": "e5087ec372ccd6df32fb7093c4c39e4d0e4768fb5e106055b02687ad9ea694d6",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/train-precheck.md": "e1930ca9d8d64dea00562c98f6509dc08b465853160a22d483ffce72d274496e",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "started_at_utc": "2026-10-15T05:17:17Z",
+  "status": "passed"
+}

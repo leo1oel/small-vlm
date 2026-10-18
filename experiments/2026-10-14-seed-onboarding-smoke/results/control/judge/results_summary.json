@@ -1,0 +1,33 @@
+{
+  "model_id": "2026-10-14-seed-onboarding-smoke-control",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 23.9505,
+  "P": 7.0275,
+  "per_category": {
+    "People & Activity": {
+      "C": 27.027,
+      "P": 5.6522,
+      "yes1": 39,
+      "no1": 651,
+      "not_mentioned1": 1863,
+      "total1": 2553,
+      "n_images": 48
+    },
+    "Design & Knowledge": {
+      "C": 20.948,
+      "P": 8.7591,
+      "yes1": 48,
+      "no1": 500,
+      "not_mentioned1": 2068,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 87,
+  "no": 1151,
+  "not_mentioned": 3931,
+  "total": 5169,
+  "n_images": 100,
+  "n_error": 0
+}

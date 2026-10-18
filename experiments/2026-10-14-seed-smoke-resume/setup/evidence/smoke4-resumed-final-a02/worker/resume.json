@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "checks": {
+    "every_step_logged_once": true,
+    "straight_covers_resumed": true,
+    "finite": true,
+    "data_position_matches": true,
+    "loss_in_band": true,
+    "killed_run_resumed_at_the_same_position": true
+  },
+  "resume_step": 100,
+  "last_step": 200,
+  "first_position_mismatches": [],
+  "after_resume_vs_straight": {
+    "mean_rel_loss_pct": 0.024345177456520446,
+    "max_rel_loss_pct": 0.05485929039672396,
+    "grad_norm_pct": 1.0876866198260422
+  },
+  "limits": {
+    "mean_rel_loss_pct": 0.105,
+    "max_rel_loss_pct": 0.605,
+    "grad_norm_pct": 3.158
+  },
+  "killed_invocation": {
+    "steps_logged": 30,
+    "first_step": 101
+  }
+}

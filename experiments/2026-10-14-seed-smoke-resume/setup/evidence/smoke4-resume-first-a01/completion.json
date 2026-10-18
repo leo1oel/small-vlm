@@ -1,0 +1,33 @@
+{
+  "approved_commit": "8adf5a5b585891cbe1b07426694882eeb29830a4",
+  "artifact_sha256": {
+    "data-files.json": "99dceb59b7ed420b6d6f62f64d98c1ed75a75ed9c919abec68ec51688b7bc87e",
+    "data-stage.json": "1bf1a24b69026951d2ecd8704020b4dfa18ac84e24ca576c3764db9d08b61872",
+    "data-stage.log": "6de94f942cb724ea2b84ff8b27780a12970563e63bde56c5c4feb77d6bd2ad07",
+    "hardware.json": "eaa498f6c4e80537b43ef807b7daf4340431c31e55eaf0c6d48e0f2a0d6f860e",
+    "hardware.log": "67bf994607c7dc69a8f3b4de3dd53b28f2cf6535da06e849d147d1a7bae9723a",
+    "inputs.json": "357bc6096d372ac6da7de48616f7d0ca2b0f82b7286885c2bfd93c69003979cf",
+    "inputs.log": "67bf994607c7dc69a8f3b4de3dd53b28f2cf6535da06e849d147d1a7bae9723a",
+    "original-training.log": "a1db865f2e8bd402c87dc2839b9e57ad2df657b6e70d246a256db004d6173c47",
+    "prelaunch-gate.json": "04cb9d56be64be846bfdb8ca5867eef01a7729f616a2da8f776f9d8845ff816a",
+    "runtime-stage.log": "70878fdf287d4bcbe8616c3ffb767f072b0555cbdef2ed786e655a0da75a6ef6",
+    "runtime.json": "84c77b0915c19debb40fbf805a0d6864434f7f49e3bcfcfe5a1a5463c7dae68f",
+    "start.json": "7d3514de90a70a7d3dcd1c5f2197ceff2d17605ccdb7c9c499d8ce8efcc40d70"
+  },
+  "attempt": "smoke4-resume-first-a01",
+  "child_exit_code": 0,
+  "ended_epoch": 1792089150.7091293,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "job_id": "af7c19b6b40d756a",
+  "launch_commit": "85c572dff66fd94034ee1f202549ca4064977e24",
+  "mode": "resume-first",
+  "phase": "training",
+  "runtime_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-smoke4/v1",
+  "status": "failed",
+  "subprocess_returncode": null,
+  "timeout_seconds": null
+}

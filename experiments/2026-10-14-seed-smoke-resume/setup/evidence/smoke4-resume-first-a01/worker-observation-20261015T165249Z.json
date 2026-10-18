@@ -1,0 +1,20 @@
+{
+  "schema": "small-vlm-worker-status-observation/v1",
+  "job_id": "af7c19b6b40d756a",
+  "observed_at_utc": "2026-10-15T16:52:49.220755+00:00",
+  "worker_exists": true,
+  "completion.json": {"exists": false},
+  "start.json": {
+    "exists": true,
+    "schema": "small-vlm-merlin-smoke4/v1",
+    "job_id": "af7c19b6b40d756a",
+    "attempt": "smoke4-resume-first-a01",
+    "mode": "resume-first",
+    "approved_commit": "8adf5a5b585891cbe1b07426694882eeb29830a4",
+    "launch_commit": "85c572dff66fd94034ee1f202549ca4064977e24",
+    "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+    "started_epoch": 1792082986.0,
+    "deadline_epoch": 1792094986.0
+  },
+  "scope": "Allowlisted worker start metadata and completion-file existence only."
+}

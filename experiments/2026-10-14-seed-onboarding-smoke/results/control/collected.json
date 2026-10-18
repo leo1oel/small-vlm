@@ -1,0 +1,71 @@
+{
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/eval/control",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "collected": "2026-10-15T17:44:09+00:00",
+  "files": {
+    "capeval-captions.json": {
+      "sha256": "49b8b21e5d552847705e6327d8d762b69529ab867771fd537f637b7d23527def",
+      "bytes": 205859
+    },
+    "capeval-captions.metadata.json": {
+      "sha256": "3ec0137ac3230f87289fc114ae1725a3f94765900867794df20646e9b2424cb2",
+      "bytes": 1260
+    },
+    "capeval-captions.provenance.json": {
+      "sha256": "2b30de8e43c76fd0426d47dd45af1f0de4ebbd2a0c60851377c19505450a7886",
+      "bytes": 925
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "1e7c141ebcf682f3ecbbf6813af9fc2819601558f1f9ba8c3f8ec40ca1d6f1b9",
+      "bytes": 1298
+    },
+    "coco1000.json": {
+      "sha256": "21342a5c273601164f1fc42b53f4f6f30994824157e48aac75c476b4e86d2d3d",
+      "bytes": 38146
+    },
+    "env-freeze-7eb74ba219ce98a1.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-7eb74ba219ce98a1.txt": {
+      "sha256": "9cb8a476f56c52f6d78e7be67cf619c67afc42b5e8b91a2058cb005273c0f9b1",
+      "bytes": 206
+    },
+    "judge/2026-10-14-seed-onboarding-smoke-control.json": {
+      "sha256": "393b502e86371945fe32c54b6a174277376fc6dea7838dd600a0b80e5105acc5",
+      "bytes": 546
+    },
+    "judge/evaluate.jsonl.gz": {
+      "sha256": "833f4a935f9bb1ebf8b4ecf1f04ed87eb9174dc2c678701b20507a65ab06c35c",
+      "bytes": 2508980
+    },
+    "judge/judge_metadata.json": {
+      "sha256": "24690020a91afba28d2bcce95d9748d5ba21ce40a2b81e41e445bcc6efb84b7f",
+      "bytes": 673
+    },
+    "judge/metrics.json": {
+      "sha256": "01fa982232e650ded6268bd09c6a8b49613b2f42055f6eccd34f384c5ad75726",
+      "bytes": 6807
+    },
+    "judge/per_category.csv": {
+      "sha256": "88651cb02fbd947c87e76c304bfd08f6574b83634923cad07623fd3c2e0f1744",
+      "bytes": 224
+    },
+    "judge/per_tag.csv": {
+      "sha256": "86880aa30d74c6943ebc377eca2e6c7382b6edf2d0794b5fe58171e390bd5493",
+      "bytes": 4375
+    },
+    "judge/report.md": {
+      "sha256": "78d4fe0166787055f1bd80ad3156c4b6d61a2f079763c442e2cfdbba4094e956",
+      "bytes": 725
+    },
+    "judge/results_summary.json": {
+      "sha256": "b92bbf9a4d6144edd4fa55ba7ece88607ed213fe9d8ed3180ba07f718c57fe41",
+      "bytes": 672
+    },
+    "judge/summary.csv": {
+      "sha256": "942bfea14fee722bc5170c011e9ca476175a4ccf9d28977e51ad069f33abdc7a",
+      "bytes": 91
+    }
+  }
+}

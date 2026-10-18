@@ -16,17 +16,25 @@ launcher::
 
 Extra ``--model_args`` keys: conv_mode (template override),
 image_aspect_ratio (legacy encoder checkpoints that predate the config
-recording: pass square/pad), bf16/fp16, attn_implementation, device.
+recording: pass square/pad), bf16/fp16, attn_implementation, device, and
+image_condition: ``intact`` (default), ``blank`` (every image replaced by a gray
+image of its size) or ``swapped`` (another item's image of the same split,
+resized to this image's size), whose accuracy gaps measure how much the model's
+answers depend on the image (R0 = intact minus swapped accuracy).
 """
 
 import logging
 from typing import Any
 
+from PIL import Image
 from tqdm import tqdm
 
 from .eval import _data_args_from_config, generate_response, load_model, resolve_conv_mode
 
 log: logging.Logger = logging.getLogger(name=__name__)
+
+IMAGE_CONDITIONS = ("intact", "blank", "swapped")
+BLANK_RGB = (128, 128, 128)  # the gray of the COCO-1000 blank condition
 
 try:
     from lmms_eval.api.instance import Instance  # pyright: ignore[reportMissingImports]
@@ -68,9 +76,13 @@ class SmallVLM(lmms):
         conv_mode: str | None = None,
         image_aspect_ratio: str | None = None,
         max_new_tokens: int = 1024,
+        image_condition: str = "intact",
         **kwargs: Any,
     ) -> None:
         super().__init__()
+        if image_condition not in IMAGE_CONDITIONS:
+            raise ValueError(f"image_condition must be one of {IMAGE_CONDITIONS}")
+        self.image_condition = image_condition
         if kwargs:
             log.warning("SmallVLM: ignoring unexpected model_args %s", sorted(kwargs))
         if int(batch_size) != 1:
@@ -101,12 +113,36 @@ class SmallVLM(lmms):
         self.image_aspect_ratio = image_aspect_ratio
         self._max_new_tokens = max_new_tokens
         log.info(
-            "SmallVLM ready: %s (encoder_free=%s, conv=%s, aspect=%s)",
+            "SmallVLM ready: %s (encoder_free=%s, conv=%s, aspect=%s, images=%s)",
             pretrained,
             info["encoder_free"],
             self.conv_mode,
             image_aspect_ratio or "from-config",
+            image_condition,
         )
+
+    def _conditioned_images(
+        self, images: list, task: str, split: str, doc_id: int, doc_to_messages: Any
+    ) -> list:
+        """The images the model sees under ``image_condition``. A swapped item takes the
+        images of the item half the split away, which is never itself when the split has
+        more than one item, and resizes them to the originals' sizes so the image token
+        counts stay the same."""
+        if self.image_condition == "intact" or not images:
+            return images
+        if self.image_condition == "blank":
+            return [Image.new("RGB", image.size, BLANK_RGB) for image in images]
+        docs = self.task_dict[task][split]
+        donor = docs[(doc_id + len(docs) // 2) % len(docs)]
+        donor_images, _, _ = ChatMessages(messages=doc_to_messages(donor)).extract_media()
+        if not donor_images:
+            raise ValueError(f"{task} item {doc_id}: the swap donor has no image")
+        return [
+            donor_images[index % len(donor_images)]
+            .convert("RGB")
+            .resize(image.size, Image.Resampling.BICUBIC)
+            for index, image in enumerate(images)
+        ]
 
     def _messages_to_query_and_media(self, chat: ChatMessages) -> tuple[str, list, list]:
         """Flatten chat messages into a single user query with media
@@ -137,6 +173,7 @@ class SmallVLM(lmms):
             doc = self.task_dict[task][split][doc_id]
             chat = ChatMessages(messages=doc_to_messages(doc))
             query, images, audios = self._messages_to_query_and_media(chat)
+            images = self._conditioned_images(images, task, split, doc_id, doc_to_messages)
 
             gen_kwargs = dict(gen_kwargs or {})
             until = gen_kwargs.pop("until", None)
@@ -170,7 +207,9 @@ class SmallVLM(lmms):
             # (ctx, gen_kwargs). Include (task, split, doc_id) so repeated text
             # with different media is cached separately.
             self.cache_hook.add_partial(
-                "generate_until", (ctx, gen_kwargs, task, split, doc_id), text
+                "generate_until",
+                (ctx, gen_kwargs, task, split, doc_id, self.image_condition),
+                text,
             )
         return results
 

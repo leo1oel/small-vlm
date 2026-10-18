@@ -1,0 +1,9 @@
+{
+  "capeval_commit": "4097b9c8f246609b426f14791caf9f74e7e44657",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-smoke-a02/control/fp32/smoke/checkpoint-4",
+  "eval_completion_sha256": "7fd367515b143673ed95f040f9b8fe1beec4e2b96eda89164073020f65e79377",
+  "eval_job_id": "31093cc740454dc4",
+  "status": "passed",
+  "training_completion_sha256": "d07151a68057246bcbca1697e954dc1cdb00b7419735e32fb587bf1a12f7e44b",
+  "training_job_id": "4d8253a5de242374"
+}

@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 15.523558639921248,
+  "error": "destination exists or HDFS existence check is not clean: hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1",
+  "exit_code": 1,
+  "finished_at": "2026-10-16T03:48:22.552737+00:00",
+  "phase": "validate_source",
+  "status": "failed"
+}
