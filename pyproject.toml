@@ -360,6 +360,11 @@ nce = "nce"
 thw = "thw"
 BA = "BA"
 
+[tool.typos.default.extend-identifiers]
+# Seed-runner smoke records are kept byte for byte; one handoff note has words run
+# together, which typos splits into a false `SIZ`.
+failedWORLD_SIZEinitguard = "failedWORLD_SIZEinitguard"
+
 [tool.pytest.ini_options]
 python_files = ["*.py"]
 python_classes = ["Test*"]
