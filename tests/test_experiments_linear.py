@@ -8,7 +8,9 @@ idempotent comments) without the network or an API key.
 import importlib.util
 import io
 import json
+import os
 import re
+import subprocess
 import sys
 import urllib.error
 from pathlib import Path
@@ -1219,3 +1221,150 @@ def test_smoke_jobs_alone_neither_start_nor_finish_the_run():
     assert experiments.next_status(formal, {**done, 13: "COMPLETED"}) == "results"
     approved.meta["jobs"] = formal.meta["jobs"]
     assert experiments.next_status(approved, {13: "PENDING"}) == "running"
+
+
+def test_formal_runs_moved_to_the_log_still_count_as_done():
+    # SMA-22 on seed's branch: the four finished trainings left `jobs:` for the Log, and
+    # only the formal judges that read their checkpoints stay listed.
+    spec = _running(
+        "[{id: 3ebfd1386290c638, arm: n2a-s42, kind: judge},"
+        " {id: 5c4683c83001ccb9, arm: n2a-s43, kind: judge},"
+        " {id: 27d30acbb2cba6c6, arm: n2b-s42, kind: judge},"
+        " {id: c50b08afd19cb626, arm: n2b-s43, kind: judge}]",
+        gpu_budget="4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs",
+        tldr="{progress: 'four 2000-step trainings and 12 judge passes collected'}",
+    )
+    assert experiments.status_line(spec) == (
+        "running on merlin: formal runs 4 of 4 done (plus 4 evaluation jobs); "
+        "four 2000-step trainings and 12 judge passes collected"
+    )
+    spec.meta.pop("gpu_budget")
+    assert experiments.status_line(spec).startswith("running on merlin: formal runs done (plus 4")
+    # On Slurm the same record finishes the run once its evaluation jobs complete.
+    slurm = _running("[{id: 21, kind: judge}, {id: 22, kind: eval-scores}]")
+    assert experiments.next_status(slurm, {21: "COMPLETED", 22: "RUNNING"}) == "running"
+    assert experiments.next_status(slurm, {21: "COMPLETED", 22: "COMPLETED"}) == "results"
+    # Before approval, evaluation jobs alone are no formal run.
+    approved = experiments.parse_spec(
+        spec.path, spec.text.replace("status: running", "status: approved")
+    )
+    assert experiments.status_line(approved).startswith("approved, preparing on merlin")
+
+
+def test_seed_job_kinds_group_into_formal_evaluation_and_smoke():
+    # SMA-10 on seed's branch: judge-recovery and eval-scores are evaluation, train formal.
+    spec = _running(
+        "[{id: 48cdcb96916d893c, arm: x-dist-s42, kind: judge-recovery},"
+        " {id: 8013b505535c99cc, arm: x-none-s42, kind: judge},"
+        " {id: d19ded62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval},"
+        " {id: 9de39791c30eaa7b, arm: x-dist-s42, kind: eval-scores},"
+        " {id: 536a725c5ea5de57, arm: x-dist-s42, kind: eval-captions},"
+        " {id: 69f17e0385cc6aec, arm: x-dist-s42, kind: train},"
+        " {id: 0b5d21e3cd5c1494, arm: x-dist-s43, kind: train},"
+        " {id: 1397f86707a79cf7, arm: n2a-s42, kind: smoke-judge},"
+        " {id: ec7e6722b31099e4, arm: assembly-s42, kind: cpu-assembly}]",
+        gpu_budget="10 jobs x 4 GPUs x 2.5-4 h, about 122 GPU-h",
+    )
+    groups = experiments.grouped_jobs(spec)
+    assert groups is not None
+    assert {g: len(jobs) for g, jobs in groups.items()} == {
+        "formal": 2,
+        "smoke": 1,
+        "prep": 1,
+        "eval": 5,
+    }
+    assert experiments.status_line(spec) == (
+        "running on merlin: formal runs 2 of 10 submitted "
+        "(plus 1 smoke, 1 preparation and 5 evaluation jobs)"
+    )
+
+
+# --- results -> done once the PR merged ---------------------------------------------------
+
+
+def _merged(state: str) -> Any:
+    return lambda url: {"labels": ["experiment", "exp:results"], "head": HEAD, "state": state}
+
+
+def test_sync_marks_merged_results_done_for_every_runner(tmp_path, client, server):
+    # SMA-11 (tillicum) and SMA-47 (seed) kept "results in, waiting for review" on main
+    # after their PRs merged, and the issue never got the record-on-main comment.
+    server.add(1, state="Done", labels=["experiment"], description=f"{linear_api.MARKER}\n\nx")
+    server.add(2, state="In Review", labels=["experiment", "runner:seed"])
+    seed = _results_spec("2026-10-11-b", runner="seed")
+    root = _tree(
+        tmp_path,
+        {
+            "2026-10-11-a": _results_spec("2026-10-11-a"),
+            "2026-10-11-b": seed.replace("linear: SMA-1", "linear: SMA-2"),
+        },
+    )
+
+    changes = experiments.sync(root, sacct=_no_slurm, linear=client, github=_merged("MERGED"))
+
+    assert changes == [
+        "2026-10-11-a: results -> done (PR #7 merged)",
+        "2026-10-11-b: results -> done (PR #7 merged)",
+        "SMA-1: TL;DR updated",
+        "SMA-1: commented done",
+        "SMA-2: In Review -> Done",
+        "SMA-2: commented done",
+    ]
+    assert _meta(root, "2026-10-11-a")["status"] == "done"
+    assert _meta(root, "2026-10-11-b")["status"] == "done"
+    assert "- **Status:** done; the record is on main" in server.issues["SMA-1"]["description"]
+    done = server.issues["SMA-2"]["comments"][-1]
+    assert done.startswith(linear_api.MARKER) and "done: Yes, by 3 points." in done
+    assert "/blob/main/experiments/2026-10-11-b/README.md" in done
+    assert experiments.sync(root, sacct=_no_slurm, linear=client, github=_merged("MERGED")) == []
+
+
+def test_an_open_or_unmerged_results_pr_stays_in_review(tmp_path):
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id)})
+    for state in ("OPEN", "CLOSED"):
+        assert experiments.sync(root, sacct=_no_slurm, github=_merged(state)) == []
+        assert _meta(root, exp_id)["status"] == "results"
+
+
+def _git_repo(root: Path) -> None:
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t"}
+    env |= {"GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null"}
+    for args in (
+        ["init", "-q", "-b", "main"],
+        ["add", "-A"],
+        ["commit", "-q", "-m", "results"],
+        ["update-ref", "refs/remotes/origin/main", "HEAD"],
+    ):
+        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, env=env)
+
+
+def test_a_replacement_pr_that_put_the_results_on_main_marks_it_done(
+    tmp_path, client, server, monkeypatch
+):
+    # SMA-47's PR #40 was closed when #64 squashed its branch into main with the
+    # conflicts resolved; the spec still names #40.
+    server.add(1, state="Done", labels=["experiment", "runner:seed"])
+    exp_id = "2026-10-11-a"
+    root = _tree(tmp_path, {exp_id: _results_spec(exp_id, runner="seed")})
+    _git_repo(root)
+    # The runner's unmerged branch copy, still at results, does not win over main's done.
+    branch = experiments.parse_spec(
+        f"experiments/{exp_id}/README.md",
+        _results_spec(exp_id, runner="seed"),
+        source=f"origin/exp/sma-1-{exp_id}",
+    )
+    monkeypatch.setattr(experiments, "branch_specs", lambda root: [branch])
+    changes = experiments.sync(
+        root, sacct=_no_slurm, linear=client, github=_merged("CLOSED"), branches=True
+    )
+    assert changes[0] == f"{exp_id}: results -> done (the record is on main)"
+    assert _meta(root, exp_id)["status"] == "done"
+    assert server.issues["SMA-1"]["comments"][-1].count("/blob/main/") == 1
+    # Without GitHub the record on main is enough.
+    (root / "experiments" / exp_id / "README.md").write_text(
+        _results_spec(exp_id, runner="seed")
+    )
+    assert experiments.sync(root, sacct=_no_slurm) == [
+        f"{exp_id}: results -> done (the record is on main)"
+    ]

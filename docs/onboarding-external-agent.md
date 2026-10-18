@@ -320,7 +320,7 @@ Then, from the experiment checkout:
     results: <the result line>; please review the Results section"
     ```
 
-The captain reviews on the PR and merges it; after the merge, set `status: done` in a final push if the captain asks you to, and remove the launch worktree (`git worktree remove ../launch-$ID`).
+The captain reviews on the PR and merges it; firstmate's `sync` then marks the spec `done` on `main` and moves the issue to Done, so no final push is needed, and you remove the launch worktree (`git worktree remove ../launch-$ID`).
 Keep the run directories until the captain confirms the returned checkpoints arrived.
 
 ## Working the queue

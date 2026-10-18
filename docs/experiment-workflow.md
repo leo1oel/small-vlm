@@ -29,7 +29,7 @@ stateDiagram-v2
     proposed --> approved: captain moves the issue to Approved
     approved --> running: jobs submitted (sync)
     running --> results: every listed job COMPLETED (sync)
-    results --> done: results reviewed, PR merged
+    results --> done: results reviewed, PR merged (sync)
     proposed --> abandoned: PR closed
     running --> abandoned: run stopped, no result worth keeping
     done --> [*]
@@ -44,7 +44,7 @@ The `status:` field in the spec, the Linear issue state and the `exp:*` label on
 | `approved`  | captain                        | Approved     | `exp:approved` | The captain approved running the PR head; the runner's `sync` records that SHA as `commit`. |
 | `running`   | `devtools/experiments.py sync` | Running      | `exp:running`  | The jobs in `jobs:` are submitted.                                                          |
 | `results`   | `devtools/experiments.py sync` | In Review    | `exp:results`  | Every listed job completed; the agent evaluates, writes Results, and asks for review.       |
-| `done`      | agent, after merge             | Done         | none (merged)  | The record is on `main`.                                                                    |
+| `done`      | `devtools/experiments.py sync` | Done         | none (merged)  | The PR merged and the record is on `main`.                                                  |
 | `abandoned` | agent or captain               | Canceled     | none (closed)  | Stopped; the Log says why.                                                                  |
 
 The other Linear states are the captain's:
@@ -148,6 +148,7 @@ The YAML front matter is the machine-readable part and the Markdown body is the 
 - `cluster` names the cluster profile the jobs ran on (`docs/clusters/<name>.md`), required from `running` on; `check` fails when the profile page is missing.
 - `jobs` lists the Slurm jobs whose completion finishes the run, as `{id: <jobid>, arm: <name>, kind: train|eval|judge}`; add evaluation jobs as soon as they are submitted, and when a job fails and is resubmitted, replace it and note the failed id in the Log.
     Give smoke and preparation jobs a kind that says so (`smoke`, `smoke-judge`, `init`, `cpu-assembly`): only `train` jobs count as formal runs, so smoke and preparation jobs alone neither move the spec to `running` or `results` nor read as the experiment running.
+    A running spec whose finished `train` jobs moved to the Log, leaving only evaluation and judge jobs listed, reads as its formal runs done ("formal runs 4 of 4 done"), and on Slurm it moves to `results` once those jobs complete.
     On a cluster without Slurm, any id that identifies the launch works, and the runner moves the status by hand.
 - `result` is the one-line answer, filled at the `results` stage and shown in the registry and on the Linear issue.
 - `tldr` is the plain-language summary at the top of the Linear issue: `question`, `answer`, `meaning` and `needs_decision` (see [The TL;DR](#the-tldr)).
@@ -255,7 +256,7 @@ At the `results` stage the comments ask the captain to review the Results sectio
 [experiments/README.md](../experiments/README.md) holds a table of every experiment on the branch it is read from, generated from the specs between the `registry:start` and `registry:end` markers, with a link to each Linear issue.
 
 - `uv run --no-sync python devtools/experiments.py list` prints every experiment including unmerged `exp/*` branches (run `git fetch origin` first), with its runner, live Slurm job states from `sacct` for your own runner's jobs, and Linear issue states, and notes which can move; `--runner <name>` shows one runner's experiments.
-- `uv run --no-sync python devtools/experiments.py sync` reads approval from Linear and the PR, applies the two Slurm-driven transitions to your runner's specs in your worktree, mirrors each status to its Linear issue with one marked comment per stage and the [TL;DR](#the-tldr) (with Linear, also other runners' specs read from their `exp/*` branches; `--no-branches` skips them), copies the captain's approval onto PRs as `exp:approved`, and re-renders the table; commit the result.
+- `uv run --no-sync python devtools/experiments.py sync` reads approval from Linear and the PR, applies the two Slurm-driven transitions to your runner's specs in your worktree, marks any runner's `results` spec in your worktree `done` once its PR merged (or a replacement PR put its record on `origin/main`), mirrors each status to its Linear issue with one marked comment per stage and the [TL;DR](#the-tldr) (with Linear, also other runners' specs read from their `exp/*` branches; `--no-branches` skips them), copies the captain's approval onto PRs as `exp:approved`, and re-renders the table; commit the result.
     `--only SMA-12` (repeatable) limits it to the named experiments.
     A spec copy that is behind the newest stage comment on its issue, such as a checkout of `main` whose copy predates the branch's PR, or an old checkout of the branch, is not mirrored at all: `sync` warns instead of moving the issue back or posting an older stage over a newer one.
 - `uv run --no-sync python devtools/experiments.py link <id> --issue SMA-12` (or `--create`) links an existing spec to an issue.
