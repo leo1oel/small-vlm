@@ -47,7 +47,6 @@ from .energon_dataset import (
     VLMBucketedChatTaskEncoder,
     VLMChatTaskEncoder,
     VLMGenTaskEncoder,
-    WorkerConfig,
     _check_distributed_consistency,
     _require_credentials,
     _streaming_import_error,
@@ -57,6 +56,7 @@ from .energon_dataset import (
     get_train_dataset,
     remote_url,
     stateless,
+    stream_worker_config,
 )
 
 # The type checker follows the real-import branch, like energon_dataset's guard.
@@ -475,7 +475,7 @@ def build_wds_train_loader(
     # would silently overlap / drop). The path fully identifies the source.
     _check_distributed_consistency(("wds", path))
 
-    wc = worker_config or WorkerConfig.default_worker_config(num_workers=dataset_config.num_workers)
+    wc = worker_config or stream_worker_config(dataset_config)
     if task_encoder is None:
         task_encoder = select_wds_task_encoder(dataset_config, processor, data_args)
     # Token-budget bucketing sizes every batch itself; energon then requires the

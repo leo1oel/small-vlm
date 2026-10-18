@@ -1,0 +1,175 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/conditional-bf16-2048",
+  "host": "tillicum-login01",
+  "collected": "2026-10-16T04:25:11+00:00",
+  "files": {
+    "capeval-caption-stats.json": {
+      "sha256": "0452587b0adc971a3b839487517954a23a9d8234e470989a8dbb9e8c9b0bb7fa",
+      "bytes": 257
+    },
+    "capeval-captions.json.gz": {
+      "sha256": "c84bd6cb73f6257de8fb70f57a4c26bd9f7ab8b602ae0fd1d2bb0917aa0f9288",
+      "bytes": 1093086
+    },
+    "capeval-captions.metadata.json": {
+      "sha256": "5f18e24d32e0aad748a318ce02e18ab380a8635cf624959f7946aa63504b28e7",
+      "bytes": 1182
+    },
+    "capeval-captions.provenance.json": {
+      "sha256": "a00b0e7f8d30bd165e8b155e5787395ff898329c126f9cd40a452fc48a777e46",
+      "bytes": 838
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "a4e5416a5d85a1a31a20a57b2da9b585364a5954ce7e3cf7ebda96c09b6dcc00",
+      "bytes": 1226
+    },
+    "coco1000.json.gz": {
+      "sha256": "014dca22f5ffac1e531eb4143560d0b221622434e996e3335de4aa838d5b9602",
+      "bytes": 355856
+    },
+    "env-freeze-361101.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-361102.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-361101.txt": {
+      "sha256": "81b1cd2c6a2f8445845f70aca731ce12985a6f39f902c37146373b71883de88c",
+      "bytes": 189
+    },
+    "env-torch-361102.txt": {
+      "sha256": "81b1cd2c6a2f8445845f70aca731ce12985a6f39f902c37146373b71883de88c",
+      "bytes": 189
+    },
+    "recap256.header.json": {
+      "sha256": "4ea26702f5112b7ca711cad1747e7b63c6fdcc2f3a870fca4f53b7406bc277f9",
+      "bytes": 443
+    },
+    "recap256.jsonl": {
+      "sha256": "8895b2000c71bcca909f63c8f94f83ea497ae5856453d716d9f9593abf6f21f5",
+      "bytes": 81525
+    },
+    "tier_a.json": {
+      "sha256": "0e829aaeea88a5e0e36df1a63dd762baf42d99651ecebfa7065d4eb22601bf30",
+      "bytes": 3084
+    },
+    "timings-captions.tsv": {
+      "sha256": "7921c0df4a946a22d2774bda52b14db22a803a1cf0a2d3815dc6b9835a821ba8",
+      "bytes": 39
+    },
+    "timings-scores.tsv": {
+      "sha256": "ff722816df96399ad0baea7831eb0d84c56f970087e3b5e2dee4a9d9e3f3f924",
+      "bytes": 26
+    },
+    "judge/pass-1/2026-10-14-p0-capeval-rejudge-2048-conditional-bf16-2048.json": {
+      "sha256": "ea4688059371b6cd206e32f09bdb48109b3026e802850013679bb296a6a8f5f5",
+      "bytes": 923
+    },
+    "judge/pass-1/judge_metadata.json": {
+      "sha256": "a63a1c0e46ca27c95f8a0730a553a11aebc3f710f522839c64650d955a99df8a",
+      "bytes": 665
+    },
+    "judge/pass-1/metrics.json": {
+      "sha256": "d2080eea55460404e150981accaf6f7aad5473ba9c56d0fadf4c6c1ba8706037",
+      "bytes": 7650
+    },
+    "judge/pass-1/per_category.csv": {
+      "sha256": "220358a6363bf9dd3787593c290d070e076d497f52359c2ea36118cca96268a0",
+      "bytes": 476
+    },
+    "judge/pass-1/per_tag.csv": {
+      "sha256": "6a891ed6dd11b4bf808a3c4f43f117e2d93bf43799767379e4d79fb193482b3b",
+      "bytes": 5885
+    },
+    "judge/pass-1/report.md": {
+      "sha256": "e414126edea168b2406c5049232c63b74ef21ba09b8d8864e1a568b0e9eaea96",
+      "bytes": 986
+    },
+    "judge/pass-1/results_summary.json": {
+      "sha256": "20198f74bc330cfc774e7ca04a2f84d9b19c88dd5bd8e118e6969157c039de21",
+      "bytes": 1065
+    },
+    "judge/pass-1/summary.csv": {
+      "sha256": "56e48cb1ec7ce103f929ea018c592f33e8ebda17671a58d65eef3602102829d7",
+      "bytes": 108
+    },
+    "judge/pass-1/verdicts.jsonl": {
+      "sha256": "86085ad12359471c5b8f88471a2188ae88624d90095f746adce4f18437597445",
+      "bytes": 54553
+    },
+    "judge/pass-2/2026-10-14-p0-capeval-rejudge-2048-conditional-bf16-2048.json": {
+      "sha256": "6feceb83a63b58c6819e7b7ab9942c9e7b91ea73981e964b982daa6e895f33c2",
+      "bytes": 921
+    },
+    "judge/pass-2/judge_metadata.json": {
+      "sha256": "a63a1c0e46ca27c95f8a0730a553a11aebc3f710f522839c64650d955a99df8a",
+      "bytes": 665
+    },
+    "judge/pass-2/metrics.json": {
+      "sha256": "9e09e6201dc07de7ef4c31ba8bafb557ae292d53bee1dcc8d43b243ecdd3b459",
+      "bytes": 7648
+    },
+    "judge/pass-2/per_category.csv": {
+      "sha256": "0b4a3fb9f76f4776de98dce3618946d711dc02dd225635623d4017a5e91a8045",
+      "bytes": 476
+    },
+    "judge/pass-2/per_tag.csv": {
+      "sha256": "b1e9db7c840d70b7d99a5f132d10f66b5d1b284b96e37562cb58e41a68a87588",
+      "bytes": 5885
+    },
+    "judge/pass-2/report.md": {
+      "sha256": "d50232b17fd9604be9aa6faf82bb4b419881a45e8b9ef06c05eca292961fe8fc",
+      "bytes": 985
+    },
+    "judge/pass-2/results_summary.json": {
+      "sha256": "5cc2629f500754b62c8a1b96053a3958eee2100f025eae44f39aafef8899611a",
+      "bytes": 1063
+    },
+    "judge/pass-2/summary.csv": {
+      "sha256": "7802a886cb06bd6696139a45eb272d3d98458afa9cc3dc1649e2b542e57bd26e",
+      "bytes": 107
+    },
+    "judge/pass-2/verdicts.jsonl": {
+      "sha256": "c57d84fd11334c17aa2e419780de036a31ee58b19d07ad5b356859e1ffd77279",
+      "bytes": 54560
+    },
+    "judge/pass-3/2026-10-14-p0-capeval-rejudge-2048-conditional-bf16-2048.json": {
+      "sha256": "ddc3d103885a9c31287f081ae697bbfa64f80662f13fd15eabfb89029f053849",
+      "bytes": 921
+    },
+    "judge/pass-3/judge_metadata.json": {
+      "sha256": "a63a1c0e46ca27c95f8a0730a553a11aebc3f710f522839c64650d955a99df8a",
+      "bytes": 665
+    },
+    "judge/pass-3/metrics.json": {
+      "sha256": "e2fa32e37401eaa9107fd33fbc24824899883cadd9c6f4e5c3c159fd9f95ae05",
+      "bytes": 7649
+    },
+    "judge/pass-3/per_category.csv": {
+      "sha256": "3c3b531ca4cdb660a1351a74d106f07a5bf8591cc4c92b0dcf30329055e98919",
+      "bytes": 475
+    },
+    "judge/pass-3/per_tag.csv": {
+      "sha256": "2cbaab42af7dcd6f203d8c3c221475ed2be1c4450c4499abc8bc52fbdb010bba",
+      "bytes": 5886
+    },
+    "judge/pass-3/report.md": {
+      "sha256": "8ea953ab0b83fd23aad2c3cad849cb642eab2aa715b52bf31de8d37e61e9cceb",
+      "bytes": 985
+    },
+    "judge/pass-3/results_summary.json": {
+      "sha256": "2c69b8fade5f008a05e9f967276eab61362d201622abc82ffa7772c2ee8e85bd",
+      "bytes": 1063
+    },
+    "judge/pass-3/summary.csv": {
+      "sha256": "25b7cef7c14be0cffce58fd80372a8b1e771ecfde56e61fc145aad9e587828fe",
+      "bytes": 108
+    },
+    "judge/pass-3/verdicts.jsonl": {
+      "sha256": "d5f36843faee2f73d49b0ebc94464c7802d3b72e749a493d20e06176ef8452ac",
+      "bytes": 54563
+    }
+  }
+}

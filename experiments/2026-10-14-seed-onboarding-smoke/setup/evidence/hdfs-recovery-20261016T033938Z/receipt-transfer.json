@@ -1,0 +1,42 @@
+[
+  {
+    "path": "hdfs-recovery-check-20261016T033938Z/completion.json",
+    "sha256": "69f8b87a2a9665dfdb89229b6c49f862ac2a9f6084829255610b81f36302f4c7",
+    "bytes": 2847
+  },
+  {
+    "path": "hdfs-mirror-a03-launch.json",
+    "sha256": "04487a39cdbea40f5e043b5c81c1f975454a69026a803e767a5ead91063c9a30",
+    "bytes": 384
+  },
+  {
+    "path": "hdfs-mirror-a03/start.json",
+    "sha256": "7b30d71532e5486984cf37c34957d6f15252676bcb23bf84b17df22f9fd48b32",
+    "bytes": 931
+  },
+  {
+    "path": "hdfs-mirror-a03/completion.json",
+    "sha256": "d33cc3f42f67aa082c911554b43e25b6ac0fbc8e1ff87426b9ffd92793ff58a5",
+    "bytes": 330
+  },
+  {
+    "path": "hdfs-mirror-a03/existence-diagnosis.json",
+    "sha256": "83789830b9b98166b40df629d3a1bb186ba5fae080f596f688402e4f94ffdf33",
+    "bytes": 356
+  },
+  {
+    "path": "hdfs-mirror-a04-launch.json",
+    "sha256": "7f3a7393c12b0b4d5e61054d874fb1484342ed5487a6c5f7e9529a13779bbddb",
+    "bytes": 384
+  },
+  {
+    "path": "hdfs-mirror-a04/start.json",
+    "sha256": "a6145c9ca2f19f67bee0fd95e509b4a2c9d5c1412fbe0156f0fc663d486c1ff9",
+    "bytes": 931
+  },
+  {
+    "path": "hdfs-mirror-a04/progress.json",
+    "sha256": "5f931a317ba10db2acb394d7cadbe4027dbee28948b832f95c97966fe8cf3616",
+    "bytes": 109
+  }
+]

@@ -1,0 +1,10 @@
+defaults:
+  - qwen3-1.7b-siglip2-naflex
+  - _self_
+
+# Campaign arm X-none on Qwen3-1.7B: an untrained external ARM-E tower of the same size.
+visual_encoder:
+  armc_checkpoint: null
+  armc_init: qwen
+
+name: qwen3-1.7b-arm-e-encoder-text-init

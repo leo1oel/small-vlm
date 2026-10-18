@@ -1,0 +1,42 @@
+{
+  "schema": "small-vlm-approval-audit/v1",
+  "status": "passed",
+  "observed_at_utc": "2026-10-15T15:57:59.583212+00:00",
+  "pr": "https://github.com/leo1oel/small-vlm/pull/41",
+  "runner": "seed",
+  "approved_core": "96acd24f5f3a0c6f599b05359d83a2d842eb29e3",
+  "recorded_commit": "34e6c5f8f7aaa2f79a9f2893784aca7692b9f2ce",
+  "frozen_commit": "43ba215e24a0c2847ee5b4760e489bac5b4c3f7f",
+  "current_pr_head": "03499a5d7cab8d486a1736a450b9e5004dd68c3d",
+  "labels": [
+    "experiment",
+    "exp:approved"
+  ],
+  "approval_comment": {
+    "author": "leo1oel",
+    "body": "\ud83e\udd16 firstmate\n\napproved: the captain moved SMA-48 to Approved in Linear (https://linear.app/leonardo6/issue/SMA-48/p0-x-smoke-2-the-first-300-fp32-control-steps-on-the-seed-cluster), which approves running this PR's head 96acd24f5f3a0c6f599b05359d83a2d842eb29e3. `devtools/experiments.py sync` copied that approval here as `exp:approved`; the runner records the head as `commit:` and launches it.",
+    "url": "https://github.com/leo1oel/small-vlm/pull/41#issuecomment-6175574982"
+  },
+  "sync": {
+    "command": "VLM_RUNNER=seed uv run --no-project --with pyyaml python devtools/experiments.py sync --no-linear --no-wandb",
+    "exit_code": 0,
+    "stdout": "no status changes\n",
+    "stderr": "",
+    "note": "Live idempotent sync verifies existing recorded approval; it does not replace the earlier recorded commit."
+  },
+  "allowed_change_checks": [
+    {
+      "head": "34e6c5f8f7aaa2f79a9f2893784aca7692b9f2ce",
+      "stdout": ""
+    },
+    {
+      "head": "43ba215e24a0c2847ee5b4760e489bac5b4c3f7f",
+      "stdout": ""
+    },
+    {
+      "head": "03499a5d7cab8d486a1736a450b9e5004dd68c3d",
+      "stdout": ""
+    }
+  ],
+  "execution": "No prelaunch passing gate or native job created."
+}

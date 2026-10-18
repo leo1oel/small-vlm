@@ -19,6 +19,11 @@
 #   LIMIT          - default ""  (full set; set e.g. 8 for a smoke run ONLY)
 #   OUT_ROOT       - default $VLM_RUNS_ROOT/s2_bench  (raw lmms-eval JSON)
 #   CAMPAIGN_JSONL - default ${OUT_ROOT}/campaign.jsonl     (normalized rows)
+#   IMAGE_CONDITION - intact (default), blank or swapped: the images the model sees
+#                    (the adapter's image_condition); devtools/eval_tier_b.sh runs all
+#                    three for R0 and adds CV-Bench (cv_bench_2d,cv_bench_3d) to TASKS
+# The job runs in the tier-B env VLM_EVAL_VENV (devtools/build_eval_venv.slurm), never in
+# the training env.
 # For a smoke, redirect OUT_ROOT/CAMPAIGN_JSONL to scratch, so the canonical campaign
 # store is never touched, e.g.:
 #   CKPT=... ARM=... LIMIT=8 OUT_ROOT=$VLM_SCRATCH/s2-smoke CAMPAIGN_JSONL=$VLM_SCRATCH/s2-smoke/x.jsonl \
@@ -49,8 +54,9 @@ REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
 source "$REPO/devtools/cluster_env.sh"
 cd "$REPO"
 vlm_load_modules
-source "$VLM_VENV/bin/activate"
-export DS_SKIP_CUDA_CHECK=1
+source "$VLM_EVAL_VENV/bin/activate"
+export PYTHONPATH="$REPO/src:$REPO/devtools${PYTHONPATH:+:$PYTHONPATH}"
+export DS_SKIP_CUDA_CHECK=1 VLM_DISABLE_CUDNN_SDPA=1
 export HF_HOME="$VLM_HF_HOME"
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
@@ -69,7 +75,9 @@ TASKS="${TASKS:-${CAMPAIGN_TASKS}}"
 LIMIT="${LIMIT:-}"
 OUT_ROOT="${OUT_ROOT:-$VLM_RUNS_ROOT/s2_bench}"
 CAMPAIGN_JSONL="${CAMPAIGN_JSONL:-${OUT_ROOT}/campaign.jsonl}"
+IMAGE_CONDITION="${IMAGE_CONDITION:-intact}"
 OUT="${OUT_ROOT}/${ARM}__checkpoint-${STEP}"
+[[ "$IMAGE_CONDITION" == intact ]] || OUT="${OUT}__${IMAGE_CONDITION}"
 mkdir -p "${OUT}" "$(dirname "${CAMPAIGN_JSONL}")"
 
 # FIXED inference path — identical for every arm (§3.3). No image_aspect_ratio
@@ -79,10 +87,10 @@ mkdir -p "${OUT}" "$(dirname "${CAMPAIGN_JSONL}")"
 # sdpa_xmodal — recorded in the fingerprint, §2 leak #3), bf16, greedy
 # task-pinned generation_kwargs (no --gen_kwargs). max_new_tokens is the
 # adapter fallback used only when a task omits its own.
-MODEL_ARGS="pretrained=${CKPT},bf16=True,attn_implementation=sdpa,max_new_tokens=1024"
+MODEL_ARGS="pretrained=${CKPT},bf16=True,attn_implementation=sdpa,max_new_tokens=1024,image_condition=${IMAGE_CONDITION}"
 
 echo "[s2-bench] node=$(hostname) arm=${ARM} step=${STEP} ckpt=${CKPT}"
-echo "[s2-bench] tasks=${TASKS} limit='${LIMIT}' lmms_eval_pin=${LMMS_EVAL_PIN} git=$(git rev-parse --short HEAD)"
+echo "[s2-bench] tasks=${TASKS} limit='${LIMIT}' images=${IMAGE_CONDITION} lmms_eval_pin=${LMMS_EVAL_PIN} git=$(git rev-parse --short HEAD)"
 echo "[s2-bench] out=${OUT} campaign=${CAMPAIGN_JSONL}"
 
 # HARD-FAIL if the installed lmms-eval is not the pinned tag (§Q1). Two arms
@@ -95,7 +103,7 @@ try:
 except md.PackageNotFoundError:
     sys.exit(
         f"[s2-bench] FATAL: lmms-eval is not installed but the harness pins "
-        f"{want}. Sync the eval group first:  uv sync --group eval"
+        f"{want}. Build the eval env first: devtools/build_eval_venv.slurm"
     )
 if have != want:
     sys.exit(
@@ -125,6 +133,7 @@ python -u devtools/s2_collect.py \
     --step "${STEP}" \
     --ckpt "${CKPT}" \
     --lmms-eval-pin "${LMMS_EVAL_PIN}" \
+    --image-condition "${IMAGE_CONDITION}" \
     --append "${CAMPAIGN_JSONL}"
 
 echo "END TIME: $(date)"

@@ -18,6 +18,7 @@ The registry of every experiment and its state is [experiments/README.md](../exp
 | Checkpoints and logs                   | `output_root` on the runner's scratch; returned checkpoints on Azure, listed in `results/`         |
 
 The spec's `linear:` field names the issue and its `pr:` field the PR, and `devtools/experiments.py sync` keeps the issue state and the spec status in step.
+The top of every experiment issue is a TL;DR block that `sync` writes from the spec (see [The TL;DR](#the-tldr)); the comments below it are the agents' detailed log.
 
 ## Lifecycle
 
@@ -101,7 +102,7 @@ When the captain files one in Todo, or asks for an experiment in a comment, firs
     The agent posts its questions and proposed plan as a marked comment (`experiments.py comment SMA-12 --file note.md`), the captain answers in comments, and the agent iterates, updating the Plan section, until the captain moves the issue to Approved.
 1. **Opens the spec and PR.**
     Once the plan is agreed, or earlier as a draft linked from the issue, `new <slug> --from-linear SMA-12` adopts the issue if needed and creates the spec with the issue's title, `linear: SMA-12`, `branch: exp/sma-12-<id>`, `runner:` from the issue's label (`tillicum` without one), and the original request quoted under Question and hypothesis.
-    When the label names another runner, firstmate writes the plan into the spec as far as it is agreed, pushes the branch, opens the PR (see [The PR](#the-pr)) with its URL in `pr:`, says on the issue that the runner takes it from there, and gives the runner the PR's URL; the runner completes the spec, smokes it and asks for approval on the PR, following the [runbook](onboarding-external-agent.md#runbook).
+    When the label names another runner, firstmate writes the plan into the spec as far as it is agreed, pushes the branch, opens the PR (see [The PR](#the-pr)) with its URL in `pr:`, says on the issue that the runner takes it from there; the runner finds the PR in its queue (`experiments.py queue`, or the URL when it is not working the queue), completes the spec, smokes it and asks for approval on the PR, following the [runbook](onboarding-external-agent.md#runbook).
     Write the spec, add any config or launcher, smoke it, then push branch `exp/sma-12-<id>`, open the PR (see [The PR](#the-pr)), and put its URL in `pr:`.
 1. **Syncs.**
     `devtools/experiments.py sync` comments on the issue with the spec and PR links (and moves it to Todo if it was elsewhere).
@@ -125,8 +126,8 @@ An agent without Linear proposes with plain `new <slug>` and a PR, and firstmate
     `sync` records the approved PR head as `commit:` (full SHA); commit that change, which touches only `experiments/`.
     The jobs run that commit from a checkout that stays at it until the last job, including resumes, has started (see [running-experiments.md](running-experiments.md)).
 1. **After approval.**
-    Commits on the branch may only touch `experiments/<id>/` (and the registry table).
-    Check with `git diff --name-only <commit> HEAD -- . ':!experiments'`, which must print nothing.
+    Commits on the branch may only touch `experiments/<id>/` (and the registry table), plus, on another cluster, the runner's own cluster profile (`devtools/clusters/<cluster>.sh` and `docs/clusters/<cluster>.md`), which describes the cluster rather than the experiment and may arrive after an approval given before the runner set up.
+    Check with `git diff --name-only <commit> HEAD -- . ':!experiments'` (excluding those two profile files on another cluster), which must print nothing.
     A code or config change after approval sends the experiment back to `proposed` and needs a new approval: move the issue back to Todo and remove `exp:approved` from the PR first (otherwise `sync` reads the old approval again), then set `status: proposed`, clear `commit:`, and say why in a marked comment.
 1. **Merging.**
     Merge experiment PRs with a merge commit, not squash or rebase, so the recorded `commit` stays in `main`'s history.
@@ -146,11 +147,69 @@ The YAML front matter is the machine-readable part and the Markdown body is the 
 - `commit`, `config`, `launcher`, `output_root` and `gpu_budget` say exactly what runs, where it writes, and what it costs.
 - `cluster` names the cluster profile the jobs ran on (`docs/clusters/<name>.md`), required from `running` on; `check` fails when the profile page is missing.
 - `jobs` lists the Slurm jobs whose completion finishes the run, as `{id: <jobid>, arm: <name>, kind: train|eval|judge}`; add evaluation jobs as soon as they are submitted, and when a job fails and is resubmitted, replace it and note the failed id in the Log.
+    Give smoke and preparation jobs a kind that says so (`smoke`, `smoke-judge`, `init`, `cpu-assembly`): only `train` jobs count as formal runs, so smoke and preparation jobs alone neither move the spec to `running` or `results` nor read as the experiment running.
     On a cluster without Slurm, any id that identifies the launch works, and the runner moves the status by hand.
 - `result` is the one-line answer, filled at the `results` stage and shown in the registry and on the Linear issue.
+- `tldr` is the plain-language summary at the top of the Linear issue: `question`, `answer`, `meaning` and `needs_decision` (see [The TL;DR](#the-tldr)).
 - `return_checkpoints` (`{steps: [...], optimizer: false}`) names the checkpoints a runner on another cluster uploads to Azure besides each run's final one, and whether optimizer state goes too ([Results and figures](#results-and-figures)).
 
 The body sections are Question and hypothesis, Design (one row per arm with exactly what differs), Run (environment and exact commands), Expected outputs, Evaluation plan (metrics, checkpoints, and the decision rule including known noise), Results, and a dated Log.
+
+## The TL;DR
+
+A person deciding what to run next reads the top of the Linear issue, not the thread of agent comments under it.
+`sync` keeps a fixed block there, between the `🤖 firstmate` marker and a horizontal rule, rewritten in place (never appended) whenever it changes:
+
+```markdown
+**TL;DR**
+
+- **Status:** running on tillicum: 12 of 28 jobs done, 16 running or queued; ETA about 6 h
+- **Question:** what the experiment answers, in one sentence
+- **Answer:** the current result with its key number and interval
+- **Meaning:** what it implies for the paper or the next experiments
+- **Needs you:** the decision the captain must make, or "none"
+
+| Setup | |
+| --- | --- |
+| Arms | N-none, N-dist (image inside the LM); X-none, X-dist, X-sig (separate tower) |
+| Model | Qwen3-0.6B, fully trainable |
+| ... | ... |
+
+---
+```
+
+The block comes from the spec's `tldr:` front matter, which the agent writing the results fills:
+
+```yaml
+tldr:
+  question: Does the native model's caption deficit sit on the tokens that need the image?
+  answer: Yes, narrowly; the top fifth of image-dependent tokens carries 53% [52.9, 53.1] of the deficit.
+  meaning: Weighting those tokens (N6 full) is funded at Gate A; elsewhere the native model already leads.
+  needs_decision:
+  setup:
+    Checkpoints: native fp32 ARM-E control; external SigLIP2 reference (both Qwen3-0.6B, 22,667 steps)
+    Eval set: 50,000 held-out encoder-recap captions (30.5M tokens)
+    Compute: Tillicum MIG slices, about 3 MIG-h
+```
+
+- **Write it for a researcher reading for 15 seconds.**
+    Plain sentences, numbers with their interval and unit, no Slurm job ids, file paths or internal arm names; the Results section holds the detail.
+- **Fill `answer` and `meaning` when you write the Results**, in the same commit that sets `result:`; `sync` warns about a `results` spec that lacks them.
+    Until then the block falls back to the spec's `question`, the one-line `result`, and the stage (for example "not yet; 26 jobs running").
+- **Status is computed**: the stage, the PR, and while running the Slurm job counts (`sacct`, this runner's jobs only).
+    When the jobs record a `kind`, the line leads with the formal runs (`train` jobs, out of the count that opens `gpu_budget`, such as "4 jobs x 4 GPUs") and puts smoke, preparation and evaluation jobs in a short qualifier: "approved, preparing on merlin: formal runs 0 of 4 submitted (plus 4 smoke and 6 preparation jobs); smoke passed; paused by the runner".
+    A spec whose jobs give no kind keeps the plain count of all jobs.
+    A runner off Slurm, or one whose jobs say little (evaluation and judge groups), writes `progress` (for example "training 10 of 10 done; judging 3 of 10 arms"), and `eta` while it runs; with kinds recorded, `progress` follows the formal-run count instead of replacing it.
+- **`setup` is the key configuration at a glance**, rendered as a two-column table, one row per setting.
+    For training: the arms and what differs between them, model size, data or mixture, steps and tokens or batch, LR schedule, precision, seeds, and the cluster with its GPU-h.
+    For analysis: the checkpoints, evaluation sets and sample counts, and the compute.
+    Fill it when you write the spec, since it holds from proposal to results.
+- **`needs_decision` names a decision only the captain can make**, phrased as the question with the options and your recommendation (for example "Include X-sig in the PT1 full runs? It misses the pre-registered rule by 0.010 nats/token; the report recommends including it.").
+    While it is set, `sync` labels the issue `needs-decision`, so it shows in the SMA team's **Needs decision** view; empty it once the captain decides, and the next `sync` removes the label.
+    Approval of a proposal is not a `needs_decision`: Todo already means "waiting for approval".
+- **`sync` owns the block.**
+    Edit the spec, not the issue; `sync` rewrites the block on the next run and leaves the rest of the description alone, except the "Spec and record" and "PR" lines under the question, which it keeps pointing at the open PR and the current record.
+    A captain's issue that no agent adopted yet only gets the label, since writing above the captain's text would mark it as the agent's.
 
 ## Results and figures
 
@@ -196,7 +255,9 @@ At the `results` stage the comments ask the captain to review the Results sectio
 [experiments/README.md](../experiments/README.md) holds a table of every experiment on the branch it is read from, generated from the specs between the `registry:start` and `registry:end` markers, with a link to each Linear issue.
 
 - `uv run --no-sync python devtools/experiments.py list` prints every experiment including unmerged `exp/*` branches (run `git fetch origin` first), with its runner, live Slurm job states from `sacct` for your own runner's jobs, and Linear issue states, and notes which can move; `--runner <name>` shows one runner's experiments.
-- `uv run --no-sync python devtools/experiments.py sync` reads approval from Linear and the PR, applies the two Slurm-driven transitions to your runner's specs in your worktree, mirrors each status to its Linear issue with one marked comment per stage (with Linear, also other runners' specs read from their `exp/*` branches; `--no-branches` skips them), copies the captain's approval onto PRs as `exp:approved`, and re-renders the table; commit the result.
+- `uv run --no-sync python devtools/experiments.py sync` reads approval from Linear and the PR, applies the two Slurm-driven transitions to your runner's specs in your worktree, mirrors each status to its Linear issue with one marked comment per stage and the [TL;DR](#the-tldr) (with Linear, also other runners' specs read from their `exp/*` branches; `--no-branches` skips them), copies the captain's approval onto PRs as `exp:approved`, and re-renders the table; commit the result.
+    `--only SMA-12` (repeatable) limits it to the named experiments.
+    A spec copy that is behind the newest stage comment on its issue, such as a checkout of `main` whose copy predates the branch's PR, or an old checkout of the branch, is not mirrored at all: `sync` warns instead of moving the issue back or posting an older stage over a newer one.
 - `uv run --no-sync python devtools/experiments.py link <id> --issue SMA-12` (or `--create`) links an existing spec to an issue.
 - `uv run --no-sync python devtools/experiments.py adopt SMA-12` and `comment SMA-12` rewrite a captain's issue and post marked comments (see above).
 - `uv run --no-sync python devtools/experiments.py render` re-renders the table after a hand edit.

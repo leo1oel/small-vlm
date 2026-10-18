@@ -1,0 +1,21 @@
+{
+  "attempt": "four-image-eval-a02",
+  "job_id": "31093cc740454dc4",
+  "job_ids": [
+    "31093cc740454dc4"
+  ],
+  "manifest_sha256": "9541d31b045335ef06fe7c8efdf3b094b4846568ca1ce9a7aa96d6adb28ae2f2",
+  "launch_commit": "1bc1637e464ea0a835fafa54a9d5ed2c86790cf8",
+  "exit_code": 0,
+  "status": "submitted",
+  "submitted_at_utc": "2026-10-15T16:13:51Z",
+  "upstream_gate": {
+    "status": "passed",
+    "training_job_id": "4d8253a5de242374",
+    "training_completion_sha256": "d07151a68057246bcbca1697e954dc1cdb00b7419735e32fb587bf1a12f7e44b",
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-smoke-a02/control/fp32/smoke/checkpoint-4",
+    "capeval_commit": "4097b9c8f246609b426f14791caf9f74e7e44657",
+    "frozen_gate_source_commit": "1bc1637e464ea0a835fafa54a9d5ed2c86790cf8",
+    "gate_helper_sha256": "c8a4a76ff8b28933f9c7d708ec6ca7f6a6781206a3e38e11c6bfd8a779f7ad24"
+  }
+}

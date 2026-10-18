@@ -1,0 +1,37 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667",
+  "files": {
+    "config.json": [
+      12545,
+      1788078221620276000
+    ],
+    "generation_config.json": [
+      188,
+      1788078221620809859
+    ],
+    "model.safetensors": [
+      3675504592,
+      1788078223564607694
+    ],
+    "processor_config.json": [
+      422,
+      1788078223637297715
+    ],
+    "tokenizer.json": [
+      11422650,
+      1788078223633868734
+    ],
+    "tokenizer_config.json": [
+      754,
+      1788078223570269629
+    ],
+    "trainer_state.json": [
+      10594111,
+      1788078227023311613
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048
+  }
+}

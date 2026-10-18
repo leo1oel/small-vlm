@@ -1,0 +1,27 @@
+{
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-local-a01/throughput-benchmarks/replay-48e6d7cea306f72f/out",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "collected": "2026-10-16T07:35:50+00:00",
+  "files": {
+    "actual-update-audit.jsonl.gz": {
+      "sha256": "c2596c7fa3d38668b4e2025af4a68c45dfd9433a61ed39e54992aace14bbcaa3",
+      "bytes": 432933
+    },
+    "precision-contract.json": {
+      "sha256": "d0c8f8c9510b3e2d1aac3da30209314da151d061ae55bf49f46dfe70a105f464",
+      "bytes": 260
+    },
+    "hydra/.hydra/config.yaml": {
+      "sha256": "b7a6e962237e3ac78457fa70d1b331aae0dd16d61121974ed3e2c51d7678edef",
+      "bytes": 14240
+    },
+    "hydra/.hydra/hydra.yaml": {
+      "sha256": "b09f17aafe5ae1b308b093ef014b2ce2b9c2c20571d91a73928be7faf2a6d112",
+      "bytes": 5426
+    },
+    "hydra/.hydra/overrides.yaml": {
+      "sha256": "9f3e1e66161a21f4e80c9af33f920798b0a8def265620f892b0cbde005ffd3dc",
+      "bytes": 367
+    }
+  }
+}

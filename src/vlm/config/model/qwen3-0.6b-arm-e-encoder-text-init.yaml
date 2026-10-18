@@ -1,0 +1,14 @@
+defaults:
+  - qwen3-0.6b-siglip2-naflex
+  - _self_
+
+# External ARM-E tower with no visual prior (campaign arm X-none): the Stage-1
+# student's architecture (every Qwen3-0.6B decoder layer, visual Q/K/V/O copied from
+# the text weights, a fresh patch stem and 1152-wide readout), trained as a separate
+# tower, then a 2-layer GELU MLP connector into an ordinary Qwen3 reader. SigLIP2
+# remains the NaFlex processor source, so pixels and token counts match the other arms.
+visual_encoder:
+  armc_checkpoint: null
+  armc_init: qwen
+
+name: qwen3-0.6b-arm-e-encoder-text-init

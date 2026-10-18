@@ -15,6 +15,7 @@
 #   VLM_BENCHMARKS   evaluation data (CAPEval, ...)
 #   VLM_COCO1000     the COCO-1000 held-out caption set
 #   VLM_VENV         the library env, built from uv.lock
+#   VLM_EVAL_VENV    the tier-B benchmark env with lmms-eval (devtools/build_eval_venv.slurm)
 #   VLM_MODULES      environment modules to load; empty loads none
 #   VLM_MODULE_INIT  script that defines `module` when the batch shell lacks it
 #   VLM_WANDB_MODE   online when compute nodes reach api.wandb.ai, else offline
@@ -40,7 +41,7 @@ fi
 # shellcheck source=/dev/null
 source "$REPO/devtools/clusters/$VLM_CLUSTER.sh"
 export VLM_CLUSTER VLM_SCRATCH VLM_HF_HOME VLM_RUNS_ROOT VLM_CHECKPOINTS VLM_DATASETS VLM_IMAGENET \
-  VLM_BENCHMARKS VLM_COCO1000 VLM_VENV VLM_MODULES VLM_MODULE_INIT VLM_WANDB_MODE
+  VLM_BENCHMARKS VLM_COCO1000 VLM_VENV VLM_EVAL_VENV VLM_MODULES VLM_MODULE_INIT VLM_WANDB_MODE
 if [[ -n "${VLM_RECAP_WDS:-}" ]]; then
   export VLM_RECAP_WDS
   [[ "$VLM_RECAP_WDS" == /* ]] || export MSC_CONFIG=${MSC_CONFIG:-$REPO/src/vlm/data/msc_config_wds.yaml}

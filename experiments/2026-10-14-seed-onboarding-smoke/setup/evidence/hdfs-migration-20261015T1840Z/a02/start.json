@@ -1,0 +1,10 @@
+{
+  "automatic_retries": 0,
+  "destination": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1",
+  "gpus": 0,
+  "pid": 2256117,
+  "script_sha256": "76a9e08cebab74d451c436ebfd396b555fbd270054e121b87f4073ec7d0201db",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1",
+  "staging": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1.upload-a02",
+  "started_at": "2026-10-15T18:32:05.756521+00:00"
+}

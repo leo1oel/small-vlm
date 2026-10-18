@@ -1,0 +1,44 @@
+{
+  "job_id": "69753752c1ccc42e",
+  "attempt": "smoke1-local-allocation-a01",
+  "platform_status": 5,
+  "trial_status": "failed",
+  "trial_id": "303707497",
+  "observed_at_utc": "2026-10-15T14:25:30Z",
+  "host": null,
+  "started_epoch": null,
+  "hardware_guard": {
+    "assigned_gpu_uuids": [
+      "GPU-515e0497-3ab9-2a39-fcd5-a8f0e5daf4be",
+      "GPU-bc4f61e6-3cc3-340e-c6e2-485d8d85b6d9",
+      "GPU-b67ec4c4-110d-bd0e-1f5c-2d9190d4cc79",
+      "GPU-15ad4462-c317-680a-3fee-34cc66eebcdc"
+    ],
+    "host": "n124-253-246",
+    "ips": [
+      "10.124.253.246",
+      "169.254.1.1",
+      "172.18.0.1",
+      "fdbd:dccd:cdd2:2101::1f6",
+      "fdbd:fdbd:fdbd:fdbd:ffff:ffff:0:1"
+    ],
+    "rejected": false
+  },
+  "completion": {
+    "status": "failed",
+    "phase": null,
+    "exit_code": 1,
+    "child_exit_code": null
+  },
+  "submission": {
+    "attempt": "smoke1-local-allocation-a01",
+    "job_id": "69753752c1ccc42e",
+    "job_ids": [
+      "69753752c1ccc42e"
+    ],
+    "manifest_sha256": "81ad1002037fd23fd71a8c98e8142d8a1a02b9d0c094998c906ecd2688393b07",
+    "exit_code": 0,
+    "status": "submitted",
+    "submitted_at_utc": "2026-10-15T06:18:00Z"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "automatic_retries": 0,
+  "destination": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1",
+  "gpus": 0,
+  "pid": 2707273,
+  "previous_attempt_unchanged": true,
+  "recovery_receipt": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hdfs-recovery-check-20261016T033938Z/completion.json",
+  "recovery_sha256": "69f8b87a2a9665dfdb89229b6c49f862ac2a9f6084829255610b81f36302f4c7",
+  "reuse_candidates_from": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1.upload-a02",
+  "script_sha256": "c650b92c683f7ae2d19146499eea1ce70d491045d31c5703952fbea017c4b898",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1",
+  "staging": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1.upload-a03",
+  "started_at": "2026-10-16T03:48:07.032951+00:00"
+}

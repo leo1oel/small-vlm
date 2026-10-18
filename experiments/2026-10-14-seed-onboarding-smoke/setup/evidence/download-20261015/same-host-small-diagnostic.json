@@ -1,0 +1,58 @@
+{
+  "all_payload_hashes_match": true,
+  "background_load": "Actual 64-worker dataset download continues; sequential samples are not an isolated causal experiment.",
+  "elapsed_seconds": 143.99019650463015,
+  "ended_at_utc": "2026-10-15T06:33:21.633056+00:00",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "own_temporary_file_removed": true,
+  "range_bytes": 134217728,
+  "schema": "small-vlm-download-diagnostic/v1",
+  "started_at_utc": "2026-10-15T06:30:57.642818+00:00",
+  "status": "completed",
+  "tests": [
+    {
+      "bytes": 134217728,
+      "client_config": {
+        "max_chunk_get_size": 4194304,
+        "max_concurrency": 1,
+        "max_single_get_size": 33554432,
+        "retry_total": 0
+      },
+      "elapsed_seconds": 5.519387516193092,
+      "mib_per_second": 23.190979003461226,
+      "name": "azure_default_range_sha_discard",
+      "sha256": "74223f03c49a07de10d705dddc842b1d6eb17e4399e72c235aa5475f69ed5d64",
+      "status": "completed"
+    },
+    {
+      "bytes": 134217728,
+      "client_config": {
+        "max_chunk_get_size": 33554432,
+        "max_concurrency": 1,
+        "max_single_get_size": 33554432,
+        "retry_total": 0
+      },
+      "elapsed_seconds": 127.69215054810047,
+      "mib_per_second": 1.0024108721685563,
+      "name": "azure_32m_range_sha_discard",
+      "sha256": "74223f03c49a07de10d705dddc842b1d6eb17e4399e72c235aa5475f69ed5d64",
+      "status": "completed"
+    },
+    {
+      "bytes": 134217728,
+      "elapsed_seconds": 9.306776695884764,
+      "mib_per_second": 13.753419060392687,
+      "name": "nas_existing_tar_read_sha",
+      "sha256": "74223f03c49a07de10d705dddc842b1d6eb17e4399e72c235aa5475f69ed5d64",
+      "status": "completed"
+    },
+    {
+      "bytes": 134217728,
+      "elapsed_seconds": 1.3086175061762333,
+      "mib_per_second": 97.81314967580914,
+      "name": "nas_temp_write_sha_fsync",
+      "sha256": "74223f03c49a07de10d705dddc842b1d6eb17e4399e72c235aa5475f69ed5d64",
+      "status": "completed"
+    }
+  ]
+}

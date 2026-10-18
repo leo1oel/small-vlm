@@ -275,6 +275,8 @@ class TrainingArguments(transformers.TrainingArguments):
     visual_aux_head_lr: float | None = None
     visual_aux_head_wd: float | None = None
     milestone_save_steps: list[int] = field(default_factory=list)
+    # A full checkpoint of another run to start from while output_dir has none.
+    branch_from_checkpoint: str | None = None
     # Training-throughput levers, applied by vlm.train.throughput. The Hydra
     # schema (TrainerConfig) turns the validated ones on; constructing these
     # arguments directly keeps every lever off unless asked for.
@@ -321,6 +323,11 @@ def get_training_args(config: TrainerConfig) -> TrainingArguments:
         # warmup_ratio is deprecated. Audit point #1.
         warmup_steps=config.warmup_steps,
         lr_scheduler_type=config.lr_scheduler_type,
+        lr_scheduler_kwargs=dict(config.lr_scheduler_kwargs or {}),
+        adam_beta1=config.adam_beta1,
+        adam_beta2=config.adam_beta2,
+        adam_epsilon=config.adam_epsilon,
+        max_grad_norm=config.max_grad_norm,
         logging_steps=config.logging_steps,
         tf32=config.tf32,
         bf16=config.bf16,
@@ -388,6 +395,7 @@ def get_training_args(config: TrainerConfig) -> TrainingArguments:
         gradient_checkpointing=config.gradient_checkpointing,
         run_name=config.run_name,
         resume_from_checkpoint=config.resume_from_checkpoint,
+        branch_from_checkpoint=config.branch_from_checkpoint,
         seed=config.seed,
         data_seed=config.seed,
         ddp_timeout=config.ddp_timeout,

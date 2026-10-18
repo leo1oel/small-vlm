@@ -1,0 +1,22 @@
+{
+  "observed_at_utc": "2026-10-15T17:49:18Z",
+  "scope": "Only completed Smoke1 allocation streaming-cache directories; run directories and checkpoints retained",
+  "caches": [
+    {
+      "job_id": "69753752c1ccc42e",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/msc-cache/job-69753752c1ccc42e",
+      "existed": true,
+      "files": 0,
+      "bytes": 0,
+      "removed": true
+    },
+    {
+      "job_id": "4d8253a5de242374",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/msc-cache/job-4d8253a5de242374",
+      "existed": true,
+      "files": 0,
+      "bytes": 0,
+      "removed": true
+    }
+  ]
+}

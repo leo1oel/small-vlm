@@ -1,0 +1,201 @@
+{
+  "reference": {
+    "handoff": "E5, reader_handoff_audit.py on the bf16-era checkpoints (jobs 324105_[0-2]): $VLM_RUNS_ROOT/capeval/analysis/reader-handoff-e5-complete-20260923/<arm>/",
+    "cuts": "E6 fixed-12, all supervised tokens with EOS (docs/e1-e7-completion-20260923.md section 4; artifacts/e6-validated-summary-20260923.json in the main checkout)"
+  },
+  "bf16_handoff": {
+    "control": "control",
+    "conditional": "conditional",
+    "external-arm-e": "external"
+  },
+  "claims": [
+    {
+      "id": "T8.1",
+      "table": "8",
+      "kind": "handoff_write",
+      "layer": 28,
+      "a": "control",
+      "b": "external-arm-e",
+      "text": "native visual messages are small: L28 write of external ARM-E minus native control",
+      "published": 0.0255
+    },
+    {
+      "id": "T8.2",
+      "table": "8",
+      "kind": "handoff_keys",
+      "arm": "control",
+      "a": "text_hidden_28",
+      "b": "image_message_28",
+      "text": "the native L28 message carries more class information than the text state it enters",
+      "published": 0.236
+    },
+    {
+      "id": "T8.3",
+      "table": "8",
+      "kind": "handoff_keys",
+      "arm": "control",
+      "a": "gain_1",
+      "b": "gain_64",
+      "text": "scaling the native L28 message by 64 raises text-state class accuracy",
+      "published": 0.124
+    },
+    {
+      "id": "T8.4a",
+      "table": "8",
+      "kind": "caption_write",
+      "set": "coco1000",
+      "layers": "L13-L20",
+      "a": "control",
+      "b": "external-arm-e",
+      "text": "at caption positions of COCO-1000 the native message is smaller than the external one (reading layers)",
+      "published": null
+    },
+    {
+      "id": "T8.4b",
+      "table": "8",
+      "kind": "caption_write",
+      "set": "recap256",
+      "layers": "L13-L20",
+      "a": "control",
+      "b": "external-arm-e",
+      "text": "the same on ReCap-256",
+      "published": null
+    },
+    {
+      "id": "T11.1a",
+      "table": "11",
+      "kind": "handoff_write",
+      "layer": 14,
+      "a": "control",
+      "b": "conditional",
+      "text": "the conditional reader writes more than the control at L14",
+      "published": 0.0935
+    },
+    {
+      "id": "T11.1b",
+      "table": "11",
+      "kind": "handoff_write",
+      "layer": 21,
+      "a": "control",
+      "b": "conditional",
+      "text": "the conditional reader writes more than the control at L21",
+      "published": 0.1383
+    },
+    {
+      "id": "T11.1c",
+      "table": "11",
+      "kind": "handoff_write",
+      "layer": 28,
+      "a": "control",
+      "b": "conditional",
+      "text": "the conditional reader writes more than the control at L28",
+      "published": 0.1158
+    },
+    {
+      "id": "T11.2a",
+      "table": "11",
+      "kind": "handoff_arms",
+      "key": "text_hidden_21",
+      "a": "control",
+      "b": "conditional",
+      "text": "the conditional reader's L21 text state is more class-readable",
+      "published": 0.178
+    },
+    {
+      "id": "T11.2b",
+      "table": "11",
+      "kind": "handoff_arms",
+      "key": "text_hidden_28",
+      "a": "control",
+      "b": "conditional",
+      "text": "the conditional reader's L28 text state is more class-readable",
+      "published": 0.344
+    },
+    {
+      "id": "T11.3",
+      "table": "11",
+      "kind": "handoff_mass",
+      "layer": 14,
+      "a": "control",
+      "b": "conditional",
+      "text": "the conditional reader's mixed attention puts less mass on the image at L14",
+      "published": -0.0299
+    },
+    {
+      "id": "T12.1a",
+      "table": "12",
+      "kind": "cuts_gap",
+      "set": "coco1000",
+      "cut": "none",
+      "a": "control",
+      "b": "conditional",
+      "text": "the conditional reader reads the image more: no-cut shuffle gap, COCO-1000",
+      "published": 0.3768
+    },
+    {
+      "id": "T12.1b",
+      "table": "12",
+      "kind": "cuts_gap",
+      "set": "recap256",
+      "cut": "none",
+      "a": "control",
+      "b": "conditional",
+      "text": "the same on ReCap-256",
+      "published": 0.3768
+    },
+    {
+      "id": "T12.2",
+      "table": "12",
+      "kind": "cuts_lost",
+      "cuts": [
+        "prefix_14",
+        "suffix_14"
+      ],
+      "arms": [
+        "control",
+        "conditional",
+        "control-bf16",
+        "direct-ce",
+        "external-arm-e"
+      ],
+      "sets": [
+        "coco1000",
+        "recap256"
+      ],
+      "text": "both halves read: cutting either [0, 14) or [14, 28) loses part of the no-cut gap",
+      "published": {
+        "control": [
+          0.73,
+          0.56
+        ],
+        "conditional": [
+          0.82,
+          0.88
+        ],
+        "external-arm-e": [
+          0.53,
+          0.92
+        ]
+      }
+    },
+    {
+      "id": "T12.3",
+      "table": "12",
+      "kind": "cuts_full",
+      "cut": "prefix_28",
+      "arms": [
+        "control",
+        "conditional",
+        "control-bf16",
+        "direct-ce",
+        "external-arm-e"
+      ],
+      "sets": [
+        "coco1000",
+        "recap256"
+      ],
+      "text": "the full cut leaves no shuffle gap",
+      "published": 0.0
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "checkpoints": {
+    "checkpoint-300": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/checkpoint_complete.json",
+          "bytes": 37,
+          "sha256": "6a930840f2da6ee2b8e892394346c7ebfa211e32127cbcb4fc67d6688bf651bf"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/config.json",
+          "bytes": 16457,
+          "sha256": "e307ff11e29f5863296ed4bfc29717f2974c7866de4794000bc18d9dfc15a67c"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/model.safetensors",
+          "bytes": 3096766256,
+          "sha256": "c69d4a0a649ba30ec19fa177b694e4dff4069dc734ab889a3036dd2f394d73f0"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control/checkpoint-300/trainer_state.json",
+          "bytes": 259774,
+          "sha256": "ae2f269c18074482d72ff7dea2e58b0d386986a319dc85154c68848d3a367e5b"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-10-14-seed-onboarding-smoke",
+  "prefix": "yiming/small-vlm/runs/seed/2026-10-14-seed-onboarding-smoke/control",
+  "run": "control",
+  "runner": "seed",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-a02/control/fp32/full"
+}

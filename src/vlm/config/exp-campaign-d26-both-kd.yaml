@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-d26-attn-kd
+  - _self_
+
+# D2.6 behaviour distillation, logits and attention maps from the same X-sig teacher.
+model:
+  final_token_distill:
+    enabled: true
+    teacher_checkpoint: ???
+    weight: 1.0
+    loss_chunk_size: 64
+
+trainer:
+  run_name: campaign-d26-both-kd

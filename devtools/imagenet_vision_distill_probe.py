@@ -409,6 +409,9 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=Path("imagenet_attentive_probe"))
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--epoch-length", type=int, help="optional per-rank batch limit")
+    parser.add_argument(
+        "--val-length", type=int, help="optional per-rank validation batch limit, for a smoke"
+    )
     parser.add_argument("--batch-size", type=int, default=512, help="per-rank train batch")
     parser.add_argument("--val-batch-size", type=int, default=512, help="per-rank val batch")
     parser.add_argument("--gradient-accumulation-steps", type=int, default=1)
@@ -461,7 +464,15 @@ def main():
     torch.manual_seed(args.seed + rank)
     checkpoint = args.run_dir / f"checkpoint-{args.step}"
     weights_path = checkpoint / "model.safetensors"
-    checkpoint_kind, manifest_path, vlm_config = resolve_probe_checkpoint(checkpoint)
+    if args.all_lm_image_layers and not (checkpoint / "vision_distill_config.json").is_file():
+        # Any caption VLM: the image rows come from load_model's own forward, so no
+        # Stage-1 provenance is needed, which lets checkpoints without one (an external
+        # SigLIP2 tower, a native model trained from no prior) be probed alike. Every
+        # campaign arm reads SigLIP2 NaFlex inputs of at most 256 patches.
+        vlm_config = json.loads((checkpoint / "config.json").read_text())
+        checkpoint_kind, manifest_path = "caption_vlm", None
+    else:
+        checkpoint_kind, manifest_path, vlm_config = resolve_probe_checkpoint(checkpoint)
     integrated_vlm = checkpoint_kind == "integrated_caption_vlm"
     external_armc_vlm = checkpoint_kind == "external_armc_caption_vlm"
     direct_native_vlm = checkpoint_kind == "direct_native_vlm"
@@ -477,6 +488,12 @@ def main():
             "num_source_layers": int(vlm_config["num_hidden_layers"]),
         }
         if direct_native_vlm
+        else {
+            "teacher_kind": "siglip2",
+            "max_num_patches": 256,
+            "num_source_layers": int(vlm_config["num_hidden_layers"]),
+        }
+        if checkpoint_kind == "caption_vlm"
         else json.loads(manifest_path.read_text())
     )
     if integrated_vlm:
@@ -560,7 +577,7 @@ def main():
                 .eval()
             )
     config = None
-    if not direct_native_vlm:
+    if not direct_native_vlm and checkpoint_kind != "caption_vlm":
         config = AutoConfig.from_pretrained(
             manifest["source"], revision=manifest.get("source_revision")
         )
@@ -658,15 +675,18 @@ def main():
         for parameter in model.parameters():
             parameter.requires_grad_(False)
 
-    representation_dims = {
-        "teacher_dense": int(manifest["teacher_dim"]),
-        "student_projected": int(manifest["teacher_dim"]),
-        "native_hidden": int(
-            vlm_config["hidden_size"] if direct_native_vlm else config.hidden_size
-        ),
-        **{name: int(config.hidden_size) for name in native_layerwise_representations},
-        **{name: int(vlm_config["hidden_size"]) for name in lm_layerwise_representations},
-    }
+    def representation_dim(name: str) -> int:
+        # Only the probed representations are sized: a caption VLM probed by layer has no
+        # Stage-1 teacher dimension or student config.
+        if name in ("teacher_dense", "student_projected"):
+            return int(manifest["teacher_dim"])
+        if name in lm_layerwise_representations:
+            return int(vlm_config["hidden_size"])
+        if name == "native_hidden" and direct_native_vlm:
+            return int(vlm_config["hidden_size"])
+        return int(config.hidden_size)
+
+    representation_dims = {name: representation_dim(name) for name in representations}
     raw_heads = AttentiveProbeHeads(representations, args.seed, dimensions=representation_dims).to(
         device
     )
@@ -889,7 +909,9 @@ def main():
     heads.eval()
     counts = {name: torch.zeros(3, device=device, dtype=torch.long) for name in representations}
     with torch.inference_mode():
-        for images, labels in val_loader:
+        for val_index, (images, labels) in enumerate(val_loader):
+            if args.val_length is not None and val_index == args.val_length:
+                break
             labels = labels.to(device, non_blocking=True)
             shared = None
             if teacher_kind == "siglip2":

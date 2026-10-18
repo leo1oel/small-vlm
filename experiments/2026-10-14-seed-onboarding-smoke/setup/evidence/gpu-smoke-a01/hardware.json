@@ -1,0 +1,40 @@
+{
+  "compat_libcuda_realpath": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat/libcuda.so.580.178.04",
+  "infiniband_devices": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2",
+    "mlx5_3",
+    "mlx5_4",
+    "mlx5_5",
+    "mlx5_6",
+    "mlx5_7",
+    "mlx5_8"
+  ],
+  "kernel_driver": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "NVRM version: NVIDIA UNIX x86_64 Kernel Module  535.161.08  Tue Mar  5 22:42:15 UTC 2024\nGCC version:  gcc version 8.3.0 (Debian 8.3.0-6)"
+  },
+  "note": "Telemetry may expose more GPUs than the compute allocation; torch must see exactly one. This smoke does not measure whole-node NVLink or cross-node bandwidth.",
+  "nvcc": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0"
+  },
+  "nvidia_smi": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "0, GPU-6a78d395-e79a-8c67-14b0-1ca8786f62fa, NVIDIA H100 80GB HBM3, 81559 MiB, 535.161.08"
+  },
+  "scratch": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Filesystem               Size  Used Avail Use% Mounted on\nBF-bytefuse-tiktok-mm-5   10P  1.1P  9.0P  11% /mnt/bn/tiktok-mm-5"
+  },
+  "topology": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "\u001b[4mGPU0\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tNIC5\tNIC6\tNIC7\tNIC8\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNODE\tNODE\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\t0-47\t0\t\tN/A\nNIC0\tNODE\t X \tNODE\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\t\t\t\t\nNIC1\tNODE\tNODE\t X \tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\t\t\t\t\nNIC2\tNODE\tNODE\tNODE\t X \tNODE\tSYS\tSYS\tSYS\tSYS\tNODE\t\t\t\t\nNIC3\tNODE\tNODE\tNODE\tNODE\t X \tSYS\tSYS\tSYS\tSYS\tNODE\t\t\t\t\nNIC4\tSYS\tSYS\tSYS\tSYS\tSYS\t X \tNODE\tNODE\tNODE\tSYS\t\t\t\t\nNIC5\tSYS\tSYS\tSYS\tSYS\tSYS\tNODE\t X \tNODE\tNODE\tSYS\t\t\t\t\nNIC6\tSYS\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\t X \tNODE\tSYS\t\t\t\t\nNIC7\tSYS\tSYS\tSYS\tSYS\tSYS\tNODE\tNODE\tNODE\t X \tSYS\t\t\t\t\nNIC8\tNODE\tNODE\tNODE\tNODE\tNODE\tSYS\tSYS\tSYS\tSYS\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n  NIC5: mlx5_5\n  NIC6: mlx5_6\n  NIC7: mlx5_7\n  NIC8: mlx5_8"
+  }
+}
