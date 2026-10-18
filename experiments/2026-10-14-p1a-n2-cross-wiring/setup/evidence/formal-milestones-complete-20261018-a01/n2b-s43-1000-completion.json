@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "input_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr51-formal-milestones-20261018-a01/inputs/n2b-s43-1000",
+  "result_repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr51-formal-milestones-20261018-a01/collected/n2b-s43-1000",
+  "files": {
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/checkpoint-sha256.txt": {
+      "bytes": 1157,
+      "sha256": "91872bc803c84e7a66ce51c116cec20e2cb8b8ae735819b49fd748a51352f7a1"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/env-freeze-0d75bf1da31fd149.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/env-torch-0d75bf1da31fd149.txt": {
+      "bytes": 206,
+      "sha256": "1979fa9696215b59d7c69ee303c055cad8fb9cae66f81a008d56d643fb5f84f1"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/recap256.header.json": {
+      "bytes": 470,
+      "sha256": "d553df1ab39bc9c2af62712486105f236b7fe51d9ac6f97b1c48e8fd9d2287f4"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/recap256.jsonl": {
+      "bytes": 81302,
+      "sha256": "2a0c64bb230420d82e1a86049b53548e4620489efbc0c0ea6e7d26c33ef921da"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/tier_a.json": {
+      "bytes": 782,
+      "sha256": "33ef8e6209cd7f38a1ce32eb0ffa59e9b5c14955a00bbf0bc13e6a1d8600a117"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/timings-milestone.tsv": {
+      "bytes": 13,
+      "sha256": "559dddfc2d6ac21fe407d22d300332e83e5976da4514a1a106d5f2f179361fdc"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/collected.json": {
+      "bytes": 1249,
+      "sha256": "9b7e5f6878f92d08f5072bb3c204a1eb85d100f3df3cc869b196832b344ebf18"
+    }
+  }
+}

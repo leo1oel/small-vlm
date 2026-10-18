@@ -1,0 +1,35 @@
+{
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr51-formal-milestones-20261018-a01/inputs/n2a-s43-500",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "collected": "2026-10-18T08:56:33+00:00",
+  "files": {
+    "checkpoint-sha256.txt": {
+      "sha256": "1c7b7dd33e0ea5956f37d9bab53b1e792171ae4fbd6da75510940a52f3102c55",
+      "bytes": 1152
+    },
+    "env-freeze-213557aed8ed51a7.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-213557aed8ed51a7.txt": {
+      "sha256": "d0d968e989ca1a55ec1d7b2d264cc995d97521da13315c0478eaf4ce0ec6a16b",
+      "bytes": 206
+    },
+    "recap256.header.json": {
+      "sha256": "5d67f7c5e3f9f056aecbd00fffea805545aafbfbb15cbde97380a727a02475db",
+      "bytes": 470
+    },
+    "recap256.jsonl": {
+      "sha256": "d0bdc69f5df8f3b96ce4b8c29ff126ec6d466ee5460704ccd5722dbede20f92f",
+      "bytes": 81656
+    },
+    "tier_a.json": {
+      "sha256": "f8287e5a206ee7086a1cbf5a11003e995d6a8c8b8598b1583e33914a689ebf14",
+      "bytes": 781
+    },
+    "timings-milestone.tsv": {
+      "sha256": "70cf95c4a19278da584e6212cad5890e3cb33a6f53d7ab3c6dee8684d5ad2225",
+      "bytes": 12
+    }
+  }
+}

@@ -23,44 +23,44 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 4 jobs x 4 GPUs x about 0.4 h, about 6 GPU-h, plus two CPU jobs that assemble the cross-wired initial weights
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 1775d3b16f68c5a8, arm: n2a-s42-500-milestone, kind: eval-scores}
-  - {id: de13ce75a14a7a83, arm: n2a-s42-1000-milestone, kind: eval-scores}
-  - {id: 6776ff953400a494, arm: n2a-s42-2000-scores, kind: eval-scores}
-  - {id: 56c170228de6bded, arm: n2a-s42-2000-captions, kind: eval-captions}
-  - {id: 213557aed8ed51a7, arm: n2a-s43-500-milestone, kind: eval-scores}
-  - {id: 16751b682cdedc43, arm: n2a-s43-1000-milestone, kind: eval-scores}
-  - {id: 45b04e1aba308ee2, arm: n2a-s43-2000-scores, kind: eval-scores}
-  - {id: c50cff6dd316a786, arm: n2a-s43-2000-captions, kind: eval-captions}
-  - {id: a3ad0c277f6ee76b, arm: n2b-s42-500-milestone, kind: eval-scores}
-  - {id: 73d358a1705a4f70, arm: n2b-s42-1000-milestone, kind: eval-scores}
-  - {id: 9855a73135c218e4, arm: n2b-s42-2000-scores, kind: eval-scores}
-  - {id: 97ef3255050b3160, arm: n2b-s42-2000-captions, kind: eval-captions}
-  - {id: dd882f86aa98c6bb, arm: n2b-s43-500-milestone, kind: eval-scores}
-  - {id: 0d75bf1da31fd149, arm: n2b-s43-1000-milestone, kind: eval-scores}
-  - {id: eea00a88bd8c1609, arm: n2b-s43-2000-scores, kind: eval-scores}
-  - {id: 8a83d57e15d27adc, arm: n2b-s43-2000-captions, kind: eval-captions}
+  - id: 3ebfd1386290c638
+    arm: n2a-s42
+    kind: judge
+  - id: 5c4683c83001ccb9
+    arm: n2a-s43
+    kind: judge
+  - id: 27d30acbb2cba6c6
+    arm: n2b-s42
+    kind: judge
+  - id: c50b08afd19cb626
+    arm: n2b-s43
+    kind: judge
 result: # one line, filled at the results stage
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [500, 1000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs:
+    n2a-sig-tower-ndist-lm-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/d6d14910d2edb7ce
+    n2a-sig-tower-ndist-lm-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/caebf2b27f0f4058
+    n2b-ndist-tower-sig-lm-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/133f8208e18d31d9
+    n2b-ndist-tower-sig-lm-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2c2351df3177f2da
   report:
 tldr:
   question: Is the native model's weaker image use a reading problem in its language model or a readability problem in its image rows?
   answer: not yet
   meaning: not yet
   needs_decision:
-  progress: all 4 formal runs and all 16 GPU evaluations passed; four original formal judges prepared; automation paused
+  progress: All 4 formal trainings and 16 GPU evals passed; 8 milestone summaries collected; 4 formal judges submitted and producing scores; model return active; automation PAUSED
   setup:
-    Method: "Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains."
-    Decision rule: "On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig's means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist's while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread."
-    Arms: "a: native LM reads SigLIP2 (compared with X-sig); b: encoder LM reads native rows (compared with N-dist)"
+    Method: Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains.
+    Decision rule: 'On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig''s means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist''s while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread.'
+    Arms: 'a: native LM reads SigLIP2 (compared with X-sig); b: encoder LM reads native rows (compared with N-dist)'
     Model: Qwen3-0.6B from the E1.1 final checkpoints; language model and visual source frozen, connector fp32 with bf16 autocast
     Training: 2,000 steps x 64k tokens (about 117k samples), connector LR 1e-3, 3% warmup then cosine, CE only
     Data: encoder-recap-clean-v1, the seed's sample order (same for both arms of a seed)
-    Seeds: "42, 43 (each arm built from that seed's E1.1 pair)"
-    Evaluation: "ReCap-256 image-use gap (primary), COCO-1000 caption NLL, CAPEval C / P (300 images, 3 judge passes); 500 and 1,000-step milestones on ReCap-256"
+    Seeds: 42, 43 (each arm built from that seed's E1.1 pair)
+    Evaluation: ReCap-256 image-use gap (primary), COCO-1000 caption NLL, CAPEval C / P (300 images, 3 judge passes); 500 and 1,000-step milestones on ReCap-256
     Compute: merlin, 4 runs x 4 GPUs x under 1 h, about 6 GPU-h
 ---
 
@@ -188,6 +188,31 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
 
 ## Results
+
+### GPU evaluation complete and formal judges submitted (2026-10-18)
+
+All **16 original GPU evaluations are terminal passed**, including the last n2a-s42/s43 captions. The latter worker completed at 08:01:13 UTC shortly after the 08:01:01 low-SM alarm; no restart, GPU rerun, resource increase or watchdog-rule change occurred. There is no active GPU work for this experiment. [252 original public files, 1,958,802 stored bytes](setup/evidence/formal-eval-complete-20261018-a01/validation.json) passed source/parent/CP/count/finite/protocol and full transfer SHA checks. All original 300-image captions remain retained.
+
+Four **original formal CPU/API judges** were submitted once, from immutable source `0f1a09fc57515f754279a09b8583c5340467aa02`: original three passes, 300 images/14,965 items per pass, WORKERS8, LIMIT unset, zero GPUs. They include the exact already-approved upstream two-file judge retry fix; no caption was regenerated and no prior successful judge was rerun.
+
+| Run | Formal judge job |
+| --- | --- |
+| n2a-s42 | `3ebfd1386290c638` |
+| n2a-s43 | `5c4683c83001ccb9` |
+| n2b-s42 | `27d30acbb2cba6c6` |
+| n2b-s43 | `c50b08afd19cb626` |
+
+At the initial 08:52:27–33 UTC observation all four were native running and had 25/23/42/25 valid first-pass rows, respectively. These are partial scores, not completed three-pass judgments. [Submission receipts, frozen source and initial observation](setup/evidence/formal-judge-submit-20261018-a01/). All submission controllers are consumed, including `--validate`; only these four newly submitted jobs may be observed until their worker terminal receipts.
+
+Eight original ReCap-only milestone summaries/collects (CP500/1000) passed at 08:56:37 UTC, zero GPU/judge calls. [74 original result/control files, 728,890 stored bytes](setup/evidence/formal-milestones-complete-20261018-a01/transfer-and-validation.json) passed SSH hashes and original collect decompression hashes. The controller is terminal and consumed. Final collection/statistics still await the four formal judges.
+
+The separate model-return CPU controller was invoked once at 08:48:52 UTC (PID3291957), requesting the original CP500/1000/final2000 and no optimizer state. It performs requested-file hashes, original train collection and original Azure upload/readback for each run. [Controller and public receipts](setup/evidence/model-return-20261018-a01/) record an invocation, **not completed returns**. Do not invoke this controller again, including `--validate`; originals remain on NAS.
+
+All four original [W&B formal training runs](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-14-p1a-n2-cross-wiring/workspace) were verified finished at step2000 with their exact training job and launch identities. Names now follow `<id>/<arm>` and no duplicate upload occurred. [Readback and sampled histories](setup/evidence/wandb-closeout-20261018-a01/).
+
+![Formal training loss](figures/formal-training-loss.png)
+
+The figure bins 2,000 sampled points per run into groups of20; early high losses lie above the displayed y range and remain in the raw sampled evidence. This PR remains **running**, pending formal judge completion, final collection/statistics and completed model return. The user-requested ten-minute automation remains **PAUSED**. Existing GPU/training/assembly/PORTAL/smoke jobs and consumed controllers remain excluded from polling and reruns.
 
 Filled at the results stage.
 
