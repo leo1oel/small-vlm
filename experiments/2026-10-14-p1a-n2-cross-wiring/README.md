@@ -2,7 +2,7 @@
 id: 2026-10-14-p1a-n2-cross-wiring
 title: "[P1a] N2 Cross-wiring: which side cannot read and which cannot see"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -35,7 +35,7 @@ jobs:
   - id: c50b08afd19cb626
     arm: n2b-s43
     kind: judge
-result: # one line, filled at the results stage
+result: "At 2,000 steps, n2a recovers 67.6% of X-sig's image use and n2b 100.6% of N-dist's, both still rising from 1,000 to 2,000 steps; N2 closes at this horizon."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [500, 1000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -48,9 +48,9 @@ wandb:
   report:
 tldr:
   question: Is the native model's weaker image use a reading problem in its language model or a readability problem in its image rows?
-  answer: At 2000 steps, n2a recovers 67.6% of X-sig image use and n2b 100.6% of N-dist; both are still rising, so the causal question remains unresolved.
-  meaning: The original saturation condition requires longer training for both arms; current results cannot distinguish a lasting reading bottleneck from incomplete connector adaptation.
-  needs_decision: Fix the longer horizon and restart/LR-schedule contract for both arms; review original secondary third-seed flags. No new GPU work submitted.
+  answer: "At 2,000 steps, the native language model reading SigLIP2 (n2a) recovers 67.6% of X-sig's image use, and the encoder language model reading native image rows (n2b) recovers 100.6% of N-dist's; both were still rising from 1,000 to 2,000 steps."
+  meaning: "Native image rows are as readable to the encoder-trained language model as to N-dist's own, while the native language model reads SigLIP2 at about two-thirds of X-sig's level; because both arms were still improving, these are 2,000-step values, not plateaus. N2 closes here; a longer or middle-layer rerun is a separate follow-up decided after SMA-55."
+  needs_decision:
   progress: Four 2000-step trainings, 16 GPU evals, 12 formal judge passes and all original final/milestone summaries collected; statistics and 4/4 returns complete; original 2000-step deliverables archived; longer-training decision pending; automation PAUSED
   setup:
     Method: Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains.
@@ -188,6 +188,8 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
 
 ## Results
+
+**Decision (project owner, 2026-10-18):** N2 closes with its 2,000-step numbers: n2a recovers 67.6% of X-sig's image use and n2b 100.6% of N-dist's, both still rising from 1,000 to 2,000 steps. The triggered longer-training condition is not run under this experiment, and no extra seed is added for the secondary flags; any longer or middle-layer rerun becomes a separate follow-up, decided after SMA-55.
 
 ### Original 2,000-step runs complete; saturation condition requires review (2026-10-18)
 
@@ -380,3 +382,5 @@ The operator requested completion and PR closeout. Four first-submission formal 
 - 2026-10-18 10:35 UTC: all four original formal judges and final summaries/collections are terminal passed; full-byte original archives and six fixed-seed bootstrap comparisons are recorded above. Both arms still improve from CP1000 to CP2000, triggering the original longer-training condition. Two model returns are complete, two remain pending. No GPU/API job was added, terminal job queried, old controller reinvoked, label changed or automation resumed.
 
 - 2026-10-18 11:54 UTC observation: the original model-return controller and all four per-run returns are terminal passed/exit0, last completion 11:22:48 UTC. All 12 checkpoints/108 requested files (53,613,649,692 bytes) have original full-blob Azure readback; 90 public receipt/train-collection files (9,392,001 stored bytes) were fully transferred and hash verified. Evidence: `setup/evidence/model-return-complete-20261018-a01/`. All original 2,000-step deliverables are now archived; no jobs or controllers remain active. Longer-training and secondary seed-noise decisions still await captain review. No resubmission, new GPU/API call, terminal native/PID query, private-log access, label change or automation resume occurred.
+
+- 2026-10-18: the project owner closed N2 at its 2,000-step result (n2a 67.6% of X-sig's image use, n2b 100.6% of N-dist's, both still rising from 1,000 to 2,000 steps). Status moves to `results` and `tldr.needs_decision` is cleared; a longer or middle-layer rerun becomes a separate follow-up decided after SMA-55, and the experiment goes to Done when this record merges.
