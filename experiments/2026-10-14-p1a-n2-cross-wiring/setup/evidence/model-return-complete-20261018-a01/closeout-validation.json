@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-18T11:56:16.247664+00:00",
+  "status": "passed",
+  "runs": [
+    {
+      "name": "n2a-s42",
+      "completed_at": "2026-10-18T09:22:54.620701+00:00",
+      "files": 27,
+      "bytes": 12167724271,
+      "record_sha256": "03b8abe37e5ef109cc913ed7cbaf4eb35358bcf5ed13eb16a93c550e665f7774"
+    },
+    {
+      "name": "n2a-s43",
+      "completed_at": "2026-10-18T09:54:38.583577+00:00",
+      "files": 27,
+      "bytes": 12167724364,
+      "record_sha256": "89b9672900a3ef834ae2d9839cfdd2da229dec24443d3375e4ea55e13e25b028"
+    },
+    {
+      "name": "n2b-s42",
+      "completed_at": "2026-10-18T10:37:43.386656+00:00",
+      "files": 27,
+      "bytes": 14639100430,
+      "record_sha256": "f68fc9ed3b437d6d73df2b6c3bd4c3cf08c4309647b8e7768530046420b578a7"
+    },
+    {
+      "name": "n2b-s43",
+      "completed_at": "2026-10-18T11:22:48.785659+00:00",
+      "files": 27,
+      "bytes": 14639100627,
+      "record_sha256": "9280806090ac8277ec2c9093cf09ed4636512428ce845aaad7f7e0a70db9e42d"
+    }
+  ],
+  "checkpoint_count": 12,
+  "file_count": 108,
+  "returned_bytes": 53613649692,
+  "archive_file_count": 90,
+  "archive_stored_bytes": 9392001,
+  "scope": "CP500/1000/2000; optimizer false",
+  "original_readback_receipts_verified": true,
+  "original_collected_bytes_verified": true,
+  "native_queries": 0,
+  "pid_queries": 0,
+  "private_reads": 0,
+  "gpu_calls": 0,
+  "judge_calls": 0,
+  "upload_reruns": 0,
+  "active_jobs": [],
+  "active_controllers": [],
+  "automation_status": "PAUSED",
+  "remaining": "Captain review of longer-training horizon and restart/schedule contract; original secondary add-a-seed flags"
+}

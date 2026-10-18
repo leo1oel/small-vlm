@@ -51,7 +51,7 @@ tldr:
   answer: At 2000 steps, n2a recovers 67.6% of X-sig image use and n2b 100.6% of N-dist; both are still rising, so the causal question remains unresolved.
   meaning: The original saturation condition requires longer training for both arms; current results cannot distinguish a lasting reading bottleneck from incomplete connector adaptation.
   needs_decision: Fix the longer horizon and restart/LR-schedule contract for both arms; review original secondary third-seed flags. No new GPU work submitted.
-  progress: Four 2000-step trainings, 16 GPU evals, 12 formal judge passes and all original final/milestone summaries collected; statistics complete; 2/4 returns done; longer-training decision pending; automation PAUSED
+  progress: Four 2000-step trainings, 16 GPU evals, 12 formal judge passes and all original final/milestone summaries collected; statistics and 4/4 returns complete; original 2000-step deliverables archived; longer-training decision pending; automation PAUSED
   setup:
     Method: Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains.
     Decision rule: 'On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig''s means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist''s while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread.'
@@ -243,13 +243,22 @@ Eight CP500/1000 ReCap summaries/collections were already completed once and rem
 
 ### Return and reporting status
 
-At 10:35:06 UTC, n2a-s42 and n2a-s43 model returns are complete: each has CP500/1000/2000, 27 requested files, and full original Azure readback. Their sizes are 12,167,724,271 and 12,167,724,364 bytes. n2b-s42 has completed its inventory/train collection and its return started at 10:11:55 UTC; its completion is not yet present. n2b-s43 has no start receipt yet. The original once-only return controller remains active, and no return/upload is repeated. [Public observation](setup/evidence/closeout-progress-20261018T1035Z/model-return-observation.json). The return scope excludes optimizer state; full-state presence verification is not a claim that every optimizer/RNG byte was hashed.
+All four original model returns are complete. The original once-only controller finished **passed/exit0 at 11:22:48 UTC (19:22:48 Singapore)**, with zero GPU/judge calls. All 12 requested checkpoints (CP500/1000/2000 for each run), 108 files and 53,613,649,692 bytes have original full-blob Azure readback receipts. These receipts and the original train collections are now archived on this branch: 90 public files, 9,392,001 stored bytes, with every transferred byte/SHA and original collect decompression SHA verified. [Transfer validation](setup/evidence/model-return-complete-20261018-a01/transfer-and-validation.json), [scope and terminal validation](setup/evidence/model-return-complete-20261018-a01/closeout-validation.json).
+
+| Run | Completed (UTC) | Requested files | Returned bytes | Azure record |
+| --- | --- | ---: | ---: | --- |
+| n2a-s42 | 09:22:54 | 27 | 12,167,724,271 | [checkpoints.json](results/n2a-s42/checkpoints.json) |
+| n2a-s43 | 09:54:38 | 27 | 12,167,724,364 | [checkpoints.json](results/n2a-s43/checkpoints.json) |
+| n2b-s42 | 10:37:43 | 27 | 14,639,100,430 | [checkpoints.json](results/n2b-s42/checkpoints.json) |
+| n2b-s43 | 11:22:48 | 27 | 14,639,100,627 | [checkpoints.json](results/n2b-s43/checkpoints.json) |
+
+The return scope excludes optimizer state; full-state presence verification is not a claim that every optimizer/RNG byte was hashed. All NAS run/checkpoint directories and results clones remain retained until captain confirmation. No original upload, train collection or experiment was rerun.
 
 All four original W&B runs were already verified finished at step2000. [Original W&B evidence](setup/evidence/wandb-closeout-20261018-a01/).
 
 ![Formal training loss](figures/formal-training-loss.png)
 
-This PR remains **running** pending complete model returns and review of the triggered longer-training condition. There are zero active GPU or judge jobs. All terminal jobs and consumed controllers are excluded from polling/reinvocation. The user-requested automation remains **PAUSED**. No all-nine completion table or automation deletion has occurred.
+The original 2,000-step experiment deliverables are complete and archived. This PR remains **running** pending review of the triggered longer-training condition and its horizon/restart/schedule contract. There are zero active GPU, judge or model-return jobs/controllers. All terminal jobs and consumed controllers are excluded from polling/reinvocation. The user-requested automation remains **PAUSED**. No all-nine completion table or automation deletion has occurred.
 
 ## Log
 
@@ -369,3 +378,5 @@ The n2a-s43 caption task generated a low-SM alarm (4.07%, two-hour condition) at
 The operator requested completion and PR closeout. Four first-submission formal CPU/API judges are prepared with the original 300 images, 14,965 checklist items, three passes, WORKERS=8 and no LIMIT. The approved two-file upstream judge backport is independently pinned; model/training core, captions and all scientific parameters remain unchanged. Each job uses zero GPUs, two CPUs and 8,192 MiB, with create-only output and no controller retry. Statistics, collection, model return, W&B and final scientific interpretation still follow these judges. Automation remains PAUSED.
 
 - 2026-10-18 10:35 UTC: all four original formal judges and final summaries/collections are terminal passed; full-byte original archives and six fixed-seed bootstrap comparisons are recorded above. Both arms still improve from CP1000 to CP2000, triggering the original longer-training condition. Two model returns are complete, two remain pending. No GPU/API job was added, terminal job queried, old controller reinvoked, label changed or automation resumed.
+
+- 2026-10-18 11:54 UTC observation: the original model-return controller and all four per-run returns are terminal passed/exit0, last completion 11:22:48 UTC. All 12 checkpoints/108 requested files (53,613,649,692 bytes) have original full-blob Azure readback; 90 public receipt/train-collection files (9,392,001 stored bytes) were fully transferred and hash verified. Evidence: `setup/evidence/model-return-complete-20261018-a01/`. All original 2,000-step deliverables are now archived; no jobs or controllers remain active. Longer-training and secondary seed-noise decisions still await captain review. No resubmission, new GPU/API call, terminal native/PID query, private-log access, label change or automation resume occurred.

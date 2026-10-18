@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-18T08:48:52.830497+00:00",
+  "controller_sha256": "a12bdd0750540c3570ce9792b3682c6f4ca2957257d8074f4d22972a85aa7c94",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-judge-20261018-a01",
+  "head": "0f1a09fc57515f754279a09b8583c5340467aa02",
+  "names": [
+    "n2a-s42",
+    "n2a-s43",
+    "n2b-s42",
+    "n2b-s43"
+  ],
+  "checkpoints": [
+    500,
+    1000,
+    2000
+  ],
+  "optimizer_returned": false,
+  "gpu_calls": 0,
+  "judge_calls": 0
+}
