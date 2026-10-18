@@ -38,7 +38,7 @@ TcpSocket.cpp: 344: java.util.concurrent.TimeoutException: Connect to "fdbd:dc61
 
 W2026-10-15 18:37:44.311191 RpcChannel.cpp:426 p2260823-t2260823] RpcChannelImpl connect failed
 W2026-10-15 18:37:44.311357 RpcChannel.cpp:800 p2260823-t2260823] RpcChannel is marked broken, addr=fdbd:dc61:a:318::91:65212, failed = 1
-W2026-10-15 18:37:44.311382 RpcChannel.cpp:561 p2260823-t2260823] Failed to invoke RPC call "getFileInfo" on server "fdbd:dc61:a:318::91:65212": 
+W2026-10-15 18:37:44.311382 RpcChannel.cpp:561 p2260823-t2260823] Failed to invoke RPC call "getFileInfo" on server "fdbd:dc61:a:318::91:65212":
 RpcChannel.cpp: 518: org.apache.hadoop.ha.FailoverFailedException: java.util.concurrent.TimeoutException
 Caused by
 TcpSocket.cpp: 344: java.util.concurrent.TimeoutException: Connect to "fdbd:dc61:a:318::91:65212" timeout
@@ -59,7 +59,7 @@ TcpSocket.cpp: 344: java.util.concurrent.TimeoutException: Connect to "fdbd:dc61
 	at 0x4a1912: (CLI::App::parse(int, char const* const*)+0x2f2)
 	at 0x463d12: (main+0x492)
 
-W2026-10-15 18:37:44.312573 NamenodeImpl.cpp:460 p2260823-t2260823] Invoke failed, Method: getFileInfo, Request: src: "/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1.upload-a02", Response: 
+W2026-10-15 18:37:44.312573 NamenodeImpl.cpp:460 p2260823-t2260823] Invoke failed, Method: getFileInfo, Request: src: "/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1.upload-a02", Response:
 W2026-10-15 18:37:44.312608 NamenodeImpl.cpp:469 p2260823-t2260823] java.lang.Exception
 W2026-10-15 18:37:44.312623 NamenodeImpl.cpp:507 p2260823-t2260823] NamenodeImpl: exception that allows failover is detected [fail=0,count=0,max=256]: org.apache.hadoop.ha.FailoverFailedException: java.util.concurrent.TimeoutException
 W2026-10-15 18:37:44.312636 NamenodeImpl.cpp:405 p2260823-t2260823] HAStrategy: sleep time(ms)=223 and try to failover next namenode

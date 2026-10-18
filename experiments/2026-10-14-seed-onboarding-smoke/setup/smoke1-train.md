@@ -32,24 +32,24 @@ must use the new `train-precheck-local-a02` completion path.
 Root reviews these results and approval sync, then creates (never fabricates)
 `$VLM_SCRATCH/setup/smoke1-train-local-a02/prelaunch-gate.json`:
 
-| Field | Value |
-| --- | --- |
-| schema | `small-vlm-merlin-smoke1-prelaunch/v1` |
-| status | `passed` |
-| approved_commit | frozen core SHA above |
-| runtime_sha256 | `b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180` |
-| train_completion_sha256 | actual four-step completion SHA256 |
-| checks | four reviewed records below |
+| Field                   | Value                                                              |
+| ----------------------- | ------------------------------------------------------------------ |
+| schema                  | `small-vlm-merlin-smoke1-prelaunch/v1`                             |
+| status                  | `passed`                                                           |
+| approved_commit         | frozen core SHA above                                              |
+| runtime_sha256          | `b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180` |
+| train_completion_sha256 | actual four-step completion SHA256                                 |
+| checks                  | four reviewed records below                                        |
 
 Every check needs `status=passed` and nonempty `evidence` records with absolute
 `path` and exact `sha256`. All except approval_sync need actual `launch_id`.
 
-| Check | Additional required fields |
-| --- | --- |
-| data_choice | `route=nas-to-node-local`, `source=$VLM_SCRATCH/datasets/encoder-recap-clean-v1`, `destination=/tmp/small-vlm-seed-data/encoder-recap-clean-v1`, `download_completion_sha256`; launch_id is the actual precheck allocation ID and evidence includes its completion.json and data-stage.json. |
-| four_image_eval | `limit=4`, exact checkpoint-4 path; evidence includes its actual completion.json and result.json. |
-| four_image_judge | `limit=4`, same checkpoint-4; evidence includes its actual completion.json and result.json. |
-| approval_sync | `recorded_commit` equals the approved head recorded in this frozen experiment README, with actual approval/sync evidence. |
+| Check            | Additional required fields                                                                                                                                                                                                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data_choice      | `route=nas-to-node-local`, `source=$VLM_SCRATCH/datasets/encoder-recap-clean-v1`, `destination=/tmp/small-vlm-seed-data/encoder-recap-clean-v1`, `download_completion_sha256`; launch_id is the actual precheck allocation ID and evidence includes its completion.json and data-stage.json. |
+| four_image_eval  | `limit=4`, exact checkpoint-4 path; evidence includes its actual completion.json and result.json.                                                                                                                                                                                            |
+| four_image_judge | `limit=4`, same checkpoint-4; evidence includes its actual completion.json and result.json.                                                                                                                                                                                                  |
+| approval_sync    | `recorded_commit` equals the approved head recorded in this frozen experiment README, with actual approval/sync evidence.                                                                                                                                                                    |
 
 No optional streaming-loader gate or Azure bandwidth threshold remains. This
 changes storage placement only; it does not reshape the Smoke 3 experiment or

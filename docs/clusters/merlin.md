@@ -61,9 +61,9 @@ Observed pool: H100-SXM-80GB, 8-card-node configurations supported. The new one-
 
 The operator's 2026-10-15 inspection notice `0c46c452672f64c4` reports Xid 109 and a seven-day maintenance warning for the following GPUs. The new Smoke 1 and PR50 startup guards refuse either affected host/IP or an assigned affected UUID, record the refusal and stop without a GPU reset. This guard does not establish scheduler placement exclusion or repair; unrelated projects' jobs were not changed.
 
-| Host | IP | GPU UUID |
-| --- | --- | --- |
-| `n124-174-050` | `10.124.174.50` | `GPU-f20547d1-ef13-fcbb-6672-d8c0b52c3818` |
+| Host           | IP               | GPU UUID                                   |
+| -------------- | ---------------- | ------------------------------------------ |
+| `n124-174-050` | `10.124.174.50`  | `GPU-f20547d1-ef13-fcbb-6672-d8c0b52c3818` |
 | `n124-173-212` | `10.124.173.212` | `GPU-6ed5f78c-48c5-22ee-f058-5a66bc1ba898` |
 
 On 2026-10-15 the `azure_test` Arnold quota query reported 106 remaining guaranteed AZURE2 H100s at 05:08 UTC (an earlier query returned 59). It also listed 79 borrowed H100s expiring at 06:00 UTC (14:00 Singapore), and spot capacity with negative CPU/memory quota. These are dynamic, separate resource categories; do not treat them as 115 stable usable GPUs.
@@ -87,8 +87,8 @@ Four parallel 64-MiB ranges from the canonical ARM-E checkpoint blob returned HT
 ## Known differences and next gates
 
 1. Full NAS acquisition and a02 worker-local staging passed. a01 failed loading a NAS Triton helper; a02 isolated compilation/temp on local disk and completed the prescribed training/evaluation loop. Retain the R535-kernel/580.178.04-user-library deviation. The optional streaming benchmark remains excluded by operator instruction; no replacement benchmark was run.
-2. Smoke1 execution/collection/return is complete with the manual lifecycle deviation documented; prioritize the actual Smoke2 result. The operator's forwarded instruction explicitly allows PR 50 after Smoke 1/2 pass; a separate throughput benchmark is not a prerequisite for this task.
-3. PR 50 keeps ten independent 4-GPU jobs (40 GPUs), two approved seeds per arm. PR 51 depends on the corresponding N-dist/X-sig final checkpoints. Do not apply the unrelated Context-for-VLA one-seed rule to this repository.
-4. Inspect PR 50/51 Run commands before submission: `campaign.py submit` already queues final evaluation by default and prints jobs YAML, while their specs capture stdout as a single ID and queue evaluation again. Use a reviewed spec-level correction such as `--no-eval` with the explicit evaluation flow; do not duplicate jobs.
-5. Preserve the operator's explicit prohibition on changing `exp:approved`. Native lifecycle labels and prefixed PR comments record running/results while approval remains. The original sync command runs, but the native retry approval-head/status fields were recorded manually; this does not reproduce the literal automatic-bookkeeping criterion.
-6. Smoke1 finished with last50 loss2.7475867987, CAPEval C23.9505/P7.0275 on100 images/5169items, and verified checkpoint300 return (10files/3,108,471,088bytes). This is not strict Smoke2 parity or campaign acceptance. Reference NLL anchors include EOS despite the spec's caption-token label; Results report both metrics separately. PR50's prior failed allocations remain stopped under the repeated-failure rule.
+1. Smoke1 execution/collection/return is complete with the manual lifecycle deviation documented; prioritize the actual Smoke2 result. The operator's forwarded instruction explicitly allows PR 50 after Smoke 1/2 pass; a separate throughput benchmark is not a prerequisite for this task.
+1. PR 50 keeps ten independent 4-GPU jobs (40 GPUs), two approved seeds per arm. PR 51 depends on the corresponding N-dist/X-sig final checkpoints. Do not apply the unrelated Context-for-VLA one-seed rule to this repository.
+1. Inspect PR 50/51 Run commands before submission: `campaign.py submit` already queues final evaluation by default and prints jobs YAML, while their specs capture stdout as a single ID and queue evaluation again. Use a reviewed spec-level correction such as `--no-eval` with the explicit evaluation flow; do not duplicate jobs.
+1. Preserve the operator's explicit prohibition on changing `exp:approved`. Native lifecycle labels and prefixed PR comments record running/results while approval remains. The original sync command runs, but the native retry approval-head/status fields were recorded manually; this does not reproduce the literal automatic-bookkeeping criterion.
+1. Smoke1 finished with last50 loss2.7475867987, CAPEval C23.9505/P7.0275 on100 images/5169items, and verified checkpoint300 return (10files/3,108,471,088bytes). This is not strict Smoke2 parity or campaign acceptance. Reference NLL anchors include EOS despite the spec's caption-token label; Results report both metrics separately. PR50's prior failed allocations remain stopped under the repeated-failure rule.

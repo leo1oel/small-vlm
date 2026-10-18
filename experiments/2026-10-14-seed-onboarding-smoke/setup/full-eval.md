@@ -5,10 +5,10 @@ training allocation and approved scientific core `54d535b3f5d681fca4a3f1bf1d1cf6
 unchanged. Do not submit before the actual prerequisite completion exists and root
 has reviewed/frozen these launch files.
 
-| Native attempt | Shape | Total worker limit | Original launcher |
-| --- | --- | --- | --- |
-| `full-eval-a02` | 1 H100, 1 CPU, 30720 MiB | 90 minutes | `bash devtools/eval_precision_control.slurm "$CHECKPOINT" "$EVAL_OUTPUT"` |
-| `full-judge-a02` | 0 GPUs, 2 CPUs, 8192 MiB | 45 minutes | `bash devtools/eval_capeval_judge.slurm` |
+| Native attempt   | Shape                    | Total worker limit | Original launcher                                                         |
+| ---------------- | ------------------------ | ------------------ | ------------------------------------------------------------------------- |
+| `full-eval-a02`  | 1 H100, 1 CPU, 30720 MiB | 90 minutes         | `bash devtools/eval_precision_control.slurm "$CHECKPOINT" "$EVAL_OUTPUT"` |
+| `full-judge-a02` | 0 GPUs, 2 CPUs, 8192 MiB | 45 minutes         | `bash devtools/eval_capeval_judge.slurm`                                  |
 
 Both use the existing guarantee queue. The limits are the Smoke 1 spec's explicit
 Run overrides, including runtime staging (at most 900 seconds). The original

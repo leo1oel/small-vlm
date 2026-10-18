@@ -122,7 +122,7 @@ Those are an intermediate inventory observation, **not SHA256-verified files or
 a final mirror**.
 
 At 04:23:48 UTC only the verified owned upload process group 2875461 (parent
-2708916) received SIGTERM. The native wrapper had exec'd `hdfs_cli hdfs`; the
+2708916\) received SIGTERM. The native wrapper had exec'd `hdfs_cli hdfs`; the
 first stop guard sent no signal because argv differed, then the exact actual
 argv, all source arguments, destination, parent and process group were checked.
 The [stop receipt](evidence/hdfs-a04-stopped-20261016/operator-stop.json) preserves

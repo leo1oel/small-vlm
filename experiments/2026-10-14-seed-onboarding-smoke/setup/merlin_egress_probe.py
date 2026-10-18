@@ -2,16 +2,16 @@
 """Original reachability check plus four bounded, discarded Azure blob ranges."""
 
 import ast
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import socket
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -31,7 +31,11 @@ def save(path, value):
 
 def paths():
     repo = Path(os.environ["REPO"])
-    return repo, repo / "experiments/2026-10-14-seed-onboarding-smoke/setup", Path(os.environ["VLM_EGRESS_DIR"])
+    return (
+        repo,
+        repo / "experiments/2026-10-14-seed-onboarding-smoke/setup",
+        Path(os.environ["VLM_EGRESS_DIR"]),
+    )
 
 
 def actual_job_id():
@@ -63,16 +67,32 @@ def canonical_blob(repo):
             for target in node.targets:
                 if isinstance(target, ast.Name) and target.id in wanted:
                     constants[target.id] = ast.literal_eval(node.value)
-    return constants["CONTAINER"], constants["CHECKPOINTS_PREFIX"] + "/" + constants["ARM_E"] + "/model.safetensors"
+    return constants["CONTAINER"], constants["CHECKPOINTS_PREFIX"] + "/" + constants[
+        "ARM_E"
+    ] + "/model.safetensors"
 
 
 def bandwidth(repo):
     container, blob = canonical_blob(repo)
     # Match fetch_azure_assets.py: SAS is a full account URL plus its query.
     parsed = urlsplit(os.environ.get("AZURE_SAS_TOKEN", "").strip().strip("\"'"))
-    if parsed.scheme != "https" or not parsed.netloc or not parsed.query or parsed.username or parsed.fragment:
+    if (
+        parsed.scheme != "https"
+        or not parsed.netloc
+        or not parsed.query
+        or parsed.username
+        or parsed.fragment
+    ):
         raise ValueError("invalid signed account URL")
-    signed_url = urlunsplit(("https", parsed.netloc, parsed.path.rstrip("/") + "/" + container + "/" + quote(blob, safe="/"), parsed.query, ""))
+    signed_url = urlunsplit(
+        (
+            "https",
+            parsed.netloc,
+            parsed.path.rstrip("/") + "/" + container + "/" + quote(blob, safe="/"),
+            parsed.query,
+            "",
+        )
+    )
     size = 64 * 1024 * 1024
     started_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     started = time.monotonic()
@@ -80,15 +100,34 @@ def bandwidth(repo):
 
     def one(index):
         begin, end = index * size, (index + 1) * size - 1
-        result = {"index": index, "start": begin, "end": end, "requested_bytes": size,
-                  "received_bytes": 0, "status": "failed"}
+        result = {
+            "index": index,
+            "start": begin,
+            "end": end,
+            "requested_bytes": size,
+            "received_bytes": 0,
+            "status": "failed",
+        }
         tick = time.monotonic()
         try:
-            request = Request(signed_url, headers={"Range": f"bytes={begin}-{end}", "Accept-Encoding": "identity", "Cache-Control": "no-cache"})
+            request = Request(
+                signed_url,
+                headers={
+                    "Range": f"bytes={begin}-{end}",
+                    "Accept-Encoding": "identity",
+                    "Cache-Control": "no-cache",
+                },
+            )
             with build_opener(NoRedirect()).open(request, timeout=20) as response:
                 result["http_status"] = response.status
-                content_range = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
-                if response.status != 206 or not content_range or tuple(map(int, content_range.groups()[:2])) != (begin, end):
+                content_range = re.fullmatch(
+                    r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", "")
+                )
+                if (
+                    response.status != 206
+                    or not content_range
+                    or tuple(map(int, content_range.groups()[:2])) != (begin, end)
+                ):
                     raise ValueError("invalid partial response")
                 result["blob_bytes"] = int(content_range.group(3))
                 while result["received_bytes"] < size:
@@ -115,27 +154,45 @@ def bandwidth(repo):
         results = list(pool.map(one, range(4)))
     elapsed = time.monotonic() - started
     received = sum(item["received_bytes"] for item in results)
-    return {"job_id": os.environ["VLM_JOB_ID"], "host": socket.gethostname(),
-            "started_at_utc": started_utc,
-            "ended_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "container": container, "canonical_blob": blob, "parallel_ranges": 4,
-            "requested_bytes": size * 4, "received_bytes": received,
-            "elapsed_seconds": elapsed, "aggregate_gbit_per_second": received * 8 / elapsed / 1e9,
-            "all_ranges_completed": all(item["status"] == "completed" for item in results),
-            "ranges": results, "bytes_retained": 0,
-            "scope": "One host, four HTTPS ranges of the canonical ARM-E blob; includes TLS setup. Not a training-loader, sustained 4-GPU-node, or full-checkpoint integrity result."}
+    return {
+        "job_id": os.environ["VLM_JOB_ID"],
+        "host": socket.gethostname(),
+        "started_at_utc": started_utc,
+        "ended_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "container": container,
+        "canonical_blob": blob,
+        "parallel_ranges": 4,
+        "requested_bytes": size * 4,
+        "received_bytes": received,
+        "elapsed_seconds": elapsed,
+        "aggregate_gbit_per_second": received * 8 / elapsed / 1e9,
+        "all_ranges_completed": all(item["status"] == "completed" for item in results),
+        "ranges": results,
+        "bytes_retained": 0,
+        "scope": "One host, four HTTPS ranges of the canonical ARM-E blob; includes TLS setup. Not a training-loader, sustained 4-GPU-node, or full-checkpoint integrity result.",
+    }
 
 
 def checks():
     repo, _, output = paths()
     original_start = time.monotonic()
     try:
-        original = subprocess.run(["bash", str(repo / "devtools/check_egress.slurm")],
-                                  capture_output=True, text=True, timeout=300)
+        original = subprocess.run(
+            ["bash", str(repo / "devtools/check_egress.slurm")],
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
         # Preserve only the original's contract summary lines, never unfiltered
         # curl/op error output or endpoint values from the captured pipe.
-        summaries = [line for line in original.stdout.splitlines()
-                     if re.fullmatch(r"(?:wandb|azure-blob|azure-openai)-egress: (?:reachable|unreachable|skipped \(no [A-Z_]+\))", line)]
+        summaries = [
+            line
+            for line in original.stdout.splitlines()
+            if re.fullmatch(
+                r"(?:wandb|azure-blob|azure-openai)-egress: (?:reachable|unreachable|skipped \(no [A-Z_]+\))",
+                line,
+            )
+        ]
         reachable = {"exit_code": original.returncode, "summary_lines": summaries}
     except subprocess.TimeoutExpired:
         reachable = {"exit_code": 124, "summary_lines": [], "error_type": "TimeoutExpired"}
@@ -145,25 +202,48 @@ def checks():
     measured = bandwidth(repo)
     save(output / "bandwidth.json", measured)
     print("azure-range-bandwidth: " + json.dumps(measured, sort_keys=True), flush=True)
-    return 0 if reachable["exit_code"] == 0 and len(reachable["summary_lines"]) == 3 and measured["all_ranges_completed"] else 1
+    return (
+        0
+        if reachable["exit_code"] == 0
+        and len(reachable["summary_lines"]) == 3
+        and measured["all_ranges_completed"]
+        else 1
+    )
 
 
 def completion(code):
     repo, setup, output = paths()
-    sources = [repo / "devtools/check_egress.slurm", repo / "devtools/fetch_azure_assets.py",
-               repo / "devtools/cluster_env.sh", repo / "devtools/secrets.sh", repo / "devtools/clusters/merlin.sh"]
-    sources += [setup / name for name in ("merlin-egress.yaml", "merlin_egress.sh", "merlin_egress_probe.py")]
-    commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    record = {"scheduler": "merlin/arnold", "job_id": os.environ.get("VLM_JOB_ID") or None,
-              "attempt": os.environ["VLM_EGRESS_ATTEMPT"], "host": socket.gethostname(),
-              "runner": "seed", "cluster": "merlin", "exit_code": code,
-              "approved_commit": os.environ["VLM_APPROVED_COMMIT"], "checkout_commit": commit,
-              "status": "completed" if code == 0 else "failed",
-              "started_at_utc": os.environ["VLM_EGRESS_STARTED_AT"],
-              "ended_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-              "source_sha256": {str(p.relative_to(repo)): sha(p) for p in sources},
-              "artifact_sha256": {p.name: sha(p) for p in output.iterdir() if p.is_file()},
-              "note": "Completion means probes ran successfully, not that every endpoint was reachable or the training loader passed."}
+    sources = [
+        repo / "devtools/check_egress.slurm",
+        repo / "devtools/fetch_azure_assets.py",
+        repo / "devtools/cluster_env.sh",
+        repo / "devtools/secrets.sh",
+        repo / "devtools/clusters/merlin.sh",
+    ]
+    sources += [
+        setup / name
+        for name in ("merlin-egress.yaml", "merlin_egress.sh", "merlin_egress_probe.py")
+    ]
+    commit = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    record = {
+        "scheduler": "merlin/arnold",
+        "job_id": os.environ.get("VLM_JOB_ID") or None,
+        "attempt": os.environ["VLM_EGRESS_ATTEMPT"],
+        "host": socket.gethostname(),
+        "runner": "seed",
+        "cluster": "merlin",
+        "exit_code": code,
+        "approved_commit": os.environ["VLM_APPROVED_COMMIT"],
+        "checkout_commit": commit,
+        "status": "completed" if code == 0 else "failed",
+        "started_at_utc": os.environ["VLM_EGRESS_STARTED_AT"],
+        "ended_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "source_sha256": {str(p.relative_to(repo)): sha(p) for p in sources},
+        "artifact_sha256": {p.name: sha(p) for p in output.iterdir() if p.is_file()},
+        "note": "Completion means probes ran successfully, not that every endpoint was reachable or the training loader passed.",
+    }
     save(output / "completion.json", record)
     print("merlin-egress-receipt: " + json.dumps(record, sort_keys=True), flush=True)
 
