@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-capeval-rejudge-2048
 title: "[P0] P0.2 Re-judge fp32 captions three times and regenerate the precision controls at 2048"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: results
+status: done
 owner: firstmate (svlm-campaign-linear)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum

@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-n6-image-gain-token-analysis
 title: "[P0] N6 first test: where the native model's per-token deficit sits relative to the encoder's image gain"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: results
+status: done
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
