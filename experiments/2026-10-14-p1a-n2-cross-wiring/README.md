@@ -203,43 +203,43 @@ The four final summaries/collections completed at 10:31:31 UTC with zero GPU/API
 
 Fractions are N2 gap divided by its matching E1.1 same-seed reference, with paired image-bootstrap 95% CIs (10,000 draws). The mean of seed fractions is 67.5630% for n2a and 100.5726% for n2b; the ratios of arm mean gaps are 67.5611% and 100.5706%, respectively. These across-seed summaries are descriptive.
 
-| Run | ReCap gap | Same-seed reference gap | Recovered fraction (95% CI) |
-| --- | ---: | ---: | ---: |
-| n2a-s42 | 0.409874 | 0.612257 | 66.94% [65.81, 68.12] |
-| n2a-s43 | 0.414914 | 0.608547 | 68.18% [67.09, 69.30] |
-| n2b-s42 | 0.251140 | 0.251183 | 99.98% [98.06, 101.95] |
-| n2b-s43 | 0.252397 | 0.249497 | 101.16% [99.20, 103.18] |
+| Run     | ReCap gap | Same-seed reference gap | Recovered fraction (95% CI) |
+| ------- | --------: | ----------------------: | --------------------------: |
+| n2a-s42 |  0.409874 |                0.612257 |       66.94% [65.81, 68.12] |
+| n2a-s43 |  0.414914 |                0.608547 |       68.18% [67.09, 69.30] |
+| n2b-s42 |  0.251140 |                0.251183 |      99.98% [98.06, 101.95] |
+| n2b-s43 |  0.252397 |                0.249497 |     101.16% [99.20, 103.18] |
 
 At 2,000 steps, n2a is below the pre-specified 80% threshold; n2b is near its native reference and does not meet the below-50% condition. This does not establish a permanent reading failure in n2a: both arms are still improving. The “both high” and “a high, b low” causal interpretations are not supported at this horizon. [Fractions and method](results/campaign-statistics-20261018-a01/image-use-fractions.json).
 
-| Comparison (B minus A) | Mean primary difference | Seed spread | Seed42 paired 95% CI | Seed43 paired 95% CI | Original verdict |
-| --- | ---: | ---: | --- | --- | --- |
-| n2a minus X-sig | -0.198008 | 0.005040 | [-0.212155, -0.192862] | [-0.202873, -0.184466] | counts |
-| n2b minus N-dist | +0.001428 | 0.001686 | [-0.004953, +0.004810] | [-0.002025, +0.007839] | noise |
-| n2a CP2000 minus CP1000 | +0.025622 | 0.009108 | [+0.025730, +0.029586] | [+0.021779, +0.025555] | counts |
-| n2b CP2000 minus CP1000 | +0.025674 | 0.006960 | [+0.026591, +0.030572] | [+0.021278, +0.024401] | counts |
+| Comparison (B minus A)  | Mean primary difference | Seed spread | Seed42 paired 95% CI   | Seed43 paired 95% CI   | Original verdict |
+| ----------------------- | ----------------------: | ----------: | ---------------------- | ---------------------- | ---------------- |
+| n2a minus X-sig         |               -0.198008 |    0.005040 | [-0.212155, -0.192862] | [-0.202873, -0.184466] | counts           |
+| n2b minus N-dist        |               +0.001428 |    0.001686 | [-0.004953, +0.004810] | [-0.002025, +0.007839] | noise            |
+| n2a CP2000 minus CP1000 |               +0.025622 |    0.009108 | [+0.025730, +0.029586] | [+0.021779, +0.025555] | counts           |
+| n2b CP2000 minus CP1000 |               +0.025674 |    0.006960 | [+0.026591, +0.030572] | [+0.021278, +0.024401] | counts           |
 
 All six comparisons use the unchanged original `eval_stats.decide` implementation, fixed bootstrap seed20261014, 10,000 paired image draws and two-level CAPEval resampling. [Inputs, source hashes and outputs](results/campaign-statistics-20261018-a01/). Original secondary-metric `add a seed` flags are retained: n2a versus X-sig COCO shuffled gap and CAPEval P, and n2b versus N-dist CAPEval C. Their interpretation and any extra seed await captain review; none was added. The exploratory CP500→1000 comparisons also retain their original seed-noise flags.
 
 ### Checkpoint trajectory
 
-| Run | CP500 ReCap gap | CP1000 | CP2000 |
-| --- | ---: | ---: | ---: |
-| n2a-s42 | 0.264657 | 0.382218 | 0.409874 |
-| n2a-s43 | 0.344407 | 0.391326 | 0.414914 |
-| n2b-s42 | 0.195705 | 0.222614 | 0.251140 |
-| n2b-s43 | 0.210963 | 0.229574 | 0.252397 |
+| Run     | CP500 ReCap gap |   CP1000 |   CP2000 |
+| ------- | --------------: | -------: | -------: |
+| n2a-s42 |        0.264657 | 0.382218 | 0.409874 |
+| n2a-s43 |        0.344407 | 0.391326 | 0.414914 |
+| n2b-s42 |        0.195705 | 0.222614 | 0.251140 |
+| n2b-s43 |        0.210963 | 0.229574 | 0.252397 |
 
 Eight CP500/1000 ReCap summaries/collections were already completed once and remain unchanged. [Original milestone evidence](setup/evidence/formal-milestones-complete-20261018-a01/transfer-and-validation.json).
 
 ### Final COCO and CAPEval measurements
 
-| Run | COCO caption-token NLL | CAPEval C mean / pass range | CAPEval P mean / pass range | Looping / 300 | At cap / 300 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| n2a-s42 | 4.468052 | 55.9550 / 0.4611 | 65.4279 / 0.5958 | 53 | 40 |
-| n2a-s43 | 4.469995 | 55.4984 / 0.8286 | 67.8429 / 1.1679 | 47 | 37 |
-| n2b-s42 | 4.617302 | 39.2605 / 0.5546 | 39.5904 / 0.4914 | 47 | 24 |
-| n2b-s43 | 4.631013 | 40.9244 / 0.6415 | 38.0634 / 0.8574 | 49 | 23 |
+| Run     | COCO caption-token NLL | CAPEval C mean / pass range | CAPEval P mean / pass range | Looping / 300 | At cap / 300 |
+| ------- | ---------------------: | --------------------------: | --------------------------: | ------------: | -----------: |
+| n2a-s42 |               4.468052 |            55.9550 / 0.4611 |            65.4279 / 0.5958 |            53 |           40 |
+| n2a-s43 |               4.469995 |            55.4984 / 0.8286 |            67.8429 / 1.1679 |            47 |           37 |
+| n2b-s42 |               4.617302 |            39.2605 / 0.5546 |            39.5904 / 0.4914 |            47 |           24 |
+| n2b-s43 |               4.631013 |            40.9244 / 0.6415 |            38.0634 / 0.8574 |            49 |           23 |
 
 “Pass range” is maximum minus minimum of the three original passes. All per-pass values, two-level CIs and COCO gaps are in [descriptive results](results/campaign-statistics-20261018-a01/descriptive-results.json) and each run’s `tier_a.json`. Looping/capped captions are preserved, not excluded or treated as a new failure threshold.
 
@@ -247,12 +247,12 @@ Eight CP500/1000 ReCap summaries/collections were already completed once and rem
 
 All four original model returns are complete. The original once-only controller finished **passed/exit0 at 11:22:48 UTC (19:22:48 Singapore)**, with zero GPU/judge calls. All 12 requested checkpoints (CP500/1000/2000 for each run), 108 files and 53,613,649,692 bytes have original full-blob Azure readback receipts. These receipts and the original train collections are now archived on this branch: 90 public files, 9,392,001 stored bytes, with every transferred byte/SHA and original collect decompression SHA verified. [Transfer validation](setup/evidence/model-return-complete-20261018-a01/transfer-and-validation.json), [scope and terminal validation](setup/evidence/model-return-complete-20261018-a01/closeout-validation.json).
 
-| Run | Completed (UTC) | Requested files | Returned bytes | Azure record |
-| --- | --- | ---: | ---: | --- |
-| n2a-s42 | 09:22:54 | 27 | 12,167,724,271 | [checkpoints.json](results/n2a-s42/checkpoints.json) |
-| n2a-s43 | 09:54:38 | 27 | 12,167,724,364 | [checkpoints.json](results/n2a-s43/checkpoints.json) |
-| n2b-s42 | 10:37:43 | 27 | 14,639,100,430 | [checkpoints.json](results/n2b-s42/checkpoints.json) |
-| n2b-s43 | 11:22:48 | 27 | 14,639,100,627 | [checkpoints.json](results/n2b-s43/checkpoints.json) |
+| Run     | Completed (UTC) | Requested files | Returned bytes | Azure record                                         |
+| ------- | --------------- | --------------: | -------------: | ---------------------------------------------------- |
+| n2a-s42 | 09:22:54        |              27 | 12,167,724,271 | [checkpoints.json](results/n2a-s42/checkpoints.json) |
+| n2a-s43 | 09:54:38        |              27 | 12,167,724,364 | [checkpoints.json](results/n2a-s43/checkpoints.json) |
+| n2b-s42 | 10:37:43        |              27 | 14,639,100,430 | [checkpoints.json](results/n2b-s42/checkpoints.json) |
+| n2b-s43 | 11:22:48        |              27 | 14,639,100,627 | [checkpoints.json](results/n2b-s43/checkpoints.json) |
 
 The return scope excludes optimizer state; full-state presence verification is not a claim that every optimizer/RNG byte was hashed. All NAS run/checkpoint directories and results clones remain retained until captain confirmation. No original upload, train collection or experiment was rerun.
 
@@ -265,9 +265,11 @@ The original 2,000-step experiment deliverables are complete and archived. This 
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+
 - 2026-10-15: local command correction: added `--no-eval` to the training submission so `TRAIN` captures the raw parsable job id instead of the campaign's job-list output, and the existing explicit final and milestone evaluation commands remain the only evaluation submissions. No training settings or evaluation criteria changed.
 
 - 2026-10-16 23:51 UTC: the four same-seed E1.1 final model audits are now available. Pinned the actual N-dist/X-sig seed-42/43 completion and model size/SHA/mtime, and the unchanged Stage-1 readout identity in `setup/assembly-inputs-a01.json`. Prepared two 0-GPU/8-CPU/64-GiB native assembly workers, one per seed, running the original approved `campaign_init_state.py n2a` and `n2b`, with CPU tensor equality/finite validation and full-byte output return. No optimizer/RNG byte gate was added. PORTAL, actual-source launch smoke and formal training follow only their real prerequisites; none has been submitted yet. The existing local `--no-eval` command correction is preserved.
+
 - 2026-10-16 23:54 UTC: the two original CPU assembly jobs were each submitted once with exit 0 from immutable source `a7a1cd209730573fbc2f70cc8c44b412ac2ad2cf`: seed 42 `ec7e6722b31099e4`, seed 43 `79b2a5542ae1edcf`. Batch receipt `69c127f94b19b21a53fec8a348f8170be5b195cd78b28128d68dfab83b181a1b` confirms both submissions. The submit controller is consumed and complete; never invoke or validate it again. Eight original public receipts/logs were transferred with matching SHA; source freeze, invocation and native observations are in `setup/evidence/assembly-submit-a01/`. Submission is not assembly completion. PORTAL, actual-source smoke and four formal training jobs remain unsubmitted pending verified assembly outputs.
 
 - 2026-10-17 00:30 UTC: both original CPU assembly workers are terminal passed/exit0 and native finished. All four N2a/N2b seed42/43 outputs were published create-only and full-byte read back by the workers; exact tensor name/shape/dtype/value and finiteness checks passed, with no connector tensors. Twenty-six public worker/sidecar originals were transferred with exact hashes; evidence is in `setup/evidence/assembly-complete-a01/`. These two jobs are removed from native monitoring and must never be re-run. Prepared the four original one-H100 PORTAL connector jobs (8 CPU/128000 MiB each), first1024 images/rank512/KV128, using both init-state and base-init-state per the original campaign documentation. The verified canonical NAS corpus is reused without a new full download. Original campaign/portal core is unchanged; worker-local runtime/cache, immutable parent hash/copy, bad-GPU guards and create-only output publication are enforced. Actual-source smoke and formal training remain unsubmitted pending successful PORTAL outputs.
@@ -278,22 +280,20 @@ At 2026-10-17T00:35:10.394719+00:00 the four original PORTAL connector jobs cont
 
 At 2026-10-17T01:08:25.985575+00:00 the GPU smoke submit controller was invoked exactly once (PID889551) from immutable source `091441738e61470927f68e2e4891f2a6fe5d3429`; all four native submissions returned exit0. Actual jobs: `smoke-gpu-n2a-s42-a01` = `1d3e284a4f4b501a`, `smoke-gpu-n2a-s43-a01` = `49783aab23c802cd`, `smoke-gpu-n2b-s42-a01` = `1f5185eaa4a964a4`, `smoke-gpu-n2b-s43-a01` = `65196d7fa1de6c7e`. Twelve original public receipts/logs (8068bytes) were transferred with exact SHA. The submit controller is consumed and terminal; never invoke it again, including --validate, or poll its PID. Source freeze, invocation and initial native observations are in `setup/evidence/smoke-gpu-submit-a01/`. GPU smoke submission is not success or full launch-smoke completion; no smoke judge or formal training was submitted.
 
-
 - 2026-10-17 01:24 UTC observation: the original GPU smoke jobs for n2a seed43 (`49783aab23c802cd`) and n2b seed43 (`65196d7fa1de6c7e`) are terminal passed/completed/exit0/child0, native finished. Each passed the original four ordered finite training steps with the 2000-step schedule, CP4/global4/world1, fp32 parameters and bf16 autocast, then the four-image COCO and CAPEval checks (greedy MATH SDPA/cap1024). Thirty-four original public files, 85319 bytes, were SSH-transferred with exact SHA. Independent checks matched trainer state/precision/marker, original model hashes with evaluation provenance, finite COCO rows, exact caption image identities and all output hashes; full optimizer/RNG/Energon state presence was checked without claiming those state bytes were hashed. Evidence: `setup/evidence/smoke-gpu-s43-complete-a01/`. Both jobs are removed from native monitoring and must not be rerun. Only the two seed42 GPU smoke jobs remain active as of the observation, with inputs verified and no completion. The required one-pass judge is still held after the two upstream judge failures: `judge_pending:true`, `formal_allowed:false`. No new judge or formal training was submitted, and this GPU-only completion is not a full launch-smoke pass. The canonical remaining monitor and fresh PR/other-active-job snapshots are in `setup/evidence/heartbeat-20261017T0128Z/`.
 
 - 2026-10-17 01:34 UTC observation: the remaining n2a seed42 (`1d3e284a4f4b501a`) and n2b seed42 (`1f5185eaa4a964a4`) original GPU smoke jobs are terminal passed/completed/exit0/child0, native finished. Both passed four ordered finite training steps, CP4/global4/world1, the original 2000-step schedule and precision contract, and four COCO plus four CAPEval images. Thirty-four original public files (95691 bytes) were SSH-transferred and independently validated against their original hashes, training state/markers, model-hash evaluation provenance, exact evaluation image identities and metadata. Evidence: `setup/evidence/smoke-gpu-s42-complete-a01/`. All four original GPU smoke jobs are now complete; their monitors are disabled. Full-state presence is verified without claiming optimizer/RNG bytes were hashed. The original one-pass judge requirement is unchanged and remains held pending a determined cause and targeted recovery for the upstream failures; `judge_pending:true`, `formal_allowed:false`. No judge API call, repeated training/evaluation, or formal submission occurred.
-
 
 ### 2026-10-17 manual judge submission
 
 The user requested judge submission and then explicitly limited this round to submission and verification, keeping the existing automation PAUSED. This authorizes the previously unsubmitted judges listed below; it does not retry the two failed PR50 judges. At 11:02–11:04 UTC, 4 new create-only CPU judge controllers each submitted once with exit 0 from immutable source `3210e4ed7a7086f7e7e439f1a78614540410dc99`. Each job keeps one original judge pass over the four existing smoke captions (158 checklist items), WORKERS=8 and the original judge core, using zero GPUs / two CPUs / 8192 MiB. Existing captions, successful evaluations and training are reused unchanged.
 
-| Arm/seed | New native job | Trial | Initial native status |
-| --- | --- | --- | --- |
-| n2a-s42 | `1397f86707a79cf7` | `303756525` | queued (3) |
-| n2b-s42 | `8efeda9a63621076` | `303756526` | queued (3) |
-| n2a-s43 | `bfea825507639044` | `303756537` | queued (3) |
-| n2b-s43 | `294be1f1ff195d87` | `303756542` | queued (3) |
+| Arm/seed | New native job     | Trial       | Initial native status |
+| -------- | ------------------ | ----------- | --------------------- |
+| n2a-s42  | `1397f86707a79cf7` | `303756525` | queued (3)            |
+| n2b-s42  | `8efeda9a63621076` | `303756526` | queued (3)            |
+| n2a-s43  | `bfea825507639044` | `303756537` | queued (3)            |
+| n2b-s43  | `294be1f1ff195d87` | `303756542` | queued (3)            |
 
 Native readback at 2026-10-17T11:04:51.174789+00:00 confirms the exact nine-job submission inventory across PR50/51; these 4 jobs are queued, with no worker completion. All public submission/controller receipts were transferred by SSH and verified byte-for-byte against their SHA256; evidence: `setup/evidence/judge-user-20261017/initial-observation.json` and `public/`. All new submission controllers are consumed; never invoke them again, including `--validate`. A new worker wrapper records only allowlisted error categories and numeric HTTP status from new child output, without reading any private log or altering scientific parameters. There is no automatic retry.
 
@@ -301,17 +301,16 @@ The four GPU smoke segments were already complete and reported. Full smoke accep
 
 The ten-minute automation remains PAUSED at the user's explicit request. No training, GPU evaluation, completed judge, summary, collection or prior controller was rerun.
 
-
 ### 2026-10-17 upstream judge repair and completed manual judges
 
 The first submissions recorded above are now terminal: all 4 workers passed/completed with exit 0 and child exit 0. Public completion, source identity, every output byte/hash, unique image IDs, caption identity, status, finite metrics, and original metadata were verified. This is actual worker completion, not an inference from a queued native status; no later native query was made for these terminal jobs.
 
-| Arm/seed | Job | Worker finished (UTC) | Verified passes |
-| --- | --- | --- | --- |
-| n2a-s42 | `1397f86707a79cf7` | 2026-10-17T11:12:21.673336+00:00 | 1 |
-| n2b-s42 | `8efeda9a63621076` | 2026-10-17T11:12:11.883928+00:00 | 1 |
-| n2a-s43 | `bfea825507639044` | 2026-10-17T11:12:14.170395+00:00 | 1 |
-| n2b-s43 | `294be1f1ff195d87` | 2026-10-17T11:12:09.677572+00:00 | 1 |
+| Arm/seed | Job                | Worker finished (UTC)            | Verified passes |
+| -------- | ------------------ | -------------------------------- | --------------- |
+| n2a-s42  | `1397f86707a79cf7` | 2026-10-17T11:12:21.673336+00:00 | 1               |
+| n2b-s42  | `8efeda9a63621076` | 2026-10-17T11:12:11.883928+00:00 | 1               |
+| n2a-s43  | `bfea825507639044` | 2026-10-17T11:12:14.170395+00:00 | 1               |
+| n2b-s43  | `294be1f1ff195d87` | 2026-10-17T11:12:09.677572+00:00 | 1               |
 
 All original public worker files and all complete judge outputs were SSH-transferred, SHA256-checked, and retained as deterministic gzip with both compressed and uncompressed hashes. Originals remain on NAS. The exact source paths, raw/stored sizes and hashes, and local retained paths are in `setup/evidence/judge-user-complete-20261017/retained-originals.json`; semantic validation is in `validation.json`. Large originals are retained outside Git to preserve the existing artifact cap, not missing or re-evaluated.
 
@@ -319,17 +318,16 @@ The captain identified upstream fix `1c9c013909744a6936f0f91c155a960dc4b1f113`, 
 
 Each judge completed the original one pass over four images and 158 checklist items, with WORKERS=8 and LIMIT=4. Together with the already-verified four original GPU smokes, the complete original smoke gate is now passed: `judge_pending:false`, `smoke_gate_passed:true`. All four formal training jobs remain unsubmitted because the current manual round is limited to repair/submission/verification. Successful smoke jobs will not be rerun to pick up the retry fix. Automation stays PAUSED.
 
-
 ### 2026-10-17 19:30 UTC — four formal training runs submitted
 
 The operator explicitly requested formal submission after the complete original smoke passed. The four original GPU smoke completions, four judge completions and 100 pinned public artifacts were rechecked; the four PORTAL inputs retain their original size/mtime and worker-side full-byte copy checks. No previous GPU smoke, judge, assembly or PORTAL job was rerun.
 
-| Arm | Seed | Merlin job | Arnold trial | Native state at observation |
-| --- | --- | --- | --- | --- |
-| n2a | 42 | `694d7e1735ffd9ec` | 303762658 | queued (3) |
-| n2a | 43 | `2322eab431dde1a4` | 303762660 | queued (3) |
-| n2b | 42 | `fda3f9d49dc55b98` | 303762662 | queued (3) |
-| n2b | 43 | `5f7d1ede0349b013` | 303762665 | queued (3) |
+| Arm | Seed | Merlin job          | Arnold trial | Native state at observation |
+| --- | ---- | ------------------- | ------------ | --------------------------- |
+| n2a | 42   | `694d7e1735ffd9ec`  | 303762658    | queued (3)                  |
+| n2a | 43   | `2322eab431dde1a4`  | 303762660    | queued (3)                  |
+| n2b | 42   | `fda3f9d49dc55b98`  | 303762662    | queued (3)                  |
+| n2b | 43   | `5f7d1edge0349b013` | 303762665    | queued (3)                  |
 
 Each run retains the approved 4-H100/32-CPU/512000-MiB/one-worker shape, 2,000-step horizon, GA 2, 8,000 tokens/rank, connector-only LR 1e-3, frozen language model and visual source, same-seed PORTAL input and fresh seed sample order. The complete pinned NAS dataset is staged and verified on worker-local disk; checkpoint milestones remain 500/1,000/final 2,000, with no optimizer return. The native manifest retains the established Merlin `Evaluation` routing enum used by the prior formal campaign; the command is full training. This submission does not start duplicate automatic evaluation. Original milestone/final evaluation and model return remain subsequent work.
 
@@ -339,17 +337,16 @@ Evidence and byte-verified public originals: `setup/evidence/formal-submit-20261
 
 Historical completed frontmatter jobs moved out of the active list: `1397f86707a79cf7`, `8efeda9a63621076`, `bfea825507639044`, `294be1f1ff195d87` (smoke judges); `a9f5e07b7d7dc93a`, `3cbd6e03ec11fa2c`, `f4a601b43cc2fd82`, `b135ba161642cf82` (PORTAL); `ec7e6722b31099e4`, `79b2a5542ae1edcf` (assembly). Their original records above remain historical; never query or invoke them again.
 
-
 ### 2026-10-18 05:22 UTC — all four formal training runs passed
 
 All four original formal jobs now have successful worker completions: `passed/completed`, exit 0 and child exit 0. They have been removed from active monitoring and must never be resubmitted or queried natively again. The original source is `ec41e527eb0ef7a3324b46559b97360b02f16bba`, with approved PR51 core `579e71c75ebfce3601e2cf2353458844e201b165` unchanged.
 
-| Run | Completed (UTC) | Final step | Final logged loss | Final logged gradient norm |
-| --- | --- | --- | --- | --- |
-| n2a-s42 | 2026-10-17 21:25:47 | 2000 | 1.3011581 | 0.0949665 |
-| n2a-s43 | 2026-10-17 21:26:16 | 2000 | 1.2614956 | 0.1018586 |
-| n2b-s42 | 2026-10-17 22:09:13 | 2000 | 1.4638300 | 0.1247298 |
-| n2b-s43 | 2026-10-17 22:18:45 | 2000 | 1.4263359 | 0.1429399 |
+| Run     | Completed (UTC)     | Final step | Final logged loss | Final logged gradient norm |
+| ------- | ------------------- | ---------- | ----------------- | -------------------------- |
+| n2a-s42 | 2026-10-17 21:25:47 | 2000       | 1.3011581         | 0.0949665                  |
+| n2a-s43 | 2026-10-17 21:26:16 | 2000       | 1.2614956         | 0.1018586                  |
+| n2b-s42 | 2026-10-17 22:09:13 | 2000       | 1.4638300         | 0.1247298                  |
+| n2b-s43 | 2026-10-17 22:18:45 | 2000       | 1.4263359         | 0.1429399                  |
 
 The 104 public worker/checkpoint/training-state originals were transferred via SSH and checked byte-for-byte against SHA256 (3,173,771 stored bytes, larger JSON files as lossless gzip). Independent checks confirm the original four-GPU/2,000-step/GA2/8,000-token plan, connector-only LR 1e-3, same-seed original PORTAL weights, 2,116 verified dataset files, fp32 master parameters and bf16 autocast. All 12 checkpoints at 500/1,000/2,000 have correct step/world markers and ordered finite loss/gradient history. Full model hashes are from the original successful workers and are pinned with current size/mtime; no login-node model rehash was performed. Optimizer, scheduler, RNG and Energon state presence is verified; their full bytes were not hashed or returned.
 
@@ -357,11 +354,10 @@ Evidence: `setup/evidence/formal-complete-20261018-a01/{validation,retained-orig
 
 Prepared the original 16 one-H100/8-CPU/128000-MiB GPU evaluation jobs, each with a distinct create-only output and no automatic retry: eight ReCap-256 milestone evaluations at 500/1,000, four final COCO-1000 plus ReCap-256 score jobs, and four final CAPEval caption jobs (300 images, greedy MATH SDPA, cap 2,048). Milestones follow this PR's explicit ReCap-only specification: an experiment-local copy of the original launcher omits only its milestone COCO invocation. Final scores and captions use the unchanged original core launcher. All checkpoint/model identities, successful training parents and the original benchmark manifest are pinned. No old controller is invoked, no training is repeated, and no judge API call is made by this submission. Original three-pass judges follow verified final captions; summary/collection, statistics, W&B closeout and model return remain pending. Automation remains PAUSED.
 
-
 At 2026-10-18 05:30–05:31 UTC (13:30–13:31 Singapore), the new evaluation controller was invoked once and all 16 actual submissions returned exit 0. The controller is terminal and consumed, including `--validate`; never invoke it again or poll a controller PID. Immutable launch source: `d9fcc6cd4771aa5504719c21a6085006be73850d`, clone `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-eval-20261018-a01`. Source/core/input/manifest checks passed on that clean frozen clone before invocation. Actual public submission receipts, external one-shot marker and controller completion were SSH-transferred and SHA-verified in `setup/evidence/formal-eval-submit-20261018-a01/`.
 
-| Run | ReCap CP500 | ReCap CP1000 | Final scores | Final captions |
-| --- | --- | --- | --- | --- |
+| Run     | ReCap CP500        | ReCap CP1000       | Final scores       | Final captions     |
+| ------- | ------------------ | ------------------ | ------------------ | ------------------ |
 | n2a-s42 | `1775d3b16f68c5a8` | `de13ce75a14a7a83` | `6776ff953400a494` | `56c170228de6bded` |
 | n2a-s43 | `213557aed8ed51a7` | `16751b682cdedc43` | `45b04e1aba308ee2` | `c50cff6dd316a786` |
 | n2b-s42 | `a3ad0c277f6ee76b` | `73d358a1705a4f70` | `9855a73135c218e4` | `97ef3255050b3160` |
