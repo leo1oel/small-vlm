@@ -6,20 +6,24 @@ rev = "v6.0.0"
 hooks = [
     # experiments/<id>/results/ holds evaluation outputs that `devtools/experiments.py
     # collect` copies byte for byte (model captions, judge verdicts) under its own size
-    # caps; no hook may rewrite them, so every fixer and the 500 KB file gate skip them.
-    { id = "trailing-whitespace", exclude = "^experiments/[^/]+/results/" },
-    { id = "check-added-large-files", exclude = "^experiments/[^/]+/results/" },
+    # caps; no hook may rewrite them, so every fixer and the 500 KB file gate skip them,
+    # and so does check-json, since raw outputs may hold Python's NaN and Infinity.
+    # experiments/<id>/setup/ holds an external runner's verbatim setup record (scripts,
+    # notes and evidence receipts that pin the sha256 of those files), so it gets the
+    # same treatment.
+    { id = "trailing-whitespace", exclude = "^experiments/[^/]+/(results|setup)/" },
+    { id = "check-added-large-files", exclude = "^experiments/[^/]+/(results|setup)/" },
     { id = "check-case-conflict" },
     # neo_report/ holds generated research result dumps (minified JSON with no
     # trailing newline); exempt from the newline fixer like the JSON/markdown
     # formatters below, so the dir is not reformatted on every run.
-    { id = "end-of-file-fixer", exclude = "^(neo_report/|experiments/[^/]+/results/)" },
+    { id = "end-of-file-fixer", exclude = "^(neo_report/|experiments/[^/]+/(results|setup)/)" },
     { id = "fix-byte-order-marker" },
-    { id = "check-json" },
+    { id = "check-json", exclude = "^experiments/[^/]+/(results|setup)/" },
     { id = "check-toml" },
     { id = "check-yaml" },
     { id = "check-xml" },
-    { id = "mixed-line-ending", exclude = "^experiments/[^/]+/results/" },
+    { id = "mixed-line-ending", exclude = "^experiments/[^/]+/(results|setup)/" },
     { id = "check-symlinks" },
     { id = "check-merge-conflict" },
     { id = "detect-private-key" },
@@ -33,7 +37,7 @@ hooks = [
             "--autofix",
             "--no-sort-keys"
         ],
-        exclude = "^(neo_report/|experiments/[^/]+/results/)"
+        exclude = "^(neo_report/|experiments/[^/]+/(results|setup)/)"
     }
 ]
 
@@ -41,17 +45,18 @@ hooks = [
 repo = "https://github.com/crate-ci/typos"
 rev = "v1.43.3"
 hooks = [
-    { id = "typos", exclude = "^experiments/[^/]+/results/" }
+    { id = "typos", exclude = "^experiments/[^/]+/(results|setup)/" }
 ]
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
 rev = "v0.15.0"
 hooks = [
-    { id = "ruff-format" },
+    { id = "ruff-format", exclude = "^experiments/[^/]+/setup/" },
     {
         id = "ruff",
-        args = ["--fix"]
+        args = ["--fix"],
+        exclude = "^experiments/[^/]+/setup/"
     }
 ]
 
@@ -76,7 +81,7 @@ hooks = [
         # experiments/README.md carries the registry table that
         # `devtools/experiments.py render` generates and tests/test_experiments_registry.py
         # pins byte-for-byte; mdformat's column padding would make it stale.
-        exclude = "^(docs/superpowers/|neo_report/|experiments/README\\.md$|experiments/[^/]+/results/)",
+        exclude = "^(docs/superpowers/|neo_report/|experiments/README\\.md$|experiments/[^/]+/(results|setup)/)",
         additional_dependencies = [
             "mdformat-gfm",
             "mdformat-black",
@@ -103,7 +108,7 @@ hooks = [
     # neo_report/ holds committed snapshots of internal analysis reports (templated,
     # repeated per-metric section headings); like docs/superpowers/ these are generated
     # working documents, not hand-maintained prose, so they are not markdownlint-gated.
-    { id = "markdownlint-fix", exclude = "^(docs/superpowers/|neo_report/|experiments/[^/]+/results/)" }
+    { id = "markdownlint-fix", exclude = "^(docs/superpowers/|neo_report/|experiments/[^/]+/(results|setup)/)" }
 ]
 
 [[repos]]
@@ -116,6 +121,6 @@ hooks = [
             "yaml",
             "toml"
         ],
-        exclude = "^experiments/[^/]+/results/"
+        exclude = "^experiments/[^/]+/(results|setup)/"
     }
 ]

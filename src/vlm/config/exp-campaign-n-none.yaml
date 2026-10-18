@@ -1,0 +1,10 @@
+defaults:
+  - exp-campaign-caption
+  - override model: qwen3-0.6b-native-arm-e-text-init
+  - _self_
+
+# E1.1 N-none: inside the backbone, no visual prior. ARM-E architecture (image rows
+# use their own Q/K/V/O, shared FFN and norms) with the visual Q/K/V/O copied from
+# the language weights, a fresh linear patch stem, no Stage-1.
+trainer:
+  run_name: campaign-n-none

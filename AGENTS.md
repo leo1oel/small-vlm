@@ -38,7 +38,7 @@ Anything that spends more than a smoke test of GPU time is an experiment with on
 1. **Run the approved commit.**
     Launch only experiments whose runner is you: the issue's `runner:` label, where no label means `tillicum` (docs/experiment-workflow.md#runners).
     `sync` records the approved PR head as `commit:`; launch from a checkout at that commit with `REPO=$PWD sbatch ...`, list the job ids, and run `sync` again.
-    After approval only `experiments/<id>/` may change; a code change needs a new approval.
+    After approval only `experiments/<id>/` (and an external runner's own cluster profile) may change; a code change needs a new approval.
 1. **Report.**
     When `sync` moves the spec to `results`, evaluate, fill `result:` and the Results section (figures in `experiments/<id>/figures/`, large outputs stay on scratch), run `sync` to post the result to the issue, and ask for review.
 

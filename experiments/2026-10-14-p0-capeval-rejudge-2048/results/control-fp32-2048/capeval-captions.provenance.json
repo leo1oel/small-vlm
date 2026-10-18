@@ -1,0 +1,41 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/precision-controls-20261006/control/fp32/full/checkpoint-22667",
+  "files": {
+    "config.json": [
+      15935,
+      1791497532543779000
+    ],
+    "generation_config.json": [
+      188,
+      1791497532544201774
+    ],
+    "model.safetensors": [
+      3094404664,
+      1791497534209572560
+    ],
+    "preprocessor_config.json": [
+      341,
+      1791497534294272561
+    ],
+    "processor_config.json": [
+      437,
+      1791497534293842418
+    ],
+    "tokenizer.json": [
+      11422650,
+      1791497534290964623
+    ],
+    "tokenizer_config.json": [
+      754,
+      1791497534235295939
+    ],
+    "trainer_state.json": [
+      17639217,
+      1791497537391410424
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048
+  }
+}

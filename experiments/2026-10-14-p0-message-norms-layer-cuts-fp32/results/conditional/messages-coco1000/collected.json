@@ -1,0 +1,19 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-message-norms-layer-cuts-fp32/messages-coco1000/conditional",
+  "host": "tillicum-login01",
+  "collected": "2026-10-15T05:18:09+00:00",
+  "files": {
+    "env-freeze-361986.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-361986.txt": {
+      "sha256": "ec9a3815fe63c7b3143443b13f89782f79f6512eee00a0df80c90be9955eeb58",
+      "bytes": 189
+    },
+    "geometry.json": {
+      "sha256": "b44a86088f884f4f9dd4f41ad186e22e94e6e92710e9d5c05ef25e2c5f38e379",
+      "bytes": 61473
+    }
+  }
+}

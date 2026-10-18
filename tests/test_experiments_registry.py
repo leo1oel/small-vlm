@@ -275,6 +275,21 @@ def test_collect_keeps_small_results_and_never_checkpoints(tmp_path):
     assert experiments.check(root) == []
 
 
+def test_collect_keeps_a_judge_pass_as_its_compact_verdicts(tmp_path):
+    root = _tree(tmp_path, {"2026-10-11-a": _spec_text("2026-10-11-a")})
+    source = _eval_dir(tmp_path)
+    for k in (1, 2, 3):
+        judge = source / "judge" / f"pass-{k}"
+        judge.mkdir()
+        (judge / "evaluate.jsonl").write_text('{"reasoning": "long"}\n' * 40000)
+        (judge / "verdicts.jsonl").write_text('{"verdicts": "yyn"}\n')
+    written = experiments.collect(root, "2026-10-11-a", "control", source)
+    names = {Path(w).name for w in written}
+    assert "verdicts.jsonl" in names
+    assert sum(w.endswith("pass-1/verdicts.jsonl") for w in written) == 1
+    assert not any("pass-" in w and "evaluate" in w for w in written)
+
+
 def test_collect_refuses_files_and_experiments_over_the_caps(tmp_path, monkeypatch):
     root = _tree(tmp_path, {"2026-10-11-a": _spec_text("2026-10-11-a")})
     source = _eval_dir(tmp_path)

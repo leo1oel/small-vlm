@@ -1,0 +1,56 @@
+# Prepared only: no GPU runtime archive, packages or model files are installed.
+caption: small_vlm_seed_egress_a01
+namespace: /user/choiszt.liu
+jobType: Evaluation
+isContainTiktokData: "no"
+complianceUserFilledInData:
+  enforcementServiceUserFilledInData:
+    trainingFramework: pytorch
+    isNotSupportedFileType: NOT_SUPPORT
+jobDefVersion:
+  name: small_vlm_seed_egress_a01
+  entrypointMode: FULL_SCRIPT
+  lazyDownloadCode: true
+  imageMeta:
+    imageSource: url
+    imageUrl: aliyun-va-hub.byted.org/base/devbox.pytorch2:8697e2e48a19ad3a776df5b94fcf00a9
+    imageVid: d8vk90s7ebmldi46dnm0
+  resource:
+    backend: ARNOLD
+    arnoldConfig:
+      clusterId: 4
+      clusterName: cloudnative-maliva
+      groupIds: [430]
+      keepMins: 0
+      preemptible: false
+      roles:
+        - name: worker
+          num: 1
+          gpu: 1
+          gpuv: H100-SXM-80GB
+          cpu: 8
+          memory: 65536
+          ports: 10
+          queueName: compute-590-aliyun.va-cloudnative-aiazure2-azure.test-guarantee
+          schedulingOptions: '{"__PLATFORM_preemptible":false}'
+      bytenasVolumes:
+        - name: tiktok-mm-5
+          accessMode: RW
+          roles: [worker]
+          subPath: /
+jobRunParams:
+  entrypointFullScript: |
+    set -euo pipefail
+    exec timeout --signal=TERM --kill-after=20s 660s bash /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-egress-a01/experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_egress.sh
+  envsList:
+    MERLIN_JOB_INSTANCE_TYPE: Evaluation
+    ML_FRAMEWORK: pytorch
+    STORAGE_TYPE: ByteNAS
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    REPO: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-egress-a01
+    VLM_CLUSTER: merlin
+    VLM_RUNNER: seed
+    VLM_SCRATCH: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed
+    VLM_EGRESS_ATTEMPT: egress-a01
+    VLM_OP: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/op-2.41.0
+    VLM_OP_TOKEN_FILE: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/private/runners-token

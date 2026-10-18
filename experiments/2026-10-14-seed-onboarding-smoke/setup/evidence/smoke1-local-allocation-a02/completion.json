@@ -1,0 +1,17 @@
+{
+  "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "artifact_sha256": {
+    "accepted-continuation.json": "3905f21f6b768f5bb5287f6d0154bff0d4017a4b15e5135500a52631a33b22a7",
+    "hardware-guard.json": "5b246071879f2227816d6c23fb8d62a6856f8c3124863445d6a758d48b26df18",
+    "precheck-ready.json": "fc9d3d6989961501780f0a20ca82972a0a00fbc7b757f354236258ea8ccf6ef1",
+    "start.json": "b9ff0ed8aa06438efb0f38856f237a95395ac85cf146a10e0c5b50ae34890811"
+  },
+  "attempt": "smoke1-local-allocation-a02",
+  "ended_at_utc": "2026-10-15T16:49:42Z",
+  "exit_code": 0,
+  "job_id": "4d8253a5de242374",
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-smoke1-allocation/v1",
+  "started_at_utc": "2026-10-15T14:48:48Z",
+  "status": "passed"
+}

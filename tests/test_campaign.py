@@ -1,0 +1,333 @@
+"""The campaign launcher (devtools/campaign.py): every arm composes at every size it
+names, the 64k-token slice contract holds, comparisons refuse mismatched slices, and
+the WSD ladder branches from the right steps."""
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+import campaign
+import pytest
+from hydra import compose, initialize_config_dir
+from omegaconf import OmegaConf
+
+from vlm.vlm import CONFIG_PATH
+
+DEVTOOLS = Path(__file__).resolve().parents[1] / "devtools"
+
+
+@pytest.fixture(autouse=True)
+def profile(monkeypatch, tmp_path):
+    monkeypatch.setenv("VLM_RUNS_ROOT", str(tmp_path / "runs"))
+    monkeypatch.setenv("VLM_CHECKPOINTS", str(tmp_path / "checkpoints"))
+    monkeypatch.setenv("VLM_EXPERIMENT", "2026-10-14-test")
+    monkeypatch.setenv("VLM_CLUSTER", "testcluster")
+    monkeypatch.delenv("VLM_RECAP558K_WDS", raising=False)
+
+
+def _args(arm, size="0.6b", **kwargs):
+    values = dict(
+        arm=arm,
+        size=size,
+        seed=42,
+        schedule="cosine",
+        mode="full",
+        root=None,
+        stage1=None,
+        teacher=None,
+        init_state=None,
+        steps=None,
+        max_steps=None,
+        overrides=[],
+    )
+    values.update(kwargs)
+    return argparse.Namespace(**values)
+
+
+def _inputs(arm, size):
+    extra = {}
+    if campaign.ARMS[arm].teacher_keys:
+        extra["teacher"] = "/ckpt/x-sig/checkpoint-22667"
+    if campaign.ARMS[arm].init_state:
+        extra["init_state"] = "/init/state.safetensors"
+    if campaign.ARMS[arm].stage1 and size in ("4b", "8b"):
+        extra["stage1"] = f"/ckpt/s1-{size}/checkpoint-12520"
+    return extra
+
+
+def _compose(plan):
+    overrides = [o for o in plan.overrides if not o.startswith("hydra.")]
+    with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
+        return compose(config_name=plan.config, overrides=overrides)
+
+
+CASES = [(arm.name, size) for arm in campaign.ARMS.values() for size in arm.sizes]
+
+
+@pytest.mark.parametrize("arm,size", CASES)
+def test_every_arm_composes_at_every_size(arm, size):
+    spec = campaign.ARMS[arm]
+    gpus = campaign.SIZES[size].stage1_gpus if spec.kind == "stage1" else campaign.SIZES[size].gpus
+    plan = campaign.make_plan(_args(arm, size, **_inputs(arm, size)), gpus, min(gpus, 8))
+    cfg = _compose(plan)
+    OmegaConf.to_container(cfg, resolve=True, throw_on_missing=True)
+    hf_name = campaign.SIZES[size].hf_name
+    assert cfg.model.language_model.hf_name == hf_name
+    assert cfg.trainer.output_dir == plan.out and cfg.trainer.seed == 42
+    if spec.kind == "stage1":
+        assert cfg.trainer.teacher_compute == "fp32"
+        global_batch = (
+            gpus * cfg.trainer.per_device_train_batch_size * cfg.trainer.gradient_accumulation_steps
+        )
+        assert global_batch == 1024
+        assert cfg.model.visual_distill.num_source_layers == campaign.SIZES[size].layers
+        return
+    # Section 5.1: 64k tokens per step, fp32 teacher compute, no read token, EOS terminal,
+    # LR 2e-5 everywhere unless the arm varies it, AdamW 0.9/0.999, WD 0, clip 1.0.
+    tokens = gpus * cfg.trainer.gradient_accumulation_steps * cfg.dataset.batch_token_budget
+    assert tokens == campaign.TOKENS_PER_STEP
+    assert cfg.trainer.deepspeed == campaign.SIZES[size].deepspeed
+    assert cfg.trainer.teacher_compute == "fp32" and cfg.trainer.bf16
+    assert not cfg.model.language_model.plain_caption_read_token
+    assert cfg.model.language_model.plain_caption_terminal == "eos"
+    assert cfg.trainer.adam_beta1 == 0.9 and cfg.trainer.max_grad_norm == 1.0
+    assert cfg.trainer.adam_beta2 == (0.95 if arm == "n5-beta2" else 0.999)
+    assert set(cfg.trainer.weight_decay.values()) == {0.0}
+    if not arm.startswith(("d27-", "n2")):
+        assert set(cfg.trainer.learning_rate.values()) - {None} == {2e-5}
+    assert cfg.dataset.stream_seed_offset == 0
+    assert cfg.trainer.max_steps == plan.max_steps
+    # Every native front end: 16-px NaFlex patches, at most 256 per image, no LayerNorm stem.
+    if cfg.model.visual_encoder.hf_name is None:
+        assert cfg.model.connector.type == "vision_distill_patch"
+        assert cfg.model.visual_encoder.patch_size == 16
+        assert cfg.model.visual_encoder.max_soft_tokens == 256
+        assert cfg.model.visual_encoder.pooling_kernel_size == 1
+        if not arm.startswith("n9-causal"):
+            assert cfg.model.cross_modal_mask.mode == "image_encoder"
+            assert list(cfg.model.cross_modal_mask.window) == [1, campaign.SIZES[size].layers]
+        if cfg.model.vision_distill_transplant.enabled:
+            assert cfg.model.vision_distill_transplant.num_layers == campaign.SIZES[size].layers
+    else:
+        assert cfg.model.visual_encoder.hf_name == "google/siglip2-so400m-patch16-naflex"
+        assert cfg.trainer.attn_implementation == "sdpa"
+
+
+def test_slices_carry_64k_tokens_and_zero2_from_4b():
+    for size in campaign.SIZES.values():
+        assert size.gpus * size.grad_accum * size.token_budget == 64_000
+        assert (size.deepspeed == "zero2.json") == (size.name in {"4b", "8b"})
+    assert [campaign.SIZES[s].gpus for s in ("0.6b", "1.7b", "4b", "8b")] == [4, 8, 16, 16]
+
+
+def test_full_runs_refuse_another_slice_but_smoke_takes_any():
+    with pytest.raises(SystemExit, match="needs the 4-GPU slice"):
+        campaign.make_plan(_args("n-none"), 8, 8)
+    plan = campaign.make_plan(_args("n-none", mode="smoke"), 1, 1)
+    assert plan.segment_steps == 4 and plan.out.endswith("cosine-smoke")
+    assert "trainer.milestone_save_steps=[]" in plan.overrides
+    assert sum(o.startswith("trainer.milestone_save_steps=") for o in plan.overrides) == 1
+
+
+def test_a_campaign_root_holds_one_slice_per_size(tmp_path):
+    plan = campaign.make_plan(_args("n-none"), 4, 4)
+    root = campaign.campaign_root(plan)
+    campaign.check_slice(root, plan, "tillicum")
+    campaign.check_slice(root, campaign.make_plan(_args("x-sig", seed=43), 4, 4), "tillicum")
+    with pytest.raises(SystemExit, match="slice differs"):
+        campaign.check_slice(root, plan, "seed")  # another cluster
+    record = json.loads((root / "slices/0.6b.json").read_text())
+    assert record["gpus"] == 4 and record["grad_accum"] == 2 and record["token_budget"] == 8000
+
+
+def test_seeds_change_the_sample_order_and_seed_42_keeps_it():
+    assert "dataset.stream_seed_offset=0" in campaign.make_plan(_args("n-none"), 4, 4).overrides
+    assert (
+        "dataset.stream_seed_offset=1"
+        in campaign.make_plan(_args("n-none", seed=43), 4, 4).overrides
+    )
+
+
+def test_inputs_are_required_where_the_arm_reads_them():
+    with pytest.raises(SystemExit, match="needs --stage1"):
+        campaign.make_plan(_args("n-dist", "4b"), 16, 8)
+    with pytest.raises(SystemExit, match="needs --teacher"):
+        campaign.make_plan(_args("d26-logit-kd"), 4, 4)
+    with pytest.raises(SystemExit, match="needs --init-state"):
+        campaign.make_plan(_args("pt1-x-sig"), 4, 4)
+    with pytest.raises(SystemExit, match="reads no Stage-1"):
+        campaign.make_plan(_args("x-sig", stage1="/x"), 4, 4)
+    with pytest.raises(SystemExit, match="defined for sizes"):
+        campaign.make_plan(_args("d28-avr", "1.7b"), 8, 8)
+    plan = campaign.make_plan(_args("n-dist"), 4, 4)
+    assert any(o.endswith("arm-e-attn-copy/checkpoint-12520") for o in plan.overrides)
+
+
+def test_wsd_ladder_branches_from_the_main_runs_stable_phase():
+    main = campaign.make_plan(_args("x-sig", schedule="wsd"), 4, 4)
+    assert main.max_steps == 90668
+    milestones = next(o for o in main.overrides if o.startswith("trainer.milestone_save_steps="))
+    for rung, total in campaign.LADDER.items():
+        if rung != "5.3m":
+            branch = campaign.make_plan(_args("x-sig", schedule=f"wsd-{rung}"), 4, 4)
+            start = total - round(0.2 * total)
+            assert branch.max_steps == total
+            assert (
+                f"trainer.branch_from_checkpoint={Path(main.out)}/checkpoint-{start}"
+                in branch.overrides
+            )
+            assert f",{start}," in milestones or milestones.endswith(f",{start}]")
+            cfg = _compose(branch)
+            assert cfg.trainer.lr_scheduler_type == "warmup_stable_decay"
+            assert cfg.trainer.lr_scheduler_kwargs.num_decay_steps == total - start
+            assert cfg.trainer.warmup_steps == 680
+    assert campaign.branch_step(850) == 680  # the 0.05M branch starts as warmup ends
+
+
+def test_wsd_schedule_holds_then_decays_linearly():
+    import torch
+    from transformers.optimization import get_scheduler
+
+    for total in (850, 5667):
+        optimizer = torch.optim.SGD([torch.nn.Parameter(torch.zeros(1))], lr=2e-5)
+        scheduler = get_scheduler(
+            "warmup_stable_decay",
+            optimizer,
+            num_warmup_steps=680,
+            num_training_steps=total,
+            scheduler_specific_kwargs={
+                "num_decay_steps": round(0.2 * total),
+                "decay_type": "linear",
+            },
+        )
+        lrs = []
+        for _ in range(total):
+            lrs.append(optimizer.param_groups[0]["lr"])
+            optimizer.step()
+            scheduler.step()
+        start = total - round(0.2 * total)
+        assert lrs[start] == pytest.approx(2e-5)
+        assert lrs[-1] < 2e-5 * (2 / round(0.2 * total) + 1e-9)
+
+
+def test_plan_shell_round_trips_through_bash(tmp_path):
+    plan = campaign.make_plan(_args("d27-n-dist-vlr3", overrides=["trainer.logging_steps=5"]), 4, 4)
+    script = plan.shell() + 'printf "%s\\n" "$CAMPAIGN_CONFIG" "${CAMPAIGN_OVERRIDES[@]}"'
+    lines = subprocess.run(
+        ["bash", "-c", script], capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    assert lines[0] == "exp-campaign-n-dist" and lines[1:] == plan.overrides
+    assert "trainer.logging_steps=5" in lines
+
+
+def test_bench_summary_reports_median_step_time_and_projections(tmp_path):
+    run = tmp_path / "bench"
+    checkpoint = run / "checkpoint-150"
+    checkpoint.mkdir(parents=True)
+    history = [
+        {
+            "step": step,
+            "loss": 2.0,
+            "step_time_s": 0.5 if step > 20 else 9.0,
+            "num_input_tokens_seen": 34_000 * step,
+            "samples_seen": 58 * step,
+            "peak_memory_allocated_gib": 40.0,
+        }
+        for step in range(1, 151)
+    ]
+    (checkpoint / "trainer_state.json").write_text(json.dumps({"log_history": history}))
+    (run / "campaign-plan-1.json").write_text(
+        json.dumps({"arm": "n-none", "size": "0.6b", "world": 4})
+    )
+    summary = campaign.bench_summary(run)
+    assert summary["median_step_time_s"] == 0.5
+    assert summary["tokens_per_step"] == 34_000 and summary["samples_per_step"] == 58
+    assert summary["gpu_hours_per_22667_steps"] == round(22667 * 0.5 / 3600 * 4, 1)
+    assert json.loads((run / "bench.json").read_text()) == summary
+
+
+def test_submit_hands_the_slice_to_submit_sh(capsys):
+    assert campaign.main(["submit", "x-sig", "--size", "4b", "--seed", "43", "--dry-run"]) == 0
+    line = capsys.readouterr().out
+    assert "devtools/submit.sh slice --nodes=2 --ntasks-per-node=1 --gpus-per-node=" in line
+    assert "devtools/train_campaign.slurm x-sig --size 4b --seed 43" in line
+    assert (
+        campaign.main(
+            [
+                "submit",
+                "n-none",
+                "--size",
+                "0.6b",
+                "--mode",
+                "smoke",
+                "--gpus",
+                "1",
+                "--sbatch=--qos=debug",
+                "--dry-run",
+                "--",
+                "trainer.logging_steps=2",
+            ]
+        )
+        == 0
+    )
+    line = capsys.readouterr().out
+    assert (
+        "--nodes=1" in line
+        and "--qos=debug" in line
+        and line.strip().endswith("-- trainer.logging_steps=2")
+    )
+
+
+def test_submit_sh_slice_shape_keeps_only_the_account_partition_and_qos(tmp_path):
+    (tmp_path / "sbatch").write_text('#!/bin/sh\necho "$@"\n')
+    (tmp_path / "sbatch").chmod(0o755)
+    result = subprocess.run(
+        ["bash", str(DEVTOOLS / "submit.sh"), "slice", "--nodes=2", "x.slurm"],
+        env={
+            "PATH": f"{tmp_path}:/usr/bin:/bin",
+            "VLM_RUNS_ROOT": str(tmp_path),
+            "VLM_SBATCH_TRAIN": "--account=a --qos=q --partition=p --gpus=h200:4 --cpus-per-task=32 --mem=500G",
+        },
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.split()[:4] == [
+        "--account=a",
+        "--qos=q",
+        "--partition=p",
+        f"--output={tmp_path}/logs/%x-%j.out",
+    ]
+    assert "--gpus=h200:4" not in result.stdout and "--mem=500G" not in result.stdout
+
+
+def test_a_full_run_chains_tier_a_evaluation_after_training(capsys):
+    assert (
+        campaign.main(["submit", "n-dist", "--size", "0.6b", "--eval-milestones", "--dry-run"]) == 0
+    )
+    lines = capsys.readouterr().out.splitlines()
+    run = "n-dist-0p6b-s42-cosine"
+    final = [line for line in lines if "eval_tier_a.sh" in line and "--milestone" not in line]
+    assert len(final) == 1 and f"/{run}" not in final[0].split()[1]
+    assert final[0].split()[1].endswith("n-dist/0.6b/s42/cosine/checkpoint-22667")
+    assert f"eval/{run} --name 2026-10-14-test-{run} --after" in final[0]
+    milestones = [line for line in lines if "--milestone" in line]
+    assert [line.split()[1].rsplit("-", 1)[1] for line in milestones] == [
+        "1000",
+        "2500",
+        "5000",
+        "10000",
+    ]
+    assert campaign.main(["submit", "n-dist", "--size", "0.6b", "--no-eval", "--dry-run"]) == 0
+    assert "eval_tier_a.sh" not in capsys.readouterr().out
+
+
+def test_recap_558k_arms_stream_the_staged_copy_by_default(monkeypatch):
+    plan = campaign.make_plan(_args("pt3-x-sig", max_steps=954), 4, 4)
+    assert "dataset.wds_path=yiming/llava-recap-558k" in plan.overrides and plan.max_steps == 954
+    monkeypatch.setenv("VLM_RECAP558K_WDS", "/data/llava-recap-558k")
+    assert (
+        "dataset.wds_path=/data/llava-recap-558k"
+        in campaign.make_plan(_args("pt3-x-sig"), 4, 4).overrides
+    )

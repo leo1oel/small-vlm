@@ -1,0 +1,10 @@
+defaults:
+  - exp-campaign-caption
+  - override model: qwen3-0.6b-siglip2-naflex
+  - _self_
+
+# E1.1 X-sig: external tower, pretrained SigLIP2 prior. SigLIP2-so400m-patch16-naflex
+# (trainable) plus an MLP connector into an ordinary Qwen3 reader.
+trainer:
+  attn_implementation: sdpa
+  run_name: campaign-x-sig

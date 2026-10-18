@@ -1,0 +1,73 @@
+{
+  "finished_at": "2026-10-16T03:39:40.188902+00:00",
+  "mirror_verified": false,
+  "probe_bytes": 52,
+  "probe_sha256": "42544c27d07b889d707e61ac2945556a7b254b6584a7d216f06f4864f3d352af",
+  "probe_uri": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/.seed-recovery-check-20261016T033938Z",
+  "receipt_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hdfs-recovery-check-20261016T033938Z",
+  "status": "read_write_verified",
+  "steps": [
+    {
+      "command": [
+        "/opt/tiger/arnold/hdfs_client/hdfs",
+        "dfs",
+        "-ls",
+        "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets"
+      ],
+      "diagnostic_lines": [],
+      "elapsed_seconds": 0.379,
+      "exit_code": 0,
+      "label": "namespace_read",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0b37be284e933e9bf4c447671f75b3063a16c273ce81c905039da5a3a652251f",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/opt/tiger/arnold/hdfs_client/hdfs",
+        "dfs",
+        "-mkdir",
+        "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/.seed-recovery-check-20261016T033938Z"
+      ],
+      "diagnostic_lines": [],
+      "elapsed_seconds": 0.377,
+      "exit_code": 0,
+      "label": "probe_mkdir",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/opt/tiger/arnold/hdfs_client/hdfs",
+        "dfs",
+        "-put",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hdfs-recovery-check-20261016T033938Z/probe.txt",
+        "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/.seed-recovery-check-20261016T033938Z/probe.txt"
+      ],
+      "diagnostic_lines": [],
+      "elapsed_seconds": 0.578,
+      "exit_code": 0,
+      "label": "probe_put",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/opt/tiger/arnold/hdfs_client/hdfs",
+        "dfs",
+        "-cat",
+        "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/.seed-recovery-check-20261016T033938Z/probe.txt"
+      ],
+      "diagnostic_lines": [],
+      "elapsed_seconds": 0.378,
+      "exit_code": 0,
+      "label": "probe_readback",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "42544c27d07b889d707e61ac2945556a7b254b6584a7d216f06f4864f3d352af",
+      "timed_out": false
+    }
+  ],
+  "training_submitted": false
+}

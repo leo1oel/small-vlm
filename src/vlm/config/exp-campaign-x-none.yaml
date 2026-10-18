@@ -1,0 +1,11 @@
+defaults:
+  - exp-campaign-caption
+  - override model: qwen3-0.6b-arm-e-encoder-text-init
+  - _self_
+
+# E1.1 X-none: external tower, no visual prior. The ARM-E student architecture as a
+# separate trainable tower initialized like N-none (language-weight copies, fresh
+# stem), then an MLP connector into an ordinary Qwen3 reader.
+trainer:
+  attn_implementation: sdpa
+  run_name: campaign-x-none

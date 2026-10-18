@@ -9,10 +9,13 @@ cluster profile expects them, with their Tillicum layout:
   $VLM_COCO1000/manifest.json, $VLM_COCO1000/images/*.jpg
 
 The default fetches the current Stage-2 inputs: the ARM-E attention-copy Stage-1
-checkpoint (`checkpoint`) and COCO-1000 (`coco1000`). `--only` picks other sets and may
+checkpoint (`checkpoint`), COCO-1000 (`coco1000`), and ReCap-256 (`recap256`, tier A's
+image-use set) into $VLM_BENCHMARKS/evalset-recap256, each file checked against the
+pinned sha256sums.json uploaded with it. `--only` picks other sets and may
 be repeated; each distillation recipe names the checkpoints its config reads
 (`visual-effect`, `visual-credit`, `reverse-native`, `final-token-kd`, `kv-interface`),
-and `distill` fetches all of them.
+`distill` fetches all of them, and `phase0` fetches the finished fp32-era caption
+checkpoints the campaign's Phase-0 analyses read.
 
 Every file is checked against a pinned sha256 (the checkpoint files and manifest.json
 here, each image against manifest.json) before it is moved into place, so a run never
@@ -23,7 +26,11 @@ skipped. Files download one at a time.
 $VLM_DATASETS/encoder-recap-clean-v1, for clusters whose network cannot stream it fast
 enough (docs/clusters/data.md): the files the loader reads, each tar checked against the
 sha256 its shard manifest records, pipeline-state.json against a pinned sha256, and the
-shard manifests and tar indexes against their blob sizes. It is not part of the default.
+shard manifests and tar indexes against their blob sizes. The other datasets in that
+layout (WDS_DATASETS, staged by devtools/stage_wds_dataset.py) download the same way into
+$VLM_DATASETS/<name>, and the energon-prepared ones (PREPARED_DATASETS, such as
+`honey-data-1m`) by .nv-meta/.info.json, pinned, and the size of every tar and index.
+No dataset is part of the default.
 
 Needs AZURE_SAS_TOKEN (a full SAS URL) in the environment, which vlm_load_secrets fills
 from 1Password; the token is never printed:
@@ -64,6 +71,13 @@ CONDITIONAL_READER = (
     "caption-native-arm-e-single-pass-output-readers-20260831/"
     "conditional-image-reader-full/checkpoint-22667"
 )
+# The finished fp32-era caption runs the campaign's Phase-0 analyses read (their final
+# checkpoints, which every evaluation of them used), copied off Tillicum's purgeable scratch.
+P0_CONTROL = "precision-controls-20261006/control/fp32/full/checkpoint-22667"
+P0_CONDITIONAL = "precision-controls-20261006/conditional/fp32/full/checkpoint-22667"
+P0_DIRECT_CE = "caption-direct-matched-fp32-20261007/ce/full/checkpoint-22667"
+P0_DIRECT_DISTILL = "caption-direct-matched-fp32-20261007/distill/full/checkpoint-22667"
+P0_EXTERNAL_ARM_E = "caption-external-arm-e-encoder-20260830/trainable-full/checkpoint-22667"
 # Each checkpoint's files, by path under VLM_CHECKPOINTS (the Tillicum layout), with
 # their sha256. Only the files a run reads were uploaded, never optimizer state.
 CHECKPOINTS: dict[str, dict[str, str]] = {
@@ -105,6 +119,40 @@ CHECKPOINTS: dict[str, dict[str, str]] = {
         "preprocessor_config.json": "001a36469218eed586006a41397ff05291e757cea426a56c4402e1793882c43b",
         **_VLM_FILES,
     },
+    P0_CONTROL: {
+        "model.safetensors": "ef91b977b198d076267d0ce5e468f0c3fab4be764ae021ed6c6aaa301c28dfed",
+        "config.json": "eace0293f9c8fc1bb68b42fff821c5ea2ca40707a68173d67d1c2c74791e4ad5",
+        "processor_config.json": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+        "preprocessor_config.json": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+        **_VLM_FILES,
+    },
+    P0_CONDITIONAL: {
+        "model.safetensors": "7e1fa79c4df3396d11be0fa7f84fdea13d190da017c571d1cbd9eecb7634fc1c",
+        "config.json": "483dedddc33e6702a82b59ad99713e5e54d20297bf60360f0c1b1505c9f33ccd",
+        "processor_config.json": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+        "preprocessor_config.json": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+        **_VLM_FILES,
+    },
+    P0_DIRECT_CE: {
+        "model.safetensors": "ac52a565449dbeac1910a9e6a573244c9c30a4a587b0836166bd8f989e4426f0",
+        "config.json": "acf7987267f0af391a13e0181feeafcc96fed6b53551f21aebba1dea2a263bef",
+        "processor_config.json": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+        "preprocessor_config.json": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+        **_VLM_FILES,
+    },
+    P0_DIRECT_DISTILL: {
+        "model.safetensors": "fc627ac851031e974a2716f3a8a02cef1c31ef4f38920633fef457465174ea62",
+        "config.json": "ad893162420bc8cd10cc8ad30e569fdac19f717e34dc0d063b910881acdaf1f9",
+        "processor_config.json": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+        "preprocessor_config.json": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+        **_VLM_FILES,
+    },
+    P0_EXTERNAL_ARM_E: {
+        "model.safetensors": "b9f1771a5228e13af2237a70116405819a0f95f51140b016cc1390da9099fb3c",
+        "config.json": "9806091fa53485023d7caa9e9f3e0344e4d1769cb4901d749b2355d586b108dc",
+        "processor_config.json": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d",
+        **_VLM_FILES,
+    },
 }
 # The checkpoints each `--only` set reads (docs/clusters/data.md#distillation).
 CHECKPOINT_SETS: dict[str, list[str]] = {
@@ -118,11 +166,63 @@ CHECKPOINT_SETS: dict[str, list[str]] = {
 CHECKPOINT_SETS["distill"] = list(
     dict.fromkeys(name for names in CHECKPOINT_SETS.values() for name in names)
 )
-COCO1000_PREFIX = "yiming/small-vlm/artifacts/paper-heldout-20261002-coco-val1000"
+CHECKPOINT_SETS["phase0"] = [
+    P0_CONTROL,
+    P0_CONDITIONAL,
+    P0_DIRECT_CE,
+    P0_DIRECT_DISTILL,
+    P0_EXTERNAL_ARM_E,
+    ARM_E,  # the external ARM-E arm's encoder, rebuilt from its manifest
+    SIGLIP2_CAPTION,  # the external SigLIP2 arm
+]
+ARTIFACTS_PREFIX = "yiming/small-vlm/artifacts"
+COCO1000_PREFIX = f"{ARTIFACTS_PREFIX}/paper-heldout-20261002-coco-val1000"
+# Evaluation sets whose manifest records no hashes, uploaded with a sha256sums.json that
+# lists every file (upload_azure_checkpoints.py --artifact): `--only` name -> (directory
+# under VLM_BENCHMARKS and under artifacts/, sha256 of its sha256sums.json).
+EVAL_SETS: dict[str, tuple[str, str]] = {
+    # ReCap-256, tier A's image-use set (devtools/materialize_caption_eval_set.py).
+    "recap256": (
+        "evalset-recap256",
+        "85fab1f41655dc2c933d720d16dd603078ab73588b81a52a2482ac624dd5a7e0",
+    ),
+}
 COCO1000_MANIFEST_SHA256 = "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67"
-RECAP = "encoder-recap-clean-v1"
-RECAP_PREFIX = f"yiming/{RECAP}"
-RECAP_STATE_SHA256 = "ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3"
+# Training datasets in our manifest layout (devtools/stage_wds_dataset.py): `--only` name ->
+# (directory under VLM_DATASETS, which is also the shard-name prefix; Azure prefix; sha256 of
+# manifests/pipeline-state.json). Each tar is checked against its shard manifest's sha256.
+WDS_DATASETS: dict[str, tuple[str, str, str]] = {
+    "encoder-recap": (
+        "encoder-recap-clean-v1",
+        "yiming/encoder-recap-clean-v1",
+        "ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3",
+    ),
+    # lmms-lab/LLaVA-ReCap-558K (558,072 samples, 56 shards), staged 2026-10-14.
+    "llava-recap-558k": (
+        "llava-recap-558k",
+        "yiming/llava-recap-558k",
+        "d01729899f97f22a3f9b0662dbd1f8098602d8916dce9b22c9d20ae6f100dbb3",
+    ),
+    # mvp-lab/LLaVA-OneVision-1.5-Mid-Training-Webdataset-Quick-Start-3M, unpacked to one
+    # image per record (3,431,880 samples, 344 shards), staged 2026-10-14.
+    "llava-ov15-quickstart-3m": (
+        "llava-ov15-quickstart-3m",
+        "yiming/llava-ov15-quickstart-3m",
+        "243944408f7798a09d84f8389f6e82d144285536f38d7e0373761ac973958064",
+    ),
+}
+# Datasets prepared by `energon prepare` (.nv-meta/), which record no per-tar hash: `--only`
+# name -> (directory under VLM_DATASETS, Azure prefix, sha256 of .nv-meta/.info.json). Each
+# tar and index is checked against the size the .info.json sample counts and the blob imply.
+PREPARED_DATASETS: dict[str, tuple[str, str, str]] = {
+    # Open-Bee/Honey-Data-1M as instruct chat (1,072,111 samples, 108 shards, 396 GB), the
+    # SFT probe's data.
+    "honey-data-1m": (
+        "Honey-Data-1M/train-wds",
+        "yiming/Honey-Data-1M/train-wds",
+        "62cdcefe22971170540b0997ebcd168f799a68b26b0e5cae1ce36de3b49a7cbb",
+    ),
+}
 CHUNK = 8 << 20
 
 
@@ -202,37 +302,74 @@ def fetch_coco1000(container: Container, root: Path) -> None:
     fetch_all(container, items, f"COCO-1000 ({len(items)} images) -> {root}")
 
 
-def recap_items(container: Container, root: Path) -> Iterable[tuple[str, Path, str | int]]:
-    """The files the encoder-recap loader reads, each shard's manifest before its tar."""
+def fetch_eval_set(container: Container, benchmarks_root: Path, key: str) -> None:
+    name, sums_sha256 = EVAL_SETS[key]
+    prefix, root = f"{ARTIFACTS_PREFIX}/{name}", benchmarks_root / name
+    sums = root / "sha256sums.json"
+    fetch(container, f"{prefix}/sha256sums.json", sums, sums_sha256)
+    listed = json.loads(sums.read_text())
+    items = [(f"{prefix}/{file}", root / file, sha256) for file, sha256 in sorted(listed.items())]
+    fetch_all(container, items, f"{name} ({len(items)} files) -> {root}")
+
+
+def wds_items(
+    container: Container, root: Path, name: str, prefix: str, state_sha256: str
+) -> Iterable[tuple[str, Path, str | int]]:
+    """The files the manifest-indexed loader reads, each shard's manifest before its tar."""
     sizes = {
-        blob.name.removeprefix(f"{RECAP_PREFIX}/"): int(blob.size)
-        for prefix in ("shards/", "manifests/shards/")
-        for blob in container.list_blobs(name_starts_with=f"{RECAP_PREFIX}/{prefix}")
+        blob.name.removeprefix(f"{prefix}/"): int(blob.size)
+        for part in ("shards/", "manifests/shards/")
+        for blob in container.list_blobs(name_starts_with=f"{prefix}/{part}")
     }
     yield (
-        f"{RECAP_PREFIX}/manifests/pipeline-state.json",
+        f"{prefix}/manifests/pipeline-state.json",
         root / "manifests/pipeline-state.json",
-        RECAP_STATE_SHA256,
+        state_sha256,
     )
     shard_count = json.loads((root / "manifests/pipeline-state.json").read_text())[
         "next_shard_index"
     ]
     for index in range(shard_count):
-        tar = f"{RECAP}-{index:06d}.tar"
+        tar = f"{name}-{index:06d}.tar"
         manifest = f"manifests/shards/{tar}.manifest.json"
-        yield f"{RECAP_PREFIX}/{manifest}", root / manifest, sizes[manifest]
+        yield f"{prefix}/{manifest}", root / manifest, sizes[manifest]
         yield (
-            f"{RECAP_PREFIX}/shards/{tar}",
+            f"{prefix}/shards/{tar}",
             root / "shards" / tar,
             json.loads((root / manifest).read_text())["archive_sha256"],
         )
         idx = f"shards/{tar}.idx"
-        yield f"{RECAP_PREFIX}/{idx}", root / idx, sizes[idx]
+        yield f"{prefix}/{idx}", root / idx, sizes[idx]
 
 
-def fetch_encoder_recap(container: Container, datasets_root: Path) -> None:
-    root = datasets_root / RECAP
-    fetch_all(container, recap_items(container, root), f"{RECAP} -> {root}")
+def prepared_items(
+    container: Container, root: Path, prefix: str, info_sha256: str
+) -> Iterable[tuple[str, Path, str | int]]:
+    """An energon-prepared dataset: .nv-meta/.info.json first, then every shard and index
+    by size, then the rest of .nv-meta/ and sizes.json by their blob sizes."""
+    sizes = {
+        blob.name.removeprefix(f"{prefix}/"): int(blob.size)
+        for blob in container.list_blobs(name_starts_with=f"{prefix}/")
+    }
+    info = ".nv-meta/.info.json"
+    yield f"{prefix}/{info}", root / info, info_sha256
+    counts = json.loads((root / info).read_text())["shard_counts"]
+    for tar, count in counts.items():
+        yield f"{prefix}/{tar}", root / tar, sizes[tar]
+        yield f"{prefix}/{tar}.idx", root / f"{tar}.idx", (int(count) + 1) * 8
+    for name in sorted(sizes):
+        if name != info and (name.startswith(".nv-meta/") or name == "sizes.json"):
+            yield f"{prefix}/{name}", root / name, sizes[name]
+
+
+def fetch_dataset(container: Container, datasets_root: Path, key: str) -> None:
+    if key in WDS_DATASETS:
+        name, prefix, state_sha256 = WDS_DATASETS[key]
+        items = wds_items(container, datasets_root / name, name, prefix, state_sha256)
+    else:
+        name, prefix, info_sha256 = PREPARED_DATASETS[key]
+        items = prepared_items(container, datasets_root / name, prefix, info_sha256)
+    fetch_all(container, items, f"{name} -> {datasets_root / name}")
 
 
 def container_from_env() -> Container:
@@ -253,14 +390,15 @@ def main() -> None:
     parser.add_argument(
         "--only",
         action="append",
-        choices=[*CHECKPOINT_SETS, "coco1000", "encoder-recap"],
-        help="what to fetch (repeatable); default: checkpoint and coco1000",
+        choices=[*CHECKPOINT_SETS, "coco1000", *EVAL_SETS, *WDS_DATASETS, *PREPARED_DATASETS],
+        help="what to fetch (repeatable); default: checkpoint, coco1000 and recap256",
     )
     parser.add_argument("--checkpoints-root", default=os.environ.get("VLM_CHECKPOINTS"))
     parser.add_argument("--coco1000", default=os.environ.get("VLM_COCO1000"))
     parser.add_argument("--datasets-root", default=os.environ.get("VLM_DATASETS"))
+    parser.add_argument("--benchmarks-root", default=os.environ.get("VLM_BENCHMARKS"))
     args = parser.parse_args()
-    wanted = args.only or ["checkpoint", "coco1000"]
+    wanted = args.only or ["checkpoint", "coco1000", "recap256"]
     checkpoints = list(
         dict.fromkeys(name for item in wanted for name in CHECKPOINT_SETS.get(item, []))
     )
@@ -268,15 +406,21 @@ def main() -> None:
         parser.error("set VLM_CHECKPOINTS (source devtools/cluster_env.sh) or --checkpoints-root")
     if "coco1000" in wanted and not args.coco1000:
         parser.error("set VLM_COCO1000 (source devtools/cluster_env.sh) or --coco1000")
-    if "encoder-recap" in wanted and not args.datasets_root:
+    eval_sets = [item for item in wanted if item in EVAL_SETS]
+    if eval_sets and not args.benchmarks_root:
+        parser.error("set VLM_BENCHMARKS (source devtools/cluster_env.sh) or --benchmarks-root")
+    datasets = [item for item in wanted if item in WDS_DATASETS or item in PREPARED_DATASETS]
+    if datasets and not args.datasets_root:
         parser.error("set VLM_DATASETS (source devtools/cluster_env.sh) or --datasets-root")
     container = container_from_env()
     for name in checkpoints:
         fetch_checkpoint(container, Path(args.checkpoints_root), name)
     if "coco1000" in wanted:
         fetch_coco1000(container, Path(args.coco1000))
-    if "encoder-recap" in wanted:
-        fetch_encoder_recap(container, Path(args.datasets_root))
+    for key in eval_sets:
+        fetch_eval_set(container, Path(args.benchmarks_root), key)
+    for key in datasets:
+        fetch_dataset(container, Path(args.datasets_root), key)
 
 
 if __name__ == "__main__":

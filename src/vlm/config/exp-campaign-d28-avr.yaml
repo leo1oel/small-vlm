@@ -1,0 +1,8 @@
+defaults:
+  - exp-campaign-n-dist-ret
+  - override model: qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader-query-gated
+  - _self_
+
+# D2.8 query-gated conditional reader (the draft's AVR) in fp32, with retention.
+trainer:
+  run_name: campaign-d28-avr

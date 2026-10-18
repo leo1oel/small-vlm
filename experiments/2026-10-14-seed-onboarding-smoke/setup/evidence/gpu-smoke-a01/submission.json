@@ -1,0 +1,11 @@
+{
+  "attempt": "gpu-smoke-a01",
+  "job_id": "747b1c2517dfb2fe",
+  "job_ids": [
+    "747b1c2517dfb2fe"
+  ],
+  "manifest_sha256": "a7af0f4a0a7cf19da2e9367a9705386f7be076cf97ae17e6eae9b14429b1ce67",
+  "exit_code": 0,
+  "status": "submitted",
+  "submitted_at_utc": "2026-10-15T05:12:11Z"
+}

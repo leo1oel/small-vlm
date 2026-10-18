@@ -1,0 +1,10 @@
+defaults:
+  - qwen3-1.7b-native16
+  - _self_
+
+# Native 16-px NaFlex rows on Qwen3-8B, the Stage-1 source of the campaign's 8B arms.
+language_model:
+  hf_name: Qwen/Qwen3-8B
+  tokenizer_hf_name: Qwen/Qwen3-0.6B
+
+name: qwen3-8b-native16

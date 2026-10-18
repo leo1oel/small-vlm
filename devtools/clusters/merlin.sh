@@ -8,6 +8,10 @@
 : "${VLM_RUNS_ROOT:=$VLM_SCRATCH/runs}"
 : "${VLM_CHECKPOINTS:=$VLM_SCRATCH/checkpoints}"
 : "${VLM_DATASETS:=$VLM_SCRATCH/datasets}"
+# Operator-selected distribution source for future launch preparation. A path is
+# not a readiness receipt; submitted frozen jobs retain their recorded route.
+: "${VLM_RECAP_HDFS:=hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/datasets/encoder-recap-clean-v1}"
+: "${VLM_RECAP_HDFS_RECEIPT:=$VLM_SCRATCH/setup/hdfs-mirror-a02/completion.json}"
 : "${VLM_IMAGENET:=$VLM_DATASETS/imagenet}"
 : "${VLM_BENCHMARKS:=$VLM_SCRATCH/benchmarks}"
 : "${VLM_COCO1000:=$VLM_BENCHMARKS/paper-heldout-20261002-coco-val1000}"
