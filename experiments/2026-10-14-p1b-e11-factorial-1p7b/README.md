@@ -20,7 +20,7 @@ launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 1.7b 
 cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p1b-e11-factorial-1p7b
-gpu_budget: 5 jobs x 8 GPUs x 3-8 h, about 160-250 GPU-h for training (one seed), plus tier-A evaluation (about 25 GPU-h) and 15 judge passes
+gpu_budget: 5 jobs x 8 GPUs x 2.5-4 h, about 115-150 GPU-h for training (one seed), plus tier-A evaluation (about 25 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -39,7 +39,7 @@ tldr:
     LR schedule: 2e-5 everywhere, 3% warmup, cosine to 0
     Seeds: one (42) per arm, the design report's Phase 1b plan; noise from the 0.6B seed pairs
     Evaluation: COCO-1000 caption-token NLL and image gaps, ReCap-256 image gaps, CAPEval at 2048 tokens with 3 judge passes
-    Compute: seed's merlin cluster, five 8-GPU H100 jobs in parallel, about 160-250 GPU-h for training
+    Compute: seed's merlin cluster, five 8-GPU H100 jobs in parallel, about 115-150 GPU-h for training
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -140,18 +140,18 @@ So the 1.7B prior term carries the size change and this recipe change together; 
 
 ### Cost and placement
 
-| Setting | Value                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GPU-h   | about 160-250 for training. The 0.6B runs on the same H100s measured 12.5 (N-none, N-dist), 19.5 (X-none, X-dist) and 15.3 GPU-h (X-sig) per run; 1.7B has 3.2x the decoder parameters per token, which bounds the 1.7B runs at about 40, 62 and 45 GPU-h at 0.6B's utilization (250 in all), while the design report's FLOP-based estimate is 10-30 per run; the Smoke check gives a measured step time |
-| Eval    | about 25 GPU-h (five final tier-A evaluations and 20 milestone subsets, one GPU each) and 15 CPU-only judge passes                                                                                                                                                                                                                                                                                       |
-| Wall    | 3-8 h per run with the five 8-GPU runs in parallel (40 GPUs)                                                                                                                                                                                                                                                                                                                                             |
-| Where   | external cluster, runner `seed`, cluster profile `merlin` (`devtools/clusters/merlin.sh`, docs/clusters/merlin.md), all on 8-GPU single-node slices                                                                                                                                                                                                                                                      |
+| Setting | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | about 115-150 for training: about 21 GPU-h for each native arm, 25 for each ARM-E tower arm and 22 for X-sig. These come from the 1.7B step times of the Tillicum smoke (Smoke check: 0.31-0.33 s native, 0.38 s ARM-E tower, 0.34 s X-sig per 8k-token micro-batch on one H200), times 1.3 for merlin's H100s (the 0.6B ARM-E control's 0.371 s/step on H200 against the 0.6B factorial's measured 3.1 h runs on merlin). The design report's estimate was 10-30 per run |
+| Eval    | about 25 GPU-h (five final tier-A evaluations and 20 milestone subsets, one GPU each) and 15 CPU-only judge passes                                                                                                                                                                                                                                                                                                                                                        |
+| Wall    | 2.5-4 h per run with the five 8-GPU runs in parallel (40 GPUs)                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Where   | external cluster, runner `seed`, cluster profile `merlin` (`devtools/clusters/merlin.sh`, docs/clusters/merlin.md), all on 8-GPU single-node slices                                                                                                                                                                                                                                                                                                                       |
 
 ### Open settings for review
 
 - Seeds: one seed (42) per arm, as the design report's Phase 1b plan (1b-1) budgets; the noise yardstick is the 0.6B seed spread. A second seed is not part of this proposal.
 - N-dist / X-dist Stage-1: the existing 1.7B checkpoint is layerwise and used a bf16-computed teacher, unlike the final-only 0.6B checkpoint. The alternative reruns a 1.7B final-only Stage-1 with an fp32 teacher (`s1-arm-e --size 1.7b`, 8 GPUs x about 7 h, about 56 GPU-h) before this factorial, for a recipe matched to 0.6B. This proposal uses the existing checkpoint, as the captain decided for 0.6B (design report section 14, decision 4).
-- Memory: the 1.7B slice keeps 8k tokens per GPU without gradient checkpointing (`exp-campaign-caption`), on 80 GB H100s; the Smoke check below records the peak GPU memory of the tower arms on one GPU.
+- Memory: the 1.7B slice keeps 8k tokens per GPU without gradient checkpointing (`exp-campaign-caption`) on 80 GB H100s. The Tillicum smoke peaked at 53 GiB allocated, 57 GB on the device, for the ARM-E tower arms. That leaves about 20 GB for DDP's gradient buckets and heavier batches than the four it saw; the runner's 8-GPU smoke on merlin confirms the shape before launch.
 
 ### Code status
 
@@ -197,7 +197,19 @@ A judge pass that ends with failed images is recovered by rerunning the same `ev
 
 ### Smoke check
 
-Runner smoke on merlin: not run yet; the runner runs the five-arm four-step smoke on the 8-GPU slice and records the ids here (kind `smoke`).
+Tillicum smoke (2026-10-18, by firstmate, from this branch): every arm ran `train_campaign.slurm <arm> --size 1.7b --seed 42 --mode smoke` on one H200 under the debug QoS (Slurm jobs 369070 for X-dist and X-sig, 369092 for N-none, N-dist and X-none). Each run made four optimizer steps of the full 22,667-step horizon with 8k-token micro-batches and GA 1, the per-GPU shape of the 8-GPU slice, so its memory and step time carry over per GPU. All five exited 0 with finite losses. Device memory was sampled every 2 s with `nvidia-smi`.
+
+| Arm    | Trainable | Loss, steps 1-4            | Step time, steps 2-4 (s) | Peak allocated (GiB) | Peak on device (MiB) |
+| ------ | --------: | -------------------------- | ------------------------ | -------------------: | -------------------: |
+| N-none |      2.1B | 4.052, 4.497, 4.197, 4.197 | 0.330, 0.672, 0.266      |                 46.2 |               49,957 |
+| N-dist |      2.1B | 7.117, 6.690, 6.557, 6.699 | 0.313, 0.660, 0.264      |                 46.2 |               49,937 |
+| X-none |      2.1B | 3.977, 4.153, 3.998, 4.067 | 0.412, 0.375, 0.345      |                 52.9 |               56,975 |
+| X-dist |      2.1B | 3.491, 3.839, 3.368, 3.405 | 0.403, 0.378, 0.350      |                 53.0 |               56,995 |
+| X-sig  |      2.1B | 3.359, 3.415, 3.453, 3.489 | 0.343, 0.336, 0.304      |                 50.2 |               54,097 |
+
+The trainer reports 2.1B trainable parameters in every arm. The ARM-E tower arms report 85.5% of 2.4B because the shared FFN is counted once as trainable. Their towers hold 358.7M trainable parameters: visual Q/K/V/O, stem, readout and norms, with no private FFN. N-dist starts 3.1 nats above N-none. That is the known step-0 read shock of ARM-E transplants (+8.32 nats/token at 0.6B, gone within 100-250 steps; `2026-10-10-read-shock-control`), so step-0 loss is context only. The logs and memory samples are in `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-sma23-pr/` on Tillicum.
+
+Runner smoke on merlin: not run yet. The runner runs the five-arm four-step smoke on the 8-GPU slice and records the ids here (kind `smoke`).
 
 ## Expected outputs
 
@@ -218,4 +230,4 @@ Filled at the results stage.
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
-- 2026-10-18: brought current with the 0.6B factorial (SMA-10, PR 50) by firstmate (svlm-sma23-pr): the ARM-E tower arms share the language model's FFN (PR 50's `0b42da3`, carried on this branch); one seed per arm with the 0.6B seed spread as the noise yardstick; `--no-eval` with the explicit tier-A flow; judge failures recovered missing-only (on main); cluster profile `merlin`; GPU-h rescaled from PR 50's measured H100 runtimes. The 1.7B Stage-1 checkpoint, which was only on Tillicum, was uploaded to Azure and pinned (`fetch_azure_assets.py --only checkpoint-1.7b`). Its 84 FFN and 56 layer-norm tensors were compared with `Qwen/Qwen3-1.7B` at `70d244cc`: all 140 bit-identical, so the shared FFN leaves X-dist's initial tower unchanged.
+- 2026-10-18: brought current with the 0.6B factorial (SMA-10, PR 50) by firstmate (svlm-sma23-pr): the ARM-E tower arms share the language model's FFN (PR 50's `0b42da3`, carried on this branch); one seed per arm with the 0.6B seed spread as the noise yardstick; `--no-eval` with the explicit tier-A flow; judge failures recovered missing-only (on main); cluster profile `merlin`; GPU-h rescaled from the Tillicum 1.7B smoke's step times and PR 50's measured H100 runtimes; five-arm 1.7B smoke on one H200 (Smoke check). The 1.7B Stage-1 checkpoint, which was only on Tillicum, was uploaded to Azure and pinned (`fetch_azure_assets.py --only checkpoint-1.7b`). Its 84 FFN and 56 layer-norm tensors were compared with `Qwen/Qwen3-1.7B` at `70d244cc`: all 140 bit-identical, so the shared FFN leaves X-dist's initial tower unchanged.
