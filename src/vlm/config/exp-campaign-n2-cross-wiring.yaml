@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-caption
+  - override model: qwen3-0.6b-siglip2-naflex
+  - _self_
+
+# N2 cross-wiring: one trained arm's frozen language model reads another trained arm's
+# frozen tower through a fresh MLP connector, the only trainable part. model.init_state
+# (devtools/campaign_init_state.py, optionally with a PORTAL connector from
+# devtools/portal_init.py) supplies the language model and tower; devtools/campaign.py
+# sets the architecture (X-sig's for N2a, the ARM-E tower's for N2b), freezes both, and
+# trains the connector for 2,000 steps at the LLaVA projector-alignment LR 1e-3.
+trainer:
+  attn_implementation: sdpa
+  run_name: campaign-n2

@@ -1,0 +1,11 @@
+defaults:
+  - qwen3-8b-siglip2-naflex
+  - _self_
+
+# Campaign arm X-dist on Qwen3-8B: the Qwen3-8B ARM-E Stage-1 student as a trainable
+# external tower. Its checkpoint comes from the campaign's Stage-1 run of this size,
+# which devtools/campaign.py passes (--stage1); there is no default.
+visual_encoder:
+  armc_checkpoint: ???
+
+name: qwen3-8b-arm-e-encoder

@@ -29,6 +29,19 @@ jobs:
   - {id: 346756, arm: conditional-bf16_legacy, kind: eval}
   - {id: 346757, arm: conditional-bf16_legacy, kind: judge}
 result: fp32 storage wins clearly in both arms (control +11 C / +21 P, conditional +6 C / +10 P on CAPEval at 1024 tokens); fp32 conditional beats fp32 control on P by 6.
+tldr:
+  question: Does storing trainable weights in fp32 (instead of the legacy bf16 AdamW updates) change Stage-2 caption quality for the native ARM-E control and the conditional reader?
+  answer: "Yes, by a wide margin: fp32 storage gains +11 coverage / +21 precision on CAPEval for the control (P 39.71 vs 18.34) and +6 C / +10 P for the conditional reader, far beyond the 1-2 point judge noise. In fp32 the conditional reader beats the control on precision by 6."
+  meaning: "The bf16 update bug, not the native architecture, was holding caption quality down; every later run uses fp32 master weights. About 20% of fp32 captions hit the 1024-token cap, so these numbers were re-measured at 2048 tokens with three judge passes in SMA-12."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Arms: "native ARM-E control and conditional reader, each trained with fp32 master weights and with the legacy bf16 updates (4 runs)"
+    Training: "22,667 steps each, same config, data, seed and schedule; only the weight storage differs"
+    Seeds: one per arm
+    Evaluation: "CAPEval coverage C and precision P, 300 images, captions up to 1024 tokens, one GPT judge pass"
+    Compute: "Tillicum, 4 jobs x 4 H200 x 7-11 h, plus 8 MIG evaluation and judge jobs"
 wandb:
   runs:
     control-fp32-smoke: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/iw5fvq74

@@ -257,6 +257,8 @@ PORTABLE = {
         for p in (Path(__file__).resolve().parents[1] / "devtools").glob("stage1_imagenet_*.slurm")
     ),
     "benchmark_data_loader.slurm",
+    "benchmark_streaming_sources.slurm",
+    "replay_validation.slurm",
     "caption_direction_validation.slurm",
     "caption_fact_attentive.slurm",
     "caption_fact_path.slurm",
@@ -266,6 +268,11 @@ PORTABLE = {
     "eval_capeval_judge_all.slurm",
     "paper_heldout_eval.slurm",
     "s2_bench_eval.slurm",
+    # The campaign evaluation suite (docs/evaluation-harnesses.md).
+    "build_eval_venv.slurm",
+    "eval_imagenet_attentive_probe.slurm",
+    "eval_tier_a.slurm",
+    "train_sft_probe.slurm",
 }
 # Slurm options only a cluster profile can know; a launcher's own #SBATCH line for one of
 # them is rejected or wrong on every other cluster, and the profile cannot remove it.
@@ -304,11 +311,13 @@ SUBMIT = DEVTOOLS / "submit.sh"
 
 
 def _submit(tmp_path, *args, **env):
-    """Run devtools/submit.sh with a fake sbatch that prints its argv and MSC_CACHE_DIR."""
+    """Run devtools/submit.sh with a fake sbatch that prints its argv, MSC_CACHE_DIR and OUTPUT."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir(exist_ok=True)
     fake = bin_dir / "sbatch"
-    fake.write_text('#!/bin/bash\nprintf "%s\\n" "$@"; echo "MSC_CACHE_DIR=${MSC_CACHE_DIR:-}"\n')
+    fake.write_text(
+        '#!/bin/bash\nprintf "%s\\n" "$@"; echo "MSC_CACHE_DIR=${MSC_CACHE_DIR:-}"; echo "OUTPUT=${OUTPUT:-}"\n'
+    )
     fake.chmod(0o755)
     full = {
         "PATH": f"{bin_dir}:/usr/bin:/bin",
@@ -335,7 +344,7 @@ def test_submit_adds_the_profile_shape_and_a_log_directory_before_the_callers_op
         < argv.index("--qos=debug")
         < argv.index("devtools/eval_precision_control.slurm")
     )
-    assert argv[-3:] == ["a", "b", "MSC_CACHE_DIR="]
+    assert argv[-4:] == ["a", "b", "MSC_CACHE_DIR=", "OUTPUT="]
     assert (tmp_path / "runs/logs").is_dir()
     assert f"REPO={DEVTOOLS.parent}" in result.stderr
 
@@ -350,9 +359,18 @@ def test_submit_keeps_a_callers_log_and_rejects_unknown_shapes(tmp_path):
     late = _submit(tmp_path, "api", "devtools/eval_capeval_judge.slurm", "-o", "x")
     assert f"--output={tmp_path}/runs/logs/%x-%j.out" in late.stdout.split()
     chosen = _submit(tmp_path, "api", "devtools/check_egress.slurm", MSC_CACHE_DIR="/fast/cache")
-    assert chosen.stdout.splitlines()[-1] == "MSC_CACHE_DIR=/fast/cache"
+    assert "MSC_CACHE_DIR=/fast/cache" in chosen.stdout.splitlines()
     bad = _submit(tmp_path, "gpu", "devtools/check_egress.slurm")
     assert bad.returncode == 2 and "usage" in bad.stderr
+
+
+def test_submit_passes_a_launchers_output_variable_through(tmp_path):
+    # paper_heldout_eval.slurm reads OUTPUT from the environment it is submitted with.
+    result = _submit(
+        tmp_path, "eval", "devtools/paper_heldout_eval.slurm", OUTPUT="/runs/x/coco1000.json"
+    )
+    assert result.returncode == 0, result.stderr
+    assert "OUTPUT=/runs/x/coco1000.json" in result.stdout.splitlines()
 
 
 def test_the_stage2_data_streams_when_the_profile_names_the_azure_copy(monkeypatch):
@@ -400,6 +418,7 @@ def test_streaming_profiles_get_the_small_cache_lines_and_a_scratch_cache():
         ),
         ("train_direct_caption_fp32.slurm", ["ce", "smoke"], ["ce", "full"]),
         ("train_read_shock_control.slurm", ["baseline"], ["baseline"]),
+        ("train_sft_probe.slurm", ["cfg", "/ckpt", "smoke"], ["cfg", "/ckpt", "full"]),
     ],
 )
 def test_only_a_smoke_may_train_on_fewer_than_four_ranks(tmp_path, name, smoke, full):
@@ -415,6 +434,8 @@ def test_only_a_smoke_may_train_on_fewer_than_four_ranks(tmp_path, name, smoke, 
         "PRECISION_CONTROL_ROOT": str(tmp_path),
         "DIRECT_CAPTION_ROOT": str(tmp_path),
         "READ_SHOCK_ROOT": str(tmp_path),
+        "SFT_ROOT": str(tmp_path),
+        "SFT_MAX_STEPS": "10",
     }
 
     def run(args, **extra):
@@ -432,3 +453,54 @@ def test_only_a_smoke_may_train_on_fewer_than_four_ranks(tmp_path, name, smoke, 
     refused = run(full, NPROC="1")
     assert refused.returncode == 2 and "needs 4 ranks" in refused.stderr
     assert run(full).stdout.strip() == "nproc=4"
+
+
+def test_tier_a_driver_wires_scores_captions_judge_and_summary(tmp_path):
+    """devtools/eval_tier_a.sh submits two GPU jobs, the judge after the captions with the
+    captions' path, and the summary after everything, passing sbatch options through."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    calls = tmp_path / "calls"
+    fake = bin_dir / "sbatch"
+    fake.write_text(
+        '#!/bin/bash\nn=$(( $(cat "$CALLS" 2>/dev/null | grep -c "^call") + 101 ))\n'
+        'echo "call $n CAPTIONS=${CAPTIONS:-} $*" >> "$CALLS"\necho "$n"\n'
+    )
+    fake.chmod(0o755)
+    checkpoint = tmp_path / "run" / "checkpoint-7"
+    checkpoint.mkdir(parents=True)
+    result = subprocess.run(
+        [
+            "bash",
+            str(DEVTOOLS / "eval_tier_a.sh"),
+            str(checkpoint),
+            str(tmp_path / "eval"),
+            "--name",
+            "x-arm",
+            "--qos=debug",
+        ],
+        env={
+            "PATH": f"{bin_dir}:/usr/bin:/bin",
+            "HOME": str(tmp_path),
+            "CALLS": str(calls),
+            "VLM_RUNS_ROOT": str(tmp_path / "runs"),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    lines = calls.read_text().splitlines()
+    scores, captions, judge, summary = lines
+    assert "--qos=debug" in scores and scores.endswith(f"{checkpoint} {tmp_path / 'eval'} scores")
+    assert captions.endswith("captions")
+    assert "--dependency=afterok:102" in judge and "eval_capeval_judge.slurm" in judge
+    assert f"CAPTIONS={tmp_path / 'eval'}/capeval-captions.json" in judge
+    assert "--qos=debug" not in judge
+    assert "--dependency=afterany:101:102:103" in summary and "eval_stats.py summarize" in summary
+    assert [line.split()[2] for line in result.stdout.splitlines()] == [
+        "101,",
+        "102,",
+        "103,",
+        "104,",
+    ]

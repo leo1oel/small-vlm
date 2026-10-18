@@ -26,6 +26,19 @@ jobs:
   - {id: 354271, arm: delayed, kind: judge-2048}
   - {id: 354272, arm: ramp, kind: judge-2048}
 result: The step-0 read shock replicates (+8.32 nats/token on 256 images, and on every Stage-2 init) but removing it does not help; the shock-free ramp arm ends with 15% less image-specific use and lower CAPEval (yes-rate -1.1, C -3.0), and delayed fusion matches the baseline.
+tldr:
+  question: "Native ARM-E transplant runs start worse than blind (the read shock); does removing that shock change how much Stage-2 uses the image and its final caption quality?"
+  answer: "The shock is real (with-image loss starts +8.32 nats/token [+8.18, +8.47] above text-only, worse on 256 of 256 images, and every Stage-2 init starts worse than blind) but removing it does not help: the shock-free ramp arm ends with 15% less image-specific use and lower CAPEval coverage (-3.0 [-5.5, -0.5]); delaying fusion matches the baseline."
+  meaning: "The read shock does not explain why native ARM-E uses the image little; training removes it within 100-250 steps. Do not adopt delayed fusion or a ramped gate in Stage-2, and treat step-0 loss as context only, not comparable across arms."
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Arms: "baseline (text reads the image from step 0); delayed (blocked for the 681 warmup steps); ramp (blocked, then a log ramp over 1,000 steps)"
+    Training: "production ARM-E Stage-2 config, 10,000-step cosine schedule with 681-step warmup, same data and seed"
+    Seeds: one per arm
+    Evaluation: "image use (with-image vs text-only, gray and shuffled image) on 256 held-out images at milestones; COCO-1000; CAPEval 300 images at 2048 tokens"
+    Compute: "Tillicum, 3 jobs x 4 H200 (26.2 H200 GPU-h training) plus 9.3 MIG-h scoring"
 wandb:
   runs:
     baseline-part1: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/mi014m4e

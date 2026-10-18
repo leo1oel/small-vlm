@@ -1,0 +1,17 @@
+defaults:
+  - exp-campaign-n-dist-ret
+  - _self_
+
+# N6 image-dependence weighting: caption CE weighted per token by a frozen X-sig VLM's
+# image gain (its gold-token log-probability with the right image minus with a shuffled
+# donor, clamped at 0), replacing uniform CE; final-layer retention stays on, as the
+# audited recipe requires. --teacher sets the checkpoint and devtools/campaign.py pins
+# its sha256.
+model:
+  visual_credit_ce:
+    enabled: true
+    teacher_checkpoint: ???
+    loss_chunk_size: 64
+
+trainer:
+  run_name: campaign-n6-weighted-ce

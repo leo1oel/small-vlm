@@ -1,0 +1,39 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-phase0-diagnostics/analysis/sma18-collect/summary",
+  "host": "tillicum-login01",
+  "collected": "2026-10-17T05:41:47+00:00",
+  "files": {
+    "env-freeze-362040.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-362041.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-freeze-365051.txt": {
+      "sha256": "cc4568c2fd3d33f4c291ca00274d2622f1089e3c9979a944fa4d2d67daa9853f",
+      "bytes": 3773
+    },
+    "env-torch-362040.txt": {
+      "sha256": "b85d3bffe99cb2ec7ab4e0a365739ff1cf140de3036219f468e728990eab154e",
+      "bytes": 172
+    },
+    "env-torch-362041.txt": {
+      "sha256": "4fa80d631712142799502dc86a139f9a6f2d93d81e1c9f8200f31216d83f81cd",
+      "bytes": 172
+    },
+    "env-torch-365051.txt": {
+      "sha256": "4c7cf0c1773922deb5e4223afc8b81f762c3010a94437922efbdcba1bad352eb",
+      "bytes": 172
+    },
+    "seen-record.json": {
+      "sha256": "00eb6214ccfe4bcd61ff0d43fc1c26a2163b4d84aa67f7c6b96952c6064db1bf",
+      "bytes": 1265
+    },
+    "summary.json": {
+      "sha256": "c6c3e4830b2ea41b8c12ea0be3b499ab3d8285d0e217fdac093b251d46fc529a",
+      "bytes": 3432
+    }
+  }
+}

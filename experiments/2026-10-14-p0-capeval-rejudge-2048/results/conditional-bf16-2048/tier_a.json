@@ -1,0 +1,135 @@
+{
+  "eval_dir": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-14-p0-capeval-rejudge-2048/conditional-bf16-2048",
+  "measurements": [
+    "coco1000",
+    "recap256",
+    "capeval"
+  ],
+  "coco1000": {
+    "n_images": 1000,
+    "caption_token": {
+      "nll_correct": 4.608872330552138,
+      "nll_shuffled": 5.2324914602266865,
+      "nll_blank": 5.575248935524875,
+      "nll_correct_ci95": [
+        4.537101583779153,
+        4.683400212865378
+      ],
+      "gap_shuffled": 0.6236191296745482,
+      "gap_shuffled_ci95": [
+        0.5846262629823353,
+        0.6635917964667173
+      ],
+      "gap_blank": 0.9663766049727364,
+      "gap_blank_ci95": [
+        0.9169735014312645,
+        1.016468954520617
+      ]
+    },
+    "with_eos": {
+      "nll_correct": 5.343292980637453,
+      "nll_shuffled": 5.894070743460176,
+      "nll_blank": 6.2452287697088575,
+      "nll_correct_ci95": [
+        5.271133895400519,
+        5.419141436615435
+      ],
+      "gap_shuffled": 0.5507777628227234,
+      "gap_shuffled_ci95": [
+        0.5146385769518785,
+        0.587767978309164
+      ],
+      "gap_blank": 0.9019357890714043,
+      "gap_blank_ci95": [
+        0.8545777957911638,
+        0.9489452189755385
+      ]
+    },
+    "primary": "caption_token"
+  },
+  "recap256": {
+    "n_images": 256,
+    "nll_image": {
+      "value": 1.8600555888080148,
+      "ci95": [
+        1.8247996599313652,
+        1.8943324577264031
+      ]
+    },
+    "gap_shuffled": {
+      "value": 0.31357368479122055,
+      "ci95": [
+        0.29801550213708716,
+        0.32952720828099036
+      ]
+    },
+    "gap_text_only": {
+      "value": 0.5605911030393875,
+      "ci95": [
+        0.5400424599936405,
+        0.581654815322283
+      ]
+    },
+    "gap_gray": {
+      "value": 0.6810534682138758,
+      "ci95": [
+        0.6606662987944191,
+        0.7013659740365046
+      ]
+    }
+  },
+  "capeval": {
+    "n_images": 300,
+    "n_passes": 3,
+    "draws": 10000,
+    "C": {
+      "mean_over_passes": 33.51598173515982,
+      "per_pass": [
+        32.8901,
+        33.438,
+        34.2198
+      ],
+      "pass_spread": 1.3297694620781826,
+      "ci95_two_level": [
+        31.235352487529447,
+        35.8899029389578
+      ]
+    },
+    "P": {
+      "mean_over_passes": 38.407237935277095,
+      "per_pass": [
+        38.9069,
+        38.5292,
+        37.7856
+      ],
+      "pass_spread": 1.1213596427645598,
+      "ci95_two_level": [
+        35.44035459626132,
+        41.434268852273185
+      ]
+    },
+    "yes_rate": {
+      "mean_over_passes": 12.870030070163715,
+      "per_pass": [
+        12.7965,
+        12.8834,
+        12.9302
+      ],
+      "pass_spread": 0.1336451720681584,
+      "ci95_two_level": [
+        11.780552975186925,
+        13.986830538740293
+      ]
+    },
+    "captions": {
+      "n_captions": 300,
+      "max_new_tokens": 2048,
+      "looping": 44,
+      "looping_rule": "a word 12-gram occurs >= 5 times",
+      "mean_words": 611.96,
+      "at_cap": 25,
+      "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+      "mean_tokens": 787.5533333333333
+    }
+  }
+}

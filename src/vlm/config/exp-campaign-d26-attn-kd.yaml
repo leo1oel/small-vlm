@@ -1,0 +1,19 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# D2.6 behaviour distillation, attention maps: N-dist plus text-to-image attention KD
+# from a frozen X-sig VLM at matched layers (equal depth, one to one; the 256-patch
+# grids correspond row for row): the per-query image-mass margin and the per-head
+# distribution over image keys, on up to 64 caption queries per sample.
+model:
+  attention_routing_distill:
+    enabled: true
+    teacher_checkpoint: ???
+    weight: 1.0
+    margin_weight: 1.0
+    distribution_weight: 1.0
+    caption_ce_weight: 1.0
+
+trainer:
+  run_name: campaign-d26-attn-kd

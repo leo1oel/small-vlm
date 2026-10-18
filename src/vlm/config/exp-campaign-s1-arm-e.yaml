@@ -1,0 +1,16 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# Campaign Stage-1: ARM-E ImageNet distillation (final-only, 0.9 cosine + 0.1 SmoothL1
+# toward SigLIP2 so400m NaFlex), 10 epochs at a global batch of 1024 images, with the
+# teacher's targets computed in fp32. devtools/campaign.py sets the model size and the
+# per-GPU batch and accumulation of the size's slice.
+trainer:
+  teacher_compute: fp32
+  run_name: campaign-s1-arm-e
+  output_dir: ${oc.env:VLM_RUNS_ROOT,/gpfs/scrubbed/jiawei/vision-distill-stage1}/campaign-s1-unnamed
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra

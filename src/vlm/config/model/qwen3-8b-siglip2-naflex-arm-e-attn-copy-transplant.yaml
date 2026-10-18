@@ -1,0 +1,19 @@
+defaults:
+  - qwen3-1.7b-siglip2-naflex-arm-e-attn-copy-transplant
+  - _self_
+
+# Strict-native ARM-E transplant on Qwen3-8B (36 layers), campaign arm N-dist. The
+# Stage-1 checkpoint comes from the campaign's Stage-1 run of this size, which
+# devtools/campaign.py passes (--stage1); there is no default.
+language_model:
+  hf_name: Qwen/Qwen3-8B
+  tokenizer_hf_name: Qwen/Qwen3-0.6B
+
+vision_distill_transplant:
+  checkpoint: ???
+  num_layers: 36
+
+cross_modal_mask:
+  window: [1, 36]
+
+name: qwen3-8b-siglip2-naflex-arm-e-attn-copy-transplant
