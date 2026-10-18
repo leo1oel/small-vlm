@@ -28,6 +28,7 @@ Final checkpoints get four jobs:
     `devtools/eval_stats.py summarize <eval dir>`, which writes `tier_a.json` with every measurement and its interval, after the others.
 
 `--milestone` runs one GPU job instead: COCO-1000, ReCap-256, the centroid probe, and the per-layer attention and dispersion of geometry on the first 256 COCO-1000 pairs (the N7 training-dynamics curves: attention mass and image-use gap along training).
+`devtools/submit.sh eval devtools/eval_tier_a.slurm <checkpoint> <eval dir> centroid` runs the centroid probe alone, with each validation image's hit per layer (`centroid_correct.json`), which `devtools/geometry_stats.py --arm <name>=<eval dir> --pair <a>:<b>` turns into image-bootstrap intervals per layer and paired differences between checkpoints; an ARM-E tower adds its own layers `T00` to `T28` (the prior-retention probe, SMA-55).
 `--attentive` adds the one-epoch ImageNet-1k attentive probe of the image rows after every layer (`devtools/eval_imagenet_attentive_probe.slurm`, the training shape, into `imagenet-attentive-probe/`).
 Bring the results back with `uv run --no-sync python devtools/experiments.py collect <id> <arm> <eval dir>`; the judge's 8 MB `evaluate.jsonl` per pass stays on the cluster, because `collect` keeps the pass's compact `verdicts.jsonl`, which holds every verdict without the judge's reasoning.
 

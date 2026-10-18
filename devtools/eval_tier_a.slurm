@@ -18,6 +18,9 @@
 #   milestone  the cheap subset for training milestones: COCO-1000, ReCap-256, the
 #              centroid probe, and the per-layer attention and dispersion of geometry on
 #              the first 256 COCO-1000 pairs
+#   centroid   only the centroid probe, with each validation image's hit per layer
+#              (centroid_correct.json) for geometry_stats.py; an ARM-E tower adds its
+#              own layers (the prior-retention probe, experiments/*-prior-retention-probe)
 # LIMIT=<n> runs every measurement on n items, for a smoke run. RECAP256 overrides where
 # the ReCap-256 set lives ($VLM_BENCHMARKS/evalset-recap256, docs/clusters/data.md).
 set -euo pipefail
@@ -95,8 +98,12 @@ with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
     timed centroid python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
       --output-dir "$OUTPUT_DIR" --tasks centroid "${LIMIT_ARGS[@]}"
     ;;
+  centroid)
+    timed centroid python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
+      --output-dir "$OUTPUT_DIR" --tasks centroid --save-features "${LIMIT_ARGS[@]}"
+    ;;
   *)
-    echo "unknown part $PART: scores, captions or milestone" >&2
+    echo "unknown part $PART: scores, captions, milestone or centroid" >&2
     exit 2
     ;;
 esac
