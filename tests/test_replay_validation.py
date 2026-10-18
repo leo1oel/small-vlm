@@ -207,3 +207,21 @@ def test_upload_artifact_adds_a_sums_file_the_fetcher_can_pin(tmp_path: Path) ->
         "manifest.json": hashlib.sha256(b"{}").hexdigest(),
     }
     assert pins["sha256sums.json"] == hashlib.sha256(sums).hexdigest()
+
+
+def test_upload_files_keeps_the_listed_layout(tmp_path: Path) -> None:
+    (tmp_path / "elsewhere").mkdir()
+    image = tmp_path / "elsewhere/n01_1.JPEG"
+    image.write_bytes(b"pixels")
+    container = _FakeContainer()
+
+    pins = upload_azure_checkpoints.upload_files(
+        container, {"train/n01/n01_1.JPEG": image}, "subset", "listing.json"
+    )
+
+    prefix = f"{upload_azure_checkpoints.ARTIFACTS_PREFIX}/subset"
+    assert container.blobs[f"{prefix}/train/n01/n01_1.JPEG"] == b"pixels"
+    assert json.loads(container.blobs[f"{prefix}/sha256sums.json"]) == {
+        "train/n01/n01_1.JPEG": hashlib.sha256(b"pixels").hexdigest()
+    }
+    assert pins["train/n01/n01_1.JPEG"] == hashlib.sha256(b"pixels").hexdigest()

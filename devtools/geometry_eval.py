@@ -36,7 +36,9 @@ devtools/geometry_stats.py bootstraps intervals over images and pairs arms.
 
 `centroid` (milestones): a 100-class nearest-centroid probe of the mean image-row state
 at every layer, centroids from 50 training images per class, accuracy on the 50
-validation images per class of ImageNet-100 (every tenth synset).
+validation images per class of ImageNet-100 (every tenth synset). External arms add
+their tower output as layer "tower"; an ARM-E tower also adds its own layers T00 (the
+patch projection) to T<n> (its final block), pooled and normed like the LM layers.
 
   python devtools/geometry_eval.py --checkpoint <ckpt> --output-dir <eval dir> \
       [--tasks geometry,centroid] [--limit N] [--save-features]
@@ -369,6 +371,64 @@ class PostBlockCapture:
             handle.remove()
 
 
+class TowerLayerCapture:
+    """An external ARM-E tower's own residual stream, hooked on
+    `tower.student.model.layers`: the rows entering its first block (T00) and the
+    post-block residual of every block (T01 on), named like the LM's L00 on."""
+
+    def __init__(self, tower: Any):
+        layers = tower.student.model.layers
+        self.norm = tower.student.model.norm
+        self.names = [f"T{index:02d}" for index in range(len(layers) + 1)]
+        self.layers: list[torch.Tensor | None] = [None] * len(self.names)
+        self.handles = [layers[0].register_forward_pre_hook(self._input_hook)] + [
+            layer.register_forward_hook(self._hook(index + 1)) for index, layer in enumerate(layers)
+        ]
+
+    def _input_hook(self, _module: Any, args: tuple[Any, ...]) -> None:
+        self.layers[0] = args[0]
+
+    def _hook(self, index: int):
+        def hook(_module: Any, _args: Any, output: Any) -> None:
+            self.layers[index] = output[0] if isinstance(output, tuple) else output
+
+        return hook
+
+    def pooled(self, valid: torch.Tensor) -> dict[str, torch.Tensor]:
+        """Each layer's mean valid row through the tower's final RMSNorm, as the LM layers
+        are read; the last one is the tower's own normed output before its projection."""
+        if any(state is None for state in self.layers):
+            raise RuntimeError("the tower capture missed a layer")
+        weights = valid.float()[..., None]
+        return {
+            name: (self.norm(state).float() * weights).sum(1) / weights.sum(1)  # type: ignore[arg-type]
+            for name, state in zip(self.names, self.layers, strict=True)
+        }
+
+    def reset(self) -> None:
+        self.layers = [None] * len(self.layers)
+
+    def close(self) -> None:
+        for handle in self.handles:
+            handle.remove()
+
+
+def arm_e_tower(model: Any) -> Any | None:
+    """The model's external ARM-E tower, or None (no tower, or one of another kind)."""
+    student = getattr(model.model.vision_model, "student", None)
+    return model.model.vision_model if getattr(student, "arm", None) == "E" else None
+
+
+def _tower_valid(media: dict[str, Any], rows: torch.Tensor) -> torch.Tensor:
+    """(batch, rows) validity of the tower's patch rows, from the processor's mask."""
+    mask = media.get("pixel_attention_mask")
+    if mask is None:
+        return torch.ones(rows.shape[:2], device=rows.device)
+    if isinstance(mask, list):
+        mask = torch.stack(mask)
+    return mask.to(rows.device).float()
+
+
 def _norm(model: Any, state: torch.Tensor) -> torch.Tensor:
     return model.model.norm(state)
 
@@ -648,6 +708,8 @@ def run_centroid(
         val = [s for i, s in enumerate(val) if i % val_per_class < max(1, limit // 100)]
     n_layers = len(model.model.layers)
     blocks = PostBlockCapture(model, tower=external)
+    tower_model = arm_e_tower(model) if external else None
+    tower_layers = TowerLayerCapture(tower_model) if tower_model is not None else None
     image_token = scorer.data_args.image_token_index
 
     def features(samples: list[dict]) -> dict[str, np.ndarray]:
@@ -659,6 +721,8 @@ def run_centroid(
             media = prepare_media_inputs(model, processor, images, [], scorer.data_args)
             ids = torch.full((len(chunk), 1), image_token, device=model.device)
             blocks.reset()
+            if tower_layers is not None:
+                tower_layers.reset()
             with torch.inference_mode():
                 batch = prepare_backbone_batch(model, ids, torch.ones_like(ids), None, media)
                 output = run_prepared_backbone(model, batch)
@@ -671,17 +735,14 @@ def run_centroid(
                 pooled.setdefault(f"L{layer:02d}", []).append(mean.cpu().numpy())
             if external and blocks.tower is not None:
                 tower = blocks.tower.float()
-                mask = media.get("pixel_attention_mask")
-                if mask is not None:
-                    m = (
-                        torch.stack(mask).to(tower.device).float()
-                        if isinstance(mask, list)
-                        else mask.float()
-                    )
-                    mean = (tower * m[..., None]).sum(1) / m.sum(1, keepdim=True)
-                else:
-                    mean = tower.mean(1)
+                valid = _tower_valid(media, tower)
+                mean = (tower * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
                 pooled.setdefault("tower", []).append(mean.cpu().numpy())
+            if tower_layers is not None:
+                assert tower_layers.layers[0] is not None
+                valid = _tower_valid(media, tower_layers.layers[0])
+                for name, mean in tower_layers.pooled(valid).items():
+                    pooled.setdefault(name, []).append(mean.cpu().numpy())
             done = begin + len(chunk)
             if done % (batch_size * 20) == 0 or done == len(samples):
                 print(f"[centroid] {done}/{len(samples)} ({time.time() - start:.0f}s)", flush=True)
@@ -692,6 +753,8 @@ def run_centroid(
         val_features = features(val)
     finally:
         blocks.close()
+        if tower_layers is not None:
+            tower_layers.close()
     train_labels = np.asarray([s["label"] for s in train])
     val_labels = np.asarray([s["label"] for s in val])
     accuracy = {}
@@ -720,20 +783,28 @@ def run_centroid(
         )
     layers = [k for k in accuracy if k.startswith("L")]
     best = max(layers, key=accuracy.__getitem__)
+    summary = {
+        "accuracy_last_layer": accuracy[f"L{n_layers:02d}"],
+        "accuracy_best_layer": accuracy[best],
+        "best_layer": best,
+        "accuracy_tower": accuracy.get("tower"),
+        "n_val": len(val),
+        "chance": 0.01,
+    }
+    if tower_layers is not None:
+        best_tower = max(tower_layers.names, key=accuracy.__getitem__)
+        summary.update(
+            accuracy_tower_last_layer=accuracy[tower_layers.names[-1]],
+            accuracy_tower_best_layer=accuracy[best_tower],
+            best_tower_layer=best_tower,
+        )
     return {
         "task": "imagenet100_nearest_centroid",
         "classes": "every tenth of the sorted 1000 ImageNet-1k synsets",
         "n_train": len(train),
         "n_val": len(val),
         "accuracy_by_layer": accuracy,
-        "summary": {
-            "accuracy_last_layer": accuracy[f"L{n_layers:02d}"],
-            "accuracy_best_layer": accuracy[best],
-            "best_layer": best,
-            "accuracy_tower": accuracy.get("tower"),
-            "n_val": len(val),
-            "chance": 0.01,
-        },
+        "summary": summary,
     }
 
 
