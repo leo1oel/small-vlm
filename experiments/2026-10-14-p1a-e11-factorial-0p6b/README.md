@@ -109,6 +109,17 @@ result: "No: the distilled interface term is large on the primary COCO caption N
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
+  runs:
+    x-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/bef5b8a753ea8acb
+    x-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/aa3da62e696d5ce4
+    x-dist-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/eab720fd23202d25
+    x-none-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/17d1236fb4c438bf
+    n-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/fdf6c5c48a153c7d
+    n-dist-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b53b3302a4c032e9
+    x-sig-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8d882d84f4563406
+    n-none-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8ca4ae4b0558e170
+    n-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/c7debd5dba4a5b74
+    x-sig-s43: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/135380642aa4f5c3
 tldr:
   question: Is the native-versus-encoder gap mostly visual prior, with little interface cost?
   answer: 'No: the distilled interface term is large on the primary COCO caption NLL (-0.2942), exceeding twice the seed spread; visual prior and teacher fidelity also matter.'
