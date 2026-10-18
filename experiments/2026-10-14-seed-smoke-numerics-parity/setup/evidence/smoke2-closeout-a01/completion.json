@@ -1,0 +1,78 @@
+{
+  "band_sha256": "2cb44933ed04cd11490e3b69fe7d1b1bc104bbe070de5f672804606bd58fe6d6",
+  "checkpoint_bytes": 3108471196,
+  "checkpoint_files": 10,
+  "checkpoint_return_sha256": "ecf10b378575b5e9b1a373789c5cfee08d77caab3be875152ceec7325faad035",
+  "collect_manifest_sha256": "cf74ec2f2d4dddd224223a0bc32f6cdbd3d017a69d1cb92d47e672d03930ebaf",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke2-local-a01",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr41-a01"
+      ],
+      "exit_code": 0,
+      "label": "clone"
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "43ba215e24a0c2847ee5b4760e489bac5b4c3f7f"
+      ],
+      "exit_code": 0,
+      "label": "checkout"
+    },
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "devtools/experiments.py",
+        "collect",
+        "2026-10-14-seed-smoke-numerics-parity",
+        "replay",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-local-a01/throughput-benchmarks/replay-48e6d7cea306f72f/out",
+        "--into",
+        "train"
+      ],
+      "exit_code": 0,
+      "label": "collect"
+    },
+    {
+      "command": [
+        "bash",
+        "-c",
+        "source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && exec /home/tiger/.local/bin/uv run --no-sync python devtools/checkpoint_return.py upload 2026-10-14-seed-smoke-numerics-parity replay /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-numerics-parity/smoke2-local-a01/throughput-benchmarks/replay-48e6d7cea306f72f/out"
+      ],
+      "exit_code": 0,
+      "label": "checkpoint-return"
+    },
+    {
+      "command": [
+        "bash",
+        "-c",
+        "source devtools/cluster_env.sh && vlm_load_secrets WANDB_API_KEY && exec /home/tiger/.local/bin/uv run --no-sync python -c 'import json,wandb; r=wandb.Api(timeout=60).run('\"'\"'leonardo666-tsinghua-university/small-vlm/e861b56a49a89276'\"'\"'); v={'\"'\"'id'\"'\"':r.id,'\"'\"'url'\"'\"':r.url,'\"'\"'state'\"'\"':r.state,'\"'\"'name'\"'\"':r.name,'\"'\"'group'\"'\"':r.group}; assert r.state=='\"'\"'finished'\"'\"'; assert r.group=='\"'\"'2026-10-14-seed-smoke-numerics-parity'\"'\"'; assert r.name=='\"'\"'2026-10-14-seed-smoke-numerics-parity/replay'\"'\"'; print(json.dumps(v,sort_keys=True))'"
+      ],
+      "exit_code": 0,
+      "label": "wandb-verify"
+    }
+  ],
+  "ended_epoch": 1792136895.2814703,
+  "exit_code": 0,
+  "last50_mean_loss": 2.747586798667908,
+  "status": "passed",
+  "step1_loss": 12.155576705932617,
+  "wandb": {
+    "group": "2026-10-14-seed-smoke-numerics-parity",
+    "id": "e861b56a49a89276",
+    "name": "2026-10-14-seed-smoke-numerics-parity/replay",
+    "state": "finished",
+    "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/e861b56a49a89276"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "pass": true,
+  "finite": true,
+  "step1_loss": 12.155576705932617,
+  "band": {
+    "mean_rel_loss_pct": 0.06970361834991166,
+    "max_rel_loss_pct": 0.40323555105241116,
+    "ma50_at_300_pct": 0.023531242826304918,
+    "grad_norm_after_50_pct": 2.1049706596999136
+  },
+  "replay_worst": {
+    "mean_rel_loss_pct": 0.06324086314315538,
+    "max_rel_loss_pct": 0.39642272571406356,
+    "ma50_at_300_pct": 0.01736610789052526,
+    "grad_norm_after_50_pct": 2.7323036905129863
+  },
+  "limit": {
+    "mean_rel_loss_pct": 0.10455542752486749,
+    "max_rel_loss_pct": 0.6048533265786167,
+    "ma50_at_300_pct": 0.035296864239457375,
+    "grad_norm_after_50_pct": 3.15745598954987
+  },
+  "replay_vs": {
+    "tillicum-baseline-a": {
+      "mean_rel_loss_pct": 0.054740683683902135,
+      "max_rel_loss_pct": 0.3006243539882362,
+      "ma50_at_300_pct": 0.00553474001756959,
+      "grad_norm_after_50_pct": 2.218063162817848
+    },
+    "tillicum-baseline-b": {
+      "mean_rel_loss_pct": 0.06308355025875786,
+      "max_rel_loss_pct": 0.39642272571406356,
+      "ma50_at_300_pct": 0.006163684544202512,
+      "grad_norm_after_50_pct": 2.6222585592364855
+    },
+    "tillicum-baseline-c": {
+      "mean_rel_loss_pct": 0.048915859819131546,
+      "max_rel_loss_pct": 0.22707090479260314,
+      "ma50_at_300_pct": 0.004484845258193102,
+      "grad_norm_after_50_pct": 2.7323036905129863
+    },
+    "tillicum-default-levers": {
+      "mean_rel_loss_pct": 0.06324086314315538,
+      "max_rel_loss_pct": 0.18123248513433704,
+      "ma50_at_300_pct": 0.01736610789052526,
+      "grad_norm_after_50_pct": 2.358427601063212
+    }
+  },
+  "tillicum_pairs": {
+    "tillicum-baseline-a vs tillicum-baseline-b": {
+      "mean_rel_loss_pct": 0.06970361834991166,
+      "max_rel_loss_pct": 0.40323555105241116,
+      "ma50_at_300_pct": 0.011697777120220663,
+      "grad_norm_after_50_pct": 1.984025152126656
+    },
+    "tillicum-baseline-a vs tillicum-baseline-c": {
+      "mean_rel_loss_pct": 0.038319214010506926,
+      "max_rel_loss_pct": 0.2926115729648364,
+      "ma50_at_300_pct": 0.0010498366536470986,
+      "grad_norm_after_50_pct": 1.7498484271740629
+    },
+    "tillicum-baseline-a vs tillicum-default-levers": {
+      "mean_rel_loss_pct": 0.04573618022133954,
+      "max_rel_loss_pct": 0.20594421111532749,
+      "ma50_at_300_pct": 0.011830713073744814,
+      "grad_norm_after_50_pct": 1.7262301832025457
+    },
+    "tillicum-baseline-b vs tillicum-baseline-c": {
+      "mean_rel_loss_pct": 0.04746129898075907,
+      "max_rel_loss_pct": 0.31896761960400066,
+      "ma50_at_300_pct": 0.010649186184638561,
+      "grad_norm_after_50_pct": 2.1049706596999136
+    },
+    "tillicum-baseline-b vs tillicum-default-levers": {
+      "mean_rel_loss_pct": 0.05104156759539466,
+      "max_rel_loss_pct": 0.30928907525367305,
+      "ma50_at_300_pct": 0.023531242826304918,
+      "grad_norm_after_50_pct": 1.9205376945025319
+    },
+    "tillicum-baseline-c vs tillicum-default-levers": {
+      "mean_rel_loss_pct": 0.036153450638060525,
+      "max_rel_loss_pct": 0.19528092137714137,
+      "ma50_at_300_pct": 0.012880684953543796,
+      "grad_norm_after_50_pct": 1.912294119018821
+    }
+  }
+}
