@@ -1,0 +1,19 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm/0.6b/s43/cosine/checkpoint-1000",
+  "saved_gate": 1.0,
+  "base_gate": 1.0,
+  "dtype": "fp32",
+  "conditions": [
+    "image",
+    "text_only",
+    "gray",
+    "shuffled"
+  ],
+  "gates": [],
+  "max_caption_tokens": 0,
+  "validation": {
+    "key": "000003369564",
+    "model_loss": 1.4832663536071777,
+    "scorer": 1.4832664254757997
+  }
+}

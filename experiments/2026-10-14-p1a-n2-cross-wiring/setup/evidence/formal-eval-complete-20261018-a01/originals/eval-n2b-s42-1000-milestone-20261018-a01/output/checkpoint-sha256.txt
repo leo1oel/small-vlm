@@ -1,0 +1,5 @@
+d8b100bdc46f60721a723130f59deeade8f32d85931c76a03fcee53f9f478e6d  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-1000/model.safetensors
+91771ae403354ba9195cd87d8bc5e787ea5fa255860ffdb415af5e609100f3f3  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-1000/config.json
+9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-1000/generation_config.json
+db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-1000/processor_config.json
+6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-1000/tokenizer_config.json

@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-18T08:42:11.125624+00:00",
+  "status": "passed",
+  "four_manifest_resources": "0GPU/2CPU/8192MiB/1worker",
+  "protocol": "3 passes/300 images/14965 items/workers8/LIMIT unset",
+  "source_sha256": {
+    "native_formal_judge_n2a_s42_a01.py": "911dcc66a0c1c44ae709da69236ccef085b9b764c676e2e75a15f855fc64db47",
+    "native_formal_judge_n2a_s43_a01.py": "734ddb743e26780e3d42ce3b9babaa7fe63761294945082c30392cfe266cbaa7",
+    "native_formal_judge_n2b_s42_a01.py": "b7a3ef730e62f783f0143b275c6b8d6114419e8fec6f0a39c7e42584858dfa68",
+    "native_formal_judge_n2b_s43_a01.py": "f078ed45a36c16ce13db9950f5a03516f23bc5fcbec333758a9bb05bbe7dab75"
+  },
+  "no_api_test": true,
+  "no_submission_yet": true
+}

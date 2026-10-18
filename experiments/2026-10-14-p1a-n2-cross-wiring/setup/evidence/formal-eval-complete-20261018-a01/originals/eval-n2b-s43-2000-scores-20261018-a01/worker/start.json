@@ -1,0 +1,31 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "eval-n2b-s43-2000-scores-20261018-a01",
+  "host": "n124-254-055",
+  "job_id": "eea00a88bd8c1609",
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "limit": null,
+  "local_caches": {
+    "CUDA_CACHE_PATH": "/tmp/small-vlm-pr51-formal-eval/eea00a88bd8c1609/cuda",
+    "HF_MODULES_CACHE": "/tmp/small-vlm-pr51-formal-eval/eea00a88bd8c1609/hf-modules",
+    "MSC_CACHE_DIR": "/tmp/small-vlm-pr51-formal-eval/eea00a88bd8c1609/msc",
+    "TMPDIR": "/tmp/small-vlm-pr51-formal-eval/eea00a88bd8c1609/tmp",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/small-vlm-pr51-formal-eval/eea00a88bd8c1609/inductor",
+    "TORCH_EXTENSIONS_DIR": "/tmp/small-vlm-pr51-formal-eval/eea00a88bd8c1609/torch",
+    "TRITON_CACHE_DIR": "/tmp/small-vlm-pr51-formal-eval/eea00a88bd8c1609/triton",
+    "XDG_CACHE_HOME": "/tmp/small-vlm-pr51-formal-eval/eea00a88bd8c1609/cache"
+  },
+  "max_new_tokens": 2048,
+  "no_auto_retry": true,
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/eval/n2b-s43/final-scores",
+  "part": "scores",
+  "shape": {
+    "cpus": 8,
+    "gpus": 1,
+    "memory_mib": 128000,
+    "workers": 1
+  },
+  "started_epoch": 1792301777.583348,
+  "step": 2000,
+  "train_completion_sha256": "5f011b2dfd592c42eea8ff493caa9717b91010d4315115503f7bec99787bfed7"
+}

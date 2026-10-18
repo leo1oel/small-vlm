@@ -1,0 +1,25 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "artifact_sha256": {
+    "evaluation-started.json": "7e8513365977ab5f5efc44511bf6f47eb15fbaba048cd11dc7a52b832087c8b0",
+    "hardware-started.json": "612298c79b865325bc81c6e7754887d92694b43704d81e70e915763be61a8237",
+    "hardware.json": "8bbab7b12d8cee236d82f1f002be2d517f34c07be0ce4c28c94fe3cff2d43dbf",
+    "inputs.json": "7d3b4f39c7c522810923eb3a97294aad50a63ebe3635a377d1602384c8ce0718",
+    "outputs.json": "2e206e788ead2ae5998c355ca1120c78d01cbb0d601255769e23e4a75ec526d1",
+    "runtime-stage-started.json": "5b44d9d1b38e56470c6b6aede152bbe25d153aa7deb28ff5960d7eb453397dd8",
+    "runtime.json": "56e8d9c30c568d80ecceccb79a11d1b0680c688355374345b210026b11875ec2",
+    "start.json": "87bb1e2382d87074b72c52e238040d3f814075e6b7bebc26dd9f73c4bcf99b1d"
+  },
+  "attempt": "eval-n2b-s43-2000-scores-20261018-a01",
+  "child_exit_code": 0,
+  "ended_epoch": 1792303127.0853095,
+  "error_class": null,
+  "error_location": null,
+  "exit_code": 0,
+  "job_id": "eea00a88bd8c1609",
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "part": "scores",
+  "phase": "completed",
+  "status": "passed",
+  "step": 2000
+}

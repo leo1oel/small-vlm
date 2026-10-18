@@ -51,7 +51,7 @@ tldr:
   answer: not yet
   meaning: not yet
   needs_decision:
-  progress: all 4 formal runs passed at 2000 steps; all 16 original GPU evaluations submitted; automation paused
+  progress: all 4 formal runs and all 16 GPU evaluations passed; four original formal judges prepared; automation paused
   setup:
     Method: "Two cross-wirings of the finished E1.1 0.6B models. Arm a feeds X-sig's SigLIP2 tower into N-dist's language model; arm b feeds N-dist's own final image rows into X-sig's language model. In both, the language model and the visual source stay frozen and only a fresh 2-layer MLP connector (PORTAL init) trains."
     Decision rule: "On the ReCap-256 image-use gap: arm a recovering at least 80% of X-sig's means the native language model reads well and the representation is the bottleneck; arm b below 50% of N-dist's while a is high means native image rows are less readable; both high puts the gap in joint training; still rising from 1,000 to 2,000 steps means rerun longer. A difference counts only when its bootstrap CI excludes zero and it exceeds twice the seed spread."
@@ -299,3 +299,11 @@ At 2026-10-18 05:30–05:31 UTC (13:30–13:31 Singapore), the new evaluation co
 All four training IDs in the preceding log remain terminal historical records and are no longer frontmatter jobs. Only the newly submitted evaluation IDs can be queried while nonterminal; first read their public worker completion and skip native queries once complete. Final caption verification must precede the original three-pass judge submission. No judge API call or automatic follow-up was started by this batch.
 
 First native observations at **2026-10-18 05:31:52–05:31:59 UTC** found all 16 jobs at native status 3 (15 Arnold queued, one staging), with no worker start receipt yet. This confirms submission and queue state only; no GPU evaluation completion is claimed. Automation remains PAUSED.
+
+### 2026-10-18 — all original GPU evaluations complete; formal judge preparation
+
+All eight ReCap-256 milestone evaluations, four COCO-1000/ReCap-256 final score jobs and four CAPEval caption jobs passed with worker exit 0 and child exit 0. The last captions completed at 08:00:13 UTC (n2a-s42) and 08:01:13 UTC (n2a-s43). All 252 public originals were fully transferred over SSH and SHA256-verified (1,958,802 stored bytes); evidence and independent protocol checks are in `setup/evidence/formal-eval-complete-20261018-a01/`. There are zero active GPU jobs. These terminal IDs are historical and must not be queried or resubmitted.
+
+The n2a-s43 caption task generated a low-SM alarm (4.07%, two-hour condition) at 16:01:01 Singapore and completed successfully at 16:01:13; Merlin showed completion at 16:01:27. No cancellation, restart or watchdog-rule change was made. The exact low utilization cause is unproven.
+
+The operator requested completion and PR closeout. Four first-submission formal CPU/API judges are prepared with the original 300 images, 14,965 checklist items, three passes, WORKERS=8 and no LIMIT. The approved two-file upstream judge backport is independently pinned; model/training core, captions and all scientific parameters remain unchanged. Each job uses zero GPUs, two CPUs and 8,192 MiB, with create-only output and no controller retry. Statistics, collection, model return, W&B and final scientific interpretation still follow these judges. Automation remains PAUSED.
