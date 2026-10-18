@@ -1256,7 +1256,7 @@ def test_seed_job_kinds_group_into_formal_evaluation_and_smoke():
     spec = _running(
         "[{id: 48cdcb96916d893c, arm: x-dist-s42, kind: judge-recovery},"
         " {id: 8013b505535c99cc, arm: x-none-s42, kind: judge},"
-        " {id: d19ded62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval},"
+        " {id: d19dead62d1739c4f, arm: x-none-s43-22667-scores-a01, kind: eval},"
         " {id: 9de39791c30eaa7b, arm: x-dist-s42, kind: eval-scores},"
         " {id: 536a725c5ea5de57, arm: x-dist-s42, kind: eval-captions},"
         " {id: 69f17e0385cc6aec, arm: x-dist-s42, kind: train},"
