@@ -273,7 +273,6 @@ Original NAS files are retained. To comply with the unchanged 25 MiB experiment 
 
 PR51's four parent runs now have actual final terminals, but the latest parent's original checkpoint byte audit remains pending. No PR51 job has been submitted. PR50 remains running pending complete returns, final captions/judge/statistics, W&B checks and the original two-seed comparisons. Scientific parameters, approved core and frozen sources are unchanged.
 
-
 ### Verified checkpoint returns and N-dist milestone summaries, 2026-10-16 22:55 UTC
 
 The original X-dist seed42 and N-dist seed42 CPU closeouts completed with `passed` / exit 0 at 22:49:43 and 22:47:43 UTC respectively. X-dist returned 45 files / 19,133,463,436 bytes; N-dist returned 50 files / 15,540,555,541 bytes. Both cover the original five checkpoints (1000, 2500, 5000, 10000, 22667) without optimizer. Original upload plus full Azure blob readback took 3552.400 and 2903.316 seconds respectively. Independent checks matched the original return records to every inventory path, SHA256, byte size and current NAS modification time, the original collect manifests, and the clean frozen training source. Completion hashes are `61ada57b52d5c78a4ffc6a912a586b49bbfc4217dd2cc64d4bc402a4e16de382` and `3810dde4cfc529ba3dbefe3647e0134c726daed032670fb7abd64fea1ffa7232`. The two CPU PIDs have exited and are excluded from future polling. There was no repeated upload, collect or training. Original return records are `results/{x-dist,n-dist}-s42/checkpoints.json`, with public completion/return receipts and independent audits under each `setup/evidence/post-train-<name>-a01/return-complete/`. Full optimizer/RNG state presence was verified; those state bytes were not included in this no-optimizer return audit.
@@ -285,7 +284,6 @@ Both N-dist groups now have all four milestone scores. Two new identity-bound CP
 To retain headroom under the unchanged 25 MiB experiment cap, six previously verified X-dist seed42 duplicate checkpoint-state/tokenizer files (6,436,155 stored bytes) are indexed in `results/x-dist-s42/retained-artifacts.json`. Their full original compressed and decompressed bytes were checked before retention outside Git; both NAS originals and local copies remain, and the full-precision run-root trainer state remains committed. No source data was deleted or recollected.
 
 At the 22:51–52 observations, seven original training runs were terminal and the remaining three were active (X-dist43 step 21595, X-none43 step 21000, X-sig43 step 22437, each of 22667). Thirteen submitted evaluations remained nonterminal, including all five captions jobs; no three-pass judge had been started. Five train-return closeouts remained active, including the original X-sig42/X-none42 byte verification and their consumed evaluation-release waiters. PR50 remains running. PR51 still requires the X-sig43 final and the original full parent validation; no PR51 job exists. Original protocol, approved core, frozen sources and labels remain unchanged.
-
 
 ### Verified score outputs and N-dist43 evaluation release, 2026-10-16 22:24 UTC
 
@@ -299,7 +297,6 @@ N-dist43's 26 collected result/metadata files and 16 release receipts (8,921,505
 
 At 22:19, all five train-return CPU controllers were alive without final return/completion receipts; X-dist42 and both N-dist groups had train collect, while both N-none groups were still awaiting verification/collect. PR50 remains running with five training terminals, five unfinished original training jobs and thirteen nonterminal submitted evaluation jobs after removing these five score workers. PR51 still waits for both X-sig parent finals and the original parent validation. All checkpoint return, remaining evaluation, judge, W&B and final scientific acceptance requirements remain unchanged.
 
-
 ### N-none evaluation release controllers invoked once (2026-10-16 22:10 UTC)
 
 The two N-none evaluation sources are frozen at `63fe3afa935b706d3bdacb873bfb332014284167` in separate seed42/seed43 launch clones. Both passed source, manifest, unchanged-core and clean-checkout validation with `training_ready: false`. The source bundle transfer was verified byte-for-byte (11,048,780 bytes; SHA256 `3d297ac2b0805ef65fade1f4ffcb36f1e14ac6111be9ac3c8c5edf6581ba52dc`). The seed42 release controller was invoked once at 22:09:35 UTC (PID822782), and seed43 once at 22:09:42 UTC (PID822807). Both external exclusive markers and original batch invocation receipts are archived; these controllers are consumed and must not be rerun, including validation mode. Each waits up to two hours for its own complete return-file byte verification and train collect before submitting the six original evaluations. No N-none evaluation job ID is claimed yet.
@@ -310,10 +307,10 @@ At 22:07:59 UTC, all five existing CPU closeouts were alive: X-dist42 and N-dist
 
 Both original N-none training jobs completed all 22,667 updates with exit0/child0, then reached native finished/status4 at the 22:02:28–31 UTC observation. Each original completion binds fourteen worker artifacts, whose hashes passed read-only validation. Each checkpoint-22667 trainer state contains exactly 22,667 ordered, unique and finite loss/gradient rows. The fp32 master/bf16 autocast contract, all five checkpoint markers and optimizer/scheduler/RNG/Energon presence passed. This is training completion; checkpoint return and evaluation remain unfinished.
 
-| Arm / seed | Job | Completion UTC | Final loss | Final gradient norm | Samples | Input tokens |
-| --- | --- | --- | --- | --- | --- | --- |
-| N-none / 42 | `33476f9fe23e5d6c` | 2026-10-16T22:01:54.074796+00:00 | 1.3974719047546387 | 1.7408429384231567 | 1279113 | 783757445 |
-| N-none / 43 | `8b6da01c960ecc6c` | 2026-10-16T22:01:48.746004+00:00 | 1.4370863437652588 | 1.7300602197647095 | 1280694 | 783823235 |
+| Arm / seed  | Job                | Completion UTC                   | Final loss         | Final gradient norm | Samples | Input tokens |
+| ----------- | ------------------ | -------------------------------- | ------------------ | ------------------- | ------- | ------------ |
+| N-none / 42 | `33476f9fe23e5d6c` | 2026-10-16T22:01:54.074796+00:00 | 1.3974719047546387 | 1.7408429384231567  | 1279113 | 783757445    |
+| N-none / 43 | `8b6da01c960ecc6c` | 2026-10-16T22:01:48.746004+00:00 | 1.4370863437652588 | 1.7300602197647095  | 1280694 | 783823235    |
 
 The two independent CPU closeouts were invoked once at 22:04:24 UTC (seed42, PID818122) and 22:04:31 UTC (seed43, PID818139). Both invocations are consumed. They preserve the original five-checkpoint return selection without optimizer, complete byte verification of those requested files, original train collect and verified Azure return. Six original tier-A evaluations per group are prepared here with separate immutable-source paths and release controllers; these controllers have not yet been invoked at this source commit. They wait for each group's complete return-file byte verification and collect. No new training, scientific change or retry was introduced. Evidence: `setup/evidence/post-train-n-none-s42-a01/` and `post-train-n-none-s43-a01/`.
 
@@ -329,7 +326,6 @@ The original single-use release controller submitted exactly six tier-A GPU jobs
 
 N-dist seed43's separate evaluation source is frozen at `4fa6c3570e221ee5c1c827f0319f6635103f3dbe`. Source/manifests/core/clean validation passed with training_ready=false. Its release controller was invoked once at 2026-10-16T21:51:40.999374+00:00 (PID813083), and is consumed. It waits for its own complete byte verification and collect before submitting its six original evaluations, with the same two-hour bound. At 21:51:15 the N-dist seed42 and seed43 CPU controllers were still active without verification/collect/return/completion receipts. No evaluation job for either N-dist group is yet claimed.
 
-
 ### N-dist seed43 training completed; separate closeout invoked (2026-10-16 21:49 UTC)
 
 N-dist seed43 (job `ac73e8d172e42d7f`, trial 303741522) completed at 2026-10-16T21:38:28.524014+00:00, with completed/exit0/child0 and native finished/status4 observed at 21:47:21 UTC. Its completion SHA256 is `cc432589b266c4315051bb2d5901364559872a250fa4fcf4c9eb4e2daba71111`. All fourteen original worker artifacts matched their recorded hashes. The full-precision trainer state contains exactly 22,667 ordered, finite loss/gradient rows; final loss is 1.4043095111846924, gradient norm 1.7054624557495117, samples 1280694, and input tokens 783823235. The fp32-master/bf16-compute contract and all five checkpoint markers (1000/2500/5000/10000/22667, world4) passed the original checks. Full optimizer/scheduler/RNG/Energon state remains present on NAS.
@@ -337,7 +333,6 @@ N-dist seed43 (job `ac73e8d172e42d7f`, trial 303741522) completed at 2026-10-16T
 The separate once-only CPU closeout was invoked at 2026-10-16T21:49:18.579317+00:00 (PID812201) after read-only validation. It is consumed. Full return-file byte verification, original train collect and all original Azure checkpoint returns remain pending. Its six original tier-A GPU evaluations are prepared with identical settings and a separate release controller, which has not been invoked at this source commit; it can release them only after the complete verification and collect receipts. No GPU evaluation or full experiment result is claimed here.
 
 At 21:47, the other seven training jobs remained native running with no completion. PR50 has 3/10 actual training completions, while PR51 still waits for both X-sig finals and complete parent verification. No PR51 job, scientific change, extra training or retry was introduced. Original core and all existing frozen clones remain unchanged. Evidence: `setup/evidence/post-train-n-dist-s43-a01/`.
-
 
 ### Both evaluation release controllers invoked once (2026-10-16 21:41 UTC)
 
@@ -375,21 +370,20 @@ The [remainder controller](setup/controllers/submit-pr50-remainder-a03.py) was p
 
 At the [16:48:48–16:49:08 UTC platform observation](setup/evidence/a03/remainder-submit/native-20261016T1649Z.json), all nine new jobs were **queued/status 3**, with no worker start or training evidence yet. Each requests 4 H100s on one worker, 32 CPUs and 512,000 MiB, then independently verifies its complete NAS-to-node-local corpus before running the original 22,667-step launcher. The original two seeds, GA2, 8,000 tokens/rank, fp32 master/bf16 compute, checkpoint returns and final/milestone evaluation protocol are unchanged.
 
-| Arm / seed | Job | Trial | State at observation |
-| --- | --- | --- | --- |
+| Arm / seed  | Job                | Trial       | State at observation                        |
+| ----------- | ------------------ | ----------- | ------------------------------------------- |
 | X-dist / 42 | `69f17e0385cc6aec` | `303739063` | Actual training, step 2,567; existing pilot |
-| x-dist / 43 | `0b5d21e3cd5c1494` | `303741515` | Queued |
-| x-none / 42 | `d8f20bc7be5e0ee8` | `303741517` | Queued |
-| x-none / 43 | `8bd64fd6ed448c7a` | `303741520` | Queued |
-| n-dist / 42 | `58d8658890d74def` | `303741521` | Queued |
-| n-dist / 43 | `ac73e8d172e42d7f` | `303741522` | Queued |
-| n-none / 42 | `33476f9fe23e5d6c` | `303741523` | Queued |
-| n-none / 43 | `8b6da01c960ecc6c` | `303741526` | Queued |
-| x-sig / 42 | `348ca184da4ebd2d` | `303741528` | Queued |
-| x-sig / 43 | `fcf0d30ed9c71610` | `303741529` | Queued |
+| x-dist / 43 | `0b5d21e3cd5c1494` | `303741515` | Queued                                      |
+| x-none / 42 | `d8f20bc7be5e0ee8` | `303741517` | Queued                                      |
+| x-none / 43 | `8bd64fd6ed448c7a` | `303741520` | Queued                                      |
+| n-dist / 42 | `58d8658890d74def` | `303741521` | Queued                                      |
+| n-dist / 43 | `ac73e8d172e42d7f` | `303741522` | Queued                                      |
+| n-none / 42 | `33476f9fe23e5d6c` | `303741523` | Queued                                      |
+| n-none / 43 | `8b6da01c960ecc6c` | `303741526` | Queued                                      |
+| x-sig / 42  | `348ca184da4ebd2d` | `303741528` | Queued                                      |
+| x-sig / 43  | `fcf0d30ed9c71610` | `303741529` | Queued                                      |
 
 Smoke4 remains independent and incomplete. PR51 still waits for actual final step-22,667 parent checkpoints. No old a01/a02 source, release controller or terminal job was reused.
-
 
 ### Current pilot retry, a03 (2026-10-16)
 
@@ -406,7 +400,6 @@ The operator explicitly requested starting the approved formal experiments now, 
 New a02 sources preserve the approved `0b42da3` core. One x-dist seed42 allocation first performs a read-only replay of the old identity Git checks and records exact command labels, return codes and timeouts; no old source is trained or changed. The historical cause remains unknown unless evidence establishes it. It then verifies its own four GPUs and complete local corpus, runs each arm's original four-step campaign smoke with the full horizon, and the original four-image evaluation and one judge pass on the shared-FFN x-dist checkpoint. All outputs must validate before it publishes `pilot-ready.json` and starts x-dist seed42 full training in a separate fresh directory. The other nine formal submissions require that actual receipt. This avoids allocating jobs merely to wait for prerequisites. The pilot is one of the ten formal slices, not an eleventh formal run.
 
 No a02 job has been submitted at this preparation commit. STOP files, exclusive submission markers, immutable source and original runtime/input checks remain active. Each later allocation independently verifies its full node-local corpus. All compiled/temp/stream caches use its actual job-specific `/tmp` directory. Original trainers, campaign plan, configs, scientific thresholds and old attempts are unchanged.
-
 
 ### Current approval and launch status (2026-10-15)
 
@@ -473,55 +466,55 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 
 ### Final factorial results (2026-10-18)
 
-**H* is not supported on the prespecified primary metric.** X-dist minus N-dist improves COCO caption-token NLL by **0.294193** (lower is better), versus a largest within-arm seed spread of **0.005948**. Both paired seed CIs exclude zero, and the effect exceeds twice that spread. Visual prior (N-dist minus N-none, -0.124185) and teacher fidelity (X-sig minus X-dist, -0.099964) also count under the original rule. The reading/interface story remains relevant; the contrast still includes the tower's extra visual pre-pass and is not a topology-only causal estimate.
+**H\* is not supported on the prespecified primary metric.** X-dist minus N-dist improves COCO caption-token NLL by **0.294193** (lower is better), versus a largest within-arm seed spread of **0.005948**. Both paired seed CIs exclude zero, and the effect exceeds twice that spread. Visual prior (N-dist minus N-none, -0.124185) and teacher fidelity (X-sig minus X-dist, -0.099964) also count under the original rule. The reading/interface story remains relevant; the contrast still includes the tower's extra visual pre-pass and is not a topology-only causal estimate.
 
 Final checkpoint 22667; each row is the mean of seeds 42/43, and C/P first average the original three passes within each run. Complete per-run intervals and all original pass values remain in `results/<arm>-s<seed>/tier_a.json`.
 
-| Arm | COCO caption NLL (lower) | COCO shuffled gap | ReCap shuffled gap | CAPEval C (%) | CAPEval P (%) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| n-none | 4.987323 | 0.343858 | 0.128001 | 34.601849 | 27.408218 |
-| n-dist | 4.863138 | 0.756531 | 0.250340 | 42.919033 | 38.542840 |
-| x-none | 5.011567 | 0.288451 | 0.092002 | 32.511416 | 23.803936 |
-| x-dist | 4.568945 | 1.077138 | 0.303315 | 47.173405 | 46.206688 |
-| x-sig | 4.468981 | 1.507922 | 0.610402 | 61.610424 | 69.427304 |
+| Arm    | COCO caption NLL (lower) | COCO shuffled gap | ReCap shuffled gap | CAPEval C (%) | CAPEval P (%) |
+| ------ | -----------------------: | ----------------: | -----------------: | ------------: | ------------: |
+| n-none |                 4.987323 |          0.343858 |           0.128001 |     34.601849 |     27.408218 |
+| n-dist |                 4.863138 |          0.756531 |           0.250340 |     42.919033 |     38.542840 |
+| x-none |                 5.011567 |          0.288451 |           0.092002 |     32.511416 |     23.803936 |
+| x-dist |                 4.568945 |          1.077138 |           0.303315 |     47.173405 |     46.206688 |
+| x-sig  |                 4.468981 |          1.507922 |           0.610402 |     61.610424 |     69.427304 |
 
 The original [four comparisons](results/campaign-statistics-20261018-a02/) retain each seed's paired 95% CI, seed spread and verdict. No additional seed was launched.
 
-| Difference B - A | Primary NLL difference | Seed-pair CI95: seed42; seed43 | Original verdict |
-| --- | ---: | --- | --- |
-| visual-prior | -0.124185 | [-0.132260, -0.096984]; [-0.151459, -0.116169] | counts |
-| interface-dist | -0.294193 | [-0.320417, -0.259785]; [-0.327627, -0.266910] | counts |
-| interface-none | 0.024244 | [0.015314, 0.040901]; [0.002394, 0.039174] | add a seed |
-| teacher-fidelity | -0.099964 | [-0.138605, -0.082858]; [-0.117457, -0.062354] | counts |
+| Difference B - A | Primary NLL difference | Seed-pair CI95: seed42; seed43                 | Original verdict |
+| ---------------- | ---------------------: | ---------------------------------------------- | ---------------- |
+| visual-prior     |              -0.124185 | [-0.132260, -0.096984]; [-0.151459, -0.116169] | counts           |
+| interface-dist   |              -0.294193 | [-0.320417, -0.259785]; [-0.327627, -0.266910] | counts           |
+| interface-none   |               0.024244 | [0.015314, 0.040901]; [0.002394, 0.039174]     | add a seed       |
+| teacher-fidelity |              -0.099964 | [-0.138605, -0.082858]; [-0.117457, -0.062354] | counts           |
 
 X-none versus N-none is unresolved by the original noise gate: primary NLL and COCO shuffled gap say `add a seed`, while ReCap shuffled gap and CAPEval P say `noise`. This is a decision for the captain, not a claim of an accepted null. Blank/text-only gaps are less stable (notably X-dist blank and X-none seed43 text-only); their original values are retained, without substituting or regenerating results.
 
 **Decision (project owner, 2026-10-18):** no third seed for X-none versus N-none. The noise-gate flag on that comparison is dropped and no defensive extra runs are made; the interface-none term stays reported as above, a small difference that the two seeds do not settle. E1.1 closes with these results.
 
-| Run | C pass spread | P pass spread | Looping / 300 | At cap / 300 |
-| --- | ---: | ---: | ---: | ---: |
-| n-none-s42 | 1.650518 | 0.984174 | 36 | 29 |
-| n-none-s43 | 0.420982 | 0.847785 | 38 | 30 |
-| n-dist-s42 | 3.033745 | 2.562617 | 47 | 28 |
-| n-dist-s43 | 0.955563 | 0.692345 | 52 | 36 |
-| x-none-s42 | 0.975610 | 0.907328 | 26 | 27 |
-| x-none-s43 | 1.577013 | 0.745671 | 33 | 27 |
-| x-dist-s42 | 1.683929 | 1.666530 | 48 | 29 |
-| x-dist-s43 | 0.875376 | 0.248524 | 48 | 31 |
-| x-sig-s42 | 0.320748 | 0.626431 | 46 | 45 |
-| x-sig-s43 | 0.273973 | 0.369944 | 47 | 51 |
+| Run        | C pass spread | P pass spread | Looping / 300 | At cap / 300 |
+| ---------- | ------------: | ------------: | ------------: | -----------: |
+| n-none-s42 |      1.650518 |      0.984174 |            36 |           29 |
+| n-none-s43 |      0.420982 |      0.847785 |            38 |           30 |
+| n-dist-s42 |      3.033745 |      2.562617 |            47 |           28 |
+| n-dist-s43 |      0.955563 |      0.692345 |            52 |           36 |
+| x-none-s42 |      0.975610 |      0.907328 |            26 |           27 |
+| x-none-s43 |      1.577013 |      0.745671 |            33 |           27 |
+| x-dist-s42 |      1.683929 |      1.666530 |            48 |           29 |
+| x-dist-s43 |      0.875376 |      0.248524 |            48 |           31 |
+| x-sig-s42  |      0.320748 |      0.626431 |            46 |           45 |
+| x-sig-s43  |      0.273973 |      0.369944 |            47 |           51 |
 
 These are the original generation statistics, not failure thresholds. All captions, including looping/capped ones, remain retained. Two partial judge failures were recovered only from their missing images with original valid rows/passes preserved; no training, score or caption was rerun. Recovery originals: [index](setup/evidence/judge-recovery-complete-20261018-a01/retained-originals.json). Seven final collections added here: [170-file byte/decompression validation](setup/evidence/final-seven-complete-20261018-a01/transfer-and-validation.json); the three earlier final collections remain unchanged.
 
 All ten original checkpoint returns already passed their whole-blob Azure readback (470 files, 179,294,780,225 bytes); no return was repeated. Optimizer/RNG/Energon state presence is verified, while full bytes of those unrequested states are not claimed. Original 25 MiB cap is unchanged. Full source originals remain on NAS; seven final caption gzip copies and five public training-log gzip copies are retained locally with exact source/raw/stored hashes in [closeout retention indexes](setup/evidence/closeout-20261018-a01/). Their absence from Git is intentional retention, not missing output.
 
-| Arm | Trainable parameters | Logged total_flos proxy, seed42 / seed43 (EFLOP) | Decoder-only measured FLOPs |
-| --- | ---: | ---: | --- |
-| n-none | 772,998,144 | 3.408073 / 3.407825 | not instrumented |
-| n-dist | 772,998,144 | 3.408073 / 3.407825 | not instrumented |
-| x-none | 776,474,752 | 4.399653 / 4.399333 | not instrumented |
-| x-dist | 776,474,752 | 4.399653 / 4.399333 | not instrumented |
-| x-sig | 1,010,929,904 | 4.719805 / 4.719462 | not instrumented |
+| Arm    | Trainable parameters | Logged total_flos proxy, seed42 / seed43 (EFLOP) | Decoder-only measured FLOPs |
+| ------ | -------------------: | -----------------------------------------------: | --------------------------- |
+| n-none |          772,998,144 |                              3.408073 / 3.407825 | not instrumented            |
+| n-dist |          772,998,144 |                              3.408073 / 3.407825 | not instrumented            |
+| x-none |          776,474,752 |                              4.399653 / 4.399333 | not instrumented            |
+| x-dist |          776,474,752 |                              4.399653 / 4.399333 | not instrumented            |
+| x-sig  |        1,010,929,904 |                              4.719805 / 4.719462 | not instrumented            |
 
 The original trainer's `total_flos` is its 6×tokens×parameter-count proxy, not a measured decoder/tower decomposition. Separate decoder and total FLOPs requested in the design are unavailable from these records; no profiling run was added. [Source hashes, parameter counts and runtime](results/campaign-statistics-20261018-a02/training-cost.json) preserve this limitation for review.
 
@@ -533,59 +526,55 @@ Curves use 2,000 W&B samples per run, displayed as 20-sample bin means; the disp
 
 Additional descriptive milestone results, 2026-10-16 23:37 UTC. Each row is one original run; complete original confidence intervals and other gaps remain in its `tier_a.json`. No cross-arm scientific conclusion is drawn.
 
-| Arm / seed | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| X-sig / 42 | 1000 | 4.242912 | 1.143138 | 1.816933 | 0.229502 |
-| X-sig / 42 | 2500 | 4.230277 | 1.408608 | 1.547033 | 0.442864 |
-| X-sig / 42 | 5000 | 4.239066 | 1.442680 | 1.417646 | 0.496662 |
-| X-sig / 42 | 10000 | 4.373392 | 1.461882 | 1.301704 | 0.551252 |
-| X-none / 42 | 1000 | 4.824904 | 0.009413 | 1.925537 | 0.004888 |
-| X-none / 42 | 2500 | 4.967253 | 0.073008 | 1.744012 | 0.012956 |
-| X-none / 42 | 5000 | 4.979986 | 0.079857 | 1.634794 | 0.021558 |
-| X-none / 42 | 10000 | 4.999315 | 0.197541 | 1.521136 | 0.064566 |
-
+| Arm / seed  | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
+| ----------- | ---------: | ---------------------: | ----------------: | --------------: | -----------------: |
+| X-sig / 42  |       1000 |               4.242912 |          1.143138 |        1.816933 |           0.229502 |
+| X-sig / 42  |       2500 |               4.230277 |          1.408608 |        1.547033 |           0.442864 |
+| X-sig / 42  |       5000 |               4.239066 |          1.442680 |        1.417646 |           0.496662 |
+| X-sig / 42  |      10000 |               4.373392 |          1.461882 |        1.301704 |           0.551252 |
+| X-none / 42 |       1000 |               4.824904 |          0.009413 |        1.925537 |           0.004888 |
+| X-none / 42 |       2500 |               4.967253 |          0.073008 |        1.744012 |           0.012956 |
+| X-none / 42 |       5000 |               4.979986 |          0.079857 |        1.634794 |           0.021558 |
+| X-none / 42 |      10000 |               4.999315 |          0.197541 |        1.521136 |           0.064566 |
 
 Additional descriptive milestone results, 2026-10-16 23:09 UTC. Each row is one original run; original confidence intervals and other gaps remain in its `tier_a.json`. No cross-arm scientific conclusion is drawn.
 
-| Arm / seed | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| N-none / 42 | 1000 | 4.849092 | 0.025256 | 1.925462 | 0.006439 |
-| N-none / 42 | 2500 | 4.872285 | 0.065881 | 1.742655 | 0.017260 |
-| N-none / 42 | 5000 | 4.924292 | 0.129295 | 1.627723 | 0.034607 |
-| N-none / 42 | 10000 | 4.955980 | 0.233079 | 1.513932 | 0.081000 |
-| N-none / 43 | 1000 | 4.724439 | 0.013371 | 1.919921 | 0.006039 |
-| N-none / 43 | 2500 | 4.886640 | 0.062510 | 1.742817 | 0.016517 |
-| N-none / 43 | 5000 | 4.969793 | 0.120599 | 1.625299 | 0.039486 |
-| N-none / 43 | 10000 | 4.948570 | 0.247979 | 1.512409 | 0.084934 |
-
+| Arm / seed  | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
+| ----------- | ---------: | ---------------------: | ----------------: | --------------: | -----------------: |
+| N-none / 42 |       1000 |               4.849092 |          0.025256 |        1.925462 |           0.006439 |
+| N-none / 42 |       2500 |               4.872285 |          0.065881 |        1.742655 |           0.017260 |
+| N-none / 42 |       5000 |               4.924292 |          0.129295 |        1.627723 |           0.034607 |
+| N-none / 42 |      10000 |               4.955980 |          0.233079 |        1.513932 |           0.081000 |
+| N-none / 43 |       1000 |               4.724439 |          0.013371 |        1.919921 |           0.006039 |
+| N-none / 43 |       2500 |               4.886640 |          0.062510 |        1.742817 |           0.016517 |
+| N-none / 43 |       5000 |               4.969793 |          0.120599 |        1.625299 |           0.039486 |
+| N-none / 43 |      10000 |               4.948570 |          0.247979 |        1.512409 |           0.084934 |
 
 Additional descriptive milestone results, 2026-10-16 22:55 UTC. Each row is one original run; the complete original bootstrap intervals and blank/gray/text-only gaps remain in its `tier_a.json`. No final cross-arm scientific conclusion is drawn here.
 
-| Arm / seed | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| N-dist / 42 | 1000 | 4.737878 | 0.275375 | 1.917415 | 0.042777 |
-| N-dist / 42 | 2500 | 4.728282 | 0.472672 | 1.714552 | 0.114727 |
-| N-dist / 42 | 5000 | 4.759900 | 0.581091 | 1.588033 | 0.164806 |
-| N-dist / 42 | 10000 | 4.807917 | 0.674691 | 1.476526 | 0.210948 |
-| N-dist / 43 | 1000 | 4.664271 | 0.285529 | 1.911785 | 0.044718 |
-| N-dist / 43 | 2500 | 4.660879 | 0.456560 | 1.714730 | 0.114164 |
-| N-dist / 43 | 5000 | 4.773033 | 0.596920 | 1.588271 | 0.170868 |
-| N-dist / 43 | 10000 | 4.789017 | 0.693479 | 1.477760 | 0.212776 |
+| Arm / seed  | Checkpoint | COCO caption-token NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
+| ----------- | ---------: | ---------------------: | ----------------: | --------------: | -----------------: |
+| N-dist / 42 |       1000 |               4.737878 |          0.275375 |        1.917415 |           0.042777 |
+| N-dist / 42 |       2500 |               4.728282 |          0.472672 |        1.714552 |           0.114727 |
+| N-dist / 42 |       5000 |               4.759900 |          0.581091 |        1.588033 |           0.164806 |
+| N-dist / 42 |      10000 |               4.807917 |          0.674691 |        1.476526 |           0.210948 |
+| N-dist / 43 |       1000 |               4.664271 |          0.285529 |        1.911785 |           0.044718 |
+| N-dist / 43 |       2500 |               4.660879 |          0.456560 |        1.714730 |           0.114164 |
+| N-dist / 43 |       5000 |               4.773033 |          0.596920 |        1.588271 |           0.170868 |
+| N-dist / 43 |      10000 |               4.789017 |          0.693479 |        1.477760 |           0.212776 |
 
 X-dist42, both N-dist seeds and both N-none seeds now have verified original Azure checkpoint returns. All final caption/judge summaries, remaining returns, W&B terminal checks and the original experiment-level comparisons remain incomplete.
-
 
 Partial technical results, 2026-10-16 22:24 UTC: the four X-dist seed42 milestone score evaluations, original summaries and collects are complete. Each uses COCO-1000 and ReCap-256. These are single-run descriptive results; no cross-arm scientific decision is made before both original seeds and all required evaluations are complete. Original paired-bootstrap intervals are in each `tier_a.json`.
 
 | Checkpoint | COCO caption-token NLL (correct image) | COCO shuffled-image gap | ReCap image NLL | ReCap shuffled-image gap |
-| --- | --- | --- | --- | --- |
-| 1,000 | 4.508464 | 0.594388 | 1.901474 | 0.076172 |
-| 2,500 | 4.415121 | 0.850403 | 1.682690 | 0.185431 |
-| 5,000 | 4.437505 | 0.935405 | 1.557205 | 0.224940 |
-| 10,000 | 4.516463 | 1.019252 | 1.446898 | 0.260107 |
+| ---------- | -------------------------------------- | ----------------------- | --------------- | ------------------------ |
+| 1,000      | 4.508464                               | 0.594388                | 1.901474        | 0.076172                 |
+| 2,500      | 4.415121                               | 0.850403                | 1.682690        | 0.185431                 |
+| 5,000      | 4.437505                               | 0.935405                | 1.557205        | 0.224940                 |
+| 10,000     | 4.516463                               | 1.019252                | 1.446898        | 0.260107                 |
 
 The final 22,667 score outputs have passed the same row-count, finite-value and exact-hash checks. Final captions, three judge passes, complete tier-A summary, checkpoint returns and overall experiment analysis remain pending.
-
 
 ## Log
 
@@ -660,16 +649,16 @@ At the 00:03 snapshot, eight other captions remained active; the six new X-none4
 
 To maintain the original 25 MiB cap, the already verified X-dist42 and N-dist43 full-precision root trainer states are now retained at `/tmp/small-vlm-pr50-retained-results-20261017T0016Z/<name>/train/trainer_state.json.gz`, together with unchanged NAS originals and precise retained-artifacts indices. Compressed bytes matched prior Git bytes; decompressed bytes matched original collect manifests. No NAS file was deleted. Final judge/statistics/W&B and all returns are not yet complete; running/approved labels remain.
 
-| Group / step | COCO correct NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
-| --- | ---: | ---: | ---: | ---: |
-| x-sig-s43 / 1000 | 4.304814 | 1.176369 | 1.798672 | 0.272894 |
-| x-sig-s43 / 2500 | 4.232947 | 1.317625 | 1.547347 | 0.440722 |
-| x-sig-s43 / 5000 | 4.295502 | 1.451901 | 1.416787 | 0.495899 |
-| x-sig-s43 / 10000 | 4.378963 | 1.435400 | 1.305328 | 0.550568 |
-| x-dist-s43 / 1000 | 4.482517 | 0.602642 | 1.889245 | 0.099423 |
-| x-dist-s43 / 2500 | 4.443620 | 0.799021 | 1.680624 | 0.189437 |
-| x-dist-s43 / 5000 | 4.467366 | 0.945921 | 1.556227 | 0.229248 |
-| x-dist-s43 / 10000 | 4.473757 | 0.999382 | 1.446906 | 0.269216 |
+| Group / step       | COCO correct NLL | COCO shuffled gap | ReCap image NLL | ReCap shuffled gap |
+| ------------------ | ---------------: | ----------------: | --------------: | -----------------: |
+| x-sig-s43 / 1000   |         4.304814 |          1.176369 |        1.798672 |           0.272894 |
+| x-sig-s43 / 2500   |         4.232947 |          1.317625 |        1.547347 |           0.440722 |
+| x-sig-s43 / 5000   |         4.295502 |          1.451901 |        1.416787 |           0.495899 |
+| x-sig-s43 / 10000  |         4.378963 |          1.435400 |        1.305328 |           0.550568 |
+| x-dist-s43 / 1000  |         4.482517 |          0.602642 |        1.889245 |           0.099423 |
+| x-dist-s43 / 2500  |         4.443620 |          0.799021 |        1.680624 |           0.189437 |
+| x-dist-s43 / 5000  |         4.467366 |          0.945921 |        1.556227 |           0.229248 |
+| x-dist-s43 / 10000 |         4.473757 |          0.999382 |        1.446906 |           0.269216 |
 
 At 2026-10-17 00:15:55 UTC the new X-dist42 judge controller was invoked once (PID874056), after source/manifest/core/clean/input validation. It submitted native CPU job `d7da8049dd04ecea` at 00:16:00 UTC (exit0), batch submitted/count1. The controller is consumed and terminal; do not invoke it again or poll its PID. Frozen source HEAD `905a2dbc1f194afad8641d58d1554f51e8a76162`, bundle35,766,792 bytes / SHA `cc9e256428d88a75c47e9b04a2445d5571bab9641df2845e289858814f213799`. The worker will run the unchanged original three judge passes and verify 300 images / 14965 checklist items per pass. Submission is not judge completion. No API judge retry was made. A local bundle transport source substitution initially failed AST parsing before any SSH/remote action; corrected single-payload construction compiled and transferred the same bundle successfully, recorded in the freeze audit.
 
@@ -703,21 +692,21 @@ The three new final CPU controllers were each invoked exactly once at 2026-10-17
 
 These are single-run descriptive final measurements over three judge passes; the original two-level confidence intervals remain in each `tier_a.json`. They are not a completed cross-arm scientific comparison.
 
-| Run | CAPEval C mean | CAPEval P mean | C pass spread | P pass spread |
-|---|---:|---:|---:|---:|
-| n-dist-s43 | 42.4279 | 38.5264 | 0.9556 | 0.6923 |
-| n-none-s42 | 35.4048 | 26.8590 | 1.6505 | 0.9842 |
-| n-none-s43 | 33.7989 | 27.9575 | 0.4210 | 0.8478 |
+| Run        | CAPEval C mean | CAPEval P mean | C pass spread | P pass spread |
+| ---------- | -------------: | -------------: | ------------: | ------------: |
+| n-dist-s43 |        42.4279 |        38.5264 |        0.9556 |        0.6923 |
+| n-none-s42 |        35.4048 |        26.8590 |        1.6505 |        0.9842 |
+| n-none-s43 |        33.7989 |        27.9575 |        0.4210 |        0.8478 |
 
 The campaign is still incomplete: four original caption jobs await outputs; three judge groups and their final summary/collect are complete, two earlier judge groups failed with valid partial outputs retained, and five judge groups have not been submitted under the existing hold. No judge remains active. The ten original trainings, fifty scores, ten milestone groups and ten checkpoint returns remain terminal. W&B/final campaign statistics and remaining evaluations are not declared complete; labels stay running.
 
 - 2026-10-17 01:51 UTC observation: X-sig seed42 (`fce963d089f07b9e`), X-dist seed43 (`fdcb9fd54bb4becb`) and X-none seed43 (`6701cc54fd1e3a0d`) original caption jobs are terminal passed/completed/exit0/child0, native finished. All 27 public worker/output files were SSH-transferred with exact hashes; each original caption dict has 300 nonempty strings, original metadata matches the actual checkpoint and greedy/cap2048 settings, and original stats are finite. Frozen source/core and original submission pins pass. Original looping/cap flags are retained without regeneration:
 
-| Run | Original caption JSON bytes | Looping captions | At cap |
-|---|---:|---:|---:|
-| x-sig-s42 | 1405945 | 46 | 45 |
-| x-dist-s43 | 1201465 | 48 | 31 |
-| x-none-s43 | 998899 | 33 | 27 |
+| Run        | Original caption JSON bytes | Looping captions | At cap |
+| ---------- | --------------------------: | ---------------: | -----: |
+| x-sig-s42  |                     1405945 |               46 |     45 |
+| x-dist-s43 |                     1201465 |               48 |     31 |
+| x-none-s43 |                      998899 |               33 |     27 |
 
 The three complete caption files (3606309 raw bytes / 869983 deterministic gzip bytes) remain on NAS and in `/tmp/small-vlm-pr50-retained-captions-20261017T0153Z/`; each `setup/evidence/post-eval-NAME-captions-a01/retained-artifacts.json` records exact source/raw and stored hashes/local paths. Compression and decompression hashes were independently checked; this preserves the unchanged 25 MiB cap. Small original public artifacts and metadata are in Git. No captions, scores, collect, upload, or API judge were repeated. These three jobs are removed from monitoring; only X-sig seed43 (`5504c9b1e16d0e74`) remained running with inputs verified and no output at 01:51 UTC. The old four-caption monitor is disabled; the new single-job monitor is pinned in `setup/evidence/heartbeat-20261017T0153Z/`. Nine of ten captions are now complete. The five not-yet-submitted judge groups remain held, including these newly completed captions; the two prior failed judges have no determined public root cause. PR51's required smoke judge and formal training remain held.
 
@@ -731,18 +720,17 @@ All nine original public artifacts passed SSH transfer and raw/stored SHA verifi
 
 There are now no active native or PID monitors. The two earlier judge failures remain unresolved, so the five new judge submissions, retries and PR51 smoke judge/formal remain on hold. PR50 final evaluation, statistics and W&B are not complete.
 
-
 ### 2026-10-17 manual judge submission
 
 The user requested judge submission and then explicitly limited this round to submission and verification, keeping the existing automation PAUSED. This authorizes the previously unsubmitted judges listed below; it does not retry the two failed PR50 judges. At 11:02–11:04 UTC, 5 new create-only CPU judge controllers each submitted once with exit 0 from immutable source `a03c4df34ea74dd5ee2b3cb5ecdb28e5fc92a9a7`. Each job keeps three original judge passes over the 300 existing final captions (14965 checklist items per pass), WORKERS=8 and the original judge core, using zero GPUs / two CPUs / 8192 MiB. Existing captions, successful evaluations and training are reused unchanged.
 
-| Arm/seed | New native job | Trial | Initial native status |
-| --- | --- | --- | --- |
-| x-none-s42 | `8013b505535c99cc` | `303756546` | queued (3) |
-| x-sig-s42 | `82e5c44c7cf6cf5e` | `303756549` | queued (3) |
-| x-dist-s43 | `5b70d4f76d681ec6` | `303756555` | queued (3) |
-| x-none-s43 | `1dbe9c329de5b36f` | `303756559` | queued (3) |
-| x-sig-s43 | `767f16eb16ad9352` | `303756561` | queued (3) |
+| Arm/seed   | New native job     | Trial       | Initial native status |
+| ---------- | ------------------ | ----------- | --------------------- |
+| x-none-s42 | `8013b505535c99cc` | `303756546` | queued (3)            |
+| x-sig-s42  | `82e5c44c7cf6cf5e` | `303756549` | queued (3)            |
+| x-dist-s43 | `5b70d4f76d681ec6` | `303756555` | queued (3)            |
+| x-none-s43 | `1dbe9c329de5b36f` | `303756559` | queued (3)            |
+| x-sig-s43  | `767f16eb16ad9352` | `303756561` | queued (3)            |
 
 Native readback at 2026-10-17T11:04:51.174789+00:00 confirms the exact nine-job submission inventory across PR50/51; these 5 jobs are queued, with no worker completion. All public submission/controller receipts were transferred by SSH and verified byte-for-byte against their SHA256; evidence: `setup/evidence/judge-user-20261017/initial-observation.json` and `public/`. All new submission controllers are consumed; never invoke them again, including `--validate`. A new worker wrapper records only allowlisted error categories and numeric HTTP status from new child output, without reading any private log or altering scientific parameters. There is no automatic retry.
 
@@ -750,18 +738,17 @@ All ten original formal training runs and all 50 score / 10 caption GPU evaluati
 
 The ten-minute automation remains PAUSED at the user's explicit request. No training, GPU evaluation, completed judge, summary, collection or prior controller was rerun.
 
-
 ### 2026-10-17 upstream judge repair and completed manual judges
 
 The first submissions recorded above are now terminal: all 5 workers passed/completed with exit 0 and child exit 0. Public completion, source identity, every output byte/hash, unique image IDs, caption identity, status, finite metrics, and original metadata were verified. This is actual worker completion, not an inference from a queued native status; no later native query was made for these terminal jobs.
 
-| Arm/seed | Job | Worker finished (UTC) | Verified passes |
-| --- | --- | --- | --- |
-| x-none-s42 | `8013b505535c99cc` | 2026-10-17T11:42:33.686854+00:00 | 3 |
-| x-sig-s42 | `82e5c44c7cf6cf5e` | 2026-10-17T11:42:01.422712+00:00 | 3 |
-| x-dist-s43 | `5b70d4f76d681ec6` | 2026-10-17T11:39:29.789222+00:00 | 3 |
-| x-none-s43 | `1dbe9c329de5b36f` | 2026-10-17T11:40:02.443166+00:00 | 3 |
-| x-sig-s43 | `767f16eb16ad9352` | 2026-10-17T11:40:12.899241+00:00 | 3 |
+| Arm/seed   | Job                | Worker finished (UTC)            | Verified passes |
+| ---------- | ------------------ | -------------------------------- | --------------- |
+| x-none-s42 | `8013b505535c99cc` | 2026-10-17T11:42:33.686854+00:00 | 3               |
+| x-sig-s42  | `82e5c44c7cf6cf5e` | 2026-10-17T11:42:01.422712+00:00 | 3               |
+| x-dist-s43 | `5b70d4f76d681ec6` | 2026-10-17T11:39:29.789222+00:00 | 3               |
+| x-none-s43 | `1dbe9c329de5b36f` | 2026-10-17T11:40:02.443166+00:00 | 3               |
+| x-sig-s43  | `767f16eb16ad9352` | 2026-10-17T11:40:12.899241+00:00 | 3               |
 
 All original public worker files and all complete judge outputs were SSH-transferred, SHA256-checked, and retained as deterministic gzip with both compressed and uncompressed hashes. Originals remain on NAS. The exact source paths, raw/stored sizes and hashes, and local retained paths are in `setup/evidence/judge-user-complete-20261017/retained-originals.json`; semantic validation is in `validation.json`. Large originals are retained outside Git to preserve the existing artifact cap, not missing or re-evaluated.
 
@@ -773,10 +760,10 @@ Each new judge completed all three original passes of 300 images and 14965 check
 
 At 12:40 UTC two new create-only CPU jobs were submitted once from immutable source `8e1cb09062077d0e069e2a85b76163dc0d054277`. Source, manifest, the exact upstream fix, original core with only the approved two-file exception, original caption/benchmark hashes, and every retained partial byte were checked before submission. Each job requests zero GPUs / two CPUs / 8192 MiB / one worker; original API WORKERS=8, three total passes, 300 images, 14965 items and no LIMIT remain unchanged. No prior controller was invoked.
 
-| Group | New job | Trial | Native readback | Missing image-pass evaluations |
-| --- | --- | --- | --- | --- |
-| x-dist-s42 | `48cdcb96916d893c` | 303758122 | queued (3) at 2026-10-17T12:41:12.403601+00:00 | 1 |
-| n-dist-s42 | `2a6054d472041997` | 303758129 | queued (3) at 2026-10-17T12:41:22.064475+00:00 | 601 |
+| Group      | New job            | Trial     | Native readback                                | Missing image-pass evaluations |
+| ---------- | ------------------ | --------- | ---------------------------------------------- | ------------------------------ |
+| x-dist-s42 | `48cdcb96916d893c` | 303758122 | queued (3) at 2026-10-17T12:41:12.403601+00:00 | 1                              |
+| n-dist-s42 | `2a6054d472041997` | 303758129 | queued (3) at 2026-10-17T12:41:22.064475+00:00 | 601                            |
 
 Recovery output is separate: `eval/<name>/judge-resume408-a01/`. All 18 original public partial files stay unchanged in the original `judge/` directories. X-dist42 passes 1–2 are copied byte-identically and never invoked; pass 3 appends only its missing image. N-dist42 resumes the one missing image in pass 1 and runs its previously unstarted passes 2–3. The worker verifies old successful JSONL prefixes and original file hashes afterward.
 
