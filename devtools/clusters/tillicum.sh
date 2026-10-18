@@ -16,6 +16,9 @@
 # Compute nodes reach api.wandb.ai (the W&B probe of devtools/check_egress.slurm on
 # gpu-h200 and gpu-h200-mig, 2026-10-11), so runs log online.
 : "${VLM_WANDB_MODE:=online}"
+# GPFS scratch loads compiled helpers and supports flock (devtools/worker_preflight.slurm),
+# so the caches stay where the launchers put them.
+: "${VLM_LOCAL_CACHE:=}"
 # sbatch options for each job shape, read by the submitting shell (source this file there):
 # 4-GPU training, one-GPU evaluation (a MIG slice) and API-only jobs such as the CAPEval
 # judge (no GPU: Tillicum bills GPU hours only, and its default partition takes the job).

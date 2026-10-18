@@ -20,6 +20,8 @@
 : "${VLM_MODULES:=}"
 : "${VLM_MODULE_INIT:=}"
 : "${VLM_WANDB_MODE:=offline}"
+# Worker NAS cannot load compiled helpers (Smoke 1), so their caches go to worker /tmp.
+: "${VLM_LOCAL_CACHE:=/tmp}"
 : "${VLM_GPUS_PER_NODE:=8}"
 : "${VLM_GPU_TYPE:=}"
 : "${VLM_CPUS_PER_GPU:=8}"
