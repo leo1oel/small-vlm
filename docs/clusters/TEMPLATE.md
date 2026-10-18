@@ -32,6 +32,10 @@ Use `: "${VAR:=value}"` for each, as `tillicum.sh` does, so a job can still over
 : "${VLM_MODULE_INIT:=}" # the script that defines `module` (and MODULEPATH) in a batch shell
 # online once devtools/check_egress.slurm says wandb-egress: reachable
 : "${VLM_WANDB_MODE:=offline}"
+# worker-local disk for compiled-helper caches and temporary files, one directory per job;
+# set it (for example to /tmp) when devtools/worker_preflight.slurm says the scratch cannot
+# load compiled helpers, and leave it unset when it can
+: "${VLM_LOCAL_CACHE:=}"
 # sbatch options per job shape, read by devtools/submit.sh in the submitting shell: the
 # account, partition, QoS and GPU type the launchers leave out. Use --gpus, not --gres,
 # because the launchers' own #SBATCH --gpus line conflicts with a --gres GPU request; drop

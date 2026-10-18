@@ -147,6 +147,17 @@ Run `check_egress.slurm` again with the `train` shape (`devtools/submit.sh train
 
 Record the results on your profile page.
 
+Then check, on a worker of each job shape, that the directories your jobs write support what they do there, since a login-node probe does not see worker mounts (the seed runner's login node had `flock` and its worker NAS did not):
+
+```bash
+devtools/submit.sh train --gpus=1 --cpus-per-task=1 --mem=2G devtools/worker_preflight.slurm
+devtools/submit.sh api devtools/worker_preflight.slurm
+```
+
+Without `sbatch`, run `bash devtools/worker_preflight.slurm` inside one of your jobs.
+The log ends with `worker-preflight: ok`, or with `STOP` lines and `worker-preflight: STOP (...)`: a cache directory that cannot load compiled helpers (Triton, Inductor, torch extensions) means setting `VLM_LOCAL_CACHE` to worker-local disk such as `/tmp` in the profile and running it again, and an MSC cache without `flock` means putting `MSC_CACHE_DIR` on a filesystem that has it.
+Shared state under scratch is locked with `worker_preflight.DirLock`, an atomic mkdir lock that needs no `flock`; use it in your own launch code too rather than `flock`.
+
 For the training campaign ([campaign-training.md](campaign-training.md)), also check the hardware it was planned for with one 16-GPU job before the first campaign run: GPU model and memory, GPUs per node, the interconnect of a two-node slice, the wall limit, egress to the Azure blob and Azure OpenAI, and free scratch.
 
 ```bash
@@ -281,6 +292,7 @@ A needed code change goes back to the captain on the PR.
 `uv run --no-sync python devtools/experiments.py list --runner $VLM_RUNNER --no-linear` shows live job states, and `sacct -X -j <ids> --format=JobID,JobName,State,Elapsed` the raw view.
 A job that fails is resubmitted with the same command and `RESUME=1` from the launch checkout; training resumes from its newest complete checkpoint.
 Replace its id in `jobs:` and note the failed id and cause in the Log.
+A judge job that stopped on API errors is resubmitted with the same command too: it judges only the missing images of each pass, and `pass-<k>/judge_errors.json` holds the public receipt of what failed (category, HTTP status, error class) to quote in the Log and on the PR instead of the job log.
 A job that streamed its data leaves its cache in `$VLM_SCRATCH/msc-cache/job-<job id>` (a few GB for a smoke, 20-44 GB for a full run); delete it once the job has ended.
 
 When every job has completed, `sync --no-linear` moves the spec to `results`.
@@ -320,7 +332,7 @@ Then, from the experiment checkout:
     results: <the result line>; please review the Results section"
     ```
 
-The captain reviews on the PR and merges it; after the merge, set `status: done` in a final push if the captain asks you to, and remove the launch worktree (`git worktree remove ../launch-$ID`).
+The captain reviews on the PR and merges it; firstmate's `sync` then marks the spec `done` on `main` and moves the issue to Done, so no final push is needed, and you remove the launch worktree (`git worktree remove ../launch-$ID`).
 Keep the run directories until the captain confirms the returned checkpoints arrived.
 
 ## Working the queue

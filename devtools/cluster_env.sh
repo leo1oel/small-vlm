@@ -22,6 +22,9 @@
 #   VLM_RECAP_WDS    optional: yiming/encoder-recap-clean-v1 streams the Stage-2 training
 #                    data from Azure (with MSC_CONFIG's 8 MB cache lines) instead of
 #                    reading $VLM_DATASETS/encoder-recap-clean-v1
+#   VLM_LOCAL_CACHE  optional: worker-local disk (such as /tmp) for the compiled-helper
+#                    caches and temporary files, one directory per job, when the shared
+#                    scratch cannot load compiled helpers (devtools/worker_preflight.py)
 # The profile also sets VLM_SBATCH_TRAIN, VLM_SBATCH_EVAL and VLM_SBATCH_API, the sbatch
 # options of each job shape (account, partition, QoS, GPU type), which devtools/submit.sh
 # reads in the submitting shell; they are not exported to jobs.
@@ -49,6 +52,20 @@ fi
 # The multi-storage-client range cache (20-44 GB while streaming from Azure) goes to
 # scratch, one per job, never the home directory; delete it once the job has ended.
 export MSC_CACHE_DIR=${MSC_CACHE_DIR:-$VLM_SCRATCH/msc-cache/job-${SLURM_JOB_ID:-local}}
+# Triton, Inductor and torch extensions load the helpers they compile from their caches,
+# which worker NAS may refuse (the seed runner's Smoke 1), so a profile that sets
+# VLM_LOCAL_CACHE moves them, CUDA's, XDG's and TMPDIR to one directory per job on that
+# disk, overriding values inherited from the submitting shell; unset, nothing changes.
+if [[ -n "${VLM_LOCAL_CACHE:-}" ]]; then
+  export VLM_LOCAL_JOB_ROOT=$VLM_LOCAL_CACHE/small-vlm-jobs/job-${SLURM_JOB_ID:-${VLM_JOB_ID:-pid-$$}}
+  export TORCH_EXTENSIONS_DIR=$VLM_LOCAL_JOB_ROOT/torch-extensions \
+    TRITON_CACHE_DIR=$VLM_LOCAL_JOB_ROOT/triton TORCHINDUCTOR_CACHE_DIR=$VLM_LOCAL_JOB_ROOT/inductor \
+    CUDA_CACHE_PATH=$VLM_LOCAL_JOB_ROOT/cuda XDG_CACHE_HOME=$VLM_LOCAL_JOB_ROOT/cache \
+    TMPDIR=$VLM_LOCAL_JOB_ROOT/tmp
+  export TMP=$TMPDIR TEMP=$TMPDIR
+  mkdir -p "$TORCH_EXTENSIONS_DIR" "$TRITON_CACHE_DIR" "$TORCHINDUCTOR_CACHE_DIR" \
+    "$CUDA_CACHE_PATH" "$XDG_CACHE_HOME" "$TMPDIR"
+fi
 # shellcheck source=devtools/secrets.sh
 source "$REPO/devtools/secrets.sh"
 # shellcheck source=devtools/wandb_env.sh

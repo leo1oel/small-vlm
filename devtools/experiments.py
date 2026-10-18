@@ -24,7 +24,9 @@ experiment that only exists on an open PR still shows up. Fetch first to see oth
 agents' branches. `sync` moves status forward along three edges: proposed -> approved
 when the captain moved the Linear issue to Approved or labeled the PR `exp:approved`
 (recording the PR head as `commit:`), approved -> running when a listed job exists, and
-running -> results when every listed job COMPLETED. results -> done stays manual. It then
+running -> results when every listed job COMPLETED, and one more for any runner's spec:
+results -> done once its PR merged, or once a replacement PR put the results record on
+origin's default branch (writing `status: done` into the worktree copy). It then
 mirrors the status to the Linear issue state, posts a short comment for each new stage,
 and rewrites the TL;DR block at the top of the issue description from the spec's `tldr:`
 (question, answer, meaning, needs_decision), labeling the issue `needs-decision` while
@@ -176,6 +178,10 @@ WANDB_REPORTED = ("results", "done")
 FIGURE_GLOB = "wandb-*.png"
 MAX_FIGURES = 3
 TABLE_ORDER = ("running", "approved", "proposed", "results", "done", "abandoned")
+# Where the merged record of every experiment lives: origin's default branch. A spec whose
+# `results` copy is there was merged, even through a replacement PR that squashed the
+# runner's branch, so `sync` marks it done.
+MAIN_REFS = ("refs/remotes/origin/HEAD", "refs/remotes/origin/main")
 # Small result files a runner commits under experiments/<id>/results/<arm>/ with `collect`,
 # so the captain can re-check, re-judge or anchor a result without the runner's cluster.
 RESULTS = "results"
@@ -202,7 +208,8 @@ FORBIDDEN_SUFFIXES = frozenset(
 SacctFn = Callable[[list[int]], dict[int, str]]
 # Refreshes a spec's W&B runs: (spec, its text) -> (new text, changes).
 WandbFn = Callable[["Spec", str], "tuple[str, list[str]]"]
-# `gh pr view` for one PR URL: {"labels": [...], "head": sha}, or None when unavailable.
+# `gh pr view` for one PR URL: {"labels": [...], "head": sha, "state": "OPEN" | "MERGED" |
+# "CLOSED"}, or None when unavailable.
 GithubFn = Callable[[str], "dict[str, Any] | None"]
 # Copies the captain's Linear approval onto a PR: (PR URL, marked comment) -> None.
 MarkApprovedFn = Callable[[str, str], None]
@@ -542,7 +549,8 @@ def next_status(spec: Spec, states: dict[int, str]) -> str:
     """The Slurm-driven status for a spec, or its current status when no edge applies.
 
     In a spec whose jobs record kinds, smoke and preparation jobs alone neither start the
-    run nor finish it: a formal run must be listed.
+    run nor finish it: a formal run must be listed, or have moved to the Log ahead of the
+    evaluation jobs that remain (`formal_runs_logged`).
     """
     seen = [states[j] for j in spec.job_ids if j in states]
     groups = grouped_jobs(spec)
@@ -551,7 +559,7 @@ def next_status(spec: Spec, states: dict[int, str]) -> str:
         return "running"
     if (
         spec.status == "running"
-        and formal
+        and (formal or (groups is not None and formal_runs_logged(spec, groups)))
         and spec.job_ids
         and len(seen) == len(spec.job_ids)
         and all(s == "COMPLETED" for s in seen)
@@ -738,6 +746,17 @@ def grouped_jobs(spec: Spec) -> dict[str, list[dict[str, Any]]] | None:
     return groups
 
 
+def formal_runs_logged(spec: Spec, groups: dict[str, list[dict[str, Any]]]) -> bool:
+    """Whether a running spec moved its finished formal runs from `jobs:` to the Log.
+
+    The template asks for superseded jobs to move to the Log, and a runner off Slurm (seed
+    on merlin, SMA-22) does that with its finished trainings, leaving only the evaluation
+    and judge jobs that read their checkpoints. Formal evaluation jobs without any formal
+    run listed in a running spec therefore mean the formal runs are done, not unsubmitted.
+    """
+    return spec.status == "running" and not groups["formal"] and bool(groups["eval"])
+
+
 def planned_runs(spec: Spec) -> int | None:
     """The formal run count `gpu_budget` plans ("4 jobs x 4 GPUs ..." -> 4), if it says."""
     match = PLANNED_RE.match(str(spec.meta.get("gpu_budget") or ""))
@@ -755,7 +774,9 @@ def formal_progress(
         for job in formal
         if isinstance(job.get("id"), int) and job["id"] in states
     ]
-    if not formal:
+    if formal_runs_logged(spec, groups):
+        text = f"formal runs {planned} of {planned} done" if planned else "formal runs done"
+    elif not formal:
         text = (
             f"formal runs 0 of {planned} submitted" if planned else "no formal runs submitted yet"
         )
@@ -809,7 +830,8 @@ def status_line(spec: Spec, states: dict[int, str] | None = None) -> str:
         )
     elif spec.status in ("approved", "running") and (groups := grouped_jobs(spec)):
         # Smoke and preparation jobs are not the experiment running: lead with formal runs.
-        stage = f"running on {where}" if groups["formal"] else f"approved, preparing on {where}"
+        running = groups["formal"] or formal_runs_logged(spec, groups)
+        stage = f"running on {where}" if running else f"approved, preparing on {where}"
         text = f"{stage}: {formal_progress(spec, groups, states or {})}"
     elif spec.status == "approved":
         text = f"approved, launching on {where}"
@@ -937,7 +959,7 @@ def github_pr(url: str) -> dict[str, Any] | None:
     """Labels and head SHA of a PR via `gh`; None (with a warning) when gh cannot answer."""
     try:
         out = subprocess.run(
-            ["gh", "pr", "view", url, "--json", "labels,headRefOid"],
+            ["gh", "pr", "view", url, "--json", "labels,headRefOid,state"],
             capture_output=True,
             text=True,
             check=True,
@@ -945,9 +967,13 @@ def github_pr(url: str) -> dict[str, Any] | None:
         ).stdout
         data = json.loads(out)
     except (OSError, subprocess.SubprocessError, ValueError):
-        warn(f"could not read {url} with gh; skipping the {APPROVED_LABEL} check")
+        warn(f"could not read {url} with gh; skipping its {APPROVED_LABEL} and merge checks")
         return None
-    return {"labels": [label["name"] for label in data["labels"]], "head": data["headRefOid"]}
+    return {
+        "labels": [label["name"] for label in data["labels"]],
+        "head": data["headRefOid"],
+        "state": data.get("state", ""),
+    }
 
 
 def github_mark_approved(url: str, comment: str) -> None:
@@ -1395,13 +1421,73 @@ def sync_specs(root: Path, runner: str, branches: bool) -> list[Spec]:
 
     An agent on another cluster commits its spec on its `exp/*` branch, so that copy is
     the record of its status, jobs and result; this agent's own specs are the worktree's.
+    A branch copy behind the worktree's (a branch squashed into main, whose main copy is
+    done) is stale and stays out.
     """
     specs = {spec.id: spec for spec in worktree_specs(root)}
     if branches:
         for spec in branch_specs(root):
-            if spec.runner != runner and (spec.id not in specs or specs[spec.id].runner != runner):
+            here = specs.get(spec.id)
+            if (
+                spec.runner != runner
+                and (here is None or here.runner != runner)
+                and (here is None or PROGRESS.get(here.status, 0) <= PROGRESS.get(spec.status, 0))
+            ):
                 specs[spec.id] = spec
     return list(specs.values())
+
+
+def main_status(root: Path, path: str) -> str | None:
+    """The status of the spec at `path` on origin's default branch, or None when not there."""
+    for ref in MAIN_REFS:
+        if _git(root, "rev-parse", "--verify", "--quiet", ref).returncode != 0:
+            continue
+        shown = _git(root, "show", f"{ref}:{path}")
+        if shown.returncode != 0:
+            return None
+        try:
+            return parse_spec(path, shown.stdout).status
+        except (ValueError, yaml.YAMLError):
+            return None
+    return None
+
+
+def merged_record(root: Path, spec: Spec, github: GithubFn | None) -> str | None:
+    """Why a `results` spec is done, or None while it is not.
+
+    Done means its PR merged, or, when the PR closed unmerged or GitHub cannot say, that
+    its `results` copy is on origin's default branch: a replacement PR (SMA-47's #64 for
+    #40) squashed the runner's branch into main. An open PR is never done.
+    """
+    if spec.status != "results":
+        return None
+    pr_url = str(spec.meta.get("pr") or "")
+    pr = github(pr_url) if github and pr_url else None
+    state = str(pr.get("state") or "") if pr is not None else ""
+    if state == "MERGED":
+        return f"{pr_name(spec)} merged"
+    if state == "OPEN":
+        return None
+    if main_status(root, spec.path) in ("results", "done"):
+        return "the record is on main"
+    return None
+
+
+def record_merged(root: Path, github: GithubFn | None, named: set[str]) -> list[str]:
+    """Mark every worktree spec whose results merged as done, whichever runner it has.
+
+    The merge is the captain's step, and the merged record on main is no runner's branch
+    any more, so `sync` writes `status: done` there (the hand commit SMA-13 to SMA-15
+    needed) and the mirror then moves the issue to Done with the record on main.
+    """
+    changes = []
+    for spec in worktree_specs(root):
+        if named and not named & {spec.id, spec.linear}:
+            continue
+        if why := merged_record(root, spec, github):
+            (root / spec.path).write_text(set_status(spec.text, "done"))
+            changes.append(f"{spec.id}: results -> done ({why})")
+    return changes
 
 
 def sync(
@@ -1417,6 +1503,8 @@ def sync(
 ) -> list[str]:
     """Apply approval and the Slurm edges to this runner's specs, mirror all to Linear, re-render.
 
+    First, any runner's worktree spec whose results merged moves to done (`record_merged`).
+
     Specs whose runner (the issue's `runner:` label, else the spec's field) is another
     agent are never advanced or rewritten here: their Slurm jobs live on another cluster,
     and their runner commits their status. With Linear, they are mirrored as recorded
@@ -1430,12 +1518,13 @@ def sync(
     Returns the changes made.
     """
     me = runner or my_runner()
+    named = set(only)
+    changes = record_merged(root, github, named)
     specs = sync_specs(root, me, branches)
-    if only := set(only):
-        specs = [spec for spec in specs if only & {spec.id, spec.linear}]
+    if named:
+        specs = [spec for spec in specs if named & {spec.id, spec.linear}]
     mine = [s for s in specs if s.source == "worktree" and s.runner == me]
     states = sacct(sorted({j for s in mine for j in s.job_ids}))
-    changes = []
     for spec in specs:
         issue = fetch_issue(linear, spec)
         label = label_runner(issue, spec)
@@ -2000,7 +2089,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument("--no-linear", action="store_true", help="skip Linear")
     p.add_argument(
-        "--no-github", action="store_true", help=f"skip reading and copying {APPROVED_LABEL}"
+        "--no-github",
+        action="store_true",
+        help=f"skip reading and copying {APPROVED_LABEL} and reading whether results PRs merged",
     )
     p.add_argument(
         "--no-branches",

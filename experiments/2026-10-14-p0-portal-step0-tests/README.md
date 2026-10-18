@@ -2,7 +2,7 @@
 id: 2026-10-14-p0-portal-step0-tests
 title: "[P0] PT1/PT2 step-0 tests: PORTAL connectors and the native K/V moment match"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: results
+status: done
 owner: firstmate (svlm-phase0-diagnostics)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum

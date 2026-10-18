@@ -2,7 +2,7 @@
 id: 2026-10-14-seed-onboarding-smoke
 title: "[P0-X] Smoke 1: the whole runbook loop on the seed cluster, from setup to a returned 300-step checkpoint"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: results
+status: done
 owner: firstmate (svlm-seed-smoke)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
