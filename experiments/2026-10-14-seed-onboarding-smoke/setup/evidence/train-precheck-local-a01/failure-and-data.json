@@ -1,0 +1,112 @@
+{
+  "download": {
+    "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1/download-completion.json",
+    "source_sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694",
+    "fields": {
+      "status": "verified",
+      "pipeline_state_sha256": "ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3",
+      "total_bytes": 575135408302,
+      "completed_at": "2026-10-15T07:52:10.985333+00:00",
+      "shard_count": 705,
+      "total_files": 2116,
+      "source_commit": "61b51460eb2b46eb62b53c34e41e7900539db9f7",
+      "source_script_sha256": "9eace3a568682e081d07da2e1b54ff1cd85c57d43182c16b9a51baa9ebdd4d0b"
+    }
+  },
+  "data_stage": {
+    "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a01/worker/data-stage.json",
+    "source_sha256": "168d55d6376bbf68002e00e9992e4459a8fe5496bfe094d7c697b2a429156ef9",
+    "fields": {
+      "schema": "small-vlm-local-dataset/v1",
+      "status": "verified",
+      "host": "n124-253-246",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1",
+      "destination": "/tmp/small-vlm-seed-data/encoder-recap-clean-v1",
+      "download_completion_sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694",
+      "file_count": 2116,
+      "total_bytes": 575135408302,
+      "pipeline_state_sha256": "ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3",
+      "shards": 705,
+      "samples": 7046382,
+      "copy_seconds": 3769.3222972900257,
+      "stage_seconds": 3769.610208614031,
+      "free_bytes_after": 1223742115840,
+      "data_files_sha256": "7079c1b757ae3dd6f66a3e161d874e83f59306701c8bbdecd0ae91092685aac1",
+      "job_id": "69753752c1ccc42e",
+      "reused_verified_local_copy": false
+    }
+  },
+  "allocation": {
+    "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-local-allocation-a01/worker/completion.json",
+    "source_sha256": "285e59df49a920572ba613a6d116a8b255028031f6e41cff29791d36079153ca",
+    "fields": {
+      "schema": "small-vlm-merlin-smoke1-allocation/v1",
+      "status": "failed",
+      "job_id": "69753752c1ccc42e",
+      "attempt": "smoke1-local-allocation-a01",
+      "exit_code": 1,
+      "started_at_utc": "2026-10-15T06:22:35Z",
+      "ended_at_utc": "2026-10-15T09:03:32Z",
+      "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1"
+    }
+  },
+  "precheck": {
+    "source_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a01/worker/completion.json",
+    "source_sha256": "28d9bc60b56070c3be63e17d793c0375a5e372bfbe73b98da2fe9efe09f6b0c9",
+    "fields": {
+      "schema": "small-vlm-merlin-train-precheck/v1",
+      "status": "failed",
+      "job_id": "69753752c1ccc42e",
+      "attempt": "train-precheck-local-a01",
+      "exit_code": 1,
+      "started_at_utc": "2026-10-15T07:52:12Z",
+      "ended_at_utc": "2026-10-15T09:03:31Z",
+      "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+      "training": {
+        "arguments": [
+          "control",
+          "fp32",
+          "smoke"
+        ],
+        "gradient_accumulation_steps": 2,
+        "launcher": "devtools/train_precision_control.slurm",
+        "nproc": 4,
+        "schedule_horizon": 22667,
+        "stop_after_updates": 4,
+        "tokens_per_rank": 8000
+      },
+      "paths": {
+        "PRECISION_CONTROL_ROOT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-smoke",
+        "REPO": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke1-local-allocation-a01",
+        "VLM_CHECKPOINTS": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/checkpoints",
+        "VLM_DATASETS": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets",
+        "VLM_DATA_RECEIPT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1/download-completion.json",
+        "VLM_GPU_COMPLETION": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/gpu-smoke-a01/worker/completion.json",
+        "VLM_HF_HOME": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/hf",
+        "VLM_NAS_RECAP": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1",
+        "VLM_RUNTIME_ARCHIVE": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+        "VLM_RUNTIME_SHA256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+        "VLM_SMOKE_DIR": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a01/worker",
+        "VLM_SUBMISSION_RECEIPT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-local-allocation-a01/submission.json",
+        "VLM_VENV": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+      }
+    }
+  },
+  "failure_log": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a01/worker/train-precheck.log",
+    "sha256": "d321f29169321c67afc471817c8255bdb289d9945982f4e7639cd111fa2ef994",
+    "lines": [
+      {
+        "line": 2606,
+        "text": "ImportError: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a01/worker/triton-cache/MYSBFTY3JKRBK4WPCLRYDAI4OJOYTNOMCHFHYGALV4LCVMZDURXQ/cuda_utils.cpython-313-x86_64-linux-gnu.so: cannot read file data: No such file or directory"
+      }
+    ]
+  },
+  "checkpoints": {
+    "run": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-onboarding-smoke-smoke/control/fp32/smoke",
+    "directories": [
+      "checkpoint-0"
+    ],
+    "checkpoint_4_present": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "directive_sha256": "90dc1febbf2af098e6d32949da94169ee80e09cfcc016f1c47d1c7de5b4eb370",
+  "job_id": "4d8253a5de242374",
+  "prelaunch_gate_sha256": "aa9492f3e00b6aab0612f653ada0db5195da29299749ada0b87e64bab57729b9",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "schema": "small-vlm-merlin-smoke1-continuation/v1",
+  "status": "accepted",
+  "train_precheck_completion_sha256": "d07151a68057246bcbca1697e954dc1cdb00b7419735e32fb587bf1a12f7e44b",
+  "training_checkout": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke1-train-local-a02",
+  "training_commit": "1bc1637e464ea0a835fafa54a9d5ed2c86790cf8",
+  "training_wrapper_sha256": "f50b7384d39491d7852724b57ffe63cb6f79e18be22d7ce663bc335eec179815"
+}

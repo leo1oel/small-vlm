@@ -1,0 +1,48 @@
+{
+  "schema": "small-vlm-approval-audit/v1",
+  "status": "passed",
+  "pr": 40,
+  "observed_at_utc": "2026-10-15T15:21:00.876396+00:00",
+  "approved_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "recorded_commit": "1453f6177b06bf697fd069a79de1601b376ca907",
+  "frozen_launch_commit": "1bc1637e464ea0a835fafa54a9d5ed2c86790cf8",
+  "github": {
+    "labels": [
+      "experiment",
+      "exp:approved",
+      "exp:running"
+    ],
+    "observed_head": "f369599560589a6045992e237389f693df5365d2",
+    "captain_approval_comment": {
+      "id": 6175572829,
+      "body": "\ud83e\udd16 firstmate\n\napproved: the captain moved SMA-47 to Approved in Linear (https://linear.app/leonardo6/issue/SMA-47/p0-x-smoke-1-the-whole-runbook-loop-on-the-seed-cluster-from-setup-to), which approves running this PR's head 54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1. `devtools/experiments.py sync` copied that approval here as `exp:approved`; the runner records the head as `commit:` and launches it.",
+      "author": "leo1oel",
+      "url": "https://github.com/leo1oel/small-vlm/pull/40#issuecomment-6175572829"
+    }
+  },
+  "frozen_readme": {
+    "commit": "1453f6177b06bf697fd069a79de1601b376ca907",
+    "runner": "seed"
+  },
+  "allowed_path_diffs": {
+    "core_to_recorded": [],
+    "core_to_frozen": []
+  },
+  "sync": {
+    "command": [
+      "uv",
+      "run",
+      "--no-project",
+      "--with",
+      "pyyaml",
+      "python",
+      "devtools/experiments.py",
+      "sync",
+      "--no-linear",
+      "--no-wandb"
+    ],
+    "exit_code": 0,
+    "stdout": "no status changes\n"
+  },
+  "historical_note": "This is a current audit. Original a02 recorded commit was set manually after sync returned no lifecycle change, as explicitly recorded in the frozen spec Log; original sync stdout was not retained as a standalone receipt."
+}

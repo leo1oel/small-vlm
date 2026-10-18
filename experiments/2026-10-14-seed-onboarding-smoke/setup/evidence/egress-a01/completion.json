@@ -1,0 +1,30 @@
+{
+  "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "artifact_sha256": {
+    "bandwidth.json": "a99ac4032f70192a763400d330546d439a0e231805016e02812b1efd438422d3",
+    "checks.log": "4b337e37191056e16675097d3302ff446448a903b82ec74cb30482f9e3e1aef8",
+    "reachability.json": "8213be275f9808118d193cf5c538577cab08e5429ac6b6f7ad502e5821cafd3c"
+  },
+  "attempt": "egress-a01",
+  "checkout_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "cluster": "merlin",
+  "ended_at_utc": "2026-10-15T05:29:28Z",
+  "exit_code": 0,
+  "host": "n124-253-235",
+  "job_id": "97a4a8855b841ba6",
+  "note": "Completion means probes ran successfully, not that every endpoint was reachable or the training loader passed.",
+  "runner": "seed",
+  "scheduler": "merlin/arnold",
+  "source_sha256": {
+    "devtools/check_egress.slurm": "90912401454a69d282e4b6691c10bc522a9e69fbe0385da6738e3f509e03cb4e",
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/fetch_azure_assets.py": "d0f4c039c96fe0bd39483655089094e66d44c0f89ae7316d2b3062d7466c38d2",
+    "devtools/secrets.sh": "f1822541ab17918f379ec8aa6e59882b975fe1686805cc5060e0e96181f4c616",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin-egress.yaml": "f489d1b2a1932431ff83f532b18f02ca8c3a9f18287c40c0bd09f0735d49d125",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_egress.sh": "a6cc67068e4fefea2279b3ff21b890aa0246f982966720d6a83a74c7383acdd3",
+    "experiments/2026-10-14-seed-onboarding-smoke/setup/merlin_egress_probe.py": "cff6cc0466d56eb01659b2a0140913f74164decbdb2d3430a53ad94f01f816a2"
+  },
+  "started_at_utc": "2026-10-15T05:28:59Z",
+  "status": "completed"
+}

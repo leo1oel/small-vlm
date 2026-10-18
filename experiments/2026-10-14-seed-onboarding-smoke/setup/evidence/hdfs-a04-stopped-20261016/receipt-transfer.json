@@ -1,0 +1,35 @@
+[
+  {
+    "path": "completion.json",
+    "bytes": 327,
+    "sha256": "11a51678e26c970f86ae88700431981298693570fcd4946ca27e5a5ba8c5c4c4",
+    "local_name": "completion.json"
+  },
+  {
+    "path": "operator-stop.json",
+    "bytes": 157974,
+    "sha256": "ce1697daef3fa41698942dd3ac6c6b3d9e9d093a04b208c281f4b99d9675afec",
+    "local_name": "operator-stop.json"
+  },
+  {
+    "path": "upload_shards.json",
+    "bytes": 155330,
+    "sha256": "0a9c8462a0c3a68f19bfd9d61b46b7267c16c0aea5d67c8bf58455a622dfb863",
+    "local_name": "upload_shards.json"
+  },
+  {
+    "path": "upload_shards.log",
+    "bytes": 44152,
+    "sha256": "5a373273fb8a30080cb2436b18e47befbf661f2c6545fa016734f61b03793cee",
+    "local_name": "upload_shards.txt.gz",
+    "compression": "gzip",
+    "stored_bytes": 1892,
+    "stored_sha256": "09712bcca327665e6d1fe6c0fca332254cadf8a31592f81cde198b5d49287cc6"
+  },
+  {
+    "path": "progress.json",
+    "bytes": 162,
+    "sha256": "379a3fa94f5b3ceb72b629501428eb7d22b23951cb26cbed148141cbeb601834",
+    "local_name": "progress.json"
+  }
+]
