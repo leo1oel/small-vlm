@@ -7,7 +7,7 @@ owner: firstmate (svlm-sma55-prereq)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: Under fp32 caption CE, does N-dist lose the ImageNet-distilled prior in its image rows while X-dist's tower keeps it, and if so at every layer or only at the last layers?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/72
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-55
 # Becomes exp/sma-12-2026-10-18-p1a-prior-retention-probe when linked, so Linear's GitHub integration links the PR.
