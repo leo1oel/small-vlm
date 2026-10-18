@@ -3,10 +3,10 @@ id: 2026-10-14-p1b-e11-factorial-1p7b
 title: "[P1b · Gate A] E1.1 1.7B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
 status: proposed
-owner: firstmate (svlm-campaign-linear)
+owner: firstmate (svlm-sma23-pr)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
-question: Does the 0.6B gap decomposition (prior, interface, teacher fidelity) hold at Qwen3-1.7B?
+question: At Qwen3-1.7B, does each term of the 0.6B gap decomposition (visual prior, interface, teacher fidelity) keep its 0.6B sign and size?
 pr: # full https:// URL once the PR is open
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-23
@@ -15,16 +15,31 @@ branch: exp/sma-23-2026-10-14-p1b-e11-factorial-1p7b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
-launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 1.7b --seed <n> [--mode smoke|full]
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 1.7b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-14-p1b-e11-factorial-1p7b
-gpu_budget: 5 jobs x 8 GPUs x 2-4 h, about 115 GPU-h for one seed (about 230 with the second seed Gate A may ask for)
+gpu_budget: 5 jobs x 8 GPUs x 3-8 h, about 160-250 GPU-h for training (one seed), plus tier-A evaluation (about 25 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
+# The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
+tldr:
+  question: Does the 0.6B gap decomposition (a large interface term, smaller visual-prior and teacher-fidelity terms) hold at Qwen3-1.7B?
+  answer:
+  meaning:
+  needs_decision:
+  setup:
+    Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
+    Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
+    Data: encoder-recap-clean-v1 captions, about 1.33M samples, the same order in every arm
+    Steps x batch: 22,667 steps x 64k tokens (8 GPUs x 8k tokens, GA 1)
+    LR schedule: 2e-5 everywhere, 3% warmup, cosine to 0
+    Seeds: one (42) per arm, the design report's Phase 1b plan; noise from the 0.6B seed pairs
+    Evaluation: COCO-1000 caption-token NLL and image gaps, ReCap-256 image gaps, CAPEval at 2048 tokens with 3 judge passes
+    Compute: seed's merlin cluster, five 8-GPU H100 jobs in parallel, about 160-250 GPU-h for training
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -35,118 +50,165 @@ wandb:
 
 # [P1b · Gate A] E1.1 1.7B interface x visual-prior factorial
 
-**Phase 1b candidate, gated on Gate A.**
-It stays proposed until the captain reads the E1.1 0.6B gap decomposition and funds this item; approving the overall plan did not approve this run.
-Runs on the external cluster (runner `seed`); the Linear issue carries `runner:seed`.
-Every arm of the comparison runs on that cluster with one slice shape.
-Before approval it needs a PR from its `exp/*` branch once the code it names has landed on main, and the runner's smoke evidence on that PR.
-Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (sections cited below); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
+**Phase 1b, gated on Gate A.**
+It stays proposed until the captain reads the E1.1 0.6B gap decomposition ([SMA-10](https://linear.app/leonardo6/issue/SMA-10), [PR 50](https://github.com/leo1oel/small-vlm/pull/50), at the results stage) and funds this item; approving the overall plan did not approve this run.
+It is meant to run on seed's cluster in parallel with SMA-55.
+Runs on the external cluster (runner `seed`, cluster profile `merlin`); the Linear issue carries `runner:seed`.
+Every arm of the comparison runs on that cluster with one slice shape, so the 0.6B and 1.7B factorials share their cluster, environment and evaluation code path.
+Design report: `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-paper-exp-design/report.md` (E1.1, sections 5 and 12); summary: <https://linear.app/leonardo6/document/how-native-are-native-vlms-training-campaign-design-summary-a1125cf6377d>.
 
 ## Question and hypothesis
 
+At 0.6B the decomposition came out against H\* (the gap is mostly visual prior): on the primary metric, COCO-1000 caption-token NLL on the correct image (lower is better), the distilled interface term X-dist minus N-dist is -0.294 nats, against a largest within-arm seed spread of 0.006, and the prior and teacher-fidelity terms also count.
+
+| 0.6B term (B minus A, mean of seeds 42 and 43) | Primary NLL difference | Verdict under the 0.6B rule |
+| ---------------------------------------------- | ---------------------: | --------------------------- |
+| visual prior, N-dist - N-none                  |                 -0.124 | counts                      |
+| interface (distilled), X-dist - N-dist         |                 -0.294 | counts                      |
+| interface (no prior), X-none - N-none          |                 +0.024 | between one and two spreads |
+| teacher fidelity, X-sig - X-dist               |                 -0.100 | counts                      |
+
+| 0.6B arm | COCO caption NLL | COCO shuffled gap | ReCap shuffled gap | CAPEval C (%) | CAPEval P (%) |
+| -------- | ---------------: | ----------------: | -----------------: | ------------: | ------------: |
+| N-none   |            4.987 |             0.344 |              0.128 |          34.6 |          27.4 |
+| N-dist   |            4.863 |             0.757 |              0.250 |          42.9 |          38.5 |
+| X-none   |            5.012 |             0.288 |              0.092 |          32.5 |          23.8 |
+| X-dist   |            4.569 |             1.077 |              0.303 |          47.2 |          46.2 |
+| X-sig    |            4.469 |             1.508 |              0.610 |          61.6 |          69.4 |
+
+Source: the Results section of `experiments/2026-10-14-p1a-e11-factorial-0p6b/README.md` on PR 50's branch, read on 2026-10-18; the captain has not yet reviewed it, and its open call (a third seed for X-none versus N-none) stays with SMA-10.
+The 0.6B interface contrast still bundles topology with the tower's extra 28-layer visual pre-pass (56 layers of image processing in a tower arm against 28 in a native arm), so it is not a topology-only estimate; the same holds here.
+
 2609.35457 predicts that an encoder-free model's gap shrinks with model size faster than with data, because removing the encoder shifts the optimal allocation toward the decoder.
-Repeating the factorial at 1.7B shows whether each term of the decomposition shrinks, stays or grows with size before Phase 2 spends about 3,900 GPU-h on the ladder.
+Repeating the factorial at 1.7B shows whether each term shrinks, stays or grows with size before Phase 2 spends about 3,900 GPU-h on the ladder: in particular whether the large distilled interface term survives a backbone with 3.2x the decoder parameters per token, and whether X-none minus N-none, unresolved at 0.6B, separates at 1.7B.
 
 ## Design
 
 ### Settings shared by every arm
 
-| Setting                   | Value                                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language model            | Qwen3-1.7B, pretrained, fully trainable, DDP                                                                                                                                                                                                                                                                                                                      |
-| Steps and samples         | 22,667 optimizer steps, about 1.33M image-caption samples; the run reports `samples_seen` and `num_input_tokens_seen`                                                                                                                                                                                                                                             |
-| Tokens per step and slice | 8 GPUs (one node) x GA 1 x 8,000 tokens per GPU = 64k tokens per step                                                                                                                                                                                                                                                                                             |
-| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0; LR 2e-5 for every trainable group; 3% linear warmup (680 steps), cosine to 0 over 22,667 steps                                                                                                                                                                                                                 |
-| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                                                                                                                                                                                                                        |
-| Teacher                   | none (CE only)                                                                                                                                                                                                                                                                                                                                                    |
-| Data and order            | encoder-recap-clean-v1 (7,046,382 records, the three contaminated records skipped), streamed from Azure `yiming/encoder-recap-clean-v1` (`VLM_RECAP_WDS`); the seed also shifts the stream (`dataset.stream_seed_offset` = seed - 42), so arms with the same seed and slice shape see the identical sample order and seed 42 keeps the order of every earlier run |
-| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count                                                                                                                                                                                                    |
-| Native front end          | linear patch stem without a per-patch LayerNorm; bidirectional attention among an image's own tokens (`image_encoder` mask); 2D mixed MRoPE                                                                                                                                                                                                                       |
-| External interface        | tower output -> 2-layer MLP connector -> language model input; tower, connector and language model all trainable                                                                                                                                                                                                                                                  |
-| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                                                                                                                                                                                                                          |
-| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                                                                                                                                                                                                                                 |
-| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`                                                                                                                                                                                                                                                                                |
-| Checkpoints               | milestones outside rotation at 1k, 2.5k, 5k, 10k and 22,667 steps; the final checkpoint and the milestones go back to Azure with `checkpoint_return.py`                                                                                                                                                                                                           |
-| Training dynamics         | N7: the COCO-1000 shuffled-image gap at every milestone (`eval_tier_a.sh --milestone`); per-layer text-to-image attention mass and the share of gradient norm on visual parameters are not logged by the current code (to be added, or measured on the returned milestones)                                                                                       |
+| Setting                   | Value                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model            | Qwen3-1.7B (`Qwen/Qwen3-1.7B` at `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`; tokenizer from Qwen3-0.6B, which all Qwen3 sizes share), pretrained, fully trainable, DDP                                                                                                                                                                                                                         |
+| Steps and samples         | 22,667 optimizer steps, about 1.33M image-caption samples (the 0.6B runs saw 1,280,694 samples and 783.8M input tokens); the run reports `samples_seen` and `num_input_tokens_seen`                                                                                                                                                                                                            |
+| Tokens per step and slice | 8 GPUs (one node) x GA 1 x 8,000 tokens per GPU = 64k tokens per step, the same 64k as 0.6B's 4 x GA 2 x 8k                                                                                                                                                                                                                                                                                    |
+| Optimizer and schedule    | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0; LR 2e-5 for every trainable group; 3% linear warmup (680 steps), cosine to 0 over 22,667 steps                                                                                                                                                                                                                                              |
+| Precision                 | fp32 master weights for every trainable tensor (towers, connectors, visual experts, language model); bf16 autocast compute                                                                                                                                                                                                                                                                     |
+| Teacher                   | none (CE only)                                                                                                                                                                                                                                                                                                                                                                                 |
+| Data and order            | encoder-recap-clean-v1 (7,046,382 records, the three contaminated records skipped) from Azure `yiming/encoder-recap-clean-v1`; on merlin as the verified worker-local copy the 0.6B factorial read (`VLM_RECAP_WDS` set to the worker path, docs/clusters/merlin.md), same shards, indexes and order; seed 42 (`dataset.stream_seed_offset` = 0), so every arm sees the identical sample order |
+| Vision input              | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image; the native stem and the SigLIP2 tower get the same pixels and the same token count                                                                                                                                                                                                                                 |
+| Native front end          | linear patch stem without a per-patch LayerNorm; bidirectional attention among an image's own tokens (`image_encoder` mask); 2D mixed MRoPE                                                                                                                                                                                                                                                    |
+| External interface        | tower output -> 2-layer GELU MLP connector -> language model input; tower, connector and language model all trainable; the ARM-E towers (X-none, X-dist) run the language model's own FFN (`model.arm_e_shared_ffn: true`), as at 0.6B                                                                                                                                                         |
+| Prompt contract           | plain caption template, EOS terminal, no read token (the ARM-E contract)                                                                                                                                                                                                                                                                                                                       |
+| Throughput levers         | default throughput levers on, `compile_decoder_layers` off, never toggled mid-run                                                                                                                                                                                                                                                                                                              |
+| Environment               | the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0) built from `uv.lock`; on merlin the verified runtime bundle of docs/clusters/merlin.md (CUDA 13.0 forward-compatibility libraries on the R535 driver), as for the 0.6B factorial                                                                                                                                                 |
+| Checkpoints               | milestones outside rotation at 1k, 2.5k, 5k, 10k and 22,667 steps; the final checkpoint and the milestones go back to Azure with `checkpoint_return.py`                                                                                                                                                                                                                                        |
+| Training dynamics         | N7: the COCO-1000 shuffled-image gap at every milestone (`eval_tier_a.sh --milestone`); per-layer text-to-image attention mass and the share of gradient norm on visual parameters are not logged by the current code (measured on the returned milestones if Gate B asks)                                                                                                                     |
 
-Every setting matches the 0.6B factorial except the language model and the slice shape (8 GPUs x GA 1 x 8k, still 64k tokens per step).
+Every setting matches the 0.6B factorial except the language model, the Stage-1 checkpoint of the distilled arms, the slice shape (8 GPUs x GA 1 instead of 4 x GA 2, still 64k tokens per step and 8k per micro-batch) and the number of seeds.
 
 ### Arms
 
-| Arm    | Interface                         | Visual prior and init                                                                                                                                                                                                      | Trainable (fp32 masters) | LR   | Teacher (compute) | Seeds                  | Launcher arm / config            | GPU-h |
-| ------ | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---- | ----------------- | ---------------------- | -------------------------------- | ----- |
-| N-none | inside the backbone: ARM-E        | none: language-copy visual Q/K/V/O, new linear stem                                                                                                                                                                        | LM, visual Q/K/V/O, stem | 2e-5 | none              | 42 (43 if Gate A asks) | `n-none` / `exp-campaign-n-none` | 22    |
-| N-dist | inside the backbone: ARM-E        | ImageNet-distilled 1.7B Stage-1: `/gpfs/scrubbed/jiawei/vision-distill-stage1/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b` (existing, fp32-trained, bf16-computed teacher, layerwise) | LM, visual Q/K/V/O, stem | 2e-5 | none              | 42 (43)                | `n-dist` / `exp-campaign-n-dist` | 22    |
-| X-none | external ARM-E-shaped tower + MLP | none: language-copy init, random connector                                                                                                                                                                                 | tower, connector, LM     | 2e-5 | none              | 42 (43)                | `x-none` / `exp-campaign-x-none` | 23    |
-| X-dist | external ARM-E tower + MLP        | the same 1.7B Stage-1 checkpoint as N-dist                                                                                                                                                                                 | tower, connector, LM     | 2e-5 | none              | 42 (43)                | `x-dist` / `exp-campaign-x-dist` | 23    |
-| X-sig  | external SigLIP2 tower + MLP      | pretrained SigLIP2 `google/siglip2-so400m-patch16-naflex` at `cc24074f717b612951c2dead130904ab9b65a81e`                                                                                                                    | tower, connector, LM     | 2e-5 | none              | 42 (43)                | `x-sig` / `exp-campaign-x-sig`   | 25    |
+| Arm    | Interface                                                                                                          | Visual prior and init                                                                                                                                                                                                                           | Trainable (fp32 masters)                                                                         | LR   | Seeds | Launcher arm / config            |
+| ------ | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ----- | -------------------------------- |
+| N-none | inside the backbone: ARM-E (image rows use their own Q/K/V/O, shared FFN and norms)                                | none: visual Q/K/V/O copied from the language weights, new linear stem (random, seeded)                                                                                                                                                         | LM, visual Q/K/V/O (+352M), stem                                                                 | 2e-5 | 42    | `n-none` / `exp-campaign-n-none` |
+| N-dist | inside the backbone: ARM-E                                                                                         | ImageNet-distilled: the 1.7B ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b/checkpoint-12520` (attention-copy, ImageNet 10 epochs, layerwise supervision, fp32-trained, bf16-computed teacher) | LM, visual Q/K/V/O, stem                                                                         | 2e-5 | 42    | `n-dist` / `exp-campaign-n-dist` |
+| X-none | external tower with the ARM-E student's architecture, running the LM's own FFN, + 2-layer MLP connector            | none: tower attention copied from the language weights as in N-none, random connector                                                                                                                                                           | LM (FFN shared with the tower), tower visual Q/K/V/O (+352M), stem, readout and norms, connector | 2e-5 | 42    | `x-none` / `exp-campaign-x-none` |
+| X-dist | external ARM-E tower (the 1.7B Stage-1 student run as a separate tower), running the LM's own FFN, + MLP connector | ImageNet-distilled: the same Stage-1 checkpoint as N-dist, random connector                                                                                                                                                                     | LM (FFN shared with the tower), tower visual Q/K/V/O (+352M), stem, readout and norms, connector | 2e-5 | 42    | `x-dist` / `exp-campaign-x-dist` |
+| X-sig  | external SigLIP2-so400m-naflex tower + MLP connector                                                               | pretrained SigLIP2 `google/siglip2-so400m-patch16-naflex` at `cc24074f717b612951c2dead130904ab9b65a81e`, random connector                                                                                                                       | tower (about 400M), connector, LM                                                                | 2e-5 | 42    | `x-sig` / `exp-campaign-x-sig`   |
 
-The 1.7B Stage-1 checkpoint was trained with layerwise supervision, unlike the 0.6B final-only one; see Open settings.
+Everything not in the arm table is held fixed, including the data order and the slice shape.
+The ARM-E tower arms share the language model's FFN exactly as at 0.6B (`model.arm_e_shared_ffn: true` in `exp-campaign-x-none` and `exp-campaign-x-dist`, PR 50's commit `0b42da3`, carried on this branch): each tower layer calls the FFN module of the language-model layer at the same depth, so the tower has no private FFN and both paths train the one set of FFN weights.
+The 1.7B Stage-1 checkpoint kept its FFN frozen at the Qwen3-1.7B weights the language model starts from: all 84 FFN tensors and 56 layer norms of its `model.safetensors` are bit-identical to `Qwen/Qwen3-1.7B` at `70d244cc` (checked on 2026-10-18, Log), so sharing leaves X-dist's initial tower output unchanged, and X-none starts from the same weights either way.
+The visual-specific trainable parameters are then matched between the native and tower arms: visual Q/K/V/O (352.3M at 1.7B) and the patch stem (1.6M) in all four, plus, in the tower arms, the 2048-to-1152 readout (2.4M), the connector (6.6M) and the tower's own RMSNorm gains (0.1M).
+Without sharing, each tower would carry a private 28-layer FFN of 1.06B trainable parameters that the native arms do not have.
+X-sig's SigLIP2 tower has its own parameters (about 400M) and is not matched, so the Results report trainable parameters and the trainer's `total_flos` proxy per arm (separate decoder and tower FLOPs are not instrumented, as at 0.6B).
+
+The 1.7B Stage-1 differs from the 0.6B one in its supervision: it was trained with layerwise targets (student blocks 1-27 to SigLIP2 blocks 1-27, weight 0.2, plus the final target), where the 0.6B checkpoint used the final target only.
+So the 1.7B prior term carries the size change and this recipe change together; see Open settings.
 
 ### Evaluation and decision rule
 
-| Setting               | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Checkpoints evaluated | as at 0.6B: full tier A on finals, the lite subset on milestones                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Metrics               | with `devtools/eval_tier_a.sh` (summary in `tier_a.json`): COCO-1000 caption-token NLL with shuffle and blank gaps (with-EOS numbers kept for the appendix), ReCap-256 image-use gaps (text-only, gray, shuffled), CAPEval C / P / yes-rate; added by later svlm-campaign-eval-code increments and run on the returned checkpoints from the commit that adds them (recorded in the Log): ImageNet attentive probe per layer and 100-class nearest-centroid probe, POPE object statements (AUROC of the image-conditional log-likelihood ratio), SugarCrepe, zero-shot ImageNet-100 by caption likelihood, geometry (N3 CKA and mutual k-NN, PT5 cosine dispersion, effective dimension, norm spread) |
-| CAPEval               | 300 images, `max_new_tokens=2048`, greedy, three judge passes; report the mean, the pass-to-pass spread, captions at the cap and looping captions per arm                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Primary metric        | COCO-1000 caption-token NLL on the correct image; key secondaries: COCO-1000 caption-token shuffled-minus-correct gap, ReCap-256 shuffled-minus-image gap, CAPEval P and C                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Decision rule         | the same decomposition as at 0.6B; a term counts at 1.7B when it clears twice the 0.6B seed spread (scaled by the 1.7B spread if a second seed runs); the change of each term from 0.6B to 1.7B is the readout Gate B uses to choose N-best and to decide whether X-dist joins the ladder                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Statistics            | paired image-level bootstrap (10,000 draws) for every arm difference, two-level for CAPEval (images, then one of the three judge passes); a difference counts only when its CI excludes zero and it exceeds twice the seed spread, and a third seed is added when it falls between one and two seed spreads                                                                                                                                                                                                                                                                                                                                                                                          |
+| Setting               | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Checkpoints evaluated | as at 0.6B: the final checkpoint of every run with the full tier-A suite; the milestones with the `--milestone` subset (COCO-1000 and ReCap-256)                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Metrics               | with `devtools/eval_tier_a.sh` (summary in `tier_a.json`), the 0.6B factorial's tier A: COCO-1000 caption-token NLL with shuffle and blank gaps (with-EOS numbers kept for the appendix), ReCap-256 image-use gaps (text-only, gray, shuffled), CAPEval C / P / yes-rate; the later probes (ImageNet attentive probe, POPE log-likelihood ratio, SugarCrepe, zero-shot ImageNet-100, geometry) run on the returned checkpoints from the commit that adds them, as at 0.6B, recorded in the Log                                                                                             |
+| CAPEval               | 300 images, `max_new_tokens=2048`, greedy, three judge passes; report the mean, the pass-to-pass spread, captions at the cap and looping captions per arm                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Judge failures        | the judge retries HTTP 408 like 429 and 5xx, records failed images in `pass-<k>/judge_errors.json`, and a rerun of the same judge command judges only the missing images of an unfinished pass and leaves finished passes untouched (on main since PR 61 and #68); a pass with failed images is recovered that way, never by re-judging finished images or regenerating captions, as PR 50 recovered its two failed passes                                                                                                                                                                 |
+| Primary metric        | COCO-1000 caption-token NLL on the correct image; key secondaries: COCO-1000 caption-token shuffled-minus-correct gap, ReCap-256 shuffled-minus-image gap, CAPEval P and C                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Decision rule         | the 0.6B decomposition per metric: prior term N-dist - N-none; interface terms X-dist - N-dist and X-none - N-none; teacher-fidelity term X-sig - X-dist. With one seed per arm the noise yardstick is the 0.6B seed spread of the same metric (the largest within-arm spread across the five 0.6B arms; 0.0059 nats on the primary metric). A 1.7B term counts when its paired image-level CI excludes zero and its size exceeds twice that spread; the readout is each term's change from 0.6B to 1.7B, which Gate B uses to choose N-best and to decide whether X-dist joins the ladder |
+| Statistics            | paired image-level bootstrap (10,000 draws, `eval_stats.py decide` with seed 20261014 as at 0.6B) for every arm difference, two-level for CAPEval (images, then one of the three judge passes); a term between one and two 0.6B seed spreads is reported as unresolved at 1.7B; no extra seed is added by this experiment (a second 1.7B seed, if Gate A or B wants one, is a new proposal)                                                                                                                                                                                                |
 
 ### Cost and placement
 
-| Setting | Value                                                |
-| ------- | ---------------------------------------------------- |
-| GPU-h   | about 115 (one seed), about 230 (two)                |
-| Wall    | 2-4 h, five 8-GPU slices in parallel                 |
-| Where   | external cluster, runner `seed`, all on 8-GPU slices |
+| Setting | Value                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | about 160-250 for training. The 0.6B runs on the same H100s measured 12.5 (N-none, N-dist), 19.5 (X-none, X-dist) and 15.3 GPU-h (X-sig) per run; 1.7B has 3.2x the decoder parameters per token, which bounds the 1.7B runs at about 40, 62 and 45 GPU-h at 0.6B's utilization (250 in all), while the design report's FLOP-based estimate is 10-30 per run; the Smoke check gives a measured step time |
+| Eval    | about 25 GPU-h (five final tier-A evaluations and 20 milestone subsets, one GPU each) and 15 CPU-only judge passes                                                                                                                                                                                                                                                                                       |
+| Wall    | 3-8 h per run with the five 8-GPU runs in parallel (40 GPUs)                                                                                                                                                                                                                                                                                                                                             |
+| Where   | external cluster, runner `seed`, cluster profile `merlin` (`devtools/clusters/merlin.sh`, docs/clusters/merlin.md), all on 8-GPU single-node slices                                                                                                                                                                                                                                                      |
 
 ### Open settings for review
 
-- Seeds: one seed by default, a second if Gate A finds the 0.6B seed spread large.
-- N-dist Stage-1: the existing 1.7B checkpoint is layerwise and used a bf16-computed teacher; option b reruns a 1.7B final-only Stage-1 with an fp32 teacher (8 GPUs x about 7 h, about 56 GPU-h) for a recipe matched to 0.6B.
-- The 1.7B Stage-1 checkpoint must be uploaded to Azure first (svlm-campaign-data).
+- Seeds: one seed (42) per arm, as the design report's Phase 1b plan (1b-1) budgets; the noise yardstick is the 0.6B seed spread. A second seed is not part of this proposal.
+- N-dist / X-dist Stage-1: the existing 1.7B checkpoint is layerwise and used a bf16-computed teacher, unlike the final-only 0.6B checkpoint. The alternative reruns a 1.7B final-only Stage-1 with an fp32 teacher (`s1-arm-e --size 1.7b`, 8 GPUs x about 7 h, about 56 GPU-h) before this factorial, for a recipe matched to 0.6B. This proposal uses the existing checkpoint, as the captain decided for 0.6B (design report section 14, decision 4).
+- Memory: the 1.7B slice keeps 8k tokens per GPU without gradient checkpointing (`exp-campaign-caption`), on 80 GB H100s; the Smoke check below records the peak GPU memory of the tower arms on one GPU.
 
 ### Code status
 
-Pieces marked TBD-in-code are not committed yet; pieces on a sibling branch are named as committed there, and the spec is checked against main before its PR opens.
-
-| Piece                                       | Owner                    | Status            |
-| ------------------------------------------- | ------------------------ | ----------------- |
-| 1.7B arm configs and the 8-GPU slice preset | svlm-campaign-train-code | on main (b055fde) |
-| tier-A evaluation `devtools/eval_tier_a.sh` | svlm-campaign-eval-code  | on main (6b8e06b) |
+| Piece                                                                                                                      | Status                                                                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| arm configs `exp-campaign-<arm>`, the 1.7B model files and launcher `devtools/campaign.py submit` (`train_campaign.slurm`) | on main (b055fde)                                                                                                                                                      |
+| the shared FFN of `x-none` and `x-dist` (`model.arm_e_shared_ffn: true`)                                                   | on this branch, the same change as PR 50's `0b42da3` (configs, `campaign.py` summaries, docs/campaign-training.md, tests); its test also covers 1.7B                   |
+| the 1.7B Stage-1 checkpoint on Azure and `fetch_azure_assets.py --only checkpoint-1.7b`                                    | on this branch: uploaded 2026-10-18 with `upload_azure_checkpoints.py` and pinned by sha256; a test checks every `campaign.py` Stage-1 default is pinned and fetchable |
+| tier-A evaluation `devtools/eval_tier_a.sh`, three judge passes, 408 retry and missing-only judge recovery                 | on main (6b8e06b, PR 61, #68)                                                                                                                                          |
+| worker filesystem preflight (`worker_preflight.py`, the NAS flock failure of PR 50's a02 pilot)                            | on main (#68)                                                                                                                                                          |
+| merlin cluster profile `devtools/clusters/merlin.sh`, docs/clusters/merlin.md                                              | on main                                                                                                                                                                |
+| `experiments.py collect`, `checkpoint_return.py`, `eval_stats.py`                                                          | on main                                                                                                                                                                |
 
 ## Run
 
-Environment: the external cluster's profile (`docs/clusters/seed.md`, written by runner `seed` with its first PR), venv built from `uv.lock` (torch 2.14.1, transformers 5.19.0), GPU model and count recorded in the profile; submit through `devtools/submit.sh` from a launch checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
+Environment: cluster profile `merlin` ([docs/clusters/merlin.md](../../docs/clusters/merlin.md)), the verified runtime bundle built from `uv.lock` (torch 2.14.1, transformers 5.19.0), 8 H100 80 GB per job on one node; launch from a checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md), steps 10-12); every training arm's command is in [campaign-training.md](../../docs/campaign-training.md).
+Merlin has no `sbatch`: the runner submits each job through its native scheduler (`mlx job submitv2`) with the same arguments, as for the 0.6B factorial, and records the native ids in `jobs:`.
+
+Inputs beyond the 0.6B factorial's: `Qwen/Qwen3-1.7B` at `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` into `VLM_HF_HOME`, and the 1.7B Stage-1 checkpoint into `VLM_CHECKPOINTS`:
+
+```bash
+REPO=$PWD VLM_CLUSTER=merlin bash -c 'source devtools/cluster_env.sh &&
+  vlm_load_secrets AZURE_SAS_TOKEN && uv run --no-sync python devtools/fetch_azure_assets.py --only checkpoint-1.7b'
+```
 
 ```bash
 ROOT=$VLM_RUNS_ROOT/2026-10-14-p1b-e11-factorial-1p7b; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-14-p1b-e11-factorial-1p7b
-for SEED in 42; do for ARM in n-none n-dist x-none x-dist x-sig; do
+SEED=42
+for ARM in n-none n-dist x-none x-dist x-sig; do
   RUN=$ARM-s$SEED; OUT=$ROOT/$ARM/1.7b/s$SEED/cosine
-  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 1.7b --seed $SEED --sbatch=--parsable)
+  # --no-eval: submit queues no evaluation of its own, so the explicit tier A below runs once
+  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 1.7b --seed $SEED --no-eval --sbatch=--parsable)
   # the final checkpoint's tier A (scores, captions, 3 judge passes, summary), then the milestone subset
   devtools/eval_tier_a.sh $OUT/checkpoint-22667 $ROOT/eval/$RUN --name 2026-10-14-p1b-e11-factorial-1p7b-$RUN --after $TRAIN
   for STEP in 1000 2500 5000 10000; do devtools/eval_tier_a.sh $OUT/checkpoint-$STEP $ROOT/eval/$RUN-$STEP --milestone --after $TRAIN; done
   echo "  - {id: $TRAIN, arm: $RUN, kind: train}"   # with the eval lines eval_tier_a.sh printed
-done; done
-# smoke before approval: the same submit with --mode smoke (four steps of the full horizon); under a
-# one-GPU debug QoS add --gpus 1 --sbatch=--qos=debug; `uv run --no-sync python devtools/campaign.py show <arm> --size 1.7b` prints the plan;
-# docs/campaign-training.md documents every arm
+done
+# smoke before approval: the same submit with --mode smoke (four steps of the full horizon) on the
+# 8-GPU slice; `uv run --no-sync python devtools/campaign.py show <arm> --size 1.7b` prints the plan
 ```
 
-Smoke check before approval: not run yet; the runner runs it once the code named here is on main and records the job ids here.
+A judge pass that ends with failed images is recovered by rerunning the same `eval_capeval_judge.slurm` command on the same `OUTPUT_DIR` (missing images only), recorded in the Log with the new job id.
+
+### Smoke check
+
+Runner smoke on merlin: not run yet; the runner runs the five-arm four-step smoke on the 8-GPU slice and records the ids here (kind `smoke`).
 
 ## Expected outputs
 
-- Checkpoints: `<output_root>/<arm>/<size>/s<seed>/<schedule>/checkpoint-{0,1000,2500,5000,10000,22667}` (milestones outside rotation), returned to Azure with `checkpoint_return.py upload` (or `RETURN_CHECKPOINTS=1` at the end of the job).
-- Logs: `<output_root>/logs/<job name>-<job id>.out`; W&B runs `<id>/<arm>-s<seed>`.
-- Evaluation: `<output_root>/eval/<arm>-s<seed>/` (tier A) and `.../judge/pass-{1,2,3}/`, collected into `results/<arm>-s<seed>/` with `experiments.py collect`.
+- Checkpoints: `<output_root>/<arm>/1.7b/s42/cosine/checkpoint-{0,1000,2500,5000,10000,22667}` (milestones outside rotation), returned to Azure with `checkpoint_return.py upload` (or `RETURN_CHECKPOINTS=1` at the end of the job).
+- Logs: `<output_root>/logs/<job name>-<job id>.out`; W&B runs `<id>/<arm>-s42`.
+- Evaluation: `<output_root>/eval/<arm>-s42/` (tier A) and `.../judge/pass-{1,2,3}/`, collected into `results/<arm>-s42/` with `experiments.py collect`.
 
 ## Evaluation plan
 
 The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch as the workflow requires.
+The Results put each 1.7B term next to its 0.6B value, with the 0.6B seed spread as the yardstick.
 Results use `experiments.py collect` for evaluation outputs and `checkpoint_return.py upload` for checkpoints.
 
 ## Results
@@ -155,4 +217,5 @@ Filled at the results stage.
 
 ## Log
 
-- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions); code pieces marked TBD-in-code are being built by svlm-campaign-train-code and svlm-campaign-eval-code.
+- 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
+- 2026-10-18: brought current with the 0.6B factorial (SMA-10, PR 50) by firstmate (svlm-sma23-pr): the ARM-E tower arms share the language model's FFN (PR 50's `0b42da3`, carried on this branch); one seed per arm with the 0.6B seed spread as the noise yardstick; `--no-eval` with the explicit tier-A flow; judge failures recovered missing-only (on main); cluster profile `merlin`; GPU-h rescaled from PR 50's measured H100 runtimes. The 1.7B Stage-1 checkpoint, which was only on Tillicum, was uploaded to Azure and pinned (`fetch_azure_assets.py --only checkpoint-1.7b`). Its 84 FFN and 56 layer-norm tensors were compared with `Qwen/Qwen3-1.7B` at `70d244cc`: all 140 bit-identical, so the shared FFN leaves X-dist's initial tower unchanged.

@@ -43,7 +43,7 @@ Each run directory also holds `campaign-plan-<job>.json` (the resolved overrides
 
 1. **Inputs.**
     Phase 1a reads Qwen/Qwen3-0.6B, SigLIP2 so400m NaFlex and the 0.6B ARM-E Stage-1 checkpoint (`fetch_azure_assets.py`, runbook step 9) and encoder-recap-clean-v1.
-    Phase 1b at 1.7B also reads Qwen/Qwen3-1.7B and the 1.7B ARM-E Stage-1 checkpoint, and Phase 2 reads Qwen/Qwen3-4B and Qwen/Qwen3-8B and the Stage-1 checkpoints of those sizes, which the campaign trains itself (arm `s1-arm-e`).
+    Phase 1b at 1.7B also reads Qwen/Qwen3-1.7B and the 1.7B ARM-E Stage-1 checkpoint (`fetch_azure_assets.py --only checkpoint-1.7b`), and Phase 2 reads Qwen/Qwen3-4B and Qwen/Qwen3-8B and the Stage-1 checkpoints of those sizes, which the campaign trains itself (arm `s1-arm-e`).
 
 ## Launching
 
@@ -76,13 +76,15 @@ for arm in n-none n-dist x-none x-dist x-sig; do
 done
 ```
 
-| Arm      | Interface                                                                                                                                                | Visual prior       | Config                |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------------------- |
-| `n-none` | inside the backbone: ARM-E (image rows have their own Q/K/V/O, shared FFN and norms), visual Q/K/V/O copied from the language weights, fresh linear stem | none               | `exp-campaign-n-none` |
-| `n-dist` | the same, transplanted from the ImageNet-distilled ARM-E Stage-1 checkpoint, CE only                                                                     | ImageNet-distilled | `exp-campaign-n-dist` |
-| `x-none` | external tower with the Stage-1 student's architecture and N-none's language-copy initialization, plus a 2-layer GELU MLP connector                      | none               | `exp-campaign-x-none` |
-| `x-dist` | the ARM-E Stage-1 student as an external trainable tower plus the MLP connector                                                                          | ImageNet-distilled | `exp-campaign-x-dist` |
-| `x-sig`  | SigLIP2-so400m-patch16-naflex, trainable, plus the MLP connector                                                                                         | pretrained SigLIP2 | `exp-campaign-x-sig`  |
+| Arm      | Interface                                                                                                                                                                 | Visual prior       | Config                |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------------------- |
+| `n-none` | inside the backbone: ARM-E (image rows have their own Q/K/V/O, shared FFN and norms), visual Q/K/V/O copied from the language weights, fresh linear stem                  | none               | `exp-campaign-n-none` |
+| `n-dist` | the same, transplanted from the ImageNet-distilled ARM-E Stage-1 checkpoint, CE only                                                                                      | ImageNet-distilled | `exp-campaign-n-dist` |
+| `x-none` | external tower with the Stage-1 student's architecture and N-none's language-copy initialization, running the language model's own FFN, plus a 2-layer GELU MLP connector | none               | `exp-campaign-x-none` |
+| `x-dist` | the ARM-E Stage-1 student as an external trainable tower, running the language model's own FFN, plus the MLP connector                                                    | ImageNet-distilled | `exp-campaign-x-dist` |
+| `x-sig`  | SigLIP2-so400m-patch16-naflex, trainable, plus the MLP connector                                                                                                          | pretrained SigLIP2 | `exp-campaign-x-sig`  |
+
+The two ARM-E tower arms set `model.arm_e_shared_ffn: true`: each tower layer calls the FFN of the language-model layer at the same depth instead of a private copy, so the tower adds the same visual-specific trainable parameters as the native arms (visual Q/K/V/O and the stem) plus its readout and the connector; the tower keeps its own RMSNorm gains.
 
 D2.1, the retention twin of N-dist on the same slice, is `n-dist-ret` (seeds 42 and 43).
 

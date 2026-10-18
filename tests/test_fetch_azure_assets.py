@@ -135,8 +135,23 @@ def test_sets_cover_every_pinned_checkpoint() -> None:
         "kv-interface",
     }
     assert set(sets["distill"]) == {name for key in recipes for name in sets[key]}
-    assert set(sets["distill"]) | set(sets["phase0"]) == set(fetch_azure_assets.CHECKPOINTS)
+    assert set(sets["distill"]) | set(sets["phase0"]) | set(sets["checkpoint-1.7b"]) == set(
+        fetch_azure_assets.CHECKPOINTS
+    )
     assert all(name in fetch_azure_assets.CHECKPOINTS for names in sets.values() for name in names)
+
+
+def test_every_campaign_stage1_default_is_fetchable() -> None:
+    # Another cluster's N-dist and X-dist arms read campaign.py's Stage-1 default of
+    # their size from VLM_CHECKPOINTS, so each one has a pinned copy and a set.
+    import campaign
+
+    sets = fetch_azure_assets.CHECKPOINT_SETS
+    for size, name in campaign.STAGE1_DEFAULTS.items():
+        assert {"model.safetensors", "vision_distill_config.json"} <= set(
+            fetch_azure_assets.CHECKPOINTS[name]
+        )
+        assert name in sets["checkpoint" if size == "0.6b" else f"checkpoint-{size}"]
 
 
 def test_pinned_weights_match_the_identities_load_model_checks() -> None:

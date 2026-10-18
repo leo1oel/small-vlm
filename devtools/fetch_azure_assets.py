@@ -14,8 +14,9 @@ image-use set) into $VLM_BENCHMARKS/evalset-recap256, each file checked against 
 pinned sha256sums.json uploaded with it. `--only` picks other sets and may
 be repeated; each distillation recipe names the checkpoints its config reads
 (`visual-effect`, `visual-credit`, `reverse-native`, `final-token-kd`, `kv-interface`),
-`distill` fetches all of them, and `phase0` fetches the finished fp32-era caption
-checkpoints the campaign's Phase-0 analyses read.
+`distill` fetches all of them, `phase0` fetches the finished fp32-era caption
+checkpoints the campaign's Phase-0 analyses read, and `checkpoint-1.7b` fetches the
+1.7B ARM-E Stage-1 checkpoint the campaign's 1.7B N-dist and X-dist arms read.
 
 Every file is checked against a pinned sha256 (the checkpoint files and manifest.json
 here, each image against manifest.json) before it is moved into place, so a run never
@@ -60,6 +61,12 @@ _VLM_FILES = {
     "tokenizer_config.json": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
 }
 ARM_E = "campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520"
+# The 1.7B ARM-E Stage-1 (layerwise supervision, FFN frozen at Qwen3-1.7B), campaign.py's
+# Stage-1 default at 1.7B.
+ARM_E_1P7B = (
+    "campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b/"
+    "checkpoint-12520"
+)
 ARM_C_COPY_LAYERWISE = (
     "campaign-siglip2-naflex-imagenet-10ep-arm-c-copy-layerwise-w02-fixed/checkpoint-12520"
 )
@@ -84,6 +91,10 @@ CHECKPOINTS: dict[str, dict[str, str]] = {
     ARM_E: {
         "model.safetensors": "ba1b52de6da1da86579bd18886d5c2f44a435e4ade37c0f83bde449326446fc0",
         "vision_distill_config.json": "f6ac28623d11c3a38b078c6090476336e873a4ee0204dd4ad27a2e2aeaa5a83e",
+    },
+    ARM_E_1P7B: {
+        "model.safetensors": "2f27d0ed487d203e140b5bc8adf277e1ee7c38af65ddb55a42c863ec45497c7b",
+        "vision_distill_config.json": "e92bf3d7aa0b65a2f185afcc7dbf7724c9860a66d690dd41b0f54af2c53f49ba",
     },
     ARM_C_COPY_LAYERWISE: {
         "model.safetensors": "7ff28f73f661b67b5acd8a8b850e9be858c6f52b6f6b9290914b2fd8b1439a7f",
@@ -175,6 +186,7 @@ CHECKPOINT_SETS["phase0"] = [
     ARM_E,  # the external ARM-E arm's encoder, rebuilt from its manifest
     SIGLIP2_CAPTION,  # the external SigLIP2 arm
 ]
+CHECKPOINT_SETS["checkpoint-1.7b"] = [ARM_E_1P7B]
 ARTIFACTS_PREFIX = "yiming/small-vlm/artifacts"
 COCO1000_PREFIX = f"{ARTIFACTS_PREFIX}/paper-heldout-20261002-coco-val1000"
 # Evaluation sets whose manifest records no hashes, uploaded with a sha256sums.json that
