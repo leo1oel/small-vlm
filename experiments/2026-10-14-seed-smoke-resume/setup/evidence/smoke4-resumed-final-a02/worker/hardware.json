@@ -1,0 +1,40 @@
+{
+  "cuda": "13.0",
+  "devices": [
+    {
+      "index": 0,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "6c076961-e54f-ec1a-aeee-e1b4d1841c2e"
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "69945ead-2986-dfbd-6bcf-d88c1ede2833"
+    },
+    {
+      "index": 2,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "5651607a-535c-09cf-bd6e-1ffd1b506148"
+    },
+    {
+      "index": 3,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "68c7904e-b841-6831-0d4f-6c1dd390f261"
+    }
+  ],
+  "host": "n124-173-160",
+  "ips": [
+    "10.124.173.160",
+    "169.254.1.1",
+    "172.18.0.1",
+    "fdbd:dccd:cdd2:2001::1a0",
+    "fdbd:fdbd:fdbd:fdbd:ffff:ffff:0:1"
+  ],
+  "status": "passed",
+  "torch": "2.14.1+cu130",
+  "visibility": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "NVIDIA_VISIBLE_DEVICES": "GPU-6c076961-e54f-ec1a-aeee-e1b4d1841c2e,GPU-5651607a-535c-09cf-bd6e-1ffd1b506148,GPU-68c7904e-b841-6831-0d4f-6c1dd390f261,GPU-69945ead-2986-dfbd-6bcf-d88c1ede2833"
+  },
+  "visible_devices": 4
+}

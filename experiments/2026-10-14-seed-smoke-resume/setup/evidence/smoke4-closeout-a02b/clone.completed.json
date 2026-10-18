@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "clone",
+    "--no-hardlinks",
+    "--no-checkout",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke4-a02",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr43-a02b"
+  ],
+  "exit_code": 0,
+  "label": "clone",
+  "seconds": 3.5259649753570557
+}

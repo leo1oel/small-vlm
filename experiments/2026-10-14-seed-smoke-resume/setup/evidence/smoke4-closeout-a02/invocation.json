@@ -1,0 +1,10 @@
+{
+  "controller": "/tmp/small-vlm-closeout-smoke4-a02.py",
+  "controller_sha256": "bbfe86e5902f4e3a9e19ca3abd5c357c2dba7ea8350027c059457e94b879c142",
+  "invoked_at": "2026-10-16T17:52:07.492906+00:00",
+  "log": "/tmp/small-vlm-closeout-smoke4-a02.controller.log",
+  "marker": "/tmp/small-vlm-closeout-smoke4-a02.invoked.json",
+  "marker_sha256": "0a3c169d22e9d822617fc6b85248d0f84a53d9fce23d10c658bdcb5a38b3862e",
+  "mode": "once-only CPU collect and Azure returns; no GPU submission",
+  "pid": 638260
+}

@@ -1,0 +1,11 @@
+{
+  "observed_at_utc": "2026-10-16T12:49:48Z",
+  "job_id": "5020fb286d926cd0",
+  "status": 8,
+  "arnold_trial_status": "running",
+  "arnold_trial_id": "303738016",
+  "worker_files": [
+    "start.json"
+  ],
+  "training_or_kill_completion_observed": false
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "git",
+    "checkout",
+    "--detach",
+    "66f28f1b422a778b33faa98cfbe104203faf7d62"
+  ],
+  "exit_code": 0,
+  "label": "checkout",
+  "seconds": 12.689801216125488
+}

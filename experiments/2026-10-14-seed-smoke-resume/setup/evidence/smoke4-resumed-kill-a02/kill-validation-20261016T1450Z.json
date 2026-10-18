@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-10-16T14:50:45.728022+00:00",
+  "job_id": "5020fb286d926cd0",
+  "status": "killed_as_requested",
+  "ended_at": "2026-10-16T14:48:12.900345+00:00",
+  "all_completion_artifact_hashes_verified": true,
+  "artifact_count": 24,
+  "first_new_step": 101,
+  "last_observed_step": 130,
+  "new_loss_count": 30,
+  "child_exit": -15,
+  "process_group": 1991,
+  "checkpoint100_inventory_matches_predecessor": true,
+  "checkpoint_byte_rehash_before_next_submit": "required in final controller",
+  "native_observation": {
+    "checked_at": "2026-10-16T14:48:49.284527+00:00",
+    "status": 4,
+    "arnold_trial_status": "finished",
+    "arnold_trial_id": "303738016"
+  }
+}

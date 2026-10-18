@@ -1,0 +1,101 @@
+{
+  "at_utc": "2026-10-16T19:08:06.822818+00:00",
+  "frozen": {
+    "small-vlm-launch-pr50-a03": {
+      "clean": true,
+      "head": "f312b0d3cb4d1d304d0446a31b7d0443719c0906"
+    },
+    "small-vlm-launch-smoke4-a02": {
+      "clean": true,
+      "head": "66f28f1b422a778b33faa98cfbe104203faf7d62"
+    }
+  },
+  "local_validation_note": "Initial independent archive check omitted training_args.bin from the original state predicate and stopped before any publish; corrected to execute the original pure predicate. Blob prefix is container-relative per original blob_prefix. No upload or collect repeated.",
+  "returned": {
+    "resumed": {
+      "bytes": 18591778780,
+      "checkpoints": {
+        "checkpoint-100": {
+          "bytes": 9295845963,
+          "files": 21,
+          "optimizer": true
+        },
+        "checkpoint-200": {
+          "bytes": 9295932817,
+          "files": 21,
+          "optimizer": true
+        }
+      },
+      "files": 42,
+      "record_sha256": "b62aa2f46d741760aefa7758e32e275bab417f2f19694df4771eb5955546720c"
+    },
+    "straight": {
+      "bytes": 3108384566,
+      "checkpoints": {
+        "checkpoint-200": {
+          "bytes": 3108384566,
+          "files": 10,
+          "optimizer": false
+        }
+      },
+      "files": 10,
+      "record_sha256": "de5f50034ec2b75e8d82d076ab4906326ebd3f34719af8f2697aad72fb0cbf7c"
+    }
+  },
+  "source_completion_sha256": "95a768cd050d9c671f8ea7174b922c0e7a3600bd4652c99d3acbc78ed435147d",
+  "source_ended_at_utc": "2026-10-16T18:57:21.013035+00:00",
+  "status": "passed",
+  "total_bytes": 21700163346,
+  "total_files": 52,
+  "transfer_files": [
+    {
+      "bytes": 3327,
+      "dest": "setup/evidence/smoke4-closeout-a02b/completion.json",
+      "sha256": "95a768cd050d9c671f8ea7174b922c0e7a3600bd4652c99d3acbc78ed435147d",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/closeout-a02b/completion.json"
+    },
+    {
+      "bytes": 449,
+      "dest": "setup/evidence/smoke4-closeout-a02b/return-straight.completed.json",
+      "sha256": "942966644e1e115374c9db7f1e5cc0bd6e3a728494182577d586c9d2161cc97b",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/closeout-a02b/return-straight.completed.json"
+    },
+    {
+      "bytes": 468,
+      "dest": "setup/evidence/smoke4-closeout-a02b/return-resumed.completed.json",
+      "sha256": "b28ef206f4331e96ff500dd4112a11e90cdd04309f1e2dc1a8b9d69ccd114498",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/closeout-a02b/return-resumed.completed.json"
+    },
+    {
+      "bytes": 128,
+      "dest": "setup/evidence/smoke4-closeout-a02b/return-straight-verified.json",
+      "sha256": "c492c4dd8306debb2acc65d06f16fa46f95695a791f760ff68e210b168c0dee5",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/closeout-a02b/return-straight-verified.json"
+    },
+    {
+      "bytes": 129,
+      "dest": "setup/evidence/smoke4-closeout-a02b/return-resumed-verified.json",
+      "sha256": "6631c2ea7d8aba14f05f17f18ed4138be0ee1a8853743843d4149984628d41c1",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/closeout-a02b/return-resumed-verified.json"
+    },
+    {
+      "bytes": 3213,
+      "dest": "results/straight/checkpoints.json",
+      "sha256": "de5f50034ec2b75e8d82d076ab4906326ebd3f34719af8f2697aad72fb0cbf7c",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr43-a02b/experiments/2026-10-14-seed-smoke-resume/results/straight/checkpoints.json"
+    },
+    {
+      "bytes": 12075,
+      "dest": "results/resumed/checkpoints.json",
+      "sha256": "b62aa2f46d741760aefa7758e32e275bab417f2f19694df4771eb5955546720c",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr43-a02b/experiments/2026-10-14-seed-smoke-resume/results/resumed/checkpoints.json"
+    },
+    {
+      "bytes": 1060,
+      "dest": "setup/evidence/smoke4-closeout-a02b/controller-final.log",
+      "sha256": "e9ce812f608c0193408a8a6440b772b38bb047e905d1f25b626cc09c4c6e95f7",
+      "source": "/tmp/small-vlm-closeout-smoke4-a02b.controller.log"
+    }
+  ],
+  "validation": "Original controller performed Azure full-blob size and SHA readback. This independent read-only closeout check binds the original returned records to completion, worker checkpoint inventories, present NAS file sizes, unchanged collect manifests and original checker. No collect/upload/training/evaluation repeated."
+}

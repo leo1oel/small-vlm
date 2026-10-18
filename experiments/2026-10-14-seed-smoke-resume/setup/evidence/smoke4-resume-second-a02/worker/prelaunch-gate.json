@@ -1,0 +1,43 @@
+{
+  "approval_sync": {
+    "evidence": [
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke4-a02/experiments/2026-10-14-seed-smoke-resume/setup/evidence/approval-sync.json",
+        "sha256": "28052d32f7c1bbcd728720c5a1353e274fd2493d39a205676ab01357fc1a5f59"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/a02/approval-retry-a02.json",
+        "sha256": "e2b51d756f79ba9d97b566d71b08c70f61c612e3bf97bdf1c4358092750dd454"
+      }
+    ],
+    "recorded_commit": "9a941f44a89e3df9f6ae67d3e697fc73381eedab",
+    "status": "passed"
+  },
+  "approved_commit": "8adf5a5b585891cbe1b07426694882eeb29830a4",
+  "data_receipt_sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694",
+  "gate_sha256": "ffeb3e97260a15e813e31aec79e850dfef227d4e3e4fb7b414e856d50f3a659a",
+  "launch_commit": "66f28f1b422a778b33faa98cfbe104203faf7d62",
+  "output_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02",
+  "prior_completion_sha256": {
+    "resume-first": "1c5453c4a9f007b4f87b04abb33e3f83ebb3d2a21b14e0bda72cd14fcc081512"
+  },
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "schema": "small-vlm-merlin-smoke4-prelaunch/v1",
+  "smoke1_four_image_eval": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/four-image-eval-a02/worker/completion.json",
+    "sha256": "7fd367515b143673ed95f040f9b8fe1beec4e2b96eda89164073020f65e79377"
+  },
+  "smoke1_four_image_judge": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/four-image-judge-a02/worker/completion.json",
+    "sha256": "ee5baaafabbb258b8faafff18881c6120997a7d66fd491a41b886d1270bf6e59"
+  },
+  "smoke1_precheck": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/train-precheck-local-a02/worker/completion.json",
+    "sha256": "d07151a68057246bcbca1697e954dc1cdb00b7419735e32fb587bf1a12f7e44b"
+  },
+  "smoke1_setup_gate": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-train-local-a02/prelaunch-gate.json",
+    "sha256": "aa9492f3e00b6aab0612f653ada0db5195da29299749ada0b87e64bab57729b9"
+  },
+  "status": "passed"
+}

@@ -1,0 +1,6 @@
+  0%|          | 0/22667 [00:00<?, ?it/s]/tmp/small-vlm-seed-runtime/venvs/small-vlm/lib/python3.13/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/tmp/small-vlm-seed-runtime/venvs/small-vlm/lib/python3.13/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+  0%|          | 1/22667 [01:11<447:08:43, 71.02s/it]
+{'loss': '12.16', 'grad_norm': '218.3', 'learning_rate': '0', 'peak_memory_allocated_gib': '24.76', 'samples_seen_session': '60', 'samples_seen': '60', 'retention_amplitude': '0.7927', 'retention_amplitude_count': '1.742e+07', 'retention_direction': '0.4029', 'retention_direction_count': '1.512e+04', 'retention_valid_images': '60', 'retention_finite': '1', 'retention_token_cosine': '0.5971', 'epoch': '1.135e-06', 'num_input_tokens_seen': 35202, 'train_runtime': '78.67', 'train_tokens_per_second': '447.4'}

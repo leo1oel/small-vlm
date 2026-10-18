@@ -1,0 +1,67 @@
+{
+  "schema": "small-vlm-smoke4-retry-audit/v1",
+  "status": "passed",
+  "checked_at": "2026-10-16T05:46:45.820136+00:00",
+  "pr": "https://github.com/leo1oel/small-vlm/pull/43",
+  "runner": "seed",
+  "approved_core": "8adf5a5b585891cbe1b07426694882eeb29830a4",
+  "recorded_commit": "9a941f44a89e3df9f6ae67d3e697fc73381eedab",
+  "approved_parser_fix": "c14abeb001ed3d23855ceba98512e4e41d2a8b30",
+  "launch_commit": "66f28f1b422a778b33faa98cfbe104203faf7d62",
+  "storage_route": "nas-to-node-local",
+  "operator_choice": "2026-10-16: operator requested proceeding after discussing NAS-to-local; this supersedes the previous HDFS wait.",
+  "approval_comments": [
+    {
+      "id": 6200031478,
+      "author": "leo1oel",
+      "body": "🤖 Claude (captain's assistant), relaying the captain's decision of 2026-10-15\n\nFix c14abeb only changes the experiment-local wrapper and records under `experiments/2026-10-14-seed-smoke-resume/`; the trainer, launcher, thresholds and comparison are unchanged, so it stays within the existing approval. Please rerun the first resume-check invocation with the fix and continue the prescribed sequence.",
+      "url": "https://github.com/leo1oel/small-vlm/pull/43#issuecomment-6200031478",
+      "created_at": "2026-10-15T19:02:27Z"
+    },
+    {
+      "id": 6200600898,
+      "author": "leo1oel",
+      "body": "🤖 Claude (captain's assistant), relaying the captain's decision of 2026-10-15\n\nOn the storage route: from the captain's side the verified NAS-to-local-disk route that Smoke 1 used is accepted for the smokes and for E1.1. Please do not wait for HDFS; proceed with the next prescribed step on the NAS-to-local route. HDFS can be adopted later if it becomes reliable, as long as the data order and the verified-copy checks stay the same.",
+      "url": "https://github.com/leo1oel/small-vlm/pull/43#issuecomment-6200600898",
+      "created_at": "2026-10-15T19:32:31Z"
+    }
+  ],
+  "changed_paths": [
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resume-first.yaml",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resume-second.yaml",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resumed-final.yaml",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resumed-first.yaml",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resumed-kill.yaml",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-straight.yaml",
+    "experiments/2026-10-14-seed-smoke-resume/setup/native-smoke4-a02.md",
+    "experiments/2026-10-14-seed-smoke-resume/setup/native_smoke4.py"
+  ],
+  "outside_allowed_paths": [],
+  "helper_sha256": "54d71fda754a5e54c9b647ab7d0ab121f22297af26f7c11cc5af26abd1b22ed2",
+  "manifest_sha256": {
+    "merlin-smoke4-resume-first.yaml": "99dce5d7b5209adbc8e3c0a30421c492d0e9c77f909d1589cf2a6acd96999c30",
+    "merlin-smoke4-resume-second.yaml": "36ec597574be595d3a7b348bbe13f7db8059b05ed8dae666f0b2a102767977ba",
+    "merlin-smoke4-resumed-final.yaml": "f9f8dc412be00a80f8ffcf70986f075346ac7fbe589e0a194cf3929bb779b917",
+    "merlin-smoke4-resumed-first.yaml": "059a280ac9ba524a0e3431e6f428c9f2bb1b2d11093700052ed4357c7feca0c5",
+    "merlin-smoke4-resumed-kill.yaml": "ff8533f24fd69fc9bfbe9f39b95aad95f94b11e2604e76583fab1285e309508e",
+    "merlin-smoke4-straight.yaml": "e5d4577c1d9365b312fafe4e13a82fdf5b0c5c3d424d1fa0bed34d9b7b28ff57"
+  },
+  "unchanged_source_sha256": {
+    "devtools/train_precision_control.slurm": "7775440aa66636eda919d8fddff56781c8baf7dac7e1ba1707ce8012df387024",
+    "devtools/train_precision_control.py": "4329e1356599d392657c8480f5837da70d2b628f472d030efc3ea31e62f5d481",
+    "experiments/2026-10-14-seed-smoke-resume/check_resume.py": "f99f18a9c7f37ff112e73b2f014bcc364b0ab38101507fac3a27387a280cb7e4",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560",
+    "experiments/2026-10-14-seed-smoke-resume/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "experiments/2026-10-14-seed-smoke-resume/setup/stage_local_dataset.py": "3c2da9c3fa646c30298a36829f5048fd345c200e376774ecf9e1ab960c735912",
+    "experiments/2026-10-14-seed-smoke-resume/setup/worker_precheck.py": "01f5edae8c10020e09031aa19cb9d6cedfc65db03a14737047ede6f2d5a09749",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin_smoke4.sh": "ba071ef7c8e9f09278401d57f48ddb4bf446e30611e0f62788c2edf41e3efad1"
+  },
+  "prior_failed_completion": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-seed-smoke-resume/smoke4-resume-first-a01/worker/completion.json",
+    "sha256": "d256cb78ce79dc96a8b6d8436c0c33f6e39d777f72b26c316d0ab946914fb506",
+    "job_id": "af7c19b6b40d756a",
+    "status": "failed",
+    "exit_code": 2
+  },
+  "validation": "Exact path-only transformation of approved parser-fix source, plus preservation of parent STOP; original scientific and staging sources byte-identical."
+}

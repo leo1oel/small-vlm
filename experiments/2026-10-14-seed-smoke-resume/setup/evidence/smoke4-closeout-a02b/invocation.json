@@ -1,0 +1,10 @@
+{
+  "controller": "/tmp/small-vlm-closeout-smoke4-a02b.py",
+  "controller_sha256": "9918a34d83f8b69041d2121580ce46ebaed48cdc431e3d11ae0056965ad7199e",
+  "invoked_at": "2026-10-16T17:55:33.848688+00:00",
+  "log": "/tmp/small-vlm-closeout-smoke4-a02b.controller.log",
+  "marker": "/tmp/small-vlm-closeout-smoke4-a02b.invoked.json",
+  "marker_sha256": "aa992e49655852d9078400193550f5385d416962b6d96f4db2c41ec0c3735097",
+  "mode": "once-only CPU closeout retry after checkout timeout; no GPU submission",
+  "pid": 642457
+}

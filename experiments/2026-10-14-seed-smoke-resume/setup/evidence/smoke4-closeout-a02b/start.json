@@ -1,0 +1,15 @@
+{
+  "completion_sha256": "19732c9e900e3696de96781fd497a7745aa83f92a0e7e0fef5a4505e5b704b20",
+  "launch_commit": "66f28f1b422a778b33faa98cfbe104203faf7d62",
+  "native_final_observed": {
+    "arnold_trial_id": "303740532",
+    "arnold_trial_status": "finished",
+    "at": "2026-10-16T17:47:24.539202+00:00",
+    "job_id": "e9075da951da25a4",
+    "status": 4
+  },
+  "results_checkout": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr43-a02b",
+  "resume_sha256": "8c2d12b881e62791076716f35f61938ff91527e48078fbd4a1e764e73ccc4336",
+  "source_checkout": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-smoke4-a02",
+  "started_at_utc": "2026-10-16T17:55:36.984762+00:00"
+}

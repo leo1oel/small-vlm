@@ -1,0 +1,74 @@
+{
+  "approved_commit": "8adf5a5b585891cbe1b07426694882eeb29830a4",
+  "attempt": "smoke4-resume-first-a02",
+  "deadline_epoch": 1792142164.0,
+  "host": "n124-173-149",
+  "job_id": "0b20acc864ad3572",
+  "launch_commit": "66f28f1b422a778b33faa98cfbe104203faf7d62",
+  "launcher_job_id_mapping": {
+    "SLURM_JOB_ID": "0b20acc864ad3572",
+    "scheduler_is_slurm": false
+  },
+  "limits_seconds": {
+    "local_staging_including_lock": 7200,
+    "outer": 12000,
+    "runtime": 900,
+    "training": 2700
+  },
+  "local_cache_paths": {
+    "CUDA_CACHE_PATH": "/tmp/small-vlm-seed-jobs/0b20acc864ad3572/smoke4-resume-first-a02/cuda",
+    "MSC_CACHE_DIR": "/tmp/small-vlm-seed-jobs/0b20acc864ad3572/smoke4-resume-first-a02/msc",
+    "TMPDIR": "/tmp/small-vlm-seed-jobs/0b20acc864ad3572/smoke4-resume-first-a02/tmp",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/small-vlm-seed-jobs/0b20acc864ad3572/smoke4-resume-first-a02/inductor",
+    "TORCH_EXTENSIONS_DIR": "/tmp/small-vlm-seed-jobs/0b20acc864ad3572/smoke4-resume-first-a02/torch-extensions",
+    "TRITON_CACHE_DIR": "/tmp/small-vlm-seed-jobs/0b20acc864ad3572/smoke4-resume-first-a02/triton",
+    "XDG_CACHE_HOME": "/tmp/small-vlm-seed-jobs/0b20acc864ad3572/smoke4-resume-first-a02/cache"
+  },
+  "mode": "resume-first",
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02/resume-check/control/fp32/resume-check",
+  "run_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-seed-smoke-resume-a02",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "schema": "small-vlm-merlin-smoke4/v1",
+  "shape": {
+    "cpus": 32,
+    "gpus": 4,
+    "memory_mib": 512000,
+    "nodes": 1
+  },
+  "source_sha256": {
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/train_precision_control.py": "4329e1356599d392657c8480f5837da70d2b628f472d030efc3ea31e62f5d481",
+    "devtools/train_precision_control.slurm": "7775440aa66636eda919d8fddff56781c8baf7dac7e1ba1707ce8012df387024",
+    "experiments/2026-10-14-seed-smoke-resume/check_resume.py": "f99f18a9c7f37ff112e73b2f014bcc364b0ab38101507fac3a27387a280cb7e4",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resume-first.yaml": "99dce5d7b5209adbc8e3c0a30421c492d0e9c77f909d1589cf2a6acd96999c30",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resume-second.yaml": "36ec597574be595d3a7b348bbe13f7db8059b05ed8dae666f0b2a102767977ba",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resumed-final.yaml": "f9f8dc412be00a80f8ffcf70986f075346ac7fbe589e0a194cf3929bb779b917",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resumed-first.yaml": "059a280ac9ba524a0e3431e6f428c9f2bb1b2d11093700052ed4357c7feca0c5",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-resumed-kill.yaml": "ff8533f24fd69fc9bfbe9f39b95aad95f94b11e2604e76583fab1285e309508e",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin-smoke4-straight.yaml": "e5d4577c1d9365b312fafe4e13a82fdf5b0c5c3d424d1fa0bed34d9b7b28ff57",
+    "experiments/2026-10-14-seed-smoke-resume/setup/merlin_smoke4.sh": "ba071ef7c8e9f09278401d57f48ddb4bf446e30611e0f62788c2edf41e3efad1",
+    "experiments/2026-10-14-seed-smoke-resume/setup/native-smoke4-a02.md": "6fd9ed55b91207432d2c560441a33caf7c94c891e911ea7259fd3d291d9c1ea5",
+    "experiments/2026-10-14-seed-smoke-resume/setup/native-smoke4.md": "e1bc8bbf8550640d8f3a4a034d59d2d3a5e48bfb5b5a4f4c81e292f9074d0459",
+    "experiments/2026-10-14-seed-smoke-resume/setup/native_smoke4.py": "54d71fda754a5e54c9b647ab7d0ab121f22297af26f7c11cc5af26abd1b22ed2",
+    "experiments/2026-10-14-seed-smoke-resume/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "experiments/2026-10-14-seed-smoke-resume/setup/stage_local_dataset.py": "3c2da9c3fa646c30298a36829f5048fd345c200e376774ecf9e1ab960c735912",
+    "experiments/2026-10-14-seed-smoke-resume/setup/worker_precheck.py": "01f5edae8c10020e09031aa19cb9d6cedfc65db03a14737047ede6f2d5a09749",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "started_epoch": 1792130164.0,
+  "training": {
+    "arguments": [
+      "control",
+      "fp32",
+      "resume-check"
+    ],
+    "gradient_accumulation_steps": 2,
+    "launcher": "devtools/train_precision_control.slurm",
+    "nproc": 4,
+    "resume": 0,
+    "schedule_horizon": 22667,
+    "seed": 42,
+    "segment_steps": 4,
+    "tokens_per_rank": 8000
+  }
+}
