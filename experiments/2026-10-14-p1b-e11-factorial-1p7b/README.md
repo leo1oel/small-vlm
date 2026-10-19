@@ -2,7 +2,7 @@
 id: 2026-10-14-p1b-e11-factorial-1p7b
 title: "[P1b · Gate A] E1.1 1.7B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-sma23-pr)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,13 +13,13 @@ linear: SMA-23
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-23-2026-10-14-p1b-e11-factorial-1p7b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: b9cc0fa8649cf1719403fd80a2ed763f488cd7aa
 config: exp-campaign-<arm> (one config per arm; the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 1.7b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: $VLM_RUNS_ROOT/2026-10-14-p1b-e11-factorial-1p7b
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b
 gpu_budget: 5 jobs x 8 GPUs x 2.5-4 h, about 115-150 GPU-h for training (one seed), plus tier-A evaluation (about 25 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
@@ -31,6 +31,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
+  progress: Inputs preparing; 0 of 5 formal runs submitted; five eight-GPU launch smokes must pass first.
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
     Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
@@ -231,3 +232,5 @@ Filled at the results stage.
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
 - 2026-10-18: brought current with the 0.6B factorial (SMA-10, PR 50) by firstmate (svlm-sma23-pr): the ARM-E tower arms share the language model's FFN (PR 50's `0b42da3`, carried on this branch); one seed per arm with the 0.6B seed spread as the noise yardstick; `--no-eval` with the explicit tier-A flow; judge failures recovered missing-only (on main); cluster profile `merlin`; GPU-h rescaled from the Tillicum 1.7B smoke's step times and PR 50's measured H100 runtimes; five-arm 1.7B smoke on one H200 (Smoke check). The 1.7B Stage-1 checkpoint, which was only on Tillicum, was uploaded to Azure and pinned (`fetch_azure_assets.py --only checkpoint-1.7b`). Its 84 FFN and 56 layer-norm tensors were compared with `Qwen/Qwen3-1.7B` at `70d244cc`: all 140 bit-identical, so the shared FFN leaves X-dist's initial tower unchanged.
+
+- 2026-10-19: runner seed verified the firstmate approval and `exp:approved`, recorded the exact approved head as `commit`, and prepared a separate immutable Merlin checkout at that head. New inputs are being fetched through the approved fetcher; native worker filesystem and GPU checks gate all computation. Existing experiment branches and jobs are unchanged.

@@ -1,0 +1,12 @@
+{
+  "pr": 73,
+  "approved_head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "approval_comment": 6259413442,
+  "labels_verified": [
+    "experiment",
+    "exp:approved"
+  ],
+  "observation_at": "2026-10-19T06:35:55.928259+00:00",
+  "source_checkout": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr73-approved-a01",
+  "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+}
