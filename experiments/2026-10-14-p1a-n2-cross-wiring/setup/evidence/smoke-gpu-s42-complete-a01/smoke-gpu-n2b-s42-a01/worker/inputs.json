@@ -1,0 +1,15 @@
+{
+  "dataset_completion_sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694",
+  "dataset_files": 2116,
+  "dataset_transport": "existing verified NAS",
+  "no_dataset_download": true,
+  "portal_completion_sha256": "5c1a98d9e0310b17b0fbe7f297699136d0b28fdc84838ee92a96cf82a410b22d",
+  "portal_model": {
+    "bytes": 4867603952,
+    "local_copy": "/tmp/small-vlm-pr51-smoke-gpu/1f5185eaa4a964a4/portal.safetensors",
+    "sha256": "52522a4d3874e651928b21ada97e3b4ffa9ab7edc6359c2c3e48c9cf62bd7d1f",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/init/n2b-s42-portal.safetensors",
+    "source_mtime_ns": 1792198218576336000
+  },
+  "status": "verified"
+}

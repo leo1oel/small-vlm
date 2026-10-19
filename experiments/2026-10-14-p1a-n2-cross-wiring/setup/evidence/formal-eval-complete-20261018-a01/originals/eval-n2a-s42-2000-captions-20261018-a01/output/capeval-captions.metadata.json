@@ -1,0 +1,37 @@
+{
+  "benchmark": "CAPEval",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm/0.6b/s42/cosine/checkpoint-2000",
+  "checklist_jsonl": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/benchmarks/CAPEval/data/checklist.jsonl",
+  "images_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/benchmarks/CAPEval/data/image",
+  "num_images": 300,
+  "disabled_reader_layers": [],
+  "conversation_mode": "plain",
+  "plain_caption_terminal": "eos",
+  "requested_query": "Analyze the image in a comprehensive and detailed manner.",
+  "effective_query": "",
+  "plain_template_drops_query_text": true,
+  "decoding": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_new_tokens": 2048,
+    "stop_strings": null,
+    "plain_terminal_separator_postprocess": false
+  },
+  "caption_words": {
+    "mean": 701.32,
+    "min": 13,
+    "max": 1973
+  },
+  "model_info": {
+    "image_token_index": -200,
+    "image_start_token": "<im_start>",
+    "image_end_token": "<im_end>",
+    "image_token": "<image>",
+    "use_start_end_tokens": false,
+    "audio_token": "<audio>",
+    "audio_token_index": -201,
+    "conversation_version": "plain",
+    "encoder_free": false,
+    "has_audio": false
+  }
+}

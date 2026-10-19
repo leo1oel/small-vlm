@@ -1,0 +1,23 @@
+{
+  "stage1_files": [
+    {
+      "name": "model.safetensors",
+      "bytes": 2474436008,
+      "mtime_ns": 1792041154786446000
+    },
+    {
+      "name": "vision_distill_config.json",
+      "bytes": 2104,
+      "mtime_ns": 1792041154957684000
+    }
+  ],
+  "pr51_run_exists": false,
+  "pr51_setup_exists": false,
+  "assets_receipt": {
+    "started_utc": "2026-10-15T04:52:57Z",
+    "script_main_commit": "61b51460eb2b46eb62b53c34e41e7900539db9f7",
+    "status": "passed",
+    "finished_utc": "2026-10-15T05:16:00Z"
+  },
+  "assets_receipt_sha256": "b15e8451e9f81fab7ce824d2291e5a6a4bf161f3ee7e951a18c68dd7248d2f32"
+}

@@ -1,0 +1,14 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "assembly-s42-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-assembly-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/manifests-assembly-a01/assembly-s42-a01.yaml"
+  ],
+  "launch_commit": "a7a1cd209730573fbc2f70cc8c44b412ac2ad2cf",
+  "manifest_sha256": "0d5f82d35d1d9db9a24c783376c8f7aebf980cc36dcce790e3ac5f024e846111",
+  "started_epoch": 1792194849.8319738
+}

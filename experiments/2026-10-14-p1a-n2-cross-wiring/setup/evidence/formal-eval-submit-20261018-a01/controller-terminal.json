@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-18T05:31:26.770875+00:00",
+  "exit_code": 0,
+  "controller_completion_sha256": "867dab9f2cff71acc12fc4e68818a4b730c05487a3c84f44726c0c450b4da456",
+  "status": "consumed",
+  "count": 16,
+  "forbid_reinvoke_including_validate": true,
+  "no_monitor_PID": true
+}

@@ -1,0 +1,38 @@
+{
+  "files": {
+    "capeval-caption-stats.json": {
+      "bytes": 257,
+      "sha256": "2dd24deb3b12090f96ffdc98b0eeac718f58c39d082a2e1a2b6362b2db255f7c"
+    },
+    "capeval-captions.json": {
+      "bytes": 1218596,
+      "sha256": "857139aafc97a96d88a58fef8d50c8cdc113a67529a913f06288d22198a86e50"
+    },
+    "capeval-captions.metadata.json": {
+      "bytes": 1278,
+      "sha256": "049bc5307755d95b392372dd6d672eecc36102684e5ae03953d7b4925a1071ad"
+    },
+    "capeval-captions.provenance.json": {
+      "bytes": 864,
+      "sha256": "e42de244f35bb5c6e9d0976b6684ffb85eb2e10e8e56b48bf7c6b331c7834d8e"
+    },
+    "checkpoint-sha256.txt": {
+      "bytes": 1157,
+      "sha256": "d0344e34960210c14203ef9e40b9cacf49ee77cdb96edd54f2af00ace42587dc"
+    },
+    "env-freeze-8a83d57e15d27adc.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "env-torch-8a83d57e15d27adc.txt": {
+      "bytes": 206,
+      "sha256": "d0d968e989ca1a55ec1d7b2d264cc995d97521da13315c0478eaf4ce0ec6a16b"
+    },
+    "timings-captions.tsv": {
+      "bytes": 39,
+      "sha256": "aad1baae6ad43c2b97a78947e5bd90fe4cea6162a720b46f5001fa597c21079b"
+    }
+  },
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/eval/n2b-s43/captions",
+  "status": "passed"
+}

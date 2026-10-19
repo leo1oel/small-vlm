@@ -1,0 +1,111 @@
+{
+  "at": "2026-10-17T19:30:01.050655+00:00",
+  "rows": [
+    {
+      "job_id": "694d7e1735ffd9ec",
+      "attempt": "formal-n2a-s42-20261018-a01",
+      "arm": "n2a",
+      "seed": 42,
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2a-s42-20261018-a01/submission-attempt.json",
+          "relative": "submission-attempt.json",
+          "bytes": 579,
+          "sha256": "43eea902746035bfb1a981bb3b13b6b8460d3c634a1bc0c60921ee6d067a0f32"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2a-s42-20261018-a01/submission.json",
+          "relative": "submission.json",
+          "bytes": 408,
+          "sha256": "1c273228c12dd3d482022bb167b67aa93dfbf66df7ecaa326a155ef46b9c42cf"
+        }
+      ],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303762658"
+      },
+      "at": "2026-10-17T19:29:53.264712+00:00"
+    },
+    {
+      "job_id": "2322eab431dde1a4",
+      "attempt": "formal-n2a-s43-20261018-a01",
+      "arm": "n2a",
+      "seed": 43,
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2a-s43-20261018-a01/submission-attempt.json",
+          "relative": "submission-attempt.json",
+          "bytes": 579,
+          "sha256": "f4e384d6b1888be017851a6b47ef6c24b5e2bb048f02c3d7a3eab12818b685ba"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2a-s43-20261018-a01/submission.json",
+          "relative": "submission.json",
+          "bytes": 408,
+          "sha256": "fedb2c0c7f454631507b9309a3112d5891bb51f88eeb585620af6aef2d62c6b3"
+        }
+      ],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303762660"
+      },
+      "at": "2026-10-17T19:29:55.851193+00:00"
+    },
+    {
+      "job_id": "fda3f9d49dc55b98",
+      "attempt": "formal-n2b-s42-20261018-a01",
+      "arm": "n2b",
+      "seed": 42,
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2b-s42-20261018-a01/submission-attempt.json",
+          "relative": "submission-attempt.json",
+          "bytes": 578,
+          "sha256": "49a54813b11acd645e136545803831b8a4e92a4de498a05cedeb2f1f9c7a805c"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2b-s42-20261018-a01/submission.json",
+          "relative": "submission.json",
+          "bytes": 408,
+          "sha256": "571b31d829eef77b5131036296659c02df9fd42816ffc7e56410b73d8dd3f928"
+        }
+      ],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303762662"
+      },
+      "at": "2026-10-17T19:29:58.408009+00:00"
+    },
+    {
+      "job_id": "5f7d1ede0349b013",
+      "attempt": "formal-n2b-s43-20261018-a01",
+      "arm": "n2b",
+      "seed": 43,
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2b-s43-20261018-a01/submission-attempt.json",
+          "relative": "submission-attempt.json",
+          "bytes": 579,
+          "sha256": "929fc2dc87f3e2bb1ab1ab0b4b7e9e385db8e4c52f093fdfb7968b9cec2427a5"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2b-s43-20261018-a01/submission.json",
+          "relative": "submission.json",
+          "bytes": 408,
+          "sha256": "a1c1b7c5b2c18691d382ab2dd88107f49c12a76b4bc4ae58e55ba7e8d63bc550"
+        }
+      ],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303762665"
+      },
+      "at": "2026-10-17T19:30:01.021981+00:00"
+    }
+  ],
+  "no_old_jobs_queried": true,
+  "no_private_reads": true
+}

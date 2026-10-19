@@ -1,0 +1,47 @@
+{
+  "chat_template.jinja": {
+    "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "bytes": 4168,
+    "mtime_ns": 1792271628289034000
+  },
+  "checkpoint_complete.json": {
+    "sha256": "a53fa1802d9aeb9d6c8cfa65b8e4c7b5c3e3cfa67863f954ad567490794c8f05",
+    "bytes": 38,
+    "mtime_ns": 1792271630557722000
+  },
+  "config.json": {
+    "sha256": "99341fb4283acf60d7c13a56cab8cdd559c46359092e0885618aada57be2e47d",
+    "bytes": 15236,
+    "mtime_ns": 1792271612876576000
+  },
+  "generation_config.json": {
+    "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+    "bytes": 214,
+    "mtime_ns": 1792271612918833000
+  },
+  "model.safetensors": {
+    "sha256": "7463f60aab23363f60b6f12aec974ebe0b9aeac4baab04e3bf221e94cfd2f6b5",
+    "bytes": 4043812224,
+    "mtime_ns": 1792271628007671000
+  },
+  "processor_config.json": {
+    "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d",
+    "bytes": 422,
+    "mtime_ns": 1792271629273585000
+  },
+  "tokenizer.json": {
+    "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "bytes": 11422650,
+    "mtime_ns": 1792271628457459000
+  },
+  "tokenizer_config.json": {
+    "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+    "bytes": 754,
+    "mtime_ns": 1792271628314957000
+  },
+  "trainer_state.json": {
+    "sha256": "335c9c69b1ca01494893d8a4fb031916b80d4634476fbd2002292692c41b0aab",
+    "bytes": 1119715,
+    "mtime_ns": 1792271630362540000
+  }
+}

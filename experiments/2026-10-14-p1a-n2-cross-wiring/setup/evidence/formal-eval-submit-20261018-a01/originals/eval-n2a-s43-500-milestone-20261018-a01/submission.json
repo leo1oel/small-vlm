@@ -1,0 +1,13 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "eval-n2a-s43-500-milestone-20261018-a01",
+  "exit_code": 0,
+  "job_id": "213557aed8ed51a7",
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "manifest_sha256": "021047a1970de9c3a50384fc8dc6331a147d02070d5a221146716d97ec843ddd",
+  "name": "n2a-s43",
+  "part": "milestone",
+  "status": "submitted",
+  "step": 500,
+  "submitted_epoch": 1792301426.3926377
+}

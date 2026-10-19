@@ -1,0 +1,54 @@
+{
+  "assemblies": [
+    {
+      "attempt": "assembly-s42-a01",
+      "job_id": "ec7e6722b31099e4",
+      "at": "2026-10-16T23:58:03.091304+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "staging",
+        "arnold_trial_id": "303746149"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "n2a-validation.json": {
+        "exists": false
+      },
+      "n2b-validation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "assembly-s43-a01",
+      "job_id": "79b2a5542ae1edcf",
+      "at": "2026-10-16T23:58:03.091562+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "staging",
+        "arnold_trial_id": "303746151"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "n2a-validation.json": {
+        "exists": false
+      },
+      "n2b-validation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    }
+  ]
+}

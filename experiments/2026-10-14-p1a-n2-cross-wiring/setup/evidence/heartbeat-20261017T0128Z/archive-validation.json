@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-17T01:27:02.327652+00:00",
+  "status": "passed",
+  "files": {
+    "fresh-review.json": {
+      "source": "/tmp/small-vlm-fresh-review-20261017T0124Z.json",
+      "bytes": 682,
+      "sha256": "e95614071f187f445f60571092ec2ae6320fbcd3d37079246f64f16b3e57a211"
+    },
+    "pr50-captions-observation.json": {
+      "source": "/tmp/small-vlm-eval-observation-20261017T0125Z.json",
+      "bytes": 2922,
+      "sha256": "146e1889831e447b44277c42faa31db25fa5716d6ebdc49b5e7f95e2f42452df"
+    },
+    "pr50-judges-observation.json": {
+      "source": "/tmp/small-vlm-judge-observation-20261017T0125Z.json",
+      "bytes": 1632,
+      "sha256": "034f048ba3bde70db46407ea81334b823b8a06eb1163a42d722e0c8958466713"
+    },
+    "pr51-smoke-observation.json": {
+      "source": "/tmp/small-vlm-smoke-observation-20261017T0125Z.json",
+      "bytes": 4463,
+      "sha256": "7825717a7433bccb8bc08d507b21162c9c85d48c7766da39b7a8be52838d8493"
+    },
+    "readonly-pr51-two-smoke-active.py": {
+      "source": "/tmp/small-vlm-readonly-pr51-two-smoke-gpu-active-20261017T0126Z.py",
+      "bytes": 1521,
+      "sha256": "883fb10330675520a4ca8412c3792db1500bd1c4aaad14b16115d513a3c25688"
+    },
+    "archive-pr51-smoke-s43.py": {
+      "source": "/tmp/small-vlm-archive-pr51-smoke-s43-20261017T0127Z.py",
+      "bytes": 7453,
+      "sha256": "87908107a028b9c8b21cc6b962b35b4fa148e594395910c2c1c8416136fbe9aa"
+    }
+  },
+  "no_experiment_operations_repeated": true
+}

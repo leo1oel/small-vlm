@@ -1,0 +1,157 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2b-ndist-tower-sig-lm/0.6b/s43/cosine-smoke/checkpoint-4",
+  "checkpoint_config_sha256": "d32d0bd791c8d201df48140cb683bfe556edea42711681795c0db2ff8ea48d7c",
+  "weight_files_sha256": {
+    "model.safetensors": "421e5dd900a453c482a6a99d51a6d6a12320b193dd7b97de9e5d61ba3923db94"
+  },
+  "manifest_sha256": "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67",
+  "prompt_layout": "plain <image>; original reference target and EOS contract",
+  "caption_train_exclusion_proven": false,
+  "overlap_audit": {
+    "status": "UNPROVEN",
+    "reason": "No caption-training membership/hash manifest supplied; COCO split disjointness does not exclude ReCap/web-data overlap."
+  },
+  "sdpa_backend": "math",
+  "blank_rgb": [
+    128,
+    128,
+    128
+  ],
+  "first_image_full_forward_validation": {
+    "key": "139",
+    "full_vlm_ce": 3.545491933822632,
+    "scorer_ce": 3.545491933822632
+  },
+  "final_saved_reader_scalars": [],
+  "aggregate": {
+    "n_pairs": 4,
+    "n_tokens": 55,
+    "conditions": [
+      "correct",
+      "shuffled",
+      "blank"
+    ],
+    "token_weighted_nll": [
+      4.392399527809837,
+      4.429323508522727,
+      5.4031002391468395
+    ],
+    "token_weighted_gaps_shuffle_blank": [
+      0.03692398071289027,
+      1.0107007113370026
+    ],
+    "paired_image_bootstrap_token_weighted_gap_95ci": [
+      [
+        -0.14850927282262738,
+        0.21573461805071137
+      ],
+      [
+        0.6897526161343439,
+        1.2514046986897789
+      ]
+    ],
+    "image_weighted_nll": [
+      4.388925719261169,
+      4.430236387252807,
+      5.370593468348185
+    ],
+    "image_weighted_gaps_shuffle_blank": [
+      0.041310667991638184,
+      0.9816677490870154
+    ],
+    "paired_image_bootstrap_gap_95ci": [
+      [
+        -0.14333597819010446,
+        0.22595731417338083
+      ],
+      [
+        0.6657181104024241,
+        1.236407558123271
+      ]
+    ],
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261002,
+    "caption_token_weighted_nll": [
+      4.136389638863358,
+      4.16519105200674,
+      5.379869068370146
+    ],
+    "caption_token_weighted_gaps_shuffle_blank": [
+      0.02880141314338225,
+      1.2434794295067881
+    ],
+    "paired_image_bootstrap_caption_token_gap_95ci": [
+      [
+        -0.15444150924682631,
+        0.2049965308262749
+      ],
+      [
+        0.8818340910241957,
+        1.4254063092745266
+      ]
+    ],
+    "mean_eos_nll": [
+      7.656525611877441,
+      7.7970123291015625,
+      5.699297666549683
+    ]
+  },
+  "model_info": {
+    "image_token_index": -200,
+    "image_start_token": "<im_start>",
+    "image_end_token": "<im_end>",
+    "image_token": "<image>",
+    "use_start_end_tokens": false,
+    "audio_token": "<audio>",
+    "audio_token_index": -201,
+    "conversation_version": "plain",
+    "encoder_free": false,
+    "has_audio": false
+  },
+  "rows": [
+    {
+      "key": "139",
+      "donor_key": "99026",
+      "target_tokens": 12,
+      "correct_nll_sum": 42.545902252197266,
+      "correct_eos_nll": 9.029881477355957,
+      "shuffled_nll_sum": 46.11609649658203,
+      "shuffled_eos_nll": 9.361483573913574,
+      "blank_nll_sum": 54.68330764770508,
+      "blank_eos_nll": 5.370229244232178
+    },
+    {
+      "key": "285",
+      "donor_key": "87144",
+      "target_tokens": 16,
+      "correct_nll_sum": 74.38993072509766,
+      "correct_eos_nll": 6.211150646209717,
+      "shuffled_nll_sum": 76.86030578613281,
+      "shuffled_eos_nll": 6.590208053588867,
+      "blank_nll_sum": 95.37222290039062,
+      "blank_eos_nll": 5.929936408996582
+    },
+    {
+      "key": "474",
+      "donor_key": "97337",
+      "target_tokens": 15,
+      "correct_nll_sum": 61.580284118652344,
+      "correct_eos_nll": 8.52305793762207,
+      "shuffled_nll_sum": 58.731849670410156,
+      "shuffled_eos_nll": 8.331396102905273,
+      "blank_nll_sum": 77.69485473632812,
+      "blank_eos_nll": 5.825399398803711
+    },
+    {
+      "key": "661",
+      "donor_key": "16046",
+      "target_tokens": 12,
+      "correct_nll_sum": 63.06585693359375,
+      "correct_eos_nll": 6.8620123863220215,
+      "shuffled_nll_sum": 61.904541015625,
+      "shuffled_eos_nll": 6.904961585998535,
+      "blank_nll_sum": 69.42012786865234,
+      "blank_eos_nll": 5.67162561416626
+    }
+  ]
+}

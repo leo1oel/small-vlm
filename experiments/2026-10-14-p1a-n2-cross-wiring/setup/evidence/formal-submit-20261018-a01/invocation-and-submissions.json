@@ -1,0 +1,242 @@
+{
+  "at": "2026-10-17T19:29:13.446970+00:00",
+  "controller_exit_code": 0,
+  "files": [
+    {
+      "path": "/tmp/small-vlm-pr51-formal-20261018-external-invoked.json",
+      "sha256": "4bf5752bbb4f5255373e42beffeddcddc2e8ac82a035331fda05afa2f0bbab61",
+      "bytes": 210,
+      "body": {
+        "at": "2026-10-17T19:28:47.452426+00:00",
+        "head": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "controller_sha256": "f0cad21d9ac76cfcf9d2ed9aafd466a07b3133cc18b6ecb49be41f6fe4b64851",
+        "single_invocation": true
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/submit-formal-20261018-a01/invoked.json",
+      "sha256": "eedc0562e360bc2a94864acd553251e4e4a1d07870743d7b077c96f9dbb562c1",
+      "bytes": 390,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "controller_sha256": "f0cad21d9ac76cfcf9d2ed9aafd466a07b3133cc18b6ecb49be41f6fe4b64851",
+        "count": 4,
+        "invoked_epoch": 1792265331.1038737,
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "no_auto_retry": true,
+        "shape": {
+          "cpus": 32,
+          "gpus": 4,
+          "memory_mib": 512000,
+          "workers": 1
+        }
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/submit-formal-20261018-a01/completion.json",
+      "sha256": "8c2753f812fee0010dfc57552f01131bc27991be106837750fd4a10722f360a7",
+      "bytes": 1930,
+      "body": {
+        "count": 4,
+        "ended_epoch": 1792265353.3487859,
+        "status": "submitted",
+        "submissions": [
+          {
+            "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+            "arm": "n2a",
+            "attempt": "formal-n2a-s42-20261018-a01",
+            "exit_code": 0,
+            "job_id": "694d7e1735ffd9ec",
+            "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+            "manifest_sha256": "15559331b9696de808f76c26373250c92227327d3f9c1174a036230597b69a1b",
+            "seed": 42,
+            "status": "submitted",
+            "submitted_epoch": 1792265336.7099714
+          },
+          {
+            "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+            "arm": "n2a",
+            "attempt": "formal-n2a-s43-20261018-a01",
+            "exit_code": 0,
+            "job_id": "2322eab431dde1a4",
+            "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+            "manifest_sha256": "8715a754354b9756c1a9a8bac688d445d1a03949d18c63efe74e78a8a6ec44e4",
+            "seed": 43,
+            "status": "submitted",
+            "submitted_epoch": 1792265342.1718318
+          },
+          {
+            "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+            "arm": "n2b",
+            "attempt": "formal-n2b-s42-20261018-a01",
+            "exit_code": 0,
+            "job_id": "fda3f9d49dc55b98",
+            "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+            "manifest_sha256": "f19d511b6886f37510b8fab7e14af2f88a520652cfac884234729fd7e76a4d9d",
+            "seed": 42,
+            "status": "submitted",
+            "submitted_epoch": 1792265347.7171812
+          },
+          {
+            "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+            "arm": "n2b",
+            "attempt": "formal-n2b-s43-20261018-a01",
+            "exit_code": 0,
+            "job_id": "5f7d1ede0349b013",
+            "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+            "manifest_sha256": "9b776c74dfacffbb4c6809f9f2d77f41351c9f4bac226b9ac3e27377e3b1f208",
+            "seed": 43,
+            "status": "submitted",
+            "submitted_epoch": 1792265353.3364928
+          }
+        ]
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2a-s42-20261018-a01/submission-attempt.json",
+      "sha256": "43eea902746035bfb1a981bb3b13b6b8460d3c634a1bc0c60921ee6d067a0f32",
+      "bytes": 579,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "attempt": "formal-n2a-s42-20261018-a01",
+        "command": [
+          "/usr/local/bin/mlx",
+          "job",
+          "submitv2",
+          "--path",
+          "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-20261018-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/manifests-formal-a01/formal-n2a-s42-20261018-a01.yaml"
+        ],
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "manifest_sha256": "15559331b9696de808f76c26373250c92227327d3f9c1174a036230597b69a1b",
+        "started_epoch": 1792265332.2743685
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2a-s42-20261018-a01/submission.json",
+      "sha256": "1c273228c12dd3d482022bb167b67aa93dfbf66df7ecaa326a155ef46b9c42cf",
+      "bytes": 408,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "arm": "n2a",
+        "attempt": "formal-n2a-s42-20261018-a01",
+        "exit_code": 0,
+        "job_id": "694d7e1735ffd9ec",
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "manifest_sha256": "15559331b9696de808f76c26373250c92227327d3f9c1174a036230597b69a1b",
+        "seed": 42,
+        "status": "submitted",
+        "submitted_epoch": 1792265336.7099714
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2a-s43-20261018-a01/submission-attempt.json",
+      "sha256": "f4e384d6b1888be017851a6b47ef6c24b5e2bb048f02c3d7a3eab12818b685ba",
+      "bytes": 579,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "attempt": "formal-n2a-s43-20261018-a01",
+        "command": [
+          "/usr/local/bin/mlx",
+          "job",
+          "submitv2",
+          "--path",
+          "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-20261018-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/manifests-formal-a01/formal-n2a-s43-20261018-a01.yaml"
+        ],
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "manifest_sha256": "8715a754354b9756c1a9a8bac688d445d1a03949d18c63efe74e78a8a6ec44e4",
+        "started_epoch": 1792265337.8713393
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2a-s43-20261018-a01/submission.json",
+      "sha256": "fedb2c0c7f454631507b9309a3112d5891bb51f88eeb585620af6aef2d62c6b3",
+      "bytes": 408,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "arm": "n2a",
+        "attempt": "formal-n2a-s43-20261018-a01",
+        "exit_code": 0,
+        "job_id": "2322eab431dde1a4",
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "manifest_sha256": "8715a754354b9756c1a9a8bac688d445d1a03949d18c63efe74e78a8a6ec44e4",
+        "seed": 43,
+        "status": "submitted",
+        "submitted_epoch": 1792265342.1718318
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2b-s42-20261018-a01/submission-attempt.json",
+      "sha256": "49a54813b11acd645e136545803831b8a4e92a4de498a05cedeb2f1f9c7a805c",
+      "bytes": 578,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "attempt": "formal-n2b-s42-20261018-a01",
+        "command": [
+          "/usr/local/bin/mlx",
+          "job",
+          "submitv2",
+          "--path",
+          "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-20261018-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/manifests-formal-a01/formal-n2b-s42-20261018-a01.yaml"
+        ],
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "manifest_sha256": "f19d511b6886f37510b8fab7e14af2f88a520652cfac884234729fd7e76a4d9d",
+        "started_epoch": 1792265343.350131
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2b-s42-20261018-a01/submission.json",
+      "sha256": "571b31d829eef77b5131036296659c02df9fd42816ffc7e56410b73d8dd3f928",
+      "bytes": 408,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "arm": "n2b",
+        "attempt": "formal-n2b-s42-20261018-a01",
+        "exit_code": 0,
+        "job_id": "fda3f9d49dc55b98",
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "manifest_sha256": "f19d511b6886f37510b8fab7e14af2f88a520652cfac884234729fd7e76a4d9d",
+        "seed": 42,
+        "status": "submitted",
+        "submitted_epoch": 1792265347.7171812
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2b-s43-20261018-a01/submission-attempt.json",
+      "sha256": "929fc2dc87f3e2bb1ab1ab0b4b7e9e385db8e4c52f093fdfb7968b9cec2427a5",
+      "bytes": 579,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "attempt": "formal-n2b-s43-20261018-a01",
+        "command": [
+          "/usr/local/bin/mlx",
+          "job",
+          "submitv2",
+          "--path",
+          "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-20261018-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/manifests-formal-a01/formal-n2b-s43-20261018-a01.yaml"
+        ],
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "manifest_sha256": "9b776c74dfacffbb4c6809f9f2d77f41351c9f4bac226b9ac3e27377e3b1f208",
+        "started_epoch": 1792265348.8921483
+      }
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/formal-n2b-s43-20261018-a01/submission.json",
+      "sha256": "a1c1b7c5b2c18691d382ab2dd88107f49c12a76b4bc4ae58e55ba7e8d63bc550",
+      "bytes": 408,
+      "body": {
+        "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+        "arm": "n2b",
+        "attempt": "formal-n2b-s43-20261018-a01",
+        "exit_code": 0,
+        "job_id": "5f7d1ede0349b013",
+        "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+        "manifest_sha256": "9b776c74dfacffbb4c6809f9f2d77f41351c9f4bac226b9ac3e27377e3b1f208",
+        "seed": 43,
+        "status": "submitted",
+        "submitted_epoch": 1792265353.3364928
+      }
+    }
+  ],
+  "controller_public_log_sha256": "0538f5404624bab998259848d833275f9a906e2e33d619e2cf1078ed418ccdb9",
+  "head": "ec41e527eb0ef7a3324b46559b97360b02f16bba"
+}

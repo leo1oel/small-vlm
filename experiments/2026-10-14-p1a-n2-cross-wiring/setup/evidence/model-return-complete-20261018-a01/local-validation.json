@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-18T11:57:04.315862+00:00",
+  "status": "passed",
+  "checks": [
+    "original transfer bytes and sha256",
+    "original collected decompression sha256",
+    "12 checkpoint scope and 108-file/byte reconciliation",
+    "no optimizer return",
+    "render",
+    "check",
+    "diff --check with original CRLF",
+    "own experiment paths only",
+    "secret-pattern screening"
+  ],
+  "experiment_stored_bytes": 21543916,
+  "cap_bytes": 26214400,
+  "original_train_and_eval_outputs_unchanged": true,
+  "native_queries": 0,
+  "pid_queries": 0,
+  "private_reads": 0,
+  "gpu_calls": 0,
+  "judge_calls": 0,
+  "upload_calls": 0
+}

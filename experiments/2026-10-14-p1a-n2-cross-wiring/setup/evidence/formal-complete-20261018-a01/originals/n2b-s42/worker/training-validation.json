@@ -1,0 +1,92 @@
+{
+  "checkpoints": {
+    "1000": {
+      "full_state_bytes_hashed": false,
+      "global_step": 1000,
+      "last_loss_row": {
+        "epoch": 0.0011353340947640662,
+        "grad_norm": 0.19058719277381897,
+        "learning_rate": 0.0005250898123909587,
+        "loss": 1.407564640045166,
+        "num_input_tokens_seen": 34591304,
+        "peak_memory_allocated_gib": 18.072744846343994,
+        "samples_seen": 56167.0,
+        "samples_seen_session": 56167.0,
+        "step": 1000,
+        "step_time_s": 0.46962409117259085,
+        "tflops_per_gpu": 126.57063650837195,
+        "total_flos": 2.585887957235794e+17,
+        "train_runtime": 532.0776,
+        "train_tokens_per_second": 65011.761
+      },
+      "model_bytes": 4867604360,
+      "model_sha256": "d8b100bdc46f60721a723130f59deeade8f32d85931c76a03fcee53f9f478e6d",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-1000",
+      "state_presence_verified": true,
+      "world_size": 4
+    },
+    "2000": {
+      "full_state_bytes_hashed": false,
+      "global_step": 2000,
+      "last_loss_row": {
+        "epoch": 0.0022706681895281323,
+        "grad_norm": 0.12472981214523315,
+        "learning_rate": 6.555958553255969e-10,
+        "loss": 1.4638299942016602,
+        "num_input_tokens_seen": 69220226,
+        "peak_memory_allocated_gib": 18.77834939956665,
+        "samples_seen": 112813.0,
+        "samples_seen_session": 112813.0,
+        "step": 2000,
+        "step_time_s": 0.49070029403083026,
+        "tflops_per_gpu": 126.81647531852222,
+        "total_flos": 5.172245282422784e+17,
+        "train_runtime": 1040.9508,
+        "train_tokens_per_second": 66497.119
+      },
+      "model_bytes": 4867604360,
+      "model_sha256": "07bf455504da27b4247964188f5c678e1192964f8cc282e411cd678293c02cb0",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-2000",
+      "state_presence_verified": true,
+      "world_size": 4
+    },
+    "500": {
+      "full_state_bytes_hashed": false,
+      "global_step": 500,
+      "last_loss_row": {
+        "epoch": 0.0005676670473820331,
+        "grad_norm": 0.2712072730064392,
+        "learning_rate": 0.0008788852435777961,
+        "loss": 1.4915812015533447,
+        "num_input_tokens_seen": 17291809,
+        "peak_memory_allocated_gib": 18.035577297210693,
+        "samples_seen": 28042.0,
+        "samples_seen_session": 28042.0,
+        "step": 500,
+        "step_time_s": 0.49815853498876095,
+        "tflops_per_gpu": 132.83120215342092,
+        "total_flos": 1.2929486282555392e+17,
+        "train_runtime": 264.6865,
+        "train_tokens_per_second": 65329.401
+      },
+      "model_bytes": 4867604360,
+      "model_sha256": "3c20b1b4dd352f9c98c2ed66ee44c3d3cd50f59a8628023465b545db11aedefd",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-500",
+      "state_presence_verified": true,
+      "world_size": 4
+    }
+  },
+  "eval_pending": true,
+  "precision": {
+    "compute": "bf16 autocast",
+    "master_weights": "fp32 parameters",
+    "promoted_elements": 0,
+    "trainable_elements_by_dtype": {
+      "torch.float32": 2230272
+    }
+  },
+  "return_checkpoints_pending": true,
+  "status": "passed",
+  "steps": 2000,
+  "world_size": 4
+}

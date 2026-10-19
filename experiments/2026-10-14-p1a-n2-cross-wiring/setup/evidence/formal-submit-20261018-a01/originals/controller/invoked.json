@@ -1,0 +1,14 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "controller_sha256": "f0cad21d9ac76cfcf9d2ed9aafd466a07b3133cc18b6ecb49be41f6fe4b64851",
+  "count": 4,
+  "invoked_epoch": 1792265331.1038737,
+  "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+  "no_auto_retry": true,
+  "shape": {
+    "cpus": 32,
+    "gpus": 4,
+    "memory_mib": 512000,
+    "workers": 1
+  }
+}

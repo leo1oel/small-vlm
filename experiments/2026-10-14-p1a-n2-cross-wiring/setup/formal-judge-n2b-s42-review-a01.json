@@ -1,0 +1,39 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "judge_backport_sha256": {
+    "devtools/eval_capeval_judge.py": "072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7",
+    "tests/test_capeval_judge_retry.py": "aab90d3b46695659b83c003d976391caa9e2c034fbce55ce10874eeb6f5d20af"
+  },
+  "source_sha256": {
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/eval_capeval_judge.py": "072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7",
+    "devtools/eval_capeval_judge.slurm": "1442348ae88a9230f466cbb9df89c2d72f3a19932e4163b642042f82764e12a1",
+    "devtools/runner-secrets.env": "8e3347ba6c5530c5a91b059f8ada126b7883434b5ac8f66b10342b5bb6e0b56f",
+    "devtools/secrets.sh": "f1822541ab17918f379ec8aa6e59882b975fe1686805cc5060e0e96181f4c616",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/submit-formal-judge-n2b-s42-20261018-a01.py": "1fd4215e4cd9d0aed6f1d512d1b5d25a04f38e578f76b37f55b4b442121d715b",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/formal-judge-20261018-authorization.json": "4a66e7ea30d5473bace10edd015e2604b5f0d4e99490256452bfac855ecd89aa",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/formal-judge-n2b-s42-inputs-a01.json": "327b1fba29583a6c1be88ccd2ba034a6b358658d3c194450914da52a73e4d775",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/native_formal_judge_n2b_s42_a01.py": "b7a3ef730e62f783f0143b275c6b8d6114419e8fec6f0a39c7e42584858dfa68",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "tests/test_capeval_judge_retry.py": "aab90d3b46695659b83c003d976391caa9e2c034fbce55ce10874eeb6f5d20af",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "manifest_sha256": "eadd7e3b6829847606d59533a7ebeac9ed62ceeb89cd7f0ea4c04ee70e78dc3d",
+  "protocol": {
+    "passes": 3,
+    "workers": 8,
+    "limit": null,
+    "images": 300,
+    "checklist_items": 14965,
+    "original_launcher": "devtools/eval_capeval_judge.slurm",
+    "gpu_reruns": 0,
+    "shape": {
+      "gpu": 0,
+      "cpu": 2,
+      "memory_mib": 8192,
+      "workers": 1
+    }
+  }
+}

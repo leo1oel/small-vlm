@@ -1,0 +1,12 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "arm": "n2b",
+  "attempt": "formal-n2b-s42-20261018-a01",
+  "exit_code": 0,
+  "job_id": "fda3f9d49dc55b98",
+  "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+  "manifest_sha256": "f19d511b6886f37510b8fab7e14af2f88a520652cfac884234729fd7e76a4d9d",
+  "seed": 42,
+  "status": "submitted",
+  "submitted_epoch": 1792265347.7171812
+}

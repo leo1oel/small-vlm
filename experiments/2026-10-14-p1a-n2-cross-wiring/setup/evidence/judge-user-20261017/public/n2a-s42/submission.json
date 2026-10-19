@@ -1,0 +1,10 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "n2a-s42-judge-user-a01",
+  "exit_code": 0,
+  "job_id": "1397f86707a79cf7",
+  "launch_commit": "3210e4ed7a7086f7e7e439f1a78614540410dc99",
+  "manifest_sha256": "ba38f499327628d542506c576d79184b763f5623a22da72b675995fd7583569d",
+  "status": "submitted",
+  "submitted_epoch": 1792234968.338888
+}

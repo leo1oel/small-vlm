@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "files": {
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/campaign-plan-694d7e1735ffd9ec.json": {
+      "bytes": 1913,
+      "sha256": "c7071e630929c0d1f6c1df6db6d3e1b3b4481f6d72a423771c272721ae76c76b"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/config.json": {
+      "bytes": 15235,
+      "sha256": "b4fc8565b479945dabaee57d3b1cda2c89ed9999cd52b027d52dc11e9d469cb5"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/env-freeze-694d7e1735ffd9ec.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/env-torch-694d7e1735ffd9ec.txt": {
+      "bytes": 206,
+      "sha256": "54d2adeffae4b1cf27ddf750031f8d6bc9fc0f4e6d550331727afa667c1e382a"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/generation_config.json": {
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/precision-contract.json": {
+      "bytes": 167,
+      "sha256": "89a425a03b976899c0ead511d4d2e8e241cdee044e3fab69880524f5a4842584"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/processor_config.json": {
+      "bytes": 422,
+      "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/tokenizer.json.gz": {
+      "bytes": 2059786,
+      "sha256": "854afa524c8c12ec1c5eb942dc128c4477337c43faf7d235d43d45e98b4b4e8a"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/tokenizer_config.json": {
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/trainer_state.json.gz": {
+      "bytes": 219852,
+      "sha256": "0d69e38cdd22881f8dca9a5f3bd247c35305ba032f646e77cd67a3d6acd58c5f"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/hydra/.hydra/config.yaml": {
+      "bytes": 14455,
+      "sha256": "05442e1876cb39204d0d77156dc8a0451c45abfed94da6eaa1bd4148d0c83a4a"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/hydra/.hydra/hydra.yaml": {
+      "bytes": 5912,
+      "sha256": "0ce83b7b523b98417da1a361d19669ae5ae6f4fee199ac186b61c5fa3802629b"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/hydra/.hydra/overrides.yaml": {
+      "bytes": 775,
+      "sha256": "fe1bd090dc9ea626f8db3a34fa72b5fe23b90a0d194c39d01f697d955fc3e9a5"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/train/collected.json": {
+      "bytes": 2156,
+      "sha256": "60226e39bd6d0fc8252bc8731ec4547e50daa4c1b89c2a1e7654110293f4e25e"
+    }
+  }
+}
