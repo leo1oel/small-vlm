@@ -1,0 +1,29 @@
+{
+  "schema": "small-vlm-pr50-remainder-a03/v1",
+  "invoked_at_utc": "2026-10-16T16:47:47Z",
+  "controller_sha256": "d84c3f3a975db838a5b1106cb5e8badb34b4352489f8a358be312738f2bd6363",
+  "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "pilot_job": "69f17e0385cc6aec",
+  "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+  "verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+  "pilot_native": {
+    "status": 8,
+    "arnold_trial_status": "running",
+    "arnold_trial_id": "303739063"
+  },
+  "missing_attempts": [
+    "x-dist-s43-a03",
+    "x-none-s42-a03",
+    "x-none-s43-a03",
+    "n-dist-s42-a03",
+    "n-dist-s43-a03",
+    "n-none-s42-a03",
+    "n-none-s43-a03",
+    "x-sig-s42-a03",
+    "x-sig-s43-a03"
+  ],
+  "existing_submissions": [],
+  "excluded_pilot_arm": "x-dist-s42",
+  "no_auto_retry": true
+}

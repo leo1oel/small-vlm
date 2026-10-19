@@ -1,0 +1,10 @@
+{
+  "n_captions": 300,
+  "max_new_tokens": 2048,
+  "looping": 48,
+  "looping_rule": "a word 12-gram occurs >= 5 times",
+  "mean_words": 663.5566666666666,
+  "at_cap": 31,
+  "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+  "mean_tokens": 881.5266666666666
+}

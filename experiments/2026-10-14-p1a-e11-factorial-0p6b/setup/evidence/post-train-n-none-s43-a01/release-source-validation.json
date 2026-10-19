@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "mode": "read_only_source_and_manifest_validation",
+  "training_ready": false,
+  "seed": 43,
+  "head": "63fe3afa935b706d3bdacb873bfb332014284167",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-n-none-s43-a01",
+  "at": "2026-10-16T22:08:48.203484+00:00",
+  "controller_sha256": "11b7acbe9ba52b5e4aba7e246d79acf839a843e7973a240401f7ef1ec061e806"
+}

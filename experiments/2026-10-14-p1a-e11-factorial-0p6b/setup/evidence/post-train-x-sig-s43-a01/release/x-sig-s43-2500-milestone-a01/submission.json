@@ -1,0 +1,13 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "x-sig-s43-2500-milestone-a01",
+  "exit_code": 0,
+  "job_id": "dc3814416f5f7823",
+  "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+  "manifest_sha256": "7b95e157b4e2498b83b5a631bd8506feabdc04192345ee3e2a4593e9d84c0aad",
+  "part": "milestone",
+  "status": "submitted",
+  "step": 2500,
+  "submitted_epoch": 1792193844.9855509,
+  "training_verification_sha256": "e331faf2d39184855df6f5247a21d8c126c32a9e69939ca612ee4b1e9142c932"
+}

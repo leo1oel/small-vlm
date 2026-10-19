@@ -1,0 +1,26 @@
+{
+  "first_dispatch_exit": 1,
+  "cause": "invocation driver embedded an unescaped newline in a Python string; corrected to raw source and compiled locally before SSH",
+  "remote_receipts_before_corrected_dispatch": [
+    {
+      "name": "x-sig-s42",
+      "script_sha256": "28a650d77a33a4ced30d78273073fad778550b7f3587688413c455e5f74ba27e",
+      "invoked_exists": false,
+      "public_log_exists": false,
+      "out_exists": false
+    },
+    {
+      "name": "x-none-s42",
+      "script_sha256": "f5f8bc154b6786f5ca3233c74b9ba6d616323d7f775aa945d170c395661cdf88",
+      "invoked_exists": false,
+      "public_log_exists": false,
+      "out_exists": false
+    }
+  ],
+  "no_controller_or_training_or_upload_retry": true,
+  "local_reproduction_of_first_dispatch_source": {
+    "class": "SyntaxError",
+    "message": "EOL while scanning string literal",
+    "line": 9
+  }
+}

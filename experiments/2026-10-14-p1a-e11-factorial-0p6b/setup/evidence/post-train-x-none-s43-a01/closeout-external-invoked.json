@@ -1,0 +1,8 @@
+{
+  "script": "/tmp/small-vlm-closeout-pr50-x-none-s43-a01.py",
+  "sha256": "5e9cb43b0bc5e1396e626ec2bf5b5a923d55234dbad9af7f439015ea450a9275",
+  "invoked_at_utc": "2026-10-16T23:24:51.315695+00:00",
+  "once_only": true,
+  "prevalidation_passed": true,
+  "post_validation_change": "replace observation placeholder with actual recorded validation time only"
+}

@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-17T00:37:16.688389+00:00",
+  "initial_check": "allowedpath local git status parser",
+  "error": "strip() removed first porcelain status leading space; incorrect path offset assertion",
+  "correction": "preserve original porcelain whitespace before slicing path",
+  "before_any_stage_or_commit": true,
+  "experiment_retry_count": 0,
+  "controller_retry_count": 0,
+  "submit_retry_count": 0,
+  "private_logs_read": false
+}

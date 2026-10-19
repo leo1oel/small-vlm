@@ -1,0 +1,17 @@
+{
+  "count": 1,
+  "ended_epoch": 1792235057.4337769,
+  "status": "submitted",
+  "submissions": [
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "x-none-s43-judge-user-a01",
+      "exit_code": 0,
+      "job_id": "1dbe9c329de5b36f",
+      "launch_commit": "a03c4df34ea74dd5ee2b3cb5ecdb28e5fc92a9a7",
+      "manifest_sha256": "f14be9f12ba59967f9c19604f4847101698f20a509318db275ddcea4caa846f3",
+      "status": "submitted",
+      "submitted_epoch": 1792235057.4223864
+    }
+  ]
+}

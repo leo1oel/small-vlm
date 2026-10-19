@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-10-16T21:33:21.911573+00:00",
+  "head_before": "4461456d62c73ce4290e3e81717e32a4b1727a03",
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "latest_external_comments_or_reviews": [],
+  "checks": {
+    "render": true,
+    "experiment_check": true,
+    "syntax": true,
+    "diff_check": true,
+    "allowed_paths": true,
+    "source_and_manifest_hashes": true,
+    "transferred_original_file_hashes": true
+  },
+  "gpu_evaluations_submitted": 0,
+  "cpu_closeout_pid": 801790,
+  "cpu_controller_consumed": true,
+  "eval_controller_not_yet_invoked": true
+}

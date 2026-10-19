@@ -1,0 +1,86 @@
+{
+  "count": 6,
+  "ended_epoch": 1792193857.0834596,
+  "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+  "status": "submitted",
+  "submissions": [
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "x-sig-s43-22667-scores-a01",
+      "exit_code": 0,
+      "job_id": "a2720d8f619cdb0c",
+      "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+      "manifest_sha256": "5e9a64b72c4ead6089d8d86d39449041b388c83ccf832afd1e8a57d06aea0b3f",
+      "part": "scores",
+      "status": "submitted",
+      "step": 22667,
+      "submitted_epoch": 1792193829.1743412,
+      "training_verification_sha256": "e331faf2d39184855df6f5247a21d8c126c32a9e69939ca612ee4b1e9142c932"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "x-sig-s43-22667-captions-a01",
+      "exit_code": 0,
+      "job_id": "5504c9b1e16d0e74",
+      "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+      "manifest_sha256": "5095f25f11d0acf795084583a6a6d47dee4aa5281648eaa5e898ea7e2532d3ee",
+      "part": "captions",
+      "status": "submitted",
+      "step": 22667,
+      "submitted_epoch": 1792193834.3039014,
+      "training_verification_sha256": "e331faf2d39184855df6f5247a21d8c126c32a9e69939ca612ee4b1e9142c932"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "x-sig-s43-1000-milestone-a01",
+      "exit_code": 0,
+      "job_id": "03291bc8cb63c4cb",
+      "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+      "manifest_sha256": "2456c9bd5b367199c8733052b20b60b88e14f0102214af9cc23703cdc0ecfa9c",
+      "part": "milestone",
+      "status": "submitted",
+      "step": 1000,
+      "submitted_epoch": 1792193839.9435997,
+      "training_verification_sha256": "e331faf2d39184855df6f5247a21d8c126c32a9e69939ca612ee4b1e9142c932"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "x-sig-s43-2500-milestone-a01",
+      "exit_code": 0,
+      "job_id": "dc3814416f5f7823",
+      "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+      "manifest_sha256": "7b95e157b4e2498b83b5a631bd8506feabdc04192345ee3e2a4593e9d84c0aad",
+      "part": "milestone",
+      "status": "submitted",
+      "step": 2500,
+      "submitted_epoch": 1792193844.9855509,
+      "training_verification_sha256": "e331faf2d39184855df6f5247a21d8c126c32a9e69939ca612ee4b1e9142c932"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "x-sig-s43-5000-milestone-a01",
+      "exit_code": 0,
+      "job_id": "73b015bcd578cfe2",
+      "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+      "manifest_sha256": "8122802c26e78b8903dff6071cccbf0df3f5384b98aaca4a8a8fc6715e37e9b1",
+      "part": "milestone",
+      "status": "submitted",
+      "step": 5000,
+      "submitted_epoch": 1792193850.5533934,
+      "training_verification_sha256": "e331faf2d39184855df6f5247a21d8c126c32a9e69939ca612ee4b1e9142c932"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "x-sig-s43-10000-milestone-a01",
+      "exit_code": 0,
+      "job_id": "f94013d778118ea5",
+      "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+      "manifest_sha256": "bd045e9d0ca0d8b13a8dab47d3f2ead26a8c63f0284f6ad390c99f2b74846796",
+      "part": "milestone",
+      "status": "submitted",
+      "step": 10000,
+      "submitted_epoch": 1792193857.0740216,
+      "training_verification_sha256": "e331faf2d39184855df6f5247a21d8c126c32a9e69939ca612ee4b1e9142c932"
+    }
+  ]
+}

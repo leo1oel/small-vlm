@@ -1,0 +1,24 @@
+{
+  "pr": 50,
+  "head": "8e1cb09062077d0e069e2a85b76163dc0d054277",
+  "clone": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-resume408-20261017-a01",
+  "bundle_sha256": "2e27b55e6493c75f6e577d298e1ddc30aa893a4ab485aba9b082a99b5cc52485",
+  "bundle_bytes": 37967035,
+  "status": "passed",
+  "source_manifest_original_core_except_two_upstream_fix_files_and_inputs": "passed",
+  "controllers": [
+    {
+      "name": "x-dist-s42",
+      "controller_sha256": "fc3c7faf2452a08321f3e8b4ca54ad7fda6c82163ff21907053ef54c3675e2ff",
+      "manifest_sha256": "eb79fb0d25a5d7311d9eb32b07217e505ff73604730d6b9e6c3da478373347f5",
+      "status": "passed"
+    },
+    {
+      "name": "n-dist-s42",
+      "controller_sha256": "dbb0235493239827aea4343fb1ca9bf7bd35b12abe26dc40e48d11a9cf7161c1",
+      "manifest_sha256": "44147605f04cdab67dd70d99ef8cf3d1832d654a7df494caaa144ba28b3305f0",
+      "status": "passed"
+    }
+  ],
+  "at": "2026-10-17T12:38:47.317153+00:00"
+}

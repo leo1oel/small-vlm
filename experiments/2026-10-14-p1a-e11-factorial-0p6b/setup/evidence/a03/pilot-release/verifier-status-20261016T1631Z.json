@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-10-16T16:30:32.619055+00:00",
+  "verifier_pid": 555791,
+  "pid_exists": true,
+  "script_sha256": "67ea628151d3b34fe1232408d43bca2a83513505f3062b6411fae2698a1e875c",
+  "invocation": {
+    "script_sha256": "67ea628151d3b34fe1232408d43bca2a83513505f3062b6411fae2698a1e875c",
+    "invoked_at_utc": "2026-10-16T16:20:51Z",
+    "purpose": "read-only full pilot verification; no job submission"
+  },
+  "last_progress": {
+    "verified_file": "model.safetensors",
+    "verified_count": 58,
+    "total_files": 125
+  },
+  "audit_exists": false,
+  "audit_sha256": null
+}

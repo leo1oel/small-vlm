@@ -1,0 +1,13 @@
+{
+  "head": "cd42d7fa66c613ad969af0f3867596d469e47a0a",
+  "path": "/tmp/small-vlm-pr50-tier-a-a01-source-v2.bundle",
+  "bytes": 184360,
+  "sha256": "d4e1003de9eb2c47cb3aea3ced97b47f7fb54d15ec4d042d12e23a70e5e1305f",
+  "prior_attempt": {
+    "command": "git bundle create <a01-source.bundle> <literal SHA> ^f312b0d3",
+    "exit_code": 128,
+    "error": "Refusing to create empty bundle; literal SHA provided no named ref",
+    "correction": "use HEAD as bundle ref with unchanged base exclusion",
+    "gpu_submissions": 0
+  }
+}

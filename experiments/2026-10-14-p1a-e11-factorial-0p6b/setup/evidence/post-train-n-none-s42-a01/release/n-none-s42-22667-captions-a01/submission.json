@@ -1,0 +1,13 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "n-none-s42-22667-captions-a01",
+  "exit_code": 0,
+  "job_id": "e93c727a64085b7f",
+  "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+  "manifest_sha256": "6cfc83cd4d0e1ac2cb2c99597daa415f4e29c44c031929b7a4a78c0cc934543a",
+  "part": "captions",
+  "status": "submitted",
+  "step": 22667,
+  "submitted_epoch": 1792189612.1710927,
+  "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+}

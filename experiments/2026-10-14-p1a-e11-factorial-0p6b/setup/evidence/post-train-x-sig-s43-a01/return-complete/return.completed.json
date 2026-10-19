@@ -1,0 +1,10 @@
+{
+  "command": [
+    "bash",
+    "-c",
+    "source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && exec /home/tiger/.local/bin/uv run --no-sync python devtools/checkpoint_return.py upload 2026-10-14-p1a-e11-factorial-0p6b x-sig-s43 /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-sig/0.6b/s43/cosine"
+  ],
+  "exit_code": 0,
+  "label": "return",
+  "seconds": 3256.059890985489
+}

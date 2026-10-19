@@ -1,0 +1,54 @@
+{
+  "reason": "Original full-precision states and tokenizer retained in verified local copies and original NAS results to meet the existing 25 MiB experiment cap; no collect or upload repeated and no NAS files removed.",
+  "files": [
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-sig-s43/checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "bytes": 269689,
+      "sha256": "2661d0ad5613d6afe5c8f28cd64c693ca9199bb39ddc174bcf4b8be2dfd93716"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-sig-s43/checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "bytes": 536329,
+      "sha256": "1b0d0035abb0c0c8635a340e95163632d19ed0ea9df35cfb8f072d24019212b6"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-sig-s43/checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "bytes": 109074,
+      "sha256": "7c6986f698e6054d4e815ba3140fe50ef59dee7412480fc820bb72513c34b9d2"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-sig-s43/checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "bytes": 1065988,
+      "sha256": "28bbff30a8e32f692485f6d7d54b23be150ab872724dbd79086cda83e023f8f0"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-sig-s43/checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "bytes": 2401311,
+      "sha256": "feb18f23ecf72fca8656b6f867b7a21ed2ecff81c271704c422e1c7e9c2d4526"
+    },
+    {
+      "result_relative_path": "train/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-sig-s43/train/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/train/trainer_state.json.gz",
+      "bytes": 2401362,
+      "sha256": "2f6f335539e13c121f58d87db4daa2db5d8671c9350074eaa0c6893d92251e90"
+    },
+    {
+      "result_relative_path": "train/tokenizer.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-sig-s43/train/tokenizer.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/train/tokenizer.json.gz",
+      "bytes": 2059786,
+      "sha256": "854afa524c8c12ec1c5eb942dc128c4477337c43faf7d235d43d45e98b4b4e8a"
+    }
+  ]
+}

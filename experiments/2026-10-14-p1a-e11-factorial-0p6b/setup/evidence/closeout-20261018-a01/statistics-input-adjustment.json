@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-18T08:53:18.069039+00:00",
+  "attempt1": "/tmp/small-vlm-pr50-statistics-20261018.py",
+  "attempt2": "/tmp/small-vlm-pr50-statistics-20261018-a02.py",
+  "error": "UnicodeDecodeError reading collected gzip",
+  "scientific_reruns": 0,
+  "core_changes": 0
+}

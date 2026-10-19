@@ -1,0 +1,39 @@
+{
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-none-s43-5000",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "collected": "2026-10-16T23:06:23+00:00",
+  "files": {
+    "checkpoint-sha256.txt": {
+      "sha256": "a4688238a4027eeff37989f5ce9d57db62b891a803a10a2448af93e1715aec62",
+      "bytes": 1316
+    },
+    "coco1000.json.gz": {
+      "sha256": "1f188804c1c29c84bc2e79a612c5b245038ef77cb451db07cd3c2a1a8d3b5658",
+      "bytes": 355717
+    },
+    "env-freeze-9af392a33029aab8.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-9af392a33029aab8.txt": {
+      "sha256": "99ad1142df22a6008136dd1bc49abf1dbb1a8495453f1c692e9bac056d6f967a",
+      "bytes": 206
+    },
+    "recap256.header.json": {
+      "sha256": "2528de2f2edaa57bdb5bf6657989b50d23d0a7cb4708bc74a14107ecc1ac6d52",
+      "bytes": 478
+    },
+    "recap256.jsonl": {
+      "sha256": "92f281feb2121a7639e3ba5b29aa277b1ab1ad37cca6f79b13235ef76929c5d3",
+      "bytes": 101161
+    },
+    "tier_a.json": {
+      "sha256": "1fa3cb5828333ceaf91c9de065268cf7eeb6eac7372cecc76c43dda9b39d271a",
+      "bytes": 2040
+    },
+    "timings-milestone.tsv": {
+      "sha256": "625d67328c974f140ed27a9a2ed589ddbabb9ce5b478dd85dd6df809627885ef",
+      "bytes": 26
+    }
+  }
+}

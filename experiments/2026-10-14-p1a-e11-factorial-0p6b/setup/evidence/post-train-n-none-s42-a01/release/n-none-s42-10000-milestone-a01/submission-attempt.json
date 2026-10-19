@@ -1,0 +1,15 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "n-none-s42-10000-milestone-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-n-none-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/manifests-tier-a-n-none-s42-a01/n-none-s42-10000-milestone-a01.yaml"
+  ],
+  "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+  "manifest_sha256": "e5c4f11aea407529cdaca73b9c56903999c4f7c0d224a777e66357a440038606",
+  "started_epoch": 1792189625.5091627,
+  "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+}

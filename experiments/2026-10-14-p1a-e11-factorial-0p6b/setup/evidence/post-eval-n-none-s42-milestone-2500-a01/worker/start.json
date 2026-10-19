@@ -1,0 +1,32 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "n-none-s42-2500-milestone-a01",
+  "host": "n124-173-183",
+  "job_id": "87bc359c8a2b87ad",
+  "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+  "limit": null,
+  "local_caches": {
+    "CUDA_CACHE_PATH": "/tmp/small-vlm-seed-jobs/87bc359c8a2b87ad/n-none-s42-2500-milestone-a01/cuda",
+    "HF_MODULES_CACHE": "/tmp/small-vlm-seed-jobs/87bc359c8a2b87ad/n-none-s42-2500-milestone-a01/hf-modules",
+    "MSC_CACHE_DIR": "/tmp/small-vlm-seed-jobs/87bc359c8a2b87ad/n-none-s42-2500-milestone-a01/msc",
+    "TMPDIR": "/tmp/small-vlm-seed-jobs/87bc359c8a2b87ad/n-none-s42-2500-milestone-a01/tmp",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/small-vlm-seed-jobs/87bc359c8a2b87ad/n-none-s42-2500-milestone-a01/inductor",
+    "TORCH_EXTENSIONS_DIR": "/tmp/small-vlm-seed-jobs/87bc359c8a2b87ad/n-none-s42-2500-milestone-a01/torch-extensions",
+    "TRITON_CACHE_DIR": "/tmp/small-vlm-seed-jobs/87bc359c8a2b87ad/n-none-s42-2500-milestone-a01/triton",
+    "XDG_CACHE_HOME": "/tmp/small-vlm-seed-jobs/87bc359c8a2b87ad/n-none-s42-2500-milestone-a01/cache"
+  },
+  "max_new_tokens": 2048,
+  "no_auto_retry": true,
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-none-s42-2500",
+  "part": "milestone",
+  "shape": {
+    "cpus": 8,
+    "gpus": 1,
+    "memory_mib": 128000,
+    "nodes": 1
+  },
+  "started_epoch": 1792190199.0,
+  "step": 2500,
+  "train_completion_sha256": "f7dec98b60eb3dbb2b7f12a28c3f1728d5c4ee4fd2eaa9508a20acb4d2d86b7f",
+  "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+}

@@ -1,0 +1,67 @@
+{
+  "collect_manifest_sha256": "0ce7e8af47c1bb87fb3250b28f70c2aabea87ac010666e1590697213f66a4f78",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a03",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s42-a01"
+      ],
+      "exit_code": 0,
+      "label": "clone",
+      "seconds": 4.32722282409668
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "f312b0d3cb4d1d304d0446a31b7d0443719c0906"
+      ],
+      "exit_code": 0,
+      "label": "checkout",
+      "seconds": 24.563751935958862
+    },
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "devtools/experiments.py",
+        "collect",
+        "2026-10-14-p1a-e11-factorial-0p6b",
+        "x-dist-s42",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-dist/0.6b/s42/cosine",
+        "--into",
+        "train"
+      ],
+      "exit_code": 0,
+      "label": "collect",
+      "seconds": 9.889456510543823
+    },
+    {
+      "command": [
+        "bash",
+        "-c",
+        "source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && exec /home/tiger/.local/bin/uv run --no-sync python devtools/checkpoint_return.py upload 2026-10-14-p1a-e11-factorial-0p6b x-dist-s42 /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-dist/0.6b/s42/cosine"
+      ],
+      "exit_code": 0,
+      "label": "return",
+      "seconds": 3552.4003796577454
+    }
+  ],
+  "ended_epoch": 1792190983.6817431,
+  "exit_code": 0,
+  "returned": {
+    "all_original_azure_readbacks_verified": true,
+    "bytes": 19133463436,
+    "files": 45,
+    "record_sha256": "125e760ad090cde660e1be755bf19dbf4543552930ffb65a7e7a6d6bf3777125"
+  },
+  "status": "passed",
+  "training_verification_sha256": "97a3ec65ad778b3815b524a3c6ebd89834c9b57acd2bcc9e7ac06bc88fac0cbd"
+}

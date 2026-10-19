@@ -1,0 +1,144 @@
+{
+  "counts": {
+    "active": 0,
+    "failed": 6,
+    "killed": 4,
+    "total": 10
+  },
+  "jobs": [
+    {
+      "attempt": "n-dist-s42-a01",
+      "host": "n124-253-251",
+      "job_id": "49a57f74369dfa00",
+      "observed_at_utc": "2026-10-15T14:25:30Z",
+      "platform_status": 7,
+      "started_epoch": 1792045533.0,
+      "trial_id": "303707533",
+      "trial_status": "killed"
+    },
+    {
+      "attempt": "n-dist-s43-a01",
+      "host": "n124-174-074",
+      "job_id": "674910a802a60b39",
+      "observed_at_utc": "2026-10-15T14:25:30Z",
+      "platform_status": 7,
+      "started_epoch": 1792045534.0,
+      "trial_id": "303707536",
+      "trial_status": "killed"
+    },
+    {
+      "attempt": "n-none-s42-a01",
+      "completion": {
+        "child_exit_code": 0,
+        "exit_code": 143,
+        "phase": "waiting_for_release",
+        "status": "failed"
+      },
+      "host": "n124-254-096",
+      "job_id": "a2c2e3a8e1492e20",
+      "observed_at_utc": "2026-10-15T14:25:30Z",
+      "platform_status": 7,
+      "started_epoch": 1792045423.0,
+      "trial_id": "303707539",
+      "trial_status": "killed"
+    },
+    {
+      "attempt": "n-none-s43-a01",
+      "completion": {
+        "child_exit_code": null,
+        "exit_code": 2,
+        "phase": "identity",
+        "status": "failed"
+      },
+      "job_id": "39f3202b980f574d",
+      "observed_at_utc": "2026-10-15T14:25:34Z",
+      "platform_status": 5,
+      "trial_id": "303707540",
+      "trial_status": "failed"
+    },
+    {
+      "attempt": "x-dist-s42-a01",
+      "completion": {
+        "child_exit_code": null,
+        "exit_code": 2,
+        "phase": "identity",
+        "status": "failed"
+      },
+      "job_id": "f94e0318e38d42b9",
+      "observed_at_utc": "2026-10-15T14:25:34Z",
+      "platform_status": 5,
+      "trial_id": "303707541",
+      "trial_status": "failed"
+    },
+    {
+      "attempt": "x-dist-s43-a01",
+      "completion": {
+        "child_exit_code": null,
+        "exit_code": 2,
+        "phase": "identity",
+        "status": "failed"
+      },
+      "job_id": "b245a8a654061dc6",
+      "observed_at_utc": "2026-10-15T14:25:33Z",
+      "platform_status": 5,
+      "trial_id": "303707544",
+      "trial_status": "failed"
+    },
+    {
+      "attempt": "x-none-s42-a01",
+      "completion": {
+        "child_exit_code": null,
+        "exit_code": 2,
+        "phase": "identity",
+        "status": "failed"
+      },
+      "job_id": "8f776d00dd04ac4d",
+      "observed_at_utc": "2026-10-15T14:25:33Z",
+      "platform_status": 5,
+      "trial_id": "303707549",
+      "trial_status": "failed"
+    },
+    {
+      "attempt": "x-none-s43-a01",
+      "host": "n124-254-124",
+      "job_id": "38817cce35bedb75",
+      "observed_at_utc": "2026-10-15T14:25:36Z",
+      "platform_status": 7,
+      "started_epoch": 1792045548.0,
+      "trial_id": "303707554",
+      "trial_status": "killed"
+    },
+    {
+      "attempt": "x-sig-s42-a01",
+      "completion": {
+        "child_exit_code": null,
+        "exit_code": 2,
+        "phase": "identity",
+        "status": "failed"
+      },
+      "job_id": "58524a6b9e571703",
+      "observed_at_utc": "2026-10-15T14:25:37Z",
+      "platform_status": 5,
+      "trial_id": "303707557",
+      "trial_status": "failed"
+    },
+    {
+      "attempt": "x-sig-s43-a01",
+      "completion": {
+        "child_exit_code": null,
+        "exit_code": 2,
+        "phase": "identity",
+        "status": "failed"
+      },
+      "job_id": "369b3108fb3ad022",
+      "observed_at_utc": "2026-10-15T14:25:37Z",
+      "platform_status": 5,
+      "trial_id": "303707562",
+      "trial_status": "failed"
+    }
+  ],
+  "observed_at_utc_max": "2026-10-15T14:25:37Z",
+  "observed_at_utc_min": "2026-10-15T14:25:30Z",
+  "schema": "small-vlm-merlin-pr50-platform-observation/v1",
+  "source": "allowlisted native platform snapshot"
+}

@@ -1,0 +1,67 @@
+{
+  "collect_manifest_sha256": "0fd8b4d02852c6e183c43e0906c36831ccaafecb7319650b7308d07d47b71c2b",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a03",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s42-a01"
+      ],
+      "exit_code": 0,
+      "label": "clone",
+      "seconds": 2.9255640506744385
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "f312b0d3cb4d1d304d0446a31b7d0443719c0906"
+      ],
+      "exit_code": 0,
+      "label": "checkout",
+      "seconds": 15.89553952217102
+    },
+    {
+      "command": [
+        "/home/tiger/.local/bin/uv",
+        "run",
+        "--no-sync",
+        "python",
+        "devtools/experiments.py",
+        "collect",
+        "2026-10-14-p1a-e11-factorial-0p6b",
+        "x-sig-s42",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-sig/0.6b/s42/cosine",
+        "--into",
+        "train"
+      ],
+      "exit_code": 0,
+      "label": "collect",
+      "seconds": 10.740839004516602
+    },
+    {
+      "command": [
+        "bash",
+        "-c",
+        "source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN && exec /home/tiger/.local/bin/uv run --no-sync python devtools/checkpoint_return.py upload 2026-10-14-p1a-e11-factorial-0p6b x-sig-s42 /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-sig/0.6b/s42/cosine"
+      ],
+      "exit_code": 0,
+      "label": "return",
+      "seconds": 3369.2992265224457
+    }
+  ],
+  "ended_epoch": 1792195200.8534508,
+  "exit_code": 0,
+  "returned": {
+    "all_original_azure_readbacks_verified": true,
+    "bytes": 20299357619,
+    "files": 45,
+    "record_sha256": "4a03415e4e13245f6edb3e0fd8dd2ea2150ccae3b55f355e26d3bbc9f43953bd"
+  },
+  "status": "passed",
+  "training_verification_sha256": "99742aaf59255fa03fd7065be4df7f3d2ac55a929c7aefef421f0bfcfcb30cdd"
+}

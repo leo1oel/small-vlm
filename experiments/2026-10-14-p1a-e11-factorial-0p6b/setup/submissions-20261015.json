@@ -1,0 +1,202 @@
+[
+  {
+    "job_id": "49a57f74369dfa00",
+    "attempt": "n-dist-s42-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707533",
+    "observed_at_utc": "2026-10-15T06:20:57Z",
+    "submission": {
+      "attempt": "n-dist-s42-a01",
+      "job_id": "49a57f74369dfa00",
+      "job_ids": [
+        "49a57f74369dfa00"
+      ],
+      "manifest_sha256": "6dc719850b4916b306165979d07c47e847cd6bab0e86c92be77e31be843334ae",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:19:57Z"
+    }
+  },
+  {
+    "job_id": "674910a802a60b39",
+    "attempt": "n-dist-s43-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707536",
+    "observed_at_utc": "2026-10-15T06:20:57Z",
+    "submission": {
+      "attempt": "n-dist-s43-a01",
+      "job_id": "674910a802a60b39",
+      "job_ids": [
+        "674910a802a60b39"
+      ],
+      "manifest_sha256": "af3242a04d83f52541e00cc153f073772f007d0e2ee9028adf783de494dce05d",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:01Z"
+    }
+  },
+  {
+    "job_id": "a2c2e3a8e1492e20",
+    "attempt": "n-none-s42-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707539",
+    "observed_at_utc": "2026-10-15T06:20:57Z",
+    "submission": {
+      "attempt": "n-none-s42-a01",
+      "job_id": "a2c2e3a8e1492e20",
+      "job_ids": [
+        "a2c2e3a8e1492e20"
+      ],
+      "manifest_sha256": "81795109f7b717cac59df09286d6264d48f1f2e8c716ae7ab31a7b2a8a1f61d6",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:05Z"
+    }
+  },
+  {
+    "job_id": "39f3202b980f574d",
+    "attempt": "n-none-s43-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707540",
+    "observed_at_utc": "2026-10-15T06:21:00Z",
+    "submission": {
+      "attempt": "n-none-s43-a01",
+      "job_id": "39f3202b980f574d",
+      "job_ids": [
+        "39f3202b980f574d"
+      ],
+      "manifest_sha256": "8c60806880f534d5998ea1f0b414fa4022624469c44125cb592c108fb94b5ff0",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:10Z"
+    }
+  },
+  {
+    "job_id": "f94e0318e38d42b9",
+    "attempt": "x-dist-s42-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707541",
+    "observed_at_utc": "2026-10-15T06:21:00Z",
+    "submission": {
+      "attempt": "x-dist-s42-a01",
+      "job_id": "f94e0318e38d42b9",
+      "job_ids": [
+        "f94e0318e38d42b9"
+      ],
+      "manifest_sha256": "06e500d65dbee931124365327cf08c90c03e344e3343780b8e32327324157055",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:14Z"
+    }
+  },
+  {
+    "job_id": "b245a8a654061dc6",
+    "attempt": "x-dist-s43-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707544",
+    "observed_at_utc": "2026-10-15T06:21:00Z",
+    "submission": {
+      "attempt": "x-dist-s43-a01",
+      "job_id": "b245a8a654061dc6",
+      "job_ids": [
+        "b245a8a654061dc6"
+      ],
+      "manifest_sha256": "82e787402710a109caf47c0c3e040924ef945e51146e029b3d1a1109ef8c5671",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:18Z"
+    }
+  },
+  {
+    "job_id": "8f776d00dd04ac4d",
+    "attempt": "x-none-s42-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707549",
+    "observed_at_utc": "2026-10-15T06:21:00Z",
+    "submission": {
+      "attempt": "x-none-s42-a01",
+      "job_id": "8f776d00dd04ac4d",
+      "job_ids": [
+        "8f776d00dd04ac4d"
+      ],
+      "manifest_sha256": "20c7b9dabc9050ba553e21095620a455f33e8f2c1159ddf94eefed30f9e09f8f",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:22Z"
+    }
+  },
+  {
+    "job_id": "38817cce35bedb75",
+    "attempt": "x-none-s43-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707554",
+    "observed_at_utc": "2026-10-15T06:21:08Z",
+    "submission": {
+      "attempt": "x-none-s43-a01",
+      "job_id": "38817cce35bedb75",
+      "job_ids": [
+        "38817cce35bedb75"
+      ],
+      "manifest_sha256": "2fe38b556c31b0df13df1fefc525a98ae8edc20dd8f335292b9109ba377bc27c",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:27Z"
+    }
+  },
+  {
+    "job_id": "58524a6b9e571703",
+    "attempt": "x-sig-s42-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707557",
+    "observed_at_utc": "2026-10-15T06:21:02Z",
+    "submission": {
+      "attempt": "x-sig-s42-a01",
+      "job_id": "58524a6b9e571703",
+      "job_ids": [
+        "58524a6b9e571703"
+      ],
+      "manifest_sha256": "80c5e2a403adbab6c4b7dae3a1b43f672ada481a36c2f7134f517a34f6e22b52",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:31Z"
+    }
+  },
+  {
+    "job_id": "369b3108fb3ad022",
+    "attempt": "x-sig-s43-a01",
+    "platform_status": 3,
+    "trial_status": "queued",
+    "trial_id": "303707562",
+    "observed_at_utc": "2026-10-15T06:21:02Z",
+    "submission": {
+      "attempt": "x-sig-s43-a01",
+      "job_id": "369b3108fb3ad022",
+      "job_ids": [
+        "369b3108fb3ad022"
+      ],
+      "manifest_sha256": "878a06cfa3f32d4752a0c7dad593da756f8a6ed9027a97bba2081883c38ab242",
+      "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-15T06:20:35Z"
+    }
+  }
+]

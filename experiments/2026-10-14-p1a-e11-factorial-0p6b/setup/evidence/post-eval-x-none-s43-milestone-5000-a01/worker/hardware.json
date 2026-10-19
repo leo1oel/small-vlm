@@ -1,0 +1,1 @@
+{"name": "NVIDIA H100 80GB HBM3", "uuid": "50766cc0-3abe-d4a9-46a6-4c9399495832", "count": 1, "torch": "2.14.1+cu130", "cuda": "13.0"}

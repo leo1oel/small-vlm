@@ -1,0 +1,42 @@
+{
+  "files": {
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/checkpoint-sha256.txt": {
+      "bytes": 1087,
+      "sha256": "ad8f67ce04703a74ec1abb0bd92a8c6f862452765ffcc81757230dc0514f18f0"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/coco1000.json.gz": {
+      "bytes": 71094,
+      "sha256": "8f6477d0e5ebcc67b3d21a8eb2af40485aa195dba5787c76f675727e33ca08ca"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/collected.json": {
+      "bytes": 1389,
+      "sha256": "2c1b25028e038d9d3db3573c20965a530bf6b6ef3da431e2b8e79d34823de18b"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/env-freeze-a4d51bb7e38047da.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/env-torch-a4d51bb7e38047da.txt": {
+      "bytes": 206,
+      "sha256": "4f7db832aaf1c628d54a8cad45707656f44408fb7c5b4d3c764cbde13ffdd0c3"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/recap256.header.json": {
+      "bytes": 457,
+      "sha256": "304d35aea76232b5e2859f86408677855d6177a5f4dcf8b669221debbd9edf29"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/recap256.jsonl": {
+      "bytes": 81723,
+      "sha256": "039b29f73c4d6e07c2d06f3d426a4b7893f4c70c565a3bf0c7fad6ff4f931dbe"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/tier_a.json": {
+      "bytes": 1873,
+      "sha256": "b5e2464276155400a46aaf3eefa4e97e1309b40263351d1195caebd5564e0b0a"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42-2500/timings-milestone.tsv": {
+      "bytes": 25,
+      "sha256": "3b10ddd462577f3783debfc9d738f90b0c04f337e219643ad91f201ec45d6b83"
+    }
+  },
+  "original_collect": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-sig-s42-a01/devtools/experiments.py",
+  "status": "passed"
+}

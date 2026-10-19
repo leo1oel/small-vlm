@@ -1,0 +1,60 @@
+{
+  "evaluations": [
+    {
+      "attempt": "x-dist-s42-judge-a01",
+      "job_id": "d7da8049dd04ecea",
+      "at": "2026-10-17T00:43:53.951404+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746756"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "07bdfaac4c30da24c8324af3d6e6c73bef6ccd800f7926618982e50bc67ce70c",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "2458d31b50eccf8f27ae9338c1192015f0d34a81c7941213a03aa98a98fc9395",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "n-dist-s42-judge-a01",
+      "job_id": "c62c769452c7c254",
+      "at": "2026-10-17T00:43:53.951618+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303747037"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "8cb92bd9a22cb1c1e106411abd742c110969bbc63f16c0a9bd03179e2745d39f",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "4d33c7732ba9fb8de33c799f0a0c1e7c89eb4b8f5730c5f24f5f4cc2c57de373",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    }
+  ]
+}

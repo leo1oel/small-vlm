@@ -1,0 +1,51 @@
+{
+  "model_id": "2026-10-14-p1a-e11-factorial-0p6b-n-none-s43",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 33.9258,
+  "P": 27.5556,
+  "per_category": {
+    "Scene & Object": {
+      "C": 35.6016,
+      "P": 31.5642,
+      "yes1": 791,
+      "no1": 1715,
+      "not_mentioned1": 4533,
+      "total1": 7039,
+      "n_images": 148
+    },
+    "People & Activity": {
+      "C": 30.689,
+      "P": 24.5108,
+      "yes1": 238,
+      "no1": 733,
+      "not_mentioned1": 2193,
+      "total1": 3164,
+      "n_images": 60
+    },
+    "Text & Interface": {
+      "C": 37.9776,
+      "P": 24.908,
+      "yes1": 203,
+      "no1": 612,
+      "not_mentioned1": 1331,
+      "total1": 2146,
+      "n_images": 40
+    },
+    "Design & Knowledge": {
+      "C": 30.0076,
+      "P": 21.2739,
+      "yes1": 167,
+      "no1": 618,
+      "not_mentioned1": 1831,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 1399,
+  "no": 3678,
+  "not_mentioned": 9888,
+  "total": 14965,
+  "n_images": 300,
+  "n_error": 0
+}

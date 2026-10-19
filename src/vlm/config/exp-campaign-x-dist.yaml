@@ -6,6 +6,14 @@ defaults:
 # E1.1 X-dist: external tower, ImageNet-distilled prior. The ARM-E Stage-1 student
 # as a separate trainable tower plus an MLP connector (the external-baseline rerun
 # under the native contract).
+model:
+  # The tower runs the reader's own FFN modules (no private copy), so its
+  # visual-specific trainable parameters match N-dist's: visual Q/K/V/O plus the
+  # stem, here with the readout and connector. Stage-1 froze the tower's FFN at
+  # the Qwen weights the reader starts from, so the tower's initial output is
+  # unchanged. The tower keeps its own RMSNorm gains.
+  arm_e_shared_ffn: true
+
 trainer:
   attn_implementation: sdpa
   run_name: campaign-x-dist

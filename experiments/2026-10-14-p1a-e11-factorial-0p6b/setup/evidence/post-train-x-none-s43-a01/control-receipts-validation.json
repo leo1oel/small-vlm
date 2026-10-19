@@ -1,0 +1,37 @@
+{
+  "state": {
+    "name": "x-none-s43",
+    "at": "2026-10-16T23:28:34.395777+00:00",
+    "cpu_pid": 855803,
+    "eval_pid": 856677,
+    "cpu_alive": true,
+    "cpu_cmdline": "/usr/bin/python3 /tmp/small-vlm-closeout-pr50-x-none-s43-a01.py ",
+    "eval_alive": true,
+    "eval_cmdline": "/usr/bin/python3 /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-none-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/controllers/post-train/submit-tier-a-x-none-s43-a01.py 453c5bffa7f2a16b5aaac5cdf781fbbfb0992a1a ",
+    "training_verification_exists": false,
+    "batch_completion_exists": false
+  },
+  "files": {
+    "x-none-s43/closeout-start.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/closeout-x-none-s43-a01/start.json",
+      "bytes": 641,
+      "sha256": "4e756a0c5c563810c2606d88726177ff6346ca8846d7cf5b591a9d5e9812184f"
+    },
+    "x-none-s43/closeout-external-invoked.json": {
+      "source": "/tmp/small-vlm-closeout-pr50-x-none-s43-a01.invoked.json",
+      "bytes": 359,
+      "sha256": "e8f32db91bc6ef44d0a9d78a718f61aa37b9a2b143f24741a72af6101a5486a6"
+    },
+    "x-none-s43/eval-batch-invoked.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-submit-x-none-s43-a01/invoked.json",
+      "bytes": 488,
+      "sha256": "a739a82168de310cc91732f71389dc90b33b49ba4a054e0abeafcc3b27fa8f8f"
+    },
+    "x-none-s43/eval-external-invoked.json": {
+      "source": "/tmp/small-vlm-submit-tier-a-x-none-s43-a01.invoked.json",
+      "bytes": 499,
+      "sha256": "5889cad3a6d2e1e2a72f767d7f85d6bad016929613f7e75b4c1c0ffd90d85cd0"
+    }
+  },
+  "frozen_source_heads_and_clean_verified": true
+}

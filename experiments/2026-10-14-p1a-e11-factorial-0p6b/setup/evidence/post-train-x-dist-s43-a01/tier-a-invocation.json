@@ -1,0 +1,21 @@
+{
+  "pid": 852471,
+  "at": "2026-10-16T23:12:53.188609+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/controllers/post-train/submit-tier-a-x-dist-s43-a01.py",
+    "16f654894c5d3df8e133bb6053e1398bd4b10559"
+  ],
+  "marker": {
+    "command": [
+      "/usr/bin/python3",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/controllers/post-train/submit-tier-a-x-dist-s43-a01.py",
+      "16f654894c5d3df8e133bb6053e1398bd4b10559"
+    ],
+    "invoked_at_utc": "2026-10-16T23:12:53.188609+00:00",
+    "controller_sha256": "eb5793d473b06e590f5c34600f5ab9ffe24cc3b6978191f5f7022e8a4e83bd2f",
+    "source_prevalidation_passed": true,
+    "once_only": true
+  },
+  "marker_sha256": "de99d24c6c1b9081d019270655a62d19bb60df5e467f8d9107e6bcf737f501bd"
+}

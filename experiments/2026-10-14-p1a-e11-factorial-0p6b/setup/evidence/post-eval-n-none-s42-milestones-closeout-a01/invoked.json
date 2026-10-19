@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-16T23:06:12.342283+00:00",
+  "controller_sha256": "023dc44ff7fc9eeff84bc0262959a68136402ac5c66df7f05c0e6d65cc2b2c8f",
+  "head": "63fe3afa935b706d3bdacb873bfb332014284167",
+  "no_gpu_or_judge_rerun": true,
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-n-none-s42-a01"
+}

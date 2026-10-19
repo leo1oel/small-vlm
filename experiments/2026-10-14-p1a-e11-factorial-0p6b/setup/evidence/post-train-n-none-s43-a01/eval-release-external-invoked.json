@@ -1,0 +1,11 @@
+{
+  "invoked_at_utc": "2026-10-16T22:09:42.411694+00:00",
+  "head": "63fe3afa935b706d3bdacb873bfb332014284167",
+  "controller_sha256": "11b7acbe9ba52b5e4aba7e246d79acf839a843e7973a240401f7ef1ec061e806",
+  "command": [
+    "/tmp/small-vlm-seed-runtime/venvs/small-vlm/bin/python",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-n-none-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/controllers/post-train/submit-tier-a-n-none-s43-a01.py",
+    "63fe3afa935b706d3bdacb873bfb332014284167"
+  ],
+  "no_auto_retry": true
+}

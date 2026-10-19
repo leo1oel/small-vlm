@@ -1,0 +1,220 @@
+{
+  "jobs": [
+    {
+      "pr": 50,
+      "name": "x-none-s42",
+      "job_id": "8013b505535c99cc",
+      "worker_finished_at_utc": "2026-10-17T11:42:33.686854+00:00",
+      "completion_sha256": "e512594e2c6ad49bf6404188951769e0e0388002abda985181effe59da0b8144",
+      "outputs_sha256": "40fb5a8a71504bd65b453a4ca12819fdd8e0caa8aed3973c9f1cea7ac3512a4a",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 2,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 3,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 21,
+      "raw_output_bytes": 34913257,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    },
+    {
+      "pr": 50,
+      "name": "x-sig-s42",
+      "job_id": "82e5c44c7cf6cf5e",
+      "worker_finished_at_utc": "2026-10-17T11:42:01.422712+00:00",
+      "completion_sha256": "78ea9265167c32ed3e65682f1be9472139a0879bda2043df8a62f9444b534a7e",
+      "outputs_sha256": "f8eb863ef2b18e3fd42c2ed5db3e0703bc415341c2df1146e36189c809d042c6",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 2,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 3,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 21,
+      "raw_output_bytes": 37577134,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    },
+    {
+      "pr": 50,
+      "name": "x-dist-s43",
+      "job_id": "5b70d4f76d681ec6",
+      "worker_finished_at_utc": "2026-10-17T11:39:29.789222+00:00",
+      "completion_sha256": "2bcaee2998e6912bc4b21d027e9ee5633167c3c3e0b3d078263f49819cb3ae10",
+      "outputs_sha256": "682a7a9ea49dfd4954f80e8191a5297f3988c80a67c438d1c90979634a62bf0d",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 2,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 3,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 21,
+      "raw_output_bytes": 36141274,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    },
+    {
+      "pr": 50,
+      "name": "x-none-s43",
+      "job_id": "1dbe9c329de5b36f",
+      "worker_finished_at_utc": "2026-10-17T11:40:02.443166+00:00",
+      "completion_sha256": "8ec64f40cb7eae03a40de6630c094d72d4767343d6a32e18eaaed9b79e830d82",
+      "outputs_sha256": "4c157fdc56cf40ff4cae73bbd96dbd3d97df7b60efbc09c516bf2739ce492cbc",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 2,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 3,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 21,
+      "raw_output_bytes": 34704052,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    },
+    {
+      "pr": 50,
+      "name": "x-sig-s43",
+      "job_id": "767f16eb16ad9352",
+      "worker_finished_at_utc": "2026-10-17T11:40:12.899241+00:00",
+      "completion_sha256": "c2b7d739ed3fa7e66c6c1b9a6424b0a04dcd6ca16d3c95619c7a8a42c7789e27",
+      "outputs_sha256": "4470e97b13f3cea317aee6f608bfb300e022a991135a061384da1b07f0fb0997",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 2,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        },
+        {
+          "pass": 3,
+          "images": 300,
+          "unique_images": 300,
+          "items": 14965,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 21,
+      "raw_output_bytes": 37689736,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    }
+  ],
+  "new_api_calls": 0,
+  "native_queries": 0,
+  "experiment_reruns": 0,
+  "all_worker_public_and_output_files_retained": true,
+  "full_smoke_passed": false,
+  "formal_submitted": false
+}

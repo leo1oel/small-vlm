@@ -1,0 +1,20 @@
+{
+  "approved_core": "d00bb353ea87d21a7df5dd18d16fdb37e5cb2b39",
+  "arm": "n-none",
+  "attempt": "n-none-s42-a01",
+  "deadline_epoch": 1792131823.0,
+  "host": "n124-254-096",
+  "job_id": "a2c2e3a8e1492e20",
+  "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+  "phase_limits_seconds": {
+    "local_data_stage": 7200,
+    "release_wait": 7200,
+    "verified_corpus_wait": 7200
+  },
+  "runtime_core": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-pr50/v1",
+  "seed": 42,
+  "started_epoch": 1792045423.0
+}

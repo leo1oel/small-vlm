@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-final-seven-20261018-a01/inputs/x-dist-s42/capeval-captions.json",
+      "original_git_path": "results/x-dist-s42/capeval-captions.json.gz",
+      "local_path": "/tmp/small-vlm-pr50-retained-final-captions-20261018-a01/x-dist-s42/capeval-captions.json.gz",
+      "raw_bytes": 1184154,
+      "raw_sha256": "0ff508f4b06e427aa9d119d1304d45e8d960bad8c19f904d0e9da7f703e10e59",
+      "stored_bytes": 287831,
+      "stored_sha256": "c4d7c7b1cdff3c7506a5d34a24793648953934e418f83cbbe91d321841d09355"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-final-seven-20261018-a01/inputs/n-dist-s42/capeval-captions.json",
+      "original_git_path": "results/n-dist-s42/capeval-captions.json.gz",
+      "local_path": "/tmp/small-vlm-pr50-retained-final-captions-20261018-a01/n-dist-s42/capeval-captions.json.gz",
+      "raw_bytes": 1163554,
+      "raw_sha256": "2e83a2747ade87bff3d5f55d32bd0c04a65c2f164921276d29f2e2fe14310f9a",
+      "stored_bytes": 280924,
+      "stored_sha256": "73784031a291b318a70039e68e695b379b533105dd5571d2727c7d053927da7d"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-final-seven-20261018-a01/inputs/x-none-s42/capeval-captions.json",
+      "original_git_path": "results/x-none-s42/capeval-captions.json.gz",
+      "local_path": "/tmp/small-vlm-pr50-retained-final-captions-20261018-a01/x-none-s42/capeval-captions.json.gz",
+      "raw_bytes": 1033595,
+      "raw_sha256": "cd3b0f498f315d9c4cd65b1be53216be0a338925d8feb66d470e9734e2f425d1",
+      "stored_bytes": 247931,
+      "stored_sha256": "945ce724cf1081347ed6f728406ff5d746847ecfbf22d8aaba9de97b5a8fada2"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-final-seven-20261018-a01/inputs/x-sig-s42/capeval-captions.json",
+      "original_git_path": "results/x-sig-s42/capeval-captions.json.gz",
+      "local_path": "/tmp/small-vlm-pr50-retained-final-captions-20261018-a01/x-sig-s42/capeval-captions.json.gz",
+      "raw_bytes": 1405945,
+      "raw_sha256": "0c91582d791b0aa43ebc872f143156eb23d4aa2c1c1d505067c855de007b1a3c",
+      "stored_bytes": 340420,
+      "stored_sha256": "08fde0f1ef827018fdfb149d9673057eb8769f1eb13a491921da84356e2a25c2"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-final-seven-20261018-a01/inputs/x-dist-s43/capeval-captions.json",
+      "original_git_path": "results/x-dist-s43/capeval-captions.json.gz",
+      "local_path": "/tmp/small-vlm-pr50-retained-final-captions-20261018-a01/x-dist-s43/capeval-captions.json.gz",
+      "raw_bytes": 1201465,
+      "raw_sha256": "723fd431ba3b358933344cc8163cfaea1a17dd54ae89be164405768ca414436b",
+      "stored_bytes": 290485,
+      "stored_sha256": "23e9d3bb7d541b076a9f8e26e742077a48b5e4d528bd2a43710aa5b979f03ad3"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-final-seven-20261018-a01/inputs/x-none-s43/capeval-captions.json",
+      "original_git_path": "results/x-none-s43/capeval-captions.json.gz",
+      "local_path": "/tmp/small-vlm-pr50-retained-final-captions-20261018-a01/x-none-s43/capeval-captions.json.gz",
+      "raw_bytes": 998899,
+      "raw_sha256": "37a2edb1994c136b7711d1cda433cfee08fb03d2ed04ff5be0a5daa86d50b9a7",
+      "stored_bytes": 239078,
+      "stored_sha256": "57b9b08358297ef88c259e6b723e7e48a37ed327d89be5fcc443b87b9ba2c4ad"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-final-seven-20261018-a01/inputs/x-sig-s43/capeval-captions.json",
+      "original_git_path": "results/x-sig-s43/capeval-captions.json.gz",
+      "local_path": "/tmp/small-vlm-pr50-retained-final-captions-20261018-a01/x-sig-s43/capeval-captions.json.gz",
+      "raw_bytes": 1429952,
+      "raw_sha256": "e85d53644b5e0b3bcddf588fd63f7881e1ac5b7080986a5ec369556052586711",
+      "stored_bytes": 337411,
+      "stored_sha256": "fec48682629a2a26912a4508588ef44d2bd33954c02769ff76233505c0d81fde"
+    }
+  ],
+  "nas_originals_preserved": true,
+  "previous_full_ssh_transfer_verified": "../final-seven-complete-20261018-a01/transfer-and-validation.json"
+}

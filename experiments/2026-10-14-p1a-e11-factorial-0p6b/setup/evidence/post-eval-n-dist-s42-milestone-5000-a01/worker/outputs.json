@@ -1,0 +1,18 @@
+{
+  "files": {
+    "coco1000.json": {
+      "bytes": 355898,
+      "sha256": "a2f109cc050209d1e899fe6a60af74b5959ccf3d89d220782891afd342dd9fd7"
+    },
+    "recap256.header.json": {
+      "bytes": 478,
+      "sha256": "08be42df849be3cccee99e572f68352135078336cc90da3437a739263c2fb36c"
+    },
+    "recap256.jsonl": {
+      "bytes": 101145,
+      "sha256": "21c0bb186a2a53b640feea841d54945043b4916e2fa2e76256283c1934266a8e"
+    }
+  },
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-dist-s42-5000",
+  "status": "passed"
+}

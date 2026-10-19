@@ -1,0 +1,24 @@
+{
+  "model_id": "2026-10-14-p1a-e11-factorial-0p6b-x-dist-launch-smoke-a03",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 0.0,
+  "P": 0.0,
+  "per_category": {
+    "Design & Knowledge": {
+      "C": 0.0,
+      "P": 0.0,
+      "yes1": 0,
+      "no1": 0,
+      "not_mentioned1": 158,
+      "total1": 158,
+      "n_images": 4
+    }
+  },
+  "yes": 0,
+  "no": 0,
+  "not_mentioned": 158,
+  "total": 158,
+  "n_images": 4,
+  "n_error": 0
+}

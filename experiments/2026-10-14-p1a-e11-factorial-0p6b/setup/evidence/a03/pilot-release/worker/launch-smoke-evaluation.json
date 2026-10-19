@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "eval": {
+    "coco_rows": 4,
+    "caption_count": 4,
+    "coco_aggregate": {
+      "n_pairs": 4,
+      "n_tokens": 55,
+      "conditions": [
+        "correct",
+        "shuffled",
+        "blank"
+      ],
+      "token_weighted_nll": [
+        10.454712746360086,
+        10.06005401611328,
+        11.84922235662287
+      ],
+      "token_weighted_gaps_shuffle_blank": [
+        -0.394658730246805,
+        1.3945096102627836
+      ],
+      "paired_image_bootstrap_token_weighted_gap_95ci": [
+        [
+          -1.7888851165771484,
+          0.5245121143482354
+        ],
+        [
+          0.1641667683919259,
+          2.3339063856336804
+        ]
+      ],
+      "image_weighted_nll": [
+        10.451258357365926,
+        10.16461893717448,
+        11.803451093037923
+      ],
+      "image_weighted_gaps_shuffle_blank": [
+        -0.28663942019144706,
+        1.3521927356719967
+      ],
+      "paired_image_bootstrap_gap_95ci": [
+        [
+          -1.6502398331960038,
+          0.5260455449422192
+        ],
+        [
+          0.06554597218831582,
+          2.3558221181233723
+        ]
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261002,
+      "caption_token_weighted_nll": [
+        9.758627685846067,
+        9.572396558873793,
+        11.555068782731599
+      ],
+      "caption_token_weighted_gaps_shuffle_blank": [
+        -0.18623112697227384,
+        1.7964410968855322
+      ],
+      "paired_image_bootstrap_caption_token_gap_95ci": [
+        [
+          -0.9502795423780164,
+          0.43789600372314474
+        ],
+        [
+          0.3724091703241523,
+          2.5562874002659566
+        ]
+      ],
+      "mean_eos_nll": [
+        19.32979726791382,
+        16.277686595916748,
+        15.599680423736572
+      ]
+    }
+  },
+  "judge": {
+    "judged_images": 4,
+    "checklist_items": 158,
+    "judge_metadata_file": "judge_metadata.json"
+  },
+  "output_sha256": {
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/capeval-captions.json": "8ee320ed98096f7b46d60f3668a19b7526939ff4d57046524e80f047c3647572",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/capeval-captions.metadata.json": "ebac3b2378a8f60a9cf7d5e4c96fc7677b928b295e594d6a5b31e05815f79f5a",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/capeval-captions.provenance.json": "a1952fde2b103b9a908c07fb6a97b31e86f08c70580d3437c96c59bb756802d8",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/coco1000.json": "66fa47532816cde7a4b8506a43de0185a8d89f51d749edc9acda546fd357bc78",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-x-dist-launch-smoke-a03.json": "bd039803bb8544191f847bc43a939f965c3589ff0f550eed2a6e774b1d152f73",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/judge/pass-1/evaluate.jsonl": "f716be9c0eccb2e43b5e2d916214559bd1d80076ecf23bf960906ff030e7d2e8",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/judge/pass-1/judge_metadata.json": "ef92f91b63f098ec72795a428aea645396f121537066cb86cd52d8155e475bce",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/judge/pass-1/metrics.json": "9a6809a600a968deb5260c3a1677bc06a5f18193da4fddefbc6248ede0cb12d2",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/judge/pass-1/prepared.jsonl": "5dc4d9b39bf1cc19d7537e1c9f5cd575d1320f76b9c2bed16034ba18f0b5ea65",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/judge/pass-1/results_summary.json": "5a28cb21cff152506240c2fc1ade561768ad8cc7653d2842b8d41b48255925f5",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b-launch-smoke-a03/eval-x-dist/judge/pass-1/verdicts.jsonl": "d23dfc4121ba75d1cad381ef294990ca7e0b06d999842d937b2fe2f99f4e816a"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "attempt": "n-none-s42-a01",
+  "attempt_stop_exists": false,
+  "job_id": "a2c2e3a8e1492e20",
+  "observed_at_utc": "2026-10-15T14:27:56Z",
+  "shared_release_gate_exists": false,
+  "shared_stop_exists": false,
+  "source_directory": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/n-none-s42-a01/worker",
+  "worker_artifact_names": [
+    "completion.json",
+    "data-files.json",
+    "data-stage.json",
+    "data-stage.log",
+    "hardware.json",
+    "hardware.log",
+    "runtime-stage.log",
+    "runtime.json",
+    "start.json"
+  ]
+}
