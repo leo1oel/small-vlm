@@ -22,7 +22,12 @@ cluster: merlin
 output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b
 gpu_budget: 5 jobs x 8 GPUs x 2.5-4 h, about 115-150 GPU-h for training (one seed), plus tier-A evaluation (about 25 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {"id": "9704e07c25721d4c", "arm": "smoke-n-dist-s42-a01", "kind": "smoke"}
+  - {"id": "0c033f36a4d07e85", "arm": "smoke-n-none-s42-a01", "kind": "smoke"}
+  - {"id": "5867e1baf6fb4d50", "arm": "smoke-x-dist-s42-a01", "kind": "smoke"}
+  - {"id": "7e46876e9d9f930e", "arm": "smoke-x-none-s42-a01", "kind": "smoke"}
+  - {"id": "7960df3fce1ed2ed", "arm": "smoke-x-sig-s42-a01", "kind": "smoke"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -30,8 +35,8 @@ tldr:
   question: Does the 0.6B gap decomposition (a large interface term, smaller visual-prior and teacher-fidelity terms) hold at Qwen3-1.7B?
   answer:
   meaning:
-  needs_decision:
-  progress: Inputs preparing; 0 of 5 formal runs submitted; five eight-GPU launch smokes must pass first.
+  needs_decision: "Before evaluation: the spec lists the legacy COCO/ReCap/CAPEval suite, while the approved eval_tier_a code also runs likelihood, geometry and centroid probes. Confirm whether those extra probes belong to this run; no extra evaluation is scheduled yet."
+  progress: Five eight-GPU launch smokes submitted (Merlin queued); 0 of 5 formal runs submitted. A finite one-shot release will submit the five formal runs only after all full smokes pass.
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
     Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
@@ -234,3 +239,9 @@ Filled at the results stage.
 - 2026-10-18: brought current with the 0.6B factorial (SMA-10, PR 50) by firstmate (svlm-sma23-pr): the ARM-E tower arms share the language model's FFN (PR 50's `0b42da3`, carried on this branch); one seed per arm with the 0.6B seed spread as the noise yardstick; `--no-eval` with the explicit tier-A flow; judge failures recovered missing-only (on main); cluster profile `merlin`; GPU-h rescaled from the Tillicum 1.7B smoke's step times and PR 50's measured H100 runtimes; five-arm 1.7B smoke on one H200 (Smoke check). The 1.7B Stage-1 checkpoint, which was only on Tillicum, was uploaded to Azure and pinned (`fetch_azure_assets.py --only checkpoint-1.7b`). Its 84 FFN and 56 layer-norm tensors were compared with `Qwen/Qwen3-1.7B` at `70d244cc`: all 140 bit-identical, so the shared FFN leaves X-dist's initial tower unchanged.
 
 - 2026-10-19: runner seed verified the firstmate approval and `exp:approved`, recorded the exact approved head as `commit`, and prepared a separate immutable Merlin checkout at that head. New inputs are being fetched through the approved fetcher; native worker filesystem and GPU checks gate all computation. Existing experiment branches and jobs are unchanged.
+
+### 2026-10-19 — first Merlin submissions
+
+- Submitted 5 eight-GPU launch smokes once. These are preparation, not completed scientific runs. [Submission receipts and initial native observation](setup/evidence/initial-submissions-20261019-a01/) record the actual IDs and time.
+- [Finite release controller](setup/dispatch_a01.py) and [fixed plan](setup/dispatch-plan-a01.json) wait up to 24 hours for the named predecessor receipts, submit the exact approved job set once, and exit. Any failed gate, STOP marker, changed input or ambiguous submission stops release; no automatic experiment retry. The paused recurring automation remains paused.
+- Full smoke means four optimizer steps on eight GPUs, four COCO scores, four greedy MATH captions (cap 1024), and one four-image judge pass. The original entrypoints at the approved SHA perform every scientific step. Formal evaluation waits for the scope clarification in `tldr.needs_decision`.
