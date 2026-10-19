@@ -1,0 +1,19 @@
+{
+  "pr": 72,
+  "experiment": "2026-10-18-p1a-prior-retention-probe",
+  "head": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr72-approved-a01",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/init-n-dist-s42-a01",
+  "kind": "init",
+  "arm": "n-dist",
+  "gpus": 1,
+  "cpus": 8,
+  "timeout_seconds": 10800,
+  "sources": {
+    "worker_a01.py": "d677a89374ae7f2839a3f90a6c7d186bf227e66f692014cf1a515baf8c04ea64",
+    "hardware_a01.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "runtime_stage_a01.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+  },
+  "campaign_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe-launch-smoke-a01",
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/step0/n-dist"
+}

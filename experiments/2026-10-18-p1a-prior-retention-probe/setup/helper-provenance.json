@@ -1,0 +1,15 @@
+{
+  "runtime_source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/runtime_stage.py",
+  "runtime_source_sha256": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+  "extracted_functions": [
+    "command",
+    "copy_runtime_archive",
+    "create_json",
+    "runtime_manifest",
+    "sha256",
+    "stage",
+    "validate_runtime"
+  ],
+  "runtime_change": "Validate the historical runtime bundle identity 54d535b separately from the new approved source HEAD; retain the uv.lock equality check. No old controller entrypoint copied.",
+  "dataset_source_sha256": "3c2da9c3fa646c30298a36829f5048fd345c200e376774ecf9e1ab960c735912"
+}

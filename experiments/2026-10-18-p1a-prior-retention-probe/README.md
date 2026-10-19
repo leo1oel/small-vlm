@@ -2,7 +2,7 @@
 id: 2026-10-18-p1a-prior-retention-probe
 title: "[P1a] Prior-retention probe: does caption CE erode the distilled prior in N-dist but not in X-dist's tower (fp32)?"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-sma55-prereq)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,13 +13,13 @@ linear: SMA-55
 # Becomes exp/sma-12-2026-10-18-p1a-prior-retention-probe when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-55-2026-10-18-p1a-prior-retention-probe
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: aec74eead28ebb702aad60e6750a55fc8facfd64
 config: none (analysis of existing checkpoints); the two step-0 models are built from exp-campaign-n-dist and exp-campaign-x-dist
 launcher: devtools/submit.sh eval devtools/eval_tier_a.slurm <checkpoint> <eval dir> centroid (step 0 first via devtools/campaign_step0.slurm <n-dist|x-dist> --size 0.6b --seed 42)
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: $VLM_RUNS_ROOT/2026-10-18-p1a-prior-retention-probe
+output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe
 gpu_budget: 32 probe jobs x 1 GPU x about 0.15 h plus 2 step-0 builds x 1 GPU x about 0.3 h, about 6 GPU-h (one 1/7 H200 MIG slice took 7 minutes and 3.1 GB per checkpoint on Tillicum, model load and checkpoint hashing included)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
@@ -33,7 +33,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress:
+  progress: Inputs preparing; 0 of 32 probes submitted; two step-0 builds are next.
   eta:
   setup:
     Kind: analysis of existing checkpoints, no training
@@ -59,7 +59,7 @@ It needs the code of the prerequisite PR (<https://github.com/leo1oel/small-vlm/
 ## Question and hypothesis
 
 N-dist and X-dist start from the same Stage-1 checkpoint (`campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`).
-N-dist puts its image rows through the language model's own decoder layers (ARM-E: image rows use their own Q/K/V/O and the shared FFN); X-dist runs a separate trainable copy of the same Stage-1 model as a tower before an MLP connector, so its tower's FFN starts from the same Qwen3 weights as the language model's but trains as its own copy (`arm_e_shared_ffn` is off in `exp-campaign-x-dist`).
+N-dist puts its image rows through the language model's own decoder layers (ARM-E: image rows use their own Q/K/V/O and the shared FFN); X-dist runs a separate trainable copy of the same Stage-1 model as a tower before an MLP connector, with its FFN shared with the language model (`arm_e_shared_ffn: true` in the approved `exp-campaign-x-dist`, matching the existing E1.1 checkpoints).
 
 E1.1 found X-dist better than N-dist (COCO NLL -0.294, CAPEval P 46.2 vs 38.5), and N2 arm b showed that a strong reader of N-dist's final image rows gets only N-dist-level image use.
 Two explanations predict different probe curves:
@@ -150,3 +150,6 @@ Filled at the results stage.
 ## Log
 
 - 2026-10-18: proposed by firstmate from SMA-55, with the code and data prerequisites in the PR that adds the tower layers to the centroid probe; smoke on Tillicum as above.
+
+- 2026-10-19: runner seed verified the firstmate approval and `exp:approved`, recorded the exact approved head as `commit`, and prepared a separate immutable Merlin checkout at that head. New inputs are being fetched through the approved fetcher; native worker filesystem and GPU checks gate all computation. Existing experiment branches and jobs are unchanged.
+- 2026-10-19: corrected the stale private-FFN sentence to match the approved config and the GitHub-synced SMA-55 design (comment 6254326254). No model, checkpoint, arm, seed or probe setting changed.
