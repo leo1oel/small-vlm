@@ -36,7 +36,7 @@ tldr:
   answer:
   meaning:
   needs_decision: "Before evaluation: the spec lists the legacy COCO/ReCap/CAPEval suite, while the approved eval_tier_a code also runs likelihood, geometry and centroid probes. Confirm whether those extra probes belong to this run; no extra evaluation is scheduled yet."
-  progress: Five eight-GPU launch smokes submitted (Merlin queued); 0 of 5 formal runs submitted. A finite one-shot release will submit the five formal runs only after all full smokes pass.
+  progress: Five eight-GPU launch smokes submitted; the first worker passed filesystem and GPU preflight, four await worker start receipts; 0 of 5 formal runs submitted. The active one-shot release submits the five formal runs only after all full smokes pass.
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
     Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
@@ -245,3 +245,5 @@ Filled at the results stage.
 - Submitted 5 eight-GPU launch smokes once. These are preparation, not completed scientific runs. [Submission receipts and initial native observation](setup/evidence/initial-submissions-20261019-a01/) record the actual IDs and time.
 - [Finite release controller](setup/dispatch_a01.py) and [fixed plan](setup/dispatch-plan-a01.json) wait up to 24 hours for the named predecessor receipts, submit the exact approved job set once, and exit. Any failed gate, STOP marker, changed input or ambiguous submission stops release; no automatic experiment retry. The paused recurring automation remains paused.
 - Full smoke means four optimizer steps on eight GPUs, four COCO scores, four greedy MATH captions (cap 1024), and one four-image judge pass. The original entrypoints at the approved SHA perform every scientific step. Formal evaluation waits for the scope clarification in `tldr.needs_decision`.
+
+- 2026-10-19 06:59 UTC: both input fetches completed successfully. The two step-0 workers and the first eight-GPU smoke worker passed the actual worker preflight. [Public worker/input evidence](setup/evidence/status-20261019T065938Z/) and [one-shot release launch receipt](setup/evidence/initial-submissions-20261019-a01/dispatch-launch.json) are retained; no terminal predecessor is resubmitted.

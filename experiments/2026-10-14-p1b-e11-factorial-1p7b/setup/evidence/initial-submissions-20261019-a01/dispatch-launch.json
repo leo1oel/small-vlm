@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-19T06:58:27.582798+00:00",
+  "pid": 367722,
+  "source_sha256": "ad1804a143f3961f2be4352a56290b9e1282622e847ac5bbe9c3941ccb08583f",
+  "plan_sha256": "0d3723abe9f5e606f21fe88325c4eee03ddc42084ef5f947fb160b598cb7948e",
+  "one_shot": true,
+  "wait_seconds": 86400,
+  "invoked.json": {
+    "at": "2026-10-19T06:58:27.780713+00:00",
+    "plan_sha256": "0d3723abe9f5e606f21fe88325c4eee03ddc42084ef5f947fb160b598cb7948e",
+    "names": [
+      "train-n-none-s42-a01",
+      "train-n-dist-s42-a01",
+      "train-x-none-s42-a01",
+      "train-x-dist-s42-a01",
+      "train-x-sig-s42-a01"
+    ],
+    "parents": [
+      "smoke-n-none-s42-a01",
+      "smoke-n-dist-s42-a01",
+      "smoke-x-none-s42-a01",
+      "smoke-x-dist-s42-a01",
+      "smoke-x-sig-s42-a01"
+    ],
+    "pid": 367722,
+    "new_jobs_only": true,
+    "automatic_retries": 0
+  }
+}
