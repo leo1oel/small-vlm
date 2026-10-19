@@ -1,0 +1,20 @@
+{
+  "gpu_cap": 8,
+  "native_allocations": 1,
+  "automatic_retries": 0,
+  "entries": [
+    {
+      "id": "small-vlm-approved-pr72-pr73-dedicated-a01",
+      "gpus": 8,
+      "approval_recorded": true,
+      "approved_heads": {
+        "72": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+        "73": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+      },
+      "script": "batch.py",
+      "script_sha256": "3943a2d928c1393d8fc5b60a65112bfaecd40f35c9c9b8f92414c4c60888b78e",
+      "plan": "plan.json",
+      "plan_sha256": "d403a50af90b100a8ad0528aa8b4a18546b7a2b27361558b0911489a116bdc49"
+    }
+  ]
+}

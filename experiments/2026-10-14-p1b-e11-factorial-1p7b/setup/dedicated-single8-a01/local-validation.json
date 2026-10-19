@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-19T08:52:51.100265+00:00",
+  "adapter_tests": 9,
+  "render": "passed",
+  "experiments_check": "passed",
+  "diff_check": "passed",
+  "approved_heads_unchanged": true,
+  "deployment_bytes_match": true,
+  "changed_scope": "experiments/2026-10-14-p1b-e11-factorial-1p7b/"
+}
