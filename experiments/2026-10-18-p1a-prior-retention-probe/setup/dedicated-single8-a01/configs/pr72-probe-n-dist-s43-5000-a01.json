@@ -1,0 +1,25 @@
+{
+  "pr": 72,
+  "experiment": "2026-10-18-p1a-prior-retention-probe",
+  "head": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr72-approved-a01",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/dedicated-resident8-a01/jobs/pr72-probe-n-dist-s43-5000-a01",
+  "kind": "eval-centroid",
+  "arm": "n-dist-s43-5000",
+  "gpus": 1,
+  "cpus": 8,
+  "timeout_seconds": 14400,
+  "sources": {
+    "hardware_a01.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "runtime_stage_a01.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "probe_worker_a01.py": "225042bea6945617e08d408a670e4d786c0c1b12182b8120bf59d1ad19379d24"
+  },
+  "campaign_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe-launch-smoke-a01",
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/n-dist-s43-5000",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/n-dist/0.6b/s43/cosine/checkpoint-5000",
+  "checkpoint_sha256": "ca44581fb312abebc633edf7a0a6514e5f7e2c9317bec01cff9d8a2909acacca",
+  "checkpoint_config_sha256": "04472d9b6264b7b62995042b468a99f23cc1b4e7338a9d7eaaa0bcd0e3e4c9c0",
+  "source_setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01",
+  "batch_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/dedicated-resident8-a01",
+  "resident_worker_sha256": "54e7a1b8aaaaa7f755f8f812fe80831f28c6170c28be1d2c0bfd40a0f05497d0"
+}

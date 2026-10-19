@@ -23,9 +23,7 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 32 probe jobs x 1 GPU x about 0.15 h plus 2 step-0 builds x 1 GPU x about 0.3 h, about 6 GPU-h (one 1/7 H200 MIG slice took 7 minutes and 3.1 GB per checkpoint on Tillicum, model load and checkpoint hashing included)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "00dbe55b415b394b", "arm": "probe-n-dist-s42-1000-a01", "kind": "probe"}
-  - {"id": "bd107f827c210ace", "arm": "probe-n-dist-s42-2500-a01", "kind": "probe"}
-  - {"id": "resident:small-vlm-one8-20261019-a01--00", "kind": "resident-batch", "backend": "resident_pool", "gpu_cap": 8}
+  - {"id": "0b60fe632d43c0af", "kind": "resident-batch", "backend": "merlin", "gpu_cap": 8, "shared_with": "SMA-23"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,7 +34,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Both step-0 builds and 2 of 32 probes passed. Two original probes are finishing; 28 queued native probes were withdrawn before starting. Their continuation is one held 8-GPU resident batch shared with SMA-23, released only after the two originals finish. No additional Merlin GPU allocation."
+  progress: "Both step-0 builds and 4 of 32 probes passed. The remaining 28 probes are queued inside one dedicated 8-H100 allocation shared with SMA-23 (native queued at 08:51 UTC). The earlier CVLA loan was withdrawn before execution; no training in this experiment."
   eta:
   setup:
     Kind: analysis of existing checkpoints, no training
@@ -44,7 +42,7 @@ tldr:
     Measure: 100-class nearest-centroid accuracy of the mean image row at every LM layer, and for the external arms at every tower layer and the tower output
     Data: ImageNet-100 (every tenth class), 50 train images per class for the centroids, 50 validation images per class scored (5,000)
     Statistics: image bootstrap per checkpoint and layer, paired between checkpoints; seeds reported separately and as a spread
-    Compute: "At most one existing 8-H100 resident slot shared with SMA-23; remaining single-GPU probes in waves of up to eight. Same approved 32 probes; no training."
+    Compute: "One dedicated 8-H100 allocation shared by all approved small-vlm work; remaining probes in waves of up to eight. Same approved 32 probes; no training."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -177,3 +175,11 @@ The batch runs the remaining 28 single-GPU probes in waves of at most eight, the
 Evidence and reproducible adapter: [plan](setup/resident-single8-a01/plan.json), [withdrawal receipts](setup/resident-single8-a01/withdrawal.json), [validation](setup/resident-single8-a01/validation.json), [batch source](setup/resident-single8-a01/batch.py), [drain gate](setup/resident-single8-a01/handoff.py). Nine CPU-only adapter tests passed, including unchanged scientific AST/configuration, exclusive device/CPU partitions, reuse hash checks, and full-smoke gating. Actual execution still requires the worker's original filesystem and CUDA preflights.
 
 Remote control: `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/`. Logical task: `small-vlm-one8-20261019-a01--00`. Original native submissions and their terminal receipts are historical evidence, not runnable controllers or new work.
+
+### 2026-10-19 08:51 UTC — dedicated single-node queue supersedes the CVLA loan
+
+At the user's latest instruction, submitted one independent native eight-H100 resident allocation, [0b60fe632d43c0af](https://ml.tiktok-row.net/development/instance/jobs/0b60fe632d43c0af?trialId=303794975). The platform confirms **queued**, with no resident or experiment worker start yet. All approved small-vlm work shares these same eight GPUs; individual probes, smokes and formal runs do not request additional native allocations. The two previously draining probes passed, bringing reusable probes to 4/32. Both step-0 builds are also complete.
+
+The old CVLA logical batch was held and withdrawn before invocation, with a STOP fence retained. No CVLA native job was cancelled and its capacity configuration was unchanged. The approved source heads, science settings and all five full-smoke gates remain unchanged; formal evaluation still awaits the original scope decision. Recurring automation remains paused.
+
+[Resource plan and operating notes](setup/dedicated-single8-a01/README.md), [submission receipt](setup/dedicated-single8-a01/submission.json), [native queue observation](setup/dedicated-single8-a01/initial-native-observation.json), [loan withdrawal](setup/dedicated-single8-a01/loan-withdrawal.json), and [nine passing adapter checks](setup/dedicated-single8-a01/validation.json).
