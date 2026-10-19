@@ -1,11 +1,14 @@
 """Geometry math of the campaign evaluation suite (devtools/geometry_eval.py), on CPU."""
 
 import itertools
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 import torch
 from geometry_eval import (
+    TowerLayerCapture,
+    arm_e_tower,
     cka_matrix,
     dispersion,
     faq_qap,
@@ -15,6 +18,9 @@ from geometry_eval import (
     mutual_knn,
     unpaired_procrustes,
 )
+from transformers import Qwen3Config
+
+from vlm.models.vision_distill_student import ArmCVisionEncoder, VisionDistillStudent
 
 
 def test_linear_assignment_finds_the_brute_force_optimum():
@@ -79,3 +85,64 @@ def test_dispersion_matches_portals_definitions():
     assert equal["kappa"] == pytest.approx(0.0, abs=1e-5)
     assert equal["omega"] ** 2 == pytest.approx(1 / equal["effective_dim"], rel=0.1)
     assert dispersion(z + 10.0)["mean_cosine"] > 0.9
+
+
+def _tiny_arm_e_tower(layers: int = 3) -> ArmCVisionEncoder:
+    config = Qwen3Config(
+        hidden_size=32,
+        intermediate_size=64,
+        num_hidden_layers=layers,
+        num_attention_heads=2,
+        num_key_value_heads=1,
+        head_dim=128,
+        vocab_size=64,
+        layer_types=["full_attention"] * layers,
+    )
+    torch.manual_seed(0)
+    student = VisionDistillStudent(config, teacher_dim=16, num_source_layers=layers, arm="E")
+    return ArmCVisionEncoder(student).eval()
+
+
+def test_tower_capture_pools_every_arm_e_block_through_the_towers_final_norm():
+    tower = _tiny_arm_e_tower()
+    seen: dict[str, torch.Tensor] = {}
+    tower.student.patch_projection.register_forward_hook(
+        lambda _m, _a, out: seen.__setitem__("input", out)
+    )
+    # The tower's own final-normed rows are what its distill projection reads.
+    tower.student.distill_projection.register_forward_pre_hook(
+        lambda _m, args: seen.__setitem__("final", args[0])
+    )
+    mask = torch.tensor([[1] * 6, [1, 1, 1, 0, 0, 0]])
+    capture = TowerLayerCapture(tower)
+    with torch.no_grad():
+        tower(torch.rand(2, 6, 768) * 2 - 1, mask, torch.tensor([[2, 3], [1, 3]]))
+        pooled = capture.pooled(mask.float())
+        expected_input = tower.student.model.norm(seen["input"])
+    capture.close()
+
+    assert list(pooled) == ["T00", "T01", "T02", "T03"]
+    for name, rows in (("T00", expected_input), ("T03", seen["final"])):
+        for index, count in enumerate((6, 3)):
+            torch.testing.assert_close(pooled[name][index], rows[index, :count].float().mean(0))
+    # Padded rows never enter a mean, and every hook is gone after close().
+    assert not torch.allclose(pooled["T03"][1], seen["final"][1].float().mean(0))
+    assert all(
+        not layer._forward_hooks and not layer._forward_pre_hooks
+        for layer in tower.student.model.layers
+    )
+    with pytest.raises(RuntimeError, match="missed a layer"):
+        capture.reset()
+        capture.pooled(mask.float())
+
+
+def test_arm_e_tower_skips_other_towers():
+    tower = _tiny_arm_e_tower(layers=1)
+
+    def model(vision_model):
+        return SimpleNamespace(model=SimpleNamespace(vision_model=vision_model))
+
+    assert arm_e_tower(model(tower)) is tower
+    assert arm_e_tower(model(None)) is None
+    assert arm_e_tower(model(SimpleNamespace(student=SimpleNamespace(arm="C")))) is None
+    assert arm_e_tower(model(torch.nn.Linear(2, 2))) is None

@@ -15,7 +15,9 @@ pinned sha256sums.json uploaded with it. `--only` picks other sets and may
 be repeated; each distillation recipe names the checkpoints its config reads
 (`visual-effect`, `visual-credit`, `reverse-native`, `final-token-kd`, `kv-interface`),
 `distill` fetches all of them, and `phase0` fetches the finished fp32-era caption
-checkpoints the campaign's Phase-0 analyses read.
+checkpoints the campaign's Phase-0 analyses read. `imagenet100` fetches into $VLM_IMAGENET
+the ImageNet-100 subset that `geometry_eval.py --tasks centroid` and the ImageNet-100
+zero-shot task read (devtools/stage_imagenet100.py), for a cluster without ImageNet-1k.
 
 Every file is checked against a pinned sha256 (the checkpoint files and manifest.json
 here, each image against manifest.json) before it is moved into place, so a run never
@@ -187,6 +189,13 @@ EVAL_SETS: dict[str, tuple[str, str]] = {
         "85fab1f41655dc2c933d720d16dd603078ab73588b81a52a2482ac624dd5a7e0",
     ),
 }
+# The ImageNet-100 subset the centroid probe and the zero-shot task read
+# (devtools/stage_imagenet100.py), restored into VLM_IMAGENET in the ImageNet layout:
+# (directory under artifacts/, sha256 of its sha256sums.json).
+IMAGENET100 = (
+    "imagenet100-50x50",
+    "71ab28d96de78e0848f3737dd898148ff97d848a3a61160f49157f4424de4cd9",
+)
 COCO1000_MANIFEST_SHA256 = "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67"
 # Training datasets in our manifest layout (devtools/stage_wds_dataset.py): `--only` name ->
 # (directory under VLM_DATASETS, which is also the shard-name prefix; Azure prefix; sha256 of
@@ -302,14 +311,27 @@ def fetch_coco1000(container: Container, root: Path) -> None:
     fetch_all(container, items, f"COCO-1000 ({len(items)} images) -> {root}")
 
 
-def fetch_eval_set(container: Container, benchmarks_root: Path, key: str) -> None:
-    name, sums_sha256 = EVAL_SETS[key]
-    prefix, root = f"{ARTIFACTS_PREFIX}/{name}", benchmarks_root / name
-    sums = root / "sha256sums.json"
+def fetch_listed(container: Container, name: str, root: Path, sums_sha256: str, sums: Path) -> None:
+    """An artifact uploaded with a sha256sums.json: the pinned listing to `sums`, then
+    every file it lists into `root`, each checked against the listing."""
+    prefix = f"{ARTIFACTS_PREFIX}/{name}"
     fetch(container, f"{prefix}/sha256sums.json", sums, sums_sha256)
     listed = json.loads(sums.read_text())
     items = [(f"{prefix}/{file}", root / file, sha256) for file, sha256 in sorted(listed.items())]
     fetch_all(container, items, f"{name} ({len(items)} files) -> {root}")
+
+
+def fetch_eval_set(container: Container, benchmarks_root: Path, key: str) -> None:
+    name, sums_sha256 = EVAL_SETS[key]
+    root = benchmarks_root / name
+    fetch_listed(container, name, root, sums_sha256, root / "sha256sums.json")
+
+
+def fetch_imagenet100(container: Container, imagenet_root: Path) -> None:
+    # The listing keeps a name of its own, since the root may also hold a full ImageNet.
+    name, sums_sha256 = IMAGENET100
+    sums = imagenet_root / f"{name}.sha256sums.json"
+    fetch_listed(container, name, imagenet_root, sums_sha256, sums)
 
 
 def wds_items(
@@ -390,13 +412,21 @@ def main() -> None:
     parser.add_argument(
         "--only",
         action="append",
-        choices=[*CHECKPOINT_SETS, "coco1000", *EVAL_SETS, *WDS_DATASETS, *PREPARED_DATASETS],
+        choices=[
+            *CHECKPOINT_SETS,
+            "coco1000",
+            *EVAL_SETS,
+            "imagenet100",
+            *WDS_DATASETS,
+            *PREPARED_DATASETS,
+        ],
         help="what to fetch (repeatable); default: checkpoint, coco1000 and recap256",
     )
     parser.add_argument("--checkpoints-root", default=os.environ.get("VLM_CHECKPOINTS"))
     parser.add_argument("--coco1000", default=os.environ.get("VLM_COCO1000"))
     parser.add_argument("--datasets-root", default=os.environ.get("VLM_DATASETS"))
     parser.add_argument("--benchmarks-root", default=os.environ.get("VLM_BENCHMARKS"))
+    parser.add_argument("--imagenet", default=os.environ.get("VLM_IMAGENET"))
     args = parser.parse_args()
     wanted = args.only or ["checkpoint", "coco1000", "recap256"]
     checkpoints = list(
@@ -409,6 +439,8 @@ def main() -> None:
     eval_sets = [item for item in wanted if item in EVAL_SETS]
     if eval_sets and not args.benchmarks_root:
         parser.error("set VLM_BENCHMARKS (source devtools/cluster_env.sh) or --benchmarks-root")
+    if "imagenet100" in wanted and not args.imagenet:
+        parser.error("set VLM_IMAGENET (source devtools/cluster_env.sh) or --imagenet")
     datasets = [item for item in wanted if item in WDS_DATASETS or item in PREPARED_DATASETS]
     if datasets and not args.datasets_root:
         parser.error("set VLM_DATASETS (source devtools/cluster_env.sh) or --datasets-root")
@@ -419,6 +451,8 @@ def main() -> None:
         fetch_coco1000(container, Path(args.coco1000))
     for key in eval_sets:
         fetch_eval_set(container, Path(args.benchmarks_root), key)
+    if "imagenet100" in wanted:
+        fetch_imagenet100(container, Path(args.imagenet))
     for key in datasets:
         fetch_dataset(container, Path(args.datasets_root), key)
 
