@@ -1,0 +1,14 @@
+{
+  "files": {
+    "eval-release-external-invoked.json": {
+      "sha256": "15c41d082bf52af89cc7eaeb623b267e1aac773d841d358c8e5884b9fffbe7e4",
+      "source": "/tmp/small-vlm-submit-tier-a-n-dist-s43-a01.invoked.json"
+    },
+    "eval-release-invoked.json": {
+      "sha256": "f51f647fef1943ea5a9645ecdff67eba4ac5d06eb2666bc263eb5192919afb16",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-submit-n-dist-s43-a01/invoked.json"
+    }
+  },
+  "pid": 813083,
+  "process_exit": null
+}

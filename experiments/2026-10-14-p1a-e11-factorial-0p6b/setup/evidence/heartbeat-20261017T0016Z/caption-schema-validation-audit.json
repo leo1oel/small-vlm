@@ -1,0 +1,11 @@
+{
+  "status": "passed_after_readonly_validator_correction",
+  "first_error": "AssertionError: local transfer validator expected a list; original CAPEval captions use image filename to string mapping",
+  "actual_schema": "dict[str,str] with 300 entries",
+  "first_failure_before_any_local_archive_write": true,
+  "corrected_validation": "300 unique image keys and nonempty string captions; metadata and stats count300; cap2048 and greedy; all original public artifact/output SHA verified",
+  "gpu_retries": 0,
+  "judge_retries": 0,
+  "collect_retries": 0,
+  "upload_retries": 0
+}

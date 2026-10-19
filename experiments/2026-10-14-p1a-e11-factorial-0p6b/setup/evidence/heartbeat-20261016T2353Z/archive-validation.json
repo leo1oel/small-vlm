@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "at": "2026-10-16T23:53:01.661735+00:00",
+  "groups": [
+    {
+      "name": "x-sig-s43",
+      "public_files": 41,
+      "stored_bytes": 8911481,
+      "retained_files": 7,
+      "retained_bytes": 8843539
+    },
+    {
+      "name": "x-dist-s43",
+      "public_files": 41,
+      "stored_bytes": 8889501,
+      "retained_files": 7,
+      "retained_bytes": 8820531
+    }
+  ],
+  "new_actual_jobs": [
+    [
+      "x-sig-s43-22667-scores-a01",
+      "a2720d8f619cdb0c"
+    ],
+    [
+      "x-sig-s43-22667-captions-a01",
+      "5504c9b1e16d0e74"
+    ],
+    [
+      "x-sig-s43-1000-milestone-a01",
+      "03291bc8cb63c4cb"
+    ],
+    [
+      "x-sig-s43-2500-milestone-a01",
+      "dc3814416f5f7823"
+    ],
+    [
+      "x-sig-s43-5000-milestone-a01",
+      "73b015bcd578cfe2"
+    ],
+    [
+      "x-sig-s43-10000-milestone-a01",
+      "f94013d778118ea5"
+    ],
+    [
+      "x-dist-s43-22667-scores-a01",
+      "b4956ffea00b54d0"
+    ],
+    [
+      "x-dist-s43-22667-captions-a01",
+      "fdcb9fd54bb4becb"
+    ],
+    [
+      "x-dist-s43-1000-milestone-a01",
+      "91c9b6b960930be2"
+    ],
+    [
+      "x-dist-s43-2500-milestone-a01",
+      "c203a189ced8a22b"
+    ],
+    [
+      "x-dist-s43-5000-milestone-a01",
+      "ff24422ce2668cc8"
+    ],
+    [
+      "x-dist-s43-10000-milestone-a01",
+      "f8b4fe9095f1e4ef"
+    ]
+  ],
+  "active_eval_count": 19,
+  "new_controllers_invoked": 0,
+  "all_captions_pending": true,
+  "pr51_parent_requested_model_audits_ready": true
+}

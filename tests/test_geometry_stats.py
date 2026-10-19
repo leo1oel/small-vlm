@@ -146,3 +146,35 @@ def test_summarize_pairs_arms_on_the_same_image_draws(tmp_path):
     assert pair["difference"] == pytest.approx(0.1)
     assert pair["ci95"] == pytest.approx([0.1, 0.1])
     assert out["spearman_vs_recap_gap_shuffled"]["arms"] == ["a", "b", "c"]
+
+
+def test_centroid_only_arms_get_per_layer_intervals_and_paired_differences(tmp_path):
+    images = [f"val/{i}.JPEG" for i in range(8)]
+    hits = {
+        "step0": {"L00": "11110000", "T28": "11111111", "tower": "11111100"},
+        "late": {"L00": "11100000", "T28": "11111110", "tower": "11111100"},
+    }
+    arms = {}
+    for name, by_layer in hits.items():
+        arms[name] = tmp_path / name
+        arms[name].mkdir()
+        (arms[name] / "centroid_correct.json").write_text(
+            json.dumps({"val_images": images, "hit_by_layer": by_layer})
+        )
+
+    out = summarize(arms, {}, {}, [("step0", "late")], "L00-L00", draws=200, seed=0)
+
+    assert out["arms"]["late"]["centroid_accuracy"]["T28"]["value"] == pytest.approx(7 / 8)
+    assert out["arms"]["late"]["centroid_best"]["layer"] == "L00"
+    pair = out["pairs"]["late - step0"]["centroid_accuracy"]
+    assert pair["T28"]["difference"] == pytest.approx(-1 / 8)
+    # Identical hits give an exactly zero paired difference on every draw.
+    assert pair["tower"]["ci95"] == [0.0, 0.0]
+    (arms["late"] / "centroid_correct.json").write_text(
+        json.dumps({"val_images": images[::-1], "hit_by_layer": hits["late"]})
+    )
+    with pytest.raises(ValueError, match="different validation images"):
+        summarize(arms, {}, {}, [], "L00-L00", draws=10, seed=0)
+    (tmp_path / "empty").mkdir()
+    with pytest.raises(FileNotFoundError, match="neither"):
+        summarize({"empty": tmp_path / "empty"}, {}, {}, [], "L00-L00", draws=10, seed=0)

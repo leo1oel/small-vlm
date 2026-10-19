@@ -1,0 +1,18 @@
+{
+  "pid": 855803,
+  "at": "2026-10-16T23:24:51.315695+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "/tmp/small-vlm-closeout-pr50-x-none-s43-a01.py"
+  ],
+  "script_sha256": "5e9cb43b0bc5e1396e626ec2bf5b5a923d55234dbad9af7f439015ea450a9275",
+  "marker_sha256": "e8f32db91bc6ef44d0a9d78a718f61aa37b9a2b143f24741a72af6101a5486a6",
+  "marker": {
+    "script": "/tmp/small-vlm-closeout-pr50-x-none-s43-a01.py",
+    "sha256": "5e9cb43b0bc5e1396e626ec2bf5b5a923d55234dbad9af7f439015ea450a9275",
+    "invoked_at_utc": "2026-10-16T23:24:51.315695+00:00",
+    "once_only": true,
+    "prevalidation_passed": true,
+    "post_validation_change": "replace observation placeholder with actual recorded validation time only"
+  }
+}

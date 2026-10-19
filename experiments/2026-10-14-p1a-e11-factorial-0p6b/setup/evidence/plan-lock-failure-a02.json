@@ -1,0 +1,35 @@
+{
+  "status": "diagnosed",
+  "job_id": "31bba3509d277822",
+  "attempt": "identity-smoke-x-dist-s42-a02",
+  "phase": "launch_smoke_x-dist",
+  "ended_at_utc": "2026-10-16T13:58:32.180178+00:00",
+  "exit_code": 2,
+  "child_exit_code": 1,
+  "completion_sha256": "346183651972da6eb2f4c89a1b1b33be190dafe28ac2cdfc77bc544cc1447942",
+  "failure_log_sha256": "a416ef494524ce61c4bd6cddab6946ccf6501a0b4c808ff5d0c978c912eb4512",
+  "failing_inline_line": 9,
+  "failing_operation": "fcntl.flock(lock.fileno(), fcntl.LOCK_EX)",
+  "error": "OSError: [Errno 38] Function not implemented",
+  "scope": "flock in the worker mount; login-node probe supported flock, so not asserted to fail on every mount",
+  "training_started": false,
+  "launch_smoke_passed": false,
+  "formal_training_started": false,
+  "data_verified": true,
+  "all_9_successors_unsubmitted": true,
+  "same_failure_attempt_count": 1,
+  "repair": "new a03 experiment-local bounded mkdir lock with owner-token verification; no stale-lock deletion",
+  "validation_sha256": "509e45131e5e7a04bb92c14ab6524910b23bbfd18e1f8994a719fc78073a7aa7",
+  "approved_core_unchanged": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "old_a01_identity_cause": "still unresolved; not conflated with this distinct launch_smoke failure",
+  "command": [
+    "bash",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a02/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/merlin_campaign_a02.sh",
+    "--train"
+  ],
+  "command_context": {
+    "arm": "x-dist",
+    "seed": 42,
+    "mode": "smoke"
+  }
+}

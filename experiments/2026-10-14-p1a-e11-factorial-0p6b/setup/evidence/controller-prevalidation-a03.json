@@ -1,0 +1,15 @@
+{
+  "observed_at_utc": "2026-10-16T14:08:55.870917+00:00",
+  "controller": "submit-pr50-pilot-a03.py",
+  "controller_sha256": "a17a82fe661358a403fc50dce71c8d3c65cc44358c585f21ea3e0b7101e0572f",
+  "invoked_pid": 3690010,
+  "outcome": "failed in validate before gate publication or mlx invocation",
+  "error_class": "FileNotFoundError",
+  "wrong_reference": "setup/smoke1-train-local-a03/worker/completion.json",
+  "correct_reference": "setup/smoke1-train-local-a02/worker/completion.json",
+  "gpu_job_submitted": false,
+  "controller_consumed": true,
+  "replacement_controller": "submit-pr50-pilot-a03b.py",
+  "replacement_sha256": "563495d5d7ca1ffd8bd6a3c843bafd7e03ca1c858ad2aa705f89c405837b6733",
+  "scope": "one historical prerequisite path corrected; training source, manifest, prior completion SHA and actual pilot attempt a03 unchanged"
+}

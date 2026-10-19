@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "at": "2026-10-16T22:56:09.273130+00:00",
+  "new_transferred_files_rechecked": 189,
+  "all_full_byte_archive_hashes_pass": true,
+  "original_collect_decompressed_hashes_checked_by_transfer": true,
+  "new_milestone_controllers_consumed_and_completed": true,
+  "training_retries": 0,
+  "gpu_eval_retries": 0,
+  "judge_calls": 0,
+  "repeat_uploads": 0,
+  "retained_metadata_files": 6,
+  "retained_metadata_bytes": 6436155,
+  "source_core_unchanged": true
+}

@@ -1,0 +1,16 @@
+{
+  "approved_core": "d00bb353ea87d21a7df5dd18d16fdb37e5cb2b39",
+  "arm": "x-dist",
+  "artifact_sha256": {},
+  "attempt": "x-dist-s42-a01",
+  "child_exit_code": null,
+  "ended_epoch": 1792045449.0947034,
+  "exit_code": 2,
+  "job_id": "f94e0318e38d42b9",
+  "launch_commit": null,
+  "phase": "identity",
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-pr50/v1",
+  "seed": 42,
+  "status": "failed"
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-17T00:15:55.321320+00:00",
+  "script": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-x-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/controllers/post-train/submit-judge-x-dist-s42-a01.py",
+  "sha256": "33379f6c1895b3fec711b72037f2b4cc1bf75f7a25936c27a7c191686dbb4583",
+  "head": "905a2dbc1f194afad8641d58d1554f51e8a76162",
+  "read_only_prevalidation": "passed"
+}

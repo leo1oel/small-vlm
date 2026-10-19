@@ -1,0 +1,13 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "x-sig-s42-22667-scores-a01",
+  "exit_code": 0,
+  "job_id": "96647b6847f987d8",
+  "launch_commit": "b0506857a3a69281c07dd5e15af4f7dba805b4f5",
+  "manifest_sha256": "58b3970ecb380e101b5f8fff1c45e8a24399d6e37445062949a83d314d12f08e",
+  "part": "scores",
+  "status": "submitted",
+  "step": 22667,
+  "submitted_epoch": 1792191838.0123036,
+  "training_verification_sha256": "99742aaf59255fa03fd7065be4df7f3d2ac55a929c7aefef421f0bfcfcb30cdd"
+}

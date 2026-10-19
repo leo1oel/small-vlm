@@ -1,0 +1,14 @@
+{
+  "name": "x-none-s43",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-none-s43-a01",
+  "head": "453c5bffa7f2a16b5aaac5cdf781fbbfb0992a1a",
+  "validation": {
+    "status": "passed",
+    "mode": "read_only_source_and_manifest_validation",
+    "training_ready": false
+  },
+  "controller_sha256": "40e838c5cfbcbb7a4253da49bde18a2c220b97101fd9b8caa91c5fd0cbe3cefd",
+  "validated_epoch": 1792193267.3029182,
+  "bundle_sha256": "d95df8435d7a6a7e971c47d7510b8d26bb056cd6e4b546f7c5e6ad29e60792a5",
+  "bundle_bytes": 33380632
+}

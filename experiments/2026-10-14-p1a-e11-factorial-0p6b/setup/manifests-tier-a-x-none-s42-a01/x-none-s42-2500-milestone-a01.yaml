@@ -1,0 +1,61 @@
+caption: small_vlm_pr50_x_none_s42_2500_milestone_a01
+namespace: /user/choiszt.liu
+jobType: Evaluation
+isContainTiktokData: 'no'
+complianceUserFilledInData:
+  enforcementServiceUserFilledInData:
+    trainingFramework: pytorch
+    isNotSupportedFileType: NOT_SUPPORT
+jobDefVersion:
+  name: small_vlm_pr50_x_none_s42_2500_milestone_a01
+  entrypointMode: FULL_SCRIPT
+  lazyDownloadCode: true
+  imageMeta:
+    imageSource: url
+    imageUrl: aliyun-va-hub.byted.org/base/devbox.pytorch2:8697e2e48a19ad3a776df5b94fcf00a9
+    imageVid: d8vk90s7ebmldi46dnm0
+  resource:
+    backend: ARNOLD
+    arnoldConfig:
+      clusterId: 4
+      clusterName: cloudnative-maliva
+      groupIds:
+      - 430
+      keepMins: 0
+      preemptible: false
+      roles:
+      - name: worker
+        num: 1
+        gpu: 1
+        gpuv: H100-SXM-80GB
+        cpu: 8
+        memory: 128000
+        ports: 10
+        queueName: compute-590-aliyun.va-cloudnative-aiazure2-azure.test-guarantee
+        schedulingOptions: '{"__PLATFORM_preemptible":false}'
+      bytenasVolumes:
+      - name: tiktok-mm-5
+        accessMode: RW
+        roles:
+        - worker
+        subPath: /
+jobRunParams:
+  entrypointFullScript: 'set -euo pipefail
+
+    export VLM_NATIVE_STARTED_EPOCH=$(date +%s)
+
+    exec timeout --signal=TERM --kill-after=30s 36000s bash /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-none-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/merlin_tier_a_x_none_s42_a01.sh
+
+    '
+  envsList:
+    MERLIN_JOB_INSTANCE_TYPE: Evaluation
+    ML_FRAMEWORK: pytorch
+    STORAGE_TYPE: ByteNAS
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    REPO: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-none-s42-a01
+    VLM_SCRATCH: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed
+    VLM_WANDB_MODE: disabled
+    WANDB_MODE: disabled
+    VLM_EVAL_STEP: '2500'
+    VLM_EVAL_PART: milestone
+    VLM_EVAL_INPUTS_SHA256: 3194c93b460ed7b13edb8b154132a011154b630f4e26112e8a38052fa18fa358

@@ -1,0 +1,9 @@
+{
+  "step": "local final-seven plan assembly",
+  "attempts": 2,
+  "error": "AssertionError: expected three final parents but x-dist-s42 historical transfer receipt also includes four terminal milestone completions",
+  "action": "Stopped blind retries; inspected all seven receipt schemas; restrict parent selection to exact 22667 final score/caption attempt paths",
+  "experiment_retries": 0,
+  "controller_invocations": 0,
+  "gpu_api_calls": 0
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "small-vlm-pr50-a02/v1",
+  "status": "ready_for_single_pilot",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "launch_commit": "fb3b2ae35aae53f126c5f9efc1674fff3934cb98",
+  "storage_route": "nas-to-node-local",
+  "operator_early_formal_authorized": true,
+  "smoke4_complete": false,
+  "evidence": {
+    "smoke1": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke1-train-local-a02/worker/completion.json",
+      "sha256": "09659e58e16bf42f60bb1fbc41a8a78eaa0ba2a0ba16afbc25175794205d8a7e"
+    },
+    "smoke2": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke2-closeout-a01/completion.json",
+      "sha256": "6b11d200e884f27ef6f8293ece1acdc87626df70f9a5cc5f6995a08a0badbd3b"
+    },
+    "smoke6": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/smoke6-collect-a01/completion.json",
+      "sha256": "a4f13f8dcffb3645f05751ab64b687db934d36d22d2005434f9bafcc91f48d32"
+    },
+    "data": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1/download-completion.json",
+      "sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694"
+    },
+    "evidence/early-formal-20261016.json": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a02/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/early-formal-20261016.json",
+      "sha256": "acdf5eebce2ffef9d0081e32904c9dccf43522800b7b26acb19d3646ce0e6932"
+    },
+    "evidence/reapproval-20261015T1951Z.json": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a02/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/reapproval-20261015T1951Z.json",
+      "sha256": "052b5d57b37babb942baf4c5bb3abdc97a982b54e227d4ab8c14aba9fecef536"
+    },
+    "evidence/source-review-a02.json": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a02/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/source-review-a02.json",
+      "sha256": "08b42ebda604472bc1efce18e6044a46ffec7f246460c633bddd36fbc1c2d7f2"
+    }
+  },
+  "published_at_utc": "2026-10-16T12:31:29Z",
+  "pilot_contract": "identity diagnostic; original four steps per arm; four-image x-dist eval plus one judge pass; validated pilot continues x-dist seed42 full; remaining nine require actual pilot-ready"
+}

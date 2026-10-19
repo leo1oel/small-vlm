@@ -1,0 +1,165 @@
+{
+  "status": "passed",
+  "validation": {
+    "captions": {
+      "completion_sha256": "b5f9412f33900c7136428163ecf35e3bd482288630ca7e7677837bd570d2ff32",
+      "job_id": "dfcd6e1f6e7adbac",
+      "outputs": {
+        "files": {
+          "capeval-caption-stats.json": {
+            "bytes": 257,
+            "sha256": "7c305dd972d0f8bffe14526211140f4eaee39d8d7a0c179dc1174ff13e7c0eb0"
+          },
+          "capeval-captions.json": {
+            "bytes": 1006765,
+            "sha256": "c8458c36864d9167511e4bb9bbb80e47a40d4b56d6b3dbc24b742666e4aad6ba"
+          },
+          "capeval-captions.metadata.json": {
+            "bytes": 1277,
+            "sha256": "d75274399f611414d541bbebbbf772b4470cdec099e25a67ea533ba100de7a0e"
+          }
+        },
+        "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-none-s43",
+        "status": "passed"
+      }
+    },
+    "collect_preflight": {
+      "files": 41,
+      "stored_bytes_without_summary_manifest_readme": 642686
+    },
+    "judge": {
+      "completion_sha256": "6c0ac5acb72a5b5d95cfcecf3952242193aef2f2b8d0ebc507b09658d8333269",
+      "job_id": "f3b52bc1e17502a6",
+      "outputs": {
+        "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-none-s43/judge",
+        "passes": {
+          "1": {
+            "checklist_items": 14965,
+            "files": {
+              "2026-10-14-p1a-e11-factorial-0p6b-n-none-s43.json": {
+                "bytes": 921,
+                "sha256": "d20800671ac11c31f265f3eaadc8b0da9a46612b4ce1d7ce49398ac766973ff9"
+              },
+              "evaluate.jsonl": {
+                "bytes": 7732900,
+                "sha256": "f55c9c240e0b2bd215741f7e6f52be31d7bc4aeb7fe3805373019a3169a8e89c"
+              },
+              "judge_metadata.json": {
+                "bytes": 674,
+                "sha256": "f0480d0441c6e63a3b02e539654186bd065bc2d2996474ee6744d992172c61a3"
+              },
+              "metrics.json": {
+                "bytes": 7627,
+                "sha256": "8718ba61a3915ee8b6cfa50d8c99e1fef1450ce712c770ce71f60f1c67b18ac8"
+              },
+              "prepared.jsonl": {
+                "bytes": 3804780,
+                "sha256": "ba42054e18e1a42e1cb7e91246dbf7660187f9ef75e7ee13016fc2f8e30024c9"
+              },
+              "results_summary.json": {
+                "bytes": 1051,
+                "sha256": "37998653c76df83aef9ba2249acf2cdb004f036887349cee7dae557bcd55c9fe"
+              },
+              "verdicts.jsonl": {
+                "bytes": 54529,
+                "sha256": "57e41077290a745c3af0a4fad512b42d5e46634623824e435928771e9a54fce2"
+              }
+            },
+            "images": 300
+          },
+          "2": {
+            "checklist_items": 14965,
+            "files": {
+              "2026-10-14-p1a-e11-factorial-0p6b-n-none-s43.json": {
+                "bytes": 920,
+                "sha256": "c290cf092cb2a0148047efdd372392584a9e3b6227e4cb83f55ed4162ae093b3"
+              },
+              "evaluate.jsonl": {
+                "bytes": 7726382,
+                "sha256": "17af0db4c61de443a0ee37973d360c0794b035bab5bb873dd9fe9a6b3a3d5a3a"
+              },
+              "judge_metadata.json": {
+                "bytes": 674,
+                "sha256": "f0480d0441c6e63a3b02e539654186bd065bc2d2996474ee6744d992172c61a3"
+              },
+              "metrics.json": {
+                "bytes": 7624,
+                "sha256": "5ff41d38d50a38f807e74851df6a85c7968135d70d274b22b42e64a4affbb918"
+              },
+              "prepared.jsonl": {
+                "bytes": 3804780,
+                "sha256": "ba42054e18e1a42e1cb7e91246dbf7660187f9ef75e7ee13016fc2f8e30024c9"
+              },
+              "results_summary.json": {
+                "bytes": 1050,
+                "sha256": "59b66d4f5eb53e92502c6cb3676219ec0ac60b0d6054144fac8020ea644f7670"
+              },
+              "verdicts.jsonl": {
+                "bytes": 54528,
+                "sha256": "90f355fa6c2f0d00b985d7384227e45061f66151ae4db0386efd560af350cfae"
+              }
+            },
+            "images": 300
+          },
+          "3": {
+            "checklist_items": 14965,
+            "files": {
+              "2026-10-14-p1a-e11-factorial-0p6b-n-none-s43.json": {
+                "bytes": 922,
+                "sha256": "2fb5c65dfd5df960e0b3a19b6af82dce00abfb4e392265d16dc1795d1888b639"
+              },
+              "evaluate.jsonl": {
+                "bytes": 7724210,
+                "sha256": "3e69abdcb32859e25a39bd0c5bb542cad0a5e2878d1c823c20e6e36fc0bf74f4"
+              },
+              "judge_metadata.json": {
+                "bytes": 674,
+                "sha256": "f0480d0441c6e63a3b02e539654186bd065bc2d2996474ee6744d992172c61a3"
+              },
+              "metrics.json": {
+                "bytes": 7626,
+                "sha256": "61ef652a8f9b8687921eefc777da2ae746019b267f4edb115290a87638d9fe27"
+              },
+              "prepared.jsonl": {
+                "bytes": 3804780,
+                "sha256": "ba42054e18e1a42e1cb7e91246dbf7660187f9ef75e7ee13016fc2f8e30024c9"
+              },
+              "results_summary.json": {
+                "bytes": 1052,
+                "sha256": "e07b928d89f8cbe58a375ac705ede380825b95c07eb46a4f92cfff0e9e3baeb2"
+              },
+              "verdicts.jsonl": {
+                "bytes": 54531,
+                "sha256": "b639c88141269f929df2467fb2ffb058599759565ec4d1f6df4ce181149083b7"
+              }
+            },
+            "images": 300
+          }
+        },
+        "status": "passed"
+      }
+    },
+    "scores": {
+      "completion_sha256": "7f7cee7263b58dca59c9ce59ed54319901f80dca415cf6455fe1f0c7a8927dec",
+      "job_id": "76603fbc1af848b6",
+      "outputs": {
+        "files": {
+          "coco1000.json": {
+            "bytes": 355486,
+            "sha256": "856c32417f98d0e403a34f0c465efefbaddcf1ebd3e0746f5a2a817d9b85d3be"
+          },
+          "recap256.header.json": {
+            "bytes": 478,
+            "sha256": "612b47689134f1c3eae885cda70ca7f71316a8e1918d2435f19d8d52d79199c8"
+          },
+          "recap256.jsonl": {
+            "bytes": 101158,
+            "sha256": "93c5985a202d184f95257cd97d718013e5d16bdf7c1edf5b21267f6e779e847e"
+          }
+        },
+        "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-none-s43",
+        "status": "passed"
+      }
+    }
+  }
+}

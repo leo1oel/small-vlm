@@ -25,7 +25,10 @@ over images. Per layer and per arm:
                            for an external arm, also the tower output against every
                            caption layer
   mutual k-NN              mean over images of the k = 10 neighbour overlap
-  centroid accuracy        over the resampled validation images
+  centroid accuracy        over the resampled validation images, per layer (LM layers L*,
+                           an external tower's output and an ARM-E tower's layers T*); an
+                           arm evaluated with --tasks centroid alone has only these, and a
+                           pair of arms gets the paired difference at every shared layer
 
 Reading-layer aggregates average a per-layer statistic over --reading-layers within each
 draw; the relative measures are image or message minus caption at the same layer, and
@@ -316,6 +319,26 @@ def spearman(xs: np.ndarray, ys: np.ndarray) -> np.ndarray:
     return (rx * ry).sum(1) / np.sqrt((rx * rx).sum(1) * (ry * ry).sum(1))
 
 
+def arm_reading(
+    arm: ArmStats, reading: str, entry: dict[str, Any], values: dict[str, np.ndarray]
+) -> None:
+    """One arm's per-layer intervals and reading-layer aggregates into `entry`, and the
+    aggregates' draws into `values` for the pairs and correlations."""
+    layers = layer_range(reading, arm.layers)
+    for stat, per in arm.series.items():
+        entry["per_layer"][stat] = {layer: interval(v) for layer, v in per.items()}
+        value = arm.reading(stat, layers)
+        if value is not None:
+            entry["reading"][stat] = interval(value)
+            values[stat] = value
+    if "tower_cka" in arm.series:
+        best = max(arm.series["tower_cka"], key=lambda layer: arm.series["tower_cka"][layer][0])
+        entry["tower_cka_best"] = {"caption_layer": best, **interval(arm.series["tower_cka"][best])}
+        values["tower_cka_best"] = arm.series["tower_cka"][best]
+    for stat, value in arm.scalars.items():
+        entry[stat] = interval(value)
+
+
 def summarize(
     arms: dict[str, Path],
     teachers: dict[str, Path],
@@ -329,6 +352,8 @@ def summarize(
     stats: dict[str, ArmStats] = {}
     counts = None
     for name, directory in {**arms, **teachers}.items():
+        if name in arms and not (directory / "geometry_features.npz").exists():
+            continue  # a centroid-only evaluation (geometry_eval.py --tasks centroid)
         with np.load(directory / "geometry_features.npz", allow_pickle=False) as data:
             arm_keys = data["keys"]
         if keys is None:
@@ -347,11 +372,22 @@ def summarize(
         sorted_keys = np.sort(recap_rows(path)["keys"])
         recap_keys = sorted_keys if recap_keys is None else recap_keys
         recap[name] = recap_draws(path, recap_keys, draws, seed)
-    centroid = {
-        name: centroid_draws(directory / "centroid_correct.json", draws, seed)
+    centroid_files = {
+        name: directory / "centroid_correct.json"
         for name, directory in arms.items()
         if (directory / "centroid_correct.json").exists()
     }
+    images = {
+        name: json.loads(path.read_text()).get("val_images")
+        for name, path in centroid_files.items()
+    }
+    if len({json.dumps(v) for v in images.values()}) > 1:
+        raise ValueError("the arms' centroid probes scored different validation images")
+    centroid = {name: centroid_draws(path, draws, seed) for name, path in centroid_files.items()}
+    if empty := [name for name in arms if name not in stats and name not in centroid]:
+        raise FileNotFoundError(
+            f"{empty} hold neither geometry_features.npz nor centroid_correct.json"
+        )
     out: dict[str, Any] = {
         "draws": draws,
         "seed": seed,
@@ -362,24 +398,10 @@ def summarize(
         "pairs": {},
     }
     reading_values: dict[str, dict[str, np.ndarray]] = {}
-    for name, arm in stats.items():
-        layers = layer_range(reading, arm.layers)
+    for name in dict.fromkeys([*arms, *teachers]):
         entry: dict[str, Any] = {"per_layer": {}, "reading": {}}
-        for stat, per in arm.series.items():
-            entry["per_layer"][stat] = {layer: interval(v) for layer, v in per.items()}
-            value = arm.reading(stat, layers)
-            if value is not None:
-                entry["reading"][stat] = interval(value)
-                reading_values.setdefault(name, {})[stat] = value
-        if "tower_cka" in arm.series:
-            best = max(arm.series["tower_cka"], key=lambda layer: arm.series["tower_cka"][layer][0])
-            entry["tower_cka_best"] = {
-                "caption_layer": best,
-                **interval(arm.series["tower_cka"][best]),
-            }
-            reading_values.setdefault(name, {})["tower_cka_best"] = arm.series["tower_cka"][best]
-        for stat, value in arm.scalars.items():
-            entry[stat] = interval(value)
+        if name in stats:
+            arm_reading(stats[name], reading, entry, reading_values.setdefault(name, {}))
         if name in centroid:
             per = centroid[name]
             entry["centroid_accuracy"] = {layer: interval(v) for layer, v in per.items()}
@@ -397,6 +419,12 @@ def summarize(
         out["pairs"][f"{b} - {a}"] = {
             stat: difference(reading_values[a][stat], reading_values[b][stat]) for stat in shared
         }
+        if a in centroid and b in centroid:
+            out["pairs"][f"{b} - {a}"]["centroid_accuracy"] = {
+                layer: difference(centroid[a][layer], centroid[b][layer])
+                for layer in centroid[a]
+                if layer in centroid[b]
+            }
     ranked = [name for name in arms if name in recap and name in reading_values]
     if len(ranked) >= 3:
         target = np.stack([reading_values[n]["recap_gap_shuffled"] for n in ranked], axis=1)

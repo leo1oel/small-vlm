@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "check": "old_head",
+      "status": "passed",
+      "stdout_nonempty": true
+    },
+    {
+      "check": "old_approved_core",
+      "status": "passed",
+      "stdout_nonempty": false
+    },
+    {
+      "check": "old_working_tree",
+      "status": "passed",
+      "stdout_nonempty": false
+    },
+    {
+      "check": "old_untracked",
+      "status": "passed",
+      "stdout_nonempty": false
+    }
+  ],
+  "historical_cause": "unresolved without the original exception; this replay records current command outcomes only",
+  "old_source_modified": false,
+  "old_source_training_executed": false,
+  "reproduced_now": false,
+  "status": "observed"
+}

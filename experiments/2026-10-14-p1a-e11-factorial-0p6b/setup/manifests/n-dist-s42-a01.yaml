@@ -1,0 +1,57 @@
+# Prepared prequeue only: no training until the reviewed release gate passes.
+caption: small_vlm_pr50_n_dist_s42_a01
+namespace: /user/choiszt.liu
+jobType: Evaluation
+isContainTiktokData: "no"
+complianceUserFilledInData:
+  enforcementServiceUserFilledInData:
+    trainingFramework: pytorch
+    isNotSupportedFileType: NOT_SUPPORT
+jobDefVersion:
+  name: small_vlm_pr50_n_dist_s42_a01
+  entrypointMode: FULL_SCRIPT
+  lazyDownloadCode: true
+  imageMeta:
+    imageSource: url
+    imageUrl: aliyun-va-hub.byted.org/base/devbox.pytorch2:8697e2e48a19ad3a776df5b94fcf00a9
+    imageVid: d8vk90s7ebmldi46dnm0
+  resource:
+    backend: ARNOLD
+    arnoldConfig:
+      clusterId: 4
+      clusterName: cloudnative-maliva
+      groupIds: [430]
+      keepMins: 0
+      preemptible: false
+      roles:
+        - name: worker
+          num: 1
+          gpu: 4
+          gpuv: H100-SXM-80GB
+          cpu: 32
+          memory: 512000
+          ports: 10
+          queueName: compute-590-aliyun.va-cloudnative-aiazure2-azure.test-guarantee
+          schedulingOptions: '{"__PLATFORM_preemptible":false}'
+      bytenasVolumes:
+        - name: tiktok-mm-5
+          accessMode: RW
+          roles: [worker]
+          subPath: /
+jobRunParams:
+  entrypointFullScript: |
+    set -euo pipefail
+    export VLM_NATIVE_STARTED_EPOCH=$(date +%s)
+    exec timeout --signal=TERM --kill-after=30s 86400s bash /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/merlin_campaign.sh
+  envsList:
+    MERLIN_JOB_INSTANCE_TYPE: Evaluation
+    ML_FRAMEWORK: pytorch
+    STORAGE_TYPE: ByteNAS
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    REPO: "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a01"
+    VLM_CAMPAIGN_ARM: "n-dist"
+    VLM_CAMPAIGN_SEED: "42"
+    VLM_PREPARE_WAIT_SECONDS: "7200"
+    VLM_SCRATCH: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed
+    VLM_WANDB_MODE: online
+    WANDB_MODE: online

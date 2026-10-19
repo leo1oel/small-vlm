@@ -1,0 +1,17 @@
+{
+  "api_workers": 8,
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "controller_sha256": "dbb0235493239827aea4343fb1ca9bf7bd35b12abe26dc40e48d11a9cf7161c1",
+  "count": 1,
+  "invoked_epoch": 1792240812.635628,
+  "judge_passes": 3,
+  "launch_commit": "8e1cb09062077d0e069e2a85b76163dc0d054277",
+  "limit": null,
+  "no_auto_retry": true,
+  "shape": {
+    "cpus": 2,
+    "gpus": 0,
+    "memory_mib": 8192,
+    "workers": 1
+  }
+}

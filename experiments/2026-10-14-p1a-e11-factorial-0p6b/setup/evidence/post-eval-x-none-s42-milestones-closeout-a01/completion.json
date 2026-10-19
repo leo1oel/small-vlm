@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-16T23:36:11.857684+00:00",
+  "exit_code": 0,
+  "gpu_reruns": 0,
+  "judge_calls": 0,
+  "phase": "completed",
+  "status": "passed",
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000
+  ],
+  "verification_sha256": "4ecca7876d58f802a24c3e77d1ebacf19a6895fa25363ec55b556858936904eb"
+}

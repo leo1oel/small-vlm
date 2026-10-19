@@ -30,8 +30,9 @@ def build(monkeypatch):
         )
 
     monkeypatch.setattr(ArmCVisionEncoder, "from_stage1_checkpoint", tower)
+    monkeypatch.setattr(ArmCVisionEncoder, "from_qwen_init", tower)
 
-    def make(shared=False, deep=False):
+    def make(shared=False, deep=False, init="stage1"):
         cls, config_cls = get_dynamic_vlm("Qwen/Qwen3-0.6B")
         kwargs = _tiny_vlm_config_kwargs()
         kwargs.update(dims)
@@ -44,7 +45,10 @@ def build(monkeypatch):
         )
         kwargs["vision_config"].update(
             hf_name="test-arm-e",
-            armc_checkpoint="fake",
+            # X-dist reads a Stage-1 checkpoint, X-none builds the untrained tower.
+            armc_checkpoint="fake" if init == "stage1" else None,
+            armc_init=None if init == "stage1" else "qwen",
+            armc_init_source=None if init == "stage1" else "Qwen/Qwen3-0.6B",
             hidden_size=16,
             output_layer=-1,
             use_all_tokens=True,
@@ -100,6 +104,32 @@ def test_shared_ffn_preserves_logits_and_sums_both_gradient_paths(build):
             visual.mlp.parameters(), text.mlp.parameters(), tied.mlp.parameters(), strict=True
         ):
             torch.testing.assert_close(sp.grad, vp.grad + tp.grad, atol=2e-6, rtol=2e-4)
+
+
+@pytest.mark.parametrize("init", ["stage1", "qwen"])
+def test_shared_ffn_tower_holds_no_ffn_of_its_own(build, init):
+    """E1.1 X-dist / X-none: the tower runs the reader's FFN modules, not copies of them,
+    so its trainable parameters are the visual-specific ones the native arms add."""
+    base, shared = build(init=init), build(shared=True, init=init)
+    tower_layers = shared.model.vision_model.student.model.layers
+    for visual, text in zip(tower_layers, shared.model.layers, strict=True):
+        assert visual.mlp.target[0] is text.mlp
+    assert not [n for n, _ in shared.model.vision_model.named_parameters() if ".mlp." in n]
+    assert not [
+        k for k in shared.state_dict() if k.startswith("model.vision_model.") and ".mlp." in k
+    ]
+    tower_ffn = sum(
+        p.numel()
+        for layer in base.model.vision_model.student.model.layers
+        for p in layer.mlp.parameters()
+    )
+    assert tower_ffn > 0
+    assert sum(p.numel() for p in shared.parameters()) == (
+        sum(p.numel() for p in base.parameters()) - tower_ffn
+    )
+    # Every other tower parameter (visual Q/K/V/O, norms, stem, readout) stays the tower's own.
+    lm = {id(p) for p in shared.model.layers.parameters()}
+    assert not lm & {id(p) for p in shared.model.vision_model.parameters()}
 
 
 def test_dummy_is_addition_of_original_projected_rows_not_replacement(build):

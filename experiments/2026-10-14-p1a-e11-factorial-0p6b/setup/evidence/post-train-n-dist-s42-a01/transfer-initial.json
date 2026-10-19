@@ -1,0 +1,14 @@
+[
+  {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/closeout-n-dist-s42-a01/start.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-dist-s42-a01/closeout-start.json",
+    "sha256": "66116ca6dbcfd88c72e74a60f9d8243cc549c26267c8e51f1ca676e9d4bb5862",
+    "bytes": 612
+  },
+  {
+    "source": "/tmp/small-vlm-closeout-pr50-n-dist-s42-a01.invoked.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-dist-s42-a01/closeout-invoked.json",
+    "sha256": "7be5ecae2b4386641d5c6fcb31fed550478261dd0818c3d2b9056526a9d1202f",
+    "bytes": 139
+  }
+]

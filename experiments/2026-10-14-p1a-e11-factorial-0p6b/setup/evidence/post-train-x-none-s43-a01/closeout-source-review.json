@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "template": "closeout-n-none-s43-a01.py",
+  "changes": "arm/job/submission/completion identity and observation metadata only; algorithm and scientific guards unchanged",
+  "controller_sha256": "5e9cb43b0bc5e1396e626ec2bf5b5a923d55234dbad9af7f439015ea450a9275"
+}

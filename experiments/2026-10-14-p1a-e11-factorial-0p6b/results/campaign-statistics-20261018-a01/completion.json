@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "scope": "local statistics input decoding",
+  "error_class": "UnicodeDecodeError",
+  "cause": "original coco1000_rows uses path.read_text on collected gzip selected by _find",
+  "gpu_calls": 0,
+  "judge_calls": 0,
+  "core_changed": false,
+  "recovery": "hash-verified decompression to independent temporary inputs; unchanged original decide"
+}

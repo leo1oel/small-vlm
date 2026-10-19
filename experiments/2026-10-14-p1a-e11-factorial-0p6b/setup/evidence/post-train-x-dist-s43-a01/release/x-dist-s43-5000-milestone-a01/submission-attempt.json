@@ -1,0 +1,15 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "x-dist-s43-5000-milestone-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/manifests-tier-a-x-dist-s43-a01/x-dist-s43-5000-milestone-a01.yaml"
+  ],
+  "launch_commit": "16f654894c5d3df8e133bb6053e1398bd4b10559",
+  "manifest_sha256": "9f8b4cb1a4111a88a828fc82a893b4dee1334aa07b6f984f53ffbfe476dc359c",
+  "started_epoch": 1792193836.5406344,
+  "training_verification_sha256": "e57449fed547a9a2715b1ae173c4eda46dc18cabaebce89ed4e039df8b92671f"
+}

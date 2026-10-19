@@ -1,0 +1,84 @@
+{
+  "at": "2026-10-17T12:41:17.001785+00:00",
+  "jobs": [
+    {
+      "name": "x-dist-s42",
+      "job_id": "48cdcb96916d893c",
+      "at": "2026-10-17T12:41:09.952486+00:00",
+      "private_logs_read": false,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303758122"
+      },
+      "native_at": "2026-10-17T12:41:12.403601+00:00",
+      "files": [
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/judge-resume408-a01/x-dist-s42-judge-resume408-a01/submission-attempt.json",
+          "local_path": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/judge-resume408-20261017/public/judge-resume408-a01/x-dist-s42-judge-resume408-a01/submission-attempt.json",
+          "bytes": 605,
+          "sha256": "8cde4e12b64724243873a8893d06269834d6a2d502613c3bea0bcd4f0a687500"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/judge-resume408-a01/x-dist-s42-judge-resume408-a01/submission.json",
+          "local_path": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/judge-resume408-20261017/public/judge-resume408-a01/x-dist-s42-judge-resume408-a01/submission.json",
+          "bytes": 381,
+          "sha256": "83db0f9ad3ba1cf0b5f601d4c982f20accf7f59e53374536784cf96f1d66a266"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/judge-submit-x-dist-s42-resume408-a01/invoked.json",
+          "local_path": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/judge-resume408-20261017/public/judge-submit-x-dist-s42-resume408-a01/invoked.json",
+          "bytes": 445,
+          "sha256": "5876e916e41835e5f1710d9ae9211157c26a6fab9a1b44e7c51d115cfcfbf62c"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/judge-submit-x-dist-s42-resume408-a01/completion.json",
+          "local_path": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/judge-resume408-20261017/public/judge-submit-x-dist-s42-resume408-a01/completion.json",
+          "bytes": 524,
+          "sha256": "89f0bbab92fe3a6d5fc64459ff9ef6bc04701fedfd5956d2edde729d7c1f891c"
+        }
+      ]
+    },
+    {
+      "name": "n-dist-s42",
+      "job_id": "2a6054d472041997",
+      "at": "2026-10-17T12:41:19.438175+00:00",
+      "private_logs_read": false,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303758129"
+      },
+      "native_at": "2026-10-17T12:41:22.064475+00:00",
+      "files": [
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/judge-resume408-a01/n-dist-s42-judge-resume408-a01/submission-attempt.json",
+          "local_path": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/judge-resume408-20261017/public/judge-resume408-a01/n-dist-s42-judge-resume408-a01/submission-attempt.json",
+          "bytes": 606,
+          "sha256": "6b2b092a56e4b88dd779683a0315713050187c6b200c0df7905e7f8023ed3e13"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/judge-resume408-a01/n-dist-s42-judge-resume408-a01/submission.json",
+          "local_path": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/judge-resume408-20261017/public/judge-resume408-a01/n-dist-s42-judge-resume408-a01/submission.json",
+          "bytes": 380,
+          "sha256": "9ea713bfe08a3ebfce98d3de1c8668354e708ede69b272a3590f7b5df092d6e9"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/judge-submit-n-dist-s42-resume408-a01/invoked.json",
+          "local_path": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/judge-resume408-20261017/public/judge-submit-n-dist-s42-resume408-a01/invoked.json",
+          "bytes": 444,
+          "sha256": "590a98704326a6822917aea2acac2abc77430694448db0361f6bd7e9b0eff26c"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/judge-submit-n-dist-s42-resume408-a01/completion.json",
+          "local_path": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/judge-resume408-20261017/public/judge-submit-n-dist-s42-resume408-a01/completion.json",
+          "bytes": 523,
+          "sha256": "374913dad521b5eb4352adfca7560d19b48dba494df2080baaec0526a2bd2445"
+        }
+      ]
+    }
+  ],
+  "all_submission_controllers_consumed": true,
+  "automation": "PAUSED",
+  "native_query_scope": "only these newly submitted active recovery jobs"
+}
