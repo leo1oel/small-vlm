@@ -34,7 +34,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Both step-0 builds and 4 of 32 probes passed. The remaining 28 probes are queued inside one dedicated 8-H100 allocation shared with SMA-23 (native queued at 08:51 UTC). The earlier CVLA loan was withdrawn before execution; no training in this experiment."
+  progress: "All 32 probe computations passed (28 new on the dedicated eight-GPU resident plus 4 reused). Original per-worker completion and probe-verification receipts are retained. Full result collection, paired bootstrap statistics and scientific interpretation remain pending; this is not results-ready yet."
   eta:
   setup:
     Kind: analysis of existing checkpoints, no training
@@ -183,3 +183,9 @@ At the user's latest instruction, submitted one independent native eight-H100 re
 The old CVLA logical batch was held and withdrawn before invocation, with a STOP fence retained. No CVLA native job was cancelled and its capacity configuration was unchanged. The approved source heads, science settings and all five full-smoke gates remain unchanged; formal evaluation still awaits the original scope decision. Recurring automation remains paused.
 
 [Resource plan and operating notes](setup/dedicated-single8-a01/README.md), [submission receipt](setup/dedicated-single8-a01/submission.json), [native queue observation](setup/dedicated-single8-a01/initial-native-observation.json), [loan withdrawal](setup/dedicated-single8-a01/loan-withdrawal.json), and [nine passing adapter checks](setup/dedicated-single8-a01/validation.json).
+
+### 2026-10-19 11:37 UTC — all probe computations passed; analysis pending
+
+All remaining 28 probes completed successfully by 10:18 UTC on the shared eight-GPU resident. Combined with the four previously verified probes, all 32 approved computations are complete. The original worker receipts report exit 0, the approved head, 5,000 training images and 5,000 validation images. These small public receipts were transferred with per-file SHA256 checks; full output collection and the specified paired bootstrap analysis have not yet been performed, so no scientific outcome or results-ready claim is made.
+
+The resident has moved to PR73's first smoke input-staging phase. Its low-utilization alarm was investigated read-only; no probe was rerun. [Completion receipts and transfer manifest](setup/evidence/resident-low-util-20261019T1137Z/transfer-manifest.json), [diagnosis](setup/evidence/resident-low-util-20261019T1137Z/diagnosis.json).
