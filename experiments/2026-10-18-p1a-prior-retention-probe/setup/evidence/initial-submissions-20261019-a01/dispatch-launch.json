@@ -1,0 +1,53 @@
+{
+  "at": "2026-10-19T06:58:18.185394+00:00",
+  "pid": 367470,
+  "source_sha256": "ad1804a143f3961f2be4352a56290b9e1282622e847ac5bbe9c3941ccb08583f",
+  "plan_sha256": "2d844343227b48bd47afedc774e8da11be0b330a2e6e7d86cc16d05c2fe6e079",
+  "one_shot": true,
+  "wait_seconds": 86400,
+  "invoked.json": {
+    "at": "2026-10-19T06:58:18.385735+00:00",
+    "plan_sha256": "2d844343227b48bd47afedc774e8da11be0b330a2e6e7d86cc16d05c2fe6e079",
+    "names": [
+      "probe-n-dist-step0-a01",
+      "probe-x-dist-step0-a01",
+      "probe-n-dist-s42-1000-a01",
+      "probe-n-dist-s42-2500-a01",
+      "probe-n-dist-s42-5000-a01",
+      "probe-n-dist-s42-10000-a01",
+      "probe-n-dist-s42-22667-a01",
+      "probe-n-dist-s43-1000-a01",
+      "probe-n-dist-s43-2500-a01",
+      "probe-n-dist-s43-5000-a01",
+      "probe-n-dist-s43-10000-a01",
+      "probe-n-dist-s43-22667-a01",
+      "probe-x-dist-s42-1000-a01",
+      "probe-x-dist-s42-2500-a01",
+      "probe-x-dist-s42-5000-a01",
+      "probe-x-dist-s42-10000-a01",
+      "probe-x-dist-s42-22667-a01",
+      "probe-x-dist-s43-1000-a01",
+      "probe-x-dist-s43-2500-a01",
+      "probe-x-dist-s43-5000-a01",
+      "probe-x-dist-s43-10000-a01",
+      "probe-x-dist-s43-22667-a01",
+      "probe-n-none-s42-1000-a01",
+      "probe-n-none-s42-2500-a01",
+      "probe-n-none-s42-5000-a01",
+      "probe-n-none-s42-10000-a01",
+      "probe-n-none-s42-22667-a01",
+      "probe-x-none-s42-1000-a01",
+      "probe-x-none-s42-2500-a01",
+      "probe-x-none-s42-5000-a01",
+      "probe-x-none-s42-10000-a01",
+      "probe-x-none-s42-22667-a01"
+    ],
+    "parents": [
+      "init-n-dist-s42-a01",
+      "init-x-dist-s42-a01"
+    ],
+    "pid": 367470,
+    "new_jobs_only": true,
+    "automatic_retries": 0
+  }
+}

@@ -35,7 +35,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: Two step-0 builds submitted (Merlin staging); ImageNet-100 fetching; 0 of 32 probes submitted. A finite one-shot release will submit exactly 32 probes after the input and build gates pass.
+  progress: Inputs verified; two step-0 builds running with worker preflight passed on both; 0 of 32 probes submitted. The active one-shot release submits exactly 32 probes after both builds pass.
   eta:
   setup:
     Kind: analysis of existing checkpoints, no training
@@ -161,3 +161,5 @@ Filled at the results stage.
 
 - Submitted 2 step-0 builds once. These are preparation, not completed scientific runs. [Submission receipts and initial native observation](setup/evidence/initial-submissions-20261019-a01/) record the actual IDs and time.
 - [Finite release controller](setup/dispatch_a01.py) and [fixed plan](setup/dispatch-plan-a01.json) wait up to 24 hours for the named predecessor receipts, submit the exact approved job set once, and exit. Any failed gate, STOP marker, changed input or ambiguous submission stops release; no automatic experiment retry. The paused recurring automation remains paused.
+
+- 2026-10-19 06:59 UTC: both input fetches completed successfully. The two step-0 workers and the first eight-GPU smoke worker passed the actual worker preflight. [Public worker/input evidence](setup/evidence/status-20261019T065938Z/) and [one-shot release launch receipt](setup/evidence/initial-submissions-20261019-a01/dispatch-launch.json) are retained; no terminal predecessor is resubmitted.
