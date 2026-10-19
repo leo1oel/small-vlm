@@ -32,7 +32,7 @@ tldr:
   answer:
   meaning:
   needs_decision: "Before evaluation: the spec lists the legacy COCO/ReCap/CAPEval suite, while the approved eval_tier_a code also runs likelihood, geometry and centroid probes. Confirm whether those extra probes belong to this run; no extra evaluation is scheduled yet."
-  progress: "One dedicated 8-H100 allocation shared with SMA-55 is queued (08:51 UTC). 0 of 5 full smokes passed and 0 of 5 formal runs started. All five complete smokes gate sequential formal training; the earlier CVLA loan was withdrawn before execution."
+  progress: "Dedicated eight-H100 resident is running on n124-254-023. First smoke is staging the complete training corpus: 492/575 GB at 11:37 UTC (85.5%, still advancing); 0/5 full smokes and 0/5 formal runs completed. Low-utilization alerts are active; possible platform termination from about 12:01 UTC is an estimate, not a confirmed deadline."
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
     Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
@@ -263,3 +263,11 @@ At the user's latest instruction, submitted one independent native eight-H100 re
 The old CVLA logical batch was held and withdrawn before invocation, with a STOP fence retained. No CVLA native job was cancelled and its capacity configuration was unchanged. The approved source heads, science settings and all five full-smoke gates remain unchanged; formal evaluation still awaits the original scope decision. Recurring automation remains paused.
 
 [Resource plan and operating notes](setup/dedicated-single8-a01/README.md), [submission receipt](setup/dedicated-single8-a01/submission.json), [native queue observation](setup/dedicated-single8-a01/initial-native-observation.json), [loan withdrawal](setup/dedicated-single8-a01/loan-withdrawal.json), and [nine passing adapter checks](setup/dedicated-single8-a01/validation.json).
+
+### 2026-10-19 11:37 UTC — low-utilization alert during input staging
+
+The resident is running on `n124-254-023`, with a fresh busy heartbeat. PR72's 32 probe computations have completed. PR73's first smoke passed filesystem/CUDA preflight, hardware checks and input identity, and entered full ReCap staging at 10:36 UTC. The original public staging log advanced from 472 GB to 492 GB between the two observations; 1,924/2,116 files and 85.5% of 575 GB were copied and verified at the latest sample. At the recent 130 MiB/s rate, copying alone would need roughly ten more minutes; this is an estimate, not a training-start guarantee. No training phase or full-smoke completion is recorded yet.
+
+The forwarded alerts report two-hour SM 1.3% at 19:01 Singapore and GPU utilization 1.7% at 19:03, with possible termination from about 20:01/20:03 if the low-utilization condition persists. Current CPU/I/O staging explains low GPU demand in this phase; it does not establish the cause of every sample in those averages. Public logs show continued progress, not a confirmed hang. Direct worker SSH denied authentication, so no new instantaneous GPU sample was obtained. No private logs, restarts, submissions, protocol changes, artificial GPU load or alarm suppression were used. The allocation remains eight GPUs and recurring automation remains paused.
+
+[Original public staging log](setup/evidence/resident-low-util-20261019T1137Z/pr73/dataset-stage.log), [phase/preflight and probe receipts](setup/evidence/resident-low-util-20261019T1137Z/transfer-manifest.json), [diagnosis and limits](setup/evidence/resident-low-util-20261019T1137Z/diagnosis.json). Existing complete-smoke and evaluation-scope gates remain in force.
