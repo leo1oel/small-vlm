@@ -154,6 +154,7 @@ Filled at the results stage.
 - 2026-10-18: proposed by firstmate from SMA-55, with the code and data prerequisites in the PR that adds the tower layers to the centroid probe; smoke on Tillicum as above.
 
 - 2026-10-19: runner seed verified the firstmate approval and `exp:approved`, recorded the exact approved head as `commit`, and prepared a separate immutable Merlin checkout at that head. New inputs are being fetched through the approved fetcher; native worker filesystem and GPU checks gate all computation. Existing experiment branches and jobs are unchanged.
+
 - 2026-10-19: corrected the stale private-FFN sentence to match the approved config and the GitHub-synced SMA-55 design (comment 6254326254). No model, checkpoint, arm, seed or probe setting changed.
 
 ### 2026-10-19 — first Merlin submissions
