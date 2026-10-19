@@ -23,11 +23,7 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 5 jobs x 8 GPUs x 2.5-4 h, about 115-150 GPU-h for training (one seed), plus tier-A evaluation (about 25 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "9704e07c25721d4c", "arm": "smoke-n-dist-s42-a01", "kind": "smoke"}
-  - {"id": "0c033f36a4d07e85", "arm": "smoke-n-none-s42-a01", "kind": "smoke"}
-  - {"id": "5867e1baf6fb4d50", "arm": "smoke-x-dist-s42-a01", "kind": "smoke"}
-  - {"id": "7e46876e9d9f930e", "arm": "smoke-x-none-s42-a01", "kind": "smoke"}
-  - {"id": "7960df3fce1ed2ed", "arm": "smoke-x-sig-s42-a01", "kind": "smoke"}
+  - {"id": "resident:small-vlm-one8-20261019-a01--00", "kind": "resident-batch", "backend": "resident_pool", "gpu_cap": 8}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,7 +32,7 @@ tldr:
   answer:
   meaning:
   needs_decision: "Before evaluation: the spec lists the legacy COCO/ReCap/CAPEval suite, while the approved eval_tier_a code also runs likelihood, geometry and centroid probes. Confirm whether those extra probes belong to this run; no extra evaluation is scheduled yet."
-  progress: Five eight-GPU launch smokes submitted; the first worker passed filesystem and GPU preflight, four await worker start receipts; 0 of 5 formal runs submitted. The active one-shot release submits the five formal runs only after all full smokes pass.
+  progress: "Consolidating to one existing 8-H100 resident slot shared with SMA-55. Five independent smoke allocations withdrawn before training (three stopped during data staging, two never started); 0 of 5 full smokes passed and 0 of 5 formal runs started. One held logical batch is queued; all five complete smokes still gate sequential formal training."
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
     Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
@@ -45,7 +41,7 @@ tldr:
     LR schedule: 2e-5 everywhere, 3% warmup, cosine to 0
     Seeds: one (42) per arm, the design report's Phase 1b plan; noise from the 0.6B seed pairs
     Evaluation: COCO-1000 caption-token NLL and image gaps, ReCap-256 image gaps, CAPEval at 2048 tokens with 3 judge passes
-    Compute: seed's merlin cluster, five 8-GPU H100 jobs in parallel, about 115-150 GPU-h for training
+    Compute: "One existing 8-H100 resident slot shared with SMA-55; five formal runs sequential, same 8-GPU batch and single seed. No new Merlin GPU allocation."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -247,3 +243,15 @@ Filled at the results stage.
 - Full smoke means four optimizer steps on eight GPUs, four COCO scores, four greedy MATH captions (cap 1024), and one four-image judge pass. The original entrypoints at the approved SHA perform every scientific step. Formal evaluation waits for the scope clarification in `tldr.needs_decision`.
 
 - 2026-10-19 06:59 UTC: both input fetches completed successfully. The two step-0 workers and the first eight-GPU smoke worker passed the actual worker preflight. [Public worker/input evidence](setup/evidence/status-20261019T065938Z/) and [one-shot release launch receipt](setup/evidence/initial-submissions-20261019-a01/dispatch-launch.json) are retained; no terminal predecessor is resubmitted.
+
+### 2026-10-19 — user-directed single-node consolidation
+
+The user replaced parallel native allocations with a shared cap of one existing 8-H100 slot in the CVLA resident pool. The pool remains capped at 128 GPUs; this is a temporary loan from that pool, with no added capacity and no preemption of running CVLA work. One logical batch is queued behind a drain gate. It is not a new Merlin job and has no native job ID. The paused chat automation remains paused.
+
+Exactly 28 queued PR72 probes and five PR73 smoke allocations were withdrawn. The three allocated smokes stopped during dataset staging, before any training phase or output directory; their platform `failed` states reflect the intentional STOP. The other 30 were killed while queued. All original records and data are retained. Two completed step-0 builds and two completed probes are reused. Two in-progress probes finish before the batch becomes eligible, so the old and new resource paths cannot overlap.
+
+The batch runs the remaining 28 single-GPU probes in waves of at most eight, then five full eight-GPU smokes sequentially. Only after every original full-smoke check passes (4 training steps, four-image scoring/captions, one judge pass) may the five approved formal runs execute, each on all eight GPUs and one at a time. Scientific launcher bodies and configuration fields are unchanged, and both approved source commits remain frozen. Any failure stops further waves or training for review; there are no automatic retries or extra seeds/runs. Formal evaluation and scientific reporting remain separate pending work; the open evaluation-scope decision is unchanged.
+
+Evidence and reproducible adapter: [plan](setup/resident-single8-a01/plan.json), [withdrawal receipts](setup/resident-single8-a01/withdrawal.json), [validation](setup/resident-single8-a01/validation.json), [batch source](setup/resident-single8-a01/batch.py), [drain gate](setup/resident-single8-a01/handoff.py). Nine CPU-only adapter tests passed, including unchanged scientific AST/configuration, exclusive device/CPU partitions, reuse hash checks, and full-smoke gating. Actual execution still requires the worker's original filesystem and CUDA preflights.
+
+Remote control: `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/`. Logical task: `small-vlm-one8-20261019-a01--00`. Original native submissions and their terminal receipts are historical evidence, not runnable controllers or new work.
