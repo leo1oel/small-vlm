@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "files": {
+    "captions/capeval-captions.json.gz": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-sig-s43/capeval-captions.json",
+      "original": {
+        "bytes": 1429952,
+        "sha256": "e85d53644b5e0b3bcddf588fd63f7881e1ac5b7080986a5ec369556052586711"
+      },
+      "bytes": 337411,
+      "sha256": "88ff6f23ac57cc20363e05ba6de62cd464fb2f64361e324c789e1b68ed785204",
+      "local_copy": "/tmp/small-vlm-pr50-retained-captions-20261017T0210Z/x-sig-s43/captions/capeval-captions.json.gz",
+      "retained_outside_git": true
+    }
+  },
+  "NAS_originals_retained": true,
+  "caption_reruns": 0,
+  "judge_calls": 0
+}

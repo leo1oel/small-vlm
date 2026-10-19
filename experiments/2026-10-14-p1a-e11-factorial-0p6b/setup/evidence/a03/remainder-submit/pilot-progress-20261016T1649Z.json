@@ -1,0 +1,25 @@
+{
+  "observed_at_utc": "2026-10-16T16:49:09.381981+00:00",
+  "job_id": "69f17e0385cc6aec",
+  "training_log_last_progress": [
+    "2567"
+  ],
+  "checkpoint_markers": [
+    {
+      "name": "checkpoint-1000",
+      "global_step": 1000,
+      "world_size": 4
+    },
+    {
+      "name": "checkpoint-2000",
+      "global_step": 2000,
+      "world_size": 4
+    },
+    {
+      "name": "checkpoint-2500",
+      "global_step": 2500,
+      "world_size": 4
+    }
+  ],
+  "completion_exists": false
+}

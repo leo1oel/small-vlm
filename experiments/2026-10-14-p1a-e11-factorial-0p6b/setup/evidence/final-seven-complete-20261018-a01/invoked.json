@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-18T08:47:18.401844+00:00",
+  "controller_sha256": "7378803bcc8e83be66988a306610bbc8deca41b04c94e796f8bd5b28045e5349",
+  "input_plan_sha256": "dafa1718cc32a345fe69e9c9d2808729e0cad26159ce104995402e3e8b926f65",
+  "runs": [
+    "x-dist-s42",
+    "n-dist-s42",
+    "x-none-s42",
+    "x-sig-s42",
+    "x-dist-s43",
+    "x-none-s43",
+    "x-sig-s43"
+  ],
+  "gpu_calls": 0,
+  "judge_calls": 0
+}

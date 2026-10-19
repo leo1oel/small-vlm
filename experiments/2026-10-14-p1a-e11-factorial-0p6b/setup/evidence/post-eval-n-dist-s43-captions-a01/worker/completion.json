@@ -1,0 +1,18 @@
+{
+  "artifact_sha256": {
+    "hardware.json": "afeacd92e0bb3ad2d6225b2a439fc952b9610cbc891314cf32e0efc353ad9ca3",
+    "inputs.json": "b3e8b28ac484f99bfa0f6a396a0fe45b11ff8d8a91d83f7350b4effc516048bb",
+    "outputs.json": "430befb605c3b7508f707cc3c41751afa3a4c2418647aaaf8e6dda75632d781d",
+    "runtime.json": "e59678deb647674ee153afae9551a42319ac43678a9f2194411923e378c16402",
+    "start.json": "f7e9405bc5216b96a0973ca25292cc1cd04b1e8e039179f2add1b9d8a5f36bab"
+  },
+  "child_exit_code": 0,
+  "ended_epoch": 1792197770.651877,
+  "error_class": null,
+  "exit_code": 0,
+  "job_id": "7431a1e520225885",
+  "part": "captions",
+  "phase": "completed",
+  "status": "passed",
+  "step": 22667
+}

@@ -1,0 +1,86 @@
+{
+  "at": "2026-10-18T08:55:29.823801+00:00",
+  "rows": [
+    {
+      "id": "bef5b8a753ea8acb",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/x-dist-s42",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/bef5b8a753ea8acb",
+      "renamed": true
+    },
+    {
+      "id": "aa3da62e696d5ce4",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/x-none-s42",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/aa3da62e696d5ce4",
+      "renamed": true
+    },
+    {
+      "id": "eab720fd23202d25",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/x-dist-s43",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/eab720fd23202d25",
+      "renamed": true
+    },
+    {
+      "id": "17d1236fb4c438bf",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/x-none-s43",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/17d1236fb4c438bf",
+      "renamed": true
+    },
+    {
+      "id": "fdf6c5c48a153c7d",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/n-dist-s42",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/fdf6c5c48a153c7d",
+      "renamed": true
+    },
+    {
+      "id": "b53b3302a4c032e9",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/n-dist-s43",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b53b3302a4c032e9",
+      "renamed": true
+    },
+    {
+      "id": "8d882d84f4563406",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/x-sig-s42",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8d882d84f4563406",
+      "renamed": true
+    },
+    {
+      "id": "8ca4ae4b0558e170",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/n-none-s43",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8ca4ae4b0558e170",
+      "renamed": true
+    },
+    {
+      "id": "c7debd5dba4a5b74",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/n-none-s42",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/c7debd5dba4a5b74",
+      "renamed": true
+    },
+    {
+      "id": "135380642aa4f5c3",
+      "name": "2026-10-14-p1a-e11-factorial-0p6b/x-sig-s43",
+      "group": "2026-10-14-p1a-e11-factorial-0p6b",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/135380642aa4f5c3",
+      "renamed": true
+    }
+  ],
+  "new_uploads": 0
+}

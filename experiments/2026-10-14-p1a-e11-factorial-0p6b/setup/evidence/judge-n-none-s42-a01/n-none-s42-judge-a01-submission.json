@@ -1,0 +1,10 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "n-none-s42-judge-a01",
+  "exit_code": 0,
+  "job_id": "7266baea60d316a1",
+  "launch_commit": "7e82e6b9ea4011c9ac00497128ce3fc46a72a746",
+  "manifest_sha256": "2edac9432e3315dd2b542a9374bcf8201c37d056ef4249b06f545fff347ce607",
+  "status": "submitted",
+  "submitted_epoch": 1792198406.8191164
+}

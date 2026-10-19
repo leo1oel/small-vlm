@@ -1,0 +1,10 @@
+{"phase": "clone", "status": "started", "at_epoch": 1792190192.0143912}
+{"phase": "clone", "status": "completed", "seconds": 2.9255640506744385}
+{"phase": "checkout", "status": "started", "at_epoch": 1792190194.9593132}
+{"phase": "checkout", "status": "completed", "seconds": 15.89553952217102}
+{"phase": "training-verification", "status": "passed", "sha256": "99742aaf59255fa03fd7065be4df7f3d2ac55a929c7aefef421f0bfcfcb30cdd", "files": 45, "bytes": 20299357619}
+{"phase": "collect", "status": "started", "at_epoch": 1792191814.0543687}
+{"phase": "collect", "status": "completed", "seconds": 10.740839004516602}
+{"phase": "return", "status": "started", "at_epoch": 1792191831.3805816}
+{"phase": "return", "status": "completed", "seconds": 3369.2992265224457}
+{"status": "passed", "completion_sha256": "15324de253763fc8b34ff67f6fae6e88c18f59298ebfa054b7123ba22e9e5e21"}

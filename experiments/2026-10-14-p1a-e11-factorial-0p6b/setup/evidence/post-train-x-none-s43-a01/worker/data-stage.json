@@ -1,0 +1,30 @@
+{
+  "buffer_bytes": 4194304,
+  "copy_seconds": 4759.482020310001,
+  "data_files_sha256": "5cfd3354de5501f6fc5b2f9235943c1e08f65ba6d2d3a612566f28b77bceebf2",
+  "destination": "/tmp/small-vlm-seed-data/encoder-recap-clean-v1",
+  "download_completion_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1/download-completion.json",
+  "download_completion_sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694",
+  "file_count": 2116,
+  "files_sha256": "5cfd3354de5501f6fc5b2f9235943c1e08f65ba6d2d3a612566f28b77bceebf2",
+  "filesystem": {
+    "fstype": "overlay",
+    "source": "overlay",
+    "target": "/"
+  },
+  "free_bytes_after": 1304302112768,
+  "free_bytes_before": 2464958472192,
+  "host": "n124-253-191",
+  "job_id": "8bd64fd6ed448c7a",
+  "parallel_files": 16,
+  "pipeline_state_sha256": "ba2c1ae6703e8a379366546592e9de9acfef56c2e62c0c0e05df833fb7bc31f3",
+  "reserve_bytes": 34359738368,
+  "reused_verified_local_copy": false,
+  "samples": 7046382,
+  "schema": "small-vlm-local-dataset/v1",
+  "shards": 705,
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/datasets/encoder-recap-clean-v1",
+  "stage_seconds": 4759.586483414001,
+  "status": "verified",
+  "total_bytes": 575135408302
+}

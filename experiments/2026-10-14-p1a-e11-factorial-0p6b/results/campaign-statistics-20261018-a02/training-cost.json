@@ -1,0 +1,126 @@
+{
+  "at": "2026-10-18T08:56:45.866343+00:00",
+  "rows": [
+    {
+      "name": "n-none-s42",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-none-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s42/train/trainer_state.json.gz",
+      "root_state_sha256": "cfc8cf28ac51e47f68ce4c6d46fe240c07d33fe51b118e22a506b3333befc3c1",
+      "trainable_parameters": 772998144,
+      "global_step": 22667,
+      "input_tokens_seen": 783757445,
+      "total_flos_logged_proxy": 3.4080730289390223e+18,
+      "train_runtime_seconds": 11292.8097,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "n-none-s43",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-none-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s43/train/trainer_state.json.gz",
+      "root_state_sha256": "a4ecaf80587bcd3ca3ff9dce1d77be5c74e9d7bdb096fc80be3e72c4ffe00393",
+      "trainable_parameters": 772998144,
+      "global_step": 22667,
+      "input_tokens_seen": 783823235,
+      "total_flos_logged_proxy": 3.4078251816520253e+18,
+      "train_runtime_seconds": 11292.311,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "n-dist-s42",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/train/trainer_state.json.gz",
+      "root_state_sha256": "ab3a36abd02a16bcbfd47d35ace99196816446dcced4ed911e30478f95fc2c8a",
+      "trainable_parameters": 772998144,
+      "global_step": 22667,
+      "input_tokens_seen": 783757445,
+      "total_flos_logged_proxy": 3.4080730289390223e+18,
+      "train_runtime_seconds": 11020.7114,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "n-dist-s43",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/n-dist/0.6b/s43/cosine/trainer_state.json",
+      "root_state_sha256": "9c51ce4ee826adb8242c6132b0b723f2b34e0081bd7423e61208780219e394cc",
+      "trainable_parameters": 772998144,
+      "global_step": 22667,
+      "input_tokens_seen": 783823235,
+      "total_flos_logged_proxy": 3.4078251816520253e+18,
+      "train_runtime_seconds": 11412.1367,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "x-none-s42",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-none-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42/train/trainer_state.json.gz",
+      "root_state_sha256": "e4e425c2dc2967c0d7f28b6e3d1bd2b61c130072a939ad027f10a2ace29fce58",
+      "trainable_parameters": 776474752,
+      "global_step": 22667,
+      "input_tokens_seen": 783757445,
+      "total_flos_logged_proxy": 4.399653442717483e+18,
+      "train_runtime_seconds": 17525.3248,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "x-none-s43",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-none-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43/train/trainer_state.json.gz",
+      "root_state_sha256": "fbb995751dbd50bf07366b765c17bad2c3be6a849bc4c6c749c9e8a23445875a",
+      "trainable_parameters": 776474752,
+      "global_step": 22667,
+      "input_tokens_seen": 783823235,
+      "total_flos_logged_proxy": 4.3993334837768356e+18,
+      "train_runtime_seconds": 17417.736,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "x-dist-s42",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-dist/0.6b/s42/cosine/trainer_state.json",
+      "root_state_sha256": "f02a30016d99ad7e7a807471a8e0aac011d36985cea1823ae717325f1427378a",
+      "trainable_parameters": 776474752,
+      "global_step": 22667,
+      "input_tokens_seen": 783757445,
+      "total_flos_logged_proxy": 4.399653442717483e+18,
+      "train_runtime_seconds": 17567.6561,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "x-dist-s43",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/train/trainer_state.json.gz",
+      "root_state_sha256": "0e787d7ebca2d5ee22b294d859c74e73a15d7e967510f94b6bc5c4e99b76bdcc",
+      "trainable_parameters": 776474752,
+      "global_step": 22667,
+      "input_tokens_seen": 783823235,
+      "total_flos_logged_proxy": 4.3993334837768356e+18,
+      "train_runtime_seconds": 17702.8093,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "x-sig-s42",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/train/trainer_state.json.gz",
+      "root_state_sha256": "03abb9610ef86b74ef6b2ac83f23421baeb596f514d9581dc6f57fc44efd5881",
+      "trainable_parameters": 1010929904,
+      "global_step": 22667,
+      "input_tokens_seen": 783757445,
+      "total_flos_logged_proxy": 4.719804751208776e+18,
+      "train_runtime_seconds": 13954.491,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    },
+    {
+      "name": "x-sig-s43",
+      "root_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-sig-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/train/trainer_state.json.gz",
+      "root_state_sha256": "2491215e10d31d9c09d37803bef08a72a926c49bb01940431c376afca57e08b8",
+      "trainable_parameters": 1010929904,
+      "global_step": 22667,
+      "input_tokens_seen": 783823235,
+      "total_flos_logged_proxy": 4.719461507874685e+18,
+      "train_runtime_seconds": 13676.0666,
+      "decoder_only_flops": null,
+      "separate_decoder_total_measurement_available": false
+    }
+  ],
+  "flops_caveat": "Original trainer total_flos is 6 * token count * model.num_parameters(exclude_embeddings); it is a proxy, not a measured decomposition of decoder and tower. Separate decoder and total FLOPs were not instrumented; no new profiling run was launched."
+}

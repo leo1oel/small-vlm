@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-18T08:41:55.343180+00:00",
+  "status": "passed",
+  "runs": [
+    {
+      "name": "x-dist-s42",
+      "job_id": "48cdcb96916d893c",
+      "status": "passed",
+      "passes": 3,
+      "images_per_pass": 300,
+      "items_per_pass": 14965,
+      "ended_epoch": 1792241398.678066,
+      "preservation": {
+        "completed_passes_byte_identical": true,
+        "new_images": 1,
+        "old_rows_byte_prefix_preserved": true,
+        "original_files_unchanged": true
+      }
+    },
+    {
+      "name": "n-dist-s42",
+      "job_id": "2a6054d472041997",
+      "status": "passed",
+      "passes": 3,
+      "images_per_pass": 300,
+      "items_per_pass": 14965,
+      "ended_epoch": 1792242539.3898778,
+      "preservation": {
+        "completed_passes_byte_identical": true,
+        "new_images": 601,
+        "old_rows_byte_prefix_preserved": true,
+        "original_files_unchanged": true
+      }
+    }
+  ],
+  "files": 56,
+  "raw_bytes": 71947819,
+  "stored_bytes": 10793789,
+  "native_queries": 0,
+  "private_reads": 0,
+  "judge_calls": 0
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "mode": "read_only_source_and_manifest_validation",
+  "training_ready": false,
+  "launch_commit": "61e55bc11b5cec9928b2a84e896ac2fb8d5457d2",
+  "source_checkout_clean": true,
+  "bundle_sha256": "4c9a6272d2521ce998a49610d4d7de358d82b8b51cb03dab69e8e1b212fd6606",
+  "controller_sha256": "76b5a7ed0ebd4f5df025431f0e71ad78a709ef1ca37aa976fff0ebc6e3ddd0df",
+  "pid": 810163,
+  "controller_invoked_once": true,
+  "gpu_submissions_at_invocation": 0
+}

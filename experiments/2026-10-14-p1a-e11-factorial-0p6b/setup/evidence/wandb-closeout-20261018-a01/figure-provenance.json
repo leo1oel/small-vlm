@@ -1,0 +1,8 @@
+{
+  "source": "online-observation.json",
+  "metric": "train/loss",
+  "samples_per_run": 2000,
+  "plot": "20-sample bin means; displayed y range omits early high loss; raw sampled history retained",
+  "path": "figures/formal-training-loss.png",
+  "sha256": "4cacbca30e2c43034226c0d474a9f9f4f1aed8d6386c02aa3e6eee0b36cb4599"
+}

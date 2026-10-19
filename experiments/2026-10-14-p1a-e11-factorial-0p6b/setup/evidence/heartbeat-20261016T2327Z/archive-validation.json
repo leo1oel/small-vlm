@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "transfer_files": 26,
+  "files": [
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/data-files.json.gz",
+      "bytes": 125037,
+      "sha256": "e7a9df79520861ace6a9744b962391e54341cb58f76151cd14e5e74c5776052b"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/data-stage.json",
+      "bytes": 1269,
+      "sha256": "d43ea8ea5a0bab3f200147ef38d106988ebdec4e5c6bb3533e916e4072384352"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/data-stage.log",
+      "bytes": 11013,
+      "sha256": "3d639cc7635b1161ba273c4cd003d50bdc080b1ce8df4b5a6a377f79d6428caf"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/data-verify.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/hardware.json",
+      "bytes": 1031,
+      "sha256": "709d6ae6ba874a478c5d9b718ed61bffc964aaec1dd2bd5afa1205c61f55a482"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/hardware.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/identity-trace.jsonl",
+      "bytes": 3466,
+      "sha256": "9f0cb0e96098a6bce9ee6cbf8f94c7eae22ad30f866cd038639535da0478059e"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/inputs.json",
+      "bytes": 564,
+      "sha256": "723037dbae0ffb65c5afd6f80a7096f77a34cfe537259a0ea47a5e8374e28d4b"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/inputs.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/release-gate.json",
+      "bytes": 182,
+      "sha256": "dd1f0e6ba05094d139b7b980eed215d68936e1819df2f7d15afeb461867f7cc3"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/runtime-stage.log",
+      "bytes": 3813,
+      "sha256": "f34e9be4ae29d092e0dc7324e12bffdd374cfe23e861440d60057d35ce1d7d58"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/runtime.json",
+      "bytes": 2307,
+      "sha256": "af11c91875058305a05c82cb4af4f9da57599bcc8798f546863b067445830b4f"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/start.json",
+      "bytes": 2521,
+      "sha256": "1156fb1d4c4581158c6ab73f11cfbe7912481b545e9eb1a45266efeac749cfc3"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/training.log.gz",
+      "bytes": 939014,
+      "sha256": "bd1fc0c5a0559bb13dffefa0819adb16b7f9addaa1f4c4004dacbda5c5cab6df"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/completion.json",
+      "bytes": 1750,
+      "sha256": "244f420e142d26f18ee8808b86b8be41740940e045975c7e51aa6ce62a946676"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/submission.json",
+      "bytes": 724,
+      "sha256": "42bd5438938e9333a76d826791868e4c512471c88a4b840fc3d0df6f08548b71"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-none-s42-a01/return-complete/completion.json",
+      "bytes": 2087,
+      "sha256": "0d44c6c6d83df929bc969cf28de868a64b8869d7079debf523d7452eaa0f859f"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-none-s42-a01/return-complete/return-verified.json",
+      "bytes": 178,
+      "sha256": "7b1b57c6582f98eada49b684cba6f3cf4bdb84829ed629e1a533b8d08521565e"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-none-s42-a01/return-complete/return.completed.json",
+      "bytes": 443,
+      "sha256": "2fb7f43921748bd65d0a11f5188d4bedc4fcfd4d247eca892853ab14560010f3"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s42/checkpoints.json",
+      "bytes": 15096,
+      "sha256": "c05ae356b831034cd4ebca8f91a8e7a0068cdc18ddea869a65d8ab0f1a86e614"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-none-s42-a01/return-complete/controller-final.log",
+      "bytes": 866,
+      "sha256": "d4208160a7e5908a3ee49c0ccb4614b85794bfdc539d503cdf496b4829a0c407"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-none-s43-a01/return-complete/completion.json",
+      "bytes": 2086,
+      "sha256": "dc67d220c128e1e6f7b1ccf3d2c7ea25e4e11e8427a58687cd4dc8e051e202a4"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-none-s43-a01/return-complete/return-verified.json",
+      "bytes": 178,
+      "sha256": "42f9eda823c1df9583d9e8068ab3c243be844cd766123ef18912301320f78ce4"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-none-s43-a01/return-complete/return.completed.json",
+      "bytes": 444,
+      "sha256": "849f238600f23110ecc5c562c6a66af8a2a2d57d71ea3e4fd3986807ed46d935"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s43/checkpoints.json",
+      "bytes": 15096,
+      "sha256": "7824300e4f2ae3d3ed1286252d144a252a6ae6f7347ec28c5874dae9d51cfa7f"
+    },
+    {
+      "path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-n-none-s43-a01/return-complete/controller-final.log",
+      "bytes": 868,
+      "sha256": "98f285fdf89a0079797cf02199ff0eda5bb67052c4ddf713b47524d0db1df2ed"
+    }
+  ],
+  "bytes_before_this_audit": 23046012,
+  "source_and_manifest_hashes": true,
+  "syntax_and_allowed_paths": true
+}

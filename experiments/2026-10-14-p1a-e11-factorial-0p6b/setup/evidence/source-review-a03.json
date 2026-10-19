@@ -1,0 +1,48 @@
+{
+  "schema": "small-vlm-pr50-source-review/v1",
+  "status": "reviewed_not_executed",
+  "reviewed_at_utc": "2026-10-16T14:04:12.738319+00:00",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "outside_allowed_paths": [],
+  "source_sha256": {
+    "native_campaign_a03.py": "505d60f04181cb234ec1cd4abb22bf103f521566a05e5fb6307432070190a915",
+    "merlin_campaign_a03.sh": "8a44539ff6b912415efd19411ab872bc4205e58b1bcf72063374cb71085e5949",
+    "launch_smoke_validation.py": "e3dee333786ba4a6996e61cea8d359b91af1bc7a4fd1277f401ab0e65ff8ddfd",
+    "runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "stage_local_dataset.py": "3c2da9c3fa646c30298a36829f5048fd345c200e376774ecf9e1ab960c735912",
+    "worker_precheck.py": "59609e43a0f508f83fb71f93cca022fb7ac18c02454918450fcce8ecc89832ed"
+  },
+  "manifest_sha256": {
+    "identity-smoke-x-dist-s42-a03.yaml": "40d30993a1701116fe68b5fb9244ee944c08292d7fe1e01bf0c3b2ebe25070d3",
+    "n-dist-s42-a03.yaml": "ce966325aa2cec42cf0983dfa1707367b405dabf1ce42ad89802113123297bd4",
+    "n-dist-s43-a03.yaml": "2cb077ad08e6c2d889762ca75bbaa8f1e00fb9f995862abc1e6221ad560383f3",
+    "n-none-s42-a03.yaml": "c8c8c7da4d1d14d957665858b11dfe16d3653f1da23b7f4c7371db0d5540a921",
+    "n-none-s43-a03.yaml": "9ecf9882163b735df747e53689f522a058363c2f1b7b0050057aa95ad2656225",
+    "x-dist-s43-a03.yaml": "551687dd9651871ec58d5b7fc7c04d05738103bb48919b9c47bdaf0f66df064d",
+    "x-none-s42-a03.yaml": "d7841e201fc21180c8e73be752d257c6027329a531927901d17d4d8462c8e830",
+    "x-none-s43-a03.yaml": "6eeee2c6d440f9e47d1cac68d90fcadae7bbb17bc3372c4fe7804d4298dab630",
+    "x-sig-s42-a03.yaml": "e96e4f6e2972291cfc74894382ee8247e09f282ff89d0464d92ccd0b041f362d",
+    "x-sig-s43-a03.yaml": "cf373ebf86068d361d051b9d62dea4db31a52cd0f7f639169ce7737161d9dfa4"
+  },
+  "unchanged_original_validation_functions": [
+    "digest",
+    "read",
+    "expected_captions",
+    "validate_eval",
+    "validate_judge"
+  ],
+  "guards": [
+    "global/experiment/attempt STOP",
+    "exclusive submit receipt; no retries",
+    "new approved core and runtime lock",
+    "per-worker hardware and complete local corpus",
+    "pilot actual four steps each arm plus original four-image eval/judge",
+    "fresh separate full output; same 22667 horizon and original launcher",
+    "job-local compiled/temp/stream caches",
+    "no old-source training or modification"
+  ],
+  "single_pilot_full_arm": "x-dist-s42",
+  "remainder_submission_rule": "actual pilot-ready with all evidence hashes; no allocations waiting for gates",
+  "change": "Only attempt/source paths and experiment-local plan serialization change: bounded atomic mkdir with owner token, no stale-lock removal; original campaign plan, trainer and validators unchanged.",
+  "plan_lock_validation_sha256": "509e45131e5e7a04bb92c14ab6524910b23bbfd18e1f8994a719fc78073a7aa7"
+}

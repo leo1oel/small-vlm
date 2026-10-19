@@ -1,0 +1,63 @@
+{
+  "schema": "small-vlm-operator-forwarded-alerts/v1",
+  "recorded_at_utc": "2026-10-15T15:13:14.010901+00:00",
+  "source": "Operator pasted Merlin bot notifications into this conversation; no direct Lark feed authenticated",
+  "notification_timestamp": null,
+  "deduplicated": true,
+  "reported_mean_percent": 0.0,
+  "reported_window_hours": 2,
+  "rules": [
+    {
+      "metric": "GPU utilization",
+      "threshold_percent": 30,
+      "warn_after_hours": 2,
+      "kill_after_hours": 3,
+      "url": "https://ml.tiktok-row.net/management/watchdog/rules/wdr-20251215023903-se2yl"
+    },
+    {
+      "metric": "SM utilization",
+      "threshold_percent": 20,
+      "warn_after_hours": 2,
+      "kill_after_hours": 3,
+      "url": "https://ml.tiktok-row.net/management/watchdog/rules/wdr-20260407130636-a6j39"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "a2c2e3a8e1492e20",
+      "attempt": "n-none-s42-a01",
+      "trial_id": "303707539",
+      "metrics": [
+        "GPU utilization",
+        "SM utilization"
+      ]
+    },
+    {
+      "job_id": "38817cce35bedb75",
+      "attempt": "x-none-s43-a01",
+      "trial_id": "303707554",
+      "metrics": [
+        "GPU utilization",
+        "SM utilization"
+      ]
+    },
+    {
+      "job_id": "49a57f74369dfa00",
+      "attempt": "n-dist-s42-a01",
+      "trial_id": "303707533",
+      "metrics": [
+        "GPU utilization"
+      ]
+    },
+    {
+      "job_id": "674910a802a60b39",
+      "attempt": "n-dist-s43-a01",
+      "trial_id": "303707536",
+      "metrics": [
+        "GPU utilization",
+        "SM utilization"
+      ]
+    }
+  ],
+  "interpretation": "Low utilization alerts, not Xid hardware errors. Warnings establish policy exposure, not a final watchdog termination audit. No alarm rule was suppressed and no artificial GPU work was added."
+}

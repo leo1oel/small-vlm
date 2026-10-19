@@ -1,0 +1,51 @@
+{
+  "at": "2026-10-18T08:44:16.780833+00:00",
+  "reason": "Retain complete public originals outside Git under unchanged 25MiB artifact cap; NAS untouched",
+  "files": [
+    {
+      "old_git_path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-sig-s43-a01/worker/training.log.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/x-sig-s43-a03/worker/training.log",
+      "raw_bytes": 12536797,
+      "raw_sha256": "0aefce22bf8a766fc744a3452b438fea9de662fdf06fb87accf1fd95a006deff",
+      "stored_bytes": 944386,
+      "stored_sha256": "72267bb36515cd6152ace81a5e13eb1b96b61bd6079eb83b9ed8e6aa234b8b72",
+      "local_path": "/tmp/small-vlm-pr50-retained-public-training-logs-20261018-a01/x-sig-s43/training.log.gz"
+    },
+    {
+      "old_git_path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s43-a01/worker/training.log.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/x-dist-s43-a03/worker/training.log",
+      "raw_bytes": 12547609,
+      "raw_sha256": "585f38476104eb538c674b2af4a69b34eda7c904dcc1b32c3b406435cd29f483",
+      "stored_bytes": 941128,
+      "stored_sha256": "a07e57cb1eb89dc17f4000455add69b8dcba043bee111e1304dbc14b81f69f39",
+      "local_path": "/tmp/small-vlm-pr50-retained-public-training-logs-20261018-a01/x-dist-s43/training.log.gz"
+    },
+    {
+      "old_git_path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-sig-s42-a01/worker/training.log.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/x-sig-s42-a03/worker/training.log",
+      "raw_bytes": 12510144,
+      "raw_sha256": "b72461e76744d0ca107100a5ca1acce7991f0fbfc1d9fe27d3438a60a22013ea",
+      "stored_bytes": 940262,
+      "stored_sha256": "b9b5609161db8ad45dbabf76595296e9788cf2ee35746392b46f7a6ece8fa926",
+      "local_path": "/tmp/small-vlm-pr50-retained-public-training-logs-20261018-a01/x-sig-s42/training.log.gz"
+    },
+    {
+      "old_git_path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s43-a01/worker/training.log.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/x-none-s43-a03/worker/training.log",
+      "raw_bytes": 12546499,
+      "raw_sha256": "7ba321cd079de75e6d377e82e655223d94f0b37b1d6093f0c476175bf5d3cb51",
+      "stored_bytes": 939014,
+      "stored_sha256": "bd1fc0c5a0559bb13dffefa0819adb16b7f9addaa1f4c4004dacbda5c5cab6df",
+      "local_path": "/tmp/small-vlm-pr50-retained-public-training-logs-20261018-a01/x-none-s43/training.log.gz"
+    },
+    {
+      "old_git_path": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-none-s42-a01/worker/training.log.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/x-none-s42-a03/worker/training.log",
+      "raw_bytes": 12533199,
+      "raw_sha256": "92ccafea162e9abe2193be731954e29ee2f9a79b0b5bc966c7cca5f574e85a5d",
+      "stored_bytes": 937503,
+      "stored_sha256": "5a6807315f6ee6b664b14bbcf4dcf81d01c7f15e5c8c980e871a342b20dd0bfa",
+      "local_path": "/tmp/small-vlm-pr50-retained-public-training-logs-20261018-a01/x-none-s42/training.log.gz"
+    }
+  ]
+}

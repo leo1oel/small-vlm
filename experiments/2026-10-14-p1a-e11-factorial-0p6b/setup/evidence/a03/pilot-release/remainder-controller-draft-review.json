@@ -1,0 +1,21 @@
+{
+  "schema": "small-vlm-pr50-remainder-controller-review/v1",
+  "status": "draft_static_review_only_not_executable_not_invoked",
+  "reviewed_at_utc": "2026-10-16T16:30:29.305843+00:00",
+  "controller_sha256": "a24d55444df37e15d5fa2f34e2bc643e76956c507ca5c36ace4e282f7756f0fa",
+  "pending": "Pin actual successful full-byte pilot verification receipt SHA and review again before one invocation. AUDIT_SHA deliberately remains PIN_AFTER_VERIFICATION.",
+  "checks": [
+    "exact remaining nine arm/seed pairs; x-dist42 excluded",
+    "immutable launch HEAD and approved core preserved",
+    "all frozen helper and manifest hashes retained",
+    "root prelaunch gate and approval evidence preserved",
+    "exact pilot job/source/ready binding",
+    "all checkpoint/optimizer/RNG/Energon/eval/judge bytes verified by separate read-only audit before submit",
+    "reject changed size or mtime since full byte hash; rehash bound small receipts",
+    "per-attempt STOP plus global/experiment/batch/pilot STOP",
+    "exclusive batch and attempt markers; skip only known matching submitted receipts",
+    "unknown/failed submission stops remaining batch; no retry loop",
+    "each new worker independently verifies local dataset; original shape/config/evaluation unchanged"
+  ],
+  "submitted_jobs": 0
+}

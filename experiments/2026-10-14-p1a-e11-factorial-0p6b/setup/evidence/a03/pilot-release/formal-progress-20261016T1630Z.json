@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-10-16T16:29:33.524913+00:00",
+  "job_id": "69f17e0385cc6aec",
+  "trial_id": "303739063",
+  "formal_progress_step": 1109,
+  "numeric_loss_records_in_log": 1109,
+  "training_log_snapshot_bytes": 817642,
+  "training_log_snapshot_sha256": "603c366a19ab3280da441e2a47c44d2b2d6b00b1854344bd505fc81e1b1ee28d",
+  "complete_checkpoint_markers_observed": [
+    {
+      "name": "checkpoint-1000",
+      "global_step": 1000,
+      "world_size": 4
+    }
+  ],
+  "completion_exists": false,
+  "remaining_attempt_directories": []
+}

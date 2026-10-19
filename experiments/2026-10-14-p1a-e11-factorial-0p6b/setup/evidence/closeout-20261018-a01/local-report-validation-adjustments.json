@@ -1,0 +1,17 @@
+{
+  "yaml": {
+    "commands": [
+      "experiments.py render",
+      "experiments.py check"
+    ],
+    "error": "ScannerError unquoted colon in one-line result",
+    "fix": "JSON-quote result scalar, no scientific changes"
+  },
+  "cost_schema": {
+    "error": "KeyError original in historical retention index",
+    "fix": "validate raw bytes against original train/collected.json for all ten runs"
+  },
+  "core_changes": 0,
+  "gpu_calls": 0,
+  "judge_calls": 0
+}

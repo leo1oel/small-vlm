@@ -1,0 +1,25 @@
+{
+  "approved_core": "d00bb353ea87d21a7df5dd18d16fdb37e5cb2b39",
+  "arm": "n-none",
+  "artifact_sha256": {
+    "data-files.json": "68f3d3e1917a25d814420f2a968bccfe0121b48cd4b72168b2f3ac8631274c25",
+    "data-stage.json": "fb36aabc7cea75b35cbffdaf5701f75b3dddf1b9238222deb06fdfbf3a992acb",
+    "data-stage.log": "5ba9f6bc9fd75b54b09d2f07441e17f2849e9419dec6e312434f6d5bfbdead08",
+    "hardware.json": "e82afde0aed06168d4a8a651bfba3c642d422e5aea09611600714baf94f71085",
+    "hardware.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-stage.log": "5fa898efb2c9994d12564933e26396fe5dcf94825b1926ad637c30a73a56ef12",
+    "runtime.json": "05a45c3f648895a47bd8b731646f2d9b3b384e97f2aa26e86abfccb2ff0f4bd1",
+    "start.json": "f9bfc130a1c50d33a24d885342fb6b806f3d80907f30dd44f22c2276ef326055"
+  },
+  "attempt": "n-none-s42-a01",
+  "child_exit_code": 0,
+  "ended_epoch": 1792059084.9841473,
+  "exit_code": 143,
+  "job_id": "a2c2e3a8e1492e20",
+  "launch_commit": "a17700a74f879da9e98feab2c40e15369a45d6a1",
+  "phase": "waiting_for_release",
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-pr50/v1",
+  "seed": 42,
+  "status": "failed"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-input-verification-a01/eval-inputs-a01.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/eval-inputs-a01.json",
+    "sha256": "3194c93b460ed7b13edb8b154132a011154b630f4e26112e8a38052fa18fa358",
+    "bytes": 282299
+  },
+  {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-input-verification-a01/completion.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s42-a01/eval-input-verification-completion.json",
+    "sha256": "447acaa6fb145d423aeb78b6506786ef73d816060de2ae3712b59519740a4a39",
+    "bytes": 186
+  },
+  {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-input-verification-a01/start.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s42-a01/eval-input-verification-start.json",
+    "sha256": "e1c28be262c945d1770bb991eb23d2bd94b9dd20658fcc0c6d0cff1c5e981fe4",
+    "bytes": 333
+  },
+  {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/identity-smoke-x-dist-s42-a03/worker/completion.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s42-a01/training-completion.json",
+    "sha256": "ca9f78e40cf292160a7d0b689be283327fd5c4b6d458b7d29e98d59bd784d1c2",
+    "bytes": 2918
+  },
+  {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/closeout-x-dist-s42-a01/start.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s42-a01/closeout-start.json",
+    "sha256": "5cebb455dbddfee1c3b295687e4846851ccfeb7549320c7352bf3f8c6ee868d5",
+    "bytes": 612
+  },
+  {
+    "source": "/tmp/small-vlm-closeout-pr50-x-dist-s42-a01.invoked.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s42-a01/closeout-invoked.json",
+    "sha256": "5c65ce7e3569e1c8fff57db7ed4bc4edd947658399c479fa5f84cdfdfd290313",
+    "bytes": 139
+  },
+  {
+    "source": "/tmp/small-vlm-verify-tier-a-inputs-a01.invoked.json",
+    "local": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/post-train-x-dist-s42-a01/eval-input-verifier-invoked.json",
+    "sha256": "f8fbd17e7dd456c9b5b45596260fcf7142823fd2bb3d6409e8929c3e78ffa233",
+    "bytes": 114
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "assemblies": [
+    {
+      "attempt": "assembly-s42-a01",
+      "job_id": "ec7e6722b31099e4",
+      "at": "2026-10-17T00:03:24.130960+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746149"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "0bde7ad4aeed4d435d18eb499fb2189ac54f0e2e6fca3a9aca2aaa726a867ebf",
+        "data": {
+          "started_epoch": 1792195207.1051226,
+          "seed": 42,
+          "shape": {
+            "cpus": 8,
+            "gpus": 0,
+            "memory_mib": 65536,
+            "workers": 1
+          }
+        }
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "n2a-validation.json": {
+        "exists": false
+      },
+      "n2b-validation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "assembly-s43-a01",
+      "job_id": "79b2a5542ae1edcf",
+      "at": "2026-10-17T00:03:24.131241+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746151"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "9aff7e85fb29403b6fe00d6ea16230e6fbae4fd438831d89d7c1abe297d8b7bb",
+        "data": {
+          "started_epoch": 1792195195.2942057,
+          "seed": 43,
+          "shape": {
+            "cpus": 8,
+            "gpus": 0,
+            "memory_mib": 65536,
+            "workers": 1
+          }
+        }
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "n2a-validation.json": {
+        "exists": false
+      },
+      "n2b-validation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    }
+  ]
+}

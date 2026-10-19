@@ -1,0 +1,11 @@
+{
+  "copy_seconds": 3765.1935758308973,
+  "file_count": 2116,
+  "host": "n124-254-096",
+  "job_id": "a2c2e3a8e1492e20",
+  "samples": 7046382,
+  "schema": "small-vlm-local-dataset/v1",
+  "shards": 705,
+  "status": "verified",
+  "total_bytes": 575135408302
+}

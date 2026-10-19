@@ -1,0 +1,33 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "arm": "n-dist",
+  "artifact_sha256": {
+    "data-files.json": "ccbe88979dca86c7aff3c3dcf91765fa269bae9c550370b728da90e5c404c191",
+    "data-stage.json": "a7e5b37a535f5a92e867c323ab4c76d215e5fc02a8157df8a4504242a983cc5f",
+    "data-stage.log": "bd0ac5fdcccccefabf08ba37773c1ccbf66e85ad7837355fb667d26fdc0229f7",
+    "data-verify.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hardware.json": "92b9d2a9a423fd097efcb7cd3bd8f7bf4932d8373c8f9ac284819dae92214924",
+    "hardware.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity-trace.jsonl": "86ac033b90bcfa79ac5d1b873f0ff95db26fcca0e9e2d2b57903fa3dc1f4faeb",
+    "inputs.json": "f880371e5efad7ae71c3c64c33e95e587597bee39b3f68fe94106fd7170aaefc",
+    "inputs.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-gate.json": "dd1f0e6ba05094d139b7b980eed215d68936e1819df2f7d15afeb461867f7cc3",
+    "runtime-stage.log": "2d436b3775b14e95723d26d0518fe42e864d6a2a2b4f1c3b35ab71ae527f20dd",
+    "runtime.json": "9981b8af5ce86c80120de51cfe0f616356fc104ae019de98a99e45ba922aa5d0",
+    "start.json": "38db8e72808c2c7fc1c13323dc57bbd2b80b31f74d6af1ba5f4422738b322e85",
+    "training.log": "0fb10e8cacb6ea594bac2e84effe6e60dc76aeed4463ea52197c04c9f9dc1bb0"
+  },
+  "attempt": "n-dist-s43-a03",
+  "child_exit_code": 0,
+  "ended_epoch": 1792186708.5240142,
+  "error_class": null,
+  "exit_code": 0,
+  "job_id": "ac73e8d172e42d7f",
+  "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+  "phase": "completed",
+  "pilot": false,
+  "scheduler": "merlin/arnold",
+  "schema": "small-vlm-merlin-pr50/v1",
+  "seed": 43,
+  "status": "completed"
+}

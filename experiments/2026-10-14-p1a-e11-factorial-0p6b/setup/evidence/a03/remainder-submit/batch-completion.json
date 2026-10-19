@@ -1,0 +1,175 @@
+{
+  "status": "submitted_missing_runs",
+  "completed_at_utc": "2026-10-16T16:48:25Z",
+  "submissions": [
+    {
+      "attempt": "x-dist-s43-a03",
+      "arm": "x-dist",
+      "seed": 43,
+      "job_id": "0b5d21e3cd5c1494",
+      "job_ids": [
+        "0b5d21e3cd5c1494"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "551687dd9651871ec58d5b7fc7c04d05738103bb48919b9c47bdaf0f66df064d",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:47:52Z"
+    },
+    {
+      "attempt": "x-none-s42-a03",
+      "arm": "x-none",
+      "seed": 42,
+      "job_id": "d8f20bc7be5e0ee8",
+      "job_ids": [
+        "d8f20bc7be5e0ee8"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "d7841e201fc21180c8e73be752d257c6027329a531927901d17d4d8462c8e830",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:47:56Z"
+    },
+    {
+      "attempt": "x-none-s43-a03",
+      "arm": "x-none",
+      "seed": 43,
+      "job_id": "8bd64fd6ed448c7a",
+      "job_ids": [
+        "8bd64fd6ed448c7a"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "6eeee2c6d440f9e47d1cac68d90fcadae7bbb17bc3372c4fe7804d4298dab630",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:48:01Z"
+    },
+    {
+      "attempt": "n-dist-s42-a03",
+      "arm": "n-dist",
+      "seed": 42,
+      "job_id": "58d8658890d74def",
+      "job_ids": [
+        "58d8658890d74def"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "ce966325aa2cec42cf0983dfa1707367b405dabf1ce42ad89802113123297bd4",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:48:05Z"
+    },
+    {
+      "attempt": "n-dist-s43-a03",
+      "arm": "n-dist",
+      "seed": 43,
+      "job_id": "ac73e8d172e42d7f",
+      "job_ids": [
+        "ac73e8d172e42d7f"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "2cb077ad08e6c2d889762ca75bbaa8f1e00fb9f995862abc1e6221ad560383f3",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:48:09Z"
+    },
+    {
+      "attempt": "n-none-s42-a03",
+      "arm": "n-none",
+      "seed": 42,
+      "job_id": "33476f9fe23e5d6c",
+      "job_ids": [
+        "33476f9fe23e5d6c"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "c8c8c7da4d1d14d957665858b11dfe16d3653f1da23b7f4c7371db0d5540a921",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:48:12Z"
+    },
+    {
+      "attempt": "n-none-s43-a03",
+      "arm": "n-none",
+      "seed": 43,
+      "job_id": "8b6da01c960ecc6c",
+      "job_ids": [
+        "8b6da01c960ecc6c"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "9ecf9882163b735df747e53689f522a058363c2f1b7b0050057aa95ad2656225",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:48:17Z"
+    },
+    {
+      "attempt": "x-sig-s42-a03",
+      "arm": "x-sig",
+      "seed": 42,
+      "job_id": "348ca184da4ebd2d",
+      "job_ids": [
+        "348ca184da4ebd2d"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "e96e4f6e2972291cfc74894382ee8247e09f282ff89d0464d92ccd0b041f362d",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:48:21Z"
+    },
+    {
+      "attempt": "x-sig-s43-a03",
+      "arm": "x-sig",
+      "seed": 43,
+      "job_id": "fcf0d30ed9c71610",
+      "job_ids": [
+        "fcf0d30ed9c71610"
+      ],
+      "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+      "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "manifest_sha256": "cf373ebf86068d361d051b9d62dea4db31a52cd0f7f639169ce7737161d9dfa4",
+      "gate_sha256": "ef757bc4fe377df21f649fc8c294fc07085faa63cece76fbe9c4d4effbb7072e",
+      "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+      "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+      "exit_code": 0,
+      "status": "submitted",
+      "submitted_at_utc": "2026-10-16T16:48:25Z"
+    }
+  ],
+  "previously_submitted": [],
+  "pilot_job": "69f17e0385cc6aec",
+  "launch_commit": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "pilot_verification_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+  "submitted_count": 9,
+  "total_formal_pairs": 10
+}

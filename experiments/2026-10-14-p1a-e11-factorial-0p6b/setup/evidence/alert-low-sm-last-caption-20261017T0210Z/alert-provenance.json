@@ -1,0 +1,15 @@
+{
+  "source": "delegated Merlin monitoring alert, not a direct platform-log fetch",
+  "source_thread_id": "01a144e9-f36d-73d1-b890-33d7b5b2203a",
+  "date": "2026-10-17",
+  "timezone": "Asia/Singapore",
+  "alert_time": "10:02",
+  "job_id": "5504c9b1e16d0e74",
+  "trial_id": "303745972",
+  "gpus": 1,
+  "reported_two_hour_average_sm_percent": 4.5,
+  "reported_rule": "SM <=20%, alert at 2h, kill at 3h",
+  "estimated_risk_start": "11:02",
+  "risk_time_is_inference_not_platform_schedule": true,
+  "alert_url": "https://applink.feishu.cn/client/chat/open?openChatId=oc_9418571ddf3fc01656c5e09df25973ce&position=779"
+}

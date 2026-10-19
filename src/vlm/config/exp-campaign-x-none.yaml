@@ -6,6 +6,12 @@ defaults:
 # E1.1 X-none: external tower, no visual prior. The ARM-E student architecture as a
 # separate trainable tower initialized like N-none (language-weight copies, fresh
 # stem), then an MLP connector into an ordinary Qwen3 reader.
+model:
+  # The tower runs the reader's own FFN modules (no private copy), so its
+  # visual-specific trainable parameters match N-none's: visual Q/K/V/O plus the
+  # stem, here with the readout and connector. The tower keeps its own RMSNorm gains.
+  arm_e_shared_ffn: true
+
 trainer:
   attn_implementation: sdpa
   run_name: campaign-x-none

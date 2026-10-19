@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "at": "2026-10-17T00:12:29.664140+00:00",
+  "files": [
+    {
+      "source": "/tmp/small-vlm-fresh-review-20261017T0003Z.json",
+      "sha256": "bbd01342c6951f169e7b78e18f8b193fac1f0e1e2b9109e66357bc5a406a63fb",
+      "bytes": 702
+    },
+    {
+      "source": "/tmp/small-vlm-eval-observation-20261017T0003Z.json",
+      "sha256": "19b7d996700ccf6fccf63401a5503b7634dd6ddb59bd72e192b058057b02cafd",
+      "bytes": 31309
+    },
+    {
+      "source": "/tmp/small-vlm-posttrain-observation-20261017T0003Z.json",
+      "sha256": "c072ea2be72b4a6eda31c337daec152a272b1b78897458f1126fe731e699fac8",
+      "bytes": 39723
+    },
+    {
+      "source": "/tmp/small-vlm-assembly-observation-20261017T0003Z.json",
+      "sha256": "a246e0b9e7d01eb737ee6c65c3ee0d0c3c8f7bf40d0608a4d32a6ced5dd6d9bf",
+      "bytes": 1787
+    },
+    {
+      "source": "/tmp/small-vlm-eval-new-six-observation-20261017T0010Z.json",
+      "sha256": "836156260c5682fb29e1743208b4135523fc676722c5322a7ca5a2b74c109a13",
+      "bytes": 5948
+    },
+    {
+      "source": "/tmp/small-vlm-readonly-tier-a-fourteen-active-20261017T0010Z.py",
+      "sha256": "7f367a92cacbc9a43da4aaac47a38dbe66a4ad0023f48beecff2dd88b1718916",
+      "bytes": 2123
+    },
+    {
+      "source": "/tmp/small-vlm-readonly-posttrain-three-active-20261017T0010Z.py",
+      "sha256": "4769e429bd39652c08074c94177597119436ab43f365d621c53da506fcb06e86",
+      "bytes": 1523
+    },
+    {
+      "source": "/tmp/small-vlm-readonly-pr51-two-assembly-active-20261016T2357Z.py",
+      "sha256": "0642c139c716ba5073752a8ea6d31a50bf1cca1794cf2ebedc472a7569b93c96",
+      "bytes": 1465
+    }
+  ]
+}

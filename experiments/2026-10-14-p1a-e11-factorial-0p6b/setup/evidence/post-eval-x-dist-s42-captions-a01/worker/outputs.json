@@ -1,0 +1,18 @@
+{
+  "files": {
+    "capeval-caption-stats.json": {
+      "bytes": 257,
+      "sha256": "605aee5f10b20b8977a160e3bcb50073bc7c73b0fc48bd1bb40b330045fa8c7c"
+    },
+    "capeval-captions.json": {
+      "bytes": 1184154,
+      "sha256": "0ff508f4b06e427aa9d119d1304d45e8d960bad8c19f904d0e9da7f703e10e59"
+    },
+    "capeval-captions.metadata.json": {
+      "bytes": 1267,
+      "sha256": "0d0833b0163e62305fccb17acb28fd784843001a4ef352ffcb31f72d30a79889"
+    }
+  },
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-dist-s42",
+  "status": "passed"
+}

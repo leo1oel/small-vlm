@@ -501,7 +501,11 @@ def imagenet100_train(root: Path, classes: list[dict], per_class: int) -> list[d
     samples = []
     for c in classes:
         directory = root / "ILSVRC/Data/CLS-LOC/train" / c["wnid"]
-        for path in sorted(directory.glob("*.JPEG"))[:per_class]:
+        paths = sorted(directory.glob("*.JPEG"))
+        if len(paths) < per_class:
+            # Every class has at least 732; fewer means a subset (stage_imagenet100.py).
+            raise ValueError(f"{directory} holds {len(paths)} images, fewer than {per_class}")
+        for path in paths[:per_class]:
             samples.append(
                 {
                     "key": path.stem,

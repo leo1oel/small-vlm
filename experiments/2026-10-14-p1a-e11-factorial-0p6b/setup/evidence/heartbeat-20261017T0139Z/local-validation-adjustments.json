@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-17T01:42:21.802362+00:00",
+  "retention_prewrite_checks": [
+    "Directory layouts differ: final-scores versus scores; both were read from existing transfer manifests.",
+    "Actual milestone evidence directory count is 36, not 40; all 36 candidate duplicate coco gzip files independently match Git bytes, original transfer SHA and existing collected results before copying/removing duplicate Git copies."
+  ],
+  "source_preinvoke_adjustment": "Original eval_stats summarize stores capeval at the top level; corrected only controller postcondition before any invocation. Validation function AST unchanged.",
+  "experiment_reruns": 0,
+  "judge_calls": 0,
+  "private_logs_read": false
+}

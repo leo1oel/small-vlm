@@ -247,3 +247,31 @@ def test_eval_set_checks_every_file_against_its_pinned_sums(
     fetch_azure_assets.fetch_eval_set(container, tmp_path, "test")
     assert (tmp_path / "evalset-test/00002-b.jpg").read_bytes() == b"two"
     assert "recap256" in fetch_azure_assets.EVAL_SETS
+
+
+def test_imagenet100_lands_in_the_imagenet_layout_beside_a_named_listing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    name = "imagenet100-test"
+    prefix = f"{fetch_azure_assets.ARTIFACTS_PREFIX}/{name}"
+    files = {
+        "LOC_val_solution.csv": b"ImageId,PredictionString\n",
+        "ILSVRC/Data/CLS-LOC/train/n01/n01_1.JPEG": b"train",
+        "ILSVRC/Data/CLS-LOC/val/ILSVRC2012_val_00000001.JPEG": b"val",
+    }
+    sums = json.dumps({file: sha256(data) for file, data in files.items()}).encode()
+    monkeypatch.setattr(fetch_azure_assets, "IMAGENET100", (name, sha256(sums)))
+    blobs = {f"{prefix}/{file}": data for file, data in files.items()}
+    blobs[f"{prefix}/sha256sums.json"] = sums
+    container = FakeContainer(blobs)
+
+    fetch_azure_assets.fetch_imagenet100(container, tmp_path)
+    for file, data in files.items():
+        assert (tmp_path / file).read_bytes() == data
+    assert (tmp_path / f"{name}.sha256sums.json").read_bytes() == sums
+    assert not (tmp_path / "sha256sums.json").exists()
+
+    monkeypatch.setattr(fetch_azure_assets, "IMAGENET100", (name, sha256(b"other")))
+    (tmp_path / f"{name}.sha256sums.json").unlink()
+    with pytest.raises(ValueError, match="sha256sums.json"):
+        fetch_azure_assets.fetch_imagenet100(container, tmp_path)

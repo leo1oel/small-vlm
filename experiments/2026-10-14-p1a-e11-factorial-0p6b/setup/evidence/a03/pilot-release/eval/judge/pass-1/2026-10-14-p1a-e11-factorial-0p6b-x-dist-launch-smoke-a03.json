@@ -1,0 +1,22 @@
+{
+  "summary": {
+    "C": 0.0,
+    "P": 0.0,
+    "yes1": 0,
+    "no1": 0,
+    "not_mentioned1": 158,
+    "total1": 158,
+    "n_images": 4
+  },
+  "per_category": {
+    "Design & Knowledge": {
+      "C": 0.0,
+      "P": 0.0,
+      "yes1": 0,
+      "no1": 0,
+      "not_mentioned1": 158,
+      "total1": 158,
+      "n_images": 4
+    }
+  }
+}
