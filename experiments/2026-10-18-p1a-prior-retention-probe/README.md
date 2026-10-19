@@ -23,8 +23,9 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 32 probe jobs x 1 GPU x about 0.15 h plus 2 step-0 builds x 1 GPU x about 0.3 h, about 6 GPU-h (one 1/7 H200 MIG slice took 7 minutes and 3.1 GB per checkpoint on Tillicum, model load and checkpoint hashing included)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "029815a3211f6ea3", "arm": "init-n-dist-s42-a01", "kind": "init"}
-  - {"id": "c32fc50c98c3932c", "arm": "init-x-dist-s42-a01", "kind": "init"}
+  - {"id": "00dbe55b415b394b", "arm": "probe-n-dist-s42-1000-a01", "kind": "probe"}
+  - {"id": "bd107f827c210ace", "arm": "probe-n-dist-s42-2500-a01", "kind": "probe"}
+  - {"id": "resident:small-vlm-one8-20261019-a01--00", "kind": "resident-batch", "backend": "resident_pool", "gpu_cap": 8}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -35,7 +36,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: Inputs verified; two step-0 builds running with worker preflight passed on both; 0 of 32 probes submitted. The active one-shot release submits exactly 32 probes after both builds pass.
+  progress: "Both step-0 builds and 2 of 32 probes passed. Two original probes are finishing; 28 queued native probes were withdrawn before starting. Their continuation is one held 8-GPU resident batch shared with SMA-23, released only after the two originals finish. No additional Merlin GPU allocation."
   eta:
   setup:
     Kind: analysis of existing checkpoints, no training
@@ -43,7 +44,7 @@ tldr:
     Measure: 100-class nearest-centroid accuracy of the mean image row at every LM layer, and for the external arms at every tower layer and the tower output
     Data: ImageNet-100 (every tenth class), 50 train images per class for the centroids, 50 validation images per class scored (5,000)
     Statistics: image bootstrap per checkpoint and layer, paired between checkpoints; seeds reported separately and as a spread
-    Compute: 34 single-GPU jobs on the seed cluster, about 6 GPU-h
+    Compute: "At most one existing 8-H100 resident slot shared with SMA-23; remaining single-GPU probes in waves of up to eight. Same approved 32 probes; no training."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -164,3 +165,15 @@ Filled at the results stage.
 - [Finite release controller](setup/dispatch_a01.py) and [fixed plan](setup/dispatch-plan-a01.json) wait up to 24 hours for the named predecessor receipts, submit the exact approved job set once, and exit. Any failed gate, STOP marker, changed input or ambiguous submission stops release; no automatic experiment retry. The paused recurring automation remains paused.
 
 - 2026-10-19 06:59 UTC: both input fetches completed successfully. The two step-0 workers and the first eight-GPU smoke worker passed the actual worker preflight. [Public worker/input evidence](setup/evidence/status-20261019T065938Z/) and [one-shot release launch receipt](setup/evidence/initial-submissions-20261019-a01/dispatch-launch.json) are retained; no terminal predecessor is resubmitted.
+
+### 2026-10-19 — user-directed single-node consolidation
+
+The user replaced parallel native allocations with a shared cap of one existing 8-H100 slot in the CVLA resident pool. The pool remains capped at 128 GPUs; this is a temporary loan from that pool, with no added capacity and no preemption of running CVLA work. One logical batch is queued behind a drain gate. It is not a new Merlin job and has no native job ID. The paused chat automation remains paused.
+
+Exactly 28 queued PR72 probes and five PR73 smoke allocations were withdrawn. The three allocated smokes stopped during dataset staging, before any training phase or output directory; their platform `failed` states reflect the intentional STOP. The other 30 were killed while queued. All original records and data are retained. Two completed step-0 builds and two completed probes are reused. Two in-progress probes finish before the batch becomes eligible, so the old and new resource paths cannot overlap.
+
+The batch runs the remaining 28 single-GPU probes in waves of at most eight, then five full eight-GPU smokes sequentially. Only after every original full-smoke check passes (4 training steps, four-image scoring/captions, one judge pass) may the five approved formal runs execute, each on all eight GPUs and one at a time. Scientific launcher bodies and configuration fields are unchanged, and both approved source commits remain frozen. Any failure stops further waves or training for review; there are no automatic retries or extra seeds/runs. Formal evaluation and scientific reporting remain separate pending work; the open evaluation-scope decision is unchanged.
+
+Evidence and reproducible adapter: [plan](setup/resident-single8-a01/plan.json), [withdrawal receipts](setup/resident-single8-a01/withdrawal.json), [validation](setup/resident-single8-a01/validation.json), [batch source](setup/resident-single8-a01/batch.py), [drain gate](setup/resident-single8-a01/handoff.py). Nine CPU-only adapter tests passed, including unchanged scientific AST/configuration, exclusive device/CPU partitions, reuse hash checks, and full-smoke gating. Actual execution still requires the worker's original filesystem and CUDA preflights.
+
+Remote control: `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/`. Logical task: `small-vlm-one8-20261019-a01--00`. Original native submissions and their terminal receipts are historical evidence, not runnable controllers or new work.

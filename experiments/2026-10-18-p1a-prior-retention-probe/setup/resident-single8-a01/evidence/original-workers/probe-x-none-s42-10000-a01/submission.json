@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T07:07:41.837406+00:00",
+  "name": "probe-x-none-s42-10000-a01",
+  "job_id": "7bfac57e48b03ace",
+  "head": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+  "kind": "eval-centroid",
+  "gpus": 1,
+  "manifest_sha256": "5f2d846c5ed0b837900bdccf6bb8d82129e184cf177e962eacb29884adf70acc",
+  "config_sha256": "0d52ae13b9cbedcce0e6334d415be2ff0a11bb7023e7498edf30eab3d5ad2132",
+  "exit_code": 0
+}

@@ -1,0 +1,15 @@
+{
+ "at": "2026-10-19T08:11:56.827167+00:00",
+ "status": "submitted",
+ "backend": "resident_pool",
+ "job_id": null,
+ "job_ids": [],
+ "task_ids": [
+  "small-vlm-one8-20261019-a01--00"
+ ],
+ "note": "Logical queue receipt, not a Merlin allocation",
+ "hold": true,
+ "queue": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/context-for-vla/logs/core-pacer-20261017/queue.d/small-vlm-one8-20261019.json",
+ "pool_config_sha256": "e87ad69e535faf58823fc1b31efdb1956d3dc3ddcb7a206818330be2465127f3",
+ "pool_gpu_cap": 128
+}
