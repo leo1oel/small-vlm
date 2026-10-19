@@ -22,7 +22,9 @@ cluster: merlin
 output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe
 gpu_budget: 32 probe jobs x 1 GPU x about 0.15 h plus 2 step-0 builds x 1 GPU x about 0.3 h, about 6 GPU-h (one 1/7 H200 MIG slice took 7 minutes and 3.1 GB per checkpoint on Tillicum, model load and checkpoint hashing included)
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {"id": "029815a3211f6ea3", "arm": "init-n-dist-s42-a01", "kind": "init"}
+  - {"id": "c32fc50c98c3932c", "arm": "init-x-dist-s42-a01", "kind": "init"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -33,7 +35,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: Inputs preparing; 0 of 32 probes submitted; two step-0 builds are next.
+  progress: Two step-0 builds submitted (Merlin staging); ImageNet-100 fetching; 0 of 32 probes submitted. A finite one-shot release will submit exactly 32 probes after the input and build gates pass.
   eta:
   setup:
     Kind: analysis of existing checkpoints, no training
@@ -153,3 +155,8 @@ Filled at the results stage.
 
 - 2026-10-19: runner seed verified the firstmate approval and `exp:approved`, recorded the exact approved head as `commit`, and prepared a separate immutable Merlin checkout at that head. New inputs are being fetched through the approved fetcher; native worker filesystem and GPU checks gate all computation. Existing experiment branches and jobs are unchanged.
 - 2026-10-19: corrected the stale private-FFN sentence to match the approved config and the GitHub-synced SMA-55 design (comment 6254326254). No model, checkpoint, arm, seed or probe setting changed.
+
+### 2026-10-19 — first Merlin submissions
+
+- Submitted 2 step-0 builds once. These are preparation, not completed scientific runs. [Submission receipts and initial native observation](setup/evidence/initial-submissions-20261019-a01/) record the actual IDs and time.
+- [Finite release controller](setup/dispatch_a01.py) and [fixed plan](setup/dispatch-plan-a01.json) wait up to 24 hours for the named predecessor receipts, submit the exact approved job set once, and exit. Any failed gate, STOP marker, changed input or ambiguous submission stops release; no automatic experiment retry. The paused recurring automation remains paused.
