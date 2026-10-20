@@ -1,0 +1,116 @@
+{
+  "at": "2026-10-20T18:02:59.672395+00:00",
+  "status": "passed",
+  "source_observation": {
+    "at": "2026-10-20T18:02:47.286699+00:00",
+    "states": {
+      "n-none": {
+        "completion": {
+          "arm": "n-none",
+          "at": "2026-10-20T17:40:37.282982+00:00",
+          "exit_code": 0,
+          "gpu_count": 0,
+          "phase": "completed",
+          "status": "passed"
+        },
+        "verified_files": 50,
+        "verified_bytes": 41570035607,
+        "last_event": {
+          "at": "2026-10-20T17:40:32.988055+00:00",
+          "phase": "file",
+          "event": "verified",
+          "file": "checkpoint-22667/trainer_state.json",
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/n-none-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 12756057,
+          "sha256": "b8bce13a36fe3af26c291e2668572d822b3410634b8afba510a9a8ab94b167a2"
+        }
+      },
+      "n-dist": {
+        "completion": {
+          "arm": "n-dist",
+          "at": "2026-10-20T17:36:25.181947+00:00",
+          "exit_code": 0,
+          "gpu_count": 0,
+          "phase": "completed",
+          "status": "passed"
+        },
+        "verified_files": 50,
+        "verified_bytes": 41570040684,
+        "last_event": {
+          "at": "2026-10-20T17:36:16.289129+00:00",
+          "phase": "file",
+          "event": "verified",
+          "file": "checkpoint-22667/trainer_state.json",
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/n-dist-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 12755800,
+          "sha256": "0d5da6f602825a3e917351f7678f279f893f9d19bc8ba3c663d3ab48366bc1fb"
+        }
+      },
+      "x-none": {
+        "completion": {
+          "arm": "x-none",
+          "at": "2026-10-20T18:01:38.249055+00:00",
+          "exit_code": 0,
+          "gpu_count": 0,
+          "phase": "completed",
+          "status": "passed"
+        },
+        "verified_files": 45,
+        "verified_bytes": 48797482969,
+        "last_event": {
+          "at": "2026-10-20T18:01:34.853687+00:00",
+          "phase": "file",
+          "event": "verified",
+          "file": "checkpoint-22667/trainer_state.json",
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-none-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 12757291,
+          "sha256": "b84a752448fd996496139ecc65fc56ede90fa0d1febdadc5df86ab7d2b5f2452"
+        }
+      },
+      "x-dist": {
+        "completion": {
+          "arm": "x-dist",
+          "at": "2026-10-20T17:56:21.838487+00:00",
+          "exit_code": 0,
+          "gpu_count": 0,
+          "phase": "completed",
+          "status": "passed"
+        },
+        "verified_files": 45,
+        "verified_bytes": 48844732694,
+        "last_event": {
+          "at": "2026-10-20T17:56:18.388502+00:00",
+          "phase": "file",
+          "event": "verified",
+          "file": "checkpoint-22667/trainer_state.json",
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 12756108,
+          "sha256": "0fb4b12fd48fec78000532ac2014abc978a0c5c2d63aff8f506818568bef0852"
+        }
+      },
+      "x-sig": {
+        "completion": {
+          "arm": "x-sig",
+          "at": "2026-10-20T17:47:21.624377+00:00",
+          "exit_code": 0,
+          "gpu_count": 0,
+          "phase": "completed",
+          "status": "passed"
+        },
+        "verified_files": 45,
+        "verified_bytes": 42876457294,
+        "last_event": {
+          "at": "2026-10-20T17:47:15.508612+00:00",
+          "phase": "file",
+          "event": "verified",
+          "file": "checkpoint-22667/trainer_state.json",
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-sig-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 12751972,
+          "sha256": "b0a7cdf7e7b520d741f55f03190127f59aab96bbae04e2e319149bbf94825efd"
+        }
+      }
+    }
+  },
+  "no_new_compute": true,
+  "source_sha256": "714d92516adbf2042f9f62079b3709b7a5a5d4a1c4fbce995f43a805e27ce870"
+}

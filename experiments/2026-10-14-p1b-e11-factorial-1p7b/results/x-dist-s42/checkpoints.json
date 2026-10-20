@@ -1,0 +1,260 @@
+{
+  "checkpoints": {
+    "checkpoint-1000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "6ed0c1e839a922a403aea4d6e475a7b7e64cb84132e110e89764f4f86964c919"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/config.json",
+          "bytes": 15220,
+          "sha256": "4d804acf02794ab12be818e7086e85c33e4c67bd9f2b6f97e880b3a3c16aa026"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/model.safetensors",
+          "bytes": 9752876456,
+          "sha256": "fb11e2dc045f729e88672dffd2418f9fc12ff6785383da1f798335b13b639938"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-1000/trainer_state.json",
+          "bytes": 557700,
+          "sha256": "c5b25c40c1d3e9ec6459651ebdabbb6b0e8b3e4af658ba1ca68fc45bc13ce49f"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-10000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "7ceb2d1b1655de94ce65eae00d559ff0a9de55f85013351535765a66337c1471"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/config.json",
+          "bytes": 15220,
+          "sha256": "4d804acf02794ab12be818e7086e85c33e4c67bd9f2b6f97e880b3a3c16aa026"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/model.safetensors",
+          "bytes": 9752876456,
+          "sha256": "d56e27e979f7fd69a6c1c87223ede24d537260353c007993a81c761035dcbd61"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-10000/trainer_state.json",
+          "bytes": 5616342,
+          "sha256": "c8c12fced0f4142d2ca8c6019f3804f1bf658aa4dfc167bde2e0bae97142979c"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-22667": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "06eb9ae5c558b1945dcdf38db878ad8b5e7dcdbb3c2336eb14d3764fd803986d"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/config.json",
+          "bytes": 15220,
+          "sha256": "4d804acf02794ab12be818e7086e85c33e4c67bd9f2b6f97e880b3a3c16aa026"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/model.safetensors",
+          "bytes": 9752876456,
+          "sha256": "64b39b0aae55520e05fd4557accc4851cdfe928d12745f80365c66219533ebc9"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 12756108,
+          "sha256": "0fb4b12fd48fec78000532ac2014abc978a0c5c2d63aff8f506818568bef0852"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-2500": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "73762eda79755cfab8b3c532085c414ead2ead4e698148b97427fd64c018f880"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/config.json",
+          "bytes": 15220,
+          "sha256": "4d804acf02794ab12be818e7086e85c33e4c67bd9f2b6f97e880b3a3c16aa026"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/model.safetensors",
+          "bytes": 9752876456,
+          "sha256": "059f3497ff64894a6251126fc1392e21638c1ea798322d094d4912fa01a571a8"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-2500/trainer_state.json",
+          "bytes": 1398101,
+          "sha256": "2289b5435da40236dec3f02a1ace5ca8601cc780671fd13a8509220d897666ea"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-5000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "f27c3523e0675c836947956da5fbf59d2b9e3a89e8168fe0462966bbcd59d1b8"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/config.json",
+          "bytes": 15220,
+          "sha256": "4d804acf02794ab12be818e7086e85c33e4c67bd9f2b6f97e880b3a3c16aa026"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/model.safetensors",
+          "bytes": 9752876456,
+          "sha256": "662ecd61e3504eaf818a4491ab4204a3803d938cd4deb2d965f48162f3eed6b5"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42/checkpoint-5000/trainer_state.json",
+          "bytes": 2804831,
+          "sha256": "23d5614f73059bc026982c56f2ebc0f86d06d30272ee35562a20cc7f71265678"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+  "prefix": "yiming/small-vlm/runs/seed/2026-10-14-p1b-e11-factorial-1p7b/x-dist-s42",
+  "run": "x-dist-s42",
+  "runner": "seed",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/x-dist/1.7b/s42/cosine"
+}

@@ -2,7 +2,7 @@
 id: 2026-10-14-p1b-e11-factorial-1p7b
 title: "[P1b · Gate A] E1.1 1.7B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-sma23-pr)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -42,7 +42,7 @@ tldr:
   answer: At 1.7B, the distilled tower advantage is 0.281 nats/token (paired 95% CI 0.247 to 0.314), close to 0.294 at 0.6B. Visual prior and teacher fidelity also matter; the tower without a prior is worse by 0.092.
   meaning: The main distilled interface advantage persists. All four primary effects exceed both baseline noise thresholds. One seed and different Stage-1 recipes limit causal scaling claims.
   needs_decision: 'Gate B: choose the distilled native model as N-best and decide whether to include the distilled tower. Confirm the baseline-spread wording correction: the five-arm maximum is 0.02036 nats; 0.00595 is for the distilled pair. Primary verdicts are unchanged.'
-  progress: 5/5 trainings, 30/30 GPU units, 15/15 judge passes, final paired statistics and 5/5 W&B histories verified. Checkpoint upload/readback is still in progress; technical archival closeout remains open.
+  progress: 5/5 trainings, 30/30 GPU units, 15/15 judge passes, final paired statistics and 5/5 W&B histories verified. 25/25 checkpoint returns verified on Azure; technical closeout complete, awaiting captain review.
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
     Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
@@ -242,7 +242,7 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 
 ## Results
 
-**Final scientific results, 2026-10-20.** All approved computation is complete. Checkpoint return/readback is still running; technical archival closeout is not complete yet.
+**Final scientific results, 2026-10-20.** All approved computation and archival checks are complete; awaiting captain review.
 
 **The distilled interface advantage persists at 1.7B:** X-dist minus N-dist is **−0.280563 nats/token**, paired 95% CI **[−0.313958, −0.247039]**, compared with −0.294193 at 0.6B. This is 95.4% of the earlier point-estimate magnitude. Visual prior and teacher fidelity also contribute; a separate tower without a prior is worse than the native model by +0.091950. All four primary contrasts meet the prespecified numeric threshold and the stricter, correctly computed five-arm baseline-spread threshold. N-dist is the better native candidate on the primary metric; whether to use it as N-best and include X-dist in Gate B remains the captain’s decision.
 
@@ -311,7 +311,7 @@ The plots retain the prescribed final checkpoint as the primary endpoint. COCO N
 
 - [Collection and validation](setup/evidence/closeout-20261020-a01/collection-validation.json), [independent identity/count audit](setup/evidence/closeout-20261020-a01/independent-audit.json) and [new SSH transfer manifest](setup/evidence/closeout-20261020-a01/transfer-and-validation.json) join the [previous 24-unit archive](setup/evidence/progress-20261020/transfer-and-validation.json). The remaining six GPU units and five complete judge sets were collected once, with full original byte/SHA checks. Compact verdicts are in Git; complete prepared/evaluate outputs, large result JSONs and trainer/tokenizer originals remain on NAS and in local lossless gzip, indexed by [retained-originals.json](setup/evidence/closeout-20261020-a01/retained-originals.json) and each collection’s retained-artifacts index. The 25 MiB experiment cap is unchanged.
 - [W&B verification](setup/evidence/closeout-20261020-a01/wandb-backfill/verification.json): all five runs are finished, with all 22,667 original step/loss pairs per run read back exactly. The worker launcher set `WANDB_MODE=disabled`, so no training-time online or offline W&B log existed. These records explicitly say **posthoc import from the SHA-pinned original trainer_state.json**; W&B creation/runtime dates describe the import, not training. Original training runtimes and numeric histories are preserved.
-- Checkpoint returns: five CPU-only upload/readback processes are active. Do not treat the experiment as archival-complete until all 25 checkpoints have verified receipts.
+- [Checkpoint-return verification](setup/evidence/closeout-20261020-a01/returns-transfer-and-validation.json): all **25 checkpoints / 235 files / 223,658,749,248 bytes** (steps 1000, 2500, 5000, 10000 and 22667 for every arm) are on Azure, with original uploader size/SHA readback verification. Per-arm `results/<arm>-s42/checkpoints.json` gives each blob and hash. As approved, optimizer/resume state was not uploaded; original runs and complete state remain on NAS.
 - The six original X-dist GPU failures were dependency-preparation failures: the worker bundle omitted the Stage‑1 architecture manifest. The targeted corrected bundle completed the exact six units. Four initial CPU judges failed before API work because the adapter omitted CAPEval package/ground-truth dependencies; the corrected bundle passed preparation and all five three-pass judges completed. Successful training, GPU evaluation and judge rows were not rerun for closeout. The earlier worker cache/permission incidents and source pins remain in the chronological Log. These adapter repairs and the W&B omission are engineering incidents, not changes to scientific settings.
 
 **Review requested:** choose N-best and decide whether X-dist enters Gate B; acknowledge the baseline-spread wording correction. No additional seed, training, profiling or evaluation is launched by this report. Recurring automation remains paused.
@@ -392,3 +392,7 @@ The corrected `judge-20261020-a02` bundle pins the original 956,254 bytes of CAP
 Four replacement judges were submitted once at 10:51 UTC, each **0 GPU / 2 CPU / 8192 MiB**, with the original 3 passes, 300 images and 8 API workers. They write separate `judge-recovery-a02` outputs. The [new finite controller](setup/evidence/judge-recovery-20261020-a02/judge-20261020-a02/dispatch_judges.py) releases only the fifth approved judge after verified X-dist captions, and stops remaining release if a submitted replacement judge fails. It has an 11-hour deadline and no automatic retries. Recurring automation remains paused.
 
 At the [10:51:49 UTC observation](setup/evidence/judge-recovery-20261020-a02/observation.json), all four replacement judges were **queued**. The six GPU workers were running input preparation, with approximately 6.94–8.77 GB of each 9.75 GB checkpoint copied and continuing progress; none had a completion receipt. These are preparation/queue states, not completed evaluation. The `jobs:` list now contains the replacement IDs; all four superseded judge IDs and terminal receipts remain in the [old submission ledger](setup/evidence/judge-recovery-20261020-a02/judge-20261020-a01/submissions.jsonl). The partial result table is unchanged; no scientific conclusion is promoted.
+
+### 2026-10-20 — final results and archival closeout
+
+All five approved runs, 30 GPU evaluation units and 15 judge passes are complete. The final X-dist judge completed at 13:30:28 UTC. Original metrics, paired 10,000-draw contrasts, baseline-spread sensitivity, full checkpoint return verification and explicitly posthoc W&B histories are linked in Results. No new scientific run was added. Technical closeout is complete; scientific acceptance and Gate B remain with the captain.
