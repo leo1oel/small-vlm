@@ -1,0 +1,21 @@
+{
+  "source": "original SHA-verified results and trainer states; W&B readback loss agrees at every step",
+  "smoothing": "training loss: 100-step trailing mean; unsmoothed histories retained",
+  "files": [
+    {
+      "path": "figures/milestone-nll-and-image-gap.png",
+      "bytes": 126576,
+      "sha256": "382b5f6b249c6e71fe9ec0d0f8790150c4bb65a3764d31804835968c109e2bbb"
+    },
+    {
+      "path": "figures/factorial-primary.png",
+      "bytes": 63092,
+      "sha256": "3f21a14f2db930f2ac2393541465c59ad4185fb97002c61525028957efc8420a"
+    },
+    {
+      "path": "figures/training-loss.png",
+      "bytes": 157660,
+      "sha256": "7c578486794101ef746be0e62bca2e5ffe30b833da09f3f7cd08249ee0128f8c"
+    }
+  ]
+}

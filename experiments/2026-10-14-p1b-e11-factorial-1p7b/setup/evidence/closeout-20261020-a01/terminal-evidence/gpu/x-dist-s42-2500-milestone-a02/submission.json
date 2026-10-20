@@ -1,0 +1,12 @@
+{
+  "arm": "x-dist",
+  "at": "2026-10-20T10:28:33.843618+00:00",
+  "config_sha256": "6fa1f83feee59db5ce9d28cea78fb68962f62fab27a20929a881e518dbe23783",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-2500-milestone-a02",
+  "gpus": 1,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "job_id": "dd1ddfe16d41453c",
+  "kind": "milestone",
+  "manifest_sha256": "5af50c0222f5a6ffd8de6ce8c584b3ed52d255aa7712f50721e4c9a3b454c020",
+  "step": 2500
+}

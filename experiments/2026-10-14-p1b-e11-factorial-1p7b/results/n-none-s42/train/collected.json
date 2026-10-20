@@ -1,0 +1,51 @@
+{
+  "source": "/private/tmp/small-vlm-pr73-closeout-originals-20261020/train/n-none",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-20T14:35:45+00:00",
+  "files": {
+    "campaign-plan-one8-pr73-full-train-n-none-s42-a02.json": {
+      "sha256": "a1918cc37c344130d39282cff11f0e91abddd20682b72b0b3f0dd0d9b9bd02e9",
+      "bytes": 1365
+    },
+    "config.json": {
+      "sha256": "1b940b9f3a6f5ee1b2028e61435b4d33a85497cb0bd58446d2aea542e18beed8",
+      "bytes": 14752
+    },
+    "env-freeze-one8-pr73-full-train-n-none-s42-a02.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-one8-pr73-full-train-n-none-s42-a02.txt": {
+      "sha256": "dd7a57dac5e771273077ddc4a7681d0e93a160ba11677c66e962ccd944e565aa",
+      "bytes": 206
+    },
+    "generation_config.json": {
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "bytes": 214
+    },
+    "precision-contract.json": {
+      "sha256": "8744e5eb2551a15e7eff4260ae7b25f09fd653d27c26218bfbde31be3cc54956",
+      "bytes": 179
+    },
+    "preprocessor_config.json": {
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "bytes": 341
+    },
+    "processor_config.json": {
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "bytes": 437
+    },
+    "tokenizer.json.gz": {
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "bytes": 11422650
+    },
+    "tokenizer_config.json": {
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "bytes": 754
+    },
+    "trainer_state.json.gz": {
+      "sha256": "45a45a685f5033fa8ebe8f44cea18c8482bd484a676b5e1c6b42f30bcee40907",
+      "bytes": 12756366
+    }
+  }
+}

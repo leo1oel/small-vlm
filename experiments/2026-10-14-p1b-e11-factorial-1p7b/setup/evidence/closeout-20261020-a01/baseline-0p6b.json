@@ -1,0 +1,303 @@
+{
+  "discrepancy": "0.0059 matches the distilled pair maximum; the maximum across all five arms is 0.02035758134372756. Report both thresholds without silently changing the approved spec.",
+  "files": [
+    {
+      "arm": "n-none",
+      "bytes": 3255,
+      "seed": 42,
+      "sha256": "2e90c4f2cd059bc1ccc6eb5da4fca8a955b463d09f9f308e120b7f151ad32c57",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s42/tier_a.json"
+    },
+    {
+      "arm": "n-none",
+      "bytes": 3250,
+      "seed": 43,
+      "sha256": "302f16f50714295916dee7d354a27bbbc4067abf6071352539eb87f5837f3e73",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s43/tier_a.json"
+    },
+    {
+      "arm": "n-dist",
+      "bytes": 3242,
+      "seed": 42,
+      "sha256": "1e5d5e598d58fb110b3316c18a6169b7a505ec9cb855d878adeed59d461c90e0",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/tier_a.json"
+    },
+    {
+      "arm": "n-dist",
+      "bytes": 3243,
+      "seed": 43,
+      "sha256": "a5ad78d97e533e0f0c3184828a4525baac2dde369fc5cd1b3a5e9638ec390b7e",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/tier_a.json"
+    },
+    {
+      "arm": "x-none",
+      "bytes": 3106,
+      "seed": 42,
+      "sha256": "0f37f189d34b8a9f186d32029403d58c08002bf1c24160a1586cb232c7e33359",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42/tier_a.json"
+    },
+    {
+      "arm": "x-none",
+      "bytes": 3090,
+      "seed": 43,
+      "sha256": "1b733e5f23d91d37320569ca27a830619481eacdfb8be39987002fd2ff9f5eb0",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43/tier_a.json"
+    },
+    {
+      "arm": "x-dist",
+      "bytes": 3082,
+      "seed": 42,
+      "sha256": "3f06ab90000ff32b9c39a259cb1ab6d2bdde7ecc59de4b69f8b52210ccbe43ed",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s42/tier_a.json"
+    },
+    {
+      "arm": "x-dist",
+      "bytes": 3100,
+      "seed": 43,
+      "sha256": "0ba6641ce178ccac9aaf11eb477db83e4304c8c725bb0321a6b5bfd81a47070b",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/tier_a.json"
+    },
+    {
+      "arm": "x-sig",
+      "bytes": 3082,
+      "seed": 42,
+      "sha256": "f7b61c67ee4515d1a74d436805fb6f67c3f8ea089feba2781023281301020b22",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/tier_a.json"
+    },
+    {
+      "arm": "x-sig",
+      "bytes": 3085,
+      "seed": 43,
+      "sha256": "ec0254140940172f77088419e251ed3103089678f8879d196bf3ee2a0c187cee",
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/tier_a.json"
+    }
+  ],
+  "metrics": {
+    "capeval.C": {
+      "maximum_within_arm_spread": 1.6059694843523786,
+      "values": {
+        "n-dist": [
+          43.41017930727253,
+          42.42788729257156
+        ],
+        "n-none": [
+          35.4048335003898,
+          33.79886401603742
+        ],
+        "x-dist": [
+          46.85376990756208,
+          47.493039313954775
+        ],
+        "x-none": [
+          32.696291346475114,
+          32.326539703753205
+        ],
+        "x-sig": [
+          61.418866243456954,
+          61.80198240338567
+        ]
+      },
+      "within_arm_spreads": {
+        "n-dist": 0.9822920147009668,
+        "n-none": 1.6059694843523786,
+        "x-dist": 0.6392694063926925,
+        "x-none": 0.3697516427219085,
+        "x-sig": 0.3831161599287185
+      }
+    },
+    "capeval.P": {
+      "maximum_within_arm_spread": 4.653226535909685,
+      "values": {
+        "n-dist": [
+          38.55925555430067,
+          38.52642344829074
+        ],
+        "n-none": [
+          26.858950995971487,
+          27.957485755573344
+        ],
+        "x-dist": [
+          45.93960419311818,
+          46.47377260434561
+        ],
+        "x-none": [
+          26.130549262843775,
+          21.47732272693409
+        ],
+        "x-sig": [
+          69.99037483114961,
+          68.86423282817282
+        ]
+      },
+      "within_arm_spreads": {
+        "n-dist": 0.03283210600992703,
+        "n-none": 1.0985347596018578,
+        "x-dist": 0.5341684112274336,
+        "x-none": 4.653226535909685,
+        "x-sig": 1.126142002976792
+      }
+    },
+    "coco1000.caption_token.gap_blank": {
+      "maximum_within_arm_spread": 2.012779061768166,
+      "values": {
+        "n-dist": [
+          1.3321156032099388,
+          1.332722969286772
+        ],
+        "n-none": [
+          0.7846628896265126,
+          0.6645939523217997
+        ],
+        "x-dist": [
+          2.794961305732303,
+          0.782182243964137
+        ],
+        "x-none": [
+          0.9092810957057473,
+          0.8570387454736189
+        ],
+        "x-sig": [
+          1.1141237216964686,
+          1.0178257019742292
+        ]
+      },
+      "within_arm_spreads": {
+        "n-dist": 0.0006073660768330935,
+        "n-none": 0.12006893730471291,
+        "x-dist": 2.012779061768166,
+        "x-none": 0.05224235023212842,
+        "x-sig": 0.09629801972223939
+      }
+    },
+    "coco1000.caption_token.gap_shuffled": {
+      "maximum_within_arm_spread": 0.04783272684516282,
+      "values": {
+        "n-dist": [
+          0.7626154515681915,
+          0.7504455496036633
+        ],
+        "n-none": [
+          0.3441537135301467,
+          0.34356252894272393
+        ],
+        "x-dist": [
+          1.1010545918823473,
+          1.0532218650371845
+        ],
+        "x-none": [
+          0.3049366300252011,
+          0.2719663151296217
+        ],
+        "x-sig": [
+          1.5267333449719767,
+          1.4891097644619011
+        ]
+      },
+      "within_arm_spreads": {
+        "n-dist": 0.012169901964528274,
+        "n-none": 0.0005911845874227439,
+        "x-dist": 0.04783272684516282,
+        "x-none": 0.03297031489557939,
+        "x-sig": 0.03762358051007553
+      }
+    },
+    "coco1000.caption_token.nll_correct": {
+      "maximum_within_arm_spread": 0.02035758134372756,
+      "values": {
+        "n-dist": [
+          4.86273657871728,
+          4.863539354540228
+        ],
+        "n-none": [
+          4.977144183150534,
+          4.997501764494261
+        ],
+        "x-dist": [
+          4.571918951125888,
+          4.56597117956804
+        ],
+        "x-none": [
+          5.005060612229182,
+          5.018073254533683
+        ],
+        "x-sig": [
+          4.461633471121881,
+          4.476327858767202
+        ]
+      },
+      "within_arm_spreads": {
+        "n-dist": 0.0008027758229474102,
+        "n-none": 0.02035758134372756,
+        "x-dist": 0.005947771557848647,
+        "x-none": 0.013012642304500943,
+        "x-sig": 0.014694387645320717
+      }
+    },
+    "recap256.gap_shuffled": {
+      "maximum_within_arm_spread": 0.04826336279581214,
+      "values": {
+        "n-dist": [
+          0.25118329860987243,
+          0.24949680266375357
+        ],
+        "n-none": [
+          0.1262278414622123,
+          0.12977404623962624
+        ],
+        "x-dist": [
+          0.30353376141626653,
+          0.3030969709218723
+        ],
+        "x-none": [
+          0.1161335404861145,
+          0.06787017769030236
+        ],
+        "x-sig": [
+          0.6122569411298456,
+          0.6085467824126984
+        ]
+      },
+      "within_arm_spreads": {
+        "n-dist": 0.00168649594611886,
+        "n-none": 0.003546204777413936,
+        "x-dist": 0.00043679049439421247,
+        "x-none": 0.04826336279581214,
+        "x-sig": 0.003710158717147194
+      }
+    },
+    "recap256.gap_text_only": {
+      "maximum_within_arm_spread": 1.7063710558260483,
+      "values": {
+        "n-dist": [
+          0.17366045368394653,
+          0.17408480843063676
+        ],
+        "n-none": [
+          0.08586045067974828,
+          0.09042114151733159
+        ],
+        "x-dist": [
+          0.22437808827494066,
+          0.22740938353911294
+        ],
+        "x-none": [
+          0.07916891055135679,
+          1.7855399663774052
+        ],
+        "x-sig": [
+          0.4605121368145549,
+          0.46368571060357006
+        ]
+      },
+      "within_arm_spreads": {
+        "n-dist": 0.0004243547466902253,
+        "n-none": 0.004560690837583314,
+        "x-dist": 0.0030312952641722846,
+        "x-none": 1.7063710558260483,
+        "x-sig": 0.0031735737890151716
+      }
+    }
+  },
+  "source_head": "e5f4b427013a072e219561bcc94eae1ca6f20a6a",
+  "spec_numeric_primary_spread": 0.0059
+}

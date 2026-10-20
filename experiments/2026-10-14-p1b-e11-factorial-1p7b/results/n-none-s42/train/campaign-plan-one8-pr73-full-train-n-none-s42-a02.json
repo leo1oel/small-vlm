@@ -1,0 +1,43 @@
+{
+  "arm": "n-none",
+  "size": "1.7b",
+  "seed": 42,
+  "schedule": "cosine",
+  "mode": "full",
+  "config": "exp-campaign-n-none",
+  "out": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/n-none/1.7b/s42/cosine",
+  "run": "n-none-1p7b-s42-cosine",
+  "max_steps": 22667,
+  "world": 8,
+  "nproc": 8,
+  "grad_accum": 1,
+  "token_budget": 8000,
+  "deepspeed": null,
+  "overrides": [
+    "model=qwen3-1.7b-native-arm-e-text-init",
+    "trainer.milestone_save_steps=[0,1000,2500,5000,10000,22667]",
+    "dataset.batch_token_budget=8000",
+    "trainer.gradient_accumulation_steps=1",
+    "trainer.deepspeed=null",
+    "trainer.max_steps=22667",
+    "trainer.seed=42",
+    "dataset.stream_seed_offset=0",
+    "trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/n-none/1.7b/s42/cosine",
+    "trainer.run_name=n-none-1p7b-s42-cosine",
+    "hydra.run.dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/n-none/1.7b/s42/cosine/hydra"
+  ],
+  "segment_steps": null,
+  "passes": 1,
+  "pass_steps": null,
+  "argv": [
+    "n-none",
+    "--size",
+    "1.7b",
+    "--seed",
+    "42",
+    "--mode",
+    "full",
+    "--root",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b"
+  ]
+}

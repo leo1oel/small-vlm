@@ -1,0 +1,121 @@
+{
+  "at": "2026-10-20T12:14:41.259463+00:00",
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/judge-recovery-a02",
+  "passes": {
+    "1": {
+      "files": {
+        "2026-10-14-p1b-e11-factorial-1p7b-n-none-s42.json": {
+          "bytes": 923,
+          "sha256": "2535cc9cbc5906056a303b29fc2acad122991d2e529282729260f0d66f5a8540"
+        },
+        "evaluate.jsonl": {
+          "bytes": 7631836,
+          "sha256": "f0050f097d4c6029070c871683b431f5921fd234bf46e11e40d78ee6ea5355f2"
+        },
+        "judge_errors.json": {
+          "bytes": 177,
+          "sha256": "c2ed0c7c41b645a5e6b971e756b07c5e792438bd2acc69c6057f893b9b57b2ec"
+        },
+        "judge_metadata.json": {
+          "bytes": 683,
+          "sha256": "c062badd37c94b3a0499482d984a0fab8ba8d745cbdd8a887cd8f262f7d35287"
+        },
+        "metrics.json": {
+          "bytes": 7624,
+          "sha256": "95a9d4a5341033789c98db0986228d2f247fd298ea373b90bf555f3e2a570813"
+        },
+        "prepared.jsonl": {
+          "bytes": 3723803,
+          "sha256": "e643a7cbadd4b7518349983ce3beeb2849d16cba488ed6e672eb38fedae880c9"
+        },
+        "results_summary.json": {
+          "bytes": 1053,
+          "sha256": "3bfadd83a7c35b1c2d7a51130c974fe240e89b4fab0b2aad9f17224dda797284"
+        },
+        "verdicts.jsonl": {
+          "bytes": 54502,
+          "sha256": "ba81c882b1fe7171944aaed08c4f3525e755e9d398304f0ea6cfd06af58a94e4"
+        }
+      },
+      "images": 300,
+      "items": 14965
+    },
+    "2": {
+      "files": {
+        "2026-10-14-p1b-e11-factorial-1p7b-n-none-s42.json": {
+          "bytes": 922,
+          "sha256": "88f9f86f319d951ec37d28d1b23c446b933243d5bf53a171b0754a64b3d5508b"
+        },
+        "evaluate.jsonl": {
+          "bytes": 7638780,
+          "sha256": "c2a89b587d2c8996da363cb961c2474f581c70c88a5c25e2575077e49b995ea9"
+        },
+        "judge_errors.json": {
+          "bytes": 177,
+          "sha256": "c2ed0c7c41b645a5e6b971e756b07c5e792438bd2acc69c6057f893b9b57b2ec"
+        },
+        "judge_metadata.json": {
+          "bytes": 683,
+          "sha256": "c062badd37c94b3a0499482d984a0fab8ba8d745cbdd8a887cd8f262f7d35287"
+        },
+        "metrics.json": {
+          "bytes": 7623,
+          "sha256": "c3f18d56280675eab80b898d615b0bd36acef221ad2888eeb15036f8c506e079"
+        },
+        "prepared.jsonl": {
+          "bytes": 3723803,
+          "sha256": "e643a7cbadd4b7518349983ce3beeb2849d16cba488ed6e672eb38fedae880c9"
+        },
+        "results_summary.json": {
+          "bytes": 1052,
+          "sha256": "0a1ec6639f222f52ffe4b05936fb89405bf852747ff96b9b5317ff09fac0b007"
+        },
+        "verdicts.jsonl": {
+          "bytes": 54504,
+          "sha256": "7da8be9f8d109fa72266580fc6bce5bb856f2ce4ab3828c3c3a7e1d9adde07fa"
+        }
+      },
+      "images": 300,
+      "items": 14965
+    },
+    "3": {
+      "files": {
+        "2026-10-14-p1b-e11-factorial-1p7b-n-none-s42.json": {
+          "bytes": 922,
+          "sha256": "1d4ba895d507a13901631eb99e9fdccaa154dbf213ee1d82156ed813eccebf2c"
+        },
+        "evaluate.jsonl": {
+          "bytes": 7631786,
+          "sha256": "b2913b32ef922ae7fa4ba2bd50097dcf2de49037227ae23a61193cd3dc7bba74"
+        },
+        "judge_errors.json": {
+          "bytes": 177,
+          "sha256": "c2ed0c7c41b645a5e6b971e756b07c5e792438bd2acc69c6057f893b9b57b2ec"
+        },
+        "judge_metadata.json": {
+          "bytes": 683,
+          "sha256": "c062badd37c94b3a0499482d984a0fab8ba8d745cbdd8a887cd8f262f7d35287"
+        },
+        "metrics.json": {
+          "bytes": 7623,
+          "sha256": "52090f469838750ac5f31ba8a64ba0282e97ec093d84d499bcff9e61159ac799"
+        },
+        "prepared.jsonl": {
+          "bytes": 3723803,
+          "sha256": "e643a7cbadd4b7518349983ce3beeb2849d16cba488ed6e672eb38fedae880c9"
+        },
+        "results_summary.json": {
+          "bytes": 1052,
+          "sha256": "e936ac203c6339772a91f4e001dc0865b6b24728821966bbe9b35fd532deea23"
+        },
+        "verdicts.jsonl": {
+          "bytes": 54520,
+          "sha256": "7e08d3ec0acd7a5218afea1295f9364efbd3afb194ddec32ed5a15f1ab1fb7fd"
+        }
+      },
+      "images": 300,
+      "items": 14965
+    }
+  },
+  "status": "passed"
+}

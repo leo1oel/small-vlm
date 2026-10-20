@@ -33,15 +33,16 @@ jobs:
   - {"id": "753ea232362b4bda", "kind": "judge", "arm": "n-dist", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 0}
   - {"id": "842e4351a71af013", "kind": "judge", "arm": "x-none", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 0}
   - {"id": "15fb2734632ba594", "kind": "judge", "arm": "x-sig", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 0}
+  - {"id": "9dce0e3e3ba519a9", "kind": "judge", "arm": "x-dist", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 0}
 # Completed training and original evaluation jobs are retained in the Log and evidence.
-result: # one line, filled at the results stage
+result: "The distilled interface advantage persists at 1.7B: -0.280563 nats (95% CI [-0.313958, -0.247039]); all four primary contrasts count under both baseline-spread thresholds."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
   question: Does the 0.6B gap decomposition (a large interface term, smaller visual-prior and teacher-fidelity terms) hold at Qwen3-1.7B?
-  answer: "Pending the full five-model comparison. Four final score sets are verified; the remaining model is being evaluated after a worker dependency repair."
-  meaning: "Training is complete. Available scores are preliminary single-seed measurements; the full decomposition and Gate B decision still need the remaining scores and all three-pass CAPEval judges."
-  needs_decision: null
-  progress: "2026-10-20 10:51 UTC: 5/5 formal trainings completed; 24/30 GPU evaluation units verified and collected. Six targeted GPU retries are copying checkpoints. Four initial CPU judges failed before API work because the adapter omitted CAPEval dependencies; a corrected bundle passed zero-API preparation on 1200 images and four replacement judges are queued. The fifth awaits verified captions. Checkpoint returns, W&B and final synthesis remain pending."
+  answer: At 1.7B, the distilled tower advantage is 0.281 nats/token (paired 95% CI 0.247 to 0.314), close to 0.294 at 0.6B. Visual prior and teacher fidelity also matter; the tower without a prior is worse by 0.092.
+  meaning: The main distilled interface advantage persists. All four primary effects exceed both baseline noise thresholds. One seed and different Stage-1 recipes limit causal scaling claims.
+  needs_decision: 'Gate B: choose the distilled native model as N-best and decide whether to include the distilled tower. Confirm the baseline-spread wording correction: the five-arm maximum is 0.02036 nats; 0.00595 is for the distilled pair. Primary verdicts are unchanged.'
+  progress: 5/5 trainings, 30/30 GPU units, 15/15 judge passes, final paired statistics and 5/5 W&B histories verified. Checkpoint upload/readback is still in progress; technical archival closeout remains open.
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
     Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
@@ -49,13 +50,18 @@ tldr:
     Steps x batch: 22,667 steps x 64k tokens (8 GPUs x 8k tokens, GA 1)
     LR schedule: 2e-5 everywhere, 3% warmup, cosine to 0
     Seeds: one (42) per arm, the design report's Phase 1b plan; noise from the 0.6B seed pairs
-    Evaluation: "COCO-1000 caption-token NLL and image gaps, ReCap-256 gaps, CAPEval-300 at 2048 tokens with three judge passes, plus the approved likelihood, geometry and centroid probes; exact scopes are recorded in the Log."
-    Compute: "Five eight-H100 trainings completed sequentially on the dedicated allocation. The user subsequently authorized parallel one-H100 evaluations without the prior eight-GPU cap. Judges request zero GPUs; six recovery GPU jobs and four corrected CPU judge jobs are submitted."
+    Evaluation: COCO-1000 caption-token NLL and image gaps, ReCap-256 gaps, CAPEval-300 at 2048 tokens with three judge passes, plus the approved likelihood, geometry and centroid probes; exact scopes are recorded in the Log.
+    Compute: Five eight-H100 trainings complete (126.96 trainer GPU-h, excluding preparation/evaluation); 30 single-GPU evaluation units and 15 CPU judge passes complete. No further GPU or judge work remains.
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs:
+    n-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/f7c4c1f6ce4ae09c
+    n-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/1e2b0c43ac2f7fdb
+    x-none-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/21d1fc065b067614
+    x-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b69f7bc4d4d0f60d
+    x-sig-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/9bea2f7fb24f1c55
   report:
 ---
 
@@ -236,21 +242,79 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 
 ## Results
 
-**Partial results, 2026-10-20.** All five formal trainings reached step 22,667 with successful worker completion. Four arms have complete GPU evaluation outputs; X-dist's six failed evaluation units are being recovered. CAPEval judge results and the complete five-arm comparison are still pending, so this experiment remains `running`.
+**Final scientific results, 2026-10-20.** All approved computation is complete. Checkpoint return/readback is still running; technical archival closeout is not complete yet.
 
-| Final checkpoint | COCO caption-token NLL ↓ | Image-bootstrap 95% CI | COCO shuffled gap | ReCap shuffled gap | CAPEval C/P |
-| --- | ---: | --- | ---: | ---: | --- |
-| [N-NONE](results/n-none-s42/scores/tier_a_partial.json) | 4.8493 | [4.7852, 4.9130] | 0.3554 | 0.1011 | pending |
-| [N-DIST](results/n-dist-s42/scores/tier_a_partial.json) | 4.7516 | [4.6858, 4.8189] | 0.7165 | 0.2283 | pending |
-| [X-NONE](results/x-none-s42/scores/tier_a_partial.json) | 4.9412 | [4.8741, 5.0080] | 0.3417 | 0.0859 | pending |
-| [X-SIG](results/x-sig-s42/scores/tier_a_partial.json) | 4.3535 | [4.2910, 4.4143] | 1.3902 | 0.5160 | pending |
-| X-DIST | pending recovery | — | — | — | pending |
+**The distilled interface advantage persists at 1.7B:** X-dist minus N-dist is **−0.280563 nats/token**, paired 95% CI **[−0.313958, −0.247039]**, compared with −0.294193 at 0.6B. This is 95.4% of the earlier point-estimate magnitude. Visual prior and teacher fidelity also contribute; a separate tower without a prior is worse than the native model by +0.091950. All four primary contrasts meet the prespecified numeric threshold and the stricter, correctly computed five-arm baseline-spread threshold. N-dist is the better native candidate on the primary metric; whether to use it as N-best and include X-dist in Gate B remains the captain’s decision.
 
-Values are nats/token, from the original `eval_stats.py summarize` with 10,000 bootstrap draws; each final score set has COCO-1000 and ReCap-256. These are per-model, single-seed descriptive measurements. Their individual confidence intervals are not the paired contrast intervals required by the decision rule. No full decomposition, seed-variation estimate or Gate B verdict is claimed yet.
+Five formal runs reached step 22,667. All 30 GPU evaluation units (five final scores, five caption sets and 20 milestone units) and 15 judge passes completed successfully. Every arm saw **1,280,324 samples and 783,707,089 input tokens**. The five trainer runtimes total **126.96 GPU-h** on the eight-GPU slice; this excludes preparation, smoke, evaluation, idle allocation time and retries.
 
-The [24 collected GPU units](results/) contain four final score sets, four sets of 300 captions, and all four milestones for each of those four arms (16 milestones). Each directory has `collected.json` with original byte counts and SHA256; large original files are retained as lossless gzip. [Metric validation](setup/evidence/progress-20261020/metric-validation.json) records finite values and exact counts; [SSH transfer verification](setup/evidence/progress-20261020/transfer-and-validation.json) binds the mirror to original NAS output paths. Original checkpoints, outputs and failed-attempt receipts remain on NAS.
+### Final checkpoint measurements
 
-Still required: X-dist's final scores/captions and four milestones; all five three-pass judges; final Tier-A summaries and paired factorial contrasts against the fixed 0.6B yardstick; the prescribed final/milestone checkpoint returns to Azure; W&B synchronization; final scientific write-up and review. No additional runs are authorized by these partial results.
+| Arm | COCO caption-token NLL ↓ | Image-bootstrap 95% CI | COCO shuffled gap | ReCap shuffled gap | CAPEval C (%) | CAPEval P (%) |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| [N-NONE](results/n-none-s42/tier_a.json) | 4.8493 | [4.7852, 4.9130] | 0.3554 | 0.1011 | 30.55 | 25.91 |
+| [N-DIST](results/n-dist-s42/tier_a.json) | 4.7516 | [4.6858, 4.8189] | 0.7165 | 0.2283 | 42.40 | 36.21 |
+| [X-NONE](results/x-none-s42/tier_a.json) | 4.9412 | [4.8741, 5.0080] | 0.3417 | 0.0859 | 31.68 | 25.10 |
+| [X-DIST](results/x-dist-s42/tier_a.json) | 4.4711 | [4.4101, 4.5318] | 1.0953 | 0.2798 | 48.38 | 45.48 |
+| [X-SIG](results/x-sig-s42/tier_a.json) | 4.3535 | [4.2910, 4.4143] | 1.3902 | 0.5160 | 62.97 | 69.03 |
+
+CAPEval uses the same 300 images and 14,965 checklist items in each of three passes, the approved Azure GPT judge, and the original greedy MATH captions at a 2,048-token cap. Every pass contains 300 successful unique-image records and zero failed images. These C/P values are arithmetic means over the three passes; the two-level intervals and original per-pass values are in each linked summary. Caption loop/cap counts are descriptive diagnostics, not exclusion rules.
+
+| Arm | C two-level 95% CI (%) | P two-level 95% CI (%) | C pass spread (pp) | P pass spread (pp) | Looping / 300 | At cap / 300 |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| N-NONE | [27.9504, 33.2628] | [23.1069, 28.8472] | 1.677 | 1.051 | 18 | 17 |
+| N-DIST | [39.7053, 45.2205] | [33.3635, 39.1888] | 0.167 | 0.555 | 34 | 29 |
+| X-NONE | [28.9138, 34.6235] | [22.3853, 28.0114] | 0.434 | 0.451 | 34 | 23 |
+| X-DIST | [45.8537, 50.9237] | [42.6179, 48.4233] | 1.677 | 1.926 | 24 | 10 |
+| X-SIG | [61.1066, 64.8809] | [67.2911, 70.7924] | 0.267 | 0.144 | 30 | 21 |
+
+### Factorial contrasts and the baseline-spread discrepancy
+
+| Primary contrast (B − A) | 0.6B seed mean | 1.7B seed 42 | Paired 95% CI at 1.7B | Change, 1.7B − 0.6B | Verdict under both thresholds |
+| --- | ---: | ---: | --- | ---: | --- |
+| [Visual prior: N-dist − N-none](results/factorial-analysis/prior-paired.json) | -0.124185 | -0.097613 | [-0.1218, -0.0732] | +0.026572 | counts |
+| [Interface, distilled: X-dist − N-dist](results/factorial-analysis/interface-dist-paired.json) | -0.294193 | -0.280563 | [-0.3140, -0.2470] | +0.013630 | counts |
+| [Interface, no prior: X-none − N-none](results/factorial-analysis/interface-none-paired.json) | +0.024244 | +0.091950 | [0.0733, 0.1110] | +0.067706 | counts |
+| [Teacher fidelity: X-sig − X-dist](results/factorial-analysis/teacher-paired.json) | -0.099964 | -0.117612 | [-0.1427, -0.0929] | -0.017648 | counts |
+
+The approved spec calls 0.0059 nats the largest within-arm spread across all five 0.6B arms. Recomputing from the original ten final summaries gives **0.0203575813** (N-none), while **0.0059477716** is the maximum for the distilled pair only. The frozen spec is preserved above. [Baseline provenance and all per-arm spreads](setup/evidence/closeout-20261020-a01/baseline-0p6b.json) and [both-threshold decisions](results/factorial-analysis/decisions.json) expose the discrepancy. The two primary cutoffs are 0.0118 (twice the spec’s rounded number) and 0.0407151627 (twice the actual five-arm maximum); **none of the four primary verdicts changes**. Secondary metric verdicts use each metric’s actual five-arm maximum spread. Please confirm this baseline wording correction at review.
+
+Secondary metrics do not all clear the noise rule: the distilled-interface CAPEval P and ReCap shuffled-gap effects lie between one and two baseline spreads; the no-prior CAPEval C/P intervals include zero. These remain unresolved and do not authorize extra seeds. Full per-metric verdicts are in decisions.json.
+
+All paired differences use 10,000 bootstrap draws and seed 20261014; CAPEval resamples images then judge passes. The approved `eval_stats.decide` requires two seeds, so a small experiment-local adapter calls the unchanged paired-statistic functions and applies the spec’s fixed 0.6B yardstick to this single-seed experiment. Its generic `compare` caps POPE at 2,000 draws; the adapter calls the same approved `pope_paired_auroc` helper with 10,000 draws for the final contrast artifact. No core file, caption, judge response, seed or training was changed. All per-image key sets match exactly between arms.
+
+![Primary factorial contrasts](figures/factorial-primary.png)
+
+Cross-scale changes in the table are descriptive point-estimate changes, not a confidence interval for a scaling effect. This is one 1.7B seed and a 0.6B seed-spread proxy, not a direct estimate of 1.7B seed variance. The tower/native contrast also includes the extra 28-layer visual pre-pass; it is not topology alone. The 1.7B Stage‑1 checkpoint uses layerwise distillation and a bf16-computed teacher, whereas 0.6B used final-only distillation; the existing approved recipe difference limits causal size comparisons. The larger no-prior tower penalty and similar distilled-tower advantage therefore motivate a Gate B decision, not an unapproved extra run.
+
+### Additional approved probes
+
+| Arm | POPE all AUROC (LLR) | SugarCrepe accuracy | ImageNet-100 zero-shot top-1 | Centroid best-layer top-1 | Best layer | Tower centroid top-1 |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| N-NONE | 0.6243 | 74.46% | 5.60% | 20.42% | L27 | n/a |
+| N-DIST | 0.7025 | 76.01% | 14.70% | 50.54% | L23 | n/a |
+| X-NONE | 0.5731 | 73.68% | 5.50% | 32.08% | L00 | 33.64% |
+| X-DIST | 0.6941 | 80.95% | 28.80% | 72.20% | L00 | 76.46% |
+| X-SIG | 0.6638 | 84.42% | 46.30% | 78.46% | L26 | 83.04% |
+
+POPE includes 9,000 items clustered by 500 images; SugarCrepe includes 7,511 items; ImageNet-100 zero-shot includes 1,000 images. Centroid probes use 100 classes, 5,000 train and 5,000 validation examples. Geometry uses 1,000 final pairs and 256 pairs at each milestone. Full likelihood intervals, debiased scores, geometry layer profiles and centroid outputs are retained in the linked final summaries and collected score files. Best-layer centroid accuracy uses the best evaluated layer and is a descriptive probe, not a separately held-out layer-selection estimate. No 0.6B seed-spread verdict is invented for probes without a matching baseline.
+
+### Training and milestones
+
+![Training loss](figures/training-loss.png)
+
+![Milestone NLL and image-use gaps](figures/milestone-nll-and-image-gap.png)
+
+The plots retain the prescribed final checkpoint as the primary endpoint. COCO NLL is not monotonic over milestones even as shuffled-image gaps generally grow; the lowest-NLL milestone is not substituted for the final checkpoint. [All 25 endpoint/milestone measurements](results/factorial-analysis/milestones.json) and the complete original trainer histories are preserved. Training curves use a 100-step trailing mean only for display.
+
+### Archival checks and operational incidents
+
+- [Collection and validation](setup/evidence/closeout-20261020-a01/collection-validation.json), [independent identity/count audit](setup/evidence/closeout-20261020-a01/independent-audit.json) and [new SSH transfer manifest](setup/evidence/closeout-20261020-a01/transfer-and-validation.json) join the [previous 24-unit archive](setup/evidence/progress-20261020/transfer-and-validation.json). The remaining six GPU units and five complete judge sets were collected once, with full original byte/SHA checks. Compact verdicts are in Git; complete prepared/evaluate outputs, large result JSONs and trainer/tokenizer originals remain on NAS and in local lossless gzip, indexed by [retained-originals.json](setup/evidence/closeout-20261020-a01/retained-originals.json) and each collection’s retained-artifacts index. The 25 MiB experiment cap is unchanged.
+- [W&B verification](setup/evidence/closeout-20261020-a01/wandb-backfill/verification.json): all five runs are finished, with all 22,667 original step/loss pairs per run read back exactly. The worker launcher set `WANDB_MODE=disabled`, so no training-time online or offline W&B log existed. These records explicitly say **posthoc import from the SHA-pinned original trainer_state.json**; W&B creation/runtime dates describe the import, not training. Original training runtimes and numeric histories are preserved.
+- Checkpoint returns: five CPU-only upload/readback processes are active. Do not treat the experiment as archival-complete until all 25 checkpoints have verified receipts.
+- The six original X-dist GPU failures were dependency-preparation failures: the worker bundle omitted the Stage‑1 architecture manifest. The targeted corrected bundle completed the exact six units. Four initial CPU judges failed before API work because the adapter omitted CAPEval package/ground-truth dependencies; the corrected bundle passed preparation and all five three-pass judges completed. Successful training, GPU evaluation and judge rows were not rerun for closeout. The earlier worker cache/permission incidents and source pins remain in the chronological Log. These adapter repairs and the W&B omission are engineering incidents, not changes to scientific settings.
+
+**Review requested:** choose N-best and decide whether X-dist enters Gate B; acknowledge the baseline-spread wording correction. No additional seed, training, profiling or evaluation is launched by this report. Recurring automation remains paused.
 
 ## Log
 

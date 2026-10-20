@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-10-14-p1b-e11-factorial-1p7b-n-dist-s42,Scene & Object,41.2132,41.5029,148,1204,1697,7039
+2026-10-14-p1b-e11-factorial-1p7b-n-dist-s42,People & Activity,42.3515,34.3284,60,460,880,3164
+2026-10-14-p1b-e11-factorial-1p7b-n-dist-s42,Text & Interface,52.1901,27.3214,40,306,814,2146
+2026-10-14-p1b-e11-factorial-1p7b-n-dist-s42,Design & Knowledge,38.0352,33.5678,52,334,661,2616

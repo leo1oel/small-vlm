@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-20T14:28:05.557631+00:00",
+  "source_head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "script_sha256": "33e04faee4390060e665a5df27a0203f920b45e63a44fbdd9dd6b1ec6ff7b5cd",
+  "spec_sha256": "db49b467858e449172fc1ca7ed1bb82ead986d20cacb6adc5f6e11661afc0ccf",
+  "gpu_count": 0,
+  "returns": [
+    {
+      "arm": "n-none",
+      "pid": 2079479,
+      "at": "2026-10-20T14:28:05.536445+00:00"
+    },
+    {
+      "arm": "n-dist",
+      "pid": 2079480,
+      "at": "2026-10-20T14:28:05.541649+00:00"
+    },
+    {
+      "arm": "x-none",
+      "pid": 2079481,
+      "at": "2026-10-20T14:28:05.546951+00:00"
+    },
+    {
+      "arm": "x-dist",
+      "pid": 2079482,
+      "at": "2026-10-20T14:28:05.552042+00:00"
+    },
+    {
+      "arm": "x-sig",
+      "pid": 2079483,
+      "at": "2026-10-20T14:28:05.557617+00:00"
+    }
+  ],
+  "results_clone": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr73-closeout-a01"
+}

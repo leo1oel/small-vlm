@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-20T14:33:27.512359+00:00",
+  "gpu_count": 0,
+  "import_mode": "posthoc_original_trainer_state",
+  "pid": 2086712,
+  "script_sha256": "d22bf1ea3013ec3b2611a59126fe4f6995434344f43dd39c2b91821a73c52846",
+  "source_head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+}
