@@ -2,7 +2,7 @@
 id: 2026-10-14-p1b-e11-factorial-1p7b
 title: "[P1b · Gate A] E1.1 1.7B interface x visual-prior factorial"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-sma23-pr)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -23,16 +23,25 @@ output_root: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10
 gpu_budget: 5 jobs x 8 GPUs x 2.5-4 h, about 115-150 GPU-h for training (one seed), plus tier-A evaluation (about 25 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "0b60fe632d43c0af", "kind": "resident-batch", "backend": "merlin", "gpu_cap": 8, "shared_with": "SMA-55"}
-#  - {id: 123456, arm: baseline, kind: train}
+  - {"id": "bf8f6a0cab538df9", "kind": "eval-captions", "arm": "x-dist", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 1}
+  - {"id": "04765b43f8e3b273", "kind": "eval-scores", "arm": "x-dist", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 1}
+  - {"id": "80e7b659ede873cf", "kind": "eval-milestone", "arm": "x-dist", "seed": 42, "step": 1000, "backend": "merlin", "gpus": 1}
+  - {"id": "dd1ddfe16d41453c", "kind": "eval-milestone", "arm": "x-dist", "seed": 42, "step": 2500, "backend": "merlin", "gpus": 1}
+  - {"id": "6283f6eb2d9eb4d3", "kind": "eval-milestone", "arm": "x-dist", "seed": 42, "step": 5000, "backend": "merlin", "gpus": 1}
+  - {"id": "7a4df9f388d13d84", "kind": "eval-milestone", "arm": "x-dist", "seed": 42, "step": 10000, "backend": "merlin", "gpus": 1}
+  - {"id": "800e581827d87c0a", "kind": "judge", "arm": "n-none", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 0}
+  - {"id": "b24c7402d4cd6e52", "kind": "judge", "arm": "n-dist", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 0}
+  - {"id": "814876f078495c20", "kind": "judge", "arm": "x-none", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 0}
+  - {"id": "06fc5d379b5163ba", "kind": "judge", "arm": "x-sig", "seed": 42, "step": 22667, "backend": "merlin", "gpus": 0}
+# Completed training and original evaluation jobs are retained in the Log and evidence.
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
   question: Does the 0.6B gap decomposition (a large interface term, smaller visual-prior and teacher-fidelity terms) hold at Qwen3-1.7B?
-  answer:
-  meaning:
-  needs_decision: "Before evaluation: the spec lists the legacy COCO/ReCap/CAPEval suite, while the approved eval_tier_a code also runs likelihood, geometry and centroid probes. Confirm whether those extra probes belong to this run; no extra evaluation is scheduled yet."
-  progress: "Dedicated eight-H100 resident is running on n124-254-023. First smoke is staging the complete training corpus: 492/575 GB at 11:37 UTC (85.5%, still advancing); 0/5 full smokes and 0/5 formal runs completed. Low-utilization alerts are active; possible platform termination from about 12:01 UTC is an estimate, not a confirmed deadline."
+  answer: "Pending the full five-model comparison. Four final score sets are verified; the remaining model is being evaluated after a worker dependency repair."
+  meaning: "Training is complete. Available scores are preliminary single-seed measurements; the full decomposition and Gate B decision still need the remaining scores and all three-pass CAPEval judges."
+  needs_decision: null
+  progress: "2026-10-20 10:36 UTC: 5/5 formal trainings completed; 24/30 GPU evaluation units verified and collected. Six targeted retries have started worker preparation. Four three-pass CPU/API judges are submitted and native-running; the fifth awaits verified captions. No new failure receipt. Checkpoint returns, W&B upload and final synthesis remain pending."
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
     Model: Qwen3-1.7B, fully trainable, fp32 master weights, bf16 compute
@@ -40,8 +49,8 @@ tldr:
     Steps x batch: 22,667 steps x 64k tokens (8 GPUs x 8k tokens, GA 1)
     LR schedule: 2e-5 everywhere, 3% warmup, cosine to 0
     Seeds: one (42) per arm, the design report's Phase 1b plan; noise from the 0.6B seed pairs
-    Evaluation: COCO-1000 caption-token NLL and image gaps, ReCap-256 image gaps, CAPEval at 2048 tokens with 3 judge passes
-    Compute: "One dedicated 8-H100 allocation shared by all approved small-vlm work; five formal runs sequential, unchanged 8-GPU batch and single seed. No additional per-experiment allocations."
+    Evaluation: "COCO-1000 caption-token NLL and image gaps, ReCap-256 gaps, CAPEval-300 at 2048 tokens with three judge passes, plus the approved likelihood, geometry and centroid probes; exact scopes are recorded in the Log."
+    Compute: "Five eight-H100 trainings completed sequentially on the dedicated allocation. The user subsequently authorized parallel one-H100 evaluations without the prior eight-GPU cap. Judges request zero GPUs; six recovery GPU jobs and four CPU judge jobs are submitted."
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -211,7 +220,7 @@ Tillicum smoke (2026-10-18, by firstmate, from this branch): every arm ran `trai
 
 The trainer reports 2.1B trainable parameters in every arm. The ARM-E tower arms report 85.5% of 2.4B because the shared FFN is counted once as trainable. Their towers hold 358.7M trainable parameters: visual Q/K/V/O, stem, readout and norms, with no private FFN. N-dist starts 3.1 nats above N-none. That is the known step-0 read shock of ARM-E transplants (+8.32 nats/token at 0.6B, gone within 100-250 steps; `2026-10-10-read-shock-control`), so step-0 loss is context only. The logs and memory samples are in `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-sma23-pr/` on Tillicum.
 
-Runner smoke on merlin: not run yet. The runner runs the five-arm four-step smoke on the 8-GPU slice and records the ids here (kind `smoke`).
+Runner smoke on Merlin: **5/5 full launch-smoke gates passed**, including four optimizer steps on the eight-GPU slice, four COCO scores, four greedy MATH captions and the original one-pass four-image judge. [Original gate and per-arm verification receipts](setup/evidence/recovery-20261020/training/) preserve the separate attempts and reused successful work. Formal training then completed for all five arms; see the Log.
 
 ## Expected outputs
 
@@ -227,7 +236,21 @@ Results use `experiments.py collect` for evaluation outputs and `checkpoint_retu
 
 ## Results
 
-Filled at the results stage.
+**Partial results, 2026-10-20.** All five formal trainings reached step 22,667 with successful worker completion. Four arms have complete GPU evaluation outputs; X-dist's six failed evaluation units are being recovered. CAPEval judge results and the complete five-arm comparison are still pending, so this experiment remains `running`.
+
+| Final checkpoint | COCO caption-token NLL ↓ | Image-bootstrap 95% CI | COCO shuffled gap | ReCap shuffled gap | CAPEval C/P |
+| --- | ---: | --- | ---: | ---: | --- |
+| [N-NONE](results/n-none-s42/scores/tier_a_partial.json) | 4.8493 | [4.7852, 4.9130] | 0.3554 | 0.1011 | pending |
+| [N-DIST](results/n-dist-s42/scores/tier_a_partial.json) | 4.7516 | [4.6858, 4.8189] | 0.7165 | 0.2283 | pending |
+| [X-NONE](results/x-none-s42/scores/tier_a_partial.json) | 4.9412 | [4.8741, 5.0080] | 0.3417 | 0.0859 | pending |
+| [X-SIG](results/x-sig-s42/scores/tier_a_partial.json) | 4.3535 | [4.2910, 4.4143] | 1.3902 | 0.5160 | pending |
+| X-DIST | pending recovery | — | — | — | pending |
+
+Values are nats/token, from the original `eval_stats.py summarize` with 10,000 bootstrap draws; each final score set has COCO-1000 and ReCap-256. These are per-model, single-seed descriptive measurements. Their individual confidence intervals are not the paired contrast intervals required by the decision rule. No full decomposition, seed-variation estimate or Gate B verdict is claimed yet.
+
+The [24 collected GPU units](results/) contain four final score sets, four sets of 300 captions, and all four milestones for each of those four arms (16 milestones). Each directory has `collected.json` with original byte counts and SHA256; large original files are retained as lossless gzip. [Metric validation](setup/evidence/progress-20261020/metric-validation.json) records finite values and exact counts; [SSH transfer verification](setup/evidence/progress-20261020/transfer-and-validation.json) binds the mirror to original NAS output paths. Original checkpoints, outputs and failed-attempt receipts remain on NAS.
+
+Still required: X-dist's final scores/captions and four milestones; all five three-pass judges; final Tier-A summaries and paired factorial contrasts against the fixed 0.6B yardstick; the prescribed final/milestone checkpoint returns to Azure; W&B synchronization; final scientific write-up and review. No additional runs are authorized by these partial results.
 
 ## Log
 
@@ -271,3 +294,24 @@ The resident is running on `n124-254-023`, with a fresh busy heartbeat. PR72's 3
 The forwarded alerts report two-hour SM 1.3% at 19:01 Singapore and GPU utilization 1.7% at 19:03, with possible termination from about 20:01/20:03 if the low-utilization condition persists. Current CPU/I/O staging explains low GPU demand in this phase; it does not establish the cause of every sample in those averages. Public logs show continued progress, not a confirmed hang. Direct worker SSH denied authentication, so no new instantaneous GPU sample was obtained. No private logs, restarts, submissions, protocol changes, artificial GPU load or alarm suppression were used. The allocation remains eight GPUs and recurring automation remains paused.
 
 [Original public staging log](setup/evidence/resident-low-util-20261019T1137Z/pr73/dataset-stage.log), [phase/preflight and probe receipts](setup/evidence/resident-low-util-20261019T1137Z/transfer-manifest.json), [diagnosis and limits](setup/evidence/resident-low-util-20261019T1137Z/diagnosis.json). Existing complete-smoke and evaluation-scope gates remain in force.
+
+### 2026-10-20 — training complete, partial results and targeted evaluation recovery
+
+- The [firstmate scope decision](https://github.com/leo1oel/small-vlm/pull/73#issuecomment-6272041518) includes the likelihood, geometry and centroid probes already in the approved code. This clears the earlier evaluation-scope question. Final scoring uses COCO-1000/ReCap-256, POPE (9,000 items), SugarCrepe (7,511), ImageNet-100 zero-shot (1,000), geometry (1,000 pairs) and the centroid probe (100 classes, 5,000 train/5,000 validation). The original `--milestone` subset uses COCO-1000/ReCap-256, geometry (256 pairs) and the same centroid split. CAPEval remains 300 greedy MATH captions at cap 2048 and three judge passes; no extra seed, control or profiling run was added.
+- The user authorized a dedicated allocation in place of the earlier CVLA loan, then parallel single-GPU evaluations without the earlier eight-GPU cap. All five full-smoke gates passed before formal training. The completed training allocation `10641b215e8a2777` (trial 303799660) and earlier allocations are historical, not active jobs. Every formal run used the exact approved source `b9cc0fa8649cf1719403fd80a2ed763f488cd7aa`, seed 42, eight-GPU world size and 22,667 steps. Each saw **1,280,324 samples and 783,707,089 input tokens**. [Original training verification and completion](setup/evidence/progress-20261020/training/) and [full-smoke gate](setup/evidence/recovery-20261020/training/all-smokes-passed.json) are retained.
+
+| Training arm | Worker completion (UTC) | Final training loss | Trainer total-FLOPs proxy |
+| --- | --- | ---: | ---: |
+| N-NONE | 2026-10-19T17:38:08 | 1.2962 | 9.734472e+18 |
+| N-DIST | 2026-10-19T20:26:02 | 1.2544 | 9.734472e+18 |
+| X-NONE | 2026-10-20T00:04:16 | 1.3099 | 1.172941e+19 |
+| X-DIST | 2026-10-20T03:41:45 | 1.2192 | 1.174245e+19 |
+| X-SIG | 2026-10-20T06:57:21 | 1.0803 | 1.009340e+19 |
+
+- Of the 30 original GPU evaluation jobs, **24 passed and six X-dist jobs failed** before producing usable scores/captions. The [original completion and output receipts](setup/evidence/progress-20261020/evidence/) and [submission ledger](setup/evidence/recovery-20261020/formal-eval-parallel-20261020-a01/submissions.jsonl) retain all attempts. The successful 24 were transferred, SHA-checked and collected once; they are not rerun. The original failures report `RuntimeError`/child exit 1 publicly; private logs were not read.
+- Diagnosis: X-dist's saved config refers to the training worker's local Stage-1 path. Fresh evaluation workers lacked its `vision_distill_config.json`, which the approved structural model reload requires even with `load_weights=False`. An actual **CPU/meta reproduction** failed with the metadata absent and built all 28 layers with the original 2,994-byte manifest present, loading no weights and doing no GPU computation. [Reproduction receipt](setup/evidence/recovery-20261020/recovery-20261020-a02/meta-fixture.json). This demonstrates the missing dependency independently; it does not claim an original private traceback was inspected.
+- Recovery adds the original manifest to the worker-local verified cache and restores that exact recorded path under a node-local lock, then runs the CPU/meta preflight. Checkpoint configs, weights and approved source stay unchanged. New outputs use `*-recovery-a02`; original outputs are retained. [Adapter sources and eight passing CPU fixtures](setup/evidence/recovery-20261020/recovery-20261020-a02/) cover cache integrity, conflicts and dependency installation. Public exception receipts record exception type and stack location without messages or local variables. No training is repeated.
+- Six recovery jobs were submitted once at 10:28 UTC, each **1 H100 / 8 CPU / 128000 MiB**. Four judges were submitted once at 10:29–10:30 UTC, each **0 GPU / 2 CPU / 8192 MiB**, with the approved eight API workers, three passes and no image limit. [Recovery submission ledger](setup/evidence/recovery-20261020/recovery-20261020-a02/submissions.jsonl), [judge ledger](setup/evidence/recovery-20261020/judge-20261020-a01/submissions.jsonl), and [10:36 UTC observation](setup/evidence/recovery-20261020/observation.json).
+- The finite [judge dependency controller](setup/evidence/recovery-20261020/judge-20261020-a01/dispatch_judges.py) submitted those four judges and waits for X-dist's new caption completion, exact output hashes and 300-image decoding metadata before submitting the fifth once. A failed dependency stops that release; there is no blind retry. It has an 11-hour bound. Recurring chat automation remains paused per the direct user preference.
+- At 10:36 UTC all six recovery workers had started: five were copying checkpoints and one was preparing its runtime. Four judges were native-running, with no completed judge receipt yet. Native running is not scientific completion. No new failure receipt was present. Current native IDs are listed above in `jobs:`; terminal jobs are removed from active monitoring.
+- Local validation details: centroid class identity is the original descriptive schema (not an integer `classes` field), and milestone geometry has 256 pairs while final geometry has 1,000. Correcting those read-only schema assertions did not rerun an experiment. The source archive likewise accepts pinned JSON metadata as well as Python source; the first interrupted archive transfer was resumed only after byte equality checks. All final transfer/collect checks passed.

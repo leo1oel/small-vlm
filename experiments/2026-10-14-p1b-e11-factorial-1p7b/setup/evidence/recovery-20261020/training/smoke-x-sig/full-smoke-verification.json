@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-19T14:47:55.139904+00:00",
+  "caption_images": 4,
+  "coco_images": 4,
+  "formal_allowed": true,
+  "judge_evaluate_sha256": "63c4322c67481dc09c950df0c58ed5f04fd3a8e438da86ab9612b5a5cdf50597",
+  "judge_images": 4,
+  "judge_metadata_sha256": "55e19c41f0522b3d798185e5d68ff62d86e2c4086f78be7a8e338cf38ac4958f",
+  "judge_passes": 1,
+  "status": "passed",
+  "training_steps": 4,
+  "training_world_size": 8
+}

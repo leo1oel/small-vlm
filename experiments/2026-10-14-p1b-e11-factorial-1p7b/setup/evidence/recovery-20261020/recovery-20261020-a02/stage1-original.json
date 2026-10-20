@@ -1,0 +1,101 @@
+{
+  "adapter_state_dict_schema": null,
+  "amplitude_loss": "smooth_l1",
+  "amplitude_weight": 0.1,
+  "arm": "E",
+  "attention": "sdpa",
+  "caption_field": null,
+  "dataset": "/gpfs/datasets/imagenet",
+  "dataset_provenance": {
+    "class_count": 1000,
+    "kind": "imagenet-1k-train",
+    "root": "/gpfs/datasets/imagenet",
+    "sample_count": 1281167
+  },
+  "direction_weight": 0.9,
+  "geometry": "transformers.Siglip2ImageProcessor",
+  "layerwise_distillation": {
+    "loss": {
+      "amplitude_type": "smooth_l1",
+      "amplitude_weight": 0.1,
+      "direction_weight": 0.9,
+      "smooth_l1_beta": 0.001
+    },
+    "mapping": "student_blocks_1_27_to_teacher_blocks_1_27",
+    "projector": "shared_qwen3_rmsnorm_linear_2048_to_1152",
+    "teacher_intermediate_semantics": "block_output_pre_final_post_layernorm",
+    "warmup_steps": 0,
+    "weight": 0.2,
+    "weight_schedule": "constant"
+  },
+  "max_num_patches": 256,
+  "mrope_section": [
+    24,
+    20,
+    20
+  ],
+  "normalization": {
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "num_source_layers": 28,
+  "objective": "distillation_only",
+  "padding_policy": "right_pad_to_256_excluded_from_attention_loss_metrics",
+  "patch_size": 16,
+  "random_init": false,
+  "random_init_ffn": false,
+  "schema": 2,
+  "shared_down_initialization": null,
+  "smooth_l1_beta": 0.001,
+  "source": "Qwen/Qwen3-1.7B",
+  "source_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "student_hidden_size": 2048,
+  "student_input_normalization": "raw_rgb_[0,1]",
+  "teacher_dim": 1152,
+  "teacher_input_normalization": "siglip2_mean_std_0.5",
+  "teacher_kind": "siglip2",
+  "teacher_name": "google/siglip2-so400m-patch16-naflex",
+  "teacher_out_size": 224,
+  "teacher_output_layer": -1,
+  "teacher_revision": "cc24074f717b612951c2dead130904ab9b65a81e",
+  "teacher_target": "last_hidden_state",
+  "train_support_projections": false,
+  "trainable_parameter_count": 358619392,
+  "trainable_parameter_names_sha256": "7d3c63b7a8eefb39b36b433f2015fa1c6dddc290310b1d602e30fca2ad460b33",
+  "training_contract": {
+    "bf16": true,
+    "connector_lr": 0.001,
+    "connector_wd": 0.01,
+    "dataset_num_workers": 8,
+    "fp16": false,
+    "gradient_accumulation_steps": 16,
+    "language_model_lr": 0.0003,
+    "language_model_wd": 0.01,
+    "lr_scheduler_type": "SchedulerType.COSINE",
+    "max_samples_per_sequence": 100,
+    "max_steps": 12520,
+    "optim": "OptimizerNames.ADAMW_TORCH_FUSED",
+    "per_device_train_batch_size": 16,
+    "seed": 42,
+    "shuffle_buffer_size": 1000,
+    "tf32": true,
+    "warmup_steps": 376,
+    "world_size": 4
+  },
+  "visual_attention_initialization": "copy",
+  "visual_attention_shared_text_k": false,
+  "visual_attention_train_norms": false,
+  "visual_expert_message_only": false,
+  "visual_expert_shared_down_projection": false,
+  "visual_expert_state_dict_schema": "canonical_vlm_v1",
+  "visual_expert_write_before_read": false,
+  "visual_lora": null
+}

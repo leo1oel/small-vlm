@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-20T10:26:52.885838+00:00",
+  "status": "passed",
+  "cpu_fixtures": 8,
+  "ast": "passed",
+  "meta_fixture": "meta-fixture.json",
+  "source_unchanged": true
+}

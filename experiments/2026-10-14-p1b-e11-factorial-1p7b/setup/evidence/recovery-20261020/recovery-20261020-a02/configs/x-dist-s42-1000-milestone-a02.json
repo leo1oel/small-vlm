@@ -1,0 +1,64 @@
+{
+  "arm": "x-dist",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/x-dist/1.7b/s42/cosine/checkpoint-1000",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-1000-milestone-a02",
+  "cpus": 8,
+  "experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+  "gpus": 1,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "kind": "milestone",
+  "manifests": {
+    "basic": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/basic.json",
+      "sha256": "20f43b549d56b324255ba52ed12068ea9b9cb63b8e72f1f979dd849e0f56f96e"
+    },
+    "checkpoint": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/checkpoint-x-dist-1000.json",
+      "sha256": "78851e4da9148e92538b9712d7fabb467436aa232428b65cd9dfb11414e3b35c"
+    },
+    "hf": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/hf.json",
+      "sha256": "5f11a1f45689b64308c2399f01cf110c2cbf833ab372766834a61d0cce226c90"
+    },
+    "imagenet": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/imagenet.json",
+      "sha256": "ecfc63894f51d6a6340e88a3fb1e676f1451ba75b5dfb506242965b4fbdf7146"
+    },
+    "stage1": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/manifests/stage1.json",
+      "sha256": "7a408d784f73dbeece6fb8da32cf3f7b2e25ca6f313ceed615264750146a446d"
+    }
+  },
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-dist-s42-1000/milestone-recovery-a02",
+  "parent": {
+    "completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/dedicated-resident8-a02/jobs/pr73-full-train-x-dist-s42-a02/worker/completion.json",
+    "completion_sha256": "ff680bec3fbe2672c98aeb84ae8b98e8b9badca774ed0ad77ed9491cea9e6ad8",
+    "proof": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/dedicated-resident8-a02/jobs/pr73-full-train-x-dist-s42-a02/worker/training-verification.json",
+    "proof_sha256": "a2797e50d1eb98003fc3f09260068af2be3f1070b6de2a4de2eea1f1ebf64fb4"
+  },
+  "pr": 73,
+  "recovery_of": {
+    "cause": "missing pinned Stage-1 structure manifest in standalone eval package",
+    "completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/jobs/x-dist-s42-1000-milestone-a01/worker/completion.json",
+    "completion_sha256": "0f398bd14b344be334ad83d9fcc4b566b193bc99d524f2c5c92071dec92953ce",
+    "job_id": "110922dd619760c2",
+    "status": "failed"
+  },
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr73-approved-a01",
+  "seed": 42,
+  "sources": {
+    "dispatch_recovery.py": "50bd237709fd05b46b67d785981fced5be7c27a48a30399d44613eb13adef9dd",
+    "eval_worker.py": "e31bda8a744f0c710173507c9f68507919f8bb97c660f153f0162d13e39c0012",
+    "hardware_a01.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "meta_preflight.py": "5dd9533ce0370ed5b368a2182983f28dec8f082171d03d0f9a20ec7306f14704",
+    "ranged_copy.py": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816",
+    "runtime_stage_a01.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "sitecustomize.py": "71e67fd15f09de4d73432e3f0052fcd54f82c364052364d492537caf148d7ab7",
+    "stage1_dependency.py": "ff605fe675281533cfd07dfbf5940347fb907a144f09fca56de9b9d9e8098c0d",
+    "stage_cache.py": "8fd660f4e4eb0699b7a4f57b9e8a2d47f002cffdbc67c2e7a74902e83233ed02",
+    "test_dependency.py": "95852425745a9d79affd2a860b3e4c30bed0c5b20cf245f0ce42f14b85227b68",
+    "test_stage.py": "8f31e29fe40de58610de0f0ff09329349b9c8697446532b34eabfbfd7b9d9c20"
+  },
+  "step": 1000,
+  "timeout_seconds": 36000
+}
