@@ -1,0 +1,6 @@
+{
+  "at": "2026-10-20T10:44:07.646690+00:00",
+  "reason": "Four judge workers failed in judge-three-passes; stop fifth release pending public diagnosis",
+  "source": "user-authorized failure recovery",
+  "gpu_recovery_unchanged": true
+}

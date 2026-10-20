@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-20T10:39:32.433343+00:00",
+  "child_exit_code": 1,
+  "elapsed_seconds": 194.94079690799117,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "phase": "judge-three-passes",
+  "status": "failed"
+}

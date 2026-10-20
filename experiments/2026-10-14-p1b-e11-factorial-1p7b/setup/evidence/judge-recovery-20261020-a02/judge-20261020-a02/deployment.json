@@ -1,0 +1,76 @@
+{
+  "at": "2026-10-20T10:48:16.109141+00:00",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a02",
+  "files": [
+    {
+      "name": "dispatch_judges.py",
+      "bytes": 5505,
+      "sha256": "8e220b7f3fc3f4aff49f3af2041fbe3eb6dd2c33c80c4b2551752913859c5a93"
+    },
+    {
+      "name": "judge-dependencies.json",
+      "bytes": 20421,
+      "sha256": "cf71549e2186446531e3ebca2058fbecf58c3872dd9ec55020b9337e972d781e"
+    },
+    {
+      "name": "judge_dependencies.py",
+      "bytes": 844,
+      "sha256": "121171304ab5d48a730e710f68b9465d6f3e9169861c6c47efbbcbd71d95d016"
+    },
+    {
+      "name": "judge_preflight.py",
+      "bytes": 1919,
+      "sha256": "e5dc7e8e60552ed9e5003fa5c308be52521d0d6ef7a6c5244b96e940c8a286b3"
+    },
+    {
+      "name": "judge_worker.py",
+      "bytes": 9288,
+      "sha256": "32a64a52866ddcd27c8a1f4ca6b500342d1515a01930038fdf5476763c6a78de"
+    },
+    {
+      "name": "offline-preflight.json",
+      "bytes": 1791,
+      "sha256": "bb18ab0a63a6f78d7aa2c6efa3bd308b86a04e4fb655bcacd8c56113db8c6ed5"
+    },
+    {
+      "name": "pins.json",
+      "bytes": 1012,
+      "sha256": "11c5aeabad67f2324d1020b721127576c48724a731f3a572ef9bb7cbfa5127f0"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7281,
+      "sha256": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816"
+    },
+    {
+      "name": "runtime_stage_a01.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "sitecustomize.py",
+      "bytes": 959,
+      "sha256": "71e67fd15f09de4d73432e3f0052fcd54f82c364052364d492537caf148d7ab7"
+    },
+    {
+      "name": "stage_cache.py",
+      "bytes": 4699,
+      "sha256": "8fd660f4e4eb0699b7a4f57b9e8a2d47f002cffdbc67c2e7a74902e83233ed02"
+    },
+    {
+      "name": "submit_helper.py",
+      "bytes": 3907,
+      "sha256": "7b8dd461b310b4dae0554f3cd9a8581e84bc8ae475f93abe62ac52177aaef7c4"
+    },
+    {
+      "name": "test_dependencies.py",
+      "bytes": 1598,
+      "sha256": "53fe5edef03071c12ecaa4f57736f60d8ded0a6f632b5e65b37385723f9886ac"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 190,
+      "sha256": "8cb2b191c30d97fa725dc00ed9d4a49e560e3b349a43f437a4eba1fa2f6f59d2"
+    }
+  ]
+}

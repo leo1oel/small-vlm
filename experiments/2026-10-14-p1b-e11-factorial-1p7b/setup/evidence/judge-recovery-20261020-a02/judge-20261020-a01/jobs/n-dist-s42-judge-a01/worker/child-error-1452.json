@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-20T10:41:20.931167+00:00",
+  "error_class": "ModuleNotFoundError",
+  "errno": null,
+  "frames": [
+    {
+      "file": "eval_capeval_judge.py",
+      "line": 411,
+      "function": "<module>"
+    },
+    {
+      "file": "eval_capeval_judge.py",
+      "line": 194,
+      "function": "main"
+    }
+  ],
+  "messages_included": false
+}
