@@ -14,13 +14,13 @@ linear: SMA-56
 branch: exp/sma-56-2026-10-20-readdepth-selfret-2x2-0p6b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
-config: exp-campaign-n-readdepth, exp-campaign-n-selfret, exp-campaign-n-readdepth-selfret (added with the implementation, each inheriting exp-campaign-n-dist)
+config: exp-campaign-n-dist (the Tillicum anchor), exp-campaign-n-readdepth, exp-campaign-n-selfret, exp-campaign-n-readdepth-selfret (PR https://github.com/leo1oel/small-vlm/pull/75, each inheriting exp-campaign-n-dist)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 [--mode smoke]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-20-readdepth-selfret-2x2-0p6b
-gpu_budget: 3 jobs x 4 GPUs x about 3-3.5 h, about 36-40 GPU-h for training, plus about 10 GPU-h of evaluation (tier A, milestone subset, centroid probe) and 9 CAPEval judge passes
+gpu_budget: 4 jobs x 4 GPUs x about 3-3.5 h (the two read-depth arms up to about 40% longer, see Design), about 50 GPU-h for training (up to about 60), plus about 12 GPU-h of evaluation (tier A, milestone subset, centroid probe) and 12 CAPEval judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -32,12 +32,12 @@ tldr:
   question: Does letting each text layer learn which depth of the image stream it reads, giving image positions a self-retention loss, or both, close part of native N-dist's 0.29-nat caption gap to the distilled tower?
   answer:
   meaning:
-  needs_decision: Run it on seed, where the reused N-dist baseline trained (no extra run), or on Tillicum, where the cross-cluster rule needs one N-dist anchor run first (about +12 GPU-h)? Recommendation, seed.
+  needs_decision:
   progress:
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
-    Arms: N-dist (the existing E1.1 seed-42 run, reused); + learned read depth; + image self-retention; + both
+    Arms: N-dist anchor (the E1.1 N-dist recipe rerun on Tillicum); + learned read depth; + image self-retention; + both
     Model: Qwen3-0.6B native ARM-E transplanted from the ImageNet-distilled Stage-1 model, fully trainable (the E1.1 N-dist recipe)
     Data: encoder-recap-clean-v1 in the seed-42 sample order, identical to the baseline
     Steps x batch: 22,667 steps x 64k tokens (4 GPUs x 2 accumulation x 8k tokens)
@@ -45,7 +45,7 @@ tldr:
     Precision: fp32 master weights, bf16 autocast
     Seeds: one per arm (42)
     Readouts: COCO-1000 caption NLL (primary), CAPEval C and P, per-layer ImageNet-100 centroid probe, the learned read depth per layer
-    Compute: 3 new runs x about 12-13 GPU-h on 4 GPUs (about 36-40 GPU-h) plus about 10 GPU-h of evaluation
+    Compute: Tillicum H200, 4 runs on 4 GPUs, about 12-13 GPU-h each (read-depth arms up to about 18), about 50-60 GPU-h, plus about 12 GPU-h of evaluation
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -116,12 +116,13 @@ Everything is the E1.1 N-dist recipe (`exp-campaign-n-dist`, launcher arm `n-dis
 
 | Arm | Read depth | Image-position loss | Launcher arm / config | GPU-h |
 | --- | --- | --- | --- | --- |
-| N-dist (baseline) | native: text layer l reads the image rows entering layer l | none | the existing E1.1 run `n-dist-s42`, reused, not rerun | 0 |
-| + read depth | learned per text layer over all 29 image-stream depths, separate weights for K and V | none | `n-readdepth` / `exp-campaign-n-readdepth` | about 12 |
+| N-dist anchor (baseline) | native: text layer l reads the image rows entering layer l | none | `n-dist` / `exp-campaign-n-dist`, rerun on Tillicum at this commit | about 12 |
+| + read depth | learned per text layer over all 29 image-stream depths, separate weights for K and V | none | `n-readdepth` / `exp-campaign-n-readdepth` | about 12-18 |
 | + self-retention | native | final-layer image rows held to the frozen step-0 model's final-layer image rows | `n-selfret` / `exp-campaign-n-selfret` | about 13 |
-| + both | learned, as above | self-retention, as above | `n-readdepth-selfret` / `exp-campaign-n-readdepth-selfret` | about 13 |
+| + both | learned, as above | self-retention, as above | `n-readdepth-selfret` / `exp-campaign-n-readdepth-selfret` | about 13-19 |
 
-One seed (42) per arm. Everything not in this table is held fixed, including the data order and the 4-GPU slice. 22,667 steps is the exposure of the baseline, so the arms are compared at the same point; SMA-55 shows most of the drift happens in the first 1,000 steps, so both levers act well inside the budget.
+One seed (42) per arm. Everything not in this table is held fixed, including the data order and the 4-GPU slice.
+The runs go on Tillicum, so the cross-cluster rule (docs/experiment-workflow.md#results-and-figures) applies: the baseline is an N-dist anchor rerun on Tillicum at this commit, compared first with the seed cluster's E1.1 run `n-dist-s42` (COCO-1000 caption NLL 4.8627), and every arm is then compared with the Tillicum anchor only. 22,667 steps is the exposure of the baseline, so the arms are compared at the same point; SMA-55 shows most of the drift happens in the first 1,000 steps, so both levers act well inside the budget.
 
 ### Idea 1: learned read depth
 
@@ -148,9 +149,15 @@ Notation: h^(d), for d = 0..28, is an image's rows after d decoder layers of the
 
 Also not in this experiment: per-KV-head weights, a masked-prediction form of idea 2 (LaVer's input masking with an EMA-of-self teacher, DINO head and Gram anchoring is the template), and the loss at a middle image layer.
 
-### Implementation (follows approval; nothing here is in this PR)
+### Implementation (PR https://github.com/leo1oel/small-vlm/pull/75, merged into main and into this branch)
 
-The model code, configs and tests land on this branch after the captain approves the plan, with smoke evidence; the full runs launch only after the captain approves that implemented head, as any code change after approval requires.
+The code, configs and tests are in main; this branch carries them by merge, so the approved head is the commit the jobs run.
+Two differences from the plan below:
+
+- **Image computed twice.** The read-depth arms use the fallback path: image slots stay in the caption pass, their outputs are overwritten with the image-only pass's next depth, and image K/V at each text layer come from the mixed states. That is exact, but the caption pass recomputes the image rows, about +40% of step FLOPs at roughly 40% image tokens, which is why the read-depth arms carry a wider GPU-h range; the smoke reports the measured step time against the anchor.
+- **Probe.** The existing centroid probe (`devtools/geometry_eval.py`, post-layer hooks) needs no change: in the read-depth arms the caption pass's image rows equal the image-only pass, so its L01-L28 are image depths 1-28 as in native. The probe of the mixed K and V states runs from a script under `experiments/<id>/` at evaluation time, reading `ReadDepthMixer.capture`.
+
+Tests (`tests/test_read_depth_self_retention.py`): with both options off the model is unchanged; the initial weights put 0.84-form mass on the native depth and every logit gets gradient; one-hot weight on the native depth reproduces native logits, loss and gradients; one-hot weight on the last depth reads the normalized final rows; cached generation matches uncached and reload keeps the weights; self-retention is about zero at step 0 against a target outside the state dict and optimizer that does not move.
 
 | Piece | Where | What |
 | --- | --- | --- |
@@ -168,16 +175,17 @@ The model code, configs and tests land on this branch after the captain approves
 
 ## Run
 
-Environment: the runner is not chosen yet (see Needs you). The baseline trained on the seed cluster (`merlin`, 4-GPU H100 slices, the `small-vlm-t214` lock), so running there keeps the comparison within one cluster as `devtools/campaign.py` requires; on Tillicum the workflow's cross-cluster rule needs an N-dist anchor run at the same commit first (about +12 GPU-h), which the agreed shape does not include.
+Environment: Tillicum (`gpu-h200`, 4 x H200 per run, account `video`, QoS `normal`, the shared `small-vlm-t214` venv), chosen by the owner. The E1.1 baseline trained on the seed cluster (`merlin`, 4-GPU H100 slices), so the N-dist anchor reruns it here first.
 
 ```bash
 # from a checkout at `commit`; campaign.py sets VLM_EXPERIMENT and VLM_ARM so W&B names each run <id>/<arm>
+VLM_EXPERIMENT=2026-10-20-readdepth-selfret-2x2-0p6b uv run --no-sync python devtools/campaign.py submit n-dist --size 0.6b --seed 42
 VLM_EXPERIMENT=2026-10-20-readdepth-selfret-2x2-0p6b uv run --no-sync python devtools/campaign.py submit n-readdepth --size 0.6b --seed 42
 VLM_EXPERIMENT=2026-10-20-readdepth-selfret-2x2-0p6b uv run --no-sync python devtools/campaign.py submit n-selfret --size 0.6b --seed 42
 VLM_EXPERIMENT=2026-10-20-readdepth-selfret-2x2-0p6b uv run --no-sync python devtools/campaign.py submit n-readdepth-selfret --size 0.6b --seed 42
 ```
 
-Smoke check before the implementation is approved: `--mode smoke` for each arm on one slice, reporting step time against N-dist, peak memory, the step-0 read weights (0.84 on the native depth), a zero self-retention loss at step 0, and a few hundred steps of finite losses. Not run yet: there is no code to smoke.
+Smoke after approval and before the formal runs: `--mode smoke` for the three new arms (debug QoS), reporting step time against the N-dist anchor, peak memory, the step-0 read weights (0.84 on the native depth), a near-zero self-retention loss at step 0, and finite losses throughout.
 
 ## Expected outputs
 
@@ -192,10 +200,12 @@ Smoke check before the implementation is approved: `--mode smoke` for each arm o
 | --- | --- | --- |
 | COCO-1000 caption-token NLL (primary), shuffled and blank gaps; ReCap-256 image-use gaps | final with the full tier A; milestones with the `--milestone` subset | `devtools/eval_tier_a.sh`, as E1.1 |
 | CAPEval C and P, three judge passes | final | as E1.1 (300 images, greedy, `max_new_tokens=2048`) |
-| ImageNet-100 nearest-centroid accuracy per image layer (and per mixed read state) | step 0 and every milestone | the SMA-55 probe; the baseline's numbers are SMA-55's `n-dist-s42` |
+| ImageNet-100 nearest-centroid accuracy per image layer (and per mixed read state) | step 0 and every milestone | the SMA-55 probe on every arm, the anchor included; SMA-55's `n-dist-s42` numbers are the seed-cluster reference |
 | Learned read depth | every logging step and milestone | per layer, for K and V: expected depth, weight on the native depth, weight on depth 28, entropy |
 
-**Yardstick (E1.1's, no new noise gates).** Every arm is compared with N-dist seed 42 (COCO-1000 caption NLL 4.8627) by paired image-level bootstrap; a difference counts when its 95% interval excludes zero and it exceeds 0.012 nats (twice E1.1's largest within-arm seed spread). The 0.294-nat X-dist minus N-dist gap is the scale: each arm's change is also reported as a fraction of it. No extra seeds or controls are added whatever the outcome.
+**Cross-cluster check first.** The Tillicum anchor's COCO-1000 caption NLL is compared with the seed cluster's `n-dist-s42` (4.8627) by the same paired bootstrap; the difference is reported, and if it exceeds the yardstick below it is recorded in `tldr.needs_decision` before any arm is interpreted against the seed-cluster numbers. Arms are compared with the Tillicum anchor either way.
+
+**Yardstick (E1.1's, no new noise gates).** Every arm is compared with the Tillicum N-dist anchor by paired image-level bootstrap; a difference counts when its 95% interval excludes zero and it exceeds 0.012 nats (twice E1.1's largest within-arm seed spread). The 0.294-nat X-dist minus N-dist gap is the scale: each arm's change is also reported as a fraction of it. No extra seeds or controls are added whatever the outcome.
 
 **What each outcome changes next.**
 
@@ -220,3 +230,4 @@ Filled at the results stage.
 ## Log
 
 - 2026-10-20: proposed in PR https://github.com/leo1oel/small-vlm/pull/74. Linear issue SMA-56 created in Todo from the captain's two ideas and the agreed 2x2; spec written before any code. Literature check folded in (transparent attention as the mechanism ancestor, LaVer as idea 2's prior art, hidden-state mixing with per-depth normalization, separate K and V weights, an identity start at 0.84 on the native depth, N4 as the encoder endpoint); the encoder-init and stop-gradient arms are listed as optional follow-ups for the owner.
+- 2026-10-21: the owner chose Tillicum (runner `tillicum`), so an N-dist anchor run joins the three new arms (four runs, about 50-60 GPU-h of training) and the cross-cluster check opens the evaluation. Implementation merged in PR https://github.com/leo1oel/small-vlm/pull/75 and merged into this branch; the read-depth arms use the fallback path that recomputes image rows (up to about +40% step time), and the mixed-state probe runs from this directory at evaluation time.
