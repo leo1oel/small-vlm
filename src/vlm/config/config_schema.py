@@ -1226,6 +1226,57 @@ class SourceRoutedAttentionConfig:
 
 
 @dataclass
+class ReadDepthMixConfig:
+    """Learned text-to-image read depth inside one native backbone (SMA-56 idea 1).
+
+    An image-only pass through the same stack first yields the image rows at all
+    ``num_layers + 1`` depths. Text layer l then reads image keys and values made
+    by its own input norm and visual K/V projections from a softmax-weighted mix
+    of the per-depth RMS-normalized rows, with one static weight vector per layer
+    for K and one for V. The main pass keeps image rows equal to the image-only
+    pass, so a one-hot weight on the native depth reproduces native reading.
+    """
+
+    enabled: bool = False
+    # Separate depth weights for K and V; false shares one vector per layer.
+    separate_kv: bool = True
+    # Logit bias on the start depth, divided by ``temperature`` in the softmax.
+    init_bias: float = 3.0
+    temperature: float = 0.6
+    # Start depth: native (layer l reads depth l-1) or final (every layer reads
+    # the last depth, the encoder reading).
+    init_depth: str = "native"
+    # Per-depth normalization before mixing; rms is parameter-free.
+    depth_norm: str = "rms"
+    # Peak LR of the depth logits (same warmup and schedule shape, no decay).
+    lr: float = 1e-3
+    # Mix detached image rows: weights learn, caption gradient does not reach
+    # the image stream through the cross-depth read.
+    stop_gradient: bool = False
+    # One weight vector per layer; per-head weights are not implemented.
+    granularity: str = "layer"
+
+
+@dataclass
+class ImageSelfRetentionConfig:
+    """Hold final-layer image rows to the frozen step-0 model's (SMA-56 idea 2).
+
+    The target is the training run's own model at step 0, rebuilt with the run
+    (never from resumed weights) and kept outside the state dict and optimizer.
+    The loss form is retention's: smooth-L1 amplitude plus cosine direction on
+    the final-norm image rows, added to caption CE with ``weight``.
+    """
+
+    enabled: bool = False
+    target: str = "step0"
+    layer: str = "final"
+    weight: float = 1.0
+    amplitude_weight: float = 1.0
+    direction_weight: float = 1.0
+    smooth_l1_beta: float = 0.001
+
+
+@dataclass
 class GlobalLoraConfig:
     """Ordinary modality-agnostic LoRA on the shared decoder projections.
 
@@ -1335,6 +1386,8 @@ class ModelConfig:
     source_routed_attention: SourceRoutedAttentionConfig = field(
         default_factory=SourceRoutedAttentionConfig
     )
+    read_depth_mix: ReadDepthMixConfig = field(default_factory=ReadDepthMixConfig)
+    image_self_retention: ImageSelfRetentionConfig = field(default_factory=ImageSelfRetentionConfig)
     global_lora: GlobalLoraConfig = field(default_factory=GlobalLoraConfig)
     # Audio port of the vision LoRA (nepacap F1): routed to the audio soft tokens.
     audio_lora: AudioLoraConfig = field(default_factory=AudioLoraConfig)

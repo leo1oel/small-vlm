@@ -927,6 +927,13 @@ def train(
 
     prepare_trainable_parameter_precision(model, training_args)
     throughput = configure_training_throughput(model, training_args)
+    if bool(getattr(model.config, "image_self_retention", False)):
+        # The frozen step-0 target is this freshly built model, snapshotted before
+        # trainer.train() loads any resumed or branched weights into it.
+        from ..models.modeling_vlm import attach_image_self_retention_target
+
+        target_elements = attach_image_self_retention_target(model)
+        log.info("Image self-retention: frozen step-0 target of %d elements", target_elements)
 
     log.info("Creating trainer")
     trainer = VLMTrainer(

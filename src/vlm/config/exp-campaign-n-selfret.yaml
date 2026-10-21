@@ -1,0 +1,13 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# SMA-56 idea 2, image self-retention: N-dist plus a retention-form loss (smooth-L1
+# amplitude plus cosine, weight 1) holding the final-norm image rows to the frozen
+# step-0 model's own final-norm image rows. No external teacher.
+model:
+  image_self_retention:
+    enabled: true
+
+trainer:
+  run_name: campaign-n-selfret
