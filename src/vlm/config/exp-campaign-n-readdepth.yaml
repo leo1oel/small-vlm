@@ -1,0 +1,15 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# SMA-56 idea 1, learned image read depth: an image-only pass through the same
+# backbone yields the image rows at all 29 depths, and text layer l reads image
+# K/V from a softmax-weighted mix of the per-depth RMS-normalized rows through
+# its own input norm and visual K/V (separate weights for K and V), starting at
+# 0.84 on the native depth. CE only, like N-dist.
+model:
+  read_depth_mix:
+    enabled: true
+
+trainer:
+  run_name: campaign-n-readdepth

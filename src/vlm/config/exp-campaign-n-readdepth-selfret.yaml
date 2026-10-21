@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# SMA-56 both ideas: the learned image read depth of exp-campaign-n-readdepth plus
+# the image self-retention of exp-campaign-n-selfret.
+model:
+  read_depth_mix:
+    enabled: true
+  image_self_retention:
+    enabled: true
+
+trainer:
+  run_name: campaign-n-readdepth-selfret

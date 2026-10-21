@@ -74,6 +74,9 @@ COUNT_COMPONENTS = (
     "retention_amplitude_count",
     "retention_direction_count",
     "retention_valid_images",
+    "self_retention_amplitude_count",
+    "self_retention_direction_count",
+    "self_retention_valid_images",
     "reverse_valid_samples",
     "visual_effect_valid_tokens",
     "final_token_valid_tokens",
@@ -159,6 +162,8 @@ def reduce_counted_components(
                 count = retention_amplitude_count
             elif key == "retention_direction_sum":
                 count = retention_direction_count
+            elif key in ("self_retention_amplitude_sum", "self_retention_direction_sum"):
+                count = reduced.get(key.removesuffix("_sum") + "_count")
             elif key.startswith("distill_"):
                 if key in (
                     "distill_sum",
@@ -222,6 +227,8 @@ def reduce_counted_components(
         )
     if "retention_direction" in output:
         output["retention_token_cosine"] = 1.0 - output["retention_direction"]
+    if "self_retention_direction" in output:
+        output["self_retention_token_cosine"] = 1.0 - output["self_retention_direction"]
     return output
 
 
@@ -564,6 +571,15 @@ class VLMTrainer(Trainer):
         self._saved_checkpoint_dir = os.path.join(
             run_dir, f"{PREFIX_CHECKPOINT_DIR}-{self.state.global_step}"
         )
+        mixer = getattr(
+            getattr(self.accelerator.unwrap_model(model), "model", None), "read_depth_mixer", None
+        )
+        if mixer is not None and self.args.should_save:
+            # The logits are in the weights too; this is the readable copy (SMA-56).
+            with open(
+                os.path.join(self._saved_checkpoint_dir, "read_depth_weights.json"), "w"
+            ) as f:
+                json.dump({"step": int(self.state.global_step), **mixer.table()}, f)
         if self.args.should_save:
             self._pending_rotation_dir = run_dir
 
@@ -732,6 +748,10 @@ class VLMTrainer(Trainer):
                 for key, value in reduced.items():
                     logs[key] = float(value)
                 self._component_accumulator = {}
+            mixer = getattr(getattr(unwrapped, "model", None), "read_depth_mixer", None)
+            if mixer is not None:
+                # Parameters are replicated, so every rank logs the same values.
+                logs.update(mixer.summary())
             now = time.time()
             if self._flops_baseline is None:
                 self._flops_baseline = (now, float(self.state.total_flos))
