@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-21T03:58:20.074715+00:00",
+  "failed_phase": "module import before any collect call",
+  "error_class": "ModuleNotFoundError",
+  "missing_sibling_module": "wandb_runs",
+  "cause": "importlib loading experiments.py does not add its devtools directory to sys.path",
+  "repair": "Add the approved checkout devtools directory to sys.path, matching normal CLI invocation",
+  "core_changes": 0,
+  "statistics_already_passed": true,
+  "statistics_reruns": 0,
+  "gpu_reruns": 0,
+  "original_script_preserved": true
+}
