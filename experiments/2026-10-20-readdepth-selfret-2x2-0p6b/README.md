@@ -2,7 +2,7 @@
 id: 2026-10-20-readdepth-selfret-2x2-0p6b
 title: "Learned image read depth and image-position self-retention: a 0.6B 2x2 on N-dist"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-spec-readdepth-ssl)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-56
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-56-2026-10-20-readdepth-selfret-2x2-0p6b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 4abeb141e1983a3002be944fa906ab466087b6b9
 config: exp-campaign-n-dist (the Tillicum anchor), exp-campaign-n-readdepth, exp-campaign-n-selfret, exp-campaign-n-readdepth-selfret (PR https://github.com/leo1oel/small-vlm/pull/75, each inheriting exp-campaign-n-dist)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 [--mode smoke]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
