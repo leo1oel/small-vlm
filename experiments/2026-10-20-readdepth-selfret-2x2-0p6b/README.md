@@ -7,7 +7,7 @@ owner: firstmate (svlm-spec-readdepth-ssl)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: At Qwen3-0.6B on the E1.1 N-dist recipe, does a learned per-layer image read depth, a self-retention loss on the image positions, or both, lower COCO caption NLL by more than the E1.1 yardstick, and which depth does each text layer learn to read?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/74
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-56
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
@@ -219,4 +219,4 @@ Filled at the results stage.
 
 ## Log
 
-- 2026-10-20: proposed. Linear issue SMA-56 created in Todo from the captain's two ideas and the agreed 2x2; spec written before any code. Literature check folded in (transparent attention as the mechanism ancestor, LaVer as idea 2's prior art, hidden-state mixing with per-depth normalization, separate K and V weights, an identity start at 0.84 on the native depth, N4 as the encoder endpoint); the encoder-init and stop-gradient arms are listed as optional follow-ups for the owner.
+- 2026-10-20: proposed in PR https://github.com/leo1oel/small-vlm/pull/74. Linear issue SMA-56 created in Todo from the captain's two ideas and the agreed 2x2; spec written before any code. Literature check folded in (transparent attention as the mechanism ancestor, LaVer as idea 2's prior art, hidden-state mixing with per-depth normalization, separate K and V weights, an identity start at 0.84 on the native depth, N4 as the encoder endpoint); the encoder-init and stop-gradient arms are listed as optional follow-ups for the owner.
