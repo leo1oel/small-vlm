@@ -1,0 +1,222 @@
+---
+id: 2026-10-20-readdepth-selfret-2x2-0p6b
+title: "Learned image read depth and image-position self-retention: a 0.6B 2x2 on N-dist"
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-spec-readdepth-ssl)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: tillicum
+question: At Qwen3-0.6B on the E1.1 N-dist recipe, does a learned per-layer image read depth, a self-retention loss on the image positions, or both, lower COCO caption NLL by more than the E1.1 yardstick, and which depth does each text layer learn to read?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-56
+# Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-56-2026-10-20-readdepth-selfret-2x2-0p6b
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-n-readdepth, exp-campaign-n-selfret, exp-campaign-n-readdepth-selfret (added with the implementation, each inheriting exp-campaign-n-dist)
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 [--mode smoke]
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-20-readdepth-selfret-2x2-0p6b
+gpu_budget: 3 jobs x 4 GPUs x about 3-3.5 h, about 36-40 GPU-h for training, plus about 10 GPU-h of evaluation (tier A, milestone subset, centroid probe) and 9 CAPEval judge passes
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
+# question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
+# progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
+tldr:
+  question: Does letting each text layer learn which depth of the image stream it reads, giving image positions a self-retention loss, or both, close part of native N-dist's 0.29-nat caption gap to the distilled tower?
+  answer:
+  meaning:
+  needs_decision: Run it on seed, where the reused N-dist baseline trained (no extra run), or on Tillicum, where the cross-cluster rule needs one N-dist anchor run first (about +12 GPU-h)? Recommendation, seed.
+  progress:
+  eta:
+  # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
+  setup:
+    Arms: N-dist (the existing E1.1 seed-42 run, reused); + learned read depth; + image self-retention; + both
+    Model: Qwen3-0.6B native ARM-E transplanted from the ImageNet-distilled Stage-1 model, fully trainable (the E1.1 N-dist recipe)
+    Data: encoder-recap-clean-v1 in the seed-42 sample order, identical to the baseline
+    Steps x batch: 22,667 steps x 64k tokens (4 GPUs x 2 accumulation x 8k tokens)
+    LR schedule: 2e-5, 3% warmup, cosine to 0; the read-depth logits at their own peak LR (proposed 1e-3, no decay)
+    Precision: fp32 master weights, bf16 autocast
+    Seeds: one per arm (42)
+    Readouts: COCO-1000 caption NLL (primary), CAPEval C and P, per-layer ImageNet-100 centroid probe, the learned read depth per layer
+    Compute: 3 new runs x about 12-13 GPU-h on 4 GPUs (about 36-40 GPU-h) plus about 10 GPU-h of evaluation
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# Learned image read depth and image-position self-retention: a 0.6B 2x2 on N-dist
+
+## Question and hypothesis
+
+Requested in [SMA-56](https://linear.app/leonardo6/issue/SMA-56/learned-image-read-depth-and-image-position-self-retention-a-06b-2x2):
+
+> Write these two ideas up as experiment specs and Linear issues for review.
+>
+> Idea 1 - let the model learn which depth each layer reads the image from. The image stream runs all 28 layers as in native (same weights, single backbone, no connector). At text layer l, K/V no longer come only from layer l's image rows but from a weighted combination of the image rows at all depths: image read at text layer l = sum_d softmax(alpha_l)\_d \* h_img^(d), alpha learnable per layer (or per head). Native (same layer) and encoder (all read the last layer) are both special cases (one-hot alpha). Initialize near the native reading (alpha concentrated on layer l) and let training decide. The learned alpha is itself an analysis result: which depth each text layer ends up reading, answering whether native reads mid-layers because it must or because it should. Cost: the image stream is computed once (as in prefill), FLOPs about the same as native plus a small weighted sum per layer and extra memory; training computes the 28 image layers first, then text, similar to N4's two-pass forward but with the image computed once. Related work: DenseFormer, Hyper-Connections, MUDDFormer (cross-layer connections in LMs); DeepStack, Dense Connector (VLMs); making text's read depth learnable in a native setting may be new, which needs a literature check. Risk: it may learn "everyone reads the last layer", i.e. the encoder reading, which would still be a finding.
+>
+> Idea 2 - give image positions their own loss. In native, text tokens have next-token loss but image tokens have none; the image stream only gets signal indirectly through being read, so upper features drift. Add a self-supervised objective on the image positions' final-layer output with no external teacher, e.g. AIMv2-style next-patch pixel/feature prediction, or I-JEPA/data2vec-style prediction of masked patch features against an EMA target, so every token has a loss (same spirit as Emu3/Chameleon). Unlike retention (fixed external SigLIP2 teacher on the last layer), the target comes from the model itself. Risk: retention results suggest keeping top features without text reading them helps captions little, so idea 2 alone may repeat that; combined with idea 1 it is more sensible (idea 2 gives every image layer a signal, idea 1 lets text read the layer it wants).
+>
+> Context: E1.1 (0.6B and 1.7B) found the distilled tower beats native N-dist by about 0.28-0.29 nats/token COCO caption NLL; SMA-55 found native N-dist's upper image layers lose about 49 pp of ImageNet-100 centroid accuracy at L28 (87.9% -> \~39%) mostly within the first 1,000 steps while X-dist's tower loses about 13 pp and mid layers (L14) barely move; SMA-17 found native reads half-encoded rows at no image-use cost; N2 arm b showed native final rows are read well by a trained reader.
+>
+> Agreed shape: a 0.6B 2x2 on the E1.1 N-dist recipe, one seed per arm: N-dist (reuse the existing E1.1 run as the baseline, no rerun), + idea 1, + idea 2, both. Agreed refinements: (1) normalize image rows per depth (RMSNorm or a learnable per-depth scale) before mixing so alpha does not just learn norm differences; (2) initialize alpha with a moderate bias (e.g. +3) on layer l plus a temperature rather than a near-one-hot softmax, so it can move; (3) for idea 2, use the frozen step-0 model as the target (self-retention to the initial state) as the primary variant, since EMA targets drift with the model; (4) readouts: COCO NLL, CAPEval, the SMA-55 per-layer centroid probe, and the learned alpha. A stop-gradient variant of idea 1 is deferred until the 2x2 is in.
+
+
+### What this builds on
+
+- E1.1 at 0.6B ([SMA-10](https://linear.app/leonardo6/issue/SMA-10), `experiments/2026-10-14-p1a-e11-factorial-0p6b`): the distilled tower beats native N-dist by 0.294 nats/token on COCO-1000 caption NLL (X-dist 4.569 vs N-dist 4.863, seed means), with a largest within-arm seed spread of 0.006; 1.7B ([SMA-23](https://linear.app/leonardo6/issue/SMA-23)) shows the same size of gap.
+- SMA-55 (`2026-10-18-p1a-prior-retention-probe`, PR https://github.com/leo1oel/small-vlm/pull/72): N-dist's last image layer loses about 49 pp of ImageNet-100 centroid accuracy (87.9% to 38-40%), mostly in the first 1,000 steps, while X-dist's tower loses about 13 pp and L14 barely moves.
+- SMA-17 (`2026-10-14-p0-n4-n10-depth-probe-cuts`): native text reads image rows at about half their peak readability, at no measured image-use cost; N2 arm b (SMA-22) shows native final rows are read well by a trained reader.
+- N4 (SMA-38, `2026-10-14-p1b-n4-depth-aligned-reading`, proposed): every text layer reads the final image rows. In this experiment's terms N4 is the fixed one-hot encoder endpoint of the learned read depth, so the read-depth arm covers it as a special case rather than needing it as a separate run.
+
+### Hypotheses
+
+- **Read depth (idea 1).** Native text layer l reads the image rows entering layer l, which SMA-17 found half-built. If text layers would rather read finished rows, a learned mixture over depths will move its weight up the stack and close part of the 0.29-nat gap; if native reads mid-layer rows because they are the right ones to read, the weight stays near the diagonal and the caption NLL does not move. Either way the learned weights answer "must or should".
+- **Self-retention (idea 2).** Image positions get no loss of their own, and their upper layers drift (SMA-55). Holding the final image rows to the model's own step-0 rows keeps them from drifting without an external teacher. Retention toward SigLIP2 suggests that keeping top features nobody reads helps captions little, so on its own this may only move the probe, not the NLL.
+- **Both.** Self-retention keeps the deep image rows good, and the learned read depth lets text use them; the combination may beat the sum of its parts.
+
+### Related work (literature check, 2026-10-20)
+
+The scout report is at `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-lit-readdepth/report.md` on Tillicum.
+
+- **Mechanism ancestor: transparent attention** (Bapna et al., EMNLP 2018, arXiv 1808.07561). Each decoder layer's cross-attention reads a learned softmax combination of all encoder layers, the same formula as idea 1, but in seq2seq with a separate encoder and used for gradient flow, not as a measurement.
+- **Cross-depth mixing inside one LM stream:** DenseFormer (arXiv 2402.02622; identity-initialized depth-weighted averages of raw outputs), Hyper-Connections (arXiv 2409.19606), MUDDFormer (arXiv 2502.12170; separate dense aggregation for Q, K, V and residual, with a static one-hot-on-current-layer prior it calls critical; the V stream gains most and leans on the first layer).
+- **VLMs with a separate encoder:** DeepStack (arXiv 2406.04334; fixed token-group-to-layer injection), Dense Connector (arXiv 2405.13800; multi-layer ViT features mixed once at the input), Cross-Layer Injection (arXiv 2601.10710), Mixture of Layers (arXiv 2610.09440), Look Shallower (arXiv 2504.21447); LCKV (arXiv 2410.14442) hard-codes "every layer reads the top" for efficiency.
+- **Native models** (EVEv2, Mono-InternVL, NaViL, NEO) read same-depth image rows only. The check found no paper that gives text layer l of a single native backbone a learned mixture over that backbone's image rows from every depth, so the novelty claim is scoped to "a learnable read depth inside one native backbone, used as a measurement".
+- **Idea 2 prior art: LaVer** (arXiv 2512.06281, CVPR 2026). In an encoder-based MLLM, it masks vision tokens at the input and trains them against an EMA-of-self teacher with a vision head (DINO-style CE plus clipped Gram anchoring), motivated by the same deep-layer drift SMA-55 measured. Native models that supervise image positions use an external teacher (EVE: CLIP; VoRA, HoVLE: ViT) or generative targets (Chameleon, Emu3, Transfusion, AIMv2). A self-target loss inside a native backbone appears untried.
+- **Why a semantic target and not pixels:** ASVR (arXiv 2506.09040) reports that raw-appearance reconstruction does not help and can hurt understanding while semantic targets help, and ROSS (arXiv 2410.09575) avoids raw RGB. AIMv2-style next-patch pixel prediction is therefore not used.
+
+## Design
+
+### Settings shared by every arm
+
+Everything is the E1.1 N-dist recipe (`exp-campaign-n-dist`, launcher arm `n-dist`; full table in `experiments/2026-10-14-p1a-e11-factorial-0p6b/README.md`):
+
+| Setting | Value |
+| --- | --- |
+| Language model and init | Qwen3-0.6B, fully trainable, native ARM-E (image rows use their own Q/K/V/O, shared FFN), transplanted from the ImageNet-distilled Stage-1 checkpoint `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` |
+| Steps and tokens | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens) |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5, 3% warmup then cosine to 0 |
+| Precision | fp32 master weights, bf16 autocast |
+| Data and order | encoder-recap-clean-v1, seed 42, so every arm sees the baseline's sample order |
+| Vision input and mask | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches; `image_encoder` mask (image rows attend only to their own image, bidirectionally); 2D mixed MRoPE |
+| Prompt contract | plain caption template, EOS terminal, no read token |
+| Checkpoints | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned |
+
+### Arms
+
+| Arm | Read depth | Image-position loss | Launcher arm / config | GPU-h |
+| --- | --- | --- | --- | --- |
+| N-dist (baseline) | native: text layer l reads the image rows entering layer l | none | the existing E1.1 run `n-dist-s42`, reused, not rerun | 0 |
+| + read depth | learned per text layer over all 29 image-stream depths, separate weights for K and V | none | `n-readdepth` / `exp-campaign-n-readdepth` | about 12 |
+| + self-retention | native | final-layer image rows held to the frozen step-0 model's final-layer image rows | `n-selfret` / `exp-campaign-n-selfret` | about 13 |
+| + both | learned, as above | self-retention, as above | `n-readdepth-selfret` / `exp-campaign-n-readdepth-selfret` | about 13 |
+
+One seed (42) per arm. Everything not in this table is held fixed, including the data order and the 4-GPU slice. 22,667 steps is the exposure of the baseline, so the arms are compared at the same point; SMA-55 shows most of the drift happens in the first 1,000 steps, so both levers act well inside the budget.
+
+### Idea 1: learned read depth
+
+Notation: h^(d), for d = 0..28, is an image's rows after d decoder layers of the image stream (h^(0) is the stem output entering layer 1, h^(28) the output of layer 28 before the final norm). Text layer l (1..28) reads h^(l-1) in native; the encoder reading is h^(28) at every layer.
+
+1. **The image stream runs once, first.** Because image rows attend only to their own image, they never depend on the text, so an image-only pass through the same 28 layers reproduces native's image rows exactly and yields all 29 depths. The image stream's own computation is unchanged from native (same weights, same mask, no connector).
+2. **Normalize each depth, then mix hidden states.** For text layer l, the K source is m_l^K = Σ_d w_{l,d}^K · rms(h^(d)) and the V source is m_l^V = Σ_d w_{l,d}^V · rms(h^(d)), where rms() is a parameter-free RMS normalization per row, so the weights read as a depth preference rather than a norm preference (residual-stream norm grows with depth). The weights are w_l^K = softmax(a_l^K / T) and w_l^V = softmax(a_l^V / T) over the 29 depths: static (not input-dependent), one 29-vector for K and one for V per layer, 28 x 29 x 2 = 1,624 parameters.
+3. **Then apply layer l's own projections.** The image keys and values text layer l attends to are k_norm_l(K-visual_l(input_layernorm_l(m_l^K))) with RoPE at the image's own MRoPE positions, and V-visual_l(input_layernorm_l(m_l^V)). Mixing hidden states, not already-projected K/V, keeps everything text layer l sees in layer l's own key space. Text queries, the text O and everything on the text side are native's. Because rms() is scale-invariant up to eps, a one-hot weight on depth l-1 reproduces native reading, and a one-hot weight on depth 28 reproduces N4's final read with native's visual K/V and text O.
+4. **Initialization: identity, not saturated.** Each a_l starts at +3 on the native depth (l-1) and 0 elsewhere, with temperature T = 0.6, an effective logit of 5: 0.84 of the weight sits on the native depth at step 0 and about 0.006 on each of the other 28. That is close to native but leaves the off-diagonal gradient alive (a near-one-hot start would scale it by tiny probabilities and bias the answer toward "native because it must"); MUDDFormer and DenseFormer both start from the identity. K and V start identical and separate only through training.
+5. **Learning rate.** At the shared LR of 2e-5, Adam can move a logit by at most about 0.45 over 22,667 steps, which would pin the weights at their start. The logits get their own peak LR of 1e-3 (same warmup and cosine shape, no weight decay), which allows several logit units of movement within the first few thousand steps if the gradient is consistent.
+6. **Cost.** Image rows go through the 28 layers once and text rows once, as in native; the extra work is 56 weighted sums of 29 states per layer pass and the RMS normalizations, negligible next to the layers. Memory adds the 29 stored depths and 56 mixed states per micro-batch, a few hundred MB per GPU at 8k tokens. In generation, the prefill runs the image pass and writes each layer's mixed image K/V into the KV cache, which then has native's size; decoding is unchanged.
+
+### Idea 2: image-position self-retention
+
+1. **Target.** A frozen copy of the step-0 model (the N-dist transplant before any caption step) runs the same image-only pass without gradient and supplies its final-layer image rows. The target never moves, unlike an EMA teacher that drifts with the student, and it is semantic: the step-0 final rows are the Stage-1 rows distilled toward SigLIP2, without SigLIP2 or the readout at training time.
+2. **Loss.** On every image position, the student's final-layer image rows (through the final norm) are compared with the target rows (through the step-0 model's final norm) with the retention loss form, smooth-L1 on amplitude (beta 0.001) plus cosine on direction, weights 1.0 each, and the total is added to caption CE with weight 1.0, matching `exp-campaign-n-dist-ret`'s weighting. The loss is exactly zero at step 0. In the read-depth arms the student rows are h^(28) from the image pass; otherwise the final-layer image rows of the ordinary forward.
+3. **What differs from retention.** Retention (`n-dist-ret`, D2.1) pulls the final rows through the frozen Stage-1 readout toward a running fp32 SigLIP2 teacher; self-retention pulls them toward the model's own initial rows, with no external model in the loop.
+4. **Cost.** One no-gradient forward of the frozen copy over image rows only, about 10-15% of a step, and the frozen copy's bf16 weights, about 1.5 GB per GPU.
+
+### Optional follow-ups for the owner to choose (not in this 2x2)
+
+- **Encoder-init read depth:** the read-depth arm started at one-hot-like weight on depth 28 (the encoder reading) instead of the native depth, so the learned depth does not depend on where it started. One run, about 12 GPU-h.
+- **Stop-gradient read depth:** the weights learn, but caption gradient does not reach the image rows through the cross-depth read, separating "text prefers depth d" from "text reshapes depth d". The captain deferred it until the 2x2 is in. One run, about 12 GPU-h.
+
+Also not in this experiment: per-KV-head weights, a masked-prediction form of idea 2 (LaVer's input masking with an EMA-of-self teacher, DINO head and Gram anchoring is the template), and the loss at a middle image layer.
+
+### Implementation (follows approval; nothing here is in this PR)
+
+The model code, configs and tests land on this branch after the captain approves the plan, with smoke evidence; the full runs launch only after the captain approves that implemented head, as any code change after approval requires.
+
+| Piece | Where | What |
+| --- | --- | --- |
+| Config keys | `src/vlm/config/config_schema.py` (new dataclasses on `ModelConfig`), flattened into `configuration_vlm.py` so `config.json` records them | `model.read_depth_mix`: `enabled: false`, `separate_kv: true`, `init_bias: 3.0`, `temperature: 0.6`, `init_depth: native` (`final` reserved for the encoder-init follow-up), `depth_norm: rms`, `lr: 1e-3`, `stop_gradient: false` (reserved for the follow-up), `granularity: layer`. `model.image_self_retention`: `enabled: false`, `target: step0` (`ema` reserved), `layer: final`, `weight: 1.0`, `amplitude_weight: 1.0`, `direction_weight: 1.0`, `smooth_l1_beta: 0.001`. Both default off, so the default path stays bit-identical. |
+| Image pass | `prepare_images_with_shared_backbone` in `src/vlm/models/modeling_vlm.py` (about line 11902) | It already runs an image-only pass through the same stack and returns all 29 depths (`output_hidden_states` plus the pre-norm final via a hook) for N4's precomputed sources. Keep all 29 for the mixer instead of one fixed depth per layer. |
+| Mixer | new `ReadDepthMixer` module next to `DualImageStream` in `modeling_vlm.py`, installed by an `install_read_depth_mix(model, config)` beside `install_dual_image_stream` | Holds the K and V logits (28 x 29 each), computes the per-layer mixed states, and logs per layer the expected read depth Σ_d d·w_{l,d}, the weight on the native depth, the weight on depth 28 and the entropy, for K and V. It rejects stacking with source-routed attention, dual image streams, DeepStack, shared image preparation and any mask other than `image_encoder`. |
+| Read | the ARM-E attention forward of each decoder layer | Image-position K/V come from `k_proj.proj_visual` / `v_proj.proj_visual` applied to `input_layernorm_l` of the mixed states, then `k_norm` and RoPE, the projection path N4's precomputed read already uses in `_source_routed_attention_forward` (about lines 4300-4320), but in ordinary ARM-E attention with the text O, no separate reader O. |
+| Image computed once | the main (caption) pass | The caption pass carries text rows only and each layer's image K/V enter as a prefix, with the `image_encoder` mask restricted to text query rows; image rows are not recomputed. If packing makes this too invasive, the fallback keeps image slots in place and overwrites their K/V (N4-style), which is correct but recomputes image rows, about +40% of step FLOPs at roughly 40% image tokens; the smoke reports which path and its throughput, and the GPU-h above assume the text-only pass. |
+| Generation | prefill and cache | Prefill runs the image pass and writes the mixed image K/V per layer into the cache; decode is unchanged. Inference rebuilds the mixer from `config.json`; regenerate `templates/modeling_vlm.py.j2` with `python -m vlm.utils.export_template`. |
+| Self-retention loss | new `compute_image_self_retention_loss` beside `compute_continued_distill_loss` (about line 10912; called from the forward at about line 8673) | Reuses `siglip2_distill_loss_sums` for the amplitude and direction sums. The frozen step-0 copy is held as an unregistered reference (like `DualImageStream._parent`), so it is not in `state_dict`, checkpoints or the optimizer; on resume it is rebuilt from the Stage-1 transplant, never from the resumed weights. |
+| Trainable setup | `set_trainable.py`, the logging groups, and `configure_optimizers` in `src/vlm/train/optimizer.py` | The mixer logits are a new group, force-trained when enabled, with their own LR and no weight decay; `configure_optimizers` silently drops a group it has no mapping for, so the mapping and a test for it are required. |
+| Probe | the centroid probe in `devtools/eval_tier_a.sh` (`centroid` mode, from PR https://github.com/leo1oel/small-vlm/pull/71) | For read-depth arms the image rows come from the image pass, so the probe reads those 29 depths; it also probes the mixed K and V states per layer, which is what text actually reads. |
+| Arms | `devtools/campaign.py` `ARMS` and `src/vlm/config/exp-campaign-n-readdepth*.yaml`, `exp-campaign-n-selfret.yaml` | Three configs inheriting `exp-campaign-n-dist`, registered under experiment tag "read depth" with `stage1="transplant"`. |
+| Tests | `tests/` | Flags off: bit-identical to N-dist. One-hot weight on the native depth reproduces N-dist logits within fp32 tolerance, and on depth 28 reproduces a final-row read. Cached generation matches the full forward. The self-retention loss is zero at step 0, its gradient reaches only the student, and the frozen copy is absent from `state_dict` and the optimizer. The mixer group reaches the optimizer with its LR. |
+
+## Run
+
+Environment: the runner is not chosen yet (see Needs you). The baseline trained on the seed cluster (`merlin`, 4-GPU H100 slices, the `small-vlm-t214` lock), so running there keeps the comparison within one cluster as `devtools/campaign.py` requires; on Tillicum the workflow's cross-cluster rule needs an N-dist anchor run at the same commit first (about +12 GPU-h), which the agreed shape does not include.
+
+```bash
+# from a checkout at `commit`; campaign.py sets VLM_EXPERIMENT and VLM_ARM so W&B names each run <id>/<arm>
+VLM_EXPERIMENT=2026-10-20-readdepth-selfret-2x2-0p6b uv run --no-sync python devtools/campaign.py submit n-readdepth --size 0.6b --seed 42
+VLM_EXPERIMENT=2026-10-20-readdepth-selfret-2x2-0p6b uv run --no-sync python devtools/campaign.py submit n-selfret --size 0.6b --seed 42
+VLM_EXPERIMENT=2026-10-20-readdepth-selfret-2x2-0p6b uv run --no-sync python devtools/campaign.py submit n-readdepth-selfret --size 0.6b --seed 42
+```
+
+Smoke check before the implementation is approved: `--mode smoke` for each arm on one slice, reporting step time against N-dist, peak memory, the step-0 read weights (0.84 on the native depth), a zero self-retention loss at step 0, and a few hundred steps of finite losses. Not run yet: there is no code to smoke.
+
+## Expected outputs
+
+- Checkpoints: `<output_root>/<arm>/checkpoint-*` (milestones 1k, 2.5k, 5k, 10k, 22,667).
+- Logs: `<output_root>/logs/%x-%j.out`; the read weights per layer in W&B and in each checkpoint (they are parameters).
+- Evaluation outputs: `<output_root>/eval/<arm>/`, collected into `results/<arm>/` next to this file.
+- Returned checkpoints (off Tillicum): Azure `data/yiming/small-vlm/runs/<runner>/<id>/<arm>/`, recorded in `results/<arm>/checkpoints.json`.
+
+## Evaluation plan
+
+| Readout | Checkpoints | How |
+| --- | --- | --- |
+| COCO-1000 caption-token NLL (primary), shuffled and blank gaps; ReCap-256 image-use gaps | final with the full tier A; milestones with the `--milestone` subset | `devtools/eval_tier_a.sh`, as E1.1 |
+| CAPEval C and P, three judge passes | final | as E1.1 (300 images, greedy, `max_new_tokens=2048`) |
+| ImageNet-100 nearest-centroid accuracy per image layer (and per mixed read state) | step 0 and every milestone | the SMA-55 probe; the baseline's numbers are SMA-55's `n-dist-s42` |
+| Learned read depth | every logging step and milestone | per layer, for K and V: expected depth, weight on the native depth, weight on depth 28, entropy |
+
+**Yardstick (E1.1's, no new noise gates).** Every arm is compared with N-dist seed 42 (COCO-1000 caption NLL 4.8627) by paired image-level bootstrap; a difference counts when its 95% interval excludes zero and it exceeds 0.012 nats (twice E1.1's largest within-arm seed spread). The 0.294-nat X-dist minus N-dist gap is the scale: each arm's change is also reported as a fraction of it. No extra seeds or controls are added whatever the outcome.
+
+**What each outcome changes next.**
+
+| Outcome | What it means | What changes next |
+| --- | --- | --- |
+| Read depth lowers NLL (counts) and its weights move up toward depth 28 | native reads mid-layer rows because it must: they are not finished | the learned read depth becomes the native reading at 1.7B on SMA-23's recipe; N4 (SMA-38) is subsumed and dropped; the stop-gradient follow-up becomes the next run, to tell reading better rows from reshaping them |
+| Read depth lowers NLL and its weights spread across depths, or V settles shallow while K goes deep | dense, multi-depth reading is the lever, not "read the top" | per-KV-head weights and the 1.7B carry-over are next |
+| Read depth does not count and its weights stay near the native depth | native reads mid-layer rows because it should | read-depth levers, N4 included, drop; the interface gap is looked for in the tower's extra pre-pass depth and compute instead |
+| Read depth does not count but its weights move to depth 28 | reading the top inside one stream does not buy what the tower buys | points at the tower's extra depth, not reading position; the encoder-init follow-up is not needed |
+| Self-retention keeps the L28 probe near step 0 but NLL does not count | the retention result repeats: unread top features do not help captions | idea 2 stays only as a partner of idea 1 |
+| Self-retention lowers NLL (counts) | an image-position loss helps by itself | compare against SigLIP2 retention (D2.1, SMA-24) to see whether an external teacher adds anything; the LaVer-style masked variant is next |
+| Self-retention raises NLL (counts) | the anchor fights caption adaptation | drop it, or decay it as D2.2 does for retention |
+| Both beats the better single arm by more than the yardstick | the levers are complementary, as hypothesized | the combined recipe is the native candidate at 1.7B |
+| Both does not beat the better single arm | no interaction | carry only the single lever that counted |
+
+The learned weights are reported whatever the NLL does: they are the answer to "must or should", and whether self-retention shifts them deeper (both vs read depth alone) says whether keeping the top rows good makes text want them.
+
+## Results
+
+Filled at the results stage.
+
+## Log
+
+- 2026-10-20: proposed. Linear issue SMA-56 created in Todo from the captain's two ideas and the agreed 2x2; spec written before any code. Literature check folded in (transparent attention as the mechanism ancestor, LaVer as idea 2's prior art, hidden-state mixing with per-depth normalization, separate K and V weights, an identity start at 0.84 on the native depth, N4 as the encoder endpoint); the encoder-init and stop-gradient arms are listed as optional follow-ups for the owner.
