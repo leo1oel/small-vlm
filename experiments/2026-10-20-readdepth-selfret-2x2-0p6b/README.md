@@ -23,10 +23,32 @@ output_root: $VLM_RUNS_ROOT/2026-10-20-readdepth-selfret-2x2-0p6b
 gpu_budget: 4 jobs x 4 GPUs x about 3-3.5 h (the two read-depth arms up to about 40% longer, see Design), about 50 GPU-h for training (up to about 60), plus about 12 GPU-h of evaluation (tier A, milestone subset, centroid probe) and 12 CAPEval judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 376895, arm: n-dist, kind: smoke}
-  - {id: 376896, arm: n-readdepth, kind: smoke}
-  - {id: 376897, arm: n-selfret, kind: smoke}
-  - {id: 376898, arm: n-readdepth-selfret, kind: smoke}
+  - {id: 376915, arm: n-dist, kind: train}
+  - {id: 376916, arm: n-dist, kind: eval-scores}
+  - {id: 376917, arm: n-dist, kind: eval-captions}
+  - {id: 376918, arm: n-dist, kind: judge}
+  - {id: 376919, arm: n-dist, kind: eval-summary}
+  - {id: 376920, arm: n-dist, kind: eval-milestone}
+  - {id: 376921, arm: n-dist, kind: eval-summary}
+  - {id: 376922, arm: n-dist, kind: eval-milestone}
+  - {id: 376923, arm: n-dist, kind: eval-summary}
+  - {id: 376924, arm: n-dist, kind: eval-milestone}
+  - {id: 376925, arm: n-dist, kind: eval-summary}
+  - {id: 376926, arm: n-dist, kind: eval-milestone}
+  - {id: 376927, arm: n-dist, kind: eval-summary}
+  - {id: 376928, arm: n-readdepth, kind: train}
+  - {id: 376929, arm: n-readdepth, kind: eval-scores}
+  - {id: 376930, arm: n-readdepth, kind: eval-captions}
+  - {id: 376931, arm: n-readdepth, kind: judge}
+  - {id: 376932, arm: n-readdepth, kind: eval-summary}
+  - {id: 376933, arm: n-readdepth, kind: eval-milestone}
+  - {id: 376934, arm: n-readdepth, kind: eval-summary}
+  - {id: 376935, arm: n-readdepth, kind: eval-milestone}
+  - {id: 376936, arm: n-readdepth, kind: eval-summary}
+  - {id: 376937, arm: n-readdepth, kind: eval-milestone}
+  - {id: 376938, arm: n-readdepth, kind: eval-summary}
+  - {id: 376939, arm: n-readdepth, kind: eval-milestone}
+  - {id: 376940, arm: n-readdepth, kind: eval-summary}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -37,7 +59,7 @@ tldr:
   answer:
   meaning:
   needs_decision: Re-approve at a new head that carries the one-line fix in PR https://github.com/leo1oel/small-vlm/pull/76? The self-retention arms could not start (a load-time guard rejected the N-dist recipe's connector); the anchor and read-depth smokes passed. Recommendation, merge the fix and re-approve; nothing else changes.
-  progress: smoke passed for the anchor and read depth; the two self-retention arms wait for a load-time fix and re-approval; formal runs not yet submitted
+  progress: anchor and read-depth trainings submitted (queued); the two self-retention arms wait for the load-time fix and re-approval
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -237,3 +259,4 @@ Filled at the results stage.
 - 2026-10-21: the owner chose Tillicum (runner `tillicum`), so an N-dist anchor run joins the three new arms (four runs, about 50-60 GPU-h of training) and the cross-cluster check opens the evaluation. Implementation merged in PR https://github.com/leo1oel/small-vlm/pull/75 and merged into this branch; the read-depth arms use the fallback path that recomputes image rows (up to about +40% step time), and the mixed-state probe runs from this directory at evaluation time.
 - 2026-10-21: approved at 4abeb14. Smokes submitted on Tillicum (debug QoS, one H200, 20 optimizer steps each, chained): n-dist 376895, n-readdepth 376896, n-selfret 376897, n-readdepth-selfret 376898.
 - 2026-10-21: smoke results (one H200, 20 steps, GA 2 x 8k tokens). N-dist anchor 376895 passed: 0.33 s per step, peak 26.6 GiB. Read depth 376896 passed: step-0 weights 0.841 on the native depth and 0.006 on the last for K and V, as designed; finite losses; 0.67-0.69 s per step (about 2x the anchor, not +40%) and peak 36-38 GiB. At those rates a 4-GPU run takes about 2.1 h for the anchor and 4.3 h for a read-depth arm, about 55 GPU-h of training for the four runs, inside the approved range. The logged training loss starts at about 11.5 for both: it is summed over the two accumulation microbatches (about 5.75 nats each at step 0), the same in every arm. Self-retention 376897 and both 376898 failed at load: the image_self_retention guard in `load_model` accepted only the `raw_patch` connector, while the N-dist recipe uses `vision_distill_patch`. The fix and a load-time test for all three arm configs are in PR https://github.com/leo1oel/small-vlm/pull/76; it is a code change after approval, so SMA-56 needs re-approval at a head that carries it before the self-retention smokes rerun and the formal runs start.
+- 2026-10-21: on firstmate's instruction the passing arms went ahead at the approved 4abeb14: N-dist anchor training 376915 (5 h limit) and read-depth training 376928 (9 h limit), each with tier A, the CAPEval judge and the milestone subset chained after it. The smoke jobs are superseded: n-dist 376895 and n-readdepth 376896 passed, n-selfret 376897 and n-readdepth-selfret 376898 failed at load (see above).
