@@ -6,6 +6,7 @@ import types
 
 import pytest
 import torch
+from hydra import compose, initialize_config_dir
 from test_caption_structure import inputs, tiny_model
 
 from vlm.models.modeling_vlm import (
@@ -15,6 +16,7 @@ from vlm.models.modeling_vlm import (
     init_read_depth_mix,
 )
 from vlm.train.optimizer import configure_optimizers
+from vlm.vlm import CONFIG_PATH, load_model
 
 LAYERS = 4
 
@@ -275,3 +277,23 @@ def test_self_retention_is_zero_at_step_0_against_a_frozen_target(read_depth):
         torch.testing.assert_close(a, b, atol=0, rtol=0)
     # The student, not the target, receives the retention gradient.
     assert model.model.layers[-1].self_attn.v_proj.proj_visual.weight.grad.abs().sum() > 0
+
+
+@pytest.mark.parametrize(
+    "config",
+    ["exp-campaign-n-readdepth", "exp-campaign-n-selfret", "exp-campaign-n-readdepth-selfret"],
+)
+def test_sma56_arm_configs_pass_load_time_validation(config, monkeypatch):
+    # The N-dist recipe's encoder-free connector is vision_distill_patch, not raw_patch.
+    with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
+        cfg = compose(config_name=config)
+    sentinel = RuntimeError("validation passed")
+
+    def stop(*_args, **_kwargs):
+        raise sentinel
+
+    monkeypatch.setattr("vlm.vlm.VLMProcessor.from_pretrained", stop, raising=False)
+    monkeypatch.setattr("vlm.vlm.AutoConfig.from_pretrained", stop, raising=False)
+    with pytest.raises(Exception) as excinfo:
+        load_model(cfg.model, cfg.trainer)
+    assert excinfo.value is sentinel, excinfo.value
