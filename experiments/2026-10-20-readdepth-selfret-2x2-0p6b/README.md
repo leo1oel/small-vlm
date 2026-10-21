@@ -22,7 +22,11 @@ cluster: tillicum
 output_root: $VLM_RUNS_ROOT/2026-10-20-readdepth-selfret-2x2-0p6b
 gpu_budget: 4 jobs x 4 GPUs x about 3-3.5 h (the two read-depth arms up to about 40% longer, see Design), about 50 GPU-h for training (up to about 60), plus about 12 GPU-h of evaluation (tier A, milestone subset, centroid probe) and 12 CAPEval judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 376895, arm: n-dist, kind: smoke}
+  - {id: 376896, arm: n-readdepth, kind: smoke}
+  - {id: 376897, arm: n-selfret, kind: smoke}
+  - {id: 376898, arm: n-readdepth-selfret, kind: smoke}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -33,7 +37,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress:
+  progress: smoke running (20 steps per arm on one GPU, one arm after another); formal runs not yet submitted
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -231,3 +235,4 @@ Filled at the results stage.
 
 - 2026-10-20: proposed in PR https://github.com/leo1oel/small-vlm/pull/74. Linear issue SMA-56 created in Todo from the captain's two ideas and the agreed 2x2; spec written before any code. Literature check folded in (transparent attention as the mechanism ancestor, LaVer as idea 2's prior art, hidden-state mixing with per-depth normalization, separate K and V weights, an identity start at 0.84 on the native depth, N4 as the encoder endpoint); the encoder-init and stop-gradient arms are listed as optional follow-ups for the owner.
 - 2026-10-21: the owner chose Tillicum (runner `tillicum`), so an N-dist anchor run joins the three new arms (four runs, about 50-60 GPU-h of training) and the cross-cluster check opens the evaluation. Implementation merged in PR https://github.com/leo1oel/small-vlm/pull/75 and merged into this branch; the read-depth arms use the fallback path that recomputes image rows (up to about +40% step time), and the mixed-state probe runs from this directory at evaluation time.
+- 2026-10-21: approved at 4abeb14. Smokes submitted on Tillicum (debug QoS, one H200, 20 optimizer steps each, chained): n-dist 376895, n-readdepth 376896, n-selfret 376897, n-readdepth-selfret 376898.
