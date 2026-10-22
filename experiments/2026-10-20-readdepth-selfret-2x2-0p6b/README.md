@@ -13,7 +13,9 @@ linear: SMA-56
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-56-2026-10-20-readdepth-selfret-2x2-0p6b
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit: 4abeb141e1983a3002be944fa906ab466087b6b9
+# Re-approved head. The N-dist anchor and read-depth runs (376915, 376928) launched at the first approved head
+# 4abeb141e1983a3002be944fa906ab466087b6b9, which differs only by PR #76's self-retention load-time guard.
+commit: 410db73d36f302df41bee3e32eea4bcf5f0abe79
 config: exp-campaign-n-dist (the Tillicum anchor), exp-campaign-n-readdepth, exp-campaign-n-selfret, exp-campaign-n-readdepth-selfret (PR https://github.com/leo1oel/small-vlm/pull/75, each inheriting exp-campaign-n-dist)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 [--mode smoke]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -49,6 +51,32 @@ jobs:
   - {id: 376938, arm: n-readdepth, kind: eval-summary}
   - {id: 376939, arm: n-readdepth, kind: eval-milestone}
   - {id: 376940, arm: n-readdepth, kind: eval-summary}
+  - {id: 378150, arm: n-selfret, kind: train}
+  - {id: 378151, arm: n-selfret, kind: eval-scores}
+  - {id: 378152, arm: n-selfret, kind: eval-captions}
+  - {id: 378153, arm: n-selfret, kind: judge}
+  - {id: 378154, arm: n-selfret, kind: eval-summary}
+  - {id: 378155, arm: n-selfret, kind: eval-milestone}
+  - {id: 378156, arm: n-selfret, kind: eval-summary}
+  - {id: 378157, arm: n-selfret, kind: eval-milestone}
+  - {id: 378158, arm: n-selfret, kind: eval-summary}
+  - {id: 378159, arm: n-selfret, kind: eval-milestone}
+  - {id: 378160, arm: n-selfret, kind: eval-summary}
+  - {id: 378161, arm: n-selfret, kind: eval-milestone}
+  - {id: 378162, arm: n-selfret, kind: eval-summary}
+  - {id: 378164, arm: n-readdepth-selfret, kind: train}
+  - {id: 378165, arm: n-readdepth-selfret, kind: eval-scores}
+  - {id: 378166, arm: n-readdepth-selfret, kind: eval-captions}
+  - {id: 378167, arm: n-readdepth-selfret, kind: judge}
+  - {id: 378168, arm: n-readdepth-selfret, kind: eval-summary}
+  - {id: 378169, arm: n-readdepth-selfret, kind: eval-milestone}
+  - {id: 378170, arm: n-readdepth-selfret, kind: eval-summary}
+  - {id: 378171, arm: n-readdepth-selfret, kind: eval-milestone}
+  - {id: 378172, arm: n-readdepth-selfret, kind: eval-summary}
+  - {id: 378173, arm: n-readdepth-selfret, kind: eval-milestone}
+  - {id: 378174, arm: n-readdepth-selfret, kind: eval-summary}
+  - {id: 378175, arm: n-readdepth-selfret, kind: eval-milestone}
+  - {id: 378176, arm: n-readdepth-selfret, kind: eval-summary}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -58,8 +86,8 @@ tldr:
   question: Does letting each text layer learn which depth of the image stream it reads, giving image positions a self-retention loss, or both, close part of native N-dist's 0.29-nat caption gap to the distilled tower?
   answer:
   meaning:
-  needs_decision: Re-approve at a new head that carries the one-line fix in PR https://github.com/leo1oel/small-vlm/pull/76? The self-retention arms could not start (a load-time guard rejected the N-dist recipe's connector); the anchor and read-depth smokes passed. Recommendation, merge the fix and re-approve; nothing else changes.
-  progress: anchor and read-depth trainings submitted (queued); the two self-retention arms wait for the load-time fix and re-approval
+  needs_decision:
+  progress: anchor training done (evaluation running); read depth, self-retention and both queued
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -260,3 +288,5 @@ Filled at the results stage.
 - 2026-10-21: approved at 4abeb14. Smokes submitted on Tillicum (debug QoS, one H200, 20 optimizer steps each, chained): n-dist 376895, n-readdepth 376896, n-selfret 376897, n-readdepth-selfret 376898.
 - 2026-10-21: smoke results (one H200, 20 steps, GA 2 x 8k tokens). N-dist anchor 376895 passed: 0.33 s per step, peak 26.6 GiB. Read depth 376896 passed: step-0 weights 0.841 on the native depth and 0.006 on the last for K and V, as designed; finite losses; 0.67-0.69 s per step (about 2x the anchor, not +40%) and peak 36-38 GiB. At those rates a 4-GPU run takes about 2.1 h for the anchor and 4.3 h for a read-depth arm, about 55 GPU-h of training for the four runs, inside the approved range. The logged training loss starts at about 11.5 for both: it is summed over the two accumulation microbatches (about 5.75 nats each at step 0), the same in every arm. Self-retention 376897 and both 376898 failed at load: the image_self_retention guard in `load_model` accepted only the `raw_patch` connector, while the N-dist recipe uses `vision_distill_patch`. The fix and a load-time test for all three arm configs are in PR https://github.com/leo1oel/small-vlm/pull/76; it is a code change after approval, so SMA-56 needs re-approval at a head that carries it before the self-retention smokes rerun and the formal runs start.
 - 2026-10-21: on firstmate's instruction the passing arms went ahead at the approved 4abeb14: N-dist anchor training 376915 (5 h limit) and read-depth training 376928 (9 h limit), each with tier A, the CAPEval judge and the milestone subset chained after it. The smoke jobs are superseded: n-dist 376895 and n-readdepth 376896 passed, n-selfret 376897 and n-readdepth-selfret 376898 failed at load (see above).
+- 2026-10-21: N-dist anchor training 376915 finished in 2 h 26 min on 4 H200; its milestone subset is done and tier A is running.
+- 2026-10-22: PR https://github.com/leo1oel/small-vlm/pull/76 merged and merged into this branch; SMA-56 re-approved at 410db73. The two self-retention arms launch from a checkout at 410db73 (read depth 376928 still runs at 4abeb14, identical except the guard). Smokes there passed (one H200, 20 steps): self-retention 378149 at 0.40 s per step (anchor 0.33) and peak 28.8 GiB, both 378163 at 0.75-0.77 s and peak 41 GiB; the self-retention loss at step 0 is near zero, not exactly zero (smooth-L1 amplitude 0.0075 and 0.0042, token cosine to the target 0.9998 and 0.9999), the bf16-autocast difference between the training pass and the frozen fp32 target. Formal trainings submitted behind the smokes (afterok): self-retention 378150, both 378164, each with tier A, the judge and the milestone subset chained.
