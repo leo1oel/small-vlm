@@ -176,6 +176,16 @@ A new conversation template that unmasks structural tokens must extend this skip
 With `trainer.flex_attention`, the `image_encoder` install also stashes `_xmodal_block_mask`, a block-sparse form of the same dense mask; `sdpa_xmodal_forward` uses it only in training and only while its `dense` field is the layer's live `_xmodal_mask`, so any code that swaps the override falls back to SDPA instead of attending with a stale mask.
 Pinned by `tests/test_xmodal_mask.py`.
 
+## Learned image read depth and image self-retention (SMA-56)
+
+`model.read_depth_mix` runs an image-only pass first (`run_image_only_backbone`, shared with `shared_image_preparation` and N4's precomputed sources), and each text layer then reads image K/V made by its own input norm and visual K/V from a softmax mix of the per-depth RMS-normalized rows.
+The caption pass still carries the image rows; their attention reads the mixed K/V, so a forward hook on every decoder layer overwrites their outputs with the image-only pass's next depth, and everything downstream (final rows, retention, probes) sees the image stream.
+The image-only pass equals native's image rows only when the caption pass applies the `image_encoder` mask, which needs `sdpa_xmodal`: under plain `sdpa` the `_xmodal_mask` override is ignored, image rows attend causally, and one-hot native weights no longer reproduce native reading.
+`load_model` therefore rejects read depth without `sdpa_xmodal`, the `image_encoder` mask, the shared input norm, or with gradient checkpointing.
+The depth logits are their own optimizer group (`read_depth_mixer`, own LR from `model.read_depth_mix.lr`, no decay), and `VLMTrainer` writes the weights to `read_depth_weights.json` in every checkpoint.
+`model.image_self_retention` snapshots the image path's parameters in `train.py` after the model is built and before the trainer loads resumed weights, as a plain attribute that is absent from the state dict and the optimizer; the snapshot moves to the live parameters' device on first use, because the trainer moves only registered parameters.
+Pinned by `tests/test_read_depth_self_retention.py`.
+
 ## Self-describing checkpoint fields
 
 Inference rebuilds prompts and masks from the saved `config.json`, so any field that records how the model was trained must be correct on both the fresh-build and reload paths of `load_model`.

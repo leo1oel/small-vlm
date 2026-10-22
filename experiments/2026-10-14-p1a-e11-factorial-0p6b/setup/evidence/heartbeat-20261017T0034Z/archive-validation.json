@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-17T00:30:13.137160+00:00",
+  "files": {
+    "small-vlm-fresh-review-20261017T0023Z.json": "501cd873c5873367ff0a0b380e300c82b515ac6f3014ba8b5cecc153ccc4a886",
+    "small-vlm-eval-observation-20261017T0023Z.json": "2fab3d2e13054d24fa71538bd2559eed9e562cbe8faf4f92f82407219c38ae51",
+    "small-vlm-posttrain-observation-20261017T0023Z.json": "58a874c7c08c4cba016db8d248fa73afc1df727b7b6f3e29900e91d4915c67a3",
+    "small-vlm-judge-observation-20261017T0023Z.json": "2d88481779280f22c3b433787d1217ca87904dee3b81a35847f516426c14cd61",
+    "small-vlm-assembly-observation-20261017T0023Z.json": "4aed9885dec37497010a1a003700e67a57cb4c5c016e1ea86e7c11e3316812de",
+    "small-vlm-readonly-tier-a-eight-captions-active-20261017T0027Z.py": "2d48144e4d89f19b53e8021f2ad3d5c90329cff1e39c8856fb73606784b39754"
+  },
+  "all_original_training_terminal": true,
+  "score_workers_terminal": 50,
+  "caption_workers_terminal": 2,
+  "milestone_groups_complete": 10,
+  "PR51_assembly_workers_terminal": 2,
+  "all_previous_monitors_containing_new_terminal_jobs_disabled": true
+}

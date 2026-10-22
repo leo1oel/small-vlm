@@ -1,0 +1,104 @@
+{
+  "portals": [
+    {
+      "attempt": "portal-n2a-s42-a01",
+      "job_id": "a9f5e07b7d7dc93a",
+      "at": "2026-10-17T00:36:41.552891+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303747040"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "portal-validation.json": {
+        "exists": false
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "portal-n2a-s43-a01",
+      "job_id": "3cbd6e03ec11fa2c",
+      "at": "2026-10-17T00:36:41.553131+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303747042"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "portal-validation.json": {
+        "exists": false
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "portal-n2b-s42-a01",
+      "job_id": "f4a601b43cc2fd82",
+      "at": "2026-10-17T00:36:41.553309+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303747043"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "portal-validation.json": {
+        "exists": false
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "portal-n2b-s43-a01",
+      "job_id": "b135ba161642cf82",
+      "at": "2026-10-17T00:36:43.967008+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303747048"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "portal-validation.json": {
+        "exists": false
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    }
+  ]
+}

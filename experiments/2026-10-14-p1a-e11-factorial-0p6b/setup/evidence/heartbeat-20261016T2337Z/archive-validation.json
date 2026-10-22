@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "files": [
+    {
+      "source": "/tmp/small-vlm-fresh-review-20261016T2334Z.json",
+      "destination": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/heartbeat-20261016T2337Z/small-vlm-fresh-review-20261016T2334Z.json",
+      "bytes": 627,
+      "sha256": "7dedf0c3dcf12cb68039f2f32387e15aed1bb6d8145c2d17d9b8dbcf9d918c74"
+    },
+    {
+      "source": "/tmp/small-vlm-eval-observation-20261016T2334Z.json",
+      "destination": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/heartbeat-20261016T2337Z/small-vlm-eval-observation-20261016T2334Z.json",
+      "bytes": 28178,
+      "sha256": "4522ec075ebd765d0240b11f7f06117120c11f56188f45237ce0791546cb44bb"
+    },
+    {
+      "source": "/tmp/small-vlm-posttrain-observation-20261016T2334Z.json",
+      "destination": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/heartbeat-20261016T2337Z/small-vlm-posttrain-observation-20261016T2334Z.json",
+      "bytes": 18240,
+      "sha256": "529b8684695c0abafcb72c0f6bd393972782a3b1bc9565507307d49b81cd15e2"
+    },
+    {
+      "source": "/tmp/small-vlm-readonly-tier-a-seven-captions-active-20261016T2335Z.py",
+      "destination": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/heartbeat-20261016T2337Z/small-vlm-readonly-tier-a-seven-captions-active-20261016T2335Z.py",
+      "bytes": 1740,
+      "sha256": "2060c792975c5d2ef317a78750fb64591ec281d39ffd3d05dad4838089b6efdd"
+    },
+    {
+      "source": "/tmp/small-vlm-readonly-posttrain-five-active-20261016T2327Z.py",
+      "destination": "experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/evidence/heartbeat-20261016T2337Z/small-vlm-readonly-posttrain-five-active-20261016T2327Z.py",
+      "bytes": 1564,
+      "sha256": "c73f20ce3e2f9325f3a21758ed55481b30d47bf2c53f31c8db214c8d77fd271f"
+    }
+  ],
+  "training_native_polling_disabled": true,
+  "new_score_terminal": 10,
+  "active_evaluations": 7,
+  "active_training_closeouts": 5
+}

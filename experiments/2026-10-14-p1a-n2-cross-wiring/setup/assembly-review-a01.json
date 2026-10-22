@@ -1,0 +1,32 @@
+{
+  "approval_comment": 6176714581,
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "manifest_sha256": {
+    "assembly-s42-a01.yaml": "0d5f82d35d1d9db9a24c783376c8f7aebf980cc36dcce790e3ac5f024e846111",
+    "assembly-s43-a01.yaml": "1306d05aa16e07d27125f79a946f8284c85f30c12546e25c5b0131fd73cdead1"
+  },
+  "no_automatic_retry": true,
+  "purpose": "Two CPU workers, original n2a/n2b assembly once per seed, no GPU or formal training in these jobs.",
+  "read_only_validation_before_first_invocation": true,
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "seeds": [
+    42,
+    43
+  ],
+  "shape": {
+    "cpus": 8,
+    "gpus": 0,
+    "memory_mib": 65536,
+    "workers": 1
+  },
+  "source_sha256": {
+    "devtools/campaign_init_state.py": "2740fe89b4dd6a491a07a5f1c02a778dbb793ea3515d9d1d3313f804b76de1bc",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/assembly-inputs-a01.json": "390aab29ac1b8a91cdd6cd8551341b8bc33b704037dc3ffad66fa9ef4471e72f",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/submit-assembly-a01.py": "8ca0874564a917cfb70da21e1fee35005a6b6d1db729459a2fba0028302cf24d",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/native_assembly_a01.py": "b78f99f5aeb332af8725cf039bf6fc95f18394fc2c5302371a44a5cc75f16266",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/validate_assembly_a01.py": "37cb56a530eb74d44f7574b851da8bed2f7445220c99718871849a8f6615a918",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  }
+}

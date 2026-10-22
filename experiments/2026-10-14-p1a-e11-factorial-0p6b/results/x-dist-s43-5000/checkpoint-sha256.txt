@@ -1,0 +1,5 @@
+e2d9701395a85b3eb5227d9d4017c1ea4728c9618c76b3f712f852308f985cdc  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-dist/0.6b/s43/cosine/checkpoint-5000/model.safetensors
+db669132e90c5f5b181d816c2d1005d080c4a02b9afb25a8d6c2a6f65ee61f1b  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-dist/0.6b/s43/cosine/checkpoint-5000/config.json
+9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-dist/0.6b/s43/cosine/checkpoint-5000/generation_config.json
+db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-dist/0.6b/s43/cosine/checkpoint-5000/processor_config.json
+6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5  /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-dist/0.6b/s43/cosine/checkpoint-5000/tokenizer_config.json

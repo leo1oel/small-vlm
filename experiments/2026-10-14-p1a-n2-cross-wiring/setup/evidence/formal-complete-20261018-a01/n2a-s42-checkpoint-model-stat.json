@@ -1,0 +1,59 @@
+{
+  "1000": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm/0.6b/s42/cosine/checkpoint-1000/model.safetensors",
+    "bytes": 4043812224,
+    "mtime_ns": 1792271189201940000,
+    "sha256": "bbfd705b68759393cad9177e772d0ffb67bb45e7c7ca694fe39dca4794b1f6de",
+    "hash_source": "original successful worker full-byte hash; no login model read",
+    "state_presence": {
+      "optimizer.pt": 17847075,
+      "scheduler.pt": 1465,
+      "rng_state_0.pth": 15365,
+      "rng_state_1.pth": 15429,
+      "rng_state_2.pth": 15429,
+      "rng_state_3.pth": 15429,
+      "energon_state_rank0.pt": 780149,
+      "energon_state_rank1.pt": 781045,
+      "energon_state_rank2.pt": 780981,
+      "energon_state_rank3.pt": 781237
+    }
+  },
+  "2000": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm/0.6b/s42/cosine/checkpoint-2000/model.safetensors",
+    "bytes": 4043812224,
+    "mtime_ns": 1792271628007671000,
+    "sha256": "7463f60aab23363f60b6f12aec974ebe0b9aeac4baab04e3bf221e94cfd2f6b5",
+    "hash_source": "original successful worker full-byte hash; no login model read",
+    "state_presence": {
+      "optimizer.pt": 17847075,
+      "scheduler.pt": 1465,
+      "rng_state_0.pth": 15365,
+      "rng_state_1.pth": 15429,
+      "rng_state_2.pth": 15429,
+      "rng_state_3.pth": 15429,
+      "energon_state_rank0.pt": 780149,
+      "energon_state_rank1.pt": 781045,
+      "energon_state_rank2.pt": 780981,
+      "energon_state_rank3.pt": 781237
+    }
+  },
+  "500": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm/0.6b/s42/cosine/checkpoint-500/model.safetensors",
+    "bytes": 4043812224,
+    "mtime_ns": 1792270959153656000,
+    "sha256": "0dc75923bcd1ad30fe6135317e7057f4cb171b1c4e09c5401eec7adcb73c11a9",
+    "hash_source": "original successful worker full-byte hash; no login model read",
+    "state_presence": {
+      "optimizer.pt": 17847075,
+      "scheduler.pt": 1465,
+      "rng_state_0.pth": 15365,
+      "rng_state_1.pth": 15429,
+      "rng_state_2.pth": 15429,
+      "rng_state_3.pth": 15429,
+      "energon_state_rank0.pt": 780149,
+      "energon_state_rank1.pt": 781045,
+      "energon_state_rank2.pt": 780981,
+      "energon_state_rank3.pt": 781237
+    }
+  }
+}

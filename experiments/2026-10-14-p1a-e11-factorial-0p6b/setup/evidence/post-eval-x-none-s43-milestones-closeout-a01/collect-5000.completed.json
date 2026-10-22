@@ -1,0 +1,42 @@
+{
+  "files": {
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/checkpoint-sha256.txt": {
+      "bytes": 1092,
+      "sha256": "2bbf5b0383d8b37d457ba2d8bc2a233ca7eb59435abb4ad6d70c6f5fc143060a"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/coco1000.json.gz": {
+      "bytes": 70682,
+      "sha256": "eeef8367f8ce812e6881ae546711e280799a03c04721ceaf279dd31deb1916ed"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/collected.json": {
+      "bytes": 1390,
+      "sha256": "6862f2be206661f12b49ed05765f5a51cfb9d95c13d3e70b9386207998a651f5"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/env-freeze-2c8b695b6c822bf8.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/env-torch-2c8b695b6c822bf8.txt": {
+      "bytes": 206,
+      "sha256": "0d8115afcedb5a1e893013bb7b1f9de5a2cd26c1b01390ef09054112b705928d"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/recap256.header.json": {
+      "bytes": 457,
+      "sha256": "9644ac78df8d433255e778e47925004dcb2cb3cc07ea900bd8e6d9e212a1a4cf"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/recap256.jsonl": {
+      "bytes": 81585,
+      "sha256": "54d9d063be2349b2f9fd2b162fc3b7a0b5f39b0ef0ac771a14577219990a68d4"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/tier_a.json": {
+      "bytes": 1880,
+      "sha256": "9341b5e6dbeced78105e66eaaae54f131cea880105489cdeffdfd8c1405ff4a9"
+    },
+    "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43-5000/timings-milestone.tsv": {
+      "bytes": 26,
+      "sha256": "81736fbbd3d42acb87335e70079bdcf2deffcb202afcfadc39bad0180631d536"
+    }
+  },
+  "original_collect": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-none-s43-a01/devtools/experiments.py",
+  "status": "passed"
+}

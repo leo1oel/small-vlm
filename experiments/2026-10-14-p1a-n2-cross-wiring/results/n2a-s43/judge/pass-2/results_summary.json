@@ -1,0 +1,51 @@
+{
+  "model_id": "2026-10-14-p1a-n2-cross-wiring-n2a-s43",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 55.1153,
+  "P": 68.3681,
+  "per_category": {
+    "Scene & Object": {
+      "C": 56.329,
+      "P": 72.5851,
+      "yes1": 2878,
+      "no1": 1087,
+      "not_mentioned1": 3074,
+      "total1": 7039,
+      "n_images": 148
+    },
+    "People & Activity": {
+      "C": 54.488,
+      "P": 66.8213,
+      "yes1": 1152,
+      "no1": 572,
+      "not_mentioned1": 1440,
+      "total1": 3164,
+      "n_images": 60
+    },
+    "Text & Interface": {
+      "C": 50.6058,
+      "P": 62.4309,
+      "yes1": 678,
+      "no1": 408,
+      "not_mentioned1": 1060,
+      "total1": 2146,
+      "n_images": 40
+    },
+    "Design & Knowledge": {
+      "C": 56.3073,
+      "P": 63.2043,
+      "yes1": 931,
+      "no1": 542,
+      "not_mentioned1": 1143,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 5639,
+  "no": 2609,
+  "not_mentioned": 6717,
+  "total": 14965,
+  "n_images": 300,
+  "n_error": 0
+}

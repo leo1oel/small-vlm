@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "summary_sha256": "81453caabf962e39b75a2f5a57d4d26b4c832cc6e674eac2bf0eefb7bb83aae5",
+  "input_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr51-final-four-20261018-a01/inputs/n2b-s42",
+  "result_repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr51-final-four-20261018-a01/collected/n2b-s42",
+  "files": {
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/capeval-caption-stats.json": {
+      "bytes": 257,
+      "sha256": "d80b7868e6f5d6b63c4d28b97160cc67d7d2983ef861bc15b28239fd11d448f8"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/capeval-captions.json.gz": {
+      "bytes": 294018,
+      "sha256": "6e60489fe43949b0ea9896c6435d736bf6bee968c489fa7e81835b0eb64ad8fb"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/capeval-captions.metadata.json": {
+      "bytes": 1278,
+      "sha256": "2d3c73901d38dffa0228c758774c43c79a792661e68aef65b21d33025a1ce732"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/capeval-captions.provenance.json": {
+      "bytes": 864,
+      "sha256": "754bd006f5db497d642c4757460afd06c042ae8e0b94a5ff2ad67df52d2b1088"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/checkpoint-sha256.txt": {
+      "bytes": 1157,
+      "sha256": "1db188607237049a488c410e2f20ec36ce913fbe44adbb3886a2b763b1fc9727"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/coco1000.json.gz": {
+      "bytes": 70815,
+      "sha256": "07fe453167ab77a5361f310393e73054769669f1c6db59f1fc05aadcbfd2ec54"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/env-freeze-97ef3255050b3160.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/env-freeze-9855a73135c218e4.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/env-torch-97ef3255050b3160.txt": {
+      "bytes": 206,
+      "sha256": "40103a2a34f78cb8f619a04b3a48f903ea6b8bcfc32574fa79059576be4b69d4"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/env-torch-9855a73135c218e4.txt": {
+      "bytes": 206,
+      "sha256": "1e7864f64d0967994318a49eeb411ad92cbbaf9f56a4c5ce3e588ce839ca5578"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/recap256.header.json": {
+      "bytes": 469,
+      "sha256": "7b74764c6cf17e29ec7b857a230cac9ecb18e48a232900703d7e84c3fd78052d"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/recap256.jsonl": {
+      "bytes": 81291,
+      "sha256": "cac8bbd0ddc7b477ebdc5953522d0d3cb8780ca5709f1368edf76fa62bfcb0b6"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/tier_a.json": {
+      "bytes": 3089,
+      "sha256": "81453caabf962e39b75a2f5a57d4d26b4c832cc6e674eac2bf0eefb7bb83aae5"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/timings-captions.tsv": {
+      "bytes": 39,
+      "sha256": "46e089d188697108b0a45859bf1d1b166a9fd9d75d63fae148c33dcd9c92756d"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/timings-scores.tsv": {
+      "bytes": 25,
+      "sha256": "149bebb79515e6703fcf310fe2a3168302b18bf396752ff6e7da049366941d83"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/2026-10-14-p1a-n2-cross-wiring-n2b-s42.json": {
+      "bytes": 919,
+      "sha256": "8905f463c4c5bc3e91ca74cc4364af3e1def71dcbf64411f0137c19efa4231bd"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/judge_metadata.json": {
+      "bytes": 677,
+      "sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/metrics.json": {
+      "bytes": 7637,
+      "sha256": "01dc7c813f29acc363f3b3fa655a2feedc8591174a4ba7c7f5b08851003f6ef1"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/results_summary.json": {
+      "bytes": 1043,
+      "sha256": "cdeff00fd61aa2ea79e48d3b10278e44fb840e505d654371ca365b58dba8df14"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/verdicts.jsonl": {
+      "bytes": 54606,
+      "sha256": "aab8c9bbc2632a4c731b6bf0b99386dc9f3e8b3bf9b09319d2d3e5f033729570"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/2026-10-14-p1a-n2-cross-wiring-n2b-s42.json": {
+      "bytes": 923,
+      "sha256": "e8ef967c609c7e850485432b63fa6f707b13993ecef7af343d9ef7abcef682fe"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/judge_metadata.json": {
+      "bytes": 677,
+      "sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/metrics.json": {
+      "bytes": 7641,
+      "sha256": "998e8c9da0d152757e29588afb1fb5556b91fdba6ea2edf1740d80fa700e72fc"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/results_summary.json": {
+      "bytes": 1047,
+      "sha256": "a51a98a3950ef02b6bcb41ae4a2e7c2705cb3ccabac00dd4f88dacf6e5f6ce91"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/verdicts.jsonl": {
+      "bytes": 54592,
+      "sha256": "5200ee1e188a7adee624491c17712135f06348ce047b3e792932f257ca0d480c"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/2026-10-14-p1a-n2-cross-wiring-n2b-s42.json": {
+      "bytes": 922,
+      "sha256": "08797d4682ab06e9d6386bfe92a9c4a11d4322e28aaa59909569aa5092fc7fa3"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/judge_metadata.json": {
+      "bytes": 677,
+      "sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/metrics.json": {
+      "bytes": 7640,
+      "sha256": "95897991811e28f0b1e0228bffac7e3b50e257bdf7ba66c7f413a0b39d7417d4"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/results_summary.json": {
+      "bytes": 1046,
+      "sha256": "d489321ed1925f5fdcaff1e926b8c49fa15b9faa4f0e1643c11b0cbe5dc22475"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/verdicts.jsonl": {
+      "bytes": 54598,
+      "sha256": "72c34908519b54777cf70985c3ffa38e11b3d54f9b5c1dd0850e2d0df834876b"
+    },
+    "experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/collected.json": {
+      "bytes": 4743,
+      "sha256": "714d29ece4e43b71903a9b244ee8fbb5d05ef2190f78818de0e68c34834dafd5"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "portals": [
+    {
+      "attempt": "portal-n2a-s42-a01",
+      "job_id": "a9f5e07b7d7dc93a",
+      "at": "2026-10-17T00:56:57.862203+00:00",
+      "native": {
+        "status": 4,
+        "arnold_trial_status": "finished",
+        "arnold_trial_id": "303747040"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "1c1556e7bbb24f79fc385329fbca841afef82d2744ddc38f9103c5c6db4df5e0",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "b8f3243186299f6edabf681fe0051060576afaa59067e856bfa31dddb515a771",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "portal-validation.json": {
+        "exists": true,
+        "sha256": "02dac799208942841bec6a593f4e10b5b3cadcf62483e6cf241a49eb692b7e6e",
+        "data": {
+          "status": "passed"
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": true,
+        "sha256": "076f1b58003644c9124187e1fada20177a092ae7a691dfeb5dcb7fb503aac867",
+        "data": {
+          "status": "passed",
+          "phase": "completed",
+          "exit_code": 0,
+          "error_class": null
+        }
+      }
+    },
+    {
+      "attempt": "portal-n2a-s43-a01",
+      "job_id": "3cbd6e03ec11fa2c",
+      "at": "2026-10-17T00:56:57.862432+00:00",
+      "native": {
+        "status": 4,
+        "arnold_trial_status": "finished",
+        "arnold_trial_id": "303747042"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "5f6cc378d0e49ef4b5e752f333db75e5a06efe42e3e43eb5cfea7a67548ea57b",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "24d677b9cb3655743ab754e2755b39e6f23738c491129f6b4777e46a82dc0762",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "portal-validation.json": {
+        "exists": true,
+        "sha256": "f7ef413a96db391ff31ee483edaf32fd6945be00160abcd19aefb70c2b7dddec",
+        "data": {
+          "status": "passed"
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": true,
+        "sha256": "36c059dfd2735dee82e1257286d701466bb6ac035f13c678d866447429c43630",
+        "data": {
+          "status": "passed",
+          "phase": "completed",
+          "exit_code": 0,
+          "error_class": null
+        }
+      }
+    },
+    {
+      "attempt": "portal-n2b-s42-a01",
+      "job_id": "f4a601b43cc2fd82",
+      "at": "2026-10-17T00:56:57.862590+00:00",
+      "native": {
+        "status": 4,
+        "arnold_trial_status": "finished",
+        "arnold_trial_id": "303747043"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "f54863fe45a1467aa41947642172fa48a7e9b48451744d5b3e99a6cf56278b93",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "2f396809365fec0cd440c7c8fe6296d66c696f39c29331c3ee1a028d1e156c5c",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "portal-validation.json": {
+        "exists": true,
+        "sha256": "387b9ee838a4dbf20226d24741ce822922668a5e592e4c53bcfa0c37ded3c964",
+        "data": {
+          "status": "passed"
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": true,
+        "sha256": "5c1a98d9e0310b17b0fbe7f297699136d0b28fdc84838ee92a96cf82a410b22d",
+        "data": {
+          "status": "passed",
+          "phase": "completed",
+          "exit_code": 0,
+          "error_class": null
+        }
+      }
+    },
+    {
+      "attempt": "portal-n2b-s43-a01",
+      "job_id": "b135ba161642cf82",
+      "at": "2026-10-17T00:57:00.428892+00:00",
+      "native": {
+        "status": 4,
+        "arnold_trial_status": "finished",
+        "arnold_trial_id": "303747048"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "44a6cc62315f2c2b8dfcb5267d64a5c2859402fc34dc36f01c46932b0f78f7b6",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "f34adffec065d9c7807c9fda6880ef112f276ee9688aab15ee9ac124ee6acc26",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "portal-validation.json": {
+        "exists": true,
+        "sha256": "65a366fa3bd4d3c38f243c646d9dcb3626d79c4cb68a5683b608775dacac961a",
+        "data": {
+          "status": "passed"
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": true,
+        "sha256": "207e52f4b89624b82f0d9dd331c44196d72ca3c5b59329acdbe1d2c6c6e50367",
+        "data": {
+          "status": "passed",
+          "phase": "completed",
+          "exit_code": 0,
+          "error_class": null
+        }
+      }
+    }
+  ]
+}

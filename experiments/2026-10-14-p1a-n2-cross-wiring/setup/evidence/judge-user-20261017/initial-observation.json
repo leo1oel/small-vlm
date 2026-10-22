@@ -1,0 +1,183 @@
+{
+  "at": "2026-10-17T11:04:51.174789+00:00",
+  "jobs": [
+    {
+      "pr": 51,
+      "name": "n2a-s42",
+      "attempt": "n2a-s42-judge-user-a01",
+      "job_id": "1397f86707a79cf7",
+      "at": "2026-10-17T11:04:43.146261+00:00",
+      "files": [
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-user-a01/n2a-s42-judge-user-a01/submission.json",
+          "relative": "submission.json",
+          "bytes": 372,
+          "sha256": "94314aca8a0a5788abd736045881103e52932947816707e10cede5e0e02b1467",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2a-s42/submission.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-user-a01/n2a-s42-judge-user-a01/submission-attempt.json",
+          "relative": "submission-attempt.json",
+          "bytes": 577,
+          "sha256": "6fac96be37ab0877461522341630aec2f7593c2aef1fee47291f01efda1a83cc",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2a-s42/submission-attempt.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-submit-n2a-s42-user-a01/invoked.json",
+          "relative": "controller/invoked.json",
+          "bytes": 442,
+          "sha256": "0f3dfc3a427e8d39ef476cc5a85984b71349559496c4034c2f69f7c43cc06a86",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2a-s42/controller/invoked.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-submit-n2a-s42-user-a01/completion.json",
+          "relative": "controller/completion.json",
+          "bytes": 514,
+          "sha256": "beb35656273e88d5e1cb2db1e2f5760032f66e6ff3d2c329f0e717ae44a35559",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2a-s42/controller/completion.json"
+        }
+      ],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303756525"
+      },
+      "terminal": false,
+      "checked_at": "2026-10-17T11:04:45.646512+00:00"
+    },
+    {
+      "pr": 51,
+      "name": "n2b-s42",
+      "attempt": "n2b-s42-judge-user-a01",
+      "job_id": "8efeda9a63621076",
+      "at": "2026-10-17T11:04:43.146484+00:00",
+      "files": [
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-user-a01/n2b-s42-judge-user-a01/submission.json",
+          "relative": "submission.json",
+          "bytes": 373,
+          "sha256": "9f5f2e39a337d0390a2a8c3ae39ad10fdfbf0ec7834339db4d2580f526a461e2",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2b-s42/submission.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-user-a01/n2b-s42-judge-user-a01/submission-attempt.json",
+          "relative": "submission-attempt.json",
+          "bytes": 576,
+          "sha256": "76ab33296a1527ca2c17d69dde0897777e14c96242299e0e5b50dbd11a504c64",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2b-s42/submission-attempt.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-submit-n2b-s42-user-a01/invoked.json",
+          "relative": "controller/invoked.json",
+          "bytes": 441,
+          "sha256": "14f7c1320174ecd1efe16ebe12341f578c9eeac16bf48ddf6e1bda2a6c7c1889",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2b-s42/controller/invoked.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-submit-n2b-s42-user-a01/completion.json",
+          "relative": "controller/completion.json",
+          "bytes": 516,
+          "sha256": "8d45287804a705adf54d7eb07df280aef2e81e6d9ade846129e73e95d7993f8f",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2b-s42/controller/completion.json"
+        }
+      ],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303756526"
+      },
+      "terminal": false,
+      "checked_at": "2026-10-17T11:04:45.605465+00:00"
+    },
+    {
+      "pr": 51,
+      "name": "n2a-s43",
+      "attempt": "n2a-s43-judge-user-a01",
+      "job_id": "bfea825507639044",
+      "at": "2026-10-17T11:04:43.146652+00:00",
+      "files": [
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-user-a01/n2a-s43-judge-user-a01/submission.json",
+          "relative": "submission.json",
+          "bytes": 373,
+          "sha256": "386eb5884f3ffecb3c5460291d27a6b5ac0807872e3163f45f1e3105186666f0",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2a-s43/submission.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-user-a01/n2a-s43-judge-user-a01/submission-attempt.json",
+          "relative": "submission-attempt.json",
+          "bytes": 577,
+          "sha256": "4c88b36f071fe96fe7457afba03feade832329fd3c03aa4f1fd0d1f82f0af616",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2a-s43/submission-attempt.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-submit-n2a-s43-user-a01/invoked.json",
+          "relative": "controller/invoked.json",
+          "bytes": 442,
+          "sha256": "f8d7d79046913d66fddbbd952bdacdfcd92b0e39ffdf141477fdb8bfc9b3df7f",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2a-s43/controller/invoked.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-submit-n2a-s43-user-a01/completion.json",
+          "relative": "controller/completion.json",
+          "bytes": 516,
+          "sha256": "43a009d8970e2e2bdc67931b5b1f070b0346cf0de66e0b179c987da4006c78ab",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2a-s43/controller/completion.json"
+        }
+      ],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303756537"
+      },
+      "terminal": false,
+      "checked_at": "2026-10-17T11:04:46.240876+00:00"
+    },
+    {
+      "pr": 51,
+      "name": "n2b-s43",
+      "attempt": "n2b-s43-judge-user-a01",
+      "job_id": "294be1f1ff195d87",
+      "at": "2026-10-17T11:04:45.605580+00:00",
+      "files": [
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-user-a01/n2b-s43-judge-user-a01/submission.json",
+          "relative": "submission.json",
+          "bytes": 373,
+          "sha256": "a7be0fd26f256137348cd78b71c803d950a42c0bb2a9a94e3617191abafbabd3",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2b-s43/submission.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-user-a01/n2b-s43-judge-user-a01/submission-attempt.json",
+          "relative": "submission-attempt.json",
+          "bytes": 577,
+          "sha256": "1c68cd11f52988a4d01ae9e7e74e016dcb5f0e55b1ad6bd00b096366a75e1db1",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2b-s43/submission-attempt.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-submit-n2b-s43-user-a01/invoked.json",
+          "relative": "controller/invoked.json",
+          "bytes": 442,
+          "sha256": "a8d21ea619c445426c6c956c997835f351abf2b81aed74c8a071b0e4bc37d7b8",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2b-s43/controller/invoked.json"
+        },
+        {
+          "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/judge-submit-n2b-s43-user-a01/completion.json",
+          "relative": "controller/completion.json",
+          "bytes": 516,
+          "sha256": "9fa64313e1fce3d9d993871f2975b5448887f2bbd8d631ae84183ddd316c34e0",
+          "local_path": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/setup/evidence/judge-user-20261017/public/n2b-s43/controller/completion.json"
+        }
+      ],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303756542"
+      },
+      "terminal": false,
+      "checked_at": "2026-10-17T11:04:48.160187+00:00"
+    }
+  ],
+  "private_logs_read": false,
+  "old_jobs_queried": false
+}

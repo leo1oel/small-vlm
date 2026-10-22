@@ -1,0 +1,16 @@
+{
+  "artifact_sha256": {
+    "inputs.json": "2458d31b50eccf8f27ae9338c1192015f0d34a81c7941213a03aa98a98fc9395",
+    "runtime.json": "4ed76c56a571bf2a39a52c4a5fb7d49381adae642cfe0e57aab004dfcb4eb55c",
+    "start.json": "07bdfaac4c30da24c8324af3d6e6c73bef6ccd800f7926618982e50bc67ce70c"
+  },
+  "attempt": "x-dist-s42-judge-a01",
+  "child_exit_code": 1,
+  "ended_epoch": 1792198468.7443142,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "job_id": "d7da8049dd04ecea",
+  "launch_commit": "905a2dbc1f194afad8641d58d1554f51e8a76162",
+  "phase": "judge-three-passes",
+  "status": "failed"
+}

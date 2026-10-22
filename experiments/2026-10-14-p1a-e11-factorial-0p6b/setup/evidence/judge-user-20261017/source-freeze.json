@@ -1,0 +1,42 @@
+{
+  "pr": 50,
+  "head": "a03c4df34ea74dd5ee2b3cb5ecdb28e5fc92a9a7",
+  "clone": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-user-20261017-a01",
+  "bundle_sha256": "a46fec9ee4e13428912debf3ee805f86dd62aa701585a502e93af12cd5b22bf3",
+  "bundle_bytes": 37947009,
+  "status": "passed",
+  "source_manifest_core_clean_and_inputs": "passed",
+  "controllers": [
+    {
+      "name": "x-none-s42",
+      "controller_sha256": "0770032746464346fcecdbc8fabd3b63f09db156b5302c7169337c6abbe740ad",
+      "manifest_sha256": "d93f05526fa2b514f41e9a856d450b09abf6d9ab157e167c15256ba6d44e5810",
+      "status": "passed"
+    },
+    {
+      "name": "x-sig-s42",
+      "controller_sha256": "962bdbeaa05b02b5e8ab9df1b054c809279eee83e3b3e589a47fd2d725e3eddd",
+      "manifest_sha256": "65b4c8683acf76985479dd230312bf6a9c1944dd075b5b98bd66c048a52e0dcb",
+      "status": "passed"
+    },
+    {
+      "name": "x-dist-s43",
+      "controller_sha256": "52a8487ec670dabef10b2741ff0544e92301474c26e498d00d71aba8259fed97",
+      "manifest_sha256": "a49cef3d5189191c93da2ffadaf81cc6774a260f8c6b1a941122dee7f936b69e",
+      "status": "passed"
+    },
+    {
+      "name": "x-none-s43",
+      "controller_sha256": "f4917d00e58f7168f8fc93fa9b1aa8eb5b8b98db17268c433cb24ae8cb08eb36",
+      "manifest_sha256": "f14be9f12ba59967f9c19604f4847101698f20a509318db275ddcea4caa846f3",
+      "status": "passed"
+    },
+    {
+      "name": "x-sig-s43",
+      "controller_sha256": "5f4d62c732cff623a09eadb4c34b78e30fcd33f96b5d30ed68eaf7e8842b2e41",
+      "manifest_sha256": "d271cd9564c7fd3e3f3101122427aec824afdc16b496c99845efd1de1ae51f47",
+      "status": "passed"
+    }
+  ],
+  "at": "2026-10-17T11:01:19.214101+00:00"
+}

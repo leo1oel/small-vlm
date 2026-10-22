@@ -1,0 +1,44 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "source_sha256": {
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/native_smoke_gpu_a01.py": "f8fb9d9ceeb0498e0d9eb443bb4dcf240a3fa46484db96c4af9bfa6c7da365a7",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/validate_smoke_gpu_a01.py": "2d16f65b60e344ad37121bc43273266f86427660ba67afd4c86a2ad6bd49ce29",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/merlin_smoke_gpu_a01.sh": "377f3703eba131796c715a7ee0afe85b8373c401e6fcc9b045ecf4ef75f8caf6",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/smoke-gpu-inputs-a01.json": "b3c7fdafc1357d541b8dd424ffae7c8506138558a3a9d1fd94549ef7512e71e1",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/smoke-benchmark-inputs-a01.json": "3194c93b460ed7b13edb8b154132a011154b630f4e26112e8a38052fa18fa358",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/submit-smoke-gpu-a01.py": "d971a9e224cf5db1a00d0327a1666ba289a5a9dcdcfb189e3944f6a882984af9",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "devtools/train_campaign.slurm": "3c0cf468327963f9447493756f07dd0c58322dfbe7a474c77006584fdc6cc73d",
+    "devtools/train_campaign.py": "950919e372d946ae0c02a4197b393781958566790ca7d147a69501b41fd4d703",
+    "devtools/campaign.py": "4549b8d8d5f4036d46ce5284adef35f64931f13d49f17d80970054be8c0c3ceb",
+    "devtools/eval_precision_control.slurm": "3b0f4637a01ef097b7194167e6313932daa84b8ea981beb8e092943e5eaa8dfa",
+    "devtools/paper_heldout_score.py": "82d5c6773668f31ab16dcca09569573ba609a828a4298cf1f2e8d53c7d17b643",
+    "devtools/eval_capeval_caption.py": "aa176e669c723c39451f3a875aeb09171c8eb06ba282c47e78317009b21c5c4e",
+    "devtools/torchrun_slurm.sh": "129bd6ac4c0384462253de3f4cfb074382fe1222d38c9f4f5f2b3db66c5bc08f",
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "manifest_sha256": {
+    "smoke-gpu-n2b-s42-a01.yaml": "e4c78fbb0ee0c171f88f997351d2f1366013b7a1fa859392c984f7e7eeb6eb43",
+    "smoke-gpu-n2b-s43-a01.yaml": "d5da1406a0dc6656b2ed7c01dc55fa2199260e3631dd5039373e460f80fd2fb5",
+    "smoke-gpu-n2a-s43-a01.yaml": "f1a873fbfa10f8a781abdaabe6eb3ecfb4d8083d0ac3ca26452b12f0b08b4e89",
+    "smoke-gpu-n2a-s42-a01.yaml": "894541bdfdc0ec29577c0d1dd909654e1d0e6be0a11ac4e2cb24b20889b2a0c0"
+  },
+  "protocol": {
+    "jobs": 4,
+    "gpus_per_job": 1,
+    "steps": 4,
+    "horizon": 2000,
+    "eval_images": 4,
+    "max_new_tokens": 1024,
+    "greedy": true,
+    "original_train_launcher": "devtools/train_campaign.slurm",
+    "original_eval_launcher": "devtools/eval_precision_control.slurm",
+    "NAS_dataset_reused": true,
+    "no_dataset_download": true,
+    "judge_on_hold_after_two_failures": true,
+    "formal_allowed": false
+  }
+}

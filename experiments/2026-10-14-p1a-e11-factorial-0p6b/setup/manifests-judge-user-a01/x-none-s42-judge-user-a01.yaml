@@ -1,0 +1,58 @@
+caption: small_vlm_pr50_x_none_s42_judge_user_a01
+namespace: /user/choiszt.liu
+jobType: Evaluation
+isContainTiktokData: 'no'
+complianceUserFilledInData:
+  enforcementServiceUserFilledInData:
+    trainingFramework: pytorch
+    isNotSupportedFileType: NOT_SUPPORT
+jobDefVersion:
+  name: small_vlm_pr50_x_none_s42_judge_user_a01
+  entrypointMode: FULL_SCRIPT
+  lazyDownloadCode: true
+  imageMeta:
+    imageSource: url
+    imageUrl: aliyun-va-hub.byted.org/base/devbox.pytorch2:8697e2e48a19ad3a776df5b94fcf00a9
+    imageVid: d8vk90s7ebmldi46dnm0
+  resource:
+    backend: ARNOLD
+    arnoldConfig:
+      clusterId: 4
+      clusterName: cloudnative-maliva
+      groupIds:
+      - 430
+      keepMins: 0
+      preemptible: false
+      roles:
+      - name: worker
+        num: 1
+        gpu: 0
+        cpu: 2
+        memory: 8192
+        ports: 10
+        queueName: compute-590-aliyun.va-cloudnative-aiazure2-azure.test-guarantee
+        schedulingOptions: '{"__PLATFORM_preemptible":false}'
+      bytenasVolumes:
+      - name: tiktok-mm-5
+        accessMode: RW
+        roles:
+        - worker
+        subPath: /
+jobRunParams:
+  entrypointFullScript: 'set -euo pipefail
+
+    umask 077
+
+    exec timeout --signal=TERM --kill-after=30s 16300s /usr/bin/python3 /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-user-20261017-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/native_judge_x_none_s42_user_a01.py
+
+    '
+  envsList:
+    MERLIN_JOB_INSTANCE_TYPE: Evaluation
+    ML_FRAMEWORK: pytorch
+    STORAGE_TYPE: ByteNAS
+    REPO: /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-user-20261017-a01
+    VLM_CLUSTER: merlin
+    VLM_RUNNER: seed
+    PYTHONDONTWRITEBYTECODE: '1'
+    PYTHONUNBUFFERED: '1'
+    CUDA_VISIBLE_DEVICES: ''

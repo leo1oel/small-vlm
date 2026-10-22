@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "at": "2026-10-17T00:45:15.780789+00:00",
+  "controllers": [
+    {
+      "name": "n-dist-s43",
+      "controller_sha256": "ace08f36dab70165109150fea051f13fc5d45e3ce5554171c8a5422c37082d59",
+      "manifest_sha256": "a79a9fb52c62863b28a219de53790124e1104e9bb5c08cdeab9bf965fd804d60",
+      "caption_completion_sha256": "8822b2cd1f2071d691045098d574bdbaf041ce221339ab961224e9708657f812",
+      "captions_sha256": "e3070a3abb7db0114729dd25370d250fa0c62ad6126017f0a8a90ab502851d7b",
+      "protocol_unchanged": true
+    },
+    {
+      "name": "n-none-s42",
+      "controller_sha256": "2920dc3f029730c6c82fe8277c30de2046451faa91f9c80c31cbea2315b5519e",
+      "manifest_sha256": "2edac9432e3315dd2b542a9374bcf8201c37d056ef4249b06f545fff347ce607",
+      "caption_completion_sha256": "940f1c2c9118a2bc6ade7f124ddae5a1c62a0de703c700a6e9218a186fbc9281",
+      "captions_sha256": "99f97ffc0bd5a95e891496bcc7f18e7520e6ad1bb286ea8c9b577a011b28e417",
+      "protocol_unchanged": true
+    },
+    {
+      "name": "n-none-s43",
+      "controller_sha256": "d79f9d4f60de64439c8836cd7ef616e5daf2a09dd8f8f386c5c1d731b809bf96",
+      "manifest_sha256": "a79b5ee47c90a029ed260aba3409cae21cd7332ca778b78c575dfda39affb029",
+      "caption_completion_sha256": "b5f9412f33900c7136428163ecf35e3bd482288630ca7e7677837bd570d2ff32",
+      "captions_sha256": "c8458c36864d9167511e4bb9bbb80e47a40d4b56d6b3dbc24b742666e4aad6ba",
+      "protocol_unchanged": true
+    }
+  ],
+  "monitor_sha256": "6d507b702be9b8b2d95d7a13fcde200f5218bce31e92e46af356fd49f71240ca",
+  "training_monitors": "disabled",
+  "return_cpu_monitors": "all disabled; all ten original returns terminal",
+  "old_eight_caption_monitor": "disabled; includes three new terminal jobs"
+}

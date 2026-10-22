@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "head": "a7a1cd209730573fbc2f70cc8c44b412ac2ad2cf",
+  "bundle_sha256": "43a00cf6c52a62efab826177c362ebae762a01f5d69f3845b4f087af91c03a24",
+  "bundle_bytes": 12173339,
+  "frozen": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-assembly-a01",
+  "clean": true
+}

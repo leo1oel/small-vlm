@@ -1,0 +1,16 @@
+{
+  "api_workers": 8,
+  "at_epoch": 1792198785.5583024,
+  "attempt": "n-dist-s43-judge-a01",
+  "host": "n124-173-180",
+  "job_id": "85e69d7c54a6ede7",
+  "judge_passes": 3,
+  "launch_commit": "7e82e6b9ea4011c9ac00497128ce3fc46a72a746",
+  "limit": null,
+  "shape": {
+    "cpu": 2,
+    "gpu": 0,
+    "memory_mib": 8192,
+    "workers": 1
+  }
+}

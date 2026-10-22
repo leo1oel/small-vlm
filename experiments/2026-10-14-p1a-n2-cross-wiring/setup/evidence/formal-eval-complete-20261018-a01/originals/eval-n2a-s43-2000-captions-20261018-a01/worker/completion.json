@@ -1,0 +1,25 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "artifact_sha256": {
+    "evaluation-started.json": "5cb603f7559ccab3965efa3d62b631ec1599bced3c85c5bd8b4365efef23e2af",
+    "hardware-started.json": "7cab2509ab460379d734606447c894875a4bc59bb84e4323824016d00493792f",
+    "hardware.json": "4c98271c6a1b6d818944d7f2c37a7c8c9940dba968fa58e2de05f226d98b1912",
+    "inputs.json": "1b3585088c4df883bf3e7350b98f2c8fe198e6e92adf6add84b1ae9652f91a9c",
+    "outputs.json": "0d5a6e8229ef91002304650b898e08e18c88a1a148adbb9e5514e89bf93c1ea2",
+    "runtime-stage-started.json": "78d69e16d756f690796f16cde6e85ad0c633f0fbdac2b3a24287bf0fc397e0c6",
+    "runtime.json": "210bc119da4cfd114df3e0245533368e9215afe7223b0787eadefc54c0bc269f",
+    "start.json": "5ebb81016cfd29e1b918de492a4f32238485dc9c6a208ed3a4d1d40f0fd6d2c4"
+  },
+  "attempt": "eval-n2a-s43-2000-captions-20261018-a01",
+  "child_exit_code": 0,
+  "ended_epoch": 1792310473.3273978,
+  "error_class": null,
+  "error_location": null,
+  "exit_code": 0,
+  "job_id": "c50cff6dd316a786",
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "part": "captions",
+  "phase": "completed",
+  "status": "passed",
+  "step": 2000
+}

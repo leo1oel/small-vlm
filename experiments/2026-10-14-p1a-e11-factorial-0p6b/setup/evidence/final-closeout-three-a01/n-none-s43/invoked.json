@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-17T01:43:22.318547+00:00",
+  "controller_sha256": "12b4e02e005771fac11c4f9f7f96996cd6c9ef864f93423100e4783518952af5",
+  "gpu_reruns": 0,
+  "head": "7e82e6b9ea4011c9ac00497128ce3fc46a72a746",
+  "judge_calls": 0,
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-judge-n-none-s43-a01"
+}

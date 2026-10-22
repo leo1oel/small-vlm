@@ -94,6 +94,10 @@ def group_params_by_prefix(model: Any):
     grouped_params = defaultdict(list)
 
     for name, param in all_params:
+        # Learned image read-depth logits (SMA-56): own group, own LR, no decay.
+        if name.startswith("model.read_depth_mixer."):
+            grouped_params["read_depth_mixer"].append((name, param))
+            continue
         if name.endswith(".cross_modal_value_log_gate"):
             grouped_params["cross_modal_value_gate"].append((name, param))
             continue
@@ -243,6 +247,9 @@ def set_trainable_params(model: Any, config: dict[str, bool]):
     for _, param in grouped_params.get("visual_residual_bridge", []):
         param.requires_grad = True
     for _, param in grouped_params.get("separate_image_reader", []):
+        param.requires_grad = True
+    # The read-depth logits are the fresh module the arm exists to learn.
+    for _, param in grouped_params.get("read_depth_mixer", []):
         param.requires_grad = True
     # nepacap F3: the CapPa [MASK] token is the fresh param the parallel-decoding
     # objective trains; force it on so a frozen-LM S1 never inherits the frozen flag.

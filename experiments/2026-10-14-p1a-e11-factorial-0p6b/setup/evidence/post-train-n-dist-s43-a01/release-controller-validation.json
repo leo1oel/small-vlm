@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-16T21:51:04.440308+00:00",
+  "bytes": 199898,
+  "head": "4fa6c3570e221ee5c1c827f0319f6635103f3dbe",
+  "sha256": "9c4c635b8eadf9aee1e5178e6d0db48da2d6a4767e5ffe15e51568a0ce05a98e",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-n-dist-s43-a01",
+  "validation": {
+    "mode": "read_only_source_and_manifest_validation",
+    "status": "passed",
+    "training_ready": false
+  }
+}

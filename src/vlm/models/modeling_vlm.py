@@ -2781,6 +2781,8 @@ def create_dynamic_vlm_class(
         # _visual_routed_modules list so the mask setter / init cover it too.
         install_audio_lora(self, config)
         install_dual_image_stream(self, config)
+        # Learned image read depth (SMA-56): text K/V over every image depth.
+        install_read_depth_mix(self, config)
         if not config.lazy_load:
             self.vision_model = self._build_vision_model(config)
             self.connector = self._build_connector(config)
@@ -5016,6 +5018,542 @@ def init_source_routed_attention(model: Any) -> None:
         mode,
         init_std,
     )
+
+
+def run_image_only_backbone(
+    model: Any, features: list[Tensor], positions: list[Tensor], *, all_depths: bool
+) -> tuple[Tensor, Tensor, list[int], Any]:
+    """One image-only pass through the SAME stack, before normal splicing.
+
+    Images are padded into rows of their own, each image attends only to
+    itself (the image_encoder mask) with its mixed M-RoPE positions. Returns
+    the padded input rows, the valid-row mask, the image sizes and either the
+    final-norm output (``all_depths=False``) or the tuple of every depth: the
+    stem rows, each layer's output, and the last layer's pre-norm output.
+    No independent encoder/weights, no generation KV, no detach. Whole-pass
+    checkpointing scopes mutable routes on BOTH executions; inner layer
+    checkpoints would otherwise reread caption-pass masks.
+    """
+    sizes = [len(row) for row in features]
+    packed = nn.utils.rnn.pad_sequence(features, batch_first=True)
+    keep = (
+        torch.arange(packed.shape[1], device=packed.device)[None]
+        < torch.tensor(sizes, device=packed.device)[:, None]
+    )
+    blocks = torch.arange(len(features), device=packed.device)[:, None].expand_as(keep)
+    blocks = blocks.masked_fill(~keep, -1)
+    mask = _xmodal_mask.build_image_encoder_mask(keep, blocks, text_reads_image=True)
+    scalar = torch.arange(packed.shape[1], device=packed.device)[None].expand_as(blocks)
+    mrope = (
+        build_mixed_mrope_position_ids(scalar, blocks, positions)
+        if bool(
+            getattr(model.config, "vision_distill_transplant", False)
+            or getattr(model.config, "native_image_rope", False)
+        )
+        else None
+    )
+
+    def run(rows):
+        # Only transient routing/checkpoint state; never copy parameters or
+        # buffers. Snapshot on EACH invocation, including backward replay.
+        def scoped(name):
+            return name in (
+                "_visual_mask",
+                "_mrope_positions",
+                "gradient_checkpointing",
+            ) or name.startswith(
+                (
+                    "_xmodal_",
+                    "_cross_modal_value_",
+                    "_edge_read_cached_",
+                    "_role_separated_writer_cached_",
+                    "_separate_image_reader_cached_",
+                    "_source_",
+                )
+            )
+
+        saved = [
+            (module, {k: v for k, v in vars(module).items() if scoped(k)})
+            for module in model.model.modules()
+        ]
+        raw_final = []
+        handle = (
+            model.model.norm.register_forward_pre_hook(
+                lambda _module, args: raw_final.append(args[0])
+            )
+            if all_depths
+            else None
+        )
+        try:
+            for module, _ in saved:
+                if hasattr(module, "gradient_checkpointing"):
+                    module.gradient_checkpointing = False
+            for layer in model.model.layers:
+                layer.self_attn._xmodal_mask = None
+                layer.self_attn._xmodal_blocked_image_keys = None
+                layer.self_attn._source_precompute_running = True
+            model._set_visual_mask(keep[..., None].to(rows.dtype))
+            model._set_cross_modal_value_image_mask(
+                keep[..., None].to(rows.dtype), clear_cache=True
+            )
+            model._set_mrope_positions(mrope)
+            output = model.model(
+                inputs_embeds=rows,
+                attention_mask=mask,
+                position_ids=scalar,
+                use_cache=False,
+                output_hidden_states=all_depths,
+                return_dict=True,
+            )
+            if all_depths:
+                return (*output.hidden_states[:-1], raw_final[0])
+            return output.last_hidden_state
+        finally:
+            if handle is not None:
+                handle.remove()
+            for module, state in saved:
+                for name in list(vars(module)):
+                    if scoped(name) and name not in state:
+                        delattr(module, name)
+                for name, value in state.items():
+                    setattr(module, name, value)
+
+    mature = (
+        activation_checkpoint(run, packed, use_reentrant=False)
+        if model.training
+        and torch.is_grad_enabled()
+        and bool(getattr(model.model, "gradient_checkpointing", False))
+        else run(packed)
+    )
+    return packed, keep, sizes, mature
+
+
+class ReadDepthMixer(nn.Module):
+    """Static per-layer softmax weights over the image stream's depths (SMA-56).
+
+    Row ``l`` of ``key_logits`` / ``value_logits`` scores the ``num_layers + 1``
+    image depths (0 is the stem output, ``num_layers`` the last layer's output
+    before the final norm) that text layer ``l + 1`` reads its image keys /
+    values from; without ``separate_kv`` one vector serves both. ``set_sources``
+    stores the image-only pass's depths for the current batch; ``mixed`` returns
+    one layer's softmax-weighted mix of the per-depth RMS-normalized rows.
+    """
+
+    def __init__(
+        self,
+        num_layers: int,
+        *,
+        separate_kv: bool,
+        temperature: float,
+        init_bias: float,
+        init_depth: str,
+        stop_gradient: bool,
+    ) -> None:
+        super().__init__()
+        if temperature <= 0:
+            raise ValueError("read-depth temperature must be positive")
+        if init_depth not in ("native", "final"):
+            raise ValueError("read-depth init_depth must be native or final")
+        self.num_layers = int(num_layers)
+        self.temperature = float(temperature)
+        self.init_bias = float(init_bias)
+        self.init_depth = str(init_depth)
+        self.stop_gradient = bool(stop_gradient)
+        self.key_logits = nn.Parameter(self.initial_logits())
+        self.value_logits: nn.Parameter | None = (
+            nn.Parameter(self.initial_logits()) if separate_kv else None
+        )
+        self._sources: Tensor | None = None
+        self._normed: Tensor | None = None
+        self._rows_key: Tensor | None = None
+        self._rows: Tensor | None = None
+        # Analysis hook: a list collects (layer index, mixed K state, mixed V state).
+        self.capture: list[tuple[int, Tensor, Tensor]] | None = None
+
+    def initial_logits(
+        self, device: torch.device | None = None, dtype: torch.dtype | None = None
+    ) -> Tensor:
+        logits = torch.zeros(self.num_layers, self.num_layers + 1, device=device, dtype=dtype)
+        layers = torch.arange(self.num_layers, device=logits.device)
+        depths = layers if self.init_depth == "native" else torch.full_like(layers, self.num_layers)
+        logits[layers, depths] = self.init_bias
+        return logits
+
+    def reset_parameters(self) -> None:
+        device, dtype = self.key_logits.device, self.key_logits.dtype
+        if device.type == "meta":
+            device = None
+        self.key_logits = nn.Parameter(self.initial_logits(device, dtype))
+        if self.value_logits is not None:
+            self.value_logits = nn.Parameter(self.initial_logits(device, dtype))
+
+    def weights(self, kind: str = "key") -> Tensor:
+        logits = (
+            self.key_logits if kind == "key" or self.value_logits is None else self.value_logits
+        )
+        return torch.softmax(logits.float() / self.temperature, dim=-1)
+
+    def set_sources(self, depths: Tensor) -> None:
+        """Store (num_layers + 1, image rows, hidden) image-only pass states."""
+        if depths.shape[0] != self.num_layers + 1:
+            raise ValueError("read-depth sources need one state per image depth")
+        self._sources = depths
+        source = depths.detach() if self.stop_gradient else depths
+        scale = torch.rsqrt(source.float().square().mean(-1, keepdim=True) + 1e-6)
+        self._normed = (source.float() * scale).to(source.dtype)
+        self._rows_key = None
+        self._rows = None
+
+    def depth(self, index: int) -> Tensor:
+        if self._sources is None:
+            raise RuntimeError("read-depth sources have not been computed")
+        return self._sources[index]
+
+    def image_rows(self, projection: nn.Module, hidden_states: Tensor) -> Tensor | None:
+        """Current call's image rows (B, L) from the ARM-E routing mask, or None."""
+        mask = getattr(projection, "_visual_mask", None)
+        if mask is None or tuple(mask.shape[:2]) != tuple(hidden_states.shape[:2]):
+            return None
+        if mask is not self._rows_key:
+            rows = mask.squeeze(-1) > 0
+            count = int(rows.sum())
+            if count and (self._normed is None or count != int(self._normed.shape[1])):
+                raise RuntimeError("read-depth sources missing or image rows mismatched")
+            self._rows_key, self._rows = mask, rows if count else None
+        return self._rows
+
+    def mixed(self, index: int) -> tuple[Tensor, Tensor]:
+        """Layer ``index``'s mixed K and V source states (image rows, hidden)."""
+        normed = self._normed
+        if normed is None:
+            raise RuntimeError("read-depth sources have not been computed")
+        flat = normed.flatten(1)
+        key_weight = self.weights("key")[index].to(flat.dtype)
+        key = (key_weight @ flat).view(normed.shape[1:])
+        if self.value_logits is None:
+            value = key
+        else:
+            value_weight = self.weights("value")[index].to(flat.dtype)
+            value = (value_weight @ flat).view(normed.shape[1:])
+        if self.capture is not None:
+            self.capture.append((index, key.detach(), value.detach()))
+        return key, value
+
+    def summary(self) -> dict[str, float]:
+        """Per-layer expected depth, native-depth weight, final-depth weight, entropy."""
+        stats: dict[str, float] = {}
+        layers = torch.arange(self.num_layers)
+        depths = torch.arange(self.num_layers + 1, dtype=torch.float32)
+        kinds = ("key", "value") if self.value_logits is not None else ("key",)
+        with torch.no_grad():
+            for kind in kinds:
+                weight = self.weights(kind).detach().float().cpu()
+                expected = weight @ depths
+                native = weight[layers, layers]
+                final = weight[:, -1]
+                entropy = -(weight * weight.clamp_min(1e-12).log()).sum(-1)
+                name = "k" if kind == "key" else "v"
+                for index in range(self.num_layers):
+                    prefix = f"read_depth/{name}/L{index + 1:02d}"
+                    stats[f"{prefix}/expected_depth"] = float(expected[index])
+                    stats[f"{prefix}/native_weight"] = float(native[index])
+                    stats[f"{prefix}/final_weight"] = float(final[index])
+                    stats[f"{prefix}/entropy"] = float(entropy[index])
+                stats[f"read_depth/{name}/mean_depth_shift"] = float(
+                    (expected - layers.float()).mean()
+                )
+                stats[f"read_depth/{name}/mean_native_weight"] = float(native.mean())
+                stats[f"read_depth/{name}/mean_final_weight"] = float(final.mean())
+        return stats
+
+    def table(self) -> dict[str, Any]:
+        """JSON-ready weights: rows are text layers 1..L, columns depths 0..L."""
+        with torch.no_grad():
+            return {
+                "temperature": self.temperature,
+                "init_bias": self.init_bias,
+                "init_depth": self.init_depth,
+                "key": self.weights("key").detach().float().cpu().tolist(),
+                "value": self.weights("value").detach().float().cpu().tolist(),
+            }
+
+
+def _read_depth_attention_forward(
+    self: Any,
+    hidden_states: Tensor,
+    position_embeddings: tuple[Tensor, Tensor],
+    attention_mask: Tensor | None,
+    past_key_values: Any | None = None,
+    **kwargs: Any,
+) -> tuple[Tensor, Tensor | None]:
+    """Native attention whose image keys/values come from the learned depth mix.
+
+    Image-row K/V of this layer are replaced, before RoPE, by layer l's own input
+    norm, visual K/V projections and K norm applied to the mixed image-only pass
+    states; RoPE, the mask, the KV cache, text Q/K/V and O are unchanged. The
+    image-only pass itself (``_source_precompute_running``) runs plain native.
+    """
+    input_shape = hidden_states.shape[:-1]
+    hidden_shape = (*input_shape, -1, self.head_dim)
+    query_states = self.q_norm(self.q_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
+    keys = self.k_norm(self.k_proj(hidden_states).view(hidden_shape))
+    values = self.v_proj(hidden_states).view(hidden_shape)
+    mixer = self._read_depth_mixer[0]
+    rows = None if self._source_precompute_running else mixer.image_rows(self.k_proj, hidden_states)
+    self._read_depth_last_rows = rows
+    if rows is not None:
+        norm = self._read_depth_input_norm[0]
+        key_source, value_source = mixer.mixed(self._read_depth_index)
+        key_hidden = norm(key_source)
+        value_hidden = key_hidden if value_source is key_source else norm(value_source)
+        image_keys = self.k_norm(self.k_proj.proj_visual(key_hidden).view(-1, *keys.shape[2:]))
+        image_values = self.v_proj.proj_visual(value_hidden).view(-1, *values.shape[2:])
+        select = rows[:, :, None, None]
+        keys = keys.masked_scatter(select, image_keys.to(keys.dtype))
+        values = values.masked_scatter(select, image_values.to(values.dtype))
+    key_states = keys.transpose(1, 2)
+    value_states = values.transpose(1, 2)
+    cos, sin = position_embeddings
+    query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
+    if past_key_values is not None:
+        key_states, value_states = past_key_values.update(key_states, value_states, self.layer_idx)
+    attention_interface = ALL_ATTENTION_FUNCTIONS.get_interface(
+        self.config._attn_implementation, eager_attention_forward
+    )
+    output, weights = attention_interface(
+        self,
+        query_states,
+        key_states,
+        value_states,
+        attention_mask,
+        dropout=0.0 if not self.training else self.attention_dropout,
+        scaling=self.scaling,
+        sliding_window=self.sliding_window,
+        **kwargs,
+    )
+    return self.o_proj(output.reshape(*input_shape, -1).contiguous()), weights
+
+
+def _read_depth_layer_output_hook(layer: nn.Module, _args: Any, output: Any) -> Any:
+    """Keep main-pass image rows equal to the image-only pass at every depth.
+
+    Main-pass image rows read mixed K/V, so their own outputs are not the image
+    stream; overwrite them with the image-only pass's next depth, which is what
+    native computes there. Downstream readers (final rows, probes, retention)
+    then see the image stream, and its gradient flows to the image-only pass.
+    """
+    attention = layer.self_attn
+    rows = attention._read_depth_last_rows
+    if rows is None:
+        return None
+    attention._read_depth_last_rows = None
+    hidden = output[0] if isinstance(output, tuple) else output
+    source = attention._read_depth_mixer[0].depth(attention._read_depth_index + 1)
+    replaced = hidden.masked_scatter(rows.unsqueeze(-1), source.to(hidden.dtype))
+    return (replaced, *output[1:]) if isinstance(output, tuple) else replaced
+
+
+def install_read_depth_mix(model: Any, config: Any) -> None:
+    """Install the learned image read depth on every decoder layer (SMA-56)."""
+    if not bool(getattr(config, "read_depth_mix", False)):
+        return
+    if str(getattr(config, "read_depth_mix_depth_norm", "rms")) != "rms":
+        raise ValueError("read-depth mixing supports depth_norm=rms only")
+    if str(getattr(config, "read_depth_mix_granularity", "layer")) != "layer":
+        raise ValueError("read-depth mixing supports granularity=layer only")
+    if not bool(getattr(config, "visual_expert_attention", False)) or any(
+        bool(getattr(config, key, False))
+        for key in (
+            "visual_expert_norm",
+            "visual_expert_lora",
+            "visual_expert_role_separated_attention",
+            "visual_expert_write_before_read",
+            "visual_expert_serialized_write_read",
+            "shared_image_preparation",
+            "cross_modal_value_adapter",
+            "edge_read_adapter",
+            "separate_image_reader",
+            "text_query_lora",
+            "learnable_query",
+        )
+    ):
+        raise ValueError(
+            "read-depth mixing requires plain ARM-E visual attention without other readers"
+        )
+    if (
+        str(getattr(config, "source_routed_attention_mode", "none") or "none") != "none"
+        or str(getattr(config, "native_dual_image_stream", "none") or "none") != "none"
+        or getattr(config, "deepstack_layers", [])
+        or getattr(config, "cross_modal_mask_mode", None) != "image_encoder"
+        or getattr(config, "visual_expert_layers", None) is not None
+    ):
+        raise ValueError(
+            "read-depth mixing requires the all-layer image_encoder mask and no other "
+            "source routing, dual stream or DeepStack"
+        )
+    mixer = ReadDepthMixer(
+        len(model.layers),
+        separate_kv=bool(getattr(config, "read_depth_mix_separate_kv", True)),
+        temperature=float(getattr(config, "read_depth_mix_temperature", 0.6)),
+        init_bias=float(getattr(config, "read_depth_mix_init_bias", 3.0)),
+        init_depth=str(getattr(config, "read_depth_mix_init_depth", "native")),
+        stop_gradient=bool(getattr(config, "read_depth_mix_stop_gradient", False)),
+    )
+    model.read_depth_mixer = mixer
+    for index, layer in enumerate(model.layers):
+        attention = layer.self_attn
+        if "forward" in vars(attention) or "forward" in vars(layer):
+            raise ValueError("read-depth mixing cannot stack with another attention forward")
+        if not (
+            hasattr(attention.k_proj, "proj_visual") and hasattr(attention.v_proj, "proj_visual")
+        ):
+            raise ValueError("read-depth mixing requires visual K/V projections in every layer")
+        attention._read_depth_mixer = [mixer]
+        attention._read_depth_index = index
+        attention._read_depth_input_norm = [layer.input_layernorm]
+        attention._read_depth_last_rows = None
+        attention._source_precompute_running = False
+        attention.forward = _read_depth_attention_forward.__get__(attention, type(attention))
+        layer.register_forward_hook(_read_depth_layer_output_hook)
+    log.info(
+        "Installed learned image read depth in all %d layers (separate K/V=%s, T=%.3g, "
+        "bias %.3g on the %s depth).",
+        len(model.layers),
+        mixer.value_logits is not None,
+        mixer.temperature,
+        mixer.init_bias,
+        mixer.init_depth,
+    )
+
+
+def init_read_depth_mix(model: Any) -> None:
+    """Fresh builds: replace the missing-key depth logits with their start."""
+    mixer = getattr(model, "read_depth_mixer", None)
+    if mixer is not None:
+        mixer.reset_parameters()
+
+
+def attach_image_self_retention_target(model: Any) -> int:
+    """Snapshot the image path's parameters as the frozen step-0 target (SMA-56).
+
+    The snapshot is a detached clone kept as a plain attribute, so it is absent
+    from the state dict, checkpoints and the optimizer. Call it on the model as
+    built for training, before any step or resume loads trained weights.
+    """
+    entries = []
+    for name, parameter in model.model.named_parameters():
+        if name.startswith(("embed_tokens.", "read_depth_mixer.", "vision_model.")):
+            continue
+        owner, _, leaf = name.rpartition(".")
+        module = model.model.get_submodule(owner) if owner else model.model
+        entries.append([module, leaf, parameter.detach().clone()])
+    model._image_self_retention_target = entries
+    return sum(int(tensor.numel()) for _, _, tensor in entries)
+
+
+def image_self_retention_target_rows(
+    model: Any, images: list[Tensor], positions: list[Tensor]
+) -> list[Tensor]:
+    """Final-norm image rows of the frozen step-0 model, one tensor per image."""
+    entries = getattr(model, "_image_self_retention_target", None)
+    if not entries:
+        raise RuntimeError("image self-retention target was not attached")
+    if getattr(model.model, "visual_prefix", None) is not None:
+        raise ValueError("image self-retention does not support a visual prefix stack")
+    saved = []
+    try:
+        with torch.no_grad():
+            for entry in entries:
+                module, leaf, tensor = entry
+                live = module._parameters[leaf]
+                if tensor.device != live.device:
+                    # Snapshotted before the trainer moved the model; follow it once.
+                    tensor = entry[2] = tensor.to(live.device)
+                saved.append((module, leaf, live))
+                module._parameters[leaf] = tensor
+            sizes = [int(patches.shape[0]) for patches in images]
+            packed = torch.cat([patches.to(model.device) for patches in images], dim=0)
+            coords = torch.cat([pos.to(model.device) for pos in positions], dim=0)
+            features = model.model.connector(packed, coords, sizes)
+            features = features.to(model.model.embed_tokens.weight.dtype)
+            _, keep, _, final = run_image_only_backbone(
+                model, list(torch.split(features, sizes, dim=0)), positions, all_depths=False
+            )
+            return [final[index, :size] for index, size in enumerate(sizes)]
+    finally:
+        for module, leaf, parameter in reversed(saved):
+            module._parameters[leaf] = parameter
+
+
+def compute_image_self_retention_loss(
+    model: Any,
+    final_hidden: Tensor,
+    image_block_ids: Tensor | None,
+    images: list[Tensor] | Tensor | None,
+    positions: list[Tensor] | Tensor | None,
+) -> tuple[Tensor, dict[str, Tensor]]:
+    """Retention-form loss between final-norm image rows and the step-0 model's."""
+    from .visual_distill import siglip2_distill_loss_sums
+
+    anchor = final_hidden.reshape(-1, final_hidden.shape[-1])[:1].float().sum() * 0.0
+    zero = anchor.detach()
+    if isinstance(images, Tensor):
+        images = list(images) if images.ndim == 3 else [images]
+    if isinstance(positions, Tensor):
+        positions = list(positions) if positions.ndim == 3 else [positions]
+    blocks: list[tuple[int, Tensor]] = []
+    if image_block_ids is not None and images and positions is not None:
+        ids = image_block_ids.to(final_hidden.device)
+        seqlen = int(ids.shape[1])
+        for batch_index, row in enumerate(ids):
+            for value in torch.unique(row[row >= 0]).tolist():
+                where = (row == int(value)).nonzero(as_tuple=True)[0]
+                if where.numel():
+                    blocks.append((int(value), batch_index * seqlen + where))
+    if blocks:
+        if len(images) != len(positions):
+            raise ValueError("image self-retention received mismatched patch/position lists")
+        targets = image_self_retention_target_rows(model, images, positions)
+        flat = final_hidden.reshape(-1, final_hidden.shape[-1])
+        predictions, references = [], []
+        for image_index, where in blocks:
+            if image_index >= len(targets) or int(where.numel()) > int(
+                targets[image_index].shape[0]
+            ):
+                raise ValueError("image rows do not align with the self-retention targets")
+            predictions.append(flat[where])
+            references.append(targets[image_index][: int(where.numel())])
+        prediction = torch.cat(predictions).unsqueeze(0)
+        sums = siglip2_distill_loss_sums(
+            prediction,
+            torch.cat(references).to(prediction).detach().unsqueeze(0),
+            beta=float(getattr(model.config, "image_self_retention_smooth_l1_beta", 0.001)),
+            amplitude_loss="smooth_l1",
+        )
+    else:
+        sums = {
+            "amplitude_sum": anchor,
+            "amplitude_count": zero,
+            "direction_sum": anchor,
+            "direction_count": zero,
+        }
+    amplitude, _ = distributed_counted_mean(
+        sums["amplitude_sum"], int(sums["amplitude_count"].item())
+    )
+    direction, _ = distributed_counted_mean(
+        sums["direction_sum"], int(sums["direction_count"].item())
+    )
+    loss = (
+        float(getattr(model.config, "image_self_retention_amplitude_weight", 1.0)) * amplitude
+        + float(getattr(model.config, "image_self_retention_direction_weight", 1.0)) * direction
+    )
+    return loss, {
+        "self_retention_amplitude_sum": sums["amplitude_sum"].detach(),
+        "self_retention_amplitude_count": sums["amplitude_count"].detach(),
+        "self_retention_direction_sum": sums["direction_sum"].detach(),
+        "self_retention_direction_count": sums["direction_count"].detach(),
+        "self_retention_valid_images": torch.tensor(float(len(blocks)), device=final_hidden.device),
+    }
 
 
 def _edge_read_adapter_active(attention: nn.Module) -> bool:
@@ -7283,6 +7821,12 @@ def create_dynamic_causal_vlm_class(
             and getattr(self, "continued_distill_projection", None) is not None
             and self._continued_distill_weight() > 0.0
         )
+        self_retention_on = (
+            self.training
+            and labels is not None
+            and bool(getattr(self.config, "image_self_retention", False))
+            and float(getattr(self.config, "image_self_retention_weight", 0.0) or 0.0) > 0.0
+        )
         behavior_on = (
             self.training
             and labels is not None
@@ -7669,6 +8213,7 @@ def create_dynamic_causal_vlm_class(
                 if (
                     distill_on
                     or continued_distill_on
+                    or self_retention_on
                     or getattr(self.config, "grounding_pairwise_softplus", False)
                 )
                 else None,
@@ -7677,6 +8222,7 @@ def create_dynamic_causal_vlm_class(
                     if (
                         distill_on
                         or continued_distill_on
+                        or self_retention_on
                         or getattr(self.config, "grounding_pairwise_softplus", False)
                     )
                     else None
@@ -7893,6 +8439,13 @@ def create_dynamic_causal_vlm_class(
         )
         continued_distill_exact_readout = continued_distill_all_layers and bool(
             getattr(self.config, "vision_distill_continue_exact_readout", False)
+        )
+        self_retention_weight = float(
+            getattr(self.config, "image_self_retention_weight", 0.0) or 0.0
+        )
+        self_retention_active = (
+            bool(getattr(self.config, "image_self_retention", False))
+            and self_retention_weight > 0.0
         )
         behavior_weight = float(getattr(self.config, "behavior_distill_weight", 0.0) or 0.0)
         behavior_active = (
@@ -8679,6 +9232,17 @@ def create_dynamic_causal_vlm_class(
             )
             loss = loss + continued_distill_weight * retention_loss
             components.update(retention_components)
+
+        if self_retention_active:
+            self_retention_loss, self_retention_components = compute_image_self_retention_loss(
+                self,
+                final_hidden=hidden_states,
+                image_block_ids=image_block_ids,
+                images=distill_images,
+                positions=distill_positions,
+            )
+            loss = loss + self_retention_weight * self_retention_loss
+            components.update(self_retention_components)
 
         if kv_interface_active:
             interface_loss, interface_components = self.compute_kv_interface_distill_loss(
@@ -11893,6 +12457,7 @@ def create_dynamic_causal_vlm_class(
         if (
             bool(getattr(self.config, "shared_image_preparation", False))
             or str(getattr(self.config, "source_conditional_precomputed_source", "none")) != "none"
+            or getattr(self.model, "read_depth_mixer", None) is not None
         ):
             features_list = self.prepare_images_with_shared_backbone(
                 features_list, image_position_ids
@@ -11902,107 +12467,22 @@ def create_dynamic_causal_vlm_class(
     def prepare_images_with_shared_backbone(self, features, positions):
         """One image-only pass through the SAME stack, before normal splicing.
 
-        No independent encoder/weights, no generation KV, no detach. Normalize
-        each mature row back to its connector-input RMS to avoid injecting
-        final-layer amplitude at layer 1. Caption-pass retention is unchanged.
-        Whole-pass checkpointing scopes mutable routes on BOTH executions;
-        inner layer checkpoints would otherwise reread caption-pass masks.
+        Normalize each mature row back to its connector-input RMS to avoid
+        injecting final-layer amplitude at layer 1. Caption-pass retention is
+        unchanged. Precomputed sources (N4) and the learned read depth (SMA-56)
+        instead keep every depth for the caption pass's image reads.
         """
         source_mode = str(getattr(self.config, "source_conditional_precomputed_source", "none"))
-        precompute = source_mode != "none"
+        read_depth = getattr(self.model, "read_depth_mixer", None)
+        precompute = source_mode != "none" or read_depth is not None
         if precompute and self.training and getattr(self.model, "gradient_checkpointing", False):
             raise ValueError("precomputed sources do not support backbone checkpoint replay")
-        sizes = [len(row) for row in features]
-        packed = nn.utils.rnn.pad_sequence(features, batch_first=True)
-        keep = (
-            torch.arange(packed.shape[1], device=packed.device)[None]
-            < torch.tensor(sizes, device=packed.device)[:, None]
+        packed, keep, sizes, mature = run_image_only_backbone(
+            self, features, positions, all_depths=precompute
         )
-        blocks = torch.arange(len(features), device=packed.device)[:, None].expand_as(keep)
-        blocks = blocks.masked_fill(~keep, -1)
-        mask = _xmodal_mask.build_image_encoder_mask(keep, blocks, text_reads_image=True)
-        scalar = torch.arange(packed.shape[1], device=packed.device)[None].expand_as(blocks)
-        mrope = (
-            build_mixed_mrope_position_ids(scalar, blocks, positions)
-            if bool(
-                getattr(self.config, "vision_distill_transplant", False)
-                or getattr(self.config, "native_image_rope", False)
-            )
-            else None
-        )
-
-        def run(rows):
-            # Only transient routing/checkpoint state; never copy parameters or
-            # buffers. Snapshot on EACH invocation, including backward replay.
-            def scoped(name):
-                return name in (
-                    "_visual_mask",
-                    "_mrope_positions",
-                    "gradient_checkpointing",
-                ) or name.startswith(
-                    (
-                        "_xmodal_",
-                        "_cross_modal_value_",
-                        "_edge_read_cached_",
-                        "_role_separated_writer_cached_",
-                        "_separate_image_reader_cached_",
-                        "_source_",
-                    )
-                )
-
-            saved = [
-                (module, {k: v for k, v in vars(module).items() if scoped(k)})
-                for module in self.model.modules()
-            ]
-            raw_final = []
-            handle = (
-                self.model.norm.register_forward_pre_hook(
-                    lambda _module, args: raw_final.append(args[0])
-                )
-                if precompute
-                else None
-            )
-            try:
-                for module, _ in saved:
-                    if hasattr(module, "gradient_checkpointing"):
-                        module.gradient_checkpointing = False
-                for layer in self.model.layers:
-                    layer.self_attn._xmodal_mask = None
-                    layer.self_attn._xmodal_blocked_image_keys = None
-                    layer.self_attn._source_precompute_running = True
-                self._set_visual_mask(keep[..., None].to(rows.dtype))
-                self._set_cross_modal_value_image_mask(
-                    keep[..., None].to(rows.dtype), clear_cache=True
-                )
-                self._set_mrope_positions(mrope)
-                output = self.model(
-                    inputs_embeds=rows,
-                    attention_mask=mask,
-                    position_ids=scalar,
-                    use_cache=False,
-                    output_hidden_states=precompute,
-                    return_dict=True,
-                )
-                if precompute:
-                    return (*output.hidden_states[:-1], raw_final[0])
-                return output.last_hidden_state
-            finally:
-                if handle is not None:
-                    handle.remove()
-                for module, state in saved:
-                    for name in list(vars(module)):
-                        if scoped(name) and name not in state:
-                            delattr(module, name)
-                    for name, value in state.items():
-                        setattr(module, name, value)
-
-        mature = (
-            activation_checkpoint(run, packed, use_reentrant=False)
-            if self.training
-            and torch.is_grad_enabled()
-            and bool(getattr(self.model, "gradient_checkpointing", False))
-            else run(packed)
-        )
+        if read_depth is not None:
+            read_depth.set_sources(torch.stack(mature)[:, keep])
+            return features
         if precompute:
             for index, layer in enumerate(self.model.layers):
                 depth = (

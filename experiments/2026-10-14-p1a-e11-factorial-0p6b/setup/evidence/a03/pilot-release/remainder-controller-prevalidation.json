@@ -1,0 +1,22 @@
+{
+  "status": "validated_not_invoked",
+  "sha256": "d84c3f3a975db838a5b1106cb5e8badb34b4352489f8a358be312738f2bd6363",
+  "pilot_native": {
+    "status": 8,
+    "arnold_trial_status": "running",
+    "arnold_trial_id": "303739063"
+  },
+  "missing": [
+    "x-dist-s43-a03",
+    "x-none-s42-a03",
+    "x-none-s43-a03",
+    "n-dist-s42-a03",
+    "n-dist-s43-a03",
+    "n-none-s42-a03",
+    "n-none-s43-a03",
+    "x-sig-s42-a03",
+    "x-sig-s43-a03"
+  ],
+  "existing": 0,
+  "verified_files": 125
+}

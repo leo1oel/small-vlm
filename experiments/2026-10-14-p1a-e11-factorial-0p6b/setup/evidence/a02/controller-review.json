@@ -1,0 +1,18 @@
+{
+  "schema": "small-vlm-pr50-controller-review/v1",
+  "reviewed_at_utc": "2026-10-16T12:32:54.674564+00:00",
+  "controller_sha256": "5ce44a95c35d06468ddbaa22630014967208c6cafcf6a0d1afac1ef51fa9bcd8",
+  "launch_commit": "fb3b2ae35aae53f126c5f9efc1674fff3934cb98",
+  "status": "reviewed_and_invoked_once",
+  "job_id": "31bba3509d277822",
+  "checks": [
+    "exclusive controller log and submission markers",
+    "exact frozen HEAD and approved core bounds",
+    "original manifest and adapter hashes",
+    "actual Smoke1/2/6 completion hashes and dataset receipt",
+    "operator early formal authorization, Smoke4 explicitly incomplete",
+    "global and per-attempt STOP",
+    "no old output overwrite and no automatic submission retry"
+  ],
+  "submission_sha256": "2a58839f4fa3a45740dbf9e82ea8c31ff807054b80cd3170a4bfdc50b3db6229"
+}

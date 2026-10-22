@@ -1,0 +1,160 @@
+{
+  "checkpoints": {
+    "checkpoint-1000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/config.json",
+          "bytes": 15236,
+          "sha256": "99341fb4283acf60d7c13a56cab8cdd559c46359092e0885618aada57be2e47d"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/model.safetensors",
+          "bytes": 4043812224,
+          "sha256": "bbfd705b68759393cad9177e772d0ffb67bb45e7c7ca694fe39dca4794b1f6de"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-1000/trainer_state.json",
+          "bytes": 558590,
+          "sha256": "b8946e17190607311427be9c6c8e77c35d3eae37f7b867b5d3d89cb28304ae2f"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-2000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "a53fa1802d9aeb9d6c8cfa65b8e4c7b5c3e3cfa67863f954ad567490794c8f05"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/config.json",
+          "bytes": 15236,
+          "sha256": "99341fb4283acf60d7c13a56cab8cdd559c46359092e0885618aada57be2e47d"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/model.safetensors",
+          "bytes": 4043812224,
+          "sha256": "7463f60aab23363f60b6f12aec974ebe0b9aeac4baab04e3bf221e94cfd2f6b5"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-2000/trainer_state.json",
+          "bytes": 1119715,
+          "sha256": "335c9c69b1ca01494893d8a4fb031916b80d4634476fbd2002292692c41b0aab"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-500": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/checkpoint_complete.json",
+          "bytes": 37,
+          "sha256": "91960b51dd42849d4e2f92876b8066f8af422bda407ef9d58d3942e575b9386f"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/config.json",
+          "bytes": 15236,
+          "sha256": "99341fb4283acf60d7c13a56cab8cdd559c46359092e0885618aada57be2e47d"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/model.safetensors",
+          "bytes": 4043812224,
+          "sha256": "0dc75923bcd1ad30fe6135317e7057f4cb171b1c4e09c5401eec7adcb73c11a9"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42/checkpoint-500/trainer_state.json",
+          "bytes": 278849,
+          "sha256": "6bc9e978e838cbb9065e9f32e0b1132f4adedb6e765f0be4b32e19cec07af03a"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-10-14-p1a-n2-cross-wiring",
+  "prefix": "yiming/small-vlm/runs/seed/2026-10-14-p1a-n2-cross-wiring/n2a-s42",
+  "run": "n2a-s42",
+  "runner": "seed",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm/0.6b/s42/cosine"
+}

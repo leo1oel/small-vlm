@@ -1,0 +1,28 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "source_sha256": {
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/native_judge_n2a_s43_user_a01.py": "0634257f7d51f9d3f19d2e3b10a017988613426e6514a7d0c951435ce4005f44",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/judge-n2a-s43-inputs-user-a01.json": "cd572e876ac896b95d4d820076db750c5590b495b04fc503a8cf1306030e83f2",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/post-train/submit-judge-n2a-s43-user-a01.py": "e6675f82240e8938965e98298d3e00bae45733089ee8dc232f26a9e5e78c4df4",
+    "devtools/eval_capeval_judge.slurm": "1442348ae88a9230f466cbb9df89c2d72f3a19932e4163b642042f82764e12a1",
+    "devtools/eval_capeval_judge.py": "b9a8f8bfceced0dc51d31d155a7cabffe54bdaa565562bfed1205f3555aff5b0",
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/secrets.sh": "f1822541ab17918f379ec8aa6e59882b975fe1686805cc5060e0e96181f4c616",
+    "devtools/runner-secrets.env": "8e3347ba6c5530c5a91b059f8ada126b7883434b5ac8f66b10342b5bb6e0b56f",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/judge-user-20261017-authorization.json": "9f8f1e7bb62081083a3782238ab55bb136a1c59fbfc64f710ea826e362acaa73"
+  },
+  "manifest_sha256": "46fdbca8e466af8a46d42c2c97e195e8f2905d6449df8391a6b746a8249ac80d",
+  "protocol": {
+    "passes": 1,
+    "workers": 8,
+    "limit": 4,
+    "images": 4,
+    "checklist_items": 158,
+    "original_launcher": "devtools/eval_capeval_judge.slurm",
+    "gpu_reruns": 0
+  }
+}

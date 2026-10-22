@@ -1,0 +1,202 @@
+{
+  "evaluations": [
+    {
+      "attempt": "x-none-s43-22667-scores-a01",
+      "job_id": "d19ded62d1739c4f",
+      "at": "2026-10-17T00:09:25.183460+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746111"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "bd7065336a710aeb647b407f89bf47fb983fb31110a0614ba56e18224de1f8ab",
+        "data": {
+          "step": 22667,
+          "part": "scores",
+          "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-none-s43"
+        }
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "29e728399a6cefff3d00bb1e80c3a77a1c65c2165fa89b13899695d89c635e26",
+        "data": {
+          "status": "verified",
+          "benchmark_files": 1259
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "x-none-s43-22667-captions-a01",
+      "job_id": "6701cc54fd1e3a0d",
+      "at": "2026-10-17T00:09:25.183694+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746112"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "8508b89644bc69e6ae0415aab2a4b397d325182fce46395d9843fd40bf2a290f",
+        "data": {
+          "step": 22667,
+          "part": "captions",
+          "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-none-s43"
+        }
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "7a92ff5bd3c6571f10ca1b87102de2776bfbbf5b022fe8c3a9686ce4fed311da",
+        "data": {
+          "status": "verified",
+          "benchmark_files": 301
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "x-none-s43-1000-milestone-a01",
+      "job_id": "d2bd0376c2ce094c",
+      "at": "2026-10-17T00:09:25.183846+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746113"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "ba2ecdef93f5135da73102499ab5875e475129ec5e1cb9f03632da680d5ad411",
+        "data": {
+          "step": 1000,
+          "part": "milestone",
+          "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-none-s43-1000"
+        }
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "2a62c583a0df7759170bc2b45664c569c71714ea187aeee71211c401ad74df03",
+        "data": {
+          "status": "verified",
+          "benchmark_files": 1259
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "x-none-s43-2500-milestone-a01",
+      "job_id": "2d911328d6dee828",
+      "at": "2026-10-17T00:09:27.739874+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746115"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "a73b4a766c9a1b94c3892847b86e9b01975ca873399c6d8b611fff0631737dc9",
+        "data": {
+          "step": 2500,
+          "part": "milestone",
+          "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-none-s43-2500"
+        }
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "5f813f3027cccbf8aebc4c2d2dc20c713759bf870e08d903e1b8b6397ba87b92",
+        "data": {
+          "status": "verified",
+          "benchmark_files": 1259
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "x-none-s43-5000-milestone-a01",
+      "job_id": "2c8b695b6c822bf8",
+      "at": "2026-10-17T00:09:27.772534+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746116"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "9fe73306ea54f7a0a82a12a27ef98ca3bde7fb99e7243480b9d5df6f74f69fe4",
+        "data": {
+          "step": 5000,
+          "part": "milestone",
+          "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-none-s43-5000"
+        }
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "359786735b74a5204332af3848d90cce2eb13f4ad83d9a7527e82da67548c408",
+        "data": {
+          "status": "verified",
+          "benchmark_files": 1259
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "x-none-s43-10000-milestone-a01",
+      "job_id": "4b7b463fbd7008e3",
+      "at": "2026-10-17T00:09:27.872246+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303746118"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "251fd8161a49af3173674d94e41b05829d899fc07776000e766d78c260cfaf53",
+        "data": {
+          "step": 10000,
+          "part": "milestone",
+          "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/x-none-s43-10000"
+        }
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "d3dc7b33891fbc83497c50a8337c93bc0263f4575ea8a1f19896871d58e3d79f",
+        "data": {
+          "status": "verified",
+          "benchmark_files": 1259
+        }
+      },
+      "outputs.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    }
+  ]
+}

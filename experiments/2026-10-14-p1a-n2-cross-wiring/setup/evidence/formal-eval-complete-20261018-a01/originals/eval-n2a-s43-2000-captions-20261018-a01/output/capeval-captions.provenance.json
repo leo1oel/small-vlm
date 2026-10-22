@@ -1,0 +1,41 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm/0.6b/s43/cosine/checkpoint-2000",
+  "files": {
+    "checkpoint_complete.json": [
+      38,
+      1792271688936819000
+    ],
+    "config.json": [
+      15236,
+      1792271673085448000
+    ],
+    "generation_config.json": [
+      214,
+      1792271673149042000
+    ],
+    "model.safetensors": [
+      4043812224,
+      1792271687415360000
+    ],
+    "processor_config.json": [
+      422,
+      1792271688421670000
+    ],
+    "tokenizer.json": [
+      11422650,
+      1792271688342587000
+    ],
+    "tokenizer_config.json": [
+      754,
+      1792271688206595000
+    ],
+    "trainer_state.json": [
+      1119732,
+      1792271688744336000
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048
+  }
+}

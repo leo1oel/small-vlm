@@ -1,0 +1,54 @@
+{
+  "reason": "Original full-precision states and tokenizer retained in verified local copies and original NAS results to meet the existing 25 MiB experiment cap; no collect or upload repeated and no NAS files removed.",
+  "files": [
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-dist-s43/checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/checkpoint-metadata/checkpoint-2500/trainer_state.json.gz",
+      "bytes": 268737,
+      "sha256": "3b2b9d736bb13fb6ececf96beb6526e2a302fef20ce00592ef7ced03dcab8697"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-dist-s43/checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/checkpoint-metadata/checkpoint-5000/trainer_state.json.gz",
+      "bytes": 535014,
+      "sha256": "29fd6a1ebf23e0289f7f9b6c2f6f2a1e485ddd5abf744b88bd4e6e2f1932d147"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-dist-s43/checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/checkpoint-metadata/checkpoint-1000/trainer_state.json.gz",
+      "bytes": 108660,
+      "sha256": "267dcd01dfa15249eab0f66309406192f3548a01f4d0c02355cb303517050e25"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-dist-s43/checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/checkpoint-metadata/checkpoint-10000/trainer_state.json.gz",
+      "bytes": 1062279,
+      "sha256": "6c2adc140591c33470906f77ce9b4039a424dd2c43a071c5e43a0c35e91db553"
+    },
+    {
+      "result_relative_path": "checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-dist-s43/checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/checkpoint-metadata/checkpoint-22667/trainer_state.json.gz",
+      "bytes": 2393000,
+      "sha256": "0e109f7b46fe0db76a146b73d538192fe1fb306ad3f8dbd699b1be4deb0293da"
+    },
+    {
+      "result_relative_path": "train/trainer_state.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-dist-s43/train/trainer_state.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/train/trainer_state.json.gz",
+      "bytes": 2393055,
+      "sha256": "5585b58de1dd73454eb1b63654b77b17f939af2ff0dee5a97402a3b9e6e452a0"
+    },
+    {
+      "result_relative_path": "train/tokenizer.json.gz",
+      "local_retained_copy": "/tmp/small-vlm-pr50-retained-results-20261016T2347Z/x-dist-s43/train/tokenizer.json.gz",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-x-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/train/tokenizer.json.gz",
+      "bytes": 2059786,
+      "sha256": "854afa524c8c12ec1c5eb942dc128c4477337c43faf7d235d43d45e98b4b4e8a"
+    }
+  ]
+}

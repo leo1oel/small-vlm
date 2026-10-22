@@ -1,0 +1,68 @@
+{
+  "schema": "small-vlm-pr50-remainder-controller-review/v1",
+  "reviewed_at_utc": "2026-10-16T16:46:51.505573+00:00",
+  "status": "reviewed_not_invoked",
+  "controller_sha256": "d84c3f3a975db838a5b1106cb5e8badb34b4352489f8a358be312738f2bd6363",
+  "audit_sha256": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+  "verified_files": 125,
+  "verified_bytes": 50803895702,
+  "audit_metadata_unchanged_at_utc": "2026-10-16T16:45:43Z",
+  "code_change": "Pin completed audit SHA only; all create-only, STOP, identity, approval, runtime, metadata and no-retry guards retained.",
+  "manifest_source_review_sha256": "a20f28053c24aba8a4792ab4a7a0feefa061c3e846867e0b2e2f9b58acec57fe",
+  "requested_pairs": [
+    [
+      "x-dist",
+      43
+    ],
+    [
+      "x-none",
+      42
+    ],
+    [
+      "x-none",
+      43
+    ],
+    [
+      "n-dist",
+      42
+    ],
+    [
+      "n-dist",
+      43
+    ],
+    [
+      "n-none",
+      42
+    ],
+    [
+      "n-none",
+      43
+    ],
+    [
+      "x-sig",
+      42
+    ],
+    [
+      "x-sig",
+      43
+    ]
+  ],
+  "excluded_existing_pilot": [
+    "x-dist",
+    42
+  ],
+  "native_pilot_running": true,
+  "latest_pr_comments_reviews_checked": true,
+  "training_science_changes": false,
+  "archive_sha256": {
+    "pilot-verification-20261016T1614Z.json": "8955b86439e97e28c2ea54e67a56a0b4feddc3be1f1cd92b88b00650995be7af",
+    "verifier-complete.log": "8b2297c0f7c691f47c02d081d1296205f880a7564fde614b74b31d4966fe643a",
+    "verifier-invoked.json": "46fa8e71a7421dd42983f9e803827d2234589fd1e429de246ba8d16bc5acf557"
+  },
+  "read_only_poll_error": {
+    "command": "gh pr view --json comments client filter",
+    "error": "KeyError: updatedAt",
+    "attempts": 1,
+    "resolution": "Used REST issue comments since timestamp and confirmed no new comments; no launch attempted."
+  }
+}

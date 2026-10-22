@@ -1,0 +1,9 @@
+{
+  "first_error": "SyntaxError in local generated transport source caused by global substitution after inserting base64; local ast.parse failed before any SSH or remote mutation",
+  "corrected": "Single payload substitution only, compile checked before SSH",
+  "original_bundle_reused": true,
+  "source_head": "905a2dbc1f194afad8641d58d1554f51e8a76162",
+  "controller_retries": 0,
+  "judge_retries": 0,
+  "submission_retries": 0
+}

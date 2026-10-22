@@ -1,0 +1,55 @@
+{
+  "count": 4,
+  "ended_epoch": 1792199322.9066656,
+  "status": "submitted",
+  "submissions": [
+    {
+      "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+      "arm": "n2a",
+      "attempt": "smoke-gpu-n2a-s42-a01",
+      "exit_code": 0,
+      "job_id": "1d3e284a4f4b501a",
+      "launch_commit": "091441738e61470927f68e2e4891f2a6fe5d3429",
+      "manifest_sha256": "894541bdfdc0ec29577c0d1dd909654e1d0e6be0a11ac4e2cb24b20889b2a0c0",
+      "seed": 42,
+      "status": "submitted",
+      "submitted_epoch": 1792199310.959072
+    },
+    {
+      "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+      "arm": "n2a",
+      "attempt": "smoke-gpu-n2a-s43-a01",
+      "exit_code": 0,
+      "job_id": "49783aab23c802cd",
+      "launch_commit": "091441738e61470927f68e2e4891f2a6fe5d3429",
+      "manifest_sha256": "f1a873fbfa10f8a781abdaabe6eb3ecfb4d8083d0ac3ca26452b12f0b08b4e89",
+      "seed": 43,
+      "status": "submitted",
+      "submitted_epoch": 1792199315.0528896
+    },
+    {
+      "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+      "arm": "n2b",
+      "attempt": "smoke-gpu-n2b-s42-a01",
+      "exit_code": 0,
+      "job_id": "1f5185eaa4a964a4",
+      "launch_commit": "091441738e61470927f68e2e4891f2a6fe5d3429",
+      "manifest_sha256": "e4c78fbb0ee0c171f88f997351d2f1366013b7a1fa859392c984f7e7eeb6eb43",
+      "seed": 42,
+      "status": "submitted",
+      "submitted_epoch": 1792199318.7797918
+    },
+    {
+      "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+      "arm": "n2b",
+      "attempt": "smoke-gpu-n2b-s43-a01",
+      "exit_code": 0,
+      "job_id": "65196d7fa1de6c7e",
+      "launch_commit": "091441738e61470927f68e2e4891f2a6fe5d3429",
+      "manifest_sha256": "d5da1406a0dc6656b2ed7c01dc55fa2199260e3631dd5039373e460f80fd2fb5",
+      "seed": 43,
+      "status": "submitted",
+      "submitted_epoch": 1792199322.898579
+    }
+  ]
+}

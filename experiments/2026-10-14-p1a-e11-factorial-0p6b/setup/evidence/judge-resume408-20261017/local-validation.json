@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-17T12:36:16.145795+00:00",
+  "upstream_retry_tests": 4,
+  "resume_tests": 2,
+  "tests_passed": 6,
+  "real_api_calls": 0,
+  "ast_shell_source_hashes": "passed",
+  "limited_core_exception": [
+    "devtools/eval_capeval_judge.py",
+    "tests/test_capeval_judge_retry.py"
+  ]
+}

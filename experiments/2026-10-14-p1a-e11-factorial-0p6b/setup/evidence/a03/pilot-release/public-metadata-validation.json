@@ -1,0 +1,17 @@
+{
+  "status": "passed_public_metadata_only",
+  "checked_at_utc": "2026-10-16T16:26:33.608061+00:00",
+  "pilot_job": "69f17e0385cc6aec",
+  "pilot_ready_sha256": "000abc21bc2edcee497971b24da6f7f0d0078d7072f74df44cce3b03d6b7337b",
+  "exact_original_plan_all_five_arms": true,
+  "same_sample_and_token_positions_all_five_arms": true,
+  "full_checkpoint_byte_hash": "separate remote verifier still in progress; this is not that audit",
+  "verifier_script_sha256": "67ea628151d3b34fe1232408d43bca2a83513505f3062b6411fae2698a1e875c",
+  "read_only_guard_error": {
+    "attempts": 1,
+    "command": "remote verifier script SHA assertion before invocation",
+    "error": "AssertionError from incorrect expected SHA literal",
+    "resolution": "compared transferred bytes to actual local SHA 67ea628151d3b34fe1232408d43bca2a83513505f3062b6411fae2698a1e875c, then invoked verifier once",
+    "jobs_submitted": 0
+  }
+}

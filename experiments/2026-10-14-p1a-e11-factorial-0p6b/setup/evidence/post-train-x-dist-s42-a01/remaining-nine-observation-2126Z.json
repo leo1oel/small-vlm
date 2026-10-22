@@ -1,0 +1,301 @@
+{
+  "jobs": [
+    {
+      "at": "2026-10-16T21:26:44.799993+00:00",
+      "arm": "x-dist",
+      "seed": 43,
+      "job": "0b5d21e3cd5c1494",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741515"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 15060,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    },
+    {
+      "at": "2026-10-16T21:26:44.800231+00:00",
+      "arm": "x-none",
+      "seed": 42,
+      "job": "d8f20bc7be5e0ee8",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741517"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 17767,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    },
+    {
+      "at": "2026-10-16T21:26:44.802306+00:00",
+      "arm": "x-none",
+      "seed": 43,
+      "job": "8bd64fd6ed448c7a",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741520"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 14440,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    },
+    {
+      "at": "2026-10-16T21:26:47.391612+00:00",
+      "arm": "n-dist",
+      "seed": 42,
+      "job": "58d8658890d74def",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741521"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 22141,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    },
+    {
+      "at": "2026-10-16T21:26:47.396822+00:00",
+      "arm": "n-dist",
+      "seed": 43,
+      "job": "ac73e8d172e42d7f",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741522"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 21327,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    },
+    {
+      "at": "2026-10-16T21:26:47.424783+00:00",
+      "arm": "n-none",
+      "seed": 42,
+      "job": "33476f9fe23e5d6c",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741523"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 18560,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    },
+    {
+      "at": "2026-10-16T21:26:49.959816+00:00",
+      "arm": "n-none",
+      "seed": 43,
+      "job": "8b6da01c960ecc6c",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741526"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 18546,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    },
+    {
+      "at": "2026-10-16T21:26:49.969276+00:00",
+      "arm": "x-sig",
+      "seed": 42,
+      "job": "348ca184da4ebd2d",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741528"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 17057,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    },
+    {
+      "at": "2026-10-16T21:26:50.173550+00:00",
+      "arm": "x-sig",
+      "seed": 43,
+      "job": "fcf0d30ed9c71610",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303741529"
+      },
+      "data_verified": "verified",
+      "data_count": 2116,
+      "completion": null,
+      "progress": 13968,
+      "checkpoints": [
+        {
+          "global_step": 1000,
+          "world_size": 4
+        },
+        {
+          "global_step": 2500,
+          "world_size": 4
+        },
+        {
+          "global_step": 5000,
+          "world_size": 4
+        },
+        {
+          "global_step": 10000,
+          "world_size": 4
+        }
+      ]
+    }
+  ]
+}

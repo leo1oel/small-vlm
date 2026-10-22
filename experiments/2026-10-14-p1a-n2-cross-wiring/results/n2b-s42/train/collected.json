@@ -1,0 +1,59 @@
+{
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "collected": "2026-10-18T10:11:53+00:00",
+  "files": {
+    "campaign-plan-fda3f9d49dc55b98.json": {
+      "sha256": "10fb32ade955f54dd2d3dbe23a323b268c58f669c141426008bfb325f79cebc2",
+      "bytes": 1922
+    },
+    "config.json": {
+      "sha256": "7a90807b5b293d9d10865c03445ef197adf217559087b46f5ee91d42ffd2fb55",
+      "bytes": 15252
+    },
+    "env-freeze-fda3f9d49dc55b98.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-fda3f9d49dc55b98.txt": {
+      "sha256": "5ca8b6be67c7b1263f30e25893fa80cfd9609b23626be2a271a34cb566c389e5",
+      "bytes": 206
+    },
+    "generation_config.json": {
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "bytes": 214
+    },
+    "precision-contract.json": {
+      "sha256": "89a425a03b976899c0ead511d4d2e8e241cdee044e3fab69880524f5a4842584",
+      "bytes": 167
+    },
+    "processor_config.json": {
+      "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d",
+      "bytes": 422
+    },
+    "tokenizer.json.gz": {
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "bytes": 11422650
+    },
+    "tokenizer_config.json": {
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "bytes": 754
+    },
+    "trainer_state.json.gz": {
+      "sha256": "37068e52cb16f624e203035dbb0b559dfcc1a254005589ff25dc7bda5f066b3e",
+      "bytes": 1119762
+    },
+    "hydra/.hydra/config.yaml": {
+      "sha256": "2f34c8ee3b493fc56e4cc388823ba11f72a2e6b2b1b832b9d69435feeadfd62c",
+      "bytes": 14457
+    },
+    "hydra/.hydra/hydra.yaml": {
+      "sha256": "8214feb8ea5b61212ef3407edd3a0e1b86394b27bbfdd6b8da41068b5eaed927",
+      "bytes": 5939
+    },
+    "hydra/.hydra/overrides.yaml": {
+      "sha256": "75ca8383321e5abaa009e9677c26463243e22dbe91b522d52acded5c9359f080",
+      "bytes": 784
+    }
+  }
+}

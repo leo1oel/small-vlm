@@ -1,0 +1,13 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "eval-n2b-s43-2000-captions-20261018-a01",
+  "exit_code": 0,
+  "job_id": "8a83d57e15d27adc",
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "manifest_sha256": "d7dcc4bb1c405356fcdd6925d56e061153affd3f19c5199d1cb8713e91313b62",
+  "name": "n2b-s43",
+  "part": "captions",
+  "status": "submitted",
+  "step": 2000,
+  "submitted_epoch": 1792301486.3011487
+}

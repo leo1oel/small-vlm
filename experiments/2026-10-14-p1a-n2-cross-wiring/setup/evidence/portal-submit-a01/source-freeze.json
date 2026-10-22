@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "head": "11a071a59279c94a57e144ae8c131714c9f2409f",
+  "clone": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-portal-a01",
+  "bundle_sha256": "6763ec4ee1a62c642f4f33e03cafab4290c1200ef61078524211649a9b81802a",
+  "bundle_bytes": 12198810,
+  "source_manifest_core_clean_validation": "passed",
+  "controller_sha256": "29692c89d868a52fe3af6c0e0d0220ec83a3c61f89aefaeb4c96a67686a31061"
+}

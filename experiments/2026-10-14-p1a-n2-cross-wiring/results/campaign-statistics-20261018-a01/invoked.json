@@ -1,0 +1,1781 @@
+{
+  "at": "2026-10-18T10:33:27.916524+00:00",
+  "script_sha256": "aac4d52cb4ff2b1f81e8dd7f66c946df2e676a825539c8e3b5bfc14a9777f8fc",
+  "stats_source_sha256": "749609046160761f96bb7d4bb9e5e4330a23dea75c17e0dd7fbf56d65b41631e",
+  "draws": 10000,
+  "bootstrap_seed": 20261014,
+  "matched_training_seeds": [
+    42,
+    43
+  ],
+  "gpu_calls": 0,
+  "judge_calls": 0,
+  "inputs": [
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/collected.json",
+      "bytes": 4743,
+      "sha256": "47b965eeb70338dee5f6ed10beadfcdb52bfa52fb2bf5ea2d76e903f8ca45b3b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/capeval-caption-stats.json",
+      "raw_bytes": 247,
+      "raw_sha256": "d69edb6cddf1d7fc5dc6061871fe7a66e9ae5baef0ce2f4ab779f27630b62bd8",
+      "stored_sha256": "d69edb6cddf1d7fc5dc6061871fe7a66e9ae5baef0ce2f4ab779f27630b62bd8"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/capeval-captions.json.gz",
+      "raw_bytes": 1337684,
+      "raw_sha256": "e49720e26c2d0f9d1cbe0f84b87e11825910f6f8627ca96547b0ede2f9d86100",
+      "stored_sha256": "7b5140cbd8b48df3ccebc67068c450d567790102e41b4f5c2a6f0783403cb72f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/capeval-captions.metadata.json",
+      "raw_bytes": 1278,
+      "raw_sha256": "704cc15c3819669318c8c2b56291da2162cd66bfdbafcf2a914c5ef1ce0a4bdf",
+      "stored_sha256": "704cc15c3819669318c8c2b56291da2162cd66bfdbafcf2a914c5ef1ce0a4bdf"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/capeval-captions.provenance.json",
+      "raw_bytes": 864,
+      "raw_sha256": "fe219131fb548fb2ef863b4a6b7e54539766e8c1f516e6c0449dff48b1da6d3e",
+      "stored_sha256": "fe219131fb548fb2ef863b4a6b7e54539766e8c1f516e6c0449dff48b1da6d3e"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/checkpoint-sha256.txt",
+      "raw_bytes": 1157,
+      "raw_sha256": "ea6fb478ed8a50a1b6e05a6a0565993b0c6c2b9200443ea7e89a238fa756867c",
+      "stored_sha256": "ea6fb478ed8a50a1b6e05a6a0565993b0c6c2b9200443ea7e89a238fa756867c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/coco1000.json.gz",
+      "raw_bytes": 355352,
+      "raw_sha256": "c2b899c38e76bf5281dbc424a94bd3f98faa6da7e5c7888d48f15f574a9e6464",
+      "stored_sha256": "3285d615133aa6dfa8a1fe56c6650e2d7f462880fec38e1a79d393d414f33673"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/env-freeze-56c170228de6bded.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/env-freeze-6776ff953400a494.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/env-torch-56c170228de6bded.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "690a09ec2845ca8d8d14cbc45a61ee539bfbdb68a76d2e2b575d9acc54834bf0",
+      "stored_sha256": "690a09ec2845ca8d8d14cbc45a61ee539bfbdb68a76d2e2b575d9acc54834bf0"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/env-torch-6776ff953400a494.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "42f88fbf98c0d553803b0e48388bbba96ee20f0afc7044f04a22c21bab5fafe3",
+      "stored_sha256": "42f88fbf98c0d553803b0e48388bbba96ee20f0afc7044f04a22c21bab5fafe3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/recap256.header.json",
+      "raw_bytes": 470,
+      "raw_sha256": "e96e091a52ed581d5ce9719ab793a3b3effdfd3229d3a4acdb76dbc39b8d969c",
+      "stored_sha256": "e96e091a52ed581d5ce9719ab793a3b3effdfd3229d3a4acdb76dbc39b8d969c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/recap256.jsonl",
+      "raw_bytes": 81553,
+      "raw_sha256": "553b07675aea134f2145b51f327acd5919fb16ea35e3baa3f021f7d83f4ba2d1",
+      "stored_sha256": "553b07675aea134f2145b51f327acd5919fb16ea35e3baa3f021f7d83f4ba2d1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/tier_a.json",
+      "raw_bytes": 3066,
+      "raw_sha256": "3871f76da2368196a65f4407e4aff094ae54f6f367c30a871ad74238c1509dee",
+      "stored_sha256": "3871f76da2368196a65f4407e4aff094ae54f6f367c30a871ad74238c1509dee"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/timings-captions.tsv",
+      "raw_bytes": 39,
+      "raw_sha256": "0f15e31ea4d12c67fbb0f875a3cf8eba5dfd1ad062528d5d980fa731983501c0",
+      "stored_sha256": "0f15e31ea4d12c67fbb0f875a3cf8eba5dfd1ad062528d5d980fa731983501c0"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/timings-scores.tsv",
+      "raw_bytes": 25,
+      "raw_sha256": "946c772257aa58999fc87da9716b275ddf7f66466b9329fae9d947312fae118e",
+      "stored_sha256": "946c772257aa58999fc87da9716b275ddf7f66466b9329fae9d947312fae118e"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-1/2026-10-14-p1a-n2-cross-wiring-n2a-s42.json",
+      "raw_bytes": 920,
+      "raw_sha256": "afeb8edbbffd08418d498fc91bd9e4dfc7aa2b8b798be8f951a49c7320c3acfa",
+      "stored_sha256": "afeb8edbbffd08418d498fc91bd9e4dfc7aa2b8b798be8f951a49c7320c3acfa"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-1/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642",
+      "stored_sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-1/metrics.json",
+      "raw_bytes": 7656,
+      "raw_sha256": "81ff0f90889cafefcd954a155e183175fc839b1badd3fe8ca7e1c7a4ae76636b",
+      "stored_sha256": "81ff0f90889cafefcd954a155e183175fc839b1badd3fe8ca7e1c7a4ae76636b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-1/results_summary.json",
+      "raw_bytes": 1044,
+      "raw_sha256": "12ff90b79f8419958adb4d38ad5b7e23e7bd242b7da5015a846ebf55e23dfcf1",
+      "stored_sha256": "12ff90b79f8419958adb4d38ad5b7e23e7bd242b7da5015a846ebf55e23dfcf1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-1/verdicts.jsonl",
+      "raw_bytes": 54733,
+      "raw_sha256": "80d8aee12196e140fd1f05f01cb42fe44d7f7ec9701a98e28c61622c6ba06458",
+      "stored_sha256": "80d8aee12196e140fd1f05f01cb42fe44d7f7ec9701a98e28c61622c6ba06458"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-2/2026-10-14-p1a-n2-cross-wiring-n2a-s42.json",
+      "raw_bytes": 922,
+      "raw_sha256": "303dcefe57a0c28171857861e3e9e9c6b4bbdafcd154fdd6b895a3fe93deede2",
+      "stored_sha256": "303dcefe57a0c28171857861e3e9e9c6b4bbdafcd154fdd6b895a3fe93deede2"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-2/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642",
+      "stored_sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-2/metrics.json",
+      "raw_bytes": 7658,
+      "raw_sha256": "495484807c0828a4edb60f072e69a0f6969a9a0e0529868054ac9e78b7508478",
+      "stored_sha256": "495484807c0828a4edb60f072e69a0f6969a9a0e0529868054ac9e78b7508478"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-2/results_summary.json",
+      "raw_bytes": 1046,
+      "raw_sha256": "38280ad4c0c8a2e8e9e2ff0813f36ef6ca5b1aa0deea176527f638cc317acd35",
+      "stored_sha256": "38280ad4c0c8a2e8e9e2ff0813f36ef6ca5b1aa0deea176527f638cc317acd35"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-2/verdicts.jsonl",
+      "raw_bytes": 54733,
+      "raw_sha256": "0468bda987e5e471097cb9e27c8372ccc2eab87ba01cf0a728c63c3694f4828c",
+      "stored_sha256": "0468bda987e5e471097cb9e27c8372ccc2eab87ba01cf0a728c63c3694f4828c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-3/2026-10-14-p1a-n2-cross-wiring-n2a-s42.json",
+      "raw_bytes": 923,
+      "raw_sha256": "fae2403d245f155f1402a9fc1b8b9fd9f7bf6e0b7588317ea76c2b154ff5b0d1",
+      "stored_sha256": "fae2403d245f155f1402a9fc1b8b9fd9f7bf6e0b7588317ea76c2b154ff5b0d1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-3/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642",
+      "stored_sha256": "02efefc73208a901eabe71464de35e63b80c96c98f61dc57dd01eea239c67642"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-3/metrics.json",
+      "raw_bytes": 7659,
+      "raw_sha256": "e9a3de034dc551b17fadf633aaaddadf204957912b495f9e82704a8dee387580",
+      "stored_sha256": "e9a3de034dc551b17fadf633aaaddadf204957912b495f9e82704a8dee387580"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-3/results_summary.json",
+      "raw_bytes": 1047,
+      "raw_sha256": "deb2a098c54f40e4c6fb0ef0de0b922dbcb8a6cc6d51e2a81a1b83305e9cca47",
+      "stored_sha256": "deb2a098c54f40e4c6fb0ef0de0b922dbcb8a6cc6d51e2a81a1b83305e9cca47"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42/judge/pass-3/verdicts.jsonl",
+      "raw_bytes": 54736,
+      "raw_sha256": "2a013bd10dd4679925dcb63fd39de671a7627294eec9bd133b22174df61f1ded",
+      "stored_sha256": "2a013bd10dd4679925dcb63fd39de671a7627294eec9bd133b22174df61f1ded"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-500/collected.json",
+      "bytes": 1248,
+      "sha256": "283cdfa16df32c089cc5626de655c718b4dc31580cafeaafbe57a81d430ade4f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-500/checkpoint-sha256.txt",
+      "raw_bytes": 1152,
+      "raw_sha256": "6d7002d1808a6abc36e538a924b1e035e08fb6fb6234b8eeff833367ba4954fa",
+      "stored_sha256": "6d7002d1808a6abc36e538a924b1e035e08fb6fb6234b8eeff833367ba4954fa"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-500/env-freeze-1775d3b16f68c5a8.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-500/env-torch-1775d3b16f68c5a8.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "74d7321517bdc721e2b9000a6cc806e96c641cb46658c90c010424df37cb2d56",
+      "stored_sha256": "74d7321517bdc721e2b9000a6cc806e96c641cb46658c90c010424df37cb2d56"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-500/recap256.header.json",
+      "raw_bytes": 470,
+      "raw_sha256": "3eee0a45199210b731ea7ada98006202467d1c674dca8ac620e61e6ac0b87ad7",
+      "stored_sha256": "3eee0a45199210b731ea7ada98006202467d1c674dca8ac620e61e6ac0b87ad7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-500/recap256.jsonl",
+      "raw_bytes": 81556,
+      "raw_sha256": "90b9db14d786b2986315c223c63d2a48aa62f0a193f3a04d13deab5d7cd90d20",
+      "stored_sha256": "90b9db14d786b2986315c223c63d2a48aa62f0a193f3a04d13deab5d7cd90d20"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-500/tier_a.json",
+      "raw_bytes": 783,
+      "raw_sha256": "0362aa6ef4fa46552b375efb3f448564647a0853469ea50413bb981fce6650fd",
+      "stored_sha256": "0362aa6ef4fa46552b375efb3f448564647a0853469ea50413bb981fce6650fd"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-500/timings-milestone.tsv",
+      "raw_bytes": 12,
+      "raw_sha256": "70cf95c4a19278da584e6212cad5890e3cb33a6f53d7ab3c6dee8684d5ad2225",
+      "stored_sha256": "70cf95c4a19278da584e6212cad5890e3cb33a6f53d7ab3c6dee8684d5ad2225"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-1000/collected.json",
+      "bytes": 1249,
+      "sha256": "72c3b956246049686c138c7d65820e58710b8500f89a1011551c863f6c79699b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-1000/checkpoint-sha256.txt",
+      "raw_bytes": 1157,
+      "raw_sha256": "80232f1f2457f849225df9c158303a746bd8a6907958b4597648b9a1c6be8302",
+      "stored_sha256": "80232f1f2457f849225df9c158303a746bd8a6907958b4597648b9a1c6be8302"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-1000/env-freeze-de13ce75a14a7a83.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-1000/env-torch-de13ce75a14a7a83.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "690a09ec2845ca8d8d14cbc45a61ee539bfbdb68a76d2e2b575d9acc54834bf0",
+      "stored_sha256": "690a09ec2845ca8d8d14cbc45a61ee539bfbdb68a76d2e2b575d9acc54834bf0"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-1000/recap256.header.json",
+      "raw_bytes": 471,
+      "raw_sha256": "7f8ca37209be4bc7f2f71a358c4b46661924413f06c3ac9e4c23a69ac87342fa",
+      "stored_sha256": "7f8ca37209be4bc7f2f71a358c4b46661924413f06c3ac9e4c23a69ac87342fa"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-1000/recap256.jsonl",
+      "raw_bytes": 81653,
+      "raw_sha256": "9c49db360fcc7726e54e2fc4c4812c85ad15869698e8a9fe4c60cd07cacbaf0e",
+      "stored_sha256": "9c49db360fcc7726e54e2fc4c4812c85ad15869698e8a9fe4c60cd07cacbaf0e"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-1000/tier_a.json",
+      "raw_bytes": 781,
+      "raw_sha256": "58f0f08d2a7574a45603f7757c5e4294243de80683eef9cf418585db6931fcf7",
+      "stored_sha256": "58f0f08d2a7574a45603f7757c5e4294243de80683eef9cf418585db6931fcf7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s42-1000/timings-milestone.tsv",
+      "raw_bytes": 12,
+      "raw_sha256": "70cf95c4a19278da584e6212cad5890e3cb33a6f53d7ab3c6dee8684d5ad2225",
+      "stored_sha256": "70cf95c4a19278da584e6212cad5890e3cb33a6f53d7ab3c6dee8684d5ad2225"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/collected.json",
+      "bytes": 4743,
+      "sha256": "c4c87cf5dee62aba8bf1b5d25a034fb3a0e384351f301c757ea3cecce49c6aea"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/capeval-caption-stats.json",
+      "raw_bytes": 268,
+      "raw_sha256": "32d40f629cf7f54680b3fc6c318c1f1b26721c795f2bfd3b73155ab99f8119b1",
+      "stored_sha256": "32d40f629cf7f54680b3fc6c318c1f1b26721c795f2bfd3b73155ab99f8119b1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/capeval-captions.json.gz",
+      "raw_bytes": 1353082,
+      "raw_sha256": "adf8ad3e9f8cd930f292c6c22ef91489b8da30d04a6ac07d2dff5f4ed7fd267a",
+      "stored_sha256": "91e42fede77e2e10a423d216da3b9469881d9601f0bfc62d55a571d94a63448e"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/capeval-captions.metadata.json",
+      "raw_bytes": 1289,
+      "raw_sha256": "f1373fdaf6ba6f632cc4344eda168828e45f7f76786210879a89d31f5a5341a7",
+      "stored_sha256": "f1373fdaf6ba6f632cc4344eda168828e45f7f76786210879a89d31f5a5341a7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/capeval-captions.provenance.json",
+      "raw_bytes": 864,
+      "raw_sha256": "05eff065f0be4fb473ccef388cf596af6710ab4358d7dfcfad8af70de6f6b872",
+      "stored_sha256": "05eff065f0be4fb473ccef388cf596af6710ab4358d7dfcfad8af70de6f6b872"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/checkpoint-sha256.txt",
+      "raw_bytes": 1157,
+      "raw_sha256": "5a970d09c81f0e46f66234fb2176edc7989a48c5a244c6c6f8e6dc8cd12e1e85",
+      "stored_sha256": "5a970d09c81f0e46f66234fb2176edc7989a48c5a244c6c6f8e6dc8cd12e1e85"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/coco1000.json.gz",
+      "raw_bytes": 355018,
+      "raw_sha256": "a5fc96f70bd45deff7c19839b3ff3b0cbe5571d0ffbedf7e69a7810d2219bd7e",
+      "stored_sha256": "eb09f9c77375e42dc446a2b9b7c181920a90098ea171bf16e834ec59ec2dcdaa"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/env-freeze-45b04e1aba308ee2.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/env-freeze-c50cff6dd316a786.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/env-torch-45b04e1aba308ee2.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "690a09ec2845ca8d8d14cbc45a61ee539bfbdb68a76d2e2b575d9acc54834bf0",
+      "stored_sha256": "690a09ec2845ca8d8d14cbc45a61ee539bfbdb68a76d2e2b575d9acc54834bf0"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/env-torch-c50cff6dd316a786.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "40103a2a34f78cb8f619a04b3a48f903ea6b8bcfc32574fa79059576be4b69d4",
+      "stored_sha256": "40103a2a34f78cb8f619a04b3a48f903ea6b8bcfc32574fa79059576be4b69d4"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/recap256.header.json",
+      "raw_bytes": 470,
+      "raw_sha256": "6383df195ca56b48038729c68261672b06678729b23f334b9fffa2f2faa31757",
+      "stored_sha256": "6383df195ca56b48038729c68261672b06678729b23f334b9fffa2f2faa31757"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/recap256.jsonl",
+      "raw_bytes": 81702,
+      "raw_sha256": "213f443f7a52906e6d98df0232293f459bf15f46f47cfa0c6b2dfed9a9e63f79",
+      "stored_sha256": "213f443f7a52906e6d98df0232293f459bf15f46f47cfa0c6b2dfed9a9e63f79"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/tier_a.json",
+      "raw_bytes": 3093,
+      "raw_sha256": "fb1f6b9208577cd4c25b7481615cb3c72c719e643554b68800a299f51d897887",
+      "stored_sha256": "fb1f6b9208577cd4c25b7481615cb3c72c719e643554b68800a299f51d897887"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/timings-captions.tsv",
+      "raw_bytes": 39,
+      "raw_sha256": "56a021707534ae48d6d1eded16414e8dad6076ae32fdf75dd9ea5a710858e6fd",
+      "stored_sha256": "56a021707534ae48d6d1eded16414e8dad6076ae32fdf75dd9ea5a710858e6fd"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/timings-scores.tsv",
+      "raw_bytes": 25,
+      "raw_sha256": "2f968f01154a9e8e57c3329c7af17f1259ff4198c195424ef66dace84ee79147",
+      "stored_sha256": "2f968f01154a9e8e57c3329c7af17f1259ff4198c195424ef66dace84ee79147"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-1/2026-10-14-p1a-n2-cross-wiring-n2a-s43.json",
+      "raw_bytes": 923,
+      "raw_sha256": "b825e963ca79bb0344c95a1473aeb719806df343ce72e2774397235128e2735e",
+      "stored_sha256": "b825e963ca79bb0344c95a1473aeb719806df343ce72e2774397235128e2735e"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-1/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119",
+      "stored_sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-1/metrics.json",
+      "raw_bytes": 7661,
+      "raw_sha256": "a8f7e9e37507ad5c090eb9b02a05cde25edeaf0051fdd8a64cb8d4d84981e9f2",
+      "stored_sha256": "a8f7e9e37507ad5c090eb9b02a05cde25edeaf0051fdd8a64cb8d4d84981e9f2"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-1/results_summary.json",
+      "raw_bytes": 1047,
+      "raw_sha256": "08cef0ff4e3d34de8062dd8d4f6a2ba274413fc5197da723d5278187e93cd8f3",
+      "stored_sha256": "08cef0ff4e3d34de8062dd8d4f6a2ba274413fc5197da723d5278187e93cd8f3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-1/verdicts.jsonl",
+      "raw_bytes": 54735,
+      "raw_sha256": "d7c25c1aa0abac0a7a1647541dae0f8bad598248ec89fe5c293152747c5c5916",
+      "stored_sha256": "d7c25c1aa0abac0a7a1647541dae0f8bad598248ec89fe5c293152747c5c5916"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-2/2026-10-14-p1a-n2-cross-wiring-n2a-s43.json",
+      "raw_bytes": 922,
+      "raw_sha256": "ab89f6e2b13ec1f54753702fc9e4e7931da56198c827a4e5a799b930d758a578",
+      "stored_sha256": "ab89f6e2b13ec1f54753702fc9e4e7931da56198c827a4e5a799b930d758a578"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-2/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119",
+      "stored_sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-2/metrics.json",
+      "raw_bytes": 7662,
+      "raw_sha256": "216199cce3ed9d9559e0e9a1570eb4218548062f54ece316af2a224d226bda48",
+      "stored_sha256": "216199cce3ed9d9559e0e9a1570eb4218548062f54ece316af2a224d226bda48"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-2/results_summary.json",
+      "raw_bytes": 1046,
+      "raw_sha256": "c3ee07ab0b854af4dc42b691ecd741394b9ca876aa6394050ca3a23cbdb92bb3",
+      "stored_sha256": "c3ee07ab0b854af4dc42b691ecd741394b9ca876aa6394050ca3a23cbdb92bb3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-2/verdicts.jsonl",
+      "raw_bytes": 54737,
+      "raw_sha256": "a652183281f09b559f8af52ab380206f60661b56d5937a06f6be04a38a6897c0",
+      "stored_sha256": "a652183281f09b559f8af52ab380206f60661b56d5937a06f6be04a38a6897c0"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-3/2026-10-14-p1a-n2-cross-wiring-n2a-s43.json",
+      "raw_bytes": 923,
+      "raw_sha256": "96a0955f39f30c42f35b427b5e7f938c542efdff469013a33bfc37dc5dda4a28",
+      "stored_sha256": "96a0955f39f30c42f35b427b5e7f938c542efdff469013a33bfc37dc5dda4a28"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-3/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119",
+      "stored_sha256": "5559b4ce9f4eb97bd85bcf5d50349938baccf0dd6f2f202046d0f212b3c36119"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-3/metrics.json",
+      "raw_bytes": 7663,
+      "raw_sha256": "bb1faa68c23435b16a59aa02fc0ec2827e40b37beb7f55968010cde6116f5e2b",
+      "stored_sha256": "bb1faa68c23435b16a59aa02fc0ec2827e40b37beb7f55968010cde6116f5e2b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-3/results_summary.json",
+      "raw_bytes": 1047,
+      "raw_sha256": "3e2e7f61cf3f7eea689a00d156fb59bbf6b61ec872963988d1fe7f82f62e394a",
+      "stored_sha256": "3e2e7f61cf3f7eea689a00d156fb59bbf6b61ec872963988d1fe7f82f62e394a"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43/judge/pass-3/verdicts.jsonl",
+      "raw_bytes": 54732,
+      "raw_sha256": "34999fd8775507a3dbf87e2b46f136bac063d2bc9f221977a210cf24ca67cfae",
+      "stored_sha256": "34999fd8775507a3dbf87e2b46f136bac063d2bc9f221977a210cf24ca67cfae"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-500/collected.json",
+      "bytes": 1248,
+      "sha256": "ace2a3aa77c8b6b38287bcab23d033ba65c64d695b2a42e3abc5d2143e12af7f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-500/checkpoint-sha256.txt",
+      "raw_bytes": 1152,
+      "raw_sha256": "1c7b7dd33e0ea5956f37d9bab53b1e792171ae4fbd6da75510940a52f3102c55",
+      "stored_sha256": "1c7b7dd33e0ea5956f37d9bab53b1e792171ae4fbd6da75510940a52f3102c55"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-500/env-freeze-213557aed8ed51a7.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-500/env-torch-213557aed8ed51a7.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "d0d968e989ca1a55ec1d7b2d264cc995d97521da13315c0478eaf4ce0ec6a16b",
+      "stored_sha256": "d0d968e989ca1a55ec1d7b2d264cc995d97521da13315c0478eaf4ce0ec6a16b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-500/recap256.header.json",
+      "raw_bytes": 470,
+      "raw_sha256": "5d67f7c5e3f9f056aecbd00fffea805545aafbfbb15cbde97380a727a02475db",
+      "stored_sha256": "5d67f7c5e3f9f056aecbd00fffea805545aafbfbb15cbde97380a727a02475db"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-500/recap256.jsonl",
+      "raw_bytes": 81656,
+      "raw_sha256": "d0bdc69f5df8f3b96ce4b8c29ff126ec6d466ee5460704ccd5722dbede20f92f",
+      "stored_sha256": "d0bdc69f5df8f3b96ce4b8c29ff126ec6d466ee5460704ccd5722dbede20f92f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-500/tier_a.json",
+      "raw_bytes": 781,
+      "raw_sha256": "f8287e5a206ee7086a1cbf5a11003e995d6a8c8b8598b1583e33914a689ebf14",
+      "stored_sha256": "f8287e5a206ee7086a1cbf5a11003e995d6a8c8b8598b1583e33914a689ebf14"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-500/timings-milestone.tsv",
+      "raw_bytes": 12,
+      "raw_sha256": "70cf95c4a19278da584e6212cad5890e3cb33a6f53d7ab3c6dee8684d5ad2225",
+      "stored_sha256": "70cf95c4a19278da584e6212cad5890e3cb33a6f53d7ab3c6dee8684d5ad2225"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-1000/collected.json",
+      "bytes": 1249,
+      "sha256": "d26f35048257614f074bbf97572314a3f36ff526718f48dc5f12e4cb420331e3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-1000/checkpoint-sha256.txt",
+      "raw_bytes": 1157,
+      "raw_sha256": "8106018ec90887035cc256fc023957062826aea1cf76baeaa746067cdc613056",
+      "stored_sha256": "8106018ec90887035cc256fc023957062826aea1cf76baeaa746067cdc613056"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-1000/env-freeze-16751b682cdedc43.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-1000/env-torch-16751b682cdedc43.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "ca4bfefb9c3eec3594e8c530be79e2b62e80f3c44e4fd0d0f32a83f7ab052aba",
+      "stored_sha256": "ca4bfefb9c3eec3594e8c530be79e2b62e80f3c44e4fd0d0f32a83f7ab052aba"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-1000/recap256.header.json",
+      "raw_bytes": 471,
+      "raw_sha256": "1bd67fda4acf693279011dff2fc10b1a2476edafb6fb40584480d27907920a8e",
+      "stored_sha256": "1bd67fda4acf693279011dff2fc10b1a2476edafb6fb40584480d27907920a8e"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-1000/recap256.jsonl",
+      "raw_bytes": 81653,
+      "raw_sha256": "7ba65ff1b75414e2d307fef20a0a1de8a9b1f43d4b0baa7a1e8289ea14467892",
+      "stored_sha256": "7ba65ff1b75414e2d307fef20a0a1de8a9b1f43d4b0baa7a1e8289ea14467892"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-1000/tier_a.json",
+      "raw_bytes": 784,
+      "raw_sha256": "eb66561a0c5c1a7d6095bdd8cab0017f35ceec74c21b77a8c881be818c2c2a7f",
+      "stored_sha256": "eb66561a0c5c1a7d6095bdd8cab0017f35ceec74c21b77a8c881be818c2c2a7f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2a-s43-1000/timings-milestone.tsv",
+      "raw_bytes": 12,
+      "raw_sha256": "2055712b4683b135fb8edfa5d69c6a5825f132f3dff4b8ef17ee7218e508fdb1",
+      "stored_sha256": "2055712b4683b135fb8edfa5d69c6a5825f132f3dff4b8ef17ee7218e508fdb1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/collected.json",
+      "bytes": 4743,
+      "sha256": "714d29ece4e43b71903a9b244ee8fbb5d05ef2190f78818de0e68c34834dafd5"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/capeval-caption-stats.json",
+      "raw_bytes": 257,
+      "raw_sha256": "d80b7868e6f5d6b63c4d28b97160cc67d7d2983ef861bc15b28239fd11d448f8",
+      "stored_sha256": "d80b7868e6f5d6b63c4d28b97160cc67d7d2983ef861bc15b28239fd11d448f8"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/capeval-captions.json.gz",
+      "raw_bytes": 1263739,
+      "raw_sha256": "9a8383470a32030636a62449d2f66f292784746a68ad06ecd42f2673d4a1d2e0",
+      "stored_sha256": "6e60489fe43949b0ea9896c6435d736bf6bee968c489fa7e81835b0eb64ad8fb"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/capeval-captions.metadata.json",
+      "raw_bytes": 1278,
+      "raw_sha256": "2d3c73901d38dffa0228c758774c43c79a792661e68aef65b21d33025a1ce732",
+      "stored_sha256": "2d3c73901d38dffa0228c758774c43c79a792661e68aef65b21d33025a1ce732"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/capeval-captions.provenance.json",
+      "raw_bytes": 864,
+      "raw_sha256": "754bd006f5db497d642c4757460afd06c042ae8e0b94a5ff2ad67df52d2b1088",
+      "stored_sha256": "754bd006f5db497d642c4757460afd06c042ae8e0b94a5ff2ad67df52d2b1088"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/checkpoint-sha256.txt",
+      "raw_bytes": 1157,
+      "raw_sha256": "1db188607237049a488c410e2f20ec36ce913fbe44adbb3886a2b763b1fc9727",
+      "stored_sha256": "1db188607237049a488c410e2f20ec36ce913fbe44adbb3886a2b763b1fc9727"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/coco1000.json.gz",
+      "raw_bytes": 355840,
+      "raw_sha256": "f52cf35cf246a60468891fdaf4c9ff23998ed6f594d7db7b237e34c00d8c6748",
+      "stored_sha256": "07fe453167ab77a5361f310393e73054769669f1c6db59f1fc05aadcbfd2ec54"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/env-freeze-97ef3255050b3160.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/env-freeze-9855a73135c218e4.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/env-torch-97ef3255050b3160.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "40103a2a34f78cb8f619a04b3a48f903ea6b8bcfc32574fa79059576be4b69d4",
+      "stored_sha256": "40103a2a34f78cb8f619a04b3a48f903ea6b8bcfc32574fa79059576be4b69d4"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/env-torch-9855a73135c218e4.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "1e7864f64d0967994318a49eeb411ad92cbbaf9f56a4c5ce3e588ce839ca5578",
+      "stored_sha256": "1e7864f64d0967994318a49eeb411ad92cbbaf9f56a4c5ce3e588ce839ca5578"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/recap256.header.json",
+      "raw_bytes": 469,
+      "raw_sha256": "7b74764c6cf17e29ec7b857a230cac9ecb18e48a232900703d7e84c3fd78052d",
+      "stored_sha256": "7b74764c6cf17e29ec7b857a230cac9ecb18e48a232900703d7e84c3fd78052d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/recap256.jsonl",
+      "raw_bytes": 81291,
+      "raw_sha256": "cac8bbd0ddc7b477ebdc5953522d0d3cb8780ca5709f1368edf76fa62bfcb0b6",
+      "stored_sha256": "cac8bbd0ddc7b477ebdc5953522d0d3cb8780ca5709f1368edf76fa62bfcb0b6"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/tier_a.json",
+      "raw_bytes": 3089,
+      "raw_sha256": "81453caabf962e39b75a2f5a57d4d26b4c832cc6e674eac2bf0eefb7bb83aae5",
+      "stored_sha256": "81453caabf962e39b75a2f5a57d4d26b4c832cc6e674eac2bf0eefb7bb83aae5"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/timings-captions.tsv",
+      "raw_bytes": 39,
+      "raw_sha256": "46e089d188697108b0a45859bf1d1b166a9fd9d75d63fae148c33dcd9c92756d",
+      "stored_sha256": "46e089d188697108b0a45859bf1d1b166a9fd9d75d63fae148c33dcd9c92756d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/timings-scores.tsv",
+      "raw_bytes": 25,
+      "raw_sha256": "149bebb79515e6703fcf310fe2a3168302b18bf396752ff6e7da049366941d83",
+      "stored_sha256": "149bebb79515e6703fcf310fe2a3168302b18bf396752ff6e7da049366941d83"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/2026-10-14-p1a-n2-cross-wiring-n2b-s42.json",
+      "raw_bytes": 919,
+      "raw_sha256": "8905f463c4c5bc3e91ca74cc4364af3e1def71dcbf64411f0137c19efa4231bd",
+      "stored_sha256": "8905f463c4c5bc3e91ca74cc4364af3e1def71dcbf64411f0137c19efa4231bd"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5",
+      "stored_sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/metrics.json",
+      "raw_bytes": 7637,
+      "raw_sha256": "01dc7c813f29acc363f3b3fa655a2feedc8591174a4ba7c7f5b08851003f6ef1",
+      "stored_sha256": "01dc7c813f29acc363f3b3fa655a2feedc8591174a4ba7c7f5b08851003f6ef1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/results_summary.json",
+      "raw_bytes": 1043,
+      "raw_sha256": "cdeff00fd61aa2ea79e48d3b10278e44fb840e505d654371ca365b58dba8df14",
+      "stored_sha256": "cdeff00fd61aa2ea79e48d3b10278e44fb840e505d654371ca365b58dba8df14"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-1/verdicts.jsonl",
+      "raw_bytes": 54606,
+      "raw_sha256": "aab8c9bbc2632a4c731b6bf0b99386dc9f3e8b3bf9b09319d2d3e5f033729570",
+      "stored_sha256": "aab8c9bbc2632a4c731b6bf0b99386dc9f3e8b3bf9b09319d2d3e5f033729570"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/2026-10-14-p1a-n2-cross-wiring-n2b-s42.json",
+      "raw_bytes": 923,
+      "raw_sha256": "e8ef967c609c7e850485432b63fa6f707b13993ecef7af343d9ef7abcef682fe",
+      "stored_sha256": "e8ef967c609c7e850485432b63fa6f707b13993ecef7af343d9ef7abcef682fe"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5",
+      "stored_sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/metrics.json",
+      "raw_bytes": 7641,
+      "raw_sha256": "998e8c9da0d152757e29588afb1fb5556b91fdba6ea2edf1740d80fa700e72fc",
+      "stored_sha256": "998e8c9da0d152757e29588afb1fb5556b91fdba6ea2edf1740d80fa700e72fc"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/results_summary.json",
+      "raw_bytes": 1047,
+      "raw_sha256": "a51a98a3950ef02b6bcb41ae4a2e7c2705cb3ccabac00dd4f88dacf6e5f6ce91",
+      "stored_sha256": "a51a98a3950ef02b6bcb41ae4a2e7c2705cb3ccabac00dd4f88dacf6e5f6ce91"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-2/verdicts.jsonl",
+      "raw_bytes": 54592,
+      "raw_sha256": "5200ee1e188a7adee624491c17712135f06348ce047b3e792932f257ca0d480c",
+      "stored_sha256": "5200ee1e188a7adee624491c17712135f06348ce047b3e792932f257ca0d480c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/2026-10-14-p1a-n2-cross-wiring-n2b-s42.json",
+      "raw_bytes": 922,
+      "raw_sha256": "08797d4682ab06e9d6386bfe92a9c4a11d4322e28aaa59909569aa5092fc7fa3",
+      "stored_sha256": "08797d4682ab06e9d6386bfe92a9c4a11d4322e28aaa59909569aa5092fc7fa3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5",
+      "stored_sha256": "6c15278d3ffa7b6f7162f4e6c0d9b6e84231d3076532272bb06341c10421a6f5"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/metrics.json",
+      "raw_bytes": 7640,
+      "raw_sha256": "95897991811e28f0b1e0228bffac7e3b50e257bdf7ba66c7f413a0b39d7417d4",
+      "stored_sha256": "95897991811e28f0b1e0228bffac7e3b50e257bdf7ba66c7f413a0b39d7417d4"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/results_summary.json",
+      "raw_bytes": 1046,
+      "raw_sha256": "d489321ed1925f5fdcaff1e926b8c49fa15b9faa4f0e1643c11b0cbe5dc22475",
+      "stored_sha256": "d489321ed1925f5fdcaff1e926b8c49fa15b9faa4f0e1643c11b0cbe5dc22475"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/judge/pass-3/verdicts.jsonl",
+      "raw_bytes": 54598,
+      "raw_sha256": "72c34908519b54777cf70985c3ffa38e11b3d54f9b5c1dd0850e2d0df834876b",
+      "stored_sha256": "72c34908519b54777cf70985c3ffa38e11b3d54f9b5c1dd0850e2d0df834876b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-500/collected.json",
+      "bytes": 1248,
+      "sha256": "dede04a84802e37657cad214eb436d2d406a519e913e2e7cda0509f2312f084f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-500/checkpoint-sha256.txt",
+      "raw_bytes": 1152,
+      "raw_sha256": "b4869acd6a40f6692f54a861243115bc627394843402a4507926b9b5270c8709",
+      "stored_sha256": "b4869acd6a40f6692f54a861243115bc627394843402a4507926b9b5270c8709"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-500/env-freeze-a3ad0c277f6ee76b.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-500/env-torch-a3ad0c277f6ee76b.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "fc65ef6a50ac7a976ef8f4ec6c2085b094411d14605e2c4a403e9ff4c0dff418",
+      "stored_sha256": "fc65ef6a50ac7a976ef8f4ec6c2085b094411d14605e2c4a403e9ff4c0dff418"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-500/recap256.header.json",
+      "raw_bytes": 470,
+      "raw_sha256": "d63ef9f9df6a8fe0360f8f20736200a6dcdea14ead5c5638f37f78475e65cdb3",
+      "stored_sha256": "d63ef9f9df6a8fe0360f8f20736200a6dcdea14ead5c5638f37f78475e65cdb3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-500/recap256.jsonl",
+      "raw_bytes": 81201,
+      "raw_sha256": "22edbd7c31f3a90e6b129ac171555ba3a65e5f201c2958bd2e66c61876a60b96",
+      "stored_sha256": "22edbd7c31f3a90e6b129ac171555ba3a65e5f201c2958bd2e66c61876a60b96"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-500/tier_a.json",
+      "raw_bytes": 780,
+      "raw_sha256": "c5910e428cbc0f48dc9ddeed0c0de3da8f1efc4b30ed5c4d387dfc79aa2a7af2",
+      "stored_sha256": "c5910e428cbc0f48dc9ddeed0c0de3da8f1efc4b30ed5c4d387dfc79aa2a7af2"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-500/timings-milestone.tsv",
+      "raw_bytes": 13,
+      "raw_sha256": "1d1fd67242b37af2c8767c69bc0cd6cd72cd8aba6e8311020c52ff982ddd4623",
+      "stored_sha256": "1d1fd67242b37af2c8767c69bc0cd6cd72cd8aba6e8311020c52ff982ddd4623"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-1000/collected.json",
+      "bytes": 1249,
+      "sha256": "121b9e83732640dab9f565b1d6f8b9700cd4bf73c49644e2ac30d9c3c0e486ea"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-1000/checkpoint-sha256.txt",
+      "raw_bytes": 1157,
+      "raw_sha256": "5dd1898a61657f39442c75e986d6dd62f480098f9fc01450a79345ef78900141",
+      "stored_sha256": "5dd1898a61657f39442c75e986d6dd62f480098f9fc01450a79345ef78900141"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-1000/env-freeze-73d358a1705a4f70.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-1000/env-torch-73d358a1705a4f70.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "1979fa9696215b59d7c69ee303c055cad8fb9cae66f81a008d56d643fb5f84f1",
+      "stored_sha256": "1979fa9696215b59d7c69ee303c055cad8fb9cae66f81a008d56d643fb5f84f1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-1000/recap256.header.json",
+      "raw_bytes": 471,
+      "raw_sha256": "651f68233135ba117b5b1c92957baff16d826e2795c26ccdce48a3e69678f599",
+      "stored_sha256": "651f68233135ba117b5b1c92957baff16d826e2795c26ccdce48a3e69678f599"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-1000/recap256.jsonl",
+      "raw_bytes": 81316,
+      "raw_sha256": "eaee5ba39f873d45e4cf036df0c513e9eaa0d47a349af439632eb411542aee44",
+      "stored_sha256": "eaee5ba39f873d45e4cf036df0c513e9eaa0d47a349af439632eb411542aee44"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-1000/tier_a.json",
+      "raw_bytes": 784,
+      "raw_sha256": "a66de70f3078b48b5aac819ae019a1aaf7abf25f9b6e16887e64d88b44d78e6a",
+      "stored_sha256": "a66de70f3078b48b5aac819ae019a1aaf7abf25f9b6e16887e64d88b44d78e6a"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42-1000/timings-milestone.tsv",
+      "raw_bytes": 13,
+      "raw_sha256": "82da2d53d7f8ee34aed2d715131f5e031819769977893d89db0f9c73cf224241",
+      "stored_sha256": "82da2d53d7f8ee34aed2d715131f5e031819769977893d89db0f9c73cf224241"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/collected.json",
+      "bytes": 4743,
+      "sha256": "16cfc55f2dfc87504d70b3bc447334fc6bd84d6ae383eabcf8c459478dc70e02"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/capeval-caption-stats.json",
+      "raw_bytes": 257,
+      "raw_sha256": "2dd24deb3b12090f96ffdc98b0eeac718f58c39d082a2e1a2b6362b2db255f7c",
+      "stored_sha256": "2dd24deb3b12090f96ffdc98b0eeac718f58c39d082a2e1a2b6362b2db255f7c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/capeval-captions.json.gz",
+      "raw_bytes": 1218596,
+      "raw_sha256": "857139aafc97a96d88a58fef8d50c8cdc113a67529a913f06288d22198a86e50",
+      "stored_sha256": "9ea7bfc62371176c099279fba07bdfcdc67d1a7294b9139223775f4105ecd492"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/capeval-captions.metadata.json",
+      "raw_bytes": 1278,
+      "raw_sha256": "049bc5307755d95b392372dd6d672eecc36102684e5ae03953d7b4925a1071ad",
+      "stored_sha256": "049bc5307755d95b392372dd6d672eecc36102684e5ae03953d7b4925a1071ad"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/capeval-captions.provenance.json",
+      "raw_bytes": 864,
+      "raw_sha256": "e42de244f35bb5c6e9d0976b6684ffb85eb2e10e8e56b48bf7c6b331c7834d8e",
+      "stored_sha256": "e42de244f35bb5c6e9d0976b6684ffb85eb2e10e8e56b48bf7c6b331c7834d8e"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/checkpoint-sha256.txt",
+      "raw_bytes": 1157,
+      "raw_sha256": "d0344e34960210c14203ef9e40b9cacf49ee77cdb96edd54f2af00ace42587dc",
+      "stored_sha256": "d0344e34960210c14203ef9e40b9cacf49ee77cdb96edd54f2af00ace42587dc"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/coco1000.json.gz",
+      "raw_bytes": 355017,
+      "raw_sha256": "59405c235555c9ffab0de8ab1e179f805c9bb408180a37e6d70e224769b7c46f",
+      "stored_sha256": "bae89151b7acca28c5d3395b1d1ebb410ea1d300cd3cf110c32b562c59f50bae"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/env-freeze-8a83d57e15d27adc.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/env-freeze-eea00a88bd8c1609.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/env-torch-8a83d57e15d27adc.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "d0d968e989ca1a55ec1d7b2d264cc995d97521da13315c0478eaf4ce0ec6a16b",
+      "stored_sha256": "d0d968e989ca1a55ec1d7b2d264cc995d97521da13315c0478eaf4ce0ec6a16b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/env-torch-eea00a88bd8c1609.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "1e7864f64d0967994318a49eeb411ad92cbbaf9f56a4c5ce3e588ce839ca5578",
+      "stored_sha256": "1e7864f64d0967994318a49eeb411ad92cbbaf9f56a4c5ce3e588ce839ca5578"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/recap256.header.json",
+      "raw_bytes": 471,
+      "raw_sha256": "dc9208ddef3378cd45633a1dd0b9aa134a91083f1884790ba4ff459161f6c379",
+      "stored_sha256": "dc9208ddef3378cd45633a1dd0b9aa134a91083f1884790ba4ff459161f6c379"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/recap256.jsonl",
+      "raw_bytes": 81390,
+      "raw_sha256": "28a1ae9972fec63ce3988e11b00faed50a4443d72a381a330b69d9d9f2aa583d",
+      "stored_sha256": "28a1ae9972fec63ce3988e11b00faed50a4443d72a381a330b69d9d9f2aa583d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/tier_a.json",
+      "raw_bytes": 3084,
+      "raw_sha256": "b610b31a540e1cbbc7ce550549d0b467549e4bd78e1847007c41f1d302d867d7",
+      "stored_sha256": "b610b31a540e1cbbc7ce550549d0b467549e4bd78e1847007c41f1d302d867d7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/timings-captions.tsv",
+      "raw_bytes": 39,
+      "raw_sha256": "aad1baae6ad43c2b97a78947e5bd90fe4cea6162a720b46f5001fa597c21079b",
+      "stored_sha256": "aad1baae6ad43c2b97a78947e5bd90fe4cea6162a720b46f5001fa597c21079b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/timings-scores.tsv",
+      "raw_bytes": 25,
+      "raw_sha256": "914d2ad4e6620b206b31f985fb3bb9e4550d8ed474c45487a3ad9aeddeae36e7",
+      "stored_sha256": "914d2ad4e6620b206b31f985fb3bb9e4550d8ed474c45487a3ad9aeddeae36e7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-1/2026-10-14-p1a-n2-cross-wiring-n2b-s43.json",
+      "raw_bytes": 923,
+      "raw_sha256": "b188d721c5be49de8c44f5a1bb1c60e0d6d92f8ce2fba1e13a9774768c21c8ee",
+      "stored_sha256": "b188d721c5be49de8c44f5a1bb1c60e0d6d92f8ce2fba1e13a9774768c21c8ee"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-1/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1",
+      "stored_sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-1/metrics.json",
+      "raw_bytes": 7641,
+      "raw_sha256": "fb7e0b90720485c4e587a7afe3e5a44b62635ac275eb3e047b1cead93939533b",
+      "stored_sha256": "fb7e0b90720485c4e587a7afe3e5a44b62635ac275eb3e047b1cead93939533b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-1/results_summary.json",
+      "raw_bytes": 1047,
+      "raw_sha256": "5b817ca2555b41097879f074c294d9c6b40d65d3782155cc48868b2776a6c6cf",
+      "stored_sha256": "5b817ca2555b41097879f074c294d9c6b40d65d3782155cc48868b2776a6c6cf"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-1/verdicts.jsonl",
+      "raw_bytes": 54605,
+      "raw_sha256": "7d2d950ca3850d0bb0b9563bb4ce9a2f97861fb677592dfe2b941cb2004e3765",
+      "stored_sha256": "7d2d950ca3850d0bb0b9563bb4ce9a2f97861fb677592dfe2b941cb2004e3765"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-2/2026-10-14-p1a-n2-cross-wiring-n2b-s43.json",
+      "raw_bytes": 923,
+      "raw_sha256": "2399e2e051a59539134b60487a0a53e44e01ddccca406f61cb3924abf2f81861",
+      "stored_sha256": "2399e2e051a59539134b60487a0a53e44e01ddccca406f61cb3924abf2f81861"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-2/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1",
+      "stored_sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-2/metrics.json",
+      "raw_bytes": 7641,
+      "raw_sha256": "5b72e778459e173fd9986889f0177d04e9289627ce45319e1f75291556ff4015",
+      "stored_sha256": "5b72e778459e173fd9986889f0177d04e9289627ce45319e1f75291556ff4015"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-2/results_summary.json",
+      "raw_bytes": 1047,
+      "raw_sha256": "d6c9ceb665f42dbc0dc99868028919f6adb944ede1871b293ddcc7a1b29cb558",
+      "stored_sha256": "d6c9ceb665f42dbc0dc99868028919f6adb944ede1871b293ddcc7a1b29cb558"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-2/verdicts.jsonl",
+      "raw_bytes": 54606,
+      "raw_sha256": "4bf11fcd41890e0745dfb780592f6dafaac0e043282487aecbcdfa041b477dc1",
+      "stored_sha256": "4bf11fcd41890e0745dfb780592f6dafaac0e043282487aecbcdfa041b477dc1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-3/2026-10-14-p1a-n2-cross-wiring-n2b-s43.json",
+      "raw_bytes": 920,
+      "raw_sha256": "fa037a5e99fd0ab36f7678228c9ffe8f9a6c77c74f82a31a00284a731a63f88a",
+      "stored_sha256": "fa037a5e99fd0ab36f7678228c9ffe8f9a6c77c74f82a31a00284a731a63f88a"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-3/judge_metadata.json",
+      "raw_bytes": 677,
+      "raw_sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1",
+      "stored_sha256": "f8420439f3f654af4220779e46e84012f65aae8bf11a326c7a9ed804b72953a1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-3/metrics.json",
+      "raw_bytes": 7638,
+      "raw_sha256": "135050477fd79be3c192e579cff36d82f4b886b2bd1350d79bc4ac0c1270c6c7",
+      "stored_sha256": "135050477fd79be3c192e579cff36d82f4b886b2bd1350d79bc4ac0c1270c6c7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-3/results_summary.json",
+      "raw_bytes": 1044,
+      "raw_sha256": "26a469e4c48477875e0e4cc476c21ab875d1fc041b5666596d11d3f93292e34a",
+      "stored_sha256": "26a469e4c48477875e0e4cc476c21ab875d1fc041b5666596d11d3f93292e34a"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43/judge/pass-3/verdicts.jsonl",
+      "raw_bytes": 54611,
+      "raw_sha256": "b2cee82388c0efaa90d0c7e160e98579b8698a49fac57ada08557097c8be4e23",
+      "stored_sha256": "b2cee82388c0efaa90d0c7e160e98579b8698a49fac57ada08557097c8be4e23"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-500/collected.json",
+      "bytes": 1248,
+      "sha256": "2d94776f9ac6c52568e9774e506ce4c412c8fe9363b53b2df2fd34e6954406f7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-500/checkpoint-sha256.txt",
+      "raw_bytes": 1152,
+      "raw_sha256": "655971a462f1f7009337683cd340e5a00813252c69d47e4448f91bcac4be5c00",
+      "stored_sha256": "655971a462f1f7009337683cd340e5a00813252c69d47e4448f91bcac4be5c00"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-500/env-freeze-dd882f86aa98c6bb.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-500/env-torch-dd882f86aa98c6bb.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "42f88fbf98c0d553803b0e48388bbba96ee20f0afc7044f04a22c21bab5fafe3",
+      "stored_sha256": "42f88fbf98c0d553803b0e48388bbba96ee20f0afc7044f04a22c21bab5fafe3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-500/recap256.header.json",
+      "raw_bytes": 470,
+      "raw_sha256": "6bc56ae9c910ff0d080030ace2455718e33225d895716024563c9fc30d0843d2",
+      "stored_sha256": "6bc56ae9c910ff0d080030ace2455718e33225d895716024563c9fc30d0843d2"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-500/recap256.jsonl",
+      "raw_bytes": 81337,
+      "raw_sha256": "c73e28022601b4399a74207b426e308d9c611bc8fd72898cc97a4ab05ef6e292",
+      "stored_sha256": "c73e28022601b4399a74207b426e308d9c611bc8fd72898cc97a4ab05ef6e292"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-500/tier_a.json",
+      "raw_bytes": 783,
+      "raw_sha256": "f7a5507154de163e2783890239e20f8c53cb92c4ef1be1394d09f058d7d2c352",
+      "stored_sha256": "f7a5507154de163e2783890239e20f8c53cb92c4ef1be1394d09f058d7d2c352"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-500/timings-milestone.tsv",
+      "raw_bytes": 13,
+      "raw_sha256": "063fc819a40c0acabbd94bc891d5828c2300ea8f285d278131c37f95473d2ced",
+      "stored_sha256": "063fc819a40c0acabbd94bc891d5828c2300ea8f285d278131c37f95473d2ced"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/collected.json",
+      "bytes": 1249,
+      "sha256": "9b7e5f6878f92d08f5072bb3c204a1eb85d100f3df3cc869b196832b344ebf18"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/checkpoint-sha256.txt",
+      "raw_bytes": 1157,
+      "raw_sha256": "91872bc803c84e7a66ce51c116cec20e2cb8b8ae735819b49fd748a51352f7a1",
+      "stored_sha256": "91872bc803c84e7a66ce51c116cec20e2cb8b8ae735819b49fd748a51352f7a1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/env-freeze-0d75bf1da31fd149.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/env-torch-0d75bf1da31fd149.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "1979fa9696215b59d7c69ee303c055cad8fb9cae66f81a008d56d643fb5f84f1",
+      "stored_sha256": "1979fa9696215b59d7c69ee303c055cad8fb9cae66f81a008d56d643fb5f84f1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/recap256.header.json",
+      "raw_bytes": 470,
+      "raw_sha256": "d553df1ab39bc9c2af62712486105f236b7fe51d9ac6f97b1c48e8fd9d2287f4",
+      "stored_sha256": "d553df1ab39bc9c2af62712486105f236b7fe51d9ac6f97b1c48e8fd9d2287f4"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/recap256.jsonl",
+      "raw_bytes": 81302,
+      "raw_sha256": "2a0c64bb230420d82e1a86049b53548e4620489efbc0c0ea6e7d26c33ef921da",
+      "stored_sha256": "2a0c64bb230420d82e1a86049b53548e4620489efbc0c0ea6e7d26c33ef921da"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/tier_a.json",
+      "raw_bytes": 782,
+      "raw_sha256": "33ef8e6209cd7f38a1ce32eb0ffa59e9b5c14955a00bbf0bc13e6a1d8600a117",
+      "stored_sha256": "33ef8e6209cd7f38a1ce32eb0ffa59e9b5c14955a00bbf0bc13e6a1d8600a117"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-51/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s43-1000/timings-milestone.tsv",
+      "raw_bytes": 13,
+      "raw_sha256": "559dddfc2d6ac21fe407d22d300332e83e5976da4514a1a106d5f2f179361fdc",
+      "stored_sha256": "559dddfc2d6ac21fe407d22d300332e83e5976da4514a1a106d5f2f179361fdc"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/collected.json",
+      "bytes": 3592,
+      "sha256": "363600344f9d4ce18516b1fc4ed3e6d3b29f9e54dd97774c93ea9874579d9880"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/capeval-caption-stats.json",
+      "raw_bytes": 268,
+      "raw_sha256": "635a0cfede892f03ebef2eff5d046dd3b0a76cf4fbb496f72a5d8c98392b87a1",
+      "stored_sha256": "635a0cfede892f03ebef2eff5d046dd3b0a76cf4fbb496f72a5d8c98392b87a1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/capeval-captions.metadata.json",
+      "raw_bytes": 1276,
+      "raw_sha256": "a2502cf594c69fa7432f1e8f859375ca05257e72e367f8f4f4b6a0b9a766a586",
+      "stored_sha256": "a2502cf594c69fa7432f1e8f859375ca05257e72e367f8f4f4b6a0b9a766a586"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/coco1000.json.gz",
+      "raw_bytes": 355165,
+      "raw_sha256": "d555d2776673b67612201c3f76a8ea08a3393c71a94b96b42a3c8e3725178667",
+      "stored_sha256": "21e270943ee7598f128624951e15e5e3f00511eb33e037cbd0ef56d7364fb6ab"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/recap256.header.json",
+      "raw_bytes": 479,
+      "raw_sha256": "93fc985ced1b0844f77f275de80603b21c039630a36193bc0ea3d06192cbb9e3",
+      "stored_sha256": "93fc985ced1b0844f77f275de80603b21c039630a36193bc0ea3d06192cbb9e3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/recap256.jsonl",
+      "raw_bytes": 101182,
+      "raw_sha256": "3cca55ba7b29b1f6e578366c648e91038dd20b4a34a870de86840deef1e9e228",
+      "stored_sha256": "3cca55ba7b29b1f6e578366c648e91038dd20b4a34a870de86840deef1e9e228"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/tier_a.json",
+      "raw_bytes": 3242,
+      "raw_sha256": "1e5d5e598d58fb110b3316c18a6169b7a505ec9cb855d878adeed59d461c90e0",
+      "stored_sha256": "1e5d5e598d58fb110b3316c18a6169b7a505ec9cb855d878adeed59d461c90e0"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-n-dist-s42.json",
+      "raw_bytes": 923,
+      "raw_sha256": "14e42d7aee0fa6777d0da05d84c90a71ba21cf6947b9eb5b4647bbc458a499ab",
+      "stored_sha256": "14e42d7aee0fa6777d0da05d84c90a71ba21cf6947b9eb5b4647bbc458a499ab"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-1/judge_metadata.json",
+      "raw_bytes": 674,
+      "raw_sha256": "c00fd8939ad07a0b30e33205f0d256a973ac67c3f2450de6541b44a81d971068",
+      "stored_sha256": "c00fd8939ad07a0b30e33205f0d256a973ac67c3f2450de6541b44a81d971068"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-1/metrics.json",
+      "raw_bytes": 7647,
+      "raw_sha256": "b486fc4870539c29f526e1298dc32257e2f07f6dac622edd1facd1c16ba4021c",
+      "stored_sha256": "b486fc4870539c29f526e1298dc32257e2f07f6dac622edd1facd1c16ba4021c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-1/results_summary.json",
+      "raw_bytes": 1053,
+      "raw_sha256": "a09d0342dae5931ba6db0e6869d75e54d16a57884c364ce677074d225f0697a6",
+      "stored_sha256": "a09d0342dae5931ba6db0e6869d75e54d16a57884c364ce677074d225f0697a6"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-1/verdicts.jsonl",
+      "raw_bytes": 54619,
+      "raw_sha256": "dac94872b5e3231dc7ba88331a2f166d1d1c37a861c1076e2450b705c1f7ef21",
+      "stored_sha256": "dac94872b5e3231dc7ba88331a2f166d1d1c37a861c1076e2450b705c1f7ef21"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-2/2026-10-14-p1a-e11-factorial-0p6b-n-dist-s42.json",
+      "raw_bytes": 922,
+      "raw_sha256": "e38a69f1a0cf4b212e5e980504659bb748d490fc53bd5b97b60aee34af74876b",
+      "stored_sha256": "e38a69f1a0cf4b212e5e980504659bb748d490fc53bd5b97b60aee34af74876b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-2/judge_metadata.json",
+      "raw_bytes": 674,
+      "raw_sha256": "c00fd8939ad07a0b30e33205f0d256a973ac67c3f2450de6541b44a81d971068",
+      "stored_sha256": "c00fd8939ad07a0b30e33205f0d256a973ac67c3f2450de6541b44a81d971068"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-2/metrics.json",
+      "raw_bytes": 7646,
+      "raw_sha256": "b46dba6920d3144169d5a97dcddb6fcfe7eea347daaded9026aca17f9bd7adba",
+      "stored_sha256": "b46dba6920d3144169d5a97dcddb6fcfe7eea347daaded9026aca17f9bd7adba"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-2/results_summary.json",
+      "raw_bytes": 1052,
+      "raw_sha256": "c04155659ed3e7ec5d5ce426607803511cd7c1ef0ee9036ef8500503f881bb48",
+      "stored_sha256": "c04155659ed3e7ec5d5ce426607803511cd7c1ef0ee9036ef8500503f881bb48"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-2/verdicts.jsonl",
+      "raw_bytes": 54616,
+      "raw_sha256": "0e2fe30030d351b9942862267e3438cb3761e79874c0e38e2268fd0ace2a278d",
+      "stored_sha256": "0e2fe30030d351b9942862267e3438cb3761e79874c0e38e2268fd0ace2a278d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-3/2026-10-14-p1a-e11-factorial-0p6b-n-dist-s42.json",
+      "raw_bytes": 923,
+      "raw_sha256": "bc0bee0cb5bef8e08ae5e7dd78af30782006eb6eff360665b5886b4bf6d974d7",
+      "stored_sha256": "bc0bee0cb5bef8e08ae5e7dd78af30782006eb6eff360665b5886b4bf6d974d7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-3/judge_metadata.json",
+      "raw_bytes": 674,
+      "raw_sha256": "c00fd8939ad07a0b30e33205f0d256a973ac67c3f2450de6541b44a81d971068",
+      "stored_sha256": "c00fd8939ad07a0b30e33205f0d256a973ac67c3f2450de6541b44a81d971068"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-3/metrics.json",
+      "raw_bytes": 7648,
+      "raw_sha256": "be55ffd3ddd774df6dc2f0f40035cfb879272fcdef24f04aabcd3313c4ed2795",
+      "stored_sha256": "be55ffd3ddd774df6dc2f0f40035cfb879272fcdef24f04aabcd3313c4ed2795"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-3/results_summary.json",
+      "raw_bytes": 1053,
+      "raw_sha256": "bc8dae82f46639bc88f6f64b6e24dc54376bb921f59021bcf3757b9d48534fce",
+      "stored_sha256": "bc8dae82f46639bc88f6f64b6e24dc54376bb921f59021bcf3757b9d48534fce"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-3/verdicts.jsonl",
+      "raw_bytes": 54615,
+      "raw_sha256": "6c3fe4e9abc29a2e04850a1f373525f34175479449dbc6108b86645f23326a21",
+      "stored_sha256": "6c3fe4e9abc29a2e04850a1f373525f34175479449dbc6108b86645f23326a21"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/collected.json",
+      "bytes": 6507,
+      "sha256": "05f0189434b13eb7341a785c3f69620bbaa5725fa4147e50680d23086906ce6c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/capeval-caption-stats.json",
+      "raw_bytes": 257,
+      "raw_sha256": "5b25538966acd26805b8f20fac0bf0780de99985936bbf640790705fb0c84555",
+      "stored_sha256": "5b25538966acd26805b8f20fac0bf0780de99985936bbf640790705fb0c84555"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/capeval-captions.json.gz",
+      "raw_bytes": 1221196,
+      "raw_sha256": "e3070a3abb7db0114729dd25370d250fa0c62ad6126017f0a8a90ab502851d7b",
+      "stored_sha256": "1f0b388291015a874476d5f20f7f45e34ae59fde4378682ba1a3b3987aedfb74"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/capeval-captions.metadata.json",
+      "raw_bytes": 1276,
+      "raw_sha256": "88d863767dd0f80bb247eaa32a8bba534b9dcfc1a3d9d6126d8b4c5638ad4b29",
+      "stored_sha256": "88d863767dd0f80bb247eaa32a8bba534b9dcfc1a3d9d6126d8b4c5638ad4b29"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/capeval-captions.provenance.json",
+      "raw_bytes": 931,
+      "raw_sha256": "2e5ef5162307aaf52b6cad8770ae6cb3165f8702f7f2e3c3e00df49286769a34",
+      "stored_sha256": "2e5ef5162307aaf52b6cad8770ae6cb3165f8702f7f2e3c3e00df49286769a34"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/checkpoint-sha256.txt",
+      "raw_bytes": 1322,
+      "raw_sha256": "2ab09f77d9cb3926eb5ed55455da68b69ae78d8dda0fdfe15b998036cc136131",
+      "stored_sha256": "2ab09f77d9cb3926eb5ed55455da68b69ae78d8dda0fdfe15b998036cc136131"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/coco1000.json.gz",
+      "raw_bytes": 355131,
+      "raw_sha256": "4b9ad914c6eaf3b419758bc2741ca8a978f11c667640c11cab795d5b403b6cbf",
+      "stored_sha256": "ca797b591182e7a94d1606a435aeaaf9051025dbc2e572df1844e45d6f61fe8d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/env-freeze-33cbfb03fbdb461a.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/env-freeze-7431a1e520225885.txt",
+      "raw_bytes": 3787,
+      "raw_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/env-torch-33cbfb03fbdb461a.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "7ac652149536494ebbf3c517898d2a569052ca756b8c0bd3d2c6ead589818529",
+      "stored_sha256": "7ac652149536494ebbf3c517898d2a569052ca756b8c0bd3d2c6ead589818529"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/env-torch-7431a1e520225885.txt",
+      "raw_bytes": 206,
+      "raw_sha256": "7ac652149536494ebbf3c517898d2a569052ca756b8c0bd3d2c6ead589818529",
+      "stored_sha256": "7ac652149536494ebbf3c517898d2a569052ca756b8c0bd3d2c6ead589818529"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/recap256.header.json",
+      "raw_bytes": 479,
+      "raw_sha256": "f998c2212a9c097476d064c5e480bb2aa2a048c650eb58e181a794934ad67c92",
+      "stored_sha256": "f998c2212a9c097476d064c5e480bb2aa2a048c650eb58e181a794934ad67c92"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/recap256.jsonl",
+      "raw_bytes": 101177,
+      "raw_sha256": "cab29e7895ee4ae5921a6763354fa618173470ae8838b2ad1dd2a37d29a92816",
+      "stored_sha256": "cab29e7895ee4ae5921a6763354fa618173470ae8838b2ad1dd2a37d29a92816"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/tier_a.json",
+      "raw_bytes": 3243,
+      "raw_sha256": "a5ad78d97e533e0f0c3184828a4525baac2dde369fc5cd1b3a5e9638ec390b7e",
+      "stored_sha256": "a5ad78d97e533e0f0c3184828a4525baac2dde369fc5cd1b3a5e9638ec390b7e"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/timings-captions.tsv",
+      "raw_bytes": 39,
+      "raw_sha256": "416eead0a13df03cf3c43c4f3dbed76957bb034fe7daa885d8b16ab54638daa2",
+      "stored_sha256": "416eead0a13df03cf3c43c4f3dbed76957bb034fe7daa885d8b16ab54638daa2"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/timings-scores.tsv",
+      "raw_bytes": 26,
+      "raw_sha256": "29b4e0714bf6d95ee914bc42503552e7399879a71dfa1bdca84beafd9471002a",
+      "stored_sha256": "29b4e0714bf6d95ee914bc42503552e7399879a71dfa1bdca84beafd9471002a"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-n-dist-s43.json",
+      "raw_bytes": 921,
+      "raw_sha256": "715e117ca8ca0a23fde09a73bb8563a85d9b65d3a166ff4dfd2942bbe1920574",
+      "stored_sha256": "715e117ca8ca0a23fde09a73bb8563a85d9b65d3a166ff4dfd2942bbe1920574"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/judge_metadata.json",
+      "raw_bytes": 674,
+      "raw_sha256": "ead4621396443a8aef1a9451b9312ef0ca35260ff5dce4382feabc0963e1ff1d",
+      "stored_sha256": "ead4621396443a8aef1a9451b9312ef0ca35260ff5dce4382feabc0963e1ff1d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/metrics.json",
+      "raw_bytes": 7643,
+      "raw_sha256": "22f9eda69206aa50ae9b1b9444fe97a50111da495f81fb1df6367f2024f22aea",
+      "stored_sha256": "22f9eda69206aa50ae9b1b9444fe97a50111da495f81fb1df6367f2024f22aea"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/per_category.csv",
+      "raw_bytes": 428,
+      "raw_sha256": "f332c4d6d3fe96ae9c5c35c27a658c0b5452946e935b976b2e37d62cd26bf2c2",
+      "stored_sha256": "f332c4d6d3fe96ae9c5c35c27a658c0b5452946e935b976b2e37d62cd26bf2c2"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/per_tag.csv",
+      "raw_bytes": 4980,
+      "raw_sha256": "df927e606a2633c351f02f4e620c57f59d328dc589ed027b4fb3e70a67581454",
+      "stored_sha256": "df927e606a2633c351f02f4e620c57f59d328dc589ed027b4fb3e70a67581454"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/report.md",
+      "raw_bytes": 925,
+      "raw_sha256": "661f32c9845343f83acaf6ffcf75c6bac541c1552eaa4cdabc099b4a15518fd5",
+      "stored_sha256": "661f32c9845343f83acaf6ffcf75c6bac541c1552eaa4cdabc099b4a15518fd5"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/results_summary.json",
+      "raw_bytes": 1051,
+      "raw_sha256": "a07aca120b6906895f8dbad935e34cdffd77c66260326ef1adb63d73c9ba6e91",
+      "stored_sha256": "a07aca120b6906895f8dbad935e34cdffd77c66260326ef1adb63d73c9ba6e91"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/summary.csv",
+      "raw_bytes": 95,
+      "raw_sha256": "fcfb346622815b2fb8ec52db8a3130ec786d1b9a8c5860eb9329c662bdc6ad5b",
+      "stored_sha256": "fcfb346622815b2fb8ec52db8a3130ec786d1b9a8c5860eb9329c662bdc6ad5b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/verdicts.jsonl",
+      "raw_bytes": 54616,
+      "raw_sha256": "682ebf79a7673f6c3560501949bd1cacccbe8e0c3fe143c74d242d8c7a32967a",
+      "stored_sha256": "682ebf79a7673f6c3560501949bd1cacccbe8e0c3fe143c74d242d8c7a32967a"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/2026-10-14-p1a-e11-factorial-0p6b-n-dist-s43.json",
+      "raw_bytes": 922,
+      "raw_sha256": "43865508e9ec68bd19035b191f7bc1df28913f1395905d046c021d44eb81d1b7",
+      "stored_sha256": "43865508e9ec68bd19035b191f7bc1df28913f1395905d046c021d44eb81d1b7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/judge_metadata.json",
+      "raw_bytes": 674,
+      "raw_sha256": "ead4621396443a8aef1a9451b9312ef0ca35260ff5dce4382feabc0963e1ff1d",
+      "stored_sha256": "ead4621396443a8aef1a9451b9312ef0ca35260ff5dce4382feabc0963e1ff1d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/metrics.json",
+      "raw_bytes": 7644,
+      "raw_sha256": "46bad804e8d2790beae08d944041a089598d5158d4f77eaf43e75d37880dc252",
+      "stored_sha256": "46bad804e8d2790beae08d944041a089598d5158d4f77eaf43e75d37880dc252"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/per_category.csv",
+      "raw_bytes": 428,
+      "raw_sha256": "71d45ba27c545847ee3bc05b158a39784ea1f8d349027ed4b2fd002e440f7bb9",
+      "stored_sha256": "71d45ba27c545847ee3bc05b158a39784ea1f8d349027ed4b2fd002e440f7bb9"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/per_tag.csv",
+      "raw_bytes": 4980,
+      "raw_sha256": "f0369c4127e4c40f00bf515e1341c770b24d16e503525846a91d5d3e320140b2",
+      "stored_sha256": "f0369c4127e4c40f00bf515e1341c770b24d16e503525846a91d5d3e320140b2"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/report.md",
+      "raw_bytes": 926,
+      "raw_sha256": "d5fed44b28ded115a6ec52228e63cc12dd478e55dfbb8931704eae8e4ba5c3a2",
+      "stored_sha256": "d5fed44b28ded115a6ec52228e63cc12dd478e55dfbb8931704eae8e4ba5c3a2"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/results_summary.json",
+      "raw_bytes": 1052,
+      "raw_sha256": "c42c0e336c00a460ac7a2a6276f6edb5648c5ecddaf1dd0f4359d475b3e7d93b",
+      "stored_sha256": "c42c0e336c00a460ac7a2a6276f6edb5648c5ecddaf1dd0f4359d475b3e7d93b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/summary.csv",
+      "raw_bytes": 96,
+      "raw_sha256": "6c6a7bb3acfea020f3d90cf0e1f1c3f750077ab52403f2d5e73676eed668a23d",
+      "stored_sha256": "6c6a7bb3acfea020f3d90cf0e1f1c3f750077ab52403f2d5e73676eed668a23d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/verdicts.jsonl",
+      "raw_bytes": 54616,
+      "raw_sha256": "ee7dd1ca113f775e7f3be61b2f86f46583db0938770c13c6191feb419493c2ed",
+      "stored_sha256": "ee7dd1ca113f775e7f3be61b2f86f46583db0938770c13c6191feb419493c2ed"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/2026-10-14-p1a-e11-factorial-0p6b-n-dist-s43.json",
+      "raw_bytes": 922,
+      "raw_sha256": "1da946efa8d35d6ca12aea1b5032a03a0b6f4880f76d78904a45532254c2b375",
+      "stored_sha256": "1da946efa8d35d6ca12aea1b5032a03a0b6f4880f76d78904a45532254c2b375"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/judge_metadata.json",
+      "raw_bytes": 674,
+      "raw_sha256": "ead4621396443a8aef1a9451b9312ef0ca35260ff5dce4382feabc0963e1ff1d",
+      "stored_sha256": "ead4621396443a8aef1a9451b9312ef0ca35260ff5dce4382feabc0963e1ff1d"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/metrics.json",
+      "raw_bytes": 7644,
+      "raw_sha256": "2818e97d929aa0667dd8540f2f8ab20cf645f2c834603f78dbe8f44cefb14747",
+      "stored_sha256": "2818e97d929aa0667dd8540f2f8ab20cf645f2c834603f78dbe8f44cefb14747"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/per_category.csv",
+      "raw_bytes": 428,
+      "raw_sha256": "0faba194573a7cb4672e527cdcedfab30fb09d3ecd9addd6fadfe9ec6d0b585f",
+      "stored_sha256": "0faba194573a7cb4672e527cdcedfab30fb09d3ecd9addd6fadfe9ec6d0b585f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/per_tag.csv",
+      "raw_bytes": 4980,
+      "raw_sha256": "aaef6670e82c6f6f619e31d7a660a353eed5cbd75350c00095061e2c8f3b16a4",
+      "stored_sha256": "aaef6670e82c6f6f619e31d7a660a353eed5cbd75350c00095061e2c8f3b16a4"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/report.md",
+      "raw_bytes": 926,
+      "raw_sha256": "ef36d84018c213a7631aaff9a4ab1a348fac3d1d4f7538b5ec11a5c9ab05ce58",
+      "stored_sha256": "ef36d84018c213a7631aaff9a4ab1a348fac3d1d4f7538b5ec11a5c9ab05ce58"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/results_summary.json",
+      "raw_bytes": 1052,
+      "raw_sha256": "d49d89105afa3f126f7e5b223486ae4d49c8672dd7910687eb9dab06e5cc8f6f",
+      "stored_sha256": "d49d89105afa3f126f7e5b223486ae4d49c8672dd7910687eb9dab06e5cc8f6f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/summary.csv",
+      "raw_bytes": 96,
+      "raw_sha256": "83dee3a612afdc5db98a5f7b2b38f90930e92db59ecc2ddbde907712fcfd75f6",
+      "stored_sha256": "83dee3a612afdc5db98a5f7b2b38f90930e92db59ecc2ddbde907712fcfd75f6"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/verdicts.jsonl",
+      "raw_bytes": 54622,
+      "raw_sha256": "7ae67c53a423145e0ddb17e372ca9a144c9a6ff3ed4ccba59fca937e6ee55bfc",
+      "stored_sha256": "7ae67c53a423145e0ddb17e372ca9a144c9a6ff3ed4ccba59fca937e6ee55bfc"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/collected.json",
+      "bytes": 3587,
+      "sha256": "5a166c34c0062a97e646d87a1f2c21d224c8dff9827c03cd002ca4ca85c890db"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/capeval-caption-stats.json",
+      "raw_bytes": 257,
+      "raw_sha256": "bab109e8ca90b5883c76aec990852261beb4e0402ca194811f18cc0b65b7b3be",
+      "stored_sha256": "bab109e8ca90b5883c76aec990852261beb4e0402ca194811f18cc0b65b7b3be"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/capeval-captions.metadata.json",
+      "raw_bytes": 1264,
+      "raw_sha256": "666836f262611a2ae6897ea227f60b11b1f925d878135ae005036c6e3779b369",
+      "stored_sha256": "666836f262611a2ae6897ea227f60b11b1f925d878135ae005036c6e3779b369"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/coco1000.json.gz",
+      "raw_bytes": 354809,
+      "raw_sha256": "c858095509952b3430ee1f5774633ffd0f919fe0b49a3f2e7d3822dbc6ea4fbb",
+      "stored_sha256": "17e29f3cd511d79240198ecaef89f4b6652af898c21c8cbfb73ea2cd2e79cf59"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/recap256.header.json",
+      "raw_bytes": 457,
+      "raw_sha256": "e30317bced0068e39a88d4858c8dbdf674ed995738b1a0eec325662e9bdeddf9",
+      "stored_sha256": "e30317bced0068e39a88d4858c8dbdf674ed995738b1a0eec325662e9bdeddf9"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/recap256.jsonl",
+      "raw_bytes": 81640,
+      "raw_sha256": "3a692ae6047fd460118e809e886c7ce713e5be8e38d6099cd740955a3e3707a7",
+      "stored_sha256": "3a692ae6047fd460118e809e886c7ce713e5be8e38d6099cd740955a3e3707a7"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/tier_a.json",
+      "raw_bytes": 3082,
+      "raw_sha256": "f7b61c67ee4515d1a74d436805fb6f67c3f8ea089feba2781023281301020b22",
+      "stored_sha256": "f7b61c67ee4515d1a74d436805fb6f67c3f8ea089feba2781023281301020b22"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-x-sig-s42.json",
+      "raw_bytes": 922,
+      "raw_sha256": "27db6a73681915104b72f0d424f5452a7a97c82a1276b3c7d17cb6b3d997c83b",
+      "stored_sha256": "27db6a73681915104b72f0d424f5452a7a97c82a1276b3c7d17cb6b3d997c83b"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-1/judge_metadata.json",
+      "raw_bytes": 673,
+      "raw_sha256": "aad94fc0ce7d7262d1ce17658a8d6d10de9b77ccb40f52d1a0b368b549d2f6d1",
+      "stored_sha256": "aad94fc0ce7d7262d1ce17658a8d6d10de9b77ccb40f52d1a0b368b549d2f6d1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-1/metrics.json",
+      "raw_bytes": 7669,
+      "raw_sha256": "4ef53b9e11d690e0d6b534148488b6b31aaa41fb8172d5cee3c9ccefb0c7f807",
+      "stored_sha256": "4ef53b9e11d690e0d6b534148488b6b31aaa41fb8172d5cee3c9ccefb0c7f807"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-1/results_summary.json",
+      "raw_bytes": 1051,
+      "raw_sha256": "2b000216870b78ba18506a9f9a350461025faad97b0695ad17ef704147c7df81",
+      "stored_sha256": "2b000216870b78ba18506a9f9a350461025faad97b0695ad17ef704147c7df81"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-1/verdicts.jsonl",
+      "raw_bytes": 54716,
+      "raw_sha256": "1b0665372eef6f4e68e0fc117cef013c244962fe29d717beb62ca0d0a0dca305",
+      "stored_sha256": "1b0665372eef6f4e68e0fc117cef013c244962fe29d717beb62ca0d0a0dca305"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-2/2026-10-14-p1a-e11-factorial-0p6b-x-sig-s42.json",
+      "raw_bytes": 924,
+      "raw_sha256": "7a2ebb0742a6ef994123fc360ecd01259be9745a9c4b19c5d88f0f0984bdb9a9",
+      "stored_sha256": "7a2ebb0742a6ef994123fc360ecd01259be9745a9c4b19c5d88f0f0984bdb9a9"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-2/judge_metadata.json",
+      "raw_bytes": 673,
+      "raw_sha256": "aad94fc0ce7d7262d1ce17658a8d6d10de9b77ccb40f52d1a0b368b549d2f6d1",
+      "stored_sha256": "aad94fc0ce7d7262d1ce17658a8d6d10de9b77ccb40f52d1a0b368b549d2f6d1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-2/metrics.json",
+      "raw_bytes": 7669,
+      "raw_sha256": "a0fb1cfce1f38439fbf4ccac1e6b8da724984df64051934815be87749858c849",
+      "stored_sha256": "a0fb1cfce1f38439fbf4ccac1e6b8da724984df64051934815be87749858c849"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-2/results_summary.json",
+      "raw_bytes": 1053,
+      "raw_sha256": "31fda5b6aa4f35dca01a25a74b9cf19718e4432e92708a6e1535f7ceb73d705f",
+      "stored_sha256": "31fda5b6aa4f35dca01a25a74b9cf19718e4432e92708a6e1535f7ceb73d705f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-2/verdicts.jsonl",
+      "raw_bytes": 54722,
+      "raw_sha256": "a26a9262291e08c950536bed3574d66380212c7c9f592749fa105c53bbf333ca",
+      "stored_sha256": "a26a9262291e08c950536bed3574d66380212c7c9f592749fa105c53bbf333ca"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-3/2026-10-14-p1a-e11-factorial-0p6b-x-sig-s42.json",
+      "raw_bytes": 924,
+      "raw_sha256": "20d44a9d12bce8770a7cc48865144f281487bc0159255e6ac4d69a79728fd5c4",
+      "stored_sha256": "20d44a9d12bce8770a7cc48865144f281487bc0159255e6ac4d69a79728fd5c4"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-3/judge_metadata.json",
+      "raw_bytes": 673,
+      "raw_sha256": "aad94fc0ce7d7262d1ce17658a8d6d10de9b77ccb40f52d1a0b368b549d2f6d1",
+      "stored_sha256": "aad94fc0ce7d7262d1ce17658a8d6d10de9b77ccb40f52d1a0b368b549d2f6d1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-3/metrics.json",
+      "raw_bytes": 7669,
+      "raw_sha256": "b55f4cf22b4803224e1e00063ce886e090c655c8f2d2c5b8935703bc573f0551",
+      "stored_sha256": "b55f4cf22b4803224e1e00063ce886e090c655c8f2d2c5b8935703bc573f0551"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-3/results_summary.json",
+      "raw_bytes": 1053,
+      "raw_sha256": "10ad0f362cb7a33676ad8d4181aaea1464ea426b7a569437d8d58129ec3941e5",
+      "stored_sha256": "10ad0f362cb7a33676ad8d4181aaea1464ea426b7a569437d8d58129ec3941e5"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-3/verdicts.jsonl",
+      "raw_bytes": 54725,
+      "raw_sha256": "378fe08706a4e98f61d04c1a9035888a4dde3e5ace9651d847435a6e83d941ad",
+      "stored_sha256": "378fe08706a4e98f61d04c1a9035888a4dde3e5ace9651d847435a6e83d941ad"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/collected.json",
+      "bytes": 3587,
+      "sha256": "459054b6318e61b7fc2486de62597b2c0abf35359538dfff2825fcdd42bb71bc"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/capeval-caption-stats.json",
+      "raw_bytes": 258,
+      "raw_sha256": "5037b811aa5c0924bf335eae55c61bed9e5abba94fd2ae9cd1522a61122994dd",
+      "stored_sha256": "5037b811aa5c0924bf335eae55c61bed9e5abba94fd2ae9cd1522a61122994dd"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/capeval-captions.metadata.json",
+      "raw_bytes": 1264,
+      "raw_sha256": "4c3093452f92668f8d501f9593c62fab4601dc21423529a315d6d00b67ba4d7c",
+      "stored_sha256": "4c3093452f92668f8d501f9593c62fab4601dc21423529a315d6d00b67ba4d7c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/coco1000.json.gz",
+      "raw_bytes": 355042,
+      "raw_sha256": "f990f1e6b6a220f61db5085c4b429fb3c4b274ef0f70fd57e2aff1676399ec82",
+      "stored_sha256": "5c1de2fa0b920ac266716cf765469c98b482ad01ecf64d35c44061e3080a0204"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/recap256.header.json",
+      "raw_bytes": 458,
+      "raw_sha256": "7debfa881ab9a9bdc627f0005ca33244eed736f640e051fa81e757300aab709a",
+      "stored_sha256": "7debfa881ab9a9bdc627f0005ca33244eed736f640e051fa81e757300aab709a"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/recap256.jsonl",
+      "raw_bytes": 81612,
+      "raw_sha256": "876cf866d1ad276e406b9548a8f8766231aa5df5a304f9c4da69369f425b0f53",
+      "stored_sha256": "876cf866d1ad276e406b9548a8f8766231aa5df5a304f9c4da69369f425b0f53"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/tier_a.json",
+      "raw_bytes": 3085,
+      "raw_sha256": "ec0254140940172f77088419e251ed3103089678f8879d196bf3ee2a0c187cee",
+      "stored_sha256": "ec0254140940172f77088419e251ed3103089678f8879d196bf3ee2a0c187cee"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-x-sig-s43.json",
+      "raw_bytes": 923,
+      "raw_sha256": "41cb1bef8524f055a32896647f68fbd918cddec31572b2e14b69463f241c5381",
+      "stored_sha256": "41cb1bef8524f055a32896647f68fbd918cddec31572b2e14b69463f241c5381"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-1/judge_metadata.json",
+      "raw_bytes": 673,
+      "raw_sha256": "d4ceeceeee203e4736418f870f3c057055eaaf41fd2632b5c7466570861f872c",
+      "stored_sha256": "d4ceeceeee203e4736418f870f3c057055eaaf41fd2632b5c7466570861f872c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-1/metrics.json",
+      "raw_bytes": 7670,
+      "raw_sha256": "836b4f8b569877f846d07faeb7c5fd060e6f49e7bb2fad68741abdc7de66b359",
+      "stored_sha256": "836b4f8b569877f846d07faeb7c5fd060e6f49e7bb2fad68741abdc7de66b359"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-1/results_summary.json",
+      "raw_bytes": 1052,
+      "raw_sha256": "82d85fbee8f769a3ab2facd253bc47bb6250326de9b7d40ef22fed4f36377e97",
+      "stored_sha256": "82d85fbee8f769a3ab2facd253bc47bb6250326de9b7d40ef22fed4f36377e97"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-1/verdicts.jsonl",
+      "raw_bytes": 54716,
+      "raw_sha256": "23b4d8023778f625b247cdcd58545c611a682f271c312f133d1b11ebe9c58368",
+      "stored_sha256": "23b4d8023778f625b247cdcd58545c611a682f271c312f133d1b11ebe9c58368"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-2/2026-10-14-p1a-e11-factorial-0p6b-x-sig-s43.json",
+      "raw_bytes": 921,
+      "raw_sha256": "bf4385ef77d881563c278b8d52a72da5d9558d2e7ff6e60ab52cc220a4e3bff3",
+      "stored_sha256": "bf4385ef77d881563c278b8d52a72da5d9558d2e7ff6e60ab52cc220a4e3bff3"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-2/judge_metadata.json",
+      "raw_bytes": 673,
+      "raw_sha256": "d4ceeceeee203e4736418f870f3c057055eaaf41fd2632b5c7466570861f872c",
+      "stored_sha256": "d4ceeceeee203e4736418f870f3c057055eaaf41fd2632b5c7466570861f872c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-2/metrics.json",
+      "raw_bytes": 7668,
+      "raw_sha256": "d8cc0a232ae52b5c7029cbecce1336522cc7f5a1505f7cdab93436cfe5a9cde1",
+      "stored_sha256": "d8cc0a232ae52b5c7029cbecce1336522cc7f5a1505f7cdab93436cfe5a9cde1"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-2/results_summary.json",
+      "raw_bytes": 1050,
+      "raw_sha256": "b76bc6f13cf1da3d438a689145dcb7bd20e2251d2250006d78d098db0cce3a71",
+      "stored_sha256": "b76bc6f13cf1da3d438a689145dcb7bd20e2251d2250006d78d098db0cce3a71"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-2/verdicts.jsonl",
+      "raw_bytes": 54719,
+      "raw_sha256": "75d1de88d8359bb90c0763edd8f52d22ee527f2dd44b9c6f3ba477ad4a8b36ea",
+      "stored_sha256": "75d1de88d8359bb90c0763edd8f52d22ee527f2dd44b9c6f3ba477ad4a8b36ea"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-3/2026-10-14-p1a-e11-factorial-0p6b-x-sig-s43.json",
+      "raw_bytes": 922,
+      "raw_sha256": "1f246716ea9b51730cf6180074ae43a474f2f3d3468dd405cf19057ade1345df",
+      "stored_sha256": "1f246716ea9b51730cf6180074ae43a474f2f3d3468dd405cf19057ade1345df"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-3/judge_metadata.json",
+      "raw_bytes": 673,
+      "raw_sha256": "d4ceeceeee203e4736418f870f3c057055eaaf41fd2632b5c7466570861f872c",
+      "stored_sha256": "d4ceeceeee203e4736418f870f3c057055eaaf41fd2632b5c7466570861f872c"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-3/metrics.json",
+      "raw_bytes": 7669,
+      "raw_sha256": "795d05b4b6f9ea154231e131c223c93f6104a7fd655b851e097958daf0459228",
+      "stored_sha256": "795d05b4b6f9ea154231e131c223c93f6104a7fd655b851e097958daf0459228"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-3/results_summary.json",
+      "raw_bytes": 1051,
+      "raw_sha256": "7879020f70667c8b25664d2bbf46d43796c6f2d30dd0839b63ae349387bdf96f",
+      "stored_sha256": "7879020f70667c8b25664d2bbf46d43796c6f2d30dd0839b63ae349387bdf96f"
+    },
+    {
+      "source": "/Users/bytedance/Desktop/code/pr-50/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-3/verdicts.jsonl",
+      "raw_bytes": 54724,
+      "raw_sha256": "16f78dcd57300c34246afc81b1d4380a23644dedaa0089e2af96a22fe43a57fc",
+      "stored_sha256": "16f78dcd57300c34246afc81b1d4380a23644dedaa0089e2af96a22fe43a57fc"
+    }
+  ]
+}

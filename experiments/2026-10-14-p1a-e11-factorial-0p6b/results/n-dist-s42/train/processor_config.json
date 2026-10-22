@@ -1,0 +1,21 @@
+{
+  "image_processor": {
+    "crop_size": {
+      "height": 16,
+      "width": 16
+    },
+    "crop_to_square": false,
+    "image_processor_type": "RawImageProcessor",
+    "max_soft_tokens": 256,
+    "pad_to_square": false,
+    "patch_size": 16,
+    "pooling_kernel_size": 1,
+    "resize_protocol": "siglip2_naflex_patch16_pool1",
+    "square_pad_value": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "processor_class": "VLMProcessor"
+}

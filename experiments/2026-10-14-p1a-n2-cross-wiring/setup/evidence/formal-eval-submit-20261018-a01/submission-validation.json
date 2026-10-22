@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-18T05:32:37.547269+00:00",
+  "status": "passed",
+  "submission_count": 16,
+  "original_receipts_verified": 35,
+  "controller_consumed": true,
+  "native_status_3": 16,
+  "arnold_queued": 15,
+  "arnold_staging": 1,
+  "worker_started_receipts": 0,
+  "native_observation_end": "2026-10-18T05:31:59.753210+00:00",
+  "experiment_bytes_before_receipt": 4571918,
+  "cap_bytes": 26214400,
+  "no_training_rerun": true,
+  "no_judge_API_calls": true,
+  "no_old_native_queries": true,
+  "automation": "PAUSED"
+}

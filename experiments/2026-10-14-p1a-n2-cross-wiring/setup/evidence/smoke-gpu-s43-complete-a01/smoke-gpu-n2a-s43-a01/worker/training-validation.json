@@ -1,0 +1,39 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2a-sig-tower-ndist-lm/0.6b/s43/cosine-smoke/checkpoint-4",
+  "checkpoint_marker": {
+    "global_step": 4,
+    "world_size": 1
+  },
+  "checkpoint_model_bytes": 4043812224,
+  "checkpoint_model_sha256": "21ded9916de9e5c7cdf34d96c8bb0a835ad758adc5c4bae2ef3ae9da13ef6e9b",
+  "formal_allowed": false,
+  "judge_pending": true,
+  "last_row": {
+    "epoch": 1.1353344170100343e-06,
+    "grad_norm": 32.38103485107422,
+    "learning_rate": 5e-05,
+    "loss": 1.5654106140136719,
+    "num_input_tokens_seen": 35351,
+    "peak_memory_allocated_gib": 17.804758548736572,
+    "samples_seen": 63.0,
+    "samples_seen_session": 63.0,
+    "step": 4,
+    "step_time_s": 0.3607137091457844,
+    "tflops_per_gpu": 136.360541489489,
+    "total_flos": 215688710979584.0,
+    "train_runtime": 19.8037,
+    "train_tokens_per_second": 1785.073
+  },
+  "precision": {
+    "compute": "bf16 autocast",
+    "master_weights": "fp32 parameters",
+    "promoted_elements": 0,
+    "trainable_elements_by_dtype": {
+      "torch.float32": 2230272
+    }
+  },
+  "schedule_horizon": 2000,
+  "status": "passed",
+  "steps": 4,
+  "world_size": 1
+}

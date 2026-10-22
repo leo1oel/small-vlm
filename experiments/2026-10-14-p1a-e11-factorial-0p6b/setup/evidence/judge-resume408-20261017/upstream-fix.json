@@ -1,0 +1,22 @@
+{
+  "1c9c013909744a6936f0f91c155a960dc4b1f113": {
+    "sha256": "072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7",
+    "retry_lines": [
+      "if response.status_code not in {408, 429, 500, 502, 503, 504}:"
+    ]
+  },
+  "5a340e9fcefcb4f335d275f340317a6c9a37db13": {
+    "sha256": "072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7",
+    "retry_lines": [
+      "if response.status_code not in {408, 429, 500, 502, 503, 504}:"
+    ]
+  },
+  "pr61": {
+    "html_url": "https://github.com/leo1oel/small-vlm/pull/61",
+    "merged": true,
+    "merged_at": "2026-10-17T07:39:26Z",
+    "merge_commit_sha": "5a340e9fcefcb4f335d275f340317a6c9a37db13"
+  },
+  "main_commit_parent_count": 1,
+  "judge_file_identical": true
+}

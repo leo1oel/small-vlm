@@ -1,0 +1,86 @@
+{
+  "count": 6,
+  "ended_epoch": 1792189629.1806011,
+  "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+  "status": "submitted",
+  "submissions": [
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "n-none-s42-22667-scores-a01",
+      "exit_code": 0,
+      "job_id": "2a370fdf9d7c90de",
+      "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+      "manifest_sha256": "153e05c1922246452359d56b346051e5fa90745a827284d92ec486845dd444e3",
+      "part": "scores",
+      "status": "submitted",
+      "step": 22667,
+      "submitted_epoch": 1792189607.8780167,
+      "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "n-none-s42-22667-captions-a01",
+      "exit_code": 0,
+      "job_id": "e93c727a64085b7f",
+      "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+      "manifest_sha256": "6cfc83cd4d0e1ac2cb2c99597daa415f4e29c44c031929b7a4a78c0cc934543a",
+      "part": "captions",
+      "status": "submitted",
+      "step": 22667,
+      "submitted_epoch": 1792189612.1710927,
+      "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "n-none-s42-1000-milestone-a01",
+      "exit_code": 0,
+      "job_id": "3ec49eda9e783ee1",
+      "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+      "manifest_sha256": "1737c56265a14a698e5f6dc5421fdd9b420d765ea4cac5e334ce9711ef805117",
+      "part": "milestone",
+      "status": "submitted",
+      "step": 1000,
+      "submitted_epoch": 1792189616.2986913,
+      "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "n-none-s42-2500-milestone-a01",
+      "exit_code": 0,
+      "job_id": "87bc359c8a2b87ad",
+      "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+      "manifest_sha256": "143103b53985adcb2abe91e7553958e9e7e75e3a38a2531ffb6d6408c8cc32d3",
+      "part": "milestone",
+      "status": "submitted",
+      "step": 2500,
+      "submitted_epoch": 1792189620.6509516,
+      "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "n-none-s42-5000-milestone-a01",
+      "exit_code": 0,
+      "job_id": "e13a0274f2401965",
+      "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+      "manifest_sha256": "faf8c4c80bda362b2e6fe63c320744a3936e3f29b86ee13bfa09ebab51782902",
+      "part": "milestone",
+      "status": "submitted",
+      "step": 5000,
+      "submitted_epoch": 1792189624.8893166,
+      "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+    },
+    {
+      "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+      "attempt": "n-none-s42-10000-milestone-a01",
+      "exit_code": 0,
+      "job_id": "c63b3236b690f57b",
+      "launch_commit": "63fe3afa935b706d3bdacb873bfb332014284167",
+      "manifest_sha256": "e5c4f11aea407529cdaca73b9c56903999c4f7c0d224a777e66357a440038606",
+      "part": "milestone",
+      "status": "submitted",
+      "step": 10000,
+      "submitted_epoch": 1792189629.1719966,
+      "training_verification_sha256": "3c3494b875abb10adaaa68f76014eeca4c81770affac805d57bd7917a62e5d8c"
+    }
+  ]
+}

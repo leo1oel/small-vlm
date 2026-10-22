@@ -16,7 +16,10 @@ a rerun. The hashes go to --pins as JSON in the shape of `fetch_azure_assets.CHE
 `--artifact <dir> <name>` instead uploads every file of an evaluation-set directory to
 yiming/small-vlm/artifacts/<name>/ the same way, plus a `sha256sums.json` listing each
 file's sha256, which fetch_azure_assets.py pins and checks every file against (for sets
-whose own manifest records no hashes, such as ReCap-256).
+whose own manifest records no hashes, such as ReCap-256). `--artifact-files <listing.json>
+<name>` does the same for files that sit in no directory of their own, from a JSON object of
+{name under artifacts/<name>/: local path}, such as the ImageNet-100 subset that
+`stage_imagenet100.py` lists inside the full ImageNet.
 
   REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN &&
     uv run --no-sync python devtools/upload_azure_checkpoints.py --pins pins.json \\
@@ -67,14 +70,20 @@ def upload_checkpoint(container: Any, root: Path, name: str) -> dict[str, str]:
 
 def upload_artifact(container: Any, directory: Path, name: str) -> dict[str, str]:
     """Upload every file of `directory` and its sha256sums.json; return {file: sha256}."""
-    files = sorted(path for path in directory.iterdir() if path.is_file())
-    if not files or any(path.name == "sha256sums.json" for path in files):
-        raise ValueError(f"{directory} is empty or already holds a sha256sums.json")
-    sums = {path.name: sha256_file(path) for path in files}
+    files = {path.name: path for path in sorted(directory.iterdir()) if path.is_file()}
+    return upload_files(container, files, name, str(directory))
+
+
+def upload_files(container: Any, files: dict[str, Path], name: str, source: str) -> dict[str, str]:
+    """Upload each file to artifacts/<name>/<its relative name>, then a sha256sums.json
+    listing them; return {relative name: sha256}."""
+    if not files or "sha256sums.json" in files:
+        raise ValueError(f"{source} is empty or already holds a sha256sums.json")
+    sums = {file: sha256_file(path) for file, path in files.items()}
     prefix = f"{ARTIFACTS_PREFIX}/{name}"
-    print(f"{directory} ({len(files)} files) -> {prefix}/", flush=True)
-    for path in files:
-        upload_file(container, path, f"{prefix}/{path.name}")
+    print(f"{source} ({len(files)} files) -> {prefix}/", flush=True)
+    for file, path in files.items():
+        upload_file(container, path, f"{prefix}/{file}")
     with tempfile.TemporaryDirectory() as tmp:
         listing = Path(tmp) / "sha256sums.json"
         listing.write_text(json.dumps(sums, indent=2, sort_keys=True) + "\n")
@@ -89,11 +98,17 @@ def main() -> int:
     )
     parser.add_argument("names", nargs="*", help="checkpoint paths under --checkpoints-root")
     parser.add_argument("--artifact", nargs=2, metavar=("DIR", "NAME"), help="an evaluation set")
+    parser.add_argument(
+        "--artifact-files",
+        nargs=2,
+        metavar=("LISTING", "NAME"),
+        help="an evaluation set listed as JSON {name: local path}",
+    )
     parser.add_argument("--checkpoints-root", default=os.environ.get("VLM_CHECKPOINTS"))
     parser.add_argument("--pins", type=Path, required=True, help="JSON file the hashes go to")
     args = parser.parse_args()
-    if not args.names and not args.artifact:
-        parser.error("name checkpoints or --artifact")
+    if not args.names and not args.artifact and not args.artifact_files:
+        parser.error("name checkpoints, --artifact or --artifact-files")
     if args.names and not args.checkpoints_root:
         parser.error("set VLM_CHECKPOINTS (source devtools/cluster_env.sh) or --checkpoints-root")
     pins = json.loads(args.pins.read_text()) if args.pins.is_file() else {}
@@ -102,6 +117,13 @@ def main() -> int:
         if args.artifact:
             directory, name = args.artifact
             pins[f"artifacts/{name}"] = upload_artifact(container, Path(directory), name)
+            args.pins.write_text(json.dumps(pins, indent=2) + "\n")
+        if args.artifact_files:
+            listing, name = args.artifact_files
+            files = {
+                file: Path(path) for file, path in json.loads(Path(listing).read_text()).items()
+            }
+            pins[f"artifacts/{name}"] = upload_files(container, files, name, listing)
             args.pins.write_text(json.dumps(pins, indent=2) + "\n")
         for name in args.names:
             name = name.strip("/")

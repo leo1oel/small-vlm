@@ -1,0 +1,12 @@
+{
+  "pid": 818139,
+  "marker_sha256": "05d5e1234fbcab35e90820972dd7b9070a336a5101705b6b2f80eb38e0350da0",
+  "public_log": "/tmp/small-vlm-closeout-pr50-n-none-s43-a01.controller.log",
+  "invoked_at_utc": "2026-10-16T22:04:31.596744+00:00",
+  "controller_sha256": "51e99a2de8221d0399e9309db653be8a6b6af558b15b77ca543d410ef96f86b7",
+  "command": [
+    "/tmp/small-vlm-seed-runtime/venvs/small-vlm/bin/python",
+    "/tmp/small-vlm-closeout-pr50-n-none-s43-a01.py"
+  ],
+  "no_auto_retry": true
+}

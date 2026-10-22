@@ -1,0 +1,87 @@
+{
+  "jobs": [
+    {
+      "id": "1775d3b16f68c5a8",
+      "arm": "n2a-s42-500-milestone",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "de13ce75a14a7a83",
+      "arm": "n2a-s42-1000-milestone",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "6776ff953400a494",
+      "arm": "n2a-s42-2000-scores",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "56c170228de6bded",
+      "arm": "n2a-s42-2000-captions",
+      "kind": "eval-captions"
+    },
+    {
+      "id": "213557aed8ed51a7",
+      "arm": "n2a-s43-500-milestone",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "16751b682cdedc43",
+      "arm": "n2a-s43-1000-milestone",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "45b04e1aba308ee2",
+      "arm": "n2a-s43-2000-scores",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "c50cff6dd316a786",
+      "arm": "n2a-s43-2000-captions",
+      "kind": "eval-captions"
+    },
+    {
+      "id": "a3ad0c277f6ee76b",
+      "arm": "n2b-s42-500-milestone",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "73d358a1705a4f70",
+      "arm": "n2b-s42-1000-milestone",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "9855a73135c218e4",
+      "arm": "n2b-s42-2000-scores",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "97ef3255050b3160",
+      "arm": "n2b-s42-2000-captions",
+      "kind": "eval-captions"
+    },
+    {
+      "id": "dd882f86aa98c6bb",
+      "arm": "n2b-s43-500-milestone",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "0d75bf1da31fd149",
+      "arm": "n2b-s43-1000-milestone",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "eea00a88bd8c1609",
+      "arm": "n2b-s43-2000-scores",
+      "kind": "eval-scores"
+    },
+    {
+      "id": "8a83d57e15d27adc",
+      "arm": "n2b-s43-2000-captions",
+      "kind": "eval-captions"
+    }
+  ],
+  "all_terminal": true,
+  "native_polling_disabled": true,
+  "evidence": "../formal-eval-complete-20261018-a01/validation.json"
+}

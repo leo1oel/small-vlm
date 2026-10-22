@@ -1067,6 +1067,47 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             raise ValueError(
                 "invalid source-routed attention config: " + "; ".join(source_routing_errors)
             )
+    read_depth = model_cfg.read_depth_mix
+    self_retention = model_cfg.image_self_retention
+    if read_depth.enabled:
+        read_depth_errors = []
+        if not (model_cfg.visual_expert.enabled and model_cfg.visual_expert.attention):
+            read_depth_errors.append("requires ARM-E visual attention experts")
+        if model_cfg.visual_expert.norm:
+            read_depth_errors.append("requires the shared input norm (visual_expert.norm=false)")
+        if str(model_cfg.cross_modal_mask.mode) != "image_encoder":
+            read_depth_errors.append("requires cross_modal_mask.mode=image_encoder")
+        if trainer_cfg.attn_implementation != "sdpa_xmodal":
+            read_depth_errors.append("requires trainer.attn_implementation=sdpa_xmodal")
+        if trainer_cfg.gradient_checkpointing:
+            read_depth_errors.append("does not support gradient checkpointing")
+        if source_routing_mode != "none" or model_cfg.shared_image_preparation:
+            read_depth_errors.append("cannot stack with source routing or shared preparation")
+        if read_depth.init_depth not in ("native", "final"):
+            read_depth_errors.append("init_depth must be native or final")
+        if read_depth.depth_norm != "rms" or read_depth.granularity != "layer":
+            read_depth_errors.append("supports depth_norm=rms and granularity=layer only")
+        if read_depth.temperature <= 0 or read_depth.lr <= 0:
+            read_depth_errors.append("temperature and lr must be positive")
+        if read_depth_errors:
+            raise ValueError("invalid read_depth_mix config: " + "; ".join(read_depth_errors))
+    if self_retention.enabled:
+        self_retention_errors = []
+        if self_retention.target != "step0" or self_retention.layer != "final":
+            self_retention_errors.append("supports target=step0 and layer=final only")
+        if model_cfg.visual_encoder.hf_name is not None or model_cfg.connector.type not in {
+            "raw_patch",
+            "vision_distill_patch",
+        }:
+            self_retention_errors.append("requires the encoder-free raw-patch path")
+        if int(trainer_cfg.loss_chunk_size) <= 0:
+            self_retention_errors.append("requires the chunked training loss (loss_chunk_size > 0)")
+        if self_retention.weight <= 0:
+            self_retention_errors.append("weight must be positive")
+        if self_retention_errors:
+            raise ValueError(
+                "invalid image_self_retention config: " + "; ".join(self_retention_errors)
+            )
     if reverse_native.enabled:
         reverse_errors = []
         # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.
@@ -2224,6 +2265,15 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.source_conditional_image_temperature = bool(
             source_routing.conditional_image_temperature
         )
+        # Learned image read depth (SMA-56): structural, serialized with checkpoints.
+        config.read_depth_mix = bool(read_depth.enabled)
+        config.read_depth_mix_separate_kv = bool(read_depth.separate_kv)
+        config.read_depth_mix_init_bias = float(read_depth.init_bias)
+        config.read_depth_mix_temperature = float(read_depth.temperature)
+        config.read_depth_mix_init_depth = str(read_depth.init_depth)
+        config.read_depth_mix_depth_norm = str(read_depth.depth_norm)
+        config.read_depth_mix_stop_gradient = bool(read_depth.stop_gradient)
+        config.read_depth_mix_granularity = str(read_depth.granularity)
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
         config.global_lora = bool(model_cfg.global_lora.enabled)
@@ -2649,6 +2699,12 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 )
                 load_edge_read_adapter_payload(model.model, payload)
                 model.config.edge_read_adapter_source = str(edge_read_initial_checkpoint)
+        # Fresh-build only: the read-depth logits are missing keys; start them at
+        # their configured identity-like bias. Reloads carry the learned weights.
+        if getattr(config, "read_depth_mix", False):
+            from .models.modeling_vlm import init_read_depth_mix
+
+            init_read_depth_mix(model.model)
         # nepacap F3: fresh-build only — set the CapPa [MASK] token to the mean input
         # embedding (missing key otherwise). Reloads carry the trained token. No-op off.
         if float(getattr(config, "cappa_parallel_fraction", 0.0) or 0.0) > 0.0:
@@ -2922,6 +2978,19 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         model_cfg.separate_image_reader.visual_lr_multiplier
     )
     model.config.source_image_bias_lr_multiplier = source_routing.image_bias_lr_multiplier
+    if bool(getattr(model.config, "read_depth_mix", False)) != bool(read_depth.enabled):
+        raise ValueError(
+            "model.read_depth_mix.enabled differs from the checkpoint's read-depth structure"
+        )
+    model.config.read_depth_mix_lr = float(read_depth.lr)
+    # Image self-retention is a training loss; its settings follow the run config.
+    model.config.image_self_retention = bool(self_retention.enabled)
+    model.config.image_self_retention_target = str(self_retention.target)
+    model.config.image_self_retention_layer = str(self_retention.layer)
+    model.config.image_self_retention_weight = float(self_retention.weight)
+    model.config.image_self_retention_amplitude_weight = float(self_retention.amplitude_weight)
+    model.config.image_self_retention_direction_weight = float(self_retention.direction_weight)
+    model.config.image_self_retention_smooth_l1_beta = float(self_retention.smooth_l1_beta)
     log.info(model.config)
 
     total_params = sum(p.numel() for p in model.parameters())

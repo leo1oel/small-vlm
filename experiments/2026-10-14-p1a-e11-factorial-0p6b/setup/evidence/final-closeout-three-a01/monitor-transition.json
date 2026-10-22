@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-17T01:44:56.193277+00:00",
+  "terminal_judge_jobs": [
+    "85e69d7c54a6ede7",
+    "7266baea60d316a1",
+    "f3b52bc1e17502a6"
+  ],
+  "terminal_final_cpu_pids": [
+    899880,
+    899881,
+    899882
+  ],
+  "all_final_controllers_consumed": true,
+  "remaining_active_native_jobs": [
+    "fce963d089f07b9e",
+    "5504c9b1e16d0e74",
+    "fdcb9fd54bb4becb",
+    "6701cc54fd1e3a0d"
+  ],
+  "canonical_monitor": "/tmp/small-vlm-readonly-tier-a-four-captions-active-20261017T0103Z.py",
+  "canonical_monitor_sha256": "15c40c8bd2bb4d52bce20ddd2fe1c38fc01f473bf15f6f4e83e7b7d2831c5243",
+  "new_judge_hold": true,
+  "PR51_formal_allowed": false
+}

@@ -87,6 +87,9 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         # a short mechanistic run, while the rank-8 direction adapters retain
         # their ordinary LM learning rate.
         "cross_modal_value_gate": "cross_modal_value_gate",
+        # Read-depth logits move O(1) logit units; at the LM LR Adam could move
+        # them by under half a unit over a whole run (SMA-56).
+        "read_depth_mixer": "read_depth_mixer",
         "cross_modal_logit": "cross_modal_logit",
         "edge_read_adapter": "model",
         "separate_image_reader": "model",
@@ -156,7 +159,11 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         else:
             log.info(f"{group_name}: No trainable parameters found for this group, skipping")
 
-    groups = build_optimizer_params(trainer_config, filtered_param_groups)
+    groups = build_optimizer_params(
+        trainer_config,
+        filtered_param_groups,
+        read_depth_lr=float(getattr(config, "read_depth_mix_lr", 0.0) or 0.0),
+    )
     if trainer_config.weight_decay_matrices_only:
         # The HF name rule above only exempts biases and nn.LayerNorm. Move every
         # other non-matrix parameter (norm gains, embeddings, bare Parameters) to
@@ -213,6 +220,8 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
 def build_optimizer_params(
     trainer_config: TrainingArguments,
     param_groups: dict[str, dict[str, list[Parameter]]],
+    *,
+    read_depth_lr: float = 0.0,
 ) -> list[dict[str, Any]]:
     optimizer_params: list[dict[str, Any]] = []
 
@@ -250,6 +259,13 @@ def build_optimizer_params(
             or trainer_config.language_model_lr,
         },
     }
+    if "read_depth_mixer" in param_groups:
+        if read_depth_lr <= 0:
+            raise ValueError("read-depth logits need a positive model.read_depth_mix.lr")
+        component_configs["read_depth_mixer"] = {
+            "weight_decay": 0.0,
+            "learning_rate": read_depth_lr,
+        }
 
     for module_name, config in component_configs.items():
         if module_name in param_groups:

@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-17T12:35:09.987071+00:00",
+  "human_request": "好的 fix一下 然后重新跑吧 以及看看是已经被别人修改了还是需要我们自己pr修改",
+  "captain_comment": "https://github.com/leo1oel/small-vlm/pull/50#issuecomment-6233396039",
+  "upstream_pr": 61,
+  "upstream_main": "5a340e9fcefcb4f335d275f340317a6c9a37db13",
+  "original_fix": "1c9c013909744a6936f0f91c155a960dc4b1f113",
+  "squash_note": "Original fix is not a literal ancestor; the merged judge file is byte-identical.",
+  "approved_code_exception": [
+    "devtools/eval_capeval_judge.py",
+    "tests/test_capeval_judge_retry.py"
+  ],
+  "scope": [
+    "x-dist-s42",
+    "n-dist-s42"
+  ],
+  "new_judge_images": 602,
+  "old_failure_http_status_unconfirmed": true,
+  "private_logs_read": false,
+  "training_and_successful_judges_rerun": false,
+  "automation": "PAUSED"
+}

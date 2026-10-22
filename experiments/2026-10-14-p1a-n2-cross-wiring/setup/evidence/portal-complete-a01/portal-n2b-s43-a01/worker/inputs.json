@@ -1,0 +1,15 @@
+{
+  "assembly": {
+    "bytes": 4858682424,
+    "local_copy": "/tmp/small-vlm-pr51-portal/b135ba161642cf82/assembled.safetensors",
+    "sha256": "097b20d89a4a51369d73df73db4770e43dfc61715ad015f1221bb81aacfb9483",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/init/n2b-s43.safetensors",
+    "source_mtime_ns": 1792196519074036000
+  },
+  "assembly_completion_sha256": "b80467266b0b2482c7bb990266f732c014d13266cb521d7b298de7dc46d2b0c4",
+  "dataset_completion_sha256": "309c5c3ec3313b03d1f2213f8b0d59d6d575cd63ef27d0bbdb4c1ae2224ca694",
+  "dataset_files": 2116,
+  "dataset_transport": "existing verified NAS",
+  "no_dataset_download": true,
+  "status": "verified"
+}

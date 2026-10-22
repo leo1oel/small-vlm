@@ -1,0 +1,7 @@
+{
+  "collect_receipt_sha256": "0ab9c8f2f9559a9e2ccfb57b06acca9c1bc1420527c58079d752495d2e2fdf80",
+  "launch_commit": "cd42d7fa66c613ad969af0f3867596d469e47a0a",
+  "ready_epoch": 1792187439.493117,
+  "status": "passed",
+  "training_verification_sha256": "97a3ec65ad778b3815b524a3c6ebd89834c9b57acd2bcc9e7ac06bc88fac0cbd"
+}

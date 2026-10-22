@@ -1,0 +1,15 @@
+{
+  "approved_core": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "attempt": "x-sig-s42-22667-captions-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-tier-a-x-sig-s42-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/manifests-tier-a-x-sig-s42-a01/x-sig-s42-22667-captions-a01.yaml"
+  ],
+  "launch_commit": "b0506857a3a69281c07dd5e15af4f7dba805b4f5",
+  "manifest_sha256": "a8542d22eb1077aabac937b2005b9b12502e738eb138ef5b8a1fe072f773ba0f",
+  "started_epoch": 1792191838.9938977,
+  "training_verification_sha256": "99742aaf59255fa03fd7065be4df7f3d2ac55a929c7aefef421f0bfcfcb30cdd"
+}

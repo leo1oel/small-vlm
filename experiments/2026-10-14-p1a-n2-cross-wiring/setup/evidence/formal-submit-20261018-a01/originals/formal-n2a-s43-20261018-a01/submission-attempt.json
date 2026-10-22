@@ -1,0 +1,14 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "formal-n2a-s43-20261018-a01",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-20261018-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/manifests-formal-a01/formal-n2a-s43-20261018-a01.yaml"
+  ],
+  "launch_commit": "ec41e527eb0ef7a3324b46559b97360b02f16bba",
+  "manifest_sha256": "8715a754354b9756c1a9a8bac688d445d1a03949d18c63efe74e78a8a6ec44e4",
+  "started_epoch": 1792265337.8713393
+}

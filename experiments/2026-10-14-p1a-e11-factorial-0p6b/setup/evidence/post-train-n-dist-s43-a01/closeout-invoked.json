@@ -1,0 +1,11 @@
+{
+  "controller_sha256": "0d00f30a5ab8a02a4c7a59aab1a1e18853a968b122813fc0ac61240870ff4de4",
+  "invoked": {
+    "controller_sha256": "0d00f30a5ab8a02a4c7a59aab1a1e18853a968b122813fc0ac61240870ff4de4",
+    "invoked_at_utc": "2026-10-16T21:49:18.579317+00:00",
+    "no_auto_retry": true
+  },
+  "marker": "/tmp/small-vlm-closeout-pr50-n-dist-s43-a01.invoked.json",
+  "marker_sha256": "420833e5b9d91d9e14db36895e0c036e799a7e7a5deb7ce5c6f99d76ff96410f",
+  "pid": 812201
+}

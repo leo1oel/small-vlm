@@ -1,0 +1,21 @@
+{
+  "observed_at_utc": "2026-10-16T12:22:21.068275+00:00",
+  "source": "direct user message in this task",
+  "request": "要不先尽快把正式实验先挂上 现在有很多卡 把能跑的先都挂上 正式实验提前挂吧",
+  "interpretation": "Start approved PR50 ahead of the unfinished Smoke4 closeout. Keep single-job identity diagnosis and original new-source launch smoke; first validated allocation continues x-dist seed42 full. Remaining nine formal jobs wait for actual pilot-ready evidence. PR51 still waits for real parent checkpoints.",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "storage_route": "nas-to-node-local",
+  "shape": {
+    "jobs": 10,
+    "gpus_per_job": 4,
+    "nodes": 1,
+    "ga": 2,
+    "tokens_per_rank": 8000,
+    "seeds": [
+      42,
+      43
+    ],
+    "steps": 22667
+  },
+  "smoke4_complete": false
+}

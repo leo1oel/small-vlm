@@ -1,0 +1,27 @@
+{
+  "benchmark_files": 258,
+  "checkpoint": {
+    "model_bytes": 4867604360,
+    "model_mtime_ns": 1792273571233517000,
+    "model_sha256": "d8b100bdc46f60721a723130f59deeade8f32d85931c76a03fcee53f9f478e6d",
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm/0.6b/s42/cosine/checkpoint-1000",
+    "small_files": {
+      "checkpoint_complete.json": {
+        "bytes": 38,
+        "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5"
+      },
+      "config.json": {
+        "bytes": 15253,
+        "sha256": "91771ae403354ba9195cd87d8bc5e787ea5fa255860ffdb415af5e609100f3f3"
+      },
+      "trainer_state.json": {
+        "bytes": 558544,
+        "sha256": "2ade90bdab3ca5ebf2407c9c5652a7acced8ce406f0c204dc0a420d1dd0393e7"
+      }
+    }
+  },
+  "checkpoint_model_sha256": "d8b100bdc46f60721a723130f59deeade8f32d85931c76a03fcee53f9f478e6d",
+  "manifest_sha256": "3194c93b460ed7b13edb8b154132a011154b630f4e26112e8a38052fa18fa358",
+  "parent_completion_sha256": "fa25743707e586df667e0eb9de25b90ab7177245523221fc13aa724a4876ae91",
+  "status": "verified"
+}

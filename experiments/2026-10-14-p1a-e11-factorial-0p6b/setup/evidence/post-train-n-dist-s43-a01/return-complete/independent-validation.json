@@ -1,0 +1,44 @@
+{
+  "name": "n-dist-s43",
+  "status": "passed",
+  "at": "2026-10-16T23:05:07.000690+00:00",
+  "completion_sha256": "41e68ca6da1fe56167a65e3fe55b5a3b1b54cd56f881c39b2ef48884a88e99b1",
+  "training_verification_sha256": "e197b5f9271f7d809ac34390b305eb4674d70f24935ab533c75f94a394adac34",
+  "files": {
+    "completion.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/closeout-n-dist-s43-a01/completion.json",
+      "bytes": 2088,
+      "sha256": "41e68ca6da1fe56167a65e3fe55b5a3b1b54cd56f881c39b2ef48884a88e99b1"
+    },
+    "return-verified.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/closeout-n-dist-s43-a01/return-verified.json",
+      "bytes": 178,
+      "sha256": "b0092cf64310d7db5c692c231d510c8bead381cf08770ae2249796d3d4ab281e"
+    },
+    "return.completed.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/closeout-n-dist-s43-a01/return.completed.json",
+      "bytes": 444,
+      "sha256": "1a5775a620931e14bea3d0ad4ac09a4866ec97a24954703b6ae6720c901d20ca"
+    },
+    "checkpoints.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr50-n-dist-s43-a01/experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/checkpoints.json",
+      "bytes": 15096,
+      "sha256": "ef9dfde27db9253935f21fe8cd8755afcffbcc36d68c2cc6779e52679e46f14e"
+    },
+    "controller-final.log": {
+      "source": "/tmp/small-vlm-closeout-pr50-n-dist-s43-a01.controller.log",
+      "bytes": 869,
+      "sha256": "831dd989599b5810dec3b57375d1352bfae9b1ed9fce6f0ab79afb902b3186d8"
+    }
+  },
+  "returned_files": 50,
+  "returned_bytes": 15540557560,
+  "return_seconds": 2682.9383478164673,
+  "ended_at": "2026-10-16T22:56:47.865653+00:00",
+  "inventory_and_current_size_mtime_verified": true,
+  "original_azure_readbacks_verified": true,
+  "full_state_bytes_hashed": false,
+  "repeat_uploads_or_collects": 0,
+  "source_head": "f312b0d3cb4d1d304d0446a31b7d0443719c0906",
+  "source_clean": true
+}

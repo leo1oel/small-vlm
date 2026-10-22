@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-16T23:57:36.317878+00:00",
+  "status": "passed",
+  "files": {
+    "batch-invoked.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/submit-assembly-a01/invoked.json",
+      "bytes": 387,
+      "sha256": "93c05a9b654ef4bb4e26d05cd74a99182272deb15e1c85c64dc923a5c40fbe76"
+    },
+    "batch-completion.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/submit-assembly-a01/completion.json",
+      "bytes": 954,
+      "sha256": "69c127f94b19b21a53fec8a348f8170be5b195cd78b28128d68dfab83b181a1b"
+    },
+    "external-invoked.json": {
+      "source": "/tmp/small-vlm-submit-pr51-assembly-a01.invoked.json",
+      "bytes": 338,
+      "sha256": "bfad39a67fe5c6d2fd37534cf9c8b844260bf0b01e75fe4cda9ed8b9478074e3"
+    },
+    "controller-final.log": {
+      "source": "/tmp/small-vlm-submit-pr51-assembly-a01.controller.log",
+      "bytes": 722,
+      "sha256": "de94110edad4039a03f4db11bf4b3d9865ddbd5a013f55d0d9bc6eeba775acd0"
+    },
+    "s42-submission-attempt.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/assembly-s42-a01/submission-attempt.json",
+      "bytes": 552,
+      "sha256": "bcf18f13d116acedf92265d333d574390fd3786f4f88409958332ac921afefd0"
+    },
+    "s42-submission.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/assembly-s42-a01/submission.json",
+      "bytes": 381,
+      "sha256": "ea71ab318849e95967d091faec72b504c698b9dc33b7839f98c499ed9451a590"
+    },
+    "s43-submission-attempt.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/assembly-s43-a01/submission-attempt.json",
+      "bytes": 552,
+      "sha256": "2496ac22bc8e1d42df69c4b20ed4414e34269318a8cc0749c785f67f18385faa"
+    },
+    "s43-submission.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/assembly-s43-a01/submission.json",
+      "bytes": 381,
+      "sha256": "70d7f17f56e04bb2ac69c6b4651f6a5c9b49c9504c67e25663b9d87510a36c65"
+    }
+  },
+  "private_logs_read": false
+}

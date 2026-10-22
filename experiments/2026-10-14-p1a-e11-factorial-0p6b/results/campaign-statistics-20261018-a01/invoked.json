@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-18T08:52:31.331715+00:00",
+  "stats_source_sha256": "749609046160761f96bb7d4bb9e5e4330a23dea75c17e0dd7fbf56d65b41631e",
+  "draws": 10000,
+  "bootstrap_seed": 20261014,
+  "matched_training_seeds": [
+    42,
+    43
+  ],
+  "gpu_calls": 0,
+  "judge_calls": 0
+}

@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "mode": "read_only_validation",
+  "controller_sha256": "921152c49163eee7a9e3fe4fea888b69e9f777a41b7d96fec367516741baa5ce",
+  "full_return_byte_inventory_pending": true,
+  "checks": [
+    "immutable training source HEAD/core/clean",
+    "14 original worker artifact hashes",
+    "completed/exit0/child0 receipt",
+    "ordered finite22667 loss/gradient rows",
+    "five checkpoint markers world4 and final state22667",
+    "fp32 master bf16 compute",
+    "full state files present",
+    "STOP and once-only path guards"
+  ],
+  "controller_invoked_once": true,
+  "pid": 809152
+}

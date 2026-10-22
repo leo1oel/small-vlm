@@ -1,0 +1,12 @@
+{
+  "no_uploads": true,
+  "prior_read_only_attempt": {
+    "command": "ssh 63662 python3 - via stdin; benchmark hashes captured only on completion",
+    "error_class": "TimeoutExpired",
+    "gpu_jobs_submitted": 0,
+    "seconds": 240,
+    "training_retries": 0
+  },
+  "started_epoch": 1792186206.1016045,
+  "timeout_seconds": 1200
+}

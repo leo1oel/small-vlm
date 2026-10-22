@@ -1,0 +1,106 @@
+{
+  "jobs": [
+    {
+      "pr": 51,
+      "name": "n2a-s42",
+      "job_id": "1397f86707a79cf7",
+      "worker_finished_at_utc": "2026-10-17T11:12:21.673336+00:00",
+      "completion_sha256": "f2ddefa1b77c2f320e1aaa53a27bafcdb08b719ee982358864423d0abd8c3488",
+      "outputs_sha256": "9fb562da2500f2cdbeba9ad6062b896c17e48cfdad5530a015b68c51e72230ad",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 4,
+          "unique_images": 4,
+          "items": 158,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 7,
+      "raw_output_bytes": 128121,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    },
+    {
+      "pr": 51,
+      "name": "n2b-s42",
+      "job_id": "8efeda9a63621076",
+      "worker_finished_at_utc": "2026-10-17T11:12:11.883928+00:00",
+      "completion_sha256": "af1172c924533162abd1c7433838316bcc28f84c8b295be11ad35a5c0e1b84e5",
+      "outputs_sha256": "2faf892757e92235da88239284b8f2ddd426abd547ec51b8c51894fbcf69fdb7",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 4,
+          "unique_images": 4,
+          "items": 158,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 7,
+      "raw_output_bytes": 134751,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    },
+    {
+      "pr": 51,
+      "name": "n2a-s43",
+      "job_id": "bfea825507639044",
+      "worker_finished_at_utc": "2026-10-17T11:12:14.170395+00:00",
+      "completion_sha256": "a506d1daa7cd1ce28ca56dfc584cbb6d61140357ad4a0e5ec0a7bba44aaff7bd",
+      "outputs_sha256": "0bb5bebe158fc1e61527450254b8ad55a68bbb2f2a1820c0c4e699711c295367",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 4,
+          "unique_images": 4,
+          "items": 158,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 7,
+      "raw_output_bytes": 117899,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    },
+    {
+      "pr": 51,
+      "name": "n2b-s43",
+      "job_id": "294be1f1ff195d87",
+      "worker_finished_at_utc": "2026-10-17T11:12:09.677572+00:00",
+      "completion_sha256": "6c425d7762384e72564e238e9fc718891463306bdd56840ee50e8aa4a1b43526",
+      "outputs_sha256": "23891f082d9a72f91def786ad8f1ead459d3075197623cf41f068f4b3a2f852e",
+      "status": "passed",
+      "passes": [
+        {
+          "pass": 1,
+          "images": 4,
+          "unique_images": 4,
+          "items": 158,
+          "all_status_ok": true,
+          "finite": true,
+          "caption_identity_match": true
+        }
+      ],
+      "raw_output_files": 7,
+      "raw_output_bytes": 124069,
+      "output_bytes_sha256_verified": true,
+      "private_logs_read": false
+    }
+  ],
+  "new_api_calls": 0,
+  "native_queries": 0,
+  "experiment_reruns": 0,
+  "all_worker_public_and_output_files_retained": true,
+  "full_smoke_passed": true,
+  "formal_submitted": false
+}

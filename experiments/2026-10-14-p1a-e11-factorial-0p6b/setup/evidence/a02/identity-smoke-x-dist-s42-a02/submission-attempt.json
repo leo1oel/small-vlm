@@ -1,0 +1,15 @@
+{
+  "attempt": "identity-smoke-x-dist-s42-a02",
+  "launch_commit": "fb3b2ae35aae53f126c5f9efc1674fff3934cb98",
+  "approved_commit": "0b42da3877cccc7e6d3770793d2fc101b8dbf217",
+  "manifest_sha256": "36b6eb52d04a3955247953ad1be081cc6bd8886dccf7eae3931326c8acdc6d30",
+  "gate_sha256": "bb157f325f8461fb933fce957c3f1ad138e23be1edf3cf4b403d7933aa1d18d8",
+  "command": [
+    "/usr/local/bin/mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr50-a02/experiments/2026-10-14-p1a-e11-factorial-0p6b/setup/manifests-a02/identity-smoke-x-dist-s42-a02.yaml"
+  ],
+  "started_at_utc": "2026-10-16T12:31:29Z"
+}

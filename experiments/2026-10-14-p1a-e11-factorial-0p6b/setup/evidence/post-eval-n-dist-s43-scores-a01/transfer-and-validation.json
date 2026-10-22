@@ -1,0 +1,95 @@
+{
+  "files": {
+    "worker/hardware.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-a01/n-dist-s43-22667-scores-a01/worker/hardware.json",
+      "original": {
+        "bytes": 134,
+        "sha256": "2cfa1be0b42c8ed1f8ff67823b552f833bcc28d9cbb7e711f41efa4e1560c1f5"
+      },
+      "bytes": 134,
+      "sha256": "2cfa1be0b42c8ed1f8ff67823b552f833bcc28d9cbb7e711f41efa4e1560c1f5"
+    },
+    "worker/inputs.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-a01/n-dist-s43-22667-scores-a01/worker/inputs.json",
+      "original": {
+        "bytes": 1975,
+        "sha256": "f4726d251971e7cc667633255859ae868680ab3619f0bf6c4f290086fab4150f"
+      },
+      "bytes": 1975,
+      "sha256": "f4726d251971e7cc667633255859ae868680ab3619f0bf6c4f290086fab4150f"
+    },
+    "worker/outputs.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-a01/n-dist-s43-22667-scores-a01/worker/outputs.json",
+      "original": {
+        "bytes": 580,
+        "sha256": "c4282728ceb3dcbb33781e4b83a700e8121ffb1823d56f8cb570492af7dae7d3"
+      },
+      "bytes": 580,
+      "sha256": "c4282728ceb3dcbb33781e4b83a700e8121ffb1823d56f8cb570492af7dae7d3"
+    },
+    "worker/runtime.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-a01/n-dist-s43-22667-scores-a01/worker/runtime.json",
+      "original": {
+        "bytes": 2306,
+        "sha256": "c071cfbb69cb0122d7b4585762c7caf653b90c900e3a6797011a62d23f0b8303"
+      },
+      "bytes": 2306,
+      "sha256": "c071cfbb69cb0122d7b4585762c7caf653b90c900e3a6797011a62d23f0b8303"
+    },
+    "worker/start.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-a01/n-dist-s43-22667-scores-a01/worker/start.json",
+      "original": {
+        "bytes": 1640,
+        "sha256": "0925c5ce3bb3a3637476fb9a13b706c4338a1b6567f57d7604a1ee1134527b07"
+      },
+      "bytes": 1640,
+      "sha256": "0925c5ce3bb3a3637476fb9a13b706c4338a1b6567f57d7604a1ee1134527b07"
+    },
+    "worker/completion.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-e11-factorial-0p6b/a03/tier-a-a01/n-dist-s43-22667-scores-a01/worker/completion.json",
+      "original": {
+        "bytes": 685,
+        "sha256": "535fd0fe5e20894a7eaa7578fd5fc4fb500bd8447368041ed6debb3f8d5da31b"
+      },
+      "bytes": 685,
+      "sha256": "535fd0fe5e20894a7eaa7578fd5fc4fb500bd8447368041ed6debb3f8d5da31b"
+    },
+    "final-scores/coco1000.json.gz": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-dist-s43/coco1000.json",
+      "original": {
+        "bytes": 355131,
+        "sha256": "4b9ad914c6eaf3b419758bc2741ca8a978f11c667640c11cab795d5b403b6cbf"
+      },
+      "bytes": 70951,
+      "sha256": "b447e238941504af0a6e5b26b6c368e39d72a724ca4c9e19cfa99047ac980743"
+    },
+    "final-scores/recap256.header.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-dist-s43/recap256.header.json",
+      "original": {
+        "bytes": 479,
+        "sha256": "f998c2212a9c097476d064c5e480bb2aa2a048c650eb58e181a794934ad67c92"
+      },
+      "bytes": 479,
+      "sha256": "f998c2212a9c097476d064c5e480bb2aa2a048c650eb58e181a794934ad67c92"
+    },
+    "final-scores/recap256.jsonl": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/eval/n-dist-s43/recap256.jsonl",
+      "original": {
+        "bytes": 101177,
+        "sha256": "cab29e7895ee4ae5921a6763354fa618173470ae8838b2ad1dd2a37d29a92816"
+      },
+      "bytes": 101177,
+      "sha256": "cab29e7895ee4ae5921a6763354fa618173470ae8838b2ad1dd2a37d29a92816"
+    }
+  },
+  "counts": {
+    "coco1000": 1000,
+    "recap256": 256
+  },
+  "all_numeric_finite": true,
+  "status": "passed",
+  "at": "2026-10-16T22:53:33.948999+00:00",
+  "gpu_retries": 0,
+  "judge_calls": 0,
+  "milestone_summary_collect_pending_full_set": true
+}

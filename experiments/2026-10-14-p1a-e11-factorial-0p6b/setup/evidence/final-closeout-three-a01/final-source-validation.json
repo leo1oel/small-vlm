@@ -1,0 +1,23 @@
+{
+  "n-dist-s43": {
+    "controller": "/tmp/small-vlm-closeout-pr50-n-dist-s43-final-a01.py",
+    "sha256": "04c5f68098822d36002926154a38e2d5d50f62baf1749c1b5ff9dd1f6a68f0d5",
+    "prevalidation_unchanged_ast": true,
+    "original_eval_stats_summary_capeval_schema_checked": true,
+    "invoked": false
+  },
+  "n-none-s42": {
+    "controller": "/tmp/small-vlm-closeout-pr50-n-none-s42-final-a01.py",
+    "sha256": "9ae207e3102926c1a424be0b2124c34887eb1d65a794f89811653c3193bb84d1",
+    "prevalidation_unchanged_ast": true,
+    "original_eval_stats_summary_capeval_schema_checked": true,
+    "invoked": false
+  },
+  "n-none-s43": {
+    "controller": "/tmp/small-vlm-closeout-pr50-n-none-s43-final-a01.py",
+    "sha256": "12b4e02e005771fac11c4f9f7f96996cd6c9ef864f93423100e4783518952af5",
+    "prevalidation_unchanged_ast": true,
+    "original_eval_stats_summary_capeval_schema_checked": true,
+    "invoked": false
+  }
+}

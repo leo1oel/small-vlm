@@ -1,0 +1,122 @@
+{
+  "n-dist-s43": {
+    "at": "2026-10-17T01:43:32.023315+00:00",
+    "invoked.json": {
+      "exists": true,
+      "sha256": "ce57b982a2a1a8a3830b6941ae349a3fd0e903c698edb8459ecff1fd620884d7",
+      "data": null
+    },
+    "verification.json": {
+      "exists": true,
+      "sha256": "11cc64d3bdae6860aa1bade0defe9dce5a1411613e943c3003a4826bb482e2d2",
+      "data": null
+    },
+    "summary.completed.json": {
+      "exists": true,
+      "sha256": "e29b9e233ee5e3a3707bca116eec820eac450f042155a20d93fb638e84f88447",
+      "data": {
+        "exit_code": 0,
+        "seconds": 3.1234726905822754,
+        "summary_sha256": "a5ad78d97e533e0f0c3184828a4525baac2dde369fc5cd1b3a5e9638ec390b7e"
+      }
+    },
+    "collect.completed.json": {
+      "exists": true,
+      "sha256": "237023e0200277642cf8cebd8eb00215f8eeb9a316fb87048f16dfed457d323f",
+      "data": null
+    },
+    "completion.json": {
+      "exists": true,
+      "sha256": "b459b6d9fe92cd12f029c2cd51d76dbe60233ff894f9b77542a97d5bcda8c572",
+      "data": {
+        "at": "2026-10-17T01:43:28.586814+00:00",
+        "exit_code": 0,
+        "gpu_reruns": 0,
+        "judge_calls": 0,
+        "phase": "completed",
+        "status": "passed",
+        "verification_sha256": "11cc64d3bdae6860aa1bade0defe9dce5a1411613e943c3003a4826bb482e2d2"
+      }
+    }
+  },
+  "n-none-s42": {
+    "at": "2026-10-17T01:43:32.047052+00:00",
+    "invoked.json": {
+      "exists": true,
+      "sha256": "20f2ef7300e0b46b00952998343874c6de76a06d8e53bac0be3e2102d6298c5a",
+      "data": null
+    },
+    "verification.json": {
+      "exists": true,
+      "sha256": "38ab0b591e3b831805d56682fb0b924de34b1e36233550a5433450baca905abd",
+      "data": null
+    },
+    "summary.completed.json": {
+      "exists": true,
+      "sha256": "801162f9877d8091ce32bf270b0e800a1596bbca3097e990927e2d2d5d2c18dc",
+      "data": {
+        "exit_code": 0,
+        "seconds": 3.088977336883545,
+        "summary_sha256": "2e90c4f2cd059bc1ccc6eb5da4fca8a955b463d09f9f308e120b7f151ad32c57"
+      }
+    },
+    "collect.completed.json": {
+      "exists": true,
+      "sha256": "40888d278e99b445ed6d566c19af57a6b62f12cbe7dcf7d4a9c5a869b37cfd63",
+      "data": null
+    },
+    "completion.json": {
+      "exists": true,
+      "sha256": "3737e0bfbca9e086b1c2f4fcf1285e3b797b103769c1319dc47b329b8bcf2686",
+      "data": {
+        "at": "2026-10-17T01:43:28.576414+00:00",
+        "exit_code": 0,
+        "gpu_reruns": 0,
+        "judge_calls": 0,
+        "phase": "completed",
+        "status": "passed",
+        "verification_sha256": "38ab0b591e3b831805d56682fb0b924de34b1e36233550a5433450baca905abd"
+      }
+    }
+  },
+  "n-none-s43": {
+    "at": "2026-10-17T01:43:32.070125+00:00",
+    "invoked.json": {
+      "exists": true,
+      "sha256": "0c61e5d055bd65e534b56d829a763c67ffcd3b04f8eb8df37b853a8ab2c86ac1",
+      "data": null
+    },
+    "verification.json": {
+      "exists": true,
+      "sha256": "9e6d90824e2e85c45ab4be13f486f7394845166b7e1f59ad69986e70636f934a",
+      "data": null
+    },
+    "summary.completed.json": {
+      "exists": true,
+      "sha256": "103830d10e05812bb0c2c8f1dae61f00000fa2617745a242d8e4f34fad2f3ae8",
+      "data": {
+        "exit_code": 0,
+        "seconds": 3.157515525817871,
+        "summary_sha256": "302f16f50714295916dee7d354a27bbbc4067abf6071352539eb87f5837f3e73"
+      }
+    },
+    "collect.completed.json": {
+      "exists": true,
+      "sha256": "99d5be76b5425ad54eb276e53204769ac0a7bfd2846cda896f613a58216b77da",
+      "data": null
+    },
+    "completion.json": {
+      "exists": true,
+      "sha256": "3a26786bac1140e732a9e92a0a8a7fa5589206fd8a0455ac23e4df8512d2f178",
+      "data": {
+        "at": "2026-10-17T01:43:28.401192+00:00",
+        "exit_code": 0,
+        "gpu_reruns": 0,
+        "judge_calls": 0,
+        "phase": "completed",
+        "status": "passed",
+        "verification_sha256": "9e6d90824e2e85c45ab4be13f486f7394845166b7e1f59ad69986e70636f934a"
+      }
+    }
+  }
+}
