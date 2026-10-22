@@ -2,7 +2,7 @@
 id: 2026-10-20-readdepth-selfret-2x2-0p6b
 title: "Learned image read depth and image-position self-retention: a 0.6B 2x2 on N-dist"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-spec-readdepth-ssl)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -87,7 +87,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: anchor training done (evaluation running); read depth, self-retention and both queued
+  progress: anchor trained and evaluated (matches the seed-cluster N-dist within 0.001 nats); self-retention at step 20,800 of 22,667, read depth at 6,600, both queued
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -104,7 +104,10 @@ tldr:
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs:
+    n-dist-0p6b-s42-cosine: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/de3ff6aab53f5d23
+    n-selfret-0p6b-s42-cosine: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/a23e2bd18ec1876a
+    n-readdepth-0p6b-s42-cosine: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8d716d51b8910a90
   report:
 ---
 
@@ -290,3 +293,5 @@ Filled at the results stage.
 - 2026-10-21: on firstmate's instruction the passing arms went ahead at the approved 4abeb14: N-dist anchor training 376915 (5 h limit) and read-depth training 376928 (9 h limit), each with tier A, the CAPEval judge and the milestone subset chained after it. The smoke jobs are superseded: n-dist 376895 and n-readdepth 376896 passed, n-selfret 376897 and n-readdepth-selfret 376898 failed at load (see above).
 - 2026-10-21: N-dist anchor training 376915 finished in 2 h 26 min on 4 H200; its milestone subset is done and tier A is running.
 - 2026-10-22: PR https://github.com/leo1oel/small-vlm/pull/76 merged and merged into this branch; SMA-56 re-approved at 410db73. The two self-retention arms launch from a checkout at 410db73 (read depth 376928 still runs at 4abeb14, identical except the guard). Smokes there passed (one H200, 20 steps): self-retention 378149 at 0.40 s per step (anchor 0.33) and peak 28.8 GiB, both 378163 at 0.75-0.77 s and peak 41 GiB; the self-retention loss at step 0 is near zero, not exactly zero (smooth-L1 amplitude 0.0075 and 0.0042, token cosine to the target 0.9998 and 0.9999), the bf16-autocast difference between the training pass and the frozen fp32 target. Formal trainings submitted behind the smokes (afterok): self-retention 378150, both 378164, each with tier A, the judge and the milestone subset chained.
+- 2026-10-22: N-dist anchor evaluation done (tier A, three CAPEval judge passes, milestone subset). Cross-cluster check passes: COCO-1000 caption-token NLL 4.8624 [4.792, 4.933] against the seed cluster's `n-dist-s42` 4.8627, paired difference -0.0003 [-0.0034, +0.0027] nats, far inside the 0.012 yardstick; CAPEval C 43.0 [40.5, 45.6] and P 38.4 [35.5, 41.3], differences from `n-dist-s42` -0.4 [-2.9, +2.2] and -0.2 [-2.5, +2.3]. The arms are compared with the Tillicum anchor.
+- 2026-10-22: self-retention training 378150 ran 4.5 h on g011, reached step 17,251, and at 00:56 PDT saved and requeued itself 30 min before its 5 h limit, as `train_campaign.slurm` does; it restarted on g013 at 06:38 and resumed from checkpoint-17251 with the exact loader state and the same W&B run, not from step 0. Its 4-GPU step time is 0.9 s before the requeue and about 2 s after, against 0.39 s for the anchor (the one-GPU smoke measured 0.40 s); the main processes sit at 100% CPU with the GPUs at 50-100% utilization and about 150 W, so the slowdown is host-side, not a numerics change. Read-depth training 376928 started at 07:31 PDT on g001 at 0.87 s per step (about 5.5 h). Because the both arm combines the two costs (possibly 1.5-2.5 s per step, 10-16 h), its pending job 378164 had its time limit raised from 10 h to 20 h before it started, so it should not need a requeue and a second wait in the queue; the self-requeue still covers it.
