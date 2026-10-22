@@ -1095,7 +1095,10 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         self_retention_errors = []
         if self_retention.target != "step0" or self_retention.layer != "final":
             self_retention_errors.append("supports target=step0 and layer=final only")
-        if model_cfg.connector.type != "raw_patch" or model_cfg.visual_encoder.hf_name is not None:
+        if model_cfg.visual_encoder.hf_name is not None or model_cfg.connector.type not in {
+            "raw_patch",
+            "vision_distill_patch",
+        }:
             self_retention_errors.append("requires the encoder-free raw-patch path")
         if int(trainer_cfg.loss_chunk_size) <= 0:
             self_retention_errors.append("requires the chunked training loss (loss_chunk_size > 0)")
