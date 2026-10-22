@@ -39,18 +39,20 @@ jobs:
   - {id: 376926, arm: n-dist, kind: eval-milestone}
   - {id: 376927, arm: n-dist, kind: eval-summary}
   - {id: 376928, arm: n-readdepth, kind: train}
-  - {id: 376929, arm: n-readdepth, kind: eval-scores}
   - {id: 376930, arm: n-readdepth, kind: eval-captions}
   - {id: 376931, arm: n-readdepth, kind: judge}
   - {id: 376932, arm: n-readdepth, kind: eval-summary}
-  - {id: 376933, arm: n-readdepth, kind: eval-milestone}
   - {id: 376934, arm: n-readdepth, kind: eval-summary}
-  - {id: 376935, arm: n-readdepth, kind: eval-milestone}
   - {id: 376936, arm: n-readdepth, kind: eval-summary}
-  - {id: 376937, arm: n-readdepth, kind: eval-milestone}
   - {id: 376938, arm: n-readdepth, kind: eval-summary}
-  - {id: 376939, arm: n-readdepth, kind: eval-milestone}
   - {id: 376940, arm: n-readdepth, kind: eval-summary}
+  - {id: 380887, arm: n-readdepth, kind: eval-centroid}
+  - {id: 380888, arm: n-readdepth, kind: eval-centroid}
+  - {id: 380889, arm: n-readdepth, kind: eval-centroid}
+  - {id: 380890, arm: n-readdepth, kind: eval-centroid}
+  - {id: 380891, arm: n-readdepth, kind: eval-centroid}
+  - {id: 380892, arm: n-dist, kind: eval-centroid}
+  - {id: 380509, arm: n-readdepth, kind: probe-mixed-states}
   - {id: 378150, arm: n-selfret, kind: train}
   - {id: 378151, arm: n-selfret, kind: eval-scores}
   - {id: 378152, arm: n-selfret, kind: eval-captions}
@@ -87,7 +89,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: anchor and self-retention evaluated; read depth trained (evaluation running); both queued (expected start about 22:20 UTC)
+  progress: anchor, self-retention and read depth evaluated (centroid probes rerunning for read depth); both queued (expected start about 22:20 UTC)
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -298,3 +300,5 @@ Filled at the results stage.
 - 2026-10-22: self-retention training 378150 finished all 22,667 steps (10:29 PDT); its tier A, judge and milestone subset started at once. Wall time 8 h 22 min on 4 H200 (4.5 h before the self-requeue, 3.85 h after), about 33 GPU-h against about 13 planned. W&B step timing explains it: a steady 0.92 s per step on g011 (2.4x the anchor's 0.39 s, where the one-GPU smoke suggested +20%), then a steady 1.97 s per step on g013 after the requeue, the same code and data at twice the time, so that node is slow for this job. At the last step the final-layer image rows still sit at token cosine 0.9975 to the frozen step-0 target (smooth-L1 amplitude 0.030, direction loss 0.0025), so the loss held them close to where they started. Projected training total: anchor 9.7, self-retention 33, read depth about 22, both about 35 on a normal node (up to about 70 on a slow one), about 100 GPU-h against the approved 50-60.
 - 2026-10-22: self-retention evaluated (tier A, three judge passes, milestones), against the Tillicum anchor by paired bootstrap. COCO-1000 caption-token NLL 4.8518, a change of -0.0106 [-0.0293, +0.0083] nats, which does not count (interval spans zero, under 0.012). Image use fell: the shuffled-image gap -0.246 [-0.269, -0.224] (0.764 to 0.518) and the blank-image gap -0.155 [-0.186, -0.123], since a wrong or blank image now costs less. CAPEval C 38.0, -5.1 [-7.6, -2.6]; P 36.0, -2.4 [-4.8, +0.1]; ImageNet-100 zero-shot -3.8 [-5.5, -2.1] points; POPE and SugarCrepe unchanged. The centroid probe shows what the loss did: final-layer accuracy 0.875 against the anchor's 0.383 (best layer L27 0.879 against L22 0.507), already 0.862 at step 1,000, with the layers up to L14 unchanged. This is the outcome-table row "keeps the L28 probe near step 0 but NLL does not count": as with retention, keeping the top image rows semantic does not help captions, and here it also lowers CAPEval coverage. No rule calls for a decision.
 - 2026-10-22: read-depth training 376928 finished all 22,667 steps in 5 h 16 min on 4 H200 (0.84 s per step, about 21 GPU-h); its tier A, judge and milestone subset are running. Learned weights at the last step (`checkpoint-22667/read_depth_weights.json`): every text layer keeps its largest weight on the native depth (layer 13's K excepted, which peaks at depth 18), but text layers 1 and 4-16 hold only 0.17-0.42 of the K weight there (layers 2 and 3 keep 0.76 and 0.87), against 0.84 at the start, spreading the rest over depths about 14-28 centred near 20; text layers 17-28 stay near native (0.47-0.83). V moves less (mean native weight 0.67 against K's 0.48), mostly at layers 4, 7, 10, 13 and 14. The weight on depth 28 stays small (mean 0.030 for K, 0.009 for V; layer 1's K the largest at 0.14). Over the run the move is steady, not a jump (see the figure at the results stage). Interpretation waits for the NLL: the weights did not go to "everyone reads the last layer", they spread lower text layers' reads over deeper rows.
+- 2026-10-22: read depth evaluated against the Tillicum anchor by paired bootstrap. COCO-1000 caption-token NLL 4.8506, a change of -0.0118 [-0.0249, +0.0010] nats, which does not count (interval spans zero, just under 0.012). Image use fell less than under self-retention: shuffled-image gap -0.062 [-0.082, -0.043], blank-image gap -0.077 [-0.101, -0.054]. CAPEval C 40.7, -2.4 [-5.0, +0.2]; P 40.2, +1.8 [-0.9, +4.4]; neither counts. ReCap-256 image NLL -0.0015 [-0.0028, -0.0001]. Milestone caption NLL sits above the anchor's early (+0.10 at 1k, +0.13 at 2.5k steps, while the weights move) and closes by the end.
+- 2026-10-22: two tier A tools do not run on read-depth checkpoints, so 376929 (scores: COCO-1000 and ReCap-256 done, then failed) and the milestone jobs 376933, 376935, 376937, 376939 (COCO-1000 and ReCap-256 done, then failed) failed after their NLL parts. `likelihood_suite.py` scores several texts against one image's features (`[features] * len(rows)`), while the mixer's sources hold that image's rows once, so `ReadDepthMixer.image_rows` rejects the count; `geometry_eval.py`'s geometry task installs `ReaderCapture` hooks before the image-only pass, which then fire inside it. Neither is a training or model-numerics problem, and fixing either is a code change after approval, so POPE, SugarCrepe, ImageNet-100 zero-shot and the N3/PT5/N7 geometry are not reported for the read-depth arms (they exist for the anchor and self-retention). The centroid probe, a spec readout, never ran because it follows geometry in the same job; it is rerun with the `centroid` part alone at the same commit: final 380887, milestones 380888-380891, and the anchor's step 0 (380892), the one step-0 reference the plan asks for. The mixed K/V read-state probe (`mixed_state_probe.py`) ran on the read-depth milestones and final checkpoint (380509).
