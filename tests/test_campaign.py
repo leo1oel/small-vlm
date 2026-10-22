@@ -127,10 +127,13 @@ def test_every_arm_composes_at_every_size(arm, size):
         ("n2b-ndist-tower-sig-lm", False),
     ],
 )
-def test_external_arm_e_towers_share_the_readers_ffn(arm, shared):
+@pytest.mark.parametrize("size", ["0.6b", "1.7b"])
+def test_external_arm_e_towers_share_the_readers_ffn(arm, shared, size):
     # E1.1: the native arms add only visual Q/K/V/O and a stem to the language model,
-    # so the ARM-E tower arms run the reader's FFN instead of a private 28-layer copy.
-    plan = campaign.make_plan(_args(arm, **_inputs(arm, "0.6b")), 4, 4)
+    # so the ARM-E tower arms run the reader's FFN instead of a private 28-layer copy,
+    # at 0.6B (Phase 1a) and at 1.7B (Phase 1b), whose tower is a Qwen3-1.7B stack.
+    gpus = campaign.SIZES[size].gpus
+    plan = campaign.make_plan(_args(arm, size, **_inputs(arm, size)), gpus, gpus)
     assert _compose(plan).model.arm_e_shared_ffn is shared
 
 

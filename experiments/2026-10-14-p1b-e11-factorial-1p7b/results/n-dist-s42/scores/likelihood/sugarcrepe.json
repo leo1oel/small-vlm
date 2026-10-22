@@ -1,0 +1,170 @@
+{
+  "task": "sugarcrepe",
+  "primary": "accuracy (positive caption has the higher log-likelihood), per subset",
+  "set": {
+    "dir": "/tmp/small-vlm-eval-cache-v1/4da2c7c2cbc3bf39609a8797152f7eff5b86cdee53606784fc6bb230796ac36f/sugarcrepe",
+    "manifest_sha256": "d3fd8c37ba409c2bb03be0ca1a40982241c48e861c214c3a41322bab665a521a"
+  },
+  "n_items": 7511,
+  "summary": {
+    "add_att": {
+      "accuracy": {
+        "value": 0.9421965317919075,
+        "ci95": [
+          0.9248554913294798,
+          0.9595375722543352
+        ],
+        "n": 692
+      },
+      "accuracy_debiased": {
+        "value": 0.49421965317919075,
+        "ci95": [
+          0.45664739884393063,
+          0.5317919075144508
+        ],
+        "n": 692
+      }
+    },
+    "add_obj": {
+      "accuracy": {
+        "value": 0.9180407371483996,
+        "ci95": [
+          0.9059165858389913,
+          0.930164888457808
+        ],
+        "n": 2062
+      },
+      "accuracy_debiased": {
+        "value": 0.3215324927255092,
+        "ci95": [
+          0.3011639185257032,
+          0.34238603297769155
+        ],
+        "n": 2062
+      }
+    },
+    "replace_att": {
+      "accuracy": {
+        "value": 0.682741116751269,
+        "ci95": [
+          0.6510152284263959,
+          0.7144670050761421
+        ],
+        "n": 788
+      },
+      "accuracy_debiased": {
+        "value": 0.6967005076142132,
+        "ci95": [
+          0.6649746192893401,
+          0.7284263959390863
+        ],
+        "n": 788
+      }
+    },
+    "replace_obj": {
+      "accuracy": {
+        "value": 0.5696125907990315,
+        "ci95": [
+          0.5453995157384988,
+          0.5932203389830508
+        ],
+        "n": 1652
+      },
+      "accuracy_debiased": {
+        "value": 0.5986682808716707,
+        "ci95": [
+          0.5750605326876513,
+          0.6216707021791767
+        ],
+        "n": 1652
+      }
+    },
+    "replace_rel": {
+      "accuracy": {
+        "value": 0.6998577524893315,
+        "ci95": [
+          0.6756756756756757,
+          0.7240398293029872
+        ],
+        "n": 1406
+      },
+      "accuracy_debiased": {
+        "value": 0.6301564722617354,
+        "ci95": [
+          0.6038406827880513,
+          0.655049786628734
+        ],
+        "n": 1406
+      }
+    },
+    "swap_att": {
+      "accuracy": {
+        "value": 0.7912912912912913,
+        "ci95": [
+          0.7597597597597597,
+          0.8213213213213213
+        ],
+        "n": 666
+      },
+      "accuracy_debiased": {
+        "value": 0.6831831831831832,
+        "ci95": [
+          0.6486486486486487,
+          0.7177177177177178
+        ],
+        "n": 666
+      }
+    },
+    "swap_obj": {
+      "accuracy": {
+        "value": 0.710204081632653,
+        "ci95": [
+          0.6530612244897959,
+          0.763265306122449
+        ],
+        "n": 245
+      },
+      "accuracy_debiased": {
+        "value": 0.6204081632653061,
+        "ci95": [
+          0.5591836734693878,
+          0.6816326530612244
+        ],
+        "n": 245
+      }
+    },
+    "all": {
+      "accuracy": {
+        "value": 0.7600852083610704,
+        "ci95": [
+          0.750499267740647,
+          0.769674477433098
+        ],
+        "n": 7511
+      },
+      "accuracy_debiased": {
+        "value": 0.5373452270003994,
+        "ci95": [
+          0.5261616296099054,
+          0.5486619624550659
+        ],
+        "n": 7511
+      }
+    },
+    "mean_of_subsets": 0.7591348717005547
+  },
+  "scorer": {
+    "checkpoint": "/tmp/small-vlm-eval-cache-v1/eefe59c45b94f74ae80ce65b91e5b737de6ff413b687ef7add117a79e3e7f418",
+    "config_sha256": "77a33d584767d7da9d5b3ca8e7993dfe42c1a63929c7bb2249a58d40cfc0533f",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 5.310939788818359,
+      "scorer_mean_nll": 5.313608169555664
+    }
+  },
+  "limit": 0,
+  "seconds": 578.6
+}

@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-19T08:43:26.478185+00:00",
+  "phase": "withdrawn",
+  "task_id": "small-vlm-one8-20261019-a01--00",
+  "batch_never_invoked": true,
+  "queue_hold": true,
+  "assignments": [],
+  "batch_STOP_fence": true,
+  "controller_status_at": "2026-10-19T08:41:52.593612+00:00",
+  "controller_cycle_after_hold": true,
+  "pool_config_unchanged": true,
+  "native_jobs_cancelled": 0
+}

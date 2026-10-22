@@ -1,0 +1,30 @@
+{"at": "2026-10-20T14:33:36.995711+00:00", "arm": "n-none", "phase": "import-n-none", "run_id": "f7c4c1f6ce4ae09c"}
+{"at": "2026-10-20T14:33:41.884981+00:00", "arm": "n-none", "phase": "history-enqueued", "rows": 5000}
+{"at": "2026-10-20T14:33:42.957371+00:00", "arm": "n-none", "phase": "history-enqueued", "rows": 10000}
+{"at": "2026-10-20T14:33:43.862418+00:00", "arm": "n-none", "phase": "history-enqueued", "rows": 15000}
+{"at": "2026-10-20T14:33:45.007820+00:00", "arm": "n-none", "phase": "history-enqueued", "rows": 20000}
+{"at": "2026-10-20T14:33:56.918144+00:00", "arm": "n-none", "phase": "verified", "run_id": "f7c4c1f6ce4ae09c", "rows": 22667}
+{"at": "2026-10-20T14:33:59.487381+00:00", "arm": "n-dist", "phase": "import-n-dist", "run_id": "1e2b0c43ac2f7fdb"}
+{"at": "2026-10-20T14:34:01.887638+00:00", "arm": "n-dist", "phase": "history-enqueued", "rows": 5000}
+{"at": "2026-10-20T14:34:02.906017+00:00", "arm": "n-dist", "phase": "history-enqueued", "rows": 10000}
+{"at": "2026-10-20T14:34:04.007721+00:00", "arm": "n-dist", "phase": "history-enqueued", "rows": 15000}
+{"at": "2026-10-20T14:34:05.302777+00:00", "arm": "n-dist", "phase": "history-enqueued", "rows": 20000}
+{"at": "2026-10-20T14:34:13.579590+00:00", "arm": "n-dist", "phase": "verified", "run_id": "1e2b0c43ac2f7fdb", "rows": 22667}
+{"at": "2026-10-20T14:34:16.869886+00:00", "arm": "x-none", "phase": "import-x-none", "run_id": "21d1fc065b067614"}
+{"at": "2026-10-20T14:34:18.868144+00:00", "arm": "x-none", "phase": "history-enqueued", "rows": 5000}
+{"at": "2026-10-20T14:34:20.013028+00:00", "arm": "x-none", "phase": "history-enqueued", "rows": 10000}
+{"at": "2026-10-20T14:34:21.029204+00:00", "arm": "x-none", "phase": "history-enqueued", "rows": 15000}
+{"at": "2026-10-20T14:34:22.038258+00:00", "arm": "x-none", "phase": "history-enqueued", "rows": 20000}
+{"at": "2026-10-20T14:34:29.314886+00:00", "arm": "x-none", "phase": "verified", "run_id": "21d1fc065b067614", "rows": 22667}
+{"at": "2026-10-20T14:34:31.853553+00:00", "arm": "x-dist", "phase": "import-x-dist", "run_id": "b69f7bc4d4d0f60d"}
+{"at": "2026-10-20T14:34:33.991960+00:00", "arm": "x-dist", "phase": "history-enqueued", "rows": 5000}
+{"at": "2026-10-20T14:34:34.928874+00:00", "arm": "x-dist", "phase": "history-enqueued", "rows": 10000}
+{"at": "2026-10-20T14:34:35.952796+00:00", "arm": "x-dist", "phase": "history-enqueued", "rows": 15000}
+{"at": "2026-10-20T14:34:37.195911+00:00", "arm": "x-dist", "phase": "history-enqueued", "rows": 20000}
+{"at": "2026-10-20T14:34:46.743867+00:00", "arm": "x-dist", "phase": "verified", "run_id": "b69f7bc4d4d0f60d", "rows": 22667}
+{"at": "2026-10-20T14:34:49.374274+00:00", "arm": "x-sig", "phase": "import-x-sig", "run_id": "9bea2f7fb24f1c55"}
+{"at": "2026-10-20T14:34:51.283118+00:00", "arm": "x-sig", "phase": "history-enqueued", "rows": 5000}
+{"at": "2026-10-20T14:34:52.323295+00:00", "arm": "x-sig", "phase": "history-enqueued", "rows": 10000}
+{"at": "2026-10-20T14:34:53.339598+00:00", "arm": "x-sig", "phase": "history-enqueued", "rows": 15000}
+{"at": "2026-10-20T14:34:54.324116+00:00", "arm": "x-sig", "phase": "history-enqueued", "rows": 20000}
+{"at": "2026-10-20T14:35:05.389718+00:00", "arm": "x-sig", "phase": "verified", "run_id": "9bea2f7fb24f1c55", "rows": 22667}

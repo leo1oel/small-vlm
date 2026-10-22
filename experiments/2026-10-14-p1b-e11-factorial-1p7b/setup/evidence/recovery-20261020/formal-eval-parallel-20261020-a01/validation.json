@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "cpu_tests": 5,
+  "cpu_test_output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.159s\n\nOK\n",
+  "ast_files": 8,
+  "gpu_jobs": 30,
+  "gpus_each": 1,
+  "no_extra_seeds": true,
+  "ranged_copy_original_sha256": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816",
+  "science_source_head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "approved_evaluation_comment": "https://github.com/leo1oel/small-vlm/pull/73#issuecomment-6272041518",
+  "user_instruction": "那都并行申请吧 不用有8卡的限制了",
+  "no_pr_update": true,
+  "existing_training_untouched": true
+}

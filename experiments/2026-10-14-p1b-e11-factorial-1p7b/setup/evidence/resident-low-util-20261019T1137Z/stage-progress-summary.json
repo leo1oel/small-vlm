@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-10-19T11:37:37.856144+00:00",
+  "files": 1924,
+  "total_files": 2116,
+  "bytes": 491621249654,
+  "total_bytes": 575135408302,
+  "percent_bytes": 85.47921803413863,
+  "elapsed_seconds": 3675.5,
+  "recent_MiB_s": 129.79858637145782,
+  "estimated_minutes_remaining_if_rate_holds": 10.226781660387967
+}

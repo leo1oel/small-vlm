@@ -1,0 +1,106 @@
+{
+  "task": "pope",
+  "template": "The image shows {article} {object}.",
+  "primary": "auroc_llr per split (adversarial is the hardest)",
+  "set": {
+    "dir": "/tmp/small-vlm-eval-cache-v1/4da2c7c2cbc3bf39609a8797152f7eff5b86cdee53606784fc6bb230796ac36f/pope-statements",
+    "manifest_sha256": "93c84216ea9a38a5aa072c74ae7cbf2ca65fbef2d21ef268db2a63ea47576a7c"
+  },
+  "n_items": 9000,
+  "summary": {
+    "adversarial": {
+      "auroc_llr": {
+        "value": 0.6004393333333333,
+        "ci95": [
+          0.58781285,
+          0.6125743888888888
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6164402222222222,
+        "ci95": [
+          0.6034782222222222,
+          0.6286413333333334
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "popular": {
+      "auroc_llr": {
+        "value": 0.6773117777777777,
+        "ci95": [
+          0.6631315722222223,
+          0.6932023222222222
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6474282222222222,
+        "ci95": [
+          0.6347015666666667,
+          0.6619216222222223
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "random": {
+      "auroc_llr": {
+        "value": 0.7135002222222222,
+        "ci95": [
+          0.6994535777777778,
+          0.7276320333333333
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.7438906666666667,
+        "ci95": [
+          0.7301312777777778,
+          0.7576930777777777
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "all": {
+      "auroc_llr": {
+        "value": 0.6637504444444444,
+        "ci95": [
+          0.6516976314814814,
+          0.676307174074074
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6692530370370371,
+        "ci95": [
+          0.6577238111111111,
+          0.6807120925925926
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      }
+    }
+  },
+  "scorer": {
+    "checkpoint": "/tmp/small-vlm-eval-cache-v1/b7ae201b9de6d555170cfb319fe17ab0f70af13246c03681c70fb0d0e3451f8b",
+    "config_sha256": "d62f017526377e402295566e746d09fd6358f1406a230fa451113ddbd0cd6f19",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.894784450531006,
+      "scorer_mean_nll": 4.882170041402181
+    }
+  },
+  "limit": 0,
+  "seconds": 126.6
+}

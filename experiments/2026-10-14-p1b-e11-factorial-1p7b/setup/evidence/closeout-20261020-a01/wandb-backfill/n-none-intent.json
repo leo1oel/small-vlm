@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-20T14:33:36.928246+00:00",
+  "config": {
+    "import_mode": "posthoc_original_trainer_state",
+    "original_optimizer_steps": 22667,
+    "original_training_gpus": 8,
+    "original_training_wandb_mode": "disabled",
+    "scientific_reruns": 0,
+    "seed": 42,
+    "trainer_state_bytes": 12756366,
+    "trainer_state_sha256": "45a45a685f5033fa8ebe8f44cea18c8482bd484a676b5e1c6b42f30bcee40907",
+    "trainer_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/n-none/1.7b/s42/cosine/trainer_state.json",
+    "vlm/arm": "n-none-s42",
+    "vlm/cluster": "merlin",
+    "vlm/experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+    "vlm/runner": "seed",
+    "vlm/source_head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+  },
+  "run_id": "f7c4c1f6ce4ae09c"
+}

@@ -43,7 +43,7 @@ Each run directory also holds `campaign-plan-<job>.json` (the resolved overrides
 
 1. **Inputs.**
     Phase 1a reads Qwen/Qwen3-0.6B, SigLIP2 so400m NaFlex and the 0.6B ARM-E Stage-1 checkpoint (`fetch_azure_assets.py`, runbook step 9) and encoder-recap-clean-v1.
-    Phase 1b at 1.7B also reads Qwen/Qwen3-1.7B and the 1.7B ARM-E Stage-1 checkpoint, and Phase 2 reads Qwen/Qwen3-4B and Qwen/Qwen3-8B and the Stage-1 checkpoints of those sizes, which the campaign trains itself (arm `s1-arm-e`).
+    Phase 1b at 1.7B also reads Qwen/Qwen3-1.7B and the 1.7B ARM-E Stage-1 checkpoint (`fetch_azure_assets.py --only checkpoint-1.7b`), and Phase 2 reads Qwen/Qwen3-4B and Qwen/Qwen3-8B and the Stage-1 checkpoints of those sizes, which the campaign trains itself (arm `s1-arm-e`).
 
 ## Launching
 

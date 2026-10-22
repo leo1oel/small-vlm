@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T06:50:33.633685+00:00",
+  "name": "smoke-n-none-s42-a01",
+  "job_id": "0c033f36a4d07e85",
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "kind": "smoke",
+  "gpus": 8,
+  "manifest_sha256": "6586682c5e39d7f689aa9557651e02e4d43deab8063c3c6e1cfddb76a037b84b",
+  "config_sha256": "ef33e8f836003b1b7b93730c557fc02d90e6d521f06ef71dff31bedd9fca52e1",
+  "exit_code": 0
+}

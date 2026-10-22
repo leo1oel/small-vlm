@@ -1,0 +1,43 @@
+{
+  "source": "/private/tmp/small-vlm-pr73-public-results-20261020/outputs/n-none-s42-10000-milestone-a01",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-20T10:32:28+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "5e61fb3ea197f900594d46f14cf721dc120996e9972bb3b6665da46343ce1877",
+      "bytes": 1078
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "156d159f2a202b7bf31e7ca930800905c7ae29586d95e4d5e03e4daef6e162eb",
+      "bytes": 1082
+    },
+    "coco1000.json.gz": {
+      "sha256": "e192cdbd2cf2fad69c5333a459a3034147e9dd03d15b7250bf127858f35d2ba9",
+      "bytes": 355896
+    },
+    "env-freeze-c91aa658161197f0.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-c91aa658161197f0.txt": {
+      "sha256": "9bf99e9dcf3d473caa916b07bc35df43d32e5108f9aa1bedeafe209a404ec1f3",
+      "bytes": 206
+    },
+    "geometry.json": {
+      "sha256": "440e71975b970465359fd46efc373076124eeb1983c363305177253f91012904",
+      "bytes": 61200
+    },
+    "recap256.header.json": {
+      "sha256": "987dfdb5a19042735e980363b5a74262960181b707abcbc5d439815d9634bb96",
+      "bytes": 439
+    },
+    "recap256.jsonl": {
+      "sha256": "5e11c8a1839a3ef28ec52b22bae54ce64256c2daacf5ab26fe70b3a9b6adc486",
+      "bytes": 101198
+    },
+    "timings-milestone.tsv": {
+      "sha256": "83471fb2fd46fd4db12a40bb36d8124fad1074100a8d85a8263a35f072ca190c",
+      "bytes": 52
+    }
+  }
+}

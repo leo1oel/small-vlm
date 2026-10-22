@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T07:15:34.448504+00:00",
+  "qwen_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "qwen_weight_hashes_verified": true,
+  "sha256": {
+    "model.safetensors": "2f27d0ed487d203e140b5bc8adf277e1ee7c38af65ddb55a42c863ec45497c7b",
+    "vision_distill_config.json": "e92bf3d7aa0b65a2f185afcc7dbf7724c9860a66d690dd41b0f54af2c53f49ba"
+  },
+  "stage1": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/checkpoints/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b/checkpoint-12520",
+  "status": "passed"
+}

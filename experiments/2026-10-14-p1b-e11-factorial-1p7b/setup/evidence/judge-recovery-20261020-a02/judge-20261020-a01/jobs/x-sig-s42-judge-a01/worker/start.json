@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-20T10:36:35.554029+00:00",
+  "config_sha256": "e8b2fbde46d5a0a59c57f8293e1bb2a35e28e712c044e87d58486e1c4ab4900b",
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "host": "n124-254-085",
+  "job_id": "06fc5d379b5163ba",
+  "kind": "judge"
+}

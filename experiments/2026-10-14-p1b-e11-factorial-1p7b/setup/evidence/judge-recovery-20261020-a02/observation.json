@@ -1,0 +1,585 @@
+{
+  "at": "2026-10-20T10:51:49.354423+00:00",
+  "submitted": 10,
+  "jobs": [
+    {
+      "job_id": "bf8f6a0cab538df9",
+      "arm": "x-dist",
+      "step": 22667,
+      "kind": "captions",
+      "gpus": 1,
+      "start": {
+        "at": "2026-10-20T10:32:04.280398+00:00",
+        "config_sha256": "ea0f8cf6d7a5a7f48ed66f4a5722c0a8a55c0e8f43342e9c4d5dc126ec969566",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "host": "n124-174-065",
+        "job_id": "bf8f6a0cab538df9",
+        "kind": "captions"
+      },
+      "completion": null,
+      "error-public": null,
+      "hardware": {
+        "status": "passed",
+        "host": "n124-174-065",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "50fe8539-bc5b-3adf-f377-32606966af51",
+            "total_memory": 84942979072
+          }
+        ],
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "latest_phase": {
+        "at": "2026-10-20T10:33:31.853276+00:00",
+        "phase": "hardware",
+        "event": "completed",
+        "exit_code": 0
+      },
+      "staging": {
+        "at": "2026-10-20T10:51:37.326056+00:00",
+        "state": "checkpoint-copying",
+        "copied_bytes": 8438939648,
+        "total_bytes": 9752876456,
+        "elapsed_s": 1009.2206796817482,
+        "mib_s": 7.974469966804376,
+        "read_workers": 1
+      },
+      "preflight": {},
+      "native": {
+        "status": 8,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "303823614"
+        }
+      }
+    },
+    {
+      "job_id": "04765b43f8e3b273",
+      "arm": "x-dist",
+      "step": 22667,
+      "kind": "scores",
+      "gpus": 1,
+      "start": {
+        "at": "2026-10-20T10:32:53.959008+00:00",
+        "config_sha256": "a82f49d355e6da8357bbd05e4753e389d676791329ba11ab0292d24d11d42b60",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "host": "n124-254-117",
+        "job_id": "04765b43f8e3b273",
+        "kind": "scores"
+      },
+      "completion": null,
+      "error-public": null,
+      "hardware": {
+        "status": "passed",
+        "host": "n124-254-117",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "57f4f1e0-1be3-c109-4cb9-13948a5b4f02",
+            "total_memory": 84942979072
+          }
+        ],
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "latest_phase": {
+        "at": "2026-10-20T10:34:21.782951+00:00",
+        "phase": "hardware",
+        "event": "completed",
+        "exit_code": 0
+      },
+      "staging": {
+        "at": "2026-10-20T10:51:28.501716+00:00",
+        "state": "checkpoint-copying",
+        "copied_bytes": 7969177600,
+        "total_bytes": 9752876456,
+        "elapsed_s": 945.009335092036,
+        "mib_s": 8.042248597745147,
+        "read_workers": 1
+      },
+      "preflight": {},
+      "native": {
+        "status": 8,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "303823616"
+        }
+      }
+    },
+    {
+      "job_id": "80e7b659ede873cf",
+      "arm": "x-dist",
+      "step": 1000,
+      "kind": "milestone",
+      "gpus": 1,
+      "start": {
+        "at": "2026-10-20T10:32:03.320295+00:00",
+        "config_sha256": "1a134c665b931156443dbe2bde9f7a1005d9b714006481211fe1c3d125648e3c",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "host": "n124-174-088",
+        "job_id": "80e7b659ede873cf",
+        "kind": "milestone"
+      },
+      "completion": null,
+      "error-public": null,
+      "hardware": {
+        "status": "passed",
+        "host": "n124-174-088",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "ce0c6a44-8191-d234-713b-c08d96e16d88",
+            "total_memory": 84942979072
+          }
+        ],
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "latest_phase": {
+        "at": "2026-10-20T10:33:26.869091+00:00",
+        "phase": "hardware",
+        "event": "completed",
+        "exit_code": 0
+      },
+      "staging": {
+        "at": "2026-10-20T10:51:35.492174+00:00",
+        "state": "checkpoint-copying",
+        "copied_bytes": 8707375104,
+        "total_bytes": 9752876456,
+        "elapsed_s": 1007.7199050150812,
+        "mib_s": 8.240385010431767,
+        "read_workers": 1
+      },
+      "preflight": {},
+      "native": {
+        "status": 8,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "303823618"
+        }
+      }
+    },
+    {
+      "job_id": "dd1ddfe16d41453c",
+      "arm": "x-dist",
+      "step": 2500,
+      "kind": "milestone",
+      "gpus": 1,
+      "start": {
+        "at": "2026-10-20T10:32:22.864045+00:00",
+        "config_sha256": "6fa1f83feee59db5ce9d28cea78fb68962f62fab27a20929a881e518dbe23783",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "host": "n124-173-154",
+        "job_id": "dd1ddfe16d41453c",
+        "kind": "milestone"
+      },
+      "completion": null,
+      "error-public": null,
+      "hardware": {
+        "status": "passed",
+        "host": "n124-173-154",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "264907e5-49e5-495a-dd9b-d0709ada72fc",
+            "total_memory": 84942979072
+          }
+        ],
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "latest_phase": {
+        "at": "2026-10-20T10:33:34.253796+00:00",
+        "phase": "hardware",
+        "event": "completed",
+        "exit_code": 0
+      },
+      "staging": {
+        "at": "2026-10-20T10:51:26.523914+00:00",
+        "state": "checkpoint-copying",
+        "copied_bytes": 8766095360,
+        "total_bytes": 9752876456,
+        "elapsed_s": 998.7879352781456,
+        "mib_s": 8.370145157662403,
+        "read_workers": 1
+      },
+      "preflight": {},
+      "native": {
+        "status": 8,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "303823622"
+        }
+      }
+    },
+    {
+      "job_id": "6283f6eb2d9eb4d3",
+      "arm": "x-dist",
+      "step": 5000,
+      "kind": "milestone",
+      "gpus": 1,
+      "start": {
+        "at": "2026-10-20T10:34:53.547173+00:00",
+        "config_sha256": "277b218165456a0f2abe81fc90023c2055754f8613c0984e1f9361e5951c3142",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "host": "n124-174-118",
+        "job_id": "6283f6eb2d9eb4d3",
+        "kind": "milestone"
+      },
+      "completion": null,
+      "error-public": null,
+      "hardware": {
+        "status": "passed",
+        "host": "n124-174-118",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "6bb4d14f-2c7c-402d-6d23-a0f1827dc534",
+            "total_memory": 84942979072
+          }
+        ],
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "latest_phase": {
+        "at": "2026-10-20T10:36:19.222855+00:00",
+        "phase": "hardware",
+        "event": "completed",
+        "exit_code": 0
+      },
+      "staging": {
+        "at": "2026-10-20T10:51:42.710150+00:00",
+        "state": "checkpoint-copying",
+        "copied_bytes": 6937378816,
+        "total_bytes": 9752876456,
+        "elapsed_s": 841.0108670992777,
+        "mib_s": 7.866723557115475,
+        "read_workers": 1
+      },
+      "preflight": {},
+      "native": {
+        "status": 8,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "303823623"
+        }
+      }
+    },
+    {
+      "job_id": "7a4df9f388d13d84",
+      "arm": "x-dist",
+      "step": 10000,
+      "kind": "milestone",
+      "gpus": 1,
+      "start": {
+        "at": "2026-10-20T10:32:21.974061+00:00",
+        "config_sha256": "f6ac11ae28b63aa4842f4ce31a3848a972431c082ad2e74c5b740f5988026bdd",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "host": "n124-253-156",
+        "job_id": "7a4df9f388d13d84",
+        "kind": "milestone"
+      },
+      "completion": null,
+      "error-public": null,
+      "hardware": {
+        "status": "passed",
+        "host": "n124-253-156",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "7ca6b066-64e7-6900-e930-05c32d10b25e",
+            "total_memory": 84942979072
+          }
+        ],
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "latest_phase": {
+        "at": "2026-10-20T10:33:33.491684+00:00",
+        "phase": "hardware",
+        "event": "completed",
+        "exit_code": 0
+      },
+      "staging": {
+        "at": "2026-10-20T10:51:37.491590+00:00",
+        "state": "checkpoint-copying",
+        "copied_bytes": 8355053568,
+        "total_bytes": 9752876456,
+        "elapsed_s": 1009.6404624320567,
+        "mib_s": 7.891918258511954,
+        "read_workers": 1
+      },
+      "preflight": {},
+      "native": {
+        "status": 8,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "303823624"
+        }
+      }
+    },
+    {
+      "job_id": "0ac0f4c74dce50c5",
+      "arm": "n-none",
+      "step": 22667,
+      "kind": "judge",
+      "gpus": 0,
+      "start": null,
+      "completion": null,
+      "error-public": null,
+      "hardware": null,
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "native": {
+        "status": 3,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "queued",
+          "arnold_trial_id": "303824115"
+        }
+      }
+    },
+    {
+      "job_id": "753ea232362b4bda",
+      "arm": "n-dist",
+      "step": 22667,
+      "kind": "judge",
+      "gpus": 0,
+      "start": null,
+      "completion": null,
+      "error-public": null,
+      "hardware": null,
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "native": {
+        "status": 3,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "queued",
+          "arnold_trial_id": "303824118"
+        }
+      }
+    },
+    {
+      "job_id": "842e4351a71af013",
+      "arm": "x-none",
+      "step": 22667,
+      "kind": "judge",
+      "gpus": 0,
+      "start": null,
+      "completion": null,
+      "error-public": null,
+      "hardware": null,
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "native": {
+        "status": 3,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "queued",
+          "arnold_trial_id": "303824122"
+        }
+      }
+    },
+    {
+      "job_id": "15fb2734632ba594",
+      "arm": "x-sig",
+      "step": 22667,
+      "kind": "judge",
+      "gpus": 0,
+      "start": null,
+      "completion": null,
+      "error-public": null,
+      "hardware": null,
+      "stage1-dependency": null,
+      "stage1-meta-preflight": null,
+      "inputs": null,
+      "native": {
+        "status": 3,
+        "meta": {
+          "status": null,
+          "arnold_trial_status": "queued",
+          "arnold_trial_id": "303824126"
+        }
+      }
+    }
+  ],
+  "controllers": {
+    "recovery-20261020-a02": {
+      "recovery-dispatch-completion.json": {
+        "at": "2026-10-20T10:28:44.058568+00:00",
+        "automatic_retries": 0,
+        "jobs": [
+          {
+            "arm": "x-dist",
+            "at": "2026-10-20T10:28:18.523543+00:00",
+            "config_sha256": "ea0f8cf6d7a5a7f48ed66f4a5722c0a8a55c0e8f43342e9c4d5dc126ec969566",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-22667-captions-a02",
+            "gpus": 1,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "job_id": "bf8f6a0cab538df9",
+            "kind": "captions",
+            "manifest_sha256": "d84e367972e3c8b059601c3e2214c6a6ad04dad9c6d313497a37a480e8fc90bb",
+            "step": 22667
+          },
+          {
+            "arm": "x-dist",
+            "at": "2026-10-20T10:28:23.549558+00:00",
+            "config_sha256": "a82f49d355e6da8357bbd05e4753e389d676791329ba11ab0292d24d11d42b60",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-22667-scores-a02",
+            "gpus": 1,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "job_id": "04765b43f8e3b273",
+            "kind": "scores",
+            "manifest_sha256": "09f4a6e920d0be9e5a4f13061b08167af37e4cee47df4c80dc899bedf4304594",
+            "step": 22667
+          },
+          {
+            "arm": "x-dist",
+            "at": "2026-10-20T10:28:28.776005+00:00",
+            "config_sha256": "1a134c665b931156443dbe2bde9f7a1005d9b714006481211fe1c3d125648e3c",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-1000-milestone-a02",
+            "gpus": 1,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "job_id": "80e7b659ede873cf",
+            "kind": "milestone",
+            "manifest_sha256": "f08341ddd7cb801a9bd3be4375e15ec18c002cc6427828cc3bd3f780fc04cfb4",
+            "step": 1000
+          },
+          {
+            "arm": "x-dist",
+            "at": "2026-10-20T10:28:33.843618+00:00",
+            "config_sha256": "6fa1f83feee59db5ce9d28cea78fb68962f62fab27a20929a881e518dbe23783",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-2500-milestone-a02",
+            "gpus": 1,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "job_id": "dd1ddfe16d41453c",
+            "kind": "milestone",
+            "manifest_sha256": "5af50c0222f5a6ffd8de6ce8c584b3ed52d255aa7712f50721e4c9a3b454c020",
+            "step": 2500
+          },
+          {
+            "arm": "x-dist",
+            "at": "2026-10-20T10:28:38.912806+00:00",
+            "config_sha256": "277b218165456a0f2abe81fc90023c2055754f8613c0984e1f9361e5951c3142",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-5000-milestone-a02",
+            "gpus": 1,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "job_id": "6283f6eb2d9eb4d3",
+            "kind": "milestone",
+            "manifest_sha256": "17bc61ccb210b1d540df1e4ad600d8211dfbebc1d171706f9ba320c97d1a7d2e",
+            "step": 5000
+          },
+          {
+            "arm": "x-dist",
+            "at": "2026-10-20T10:28:44.023259+00:00",
+            "config_sha256": "f6ac11ae28b63aa4842f4ce31a3848a972431c082ad2e74c5b740f5988026bdd",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-10000-milestone-a02",
+            "gpus": 1,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "job_id": "7a4df9f388d13d84",
+            "kind": "milestone",
+            "manifest_sha256": "08bb6eb7ecc21ff5003022f1843f5845fe032f1327c3404382fe4288425bc5ce",
+            "step": 10000
+          }
+        ],
+        "status": "passed",
+        "submitted": 6
+      }
+    },
+    "judge-20261020-a02": {
+      "judge-dispatch-status.json": {
+        "at": "2026-10-20T10:51:37.862076+00:00",
+        "submitted": [
+          {
+            "at": "2026-10-20T10:51:20.807664+00:00",
+            "job_id": "0ac0f4c74dce50c5",
+            "config_sha256": "895c365884501b54eaa824d738de0c1d635b12f6b9675dcbbacbf0b1c10b1c6e",
+            "manifest_sha256": "9c811f0e7fa59739c85ae62bc1e0059764b9ee3c32211e20ada1047030e77e49",
+            "arm": "n-none",
+            "step": 22667,
+            "kind": "judge",
+            "gpus": 0,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a02/jobs/n-none-s42-judge-a02"
+          },
+          {
+            "at": "2026-10-20T10:51:26.794770+00:00",
+            "job_id": "753ea232362b4bda",
+            "config_sha256": "78f8b1fdb0d812e93ce7249bed1c634bb2701fcc3c16f84ef1f47e8b284c92e4",
+            "manifest_sha256": "dcc5086e89f35e33c1e72376a2f57edb52863a83ac5ddf00b13b0d2b06fa0bd8",
+            "arm": "n-dist",
+            "step": 22667,
+            "kind": "judge",
+            "gpus": 0,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a02/jobs/n-dist-s42-judge-a02"
+          },
+          {
+            "at": "2026-10-20T10:51:32.346591+00:00",
+            "job_id": "842e4351a71af013",
+            "config_sha256": "1f467b3deb80593b009d91df953432abfafb5b19730aa5a7e76434ce117f9d63",
+            "manifest_sha256": "73d999c7196e1944eca8ccd407f7bb7e75ba22f5375acf10d4390a35b4bcfb29",
+            "arm": "x-none",
+            "step": 22667,
+            "kind": "judge",
+            "gpus": 0,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a02/jobs/x-none-s42-judge-a02"
+          },
+          {
+            "at": "2026-10-20T10:51:37.832132+00:00",
+            "job_id": "15fb2734632ba594",
+            "config_sha256": "3d81ea981f0be25fbd5ce7410fb5b4ca5a5c65e184afba8285e697be36855c41",
+            "manifest_sha256": "80250bc3bd9568d1759d52211e27b0d343494859c520a962de8d46ec2bddcacc",
+            "arm": "x-sig",
+            "step": 22667,
+            "kind": "judge",
+            "gpus": 0,
+            "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+            "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a02/jobs/x-sig-s42-judge-a02"
+          }
+        ],
+        "pending": [
+          "x-dist"
+        ],
+        "blocked": []
+      }
+    }
+  }
+}

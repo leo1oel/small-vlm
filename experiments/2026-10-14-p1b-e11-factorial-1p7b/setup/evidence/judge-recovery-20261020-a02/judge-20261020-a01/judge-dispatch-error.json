@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-20T10:44:33.647231+00:00",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "dispatch_judges.py",
+      "function": "<module>",
+      "line": 79
+    },
+    {
+      "file": "dispatch_judges.py",
+      "function": "main",
+      "line": 50
+    },
+    {
+      "file": "submit_helper.py",
+      "function": "freeze",
+      "line": 38
+    }
+  ]
+}

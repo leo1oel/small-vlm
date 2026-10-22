@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-19T08:45:50.912392+00:00",
+  "status": "passed",
+  "cpu_tests": 9,
+  "actual_worker_preflight": "required before each scientific child; not claimed yet",
+  "science_ast_unchanged": true,
+  "source_heads": {
+    "72": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+    "73": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+  },
+  "native_allocations": 1,
+  "gpu_cap": 8
+}

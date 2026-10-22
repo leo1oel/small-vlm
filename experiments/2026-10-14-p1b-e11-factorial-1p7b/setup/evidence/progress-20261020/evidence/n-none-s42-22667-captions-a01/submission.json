@@ -1,0 +1,12 @@
+{
+  "arm": "n-none",
+  "at": "2026-10-20T06:26:54.240515+00:00",
+  "config_sha256": "3de4e2e2fc81ee9c280808cab48b67876a82e35eff8966c080337d552ef5325e",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/jobs/n-none-s42-22667-captions-a01",
+  "gpus": 1,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "job_id": "d2f1bcf3b7c47eea",
+  "kind": "captions",
+  "manifest_sha256": "06f62db80284697d5c9af7227ccb696e6af7d9c3a1bfa78fa26e593c763698c5",
+  "step": 22667
+}

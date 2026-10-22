@@ -1,0 +1,9 @@
+{
+  "already_present": false,
+  "at": "2026-10-20T11:31:34.889593+00:00",
+  "bytes": 2994,
+  "checkpoint_config_changed": false,
+  "path": "/tmp/small-vlm-resident-inputs-a02/checkpoints/campaign-siglip2-naflex-imagenet-10ep-visual-attention-copy-layerwise-qwen3-1.7b/checkpoint-12520/vision_distill_config.json",
+  "sha256": "e92bf3d7aa0b65a2f185afcc7dbf7724c9860a66d690dd41b0f54af2c53f49ba",
+  "stage1_weights_loaded": false
+}

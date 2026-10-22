@@ -1,0 +1,141 @@
+{
+  "at": "2026-10-20T14:38:07.303080+00:00",
+  "status": "passed",
+  "paired_sets_identical": true,
+  "counts": {
+    "coco1000": 1000,
+    "recap256": 256,
+    "pope": 9000,
+    "sugarcrepe": 7511,
+    "imagenet100_zeroshot": 1000,
+    "captions": 300,
+    "judge-pass-3": 300,
+    "judge-pass-2": 300,
+    "judge-pass-1": 300
+  },
+  "training": [
+    {
+      "arm": "n-none",
+      "steps": 22667,
+      "samples_seen": 1280324.0,
+      "input_tokens": 783707089,
+      "final_loss": 1.296231746673584,
+      "trainer_state_sha256": "45a45a685f5033fa8ebe8f44cea18c8482bd484a676b5e1c6b42f30bcee40907",
+      "all_loss_grad_finite": true,
+      "final_summary": {
+        "epoch": 0.02573461792601709,
+        "num_input_tokens_seen": 783707089,
+        "step": 22667,
+        "total_flos": 9.734472241323704e+18,
+        "train_loss": 1.4228740817222438,
+        "train_runtime": 9985.743,
+        "train_samples_per_second": 4648.829,
+        "train_steps_per_second": 2.27
+      }
+    },
+    {
+      "arm": "n-dist",
+      "steps": 22667,
+      "samples_seen": 1280324.0,
+      "input_tokens": 783707089,
+      "final_loss": 1.2544286251068115,
+      "trainer_state_sha256": "c8ea3077fc11f3f10c560ea5a6225a1a571dc92f585ac898b97cdc623197da50",
+      "all_loss_grad_finite": true,
+      "final_summary": {
+        "epoch": 0.02573461792601709,
+        "num_input_tokens_seen": 783707089,
+        "step": 22667,
+        "total_flos": 9.734472241323704e+18,
+        "train_loss": 1.3918903646037024,
+        "train_runtime": 9885.3836,
+        "train_samples_per_second": 4696.026,
+        "train_steps_per_second": 2.293
+      }
+    },
+    {
+      "arm": "x-none",
+      "steps": 22667,
+      "samples_seen": 1280324.0,
+      "input_tokens": 783707089,
+      "final_loss": 1.3099067211151123,
+      "trainer_state_sha256": "a4f8c8090f57bac987f533adaf930fb249acee0a99b3b0ca1ca4e0174a99c30e",
+      "all_loss_grad_finite": true,
+      "final_summary": {
+        "epoch": 0.02573461792601709,
+        "num_input_tokens_seen": 783707089,
+        "step": 22667,
+        "total_flos": 1.1729408337328996e+19,
+        "train_loss": 1.4314888742197573,
+        "train_runtime": 12911.4164,
+        "train_samples_per_second": 3595.424,
+        "train_steps_per_second": 1.756
+      }
+    },
+    {
+      "arm": "x-dist",
+      "steps": 22667,
+      "samples_seen": 1280324.0,
+      "input_tokens": 783707089,
+      "final_loss": 1.2191667556762695,
+      "trainer_state_sha256": "949e884ec861eae2aa5e779d0a134e92d777d5384645062e0c6996ce0929950e",
+      "all_loss_grad_finite": true,
+      "final_summary": {
+        "epoch": 0.02573461792601709,
+        "num_input_tokens_seen": 783707089,
+        "step": 22667,
+        "total_flos": 1.174245068812111e+19,
+        "train_loss": 1.3551438475557622,
+        "train_runtime": 12834.6022,
+        "train_samples_per_second": 3616.942,
+        "train_steps_per_second": 1.766
+      }
+    },
+    {
+      "arm": "x-sig",
+      "steps": 22667,
+      "samples_seen": 1280324.0,
+      "input_tokens": 783707089,
+      "final_loss": 1.0802569389343262,
+      "trainer_state_sha256": "3e89d993de6a40ab63cae17148cc542c36e3e20e4075079c9adea5791e3bcb12",
+      "all_loss_grad_finite": true,
+      "final_summary": {
+        "epoch": 0.02573461792601709,
+        "num_input_tokens_seen": 783707089,
+        "step": 22667,
+        "total_flos": 1.0093398457873072e+19,
+        "train_loss": 1.2455606537801995,
+        "train_runtime": 11514.9029,
+        "train_samples_per_second": 4031.473,
+        "train_steps_per_second": 1.968
+      }
+    }
+  ],
+  "approved_core": [
+    {
+      "path": "devtools/eval_stats.py",
+      "sha256": "749609046160761f96bb7d4bb9e5e4330a23dea75c17e0dd7fbf56d65b41631e",
+      "matches_approved_head": true
+    },
+    {
+      "path": "devtools/checkpoint_return.py",
+      "sha256": "8357c5433585cc4379c6b01325f86acf674be94b0ef3d15a612a9d5150ab0b0c",
+      "matches_approved_head": true
+    },
+    {
+      "path": "devtools/experiments.py",
+      "sha256": "33abe20dbee1fa23e8685c11b92f72ef326830c2759c9c0cb000b2cf42d735d5",
+      "matches_approved_head": true
+    },
+    {
+      "path": "devtools/wandb_runs.py",
+      "sha256": "e3310f1ced4df4e9edaa672f8b0153b8a8b9121cc4d48785286287112670c097",
+      "matches_approved_head": true
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560",
+      "matches_approved_head": true
+    }
+  ],
+  "no_new_experiments": true
+}

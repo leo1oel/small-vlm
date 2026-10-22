@@ -1,0 +1,48 @@
+{
+  "arm": "x-none",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/x-none/1.7b/s42/cosine/checkpoint-22667",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/jobs/x-none-s42-22667-captions-a01",
+  "cpus": 8,
+  "experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+  "gpus": 1,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "kind": "captions",
+  "manifests": {
+    "basic": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/basic.json",
+      "sha256": "20f43b549d56b324255ba52ed12068ea9b9cb63b8e72f1f979dd849e0f56f96e"
+    },
+    "checkpoint": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/checkpoint-x-none-22667.json",
+      "sha256": "7cf8fae8c139560d08c4b8e12cebc7349e95ecee7aa1393c4361a966d1bc0f56"
+    },
+    "hf": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/hf.json",
+      "sha256": "5f11a1f45689b64308c2399f01cf110c2cbf833ab372766834a61d0cce226c90"
+    }
+  },
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42/captions",
+  "parent": {
+    "completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/dedicated-resident8-a02/jobs/pr73-full-train-x-none-s42-a02/worker/completion.json",
+    "completion_sha256": "4fa51e1b8a7acd3c118d75d24f3e112af8eb9c131c7a629777077c2adeacfda0",
+    "proof": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/dedicated-resident8-a02/jobs/pr73-full-train-x-none-s42-a02/worker/training-verification.json",
+    "proof_sha256": "d52180c3cbc5642b3ab5485773ef62b61e56b99ea420eb7aeb0cdfa0699b9150"
+  },
+  "pr": 73,
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr73-approved-a01",
+  "seed": 42,
+  "sources": {
+    "dispatch.py": "2e4367106668c3b2682fbdf93bc8b25da4fb71a54c6ea8fae6b9cc9b9d4ffbdd",
+    "eval_worker.py": "9f26b6fb4f4de4f48e3c93c3576efd492168e201f5c57168cb69709d3817a930",
+    "hardware_a01.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "launch-template.json": "9e1e4c9d3b405412e4ec14e3c59674cc9afee3da7d74d972b7dec3bf230af2e1",
+    "prepare_data.py": "639d7cf9dcb51e24026ef5829d7c28eaddf0873dbe87a4718378a2514b1daa62",
+    "ranged_copy.py": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816",
+    "runtime_stage_a01.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "stage_cache.py": "8fd660f4e4eb0699b7a4f57b9e8a2d47f002cffdbc67c2e7a74902e83233ed02",
+    "test_stage.py": "8f31e29fe40de58610de0f0ff09329349b9c8697446532b34eabfbfd7b9d9c20",
+    "validation.json": "8f08944e8f6fe4b20d04f01dc9df9853b2b631acbd8f3ab262a3bd58a51e4ece"
+  },
+  "step": 22667,
+  "timeout_seconds": 36000
+}

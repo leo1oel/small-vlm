@@ -1,0 +1,201 @@
+{
+  "CUDA_CACHE_PATH": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/tmp/small-vlm-jobs/job-04765b43f8e3b273/cuda",
+    "required": [
+      "compiled"
+    ]
+  },
+  "MSC_CACHE_DIR": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/tmp/small-vlm-seed-jobs/04765b43f8e3b273/msc-cache",
+    "required": [
+      "flock",
+      "mkdir"
+    ]
+  },
+  "TMPDIR": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/tmp/small-vlm-jobs/job-04765b43f8e3b273/tmp",
+    "required": [
+      "compiled"
+    ]
+  },
+  "TORCHINDUCTOR_CACHE_DIR": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/tmp/small-vlm-jobs/job-04765b43f8e3b273/inductor",
+    "required": [
+      "compiled"
+    ]
+  },
+  "TORCH_EXTENSIONS_DIR": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/tmp/small-vlm-jobs/job-04765b43f8e3b273/torch-extensions",
+    "required": [
+      "compiled"
+    ]
+  },
+  "TRITON_CACHE_DIR": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/tmp/small-vlm-jobs/job-04765b43f8e3b273/triton",
+    "required": [
+      "compiled"
+    ]
+  },
+  "VLM_RUNS_ROOT": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs",
+    "required": [
+      "mkdir"
+    ]
+  },
+  "VLM_SCRATCH": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+    "required": [
+      "mkdir"
+    ]
+  },
+  "XDG_CACHE_HOME": {
+    "checks": {
+      "compiled": {
+        "detail": "compiled helpers load",
+        "ok": true
+      },
+      "flock": {
+        "detail": "flock works",
+        "ok": true
+      },
+      "mkdir": {
+        "detail": "atomic mkdir lock works",
+        "ok": true
+      }
+    },
+    "noexec": false,
+    "ok": true,
+    "path": "/tmp/small-vlm-jobs/job-04765b43f8e3b273/cache",
+    "required": [
+      "compiled"
+    ]
+  }
+}
