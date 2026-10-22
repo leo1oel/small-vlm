@@ -41,7 +41,7 @@ tldr:
   question: Does the 0.6B gap decomposition (a large interface term, smaller visual-prior and teacher-fidelity terms) hold at Qwen3-1.7B?
   answer: At 1.7B, the distilled tower advantage is 0.281 nats/token (paired 95% CI 0.247 to 0.314), close to 0.294 at 0.6B. Visual prior and teacher fidelity also matter; the tower without a prior is worse by 0.092.
   meaning: The main distilled interface advantage persists. All four primary effects exceed both baseline noise thresholds. One seed and different Stage-1 recipes limit causal scaling claims.
-  needs_decision: 'Gate B: choose the distilled native model as N-best and decide whether to include the distilled tower. Confirm the baseline-spread wording correction: the five-arm maximum is 0.02036 nats; 0.00595 is for the distilled pair. Primary verdicts are unchanged.'
+  needs_decision:
   progress: 5/5 trainings, 30/30 GPU units, 15/15 judge passes, final paired statistics and 5/5 W&B histories verified. 25/25 checkpoint returns verified on Azure; technical closeout complete, awaiting captain review.
   setup:
     Arms: N-none, N-dist (image inside the LM, no prior / ImageNet-distilled); X-none, X-dist (separate ARM-E tower sharing the LM's FFN, same two priors); X-sig (separate pretrained SigLIP2 tower)
@@ -316,6 +316,8 @@ The plots retain the prescribed final checkpoint as the primary endpoint. COCO N
 
 **Review requested:** choose N-best and decide whether X-dist enters Gate B; acknowledge the baseline-spread wording correction. No additional seed, training, profiling or evaluation is launched by this report. Recurring automation remains paused.
 
+**Owner decisions (2026-10-22):** the project owner reviewed these results and approved them for merge. Gate B uses N-dist as N-best for the E1.2 scaling ladder, and X-dist joins the ladder too. The baseline-spread wording correction above is confirmed: the largest within-arm spread across all five 0.6B arms is 0.02036 nats, and 0.00595 is the maximum for the distilled pair only. None of the four primary verdicts changes.
+
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
@@ -396,3 +398,7 @@ At the [10:51:49 UTC observation](setup/evidence/judge-recovery-20261020-a02/obs
 ### 2026-10-20 — final results and archival closeout
 
 All five approved runs, 30 GPU evaluation units and 15 judge passes are complete. The final X-dist judge completed at 13:30:28 UTC. Original metrics, paired 10,000-draw contrasts, baseline-spread sensitivity, full checkpoint return verification and explicitly posthoc W&B histories are linked in Results. No new scientific run was added. Technical closeout is complete; scientific acceptance and Gate B remain with the captain.
+
+### 2026-10-22 — owner review and Gate B
+
+The project owner reviewed the results and approved them for merge. Gate B uses N-dist as N-best for the E1.2 ladder, and X-dist joins the ladder. The baseline-spread wording correction is confirmed (five-arm maximum 0.02036 nats; 0.00595 is the distilled pair only). `tldr.needs_decision` is cleared; the experiment goes to Done when this record merges.
