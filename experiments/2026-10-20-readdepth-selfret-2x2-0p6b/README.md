@@ -89,8 +89,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: anchor, self-retention and read depth trained and evaluated; both queued (expected start about 22:20 UTC)
-  eta:
+  progress: anchor, self-retention and read depth trained and evaluated; both queued on Tillicum (Slurm's start estimate moves between 07:30 and 15:45 PDT on Oct 23)
+  eta: both-arm training about 9-17 h after it starts, then about 2 h of evaluation
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: N-dist anchor (the E1.1 N-dist recipe rerun on Tillicum); + learned read depth; + image self-retention; + both
