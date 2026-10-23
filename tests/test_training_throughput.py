@@ -744,3 +744,36 @@ def compiled_tower_layers_match_eager_on_cuda():
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="compiled kernels need CUDA")
 def test_compiled_tower_layers_match_eager_on_cuda():
     run_in_clean_interpreter("compiled_tower_layers_match_eager_on_cuda")
+
+
+@pytest.mark.parametrize("suffix_padded", [True, False])
+def test_unpad_image_rows_by_slice_matches_boolean_index(suffix_padded):
+    from vlm.models.modeling_vlm import unpad_image_rows
+
+    torch.manual_seed(0)
+    masks = torch.tensor([[1] * 6, [1, 1, 1, 0, 0, 0], [1, 0, 0, 0, 0, 0]], dtype=torch.bool)
+    if not suffix_padded:
+        masks[1] = torch.tensor([1, 0, 1, 0, 1, 0], dtype=torch.bool)
+    features = torch.randn(3, 6, 4, requires_grad=True)
+    weights = torch.randn(3, 6, 4)
+    grads = []
+    rows = []
+    for by_slice in (False, True):
+        features.grad = None
+        out = unpad_image_rows(features, masks, by_slice=by_slice)
+        sum(
+            (row * weights[index, : len(row)]).sum() for index, row in enumerate(out)
+        ).backward()
+        rows.append([row.detach() for row in out])
+        grads.append(features.grad.clone())
+    for reference, sliced in zip(*rows, strict=True):
+        assert torch.equal(reference, sliced)
+    assert torch.equal(grads[0], grads[1])
+
+
+def test_slice_image_padding_flag_sets_the_model_dial():
+    model = control_arm_model()
+    configure_training_throughput(model, throughput_args(slice_image_padding=True))
+    assert model.config.slice_image_padding is True
+    configure_training_throughput(model, throughput_args())
+    assert model.config.slice_image_padding is False

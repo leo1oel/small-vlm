@@ -2937,6 +2937,26 @@ def routing_select_mask(mask: Tensor) -> Tensor:
     return _RoutingSelectCache.select
 
 
+def unpad_image_rows(features: Tensor, masks: Tensor, *, by_slice: bool) -> list[Tensor]:
+    """Each image's valid rows of a padded (B, N, D) feature batch.
+
+    Boolean indexing synchronizes with the host once per image, and its backward
+    synchronizes again, stalling the backward pass before the image tower. With
+    ``by_slice`` (training-throughput route trainer.slice_image_padding) the
+    counts are read in one host transfer and suffix-padded rows are sliced off,
+    which gives the same values and gradients; any other mask layout keeps the
+    boolean index.
+    """
+    if by_slice:
+        counts = masks.sum(1)
+        prefix = torch.arange(masks.shape[1], device=masks.device)[None] < counts[:, None]
+        stats = torch.cat((counts, prefix.eq(masks).all(1).long())).tolist()
+        sizes, suffix_padded = stats[: len(masks)], stats[len(masks) :]
+        if all(suffix_padded):
+            return [row[:size] for row, size in zip(features, sizes, strict=True)]
+    return [row[mask] for row, mask in zip(features, masks, strict=True)]
+
+
 def autocast_activation(tensor: Tensor) -> Tensor:
     """Cast a floating activation to the active CUDA/CPU autocast dtype.
 
@@ -13078,9 +13098,11 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 packed_images, packed_masks.bool(), packed_shapes.long()
             )
             # Never splice NaFlex's right-padding rows into the language model.
-            image_features = [
-                row[mask] for row, mask in zip(image_features, packed_masks.bool(), strict=True)
-            ]
+            image_features = unpad_image_rows(
+                image_features,
+                packed_masks.bool(),
+                by_slice=bool(getattr(self.config, "slice_image_padding", False)),
+            )
         elif isinstance(images, list) or images.ndim == 5:
             if isinstance(images, list):
                 images = [x.unsqueeze(0) if x.ndim == 3 else x for x in images]  # pyright: ignore
