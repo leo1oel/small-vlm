@@ -289,6 +289,8 @@ class TrainingArguments(transformers.TrainingArguments):
     fused_elementwise_kernels: bool = False
     compile_decoder_layers: bool = False
     tower_visual_rows_only: bool = False
+    compile_tower_layers: bool = False
+    slice_image_padding: bool = False
 
 
 _CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
@@ -393,6 +395,8 @@ def get_training_args(config: TrainerConfig) -> TrainingArguments:
         fused_elementwise_kernels=config.fused_elementwise_kernels,
         compile_decoder_layers=config.compile_decoder_layers,
         tower_visual_rows_only=config.tower_visual_rows_only,
+        compile_tower_layers=config.compile_tower_layers,
+        slice_image_padding=config.slice_image_padding,
         ddp_find_unused_parameters=config.ddp_find_unused_parameters,
         ddp_bucket_cap_mb=config.ddp_bucket_cap_mb,
         ddp_static_graph=config.ddp_static_graph,

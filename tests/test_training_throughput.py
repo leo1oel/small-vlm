@@ -705,3 +705,42 @@ def flex_causal_attention_matches_sdpa_on_cuda():
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="FlexAttention kernels need CUDA")
 def test_flex_causal_attention_matches_sdpa_on_cuda():
     run_in_clean_interpreter("flex_causal_attention_matches_sdpa_on_cuda")
+
+
+def compiled_tower_layers_match_eager_on_cuda():
+    eager = shared_ffn_tower_model(pytest.MonkeyPatch()).cuda()
+    compiled = copy.deepcopy(eager)
+    flags = dict(autocast_activations=True, routed_expert_select=True, tower_visual_rows_only=True)
+    configure_training_throughput(eager, throughput_args(**flags))
+    record = configure_training_throughput(
+        compiled, throughput_args(**flags, compile_tower_layers=True)
+    )
+    assert record["applied"]["compiled_tower_layers"] == 3
+    inputs = {k: v.cuda() if isinstance(v, torch.Tensor) else v for k, v in tower_batch().items()}
+
+    def run(model):
+        # fp32: compiled kernels must reproduce the eager computation; under bf16
+        # autocast this toy width only shows their different rounding.
+        model.zero_grad(set_to_none=True)
+        loss = model(**inputs).loss
+        loss.backward()
+        return loss.detach(), {n: p.grad for n, p in model.named_parameters() if p.grad is not None}
+
+    cudnn = torch.backends.cuda.cudnn_sdp_enabled()
+    torch.backends.cuda.enable_cudnn_sdp(False)
+    try:
+        eager_loss, eager_grads = run(eager)
+        for _ in range(2):
+            compiled_loss, compiled_grads = run(compiled)
+    finally:
+        torch.backends.cuda.enable_cudnn_sdp(cudnn)
+    torch.testing.assert_close(compiled_loss, eager_loss, rtol=1e-5, atol=1e-5)
+    assert compiled_grads.keys() == eager_grads.keys()
+    for name, grad in eager_grads.items():
+        scale = grad.abs().max().clamp_min(1e-6)
+        assert (compiled_grads[name] - grad).abs().max() / scale < 1e-4, name
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="compiled kernels need CUDA")
+def test_compiled_tower_layers_match_eager_on_cuda():
+    run_in_clean_interpreter("compiled_tower_layers_match_eager_on_cuda")

@@ -1848,6 +1848,15 @@ class TrainerConfig:
     # text projections only fed discarded rows. Identical valid rows, gradients
     # and loss; no effect without such a tower.
     tower_visual_rows_only: bool = True
+    # torch.compile each layer of a separate ARM-E image tower in place (dynamic
+    # shapes). The tower is bound by per-op host dispatch, which compiling
+    # removes; like compile_decoder_layers it fuses kernels, so its rounding
+    # differs from eager.
+    compile_tower_layers: bool = False
+    # Drop a NaFlex tower's suffix padding rows by slicing with counts read in
+    # one host transfer, instead of a boolean index per image whose forward and
+    # backward each synchronize with the host. Same values and gradients.
+    slice_image_padding: bool = False
     # DDP construction dials passed to the HF Trainer. None keeps the HF
     # default: find_unused_parameters=True unless gradient checkpointing, which
     # walks the autograd graph after every forward.
