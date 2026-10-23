@@ -2967,6 +2967,15 @@ def _routed_expert_forward(self: Any, hidden_states: Tensor) -> Tensor:
     non-grad (B, N, 1) tensor that persists on the module across the
     forward+backward of a step, so gradient-checkpoint recompute reproduces the
     same routing."""
+    if getattr(self, "_visual_rows_only", False) and self._visual_mask is not None:
+        # Training-throughput route (trainer.tower_visual_rows_only): a separate
+        # ARM-E tower routes every valid row to the visual sibling, and its padding
+        # rows never reach a valid row or the output, so the frozen text path
+        # would only feed discarded rows.
+        visual_out = getattr(self, self._visual_sibling_attr)(hidden_states)
+        if self._expert_gate:
+            visual_out = torch.sigmoid(self.expert_gate_visual(hidden_states)) * visual_out
+        return visual_out.to(torch.promote_types(visual_out.dtype, self._visual_mask.dtype))
     text_out = self._text_cls_forward(self, hidden_states)
     gated = self._expert_gate
     if gated:

@@ -488,3 +488,220 @@ def fused_elementwise_kernels_match_eager_formulas():
     for name, grad in eager_grads.items():
         scale = grad.abs().max().clamp_min(1e-6)
         assert (fused_grads[name] - grad).abs().max() / scale < 5e-2, name
+
+
+def shared_ffn_tower_model(monkeypatch):
+    """Tiny X-dist arm: a separate ARM-E tower running the reader's own FFN."""
+    from transformers import Qwen3Config
+
+    from vlm.models.vision_distill_student import ArmCVisionEncoder, VisionDistillStudent
+
+    dims = dict(
+        hidden_size=32,
+        intermediate_size=64,
+        num_hidden_layers=3,
+        num_attention_heads=2,
+        num_key_value_heads=1,
+        head_dim=128,
+        vocab_size=64,
+        layer_types=["full_attention"] * 3,
+    )
+    monkeypatch.setattr(
+        ArmCVisionEncoder,
+        "from_stage1_checkpoint",
+        lambda *a, **k: ArmCVisionEncoder(
+            VisionDistillStudent(Qwen3Config(**dims), teacher_dim=16, num_source_layers=3, arm="E")
+        ),
+    )
+    cls, config_cls = get_dynamic_vlm("Qwen/Qwen3-0.6B")
+    kwargs = _tiny_vlm_config_kwargs()
+    kwargs.update(dims, eos_token_id=63, pad_token_id=0, bos_token_id=1, arm_e_shared_ffn=True)
+    kwargs["vision_config"].update(
+        hf_name="test-arm-e", armc_checkpoint="fake", hidden_size=16, output_layer=-1
+    )
+    kwargs["connector_config"] = dict(name="mlp_2_gelu", type="mlp")
+    torch.manual_seed(7)
+    model = cls(config_cls(**kwargs))
+    tower = model.model.vision_model
+    with torch.no_grad():
+        # Text and visual siblings differ, so a padding row routed either way differs.
+        for name, parameter in tower.named_parameters():
+            if ".proj_visual." in name:
+                parameter.add_(torch.randn_like(parameter) * 0.05)
+    model.requires_grad_(True)
+    tower.freeze_unused_text_parameters()
+    return model.float().train()
+
+
+def tower_batch():
+    torch.manual_seed(3)
+    ids = torch.tensor([[-200, 7, 8, 9, 63], [-200, 11, 12, 13, 63]])
+    return dict(
+        input_ids=ids,
+        labels=ids.masked_fill(ids.lt(0), -100),
+        attention_mask=torch.ones_like(ids),
+        images=torch.rand(2, 6, 768) * 2 - 1,
+        # The second image has four padding rows.
+        pixel_attention_mask=torch.tensor([[1] * 6, [1, 1, 0, 0, 0, 0]]),
+        spatial_shapes=torch.tensor([[2, 3], [1, 2]]),
+        use_cache=False,
+    )
+
+
+@pytest.mark.parametrize("routed_expert_select", [False, True])
+def test_tower_visual_rows_only_is_bit_identical(monkeypatch, single_thread, routed_expert_select):
+    routed = shared_ffn_tower_model(monkeypatch)
+    visual_only = copy.deepcopy(routed)
+    flags = dict(autocast_activations=True, routed_expert_select=routed_expert_select)
+    assert "tower_visual_rows_only" not in configure_training_throughput(
+        routed, throughput_args(**flags)
+    )["applied"]
+    record = configure_training_throughput(
+        visual_only, throughput_args(**flags, tower_visual_rows_only=True)
+    )
+    assert record["applied"]["tower_visual_rows_only"] == 1
+    calls = []
+    for layer in visual_only.model.vision_model.student.model.layers:
+        layer.self_attn.q_proj.register_forward_pre_hook(lambda *_: calls.append(1))
+    text_calls = []
+    tower_q = visual_only.model.vision_model.student.model.layers[0].self_attn.q_proj
+    text_forward = tower_q._text_cls_forward
+    tower_q._text_cls_forward = lambda *a: text_calls.append(1) or text_forward(*a)
+    inputs = tower_batch()
+    loss, grads = loss_and_grads(routed, inputs)
+    fast_loss, fast_grads = loss_and_grads(visual_only, inputs)
+    assert calls and not text_calls
+    assert torch.equal(loss, fast_loss)
+    assert grads.keys() == fast_grads.keys()
+    for name, grad in grads.items():
+        assert torch.equal(grad, fast_grads[name]), name
+    # The routing state is cleared after the tower call, so the reader is untouched.
+    assert not any(
+        getattr(module, "_visual_rows_only", False) for module in visual_only.modules()
+    )
+
+
+def test_tower_visual_rows_only_rejects_mixed_routing():
+    from transformers import Qwen3Config
+
+    from vlm.models.vision_distill_student import VisionDistillStudent
+
+    config = Qwen3Config(
+        hidden_size=32,
+        intermediate_size=64,
+        num_hidden_layers=1,
+        num_attention_heads=2,
+        num_key_value_heads=1,
+        head_dim=128,
+        vocab_size=64,
+        layer_types=["full_attention"],
+    )
+    student = VisionDistillStudent(config, teacher_dim=16, num_source_layers=1, arm="E")
+    valid = torch.ones(1, 4, dtype=torch.bool)
+    with pytest.raises(ValueError, match="visual_rows_only"):
+        student._encode(
+            torch.rand(1, 4, 768), None, valid, valid.clone(), visual_rows_only=True
+        )
+
+
+def test_dense_mask_block_mask_matches_create_block_mask():
+    from torch.nn.attention.flex_attention import create_block_mask
+
+    from vlm.models.xmodal_mask import dense_mask_block_mask
+
+    seq_len = 300
+    attn2d = torch.zeros(3, seq_len, dtype=torch.bool)
+    for row, start in enumerate([0, 37, 150]):
+        attn2d[row, start:] = True
+    position = torch.arange(seq_len)
+    causal = position[None, :] <= position[:, None]
+    dense = (causal[None] & attn2d[:, None, :]).unsqueeze(1)
+    ours = dense_mask_block_mask(dense)
+    assert dense_mask_block_mask(dense) is ours
+    reference = create_block_mask(
+        lambda b, h, q, kv: (kv <= q) & attn2d[b, kv], 3, None, seq_len, seq_len, device="cpu"
+    )
+    for field in ("kv_num_blocks", "kv_indices", "full_kv_num_blocks", "full_kv_indices"):
+        assert torch.equal(getattr(ours, field), getattr(reference, field)), field
+    assert ours.seq_lengths == reference.seq_lengths
+
+
+def test_flex_causal_attention_applies_only_to_plain_sdpa_language_models(monkeypatch):
+    from transformers.integrations.sdpa_attention import sdpa_attention_forward
+    from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
+
+    from vlm.models.xmodal_mask import sdpa_flex_dense_mask_forward
+
+    monkeypatch.setattr(
+        ALL_ATTENTION_FUNCTIONS, "_local_mapping", dict(ALL_ATTENTION_FUNCTIONS._local_mapping)
+    )
+    xmodal = control_arm_model()
+    xmodal.config._attn_implementation = "sdpa_xmodal"
+    record = configure_training_throughput(xmodal, throughput_args(flex_causal_attention=True))
+    assert "flex_causal_attention" not in record["applied"]
+    assert any(reason.startswith("flex_causal_attention") for reason in record["skipped"])
+    assert ALL_ATTENTION_FUNCTIONS["sdpa"] is sdpa_attention_forward
+    plain = control_arm_model(cross_modal_mask_mode="none")
+    plain.config._attn_implementation = "sdpa"
+    record = configure_training_throughput(plain, throughput_args(flex_causal_attention=True))
+    assert record["applied"]["flex_causal_attention"] == len(plain.model.layers)
+    assert ALL_ATTENTION_FUNCTIONS["sdpa"] is sdpa_flex_dense_mask_forward
+    assert all(layer.self_attn._flex_dense_mask_training for layer in plain.model.layers)
+    # An unflagged module (a tower, a teacher) or an eval call keeps stock SDPA.
+    attention = plain.model.layers[0].self_attn
+    unflagged = copy.deepcopy(attention).train()
+    unflagged._flex_dense_mask_training = False
+    query = torch.randn(1, plain.config.num_attention_heads, 5, 8)
+    key = torch.randn(1, plain.config.num_key_value_heads, 5, 8)
+    mask = torch.ones(1, 1, 5, 5, dtype=torch.bool).tril()
+    for module in (unflagged, attention.eval()):
+        expected, _ = sdpa_attention_forward(module, query, key, key, mask)
+        actual, _ = sdpa_flex_dense_mask_forward(module, query, key, key, mask)
+        assert torch.equal(actual, expected)
+
+
+def flex_causal_attention_matches_sdpa_on_cuda():
+    import vlm.models.xmodal_mask as xmodal_mask
+
+    sdpa = control_arm_model(head_dim=16, cross_modal_mask_mode="none").cuda()
+    sdpa.config._attn_implementation = "sdpa"
+    flex = copy.deepcopy(sdpa)
+    configure_training_throughput(sdpa, throughput_args(autocast_activations=True))
+    configure_training_throughput(
+        flex, throughput_args(autocast_activations=True, flex_causal_attention=True)
+    )
+    calls = []
+    flex_attention = xmodal_mask._flex_xmodal_attention
+    xmodal_mask._flex_xmodal_attention = lambda *a, **k: calls.append(1) or flex_attention(*a, **k)
+    inputs = {
+        key: [v.cuda() for v in value] if isinstance(value, list) else value
+        for key, value in batch().items()
+    }
+    inputs = {k: v.cuda() if isinstance(v, torch.Tensor) else v for k, v in inputs.items()}
+
+    def run(model):
+        model.zero_grad(set_to_none=True)
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            loss = model(**inputs).loss
+        loss.backward()
+        return loss.detach(), {n: p.grad for n, p in model.named_parameters() if p.grad is not None}
+
+    cudnn = torch.backends.cuda.cudnn_sdp_enabled()
+    torch.backends.cuda.enable_cudnn_sdp(False)
+    try:
+        sdpa_loss, sdpa_grads = run(sdpa)
+        # The registry route is process-wide; unflagged layers still run stock SDPA.
+        assert not calls
+        flex_loss, flex_grads = run(flex)
+    finally:
+        torch.backends.cuda.enable_cudnn_sdp(cudnn)
+    assert len(calls) == len(flex.model.layers)
+    torch.testing.assert_close(flex_loss, sdpa_loss, rtol=2e-2, atol=2e-2)
+    for name, grad in sdpa_grads.items():
+        scale = grad.abs().max().clamp_min(1e-6)
+        assert (flex_grads[name] - grad).abs().max() / scale < 5e-2, name
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="FlexAttention kernels need CUDA")
+def test_flex_causal_attention_matches_sdpa_on_cuda():
+    run_in_clean_interpreter("flex_causal_attention_matches_sdpa_on_cuda")

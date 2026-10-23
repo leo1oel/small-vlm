@@ -182,6 +182,34 @@ def install_routed_expert_select(model: nn.Module) -> int:
     return installed
 
 
+def install_flex_causal_attention(model: nn.Module) -> int:
+    """Route the language model's padded causal SDPA masks through FlexAttention.
+
+    Registers sdpa_flex_dense_mask_forward over sdpa; it falls through to
+    stock SDPA for every module not flagged here (image towers, teachers).
+    """
+    from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
+
+    from vlm.models.xmodal_mask import sdpa_flex_dense_mask_forward
+
+    ALL_ATTENTION_FUNCTIONS["sdpa"] = sdpa_flex_dense_mask_forward
+    layers = cast(nn.ModuleList, model.model.layers)
+    for layer in layers:
+        layer.self_attn._flex_dense_mask_training = True
+    return len(layers)
+
+
+def install_tower_visual_rows_only(model: nn.Module) -> int:
+    """Run only the visual projections inside each separate ARM-E image tower."""
+    installed = 0
+    for module in model.modules():
+        student = getattr(module, "student", None)
+        if hasattr(module, "visual_rows_only") and getattr(student, "arm", None) == "E":
+            module.visual_rows_only = True
+            installed += 1
+    return installed
+
+
 def configure_training_throughput(model: nn.Module, args: Any) -> dict[str, Any]:
     """Apply the enabled throughput levers to an assembled model.
 
@@ -218,6 +246,10 @@ def configure_training_throughput(model: nn.Module, args: Any) -> dict[str, Any]
         applied["autocast_rms_norms"] = install_autocast_rms_norms(model)
     if enabled("routed_expert_select"):
         applied["routed_expert_select"] = install_routed_expert_select(model)
+    if enabled("tower_visual_rows_only"):
+        towers = install_tower_visual_rows_only(model)
+        if towers:
+            applied["tower_visual_rows_only"] = towers
     if enabled("compile_decoder_layers"):
         applied["compiled_decoder_layers"] = compile_decoder_layers(model)
     flex = bool(enabled("flex_attention"))
@@ -238,6 +270,17 @@ def configure_training_throughput(model: nn.Module, args: Any) -> dict[str, Any]
     model.config.flex_attention_training = flex
     if flex:
         applied["flex_attention"] = 1
+    flex_causal = bool(enabled("flex_causal_attention"))
+    if flex_causal and (
+        str(getattr(model.config, "_attn_implementation", "")) != "sdpa"
+        or str(getattr(model.config, "cross_modal_mask_mode", "none") or "none") != "none"
+    ):
+        skipped.append(
+            "flex_causal_attention (needs attn_implementation=sdpa without a cross-modal mask)"
+        )
+        flex_causal = False
+    if flex_causal:
+        applied["flex_causal_attention"] = install_flex_causal_attention(model)
     fused_ce_chunk = int(enabled("fused_linear_ce_chunk_size") or 0)
     if fused_ce_chunk < 0:
         raise ValueError("trainer.fused_linear_ce_chunk_size must be >= 0")
