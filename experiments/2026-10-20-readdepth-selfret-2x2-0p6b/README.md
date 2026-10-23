@@ -89,7 +89,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: anchor, self-retention and read depth trained and evaluated; both training (first 4 h segment started Oct 23 06:37 PDT)
+  progress: anchor, self-retention and read depth trained and evaluated; both at step 14,444 of 22,667, requeued for its last segment (about 2 h; Slurm's estimate Oct 23 21:55 PDT)
   eta: both-arm training about 9-17 h after it starts, then about 2 h of evaluation
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -307,3 +307,4 @@ Filled at the results stage.
 - 2026-10-23: the both arm's 20 h job could not backfill, and Slurm's start estimate slipped to Oct 24 17:55 PDT, so on firstmate's instruction 378164's time limit went to 4 h while still pending. It runs in 4 h segments: `train_campaign.slurm` reads the job's end time at start, saves a full checkpoint 30 min before it and requeues itself, and the next segment resumes from that checkpoint with the exact loader state, as self-retention's requeue did on Oct 22. Only the wall-time segmentation changes; config, data order, seed and every training setting are unchanged. Slurm's estimate did not move in the first minutes after the change (still Oct 24 17:55 PDT): the job sits behind several hundred higher-priority `gpu-h200` array tasks, so the estimate follows priority order; a 4 h segment can still start early whenever a 4-GPU hole of that length opens.
 - 2026-10-23: the extra GPU-h (about 100 for training against the approved 50-60) was put to the project owner with "run the both arm as approved" as the default; no reply came, so the both arm runs as approved.
 - 2026-10-23: both-arm training 378164 started at 06:37 PDT on g005 (backfilled into a 4 h slot well ahead of Slurm's estimate), from step 0 at 410db73. This segment saves and requeues at 10:07 PDT; each later segment resumes from that checkpoint.
+- 2026-10-23: the both arm's first segment reached step 14,444 in 3 h 29 min on g005 (0.87 s per step, the read-depth arm's pace; self-retention's extra cost did not appear on this node), saved a complete checkpoint (`checkpoint-14444`, loader, optimizer and read weights) and requeued itself at 10:07 PDT. About 2 h of training remain.
