@@ -89,7 +89,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: anchor, self-retention and read depth trained and evaluated; both queued in 4 h self-requeuing segments (Slurm's estimate Oct 23 11:00 PDT)
+  progress: anchor, self-retention and read depth trained and evaluated; both training (first 4 h segment started Oct 23 06:37 PDT)
   eta: both-arm training about 9-17 h after it starts, then about 2 h of evaluation
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -110,6 +110,7 @@ wandb:
     n-dist-0p6b-s42-cosine: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/de3ff6aab53f5d23
     n-selfret-0p6b-s42-cosine: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/a23e2bd18ec1876a
     n-readdepth-0p6b-s42-cosine: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/8d716d51b8910a90
+    n-readdepth-selfret-0p6b-s42-cosine: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/4bbaf49ca8a8a42d
   report:
 ---
 
@@ -305,3 +306,4 @@ Filled at the results stage.
 - 2026-10-22: centroid probes complete (ImageNet-100, 5,000 validation images). The step-0 model (the anchor's `checkpoint-0`, shared by every arm) reads 0.879 at L28 and rises with depth. The anchor loses the top: L28 0.352 at 1k steps and 0.383 at the end, best layer L22 (0.507). Self-retention keeps the step-0 profile at every depth (L28 0.862 at 1k, 0.875 at the end). Read depth loses more and sooner: at 1k steps its image stream peaks at L10 (0.21) with L28 at 0.133, against the anchor's 0.352, then recovers to L28 0.360 and best L22 (0.45) by the end, slightly below the anchor. The mixed read states (`mixed_state_probe.py`) of text layers 4-16 at the end read 0.35-0.41 for K, against 0.12-0.39 at the native depths 3-15 in the anchor, because they mix in rows from depths about 14-28.
 - 2026-10-23: the both arm's 20 h job could not backfill, and Slurm's start estimate slipped to Oct 24 17:55 PDT, so on firstmate's instruction 378164's time limit went to 4 h while still pending. It runs in 4 h segments: `train_campaign.slurm` reads the job's end time at start, saves a full checkpoint 30 min before it and requeues itself, and the next segment resumes from that checkpoint with the exact loader state, as self-retention's requeue did on Oct 22. Only the wall-time segmentation changes; config, data order, seed and every training setting are unchanged. Slurm's estimate did not move in the first minutes after the change (still Oct 24 17:55 PDT): the job sits behind several hundred higher-priority `gpu-h200` array tasks, so the estimate follows priority order; a 4 h segment can still start early whenever a 4-GPU hole of that length opens.
 - 2026-10-23: the extra GPU-h (about 100 for training against the approved 50-60) was put to the project owner with "run the both arm as approved" as the default; no reply came, so the both arm runs as approved.
+- 2026-10-23: both-arm training 378164 started at 06:37 PDT on g005 (backfilled into a 4 h slot well ahead of Slurm's estimate), from step 0 at 410db73. This segment saves and requeues at 10:07 PDT; each later segment resumes from that checkpoint.
