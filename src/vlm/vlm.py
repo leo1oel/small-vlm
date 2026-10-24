@@ -3062,8 +3062,21 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         errors.append("visual_distill.layerwise_weight > 0 is defined only for 28-layer students")
     if int(training_args.max_steps) <= 0:
         errors.append("trainer.max_steps must be > 0")
-    if cfg.dataset.type not in ("dcvlm_wds", "energon", "imagenet", "vision_distill_mix"):
-        errors.append("dataset.type must be dcvlm_wds, energon, imagenet, or vision_distill_mix")
+    if cfg.dataset.type not in (
+        "dcvlm_wds",
+        "energon",
+        "imagenet",
+        "vision_distill_mix",
+        "hf_stream_mix",
+    ):
+        errors.append(
+            "dataset.type must be dcvlm_wds, energon, imagenet, vision_distill_mix, or hf_stream_mix"
+        )
+    if cfg.dataset.type == "hf_stream_mix":
+        if not cfg.dataset.stream_sources:
+            errors.append("dataset.stream_sources must configure at least one image source")
+        if int(training_args.dataloader_num_workers) != 0:
+            errors.append("hf_stream_mix sets workers per source; trainer.dataloader_num_workers=0")
     if cfg.dataset.type == "energon" and str(cfg.dataset.wds_path or "").strip("/") not in {
         "yiming/encoder-recap-clean-v1",
         "msc://azure/data/yiming/encoder-recap-clean-v1",
@@ -3311,13 +3324,16 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     is_energon = cfg.dataset.type == "energon"
     is_dcvlm = cfg.dataset.type == "dcvlm_wds"
     is_mixture = cfg.dataset.type == "vision_distill_mix"
+    is_hf_mix = cfg.dataset.type == "hf_stream_mix"
     train_dataset = (
         None
-        if is_energon or is_dcvlm or is_mixture
+        if is_energon or is_dcvlm or is_mixture or is_hf_mix
         else ImageNetVisionDistillDataset(cfg.dataset.path)
     )
     mixture_loader = None
     mixture_contract = None
+    stream_topology = None
+    stream_sources: list[Any] = []
 
     def validate_dcvlm_subset(provenance: dict[str, Any]) -> None:
         expected_subset = {
@@ -3390,6 +3406,49 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
             validate_dcvlm_subset(dataset_provenance["sources"]["dcvlm"])
         dataset_name = "equal-image:" + "+".join(mixture_contract["source_order"])
         caption_field = None
+    elif is_hf_mix:
+        from .data.hf_stream_distill import (
+            build_stream_mix_loader,
+            load_stream_state,
+            stream_sources_from_config,
+        )
+
+        stream_sources = stream_sources_from_config(
+            dict(cfg.dataset.stream_sources or {}), int(cfg.dataset.shuffle_buffer_size)
+        )
+        # The stream state in the checkpoint resumes every source where it stopped,
+        # so the base seed is kept instead of reseeding from the resumed step.
+        stream_payload = (
+            load_stream_state(resume, int(training_args.process_index)) if resume else None
+        )
+        mixture_loader, dataset_provenance, mixture_contract, stream_topology = (
+            build_stream_mix_loader(
+                stream_sources,
+                batch_size=int(training_args.per_device_train_batch_size),
+                seed=int(training_args.seed),
+                total_micro_batches_per_rank=int(training_args.max_steps)
+                * int(training_args.gradient_accumulation_steps),
+                exclusion_hashes=cfg.dataset.exclusion_hashes,
+                exclusion_hashes_sha256=cfg.dataset.exclusion_hashes_sha256,
+                max_connections_per_rank=int(cfg.dataset.max_stream_connections_per_rank),
+                exclusion_radius=int(cfg.dataset.exclusion_hamming_radius),
+                start_state=stream_payload["loader_state"] if stream_payload else None,
+            )
+        )
+        if stream_payload is not None:
+            if stream_payload["topology"] != stream_topology:
+                raise RuntimeError(
+                    f"stream resume topology changed: checkpoint {stream_payload['topology']}, "
+                    f"run {stream_topology}"
+                )
+            expected = resume_step * int(training_args.gradient_accumulation_steps)
+            if int(stream_payload["loader_state"]["micro_batches"]) != expected:
+                raise RuntimeError(
+                    f"{resume} stream state is at microbatch "
+                    f"{stream_payload['loader_state']['micro_batches']}, expected {expected}"
+                )
+        dataset_name = "hf-stream:" + "+".join(mixture_contract["source_order"])
+        caption_field = None
     else:
         assert train_dataset is not None
         dataset_root = Path(str(cfg.dataset.path)).resolve()
@@ -3401,7 +3460,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         }
         dataset_name = str(dataset_root)
         caption_field = None
-    if not (is_energon or is_dcvlm or is_mixture):
+    if not (is_energon or is_dcvlm or is_mixture or is_hf_mix):
         log.warning(
             f"dataset.num_workers={cfg.dataset.num_workers} is unused for the map-style "
             "ImageNet source; trainer.dataloader_num_workers="
@@ -3424,7 +3483,9 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         "seed": int(training_args.seed),
         "world_size": int(training_args.world_size),
         "dataset_num_workers": (
-            int(cfg.dataset.num_workers)
+            sum(source.workers for source in stream_sources)
+            if is_hf_mix
+            else int(cfg.dataset.num_workers)
             if is_energon or is_dcvlm or is_mixture
             else int(training_args.dataloader_num_workers)
         ),
@@ -3664,6 +3725,12 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         if mixture_loader is None:
             raise RuntimeError("vision-distill mixture loader was not built")
         loader = mixture_loader
+    elif is_hf_mix:
+        from .data.hf_stream_distill import HF_STREAM_RESUME_POLICY
+
+        training_args.ignore_data_skip = True
+        model.vision_distill_manifest["dataset_resume_policy"] = HF_STREAM_RESUME_POLICY
+        loader = mixture_loader
     else:
         loader = None
     trainer = VisionDistillTrainer(
@@ -3677,6 +3744,11 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         trainer.add_callback(RunMetadataCallback())
     if is_energon:
         trainer.add_callback(EnergonStateCallback(loader, cfg.dataset.num_workers, trainer))
+    if is_hf_mix:
+        from .data.hf_stream_distill import HFStreamStateCallback
+
+        assert stream_topology is not None
+        trainer.add_callback(HFStreamStateCallback(loader, stream_topology))
     if training_args.milestone_save_steps:
         trainer.add_callback(MilestoneSaveCallback(training_args.milestone_save_steps))
     if resume:

@@ -33,6 +33,10 @@ export TRITON_CACHE_DIR=${TRITON_CACHE_DIR:-$VLM_SCRATCH/cache/triton} TORCHINDU
 
 PLAN=$(python devtools/campaign.py plan "$@")
 eval "$PLAN"
+if [[ "$CAMPAIGN_HUB_ONLINE" == 1 ]]; then
+  # The streamed Stage-1 (dataset.type hf_stream_mix) reads its images from the Hub.
+  export HF_HUB_OFFLINE=0
+fi
 OUT=$CAMPAIGN_OUT
 echo "campaign: run=$CAMPAIGN_RUN config=$CAMPAIGN_CONFIG out=$OUT nodes=${SLURM_JOB_NUM_NODES:-1} nproc_per_node=$CAMPAIGN_NPROC"
 source devtools/run_dir_guard.sh
