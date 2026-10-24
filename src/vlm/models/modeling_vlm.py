@@ -1,3 +1,4 @@
+import contextlib
 import copy
 import json
 import logging
@@ -2783,6 +2784,8 @@ def create_dynamic_vlm_class(
         install_dual_image_stream(self, config)
         # Learned image read depth (SMA-56): text K/V over every image depth.
         install_read_depth_mix(self, config)
+        # Learned image-row routing in the LM pass (Arm R): per-layer keep gates.
+        install_image_depth_router(self, config)
         if not config.lazy_load:
             self.vision_model = self._build_vision_model(config)
             self.connector = self._build_connector(config)
@@ -5556,6 +5559,413 @@ def compute_image_self_retention_loss(
     }
 
 
+class ImageDepthRouter(nn.Module):
+    """Per-layer sigmoid routers over image rows in the LM pass (X-dist, Arm R).
+
+    Row ``l`` of ``weight`` and ``bias`` scores each image row entering decoder
+    layer ``l + 1`` from its RMS-normalized residual. ``begin`` names the current
+    forward's image rows; the layer hooks then keep a row whose gate exceeds 0.5,
+    scale its layer update by the gate, and leave every other image row on its
+    residual and out of that layer's keys and values. Text rows are never routed.
+    The gates of one forward are kept for the compute penalty, and a prefill's key
+    masks are kept for the cached decode steps that follow it.
+    """
+
+    def __init__(self, num_layers: int, hidden_size: int, *, init_bias: float) -> None:
+        super().__init__()
+        self.num_layers = int(num_layers)
+        self.init_bias = float(init_bias)
+        self.weight = nn.Parameter(torch.zeros(self.num_layers, int(hidden_size)))
+        self.bias = nn.Parameter(torch.full((self.num_layers,), self.init_bias))
+        self._rows: Tensor | None = None
+        self._remember_keys = False
+        self._key_keep: list[Tensor | None] = [None] * self.num_layers
+        self._gates: list[Tensor] = []
+        self._kept: list[Tensor] = []
+        # Analysis hook: a dict accumulates kept and total image rows per layer.
+        self.record: dict[str, list[int]] | None = None
+
+    def reset_parameters(self) -> None:
+        device, dtype = self.weight.device, self.weight.dtype
+        if device.type == "meta":
+            device = None
+        self.weight = nn.Parameter(
+            torch.zeros(self.num_layers, self.weight.shape[1], device=device, dtype=dtype)
+        )
+        self.bias = nn.Parameter(
+            torch.full((self.num_layers,), self.init_bias, device=device, dtype=dtype)
+        )
+
+    def begin(self, rows: Tensor | None, *, remember_keys: bool = False) -> None:
+        """Start a forward over image rows ``rows`` (B, L), or none."""
+        self._rows = rows
+        self._remember_keys = bool(remember_keys)
+        self._key_keep = [None] * self.num_layers
+        self._gates = []
+        self._kept = []
+
+    def decode(self) -> None:
+        """A cached decode step: no image rows, the prefill key masks stay."""
+        self._rows = None
+        self._gates = []
+        self._kept = []
+
+    def gate(self, index: int, rows: Tensor) -> Tensor:
+        """Gates of image rows (N, hidden) at layer ``index``, in fp32."""
+        x = rows.float()
+        x = x * torch.rsqrt(x.square().mean(-1, keepdim=True) + 1e-6)
+        # An elementwise product and sum stays in fp32 under autocast.
+        logits = (x * self.weight[index].float()).sum(-1) + self.bias[index].float()
+        return torch.sigmoid(logits)
+
+    def note(self, index: int, gate: Tensor, kept: Tensor) -> None:
+        self._gates.append(gate)
+        self._kept.append(kept.sum().detach())
+        if self.record is not None:
+            self.record["kept"][index] += int(kept.sum())
+            self.record["rows"][index] += int(kept.numel())
+
+    def start_recording(self) -> None:
+        self.record = {"kept": [0] * self.num_layers, "rows": [0] * self.num_layers}
+
+    def penalty(self) -> tuple[Tensor, dict[str, Tensor]]:
+        """DDP-global mean gate over this forward's image rows and layers, and its logs."""
+        anchor = (self.weight.sum() + self.bias.sum()).float() * 0.0
+        rows = int(self._gates[0].numel()) if self._gates else 0
+        if self._gates and len(self._gates) != self.num_layers:
+            raise RuntimeError("image router saw a forward that skipped some layers")
+        gates = torch.cat(self._gates) if self._gates else anchor.reshape(1)[:0]
+        mean, _ = distributed_counted_mean(anchor + gates.sum(), int(gates.numel()))
+        device = anchor.device
+        components = {
+            "route_image_rows": torch.tensor(float(rows), device=device),
+            "route_gate_sum": gates.detach().sum() / self.num_layers,
+            "route_keep_sum": (
+                torch.stack(self._kept).sum().float() / self.num_layers
+                if self._kept
+                else torch.zeros((), device=device)
+            ),
+        }
+        for index in range(self.num_layers):
+            kept = self._kept[index].float() if self._kept else torch.zeros((), device=device)
+            components[f"route_keep_l{index + 1:02d}_sum"] = kept
+        return mean, components
+
+    def summary(self) -> dict[str, Any]:
+        """Recorded keep fraction per layer, and the image KV and prefill cost it implies."""
+        if self.record is None:
+            raise RuntimeError("image router recording was not started")
+        kept, rows = self.record["kept"], self.record["rows"]
+        keep = [k / r if r else float("nan") for k, r in zip(kept, rows, strict=True)]
+        mean_keep = sum(kept) / max(sum(rows), 1)
+        return {
+            "keep_fraction_per_layer": keep,
+            "mean_keep_fraction": mean_keep,
+            "image_rows_per_layer": rows,
+            # LM-pass image KV relative to keeping every image row at every layer
+            # (X-dist and N-dist cache one row per image token per layer).
+            "image_kv_fraction": mean_keep,
+            # Image prefill in units of one 28-layer pass over the image rows:
+            # the tower's full pass plus the kept LM-pass layers (X-dist 2, N-dist 1).
+            "image_prefill_passes": 1.0 + mean_keep,
+        }
+
+
+def image_router_penalty_weight(config: Any, step: int) -> float:
+    """Router penalty weight at an optimizer step: 0 until ``penalty_start``, then a
+    linear ramp over ``penalty_ramp`` (fractions of the schedule) to full."""
+    weight = float(getattr(config, "image_depth_router_penalty_weight", 0.0) or 0.0)
+    steps = int(getattr(config, "image_depth_router_schedule_steps", 0) or 0)
+    if weight <= 0.0 or steps <= 0:
+        return weight
+    progress = step / steps - float(getattr(config, "image_depth_router_penalty_start", 0.0))
+    ramp = float(getattr(config, "image_depth_router_penalty_ramp", 0.0))
+    if ramp <= 0.0:
+        return weight if progress >= 0.0 else 0.0
+    return weight * min(max(progress / ramp, 0.0), 1.0)
+
+
+def _image_router_attention_mask(
+    mask: Tensor | None, key_keep: Tensor, query_len: int, past_len: int
+) -> Tensor:
+    """The layer's attention mask with the routed-out image keys removed."""
+    batch, key_len = key_keep.shape
+    device = key_keep.device
+    if mask is None:
+        # Stock SDPA elides the causal mask for unpadded inputs; rebuild it.
+        query_pos = torch.arange(query_len, device=device) + past_len
+        key_pos = torch.arange(key_len, device=device)
+        mask = (key_pos[None, :] <= query_pos[:, None])[None, None].expand(
+            batch, 1, query_len, key_len
+        )
+    if mask.shape[-1] != key_len or mask.shape[-2] != query_len:
+        raise ValueError("image router key mask does not match the attention mask")
+    keys = key_keep[:, None, None, :]
+    if mask.dtype == torch.bool:
+        routed = mask & keys
+    else:
+        routed = mask.masked_fill(~keys, torch.finfo(mask.dtype).min)
+    if past_len == 0 and query_len == key_len:
+        # A routed-out row still attends to itself, so no query row is empty;
+        # its output is discarded by the layer's output hook.
+        eye = torch.eye(key_len, dtype=torch.bool, device=device)[None, None]
+        routed = routed | eye if routed.dtype == torch.bool else routed.masked_fill(eye, 0.0)
+    return routed
+
+
+def _image_router_pre_hook(layer: Any, args: Any, kwargs: dict[str, Any]) -> Any:
+    """Score this layer's image rows and drop the routed-out ones from its keys."""
+    router = layer._image_depth_router[0]
+    index = layer._image_router_index
+    hidden = args[0] if args else kwargs["hidden_states"]
+    rows = router._rows
+    if rows is not None:
+        if tuple(rows.shape) != tuple(hidden.shape[:2]):
+            raise RuntimeError("image router rows do not match the layer input")
+        gate = router.gate(index, hidden[rows])
+        kept = gate > 0.5
+        skipped = rows.clone()
+        skipped[rows] = ~kept
+        key_keep = ~skipped
+        layer._image_router_state = (hidden, rows, gate, kept)
+        router.note(index, gate, kept)
+        if router._remember_keys:
+            router._key_keep[index] = key_keep
+        mask = _image_router_attention_mask(
+            kwargs.get("attention_mask"), key_keep, int(hidden.shape[1]), 0
+        )
+    elif router._key_keep[index] is not None:
+        # Cached decode: newly decoded text keys stay visible, routed-out
+        # prefill image keys stay hidden.
+        past = kwargs.get("past_key_values")
+        if past is None:
+            raise RuntimeError("image router decode masks need the KV cache")
+        query_len = int(hidden.shape[1])
+        past_len = int(past.get_seq_length(layer.self_attn.layer_idx))
+        key_keep = router._key_keep[index]
+        batch = int(hidden.shape[0])
+        if key_keep.shape[0] != batch:
+            if batch % key_keep.shape[0]:
+                raise ValueError("image router key mask batch does not divide attention batch")
+            key_keep = key_keep.repeat_interleave(batch // key_keep.shape[0], dim=0)
+        key_len = past_len + query_len
+        if key_keep.shape[1] > key_len:
+            raise ValueError("image router key mask is longer than the KV cache")
+        key_keep = nn.functional.pad(key_keep, (0, key_len - key_keep.shape[1]), value=True)
+        mask = _image_router_attention_mask(
+            kwargs.get("attention_mask"), key_keep, query_len, past_len
+        )
+    else:
+        return None
+    return args, {**kwargs, "attention_mask": mask}
+
+
+def _image_router_output_hook(layer: Any, _args: Any, output: Any) -> Any:
+    """Kept image rows take the gate-scaled layer update; skipped rows keep their input."""
+    state = layer._image_router_state
+    if state is None:
+        return None
+    layer._image_router_state = None
+    hidden_in, rows, gate, kept = state
+    hidden = output[0] if isinstance(output, tuple) else output
+    before = hidden_in[rows].float()
+    scale = torch.where(kept, gate, torch.zeros_like(gate))[:, None]
+    routed = before + scale * (hidden[rows].float() - before)
+    replaced = hidden.masked_scatter(rows.unsqueeze(-1), routed.to(hidden.dtype))
+    return (replaced, *output[1:]) if isinstance(output, tuple) else replaced
+
+
+def install_image_depth_router(model: Any, config: Any) -> None:
+    """Install the learned image-row router on every decoder layer (Arm R)."""
+    if not bool(getattr(config, "image_depth_router", False)):
+        return
+    if (
+        bool(getattr(config, "visual_expert", False))
+        or bool(getattr(config, "visual_expert_lora", False))
+        or str(getattr(config, "cross_modal_mask_mode", "none") or "none") != "none"
+        or str(getattr(config, "source_routed_attention_mode", "none") or "none") != "none"
+        or bool(getattr(config, "read_depth_mix", False))
+        or bool(getattr(config, "shared_image_preparation", False))
+        or getattr(config, "deepstack_layers", [])
+    ):
+        raise ValueError(
+            "the image router needs a plain causal reader: no visual experts, cross-modal "
+            "mask, source routing, read depth, shared preparation or DeepStack"
+        )
+    router = ImageDepthRouter(
+        len(model.layers),
+        int(config.hidden_size),
+        init_bias=float(getattr(config, "image_depth_router_init_bias", 3.0)),
+    )
+    model.image_depth_router = router
+    for index, layer in enumerate(model.layers):
+        if "forward" in vars(layer) or "forward" in vars(layer.self_attn):
+            raise ValueError("the image router cannot stack with another layer forward")
+        layer._image_depth_router = [router]
+        layer._image_router_index = index
+        layer._image_router_state = None
+        layer.register_forward_pre_hook(_image_router_pre_hook, with_kwargs=True)
+        layer.register_forward_hook(_image_router_output_hook)
+    log.info(
+        "Installed the image-row router in all %d layers (bias %.3g).",
+        len(model.layers),
+        router.init_bias,
+    )
+
+
+def init_image_depth_router(model: Any) -> None:
+    """Fresh builds: replace the missing-key router parameters with their start."""
+    router = getattr(model, "image_depth_router", None)
+    if router is not None:
+        router.reset_parameters()
+
+
+def self_distill_two_pass_embeds(
+    inputs_embeds: Tensor, single_hidden: Tensor, image_block_ids: Tensor
+) -> Tensor:
+    """Second-pass inputs of the shared-weight two-pass path (Arm S).
+
+    Image rows become the single pass's final-norm image rows, which equal an
+    image-only pass under the image_encoder mask, each scaled back to the RMS of
+    its own stem row (as shared image preparation does) so final-layer amplitude
+    does not enter at layer 1. Text rows keep their embeddings.
+    """
+    rows = image_block_ids.ge(0).to(inputs_embeds.device)
+    stem = inputs_embeds[rows].float()
+    mature = single_hidden[rows].float()
+    scale = stem.square().mean(-1, keepdim=True).clamp_min(1e-12).sqrt()
+    rms = mature.square().mean(-1, keepdim=True).clamp_min(1e-12).sqrt()
+    return inputs_embeds.masked_scatter(
+        rows.unsqueeze(-1), (mature * (scale / rms)).to(inputs_embeds.dtype)
+    )
+
+
+@contextlib.contextmanager
+def plain_reader_pass(model: Any) -> Any:
+    """Scope a backbone pass to the plain causal text path (Arm S's second pass).
+
+    Clears the per-layer cross-modal masks (the caller passes the base causal
+    mask), the visual-expert routing mask, so image rows run on the text weights,
+    and the mixed MRoPE positions, so every row gets 1D RoPE, then restores them.
+    """
+    names = (
+        "_xmodal_mask",
+        "_xmodal_blocked_image_keys",
+        "_xmodal_block_mask",
+        "_xmodal_text_image_bias",
+    )
+    saved_layers = [
+        {name: getattr(layer.self_attn, name, None) for name in names}
+        for layer in model.model.layers
+    ]
+    modules = getattr(model.model, "_visual_routed_modules", None) or []
+    saved_masks = [getattr(module, "_visual_mask", None) for module in modules]
+    rotary = getattr(model.model, "rotary_emb", None)
+    saved_mrope = getattr(rotary, "_mrope_positions", None)
+    try:
+        for layer in model.model.layers:
+            for name in names:
+                setattr(layer.self_attn, name, None)
+        model._set_visual_mask(None)
+        model._set_mrope_positions(None)
+        yield
+    finally:
+        for layer, state in zip(model.model.layers, saved_layers, strict=True):
+            for name, value in state.items():
+                setattr(layer.self_attn, name, value)
+        for module, mask in zip(modules, saved_masks, strict=True):
+            module._visual_mask = mask
+        model._set_mrope_positions(saved_mrope)
+
+
+def caption_ce_sum(model: Any, hidden: Tensor, targets: Tensor, chunk_size: int) -> Tensor:
+    """Summed caption CE of supervised rows, by the main loss's fused or chunked route."""
+    fused = int(getattr(model.config, "fused_linear_ce_chunk_size", 0) or 0)
+    if fused > 0 and getattr(model.lm_head, "bias", None) is None:
+        return chunked_linear_cross_entropy_sum(hidden, model.lm_head.weight, targets, fused)
+    total = hidden.reshape(-1)[:1].float().sum() * 0.0
+    for hidden_chunk, target_chunk in zip(
+        hidden.split(chunk_size), targets.split(chunk_size), strict=True
+    ):
+        total = total + nn.functional.cross_entropy(
+            model.lm_head(hidden_chunk).float(), target_chunk, reduction="sum"
+        )
+    return total
+
+
+def _self_distill_kl_chunk(head: nn.Module, student: Tensor, teacher: Tensor) -> Tensor:
+    student_logp = head(student).float().log_softmax(dim=-1)
+    with torch.no_grad():
+        teacher_logp = head(teacher).float().log_softmax(dim=-1)
+    return (teacher_logp.exp() * (teacher_logp - student_logp)).sum()
+
+
+def compute_self_distill_loss(
+    model: Any,
+    *,
+    inputs_embeds: Tensor | None,
+    attention_mask: Tensor | None,
+    position_ids: Tensor | None,
+    single_hidden: Tensor,
+    image_block_ids: Tensor | None,
+    valid: Tensor,
+    targets: Tensor,
+    single_ce_sum: Tensor,
+    chunk_size: int,
+) -> tuple[Tensor, dict[str, Tensor]]:
+    """Arm S: the two-pass path's caption CE plus KL(two-pass || single) on caption tokens.
+
+    The second pass runs the same backbone on the text weights with the base
+    causal mask (``plain_reader_pass``). Its caption CE trains every weight it
+    touches, including the image stream through the single pass's final image
+    rows; the KL teacher is detached, so the KL trains only the single pass. Each
+    KL chunk is checkpointed, so no full-vocabulary state outlives its chunk.
+    """
+    if inputs_embeds is None:
+        raise ValueError("self-distillation needs the spliced input embeddings")
+    embeds = (
+        inputs_embeds
+        if image_block_ids is None
+        else self_distill_two_pass_embeds(inputs_embeds, single_hidden, image_block_ids)
+    )
+    with plain_reader_pass(model):
+        two_pass = model.model(
+            inputs_embeds=embeds,
+            attention_mask=attention_mask,
+            position_ids=position_ids,
+            use_cache=False,
+        ).last_hidden_state
+    flat_single = single_hidden.reshape(-1, single_hidden.shape[-1])
+    flat_two = two_pass.reshape(-1, two_pass.shape[-1])
+    n_valid = int(valid.sum())
+    if n_valid:
+        two_valid = flat_two[valid]
+        single_valid = flat_single[valid]
+        two_ce_sum = caption_ce_sum(model, two_valid, targets, chunk_size)
+        kl_sum = flat_single[:1].float().sum() * 0.0
+        for student, teacher in zip(
+            single_valid.split(chunk_size), two_valid.detach().split(chunk_size), strict=True
+        ):
+            kl_sum = kl_sum + activation_checkpoint(
+                _self_distill_kl_chunk, model.lm_head, student, teacher, use_reentrant=False
+            )
+    else:
+        two_ce_sum = model.lm_head(flat_two[:1]).float().sum() * 0.0
+        kl_sum = flat_single[:1].float().sum() * 0.0
+    two_ce, _ = distributed_counted_mean(two_ce_sum, n_valid)
+    kl, _ = distributed_counted_mean(kl_sum, n_valid)
+    loss = (
+        float(getattr(model.config, "self_distill_two_pass_ce_weight", 1.0)) * two_ce
+        + float(getattr(model.config, "self_distill_kl_weight", 1.0)) * kl
+    )
+    return loss, {
+        "caption_valid_tokens": torch.tensor(float(n_valid), device=flat_single.device),
+        "caption_single_ce_sum": single_ce_sum.detach(),
+        "caption_two_pass_ce_sum": two_ce_sum.detach(),
+        "caption_self_distill_kl_sum": kl_sum.detach(),
+    }
+
+
 def _edge_read_adapter_active(attention: nn.Module) -> bool:
     """Return whether a no-op edge reader has received a parameter update."""
     if attention.training or bool(getattr(attention, "_edge_read_active", False)):
@@ -7912,7 +8322,8 @@ def create_dynamic_causal_vlm_class(
                 or counterfactual_gradient_on
                 or bool(getattr(self.config, "native_image_rope", False))
                 or bool(getattr(self.config, "vision_distill_transplant", False))
-                or bool(getattr(self.config, "deepstack_layers", [])),
+                or bool(getattr(self.config, "deepstack_layers", []))
+                or getattr(self.model, "image_depth_router", None) is not None,
             )
         if inputs_embeds is not None and bool(getattr(self.config, "autocast_activations", False)):
             # fp32 master storage would otherwise promote the whole residual
@@ -8140,6 +8551,26 @@ def create_dynamic_causal_vlm_class(
             else:
                 bridge_mask = None
             self._set_visual_bridge_mask(bridge_mask)
+        # Image-row router (Arm R): name this forward's image rows. Generation
+        # prefill consumes generate()'s one-shot stash and keeps its key masks for
+        # the cached decode steps, which carry no image rows.
+        image_router = getattr(self.model, "image_depth_router", None)
+        if image_router is not None:
+            router_gen = getattr(self, "_image_router_gen_rows", None)
+            if (
+                router_gen is not None
+                and inputs_embeds is not None
+                and inputs_embeds.shape[1] == router_gen.shape[1]
+            ):
+                image_router.begin(
+                    expand_generation_stash(router_gen, inputs_embeds.shape[0], 0),
+                    remember_keys=True,
+                )
+                self._image_router_gen_rows = None
+            elif past_key_values is not None and image_block_ids is None:
+                image_router.decode()
+            else:
+                image_router.begin(image_block_ids.ge(0) if image_block_ids is not None else None)
         # S1 caption-token (input word) dropout (exp10): blank a ramped fraction
         # of the model's own supervised caption INPUT embeddings (labels intact)
         # so it must read the image. Applied at the single chokepoint AFTER the
@@ -8264,6 +8695,36 @@ def create_dynamic_causal_vlm_class(
                     image_position_ids if counterfactual_gradient_on else None
                 ),
             )
+        if (
+            not self.training
+            and str(getattr(self.config, "self_distill_eval_path", "single")) == "two_pass"
+            and inputs_embeds is not None
+            and image_block_ids is not None
+            and past_key_values is None
+        ):
+            # Arm S readout: score the shared-weight two-pass path instead of the
+            # single pass the model runs at inference.
+            single = self.model_forward_with_mrope(
+                mrope_positions,
+                inputs_embeds=inputs_embeds,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                use_cache=False,
+            ).last_hidden_state
+            with plain_reader_pass(self):
+                return super(self.__class__, self).forward(
+                    inputs_embeds=self_distill_two_pass_embeds(
+                        inputs_embeds, single, image_block_ids
+                    ),
+                    attention_mask=attention_mask,
+                    position_ids=position_ids,
+                    labels=labels,
+                    use_cache=False,
+                    output_attentions=output_attentions,
+                    output_hidden_states=output_hidden_states,
+                    return_dict=return_dict,
+                    ignore_index=int(getattr(self.config, "ignore_index", -100)),
+                )
         self._set_mrope_positions(mrope_positions)
         try:
             outputs = super(self.__class__, self).forward(
@@ -8447,6 +8908,7 @@ def create_dynamic_causal_vlm_class(
             bool(getattr(self.config, "image_self_retention", False))
             and self_retention_weight > 0.0
         )
+        self_distill_active = bool(getattr(self.config, "self_distill", False))
         behavior_weight = float(getattr(self.config, "behavior_distill_weight", 0.0) or 0.0)
         behavior_active = (
             bool(getattr(self.config, "behavior_distill", False)) and behavior_weight > 0
@@ -9243,6 +9705,32 @@ def create_dynamic_causal_vlm_class(
             )
             loss = loss + self_retention_weight * self_retention_loss
             components.update(self_retention_components)
+
+        if self_distill_active:
+            self_distill_loss, self_distill_components = compute_self_distill_loss(
+                self,
+                inputs_embeds=inputs_embeds,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                single_hidden=hidden_states,
+                image_block_ids=image_block_ids,
+                valid=valid,
+                targets=flat_targets[valid],
+                single_ce_sum=total,
+                chunk_size=chunk_size,
+            )
+            loss = loss + self_distill_loss
+            components.update(self_distill_components)
+
+        image_router = getattr(self.model, "image_depth_router", None)
+        if image_router is not None:
+            route_mean, route_components = image_router.penalty()
+            route_weight = image_router_penalty_weight(self.config, int(self._caption_dropout_step))
+            loss = loss + route_weight * route_mean
+            components.update(route_components)
+            components["route_penalty_weight"] = torch.tensor(
+                route_weight, device=flat_hidden.device
+            )
 
         if kv_interface_active:
             interface_loss, interface_components = self.compute_kv_interface_distill_loss(
@@ -12232,7 +12720,8 @@ def create_dynamic_causal_vlm_class(
                 or getattr(self, "learnable_query", None) is not None
                 or bool(getattr(self.config, "native_image_rope", False))
                 or bool(getattr(self.config, "vision_distill_transplant", False))
-                or bool(getattr(self.config, "deepstack_layers", [])),
+                or bool(getattr(self.config, "deepstack_layers", []))
+                or getattr(self.model, "image_depth_router", None) is not None,
             )
             mrope_scalar_position_ids = position_ids
             if mrope_scalar_position_ids is None and attention_mask is not None:
@@ -12291,6 +12780,10 @@ def create_dynamic_causal_vlm_class(
                 if route_aud and audio_block_ids is not None:
                     routed = routed | (audio_block_ids >= 0)
                 self._ve_gen_mask = routed.unsqueeze(-1).to(inputs_embeds.dtype)
+            if getattr(self.model, "image_depth_router", None) is not None:
+                if image_block_ids is None:
+                    raise ValueError("image router generation requires image block IDs")
+                self._image_router_gen_rows = image_block_ids.ge(0)
             if bool(getattr(self.config, "text_query_lora", False)):
                 if image_block_ids is None:
                     raise ValueError("text-query LoRA generation requires image block IDs")
@@ -12356,6 +12849,10 @@ def create_dynamic_causal_vlm_class(
             self._set_cross_modal_value_image_mask(None, clear_cache=True)
             self._vision_mrope_gen_positions = None
             self._set_mrope_positions(None)
+            self._image_router_gen_rows = None
+            image_router = getattr(self.model, "image_depth_router", None)
+            if image_router is not None:
+                image_router.begin(None)
 
     @override
     def prepare_inputs_for_generation(

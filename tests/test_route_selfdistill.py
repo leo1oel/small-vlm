@@ -1,0 +1,428 @@
+"""Routed X-dist (Arm R, image-row router) and shared-weight self-distillation (Arm S)."""
+
+import types
+
+import pytest
+import torch
+from attention_bridge_common import prepare_backbone_batch, run_prepared_backbone
+from hydra import compose, initialize_config_dir
+from test_caption_structure import inputs, tiny_model
+
+from vlm.models.modeling_vlm import (
+    _image_router_output_hook,
+    _image_router_pre_hook,
+    image_router_penalty_weight,
+    init_image_depth_router,
+    run_image_only_backbone,
+)
+from vlm.train.optimizer import configure_optimizers
+from vlm.train.vlm_trainer import reduce_counted_components
+from vlm.vlm import CONFIG_PATH, load_model
+
+LAYERS = 4
+
+
+def batch():
+    data = inputs()
+    for key in ("input_ids", "labels", "attention_mask"):
+        data[key] = data[key].repeat(2, 1)
+    data["input_ids"][1, 1:3] = torch.tensor([25, 26])
+    data["labels"][1, 1:3] = torch.tensor([25, 26])
+    data["images"].append(torch.randn(4, 48))
+    data["image_position_ids"].append(torch.tensor([[0, 0], [1, 0], [0, 1], [1, 1]]))
+    return data
+
+
+def reader(**overrides):
+    """A plain causal reader, X-dist's LM: no visual experts, no cross-modal mask."""
+    model = tiny_model(
+        source_routed_attention_mode="none",
+        cross_modal_mask_mode="none",
+        visual_expert=False,
+        visual_expert_attention=False,
+        attn_implementation="sdpa",
+        num_hidden_layers=LAYERS,
+        layer_types=["full_attention"] * LAYERS,
+        **overrides,
+    )
+    model.config.vision_distill_transplant = False
+    return model
+
+
+def routed(**overrides):
+    model = reader(image_depth_router=True, image_depth_router_init_bias=3.0, **overrides)
+    init_image_depth_router(model.model)
+    return model
+
+
+def set_bias(model, values):
+    with torch.no_grad():
+        model.model.image_depth_router.bias.copy_(torch.tensor(values, dtype=torch.float32))
+
+
+def native(**overrides):
+    """The N-dist recipe's structure: ARM-E visual attention and the image_encoder mask."""
+    return tiny_model(
+        source_routed_attention_mode="none",
+        attn_implementation="sdpa_xmodal",
+        num_hidden_layers=LAYERS,
+        layer_types=["full_attention"] * LAYERS,
+        vision_distill_transplant_num_layers=LAYERS,
+        cross_modal_mask_window=[1, LAYERS],
+        **overrides,
+    )
+
+
+def self_distilled(**overrides):
+    settings = dict(
+        self_distill=True,
+        self_distill_two_pass_ce_weight=1.0,
+        self_distill_kl_weight=1.0,
+        loss_chunk_size=4,
+    )
+    settings.update(overrides)
+    return native(**settings)
+
+
+def test_options_off_leave_the_models_untouched():
+    for build, flag in ((reader, "image_depth_router"), (native, "self_distill")):
+        default, off = build(), build(**{flag: False})
+        assert set(default.state_dict()) == set(off.state_dict())
+        assert getattr(off.model, "image_depth_router", None) is None
+        for layer in off.model.layers:
+            assert _image_router_pre_hook not in layer._forward_pre_hooks.values()
+            assert _image_router_output_hook not in layer._forward_hooks.values()
+        off.load_state_dict(default.state_dict(), strict=True)
+        data = batch()
+        first, second = default.train()(**data), off.train()(**data)
+        torch.testing.assert_close(second.logits, first.logits, atol=0, rtol=0)
+        torch.testing.assert_close(second.loss, first.loss, atol=0, rtol=0)
+
+
+def test_router_starts_by_keeping_every_row_and_a_saturated_gate_is_the_plain_reader():
+    plain, model = reader().eval(), routed().eval()
+    missing, unexpected = model.load_state_dict(plain.state_dict(), strict=False)
+    assert not unexpected and set(missing) == {
+        "model.image_depth_router.weight",
+        "model.image_depth_router.bias",
+    }
+    router = model.model.image_depth_router
+    assert router.weight.abs().sum() == 0
+    torch.testing.assert_close(router.bias, torch.full((LAYERS,), 3.0))
+    data = batch()
+    router.start_recording()
+    with torch.no_grad():
+        model(**data)
+    summary = router.summary()
+    # Two images of four patches, every one kept at every layer at step 0.
+    assert summary["image_rows_per_layer"] == [8] * LAYERS
+    assert summary["keep_fraction_per_layer"] == [1.0] * LAYERS
+    assert summary["image_kv_fraction"] == 1.0 and summary["image_prefill_passes"] == 2.0
+    set_bias(model, [1e4] * LAYERS)
+    with torch.no_grad():
+        expected, actual = plain(**data), model(**data)
+    torch.testing.assert_close(actual.logits, expected.logits, atol=1e-5, rtol=1e-5)
+
+
+def test_skipped_rows_keep_their_residual_and_are_invisible_to_the_caption():
+    model = routed().eval()
+    set_bias(model, [-1e4] * LAYERS)
+    data = batch()
+    finals = []
+    handle = model.model.norm.register_forward_pre_hook(lambda _m, a: finals.append(a[0]))
+    try:
+        with torch.no_grad():
+            first = model(**data).logits
+            changed = dict(data, images=[torch.randn(4, 48), torch.randn(4, 48)])
+            second = model(**changed).logits
+            stems = model.encode_raw_patches(changed["images"], changed["image_position_ids"])
+    finally:
+        handle.remove()
+    # Image rows skip every layer, so they leave the stack as they entered it.
+    torch.testing.assert_close(finals[1][0, :4], stems[0], atol=0, rtol=0)
+    torch.testing.assert_close(finals[1][1, :4], stems[1], atol=0, rtol=0)
+    # The caption never reads them: new pixels leave every text logit unchanged.
+    torch.testing.assert_close(second[:, 4:], first[:, 4:], atol=1e-6, rtol=1e-6)
+    assert not torch.allclose(second[:, :4], first[:, :4])
+
+
+def test_kept_rows_take_the_gate_scaled_layer_update():
+    model = routed().eval()
+    set_bias(model, [3.0, -1e4, 3.0, 3.0])
+    states = {}
+    hooks = [
+        layer.register_forward_hook(
+            lambda _m, a, out, i=index: states.__setitem__(i, (a[0].detach(), out.detach()))
+        )
+        for index, layer in enumerate(model.model.layers)
+    ]
+    try:
+        with torch.no_grad():
+            model(**batch())
+    finally:
+        for hook in hooks:
+            hook.remove()
+    # Hooks registered after the router's see its output: layer 2 is skipped.
+    before, after = states[1]
+    torch.testing.assert_close(after[:, :4], before[:, :4], atol=0, rtol=0)
+    assert not torch.allclose(after[:, 4:], before[:, 4:])
+    # Layer 1 kept every image row: the update is sigmoid(3) of the plain update.
+    plain = reader().eval()
+    plain.load_state_dict(model.state_dict(), strict=False)
+    plain_states = {}
+    hook = plain.model.layers[0].register_forward_hook(
+        lambda _m, a, out: plain_states.__setitem__(0, (a[0].detach(), out.detach()))
+    )
+    try:
+        with torch.no_grad():
+            plain(**batch())
+    finally:
+        hook.remove()
+    plain_before, plain_after = plain_states[0]
+    torch.testing.assert_close(states[0][0], plain_before)
+    gate = torch.sigmoid(torch.tensor(3.0))
+    expected = plain_before[:, :4] + gate * (plain_after[:, :4] - plain_before[:, :4])
+    torch.testing.assert_close(states[0][1][:, :4], expected, atol=1e-6, rtol=1e-5)
+    torch.testing.assert_close(states[0][1][:, 4:], plain_after[:, 4:], atol=0, rtol=0)
+
+
+def test_penalty_ramps_in_reaches_the_router_and_logs_the_keep_fraction():
+    model = routed(loss_chunk_size=4, image_depth_router_penalty_weight=0.03).train()
+    config = types.SimpleNamespace(
+        image_depth_router_penalty_weight=0.03,
+        image_depth_router_schedule_steps=1000,
+        image_depth_router_penalty_start=0.03,
+        image_depth_router_penalty_ramp=0.07,
+    )
+    assert image_router_penalty_weight(config, 0) == 0.0
+    assert image_router_penalty_weight(config, 30) == 0.0
+    assert image_router_penalty_weight(config, 65) == pytest.approx(0.015)
+    assert image_router_penalty_weight(config, 100) == pytest.approx(0.03)
+    assert image_router_penalty_weight(config, 999) == pytest.approx(0.03)
+    with torch.no_grad():
+        model.model.image_depth_router.weight.normal_(std=0.5)
+    model.config.image_depth_router_schedule_steps = 0  # no schedule: the full weight
+    output = model(**batch())
+    parts = model._last_ce_components
+    router = model.model.image_depth_router
+    gates = torch.cat(router._gates)
+    assert int(parts["route_image_rows"]) == 8
+    assert float(parts["route_penalty_weight"]) == pytest.approx(0.03)
+    reduced = reduce_counted_components(parts, world_size=1)
+    keep = [float(reduced[f"route_keep_l{i:02d}"]) for i in range(1, LAYERS + 1)]
+    expected = [float((g > 0.5).float().mean()) for g in router._gates]
+    assert keep == pytest.approx(expected)
+    assert float(reduced["route_gate"]) == pytest.approx(float(gates.detach().mean()), rel=1e-5)
+    assert float(reduced["route_keep"]) == pytest.approx(sum(expected) / LAYERS)
+    output.loss.backward()
+    assert router.weight.grad is not None and router.weight.grad.abs().sum() > 0
+    assert router.bias.grad is not None and torch.isfinite(router.bias.grad).all()
+    # With caption CE removed, only the penalty acts: it lowers every gate.
+    model.zero_grad()
+    model(**batch())
+    penalty, _ = router.penalty()
+    penalty.backward()
+    assert (router.bias.grad > 0).all()
+
+
+def test_router_is_force_trained_and_reaches_the_optimizer():
+    from vlm.train.set_trainable import set_trainable_params
+
+    model = routed()
+    set_trainable_params(
+        model,
+        types.SimpleNamespace(
+            train_language_model=False, train_vision_model=False, train_connector=False
+        ),
+    )
+    router = model.model.image_depth_router
+    assert router.weight.requires_grad and router.bias.requires_grad
+    trainer_config = types.SimpleNamespace(
+        visual_encoder_lr=1.0,
+        visual_encoder_wd=0.01,
+        language_model_lr=2.0,
+        language_model_wd=0.0,
+        connector_lr=3.0,
+        connector_wd=0.03,
+        visual_aux_head_lr=None,
+        visual_aux_head_wd=None,
+        cross_modal_value_gate_lr=4.0,
+        cross_modal_logit_lr=5.0,
+        learning_rate=9.0,
+        weight_decay_matrices_only=False,
+    )
+    groups = configure_optimizers(model, trainer_config)
+    owning = [
+        g for g in groups if {id(router.weight), id(router.bias)} & {id(p) for p in g["params"]}
+    ]
+    assert owning and all(group["lr"] == 2.0 for group in owning)
+    stepped = {id(p) for group in groups for p in group["params"]}
+    assert all(id(p) in stepped for p in model.parameters() if p.requires_grad)
+
+
+def test_router_generation_cache_matches_uncached_and_reload(tmp_path):
+    model = routed().eval()
+    with torch.no_grad():
+        model.model.image_depth_router.weight.normal_(std=2.0)
+    set_bias(model, [0.0, -1e4, 0.5, 0.0])
+    model.save_pretrained(tmp_path)
+    restored = type(model).from_pretrained(tmp_path).eval()
+    torch.testing.assert_close(
+        restored.model.image_depth_router.weight, model.model.image_depth_router.weight
+    )
+    data = inputs()
+    kwargs = dict(
+        inputs=data["input_ids"][:, :1],
+        images=data["images"],
+        image_position_ids=data["image_position_ids"],
+        min_new_tokens=4,
+        max_new_tokens=4,
+        do_sample=False,
+        return_dict_in_generate=True,
+        output_scores=True,
+    )
+    cached = restored.generate(**kwargs, use_cache=True)
+    uncached = restored.generate(**kwargs, use_cache=False)
+    torch.testing.assert_close(cached.sequences, uncached.sequences)
+    for a, b in zip(cached.scores, uncached.scores, strict=True):
+        torch.testing.assert_close(a, b, atol=2e-6, rtol=2e-5)
+    # Decoding never leaves routing state behind.
+    router = restored.model.image_depth_router
+    assert router._rows is None and all(keep is None for keep in router._key_keep)
+
+
+def test_single_pass_image_rows_are_the_image_only_pass():
+    model = self_distilled().eval()
+    data = batch()
+    with torch.no_grad():
+        finals = []
+        handle = model.model.norm.register_forward_hook(lambda _m, _a, out: finals.append(out))
+        try:
+            model(**data)
+        finally:
+            handle.remove()
+        features = model.encode_raw_patches(data["images"], data["image_position_ids"])
+        _, keep, _, alone = run_image_only_backbone(
+            model, features, data["image_position_ids"], all_depths=False
+        )
+    torch.testing.assert_close(finals[0][:, :4], alone[:, :4], atol=1e-5, rtol=1e-4)
+
+
+def kl_reference(model, data):
+    """CE of the single pass plus KL(two-pass || single), the teacher detached."""
+    model.config.self_distill = False
+    model.eval()
+    try:
+        with torch.no_grad():
+            model.config.self_distill_eval_path = "two_pass"
+            teacher = model(**data).logits.float()
+        model.config.self_distill_eval_path = "single"
+        single = model(**data)
+    finally:
+        model.config.self_distill = True
+        model.train()
+    # The splice turns each leading image sentinel into four ignored image rows.
+    spliced = torch.cat([torch.full((2, 4), -100), data["labels"][:, 1:]], dim=1)
+    targets = torch.nn.functional.pad(spliced, (0, 1), value=-100)[..., 1:]
+    valid = targets.ne(-100)
+    student = single.logits.float()[valid].log_softmax(-1)
+    teacher = teacher[valid].log_softmax(-1)
+    kl = (teacher.exp() * (teacher - student)).sum(-1).mean()
+    return single.loss + kl
+
+
+def test_self_distill_loss_is_both_ces_plus_kl_with_a_detached_teacher():
+    model = self_distilled().train()
+    data = batch()
+    output = model(**data)
+    parts = model._last_ce_components
+    count = float(parts["caption_valid_tokens"])
+    single = float(parts["caption_single_ce_sum"]) / count
+    two = float(parts["caption_two_pass_ce_sum"]) / count
+    kl = float(parts["caption_self_distill_kl_sum"]) / count
+    assert kl > 0 and two != pytest.approx(single)
+    assert float(output.loss) == pytest.approx(single + two + kl, rel=1e-5)
+    reduced = reduce_counted_components(parts, world_size=1)
+    assert float(reduced["caption_two_pass_ce"]) == pytest.approx(two)
+    # Without the two-pass CE, the gradient is CE(single) + KL to a fixed teacher.
+    model = self_distilled(self_distill_two_pass_ce_weight=0.0).train()
+    model(**data).loss.backward()
+    actual = {name: p.grad.clone() for name, p in model.named_parameters() if p.grad is not None}
+    model.zero_grad()
+    kl_reference(model, data).backward()
+    expected = {name: p.grad for name, p in model.named_parameters() if p.grad is not None}
+    assert set(actual) == set(expected)
+    for name, grad in expected.items():
+        torch.testing.assert_close(actual[name], grad, atol=2e-5, rtol=2e-3, msg=name)
+
+
+def test_two_pass_ce_trains_the_image_stream_through_the_second_pass():
+    data = batch()
+    # A prompt token follows the image, so no image row predicts a caption token.
+    data["labels"][:, 1] = -100
+    model = self_distilled(self_distill_kl_weight=0.0).train()
+    model(**data).loss.backward()
+    with_two = model.model.layers[-1].self_attn.o_proj.proj_visual.weight.grad.clone()
+    model.zero_grad()
+    model.config.self_distill = False
+    model(**data).loss.backward()
+    # The last layer's visual O writes only the image rows' final output, which the
+    # caption reads only through the second pass, as its spliced image rows.
+    without = model.model.layers[-1].self_attn.o_proj.proj_visual.weight.grad
+    assert without is None or without.abs().sum() == 0
+    assert with_two.abs().sum() > 0
+
+
+@pytest.mark.parametrize("arm", ["router", "self_distill"])
+def test_scorer_backbone_matches_the_model_forward(arm):
+    if arm == "router":
+        model = routed().eval()
+        with torch.no_grad():
+            model.model.image_depth_router.weight.normal_(std=2.0)
+        set_bias(model, [0.0, -1e4, 0.5, 0.0])
+    else:
+        model = self_distilled().eval()
+        model.config.self_distill_eval_path = "two_pass"
+    data = inputs()
+    media = {"images": data["images"], "image_position_ids": data["image_position_ids"]}
+    with torch.no_grad():
+        direct = model(**data).logits
+        prepared = prepare_backbone_batch(
+            model, data["input_ids"], data["attention_mask"], data["labels"], media
+        )
+        hidden = run_prepared_backbone(model, prepared).last_hidden_state
+    torch.testing.assert_close(model.lm_head(hidden), direct, atol=1e-5, rtol=1e-5)
+    if arm == "self_distill":
+        model.config.self_distill_eval_path = "single"
+        with torch.no_grad():
+            assert not torch.allclose(model(**data).logits, direct)
+
+
+@pytest.mark.parametrize("config", ["exp-campaign-x-route", "exp-campaign-n-selfdistill"])
+def test_arm_configs_pass_load_time_validation(config, monkeypatch):
+    with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
+        cfg = compose(config_name=config)
+    sentinel = RuntimeError("validation passed")
+
+    def stop(*_args, **_kwargs):
+        raise sentinel
+
+    monkeypatch.setattr("vlm.vlm.VLMProcessor.from_pretrained", stop, raising=False)
+    monkeypatch.setattr("vlm.vlm.AutoConfig.from_pretrained", stop, raising=False)
+    with pytest.raises(Exception) as excinfo:
+        load_model(cfg.model, cfg.trainer)
+    assert excinfo.value is sentinel, excinfo.value
+
+
+def test_invalid_stacks_are_rejected(monkeypatch):
+    with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
+        routed_native = compose(
+            config_name="exp-campaign-n-dist", overrides=["model.image_depth_router.enabled=true"]
+        )
+        distilled_tower = compose(
+            config_name="exp-campaign-x-dist", overrides=["model.self_distill.enabled=true"]
+        )
+    with pytest.raises(ValueError, match="invalid image_depth_router config"):
+        load_model(routed_native.model, routed_native.trainer)
+    with pytest.raises(ValueError, match="invalid self_distill config"):
+        load_model(distilled_tower.model, distilled_tower.trainer)

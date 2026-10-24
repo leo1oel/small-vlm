@@ -77,6 +77,7 @@ COUNT_COMPONENTS = (
     "self_retention_amplitude_count",
     "self_retention_direction_count",
     "self_retention_valid_images",
+    "route_image_rows",
     "reverse_valid_samples",
     "visual_effect_valid_tokens",
     "final_token_valid_tokens",
@@ -164,6 +165,9 @@ def reduce_counted_components(
                 count = retention_direction_count
             elif key in ("self_retention_amplitude_sum", "self_retention_direction_sum"):
                 count = reduced.get(key.removesuffix("_sum") + "_count")
+            elif key.startswith("route_"):
+                # Router keep counts and gate sums per image row (Arm R).
+                count = reduced.get("route_image_rows")
             elif key.startswith("distill_"):
                 if key in (
                     "distill_sum",
