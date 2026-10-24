@@ -7,7 +7,7 @@ owner: firstmate (svlm-stage1-mix-stream)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: At Qwen3-0.6B and matched Stage-1 compute, does distilling Stage-1 on a category-balanced streamed mixture (ImageNet, web, scenes, documents and screens) instead of ImageNet alone lower COCO-1000 caption NLL for X-dist and N-dist?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/80
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-57
 # Becomes exp/sma-12-2026-10-23-stage1-hf-mix when linked, so Linear's GitHub integration links the PR.
@@ -20,7 +20,7 @@ launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b 
 cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
-gpu_budget: 1 Stage-1 job x 4 GPUs x about 6 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
+gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -43,7 +43,7 @@ tldr:
     LR schedule: Stage-1 3e-4 / 1e-3 cosine with 376 warmup steps; caption runs 2e-5 cosine with 680
     Precision: fp32 masters with bf16 autocast; the Stage-1 teacher under bf16 autocast, like the ImageNet prior's
     Seeds: 42 (43 added when a difference lands between one and two seed spreads)
-    Compute: seed's cluster, 4-GPU slices, about 72 GPU-h plus evaluation
+    Compute: seed's cluster, 4-GPU slices, about 72-80 GPU-h plus evaluation
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
