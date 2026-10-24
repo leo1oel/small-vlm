@@ -124,6 +124,9 @@ class Arm:
     # Where --stage1 goes: the native transplant or the external tower.
     stage1: str | None = None
     stage1_defaults: dict[str, str] = field(default_factory=dict)
+    # A Stage-1 arm whose final checkpoint under the same campaign root and seed is the
+    # default --stage1, for a Stage-2 arm that reads a Stage-1 trained in its experiment.
+    stage1_from: str | None = None
     # Hydra keys that receive --teacher (an external VLM checkpoint, usually X-sig's).
     teacher_keys: tuple[str, ...] = ()
     # Needs --init-state (a safetensors of initial weights, devtools/campaign_init_state.py).
@@ -305,6 +308,36 @@ def _arms() -> list[Arm]:
             "native16",
             kind="stage1",
             max_steps=12520,
+        ),
+        # SMA Stage-1 data: the same Stage-1 on a streamed Hugging Face mixture, and the two
+        # E1.1 interfaces read from it; n-dist and x-dist give the ImageNet prior's pair.
+        Arm(
+            "s1-arm-e-mix",
+            "exp-campaign-s1-arm-e-mix",
+            "S1-data",
+            "1b",
+            "the ImageNet Stage-1 N-dist reads (bf16-autocast teacher), images streamed from ImageNet + CC12M + Places365 + Docmatix + WebSight",
+            "native16",
+            ("0.6b",),
+            kind="stage1",
+            max_steps=12520,
+        ),
+        *(
+            Arm(
+                f"{base}-mix",
+                f"exp-campaign-{base}",
+                "S1-data",
+                "1b",
+                f"{label} from the mixed-data Stage-1 (s1-arm-e-mix) instead of the ImageNet one",
+                model,
+                ("0.6b",),
+                stage1=stage1,
+                stage1_from="s1-arm-e-mix",
+            )
+            for base, label, model, stage1 in (
+                ("n-dist", "N-dist", NATIVE_DIST, "transplant"),
+                ("x-dist", "X-dist", TOWER_DIST, "tower"),
+            )
         ),
         # D2.4: supervision depth, CE-only Stage-2 from existing fp32-trained Stage-1 checkpoints.
         *(
@@ -801,6 +834,16 @@ def make_plan(args: argparse.Namespace, world: int, nproc: int, pin_teacher: boo
         overrides.append(f"model={model_file}")
     checkpoints = _env("VLM_CHECKPOINTS")
     stage1 = args.stage1
+    if arm.stage1 is not None and stage1 is None and arm.stage1_from is not None:
+        source = ARMS[arm.stage1_from]
+        stage1 = str(
+            root
+            / source.name
+            / size.name
+            / f"s{args.seed}"
+            / "cosine"
+            / f"checkpoint-{source.max_steps}"
+        )
     if arm.stage1 is not None and stage1 is None:
         default = arm.stage1_defaults.get(size.name) or STAGE1_DEFAULTS.get(size.name)
         if default is None:

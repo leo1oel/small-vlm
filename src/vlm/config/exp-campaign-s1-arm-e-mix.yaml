@@ -1,0 +1,83 @@
+defaults:
+  - exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1
+  - _self_
+
+# Campaign Stage-1 on mixed data: the recipe of the ImageNet Stage-1 that N-dist and
+# X-dist read (campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520:
+# ARM-E attention copy, final-only 0.9 cosine + 0.1 SmoothL1 toward SigLIP2 so400m NaFlex
+# under bf16 autocast, 12,520 steps x 1,024 images, LR 3e-4 / 1e-3, seed 42) with only the
+# image source changed. Four categories get equal shares of every microbatch's image rows:
+# ImageNet-1k (object-centric), CC12M (web), Places365 (scenes) and text-rich images
+# split between Docmatix PDF pages and WebSight screenshots. All but ImageNet stream from
+# Hugging Face at pinned revisions (vlm.data.hf_stream_distill); every image whose two
+# difference hashes are both within 2 bits of a Stage-2 training image's or an evaluation
+# image's is dropped.
+# devtools/campaign.py sets the per-GPU batch and accumulation (arm s1-arm-e-mix).
+# Without a local ImageNet, stream it too:
+#   dataset.stream_sources.imagenet.imagenet_root=null
+#   dataset.stream_sources.imagenet.repo=ILSVRC/imagenet-1k
+#   dataset.stream_sources.imagenet.revision=49e2ee26f3810fb5a7536bbf732a7b07389a47b5
+#   'dataset.stream_sources.imagenet.data_files=[data/train-*.parquet]'
+# (gated: the Hugging Face token must have accepted its terms).
+dataset:
+  name: stage1-hf-stream-mix-v1
+  type: hf_stream_mix
+  path: null
+  folders: null
+  wds_path: null
+  task: vision_distill
+  shuffle_buffer_size: 1000
+  # Six streaming workers per rank: CC12M 1, Places365 1, Docmatix 2, WebSight 2; ImageNet's
+  # two read local files. One rank sustained CC12M 298, Places365 343 and WebSight 27
+  # images/s per worker on Tillicum (devtools/benchmark_stage1_stream.slurm, job 384765).
+  max_stream_connections_per_rank: 8
+  exclusion_hashes: ${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/stage1-exclusion-dhash-hv-v2/hashes.npy
+  # devtools/build_stage1_exclusion_hashes.py over encoder-recap-clean-v1 (7,046,382 images) and
+  # COCO-1000, ReCap-256, CAPEval, POPE and SugarCrepe: PAIRS hash pairs.
+  exclusion_hashes_sha256: SHA256
+  stream_sources:
+    imagenet:
+      weight: 0.25
+      workers: 2
+      imagenet_root: ${oc.env:VLM_IMAGENET,/gpfs/datasets/imagenet}
+    cc12m:
+      weight: 0.25
+      workers: 1
+      repo: pixparse/cc12m-wds
+      revision: 796118f2eabdb9984f23f7f15d1e74d388612fc6
+      data_files: [cc12m-train-*.tar]
+      image_key: jpg
+    places365:
+      weight: 0.25
+      workers: 1
+      repo: ljnlonoljpiljm/places365-256px
+      revision: 2bcb4953a4cd2081ace0c81c97081891551128a2
+      data_files: [data/train-*.parquet]
+      image_key: image
+    docmatix:
+      weight: 0.125
+      workers: 2
+      repo: HuggingFaceM4/Docmatix
+      revision: 0725b65616e0e5f6024be10e38ddf8d8c48664fd
+      data_files: [data/train-*.parquet]
+      image_key: images
+      # Up to the first four pages of each PDF, so one long document fills no batch.
+      max_frames: 4
+      shuffle_buffer: 500
+    websight:
+      weight: 0.125
+      workers: 2
+      repo: HuggingFaceM4/WebSight
+      revision: b11f8172f89c992b56ac702319e02c428cca4a4e
+      data_files: [v0.2/train-*.parquet]
+      image_key: image
+
+trainer:
+  dataloader_num_workers: 0
+  dataloader_prefetch_factor: null
+  run_name: campaign-s1-arm-e-mix
+  output_dir: ${oc.env:VLM_RUNS_ROOT,/gpfs/scrubbed/jiawei/vision-distill-stage1}/campaign-s1-mix-unnamed
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/hydra
