@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-24T12:44:58.795927+00:00",
+  "errno": null,
+  "error_class": "TimeoutError",
+  "frames": [
+    {
+      "file": "worker.py",
+      "function": "<module>",
+      "line": 183
+    },
+    {
+      "file": "worker.py",
+      "function": "cache",
+      "line": 125
+    },
+    {
+      "file": "worker.py",
+      "function": "run",
+      "line": 100
+    }
+  ],
+  "phase": "cache-recap-inputs"
+}
