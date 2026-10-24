@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-24T09:25:14.649627+00:00",
+  "config_sha256": "1fbe4f725dce874ed87f83c3ff36df4b60e2cdf466b6e1526a7a6b68151fab4a",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "host": "n124-174-016",
+  "job_id": "e3c82f86a233d9c4",
+  "kind": "prepare-exclusion"
+}

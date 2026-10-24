@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "tests_run": 14,
+  "failures": 0,
+  "errors": 0,
+  "real_scheduler_calls": 0,
+  "scientific_functions_unchanged": true,
+  "copy_integrity_code_unchanged": true,
+  "predecessor_and_cpu_only_gates": true,
+  "native_submission_one_shot": true,
+  "source_hashes_verified": true,
+  "config_sha256": "d9bd86c29130c4a60408cf26a2cc46a99b894492af1eb5574503bf0655a33963"
+}

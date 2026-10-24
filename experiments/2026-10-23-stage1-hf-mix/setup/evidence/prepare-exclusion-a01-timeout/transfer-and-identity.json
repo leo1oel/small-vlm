@@ -1,0 +1,50 @@
+{
+  "observation": {
+    "pr": 80,
+    "at": "2026-10-24T12:37:34.290966+00:00",
+    "job_id": "e3c82f86a233d9c4",
+    "public": {
+      "submit-invoked.json": {
+        "bytes": 223,
+        "sha256": "1e9c0e81fb25b17a582fb371115ece3d37eaf8519fe1de379145d04edfb1667b"
+      },
+      "submission.json": {
+        "bytes": 389,
+        "sha256": "47535f00a1c601347e2fc6441f1411c6d58c06e561a65b187ce0058cdf978804"
+      },
+      "worker/start.json": {
+        "bytes": 277,
+        "sha256": "415184df58036a4b5aca2be0a4cdfa39aae19e555927bc39a12223dfce944a04"
+      },
+      "worker/phases.jsonl": {
+        "bytes": 675,
+        "sha256": "46bdae8ce8efdf24d114db56a3f9d476c632f579191cac658a46edd13fe2522e"
+      },
+      "worker/worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "b7ffc48d4bd35a9b4c3cacd0509f6d9d198cedcac75b197187d32efed8f6cdc2"
+      },
+      "worker/completion.json": {
+        "bytes": 275,
+        "sha256": "2c2e6aefa546da1ddf91b200c671437da3b3e871df4db8841c9da69f1b362a1f"
+      },
+      "worker/error-public.json": {
+        "bytes": 404,
+        "sha256": "e1a6d78fe6d85f26d360ac16cdb6a0d96c175d9b37813f7e6cccf7be1a2a306b"
+      },
+      "worker/models-eval-inputs-cache.json": {
+        "bytes": 545,
+        "sha256": "9ba72afc2df3af8c3515cfe4d7745b38463195f13d06d1c75e1eb998f9bf68ff"
+      }
+    }
+  },
+  "cache_log": {
+    "at": "2026-10-24T12:39:55.984685+00:00",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a01/jobs/prepare-exclusion-a01/worker/cache-recap-inputs.log",
+    "bytes": 82447,
+    "sha256": "e5c653facfd2c053581f96063d439fc84b59dc15c7f0ed73f477ed62c1d5d700",
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "clean": true
+  },
+  "terminal_native_poll_performed": false
+}

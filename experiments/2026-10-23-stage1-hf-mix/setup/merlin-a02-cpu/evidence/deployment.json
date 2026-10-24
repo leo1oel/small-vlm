@@ -1,0 +1,89 @@
+{
+  "all_sha256_verified": true,
+  "approved_head_clean": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "predecessor_sha256": "2c2e6aefa546da1ddf91b200c671437da3b3e871df4db8841c9da69f1b362a1f",
+  "destination": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a02-cpu",
+  "at": "2026-10-24T12:46:21.661132+00:00",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1990,
+      "sha256": "f8174f6f884f9eeb9dc4170c2a46cf6d7f7ee14fcb9dc42e5e6f47698292adec"
+    },
+    {
+      "name": "approval.json",
+      "bytes": 407,
+      "sha256": "8bc2df4455bb445e74335447adeb4bb1d3d56fbc72e6d0e4242dc9f7d853ed47"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "configs/prepare-exclusion-a02.json",
+      "bytes": 1780,
+      "sha256": "d9bd86c29130c4a60408cf26a2cc46a99b894492af1eb5574503bf0655a33963"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6241,
+      "sha256": "4f49a855c17ecfe8f816ff3456cd63821cbda3e76bf4824d394ae5c383e8c737"
+    },
+    {
+      "name": "local-validation.json",
+      "bytes": 389,
+      "sha256": "f5ed5d7481c3efbed738fac09aa2c83dafd70ae88b60bed4056e2ed76854aa45"
+    },
+    {
+      "name": "manifests/prepare-exclusion-a02.yaml",
+      "bytes": 2062,
+      "sha256": "24dfa8d7d3a32149bdb5fd26cb75d1849810feedcb57d1ee0143173aa34cfb56"
+    },
+    {
+      "name": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7281,
+      "sha256": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816"
+    },
+    {
+      "name": "recap-inputs.json",
+      "bytes": 803500,
+      "sha256": "a6d5887345c0cdd244c8cfa958f3720051adfadae31462dfe24db6325fa93b60"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 3206,
+      "sha256": "8511c5c56d2445b3ac601472ad42daa68df36f75bf54ab12d44ca0f9609c035b"
+    },
+    {
+      "name": "test_ranged_copy.py",
+      "bytes": 6866,
+      "sha256": "9e4d3870b9283c520ccf3381115224a355d7b1077fa6b57da879d0dc224cbe77"
+    },
+    {
+      "name": "validate_cpu_recovery.py",
+      "bytes": 5437,
+      "sha256": "faa52c0018b5ce381fb62db7ad95225236b155ff153f00e47745f50da540accd"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 9834,
+      "sha256": "8b1ffbeb4d45c27d2f729787f988d95a73a0ebc41c1ff0d49fffcd410921b619"
+    }
+  ]
+}

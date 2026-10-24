@@ -23,7 +23,7 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: e3c82f86a233d9c4, arm: exclusion-hashes, kind: prep}
+  - {id: cf263137d9b906dc, arm: exclusion-hashes, kind: prep}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,7 +34,7 @@ tldr:
   answer:
   meaning:
   needs_decision: ImageNet-1k gated data access is required; the existing token returns HTTP 403 GatedRepo. Authorize that token or provide an already authorized token file securely.
-  progress: CPU exclusion-hash preparation submitted and queued. Formal training is not submitted; ImageNet Hub access and compute-node stream/smoke gates remain pending.
+  progress: The first CPU preparation hit its three-hour cache deadline before hashing. A targeted CPU-only recovery was submitted at 20:47 SGT with an eight-hour cache budget and full validation preserved. Formal training is not submitted; ImageNet access and compute-node stream/smoke gates remain pending.
   eta:
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
@@ -199,3 +199,5 @@ Filled at the results stage.
 - 2026-10-24: the owner wants no defensive extra seeds: the rule adding seed 43 is removed, single-seed results are reported as they are, and the decision rule now says what each outcome changes next.
 
 - 2026-10-24 (seed, 09:17 UTC): CPU-only exclusion-hash preparation submitted (`e3c82f86a233d9c4`), queued at 09:17 UTC. The existing runner token gets HTTP 403 / GatedRepo for the pinned ImageNet training shard; formal work remains held pending authorized access, the compute-node stream benchmark and smoke. Rebuilding must match the spec's original exclusion SHA exactly; no new training or changed data is allowed. Approved code remains pinned in `commit:`. [Launch package and evidence](setup/merlin-a01/README.md).
+
+- 2026-10-24 (seed, 20:47 SGT): CPU preparation `e3c82f86a233d9c4` failed at 20:35 SGT in `cache-recap-inputs` with `TimeoutError`, before exclusion hashing. Last transfer counter was 408,949,553,152 / 575,135,408,302 bytes, not completed SHA validation. Its polling and controller are retired. Targeted CPU-only recovery `cf263137d9b906dc` was submitted once with an eight-hour ReCap cache budget and twelve-hour outer budget, retaining 32 CPUs, original input identities, eight readers, full SHA checks, strict cache reuse and the approved scientific code. Fourteen CPU checks passed before submission. Partials remain untouched; no cross-worker resume is claimed. ImageNet gated access remains unresolved; no GPU smoke or formal training was submitted. [Original failure](setup/evidence/prepare-exclusion-a01-timeout/README.md) · [Recovery package and verified submission](setup/merlin-a02-cpu/README.md).
