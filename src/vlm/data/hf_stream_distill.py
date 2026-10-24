@@ -268,9 +268,7 @@ class HFImageStream(IterableDataset):
         inner = getattr(feature, "feature", None)
         # A row holds one image or, as in Docmatix, a list of a document's pages.
         undecoded = (
-            type(feature)(HFImage(decode=False))
-            if inner is not None
-            else HFImage(decode=False)
+            type(feature)(HFImage(decode=False)) if inner is not None else HFImage(decode=False)
         )
         dataset = dataset.cast_column(key, undecoded)
         if self.source.shuffle_buffer > 1:

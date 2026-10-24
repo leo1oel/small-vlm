@@ -82,7 +82,9 @@ class ExclusionHashes:
         if hashes.dtype != np.uint64 or hashes.ndim != 2 or hashes.shape[0] != 2:
             raise ValueError(f"exclusion hashes must be a (2, N) uint64 array, got {hashes.shape}")
         self.horizontal, self.vertical = hashes[0], hashes[1]
-        if self.horizontal.size > 1 and not bool(np.all(self.horizontal[1:] >= self.horizontal[:-1])):
+        if self.horizontal.size > 1 and not bool(
+            np.all(self.horizontal[1:] >= self.horizontal[:-1])
+        ):
             raise ValueError("exclusion hashes must be sorted by the horizontal hash")
 
     def __len__(self) -> int:
@@ -99,7 +101,7 @@ class ExclusionHashes:
         low = np.searchsorted(self.horizontal, keys, side="left")
         high = np.searchsorted(self.horizontal, keys, side="right")
         vertical = np.uint64(pair[1])
-        for start, stop in zip(low[high > low], high[high > low]):
+        for start, stop in zip(low[high > low], high[high > low], strict=True):
             distance = np.bitwise_count(self.vertical[start:stop] ^ vertical)
             if bool(np.any(distance <= radius)):
                 return True
