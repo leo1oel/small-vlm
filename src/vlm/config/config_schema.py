@@ -1864,6 +1864,12 @@ class TrainerConfig:
     # repeat_kv expansion. Requires attn_implementation=sdpa_xmodal; other
     # masks, eval and generation keep SDPA.
     flex_attention: bool = True
+    # Train a plain-SDPA language model (attn_implementation=sdpa, no
+    # cross-modal mask: the external-tower arms) with compiled FlexAttention on
+    # the block-sparse form of its padded causal mask instead of
+    # memory-efficient SDPA on the dense mask. Same edges; skips the future
+    # half of every row and padding. Eval, generation and towers keep SDPA.
+    flex_causal_attention: bool = True
     # >0: compute the chunked caption CE with a fused linear-CE that forms its
     # lm_head/input gradients chunk by chunk in forward (rows per chunk), so no
     # logits are retained or recomputed (replaces VLM_CHECKPOINT_CHUNKED_CE).
@@ -1880,6 +1886,21 @@ class TrainerConfig:
     # loss deviation from the baseline reached 0.084% against a 0.068%
     # old-vs-old noise ceiling, so it is not on by default.
     compile_decoder_layers: bool = False
+    # A separate ARM-E image tower (X-none/X-dist) runs only the visual sibling
+    # of each routed attention projection: every valid tower row is an image
+    # row, and its padding rows are never attended and are zeroed, so the frozen
+    # text projections only fed discarded rows. Identical valid rows, gradients
+    # and loss; no effect without such a tower.
+    tower_visual_rows_only: bool = True
+    # torch.compile each layer of a separate ARM-E image tower in place (dynamic
+    # shapes). The tower is bound by per-op host dispatch, which compiling
+    # removes; like compile_decoder_layers it fuses kernels, so its rounding
+    # differs from eager.
+    compile_tower_layers: bool = False
+    # Drop a NaFlex tower's suffix padding rows by slicing with counts read in
+    # one host transfer, instead of a boolean index per image whose forward and
+    # backward each synchronize with the host. Same values and gradients.
+    slice_image_padding: bool = False
     # DDP construction dials passed to the HF Trainer. None keeps the HF
     # default: find_unused_parameters=True unless gradient checkpointing, which
     # walks the autograd graph after every forward.

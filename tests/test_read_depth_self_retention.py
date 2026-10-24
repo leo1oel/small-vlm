@@ -9,6 +9,7 @@ import torch
 from hydra import compose, initialize_config_dir
 from test_caption_structure import inputs, tiny_model
 
+from vlm.models import modeling_vlm
 from vlm.models.modeling_vlm import (
     _read_depth_layer_output_hook,
     attach_image_self_retention_target,
@@ -192,6 +193,28 @@ def test_image_rows_stay_the_image_stream_and_cannot_see_the_caption():
     expected = torch.cat([caption[0, :4], caption[1, 2:4]])
     torch.testing.assert_close(expected, sources[LAYERS], atol=0, rtol=0)
     torch.testing.assert_close(model.model.read_depth_mixer._sources, sources, atol=0, rtol=0)
+
+
+def test_index_scatter_matches_masked_scatter_bitwise(monkeypatch):
+    def masked(target, index, source):
+        rows = torch.zeros(target.shape[0] * target.shape[1], dtype=torch.bool)
+        rows[index] = True
+        select = rows.view(*target.shape[:2], *([1] * (target.ndim - 2)))
+        return target.masked_scatter(select, source)
+
+    model = build_read_depth().train()
+    reference = copy.deepcopy(model)
+    data = batch()
+    actual = model(**data)
+    actual.loss.backward()
+    monkeypatch.setattr(modeling_vlm, "scatter_image_rows", masked)
+    expected = reference(**data)
+    expected.loss.backward()
+    torch.testing.assert_close(actual.logits, expected.logits, atol=0, rtol=0)
+    others = dict(model.named_parameters())
+    for name, parameter in reference.named_parameters():
+        if parameter.grad is not None:
+            torch.testing.assert_close(others[name].grad, parameter.grad, atol=0, rtol=0, msg=name)
 
 
 def test_generation_cache_and_reload_keep_the_learned_depths(tmp_path):
