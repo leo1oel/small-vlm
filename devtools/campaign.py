@@ -606,6 +606,27 @@ def _arms() -> list[Arm]:
             SMALL,
             stage1="transplant",
         ),
+        # SMA-58: routed X-dist (Arm R) and shared-weight self-distillation (Arm S).
+        Arm(
+            "x-route",
+            "exp-campaign-x-route",
+            "SMA-58",
+            "1b",
+            "X-dist with a learned per-layer keep router on image rows in the LM pass",
+            TOWER_DIST,
+            ("0.6b",),
+            stage1="tower",
+        ),
+        Arm(
+            "n-selfdistill",
+            "exp-campaign-n-selfdistill",
+            "SMA-58",
+            "1b",
+            "N-dist trained with its own weight-shared two-pass path as KL teacher",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
         Arm(
             "n5-beta2",
             "exp-campaign-n-dist",

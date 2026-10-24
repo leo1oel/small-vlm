@@ -1277,6 +1277,48 @@ class ImageSelfRetentionConfig:
 
 
 @dataclass
+class ImageDepthRouterConfig:
+    """Learned per-layer routing of image rows in the LM pass (X-dist, Arm R).
+
+    At every decoder layer a linear sigmoid router scores each image row from its
+    RMS-normalized residual. A row with gate above 0.5 is processed and its layer
+    update scaled by the gate (Mixture-of-Depths); any other row carries its
+    residual unchanged and is removed from that layer's keys and values, so it
+    costs neither compute nor KV cache there. Text rows are never routed. The loss
+    adds ``penalty_weight * mean(gate)`` over image rows and layers, ramped from 0
+    at ``penalty_start`` to full at ``penalty_start + penalty_ramp`` (fractions of
+    the schedule's steps).
+    """
+
+    enabled: bool = False
+    # Router bias at step 0; sigmoid(3) = 0.95 keeps every row.
+    init_bias: float = 3.0
+    # Price of keeping every image row at every layer, in caption nats per token.
+    penalty_weight: float = 0.03
+    penalty_start: float = 0.03
+    penalty_ramp: float = 0.07
+
+
+@dataclass
+class SelfDistillConfig:
+    """Shared-weight two-pass self-distillation of a native model (Arm S).
+
+    Each sample runs the native single pass and a two-pass path with the same
+    weights: the single pass's final image rows (the image-only pass, since the
+    image_encoder mask keeps image rows on their own image) are scaled back to
+    their stem RMS and enter a second pass with the text as plain causal tokens
+    on the text weights, as X-dist's reader reads its tower. Both paths train on
+    caption CE; the single pass also matches the two-pass caption-token
+    distribution with ``kl_weight * KL(two-pass || single)``, the teacher detached.
+    Inference uses the single pass only.
+    """
+
+    enabled: bool = False
+    two_pass_ce_weight: float = 1.0
+    kl_weight: float = 1.0
+
+
+@dataclass
 class GlobalLoraConfig:
     """Ordinary modality-agnostic LoRA on the shared decoder projections.
 
@@ -1388,6 +1430,8 @@ class ModelConfig:
     )
     read_depth_mix: ReadDepthMixConfig = field(default_factory=ReadDepthMixConfig)
     image_self_retention: ImageSelfRetentionConfig = field(default_factory=ImageSelfRetentionConfig)
+    image_depth_router: ImageDepthRouterConfig = field(default_factory=ImageDepthRouterConfig)
+    self_distill: SelfDistillConfig = field(default_factory=SelfDistillConfig)
     global_lora: GlobalLoraConfig = field(default_factory=GlobalLoraConfig)
     # Audio port of the vision LoRA (nepacap F1): routed to the audio soft tokens.
     audio_lora: AudioLoraConfig = field(default_factory=AudioLoraConfig)

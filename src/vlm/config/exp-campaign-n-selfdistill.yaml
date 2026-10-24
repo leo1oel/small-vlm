@@ -1,0 +1,16 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# Arm S, shared-weight self-distillation: one native model from the N-dist Stage-1
+# init. Each sample runs the native single pass and a two-pass path with the same
+# weights (the image rows after the 28 layers, rescaled, enter a second pass with the
+# text on the text weights, as X-dist's reader reads its tower). Both paths train on
+# caption CE, and the single pass also matches the two-pass caption-token
+# distribution (KL, teacher detached). Inference uses the single pass.
+model:
+  self_distill:
+    enabled: true
+
+trainer:
+  run_name: campaign-n-selfdistill
