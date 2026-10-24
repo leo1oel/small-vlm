@@ -28,8 +28,8 @@ dataset:
   task: vision_distill
   shuffle_buffer_size: 1000
   # Six streaming workers per rank: CC12M 1, Places365 1, Docmatix 2, WebSight 2; ImageNet's
-  # two read local files. One rank sustained CC12M 298, Places365 343 and WebSight 27
-  # images/s per worker on Tillicum (devtools/benchmark_stage1_stream.slurm, job 384765).
+  # two read local files. On Tillicum one rank of this mix sustained 423 images/s, 2.7x what
+  # a rank of the ImageNet Stage-1 consumed (devtools/benchmark_stage1_stream.slurm, job 384861).
   max_stream_connections_per_rank: 8
   exclusion_hashes: ${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/stage1-exclusion-dhash-hv-v2/hashes.npy
   # devtools/build_stage1_exclusion_hashes.py over encoder-recap-clean-v1 (7,046,382 images) and
