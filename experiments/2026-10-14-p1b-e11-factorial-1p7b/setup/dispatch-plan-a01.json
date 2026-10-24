@@ -1,0 +1,35 @@
+{
+  "pr": 73,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "names": [
+    "train-n-none-s42-a01",
+    "train-n-dist-s42-a01",
+    "train-x-none-s42-a01",
+    "train-x-dist-s42-a01",
+    "train-x-sig-s42-a01"
+  ],
+  "parents": [
+    "smoke-n-none-s42-a01",
+    "smoke-n-dist-s42-a01",
+    "smoke-x-none-s42-a01",
+    "smoke-x-dist-s42-a01",
+    "smoke-x-sig-s42-a01"
+  ],
+  "kind": "train",
+  "gpus": 8,
+  "parent_proof": "full-smoke-verification.json",
+  "pins": {
+    "configs/train-n-none-s42-a01.json": "b74e18e631ecd5aa0b2d15f31962e2ab6a290de9553ab9106a96be27405bc37f",
+    "manifests/train-n-none-s42-a01.yaml": "af4234a5deb694436a9d4cc97ee957e7aacd564c7c05e8743a4d469a71cf29a4",
+    "configs/train-n-dist-s42-a01.json": "afe76bad3023c02e7bbeeddec2dde9d5d44b2c4248b3580867346ca820f24964",
+    "manifests/train-n-dist-s42-a01.yaml": "199fc3e575473d7b52b05943d1bd4408234af4cdca66d89703c6f5484bb57e41",
+    "configs/train-x-none-s42-a01.json": "c37315386d49773081862d48a05b8ca47f0141b965294f8477089e9609a3e476",
+    "manifests/train-x-none-s42-a01.yaml": "fffcc4f8fab368be668e7725d4cee8adfd5655fb4c85b750ff92cb4d2984c6c1",
+    "configs/train-x-dist-s42-a01.json": "40ae2f2308533172f3f590764854ca50f547a80946797d4bc61e751a38336fbb",
+    "manifests/train-x-dist-s42-a01.yaml": "0ab7e5b73590247b5e0c517736182fb57742a23729205e345584496e58bc7063",
+    "configs/train-x-sig-s42-a01.json": "9da07c7d4564bd38836fd9fb884500b60a5617fc7dcd4127d021aa981e872f5d",
+    "manifests/train-x-sig-s42-a01.yaml": "5c7c82051811e8fe14b3a502c7e5d5ec285a0fdc1e67c524e005549a198effd5"
+  },
+  "wait_seconds": 86400,
+  "automatic_retries": 0
+}

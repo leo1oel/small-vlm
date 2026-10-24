@@ -1,0 +1,41 @@
+{
+  "arm": "x-sig",
+  "basic": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/basic.json",
+    "sha256": "20f43b549d56b324255ba52ed12068ea9b9cb63b8e72f1f979dd849e0f56f96e"
+  },
+  "caption_completion_sha256": "d712a675843c8e4234687d60d06a2e834e7dfb4c11635feaa5f6c4424c161e17",
+  "caption_outputs_sha256": "c747c2cc40f9ec81cf1eb0d1b66fee78bcb1ae32afb917914d7e057bc22f255a",
+  "caption_worker": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/jobs/x-sig-s42-22667-captions-a01/worker",
+  "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-sig-s42/captions/capeval-captions.json",
+  "captions_sha256": "da8471b2e18f4beab23b6e22b881633b6c0705a4691a52c3b79a4723bb1d82b7",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a02/jobs/x-sig-s42-judge-a02",
+  "cpus": 2,
+  "experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+  "gpus": 0,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "judge_dependencies": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a02/judge-dependencies.json",
+    "sha256": "cf71549e2186446531e3ebca2058fbecf58c3872dd9ec55020b9337e972d781e"
+  },
+  "kind": "judge",
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-sig-s42/judge-recovery-a02",
+  "pr": 73,
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr73-approved-a01",
+  "seed": 42,
+  "sources": {
+    "dispatch_judges.py": "8e220b7f3fc3f4aff49f3af2041fbe3eb6dd2c33c80c4b2551752913859c5a93",
+    "judge-dependencies.json": "cf71549e2186446531e3ebca2058fbecf58c3872dd9ec55020b9337e972d781e",
+    "judge_dependencies.py": "121171304ab5d48a730e710f68b9465d6f3e9169861c6c47efbbcbd71d95d016",
+    "judge_preflight.py": "e5dc7e8e60552ed9e5003fa5c308be52521d0d6ef7a6c5244b96e940c8a286b3",
+    "judge_worker.py": "32a64a52866ddcd27c8a1f4ca6b500342d1515a01930038fdf5476763c6a78de",
+    "ranged_copy.py": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816",
+    "runtime_stage_a01.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "sitecustomize.py": "71e67fd15f09de4d73432e3f0052fcd54f82c364052364d492537caf148d7ab7",
+    "stage_cache.py": "8fd660f4e4eb0699b7a4f57b9e8a2d47f002cffdbc67c2e7a74902e83233ed02",
+    "submit_helper.py": "7b8dd461b310b4dae0554f3cd9a8581e84bc8ae475f93abe62ac52177aaef7c4",
+    "test_dependencies.py": "53fe5edef03071c12ecaa4f57736f60d8ded0a6f632b5e65b37385723f9886ac"
+  },
+  "step": 22667,
+  "timeout_seconds": 21600
+}

@@ -1,0 +1,23 @@
+{
+  "pr": 73,
+  "experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr73-approved-a01",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-train-x-sig-s42-a01",
+  "kind": "train",
+  "arm": "x-sig",
+  "gpus": 8,
+  "cpus": 64,
+  "timeout_seconds": 86400,
+  "sources": {
+    "worker_a01.py": "9236c4df8a8c467960f6510e8e7d9c9d112c4b77654d13262379b26cf85c5550",
+    "hardware_a01.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "runtime_stage_a01.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "stage_local_dataset_a01.py": "3c2da9c3fa646c30298a36829f5048fd345c200e376774ecf9e1ab960c735912"
+  },
+  "campaign_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b",
+  "compute_timeout": 77400,
+  "source_setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01",
+  "batch_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01",
+  "resident_worker_sha256": "348ddb6052f6db8f7dd25003260b02b14346947c0176c6e21c2fc8d8a7d75421"
+}

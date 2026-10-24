@@ -1,0 +1,39 @@
+{
+  "source": "/private/tmp/small-vlm-pr73-public-results-20261020/outputs/x-sig-s42-22667-captions-a01",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-20T10:32:38+00:00",
+  "files": {
+    "capeval-caption-stats.json": {
+      "sha256": "16962de227976889e5c618cc435fc51789526436e15a74013ea7cd2b55f3f42f",
+      "bytes": 268
+    },
+    "capeval-captions.json.gz": {
+      "sha256": "da8471b2e18f4beab23b6e22b881633b6c0705a4691a52c3b79a4723bb1d82b7",
+      "bytes": 1353173
+    },
+    "capeval-captions.metadata.json": {
+      "sha256": "d0e0fb2bb9cc6e0513330ebabff8d16846318eff7852e7884e39568f332eafe7",
+      "bytes": 1294
+    },
+    "capeval-captions.provenance.json": {
+      "sha256": "6a5cbcd278e86b7edae4f2778b261d04c320fb8d531b3a9cc73f430a11caf1b3",
+      "bytes": 881
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "1feed6d586492a85f5b7f36afc7bb3fd55e0de294bb906fa8d6aedaaf5d27093",
+      "bytes": 897
+    },
+    "env-freeze-bd530faa6a2951c8.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-bd530faa6a2951c8.txt": {
+      "sha256": "4ddaac9915e93307de1e1ee44a0082a4ff45ca0ce01c373da1c6d773705cd433",
+      "bytes": 206
+    },
+    "timings-captions.tsv": {
+      "sha256": "c1105ff6db5ea12ae127e282a22e7f35b3cda2148c50eb8b82b4ea81451b4338",
+      "bytes": 39
+    }
+  }
+}

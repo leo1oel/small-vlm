@@ -1,0 +1,33 @@
+{
+  "arm": "x-none",
+  "basic": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/basic.json",
+    "sha256": "20f43b549d56b324255ba52ed12068ea9b9cb63b8e72f1f979dd849e0f56f96e"
+  },
+  "caption_completion_sha256": "1f0cec82a52732bea8f3cada4ad9bc57b2c978ef3ed1d9c64213e67b614b235a",
+  "caption_outputs_sha256": "124e434e659d7a3ac6dc22b82f9c48d612ab6d392cb070692fc0593fb3b5cbe1",
+  "caption_worker": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/jobs/x-none-s42-22667-captions-a01/worker",
+  "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42/captions/capeval-captions.json",
+  "captions_sha256": "a7b4a90747a648070e4720355bef53a3742bccd0b14c1ae032ba6d57a4c5d22a",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a01/jobs/x-none-s42-judge-a01",
+  "cpus": 2,
+  "experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+  "gpus": 0,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "kind": "judge",
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42/judge",
+  "pr": 73,
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr73-approved-a01",
+  "seed": 42,
+  "sources": {
+    "dispatch_judges.py": "e24fcf5cc57ba0834724c8662a16a243301a947d508596b4b54f0912bc97ee03",
+    "judge_worker.py": "11c4932917d6ecf8515ce634de24f4ce18158dab31c10d1f02a05ad800274ffa",
+    "ranged_copy.py": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816",
+    "runtime_stage_a01.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "sitecustomize.py": "71e67fd15f09de4d73432e3f0052fcd54f82c364052364d492537caf148d7ab7",
+    "stage_cache.py": "8fd660f4e4eb0699b7a4f57b9e8a2d47f002cffdbc67c2e7a74902e83233ed02",
+    "submit_helper.py": "7b8dd461b310b4dae0554f3cd9a8581e84bc8ae475f93abe62ac52177aaef7c4"
+  },
+  "step": 22667,
+  "timeout_seconds": 21600
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-21T03:58:52.448321+00:00",
+  "status": "passed",
+  "phase": "collected",
+  "exit_code": 0,
+  "probe_count": 32,
+  "original_probe_files": 192,
+  "paired_comparisons": 20,
+  "draws": 2000,
+  "stats_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/stats.json",
+  "stats_bytes": 284995,
+  "stats_sha256": "c60f2adb17ae26e2cfae20e37bca7f37c59662bae0dda3d8da25971028ac77a0",
+  "stats_collect_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/statistics-closeout-20261021-a01",
+  "collected_files": 226,
+  "new_gpu_jobs": 0,
+  "new_training": 0,
+  "evaluation_reruns": 0,
+  "statistics_reruns": 0,
+  "frozen_source_unchanged": true
+}

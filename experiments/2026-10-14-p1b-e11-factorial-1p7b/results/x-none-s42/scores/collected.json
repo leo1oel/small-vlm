@@ -1,0 +1,67 @@
+{
+  "source": "/private/tmp/small-vlm-pr73-public-results-20261020/outputs/x-none-s42-22667-scores-a01",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-20T10:32:34+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "d724630f23d6c3549cf1dfc66dd3a70092f641f53a38e0c33c269a1221fe9bdd",
+      "bytes": 1104
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "b18f5758c01739431bb132b8a4e3472dd269147d9b9ea1fa099b52cfbe419e1d",
+      "bytes": 897
+    },
+    "coco1000.json.gz": {
+      "sha256": "41a0dea9fc6c459795ac8f43cc2a812da18fe3f4fb93549e24ec5a5ac5bcde20",
+      "bytes": 355399
+    },
+    "env-freeze-2363465c7c893894.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-2363465c7c893894.txt": {
+      "sha256": "a3a0eb0774fbd735987eae4e9618f98ff25420e076cdf7735031d00e5df16a10",
+      "bytes": 206
+    },
+    "geometry.json": {
+      "sha256": "a8a1946d572cff8e768401873fbe87e840ccd74e7241984b202de3bd7bb55947",
+      "bytes": 62210
+    },
+    "recap256.header.json": {
+      "sha256": "d7965780eae51d7d773e008172d5564d66945aa30166d3c36ac2a89dc5d2fb28",
+      "bytes": 417
+    },
+    "recap256.jsonl": {
+      "sha256": "627a77a8b6cd73a0bfb5e4e705023ce663dfc12ab624392f4b4dee5370ed849f",
+      "bytes": 81609
+    },
+    "timings-scores.tsv": {
+      "sha256": "36cfcb9b988676b164d04d0204da78109b198d010d847b539a79858075fa28d5",
+      "bytes": 55
+    },
+    "likelihood/imagenet100_zeroshot.json": {
+      "sha256": "ae8dbd64476efef4f23960fc9b18ef1ee505c49be50f735ddea55c4dbd7dd0a9",
+      "bytes": 1146
+    },
+    "likelihood/imagenet100_zeroshot.jsonl": {
+      "sha256": "da03a9f1d686b06c543ac17f677c86f3dc8a8f0e137f3e86eda9c94678fe7156",
+      "bytes": 149649
+    },
+    "likelihood/pope.json": {
+      "sha256": "f32f1992be1fa2093d7d3990c2c1079ebf86f97b1c7a876e1c557cb61b80be0b",
+      "bytes": 2652
+    },
+    "likelihood/pope.jsonl.gz": {
+      "sha256": "fced32eaf801b0e18df2d9dcdfee3bf0520d5cfc3da6b4d09a9d6bf74ffdd020",
+      "bytes": 2042460
+    },
+    "likelihood/sugarcrepe.json": {
+      "sha256": "823ed04c4167bc0d7c44a26266a677aaf54436a918349cfcaec4e881a7cd5ff4",
+      "bytes": 3934
+    },
+    "likelihood/sugarcrepe.jsonl.gz": {
+      "sha256": "86fa08d36b856f44e6a68ac38361adfb258c41da7602a0cc7611784645cae43b",
+      "bytes": 1917465
+    }
+  }
+}

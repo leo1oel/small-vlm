@@ -1,0 +1,43 @@
+{
+  "source": "/private/tmp/small-vlm-pr73-closeout-originals-20261020/gpu/x-dist-s42-10000-milestone-a02",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-20T14:35:41+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "c4e4e2fad80c0ef5f1a5e64c62ece42a48a1c8c18494743ca1038b5fca43af17",
+      "bytes": 1097
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "9a7bfbac3a07930d4688025e49a3c592c74d0f17298ed6b9a59c7be77cbdafd3",
+      "bytes": 897
+    },
+    "coco1000.json.gz": {
+      "sha256": "ee6e9bf911eede2c78e2fec1204a8cb0b66ec46a6ab3aa2475ede57e2c2c2423",
+      "bytes": 355761
+    },
+    "env-freeze-7a4df9f388d13d84.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-7a4df9f388d13d84.txt": {
+      "sha256": "f4f250e43b556b16bac3c92fa09d849268d8f5be5b9087efafb6a65e11338a0d",
+      "bytes": 206
+    },
+    "geometry.json": {
+      "sha256": "071da11968892e9ec94a5e92b139fcee2a137d01248bdb03536e6a3e16b004da",
+      "bytes": 62140
+    },
+    "recap256.header.json": {
+      "sha256": "58139451e6c6f0d22802cbaa20c7b99455197514429fd8f7e0db5c9ba18f4531",
+      "bytes": 417
+    },
+    "recap256.jsonl": {
+      "sha256": "b2074c9b37ee08889d741b3a73193d8c5c577e218a2537445144e1581074a1e7",
+      "bytes": 81589
+    },
+    "timings-milestone.tsv": {
+      "sha256": "bc0755fc24596fae17c73595be75a3e3941d4159db2bcd9703f32219be7068e7",
+      "bytes": 52
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-20T17:03:39.798608+00:00",
+  "status": "passed",
+  "phase": "results-ready-checkpoint-return-pending",
+  "collected_files_checked": 497,
+  "retained_originals_checked": 48,
+  "judge_passes": 15,
+  "zero_failed_judge_images": true,
+  "approved_core_unchanged": true,
+  "experiment_bytes_before_this_receipt": 15054974,
+  "returned_checkpoint_files": 0,
+  "returned_checkpoint_bytes": 0,
+  "azure_original_gpu_model_matches": [],
+  "figures_visually_checked": true
+}

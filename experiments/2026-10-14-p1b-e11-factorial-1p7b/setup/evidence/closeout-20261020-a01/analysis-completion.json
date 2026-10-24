@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-20T14:47:26.879046+00:00",
+  "status": "passed",
+  "script_sha256": "eba9a3088058617cd25c01e002b094a55b84300142318dcdd3a194753b601695",
+  "summary_count": 5,
+  "paired_contrasts": 4,
+  "draws_per_contrast": 10000,
+  "seed": 20261014,
+  "no_experiment_or_judge_rerun": true
+}

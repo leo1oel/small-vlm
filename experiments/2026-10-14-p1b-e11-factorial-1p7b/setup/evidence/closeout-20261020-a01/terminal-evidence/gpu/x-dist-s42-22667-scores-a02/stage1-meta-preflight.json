@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-20T11:34:55.432523+00:00",
+  "status": "passed",
+  "layers": 28,
+  "all_parameters_meta": true,
+  "manifest_sha256": "e92bf3d7aa0b65a2f185afcc7dbf7724c9860a66d690dd41b0f54af2c53f49ba",
+  "stage1_weights_loaded": false,
+  "gpu_computation": false
+}

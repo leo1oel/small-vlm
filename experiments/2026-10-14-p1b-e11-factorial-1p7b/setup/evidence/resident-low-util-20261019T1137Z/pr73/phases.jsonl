@@ -1,0 +1,7 @@
+{"at": "2026-10-19T10:18:48.482874+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-10-19T10:18:50.564291+00:00", "phase": "runtime", "event": "completed", "exit_code": 0}
+{"at": "2026-10-19T10:18:50.631571+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-10-19T10:18:52.720733+00:00", "phase": "worker-preflight", "event": "completed", "exit_code": 0}
+{"at": "2026-10-19T10:18:52.784754+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-10-19T10:19:02.983708+00:00", "phase": "hardware", "event": "completed", "exit_code": 0}
+{"at": "2026-10-19T10:36:13.003604+00:00", "phase": "dataset-stage", "event": "start"}

@@ -18,6 +18,7 @@ from torch import Tensor
 from transformers.models.qwen3.modeling_qwen3 import apply_rotary_pos_emb, repeat_kv
 
 from vlm.models.gen_rope import build_mixed_mrope_position_ids
+from vlm.models.modeling_vlm import plain_reader_pass, self_distill_two_pass_embeds
 
 
 def tensor_rms(value: Tensor, dim: int = -1) -> Tensor:
@@ -143,17 +144,35 @@ def run_prepared_backbone(
     )
     if has_reader:
         model._set_cross_modal_value_image_mask(routed, clear_cache=True)
+    # Routed X-dist: the image-row router keeps or skips this batch's image rows.
+    router = getattr(model.model, "image_depth_router", None)
+    if router is not None:
+        router.begin(batch.image_mask)
     if capture is not None:
         capture.begin(batch)
     try:
-        return model.model_forward_with_mrope(
+        outputs = model.model_forward_with_mrope(
             mrope_positions,
             inputs_embeds=batch.inputs_embeds,
             attention_mask=backbone_mask,
             use_cache=False,
             return_dict=True,
         )
+        if str(getattr(model.config, "self_distill_eval_path", "single")) == "two_pass":
+            # Self-distilled native model: read its weight-shared two-pass path.
+            with plain_reader_pass(model):
+                outputs = model.model(
+                    inputs_embeds=self_distill_two_pass_embeds(
+                        batch.inputs_embeds, outputs.last_hidden_state, batch.image_block_ids
+                    ),
+                    attention_mask=backbone_mask,
+                    use_cache=False,
+                    return_dict=True,
+                )
+        return outputs
     finally:
+        if router is not None:
+            router.begin(None)
         model._set_visual_mask(None)
         if has_reader:
             model._set_cross_modal_value_image_mask(None, clear_cache=True)

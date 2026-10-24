@@ -1,0 +1,49 @@
+{
+  "summary": {
+    "C": 49.2082,
+    "P": 44.6089,
+    "yes1": 3285,
+    "no1": 4079,
+    "not_mentioned1": 7601,
+    "total1": 14965,
+    "n_images": 300
+  },
+  "per_category": {
+    "Scene & Object": {
+      "C": 49.5809,
+      "P": 49.3983,
+      "yes1": 1724,
+      "no1": 1766,
+      "not_mentioned1": 3549,
+      "total1": 7039,
+      "n_images": 148
+    },
+    "People & Activity": {
+      "C": 47.9456,
+      "P": 42.9136,
+      "yes1": 651,
+      "no1": 866,
+      "not_mentioned1": 1647,
+      "total1": 3164,
+      "n_images": 60
+    },
+    "Text & Interface": {
+      "C": 49.3476,
+      "P": 39.1879,
+      "yes1": 415,
+      "no1": 644,
+      "not_mentioned1": 1087,
+      "total1": 2146,
+      "n_images": 40
+    },
+    "Design & Knowledge": {
+      "C": 49.6177,
+      "P": 38.1356,
+      "yes1": 495,
+      "no1": 803,
+      "not_mentioned1": 1318,
+      "total1": 2616,
+      "n_images": 52
+    }
+  }
+}

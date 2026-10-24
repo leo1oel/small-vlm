@@ -43,7 +43,7 @@ Each run directory also holds `campaign-plan-<job>.json` (the resolved overrides
 
 1. **Inputs.**
     Phase 1a reads Qwen/Qwen3-0.6B, SigLIP2 so400m NaFlex and the 0.6B ARM-E Stage-1 checkpoint (`fetch_azure_assets.py`, runbook step 9) and encoder-recap-clean-v1.
-    Phase 1b at 1.7B also reads Qwen/Qwen3-1.7B and the 1.7B ARM-E Stage-1 checkpoint, and Phase 2 reads Qwen/Qwen3-4B and Qwen/Qwen3-8B and the Stage-1 checkpoints of those sizes, which the campaign trains itself (arm `s1-arm-e`).
+    Phase 1b at 1.7B also reads Qwen/Qwen3-1.7B and the 1.7B ARM-E Stage-1 checkpoint (`fetch_azure_assets.py --only checkpoint-1.7b`), and Phase 2 reads Qwen/Qwen3-4B and Qwen/Qwen3-8B and the Stage-1 checkpoints of those sizes, which the campaign trains itself (arm `s1-arm-e`).
 
 ## Launching
 
@@ -117,6 +117,7 @@ Every Phase-1b arm is launched the same way; `campaign.py list` marks the arms t
 | E1.1 at 1.7B | `n-none` ... `x-sig` with `--size 1.7b`                                               | 8-GPU slice                                                                                                             |
 | D2.2         | `d22-ret-w03`, `d22-ret-w3`, `d22-ret-cosine`, `d22-ret-first-half`                   | retention weight 0.3 or 3; cosine-decayed or first half only (`vision_distill_transplant.distillation_weight_schedule`) |
 | D2.3         | `s1-arm-e` then `n-dist --stage1 <its checkpoint>`                                    | Stage-1 with an fp32 SigLIP2 teacher; DINOv3 and multi-teacher are not implemented (below)                              |
+| S1-data      | `s1-arm-e-mix`, then `n-dist-mix` and `x-dist-mix` against `n-dist` and `x-dist`      | Stage-1 on streamed ImageNet + CC12M + Places365 + Docmatix + WebSight; `-mix` arms read its final checkpoint           |
 | D2.4         | `d24-layerwise`, `d24-intermediate-only`, `d24-final-target` (final-only is `n-dist`) | the existing Stage-1 checkpoint transplanted                                                                            |
 | D2.5         | `d25-direct`                                                                          | SigLIP2 feature distillation from step 0, no Stage-1                                                                    |
 | D2.6         | `d26-logit-kd`, `d26-attn-kd`, `d26-both-kd`                                          | logit KD and/or text-to-image attention-map KD from X-sig                                                               |

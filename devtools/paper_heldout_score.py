@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 from pathlib import Path
 
@@ -17,6 +18,19 @@ from vlm.inference.eval import load_model, prepare_media_inputs, resolve_conv_mo
 from vlm.utils import conversation as conversation_lib
 
 
+@contextlib.contextmanager
+def paused(router):
+    """Keep the image router's keep statistics to the correct-image forwards."""
+    record = None if router is None else router.record
+    if router is not None:
+        router.record = None
+    try:
+        yield
+    finally:
+        if router is not None:
+            router.record = record
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
@@ -27,6 +41,12 @@ def main() -> None:
         "--allow-unverified-overlap",
         action="store_true",
         help="Report as COCO validation, NOT proven training-disjoint heldout",
+    )
+    parser.add_argument(
+        "--self-distill-path",
+        choices=("single", "two_pass"),
+        default="single",
+        help="score a self-distilled model's single pass (inference) or two-pass path",
     )
     args = parser.parse_args()
     manifest_path = args.eval_dir / "manifest.json"
@@ -42,6 +62,11 @@ def main() -> None:
         raise ValueError(f"expected original plain caption layout, got {mode}")
     conversation_lib.default_conversation = conversation_lib.conv_templates[mode]
     model.eval()
+    model.config.self_distill_eval_path = args.self_distill_path
+    # Image-row router (routed X-dist): record its keep decisions on the correct images.
+    router = getattr(model.model, "image_depth_router", None)
+    if router is not None:
+        router.start_recording()
     rows = []
     forward_validation = None
     for sample in samples:
@@ -53,15 +78,18 @@ def main() -> None:
         blank = Image.new("RGB", image.size, (128, 128, 128))
         input_ids, labels, data_args = reference_inputs(model, processor, sample["reference"])
         with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
-            scored = [
-                score_condition(model, processor, x, input_ids, labels, data_args, 128)
-                for x in (image, shuffled, blank)
-            ]
+            scored = []
+            for condition, x in zip(("correct", "shuffled", "blank"), (image, shuffled, blank)):
+                with contextlib.nullcontext() if condition == "correct" else paused(router):
+                    scored.append(
+                        score_condition(model, processor, x, input_ids, labels, data_args, 128)
+                    )
         if not scored[0][0] == scored[1][0] == scored[2][0]:
             raise RuntimeError("target IDs changed across image conditions")
         if forward_validation is None:
             media = prepare_media_inputs(model, processor, [image], [], data_args)
             with (
+                paused(router),
                 torch.inference_mode(),
                 torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH),
             ):
@@ -102,6 +130,8 @@ def main() -> None:
                 "blank_rgb": [128, 128, 128],
                 "first_image_full_forward_validation": forward_validation,
                 "final_saved_reader_scalars": checkpoint_reader_scalars(args.checkpoint),
+                "self_distill_path": args.self_distill_path,
+                "image_depth_router": router.summary() if router is not None else None,
                 "aggregate": aggregate(rows, 10000, 20261002),
                 "model_info": info,
                 "rows": rows,

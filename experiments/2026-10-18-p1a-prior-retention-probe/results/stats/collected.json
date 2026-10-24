@@ -1,0 +1,11 @@
+{
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/statistics-closeout-20261021-a01",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "collected": "2026-10-21T03:58:49+00:00",
+  "files": {
+    "stats.json.gz": {
+      "sha256": "c60f2adb17ae26e2cfae20e37bca7f37c59662bae0dda3d8da25971028ac77a0",
+      "bytes": 284995
+    }
+  }
+}

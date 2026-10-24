@@ -1,0 +1,12 @@
+{
+  "arm": "x-dist",
+  "at": "2026-10-20T10:28:23.549558+00:00",
+  "config_sha256": "a82f49d355e6da8357bbd05e4753e389d676791329ba11ab0292d24d11d42b60",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/recovery-20261020-a02/jobs/x-dist-s42-22667-scores-a02",
+  "gpus": 1,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "job_id": "04765b43f8e3b273",
+  "kind": "scores",
+  "manifest_sha256": "09f4a6e920d0be9e5a4f13061b08167af37e4cee47df4c80dc899bedf4304594",
+  "step": 22667
+}

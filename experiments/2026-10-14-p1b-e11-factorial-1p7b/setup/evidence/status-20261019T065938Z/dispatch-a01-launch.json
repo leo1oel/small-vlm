@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-19T06:58:27.582798+00:00",
+  "pid": 367722,
+  "source_sha256": "ad1804a143f3961f2be4352a56290b9e1282622e847ac5bbe9c3941ccb08583f",
+  "plan_sha256": "0d3723abe9f5e606f21fe88325c4eee03ddc42084ef5f947fb160b598cb7948e",
+  "one_shot": true,
+  "wait_seconds": 86400
+}

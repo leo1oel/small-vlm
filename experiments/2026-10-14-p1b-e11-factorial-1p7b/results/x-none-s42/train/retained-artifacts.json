@@ -1,0 +1,23 @@
+{
+  "files": [
+    {
+      "collected_name": "tokenizer.json.gz",
+      "local_path": "/tmp/small-vlm-pr73-retained-closeout-20261020-a01/collected/x-none-s42/train/tokenizer.json.gz",
+      "raw_bytes": 11422650,
+      "raw_sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/x-none/1.7b/s42/cosine/tokenizer.json",
+      "stored_bytes": 2059786,
+      "stored_sha256": "854afa524c8c12ec1c5eb942dc128c4477337c43faf7d235d43d45e98b4b4e8a"
+    },
+    {
+      "collected_name": "trainer_state.json.gz",
+      "local_path": "/tmp/small-vlm-pr73-retained-closeout-20261020-a01/collected/x-none-s42/train/trainer_state.json.gz",
+      "raw_bytes": 12757604,
+      "raw_sha256": "a4f8c8090f57bac987f533adaf930fb249acee0a99b3b0ca1ca4e0174a99c30e",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/x-none/1.7b/s42/cosine/trainer_state.json",
+      "stored_bytes": 2407470,
+      "stored_sha256": "376a7c59145239f01fbf24d378f7bf39843f934c3654d759d7e7c8c4ce50a351"
+    }
+  ],
+  "originals_remain_on_nas": true
+}

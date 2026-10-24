@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-20T10:29:03.234380+00:00",
+  "status": "passed",
+  "ast_files": 7,
+  "passes": 3,
+  "api_workers": 8,
+  "gpu_count": 0,
+  "parent_completion_and_all_public_hashes_required": true
+}

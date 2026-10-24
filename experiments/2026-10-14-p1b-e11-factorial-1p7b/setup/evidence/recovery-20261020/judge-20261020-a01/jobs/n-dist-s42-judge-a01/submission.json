@@ -1,0 +1,12 @@
+{
+  "arm": "n-dist",
+  "at": "2026-10-20T10:29:58.166459+00:00",
+  "config_sha256": "fd69a999491c3526b36c94685918056355181887fe1bf469b81908ce77bd6623",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a01/jobs/n-dist-s42-judge-a01",
+  "gpus": 0,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "job_id": "b24c7402d4cd6e52",
+  "kind": "judge",
+  "manifest_sha256": "9c0a53db5d3e30b005655c404d6790f2a8e38e870552c152e57857b1a5d0ffdf",
+  "step": 22667
+}

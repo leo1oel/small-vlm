@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-20T18:01:38.236441+00:00",
+  "bytes": 48797482969,
+  "checkpoints": 5,
+  "files": 45,
+  "optimizer": false,
+  "original_uploader_size_and_sha_readback": true,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr73-closeout-a01/experiments/2026-10-14-p1b-e11-factorial-1p7b/results/x-none-s42/checkpoints.json",
+  "record_sha256": "d9f01ed53091064e757732c5d2a7a9f8ecd7c5b214897c8fceb3bde24c383946",
+  "status": "passed"
+}

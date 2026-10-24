@@ -1,0 +1,27 @@
+{
+  "all_step_and_loss_readback_matches": true,
+  "arm": "x-none",
+  "at": "2026-10-20T14:34:29.301993+00:00",
+  "config": {
+    "import_mode": "posthoc_original_trainer_state",
+    "original_optimizer_steps": 22667,
+    "original_training_gpus": 8,
+    "original_training_wandb_mode": "disabled",
+    "scientific_reruns": 0,
+    "seed": 42,
+    "trainer_state_bytes": 12757604,
+    "trainer_state_sha256": "a4f8c8090f57bac987f533adaf930fb249acee0a99b3b0ca1ca4e0174a99c30e",
+    "trainer_state_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/x-none/1.7b/s42/cosine/trainer_state.json",
+    "vlm/arm": "x-none-s42",
+    "vlm/cluster": "merlin",
+    "vlm/experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+    "vlm/runner": "seed",
+    "vlm/source_head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+  },
+  "history_rows": 22667,
+  "original_steps": 22667,
+  "run_id": "21d1fc065b067614",
+  "source_sha256": "a4f8c8090f57bac987f533adaf930fb249acee0a99b3b0ca1ca4e0174a99c30e",
+  "state": "finished",
+  "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/21d1fc065b067614"
+}

@@ -66,3 +66,23 @@ Pinned by `tests/test_energon_skip_corrupt.py`, including `test_empty_messages_s
 The local-JSON path (`data/dataset.py`) loads a direct dataset file through `_load_local_records`.
 A `.json` file is one JSON array of samples, a `.jsonl` file is one object per line with blank lines skipped, and any other extension is rejected.
 A bare `dataset.path=foo.jsonl` works as well as JSONL inside a YAML mixture.
+
+## Streamed Stage-1 images (`hf_stream_mix`)
+
+`dataset.type: hf_stream_mix` (`data/hf_stream_distill.py`) feeds Stage-1 distillation from several Hugging Face image datasets without downloading them, plus optionally the local ImageNet train split; `exp-campaign-s1-arm-e-mix.yaml` is the example and the only user.
+Each entry of `dataset.stream_sources` names a repository, the commit it is pinned to, globs of its parquet or WebDataset tar files, the image column or tar extension, a weight and its loader workers.
+
+- **Mixing** is deterministic: every microbatch takes a fixed number of decoded image rows from each source, set by a carry-over apportionment of the weights that keeps each source's running count within one row of its share, so the per-source image totals of a run are in its `vision_distill_config.json` before it starts (`dataset_mixture`).
+    Each source has its own `DataLoader`; ranks take every `world_size`-th file and `datasets` splits a rank's files among that source's workers, so a source needs at least `world_size x workers` files.
+- **Connections**: a streaming worker reads one file at a time over one HTTP connection, and `dataset.max_stream_connections_per_rank` (default 8) bounds the sum of a rank's streaming workers.
+    A source's `local_dir` holds any files a cluster has already downloaded, laid out as in the repository (`hf download --repo-type dataset --revision <sha> --include ...`); those are read from disk after a size check against the Hub, the rest stream, and nothing is cached otherwise.
+- **Resume**: each batch carries its worker's `datasets` state, and `HFStreamStateCallback` writes the mixing loader's state (per source and worker, plus the scheduler's row counts) to `checkpoint-<n>/hf_stream_state_rank<r>.json`.
+    A resumed run continues every stream where the checkpoint left it and refuses another world size, batch size or worker split, so no image is shown twice; it skips what sat in the shuffle buffers, the untaken rows of a source batch the scheduler had begun, and the remaining pages of a document.
+    The local ImageNet source resumes exactly (sampler epoch and batch).
+- **Exclusion**: `dataset.exclusion_hashes` holds a pair of 64-bit difference hashes (`data/image_hash.py`: luminance gradients across a 9x8 and an 8x9 grid) for every encoder-recap-clean-v1 image and every evaluation image (COCO-1000, ReCap-256, CAPEval, POPE, SugarCrepe), built once by `devtools/build_stage1_exclusion_hashes.py`, and `exclusion_hashes_sha256` pins the file.
+    A streamed image is dropped before preprocessing when one listed pair is within `dataset.exclusion_hamming_radius` bits (default 2) of it in both hashes; the drops are counted per source in the stream state, and the local ImageNet source is not filtered.
+    The radius catches re-encoded copies, since JPEG noise flips a bit wherever neighbouring cells of a flat region are nearly equal; requiring both directions spares images that only share a layout (product shots on white, web pages, document pages), which a single hash within 2 bits excluded at 5-26% per source on Tillicum; heavily cropped copies still pass.
+- **Multi-page images**: `max_frames` reads up to that many images per row: the frames of a multi-frame image (a document TIFF) or the items of a list-of-images column (the pages of a Docmatix document).
+
+`devtools/benchmark_stage1_stream.slurm` measures one rank of the stream on a CPU-only job: every source alone, then the mixture with a resume.
+

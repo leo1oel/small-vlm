@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-20T07:36:53.409260+00:00",
+  "errno": null,
+  "error_class": "RuntimeError",
+  "frames": [
+    {
+      "file": "eval_worker.py",
+      "function": "<module>",
+      "line": 99
+    },
+    {
+      "file": "eval_worker.py",
+      "function": "run",
+      "line": 49
+    }
+  ],
+  "phase": "eval-milestone"
+}

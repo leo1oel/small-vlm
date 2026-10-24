@@ -1,0 +1,9 @@
+{
+  "api_workers": 8,
+  "at": "2026-10-20T10:41:08.901581+00:00",
+  "caption_count": 300,
+  "captions_sha256": "6ff65937f36efa1bdf9c8a88f1e49ced39061a9c38458b138bd6a2160ec07350",
+  "gpu_count": 0,
+  "parent": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/jobs/n-none-s42-22667-captions-a01/worker",
+  "passes": 3
+}
