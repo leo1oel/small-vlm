@@ -1,0 +1,28 @@
+{
+  "pr": 82,
+  "experiment": "2026-10-24-route-selfdistill",
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a02-shared/jobs/prepare-shared-a02",
+  "kind": "prepare-shared",
+  "gpus": 0,
+  "cpus": 32,
+  "timeout_seconds": 172800,
+  "shared_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "shared_mount": {
+    "target": "/mnt/bn/tiktok-mm-5",
+    "fstype": "virtio_pfs_010309"
+  },
+  "predecessor_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a01/jobs/smoke-new-arms-a01/worker/completion.json",
+  "predecessor_sha256": "09e3218d804c9f3cbcac051aeb40a5ce5e7ee30c909017174dfd39fe89b60f96",
+  "sources": {
+    "stage_worker.py": "138c32a001f9bf515ce75e2baa1455a4cb3793ee8f4e3522f61610f909a002df",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "submit_stage.py": "6adc226c0cba31c354bb3b45669f77eae34c90aa9f79b8668efcf7ada4333a8a",
+    "all-inputs.json": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "recap-inputs.json": "a6d5887345c0cdd244c8cfa958f3720051adfadae31462dfe24db6325fa93b60",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "eval-inputs.json": "4e406fb16fb6ab5ccffe2c30d757e65f4fada1a7d0d31230e87ecfd316ff02f8"
+  }
+}
