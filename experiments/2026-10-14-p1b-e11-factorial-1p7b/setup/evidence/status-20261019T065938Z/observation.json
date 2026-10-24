@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-19T06:59:47.048412+00:00",
+  "job_count": 5,
+  "phases": {
+    "smoke-n-dist-s42-a01": null,
+    "smoke-n-none-s42-a01": {
+      "at": "2026-10-19T06:58:20.150144+00:00",
+      "phase": "hardware",
+      "event": "completed",
+      "exit_code": 0
+    },
+    "smoke-x-dist-s42-a01": null,
+    "smoke-x-none-s42-a01": null,
+    "smoke-x-sig-s42-a01": null
+  }
+}

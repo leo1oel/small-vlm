@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-17T10:56:34.898569+00:00",
+  "source": "direct human message in this chat",
+  "request": "看看进度？judge能提交一下吗 以及PR50是不是也可以做了",
+  "scope": "First submission only of the previously pending judges listed here; no retry of the two failed PR50 judges, no training/GPU evaluation rerun.",
+  "names": [
+    "n2a-s42",
+    "n2b-s42",
+    "n2a-s43",
+    "n2b-s43"
+  ],
+  "prior_automatic_hold": "Retained for failed judges. New submissions are operator-requested, not released because time passed or another run succeeded.",
+  "pr51_formal_gate": "All original four GPU smokes and their four one-pass/four-image judges must pass before formal training.",
+  "old_controllers": "All remain consumed; never invoke."
+}

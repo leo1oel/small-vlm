@@ -1067,6 +1067,104 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             raise ValueError(
                 "invalid source-routed attention config: " + "; ".join(source_routing_errors)
             )
+    read_depth = model_cfg.read_depth_mix
+    self_retention = model_cfg.image_self_retention
+    if read_depth.enabled:
+        read_depth_errors = []
+        if not (model_cfg.visual_expert.enabled and model_cfg.visual_expert.attention):
+            read_depth_errors.append("requires ARM-E visual attention experts")
+        if model_cfg.visual_expert.norm:
+            read_depth_errors.append("requires the shared input norm (visual_expert.norm=false)")
+        if str(model_cfg.cross_modal_mask.mode) != "image_encoder":
+            read_depth_errors.append("requires cross_modal_mask.mode=image_encoder")
+        if trainer_cfg.attn_implementation != "sdpa_xmodal":
+            read_depth_errors.append("requires trainer.attn_implementation=sdpa_xmodal")
+        if trainer_cfg.gradient_checkpointing:
+            read_depth_errors.append("does not support gradient checkpointing")
+        if source_routing_mode != "none" or model_cfg.shared_image_preparation:
+            read_depth_errors.append("cannot stack with source routing or shared preparation")
+        if read_depth.init_depth not in ("native", "final"):
+            read_depth_errors.append("init_depth must be native or final")
+        if read_depth.depth_norm != "rms" or read_depth.granularity != "layer":
+            read_depth_errors.append("supports depth_norm=rms and granularity=layer only")
+        if read_depth.temperature <= 0 or read_depth.lr <= 0:
+            read_depth_errors.append("temperature and lr must be positive")
+        if read_depth_errors:
+            raise ValueError("invalid read_depth_mix config: " + "; ".join(read_depth_errors))
+    if self_retention.enabled:
+        self_retention_errors = []
+        if self_retention.target != "step0" or self_retention.layer != "final":
+            self_retention_errors.append("supports target=step0 and layer=final only")
+        if model_cfg.visual_encoder.hf_name is not None or model_cfg.connector.type not in {
+            "raw_patch",
+            "vision_distill_patch",
+        }:
+            self_retention_errors.append("requires the encoder-free raw-patch path")
+        if int(trainer_cfg.loss_chunk_size) <= 0:
+            self_retention_errors.append("requires the chunked training loss (loss_chunk_size > 0)")
+        if self_retention.weight <= 0:
+            self_retention_errors.append("weight must be positive")
+        if self_retention_errors:
+            raise ValueError(
+                "invalid image_self_retention config: " + "; ".join(self_retention_errors)
+            )
+    image_router = model_cfg.image_depth_router
+    self_distill = model_cfg.self_distill
+    if image_router.enabled:
+        image_router_errors = []
+        if model_cfg.visual_expert.enabled or model_cfg.visual_lora.enabled:
+            image_router_errors.append("requires a plain reader without visual experts")
+        if str(model_cfg.cross_modal_mask.mode) != "none":
+            image_router_errors.append("requires cross_modal_mask.mode=none (a causal reader)")
+        if trainer_cfg.attn_implementation != "sdpa":
+            image_router_errors.append("requires trainer.attn_implementation=sdpa")
+        if trainer_cfg.gradient_checkpointing:
+            image_router_errors.append("does not support gradient checkpointing")
+        if int(trainer_cfg.loss_chunk_size) <= 0:
+            image_router_errors.append("requires the chunked training loss (loss_chunk_size > 0)")
+        if (
+            source_routing_mode != "none"
+            or model_cfg.shared_image_preparation
+            or read_depth.enabled
+            or model_cfg.deepstack_layers
+        ):
+            image_router_errors.append(
+                "cannot stack with source routing, shared preparation, read depth or DeepStack"
+            )
+        if image_router.penalty_weight < 0 or image_router.penalty_ramp < 0:
+            image_router_errors.append("penalty_weight and penalty_ramp must be non-negative")
+        if not 0.0 <= image_router.penalty_start < 1.0:
+            image_router_errors.append("penalty_start must be in [0, 1)")
+        if image_router_errors:
+            raise ValueError("invalid image_depth_router config: " + "; ".join(image_router_errors))
+    if self_distill.enabled:
+        self_distill_errors = []
+        if not (model_cfg.visual_expert.enabled and model_cfg.visual_expert.attention):
+            self_distill_errors.append("requires ARM-E visual attention experts")
+        if str(model_cfg.cross_modal_mask.mode) != "image_encoder":
+            # Only then are the single pass's image rows an image-only pass.
+            self_distill_errors.append("requires cross_modal_mask.mode=image_encoder")
+        if trainer_cfg.attn_implementation != "sdpa_xmodal":
+            self_distill_errors.append("requires trainer.attn_implementation=sdpa_xmodal")
+        if trainer_cfg.gradient_checkpointing:
+            self_distill_errors.append("does not support gradient checkpointing")
+        if int(trainer_cfg.loss_chunk_size) <= 0:
+            self_distill_errors.append("requires the chunked training loss (loss_chunk_size > 0)")
+        if (
+            source_routing_mode != "none"
+            or model_cfg.shared_image_preparation
+            or read_depth.enabled
+            or image_router.enabled
+            or model_cfg.deepstack_layers
+        ):
+            self_distill_errors.append(
+                "cannot stack with source routing, shared preparation, read depth, the image "
+                "router or DeepStack"
+            )
+        if self_distill.two_pass_ce_weight < 0 or self_distill.kl_weight < 0:
+            self_distill_errors.append("weights must be non-negative")
+        if self_distill_errors:
+            raise ValueError("invalid self_distill config: " + "; ".join(self_distill_errors))
     if reverse_native.enabled:
         reverse_errors = []
         # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.
@@ -2224,6 +2322,18 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.source_conditional_image_temperature = bool(
             source_routing.conditional_image_temperature
         )
+        # Learned image read depth (SMA-56): structural, serialized with checkpoints.
+        config.read_depth_mix = bool(read_depth.enabled)
+        config.read_depth_mix_separate_kv = bool(read_depth.separate_kv)
+        config.read_depth_mix_init_bias = float(read_depth.init_bias)
+        config.read_depth_mix_temperature = float(read_depth.temperature)
+        config.read_depth_mix_init_depth = str(read_depth.init_depth)
+        config.read_depth_mix_depth_norm = str(read_depth.depth_norm)
+        config.read_depth_mix_stop_gradient = bool(read_depth.stop_gradient)
+        config.read_depth_mix_granularity = str(read_depth.granularity)
+        # Image-row router (Arm R): structural, serialized with checkpoints.
+        config.image_depth_router = bool(image_router.enabled)
+        config.image_depth_router_init_bias = float(image_router.init_bias)
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
         config.global_lora = bool(model_cfg.global_lora.enabled)
@@ -2649,6 +2759,16 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 )
                 load_edge_read_adapter_payload(model.model, payload)
                 model.config.edge_read_adapter_source = str(edge_read_initial_checkpoint)
+        # Fresh-build only: the read-depth logits are missing keys; start them at
+        # their configured identity-like bias. Reloads carry the learned weights.
+        if getattr(config, "read_depth_mix", False):
+            from .models.modeling_vlm import init_read_depth_mix
+
+            init_read_depth_mix(model.model)
+        if getattr(config, "image_depth_router", False):
+            from .models.modeling_vlm import init_image_depth_router
+
+            init_image_depth_router(model.model)
         # nepacap F3: fresh-build only — set the CapPa [MASK] token to the mean input
         # embedding (missing key otherwise). Reloads carry the trained token. No-op off.
         if float(getattr(config, "cappa_parallel_fraction", 0.0) or 0.0) > 0.0:
@@ -2922,6 +3042,32 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         model_cfg.separate_image_reader.visual_lr_multiplier
     )
     model.config.source_image_bias_lr_multiplier = source_routing.image_bias_lr_multiplier
+    if bool(getattr(model.config, "read_depth_mix", False)) != bool(read_depth.enabled):
+        raise ValueError(
+            "model.read_depth_mix.enabled differs from the checkpoint's read-depth structure"
+        )
+    model.config.read_depth_mix_lr = float(read_depth.lr)
+    # Image self-retention is a training loss; its settings follow the run config.
+    model.config.image_self_retention = bool(self_retention.enabled)
+    model.config.image_self_retention_target = str(self_retention.target)
+    model.config.image_self_retention_layer = str(self_retention.layer)
+    model.config.image_self_retention_weight = float(self_retention.weight)
+    model.config.image_self_retention_amplitude_weight = float(self_retention.amplitude_weight)
+    model.config.image_self_retention_direction_weight = float(self_retention.direction_weight)
+    model.config.image_self_retention_smooth_l1_beta = float(self_retention.smooth_l1_beta)
+    if bool(getattr(model.config, "image_depth_router", False)) != bool(image_router.enabled):
+        raise ValueError(
+            "model.image_depth_router.enabled differs from the checkpoint's router structure"
+        )
+    # The router penalty and self-distillation are training losses; their
+    # settings follow the run config.
+    model.config.image_depth_router_penalty_weight = float(image_router.penalty_weight)
+    model.config.image_depth_router_penalty_start = float(image_router.penalty_start)
+    model.config.image_depth_router_penalty_ramp = float(image_router.penalty_ramp)
+    model.config.image_depth_router_schedule_steps = int(trainer_cfg.max_steps)
+    model.config.self_distill = bool(self_distill.enabled)
+    model.config.self_distill_two_pass_ce_weight = float(self_distill.two_pass_ce_weight)
+    model.config.self_distill_kl_weight = float(self_distill.kl_weight)
     log.info(model.config)
 
     total_params = sum(p.numel() for p in model.parameters())
@@ -2993,8 +3139,21 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         errors.append("visual_distill.layerwise_weight > 0 is defined only for 28-layer students")
     if int(training_args.max_steps) <= 0:
         errors.append("trainer.max_steps must be > 0")
-    if cfg.dataset.type not in ("dcvlm_wds", "energon", "imagenet", "vision_distill_mix"):
-        errors.append("dataset.type must be dcvlm_wds, energon, imagenet, or vision_distill_mix")
+    if cfg.dataset.type not in (
+        "dcvlm_wds",
+        "energon",
+        "imagenet",
+        "vision_distill_mix",
+        "hf_stream_mix",
+    ):
+        errors.append(
+            "dataset.type must be dcvlm_wds, energon, imagenet, vision_distill_mix, or hf_stream_mix"
+        )
+    if cfg.dataset.type == "hf_stream_mix":
+        if not cfg.dataset.stream_sources:
+            errors.append("dataset.stream_sources must configure at least one image source")
+        if int(training_args.dataloader_num_workers) != 0:
+            errors.append("hf_stream_mix sets workers per source; trainer.dataloader_num_workers=0")
     if cfg.dataset.type == "energon" and str(cfg.dataset.wds_path or "").strip("/") not in {
         "yiming/encoder-recap-clean-v1",
         "msc://azure/data/yiming/encoder-recap-clean-v1",
@@ -3242,13 +3401,16 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
     is_energon = cfg.dataset.type == "energon"
     is_dcvlm = cfg.dataset.type == "dcvlm_wds"
     is_mixture = cfg.dataset.type == "vision_distill_mix"
+    is_hf_mix = cfg.dataset.type == "hf_stream_mix"
     train_dataset = (
         None
-        if is_energon or is_dcvlm or is_mixture
+        if is_energon or is_dcvlm or is_mixture or is_hf_mix
         else ImageNetVisionDistillDataset(cfg.dataset.path)
     )
     mixture_loader = None
     mixture_contract = None
+    stream_topology = None
+    stream_sources: list[Any] = []
 
     def validate_dcvlm_subset(provenance: dict[str, Any]) -> None:
         expected_subset = {
@@ -3321,6 +3483,49 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
             validate_dcvlm_subset(dataset_provenance["sources"]["dcvlm"])
         dataset_name = "equal-image:" + "+".join(mixture_contract["source_order"])
         caption_field = None
+    elif is_hf_mix:
+        from .data.hf_stream_distill import (
+            build_stream_mix_loader,
+            load_stream_state,
+            stream_sources_from_config,
+        )
+
+        stream_sources = stream_sources_from_config(
+            dict(cfg.dataset.stream_sources or {}), int(cfg.dataset.shuffle_buffer_size)
+        )
+        # The stream state in the checkpoint resumes every source where it stopped,
+        # so the base seed is kept instead of reseeding from the resumed step.
+        stream_payload = (
+            load_stream_state(resume, int(training_args.process_index)) if resume else None
+        )
+        mixture_loader, dataset_provenance, mixture_contract, stream_topology = (
+            build_stream_mix_loader(
+                stream_sources,
+                batch_size=int(training_args.per_device_train_batch_size),
+                seed=int(training_args.seed),
+                total_micro_batches_per_rank=int(training_args.max_steps)
+                * int(training_args.gradient_accumulation_steps),
+                exclusion_hashes=cfg.dataset.exclusion_hashes,
+                exclusion_hashes_sha256=cfg.dataset.exclusion_hashes_sha256,
+                max_connections_per_rank=int(cfg.dataset.max_stream_connections_per_rank),
+                exclusion_radius=int(cfg.dataset.exclusion_hamming_radius),
+                start_state=stream_payload["loader_state"] if stream_payload else None,
+            )
+        )
+        if stream_payload is not None:
+            if stream_payload["topology"] != stream_topology:
+                raise RuntimeError(
+                    f"stream resume topology changed: checkpoint {stream_payload['topology']}, "
+                    f"run {stream_topology}"
+                )
+            expected = resume_step * int(training_args.gradient_accumulation_steps)
+            if int(stream_payload["loader_state"]["micro_batches"]) != expected:
+                raise RuntimeError(
+                    f"{resume} stream state is at microbatch "
+                    f"{stream_payload['loader_state']['micro_batches']}, expected {expected}"
+                )
+        dataset_name = "hf-stream:" + "+".join(mixture_contract["source_order"])
+        caption_field = None
     else:
         assert train_dataset is not None
         dataset_root = Path(str(cfg.dataset.path)).resolve()
@@ -3332,7 +3537,7 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         }
         dataset_name = str(dataset_root)
         caption_field = None
-    if not (is_energon or is_dcvlm or is_mixture):
+    if not (is_energon or is_dcvlm or is_mixture or is_hf_mix):
         log.warning(
             f"dataset.num_workers={cfg.dataset.num_workers} is unused for the map-style "
             "ImageNet source; trainer.dataloader_num_workers="
@@ -3355,7 +3560,9 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         "seed": int(training_args.seed),
         "world_size": int(training_args.world_size),
         "dataset_num_workers": (
-            int(cfg.dataset.num_workers)
+            sum(source.workers for source in stream_sources)
+            if is_hf_mix
+            else int(cfg.dataset.num_workers)
             if is_energon or is_dcvlm or is_mixture
             else int(training_args.dataloader_num_workers)
         ),
@@ -3595,6 +3802,12 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         if mixture_loader is None:
             raise RuntimeError("vision-distill mixture loader was not built")
         loader = mixture_loader
+    elif is_hf_mix:
+        from .data.hf_stream_distill import HF_STREAM_RESUME_POLICY
+
+        training_args.ignore_data_skip = True
+        model.vision_distill_manifest["dataset_resume_policy"] = HF_STREAM_RESUME_POLICY
+        loader = mixture_loader
     else:
         loader = None
     trainer = VisionDistillTrainer(
@@ -3608,6 +3821,11 @@ def _train_vision_distill(cfg: AppConfig, training_args: Any) -> None:
         trainer.add_callback(RunMetadataCallback())
     if is_energon:
         trainer.add_callback(EnergonStateCallback(loader, cfg.dataset.num_workers, trainer))
+    if is_hf_mix:
+        from .data.hf_stream_distill import HFStreamStateCallback
+
+        assert stream_topology is not None
+        trainer.add_callback(HFStreamStateCallback(loader, stream_topology))
     if training_args.milestone_save_steps:
         trainer.add_callback(MilestoneSaveCallback(training_args.milestone_save_steps))
     if resume:

@@ -1,0 +1,59 @@
+{
+  "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+  "manifest": {
+    "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+    "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+    "created_utc": "2026-10-15T04:55:24.801781+00:00",
+    "external_symlinks": [],
+    "packages": {
+      "deepspeed": "0.19.7",
+      "flash-attn": "2.8.3+cu130torch2.14",
+      "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+      "multi-storage-client": "0.49.0",
+      "small-vlm": "0.9.3.dev302+54d535b",
+      "torch": "2.14.1",
+      "transformers": "5.19.0",
+      "triton": "3.8.0"
+    },
+    "paths": {
+      "bin": "/tmp/small-vlm-seed-runtime/bin",
+      "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+      "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+      "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+      "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+      "python_root": "/tmp/small-vlm-seed-runtime/python",
+      "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+    },
+    "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+    "python_version": "3.13.16",
+    "symlink_count": 1065,
+    "torch_build_metadata": {
+      "__version__": "2.14.1+cu130",
+      "cuda": "13.0"
+    },
+    "uv": {
+      "bytes": 39437000,
+      "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+      "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+    },
+    "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "reused": false,
+  "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "staging": {
+    "buffer_bytes": 4194304,
+    "copied_bytes": 8320860160,
+    "copy_mb_per_second": 226.075,
+    "copy_seconds": 36.806,
+    "extract_seconds": 9.581,
+    "hashed_local_bytes": 8320860160,
+    "method": "parallel_nas_ranges_then_local_sha256",
+    "range_bytes": 134217728,
+    "ranges": 62,
+    "sha256_seconds": 7.945,
+    "source_bytes": 8320860160,
+    "source_unchanged": true,
+    "total_seconds": 59.803,
+    "workers": 16
+  }
+}

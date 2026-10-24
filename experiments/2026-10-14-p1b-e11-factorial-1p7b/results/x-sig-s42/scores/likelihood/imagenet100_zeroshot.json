@@ -1,0 +1,42 @@
+{
+  "task": "imagenet100_zeroshot",
+  "template": "A photo of {article} {name}.",
+  "primary": "top-1 accuracy of the total caption log-likelihood over 100 class prompts",
+  "classes": "every tenth of the sorted 1000 ImageNet-1k synsets",
+  "selection_sha256": "e993563efd25c8c3b3c80e1a9b07cdcbccf88cf93c27d85d747a82d8a4d70e1f",
+  "n_items": 1000,
+  "summary": {
+    "top1": {
+      "value": 0.463,
+      "ci95": [
+        0.432,
+        0.494
+      ],
+      "n": 1000
+    },
+    "top1_debiased": {
+      "value": 0.389,
+      "ci95": [
+        0.359,
+        0.42
+      ],
+      "n": 1000
+    },
+    "top5": 0.716,
+    "chance": 0.01
+  },
+  "scorer": {
+    "checkpoint": "/tmp/small-vlm-eval-cache-v1/b7ae201b9de6d555170cfb319fe17ab0f70af13246c03681c70fb0d0e3451f8b",
+    "config_sha256": "d62f017526377e402295566e746d09fd6358f1406a230fa451113ddbd0cd6f19",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.894784450531006,
+      "scorer_mean_nll": 4.882170041402181
+    }
+  },
+  "limit": 0,
+  "seconds": 328.4
+}

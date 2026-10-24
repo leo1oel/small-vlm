@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "arm": "n2b",
+  "tensors": 735,
+  "all_tensor_values_shapes_dtypes_match_original_assembler": true,
+  "finite": true,
+  "connector_absent": true,
+  "device": "cpu"
+}

@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "consumed": true,
+  "controller_exit_code": 0,
+  "submissions": 4,
+  "frozen_clean_after": true,
+  "files": [
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/submit-formal-20261018-a01/invoked.json",
+      "name": "invoked.json",
+      "bytes": 390,
+      "sha256": "eedc0562e360bc2a94864acd553251e4e4a1d07870743d7b077c96f9dbb562c1"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/submit-formal-20261018-a01/completion.json",
+      "name": "completion.json",
+      "bytes": 1930,
+      "sha256": "8c2753f812fee0010dfc57552f01131bc27991be106837750fd4a10722f360a7"
+    },
+    {
+      "source": "/tmp/small-vlm-pr51-formal-20261018-external-invoked.json",
+      "name": "small-vlm-pr51-formal-20261018-external-invoked.json",
+      "bytes": 210,
+      "sha256": "4bf5752bbb4f5255373e42beffeddcddc2e8ac82a035331fda05afa2f0bbab61"
+    }
+  ],
+  "never_invoke_again_including_validate": true
+}

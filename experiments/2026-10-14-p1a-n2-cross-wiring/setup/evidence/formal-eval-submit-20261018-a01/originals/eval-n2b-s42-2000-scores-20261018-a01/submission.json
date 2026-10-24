@@ -1,0 +1,13 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "eval-n2b-s42-2000-scores-20261018-a01",
+  "exit_code": 0,
+  "job_id": "9855a73135c218e4",
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "manifest_sha256": "00f3d95cc0a41b264ec1244b70c9060516cd2a7069bc9716955569c352713288",
+  "name": "n2b-s42",
+  "part": "scores",
+  "status": "submitted",
+  "step": 2000,
+  "submitted_epoch": 1792301459.0583704
+}

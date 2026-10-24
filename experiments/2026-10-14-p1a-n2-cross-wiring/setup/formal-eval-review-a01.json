@@ -1,0 +1,88 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "runtime_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "source_sha256": {
+    "devtools/eval_tier_a.slurm": "7924e7645e317c3d48b384179cd0be75ec9c444bda2d5477a4ac90218c5cf865",
+    "devtools/read_shock_score.py": "c9dc8dd2139bf9230f97394677ff79fa970a6d2bcc2a0516f1ab3ce9ac535550",
+    "devtools/paper_heldout_score.py": "82d5c6773668f31ab16dcca09569573ba609a828a4298cf1f2e8d53c7d17b643",
+    "devtools/eval_capeval_caption.py": "aa176e669c723c39451f3a875aeb09171c8eb06ba282c47e78317009b21c5c4e",
+    "devtools/eval_stats.py": "749609046160761f96bb7d4bb9e5e4330a23dea75c17e0dd7fbf56d65b41631e",
+    "devtools/launcher_provenance.sh": "4aca48505adb0ea9801f238fed45fefeb4daba4f927c6b24da0ad70f2859a958",
+    "devtools/cluster_env.sh": "2f911dd0e1e129f3ee0e699b11ba61bab24f7c51fce8c59d2009da9d98e60bf5",
+    "devtools/clusters/merlin.sh": "117320776c18c3c44f9722a4ed677d6b735d3e02fdec63e6594fd008e09ab5eb",
+    "devtools/eval_capeval_judge.py": "072ec51291c08d4555734bbaba1ab82eea7fc9543cb10e758d479c123e6e56f7",
+    "tests/test_capeval_judge_retry.py": "aab90d3b46695659b83c003d976391caa9e2c034fbce55ce10874eeb6f5d20af",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/formal_eval_gate_a01.py": "4d0a7d91f5ab60c304e6f073d526ebc2d9c599b0bb521f540267716761d57811",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/native_formal_eval_a01.py": "ed030177bde03f907fedbe5ddc4e9ea153396ae37ee39137247dbe353f1a884a",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/submit-formal-eval-20261018-a01.py": "f6ca3fbc5cdbe597b835e93be952a470662751165e85f2f71a0812d4a9f09fc6",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/formal-eval-inputs-a01.json": "1f6a8442a8fd2259b6a606e19a68cc1b9b826e2a3e7bdf34353d1d9e03e31db2",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/milestone_recap_a01.sh": "1063519063a11ac16e60226f03f13f271bd4a05ea2a9f03d2cd7f3f4ec12260c",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/merlin_formal_eval_a01.sh": "dfa3a79225e05044f85d07620e683ec606e99c952e38314ebecdaef46559a345",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/smoke-benchmark-inputs-a01.json": "3194c93b460ed7b13edb8b154132a011154b630f4e26112e8a38052fa18fa358",
+    "experiments/2026-10-14-p1a-n2-cross-wiring/setup/runtime_stage.py": "7f75f1cf9ad1b03a80dc6ebbf781aa183c570711551f0bbf63d561d35d123c1b"
+  },
+  "manifest_sha256": {
+    "eval-n2a-s42-1000-milestone-20261018-a01.yaml": "27c07ad6d2aa44648fa60001d947dc457a0daeb1a4fc6f6b216504d1cc4fcf90",
+    "eval-n2a-s42-2000-captions-20261018-a01.yaml": "b025987c984d17401ae06129947cedc377d761407483a509c872ab5bfe5f7510",
+    "eval-n2a-s42-2000-scores-20261018-a01.yaml": "caac02f58ae637c8c77ca26c0d8d29d09e149a6995bc884c5fc25e485e48cffb",
+    "eval-n2a-s42-500-milestone-20261018-a01.yaml": "dba66115a1c8b4dbdf103c9e6b67a079945630f1bccaa7e92eabc049c7164f3f",
+    "eval-n2a-s43-1000-milestone-20261018-a01.yaml": "6b9a492fdb16c1bdf80bfb60d511308094f93f1dc4517066b6fac9796a34e580",
+    "eval-n2a-s43-2000-captions-20261018-a01.yaml": "410ee64275fb467a4a9ba2224603645ad4ec92c078939c007f185c013bb517a0",
+    "eval-n2a-s43-2000-scores-20261018-a01.yaml": "d88cefb8b19746b12de4ca3959939e0736a239893997b7a73e42909e1bab1671",
+    "eval-n2a-s43-500-milestone-20261018-a01.yaml": "021047a1970de9c3a50384fc8dc6331a147d02070d5a221146716d97ec843ddd",
+    "eval-n2b-s42-1000-milestone-20261018-a01.yaml": "1ba381632fd99eab5912b8d2196895e33b5c79e78b02d02d88e52739f41a7241",
+    "eval-n2b-s42-2000-captions-20261018-a01.yaml": "1081eca79e691452f200162f95e48f3264dbd14f917f59486d0e800556a7b3a7",
+    "eval-n2b-s42-2000-scores-20261018-a01.yaml": "00f3d95cc0a41b264ec1244b70c9060516cd2a7069bc9716955569c352713288",
+    "eval-n2b-s42-500-milestone-20261018-a01.yaml": "b34f719a9ba84b80ed1a148530e1a63138a070c3e2fda65a034c25667b413712",
+    "eval-n2b-s43-1000-milestone-20261018-a01.yaml": "36e27260fa654e4cadc7a316f5cb584d1463b95ad9250ec34e3a254642ac2a07",
+    "eval-n2b-s43-2000-captions-20261018-a01.yaml": "d7dcc4bb1c405356fcdd6925d56e061153affd3f19c5199d1cb8713e91313b62",
+    "eval-n2b-s43-2000-scores-20261018-a01.yaml": "997f2439b75201b728290f57ab7750de6c11570d66f7ea8fd8a3a036729acd76",
+    "eval-n2b-s43-500-milestone-20261018-a01.yaml": "7d22b1268ecb16321a72dca043622bcab6161521871c7b19e1fab77a245cf3b9"
+  },
+  "protocol": {
+    "count": 16,
+    "milestone_jobs": 8,
+    "milestone_steps": [
+      500,
+      1000
+    ],
+    "milestone_metrics": [
+      "recap256"
+    ],
+    "final_score_jobs": 4,
+    "caption_jobs": 4,
+    "final_step": 2000,
+    "coco_images": 1000,
+    "recap_images": 256,
+    "caption_images": 300,
+    "max_new_tokens": 2048,
+    "sampling": false,
+    "sdpa": "MATH",
+    "training_reruns": 0,
+    "judge_calls": 0,
+    "automatic_retry": false,
+    "automation": "PAUSED",
+    "worker_shape": {
+      "gpus": 1,
+      "cpus": 8,
+      "memory_mib": 128000,
+      "workers": 1
+    },
+    "runtime_timeout": 7200,
+    "eval_timeout": 28800,
+    "worker_timeout": 36000,
+    "private_reads": 0
+  },
+  "milestone_adapter": {
+    "source": "devtools/eval_tier_a.slurm",
+    "change": "only omit COCO from milestone branch to follow PR51 approved ReCap-256-only table; final scores and captions use original core launcher directly",
+    "original_sha256": "7924e7645e317c3d48b384179cd0be75ec9c444bda2d5477a4ac90218c5cf865",
+    "derived_sha256": "1063519063a11ac16e60226f03f13f271bd4a05ea2a9f03d2cd7f3f4ec12260c"
+  },
+  "benchmark_part_file_counts": {
+    "captions": 301,
+    "scores": 1259,
+    "milestone": 258
+  }
+}

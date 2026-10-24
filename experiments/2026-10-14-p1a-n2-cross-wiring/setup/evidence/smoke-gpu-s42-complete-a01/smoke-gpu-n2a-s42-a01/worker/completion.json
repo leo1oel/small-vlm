@@ -1,0 +1,30 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "arm": "n2a",
+  "artifact_sha256": {
+    "campaign-plan.json": "45b0bd5240761b8a5c0b365b6ee06b3a7011d59b1e422230ba0d0fdbf192f996",
+    "hardware.json": "118bf61eb7e6d0efdc6d05c8c1ba3c1144ceb87b9e6c5fc804bc95d663c5c003",
+    "inputs.json": "fc4620d076030dc272418304fc95008f6b6ef5932e4fa447e7587381c427e0f7",
+    "launch-smoke-gpu-evaluation.json": "471e338f815fab6cb28715c6248d60fda33de2485d6bd1446b4f33723fedb290",
+    "runtime.json": "81bf3c86a14e415e42dac8bbfd15089bd3ce07f3ce5c5a55f6b9774ffe6e9504",
+    "start.json": "8237e640f5001f1cc98eab8a4fd9dc27fb5cd02b8554a290d35e08aa340fc574",
+    "training-validation.json": "ad1ad0e1f1e06c2cbcbffde901da86fa9a2a552058320a5f69e7187e10ed5b47"
+  },
+  "attempt": "smoke-gpu-n2a-s42-a01",
+  "child_exit_code": 0,
+  "ended_epoch": 1792200747.4895895,
+  "error_class": null,
+  "exit_code": 0,
+  "job_id": "1d3e284a4f4b501a",
+  "launch_commit": "091441738e61470927f68e2e4891f2a6fe5d3429",
+  "outputs": {
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2a-sig-tower-ndist-lm/0.6b/s42/cosine-smoke/checkpoint-4",
+    "evaluation": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2a-s42",
+    "formal_allowed": false,
+    "judge_pending": true,
+    "scope": "four-step training and four-image GPU evaluation; original one-pass judge not run"
+  },
+  "phase": "completed",
+  "seed": 42,
+  "status": "passed"
+}

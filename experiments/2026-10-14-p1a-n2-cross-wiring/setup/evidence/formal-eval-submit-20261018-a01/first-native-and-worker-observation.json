@@ -1,0 +1,231 @@
+{
+  "at": "2026-10-18T05:31:59.753210+00:00",
+  "rows": [
+    {
+      "job_id": "1775d3b16f68c5a8",
+      "attempt": "eval-n2a-s42-500-milestone-20261018-a01",
+      "name": "n2a-s42",
+      "step": 500,
+      "part": "milestone",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "staging",
+        "arnold_trial_id": "303770194"
+      },
+      "at": "2026-10-18T05:31:52.166405+00:00"
+    },
+    {
+      "job_id": "de13ce75a14a7a83",
+      "attempt": "eval-n2a-s42-1000-milestone-20261018-a01",
+      "name": "n2a-s42",
+      "step": 1000,
+      "part": "milestone",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770197"
+      },
+      "at": "2026-10-18T05:31:52.231387+00:00"
+    },
+    {
+      "job_id": "6776ff953400a494",
+      "attempt": "eval-n2a-s42-2000-scores-20261018-a01",
+      "name": "n2a-s42",
+      "step": 2000,
+      "part": "scores",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770199"
+      },
+      "at": "2026-10-18T05:31:52.182971+00:00"
+    },
+    {
+      "job_id": "56c170228de6bded",
+      "attempt": "eval-n2a-s42-2000-captions-20261018-a01",
+      "name": "n2a-s42",
+      "step": 2000,
+      "part": "captions",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770203"
+      },
+      "at": "2026-10-18T05:31:52.194537+00:00"
+    },
+    {
+      "job_id": "213557aed8ed51a7",
+      "attempt": "eval-n2a-s43-500-milestone-20261018-a01",
+      "name": "n2a-s43",
+      "step": 500,
+      "part": "milestone",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770208"
+      },
+      "at": "2026-10-18T05:31:54.642502+00:00"
+    },
+    {
+      "job_id": "16751b682cdedc43",
+      "attempt": "eval-n2a-s43-1000-milestone-20261018-a01",
+      "name": "n2a-s43",
+      "step": 1000,
+      "part": "milestone",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770212"
+      },
+      "at": "2026-10-18T05:31:54.761808+00:00"
+    },
+    {
+      "job_id": "45b04e1aba308ee2",
+      "attempt": "eval-n2a-s43-2000-scores-20261018-a01",
+      "name": "n2a-s43",
+      "step": 2000,
+      "part": "scores",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770217"
+      },
+      "at": "2026-10-18T05:31:54.641073+00:00"
+    },
+    {
+      "job_id": "c50cff6dd316a786",
+      "attempt": "eval-n2a-s43-2000-captions-20261018-a01",
+      "name": "n2a-s43",
+      "step": 2000,
+      "part": "captions",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770223"
+      },
+      "at": "2026-10-18T05:31:54.769643+00:00"
+    },
+    {
+      "job_id": "a3ad0c277f6ee76b",
+      "attempt": "eval-n2b-s42-500-milestone-20261018-a01",
+      "name": "n2b-s42",
+      "step": 500,
+      "part": "milestone",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770225"
+      },
+      "at": "2026-10-18T05:31:57.179361+00:00"
+    },
+    {
+      "job_id": "73d358a1705a4f70",
+      "attempt": "eval-n2b-s42-1000-milestone-20261018-a01",
+      "name": "n2b-s42",
+      "step": 1000,
+      "part": "milestone",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770227"
+      },
+      "at": "2026-10-18T05:31:57.013259+00:00"
+    },
+    {
+      "job_id": "9855a73135c218e4",
+      "attempt": "eval-n2b-s42-2000-scores-20261018-a01",
+      "name": "n2b-s42",
+      "step": 2000,
+      "part": "scores",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770229"
+      },
+      "at": "2026-10-18T05:31:57.193080+00:00"
+    },
+    {
+      "job_id": "97ef3255050b3160",
+      "attempt": "eval-n2b-s42-2000-captions-20261018-a01",
+      "name": "n2b-s42",
+      "step": 2000,
+      "part": "captions",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770231"
+      },
+      "at": "2026-10-18T05:31:57.274044+00:00"
+    },
+    {
+      "job_id": "dd882f86aa98c6bb",
+      "attempt": "eval-n2b-s43-500-milestone-20261018-a01",
+      "name": "n2b-s43",
+      "step": 500,
+      "part": "milestone",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770234"
+      },
+      "at": "2026-10-18T05:31:59.548008+00:00"
+    },
+    {
+      "job_id": "0d75bf1da31fd149",
+      "attempt": "eval-n2b-s43-1000-milestone-20261018-a01",
+      "name": "n2b-s43",
+      "step": 1000,
+      "part": "milestone",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770236"
+      },
+      "at": "2026-10-18T05:31:59.644147+00:00"
+    },
+    {
+      "job_id": "eea00a88bd8c1609",
+      "attempt": "eval-n2b-s43-2000-scores-20261018-a01",
+      "name": "n2b-s43",
+      "step": 2000,
+      "part": "scores",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770237"
+      },
+      "at": "2026-10-18T05:31:59.712984+00:00"
+    },
+    {
+      "job_id": "8a83d57e15d27adc",
+      "attempt": "eval-n2b-s43-2000-captions-20261018-a01",
+      "name": "n2b-s43",
+      "step": 2000,
+      "part": "captions",
+      "files": [],
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303770238"
+      },
+      "at": "2026-10-18T05:31:59.741482+00:00"
+    }
+  ],
+  "no_old_jobs_queried": true,
+  "no_private_reads": true
+}

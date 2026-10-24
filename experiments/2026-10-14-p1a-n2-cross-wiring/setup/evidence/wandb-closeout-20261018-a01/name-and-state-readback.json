@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-18T08:55:29.823801+00:00",
+  "rows": [
+    {
+      "id": "d6d14910d2edb7ce",
+      "name": "2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm-s42",
+      "group": "2026-10-14-p1a-n2-cross-wiring",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/d6d14910d2edb7ce",
+      "renamed": true
+    },
+    {
+      "id": "caebf2b27f0f4058",
+      "name": "2026-10-14-p1a-n2-cross-wiring/n2a-sig-tower-ndist-lm-s43",
+      "group": "2026-10-14-p1a-n2-cross-wiring",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/caebf2b27f0f4058",
+      "renamed": true
+    },
+    {
+      "id": "133f8208e18d31d9",
+      "name": "2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm-s42",
+      "group": "2026-10-14-p1a-n2-cross-wiring",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/133f8208e18d31d9",
+      "renamed": true
+    },
+    {
+      "id": "2c2351df3177f2da",
+      "name": "2026-10-14-p1a-n2-cross-wiring/n2b-ndist-tower-sig-lm-s43",
+      "group": "2026-10-14-p1a-n2-cross-wiring",
+      "state": "finished",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2c2351df3177f2da",
+      "renamed": true
+    }
+  ],
+  "new_uploads": 0
+}

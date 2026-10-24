@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-17T01:41:39.435631+00:00",
+  "PR51_active_native_jobs": [],
+  "terminal_jobs_removed": [
+    "1d3e284a4f4b501a",
+    "1f5185eaa4a964a4"
+  ],
+  "all_four_gpu_smoke_passed": true,
+  "judge_pending": true,
+  "formal_allowed": false,
+  "disabled_monitor": "/tmp/small-vlm-readonly-pr51-two-smoke-gpu-active-20261017T0126Z.py",
+  "no_native_or_pid_poll_of_terminal_jobs": true
+}

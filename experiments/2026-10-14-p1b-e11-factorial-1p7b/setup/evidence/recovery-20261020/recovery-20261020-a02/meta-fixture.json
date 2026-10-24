@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-20T10:24:58.835774+00:00",
+  "status": "passed",
+  "missing_metadata_reproduced": true,
+  "metadata_only_restores_structure": true,
+  "layers": 28,
+  "all_parameters_meta": true,
+  "gpu_computation": false,
+  "weights_loaded": false,
+  "manifest_sha256": "e92bf3d7aa0b65a2f185afcc7dbf7724c9860a66d690dd41b0f54af2c53f49ba"
+}

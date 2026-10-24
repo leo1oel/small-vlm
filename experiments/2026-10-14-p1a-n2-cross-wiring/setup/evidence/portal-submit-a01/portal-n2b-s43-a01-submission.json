@@ -1,0 +1,12 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "arm": "n2b",
+  "attempt": "portal-n2b-s43-a01",
+  "exit_code": 0,
+  "job_id": "b135ba161642cf82",
+  "launch_commit": "11a071a59279c94a57e144ae8c131714c9f2409f",
+  "manifest_sha256": "c4b2d92f204262450a3412650c2ae4eb5f73fd9443a41c7ba090d073c008c691",
+  "seed": 43,
+  "status": "submitted",
+  "submitted_epoch": 1792197327.7822225
+}

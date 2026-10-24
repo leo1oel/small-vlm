@@ -1,0 +1,461 @@
+{
+  "at": "2026-10-19T08:32:05.525887+00:00",
+  "all_standalones_terminal": true,
+  "approved_heads": {
+    "72": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+    "73": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+  },
+  "withdrawn": [
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-10000-a01",
+      "job_id": "097d6f94c14f7e4b",
+      "at": "2026-10-19T08:04:57.332829+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793117",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-22667-a01",
+      "job_id": "d37b70362c693413",
+      "at": "2026-10-19T08:04:57.392921+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793119",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-5000-a01",
+      "job_id": "2087bebb172039cc",
+      "at": "2026-10-19T08:04:59.727049+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793115",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-1000-a01",
+      "job_id": "8a7d435029b983cf",
+      "at": "2026-10-19T08:04:59.879493+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793122",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-10000-a01",
+      "job_id": "ccec7fb733a6a10f",
+      "at": "2026-10-19T08:08:13.144805+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793131",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-22667-a01",
+      "job_id": "acde93ba950c3b5c",
+      "at": "2026-10-19T08:04:59.869465+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793133",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-2500-a01",
+      "job_id": "4099850751f49856",
+      "at": "2026-10-19T08:05:02.294271+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793125",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-5000-a01",
+      "job_id": "602c923013d05d12",
+      "at": "2026-10-19T08:05:02.317600+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793128",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-1000-a01",
+      "job_id": "cdaf3d63ae48fecd",
+      "at": "2026-10-19T08:05:02.321274+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793158",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-10000-a01",
+      "job_id": "e6e0ff777eac9572",
+      "at": "2026-10-19T08:05:02.351971+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793165",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-22667-a01",
+      "job_id": "3ff565a04aff1099",
+      "at": "2026-10-19T08:05:04.695220+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793167",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-2500-a01",
+      "job_id": "171bbb3e0e142c3b",
+      "at": "2026-10-19T08:05:04.788053+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793162",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-5000-a01",
+      "job_id": "4457c8993b665448",
+      "at": "2026-10-19T08:05:04.730153+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793164",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-1000-a01",
+      "job_id": "cc925298c21b7fa0",
+      "at": "2026-10-19T08:05:04.794135+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793134",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-10000-a01",
+      "job_id": "24fc2df3c46f7265",
+      "at": "2026-10-19T08:05:07.118915+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793140",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-22667-a01",
+      "job_id": "4ded4b479c76c14c",
+      "at": "2026-10-19T08:05:07.137021+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793143",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-2500-a01",
+      "job_id": "0a84ba26b4cb98e4",
+      "at": "2026-10-19T08:05:07.256380+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793135",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-5000-a01",
+      "job_id": "e0cae04828d1af91",
+      "at": "2026-10-19T08:05:07.244119+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793137",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-1000-a01",
+      "job_id": "4f44c9dc3e041ddf",
+      "at": "2026-10-19T08:05:09.615918+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793144",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-10000-a01",
+      "job_id": "d400ee1342774e6e",
+      "at": "2026-10-19T08:05:09.518474+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793155",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-22667-a01",
+      "job_id": "79f74b46288e69c6",
+      "at": "2026-10-19T08:05:09.629923+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793157",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-2500-a01",
+      "job_id": "d8ee86cc2c500134",
+      "at": "2026-10-19T08:05:09.716575+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793150",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-5000-a01",
+      "job_id": "4befebb823fafc25",
+      "at": "2026-10-19T08:05:11.930062+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793154",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-1000-a01",
+      "job_id": "3f217d4429007683",
+      "at": "2026-10-19T08:05:12.130474+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793171",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-10000-a01",
+      "job_id": "7bfac57e48b03ace",
+      "at": "2026-10-19T08:05:12.130727+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793176",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-22667-a01",
+      "job_id": "13ca7564365250d0",
+      "at": "2026-10-19T08:05:12.181772+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793178",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-2500-a01",
+      "job_id": "2f5d0b058607d943",
+      "at": "2026-10-19T08:05:14.351421+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793172",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-5000-a01",
+      "job_id": "91b6f9c0a2e0a2b1",
+      "at": "2026-10-19T08:05:14.657614+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303793173",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-n-dist-s42-a01",
+      "job_id": "9704e07c25721d4c",
+      "at": "2026-10-19T08:05:14.712929+00:00",
+      "status": 5,
+      "arnold_trial_status": "failed",
+      "arnold_trial_id": "303792776",
+      "start.json": {
+        "sha256": "d5ffd1b86c8226e0d5e5b94cda4135aa6f6101c927f1c69194beed63c9228c87",
+        "data": "ewogICJhdCI6ICIyMDI2LTEwLTE5VDA3OjA3OjU4Ljk2MjE3NyswMDowMCIsCiAgImNvbmZpZ19zaGEyNTYiOiAiNDdlMDdmMTU1OGU5MjMwYzdiY2UyODAwMmVjOTU0ODI2NzM2NTE5ZWI3MzVmZDYzOTI4YzYwNzc4NzI2MGZkMyIsCiAgImhlYWQiOiAiYjljYzBmYTg2NDljZjE3MTk0MDNmZDgwYTJlZDc2M2Y0ODhjZDdhYSIsCiAgImhvc3QiOiAibjEyNC0yNTQtMDc0IiwKICAiam9iX2lkIjogIjk3MDRlMDdjMjU3MjFkNGMiLAogICJraW5kIjogInNtb2tlIgp9Cg=="
+      },
+      "completion.json": {
+        "sha256": "00f93a99443918ee5225d2262ea4be7eb7d4d8349fbc7fc018b5d6960614cd42",
+        "data": "ewogICJhdCI6ICIyMDI2LTEwLTE5VDA4OjAzOjE4LjI1Mzg0NiswMDowMCIsCiAgImNoaWxkX2V4aXRfY29kZSI6IG51bGwsCiAgImVsYXBzZWRfc2Vjb25kcyI6IDMzMzcuODU3MjQ3NzY3OTcsCiAgImVycm9yX2NsYXNzIjogIlJ1bnRpbWVFcnJvciIsCiAgImV4aXRfY29kZSI6IDIsCiAgImhlYWQiOiAiYjljYzBmYTg2NDljZjE3MTk0MDNmZDgwYTJlZDc2M2Y0ODhjZDdhYSIsCiAgInBoYXNlIjogImRhdGFzZXQtc3RhZ2UiLAogICJzdGF0dXMiOiAiZmFpbGVkIgp9Cg=="
+      },
+      "phases.jsonl": {
+        "sha256": "71450d8c3150e4a7f95c6c9a854877708c9a43993417ba8598c44d5cb2ebd295",
+        "data": "eyJhdCI6ICIyMDI2LTEwLTE5VDA3OjA3OjU5LjMwMzExNSswMDowMCIsICJwaGFzZSI6ICJydW50aW1lIiwgImV2ZW50IjogInN0YXJ0In0KeyJhdCI6ICIyMDI2LTEwLTE5VDA3OjA5OjE4LjM4MzEyNCswMDowMCIsICJwaGFzZSI6ICJydW50aW1lIiwgImV2ZW50IjogImNvbXBsZXRlZCIsICJleGl0X2NvZGUiOiAwfQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6MDk6MTguNDQxNDA4KzAwOjAwIiwgInBoYXNlIjogIndvcmtlci1wcmVmbGlnaHQiLCAiZXZlbnQiOiAic3RhcnQifQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6MDk6MjAuNTE5NzY4KzAwOjAwIiwgInBoYXNlIjogIndvcmtlci1wcmVmbGlnaHQiLCAiZXZlbnQiOiAiY29tcGxldGVkIiwgImV4aXRfY29kZSI6IDB9CnsiYXQiOiAiMjAyNi0xMC0xOVQwNzowOToyMC41ODUxODMrMDA6MDAiLCAicGhhc2UiOiAiaGFyZHdhcmUiLCAiZXZlbnQiOiAic3RhcnQifQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6MDk6MzAuNzUxMjI2KzAwOjAwIiwgInBoYXNlIjogImhhcmR3YXJlIiwgImV2ZW50IjogImNvbXBsZXRlZCIsICJleGl0X2NvZGUiOiAwfQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6MjY6MTIuMzEwMjIxKzAwOjAwIiwgInBoYXNlIjogImRhdGFzZXQtc3RhZ2UiLCAiZXZlbnQiOiAic3RhcnQifQo="
+      },
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-n-none-s42-a01",
+      "job_id": "0c033f36a4d07e85",
+      "at": "2026-10-19T08:05:14.769883+00:00",
+      "status": 5,
+      "arnold_trial_status": "failed",
+      "arnold_trial_id": "303792773",
+      "start.json": {
+        "sha256": "1998cfce71f6e7177ed0fb1287ae8665dc59301b52ae96ce84ea0ddd4f11053a",
+        "data": "ewogICJhdCI6ICIyMDI2LTEwLTE5VDA2OjU2OjE4LjU0ODk4OSswMDowMCIsCiAgImNvbmZpZ19zaGEyNTYiOiAiZWYzM2U4ZjgzNjAwM2IxYjdiOTM3MzBjNTU3ZmMwMmQ5MGU2ZDUyMWYwNmVmNzFkZmYzMWJlZGQ5ZmNhNTJlMSIsCiAgImhlYWQiOiAiYjljYzBmYTg2NDljZjE3MTk0MDNmZDgwYTJlZDc2M2Y0ODhjZDdhYSIsCiAgImhvc3QiOiAibjEyNC0xNzQtMDc5IiwKICAiam9iX2lkIjogIjBjMDMzZjM2YTRkMDdlODUiLAogICJraW5kIjogInNtb2tlIgp9Cg=="
+      },
+      "completion.json": {
+        "sha256": "c1f84630cca66d8be25b90673c93ca29c8880f3643006a244efaf0e346aed448",
+        "data": "ewogICJhdCI6ICIyMDI2LTEwLTE5VDA4OjAzOjE2LjMzOTAzOCswMDowMCIsCiAgImNoaWxkX2V4aXRfY29kZSI6IG51bGwsCiAgImVsYXBzZWRfc2Vjb25kcyI6IDQwMzguNDQ4NzA3MTkzMDIsCiAgImVycm9yX2NsYXNzIjogIlJ1bnRpbWVFcnJvciIsCiAgImV4aXRfY29kZSI6IDIsCiAgImhlYWQiOiAiYjljYzBmYTg2NDljZjE3MTk0MDNmZDgwYTJlZDc2M2Y0ODhjZDdhYSIsCiAgInBoYXNlIjogImRhdGFzZXQtc3RhZ2UiLAogICJzdGF0dXMiOiAiZmFpbGVkIgp9Cg=="
+      },
+      "phases.jsonl": {
+        "sha256": "05baa0627b343fa127b6bbd7b09e9aaaff6ff8036f7e85268d5077b6369270a1",
+        "data": "eyJhdCI6ICIyMDI2LTEwLTE5VDA2OjU2OjE4Ljc5ODg0MCswMDowMCIsICJwaGFzZSI6ICJydW50aW1lIiwgImV2ZW50IjogInN0YXJ0In0KeyJhdCI6ICIyMDI2LTEwLTE5VDA2OjU3OjM5Ljk0Nzg5MCswMDowMCIsICJwaGFzZSI6ICJydW50aW1lIiwgImV2ZW50IjogImNvbXBsZXRlZCIsICJleGl0X2NvZGUiOiAwfQp7ImF0IjogIjIwMjYtMTAtMTlUMDY6NTc6NDEuNTAyNjQ2KzAwOjAwIiwgInBoYXNlIjogIndvcmtlci1wcmVmbGlnaHQiLCAiZXZlbnQiOiAic3RhcnQifQp7ImF0IjogIjIwMjYtMTAtMTlUMDY6NTg6MDkuOTE2NTk4KzAwOjAwIiwgInBoYXNlIjogIndvcmtlci1wcmVmbGlnaHQiLCAiZXZlbnQiOiAiY29tcGxldGVkIiwgImV4aXRfY29kZSI6IDB9CnsiYXQiOiAiMjAyNi0xMC0xOVQwNjo1ODowOS45ODU0ODUrMDA6MDAiLCAicGhhc2UiOiAiaGFyZHdhcmUiLCAiZXZlbnQiOiAic3RhcnQifQp7ImF0IjogIjIwMjYtMTAtMTlUMDY6NTg6MjAuMTUwMTQ0KzAwOjAwIiwgInBoYXNlIjogImhhcmR3YXJlIiwgImV2ZW50IjogImNvbXBsZXRlZCIsICJleGl0X2NvZGUiOiAwfQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6MTU6MzQuNjI3MTYyKzAwOjAwIiwgInBoYXNlIjogImRhdGFzZXQtc3RhZ2UiLCAiZXZlbnQiOiAic3RhcnQifQo="
+      },
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-x-dist-s42-a01",
+      "job_id": "5867e1baf6fb4d50",
+      "at": "2026-10-19T08:05:16.819800+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303792780",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-x-none-s42-a01",
+      "job_id": "7e46876e9d9f930e",
+      "at": "2026-10-19T08:05:17.177237+00:00",
+      "status": 5,
+      "arnold_trial_status": "failed",
+      "arnold_trial_id": "303792778",
+      "start.json": {
+        "sha256": "95838b7ada7b5f772a417dffac6c1beab4f30d876f946e09f2fba5d23f744a05",
+        "data": "ewogICJhdCI6ICIyMDI2LTEwLTE5VDA3OjM4OjEyLjAwNjE0MyswMDowMCIsCiAgImNvbmZpZ19zaGEyNTYiOiAiZDlhZTUxOWM2YjZlNWEyZTc4OTFhZGQ4MzhhMGZkOTUyNTYwYjkzMjMxZTJhODNmOTM2MTY1ZTk3MWFkZWNiYSIsCiAgImhlYWQiOiAiYjljYzBmYTg2NDljZjE3MTk0MDNmZDgwYTJlZDc2M2Y0ODhjZDdhYSIsCiAgImhvc3QiOiAibjEyNC0xNzQtMTA1IiwKICAiam9iX2lkIjogIjdlNDY4NzZlOWQ5ZjkzMGUiLAogICJraW5kIjogInNtb2tlIgp9Cg=="
+      },
+      "completion.json": {
+        "sha256": "206fd3169d0bfa5e1273dee4571206c49c39fd846ec0c3f4492b295af7b85c1c",
+        "data": "ewogICJhdCI6ICIyMDI2LTEwLTE5VDA4OjAzOjE3LjI3OTQ2MyswMDowMCIsCiAgImNoaWxkX2V4aXRfY29kZSI6IG51bGwsCiAgImVsYXBzZWRfc2Vjb25kcyI6IDE1MjMuMzk3NDg2NTgyMzk4NCwKICAiZXJyb3JfY2xhc3MiOiAiUnVudGltZUVycm9yIiwKICAiZXhpdF9jb2RlIjogMiwKICAiaGVhZCI6ICJiOWNjMGZhODY0OWNmMTcxOTQwM2ZkODBhMmVkNzYzZjQ4OGNkN2FhIiwKICAicGhhc2UiOiAiZGF0YXNldC1zdGFnZSIsCiAgInN0YXR1cyI6ICJmYWlsZWQiCn0K"
+      },
+      "phases.jsonl": {
+        "sha256": "8d72931d837f0137772de5c14379b802c3316d67626ff8f2ea1951d6b11245e4",
+        "data": "eyJhdCI6ICIyMDI2LTEwLTE5VDA3OjM4OjEyLjI1Nzk3OCswMDowMCIsICJwaGFzZSI6ICJydW50aW1lIiwgImV2ZW50IjogInN0YXJ0In0KeyJhdCI6ICIyMDI2LTEwLTE5VDA3OjM5OjI3LjI3MjY0MyswMDowMCIsICJwaGFzZSI6ICJydW50aW1lIiwgImV2ZW50IjogImNvbXBsZXRlZCIsICJleGl0X2NvZGUiOiAwfQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6Mzk6MjcuMzI2NTYyKzAwOjAwIiwgInBoYXNlIjogIndvcmtlci1wcmVmbGlnaHQiLCAiZXZlbnQiOiAic3RhcnQifQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6Mzk6MjkuNDEyNTE0KzAwOjAwIiwgInBoYXNlIjogIndvcmtlci1wcmVmbGlnaHQiLCAiZXZlbnQiOiAiY29tcGxldGVkIiwgImV4aXRfY29kZSI6IDB9CnsiYXQiOiAiMjAyNi0xMC0xOVQwNzozOToyOS40NjIxMzcrMDA6MDAiLCAicGhhc2UiOiAiaGFyZHdhcmUiLCAiZXZlbnQiOiAic3RhcnQifQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6Mzk6NDEuNjM0MzkyKzAwOjAwIiwgInBoYXNlIjogImhhcmR3YXJlIiwgImV2ZW50IjogImNvbXBsZXRlZCIsICJleGl0X2NvZGUiOiAwfQp7ImF0IjogIjIwMjYtMTAtMTlUMDc6NTk6NDIuMjgyNjc1KzAwOjAwIiwgInBoYXNlIjogImRhdGFzZXQtc3RhZ2UiLCAiZXZlbnQiOiAic3RhcnQifQo="
+      },
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-x-sig-s42-a01",
+      "job_id": "7960df3fce1ed2ed",
+      "at": "2026-10-19T08:05:17.152353+00:00",
+      "status": 7,
+      "arnold_trial_status": "killed",
+      "arnold_trial_id": "303792781",
+      "pre_science": true,
+      "reason": "User-directed consolidation to one existing 8-GPU resident slot"
+    }
+  ],
+  "reused": [
+    {
+      "pr": 72,
+      "name": "probe-n-dist-step0-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/probe-n-dist-step0-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/n-dist-step0",
+      "completion_sha256": "1be798a3434082f683fd14e3c1216d1a68d6902c411c0c39b6f9dc462b17d1b6",
+      "proof_sha256": "c1952b7f17c2c0af81f4641ddbfefd6ddb1950a022d9bbe485be7b0cc6838e1b"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-step0-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/probe-x-dist-step0-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/x-dist-step0",
+      "completion_sha256": "caf779a5f1defd8106c2f197202df24d87c169c4e16877260176650bc55c0d16",
+      "proof_sha256": "761b4cbfc622d8c4e205892706f7923ae7caaf96826b4eaf45042d69aec6fb42"
+    }
+  ],
+  "drained": [
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-1000-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/probe-n-dist-s42-1000-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/n-dist-s42-1000",
+      "completion_sha256": "ab345de16edba6ac067beef554926c6b8c436a16ca4dd8732e0b92eaa49fc696",
+      "proof_sha256": "29f8f91901166b0a0faafd49ce820aa8c375ff308b11f9df44ba80ff6d503feb",
+      "native": {
+        "at": "2026-10-19T08:32:02.137362+00:00",
+        "job_id": "00dbe55b415b394b",
+        "status": 4,
+        "arnold_trial_status": "finished",
+        "arnold_trial_id": "303793108"
+      }
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-2500-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/probe-n-dist-s42-2500-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/n-dist-s42-2500",
+      "completion_sha256": "9d9af82c00a224d1ef0677f9e9c7644353231364574dddbd0526dc7b1c8f9b7a",
+      "proof_sha256": "159ff9f15ba3d5a588c769e4caacac78b46eee7fd3737dccc1679109f49c3482",
+      "native": {
+        "at": "2026-10-19T08:32:05.477193+00:00",
+        "job_id": "bd107f827c210ace",
+        "status": 4,
+        "arnold_trial_status": "finished",
+        "arnold_trial_id": "303793112"
+      }
+    }
+  ],
+  "gpu_cap": 8,
+  "new_native_jobs": 0
+}

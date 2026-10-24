@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "files": {
+    "external-invoked.json": {
+      "source": "/tmp/small-vlm-submit-pr51-smoke-gpu-a01.invoked.json",
+      "bytes": 396,
+      "sha256": "684b4e3adadce685ac5e47accccd584bdd41bbe403421584d3db3c07724808db"
+    },
+    "controller-final.log": {
+      "source": "/tmp/small-vlm-submit-pr51-smoke-gpu-a01.controller.log",
+      "bytes": 1518,
+      "sha256": "1abe2c79d56db212bfefe524b08e0ce83801c37e2bc873a510fdc77723b9ffdb"
+    },
+    "batch-invoked.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/submit-smoke-gpu-a01/invoked.json",
+      "bytes": 389,
+      "sha256": "1236d37876b20faf243577830221a7360e72cc83419acfbb1620ca8741f9668a"
+    },
+    "batch-completion.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/submit-smoke-gpu-a01/completion.json",
+      "bytes": 1904,
+      "sha256": "bdd4f44ca92263b1fbc0aa2f7d7cf6c0e2133c627bcdc4acbb22ad27c5288cb2"
+    },
+    "smoke-gpu-n2a-s42-a01-submission-attempt.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/submission-attempt.json",
+      "bytes": 564,
+      "sha256": "85b9e2479e718be97ca4877b08dcecdc9340353f6e525dd6ce02a78c7e50e6ad"
+    },
+    "smoke-gpu-n2a-s42-a01-submission.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/submission.json",
+      "bytes": 401,
+      "sha256": "6eed02dae77e67c8e1dc0644b3ba69df37006ff99a909f1cbab7797a43d770af"
+    },
+    "smoke-gpu-n2a-s43-a01-submission-attempt.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s43-a01/submission-attempt.json",
+      "bytes": 564,
+      "sha256": "2438be5062068f53fa109fd2fe6a7703dd4450876de239263c57e7337614d139"
+    },
+    "smoke-gpu-n2a-s43-a01-submission.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s43-a01/submission.json",
+      "bytes": 402,
+      "sha256": "b0febb58a869bc5db1f88eee4e5c4734e82978fd66121a5511f42853eb2833d8"
+    },
+    "smoke-gpu-n2b-s42-a01-submission-attempt.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/submission-attempt.json",
+      "bytes": 563,
+      "sha256": "0fbd4fa1dfdf325ee5ead41b5d4e65bfd1b870cef6ef506820775b3dd2482266"
+    },
+    "smoke-gpu-n2b-s42-a01-submission.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/submission.json",
+      "bytes": 402,
+      "sha256": "0352d46c1a2be3d26e60fa0aba86bc103c92c9cca24d74eef0b8127d3346d394"
+    },
+    "smoke-gpu-n2b-s43-a01-submission-attempt.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s43-a01/submission-attempt.json",
+      "bytes": 564,
+      "sha256": "caf658e77fef6ef1d402e5792f2384bb97bfa7e7ba428d2291615e0aab52f365"
+    },
+    "smoke-gpu-n2b-s43-a01-submission.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s43-a01/submission.json",
+      "bytes": 401,
+      "sha256": "d7f5294fd3ed8e84055e3387774aa8413277792da3e5adedc5ee2be60f0c2447"
+    }
+  }
+}

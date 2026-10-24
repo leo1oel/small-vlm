@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-20T07:34:30.112462+00:00",
+  "child_exit_code": 1,
+  "elapsed_seconds": 3678.611580884084,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "phase": "eval-scores",
+  "status": "failed"
+}

@@ -1,0 +1,23 @@
+{
+  "image_processor": {
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "Siglip2ImageProcessor",
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "max_num_patches": 256,
+    "patch_size": 16,
+    "resample": 2,
+    "rescale_factor": 0.00392156862745098
+  },
+  "processor_class": "VLMProcessor"
+}

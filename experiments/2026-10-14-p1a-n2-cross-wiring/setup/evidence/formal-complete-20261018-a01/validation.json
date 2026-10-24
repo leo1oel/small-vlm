@@ -1,0 +1,79 @@
+{
+  "at": "2026-10-18T05:22:18.848226+00:00",
+  "status": "passed",
+  "runs": [
+    {
+      "name": "n2a-s42",
+      "job_id": "694d7e1735ffd9ec",
+      "completion_sha256": "b7a8c41978282635512a999bef3100d1dde6351c8db9397ac3521e7efd17f29a",
+      "status": "passed",
+      "checkpoint_steps": [
+        500,
+        1000,
+        2000
+      ],
+      "finite_ordered_loss_and_grad": true,
+      "original_protocol": true,
+      "full_state_presence_verified": true,
+      "full_state_bytes_hashed": false,
+      "model_hash_source": "original worker full-byte SHA; no login model read",
+      "ended_epoch": 1792272347.9933429
+    },
+    {
+      "name": "n2a-s43",
+      "job_id": "2322eab431dde1a4",
+      "completion_sha256": "2b66045a51121ba9c9fc2a9a6319e889eea06a4de72b920800408c469ed37ea4",
+      "status": "passed",
+      "checkpoint_steps": [
+        500,
+        1000,
+        2000
+      ],
+      "finite_ordered_loss_and_grad": true,
+      "original_protocol": true,
+      "full_state_presence_verified": true,
+      "full_state_bytes_hashed": false,
+      "model_hash_source": "original worker full-byte SHA; no login model read",
+      "ended_epoch": 1792272376.835111
+    },
+    {
+      "name": "n2b-s42",
+      "job_id": "fda3f9d49dc55b98",
+      "completion_sha256": "fa25743707e586df667e0eb9de25b90ab7177245523221fc13aa724a4876ae91",
+      "status": "passed",
+      "checkpoint_steps": [
+        500,
+        1000,
+        2000
+      ],
+      "finite_ordered_loss_and_grad": true,
+      "original_protocol": true,
+      "full_state_presence_verified": true,
+      "full_state_bytes_hashed": false,
+      "model_hash_source": "original worker full-byte SHA; no login model read",
+      "ended_epoch": 1792274953.5487
+    },
+    {
+      "name": "n2b-s43",
+      "job_id": "5f7d1ede0349b013",
+      "completion_sha256": "5f011b2dfd592c42eea8ff493caa9717b91010d4315115503f7bec99787bfed7",
+      "status": "passed",
+      "checkpoint_steps": [
+        500,
+        1000,
+        2000
+      ],
+      "finite_ordered_loss_and_grad": true,
+      "original_protocol": true,
+      "full_state_presence_verified": true,
+      "full_state_bytes_hashed": false,
+      "model_hash_source": "original worker full-byte SHA; no login model read",
+      "ended_epoch": 1792275525.8502727
+    }
+  ],
+  "files": 104,
+  "stored_bytes": 3173771,
+  "private_reads": 0,
+  "native_queries": 0,
+  "training_resubmissions": 0
+}

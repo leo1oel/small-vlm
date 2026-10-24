@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-18T08:58:45.546547+00:00",
+  "files": [
+    {
+      "path": "invoked.json",
+      "sha256": "0bdf470d628366e1ca745a2e61f9fc9789ce0ec7d7ca9f55e01c870fce1e2eb4",
+      "data": {
+        "at": "2026-10-18T08:48:52.830497+00:00",
+        "controller_sha256": "a12bdd0750540c3570ce9792b3682c6f4ca2957257d8074f4d22972a85aa7c94",
+        "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-judge-20261018-a01",
+        "head": "0f1a09fc57515f754279a09b8583c5340467aa02",
+        "names": [
+          "n2a-s42",
+          "n2a-s43",
+          "n2b-s42",
+          "n2b-s43"
+        ],
+        "checkpoints": [
+          500,
+          1000,
+          2000
+        ],
+        "optimizer_returned": false,
+        "gpu_calls": 0,
+        "judge_calls": 0
+      }
+    },
+    {
+      "path": "n2a-s42/checkpoint-500-inventory.json",
+      "sha256": "ea65122249cafe1ea80fb7b29795eed37a6d50e73f9522a907889380ad3b7c90",
+      "data": {
+        "chat_template.jinja": {
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "bytes": 4168,
+          "mtime_ns": 1792270960095245000
+        },
+        "checkpoint_complete.json": {
+          "sha256": "91960b51dd42849d4e2f92876b8066f8af422bda407ef9d58d3942e575b9386f",
+          "bytes": 37,
+          "mtime_ns": 1792270961360021000
+        },
+        "config.json": {
+          "sha256": "99341fb4283acf60d7c13a56cab8cdd559c46359092e0885618aada57be2e47d",
+          "bytes": 15236,
+          "mtime_ns": 1792270945599544000
+        },
+        "generation_config.json": {
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+          "bytes": 214,
+          "mtime_ns": 1792270945643665000
+        },
+        "model.safetensors": {
+          "sha256": "0dc75923bcd1ad30fe6135317e7057f4cb171b1c4e09c5401eec7adcb73c11a9",
+          "bytes": 4043812224,
+          "mtime_ns": 1792270959153656000
+        },
+        "processor_config.json": {
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d",
+          "bytes": 422,
+          "mtime_ns": 1792270960421212000
+        },
+        "tokenizer.json": {
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+          "bytes": 11422650,
+          "mtime_ns": 1792270960351841000
+        },
+        "tokenizer_config.json": {
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+          "bytes": 754,
+          "mtime_ns": 1792270960123000000
+        },
+        "trainer_state.json": {
+          "sha256": "6bc9e978e838cbb9065e9f32e0b1132f4adedb6e765f0be4b32e19cec07af03a",
+          "bytes": 278849,
+          "mtime_ns": 1792270961252873000
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-18T10:37:43.386656+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "record_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-results-pr51-model-return-20261018-a01/n2b-s42/experiments/2026-10-14-p1a-n2-cross-wiring/results/n2b-s42/checkpoints.json",
+  "record_sha256": "f68fc9ed3b437d6d73df2b6c3bd4c3cf08c4309647b8e7768530046420b578a7",
+  "collect_manifest_sha256": "d518e2d5cf39fc243bdfb867f6c968d9797d15418f69e5d2452c0309375d624f",
+  "all_original_azure_readbacks_verified": true,
+  "files": 27,
+  "bytes": 14639100430
+}

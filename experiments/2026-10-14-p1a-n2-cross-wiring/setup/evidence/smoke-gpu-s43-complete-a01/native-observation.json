@@ -1,0 +1,186 @@
+{
+  "smokes": [
+    {
+      "attempt": "smoke-gpu-n2a-s42-a01",
+      "job_id": "1d3e284a4f4b501a",
+      "at": "2026-10-17T01:24:54.477931+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303747677"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "8237e640f5001f1cc98eab8a4fd9dc27fb5cd02b8554a290d35e08aa340fc574",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "fc4620d076030dc272418304fc95008f6b6ef5932e4fa447e7587381c427e0f7",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "training-validation.json": {
+        "exists": false
+      },
+      "launch-smoke-gpu-evaluation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "smoke-gpu-n2a-s43-a01",
+      "job_id": "49783aab23c802cd",
+      "at": "2026-10-17T01:24:54.478203+00:00",
+      "native": {
+        "status": 4,
+        "arnold_trial_status": "finished",
+        "arnold_trial_id": "303747679"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "6e08366daca79b608ce1e10a8599f1538df9f011be144e7ed85c18ff822380e4",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "581ea74a9d329af5d1337953ae2f160983ff22c32a84275f13e38beaa79316d3",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "training-validation.json": {
+        "exists": true,
+        "sha256": "6cbc5ec48326820862ee78bb445d0e78294399c50e4a58e75552551799c7db90",
+        "data": {
+          "status": "passed",
+          "judge_pending": true,
+          "formal_allowed": false,
+          "steps": 4,
+          "schedule_horizon": 2000
+        }
+      },
+      "launch-smoke-gpu-evaluation.json": {
+        "exists": true,
+        "sha256": "eba6e56745be9b082ffec60700af2801018049cce9ede51ca62fce941170adc2",
+        "data": {
+          "status": "passed",
+          "judge_pending": true,
+          "formal_allowed": false
+        }
+      },
+      "completion.json": {
+        "exists": true,
+        "sha256": "63f1bdb1394ecc6c0d8a5d01845136a1ad8c26731bb8a938abb806c8a5ff4cdb",
+        "data": {
+          "status": "passed",
+          "phase": "completed",
+          "exit_code": 0,
+          "child_exit_code": 0,
+          "error_class": null,
+          "outputs": {
+            "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2a-sig-tower-ndist-lm/0.6b/s43/cosine-smoke/checkpoint-4",
+            "evaluation": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2a-s43",
+            "formal_allowed": false,
+            "judge_pending": true,
+            "scope": "four-step training and four-image GPU evaluation; original one-pass judge not run"
+          }
+        }
+      }
+    },
+    {
+      "attempt": "smoke-gpu-n2b-s42-a01",
+      "job_id": "1f5185eaa4a964a4",
+      "at": "2026-10-17T01:24:54.478349+00:00",
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "303747680"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "585020f35a9793b6291ef03d0814cd83f71114638e6d13d49ff9fb9f095a506d",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "402dad4266909cc1570589e423a52753e24451135f58290ff666cad0c8db91ff",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "training-validation.json": {
+        "exists": false
+      },
+      "launch-smoke-gpu-evaluation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "smoke-gpu-n2b-s43-a01",
+      "job_id": "65196d7fa1de6c7e",
+      "at": "2026-10-17T01:24:56.957869+00:00",
+      "native": {
+        "status": 4,
+        "arnold_trial_status": "finished",
+        "arnold_trial_id": "303747683"
+      },
+      "start.json": {
+        "exists": true,
+        "sha256": "d02d6cf6560fcae92770b555d071c4555f926842bff8e4bc5d24e812535fc45f",
+        "data": {}
+      },
+      "inputs.json": {
+        "exists": true,
+        "sha256": "f84a42e5416c7f1da7814dc40d4e6a24ac808ad8ffa276ca48ac1d157a54b502",
+        "data": {
+          "status": "verified"
+        }
+      },
+      "training-validation.json": {
+        "exists": true,
+        "sha256": "38228d655afc5465f85ea6d9c3ac93b249352f42b3614a7215d6d2e2658555d6",
+        "data": {
+          "status": "passed",
+          "judge_pending": true,
+          "formal_allowed": false,
+          "steps": 4,
+          "schedule_horizon": 2000
+        }
+      },
+      "launch-smoke-gpu-evaluation.json": {
+        "exists": true,
+        "sha256": "5b6bede95091b31ecc3b0e2ed3e59a1b5821f8885e7c4a8f1ee4d478698b9af8",
+        "data": {
+          "status": "passed",
+          "judge_pending": true,
+          "formal_allowed": false
+        }
+      },
+      "completion.json": {
+        "exists": true,
+        "sha256": "a1f43ad5336f53995566d96e50291c18e17c8704e99263ed16654848560fa4bf",
+        "data": {
+          "status": "passed",
+          "phase": "completed",
+          "exit_code": 0,
+          "child_exit_code": 0,
+          "error_class": null,
+          "outputs": {
+            "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2b-ndist-tower-sig-lm/0.6b/s43/cosine-smoke/checkpoint-4",
+            "evaluation": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s43",
+            "formal_allowed": false,
+            "judge_pending": true,
+            "scope": "four-step training and four-image GPU evaluation; original one-pass judge not run"
+          }
+        }
+      }
+    }
+  ]
+}

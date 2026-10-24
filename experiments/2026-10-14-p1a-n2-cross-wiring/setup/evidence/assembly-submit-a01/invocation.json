@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-16T23:54:08.282382+00:00",
+  "pid": 865864,
+  "prevalidation": {
+    "status": "passed",
+    "mode": "read_only_source_parent_and_manifest_validation"
+  },
+  "launch_commit": "a7a1cd209730573fbc2f70cc8c44b412ac2ad2cf",
+  "controller_sha256": "8ca0874564a917cfb70da21e1fee35005a6b6d1db729459a2fba0028302cf24d",
+  "marker": "/tmp/small-vlm-submit-pr51-assembly-a01.invoked.json",
+  "marker_sha256": "bfad39a67fe5c6d2fd37534cf9c8b844260bf0b01e75fe4cda9ed8b9478074e3",
+  "log": "/tmp/small-vlm-submit-pr51-assembly-a01.controller.log"
+}

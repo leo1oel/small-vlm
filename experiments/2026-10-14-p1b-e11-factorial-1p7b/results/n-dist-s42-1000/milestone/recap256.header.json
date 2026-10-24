@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/tmp/small-vlm-eval-cache-v1/b79fabc532baef919fb0a7d8c878fc9395b08b8630e662afe88d1cb900dfc15c",
+  "saved_gate": 1.0,
+  "base_gate": 1.0,
+  "dtype": "fp32",
+  "conditions": [
+    "image",
+    "text_blocked",
+    "text_only",
+    "gray",
+    "shuffled"
+  ],
+  "gates": [],
+  "max_caption_tokens": 0,
+  "validation": {
+    "key": "000003369564",
+    "model_loss": 1.68535578250885,
+    "scorer": 1.6853556794228313
+  }
+}

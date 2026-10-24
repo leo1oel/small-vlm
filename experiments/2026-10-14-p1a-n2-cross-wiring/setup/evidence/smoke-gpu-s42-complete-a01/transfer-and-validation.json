@@ -1,0 +1,494 @@
+{
+  "files": {
+    "smoke-gpu-n2a-s42-a01/worker/completion.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/worker/completion.json",
+      "bytes": 1558,
+      "sha256": "285b8cdb056a8d17f9f258b7008d6b4a9a734065070f7d819ecbfb2be84a497d",
+      "mtime_ns": 1792200747633087000
+    },
+    "smoke-gpu-n2a-s42-a01/worker/campaign-plan.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/worker/campaign-plan.json",
+      "bytes": 1608,
+      "sha256": "45b0bd5240761b8a5c0b365b6ee06b3a7011d59b1e422230ba0d0fdbf192f996",
+      "mtime_ns": 1792200367354537000
+    },
+    "smoke-gpu-n2a-s42-a01/worker/hardware.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/worker/hardware.json",
+      "bytes": 134,
+      "sha256": "118bf61eb7e6d0efdc6d05c8c1ba3c1144ceb87b9e6c5fc804bc95d663c5c003",
+      "mtime_ns": 1792199682636273000
+    },
+    "smoke-gpu-n2a-s42-a01/worker/inputs.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/worker/inputs.json",
+      "bytes": 730,
+      "sha256": "fc4620d076030dc272418304fc95008f6b6ef5932e4fa447e7587381c427e0f7",
+      "mtime_ns": 1792200032873715000
+    },
+    "smoke-gpu-n2a-s42-a01/worker/launch-smoke-gpu-evaluation.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/worker/launch-smoke-gpu-evaluation.json",
+      "bytes": 2758,
+      "sha256": "471e338f815fab6cb28715c6248d60fda33de2485d6bd1446b4f33723fedb290",
+      "mtime_ns": 1792200732408503000
+    },
+    "smoke-gpu-n2a-s42-a01/worker/runtime.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/worker/runtime.json",
+      "bytes": 2306,
+      "sha256": "81bf3c86a14e415e42dac8bbfd15089bd3ce07f3ce5c5a55f6b9774ffe6e9504",
+      "mtime_ns": 1792199676478514000
+    },
+    "smoke-gpu-n2a-s42-a01/worker/start.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/worker/start.json",
+      "bytes": 410,
+      "sha256": "8237e640f5001f1cc98eab8a4fd9dc27fb5cd02b8554a290d35e08aa340fc574",
+      "mtime_ns": 1792199613062484000
+    },
+    "smoke-gpu-n2a-s42-a01/worker/training-validation.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2a-s42-a01/worker/training-validation.json",
+      "bytes": 1233,
+      "sha256": "ad1ad0e1f1e06c2cbcbffde901da86fa9a2a552058320a5f69e7187e10ed5b47",
+      "mtime_ns": 1792200540725872000
+    },
+    "smoke-gpu-n2a-s42-a01/checkpoint-4/trainer_state.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2a-sig-tower-ndist-lm/0.6b/s42/cosine-smoke/checkpoint-4/trainer_state.json",
+      "bytes": 2833,
+      "sha256": "e0a4c7547c53393b4e5f3d24b116744270d3cde11137ebfacab15990a2d5658f",
+      "mtime_ns": 1792200531803499000
+    },
+    "smoke-gpu-n2a-s42-a01/checkpoint-4/checkpoint_complete.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2a-sig-tower-ndist-lm/0.6b/s42/cosine-smoke/checkpoint-4/checkpoint_complete.json",
+      "bytes": 35,
+      "sha256": "96b74d204f81712a9de716a96b4b6f70a37afd966a4a3944f3f9ac28067a5d29",
+      "mtime_ns": 1792200531964709000
+    },
+    "smoke-gpu-n2a-s42-a01/checkpoint-4/config.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2a-sig-tower-ndist-lm/0.6b/s42/cosine-smoke/checkpoint-4/config.json",
+      "bytes": 15239,
+      "sha256": "c9badba84e964be26558e30b6b8f6f9eeb5d8f16b924e43f463564825e54afb8",
+      "mtime_ns": 1792200517572439000
+    },
+    "smoke-gpu-n2a-s42-a01/train/precision-contract.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2a-sig-tower-ndist-lm/0.6b/s42/cosine-smoke/precision-contract.json",
+      "bytes": 167,
+      "sha256": "89a425a03b976899c0ead511d4d2e8e241cdee044e3fab69880524f5a4842584",
+      "mtime_ns": 1792200462258781000
+    },
+    "smoke-gpu-n2a-s42-a01/eval/capeval-captions.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2a-s42/capeval-captions.json",
+      "bytes": 9810,
+      "sha256": "908bb08d0d3728ee77831a44dadbf37e67270fbfb0aba93dce3350f43be25657",
+      "mtime_ns": 1792200728129415000
+    },
+    "smoke-gpu-n2a-s42-a01/eval/capeval-captions.metadata.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2a-s42/capeval-captions.metadata.json",
+      "bytes": 1289,
+      "sha256": "375b1224d049140d5db3e952b677846843f181cbe6a9ec1edb175a9956716608",
+      "mtime_ns": 1792200728240230000
+    },
+    "smoke-gpu-n2a-s42-a01/eval/capeval-captions.provenance.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2a-s42/capeval-captions.provenance.json",
+      "bytes": 881,
+      "sha256": "135e1e1f7dea4ed29ef7b5cf90d8729e46249e5fa5cdb973fa00a14b51cac7c2",
+      "mtime_ns": 1792200618168709000
+    },
+    "smoke-gpu-n2a-s42-a01/eval/coco1000.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2a-s42/coco1000.json",
+      "bytes": 4375,
+      "sha256": "9ffd1560a750c4826478583d7f280522c568aa4dfbb87ae8aa1567de07b0a7fe",
+      "mtime_ns": 1792200600464267000
+    },
+    "smoke-gpu-n2a-s42-a01/eval/checkpoint-sha256.txt": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2a-s42/checkpoint-sha256.txt",
+      "bytes": 1257,
+      "sha256": "a9e20a94cb338c2a730f73ea066c7cd01ab4499dac8102aaeb546da3c811ec54",
+      "mtime_ns": 1792200556140025000
+    },
+    "smoke-gpu-n2b-s42-a01/worker/completion.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/worker/completion.json",
+      "bytes": 1557,
+      "sha256": "7ac484f5183ff600a62ada09b91542a6989184f941225c27776de6110bd4e5fb",
+      "mtime_ns": 1792200817879556000
+    },
+    "smoke-gpu-n2b-s42-a01/worker/campaign-plan.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/worker/campaign-plan.json",
+      "bytes": 1617,
+      "sha256": "48847d4ef9ceaa2c35e9de3a845eb426718b7aed80ca5f40abbc3c1464f0e9fc",
+      "mtime_ns": 1792200444844535000
+    },
+    "smoke-gpu-n2b-s42-a01/worker/hardware.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/worker/hardware.json",
+      "bytes": 134,
+      "sha256": "2cfa1be0b42c8ed1f8ff67823b552f833bcc28d9cbb7e711f41efa4e1560c1f5",
+      "mtime_ns": 1792199681737162000
+    },
+    "smoke-gpu-n2b-s42-a01/worker/inputs.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/worker/inputs.json",
+      "bytes": 730,
+      "sha256": "402dad4266909cc1570589e423a52753e24451135f58290ff666cad0c8db91ff",
+      "mtime_ns": 1792200104994098000
+    },
+    "smoke-gpu-n2b-s42-a01/worker/launch-smoke-gpu-evaluation.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/worker/launch-smoke-gpu-evaluation.json",
+      "bytes": 2749,
+      "sha256": "35f2ba6172aaa9e8d037061c3f6a9d35cc24ca92b193417825b0976838303303",
+      "mtime_ns": 1792200802648745000
+    },
+    "smoke-gpu-n2b-s42-a01/worker/runtime.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/worker/runtime.json",
+      "bytes": 2307,
+      "sha256": "89648fa76bdce883e7482ee4aa7c9c161a6070b02d0aef6006d0c71cbd614002",
+      "mtime_ns": 1792199676792478000
+    },
+    "smoke-gpu-n2b-s42-a01/worker/start.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/worker/start.json",
+      "bytes": 410,
+      "sha256": "585020f35a9793b6291ef03d0814cd83f71114638e6d13d49ff9fb9f095a506d",
+      "mtime_ns": 1792199614012572000
+    },
+    "smoke-gpu-n2b-s42-a01/worker/training-validation.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1a-n2-cross-wiring/a01/smoke-gpu-n2b-s42-a01/worker/training-validation.json",
+      "bytes": 1231,
+      "sha256": "2aecd6be07df91f9e631f2c57fef55268aca904ba4626c7118b0b478900e4c85",
+      "mtime_ns": 1792200639473770000
+    },
+    "smoke-gpu-n2b-s42-a01/checkpoint-4/trainer_state.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2b-ndist-tower-sig-lm/0.6b/s42/cosine-smoke/checkpoint-4/trainer_state.json",
+      "bytes": 2833,
+      "sha256": "d22cbfff4541bce79e0590c0f77e194b7f820a37650931e31a6627f916d0d2e8",
+      "mtime_ns": 1792200627674270000
+    },
+    "smoke-gpu-n2b-s42-a01/checkpoint-4/checkpoint_complete.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2b-ndist-tower-sig-lm/0.6b/s42/cosine-smoke/checkpoint-4/checkpoint_complete.json",
+      "bytes": 35,
+      "sha256": "96b74d204f81712a9de716a96b4b6f70a37afd966a4a3944f3f9ac28067a5d29",
+      "mtime_ns": 1792200627844515000
+    },
+    "smoke-gpu-n2b-s42-a01/checkpoint-4/config.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2b-ndist-tower-sig-lm/0.6b/s42/cosine-smoke/checkpoint-4/config.json",
+      "bytes": 15256,
+      "sha256": "d8c4cf4d8ebfb066cc3b029ddfe27612087175c1f908da91ca3680b09cb59c5c",
+      "mtime_ns": 1792200611237619000
+    },
+    "smoke-gpu-n2b-s42-a01/train/precision-contract.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2b-ndist-tower-sig-lm/0.6b/s42/cosine-smoke/precision-contract.json",
+      "bytes": 167,
+      "sha256": "89a425a03b976899c0ead511d4d2e8e241cdee044e3fab69880524f5a4842584",
+      "mtime_ns": 1792200555115430000
+    },
+    "smoke-gpu-n2b-s42-a01/eval/capeval-captions.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/capeval-captions.json",
+      "bytes": 12257,
+      "sha256": "7e157f6122649aa65f2edfa6425d528261108755b0bfcf4da1a8ae8d197d9125",
+      "mtime_ns": 1792200799835277000
+    },
+    "smoke-gpu-n2b-s42-a01/eval/capeval-captions.metadata.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/capeval-captions.metadata.json",
+      "bytes": 1297,
+      "sha256": "43ca4d7c64ec6abc6cace2047a175b67f5a1435a1fb959dbfbe7cfac81a48354",
+      "mtime_ns": 1792200799964673000
+    },
+    "smoke-gpu-n2b-s42-a01/eval/capeval-captions.provenance.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/capeval-captions.provenance.json",
+      "bytes": 881,
+      "sha256": "fa2005cfd2f132ee7a1860d15e5b0e9b3314658d239fe576782fe9a5f80f9c91",
+      "mtime_ns": 1792200722346150000
+    },
+    "smoke-gpu-n2b-s42-a01/eval/coco1000.json": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/coco1000.json",
+      "bytes": 4350,
+      "sha256": "104c323fb8908f876197e95d771d1adddb744d1348a6543310cfbc7dbbcf9c13",
+      "mtime_ns": 1792200704184417000
+    },
+    "smoke-gpu-n2b-s42-a01/eval/checkpoint-sha256.txt": {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/checkpoint-sha256.txt",
+      "bytes": 1257,
+      "sha256": "80a1fa7ae71799e67ebc597f892ccb63ec333d4d5fb49d469c1831bf8e54a5c7",
+      "mtime_ns": 1792200658146409000
+    }
+  },
+  "results": {
+    "smoke-gpu-n2a-s42-a01": {
+      "job_id": "1d3e284a4f4b501a",
+      "completion_sha256": "285b8cdb056a8d17f9f258b7008d6b4a9a734065070f7d819ecbfb2be84a497d",
+      "ended_epoch": 1792200747.4895895,
+      "arm": "n2a",
+      "seed": 42,
+      "training_rows": [
+        {
+          "epoch": 2.838336042525086e-07,
+          "grad_norm": 134.71348571777344,
+          "learning_rate": 0.0,
+          "loss": 1.6287767887115479,
+          "num_input_tokens_seen": 9005,
+          "peak_memory_allocated_gib": 17.17635488510132,
+          "samples_seen": 14.0,
+          "samples_seen_session": 14.0,
+          "step": 1,
+          "total_flos": 54047868452864.0,
+          "train_runtime": 46.8855,
+          "train_tokens_per_second": 192.064
+        },
+        {
+          "epoch": 5.676672085050172e-07,
+          "grad_norm": 138.7696990966797,
+          "learning_rate": 1.6666666666666667e-05,
+          "loss": 1.6492958068847656,
+          "num_input_tokens_seen": 17767,
+          "peak_memory_allocated_gib": 17.095938205718994,
+          "samples_seen": 26.0,
+          "samples_seen_session": 26.0,
+          "step": 2,
+          "step_time_s": 0.4101023810217157,
+          "tflops_per_gpu": 130.52012180562656,
+          "total_flos": 107521142423552.0,
+          "train_runtime": 47.2952,
+          "train_tokens_per_second": 375.662
+        },
+        {
+          "epoch": 8.515008127575258e-07,
+          "grad_norm": 14.92846393585205,
+          "learning_rate": 3.3333333333333335e-05,
+          "loss": 1.6848266124725342,
+          "num_input_tokens_seen": 26490,
+          "peak_memory_allocated_gib": 17.352035522460938,
+          "samples_seen": 38.0,
+          "samples_seen_session": 38.0,
+          "step": 3,
+          "step_time_s": 0.3967985319904983,
+          "tflops_per_gpu": 135.935553970046,
+          "total_flos": 163667312115712.0,
+          "train_runtime": 47.6919,
+          "train_tokens_per_second": 555.44
+        },
+        {
+          "epoch": 1.1353344170100343e-06,
+          "grad_norm": 7.949038982391357,
+          "learning_rate": 5e-05,
+          "loss": 1.6352481842041016,
+          "num_input_tokens_seen": 35142,
+          "peak_memory_allocated_gib": 17.222420692443848,
+          "samples_seen": 52.0,
+          "samples_seen_session": 52.0,
+          "step": 4,
+          "step_time_s": 0.3783445219742134,
+          "tflops_per_gpu": 136.1853911264908,
+          "total_flos": 215380891009024.0,
+          "train_runtime": 48.0701,
+          "train_tokens_per_second": 731.057
+        }
+      ],
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2a-sig-tower-ndist-lm/0.6b/s42/cosine-smoke/checkpoint-4",
+      "checkpoint_files": {
+        "chat_template.jinja": {
+          "bytes": 4168,
+          "mtime_ns": 1792200530810901000
+        },
+        "checkpoint_complete.json": {
+          "bytes": 35,
+          "mtime_ns": 1792200531964709000
+        },
+        "config.json": {
+          "bytes": 15239,
+          "mtime_ns": 1792200517572439000
+        },
+        "energon_state_rank0.pt": {
+          "bytes": 939381,
+          "mtime_ns": 1792200531893978000
+        },
+        "generation_config.json": {
+          "bytes": 214,
+          "mtime_ns": 1792200517613771000
+        },
+        "model.safetensors": {
+          "bytes": 4043812224,
+          "mtime_ns": 1792200530658698000
+        },
+        "optimizer.pt": {
+          "bytes": 17847075,
+          "mtime_ns": 1792200531566470000
+        },
+        "processor_config.json": {
+          "bytes": 422,
+          "mtime_ns": 1792200531204435000
+        },
+        "rng_state.pth": {
+          "bytes": 14645,
+          "mtime_ns": 1792200531777865000
+        },
+        "scheduler.pt": {
+          "bytes": 1465,
+          "mtime_ns": 1792200531745719000
+        },
+        "tokenizer.json": {
+          "bytes": 11422650,
+          "mtime_ns": 1792200531122523000
+        },
+        "tokenizer_config.json": {
+          "bytes": 754,
+          "mtime_ns": 1792200530982856000
+        },
+        "trainer_state.json": {
+          "bytes": 2833,
+          "mtime_ns": 1792200531803499000
+        },
+        "training_args.bin": {
+          "bytes": 6929,
+          "mtime_ns": 1792200531285575000
+        }
+      },
+      "checkpoint_model_sha256": "6b3ea07e4c4f3c70fcc83b3bf16d4d212326436052f763e0721659d8b1870862",
+      "model_hash_source": "original worker full-byte hash corroborated by original evaluation checkpoint-sha256.txt; no login model rehash",
+      "full_state_presence_verified": true,
+      "full_state_bytes_hashed": false,
+      "coco_rows": 4,
+      "caption_count": 4,
+      "judge_pending": true,
+      "formal_allowed": false
+    },
+    "smoke-gpu-n2b-s42-a01": {
+      "job_id": "1f5185eaa4a964a4",
+      "completion_sha256": "7ac484f5183ff600a62ada09b91542a6989184f941225c27776de6110bd4e5fb",
+      "ended_epoch": 1792200817.738223,
+      "arm": "n2b",
+      "seed": 42,
+      "training_rows": [
+        {
+          "epoch": 2.838336042525086e-07,
+          "grad_norm": 46.35356521606445,
+          "learning_rate": 0.0,
+          "loss": 1.7247869968414307,
+          "num_input_tokens_seen": 9005,
+          "peak_memory_allocated_gib": 17.939727306365967,
+          "samples_seen": 14.0,
+          "samples_seen_session": 14.0,
+          "step": 1,
+          "total_flos": 67084407013376.0,
+          "train_runtime": 46.9677,
+          "train_tokens_per_second": 191.728
+        },
+        {
+          "epoch": 5.676672085050172e-07,
+          "grad_norm": 69.5753173828125,
+          "learning_rate": 1.6666666666666667e-05,
+          "loss": 1.7258453369140625,
+          "num_input_tokens_seen": 17767,
+          "peak_memory_allocated_gib": 17.859310626983643,
+          "samples_seen": 26.0,
+          "samples_seen_session": 26.0,
+          "step": 2,
+          "step_time_s": 0.5228639505803585,
+          "tflops_per_gpu": 127.15841734698185,
+          "total_flos": 133455622963200.0,
+          "train_runtime": 47.4896,
+          "train_tokens_per_second": 374.124
+        },
+        {
+          "epoch": 8.515008127575258e-07,
+          "grad_norm": 15.128329277038574,
+          "learning_rate": 3.3333333333333335e-05,
+          "loss": 1.7459111213684082,
+          "num_input_tokens_seen": 26490,
+          "peak_memory_allocated_gib": 18.11650514602661,
+          "samples_seen": 38.0,
+          "samples_seen_session": 38.0,
+          "step": 3,
+          "step_time_s": 0.4630572199821472,
+          "tflops_per_gpu": 138.12043238281618,
+          "total_flos": 203144445296640.0,
+          "train_runtime": 47.9527,
+          "train_tokens_per_second": 552.419
+        },
+        {
+          "epoch": 1.1353344170100343e-06,
+          "grad_norm": 11.6906099319458,
+          "learning_rate": 5e-05,
+          "loss": 1.70157790184021,
+          "num_input_tokens_seen": 35142,
+          "peak_memory_allocated_gib": 17.985793113708496,
+          "samples_seen": 52.0,
+          "samples_seen_session": 52.0,
+          "step": 4,
+          "step_time_s": 0.4566270373761654,
+          "tflops_per_gpu": 138.90933971855654,
+          "total_flos": 267331519381504.0,
+          "train_runtime": 48.4092,
+          "train_tokens_per_second": 725.936
+        }
+      ],
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/n2b-ndist-tower-sig-lm/0.6b/s42/cosine-smoke/checkpoint-4",
+      "checkpoint_files": {
+        "chat_template.jinja": {
+          "bytes": 4168,
+          "mtime_ns": 1792200626629743000
+        },
+        "checkpoint_complete.json": {
+          "bytes": 35,
+          "mtime_ns": 1792200627844515000
+        },
+        "config.json": {
+          "bytes": 15256,
+          "mtime_ns": 1792200611237619000
+        },
+        "energon_state_rank0.pt": {
+          "bytes": 939381,
+          "mtime_ns": 1792200627770819000
+        },
+        "generation_config.json": {
+          "bytes": 214,
+          "mtime_ns": 1792200611279505000
+        },
+        "model.safetensors": {
+          "bytes": 4867604360,
+          "mtime_ns": 1792200626083072000
+        },
+        "optimizer.pt": {
+          "bytes": 17847075,
+          "mtime_ns": 1792200627333653000
+        },
+        "processor_config.json": {
+          "bytes": 422,
+          "mtime_ns": 1792200627056502000
+        },
+        "rng_state.pth": {
+          "bytes": 14645,
+          "mtime_ns": 1792200627638877000
+        },
+        "scheduler.pt": {
+          "bytes": 1465,
+          "mtime_ns": 1792200627606238000
+        },
+        "tokenizer.json": {
+          "bytes": 11422650,
+          "mtime_ns": 1792200626871315000
+        },
+        "tokenizer_config.json": {
+          "bytes": 754,
+          "mtime_ns": 1792200626707885000
+        },
+        "trainer_state.json": {
+          "bytes": 2833,
+          "mtime_ns": 1792200627674270000
+        },
+        "training_args.bin": {
+          "bytes": 6929,
+          "mtime_ns": 1792200627088241000
+        }
+      },
+      "checkpoint_model_sha256": "e76713edf9602bdf1e78a1a0fca627bde9edad95ba11ebc54ed55bcddc8f5c9b",
+      "model_hash_source": "original worker full-byte hash corroborated by original evaluation checkpoint-sha256.txt; no login model rehash",
+      "full_state_presence_verified": true,
+      "full_state_bytes_hashed": false,
+      "coco_rows": 4,
+      "caption_count": 4,
+      "judge_pending": true,
+      "formal_allowed": false
+    }
+  },
+  "source_head": "091441738e61470927f68e2e4891f2a6fe5d3429",
+  "source_core_clean": true,
+  "at": "2026-10-17T01:35:27.526662+00:00",
+  "status": "passed",
+  "archive_at": "2026-10-17T01:35:24.247540+00:00",
+  "repeated_training": 0,
+  "repeated_gpu_evaluation": 0,
+  "judge_submissions": 0
+}

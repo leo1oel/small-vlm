@@ -1,0 +1,166 @@
+{
+  "at": "2026-10-20T18:03:04.725953+00:00",
+  "status": "passed",
+  "phase": "final",
+  "collected_files_checked": 497,
+  "retained_originals_checked": 48,
+  "judge_passes": 15,
+  "zero_failed_judge_images": true,
+  "approved_core_unchanged": true,
+  "experiment_bytes_before_this_receipt": 15281059,
+  "returned_checkpoint_files": 235,
+  "returned_checkpoint_bytes": 223658749248,
+  "azure_original_gpu_model_matches": [
+    {
+      "arm": "n-none",
+      "checkpoint": "checkpoint-1000",
+      "model_sha256": "f4a761100f5b35fb4d9707f4144470183c19706ad7f4020ecc8c51fd20cae97f",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-none",
+      "checkpoint": "checkpoint-10000",
+      "model_sha256": "ad1635d5fcc60d09668a09c43cf0b683ac1ae48f16fb75efad7840a61f98b323",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-none",
+      "checkpoint": "checkpoint-22667",
+      "model_sha256": "486afcfbb652562376c04facdf7dfa1fe9c212cc5a5a4529c25651f2be711e49",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-none",
+      "checkpoint": "checkpoint-2500",
+      "model_sha256": "717035a2cf3b0199f4ac15d5440cc0570220682ff6cebfac1f2576224f071a0c",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-none",
+      "checkpoint": "checkpoint-5000",
+      "model_sha256": "5fb869d4f5f20bbc5f3f782afc10480479578b09682043c2061a2206f00b8f81",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-dist",
+      "checkpoint": "checkpoint-1000",
+      "model_sha256": "081bf1c4285ba16c29d22e0ee7dbee9b4be962f75980eecd95aa64ceb2516895",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-dist",
+      "checkpoint": "checkpoint-10000",
+      "model_sha256": "3543db1476262bea99c7171757a9b51deed9d4553853de81bdc4afae45f72f4e",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-dist",
+      "checkpoint": "checkpoint-22667",
+      "model_sha256": "46a1e30180445d692c7d9a58657974e21d7c1c86915b0813bb232a6c988f60ac",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-dist",
+      "checkpoint": "checkpoint-2500",
+      "model_sha256": "76cd855785d917c0948ba7a9a86ef3446714102e4fcd119561fd0d7afb6af84b",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "n-dist",
+      "checkpoint": "checkpoint-5000",
+      "model_sha256": "275f91e8dd84049053cb70dc23177021d785bb3c0e06c5a0691f7e26ff721929",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-none",
+      "checkpoint": "checkpoint-1000",
+      "model_sha256": "e0075aae46eddfb09f50a1f2b641d138aa1765847aac7630d4b3607fd2f612d5",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-none",
+      "checkpoint": "checkpoint-10000",
+      "model_sha256": "dd0a7015f2e5a73b2435f162e0e4d814999e30bc6d0b8f211d35145a15d181a7",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-none",
+      "checkpoint": "checkpoint-22667",
+      "model_sha256": "e247fc6bd8697047121e818425f674ded682eb00ac7685a1ba19941ec1eb4ac2",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-none",
+      "checkpoint": "checkpoint-2500",
+      "model_sha256": "d88f7dd7d921e66d4d2084c8bd561d4e16f93d2756a62eb89cc063710b09997a",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-none",
+      "checkpoint": "checkpoint-5000",
+      "model_sha256": "4671e2524d9ee81b644cc7a2186c7d8bd31a5b03a41e4b8ac757c3bdb2679ada",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-dist",
+      "checkpoint": "checkpoint-1000",
+      "model_sha256": "fb11e2dc045f729e88672dffd2418f9fc12ff6785383da1f798335b13b639938",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-dist",
+      "checkpoint": "checkpoint-10000",
+      "model_sha256": "d56e27e979f7fd69a6c1c87223ede24d537260353c007993a81c761035dcbd61",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-dist",
+      "checkpoint": "checkpoint-22667",
+      "model_sha256": "64b39b0aae55520e05fd4557accc4851cdfe928d12745f80365c66219533ebc9",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-dist",
+      "checkpoint": "checkpoint-2500",
+      "model_sha256": "059f3497ff64894a6251126fc1392e21638c1ea798322d094d4912fa01a571a8",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-dist",
+      "checkpoint": "checkpoint-5000",
+      "model_sha256": "662ecd61e3504eaf818a4491ab4204a3803d938cd4deb2d965f48162f3eed6b5",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-sig",
+      "checkpoint": "checkpoint-1000",
+      "model_sha256": "7a4f1409a42f6cb0ee2aef1c90f63cea74966aaf749c1131e9982f492b118ac1",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-sig",
+      "checkpoint": "checkpoint-10000",
+      "model_sha256": "a8d4676f194912bd65c190874fb1337ffe57a11a312cec6e2dabdf884ee0e47b",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-sig",
+      "checkpoint": "checkpoint-22667",
+      "model_sha256": "742e56eaa79e271bee4b81d03e0020da515aebb8f815b9ae4bf8ae2a11b4962b",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-sig",
+      "checkpoint": "checkpoint-2500",
+      "model_sha256": "2a24a5bcc6daebd1419907050e8c3ca02ce20b75193f9838677ad0a60d4bc2f7",
+      "azure_matches_original_gpu_eval_model": true
+    },
+    {
+      "arm": "x-sig",
+      "checkpoint": "checkpoint-5000",
+      "model_sha256": "218ca12b7b9532ca711c8afc93391dea18b6db818fac57ec8fae7cf3f0f06341",
+      "azure_matches_original_gpu_eval_model": true
+    }
+  ],
+  "figures_visually_checked": true
+}

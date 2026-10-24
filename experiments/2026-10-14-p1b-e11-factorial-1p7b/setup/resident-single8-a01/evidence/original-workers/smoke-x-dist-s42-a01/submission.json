@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T06:50:44.896136+00:00",
+  "name": "smoke-x-dist-s42-a01",
+  "job_id": "5867e1baf6fb4d50",
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "kind": "smoke",
+  "gpus": 8,
+  "manifest_sha256": "247fbc254a20e69c5e8445b23f051dc51996ee7e93f04a9e617518b6c415dec9",
+  "config_sha256": "49699392b5e4e7886fd3027faf18ecdf6a45fba634a9aa80252b146975eb844a",
+  "exit_code": 0
+}

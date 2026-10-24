@@ -1,0 +1,8 @@
+{
+  "master_weights": "fp32 parameters",
+  "trainable_elements_by_dtype": {
+    "torch.float32": 2230272
+  },
+  "promoted_elements": 0,
+  "compute": "bf16 autocast"
+}

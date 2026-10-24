@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "eval": {
+    "coco_rows": 4,
+    "caption_count": 4,
+    "coco_aggregate": {
+      "n_pairs": 4,
+      "n_tokens": 55,
+      "conditions": [
+        "correct",
+        "shuffled",
+        "blank"
+      ],
+      "token_weighted_nll": [
+        4.447877779873934,
+        4.718394192782315,
+        5.558985623446378
+      ],
+      "token_weighted_gaps_shuffle_blank": [
+        0.270516412908381,
+        1.1111078435724435
+      ],
+      "paired_image_bootstrap_token_weighted_gap_95ci": [
+        [
+          0.00019059357819717349,
+          0.5862511952718101
+        ],
+        [
+          0.7090490004595589,
+          1.4152999151320689
+        ]
+      ],
+      "image_weighted_nll": [
+        4.45693609714508,
+        4.711488628387451,
+        5.5328138669331866
+      ],
+      "image_weighted_gaps_shuffle_blank": [
+        0.25455253124237043,
+        1.0758777697881063
+      ],
+      "paired_image_bootstrap_gap_95ci": [
+        [
+          0.00818341573079362,
+          0.5546179215113316
+        ],
+        [
+          0.6805619239807115,
+          1.401667396227519
+        ]
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261002,
+      "caption_token_weighted_nll": [
+        4.163708939271815,
+        4.418209375119677,
+        5.374235143848494
+      ],
+      "caption_token_weighted_gaps_shuffle_blank": [
+        0.25450043584786197,
+        1.210526204576679
+      ],
+      "paired_image_bootstrap_caption_token_gap_95ci": [
+        [
+          0.02001007080078132,
+          0.5440137216023038
+        ],
+        [
+          0.851393577900339,
+          1.4563040240057576
+        ]
+      ],
+      "mean_eos_nll": [
+        8.071030497550964,
+        8.545750617980957,
+        7.914554238319397
+      ]
+    }
+  },
+  "judge_pending": true,
+  "formal_allowed": false,
+  "output_sha256": {
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/capeval-captions.json": "7e157f6122649aa65f2edfa6425d528261108755b0bfcf4da1a8ae8d197d9125",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/capeval-captions.metadata.json": "43ca4d7c64ec6abc6cace2047a175b67f5a1435a1fb959dbfbe7cfac81a48354",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/capeval-captions.provenance.json": "fa2005cfd2f132ee7a1860d15e5b0e9b3314658d239fe576782fe9a5f80f9c91",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring-launch-smoke-a01/eval/n2b-s42/coco1000.json": "104c323fb8908f876197e95d771d1adddb744d1348a6543310cfbc7dbbcf9c13"
+  }
+}

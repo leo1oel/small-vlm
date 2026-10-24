@@ -1,0 +1,125 @@
+{
+  "all_numeric_values_finite": true,
+  "all_raw_and_collected_bytes_verified": true,
+  "at": "2026-10-20T14:41:34.833216+00:00",
+  "caption_sets_complete": 5,
+  "gpu_units_complete": 30,
+  "judge_passes_complete": 15,
+  "milestones_complete": 20,
+  "new_collections": [
+    {
+      "arm": "x-dist-s42-1000",
+      "files": 9,
+      "kind": "milestone",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/gpu/x-dist-s42-1000-milestone-a02"
+    },
+    {
+      "arm": "x-dist-s42-10000",
+      "files": 9,
+      "kind": "milestone",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/gpu/x-dist-s42-10000-milestone-a02"
+    },
+    {
+      "arm": "x-dist-s42",
+      "files": 8,
+      "kind": "captions",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/gpu/x-dist-s42-22667-captions-a02"
+    },
+    {
+      "arm": "x-dist-s42",
+      "files": 15,
+      "kind": "scores",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/gpu/x-dist-s42-22667-scores-a02"
+    },
+    {
+      "arm": "x-dist-s42-2500",
+      "files": 9,
+      "kind": "milestone",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/gpu/x-dist-s42-2500-milestone-a02"
+    },
+    {
+      "arm": "x-dist-s42-5000",
+      "files": 9,
+      "kind": "milestone",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/gpu/x-dist-s42-5000-milestone-a02"
+    },
+    {
+      "arm": "n-none-s42",
+      "files": 30,
+      "kind": "judge",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/judge/n-none"
+    },
+    {
+      "arm": "n-none-s42",
+      "files": 11,
+      "kind": "train",
+      "retained_files": 2,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/train/n-none"
+    },
+    {
+      "arm": "n-dist-s42",
+      "files": 30,
+      "kind": "judge",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/judge/n-dist"
+    },
+    {
+      "arm": "n-dist-s42",
+      "files": 11,
+      "kind": "train",
+      "retained_files": 2,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/train/n-dist"
+    },
+    {
+      "arm": "x-none-s42",
+      "files": 30,
+      "kind": "judge",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/judge/x-none"
+    },
+    {
+      "arm": "x-none-s42",
+      "files": 10,
+      "kind": "train",
+      "retained_files": 2,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/train/x-none"
+    },
+    {
+      "arm": "x-dist-s42",
+      "files": 30,
+      "kind": "judge",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/judge/x-dist"
+    },
+    {
+      "arm": "x-dist-s42",
+      "files": 10,
+      "kind": "train",
+      "retained_files": 2,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/train/x-dist"
+    },
+    {
+      "arm": "x-sig-s42",
+      "files": 30,
+      "kind": "judge",
+      "retained_files": 0,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/judge/x-sig"
+    },
+    {
+      "arm": "x-sig-s42",
+      "files": 10,
+      "kind": "train",
+      "retained_files": 2,
+      "source": "/tmp/small-vlm-pr73-closeout-originals-20261020/train/x-sig"
+    }
+  ],
+  "no_new_gpu_or_judge_calls": true,
+  "status": "passed"
+}

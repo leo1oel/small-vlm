@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-17T01:08:25.985575+00:00",
+  "script": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-smoke-gpu-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/submit-smoke-gpu-a01.py",
+  "sha256": "d971a9e224cf5db1a00d0327a1666ba289a5a9dcdcfb189e3944f6a882984af9",
+  "head": "091441738e61470927f68e2e4891f2a6fe5d3429",
+  "read_only_prevalidation": "passed",
+  "pid": 889551,
+  "external_marker_sha256": "684b4e3adadce685ac5e47accccd584bdd41bbe403421584d3db3c07724808db"
+}

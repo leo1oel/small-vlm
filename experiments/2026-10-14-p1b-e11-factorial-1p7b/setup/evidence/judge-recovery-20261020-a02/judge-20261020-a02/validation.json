@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-20T10:48:16.081935+00:00",
+  "status": "passed",
+  "cpu_fixtures": 3,
+  "offline_images": 1200,
+  "api_calls": 0,
+  "ast": "passed",
+  "approved_source_unchanged": true
+}

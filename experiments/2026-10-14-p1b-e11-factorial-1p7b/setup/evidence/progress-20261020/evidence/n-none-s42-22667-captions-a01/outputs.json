@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-20T08:34:03.254310+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/n-none/1.7b/s42/cosine/checkpoint-22667",
+  "kind": "captions",
+  "outputs": [
+    {
+      "bytes": 246,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/captions/capeval-caption-stats.json",
+      "sha256": "0ce5f02e97b64f901718be7d4b95bf52c3072b44cdaaf71c82d5febc5efe5740"
+    },
+    {
+      "bytes": 929688,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/captions/capeval-captions.json",
+      "sha256": "6ff65937f36efa1bdf9c8a88f1e49ced39061a9c38458b138bd6a2160ec07350"
+    },
+    {
+      "bytes": 1281,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/captions/capeval-captions.metadata.json",
+      "sha256": "a99f030092c0ff09ab34172fbe1304bdc8506a6fcca8b537577551521604183c"
+    },
+    {
+      "bytes": 959,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/captions/capeval-captions.provenance.json",
+      "sha256": "3fdde75538fc223e37742147a159c3f809589b293d7af10add57bbd6e69e78b6"
+    },
+    {
+      "bytes": 1082,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/captions/checkpoint-sha256.txt",
+      "sha256": "62c313731fbc94eb2ebc9dfd535f5608f4c568e0d8fb701d924b912ce058e5ff"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/captions/env-freeze-d2f1bcf3b7c47eea.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/captions/env-torch-d2f1bcf3b7c47eea.txt",
+      "sha256": "4ddaac9915e93307de1e1ee44a0082a4ff45ca0ce01c373da1c6d773705cd433"
+    },
+    {
+      "bytes": 39,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/n-none-s42/captions/timings-captions.tsv",
+      "sha256": "b58503f41b69a9c8c5d0a60ad07ec230507c69bdc544765ac4b304b27d7f1510"
+    }
+  ],
+  "status": "passed",
+  "step": 22667
+}

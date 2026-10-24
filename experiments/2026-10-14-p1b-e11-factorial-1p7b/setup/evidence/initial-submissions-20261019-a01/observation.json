@@ -1,0 +1,114 @@
+{
+  "at": "2026-10-19T06:51:53.764626+00:00",
+  "experiment": "2026-10-14-p1b-e11-factorial-1p7b",
+  "jobs": [
+    {
+      "submission": {
+        "at": "2026-10-19T06:50:37.455611+00:00",
+        "name": "smoke-n-dist-s42-a01",
+        "job_id": "9704e07c25721d4c",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "kind": "smoke",
+        "gpus": 8,
+        "manifest_sha256": "dc2c8f20050d2dcf1d928b99bdf0f98cd6af8af7e28248e89dae8091b6d6234a",
+        "config_sha256": "47e07f1558e9230c7bce28002ec954826736519eb735fd63928c607787260fd3",
+        "exit_code": 0
+      },
+      "files": {},
+      "native_exit": 0,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303792776"
+      }
+    },
+    {
+      "submission": {
+        "at": "2026-10-19T06:50:33.633685+00:00",
+        "name": "smoke-n-none-s42-a01",
+        "job_id": "0c033f36a4d07e85",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "kind": "smoke",
+        "gpus": 8,
+        "manifest_sha256": "6586682c5e39d7f689aa9557651e02e4d43deab8063c3c6e1cfddb76a037b84b",
+        "config_sha256": "ef33e8f836003b1b7b93730c557fc02d90e6d521f06ef71dff31bedd9fca52e1",
+        "exit_code": 0
+      },
+      "files": {},
+      "native_exit": 0,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303792773"
+      }
+    },
+    {
+      "submission": {
+        "at": "2026-10-19T06:50:44.896136+00:00",
+        "name": "smoke-x-dist-s42-a01",
+        "job_id": "5867e1baf6fb4d50",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "kind": "smoke",
+        "gpus": 8,
+        "manifest_sha256": "247fbc254a20e69c5e8445b23f051dc51996ee7e93f04a9e617518b6c415dec9",
+        "config_sha256": "49699392b5e4e7886fd3027faf18ecdf6a45fba634a9aa80252b146975eb844a",
+        "exit_code": 0
+      },
+      "files": {},
+      "native_exit": 0,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303792780"
+      }
+    },
+    {
+      "submission": {
+        "at": "2026-10-19T06:50:41.145820+00:00",
+        "name": "smoke-x-none-s42-a01",
+        "job_id": "7e46876e9d9f930e",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "kind": "smoke",
+        "gpus": 8,
+        "manifest_sha256": "7dd15ed00015dc6b8fadc0e2bdf1da12f8777b3765a914e1da47215d751325e1",
+        "config_sha256": "d9ae519c6b6e5a2e7891add838a0fd952560b93231e2a83f936165e971adecba",
+        "exit_code": 0
+      },
+      "files": {},
+      "native_exit": 0,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303792778"
+      }
+    },
+    {
+      "submission": {
+        "at": "2026-10-19T06:50:48.608448+00:00",
+        "name": "smoke-x-sig-s42-a01",
+        "job_id": "7960df3fce1ed2ed",
+        "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+        "kind": "smoke",
+        "gpus": 8,
+        "manifest_sha256": "6b4c5f78ca5a9c948836548e88988c1cebc7a3cb0e352b65052c401e287f1167",
+        "config_sha256": "d0c357ca2dfe0fd4e295ef1b18a8c5820e633cff0f96043d190302a3dbad2dfd",
+        "exit_code": 0
+      },
+      "files": {},
+      "native_exit": 0,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303792781"
+      }
+    }
+  ],
+  "inputs": {
+    "at": "2026-10-19T06:45:33.309710+00:00",
+    "pr": 73,
+    "azure_exit": 0,
+    "status": "passed",
+    "phase": "completed",
+    "exit_code": 0
+  }
+}

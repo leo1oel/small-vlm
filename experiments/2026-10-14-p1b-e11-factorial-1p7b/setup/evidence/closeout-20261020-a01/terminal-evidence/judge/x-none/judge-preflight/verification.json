@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-20T11:01:35.484483+00:00",
+  "status": "passed",
+  "images": 300,
+  "items": 14965,
+  "api_calls": 0,
+  "gpu_computation": false,
+  "captions_sha256": "a7b4a90747a648070e4720355bef53a3742bccd0b14c1ae032ba6d57a4c5d22a",
+  "prepared_sha256": "77e1c8214a8619c98a34109be5c203ab1829cbb3ab1d9b30955a19ac1f08cb04"
+}

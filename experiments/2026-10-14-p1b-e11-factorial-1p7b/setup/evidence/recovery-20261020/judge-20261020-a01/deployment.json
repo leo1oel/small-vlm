@@ -1,0 +1,41 @@
+{
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/judge-20261020-a01",
+  "files": [
+    {
+      "name": "judge_worker.py",
+      "sha256": "11c4932917d6ecf8515ce634de24f4ce18158dab31c10d1f02a05ad800274ffa"
+    },
+    {
+      "name": "stage_cache.py",
+      "sha256": "8fd660f4e4eb0699b7a4f57b9e8a2d47f002cffdbc67c2e7a74902e83233ed02"
+    },
+    {
+      "name": "sitecustomize.py",
+      "sha256": "71e67fd15f09de4d73432e3f0052fcd54f82c364052364d492537caf148d7ab7"
+    },
+    {
+      "name": "submit_helper.py",
+      "sha256": "7b8dd461b310b4dae0554f3cd9a8581e84bc8ae475f93abe62ac52177aaef7c4"
+    },
+    {
+      "name": "runtime_stage_a01.py",
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "ranged_copy.py",
+      "sha256": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816"
+    },
+    {
+      "name": "dispatch_judges.py",
+      "sha256": "e24fcf5cc57ba0834724c8662a16a243301a947d508596b4b54f0912bc97ee03"
+    },
+    {
+      "name": "validation.json",
+      "sha256": "af897dedec62350febc6bc1e90838e2b3d9392e67a0f00a2a59af3c682c7ed0d"
+    },
+    {
+      "name": "pins.json",
+      "sha256": "691a827f531d97956c86ba701e1bd0adf9cedbb04d6c504df1d1592069ee63b1"
+    }
+  ]
+}

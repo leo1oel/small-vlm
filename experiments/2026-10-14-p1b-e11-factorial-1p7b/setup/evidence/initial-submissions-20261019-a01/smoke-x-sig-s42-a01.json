@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T06:50:48.608448+00:00",
+  "name": "smoke-x-sig-s42-a01",
+  "job_id": "7960df3fce1ed2ed",
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "kind": "smoke",
+  "gpus": 8,
+  "manifest_sha256": "6b4c5f78ca5a9c948836548e88988c1cebc7a3cb0e352b65052c401e287f1167",
+  "config_sha256": "d0c357ca2dfe0fd4e295ef1b18a8c5820e633cff0f96043d190302a3dbad2dfd",
+  "exit_code": 0
+}

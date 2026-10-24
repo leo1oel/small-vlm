@@ -176,6 +176,31 @@ A new conversation template that unmasks structural tokens must extend this skip
 With `trainer.flex_attention`, the `image_encoder` install also stashes `_xmodal_block_mask`, a block-sparse form of the same dense mask; `sdpa_xmodal_forward` uses it only in training and only while its `dense` field is the layer's live `_xmodal_mask`, so any code that swaps the override falls back to SDPA instead of attending with a stale mask.
 Pinned by `tests/test_xmodal_mask.py`.
 
+## Learned image read depth and image self-retention (SMA-56)
+
+`model.read_depth_mix` runs an image-only pass first (`run_image_only_backbone`, shared with `shared_image_preparation` and N4's precomputed sources), and each text layer then reads image K/V made by its own input norm and visual K/V from a softmax mix of the per-depth RMS-normalized rows.
+The caption pass still carries the image rows; their attention reads the mixed K/V, so a forward hook on every decoder layer overwrites their outputs with the image-only pass's next depth, and everything downstream (final rows, retention, probes) sees the image stream.
+The image-only pass equals native's image rows only when the caption pass applies the `image_encoder` mask, which needs `sdpa_xmodal`: under plain `sdpa` the `_xmodal_mask` override is ignored, image rows attend causally, and one-hot native weights no longer reproduce native reading.
+`load_model` therefore rejects read depth without `sdpa_xmodal`, the `image_encoder` mask, the shared input norm, or with gradient checkpointing.
+The depth logits are their own optimizer group (`read_depth_mixer`, own LR from `model.read_depth_mix.lr`, no decay), and `VLMTrainer` writes the weights to `read_depth_weights.json` in every checkpoint.
+`model.image_self_retention` snapshots the image path's parameters in `train.py` after the model is built and before the trainer loads resumed weights, as a plain attribute that is absent from the state dict and the optimizer; the snapshot moves to the live parameters' device on first use, because the trainer moves only registered parameters.
+Pinned by `tests/test_read_depth_self_retention.py`.
+
+## Routed X-dist and shared-weight self-distillation (Arm R and Arm S)
+
+`model.image_depth_router` (Arm R) hooks every decoder layer of a plain causal reader (X-dist's LM: no visual experts, `cross_modal_mask.mode=none`, plain `sdpa`).
+`forward` names the image rows (`ImageDepthRouter.begin`), the pre-hook scores them and ANDs the routed-out image keys out of that layer's attention mask (rebuilding the causal mask when SDPA elided it, and keeping each skipped row's own diagonal so no query row is empty), and the output hook gives kept rows `input + gate * update` and skipped rows their input.
+The keep decision is `gate > 0.5` in training and at inference alike; only kept rows get a caption gradient on their gate, and the penalty `penalty_weight * mean(gate)` reads the gates the forward kept.
+Generation stashes the prompt's image rows (`_image_router_gen_rows`), the prefill keeps each layer's key mask, and cached decode steps extend it with visible text keys, so the KV cache never exposes a routed-out row; `generate` clears the router at the end.
+Training masks rows rather than gathering them, so it saves no compute or memory; the prefill FLOPs and image KV come from the recorded keep fractions (`ImageDepthRouter.summary`, written by `paper_heldout_score.py`).
+`run_prepared_backbone` names the rows too, so every scorer built on it routes like `forward`.
+
+`model.self_distill` (Arm S) adds a second pass to the chunked training loss of an N-dist model and no parameters.
+Under the `image_encoder` mask the single pass's image rows never see the text, so its final-norm image rows are the image-only pass; `self_distill_two_pass_embeds` rescales them to their stem RMS and splices them in, and `plain_reader_pass` clears the per-layer cross-modal masks, the visual-expert routing mask and the mixed MRoPE positions, so the second pass is a plain causal pass on the text weights over the base mask.
+Both passes train on caption CE; the KL teacher is the second pass detached, so the KL reaches only the single pass, while the second pass's CE reaches the image stream through the spliced rows.
+Inference and generation run the single pass; `model.config.self_distill_eval_path = "two_pass"` (an eval-time attribute, never saved) makes `forward` and `run_prepared_backbone` score the two-pass path instead (`paper_heldout_score.py --self-distill-path two_pass`).
+Pinned by `tests/test_route_selfdistill.py`.
+
 ## Self-describing checkpoint fields
 
 Inference rebuilds prompts and masks from the saved `config.json`, so any field that records how the model was trained must be correct on both the fresh-build and reload paths of `load_model`.

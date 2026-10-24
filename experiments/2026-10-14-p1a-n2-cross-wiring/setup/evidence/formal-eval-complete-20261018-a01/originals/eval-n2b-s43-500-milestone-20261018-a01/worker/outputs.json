@@ -1,0 +1,30 @@
+{
+  "files": {
+    "checkpoint-sha256.txt": {
+      "bytes": 1152,
+      "sha256": "655971a462f1f7009337683cd340e5a00813252c69d47e4448f91bcac4be5c00"
+    },
+    "env-freeze-dd882f86aa98c6bb.txt": {
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    "env-torch-dd882f86aa98c6bb.txt": {
+      "bytes": 206,
+      "sha256": "42f88fbf98c0d553803b0e48388bbba96ee20f0afc7044f04a22c21bab5fafe3"
+    },
+    "recap256.header.json": {
+      "bytes": 470,
+      "sha256": "6bc56ae9c910ff0d080030ace2455718e33225d895716024563c9fc30d0843d2"
+    },
+    "recap256.jsonl": {
+      "bytes": 81337,
+      "sha256": "c73e28022601b4399a74207b426e308d9c611bc8fd72898cc97a4ab05ef6e292"
+    },
+    "timings-milestone.tsv": {
+      "bytes": 13,
+      "sha256": "063fc819a40c0acabbd94bc891d5828c2300ea8f285d278131c37f95473d2ced"
+    }
+  },
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-n2-cross-wiring/eval/n2b-s43-500/scores",
+  "status": "passed"
+}

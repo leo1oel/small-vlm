@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-20T07:35:26.534314+00:00",
+  "checkpoint_model_sha256": "fb11e2dc045f729e88672dffd2418f9fc12ff6785383da1f798335b13b639938",
+  "local_caches": {
+    "basic": "/tmp/small-vlm-eval-cache-v1/20f43b549d56b324255ba52ed12068ea9b9cb63b8e72f1f979dd849e0f56f96e",
+    "checkpoint": "/tmp/small-vlm-eval-cache-v1/78851e4da9148e92538b9712d7fabb467436aa232428b65cd9dfb11414e3b35c",
+    "hf": "/tmp/small-vlm-eval-cache-v1/5f11a1f45689b64308c2399f01cf110c2cbf833ab372766834a61d0cce226c90",
+    "imagenet": "/tmp/small-vlm-eval-cache-v1/ecfc63894f51d6a6340e88a3fb1e676f1451ba75b5dfb506242965b4fbdf7146"
+  },
+  "manifests": {
+    "basic": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/basic.json",
+      "sha256": "20f43b549d56b324255ba52ed12068ea9b9cb63b8e72f1f979dd849e0f56f96e"
+    },
+    "checkpoint": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/checkpoint-x-dist-1000.json",
+      "sha256": "78851e4da9148e92538b9712d7fabb467436aa232428b65cd9dfb11414e3b35c"
+    },
+    "hf": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/hf.json",
+      "sha256": "5f11a1f45689b64308c2399f01cf110c2cbf833ab372766834a61d0cce226c90"
+    },
+    "imagenet": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/manifests/imagenet.json",
+      "sha256": "ecfc63894f51d6a6340e88a3fb1e676f1451ba75b5dfb506242965b4fbdf7146"
+    }
+  },
+  "source_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/x-dist/1.7b/s42/cosine/checkpoint-1000",
+  "step": 1000,
+  "worker_checkpoint": "/tmp/small-vlm-eval-cache-v1/78851e4da9148e92538b9712d7fabb467436aa232428b65cd9dfb11414e3b35c"
+}

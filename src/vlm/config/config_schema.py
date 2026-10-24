@@ -1226,6 +1226,99 @@ class SourceRoutedAttentionConfig:
 
 
 @dataclass
+class ReadDepthMixConfig:
+    """Learned text-to-image read depth inside one native backbone (SMA-56 idea 1).
+
+    An image-only pass through the same stack first yields the image rows at all
+    ``num_layers + 1`` depths. Text layer l then reads image keys and values made
+    by its own input norm and visual K/V projections from a softmax-weighted mix
+    of the per-depth RMS-normalized rows, with one static weight vector per layer
+    for K and one for V. The main pass keeps image rows equal to the image-only
+    pass, so a one-hot weight on the native depth reproduces native reading.
+    """
+
+    enabled: bool = False
+    # Separate depth weights for K and V; false shares one vector per layer.
+    separate_kv: bool = True
+    # Logit bias on the start depth, divided by ``temperature`` in the softmax.
+    init_bias: float = 3.0
+    temperature: float = 0.6
+    # Start depth: native (layer l reads depth l-1) or final (every layer reads
+    # the last depth, the encoder reading).
+    init_depth: str = "native"
+    # Per-depth normalization before mixing; rms is parameter-free.
+    depth_norm: str = "rms"
+    # Peak LR of the depth logits (same warmup and schedule shape, no decay).
+    lr: float = 1e-3
+    # Mix detached image rows: weights learn, caption gradient does not reach
+    # the image stream through the cross-depth read.
+    stop_gradient: bool = False
+    # One weight vector per layer; per-head weights are not implemented.
+    granularity: str = "layer"
+
+
+@dataclass
+class ImageSelfRetentionConfig:
+    """Hold final-layer image rows to the frozen step-0 model's (SMA-56 idea 2).
+
+    The target is the training run's own model at step 0, rebuilt with the run
+    (never from resumed weights) and kept outside the state dict and optimizer.
+    The loss form is retention's: smooth-L1 amplitude plus cosine direction on
+    the final-norm image rows, added to caption CE with ``weight``.
+    """
+
+    enabled: bool = False
+    target: str = "step0"
+    layer: str = "final"
+    weight: float = 1.0
+    amplitude_weight: float = 1.0
+    direction_weight: float = 1.0
+    smooth_l1_beta: float = 0.001
+
+
+@dataclass
+class ImageDepthRouterConfig:
+    """Learned per-layer routing of image rows in the LM pass (X-dist, Arm R).
+
+    At every decoder layer a linear sigmoid router scores each image row from its
+    RMS-normalized residual. A row with gate above 0.5 is processed and its layer
+    update scaled by the gate (Mixture-of-Depths); any other row carries its
+    residual unchanged and is removed from that layer's keys and values, so it
+    costs neither compute nor KV cache there. Text rows are never routed. The loss
+    adds ``penalty_weight * mean(gate)`` over image rows and layers, ramped from 0
+    at ``penalty_start`` to full at ``penalty_start + penalty_ramp`` (fractions of
+    the schedule's steps).
+    """
+
+    enabled: bool = False
+    # Router bias at step 0; sigmoid(3) = 0.95 keeps every row.
+    init_bias: float = 3.0
+    # Price of keeping every image row at every layer, in caption nats per token.
+    penalty_weight: float = 0.03
+    penalty_start: float = 0.03
+    penalty_ramp: float = 0.07
+
+
+@dataclass
+class SelfDistillConfig:
+    """Shared-weight two-pass self-distillation of a native model (Arm S).
+
+    Each sample runs the native single pass and a two-pass path with the same
+    weights: the single pass's final image rows (the image-only pass, since the
+    image_encoder mask keeps image rows on their own image) are scaled back to
+    their stem RMS and enter a second pass with the text as plain causal tokens
+    on the text weights, as X-dist's reader reads its tower. Both paths train on
+    caption CE; the single pass also matches the two-pass caption-token
+    distribution with ``kl_weight * KL(two-pass || single)``, the teacher detached.
+    Inference uses the single pass only.
+    """
+
+    enabled: bool = False
+    two_pass_ce_weight: float = 1.0
+    kl_weight: float = 1.0
+
+
+@dataclass
 class GlobalLoraConfig:
     """Ordinary modality-agnostic LoRA on the shared decoder projections.
 
@@ -1335,6 +1428,10 @@ class ModelConfig:
     source_routed_attention: SourceRoutedAttentionConfig = field(
         default_factory=SourceRoutedAttentionConfig
     )
+    read_depth_mix: ReadDepthMixConfig = field(default_factory=ReadDepthMixConfig)
+    image_self_retention: ImageSelfRetentionConfig = field(default_factory=ImageSelfRetentionConfig)
+    image_depth_router: ImageDepthRouterConfig = field(default_factory=ImageDepthRouterConfig)
+    self_distill: SelfDistillConfig = field(default_factory=SelfDistillConfig)
     global_lora: GlobalLoraConfig = field(default_factory=GlobalLoraConfig)
     # Audio port of the vision LoRA (nepacap F1): routed to the audio soft tokens.
     audio_lora: AudioLoraConfig = field(default_factory=AudioLoraConfig)
@@ -1379,6 +1476,33 @@ class ModelConfig:
 
 
 @dataclass
+class StreamSourceConfig:
+    # One image source of dataset.type "hf_stream_mix" (vlm.data.hf_stream_distill).
+    # Its share of every microbatch's image rows is weight / (sum of weights).
+    weight: float = 1.0
+    # Loader workers of this source per rank; a streaming worker holds one HTTP
+    # connection, and dataset.max_stream_connections_per_rank bounds their sum.
+    workers: int = 1
+    # Hugging Face dataset repository and the revision (commit sha) it is pinned to.
+    repo: str | None = None
+    revision: str | None = None
+    # Repository-relative globs of the files to read (all parquet or all tar).
+    data_files: list[str] = field(default_factory=list)
+    # Image column (parquet) or tar member extension (WebDataset).
+    image_key: str = "image"
+    # Images read per row: frames of a multi-frame image (a document TIFF) or items of
+    # a list-of-images column (the pages of a Docmatix document).
+    max_frames: int = 1
+    # Examples in the source's `datasets` shuffle buffer; null uses dataset.shuffle_buffer_size.
+    shuffle_buffer: int | None = None
+    # Directory holding any already-downloaded files with the repository's layout; those
+    # are read from disk and the rest streamed. With repo null, the files are all local.
+    local_dir: str | None = None
+    # Instead of a repository: the local ImageNet root, read map-style like dataset.type imagenet.
+    imagenet_root: str | None = None
+
+
+@dataclass
 class DatasetConfig:
     name: str = MISSING
     # type "json": local LLaVA-style json/jsonl/yaml-mixture (path + image_folder
@@ -1416,6 +1540,16 @@ class DatasetConfig:
     # keys are imagenet, dcvlm, and cc12m; values are local dataset roots. Every
     # configured source receives an equal share of actual decoded image rows.
     sources: dict[str, str] | None = None
+    # Image sources of type "hf_stream_mix": Hugging Face datasets streamed at pinned
+    # revisions and optionally the local ImageNet, mixed by weight (StreamSourceConfig).
+    stream_sources: dict[str, StreamSourceConfig] | None = None
+    # (horizontal, vertical) difference-hash pairs (.npy) of images Stage-1 must not see, from
+    # devtools/build_stage1_exclusion_hashes.py, and the file's sha256 the run checks.
+    exclusion_hashes: str | None = None
+    exclusion_hashes_sha256: str | None = None
+    # An image is excluded when both of its hashes are within this many bits of a listed pair.
+    exclusion_hamming_radius: int = 2
+    max_stream_connections_per_rank: int = 8
     # Alternate ImageNet-only and ordinary caption microbatches from step zero.
     # ImageNet rows per microbatch are fixed independently of caption batching.
     joint_imagenet_root: str | None = None
@@ -1767,6 +1901,12 @@ class TrainerConfig:
     # repeat_kv expansion. Requires attn_implementation=sdpa_xmodal; other
     # masks, eval and generation keep SDPA.
     flex_attention: bool = True
+    # Train a plain-SDPA language model (attn_implementation=sdpa, no
+    # cross-modal mask: the external-tower arms) with compiled FlexAttention on
+    # the block-sparse form of its padded causal mask instead of
+    # memory-efficient SDPA on the dense mask. Same edges; skips the future
+    # half of every row and padding. Eval, generation and towers keep SDPA.
+    flex_causal_attention: bool = True
     # >0: compute the chunked caption CE with a fused linear-CE that forms its
     # lm_head/input gradients chunk by chunk in forward (rows per chunk), so no
     # logits are retained or recomputed (replaces VLM_CHECKPOINT_CHUNKED_CE).
@@ -1783,6 +1923,21 @@ class TrainerConfig:
     # loss deviation from the baseline reached 0.084% against a 0.068%
     # old-vs-old noise ceiling, so it is not on by default.
     compile_decoder_layers: bool = False
+    # A separate ARM-E image tower (X-none/X-dist) runs only the visual sibling
+    # of each routed attention projection: every valid tower row is an image
+    # row, and its padding rows are never attended and are zeroed, so the frozen
+    # text projections only fed discarded rows. Identical valid rows, gradients
+    # and loss; no effect without such a tower.
+    tower_visual_rows_only: bool = True
+    # torch.compile each layer of a separate ARM-E image tower in place (dynamic
+    # shapes). The tower is bound by per-op host dispatch, which compiling
+    # removes; like compile_decoder_layers it fuses kernels, so its rounding
+    # differs from eager.
+    compile_tower_layers: bool = False
+    # Drop a NaFlex tower's suffix padding rows by slicing with counts read in
+    # one host transfer, instead of a boolean index per image whose forward and
+    # backward each synchronize with the host. Same values and gradients.
+    slice_image_padding: bool = False
     # DDP construction dials passed to the HF Trainer. None keeps the HF
     # default: find_unused_parameters=True unless gradient checkpointing, which
     # walks the autograd graph after every forward.

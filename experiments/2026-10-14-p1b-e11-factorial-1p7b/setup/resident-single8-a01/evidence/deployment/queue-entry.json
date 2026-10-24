@@ -1,0 +1,16 @@
+[
+ {
+  "group_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/context-for-vla/runs/small-vlm-one8-20261019-a01",
+  "rank": [
+   -1,
+   0,
+   0
+  ],
+  "names": [
+   "small-vlm-pr72-pr73-single8"
+  ],
+  "hold": true,
+  "reason": "Wait for two original probes and all native allocations to be terminal; no new allocations",
+  "gpu": 8
+ }
+]

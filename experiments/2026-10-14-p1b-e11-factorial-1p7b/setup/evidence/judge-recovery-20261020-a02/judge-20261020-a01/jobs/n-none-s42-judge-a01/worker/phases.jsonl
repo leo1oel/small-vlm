@@ -1,0 +1,5 @@
+{"at": "2026-10-20T10:37:45.357111+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-10-20T10:39:38.870410+00:00", "phase": "runtime", "event": "completed", "exit_code": 0}
+{"at": "2026-10-20T10:39:38.955544+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-10-20T10:39:41.036297+00:00", "phase": "worker-preflight", "event": "completed", "exit_code": 0}
+{"at": "2026-10-20T10:41:09.024975+00:00", "phase": "judge-three-passes", "event": "start"}

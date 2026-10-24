@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-20T17:10:05.974027+00:00",
+  "status": "passed",
+  "readiness": "pending",
+  "no_mutations": true,
+  "fixtures": [
+    "empty_pending",
+    "five_verified_ready",
+    "one_failed_stops"
+  ],
+  "scope": "one-shot archival closeout of existing five CPU returns; no GPU or judge calls; recurring automation unchanged",
+  "controllers": [
+    {
+      "path": "experiments/2026-10-14-p1b-e11-factorial-1p7b/setup/controllers/closeout-20261020-a01/small-vlm-pr73-publish-closeout.py",
+      "sha256": "1e27f920b3532ac2a8bd20564fe4a7d66cf52b75cd986854ff3eef5fe9c31656"
+    },
+    {
+      "path": "experiments/2026-10-14-p1b-e11-factorial-1p7b/setup/controllers/closeout-20261020-a01/small-vlm-pr73-finalize-on-return.py",
+      "sha256": "714d92516adbf2042f9f62079b3709b7a5a5d4a1c4fbce995f43a805e27ce870"
+    },
+    {
+      "path": "experiments/2026-10-14-p1b-e11-factorial-1p7b/setup/controllers/closeout-20261020-a01/small-vlm-pr73-validate-closeout.py",
+      "sha256": "4d745ba9449ec773624c0fd3d1ef31048ac60e4c0bd3c7f07530309e7c06d79a"
+    },
+    {
+      "path": "experiments/2026-10-14-p1b-e11-factorial-1p7b/setup/controllers/closeout-20261020-a01/small-vlm-pr73-fetch-closeout-public.py",
+      "sha256": "e07e348e384ff3ba697dc54f0c265ca514ec9bea7c58ab79a52cddeb139726a4"
+    },
+    {
+      "path": "experiments/2026-10-14-p1b-e11-factorial-1p7b/setup/controllers/closeout-20261020-a01/small-vlm-pr73-write-results-a01.py",
+      "sha256": "1d3956d68ecfa53ef655cc8f43b11b63220a89937f4a048d9fe24f82d889b6e1"
+    }
+  ],
+  "figure_final_visual_check": {
+    "file": "experiments/2026-10-14-p1b-e11-factorial-1p7b/figures/factorial-primary.png",
+    "sha256": "3f21a14f2db930f2ac2393541465c59ad4185fb97002c61525028957efc8420a",
+    "status": "passed"
+  }
+}

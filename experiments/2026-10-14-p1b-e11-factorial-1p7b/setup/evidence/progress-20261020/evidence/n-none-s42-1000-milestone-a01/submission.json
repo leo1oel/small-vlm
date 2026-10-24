@@ -1,0 +1,12 @@
+{
+  "arm": "n-none",
+  "at": "2026-10-20T06:27:35.992061+00:00",
+  "config_sha256": "09f717ed18517ab1c76c11c93cde23f576adcfd449db2a89e6b9ff5f5cc16664",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/formal-eval-parallel-20261020-a01/jobs/n-none-s42-1000-milestone-a01",
+  "gpus": 1,
+  "head": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa",
+  "job_id": "28429a895229b810",
+  "kind": "milestone",
+  "manifest_sha256": "bc189450c185eb30ac3950cc41c25bb075c818271987558e435b3e84c9638b6b",
+  "step": 1000
+}

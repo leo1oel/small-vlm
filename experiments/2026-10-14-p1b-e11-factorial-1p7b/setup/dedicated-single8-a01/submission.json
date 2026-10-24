@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-19T08:50:26.413084+00:00",
+  "name": "small_vlm_resident8_20261019_a01",
+  "job_id": "0b60fe632d43c0af",
+  "gpus": 8,
+  "native_jobs": 1,
+  "resident_sha256": "d42fb9158cdccc9478bbed10c4b8c7db0e691f9f6ae748c3e6283935e164d48d",
+  "manifest_sha256": "7e44bd862d14614d45f9ad42129f3b3b12a5389800081b3159d3a39e09d4b1f6",
+  "plan_sha256": "d403a50af90b100a8ad0528aa8b4a18546b7a2b27361558b0911489a116bdc49",
+  "approved_heads": {
+    "72": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+    "73": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+  },
+  "exit_code": 0
+}

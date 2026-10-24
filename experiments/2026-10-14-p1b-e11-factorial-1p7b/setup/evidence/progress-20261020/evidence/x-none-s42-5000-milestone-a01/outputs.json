@@ -1,0 +1,54 @@
+{
+  "at": "2026-10-20T07:46:46.585221+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/x-none/1.7b/s42/cosine/checkpoint-5000",
+  "kind": "milestone",
+  "outputs": [
+    {
+      "bytes": 1098,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/centroid_probe.json",
+      "sha256": "5fd017f4544cc07e969b3832a7fd4eeb91d296ca654c541e821a1d297ec9033e"
+    },
+    {
+      "bytes": 897,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/checkpoint-sha256.txt",
+      "sha256": "88fd65f72dd3e4722650719f521ae7a8b91a58df76ede9eb479c72bd0d5cb5a1"
+    },
+    {
+      "bytes": 355871,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/coco1000.json",
+      "sha256": "4df7172c5db2d5184d17c8ba0099743358dde3402dce6db2620676dd995637a4"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/env-freeze-6af2b6fb78271913.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/env-torch-6af2b6fb78271913.txt",
+      "sha256": "26574ec25ff021475d9878c4f5af0a5bebc639dcb0742f980f4c6669051add3b"
+    },
+    {
+      "bytes": 62307,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/geometry.json",
+      "sha256": "a1365414b43ba6bf8235f9bdfa5bb703124c211884fe5b5b02d98368dc9544df"
+    },
+    {
+      "bytes": 419,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/recap256.header.json",
+      "sha256": "c2f331aec2dc9549b5d7d35f00d139f068d6e7e6634d55a02e21ce4c6b4b1157"
+    },
+    {
+      "bytes": 81662,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/recap256.jsonl",
+      "sha256": "40a5584ac0bc27e77fde2fc3061c2777385693be0339e8bbf5dce7d2acb81f30"
+    },
+    {
+      "bytes": 52,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1b-e11-factorial-1p7b/eval/x-none-s42-5000/milestone/timings-milestone.tsv",
+      "sha256": "3b3874fa59c15f24fc2c6dd7f421b5235124dbccd7c2481cef4d7eddd1e8e233"
+    }
+  ],
+  "status": "passed",
+  "step": 5000
+}

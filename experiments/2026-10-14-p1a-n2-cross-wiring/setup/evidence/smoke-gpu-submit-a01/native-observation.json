@@ -1,0 +1,104 @@
+{
+  "smokes": [
+    {
+      "attempt": "smoke-gpu-n2a-s42-a01",
+      "job_id": "1d3e284a4f4b501a",
+      "at": "2026-10-17T01:09:09.275949+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303747677"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "training-validation.json": {
+        "exists": false
+      },
+      "launch-smoke-gpu-evaluation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "smoke-gpu-n2a-s43-a01",
+      "job_id": "49783aab23c802cd",
+      "at": "2026-10-17T01:09:09.276203+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303747679"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "training-validation.json": {
+        "exists": false
+      },
+      "launch-smoke-gpu-evaluation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "smoke-gpu-n2b-s42-a01",
+      "job_id": "1f5185eaa4a964a4",
+      "at": "2026-10-17T01:09:09.276345+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303747680"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "training-validation.json": {
+        "exists": false
+      },
+      "launch-smoke-gpu-evaluation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    },
+    {
+      "attempt": "smoke-gpu-n2b-s43-a01",
+      "job_id": "65196d7fa1de6c7e",
+      "at": "2026-10-17T01:09:11.640149+00:00",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "303747683"
+      },
+      "start.json": {
+        "exists": false
+      },
+      "inputs.json": {
+        "exists": false
+      },
+      "training-validation.json": {
+        "exists": false
+      },
+      "launch-smoke-gpu-evaluation.json": {
+        "exists": false
+      },
+      "completion.json": {
+        "exists": false
+      }
+    }
+  ]
+}

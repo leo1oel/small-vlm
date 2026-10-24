@@ -1,0 +1,13 @@
+{
+  "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+  "attempt": "eval-n2b-s43-1000-milestone-20261018-a01",
+  "exit_code": 0,
+  "job_id": "0d75bf1da31fd149",
+  "launch_commit": "d9fcc6cd4771aa5504719c21a6085006be73850d",
+  "manifest_sha256": "36e27260fa654e4cadc7a316f5cb584d1463b95ad9250ec34e3a254642ac2a07",
+  "name": "n2b-s43",
+  "part": "milestone",
+  "status": "submitted",
+  "step": 1000,
+  "submitted_epoch": 1792301475.9123352
+}

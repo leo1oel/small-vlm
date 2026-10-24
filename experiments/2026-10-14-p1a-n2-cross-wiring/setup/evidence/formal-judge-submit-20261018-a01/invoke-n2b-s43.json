@@ -1,0 +1,21 @@
+{
+  "pr": 51,
+  "name": "n2b-s43",
+  "head": "0f1a09fc57515f754279a09b8583c5340467aa02",
+  "controller_sha256": "0cd5711bc6cd2a6aa4f2caf43bd1ab2d519daaad81bc96f5a32d90c1a6d5f5f7",
+  "invoked_at": "2026-10-18T08:44:43.690125+00:00",
+  "controller": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr51-formal-judge-20261018-a01/experiments/2026-10-14-p1a-n2-cross-wiring/setup/controllers/submit-formal-judge-n2b-s43-20261018-a01.py",
+  "controller_exit_code": 0,
+  "submission": {
+    "approved_core": "579e71c75ebfce3601e2cf2353458844e201b165",
+    "attempt": "n2b-s43-formal-judge-20261018-a01",
+    "exit_code": 0,
+    "job_id": "c50b08afd19cb626",
+    "launch_commit": "0f1a09fc57515f754279a09b8583c5340467aa02",
+    "manifest_sha256": "173643d697e8099e7616f50936596c830d0f5812ae031101ca19fa48db3c399a",
+    "status": "submitted",
+    "submitted_epoch": 1792313089.0744421
+  },
+  "submission_sha256": "f8da54373aa288f0a248518237b7b920606c0f0a7fbcdd437f8c7f671bcd23da",
+  "checked_at": "2026-10-18T08:44:49.104375+00:00"
+}

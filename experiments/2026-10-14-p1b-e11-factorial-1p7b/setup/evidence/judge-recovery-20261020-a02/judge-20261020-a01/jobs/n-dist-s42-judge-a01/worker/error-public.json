@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-20T10:41:22.984430+00:00",
+  "errno": null,
+  "error_class": "RuntimeError",
+  "frames": [
+    {
+      "file": "judge_worker.py",
+      "function": "<module>",
+      "line": 91
+    },
+    {
+      "file": "judge_worker.py",
+      "function": "run",
+      "line": 49
+    }
+  ],
+  "phase": "judge-three-passes"
+}
