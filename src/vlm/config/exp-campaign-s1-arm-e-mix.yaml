@@ -33,8 +33,8 @@ dataset:
   max_stream_connections_per_rank: 8
   exclusion_hashes: ${oc.env:VLM_DATASETS,/gpfs/scrubbed/jiawei/datasets}/stage1-exclusion-dhash-hv-v2/hashes.npy
   # devtools/build_stage1_exclusion_hashes.py over encoder-recap-clean-v1 (7,046,382 images) and
-  # COCO-1000, ReCap-256, CAPEval, POPE and SugarCrepe: PAIRS hash pairs.
-  exclusion_hashes_sha256: SHA256
+  # COCO-1000, ReCap-256, CAPEval, POPE and SugarCrepe: 7,004,909 hash pairs.
+  exclusion_hashes_sha256: 7a6b794df55024c6f5ca7ef27290a4c84e10cf129715d49c30b1747e448c9738
   stream_sources:
     imagenet:
       weight: 0.25
