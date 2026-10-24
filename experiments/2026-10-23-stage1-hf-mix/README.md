@@ -2,7 +2,7 @@
 id: 2026-10-23-stage1-hf-mix
 title: "Stage-1 on a streamed image mixture: does a more diverse distilled prior close the teacher-fidelity gap?"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-stage1-mix-stream)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,16 +13,17 @@ linear: SMA-57
 # Becomes exp/sma-12-2026-10-23-stage1-hf-mix when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-57-2026-10-23-stage1-hf-mix
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce
 config: exp-campaign-s1-arm-e-mix (Stage-1); exp-campaign-n-dist and exp-campaign-x-dist (Stage-2; the -mix arms read the mixed Stage-1)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 [--mode smoke|full]
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: e3c82f86a233d9c4, arm: exclusion-hashes, kind: prep}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -32,8 +33,8 @@ tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
   answer:
   meaning:
-  needs_decision:
-  progress:
+  needs_decision: ImageNet-1k gated data access is required; the existing token returns HTTP 403 GatedRepo. Authorize that token or provide an already authorized token file securely.
+  progress: CPU exclusion-hash preparation submitted and queued. Formal training is not submitted; ImageNet Hub access and compute-node stream/smoke gates remain pending.
   eta:
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
@@ -196,3 +197,5 @@ Filled at the results stage.
 
 - 2026-10-23: proposed by firstmate (svlm-stage1-mix-stream) from the owner's request to distill Stage-1 on more data streamed from Hugging Face and compare it fairly on seed; the code lands in https://github.com/leo1oel/small-vlm/pull/79, and the stream was measured on Tillicum (jobs 384861, 384869 and 384890) and a one-GPU smoke saved and resumed it (jobs 384860 and 384864).
 - 2026-10-24: the owner wants no defensive extra seeds: the rule adding seed 43 is removed, single-seed results are reported as they are, and the decision rule now says what each outcome changes next.
+
+- 2026-10-24 (seed, 09:17 UTC): CPU-only exclusion-hash preparation submitted (`e3c82f86a233d9c4`), queued at 09:17 UTC. The existing runner token gets HTTP 403 / GatedRepo for the pinned ImageNet training shard; formal work remains held pending authorized access, the compute-node stream benchmark and smoke. Rebuilding must match the spec's original exclusion SHA exactly; no new training or changed data is allowed. Approved code remains pinned in `commit:`. [Launch package and evidence](setup/merlin-a01/README.md).
