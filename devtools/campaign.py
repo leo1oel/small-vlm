@@ -127,6 +127,8 @@ class Arm:
     # A Stage-1 arm whose final checkpoint under the same campaign root and seed is the
     # default --stage1, for a Stage-2 arm that reads a Stage-1 trained in its experiment.
     stage1_from: str | None = None
+    # Reads its training images from the Hugging Face Hub, so the job keeps the Hub online.
+    hub_online: bool = False
     # Hydra keys that receive --teacher (an external VLM checkpoint, usually X-sig's).
     teacher_keys: tuple[str, ...] = ()
     # Needs --init-state (a safetensors of initial weights, devtools/campaign_init_state.py).
@@ -321,6 +323,7 @@ def _arms() -> list[Arm]:
             ("0.6b",),
             kind="stage1",
             max_steps=12520,
+            hub_online=True,
         ),
         *(
             Arm(
@@ -710,6 +713,7 @@ class Plan:
     segment_steps: int | None = None
     passes: int = 1
     pass_steps: int | None = None
+    hub_online: bool = False
 
     def shell(self) -> str:
         values = {
@@ -722,6 +726,7 @@ class Plan:
             "CAMPAIGN_SEGMENT_STEPS": "" if self.segment_steps is None else str(self.segment_steps),
             "CAMPAIGN_PASSES": str(self.passes),
             "CAMPAIGN_PASS_STEPS": "" if self.pass_steps is None else str(self.pass_steps),
+            "CAMPAIGN_HUB_ONLINE": "1" if self.hub_online else "0",
         }
         lines = [f"{key}={shlex.quote(value)}" for key, value in values.items()]
         lines.append(
@@ -999,6 +1004,7 @@ def _finish(
         segment_steps=segment,
         passes=arm.passes,
         pass_steps=max_steps // arm.passes if arm.passes > 1 else None,
+        hub_online=arm.hub_online,
     )
 
 

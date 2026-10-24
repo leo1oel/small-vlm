@@ -79,6 +79,7 @@ def test_every_arm_composes_at_every_size(arm, size):
         # s1-arm-e-mix repeats the bf16-autocast teacher of the ImageNet Stage-1 it is
         # compared with, so only the image source differs between the two priors.
         assert cfg.trainer.teacher_compute == ("autocast" if arm == "s1-arm-e-mix" else "fp32")
+        assert plan.hub_online == (cfg.dataset.type == "hf_stream_mix")
         global_batch = (
             gpus * cfg.trainer.per_device_train_batch_size * cfg.trainer.gradient_accumulation_steps
         )

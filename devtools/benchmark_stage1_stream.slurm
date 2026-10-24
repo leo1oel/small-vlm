@@ -13,6 +13,8 @@
 #   devtools/submit.sh train --gpus=0 --cpus-per-task=8 --mem=48G --qos=<short QoS> \
 #     --time=00:55:00 devtools/benchmark_stage1_stream.slurm [sources] [mix]
 # Results go to $VLM_RUNS_ROOT/stage1-stream/<job>/ (mix-results.json has the verdict).
+# BENCH_ARGS passes more options to every step, e.g. BENCH_ARGS='--only websight' to
+# measure one source alone, or '--override dataset.stream_sources.websight.workers=1'.
 # Export HF_TOKEN (or HF_TOKEN_PATH) before submitting: authenticated Hub requests get
 # higher rate limits, and a streamed ImageNet needs a token that accepted its terms.
 set -euo pipefail
