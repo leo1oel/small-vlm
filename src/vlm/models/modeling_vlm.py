@@ -5196,6 +5196,8 @@ class ReadDepthMixer(nn.Module):
         self._normed: Tensor | None = None
         self._rows_key: Tensor | None = None
         self._rows: Tensor | None = None
+        # Flat (B * L) indices of ``_rows``, for scatter_image_rows.
+        self._row_index: Tensor | None = None
         # Analysis hook: a list collects (layer index, mixed K state, mixed V state).
         self.capture: list[tuple[int, Tensor, Tensor]] | None = None
 
@@ -5232,6 +5234,7 @@ class ReadDepthMixer(nn.Module):
         self._normed = (source.float() * scale).to(source.dtype)
         self._rows_key = None
         self._rows = None
+        self._row_index = None
 
     def depth(self, index: int) -> Tensor:
         if self._sources is None:
@@ -5249,7 +5252,14 @@ class ReadDepthMixer(nn.Module):
             if count and (self._normed is None or count != int(self._normed.shape[1])):
                 raise RuntimeError("read-depth sources missing or image rows mismatched")
             self._rows_key, self._rows = mask, rows if count else None
+            self._row_index = rows.flatten().nonzero().squeeze(1) if count else None
         return self._rows
+
+    def row_index(self) -> Tensor:
+        """Flat (B * L) indices of the rows ``image_rows`` last returned."""
+        if self._row_index is None:
+            raise RuntimeError("read-depth image rows have not been computed")
+        return self._row_index
 
     def mixed(self, index: int) -> tuple[Tensor, Tensor]:
         """Layer ``index``'s mixed K and V source states (image rows, hidden)."""
@@ -5307,6 +5317,18 @@ class ReadDepthMixer(nn.Module):
             }
 
 
+def scatter_image_rows(target: Tensor, index: Tensor, source: Tensor) -> Tensor:
+    """``target`` (B, L, ...) with the rows at flat ``index`` replaced by ``source``.
+
+    Equals ``target.masked_scatter(rows mask, source)`` in values and gradients,
+    but its backward gathers the source gradient with ``index_select`` instead of
+    ``masked_select``, which synchronizes with the host once per call; in the
+    read-depth layers that was three host syncs per layer in every backward.
+    """
+    flat = target.flatten(0, 1)
+    return flat.index_copy(0, index, source.reshape(-1, *flat.shape[1:])).view(target.shape)
+
+
 def _read_depth_attention_forward(
     self: Any,
     hidden_states: Tensor,
@@ -5337,9 +5359,9 @@ def _read_depth_attention_forward(
         value_hidden = key_hidden if value_source is key_source else norm(value_source)
         image_keys = self.k_norm(self.k_proj.proj_visual(key_hidden).view(-1, *keys.shape[2:]))
         image_values = self.v_proj.proj_visual(value_hidden).view(-1, *values.shape[2:])
-        select = rows[:, :, None, None]
-        keys = keys.masked_scatter(select, image_keys.to(keys.dtype))
-        values = values.masked_scatter(select, image_values.to(values.dtype))
+        index = mixer.row_index()
+        keys = scatter_image_rows(keys, index, image_keys.to(keys.dtype))
+        values = scatter_image_rows(values, index, image_values.to(values.dtype))
     key_states = keys.transpose(1, 2)
     value_states = values.transpose(1, 2)
     cos, sin = position_embeddings
@@ -5377,8 +5399,9 @@ def _read_depth_layer_output_hook(layer: nn.Module, _args: Any, output: Any) -> 
         return None
     attention._read_depth_last_rows = None
     hidden = output[0] if isinstance(output, tuple) else output
-    source = attention._read_depth_mixer[0].depth(attention._read_depth_index + 1)
-    replaced = hidden.masked_scatter(rows.unsqueeze(-1), source.to(hidden.dtype))
+    mixer = attention._read_depth_mixer[0]
+    source = mixer.depth(attention._read_depth_index + 1)
+    replaced = scatter_image_rows(hidden, mixer.row_index(), source.to(hidden.dtype))
     return (replaced, *output[1:]) if isinstance(output, tuple) else replaced
 
 
