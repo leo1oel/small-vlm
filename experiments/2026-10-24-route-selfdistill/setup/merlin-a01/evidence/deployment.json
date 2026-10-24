@@ -1,0 +1,84 @@
+{
+  "destination": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a01",
+  "files": [
+    {
+      "name": "approval.json",
+      "bytes": 407,
+      "sha256": "6591a711edd39f0f677202c1b2b62d005ec37c61404d581894640795c510f630"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "configs/smoke-new-arms-a01.json",
+      "bytes": 1380,
+      "sha256": "0cf977783f0456112a9d1071954a3a232c05a5e4da310b2e3a83cf4341664b94"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "local-validation.json",
+      "bytes": 1841,
+      "sha256": "ddd91277d634d29722767676a7255d214272f92e7828b905e260c8ece4f52805"
+    },
+    {
+      "name": "manifests/smoke-new-arms-a01.yaml",
+      "bytes": 2106,
+      "sha256": "ab574dd7cc2e4737b8fe3a97b7a84d0656f091a7bbf5962893757fcac7e4b1d9"
+    },
+    {
+      "name": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7281,
+      "sha256": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816"
+    },
+    {
+      "name": "recap-inputs.json",
+      "bytes": 803500,
+      "sha256": "a6d5887345c0cdd244c8cfa958f3720051adfadae31462dfe24db6325fa93b60"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "submit-fixture-validation.json",
+      "bytes": 334,
+      "sha256": "50003bc6bda0e9ebfc8935087842b4c8af391431d1ad546258110caad864d1ba"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2816,
+      "sha256": "4a9b0a620d1c0fcaa75a2a061d356fd7188ef56ca6836a59a781ba4d982e0966"
+    },
+    {
+      "name": "test_ranged_copy.py",
+      "bytes": 6866,
+      "sha256": "9e4d3870b9283c520ccf3381115224a355d7b1077fa6b57da879d0dc224cbe77"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 11939,
+      "sha256": "3f33f95cdaa69253de15206f7ba8dff45283dc7f0d7585e04210e33971da09c4"
+    }
+  ],
+  "bytes": 1419684,
+  "all_sha256_verified": true,
+  "at": "2026-10-24T09:15:41.458746+00:00",
+  "pr": 82
+}

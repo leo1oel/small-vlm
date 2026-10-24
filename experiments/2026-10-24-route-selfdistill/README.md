@@ -2,7 +2,7 @@
 id: 2026-10-24-route-selfdistill
 title: Routed X-dist and shared-weight self-distillation at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-route-selfdistill)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-58
 # Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-58-2026-10-24-route-selfdistill
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 0c06930c2717cca10d9494822fbb57f97b1bcb8c
 config: exp-campaign-<arm> (n-dist, x-dist, x-route, n-selfdistill; the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -22,7 +22,8 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
 gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 429eb138dd92690c, arm: new-arms-smoke, kind: smoke}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -33,7 +34,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress:
+  progress: Prescribed four-GPU smoke submitted and queued; it covers both new arms and three COCO-20 scores. Four formal runs remain gated on smoke passing.
   eta:
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
@@ -236,3 +237,5 @@ Not yet.
     x-route's `coco1000.json` carried `image_depth_router` with 28 per-layer keep fractions (all 1 at step 8, image prefill 2.0 passes).
     n-selfdistill scored 14.45 nats/token on its single pass and 15.08 on its two-pass path, as expected 8 steps into training.
     No formal run was launched on Tillicum.
+
+- 2026-10-24 (seed, 09:17 UTC): The prescribed four-H100 smoke was submitted (`429eb138dd92690c`), queued at 09:17 UTC. It runs four full-horizon steps for each new arm, followed by the three prescribed COCO-20 scores. Formal N-dist, X-dist, routed and self-distilled runs have not been submitted; all require the successful worker preflight and smoke gate. Approved code remains pinned in `commit:`. [Launch package and evidence](setup/merlin-a01/README.md).
