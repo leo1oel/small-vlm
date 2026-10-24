@@ -553,9 +553,10 @@ def test_tower_visual_rows_only_is_bit_identical(monkeypatch, single_thread, rou
     routed = shared_ffn_tower_model(monkeypatch)
     visual_only = copy.deepcopy(routed)
     flags = dict(autocast_activations=True, routed_expert_select=routed_expert_select)
-    assert "tower_visual_rows_only" not in configure_training_throughput(
-        routed, throughput_args(**flags)
-    )["applied"]
+    assert (
+        "tower_visual_rows_only"
+        not in configure_training_throughput(routed, throughput_args(**flags))["applied"]
+    )
     record = configure_training_throughput(
         visual_only, throughput_args(**flags, tower_visual_rows_only=True)
     )
@@ -576,9 +577,7 @@ def test_tower_visual_rows_only_is_bit_identical(monkeypatch, single_thread, rou
     for name, grad in grads.items():
         assert torch.equal(grad, fast_grads[name]), name
     # The routing state is cleared after the tower call, so the reader is untouched.
-    assert not any(
-        getattr(module, "_visual_rows_only", False) for module in visual_only.modules()
-    )
+    assert not any(getattr(module, "_visual_rows_only", False) for module in visual_only.modules())
 
 
 def test_tower_visual_rows_only_rejects_mixed_routing():
@@ -599,9 +598,7 @@ def test_tower_visual_rows_only_rejects_mixed_routing():
     student = VisionDistillStudent(config, teacher_dim=16, num_source_layers=1, arm="E")
     valid = torch.ones(1, 4, dtype=torch.bool)
     with pytest.raises(ValueError, match="visual_rows_only"):
-        student._encode(
-            torch.rand(1, 4, 768), None, valid, valid.clone(), visual_rows_only=True
-        )
+        student._encode(torch.rand(1, 4, 768), None, valid, valid.clone(), visual_rows_only=True)
 
 
 def test_dense_mask_block_mask_matches_create_block_mask():
@@ -730,8 +727,9 @@ def compiled_tower_layers_match_eager_on_cuda():
     torch.backends.cuda.enable_cudnn_sdp(False)
     try:
         eager_loss, eager_grads = run(eager)
-        for _ in range(2):
-            compiled_loss, compiled_grads = run(compiled)
+        # The first compiled call traces; the second runs the compiled graphs.
+        run(compiled)
+        compiled_loss, compiled_grads = run(compiled)
     finally:
         torch.backends.cuda.enable_cudnn_sdp(cudnn)
     torch.testing.assert_close(compiled_loss, eager_loss, rtol=1e-5, atol=1e-5)
@@ -761,9 +759,7 @@ def test_unpad_image_rows_by_slice_matches_boolean_index(suffix_padded):
     for by_slice in (False, True):
         features.grad = None
         out = unpad_image_rows(features, masks, by_slice=by_slice)
-        sum(
-            (row * weights[index, : len(row)]).sum() for index, row in enumerate(out)
-        ).backward()
+        sum((row * weights[index, : len(row)]).sum() for index, row in enumerate(out)).backward()
         rows.append([row.detach() for row in out])
         grads.append(features.grad.clone())
     for reference, sliced in zip(*rows, strict=True):

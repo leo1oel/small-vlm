@@ -20,6 +20,10 @@ Resuming a checkpoint whose record differs from the current levers (including an
 | `fused_linear_ce_chunk_size` (4096)                                                 | Computes the chunked caption CE with a fused linear-CE that forms the lm_head and hidden-state gradients chunk by chunk in forward (Liger-style), so no logits are kept and nothing is recomputed in backward; replaces the `VLM_CHECKPOINT_CHUNKED_CE` loop. 4096 rows per chunk is the validated setting.                                                                                                          | `loss_chunk_size > 0`, plain caption CE                      |
 | `fused_elementwise_kernels` (on)                                                    | Runs HF RMSNorm, SiLU gating and rotary embedding as compiled fused kernels (one dynamic-shape compilation each, shared by every layer). Also applies the RMSNorm gain in the activation dtype.                                                                                                                                                                                                                      | Qwen3/Qwen2/Llama backbones                                  |
 | `compile_decoder_layers` (off)                                                      | `torch.compile`s each decoder layer in place (dynamic shapes), fusing the remaining elementwise work and removing most per-op Python and launch overhead. Module identity and state-dict keys are unchanged.                                                                                                                                                                                                         | any backbone                                                 |
+| `flex_causal_attention` (on)                                                        | Runs the plain causal SDPA of a language model with no cross-modal mask (the external-tower arms X-dist, X-none, X-sig) with compiled FlexAttention on the block-sparse form of its padded causal mask, instead of memory-efficient SDPA on the dense mask. Same edges; the future half of every row and the padding are skipped. Towers, teachers, eval and generation keep SDPA.                                   | `attn_implementation: sdpa`, no cross-modal mask             |
+| `tower_visual_rows_only` (on)                                                       | Inside a separate ARM-E image tower (X-dist, X-none), runs only the visual sibling of each routed attention projection. Every valid tower row is an image row, and padding rows are never attended and are zeroed, so the frozen text projections only fed discarded rows. Same valid rows, gradients and loss.                                                                                                      | separate ARM-E tower                                         |
+| `compile_tower_layers` (off)                                                        | `torch.compile`s each layer of a separate ARM-E image tower in place (dynamic shapes). The tower is bound by per-op host dispatch, which compiling removes; like `compile_decoder_layers` it changes rounding.                                                                                                                                                                                                       | separate ARM-E tower                                         |
+| `slice_image_padding` (off)                                                         | Drops a NaFlex tower's suffix padding rows by slicing with counts read in one host transfer, instead of a host-synchronizing boolean index per image in forward and backward. Same values and gradients.                                                                                                                                                                                                             | NaFlex tower output                                          |
 | `ddp_find_unused_parameters`, `ddp_bucket_cap_mb`, `ddp_static_graph` (HF defaults) | Passed to the HF Trainer's DDP construction; `None` keeps the HF default.                                                                                                                                                                                                                                                                                                                                            | DDP                                                          |
 
 ## Measured gains
@@ -93,6 +97,79 @@ Caption quality at step 300, from the step-300 checkpoints:
 
 COCO-1000 is the full 1000-pair held-out set scored with `paper_heldout_score.py`; CAPEval is the first 100 images, greedy captions under the MATH SDPA backend, judged by the repository's CAPEval judge.
 The default levers have the lowest COCO NLL and the highest CAPEval precision; their CAPEval coverage is lower, from shorter captions with fewer wrong statements (325 words on average vs 332-340), but a paired image bootstrap puts it within run-to-run noise: default levers minus baseline A is -2.3 C (95% CI -7.3 to +2.8), against +1.9 (-5.2 to +10.3) for baseline C minus baseline A.
+
+## External-tower arms
+
+In the E1.1 0.6B factorial on 4xH100, X-dist trained 1.57x as long as N-dist (17,635 s vs 11,216 s) for a 1.29x FLOP proxy, and X-sig, with a larger 400M SigLIP2 tower, 1.23x.
+The default levers above did not reach these arms: `flex_attention` needs a cross-modal mask, and an external tower is outside the language model's decoder layers.
+
+### Where the time went
+
+Per microbatch on one H200 (campaign 0.6B arms, 8000-token budget, GA 2, steps 10-70, CUDA-synchronized phase timers), at the merge base of this change:
+
+| Arm    | Pre-tower | Tower fwd / bwd | LM fwd / bwd  | Total    |
+| ------ | --------- | --------------- | ------------- | -------- |
+| N-dist | -         | -               | 78.8 / 86.0   | 164.6 ms |
+| X-dist | 7.0       | 44.5 / 41.0     | 68.3 / 91.9   | 258.9 ms |
+| X-none | 7.0       | 43.4 / 39.1     | 68.2 / 92.0   | 256.7 ms |
+| X-sig  | 5.8       | 12.9 / 24.2     | 68.4 / 92.6   | 204.4 ms |
+
+Two things beyond the FLOPs:
+
+- The X-arm language model alone (160 ms) cost as much as the whole N-dist step, which runs the same text and image rows through the same decoder.
+  N-dist's `image_encoder` mask runs on FlexAttention; the X arms' plain causal mask ran memory-efficient SDPA on a dense padded `(B, 1, L, L)` mask, whose backward computes every masked tile.
+  `flex_causal_attention` moves it to FlexAttention (LM backward 92 to 66 ms).
+- The ARM-E tower (28 Qwen3 layers over a few thousand image rows) keeps the GPU busy only 15-17% of its span even with the levers on: it is bound by per-op host dispatch, and its routed projections also ran the frozen text weights on every row.
+  `tower_visual_rows_only` drops the text half (tower 85 to 65 ms); `compile_tower_layers` removes most of the dispatch.
+
+### Measured gains
+
+Median s/step over steps 21-300 of 300-step runs on one H200 (2 microbatches of 8000 tokens per step, the per-GPU work of the 4-GPU campaign), untimed:
+
+| Arm         | Before (runs)                | Default levers   | + `compile_tower_layers` |
+| ----------- | ---------------------------- | ---------------- | ------------------------ |
+| N-dist      | 0.323 (no lever applies)     | 0.323            | -                        |
+| X-dist      | 0.494, 0.495                 | 0.409 (1.21x)    | 0.358 (1.38x)            |
+| X-none      | 0.496, 0.506                 | 0.412 (1.22x)    | -                        |
+| X-sig       | 0.416, 0.417, 0.419, 0.423   | 0.359 (1.17x)    | -                        |
+| N-readdepth | 0.669, 0.670                 | 0.634 (1.06x)\*  | -                        |
+
+\* The read-depth index scatter below, which is not a lever.
+
+Relative to N-dist, X-dist goes from 1.53x to 1.27x (1.11x with the compiled tower), and X-sig from 1.29x to 1.11x.
+`slice_image_padding` measured 0.405 against 0.412 s/step on X-dist over steps 21-70 and no gain with the compiled tower, so it stays opt-in.
+
+### Validation
+
+Levers off against on from the same code, seed and token stream (`num_input_tokens_seen` identical at every step), 300 steps unless noted, compared with the metrics of the Validation section above.
+X-sig and X-none start in a high-gradient regime (grad norm several hundred to about 1900 for the first 50 steps), so their run-to-run noise is much wider than X-dist's.
+
+| Comparison                                    | Mean abs rel loss diff | Max step diff | 50-step MA diff at end | Grad-norm diff after 50 |
+| --------------------------------------------- | ---------------------- | ------------- | ---------------------- | ----------------------- |
+| X-dist baseline A vs B (noise)                | 0.118%                 | 1.73%         | 0.011%                 | 8.8%                    |
+| X-dist default levers vs A / B                | 0.137% / 0.104%        | 1.43% / 1.13% | 0.005% / 0.016%        | 8.4% / 7.2%             |
+| X-dist `tower_visual_rows_only` alone vs A    | 0.110%                 | 0.93%         | 0.007%                 | 7.9%                    |
+| X-dist `compile_tower_layers` vs A            | 0.230%                 | 4.88%         | 0.020%                 | 26.6%                   |
+| X-sig baselines, 6 pairs (noise)              | 0.47-0.82%             | 4.4-8.3%      | 0.13-0.84%             | 74-103%                 |
+| X-sig default levers vs the 4 baselines       | 0.54-0.84%             | 4.9-8.7%      | 0.19-0.46%             | 66-77%                  |
+| X-none baselines, 3 pairs (noise)             | 0.35-0.43%             | 5.6-8.5%      | 0.004-0.040%           | 19-67%                  |
+| X-none default levers vs the 3 baselines      | 0.40-0.51%             | 5.8-7.7%      | 0.17-0.21%             | 27-61%                  |
+| X-none 600 steps: baseline A vs B (noise)     | 0.231%                 | 6.61%         | 0.087%                 | 28.3%                   |
+| X-none 600 steps: default levers vs A / B     | 0.255% / 0.300%        | 8.36% / 8.60% | 0.018% / 0.069%        | 31.9% / 25.3%           |
+| N-readdepth baseline A vs B, fix vs A         | 0 (bitwise)            | 0             | 0                      | 0                       |
+
+The default levers stay in each arm's noise band on the averaged metrics; in these high-gradient arms single steps differ by up to 8.7% between any two runs.
+At step 300 the X-none levers run's 50-step MA was 0.04 above three tightly clustered baselines; in the 600-step check a fresh baseline showed the same excursion over steps 251-300, and from step 301 on the levers run sits between the two baselines.
+With the levers on, runs are deterministic (two X-dist runs were bitwise identical, and the X-none run repeated its 300-step losses at 600 steps).
+`compile_tower_layers` exceeds the X-dist band on max step and grad norm, so like `compile_decoder_layers` it is opt-in.
+`tower_visual_rows_only` and `slice_image_padding` are exact by construction; `tests/test_training_throughput.py` checks them bit for bit against the routed and boolean-index paths, and checks `flex_causal_attention` and the compiled tower against SDPA and eager on CUDA.
+
+### Read-depth layers
+
+The read-depth arms (SMA-56) write the mixed image K/V and the image-only pass's next depth into the image rows of every layer.
+With `masked_scatter`, whose backward gathers the source gradient with a host-synchronizing `masked_select`, that was three host syncs per layer in every backward (504 per 6 microbatches in the profile), with the GPU busy 36% of the step.
+They now scatter by the flat image-row indices (`scatter_image_rows`), which needs no sync: 1.06x, with loss and grad norm bitwise identical over 300 steps (the arm is deterministic).
+The rest of the gap to N-dist is the image-only pass itself, which this change does not touch.
 
 ## Not adopted
 

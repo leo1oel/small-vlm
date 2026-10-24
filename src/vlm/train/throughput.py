@@ -193,7 +193,7 @@ def compile_tower_layers(model: nn.Module) -> int:
     sys.setrecursionlimit(max(sys.getrecursionlimit(), 10000))
     compiled = 0
     for tower in towers:
-        for layer in tower.student.model.layers:
+        for layer in cast(nn.ModuleList, tower.student.model.layers):
             layer.compile(dynamic=True)
             compiled += 1
     return compiled
