@@ -47,7 +47,10 @@ from .energon_dataset import prepare_vision_distill_image
 from .image_hash import DHASH_VERSION, ExclusionHashes, dhash_pair
 
 log = logging.getLogger(__name__)
-logging.getLogger("PIL").setLevel(logging.WARNING)
+# The application root logger is DEBUG; streaming would otherwise log every HTTP range
+# request of every loader worker, and PIL every PNG chunk.
+for _name in ("PIL", "httpx", "httpcore", "huggingface_hub", "fsspec", "urllib3", "datasets"):
+    logging.getLogger(_name).setLevel(logging.WARNING)
 
 HF_STREAM_RESUME_POLICY = (
     "model_optimizer_exact; per_worker_stream_state_in_checkpoint; "
