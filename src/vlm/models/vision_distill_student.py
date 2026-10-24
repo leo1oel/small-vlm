@@ -1584,11 +1584,19 @@ class VisionDistillStudent(nn.Module):
         return_intermediates: bool = False,
         teacher_attention_relations: tuple[Tensor, ...] | None = None,
         teacher_value_relations: tuple[Tensor, ...] | None = None,
+        visual_rows_only: bool = False,
     ) -> (
         Tensor
         | tuple[Tensor, tuple[Tensor, ...]]
         | tuple[Tensor, tuple[Tensor, ...], dict[str, Tensor]]
     ):
+        """Run the image trunk.
+
+        ``visual_rows_only`` (ARM E, ``visual_token_mask`` equal to the valid
+        mask) runs only the visual sibling of each routed projection. Padding rows
+        are excluded as keys and zeroed at the end, so the valid rows and every
+        gradient are those of the routed computation.
+        """
         if pixel_patches.ndim != 3 or pixel_patches.shape[-1] != 768:
             raise ValueError(f"pixel_patches must be (B,N,768), got {tuple(pixel_patches.shape)}")
         hidden = self.patch_projection(pixel_patches)
@@ -1599,6 +1607,8 @@ class VisionDistillStudent(nn.Module):
             visual_token_mask = valid_mask
         if visual_token_mask.shape != valid_mask.shape:
             raise ValueError("visual_token_mask must match pixel_attention_mask")
+        if visual_rows_only and (self.arm != "E" or visual_token_mask is not valid_mask):
+            raise ValueError("visual_rows_only requires ARM E with every valid row visual")
         if teacher_attention_relations is not None:
             if len(teacher_attention_relations) != 27:
                 raise ValueError("attention distillation requires 27 teacher relations")
@@ -1624,6 +1634,8 @@ class VisionDistillStudent(nn.Module):
             route_mask = visual_token_mask[..., None].to(dtype=hidden.dtype)
             for module in routed_modules:
                 module._visual_mask = route_mask
+                if visual_rows_only:
+                    module._visual_rows_only = True
         try:
             position_ids = torch.arange(length, device=hidden.device).expand(batch, -1)
             position_embeddings = self.model.rotary_emb(hidden, position_ids)
@@ -1730,6 +1742,7 @@ class VisionDistillStudent(nn.Module):
         finally:
             for module in routed_modules:
                 module._visual_mask = None
+                module._visual_rows_only = False
             self.model.rotary_emb._mrope_positions = None
 
     def forward(
@@ -2210,6 +2223,10 @@ class ArmCVisionEncoder(nn.Module):
         self.student = student
         self.checkpoint = str(Path(checkpoint).resolve()) if checkpoint is not None else None
         self.num_layers = len(student.model.layers)
+        # Training-throughput route (trainer.tower_visual_rows_only), set by
+        # vlm.train.throughput: ARM-E routed projections run only the visual
+        # sibling, since every valid tower row is an image row.
+        self.visual_rows_only = False
 
     @classmethod
     def from_stage1_checkpoint(
@@ -2511,6 +2528,7 @@ class ArmCVisionEncoder(nn.Module):
             coords,
             valid,
             return_intermediates=self.student.stage1_projector == "unic_lp",
+            visual_rows_only=self.visual_rows_only and self.student.arm == "E",
         )
         if isinstance(encoded, Tensor):
             hidden, blocks = encoded, ()

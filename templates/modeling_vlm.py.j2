@@ -2937,6 +2937,26 @@ def routing_select_mask(mask: Tensor) -> Tensor:
     return _RoutingSelectCache.select
 
 
+def unpad_image_rows(features: Tensor, masks: Tensor, *, by_slice: bool) -> list[Tensor]:
+    """Each image's valid rows of a padded (B, N, D) feature batch.
+
+    Boolean indexing synchronizes with the host once per image, and its backward
+    synchronizes again, stalling the backward pass before the image tower. With
+    ``by_slice`` (training-throughput route trainer.slice_image_padding) the
+    counts are read in one host transfer and suffix-padded rows are sliced off,
+    which gives the same values and gradients; any other mask layout keeps the
+    boolean index.
+    """
+    if by_slice:
+        counts = masks.sum(1)
+        prefix = torch.arange(masks.shape[1], device=masks.device)[None] < counts[:, None]
+        stats = torch.cat((counts, prefix.eq(masks).all(1).long())).tolist()
+        sizes, suffix_padded = stats[: len(masks)], stats[len(masks) :]
+        if all(suffix_padded):
+            return [row[:size] for row, size in zip(features, sizes, strict=True)]
+    return [row[mask] for row, mask in zip(features, masks, strict=True)]
+
+
 def autocast_activation(tensor: Tensor) -> Tensor:
     """Cast a floating activation to the active CUDA/CPU autocast dtype.
 
@@ -2967,6 +2987,15 @@ def _routed_expert_forward(self: Any, hidden_states: Tensor) -> Tensor:
     non-grad (B, N, 1) tensor that persists on the module across the
     forward+backward of a step, so gradient-checkpoint recompute reproduces the
     same routing."""
+    if getattr(self, "_visual_rows_only", False) and self._visual_mask is not None:
+        # Training-throughput route (trainer.tower_visual_rows_only): a separate
+        # ARM-E tower routes every valid row to the visual sibling, and its padding
+        # rows never reach a valid row or the output, so the frozen text path
+        # would only feed discarded rows.
+        visual_out = getattr(self, self._visual_sibling_attr)(hidden_states)
+        if self._expert_gate:
+            visual_out = torch.sigmoid(self.expert_gate_visual(hidden_states)) * visual_out
+        return visual_out.to(torch.promote_types(visual_out.dtype, self._visual_mask.dtype))
     text_out = self._text_cls_forward(self, hidden_states)
     gated = self._expert_gate
     if gated:
@@ -4926,6 +4955,8 @@ class ReadDepthMixer(nn.Module):
         self._normed: Tensor | None = None
         self._rows_key: Tensor | None = None
         self._rows: Tensor | None = None
+        # Flat (B * L) indices of ``_rows``, for scatter_image_rows.
+        self._row_index: Tensor | None = None
         # Analysis hook: a list collects (layer index, mixed K state, mixed V state).
         self.capture: list[tuple[int, Tensor, Tensor]] | None = None
 
@@ -4962,6 +4993,7 @@ class ReadDepthMixer(nn.Module):
         self._normed = (source.float() * scale).to(source.dtype)
         self._rows_key = None
         self._rows = None
+        self._row_index = None
 
     def depth(self, index: int) -> Tensor:
         if self._sources is None:
@@ -4979,7 +5011,14 @@ class ReadDepthMixer(nn.Module):
             if count and (self._normed is None or count != int(self._normed.shape[1])):
                 raise RuntimeError("read-depth sources missing or image rows mismatched")
             self._rows_key, self._rows = mask, rows if count else None
+            self._row_index = rows.flatten().nonzero().squeeze(1) if count else None
         return self._rows
+
+    def row_index(self) -> Tensor:
+        """Flat (B * L) indices of the rows ``image_rows`` last returned."""
+        if self._row_index is None:
+            raise RuntimeError("read-depth image rows have not been computed")
+        return self._row_index
 
     def mixed(self, index: int) -> tuple[Tensor, Tensor]:
         """Layer ``index``'s mixed K and V source states (image rows, hidden)."""
@@ -5037,6 +5076,18 @@ class ReadDepthMixer(nn.Module):
             }
 
 
+def scatter_image_rows(target: Tensor, index: Tensor, source: Tensor) -> Tensor:
+    """``target`` (B, L, ...) with the rows at flat ``index`` replaced by ``source``.
+
+    Equals ``target.masked_scatter(rows mask, source)`` in values and gradients,
+    but its backward gathers the source gradient with ``index_select`` instead of
+    ``masked_select``, which synchronizes with the host once per call; in the
+    read-depth layers that was three host syncs per layer in every backward.
+    """
+    flat = target.flatten(0, 1)
+    return flat.index_copy(0, index, source.reshape(-1, *flat.shape[1:])).view(target.shape)
+
+
 def _read_depth_attention_forward(
     self: Any,
     hidden_states: Tensor,
@@ -5067,9 +5118,9 @@ def _read_depth_attention_forward(
         value_hidden = key_hidden if value_source is key_source else norm(value_source)
         image_keys = self.k_norm(self.k_proj.proj_visual(key_hidden).view(-1, *keys.shape[2:]))
         image_values = self.v_proj.proj_visual(value_hidden).view(-1, *values.shape[2:])
-        select = rows[:, :, None, None]
-        keys = keys.masked_scatter(select, image_keys.to(keys.dtype))
-        values = values.masked_scatter(select, image_values.to(values.dtype))
+        index = mixer.row_index()
+        keys = scatter_image_rows(keys, index, image_keys.to(keys.dtype))
+        values = scatter_image_rows(values, index, image_values.to(values.dtype))
     key_states = keys.transpose(1, 2)
     value_states = values.transpose(1, 2)
     cos, sin = position_embeddings
@@ -5107,8 +5158,9 @@ def _read_depth_layer_output_hook(layer: nn.Module, _args: Any, output: Any) -> 
         return None
     attention._read_depth_last_rows = None
     hidden = output[0] if isinstance(output, tuple) else output
-    source = attention._read_depth_mixer[0].depth(attention._read_depth_index + 1)
-    replaced = hidden.masked_scatter(rows.unsqueeze(-1), source.to(hidden.dtype))
+    mixer = attention._read_depth_mixer[0]
+    source = mixer.depth(attention._read_depth_index + 1)
+    replaced = scatter_image_rows(hidden, mixer.row_index(), source.to(hidden.dtype))
     return (replaced, *output[1:]) if isinstance(output, tuple) else replaced
 
 
@@ -13069,9 +13121,11 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 packed_images, packed_masks.bool(), packed_shapes.long()
             )
             # Never splice NaFlex's right-padding rows into the language model.
-            image_features = [
-                row[mask] for row, mask in zip(image_features, packed_masks.bool(), strict=True)
-            ]
+            image_features = unpad_image_rows(
+                image_features,
+                packed_masks.bool(),
+                by_slice=bool(getattr(self.config, "slice_image_padding", False)),
+            )
         elif isinstance(images, list) or images.ndim == 5:
             if isinstance(images, list):
                 images = [x.unsqueeze(0) if x.ndim == 3 else x for x in images]  # pyright: ignore

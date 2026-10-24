@@ -284,9 +284,13 @@ class TrainingArguments(transformers.TrainingArguments):
     autocast_activations: bool = False
     routed_expert_select: bool = False
     flex_attention: bool = False
+    flex_causal_attention: bool = False
     fused_linear_ce_chunk_size: int = 0
     fused_elementwise_kernels: bool = False
     compile_decoder_layers: bool = False
+    tower_visual_rows_only: bool = False
+    compile_tower_layers: bool = False
+    slice_image_padding: bool = False
 
 
 _CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
@@ -386,9 +390,13 @@ def get_training_args(config: TrainerConfig) -> TrainingArguments:
         autocast_activations=config.autocast_activations,
         routed_expert_select=config.routed_expert_select,
         flex_attention=config.flex_attention,
+        flex_causal_attention=config.flex_causal_attention,
         fused_linear_ce_chunk_size=config.fused_linear_ce_chunk_size,
         fused_elementwise_kernels=config.fused_elementwise_kernels,
         compile_decoder_layers=config.compile_decoder_layers,
+        tower_visual_rows_only=config.tower_visual_rows_only,
+        compile_tower_layers=config.compile_tower_layers,
+        slice_image_padding=config.slice_image_padding,
         ddp_find_unused_parameters=config.ddp_find_unused_parameters,
         ddp_bucket_cap_mb=config.ddp_bucket_cap_mb,
         ddp_static_graph=config.ddp_static_graph,
