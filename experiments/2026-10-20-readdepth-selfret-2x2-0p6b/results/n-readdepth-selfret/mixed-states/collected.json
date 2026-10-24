@@ -1,0 +1,27 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-sma56-run/stage-mixed/n-readdepth-selfret",
+  "host": "tillicum-login01",
+  "collected": "2026-10-24T08:30:16+00:00",
+  "files": {
+    "final/mixed_state_probe.json": {
+      "sha256": "088a28e0fb09135cfe14d86cabfd3a9f672f11abd065bd942f1436acff72888d",
+      "bytes": 50809
+    },
+    "step-1000/mixed_state_probe.json": {
+      "sha256": "34992648f629ae50528d4d3c60cef2f001c44c09d87f14ae9a0b4ce642dd2448",
+      "bytes": 50984
+    },
+    "step-10000/mixed_state_probe.json": {
+      "sha256": "f3c80e5300eb8453c2313973f73cc6029bbb780f9f9cb6bfd5e2b253c2f95720",
+      "bytes": 50839
+    },
+    "step-2500/mixed_state_probe.json": {
+      "sha256": "55b9ad26311800aa3446fe6948be8ac0e315d6b8d6be0470be9ce5ff47f1162a",
+      "bytes": 50913
+    },
+    "step-5000/mixed_state_probe.json": {
+      "sha256": "6755bb1f2f45e5edae234d9bd9012332e24b40e68efdccc97e6b76016c588ca1",
+      "bytes": 50850
+    }
+  }
+}

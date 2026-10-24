@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-10-20-readdepth-selfret-2x2-0p6b-n-readdepth-selfret-0p6b-s42-cosine,Scene & Object,43.5857,42.0143,148,1289,1779,7039
+2026-10-20-readdepth-selfret-2x2-0p6b-n-readdepth-selfret-0p6b-s42-cosine,People & Activity,41.4665,33.4604,60,439,873,3164
+2026-10-20-readdepth-selfret-2x2-0p6b-n-readdepth-selfret-0p6b-s42-cosine,Text & Interface,42.5909,25.2735,40,231,683,2146
+2026-10-20-readdepth-selfret-2x2-0p6b-n-readdepth-selfret-0p6b-s42-cosine,Design & Knowledge,35.5887,35.1235,52,327,604,2616

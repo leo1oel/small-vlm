@@ -1,0 +1,106 @@
+{
+  "task": "pope",
+  "template": "The image shows {article} {object}.",
+  "primary": "auroc_llr per split (adversarial is the hardest)",
+  "set": {
+    "dir": "/gpfs/scrubbed/jiawei/benchmarks/pope-statements",
+    "manifest_sha256": "93c84216ea9a38a5aa072c74ae7cbf2ca65fbef2d21ef268db2a63ea47576a7c"
+  },
+  "n_items": 9000,
+  "summary": {
+    "adversarial": {
+      "auroc_llr": {
+        "value": 0.6007491111111111,
+        "ci95": [
+          0.5858271777777778,
+          0.6148498222222223
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.5935377777777778,
+        "ci95": [
+          0.5782807333333334,
+          0.6086648444444445
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "popular": {
+      "auroc_llr": {
+        "value": 0.7419268888888889,
+        "ci95": [
+          0.7242201388888888,
+          0.7601825999999999
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6570724444444445,
+        "ci95": [
+          0.6380090111111111,
+          0.6774611222222221
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "random": {
+      "auroc_llr": {
+        "value": 0.6947226666666667,
+        "ci95": [
+          0.6788612111111111,
+          0.7109994111111111
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.7376964444444445,
+        "ci95": [
+          0.7225014111111111,
+          0.7528665777777778
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "all": {
+      "auroc_llr": {
+        "value": 0.6791328888888889,
+        "ci95": [
+          0.6658628296296296,
+          0.6925462888888888
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6627688888888889,
+        "ci95": [
+          0.6487687185185186,
+          0.6769489
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      }
+    }
+  },
+  "scorer": {
+    "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-selfret/0.6b/s42/cosine/checkpoint-22667",
+    "config_sha256": "7ee66d257f0ee04c7efce6ed39979039b7e79bdbbfa341bed5caa2b8cdb243dc",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.748072624206543,
+      "scorer_mean_nll": 4.725735982259114
+    }
+  },
+  "limit": 0,
+  "seconds": 294.9
+}

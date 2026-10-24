@@ -1,0 +1,51 @@
+{
+  "model_id": "2026-10-20-readdepth-selfret-2x2-0p6b-n-readdepth-0p6b-s42-cosine",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 41.7441,
+  "P": 39.0748,
+  "per_category": {
+    "Scene & Object": {
+      "C": 43.0033,
+      "P": 43.0129,
+      "yes1": 1302,
+      "no1": 1725,
+      "not_mentioned1": 4012,
+      "total1": 7039,
+      "n_images": 148
+    },
+    "People & Activity": {
+      "C": 43.8369,
+      "P": 36.049,
+      "yes1": 500,
+      "no1": 887,
+      "not_mentioned1": 1777,
+      "total1": 3164,
+      "n_images": 60
+    },
+    "Text & Interface": {
+      "C": 39.5154,
+      "P": 32.3113,
+      "yes1": 274,
+      "no1": 574,
+      "not_mentioned1": 1298,
+      "total1": 2146,
+      "n_images": 40
+    },
+    "Design & Knowledge": {
+      "C": 37.6529,
+      "P": 37.0558,
+      "yes1": 365,
+      "no1": 620,
+      "not_mentioned1": 1631,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 2441,
+  "no": 3806,
+  "not_mentioned": 8718,
+  "total": 14965,
+  "n_images": 300,
+  "n_error": 0
+}

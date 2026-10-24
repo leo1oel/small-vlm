@@ -1,0 +1,6 @@
+40d2c5894384d919e0d670091e6b6e4780470e112642c4caa2bfbc2763170e55  /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-readdepth-selfret/0.6b/s42/cosine/checkpoint-10000/model.safetensors
+696e7865385caa799b4593097fed0cef7b53fea7d7944ebbb91d0b3d62d6c3b0  /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-readdepth-selfret/0.6b/s42/cosine/checkpoint-10000/config.json
+9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7  /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-readdepth-selfret/0.6b/s42/cosine/checkpoint-10000/generation_config.json
+a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289  /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-readdepth-selfret/0.6b/s42/cosine/checkpoint-10000/preprocessor_config.json
+a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba  /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-readdepth-selfret/0.6b/s42/cosine/checkpoint-10000/processor_config.json
+6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5  /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-readdepth-selfret/0.6b/s42/cosine/checkpoint-10000/tokenizer_config.json
