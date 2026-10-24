@@ -2,7 +2,7 @@
 id: 2026-10-20-readdepth-selfret-2x2-0p6b
 title: "Learned image read depth and image-position self-retention: a 0.6B 2x2 on N-dist"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-spec-readdepth-ssl)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -86,17 +86,17 @@ jobs:
   - {id: 385017, arm: n-readdepth-selfret, kind: eval-centroid}
   - {id: 385018, arm: n-readdepth-selfret, kind: probe-mixed-states}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Neither lever counts alone (read depth -0.012 [-0.025, +0.001], self-retention -0.011 [-0.029, +0.008] nats COCO-1000 caption NLL vs the Tillicum N-dist anchor); both together count, -0.026 [-0.045, -0.007] (9% of the 0.29-nat tower gap), about the sum of the two and not beyond read depth alone (-0.014 [-0.033, +0.005]), while image use falls; learned K weights of text layers 4-16 spread onto depths about 14-24, none go to the last layer, and self-retention does not move them deeper"
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does letting each text layer learn which depth of the image stream it reads, giving image positions a self-retention loss, or both, close part of native N-dist's 0.29-nat caption gap to the distilled tower?
-  answer:
-  meaning:
-  needs_decision:
-  progress: all four arms trained; anchor, self-retention and read depth evaluated; both arm's tier A and CAPEval done, its centroid and read-state probes running
-  eta: probes about 1 h, then the 2x2 write-up
+  answer: "Neither alone, a little together. Read depth changes caption NLL by -0.012 nats [-0.025, +0.001] and self-retention by -0.011 [-0.029, +0.008], neither past the 0.012-nat yardstick; both together lower it by 0.026 [0.007, 0.045], 9% of the 0.29-nat gap to the tower, about the sum of the two and not significantly beyond read depth alone (-0.014 [-0.033, +0.005]). Text layers 4-16 move half their key weight off the native depth onto depths about 14-24; the upper layers stay native and no layer reads the last layer (weight 0.03)."
+  meaning: "Native text reads mid-layer rows mostly because it should: given the choice, only the lower-middle text layers reach deeper, and not to the top, and the reach buys little. Self-retention keeps the top image rows semantic (ImageNet-100 centroid 0.88 at the last layer against 0.38) but text does not choose to read them (the learned weights are the same with and without it), CAPEval coverage falls 5 points under it alone, and in every arm, most with self-retention, the caption NLL with a wrong or blank image falls more than with the right one, so part of the combined gain is less image dependence, not better reading."
+  needs_decision: "The combination counts against the anchor (-0.026 nats) but neither lever counts alone and the combination does not beat read depth alone, so the outcome table's 'carry only the single lever that counted' has no lever to carry. Decide: (a) carry nothing to 1.7B and close the read-depth and self-retention line (recommended: 9% of the gap, lower image use, CAPEval not better); (b) carry the combined recipe to 1.7B on SMA-23's recipe; (c) run one of the listed follow-ups (encoder-init or stop-gradient read depth). No runs are launched until you decide."
+  progress: all four arms trained and evaluated; results recorded
+  eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: N-dist anchor (the E1.1 N-dist recipe rerun on Tillicum); + learned read depth; + image self-retention; + both
@@ -291,7 +291,48 @@ The learned weights are reported whatever the NLL does: they are the answer to "
 
 ## Results
 
-Filled at the results stage.
+**Answer.** Neither lever counts on its own; together they do, by a small margin. Against the Tillicum N-dist anchor (paired image bootstrap, yardstick 0.012 nats), COCO-1000 caption-token NLL changes by -0.0118 [-0.0249, +0.0010] with the learned read depth, -0.0106 [-0.0293, +0.0083] with self-retention, and -0.0260 [-0.0449, -0.0074] with both, which counts: 8.8% of the 0.294-nat X-dist minus N-dist gap, about the sum of the two single effects (-0.022), and not significantly more than read depth alone (both minus read depth -0.0142 [-0.0333, +0.0045]; both minus self-retention -0.0155 [-0.0260, -0.0054]). The learned weights answer "must or should" mostly with "should": only text layers 4-16 move key weight off the native depth, onto depths about 14-24, the upper text layers stay native, and the last layer is never chosen. Self-retention keeps the top image rows as semantic as at step 0, and text still does not choose to read them.
+
+All four runs: Qwen3-0.6B on the E1.1 N-dist recipe, seed 42, 22,667 steps, Tillicum 4 x H200 (`gpu-h200`, the `small-vlm-t214` venv); the anchor and read depth at 4abeb14, self-retention and both at 410db73 (identical except PR https://github.com/leo1oel/small-vlm/pull/76's load-time guard). The anchor passed the cross-cluster check (-0.0003 [-0.0034, +0.0027] nats against the seed cluster's `n-dist-s42`), so every arm is compared with it.
+
+| Readout (final checkpoint) | N-dist anchor | + read depth | + self-retention | + both |
+| --- | --- | --- | --- | --- |
+| COCO-1000 caption NLL (nats/token) | 4.8624 | 4.8506 | 4.8518 | **4.8364** |
+| difference vs anchor [95% CI] | | -0.0118 [-0.0249, +0.0010] | -0.0106 [-0.0293, +0.0083] | **-0.0260 [-0.0449, -0.0074]** |
+| fraction of the 0.294-nat tower gap | | 4.0% | 3.6% | 8.8% |
+| shuffled-image gap (wrong minus right image) | 0.764 | 0.702 | 0.518 | 0.610 |
+| blank-image gap | 1.348 | 1.271 | 1.194 | 1.095 |
+| ReCap-256 image NLL | 1.3945 | 1.3930 | 1.4418 | 1.4308 |
+| CAPEval C (3 judge passes) | 43.0 | 40.7 (-2.4 [-5.0, +0.2]) | 38.0 (**-5.1 [-7.6, -2.6]**) | 40.8 (-2.2 [-4.9, +0.4]) |
+| CAPEval P | 38.4 | 40.2 (+1.8 [-0.9, +4.4]) | 36.0 (-2.4 [-4.8, +0.1]) | 37.6 (-0.8 [-3.8, +2.1]) |
+| ImageNet-100 centroid, image layer L28 (step 0: 0.879) | 0.383 | 0.360 | 0.875 | 0.878 |
+| centroid, best layer | L22 0.507 | L22 0.456 | L27 0.879 | L27 0.881 |
+| learned K weight on the native depth, mean over text layers (step 0: 0.84) | | 0.48 | | 0.47 |
+| learned V weight on the native depth | | 0.67 | | 0.73 |
+| weight on the last depth (28), mean K / V (step 0: 0.006) | | 0.030 / 0.009 | | 0.037 / 0.007 |
+| training GPU-h (4 x H200) | 9.7 | 21 | 33 | 22 |
+
+![Final read weights per text layer over the 29 image depths, K and V, for the read-depth and both arms](figures/read-depth-weights.png)
+
+![Expected read depth per text layer at every saved checkpoint, K and V](figures/read-depth-expected.png)
+
+What the figures show (`figures/read-depth-summary.json` holds the numbers):
+
+- **Where text reads.** In both read-depth arms, text layers 1 and 4-16 put only 0.07-0.42 of their key weight on the native depth by the end (0.84 at the start) and spread the rest over depths about 14-24, so their expected key depth sits about 3-12 depths above native; text layers 2 and 3 keep 0.7-0.9, and layers 17-28 keep their expected key depth within about 4 of native (native weight 0.31-0.83 in read depth, 0.35-0.94 in both), at or below it from layer 19 up. Values move less: mean native weight 0.67 and 0.73, with a few layers (4, 7, 10, 13, 14 in read depth; 9 and 10 in both) reaching deeper. No layer reads the last depth; the largest single weight on depth 28 is 0.18 (layer 20's key in both). The move is gradual, mostly within the first 10,000 steps, not a jump, and the two arms land on the same pattern.
+- **Self-retention does not change what text reads.** With the top image rows held semantic (centroid 0.86-0.88 at L28 from step 1,000 on, against the anchor's 0.33-0.38), the learned weights are the same as without it (mean native K weight 0.47 against 0.48, weight on depth 28 0.037 against 0.030). Keeping the top rows good does not make text want them.
+- **What text actually reads.** The mixed read-state probe (ImageNet-100 centroid on each text layer's mixed K and V source states) shows the difference self-retention makes downstream: at the end, the key states text layers 4-16 read score 0.45-0.84 in the both arm against 0.35-0.41 in read depth alone (upper layers 0.71-0.88 against 0.37-0.45), because the same weights now mix in deep rows that stayed semantic. Text reads far more class-separable states, and caption NLL moves by 0.014 nats and CAPEval not at all.
+- **What read depth does to the image stream.** Without self-retention, the read-depth arm's image rows lose more and sooner than the anchor's (L28 centroid 0.133 at 1,000 steps against 0.352; best layer L10 at 0.21), then recover to slightly below the anchor by the end; its caption NLL sits above the anchor's at the 1k and 2.5k milestones (+0.10, +0.13) while the weights move, and closes by the end. In the both arm the self-retention loss prevents that dip (L28 0.865 at 1,000 steps).
+
+Caveats:
+
+- **Image use falls with the gain.** In every arm the caption NLL with a wrong or a blank image falls more than with the right one, so the shuffled- and blank-image gaps shrink (both arm: -0.154 [-0.178, -0.130] and -0.254 [-0.286, -0.221]), most under self-retention. ReCap-256 image NLL is worse in both self-retention arms (+0.047, +0.036; both arm vs anchor +0.036 [+0.034, +0.039]). Part of the combined NLL gain is a better caption prior rather than better use of the image, and CAPEval does not improve in any arm.
+- **One seed.** The yardstick (twice E1.1's largest within-arm seed spread) stands in for seed noise; the both arm clears it by about 0.014 nats, with an interval whose upper end is 0.007.
+- **Missing tier-A parts.** The likelihood suite (POPE, SugarCrepe, ImageNet-100 zero-shot) and the N3/PT5/N7 geometry do not run on read-depth checkpoints (see the Log, 2026-10-22), so they exist only for the anchor and self-retention; fixing the tools is a code change after approval. Neither is a spec readout. The centroid probe was rerun on its own for both read-depth arms.
+- **Compute.** Training came to about 85 GPU-h against the approved 50-60: the read-depth arms run the image rows twice (the fallback path, about 2x the anchor's step time) and the self-retention arm hit a slow node (Log, 2026-10-22); the owner let the both arm run as approved.
+
+Outcome-table rows: read depth "does not count", with weights that neither stay at native nor go to depth 28 but spread the lower-middle layers' keys deeper, closest to "stay near the native depth" for the upper half; self-retention "keeps the L28 probe near step 0 but NLL does not count"; both "does not beat the better single arm". That last row says to carry only a lever that counted, and none did on its own, so what to carry is in `tldr.needs_decision`; nothing further is launched.
+
+Files: `results/<arm>/` (tier A, CAPEval captions and judge passes, centroid probes at step 0, every milestone and the end, the mixed read-state probes for the read-depth arms under `results/<arm>/mixed_state_probe/`), `figures/`. W&B: group [2026-10-20-readdepth-selfret-2x2-0p6b](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-20-readdepth-selfret-2x2-0p6b), runs listed in the front matter; the learned weights are logged per layer under `read_depth/` and saved in each checkpoint as `read_depth_weights.json`.
 
 ## Log
 
@@ -315,3 +356,4 @@ Filled at the results stage.
 - 2026-10-23: both-arm training 378164 started at 06:37 PDT on g005 (backfilled into a 4 h slot well ahead of Slurm's estimate), from step 0 at 410db73. This segment saves and requeues at 10:07 PDT; each later segment resumes from that checkpoint.
 - 2026-10-23: the both arm's first segment reached step 14,444 in 3 h 29 min on g005 (0.87 s per step, the read-depth arm's pace; self-retention's extra cost did not appear on this node), saved a complete checkpoint (`checkpoint-14444`, loader, optimizer and read weights) and requeued itself at 10:07 PDT. About 2 h of training remain.
 - 2026-10-23: both-arm training 378164 finished all 22,667 steps at 15:59 PDT: the second segment resumed from `checkpoint-14444` on g014 at 13:59 and ran 2 h 00 min at 0.85 s per step. Total 5 h 30 min on 4 H200, about 22 GPU-h; training for the four runs came to about 85 GPU-h (anchor 9.7, read depth 21, self-retention 33, both 22). At the last step the final image rows sit at token cosine 0.998 to the step-0 target (smooth-L1 amplitude 0.027), as in the self-retention arm. Its CAPEval captions and three judge passes completed (378166, 378167); the scores job 378165 and the milestone jobs 378169, 378171, 378173, 378175 failed after their COCO-1000 and ReCap-256 parts on the read-depth tool incompatibility recorded above (`likelihood_suite.py`), so as for the read-depth arm POPE, SugarCrepe, ImageNet-100 zero-shot and geometry are not reported, and the centroid probe is rerun with the `centroid` part alone at 410db73: final 385013, milestones 385014-385017; the mixed read-state probe runs on the five checkpoints (385018).
+- 2026-10-24: both arm evaluated, and the 2x2 written up in Results. Both minus anchor: COCO-1000 caption NLL -0.0260 [-0.0449, -0.0074] (counts), CAPEval C -2.2 [-4.9, +0.4], P -0.8 [-3.8, +2.1], shuffled- and blank-image gaps -0.154 and -0.254; centroid L28 0.878 (0.865 already at 1,000 steps); learned weights the same pattern as read depth alone. Centroid reruns 385013-385017 and the mixed read-state probe 385018 completed. The outcome table's row "both does not beat the better single arm" says to carry only a lever that counted, and none counted alone, so the choice is put in `tldr.needs_decision`; nothing further is launched.
