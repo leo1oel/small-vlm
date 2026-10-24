@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T08:50:22.553557+00:00",
+  "status": "passed",
+  "active_other_jobs": 16,
+  "active_small_vlm_jobs": 0,
+  "approved_heads": {
+    "72": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+    "73": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+  },
+  "loan_withdrawn": true
+}

@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-21T04:05:21.924395+00:00",
+  "status": "passed",
+  "original_collected_and_transferred_SHA_checks": true,
+  "probe_count": 32,
+  "original_result_files": 193,
+  "original_result_bytes": 18425740,
+  "accuracy_estimates_checked": 1408,
+  "paired_layer_differences_checked": 880,
+  "two_seed_rule_rows_checked": 440,
+  "seed_spreads_checked": 440,
+  "approved_core_unchanged": true,
+  "scientific_parameter_changes": false,
+  "new_GPU_jobs": 0,
+  "statistics_reruns": 0,
+  "figures_visually_inspected": 2,
+  "local_report_adjustment": "Read the existing paired-statistic key difference rather than value; only derived report code changed. CSV exports use LF. Original statistics and inputs remain byte-identical.",
+  "experiment_bytes_before_this_receipt": 3287827,
+  "cap_bytes": 26214400,
+  "derivatives": {
+    "figures/accuracy-by-layer.png": {
+      "bytes": 285695,
+      "sha256": "1119b4b43f458232e87d776f4ea75636ae009a3fa0e470f6128b3c6cd2b2d8b0"
+    },
+    "figures/accuracy-by-step.png": {
+      "bytes": 258809,
+      "sha256": "587ea4c54937af1f33c95d1874b2cb3ef4e0b93c464524df90bbe86d46e3bd7f"
+    },
+    "results/stats/accuracy-by-layer.csv": {
+      "bytes": 62170,
+      "sha256": "cc8471eda343780ca90f9586cd09b0b4536a8c06af081e0999e0c707c139ba21"
+    },
+    "results/stats/paired-layer-decisions.csv": {
+      "bytes": 62152,
+      "sha256": "660263f4be32a93e1b8927f88b96d0c261c327a5931a6c8182f1556cc840e3cb"
+    },
+    "results/stats/seed-spread.csv": {
+      "bytes": 28340,
+      "sha256": "3b46777abad824d13e7b0762f2de3fafe9d804c87f398f66dee017f9bcce779d"
+    },
+    "results/stats/spec-decisions.json": {
+      "bytes": 12944,
+      "sha256": "2a754c7ad9665e7455b5714694dcb21dec9e2db4038208e7b9f05728badb6818"
+    }
+  }
+}

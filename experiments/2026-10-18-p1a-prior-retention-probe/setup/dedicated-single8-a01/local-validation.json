@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-19T08:52:50.736339+00:00",
+  "adapter_tests": 9,
+  "render": "passed",
+  "experiments_check": "passed",
+  "diff_check": "passed",
+  "approved_heads_unchanged": true,
+  "deployment_bytes_match": true,
+  "changed_scope": "experiments/2026-10-18-p1a-prior-retention-probe/"
+}

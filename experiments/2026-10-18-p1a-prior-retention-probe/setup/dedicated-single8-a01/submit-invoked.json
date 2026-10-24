@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T08:50:22.565418+00:00",
+  "command": [
+    "mlx",
+    "job",
+    "submitv2",
+    "--path",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/dedicated-resident8-a01/launch.yaml"
+  ],
+  "manifest_sha256": "7e44bd862d14614d45f9ad42129f3b3b12a5389800081b3159d3a39e09d4b1f6"
+}

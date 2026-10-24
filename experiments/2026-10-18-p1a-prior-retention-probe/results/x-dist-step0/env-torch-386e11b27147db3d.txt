@@ -1,0 +1,3 @@
+commit=aec74eead28ebb702aad60e6750a55fc8facfd64 dirty=0 python=/tmp/small-vlm-seed-runtime/venvs/small-vlm
+2.14.1+cu130 13.0 92400 (2, 30, 7)
+cluster=merlin host=n124-173-183 gpus=1 x NVIDIA H100 80GB HBM3

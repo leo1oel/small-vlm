@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-19T06:51:53.764626+00:00",
+  "experiment": "2026-10-18-p1a-prior-retention-probe",
+  "jobs": [
+    {
+      "submission": {
+        "at": "2026-10-19T06:48:12.453983+00:00",
+        "name": "init-n-dist-s42-a01",
+        "job_id": "029815a3211f6ea3",
+        "head": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+        "kind": "init",
+        "gpus": 1,
+        "manifest_sha256": "ee0a1e72aa7700f6f272dd9c9ae905820ee299e597b63d2d5962296d8306ce3b",
+        "config_sha256": "04ad64ea677813e1b0d264f73aee51efdceea2df10d74b51f2f34bb69c9f6993",
+        "exit_code": 0
+      },
+      "files": {},
+      "native_exit": 0,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "staging",
+        "arnold_trial_id": "303792714"
+      }
+    },
+    {
+      "submission": {
+        "at": "2026-10-19T06:48:16.141036+00:00",
+        "name": "init-x-dist-s42-a01",
+        "job_id": "c32fc50c98c3932c",
+        "head": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+        "kind": "init",
+        "gpus": 1,
+        "manifest_sha256": "2b2d89ed41e17c4cda5d572c3106ff9ac0dab7cd6192b858871dc1a9047bcb9c",
+        "config_sha256": "5b2a7a80b0b8ee7a8f15dc172640fe46975cfc2d267176837cb9392958f644af",
+        "exit_code": 0
+      },
+      "files": {},
+      "native_exit": 0,
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "staging",
+        "arnold_trial_id": "303792716"
+      }
+    }
+  ],
+  "inputs": null
+}

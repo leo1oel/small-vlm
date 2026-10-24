@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-19T08:51:00.383196+00:00",
+  "job_id": "0b60fe632d43c0af",
+  "status": "queued",
+  "status_code": null,
+  "trial_id": "303794975",
+  "roles": [
+    {
+      "name": "worker",
+      "num": 1,
+      "gpu": 8,
+      "gpuv": null,
+      "cpu": 64,
+      "memory": 1024000
+    }
+  ],
+  "worker_started": false,
+  "batch_started": false
+}

@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01",
+  "task_id": "small-vlm-one8-20261019-a01--00",
+  "gpu_cap": 8,
+  "native_submit": false,
+  "automatic_retries": 0,
+  "probes": [
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-10000-a01",
+      "config": "configs/pr72-probe-n-dist-s42-10000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-dist-s42-10000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-22667-a01",
+      "config": "configs/pr72-probe-n-dist-s42-22667-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-dist-s42-22667-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-5000-a01",
+      "config": "configs/pr72-probe-n-dist-s42-5000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-dist-s42-5000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-1000-a01",
+      "config": "configs/pr72-probe-n-dist-s43-1000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-dist-s43-1000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-10000-a01",
+      "config": "configs/pr72-probe-n-dist-s43-10000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-dist-s43-10000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-22667-a01",
+      "config": "configs/pr72-probe-n-dist-s43-22667-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-dist-s43-22667-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-2500-a01",
+      "config": "configs/pr72-probe-n-dist-s43-2500-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-dist-s43-2500-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s43-5000-a01",
+      "config": "configs/pr72-probe-n-dist-s43-5000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-dist-s43-5000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-1000-a01",
+      "config": "configs/pr72-probe-n-none-s42-1000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-none-s42-1000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-10000-a01",
+      "config": "configs/pr72-probe-n-none-s42-10000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-none-s42-10000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-22667-a01",
+      "config": "configs/pr72-probe-n-none-s42-22667-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-none-s42-22667-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-2500-a01",
+      "config": "configs/pr72-probe-n-none-s42-2500-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-none-s42-2500-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-none-s42-5000-a01",
+      "config": "configs/pr72-probe-n-none-s42-5000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-n-none-s42-5000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-1000-a01",
+      "config": "configs/pr72-probe-x-dist-s42-1000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s42-1000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-10000-a01",
+      "config": "configs/pr72-probe-x-dist-s42-10000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s42-10000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-22667-a01",
+      "config": "configs/pr72-probe-x-dist-s42-22667-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s42-22667-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-2500-a01",
+      "config": "configs/pr72-probe-x-dist-s42-2500-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s42-2500-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s42-5000-a01",
+      "config": "configs/pr72-probe-x-dist-s42-5000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s42-5000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-1000-a01",
+      "config": "configs/pr72-probe-x-dist-s43-1000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s43-1000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-10000-a01",
+      "config": "configs/pr72-probe-x-dist-s43-10000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s43-10000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-22667-a01",
+      "config": "configs/pr72-probe-x-dist-s43-22667-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s43-22667-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-2500-a01",
+      "config": "configs/pr72-probe-x-dist-s43-2500-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s43-2500-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-s43-5000-a01",
+      "config": "configs/pr72-probe-x-dist-s43-5000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-dist-s43-5000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-1000-a01",
+      "config": "configs/pr72-probe-x-none-s42-1000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-none-s42-1000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-10000-a01",
+      "config": "configs/pr72-probe-x-none-s42-10000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-none-s42-10000-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-22667-a01",
+      "config": "configs/pr72-probe-x-none-s42-22667-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-none-s42-22667-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-2500-a01",
+      "config": "configs/pr72-probe-x-none-s42-2500-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-none-s42-2500-a01"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-none-s42-5000-a01",
+      "config": "configs/pr72-probe-x-none-s42-5000-a01.json",
+      "worker": "worker-pr72.py",
+      "kind": "eval-centroid",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr72-probe-x-none-s42-5000-a01"
+    }
+  ],
+  "smokes": [
+    {
+      "pr": 73,
+      "name": "smoke-n-none-s42-a01",
+      "config": "configs/pr73-smoke-n-none-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "smoke",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-smoke-n-none-s42-a01"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-n-dist-s42-a01",
+      "config": "configs/pr73-smoke-n-dist-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "smoke",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-smoke-n-dist-s42-a01"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-x-none-s42-a01",
+      "config": "configs/pr73-smoke-x-none-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "smoke",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-smoke-x-none-s42-a01"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-x-dist-s42-a01",
+      "config": "configs/pr73-smoke-x-dist-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "smoke",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-smoke-x-dist-s42-a01"
+    },
+    {
+      "pr": 73,
+      "name": "smoke-x-sig-s42-a01",
+      "config": "configs/pr73-smoke-x-sig-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "smoke",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-smoke-x-sig-s42-a01"
+    }
+  ],
+  "trains": [
+    {
+      "pr": 73,
+      "name": "train-n-none-s42-a01",
+      "config": "configs/pr73-train-n-none-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "train",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-train-n-none-s42-a01"
+    },
+    {
+      "pr": 73,
+      "name": "train-n-dist-s42-a01",
+      "config": "configs/pr73-train-n-dist-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "train",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-train-n-dist-s42-a01"
+    },
+    {
+      "pr": 73,
+      "name": "train-x-none-s42-a01",
+      "config": "configs/pr73-train-x-none-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "train",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-train-x-none-s42-a01"
+    },
+    {
+      "pr": 73,
+      "name": "train-x-dist-s42-a01",
+      "config": "configs/pr73-train-x-dist-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "train",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-train-x-dist-s42-a01"
+    },
+    {
+      "pr": 73,
+      "name": "train-x-sig-s42-a01",
+      "config": "configs/pr73-train-x-sig-s42-a01.json",
+      "worker": "worker-pr73.py",
+      "kind": "train",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/resident-pr72-pr73-one8-a01/jobs/pr73-train-x-sig-s42-a01"
+    }
+  ],
+  "completed_reuse": [
+    {
+      "pr": 72,
+      "name": "probe-n-dist-step0-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/probe-n-dist-step0-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/n-dist-step0"
+    },
+    {
+      "pr": 72,
+      "name": "probe-x-dist-step0-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/probe-x-dist-step0-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/x-dist-step0"
+    }
+  ],
+  "draining": [
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-1000-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/probe-n-dist-s42-1000-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/n-dist-s42-1000"
+    },
+    {
+      "pr": 72,
+      "name": "probe-n-dist-s42-2500-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/jobs/probe-n-dist-s42-2500-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/n-dist-s42-2500"
+    }
+  ],
+  "pins": {
+    "batch.py": "047abc1cac91a21e185fae8ecd6999002b308fa82a3002850357e848a41975c9",
+    "configs/pr72-probe-n-dist-s42-10000-a01.json": "e74813d70fd6a54bb0f6cb689738ed1be7f6522d2d4d7860a3b6f073097446dd",
+    "configs/pr72-probe-n-dist-s42-22667-a01.json": "da179007989c5a1ec574a18a0b37f3cc1e0a543b70a420a1dbbfe2450f991d92",
+    "configs/pr72-probe-n-dist-s42-5000-a01.json": "f97ebe260c43073c1b7180c0385e0cebbbb9cb6c6c739a9a29de8fc8310b8096",
+    "configs/pr72-probe-n-dist-s43-1000-a01.json": "1aac7cf86e7e6e95ca26029215ff013ba5fcbbe1e27b8a5e1949c0c4cf2942cb",
+    "configs/pr72-probe-n-dist-s43-10000-a01.json": "c256a8e237d6b9938946cb87d4e1fe54b5d56074e2a1cf5f5b19998f0e8dc6c1",
+    "configs/pr72-probe-n-dist-s43-22667-a01.json": "2fc5a8a36445d601c2cf6716f7de77337b6cb0ad74a90e1dad6b70f28e0ee626",
+    "configs/pr72-probe-n-dist-s43-2500-a01.json": "fbd7a15eda0b6066fdb652b73e9fe6cb1bf7c304a4b6c05a58fac033ac9a3925",
+    "configs/pr72-probe-n-dist-s43-5000-a01.json": "31744d19c3c13c618a3a1c4339123faa4f6caad63b1361871310eed3d15bf47e",
+    "configs/pr72-probe-n-none-s42-1000-a01.json": "ae8dee1f462b761d4917f6475c4af4beeb45718553bf88205fbfb5be44fb5ba5",
+    "configs/pr72-probe-n-none-s42-10000-a01.json": "62985d4bbe95027f3b8bf064e4ee0c0a78d6d51f6418f0fcafbae369c2be445d",
+    "configs/pr72-probe-n-none-s42-22667-a01.json": "4b859df5b348c66bfffd9ef35180ba1248161a40137370c07b3791c7c1c14280",
+    "configs/pr72-probe-n-none-s42-2500-a01.json": "122539753fe0d9e4b4ef2e1f02bf16139ce49c3f366d8538e2827030c1de7d6e",
+    "configs/pr72-probe-n-none-s42-5000-a01.json": "4b1475d9aa8dccdecb4e278012c57bf3bd9db2f4431ab982557b67ef5f8528cf",
+    "configs/pr72-probe-x-dist-s42-1000-a01.json": "9c37b0ac59e66672304bfaf00b08bd1b1b3ff969f163795b9888a87efa056b58",
+    "configs/pr72-probe-x-dist-s42-10000-a01.json": "eb527a3e3429b1e714923ee336f98507c5021cc0e045d8f145694560d24260c4",
+    "configs/pr72-probe-x-dist-s42-22667-a01.json": "393366534f65447416998dab5e5bf75ef2dd9e65bf7263f908bb76bb05c20d9d",
+    "configs/pr72-probe-x-dist-s42-2500-a01.json": "8227c293d3e66ba5edc1be0981afdf604cd298479904794f5a0544020202398e",
+    "configs/pr72-probe-x-dist-s42-5000-a01.json": "427f57d9d016ac555b0b9c6880fd644e79dd6da5eb421b3e19310d233546049d",
+    "configs/pr72-probe-x-dist-s43-1000-a01.json": "47b8e7a50779a6048819adb1855eeeb88413889f32f3ee369e8b0799908889ff",
+    "configs/pr72-probe-x-dist-s43-10000-a01.json": "e6957a894f0129d85c84bf3d1734446ef8a67e1cbacf0c801f3e93c8a1707ccb",
+    "configs/pr72-probe-x-dist-s43-22667-a01.json": "ea217e87148d794b3e3145f48c19d8681f465274b7e304b26aa2d651e2805f90",
+    "configs/pr72-probe-x-dist-s43-2500-a01.json": "9d8e36a32deb0503eab11f8865582c9c028f32ac49bf6a5fa823f691ffbfa377",
+    "configs/pr72-probe-x-dist-s43-5000-a01.json": "fc005b907b38f44399fe0213b6ec3653f6cfcdfcf00661e3d76ef5e132826d60",
+    "configs/pr72-probe-x-none-s42-1000-a01.json": "8baa8cefd40d2690ec1b93f019ff20661147a0366e4448c355c63f87b0e9c1b2",
+    "configs/pr72-probe-x-none-s42-10000-a01.json": "e606aed6765e5dee3228941d4e8e5ce7bc8f680f6509ea5881243e6d7da8320a",
+    "configs/pr72-probe-x-none-s42-22667-a01.json": "4cde210df2a874a4c5a5d77e091f8640b428e2ee5c276928c2c2c77e6250dcc0",
+    "configs/pr72-probe-x-none-s42-2500-a01.json": "3002b568e60da58908cb92e164aa585141c1146bce85ae61052c5f0e894714ad",
+    "configs/pr72-probe-x-none-s42-5000-a01.json": "6adc0cca680f484148c39e0a83dafead8f1d00dabd423628a980d8702ba4746d",
+    "configs/pr73-smoke-n-dist-s42-a01.json": "5d3a89c179684b174fb2bf827914374895a2b627b14c48d49b27edfb64c542d1",
+    "configs/pr73-smoke-n-none-s42-a01.json": "26f43b3685ce11f35cbbef74b0ca4bb80ba11c49245c377475095aed7d96a89c",
+    "configs/pr73-smoke-x-dist-s42-a01.json": "3d07e429441e481aaf1ce2b68f74d655a70b08a7ab9665ab175e1cc934f038d5",
+    "configs/pr73-smoke-x-none-s42-a01.json": "15cb285fea1ab49778b196c973d9aa6952cdd49faad77f8d38073dcbd662541a",
+    "configs/pr73-smoke-x-sig-s42-a01.json": "075a78110ff086a2fd498625b9d20ae1bb9788f25c5a2f09bfc7f12b2b9dc8ee",
+    "configs/pr73-train-n-dist-s42-a01.json": "619bb6f447bb3eef167332cefa87ddb5cb18fec993abd32a550db03770e280cc",
+    "configs/pr73-train-n-none-s42-a01.json": "d6a274f40e398416b2dcf215cb2a458f54defa5ce9bb17768fcb2cfb1b4922a1",
+    "configs/pr73-train-x-dist-s42-a01.json": "ed71fbe6f2e144dd2d12431002743447bcc454361df47d7254d707f7d99550ab",
+    "configs/pr73-train-x-none-s42-a01.json": "291929b1f320e3fcefcabf8bf78ae672866976025efc01f75a3d151c3bbb1b09",
+    "configs/pr73-train-x-sig-s42-a01.json": "a0b901009d8e020488c7ac7bbe0cb30f0d34d68a107545fb0bae261ff21d2384",
+    "handoff.py": "f12a1c8d5b4b1d71bca1341bd2f26e51322039905bdea30cfd49e8f27a392464",
+    "validation.json": "757280ee861fdeae2363119d5bb68ea247df37c7bf77f4408c5bd4a7098cfaeb",
+    "withdrawal.json": "dc1a09799ab978daa2e70ebef533e2f3c61f938294f4cc532ed3e7b457b303e5",
+    "worker-pr72.py": "e90828dccd81393415919c8a5cd544abc0d0336cbfdc2ae48ac76a6aa0ed71b5",
+    "worker-pr73.py": "348ddb6052f6db8f7dd25003260b02b14346947c0176c6e21c2fc8d8a7d75421"
+  },
+  "old_config_pins": {
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-dist-s42-10000-a01.json": "25b213f2ee89ececf99a46da13aa3c01f709342b0db36392c8252a434f61acbf",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-dist-s42-22667-a01.json": "262b2a2128529ff81b8e245c865e9882bc2a65a89b13a9001960a2219d3ced45",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-dist-s42-5000-a01.json": "02a4094629a8fbd872601aa4593129b4bd1ca3e39f8b7cee74d188a62af2542d",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-dist-s43-1000-a01.json": "8056a77031aedd686582ff2bb2b9bf35b2e64d7b0bb25e68badb4a443465a891",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-dist-s43-10000-a01.json": "afd95e6656a600d88635f44808845ebdd89cf6f7052c41dc2b67ae7aaf0dfa95",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-dist-s43-22667-a01.json": "a7194936db2f2a041c444cde1f232ee937f84c3c4954dae0c2e95a03e5d8eb88",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-dist-s43-2500-a01.json": "573d27f6635daf4539486de8f0fc336c71935b83d3d58c6b8244fb8c2c62ee66",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-dist-s43-5000-a01.json": "e3091a021eae3701324748523320ebd7fb52be0f9476489544d6104f54e048ee",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-none-s42-1000-a01.json": "0fb7f44d32f9a68f319afa23cdb063a6d06adc110379e12136151f4e7c260edb",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-none-s42-10000-a01.json": "2fc1b2b48c4161b5b94b5ca1fb5d81c1ed841d4082093e50516bd15c8b9b3045",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-none-s42-22667-a01.json": "dc547c5554ba59951143995f2ae5ed77b37c2886ef9c64830c20f7f4469d1635",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-none-s42-2500-a01.json": "0bc39d6edf94fbf61cb74c3c13bc0561a40349fa13bc02301c649ed68f6ac2ad",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-n-none-s42-5000-a01.json": "42246b2fc9c175fea206a0f525d333ced523978f3840680ff405eb1968ade0ce",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s42-1000-a01.json": "9672fa1d8f1d38cae7bb16c904a6bf0fffa9b8810ae57a07ef3bf4c73e5999f4",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s42-10000-a01.json": "e55ea668c3233180ea9ee1cb64740ef21bc09ae34d5523d16bd6e9c142459aa6",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s42-22667-a01.json": "6acc42e1c3900109a9a9a860dc8f5f3ef79448a0ddc69d1d2341f66ab472f8bc",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s42-2500-a01.json": "a13d6094398c25271ee7bdccc93c38601b4eafa7b8cb5cc690f5b143ba05042d",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s42-5000-a01.json": "5787e406603149f97d627cc0b7334649f480eb989b08b64eb8b3f1afb7cf63c9",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s43-1000-a01.json": "4955eff7299dfd98dc3de7d1bd24dae28f58966db57ab3e8b0bfb0a03c4aa8fd",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s43-10000-a01.json": "ae819eacd7a527964703b3029860b49e5e228d52334ffcf3c822fe7e9f481d19",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s43-22667-a01.json": "3da690987c08119fd225e05783b684bba04f44061fc73d0de6716f723ce9a0a6",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s43-2500-a01.json": "c494009c716d8358ead4fb74696f4dbb231b854dc2fa8573b39f7ecea7354ba6",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-dist-s43-5000-a01.json": "fc9085b6e3cb2c7617d453d217f11f94df9db67488468fa92f589cde99ed2682",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-none-s42-1000-a01.json": "b4684b001e48016415aee003689d2d716343ddddeaa9a25ecca922afd6c68f60",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-none-s42-10000-a01.json": "0d52ae13b9cbedcce0e6334d415be2ff0a11bb7023e7498edf30eab3d5ad2132",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-none-s42-22667-a01.json": "aed07d7b062b44975421b9962dc7e9d3d551bfe1e77f5d7b904bf963ed7b7151",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-none-s42-2500-a01.json": "a1ec3f1c7e1d119c325f3d5b5aa110bbab6f7a763984eac5d8e1664e10e3b483",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-18-p1a-prior-retention-probe/a01/configs/probe-x-none-s42-5000-a01.json": "84f035266e6296d963d2bea8c7e161a47ef1fa1821a7ff5edbeb6ad63fd7a648",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/smoke-n-dist-s42-a01.json": "47e07f1558e9230c7bce28002ec954826736519eb735fd63928c607787260fd3",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/smoke-n-none-s42-a01.json": "ef33e8f836003b1b7b93730c557fc02d90e6d521f06ef71dff31bedd9fca52e1",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/smoke-x-dist-s42-a01.json": "49699392b5e4e7886fd3027faf18ecdf6a45fba634a9aa80252b146975eb844a",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/smoke-x-none-s42-a01.json": "d9ae519c6b6e5a2e7891add838a0fd952560b93231e2a83f936165e971adecba",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/smoke-x-sig-s42-a01.json": "d0c357ca2dfe0fd4e295ef1b18a8c5820e633cff0f96043d190302a3dbad2dfd",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/train-n-dist-s42-a01.json": "afe76bad3023c02e7bbeeddec2dde9d5d44b2c4248b3580867346ca820f24964",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/train-n-none-s42-a01.json": "b74e18e631ecd5aa0b2d15f31962e2ab6a290de9553ab9106a96be27405bc37f",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/train-x-dist-s42-a01.json": "40ae2f2308533172f3f590764854ca50f547a80946797d4bc61e751a38336fbb",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/train-x-none-s42-a01.json": "c37315386d49773081862d48a05b8ca47f0141b965294f8477089e9609a3e476",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-14-p1b-e11-factorial-1p7b/a01/configs/train-x-sig-s42-a01.json": "9da07c7d4564bd38836fd9fb884500b60a5617fc7dcd4127d021aa981e872f5d"
+  },
+  "approved_heads": {
+    "72": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+    "73": "b9cc0fa8649cf1719403fd80a2ed763f488cd7aa"
+  }
+}
