@@ -32,6 +32,7 @@ import io
 import json
 import logging
 import os
+import time
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from fractions import Fraction
@@ -496,10 +497,21 @@ class StreamMixLoader:
 
     def __iter__(self) -> Iterator[dict[str, torch.Tensor]]:
         self._cursors = {name: _StreamCursor(self.loaders[name]) for name in self.names}
+        waited = 0.0
         while True:
             quotas = self.scheduler.next()
+            started = time.perf_counter()
             parts = {name: self._cursors[name].take(quotas[name]) for name in self.names}
+            waited += time.perf_counter() - started
             self.micro_batches += 1
+            if self.micro_batches % 64 == 0:
+                # Time the training loop spent waiting for images; near zero means the
+                # stream keeps up and the step time is the GPU's.
+                log.info(
+                    "stream mix: %.1f s waiting for images over the last 64 microbatches",
+                    waited,
+                )
+                waited = 0.0
             yield {
                 field_name: torch.cat([parts[name][field_name] for name in self.names], dim=0)
                 for field_name in _BATCH_FIELDS
