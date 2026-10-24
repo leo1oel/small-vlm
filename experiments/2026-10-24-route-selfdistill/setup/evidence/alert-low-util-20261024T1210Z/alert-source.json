@@ -1,0 +1,27 @@
+{
+  "received_from_thread": "01a144e9-f36d-73d1-b890-33d7b5b2203a",
+  "job_id": "429eb138dd92690c",
+  "trial_id": "303928517",
+  "timezone": "Asia/Singapore",
+  "alerts": [
+    {
+      "reported_at": "2026-10-24T20:02:00+08:00",
+      "metric": "SM",
+      "two_hour_mean_percent": 0.0,
+      "threshold_percent": 20
+    },
+    {
+      "reported_at": "2026-10-24T20:03:00+08:00",
+      "metric": "GPU utilization",
+      "two_hour_mean_percent": 0.0,
+      "threshold_percent": 30
+    }
+  ],
+  "kill_policy": "2h warn, 3h kill if continuously below threshold",
+  "estimated_kill_window": [
+    "2026-10-24T21:02:00+08:00",
+    "2026-10-24T21:03:00+08:00"
+  ],
+  "exact_platform_kill_time_verified": false,
+  "evidence_kind": "forwarded monitoring message; alert rule not independently opened"
+}

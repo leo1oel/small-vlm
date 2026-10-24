@@ -1,0 +1,63 @@
+{
+  "at": "2026-10-24T12:12:03.779220+00:00",
+  "phase": "cache-recap-inputs",
+  "latest_progress": {
+    "at": "2026-10-24T12:11:26.397605+00:00",
+    "phase": "model-cache-copy",
+    "state": "copying",
+    "copied_bytes": 329597267968,
+    "total_bytes": 575135408302,
+    "elapsed_s": 8671.5,
+    "mib_s": 36.2,
+    "read_workers": 8,
+    "chunk_bytes": 134217728
+  },
+  "recent_interval_seconds": 60.008256,
+  "recent_bytes_per_second": 13499582.457453854,
+  "remaining_bytes": 245538140334,
+  "copy_only_eta_at_recent_rate": "2026-10-24T17:14:34.970556+00:00",
+  "eta_is_estimate_excludes_full_SHA_verification": true,
+  "cache_phase_deadline_from_frozen_code": "2026-10-24T12:44:57.696758+00:00",
+  "cache_timeout_seconds": 10800,
+  "required_copy_bytes_per_second_to_deadline": 122079373.40786023,
+  "predicted_to_miss_cache_deadline": true,
+  "worker_completion_present": false,
+  "smoke_training_started": false,
+  "formal_jobs_submitted": 0,
+  "diagnosis": "The frozen preparation time budget is shorter than the currently measured cold-copy duration. Copy is advancing; the evidence does not establish why NAS-to-worker throughput is low. No training failure is established.",
+  "actions": [
+    "read-only native/public evidence checks",
+    "preserve frozen job and partials",
+    "report deadline mismatch",
+    "no new submission, restart, cancellation, hot edit, resource increase or utilization-rule bypass"
+  ],
+  "recovery_constraint": "Any later recovery needs terminal evidence and a reviewed preparation plan that preserves input identities and verified partials; consumed launch controllers cannot be reused.",
+  "ten_minute_estimate": {
+    "first": {
+      "at": "2026-10-24T12:01:26.296206+00:00",
+      "phase": "model-cache-copy",
+      "state": "copying",
+      "copied_bytes": 303104016384,
+      "total_bytes": 575135408302,
+      "elapsed_s": 8071.4,
+      "mib_s": 35.8,
+      "read_workers": 8,
+      "chunk_bytes": 134217728
+    },
+    "last": {
+      "at": "2026-10-24T12:11:26.397605+00:00",
+      "phase": "model-cache-copy",
+      "state": "copying",
+      "copied_bytes": 329597267968,
+      "total_bytes": 575135408302,
+      "elapsed_s": 8671.5,
+      "mib_s": 36.2,
+      "read_workers": 8,
+      "chunk_bytes": 134217728
+    },
+    "elapsed_seconds": 600.101399,
+    "bytes_per_second": 44147958.37528117,
+    "copy_only_eta": "2026-10-24T13:44:08.107577+00:00",
+    "excludes_verification": true
+  }
+}

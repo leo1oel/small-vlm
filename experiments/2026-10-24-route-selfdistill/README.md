@@ -34,8 +34,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: Prescribed four-GPU smoke submitted and queued; it covers both new arms and three COCO-20 scores. Four formal runs remain gated on smoke passing.
-  eta:
+  progress: Four-GPU smoke is still preparing local inputs; 57.3% copied at 20:11 SGT. Low-utilization alerts fired, and measured copying is projected to exceed the 20:45 cache deadline. Smoke training and all four formal runs have not started.
+  eta: Uncertain; the last ten-minute copy rate projects about 21:44 SGT before full SHA verification, later than the cache deadline and the estimated platform kill window.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -239,3 +239,5 @@ Not yet.
     No formal run was launched on Tillicum.
 
 - 2026-10-24 (seed, 09:17 UTC): The prescribed four-H100 smoke was submitted (`429eb138dd92690c`), queued at 09:17 UTC. It runs four full-horizon steps for each new arm, followed by the three prescribed COCO-20 scores. Formal N-dist, X-dist, routed and self-distilled runs have not been submitted; all require the successful worker preflight and smoke gate. Approved code remains pinned in `commit:`. [Launch package and evidence](setup/merlin-a01/README.md).
+
+- 2026-10-24 (seed, 20:12 SGT): Low SM/GPU-utilization alerts concern local data preparation, before smoke training. The original worker remains native running with no completion receipt; 329.6/575.1 GB was copied at 20:11 SGT. The last ten minutes averaged 42.1 MiB/s, projecting copy completion around 21:44 SGT before full SHA verification. The frozen adapter's three-hour cache deadline is earlier, at about 20:45 SGT. The alerts imply a possible 21:02–21:03 SGT platform kill window if low utilization continues; the exact platform enforcement time is not verified. Model/evaluation inputs are already verified on the worker's local overlay filesystem; current remaining disk space could not be independently measured because the read-only worker SSH probe stopped at host-key verification. Copy continues, so this is a preparation deadline mismatch and an operational risk, not evidence of training failure or a diagnosed NAS fault. The frozen source, original partials, scientific recipe and smoke gate are preserved. No restart, cancellation, new allocation or rule bypass was performed. Any recovery first requires actual terminal evidence and a preparation plan that preserves validated input identity. [Public evidence and diagnosis](setup/evidence/alert-low-util-20261024T1210Z/README.md).

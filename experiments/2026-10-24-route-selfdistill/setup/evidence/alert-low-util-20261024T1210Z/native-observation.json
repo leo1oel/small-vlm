@@ -1,0 +1,10 @@
+{
+  "pr": 82,
+  "at": "2026-10-24T12:09:46.565062+00:00",
+  "job_id": "429eb138dd92690c",
+  "native": {
+    "status": 8,
+    "arnold_trial_status": "running",
+    "arnold_trial_id": "303928517"
+  }
+}
