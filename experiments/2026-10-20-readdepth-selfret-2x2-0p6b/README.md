@@ -79,6 +79,12 @@ jobs:
   - {id: 378174, arm: n-readdepth-selfret, kind: eval-summary}
   - {id: 378175, arm: n-readdepth-selfret, kind: eval-milestone}
   - {id: 378176, arm: n-readdepth-selfret, kind: eval-summary}
+  - {id: 385013, arm: n-readdepth-selfret, kind: eval-centroid}
+  - {id: 385014, arm: n-readdepth-selfret, kind: eval-centroid}
+  - {id: 385015, arm: n-readdepth-selfret, kind: eval-centroid}
+  - {id: 385016, arm: n-readdepth-selfret, kind: eval-centroid}
+  - {id: 385017, arm: n-readdepth-selfret, kind: eval-centroid}
+  - {id: 385018, arm: n-readdepth-selfret, kind: probe-mixed-states}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -89,8 +95,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: anchor, self-retention and read depth trained and evaluated; both at step 14,444 of 22,667, requeued for its last segment (about 2 h; Slurm's estimate Oct 23 21:55 PDT)
-  eta: both-arm training about 9-17 h after it starts, then about 2 h of evaluation
+  progress: all four arms trained; anchor, self-retention and read depth evaluated; both arm's tier A and CAPEval done, its centroid and read-state probes running
+  eta: probes about 1 h, then the 2x2 write-up
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: N-dist anchor (the E1.1 N-dist recipe rerun on Tillicum); + learned read depth; + image self-retention; + both
@@ -308,3 +314,4 @@ Filled at the results stage.
 - 2026-10-23: the extra GPU-h (about 100 for training against the approved 50-60) was put to the project owner with "run the both arm as approved" as the default; no reply came, so the both arm runs as approved.
 - 2026-10-23: both-arm training 378164 started at 06:37 PDT on g005 (backfilled into a 4 h slot well ahead of Slurm's estimate), from step 0 at 410db73. This segment saves and requeues at 10:07 PDT; each later segment resumes from that checkpoint.
 - 2026-10-23: the both arm's first segment reached step 14,444 in 3 h 29 min on g005 (0.87 s per step, the read-depth arm's pace; self-retention's extra cost did not appear on this node), saved a complete checkpoint (`checkpoint-14444`, loader, optimizer and read weights) and requeued itself at 10:07 PDT. About 2 h of training remain.
+- 2026-10-23: both-arm training 378164 finished all 22,667 steps at 15:59 PDT: the second segment resumed from `checkpoint-14444` on g014 at 13:59 and ran 2 h 00 min at 0.85 s per step. Total 5 h 30 min on 4 H200, about 22 GPU-h; training for the four runs came to about 85 GPU-h (anchor 9.7, read depth 21, self-retention 33, both 22). At the last step the final image rows sit at token cosine 0.998 to the step-0 target (smooth-L1 amplitude 0.027), as in the self-retention arm. Its CAPEval captions and three judge passes completed (378166, 378167); the scores job 378165 and the milestone jobs 378169, 378171, 378173, 378175 failed after their COCO-1000 and ReCap-256 parts on the read-depth tool incompatibility recorded above (`likelihood_suite.py`), so as for the read-depth arm POPE, SugarCrepe, ImageNet-100 zero-shot and geometry are not reported, and the centroid probe is rerun with the `centroid` part alone at 410db73: final 385013, milestones 385014-385017; the mixed read-state probe runs on the five checkpoints (385018).
