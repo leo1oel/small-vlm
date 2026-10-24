@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-24T14:16:22.170968+00:00",
+  "source": "owner message and firstmate PR confirmation",
+  "comment_id": 6385161424,
+  "comment_url": "https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6385161424",
+  "comment_created_at": "2026-10-24T14:05:19Z",
+  "comment_body_sha256": "9c6cfab7c514316fa47f3a260230828e445cd794638179742d9f82ae8441b4e3",
+  "secret_reference": "op://small-vlm-runners/HF_TOKEN/password",
+  "gated_shard_download_verified_by": "firstmate, 2026-10-24",
+  "runner_compute_hub_access_measured": false,
+  "token_value_read_or_stored_in_this_update": false
+}

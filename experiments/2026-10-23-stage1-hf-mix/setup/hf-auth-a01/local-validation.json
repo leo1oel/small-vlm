@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-24T14:16:21.533038+00:00",
+  "status": "passed",
+  "tests": 5,
+  "real_secret_reads": 0,
+  "network_requests": 0,
+  "token_in_child_env_only": true,
+  "legacy_token_fallback_rejected": true,
+  "op_stderr_not_forwarded": true,
+  "full_secret_template_restored": true,
+  "approved_loader_sha256": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+  "files": {
+    "hf_job_env.py": "bc7edeb9cabfe2afca93e83a44ee9e365e6df7a922a08a8f6d5c674fbd7c4945",
+    "hf-token.env": "e35fb6833a353cdae617c78fcf0a5bbe3146d9ac9c39dbe2d3cd42d9195c8e22",
+    "test_hf_job_env.py": "e1247f24d59f1f811510ba776fa2fb4f3f359efdd9565d8afd785bb6d6f1acd1"
+  }
+}

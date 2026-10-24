@@ -33,8 +33,8 @@ tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
   answer:
   meaning:
-  needs_decision: ImageNet-1k gated data access is required; the existing token returns HTTP 403 GatedRepo. Authorize that token or provide an already authorized token file securely.
-  progress: The first CPU preparation hit its three-hour cache deadline before hashing. A targeted CPU-only recovery was submitted at 20:47 SGT with an eight-hour cache budget and full validation preserved. Formal training is not submitted; ImageNet access and compute-node stream/smoke gates remain pending.
+  needs_decision:
+  progress: CPU exclusion-hash preparation continues. ImageNet gated access is resolved via the runner 1Password reference; subsequent jobs will load HF_TOKEN at startup. Compute-node streaming throughput and Stage-1 smoke remain pending, with no formal training submitted.
   eta:
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
@@ -201,3 +201,5 @@ Filled at the results stage.
 - 2026-10-24 (seed, 09:17 UTC): CPU-only exclusion-hash preparation submitted (`e3c82f86a233d9c4`), queued at 09:17 UTC. The existing runner token gets HTTP 403 / GatedRepo for the pinned ImageNet training shard; formal work remains held pending authorized access, the compute-node stream benchmark and smoke. Rebuilding must match the spec's original exclusion SHA exactly; no new training or changed data is allowed. Approved code remains pinned in `commit:`. [Launch package and evidence](setup/merlin-a01/README.md).
 
 - 2026-10-24 (seed, 20:47 SGT): CPU preparation `e3c82f86a233d9c4` failed at 20:35 SGT in `cache-recap-inputs` with `TimeoutError`, before exclusion hashing. Last transfer counter was 408,949,553,152 / 575,135,408,302 bytes, not completed SHA validation. Its polling and controller are retired. Targeted CPU-only recovery `cf263137d9b906dc` was submitted once with an eight-hour ReCap cache budget and twelve-hour outer budget, retaining 32 CPUs, original input identities, eight readers, full SHA checks, strict cache reuse and the approved scientific code. Fourteen CPU checks passed before submission. Partials remain untouched; no cross-worker resume is claimed. ImageNet gated access remains unresolved; no GPU smoke or formal training was submitted. [Original failure](setup/evidence/prepare-exclusion-a01-timeout/README.md) · [Recovery package and verified submission](setup/merlin-a02-cpu/README.md).
+
+- 2026-10-24 (seed, 22:16 SGT): The owner and [firstmate](https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6385161424) confirmed gated ImageNet access through the runner 1Password HF_TOKEN reference. Cleared the ImageNet item from `tldr.needs_decision`. Prepared and CPU-tested a job-start environment wrapper using the approved secret loader; no real token was read for this update. The active CPU exclusion preparation remains unchanged. Its successful completion and exact exclusion SHA are required before the compute-node stream benchmark, followed by the prescribed Stage-1 smoke and approved runs. [Authentication integration and launch plan](setup/hf-auth-a01/README.md).
