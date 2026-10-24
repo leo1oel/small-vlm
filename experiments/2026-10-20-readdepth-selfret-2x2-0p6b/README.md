@@ -332,7 +332,7 @@ Caveats:
 
 Outcome-table rows: read depth "does not count", with weights that neither stay at native nor go to depth 28 but spread the lower-middle layers' keys deeper, closest to "stay near the native depth" for the upper half; self-retention "keeps the L28 probe near step 0 but NLL does not count"; both "does not beat the better single arm". That last row says to carry only a lever that counted, and none did on its own, so what to carry is in `tldr.needs_decision`; nothing further is launched.
 
-Files: `results/<arm>/` (tier A, CAPEval captions and judge passes, centroid probes at step 0, every milestone and the end, the mixed read-state probes for the read-depth arms under `results/<arm>/mixed_state_probe/`), `figures/`. W&B: group [2026-10-20-readdepth-selfret-2x2-0p6b](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-20-readdepth-selfret-2x2-0p6b), runs listed in the front matter; the learned weights are logged per layer under `read_depth/` and saved in each checkpoint as `read_depth_weights.json`.
+Files: `results/<arm>/` (tier A, CAPEval captions and judge passes, centroid probes at step 0, every milestone and the end, the mixed read-state probes for the read-depth arms under `results/<arm>/mixed-states/`), `figures/`. W&B: group [2026-10-20-readdepth-selfret-2x2-0p6b](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-20-readdepth-selfret-2x2-0p6b), runs listed in the front matter; the learned weights are logged per layer under `read_depth/` and saved in each checkpoint as `read_depth_weights.json`.
 
 ## Log
 
