@@ -1,6 +1,11 @@
 """Routed X-dist (Arm R, image-row router) and shared-weight self-distillation (Arm S)."""
 
+import copy
+import os
+import subprocess
+import sys
 import types
+from pathlib import Path
 
 import pytest
 import torch
@@ -426,3 +431,91 @@ def test_invalid_stacks_are_rejected(monkeypatch):
         load_model(routed_native.model, routed_native.trainer)
     with pytest.raises(ValueError, match="invalid self_distill config"):
         load_model(distilled_tower.model, distilled_tower.trainer)
+
+
+def run_in_clean_interpreter(function_name):
+    """Run a torch.compile-dependent check in a fresh interpreter (see
+    test_training_throughput.run_in_clean_interpreter)."""
+    subprocess.run(
+        [sys.executable, "-c", f"import test_route_selfdistill as t; t.{function_name}()"],
+        check=True,
+        cwd=Path(__file__).parent,
+        env={**os.environ, "PYTHONPATH": os.pathsep.join(sys.path)},
+    )
+
+
+def flex_levers_match_stock_attention_on_cuda(build, flags):
+    """Loss and gradients of ``build()`` with the FlexAttention levers ``flags`` on and off."""
+    from vlm.train.throughput import configure_training_throughput
+
+    stock = build().cuda().train()
+    flex = copy.deepcopy(stock)
+    base = {"bf16": True, "fp16": False, "autocast_activations": True}
+    configure_training_throughput(stock, types.SimpleNamespace(**base))
+    record = configure_training_throughput(flex, types.SimpleNamespace(**base, **flags))
+    assert set(flags) <= set(record["applied"]), record
+    data = batch()
+    data = {
+        key: [v.cuda() for v in value] if isinstance(value, list) else value
+        for key, value in data.items()
+    }
+    data = {k: v.cuda() if isinstance(v, torch.Tensor) else v for k, v in data.items()}
+
+    def run(model):
+        model.zero_grad(set_to_none=True)
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            loss = model(**data).loss
+        loss.backward()
+        return loss.detach(), {n: p.grad for n, p in model.named_parameters() if p.grad is not None}
+
+    cudnn = torch.backends.cuda.cudnn_sdp_enabled()
+    torch.backends.cuda.enable_cudnn_sdp(False)
+    try:
+        stock_loss, stock_grads = run(stock)
+        flex_loss, flex_grads = run(flex)
+    finally:
+        torch.backends.cuda.enable_cudnn_sdp(cudnn)
+    torch.testing.assert_close(flex_loss, stock_loss, rtol=2e-2, atol=2e-2)
+    assert set(flex_grads) == set(stock_grads)
+    for name, grad in stock_grads.items():
+        scale = grad.abs().max().clamp_min(1e-6)
+        assert (flex_grads[name] - grad).abs().max() / scale < 5e-2, name
+    return flex
+
+
+def router_with_flex_causal_attention_matches_sdpa_on_cuda():
+    import vlm.models.xmodal_mask as xmodal_mask
+
+    calls = []
+    flex_attention = xmodal_mask._flex_xmodal_attention
+    xmodal_mask._flex_xmodal_attention = lambda *a, **k: calls.append(1) or flex_attention(*a, **k)
+
+    def build():
+        model = routed(head_dim=16, loss_chunk_size=4)
+        with torch.no_grad():
+            model.model.image_depth_router.weight.normal_(std=2.0)
+        set_bias(model, [0.0, -1e4, 0.5, 0.0])
+        return model
+
+    flex = flex_levers_match_stock_attention_on_cuda(build, {"flex_causal_attention": True})
+    # Every layer's routed mask ran through FlexAttention, and layer 2 skipped every row.
+    assert len(calls) == LAYERS
+    assert not bool(flex.model.image_depth_router._kept[1])
+
+
+def self_distill_with_flex_attention_matches_sdpa_on_cuda():
+    flex_levers_match_stock_attention_on_cuda(
+        lambda: self_distilled(head_dim=16), {"flex_attention": True}
+    )
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="FlexAttention kernels need CUDA")
+@pytest.mark.parametrize(
+    "check",
+    [
+        "router_with_flex_causal_attention_matches_sdpa_on_cuda",
+        "self_distill_with_flex_attention_matches_sdpa_on_cuda",
+    ],
+)
+def test_arms_match_stock_attention_under_the_flex_levers_on_cuda(check):
+    run_in_clean_interpreter(check)
