@@ -1,0 +1,238 @@
+---
+id: 2026-10-24-route-selfdistill
+title: Routed X-dist and shared-weight self-distillation at 0.6B
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-route-selfdistill)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: How much LM-pass depth do X-dist's image rows need under a learned router (R), and can a native single pass absorb a weight-shared second pass through self-distillation (S)?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-58
+# Becomes exp/sma-12-YYYY-MM-DD-slug when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-58-2026-10-24-route-selfdistill
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-<arm> (n-dist, x-dist, x-route, n-selfdistill; the model file follows --size)
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster: merlin
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
+gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
+# question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
+# progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
+tldr:
+  question: Can the separate-tower model skip most of its second pass over the image with a learned router, and can a native model learn that second pass's benefit by distilling from a weight-shared copy of itself?
+  answer:
+  meaning:
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
+    Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
+    Data: encoder-recap-clean-v1, same sample order for every arm
+    Steps x batch: 22,667 steps x 64k tokens (about 1.28M captions)
+    LR schedule: 2e-5 for every group, 3% warmup, cosine to 0
+    Precision: fp32 master weights, bf16 autocast
+    Seeds: 42 (one per arm)
+    Compute: seed cluster (merlin), 4 H100 per run, about 87 GPU-h training plus about 8 GPU-h evaluation
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# Routed X-dist and shared-weight self-distillation at 0.6B
+
+Runs on the external cluster (runner `seed`); the Linear issue carries `runner:seed`.
+The code is in https://github.com/leo1oel/small-vlm/pull/81 (flags default off), which this branch builds on; every arm, baselines included, runs on that cluster at this branch's approved commit.
+
+## Question and hypothesis
+
+E1.1 found that the distilled tower arm X-dist beats native N-dist by 0.294 nats/token of COCO-1000 caption NLL at Qwen3-0.6B (0.281 at 1.7B), with nearly identical trainable parameters ([SMA-10](https://linear.app/leonardo6/issue/SMA-10), `experiments/2026-10-14-p1a-e11-factorial-0p6b`; [SMA-23](https://linear.app/leonardo6/issue/SMA-23)).
+X-dist is in effect a two-loop, weight-shared pre-pass for image tokens: loop 1 is the tower (visual Q/K/V/O plus the LM's own FFN, over the image alone), loop 2 is the LM pass, where the image rows go through the 28 text layers again with the caption.
+Its gain needs the distilled prior: X-none, the same structure without the prior, is no better than N-none (+0.024 at 0.6B, +0.092 at 1.7B).
+Two ways of handing native text the prior's finished rows inside one pass did not count (SMA-56: learned read depth -0.012 [-0.025, +0.001], self-retention -0.011 [-0.029, +0.008]).
+The working hypothesis from the literature scout (`/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-lit-recursive-vision/report.md`, sections 3-5) is that the second pass helps because it re-encodes the distilled image on the LM's own text weights.
+
+This experiment asks two questions about that second pass, each with a mechanism the model decides rather than a hand-set split:
+
+- **Arm R (routed X-dist): how much of the LM pass do image rows need?**
+    A learned router on every image row at every LM layer keeps or skips the row (Mixture-of-Depths); a compute penalty prices keeping.
+    If image rows keep X-dist's NLL while skipping most LM-pass layers, the two-pass design is cheap: lower prefill cost and an image KV cache smaller than native's.
+    The learned keep fraction per layer is itself the measurement of where the image needs extra depth.
+- **Arm S (shared-weight self-distillation): does inference need a second pass at all?**
+    One native model, one training run: each sample goes through the native single pass and through a two-pass path with the same weights (X-dist's structure, weight-shared), and the single pass is distilled toward the two-pass path's caption distribution.
+    If the single pass closes much of the gap, the second pass becomes a training-time device and native keeps its exact inference cost, with no separately trained teacher and no external VLM.
+
+Expected: R keeps most of X-dist's advantage with a keep fraction well below 1 in the upper layers (p-MoD and LLaVA-Mini find deep-layer vision rows skippable); S's two-pass path approaches X-dist, and its single pass closes part, not all, of the gap.
+
+## Design
+
+### Settings shared by every arm
+
+Everything is the E1.1 0.6B recipe (full table in `experiments/2026-10-14-p1a-e11-factorial-0p6b/README.md`):
+
+| Setting | Value |
+| --- | --- |
+| Language model | Qwen3-0.6B, pretrained, fully trainable, DDP |
+| Steps and tokens | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group, 3% warmup (680 steps), cosine to 0 |
+| Precision | fp32 master weights, bf16 autocast; default throughput levers on, `compile_decoder_layers` off |
+| Data and order | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), so every arm sees the same sample order |
+| Vision input | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image |
+| Visual prior | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`: transplanted into the LM (native arms) or run as the separate tower sharing the LM's FFN (tower arms), as in E1.1 |
+| Prompt contract | plain caption template, EOS terminal, no read token |
+| Checkpoints | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure |
+| Environment | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per run |
+
+### Arms
+
+| Arm | What runs | Init | Inference cost | Launcher arm / config |
+| --- | --- | --- | --- | --- |
+| N-dist (baseline rerun) | native ARM-E: image rows inside the LM with their own Q/K/V/O, `image_encoder` mask, CE only | Stage-1 transplanted | native | `n-dist` / `exp-campaign-n-dist` |
+| X-dist (baseline rerun) | ARM-E Stage-1 tower (the LM's own FFN) + MLP connector + plain causal LM, CE only | Stage-1 as the tower | tower + full LM pass | `x-dist` / `exp-campaign-x-dist` |
+| R: routed X-dist | X-dist plus a learned keep router on image rows at every LM layer and a compute penalty | as X-dist; router starts keeping every row | tower + kept LM layers | `x-route` / `exp-campaign-x-route` |
+| S: self-distilled native | N-dist trained with a weight-shared two-pass path: CE on both paths plus KL from the single pass to the two-pass path | as N-dist | native (single pass) | `n-selfdistill` / `exp-campaign-n-selfdistill` |
+
+One seed (42) per arm.
+The owner asked for same-code comparisons, so N-dist and X-dist are rerun at this experiment's commit on the same cluster rather than reused from E1.1; the reruns are compared with E1.1's seed-cluster runs (N-dist 4.8627, X-dist 4.5685 COCO NLL, seed 42) as a sanity check first, and every arm is then compared with the reruns only.
+Everything not in the arm table is held fixed, including the data order and the slice.
+
+### Arm R: the router
+
+1. **Where.** At each of the 28 LM-pass layers of X-dist, a linear sigmoid router scores every image row from its RMS-normalized residual: g = sigmoid(w_l . rms(h) + b_l), 1,025 parameters per layer. Text rows are never routed; the tower is untouched.
+2. **Keep or skip.** A row with g > 0.5 is processed and its layer update is scaled by the gate, h' = h + g (f_l(h) - h), as in Mixture-of-Depths, which puts the router on the caption-loss gradient path. Any other row carries its residual unchanged and is removed from that layer's keys and values, for text and image queries alike, which is what saves KV cache. The same rule runs in training and at inference.
+3. **Penalty.** The loss adds lambda x mean(g) over image rows and layers, so keeping every row at every layer costs lambda. It is 0 until the end of LR warmup (3%), then ramps linearly to full at 10% of training (step 2,267), so the reader first learns to read the tower (SMA-55: most adaptation happens in the first 1,000 steps), then compute is priced.
+4. **lambda = 0.03 nats/token, one value, no sweep.** The penalty is an exchange rate: at the optimum the router drops a set of row-layers only if the caption NLL it gives up is smaller than lambda times the share of LM-pass image compute it saves. Setting lambda to 0.03 prices the whole LM-pass image compute at 0.03 nats/token, the same tolerance the decision rule allows R against X-dist, so the router can only trade NLL for compute at the rate the readout accepts. It is 5x the distilled-pair seed spread (0.006) and about a tenth of the 0.29-nat interface gain the second pass delivers: much smaller and the router has no reason to skip, much larger and it is pushed to drop depth whose NLL value exceeds the readout's tolerance.
+5. **Initialization and LR.** w starts at 0 and b at 3 (gate 0.95 on every row), so R starts as X-dist with LM-pass image updates scaled by 0.95. The router trains at the LM LR: Adam moves all 1,024 inputs of w at once, so a consistent gradient shifts a row's logit by about 0.016 per step, enough to cross from 3 to 0 within a few hundred steps; it needs no LR of its own.
+6. **What it costs and saves.** Training masks skipped rows instead of gathering them, so R trains at X-dist's cost (it pays for a per-layer mask; the Tillicum smoke measured 1.38x X-dist step time) and saves nothing in training. At inference the measured keep fractions give the image KV relative to X-dist (mean keep fraction) and the image prefill in units of one 28-layer image pass (1 + mean keep fraction; N-dist 1, X-dist 2).
+
+### Arm S: the two paths
+
+1. **Single pass (the student, the inference model).** The N-dist forward: image rows inside the LM on their visual Q/K/V/O with the `image_encoder` mask (image rows attend only to their own image, bidirectionally; text reads them).
+2. **Two-pass path (the teacher), same weights.** Because image rows never see the text under the `image_encoder` mask, the single pass's image rows after 28 layers are exactly an image-only pass through the same layers (X-dist's loop 1, weight-shared); they are reused rather than recomputed. Each final-norm image row is scaled back to the RMS of its own stem row (as shared image preparation does, so final-layer amplitude does not enter at layer 1) and spliced in place of the stem rows; the sequence then runs through the same 28 layers again as plain causal tokens on the text weights with 1D RoPE, exactly as X-dist's LM reads its tower (loop 2). No connector, no new parameters.
+3. **Loss.** CE(single) + CE(two-pass) + KL(two-pass || single) on caption tokens, each a mean over supervised caption tokens, weights 1, temperature 1. The KL teacher is detached, so the KL trains only the single pass; the two-pass CE trains every weight it touches, including the image stream through the spliced rows, as X-dist's CE trains its tower.
+4. **Cost.** About two forward and backward passes per sample (the image-only pass is free), plus the KL's vocabulary projection, checkpointed per 256-token chunk. Inference runs the single pass only, at N-dist's exact cost.
+
+### Cost
+
+The Tillicum smokes (1 H200, 8 steps each, default throughput levers, same commit) measured median step times (steps 3-8) of 0.445 s for X-dist and 0.613 s for R, a ratio of 1.38, and 0.345 s for N-dist and 0.774 s for S, a ratio of 2.24.
+Peak memory was 31, 32, 27 and 38 GiB.
+R's overhead comes from rebuilding each layer's attention mask and its FlexAttention block mask.
+S's overhead is the second forward and backward pass plus the KL head.
+
+| Arm | Training GPU-h on 4 H100 (estimate) | Basis |
+| --- | --- | --- |
+| N-dist | about 12.5 | E1.1 seed-cluster runtime, 11,216 s x 4 GPUs |
+| X-dist | about 19.6 | E1.1 seed-cluster runtime, 17,635 s x 4 GPUs |
+| R | about 27 | X-dist x 1.38 (smoke step-time ratio) |
+| S | about 28 | N-dist x 2.24 (smoke step-time ratio) |
+| Total | about 87 | plus four tier-A evaluations and S's two-pass COCO scores (about 8 GPU-h) and 12 CPU judge passes |
+
+## Run
+
+Environment: cluster profile `merlin` ([docs/clusters/merlin.md](../../docs/clusters/merlin.md)), the verified runtime bundle built from `uv.lock` (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per run on one node; launch from a checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md)).
+The inputs are the E1.1 0.6B factorial's (the 0.6B Stage-1 checkpoint as transplant and as tower, encoder-recap-clean-v1, COCO-1000, CAPEval), already on merlin; nothing new to fetch.
+Merlin has no `sbatch`: submit each command through the native scheduler with the same arguments, as for the E1.1 factorials, and record the native ids in `jobs:`.
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-10-24-route-selfdistill; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-24-route-selfdistill
+for ARM in n-dist x-dist x-route n-selfdistill; do
+  RUN=$ARM-s42; OUT=$ROOT/$ARM/0.6b/s42/cosine
+  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --no-eval --sbatch=--parsable)
+  devtools/eval_tier_a.sh $OUT/checkpoint-22667 $ROOT/eval/$RUN --name 2026-10-24-route-selfdistill-$RUN --after $TRAIN
+  for STEP in 1000 2500 5000 10000; do devtools/eval_tier_a.sh $OUT/checkpoint-$STEP $ROOT/eval/$RUN-$STEP --milestone --after $TRAIN; done
+done
+# Arm S's two-pass path on COCO-1000, final checkpoint and milestones (single GPU each)
+for STEP in 1000 2500 5000 10000 22667; do
+  CHECKPOINT=$ROOT/n-selfdistill/0.6b/s42/cosine/checkpoint-$STEP EVAL_DIR=$VLM_COCO1000 ALLOW_UNVERIFIED_OVERLAP=1 \
+    OUTPUT=$ROOT/eval/n-selfdistill-s42-twopass/coco1000-$STEP.json SELF_DISTILL_PATH=two_pass \
+    devtools/submit.sh eval --dependency=afterok:<n-selfdistill train id> devtools/paper_heldout_eval.slurm
+done
+```
+
+Arm R's per-layer keep fractions come out of tier A by themselves: `paper_heldout_score.py` writes them into `coco1000.json` under `image_depth_router` for a routed checkpoint.
+
+### Smoke for seed (before the formal runs)
+
+On one 4-GPU node, run each new arm in smoke mode: 4 optimizer steps of the full horizon on the real slice.
+Then score 20 COCO images with each smoke checkpoint.
+The same smoke passed on Tillicum on one H200 (see Log).
+
+```bash
+SMOKE=$VLM_RUNS_ROOT/2026-10-24-route-selfdistill-smoke; export VLM_EXPERIMENT=2026-10-24-route-selfdistill-smoke
+for ARM in x-route n-selfdistill; do
+  VLM_ARM=$ARM-smoke uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --mode smoke --root $SMOKE
+done
+# pass: both exit 0 with finite losses and peak memory under 80 GB;
+#   x-route logs route_keep_l01..l28 = 1, route_gate = 0.9526, route_penalty_weight = 0 (penalty off before 3%);
+#   n-selfdistill logs caption_single_ce (near N-dist's loss), caption_two_pass_ce and a positive caption_self_distill_kl.
+for RUN in "x-route single" "n-selfdistill two_pass" "n-selfdistill single"; do set -- $RUN
+  CHECKPOINT=$SMOKE/$1/0.6b/s42/cosine-smoke/checkpoint-4 EVAL_DIR=$VLM_COCO1000 OUTPUT=$SMOKE/eval/$1-$2.json \
+    LIMIT=20 ALLOW_UNVERIFIED_OVERLAP=1 SELF_DISTILL_PATH=$2 devtools/submit.sh eval devtools/paper_heldout_eval.slurm
+done
+# pass: all three exit 0; x-route-single.json has image_depth_router.keep_fraction_per_layer (28 values);
+#   the two n-selfdistill files report self_distill_path two_pass and single and give different NLLs.
+```
+
+## Expected outputs
+
+- Four training runs under `$VLM_RUNS_ROOT/2026-10-24-route-selfdistill/<arm>/0.6b/s42/cosine/`, with checkpoints at 1k, 2.5k, 5k, 10k and 22,667 steps, the final one and the milestones returned to Azure.
+- Tier-A results per arm and checkpoint under `$VLM_RUNS_ROOT/2026-10-24-route-selfdistill/eval/<arm>-s42[-<step>]/` (COCO-1000 `coco1000.json`; CAPEval at the final checkpoint). For R, `coco1000.json` also carries the per-layer keep fractions.
+- S's two-pass COCO-1000 scores under `$VLM_RUNS_ROOT/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/`.
+- Trainer logs with `step_time_s`, `peak_memory_allocated_gib`, `route_keep_lXX` (R) and `caption_single_ce`, `caption_two_pass_ce`, `caption_self_distill_kl` (S).
+
+## Evaluation plan
+
+### Readouts
+
+| Readout | Arms | How |
+| --- | --- | --- |
+| COCO-1000 caption-token NLL (primary) and its shuffled and blank gaps | all | tier A (`devtools/eval_tier_a.sh`), final checkpoint; milestones with `--milestone` |
+| CAPEval C and P, three judge passes | all | tier A |
+| Learned keep fraction per layer, image KV and prefill cost | R | per layer on COCO-1000 (`coco1000.json` -> `image_depth_router`, written by `paper_heldout_score.py`), and over training (`route_keep_lXX` in the trainer log) |
+| Single- vs two-pass NLL | S | tier A scores the single pass; `SELF_DISTILL_PATH=two_pass devtools/paper_heldout_eval.slurm` scores the two-pass path on COCO-1000 at the final checkpoint and the milestones; training logs `caption_single_ce`, `caption_two_pass_ce`, `caption_self_distill_kl` |
+| Step time, peak memory, training GPU-h | all | trainer log (`step_time_s`, `peak_memory_allocated_gib`), `train_runtime` |
+| Prefill FLOPs | all | per sample, in 28-layer image passes plus the text pass: N-dist and S 1, X-dist 2, R 1 + mean keep fraction (from the measured keep fractions) |
+
+### Decision rule
+
+Noise yardstick: the E1.1 0.6B within-arm seed spread of the primary metric, 0.0059 nats for the distilled pair and 0.0204 for the five-arm maximum (owner-confirmed, SMA-23). A difference counts when its paired image-level 95% CI (10,000 draws, seed 20261014) excludes zero and it exceeds twice the distilled-pair spread (0.012); between one and two spreads it is unresolved. Let G = NLL(N-dist rerun) - NLL(X-dist rerun), expected about 0.29.
+
+| Outcome | What it changes next |
+| --- | --- |
+| R within 0.03 nats of X-dist and mean keep fraction at most 0.5 | Adopt the routed two-pass design as the tower arm's default (prefill at most 1.5 image passes, image KV at most half); the per-layer keep profile says where the image needs depth; next, routed X-dist at 1.7B and an inference kernel that gathers kept rows |
+| R within 0.03 of X-dist but keep fraction above 0.5 | Image rows need most of the LM pass at this price, so the second pass's cost is mostly necessary; drop routing and make X-dist cheaper by engineering (pack and fuse the tower path, report lever I) |
+| R more than 0.03 worse than X-dist | Skipping LM-pass depth costs more NLL than the price allows; the keep profile shows which layers the router cut; the full second pass is the price of the prior, and elastic recursion (report lever H) is the next mechanism |
+| S's single pass closes at least half of G (NLL at most N-dist - G/2) | Native stays single-pass and the second pass becomes a training-time device; next, S at 1.7B and stacked with the best native levers |
+| S closes a counting amount but less than half of G | Split by the two-pass NLL: if the two-pass path is within 0.03 of X-dist, the teacher was good and distillation is the bottleneck (next: a longer or stronger KL schedule); if it is worse, weight sharing cost the teacher its quality (next: give the second pass its own norms or a connector) |
+| S does not count against N-dist | A single pass does not absorb the second pass at this budget; if the two-pass path matches X-dist, the gain needs the extra compute at inference, which R prices; if not, shared weights cannot serve both passes |
+
+R and S are read independently; both failing means the full second pass is the price of the prior's gain.
+
+## Results
+
+Not yet.
+
+## Log
+
+- 2026-10-24: proposed by firstmate (svlm-route-selfdistill). Code: https://github.com/leo1oel/small-vlm/pull/81.
+    Tillicum evidence at this branch's code: full test suite 1624 passed, 3 skipped (Slurm job 384910); lint passed (384909).
+    1-GPU debug smokes, 8 steps each on the real slice, exited 0 with finite losses: x-route 384951, n-selfdistill 384952, x-dist 384953, n-dist 384954.
+    x-route logged `route_keep_l01..l28 = 1`, `route_gate = 0.9526` and `route_penalty_weight = 0`.
+    n-selfdistill logged `caption_single_ce` 11.6-12.5 (N-dist's loss in the same steps: 11.1-12.4), `caption_two_pass_ce` 12.6-12.9 and `caption_self_distill_kl` 7.7-8.1.
+    COCO-1000 scoring smokes of those checkpoints (`LIMIT=20`, MIG) all exited 0 (jobs 384969-384971).
+    x-route's `coco1000.json` carried `image_depth_router` with 28 per-layer keep fractions (all 1 at step 8, image prefill 2.0 passes).
+    n-selfdistill scored 14.45 nats/token on its single pass and 15.08 on its two-pass path, as expected 8 steps into training.
+    No formal run was launched on Tillicum.
