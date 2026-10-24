@@ -442,6 +442,66 @@ def _flex_xmodal_attention(module, query, key, value, block_mask, dropout=0.0, s
 from transformers.integrations.sdpa_attention import sdpa_attention_forward
 from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 
+# The last dense mask converted by dense_mask_block_mask and its BlockMask: every
+# layer of one forward receives the same mask tensor, so one conversion serves all.
+_DENSE_BLOCK_MASK: list[Any] = [None, None]
+
+
+def dense_mask_block_mask(dense: Tensor) -> Any:
+    """Block-sparse FlexAttention form of a (B, 1, L, L) bool mask, with its exact edges.
+
+    Fully masked 128x128 tiles (the future half of a causal mask, padding) are
+    skipped and full tiles skip the mask_mod; partial tiles read ``dense``.
+    """
+    if _DENSE_BLOCK_MASK[0] is dense:
+        return _DENSE_BLOCK_MASK[1]
+    from torch.nn.attention.flex_attention import (
+        _convert_mask_to_block_mask,
+        _create_sparse_block_from_block_mask,
+    )
+
+    def mask_mod(b, h, q_idx, kv_idx):
+        return dense[b, 0, q_idx, kv_idx]
+
+    block_mask = _create_sparse_block_from_block_mask(
+        _convert_mask_to_block_mask(dense, separate_full_blocks=True),
+        mask_mod,
+        (int(dense.shape[-2]), int(dense.shape[-1])),
+    )
+    _DENSE_BLOCK_MASK[:] = [dense, block_mask]
+    return block_mask
+
+
+def sdpa_flex_dense_mask_forward(module, query, key, value, attention_mask, **kwargs):
+    """Stock SDPA, except that training layers flagged ``_flex_dense_mask_training``
+    run a dense (B, 1, L, L) bool mask (the padded causal mask of a plain-SDPA
+    language model) with FlexAttention on its block-sparse form instead of
+    memory-efficient SDPA. Registered over ``sdpa`` by trainer.flex_causal_attention;
+    unflagged modules, eval, compiled regions and other masks keep stock SDPA.
+    """
+    if (
+        getattr(module, "_flex_dense_mask_training", False)
+        and module.training
+        and isinstance(attention_mask, Tensor)
+        and attention_mask.dtype == torch.bool
+        and attention_mask.dim() == 4
+        and attention_mask.shape[1] == 1
+        and attention_mask.shape[0] == query.shape[0]
+        and attention_mask.shape[-2] == query.shape[-2]
+        and attention_mask.shape[-1] == key.shape[-2]
+        and not torch.compiler.is_compiling()
+    ):
+        return _flex_xmodal_attention(
+            module,
+            query,
+            key,
+            value,
+            dense_mask_block_mask(attention_mask),
+            dropout=kwargs.get("dropout", 0.0),
+            scaling=kwargs.get("scaling"),
+        )
+    return sdpa_attention_forward(module, query, key, value, attention_mask, **kwargs)
+
 
 def sdpa_xmodal_forward(module, query, key, value, attention_mask, **kwargs):
     """Stock SDPA plus per-layer prefill and delayed-fusion decode masks."""
