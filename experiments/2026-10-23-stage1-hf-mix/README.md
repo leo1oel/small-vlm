@@ -1,0 +1,197 @@
+---
+id: 2026-10-23-stage1-hf-mix
+title: "Stage-1 on a streamed image mixture: does a more diverse distilled prior close the teacher-fidelity gap?"
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-stage1-mix-stream)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: At Qwen3-0.6B and matched Stage-1 compute, does distilling Stage-1 on a category-balanced streamed mixture (ImageNet, web, scenes, documents and screens) instead of ImageNet alone lower COCO-1000 caption NLL for X-dist and N-dist?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-57
+# Becomes exp/sma-12-2026-10-23-stage1-hf-mix when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-57-2026-10-23-stage1-hf-mix
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-s1-arm-e-mix (Stage-1); exp-campaign-n-dist and exp-campaign-x-dist (Stage-2; the -mix arms read the mixed Stage-1)
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 [--mode smoke|full]
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
+gpu_budget: 1 Stage-1 job x 4 GPUs x about 6 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
+# question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
+# progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
+tldr:
+  question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
+  answer:
+  meaning:
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
+    Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
+    Data: "Stage-1: 25% ImageNet, 25% CC12M web images, 25% Places365 scenes, 12.5% Docmatix PDF pages, 12.5% WebSight screenshots, streamed from Hugging Face, with every Stage-2 and evaluation image removed; captions: encoder-recap as in E1.1"
+    Steps x batch: Stage-1 12,520 x 1,024 images, as the ImageNet Stage-1; caption runs 22,667 x 64k tokens
+    LR schedule: Stage-1 3e-4 / 1e-3 cosine with 376 warmup steps; caption runs 2e-5 cosine with 680
+    Precision: fp32 masters with bf16 autocast; the Stage-1 teacher under bf16 autocast, like the ImageNet prior's
+    Seeds: 42 (43 added when a difference lands between one and two seed spreads)
+    Compute: seed's cluster, 4-GPU slices, about 72 GPU-h plus evaluation
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# Stage-1 on a streamed image mixture: does a more diverse distilled prior close the teacher-fidelity gap?
+
+## Question and hypothesis
+
+E1.1 (SMA-10) found that X-dist beats native N-dist by about 0.29 nats per token of COCO-1000 caption NLL at 0.6B, and that its gain needs the distilled prior (X-none, the same structure without Stage-1, is no better).
+The same factorial put the teacher-fidelity term, X-sig minus X-dist, at -0.10 at 0.6B (-0.12 at 1.7B): the ImageNet-distilled prior still falls short of the SigLIP2 tower it imitates.
+That prior saw only ImageNet-1k (10 epochs, 12.8M image views), while SigLIP2 was trained on web-scale images.
+
+Hypothesis: distilling the same student on a more diverse mixture at the same compute (object-centric, web, scene and text-rich images) gives a prior closer to SigLIP2 on caption data, so X-dist-mix beats X-dist and the teacher-fidelity gap shrinks; N-dist, which reads the same prior inside the backbone, should improve with it.
+A null result says image diversity is not what limits the distilled prior at this compute, which points the next Stage-1 lever at the objective or the compute rather than the data.
+
+Fairness, as the owner set it: every Stage-2 run compared here trains on one cluster with one code commit and one seed, and the new Stage-1 sees neither a Stage-2 training image nor an evaluation image.
+
+## Design
+
+### Stage-1: only the image source differs
+
+| Setting                      | ImageNet prior (reused)                                                                                                         | Mixed prior (new, `s1-arm-e-mix`)                                                                                                                                                                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Checkpoint                   | `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` (`fetch_azure_assets.py --only checkpoint`)          | `<output_root>/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-12520`                                                                                                                                                                                             |
+| Student and objective        | ARM-E attention copy on Qwen3-0.6B (28 layers), final-only 0.9 token cosine + 0.1 SmoothL1 toward SigLIP2 so400m NaFlex, bf16-autocast teacher | identical (`exp-campaign-s1-arm-e-mix` inherits the reused run's config `exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1`)                                                                                                                  |
+| Steps, batch, views          | 12,520 steps x 1,024 images = 12.82M image views; 4 GPUs x 128 x GA 2                                                           | identical                                                                                                                                                                                                                                                 |
+| Optimizer                    | AdamW, LR 3e-4 (visual experts) / 1e-3 (stem and head), 376 warmup steps, cosine, seed 42                                       | identical                                                                                                                                                                                                                                                 |
+| Images                       | ImageNet-1k train, 10 epochs                                                                                                     | equal shares of four categories per microbatch: ImageNet-1k 25%, CC12M (web) 25%, Places365 (scenes) 25%, text-rich 25% split into Docmatix PDF pages 12.5% and WebSight screenshots 12.5%                                                                 |
+| Exclusion                    | none needed (ImageNet train shares no image with Stage-2 data or the evaluation sets in E1.1's audit)                           | a streamed image is dropped when both of its difference hashes (horizontal and vertical luminance gradients) are within 2 bits of those of an encoder-recap-clean-v1 image (all 7,046,382) or an evaluation image (COCO-1000, ReCap-256, CAPEval, POPE, SugarCrepe)                                                                                |
+| Cluster and code             | Tillicum, September 2026 code                                                                                                    | the runner's cluster, this PR's commit                                                                                                                                                                                                                    |
+
+The mixed prior's 12.82M views are 3.21M ImageNet (2.5 epochs), 3.21M CC12M (0.29 of its 10.97M images), 3.21M Places365 (1.8 of its 1.80M), 1.60M Docmatix pages (up to the first 4 pages of each PDF) and 1.60M WebSight screenshots (0.83 of its 1.92M), exactly, per the run's `dataset_mixture` contract.
+
+### Sources (verified on the Hugging Face Hub on 2026-10-23)
+
+| Source    | Repository @ revision                                     | Size                                       | License                                                       | Category                  |
+| --------- | --------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- | ------------------------- |
+| ImageNet  | local `VLM_IMAGENET` (or `ILSVRC/imagenet-1k` @ `49e2ee2`) | 1,281,167 images                           | ImageNet terms (research, non-commercial; gated on the Hub)   | object-centric            |
+| CC12M     | `pixparse/cc12m-wds` @ `796118f`                          | 10,968,539 images, 2,176 tar shards, 1.2 TB | CC12M terms (Google; use with attribution)                     | web                       |
+| Places365 | `ljnlonoljpiljm/places365-256px` @ `2bcb495`              | 1,803,460 images at 256 px, 39 parquet files, 24.7 GB | Places365 terms (research, non-commercial); the repack states none | scenes                    |
+| Docmatix  | `HuggingFaceM4/Docmatix` (images) @ `0725b65`             | 1,273,215 PDFs, about 2.4M rendered pages, 1,106 parquet files, 549 GB | MIT (pages of PDFA, Common Crawl PDFs)                       | text-rich: documents      |
+| WebSight  | `HuggingFaceM4/WebSight` v0.2 @ `b11f817`                 | 1,922,671 screenshots, 738 parquet files, 286 GB | CC-BY-4.0                                                      | text-rich: screens        |
+
+All decoded in Tillicum probes (jobs 384753, 384765); ImageNet from the Hub needs a token that accepted its terms.
+Sources considered and not used: IDL (`pixparse/idl-wds`) works but is 1-bit scans of tobacco-litigation documents at about 360 KB on the wire per page used; PDFA (`pixparse/pdfa-eng-wds`) ships only PDFs, which would need a renderer; ChartQA is 28k images under GPL-3.0; DataComp and Recap-DataComp ship URLs, not images; SA-1B repacks are 1.6 TB of 1,500-px images.
+
+### Arms
+
+| Arm                    | Visual prior    | Interface                                       | Launcher arm           | GPU-h |
+| ---------------------- | --------------- | ----------------------------------------------- | ---------------------- | ----- |
+| Stage-1 mixed          | -               | Stage-1 distillation                            | `s1-arm-e-mix`         | 24    |
+| N-dist (ImageNet)      | ImageNet prior  | native ARM-E transplant, CE only                | `n-dist`               | 12    |
+| X-dist (ImageNet)      | ImageNet prior  | external ARM-E tower (the LM's FFN) + MLP       | `x-dist`               | 12    |
+| N-dist (mixed)         | mixed prior     | native ARM-E transplant, CE only                | `n-dist-mix`           | 12    |
+| X-dist (mixed)         | mixed prior     | external ARM-E tower (the LM's FFN) + MLP       | `x-dist-mix`           | 12    |
+
+The four Stage-2 runs are E1.1's N-dist and X-dist recipe unchanged (Qwen3-0.6B fully trainable, 22,667 steps x 64k tokens on encoder-recap-clean-v1, LR 2e-5, fp32 masters, bf16 autocast, seed 42, 4-GPU slice) and differ only in the Stage-1 checkpoint they read; `n-dist-mix` and `x-dist-mix` read the mixed Stage-1 of the same campaign root and seed by default.
+The ImageNet-prior pair is rerun rather than reused so that all four Stage-2 runs share the cluster, the commit and the batch.
+X-sig is not rerun: the change in the teacher-fidelity term, (X-sig - X-dist-mix) - (X-sig - X-dist), is X-dist - X-dist-mix, which this batch measures directly; E1.1's X-sig only scales it into a fraction of the gap closed.
+
+### Evaluation and decision rule
+
+| Setting               | Value                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Checkpoints evaluated | the final checkpoint of each Stage-2 run with the full tier-A suite (`devtools/eval_tier_a.sh`); milestones 1k, 2.5k, 5k and 10k with `--milestone`                                                                                                                                                                                                                  |
+| Readouts              | (1) teacher-fidelity change X-dist(mixed) - X-dist(ImageNet) on COCO-1000 caption-token NLL, and the fraction of E1.1's X-sig - X-dist gap it closes; (2) interface term X-dist - N-dist under each prior and its change; (3) N-dist(mixed) - N-dist(ImageNet) on COCO-1000 NLL, CAPEval C / P / yes-rate and ReCap-256 image use; (4) the SMA-55 ImageNet-100 centroid probe per layer (tower layers T00-T28 for X-dist, LM layers for N-dist) |
+| Primary metric        | COCO-1000 caption-token NLL (no EOS), as in E1.1                                                                                                                                                                                                                                                                                                                       |
+| Decision rule         | The mixed prior helps when X-dist(mixed) and N-dist(mixed) each lower COCO-1000 NLL by more than twice E1.1's largest within-arm seed spread (0.0059 nats, so 0.012) with the paired image-bootstrap interval excluding zero; it closes part of the teacher-fidelity gap when (X-dist - X-dist(mixed)) / 0.0999 is reported with its interval. No change inside that band says image diversity is not the bottleneck of the distilled prior at this compute. The centroid probe is in-distribution for the ImageNet prior, which saw 4x more ImageNet; read a drop there as retention, not as the answer |
+| Statistics            | paired image-level bootstrap (10,000 draws) for every difference, two-level for CAPEval (images, then one of three judge passes); a difference between one and two seed spreads adds seed 43 to all four Stage-2 runs before it is read                                                                                                                               |
+
+### Cost and placement
+
+| Setting | Value                                                                                                                                         |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU-h   | about 72-80: Stage-1 about 24-31 (4 GPUs x 6-8 h; the stream costs up to 30% more step time at 8 CPUs per GPU, below), then four Stage-2 runs of about 12 (4 GPUs x 2.5-4 h, in parallel); plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes |
+| Wall    | 6-8 h of Stage-1, then 3-4 h for the four Stage-2 runs in parallel                                                                            |
+| Where   | the external cluster, runner `seed`, the 4-GPU slices of the E1.1 0.6B factorial                                                              |
+
+### Streaming throughput, measured on Tillicum
+
+One rank of the 4-GPU slice on 8 CPUs of a training node (1 GbE), no GPU, `devtools/benchmark_stage1_stream.slurm` (job 384861): the mix sustains 423 images/s per rank, 2.7 times the 157 per rank the ImageNet Stage-1 consumed (1.63 s per step of 1,024 images on four H200s), at 36 MB/s of network per rank (about 54 MB/s per node at the training rate); a resume from saved state reaches its first microbatch in 53 s; no Hub throttling, no undecodable image in 365k.
+In training on one H200 with 8 CPUs, the mix takes 9.2 s per 1,024-image step against 7.2 s for the ImageNet-only config with the same code; 0.9 s of it is waiting for images (the loader's own log) and the rest is the training process sharing the CPUs with busier decoding workers.
+So Stage-1 stays mostly GPU-bound but runs up to 30% longer at 8 CPUs per GPU; seed's H100s consume fewer images per second than H200s, which leaves the stream more headroom.
+The fallback when seed's benchmark says `loader-bound`: stage the two expensive text-rich sources (WebSight's 2560x1440 PNGs and Docmatix pages decode at 37-45 ms each) once into local copies under `local_dir`, or give the job more CPUs per GPU; when the Hub is slow or unreachable, stage the files the run reads (`hf download --revision <sha>` into `local_dir`).
+
+### Open settings for review
+
+- **Hugging Face egress from seed's compute nodes is not established**: seed's profile verified Azure Blob, Azure OpenAI and W&B from compute nodes, and the Hub only from the submission host. The smoke below checks it. Without it, stage the files the run reads (about 350 GB of CC12M, 25 GB of Places365, about 280 GB of Docmatix and 240 GB of WebSight at the planned fractions, less if only the first files are staged) with `hf download --repo-type dataset --revision <sha>` and point each source's `local_dir` at the copy; the loader reads local files after checking their sizes against the Hub and streams the rest.
+- **ImageNet on seed**: the source reads the full ImageNet-1k train split from `VLM_IMAGENET` (1,281,167 images, checked at startup); if seed only has the ImageNet-100 subset, stream it from the Hub instead (override in the config's header comment; needs a token that accepted its terms).
+- **Exclusion file**: the run refuses any file but the pinned sha256. Either firstmate copies Tillicum's `stage1-exclusion-dhash-hv-v2/hashes.npy` to seed (via Azure), or seed rebuilds it from its encoder-recap copy with `devtools/build_stage1_exclusion_hashes.py` (7.4 min on 32 CPUs at Tillicum) and checks that the sha256 matches.
+- **Stage-1 cluster and code differ between the priors**: the ImageNet prior was trained on Tillicum with September code, the mixed one trains on seed with this commit; only the Stage-2 half of the comparison is same-cluster, same-code. Rerunning the ImageNet Stage-1 on seed (`s1-arm-e` with the bf16-autocast teacher, about +24 GPU-h) would remove that confound.
+- **Places365 terms**: the repack states no license; Places365's own terms are research and non-commercial, like ImageNet's.
+
+### Code status
+
+| Piece                                                                   | Status                                       |
+| ----------------------------------------------------------------------- | -------------------------------------------- |
+| `hf_stream_mix` loader, exclusion hashes, `s1-arm-e-mix` and `-mix` arms | https://github.com/leo1oel/small-vlm/pull/79 |
+
+## Run
+
+Environment: seed's cluster profile (`docs/clusters/merlin.md`), the `uv.lock` venv; a Hugging Face token in `HF_TOKEN` gets higher Hub rate limits.
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-23-stage1-hf-mix
+# Stage-1 on the mixture (4 GPUs, about 6 h)
+S1=$(VLM_ARM=s1-arm-e-mix-s42 uv run --no-sync python devtools/campaign.py submit s1-arm-e-mix --size 0.6b --seed 42 --sbatch=--parsable)
+# the four Stage-2 runs; the -mix arms read $ROOT/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-12520 by default
+for ARM in n-dist x-dist n-dist-mix x-dist-mix; do
+  AFTER=; case $ARM in *-mix) AFTER=--sbatch=--dependency=afterok:$S1 ;; esac
+  TRAIN=$(VLM_ARM=$ARM-s42 uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --sbatch=--parsable $AFTER)
+  devtools/eval_tier_a.sh $ROOT/$ARM/0.6b/s42/cosine/checkpoint-22667 $ROOT/eval/$ARM-s42 --name 2026-10-23-stage1-hf-mix-$ARM-s42 --after $TRAIN
+  for STEP in 1000 2500 5000 10000; do devtools/eval_tier_a.sh $ROOT/$ARM/0.6b/s42/cosine/checkpoint-$STEP $ROOT/eval/$ARM-s42-$STEP --milestone --after $TRAIN; done
+done
+```
+
+Smoke check before approval (one node, short):
+
+```bash
+# 1. the stream on a compute node without a GPU: Hub reachable, every source decodes, the mix keeps up
+devtools/submit.sh train --gpus=0 --cpus-per-task=8 --mem=48G --time=00:55:00 devtools/benchmark_stage1_stream.slurm
+#    passes when mix-results.json says "gpu-bound" or better and every source reports images and few failures
+# 2. four optimizer steps of the full horizon (one GPU is enough)
+uv run --no-sync python devtools/campaign.py submit s1-arm-e-mix --size 0.6b --seed 42 --mode smoke --gpus 1
+#    passes when checkpoint-4 holds hf_stream_state_rank<r>.json for every rank (micro_batches 4 x GA)
+#    and vision_distill_config.json records dataset_mixture and the pinned exclusion sha256
+```
+
+Smoke check before approval: not run yet; the runner records its job ids here.
+
+## Expected outputs
+
+- Checkpoints: `<output_root>/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-{1252,...,12520}` (each with `hf_stream_state_rank<r>.json`) and `<output_root>/<arm>/0.6b/s42/cosine/checkpoint-{1000,2500,5000,10000,22667}` for the four Stage-2 arms; the final ones and the milestones go back to Azure with `checkpoint_return.py`.
+- Logs: `<output_root>/logs/<job name>-<job id>.out`; W&B runs `<id>/<arm>-s42`. The Stage-1 manifest records the per-source image totals and the stream state records the per-source excluded and undecodable counts.
+- Evaluation: `<output_root>/eval/<arm>-s42/` (tier A) and `.../judge/pass-{1,2,3}/`, collected into `results/<arm>-s42/` with `experiments.py collect`.
+
+## Evaluation plan
+
+The metrics, checkpoints, primary metric and decision rule are in the Design section's evaluation table, fixed before launch.
+
+## Results
+
+Filled at the results stage.
+
+## Log
+
+- 2026-10-23: proposed by firstmate (svlm-stage1-mix-stream) from the owner's request to distill Stage-1 on more data streamed from Hugging Face and compare it fairly on seed; the code lands in https://github.com/leo1oel/small-vlm/pull/79, and the stream was measured on Tillicum (jobs 384861, 384869 and 384890) and a one-GPU smoke saved and resumed it (jobs 384860 and 384864).
