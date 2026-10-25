@@ -1,0 +1,58 @@
+{
+  "completion.json": {
+    "bytes": 252,
+    "sha256": "0423054fc32d517f64bebeb64b200c4057ca74bcf07c368309c906cc52c376f2"
+  },
+  "smoke-gate.json": {
+    "bytes": 404,
+    "sha256": "c158188f53a2f632ab5f15b4da36f028ba30479551fb94c32b5834aa019dc29d"
+  },
+  "stage1-verification.json": {
+    "bytes": 7074,
+    "sha256": "ade4dde6a57c17b202969af582fe72e51e5675ddc8610af84186768d460d20bb"
+  },
+  "start.json": {
+    "bytes": 272,
+    "sha256": "a3f4d2cde28ff5414b28f58b1af36c7bed753f0d832b5ff425cc5015d3d4d143"
+  },
+  "phases.jsonl": {
+    "bytes": 1156,
+    "sha256": "75fb911c1d68f04a150ced4feb35144a35f1d36cc3560aec9e3ea9ffec37198d"
+  },
+  "hardware.json": {
+    "bytes": 270,
+    "sha256": "534ce9703380ee8a84b524490cb31bd5d0194d5515a538c2e39dc144d8694164"
+  },
+  "worker-preflight.json": {
+    "bytes": 4083,
+    "sha256": "c3dec46ae33b05dbbe69ff79aff7e94b7839553fe7e19421be569081d2e7616e"
+  },
+  "model-inputs-cache.json": {
+    "bytes": 543,
+    "sha256": "20d9af77042480e4d0dbc88bcbcbe0aa84711ab33174fda398de632dcc75c163"
+  },
+  "exclusion-inputs-cache.json": {
+    "bytes": 540,
+    "sha256": "c2095efafbd7f15550b9201c36b1d722fcb475983a9979215505e068b46a23c7"
+  },
+  "hf-auth.json": {
+    "bytes": 372,
+    "sha256": "f8445ef36d785978b6827093b2957c489177418f05b63869929e89f0805a714a"
+  },
+  "checkpoint-4/trainer_state.json": {
+    "bytes": 4707,
+    "sha256": "7b2a7ad0ce66a93cb393b05c64adaf1dc06dead2942b317c0e6b8dbd3f0ee6c9"
+  },
+  "checkpoint-4/checkpoint_complete.json": {
+    "bytes": 35,
+    "sha256": "96b74d204f81712a9de716a96b4b6f70a37afd966a4a3944f3f9ac28067a5d29"
+  },
+  "checkpoint-4/vision_distill_config.json": {
+    "bytes": 6598,
+    "sha256": "d296b9915f23e3c6622d61cbe7c32754a563b54a2b89b735362ef19d88df1aa6"
+  },
+  "checkpoint-4/hf_stream_state_rank0.json": {
+    "bytes": 6938,
+    "sha256": "5f60e7889a4a6ca94ddd60210c5a011b7bdd873ab221da1300d53d7954efa94e"
+  }
+}

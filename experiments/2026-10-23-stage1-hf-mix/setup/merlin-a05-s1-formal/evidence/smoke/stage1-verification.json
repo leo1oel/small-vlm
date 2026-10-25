@@ -1,0 +1,214 @@
+{
+  "at": "2026-10-25T14:36:57.283548+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix-smoke-a04/s1-arm-e-mix/0.6b/s42/cosine-smoke/checkpoint-4",
+  "dataset_mixture": {
+    "balance_unit": "post-decode individual_image_rows",
+    "exclusion": {
+      "count": 7004909,
+      "hamming_radius": 2,
+      "hash": "dhash-hv-2x64-rgb-l-box-v2",
+      "sha256": "7a6b794df55024c6f5ca7ef27290a4c84e10cf129715d49c30b1747e448c9738"
+    },
+    "expected_images_global": {
+      "cc12m": 3205120,
+      "docmatix": 1602560,
+      "imagenet": 3205120,
+      "places365": 3205120,
+      "websight": 1602560
+    },
+    "expected_images_per_rank": {
+      "cc12m": 3205120,
+      "docmatix": 1602560,
+      "imagenet": 3205120,
+      "places365": 3205120,
+      "websight": 1602560
+    },
+    "micro_batches_per_rank": 100160,
+    "scheduler": "carry_over_apportionment_by_weight",
+    "source_order": [
+      "imagenet",
+      "cc12m",
+      "places365",
+      "docmatix",
+      "websight"
+    ],
+    "source_workers_per_rank": {
+      "cc12m": 1,
+      "docmatix": 2,
+      "imagenet": 2,
+      "places365": 1,
+      "websight": 2
+    },
+    "total_expected_images_global": 12820480,
+    "weights": {
+      "cc12m": 0.25,
+      "docmatix": 0.125,
+      "imagenet": 0.25,
+      "places365": 0.25,
+      "websight": 0.125
+    }
+  },
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "manifest_sha256": "d296b9915f23e3c6622d61cbe7c32754a563b54a2b89b735362ef19d88df1aa6",
+  "rows": [
+    {
+      "distill_amplitude": 2.334308385848999,
+      "distill_connector_decay_lr": 0.0,
+      "distill_connector_no_decay_lr": 0.0,
+      "distill_direction": 1.0002479553222656,
+      "distill_model_decay_lr": 0.0,
+      "distill_pooled_cosine": -0.0005598689313046634,
+      "distill_student_diversity": 0.012057514861226082,
+      "distill_student_rms": 2.654530406163413,
+      "distill_student_spread": 0.35996535420417786,
+      "distill_teacher_diversity": 0.6143763661384583,
+      "distill_teacher_rms": 1.3186101378267683,
+      "distill_teacher_spread": 1.0539735555648804,
+      "distill_token_cosine": -0.000247955322265625,
+      "distill_total": 1.133653998374939,
+      "distill_valid_images": 1024.0,
+      "distill_valid_tokens": 258067.0,
+      "epoch": 7.987220447284345e-05,
+      "grad_norm": 2.121821403503418,
+      "learning_rate": 0.0,
+      "loss": 1.133653998374939,
+      "step": 1
+    },
+    {
+      "distill_amplitude": 2.3272671699523926,
+      "distill_connector_decay_lr": 2.6595744680851065e-06,
+      "distill_connector_no_decay_lr": 2.6595744680851065e-06,
+      "distill_direction": 0.9997965097427368,
+      "distill_model_decay_lr": 7.978723404255318e-07,
+      "distill_pooled_cosine": 0.00010646678856573999,
+      "distill_student_diversity": 0.011675783433020115,
+      "distill_student_rms": 2.646557436001426,
+      "distill_student_spread": 0.3519536256790161,
+      "distill_teacher_diversity": 0.614090085029602,
+      "distill_teacher_rms": 1.3184813492475342,
+      "distill_teacher_spread": 1.0544514656066895,
+      "distill_token_cosine": 0.0002034902572631836,
+      "distill_total": 1.1325435757637026,
+      "distill_valid_images": 1024.0,
+      "distill_valid_tokens": 258005.0,
+      "epoch": 0.0001597444089456869,
+      "grad_norm": 2.086564302444458,
+      "learning_rate": 7.978723404255318e-07,
+      "loss": 1.1325435638427734,
+      "step": 2
+    },
+    {
+      "distill_amplitude": 2.31111216545105,
+      "distill_connector_decay_lr": 5.319148936170213e-06,
+      "distill_connector_no_decay_lr": 5.319148936170213e-06,
+      "distill_direction": 0.9990911483764648,
+      "distill_model_decay_lr": 1.5957446808510637e-06,
+      "distill_pooled_cosine": 0.0016750418581068516,
+      "distill_student_diversity": 0.011722206138074398,
+      "distill_student_rms": 2.625772725766484,
+      "distill_student_spread": 0.3570564389228821,
+      "distill_teacher_diversity": 0.6135721802711487,
+      "distill_teacher_rms": 1.3177533600644395,
+      "distill_teacher_spread": 1.0522381067276,
+      "distill_token_cosine": 0.0009088516235351562,
+      "distill_total": 1.1302932500839233,
+      "distill_valid_images": 1024.0,
+      "distill_valid_tokens": 257809.0,
+      "epoch": 0.00023961661341853036,
+      "grad_norm": 2.120410442352295,
+      "learning_rate": 1.5957446808510637e-06,
+      "loss": 1.1302932500839233,
+      "step": 3
+    },
+    {
+      "distill_amplitude": 2.2767093181610107,
+      "distill_connector_decay_lr": 7.978723404255319e-06,
+      "distill_connector_no_decay_lr": 7.978723404255319e-06,
+      "distill_direction": 0.9946471452713013,
+      "distill_model_decay_lr": 2.3936170212765953e-06,
+      "distill_pooled_cosine": 0.0109019186347723,
+      "distill_student_diversity": 0.012693772092461586,
+      "distill_student_rms": 2.584283674441595,
+      "distill_student_spread": 0.36860182881355286,
+      "distill_teacher_diversity": 0.6105430126190186,
+      "distill_teacher_rms": 1.3166505943395796,
+      "distill_teacher_spread": 1.0504485368728638,
+      "distill_token_cosine": 0.0053528547286987305,
+      "distill_total": 1.1228533625602721,
+      "distill_valid_images": 1024.0,
+      "distill_valid_tokens": 257856.0,
+      "epoch": 0.0003194888178913738,
+      "grad_norm": 2.1178104877471924,
+      "learning_rate": 2.3936170212765953e-06,
+      "loss": 1.1228532791137695,
+      "step": 4
+    }
+  ],
+  "status": "passed",
+  "step": 4,
+  "stream_states": [
+    {
+      "micro_batches": 32,
+      "rank": 0,
+      "sha256": "5f60e7889a4a6ca94ddd60210c5a011b7bdd873ab221da1300d53d7954efa94e",
+      "stats": {
+        "cc12m": {
+          "bytes": 106439567,
+          "examples": 1035,
+          "excluded": 11,
+          "failed": 0,
+          "images": 1024
+        },
+        "docmatix": {
+          "bytes": 99118581,
+          "examples": 311,
+          "excluded": 41,
+          "failed": 0,
+          "images": 512
+        },
+        "imagenet": {
+          "bytes": 139247220,
+          "examples": 1026,
+          "excluded": 2,
+          "failed": 0,
+          "images": 1024
+        },
+        "places365": {
+          "bytes": 14081645,
+          "examples": 1025,
+          "excluded": 1,
+          "failed": 0,
+          "images": 1024
+        },
+        "websight": {
+          "bytes": 105503707,
+          "examples": 534,
+          "excluded": 22,
+          "failed": 0,
+          "images": 512
+        }
+      }
+    }
+  ],
+  "training_contract": {
+    "bf16": true,
+    "connector_lr": 0.001,
+    "connector_wd": 0.01,
+    "dataset_num_workers": 8,
+    "fp16": false,
+    "gradient_accumulation_steps": 8,
+    "language_model_lr": 0.0003,
+    "language_model_wd": 0.01,
+    "lr_scheduler_type": "SchedulerType.COSINE",
+    "max_samples_per_sequence": 100,
+    "max_steps": 12520,
+    "optim": "OptimizerNames.ADAMW_TORCH_FUSED",
+    "per_device_train_batch_size": 128,
+    "seed": 42,
+    "shuffle_buffer_size": 1000,
+    "tf32": true,
+    "warmup_steps": 376,
+    "world_size": 1
+  },
+  "world_size": 1
+}

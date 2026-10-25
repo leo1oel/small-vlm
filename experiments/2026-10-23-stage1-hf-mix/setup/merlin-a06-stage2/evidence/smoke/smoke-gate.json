@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-25T14:36:57.310215+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix-smoke-a04/s1-arm-e-mix/0.6b/s42/cosine-smoke/checkpoint-4",
+  "formal_allowed": true,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "status": "passed",
+  "verification_sha256": "ade4dde6a57c17b202969af582fe72e51e5675ddc8610af84186768d460d20bb"
+}

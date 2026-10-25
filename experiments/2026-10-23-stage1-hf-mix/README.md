@@ -2,7 +2,7 @@
 id: 2026-10-23-stage1-hf-mix
 title: "Stage-1 on a streamed image mixture: does a more diverse distilled prior close the teacher-fidelity gap?"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-stage1-mix-stream)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -23,7 +23,9 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 6c53957c9d1a436c, arm: stage1-smoke, kind: smoke}
+  - {id: a2404d60cdff73ec, arm: s1-arm-e-mix, kind: train}
+  - {id: bb7e549f6d3b828d, arm: n-dist, kind: train}
+  - {id: 31ff7ab356692817, arm: x-dist, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -31,11 +33,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer:
-  meaning:
+  answer: No formal result yet; the prescribed smoke and its independent validation passed.
+  meaning: Execution gates are satisfied; scientific comparison and acceptance remain pending.
   needs_decision:
-  progress: Compute-node Hub streaming passed at 220.6 images/s/rank versus the 157 threshold, with zero source decode failures. The prescribed one-GPU Stage-1 smoke is submitted. Formal training will proceed after its complete checkpoint and stream-state gates pass.
-  eta: Stage-1 smoke is initially queued; its worker start time is unknown.
+  progress: Stage-1 smoke passed. Formal mixed-data Stage-1 and both ImageNet-prior caption baselines are submitted at the approved commit. The two mixed-prior caption runs wait for validated Stage-1 completion and its final checkpoint.
+  eta: New formal jobs are initially queued; their worker start times are not yet known.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -221,3 +223,21 @@ Benchmark `ea3c0ef98ee59446` completed at 13:54:05 UTC. It measured **220.6 imag
 Submitted prescribed Stage-1 smoke `6c53957c9d1a436c`, trial `303960706`, once at 14:07:08 UTC: 1 H100 / 8 CPUs / 128,000 MiB, original four optimizer steps with full 12,520-step horizon, batch 128 x accumulation 8 x world 1 = 1,024 images. It runs the approved code `ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce`, original schedule, seed 42, exact mixture/exclusion SHA and the same validated pinned ImageNet Hub fallback. Only original Qwen/SigLIP2 model inputs (21 files, 6.10 GB) and the exclusion artifacts copy to worker-local verified caches; no ReCap corpus copy. Runtime and Hub dataset caches remain local. [Launch package and tests](setup/merlin-a04-s1/README.md), [submission](setup/merlin-a04-s1/evidence/submission.json), [initial queued observation](setup/merlin-a04-s1/evidence/initial-observation.json). Control `setup/2026-10-23-stage1-hf-mix/a04-s1/jobs/s1-smoke-a04`, output `runs/2026-10-23-stage1-hf-mix-smoke-a04/s1-arm-e-mix/0.6b/s42/cosine-smoke`. The invocation is consumed; no controller replay.
 
 The owner explicitly instructed proceeding to formal GPU allocation after smoke without another prompt. Successful exit, checkpoint-4 completeness, finite loss/gradients, every rank's stream state at 4 x GA microbatches, full training horizon and exact mixture/exclusion contract are required. Formal Stage-1 remains 4 GPUs / global 1,024 images / 12,520 steps, followed by the approved Stage-2 runs. No scientific acceptance or formal training result is claimed.
+
+### 2026-10-25 — Stage-1 smoke passed; formal training submitted
+
+Smoke `6c53957c9d1a436c` completed at 14:37:21 UTC with exit 0. Independent validation of transferred, full-SHA-verified checkpoint metadata confirmed four finite loss/gradient rows (loss 1.13365 to 1.12285), checkpoint-4, world 1 with 32 microbatches (4 x GA8), full 12,520-step horizon and global 1,024 images. All five source repositories/revisions, exact mixture and exclusion SHA/count/radius, original teacher objective and input geometry match the approved plan. The worker-local model and exclusion caches passed full SHA checks; fresh 1Password authentication stayed in memory. [Smoke evidence and independent validation](setup/merlin-a05-s1-formal/evidence/smoke/independent-validation.json). The terminal smoke is removed from active polling.
+
+Submitted exactly once, at unchanged scientific code `ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce`:
+
+| Run | Native job | Trial | Submission (UTC) | Slice / horizon |
+| --- | --- | --- | --- | --- |
+| Mixed Stage-1 | a2404d60cdff73ec | 303961262 | 14:40:18 | 4 H100, 12,520 steps, global 1,024 images |
+| N-dist ImageNet baseline | bb7e549f6d3b828d | 303961265 | 14:40:32 | 4 H100, 22,667 steps, 64k tokens |
+| X-dist ImageNet baseline | 31ff7ab356692817 | 303961272 | 14:40:46 | 4 H100, 22,667 steps, 64k tokens |
+
+All three are initially queued. Every run retains seed42, original LR/schedule, fp32 masters and bf16 compute; 16-hour outer budgets include bounded preparation and up to 12 hours training. The original baseline pair has no dependency on new mixed weights in the approved run commands. The mixed-prior caption pair remains unsubmitted until formal Stage-1 succeeds and checkpoint-12520 identity is verified. No additional ImageNet Stage-1 is run.
+
+[Stage-1 package, exact gates and submission](setup/merlin-a05-s1-formal/README.md) · [Stage-2 baseline package, shared-cache reuse and submissions](setup/merlin-a06-stage2/README.md). Twelve Stage-1 and thirteen Stage-2 CPU fixtures passed locally and on the submission host; fresh live receipt gates passed before any scheduler invocation. Pure approved-launcher plans confirmed all four caption arms' world4/GA2/8000-token/22667-step contract and correct prior paths. The SHA-verified SMA-58 shared publication retains its original producer provenance; PR80 GPU workers verify the immutable copy and do not copy the corpus.
+
+All three submit invocations are consumed. Failed or unknown outcomes must be reconciled before further action. Training results, evaluations, checkpoint return and scientific acceptance are pending. No automation or recurring monitor was created.

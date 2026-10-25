@@ -1,0 +1,10 @@
+{
+  "status": "resolved",
+  "provider": "1Password",
+  "variable": "HF_TOKEN",
+  "reference": "op://small-vlm-runners/HF_TOKEN/password",
+  "approved_head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "loader_sha256": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+  "transport": "pipe to environment only",
+  "compute_hub_access_verified": false
+}
