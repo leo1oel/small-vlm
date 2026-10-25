@@ -23,7 +23,6 @@ output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
 gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 93bfdcd175ee385a, arm: n-dist, kind: train}
   - {id: aded2e55fa790750, arm: x-dist, kind: train}
   - {id: 7c0dda75acffe878, arm: x-route, kind: train}
   - {id: ab7a1385a8964581, arm: n-selfdistill, kind: train}
@@ -37,8 +36,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: Both new-arm smokes and all three COCO-20 checks passed. Four formal runs have been submitted with the approved four-GPU slice and original settings; they read the fully verified shared inputs directly. No formal training result is available yet.
-  eta: Four formal jobs are initially queued; worker start times are unknown.
+  progress: One of four formal training runs completed and passed final-checkpoint validation; the other three are training. Evaluation, checkpoint return and scientific comparisons remain pending.
+  eta: Three formal training runs are active; completion times remain estimates and no scientific result is ready.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -275,3 +274,11 @@ The owner instructed proceeding to formal GPU allocation after smoke without ano
 Each has 4 H100 / 32 CPUs / 512,000 MiB, 22,667 steps, seed 42, 4 x GA2 x 8,000 tokens, LR 2e-5, fp32 masters/bf16, at `0c06930c2717cca10d9494822fbb57f97b1bcb8c`. The full-run worker is byte-identical to the passed-smoke worker. It reads the retained shared copy directly and revalidates its identity. The 16-hour outer limit covers bounded staging plus up to 12 hours of training. Fresh controls are under `setup/2026-10-24-route-selfdistill/a04-formal/jobs/`; outputs use the original campaign root `runs/2026-10-24-route-selfdistill/<arm>/0.6b/s42/cosine`. [Package, six CPU gate/submission tests and evidence](setup/merlin-a04-formal/README.md); [initial queued states](setup/merlin-a04-formal/evidence/initial-observation.json). Smoke gate SHA is `5f3df7a89169ca958051a698887bd7abd84cb134c37e311dac40400e1e6fa0c6`, completion SHA `ad2c4c030621d573e1a675eb4cc7ca110e3d4a50841e84e7aff1c26fd487ab19`. Every invocation is now consumed; no replay or timer was installed.
 
 Formal completion, all final/milestone Tier-A evaluations, S's additional two-pass COCO1000 evaluations, checkpoint returns and the original statistical decision rules remain outstanding. No scientific acceptance is claimed.
+
+### 2026-10-25 — N-dist formal training completed
+
+Formal N-dist job `93bfdcd175ee385a` completed at 17:45:58 UTC (2026-10-26 01:45:58 Singapore) with child and wrapper exit 0 at the approved `0c06930c2717cca10d9494822fbb57f97b1bcb8c`. Independent validation of SHA-verified public receipts confirms checkpoint-22667, global step 22,667, world 4, finite recorded losses/gradients and a matching trainer-state SHA. Final training loss is 1.36543; this is a training diagnostic, not held-out caption NLL. Required milestone checkpoint directories at 1,000/2,500/5,000/10,000 are present; their complete contents still require evaluation/return identity checks. [Completion and independent validation](setup/evidence/formal-n-dist-completed-20261025T1745Z/independent-validation.json).
+
+At 18:06 UTC the other three native jobs were still running. Their newest complete saved checkpoints were X-dist 18,000/22,667 (79.4%), routed X-dist 12,000/22,667 (52.9%) and self-distilled native 12,000/22,667 (52.9%); live training may be ahead of these saved steps. All recorded losses in these snapshots were finite. The routed arm's last saved training row has keep fraction zero in all 28 layers; this is an interim training diagnostic and does not establish a held-out NLL/compute tradeoff or trigger a change to the approved run. [Checkpoint snapshot](setup/evidence/formal-n-dist-completed-20261025T1745Z/checkpoint-progress-snapshot.json).
+
+The completed N-dist job moves from active `jobs` to this Log and receives no further native polling. Tier-A, milestone evaluations, checkpoint return and scientific acceptance remain pending; no formal evaluation has been submitted by this progress check. Original outputs, milestones and scientific settings are preserved.
