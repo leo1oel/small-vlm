@@ -1,0 +1,567 @@
+{
+  "status": "prepared plan only; no evaluation submitted",
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "source_sha256": {
+    "devtools/eval_tier_a.slurm": "243065c321f036310e0487e907bb2e257901659f414c7d501bca438a15eaedae",
+    "devtools/paper_heldout_eval.slurm": "a52a8487d374d89c4ca2ee99dbe9b617b3077e9bd623c677faa31975bd24c45b",
+    "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+    "devtools/eval_stats.py": "749609046160761f96bb7d4bb9e5e4330a23dea75c17e0dd7fbf56d65b41631e",
+    "devtools/checkpoint_return.py": "8357c5433585cc4379c6b01325f86acf674be94b0ef3d15a612a9d5150ab0b0c",
+    "devtools/paper_heldout_score.py": "062992cb32c31dda40ea6ffc04ed8d202367d85b3fb541ff43aa577bb8077892",
+    "devtools/geometry_eval.py": "edfa24c23adb8e80e2742895a0bf5738aa1d208047f355084bc7bd2098cb9dfd"
+  },
+  "gpu_units": [
+    {
+      "arm": "n-dist",
+      "step": 1000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-1000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-1000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-1000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-1000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-dist",
+      "step": 2500,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-2500",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-2500",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-2500",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-2500",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-dist",
+      "step": 5000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-5000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-5000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-5000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-5000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-dist",
+      "step": 10000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-10000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-10000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-10000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-10000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-dist",
+      "step": 22667,
+      "part": "scores",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42",
+        "scores"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-dist",
+      "step": 22667,
+      "part": "captions",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42",
+        "captions"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-dist",
+      "step": 1000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-1000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-1000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-1000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-1000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-dist",
+      "step": 2500,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-2500",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-2500",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-2500",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-2500",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-dist",
+      "step": 5000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-5000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-5000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-5000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-5000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-dist",
+      "step": 10000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-10000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-10000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-10000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-10000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-dist",
+      "step": 22667,
+      "part": "scores",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-22667",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42",
+        "scores"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-dist",
+      "step": 22667,
+      "part": "captions",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-22667",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42",
+        "captions"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-route",
+      "step": 1000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-1000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-1000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-1000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-1000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-route",
+      "step": 2500,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-2500",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-2500",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-2500",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-2500",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-route",
+      "step": 5000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-5000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-5000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-5000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-5000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-route",
+      "step": 10000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-10000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-10000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-10000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-10000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-route",
+      "step": 22667,
+      "part": "scores",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-22667",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42",
+        "scores"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "x-route",
+      "step": 22667,
+      "part": "captions",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-22667",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42",
+        "captions"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 1000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-1000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-1000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-1000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-1000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 1000,
+      "part": "coco-two-pass",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-1000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-1000.json",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/paper_heldout_eval.slurm"
+      ],
+      "environment": {
+        "CHECKPOINT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-1000",
+        "EVAL_DIR": "verified-shared-inputs/benchmarks/paper-heldout-20261002-coco-val1000",
+        "ALLOW_UNVERIFIED_OVERLAP": "1",
+        "SELF_DISTILL_PATH": "two_pass"
+      },
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 2500,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-2500",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-2500",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-2500",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-2500",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 2500,
+      "part": "coco-two-pass",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-2500",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-2500.json",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/paper_heldout_eval.slurm"
+      ],
+      "environment": {
+        "CHECKPOINT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-2500",
+        "EVAL_DIR": "verified-shared-inputs/benchmarks/paper-heldout-20261002-coco-val1000",
+        "ALLOW_UNVERIFIED_OVERLAP": "1",
+        "SELF_DISTILL_PATH": "two_pass"
+      },
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 5000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-5000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-5000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-5000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-5000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 5000,
+      "part": "coco-two-pass",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-5000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-5000.json",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/paper_heldout_eval.slurm"
+      ],
+      "environment": {
+        "CHECKPOINT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-5000",
+        "EVAL_DIR": "verified-shared-inputs/benchmarks/paper-heldout-20261002-coco-val1000",
+        "ALLOW_UNVERIFIED_OVERLAP": "1",
+        "SELF_DISTILL_PATH": "two_pass"
+      },
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 10000,
+      "part": "milestone",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-10000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-10000",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-10000",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-10000",
+        "milestone"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 10000,
+      "part": "coco-two-pass",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-10000",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-10000.json",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/paper_heldout_eval.slurm"
+      ],
+      "environment": {
+        "CHECKPOINT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-10000",
+        "EVAL_DIR": "verified-shared-inputs/benchmarks/paper-heldout-20261002-coco-val1000",
+        "ALLOW_UNVERIFIED_OVERLAP": "1",
+        "SELF_DISTILL_PATH": "two_pass"
+      },
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 22667,
+      "part": "scores",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42",
+        "scores"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 22667,
+      "part": "captions",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_tier_a.slurm",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42",
+        "captions"
+      ],
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    },
+    {
+      "arm": "n-selfdistill",
+      "step": 22667,
+      "part": "coco-two-pass",
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-22667.json",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/paper_heldout_eval.slurm"
+      ],
+      "environment": {
+        "CHECKPOINT": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667",
+        "EVAL_DIR": "verified-shared-inputs/benchmarks/paper-heldout-20261002-coco-val1000",
+        "ALLOW_UNVERIFIED_OVERLAP": "1",
+        "SELF_DISTILL_PATH": "two_pass"
+      },
+      "gpus": 1,
+      "limit": null,
+      "after": "successful formal training and complete checkpoint identity validation"
+    }
+  ],
+  "judge": {
+    "arms": [
+      "n-dist",
+      "x-dist",
+      "x-route",
+      "n-selfdistill"
+    ],
+    "passes": 3,
+    "gpus": 0,
+    "after": "verified full CAPEval captions",
+    "launcher": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr82-approved-a01/devtools/eval_capeval_judge.slurm",
+    "recovery": "missing-only, only after diagnosed public errors; preserve completed passes"
+  },
+  "checkpoint_returns": {
+    "steps": [
+      1000,
+      2500,
+      5000,
+      10000,
+      22667
+    ],
+    "optimizer": false,
+    "arms": [
+      "n-dist",
+      "x-dist",
+      "x-route",
+      "n-selfdistill"
+    ]
+  },
+  "validation": {
+    "coco1000": "1000 unique keys matching original manifest, exact checkpoint and full weight hashes, MATH, single or prescribed two_pass path; reject LIMIT",
+    "recap256": "256 original manifest keys with complete image/shuffle/blank measurements",
+    "capeval": "full original checklist coverage, greedy MATH, 2048 token cap, three complete judge passes",
+    "milestone": "COCO1000/ReCap256/full centroid; geometry exactly 256",
+    "training": "checkpoint_complete step and world4; exact arm/config/seed42/full22667 contract; no smoke checkpoint accepted"
+  },
+  "statistics": {
+    "draws": 10000,
+    "seed": 20261014,
+    "primary": "caption-token weighted NLL without EOS, paired identical image keys",
+    "capeval": "two-level bootstrap over images and three judge passes",
+    "scientific_acceptance": "captain decision after actual results; no follow-on arms or seeds"
+  },
+  "inputs": "Reuse immutable CPU-published shared inputs; GPU jobs copy no corpus. Bind each complete checkpoint at launch. No job/controller/timer is created by this plan."
+}
