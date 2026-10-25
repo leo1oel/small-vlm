@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-25T14:28:29.516297+00:00",
+  "status": "passed",
+  "tests": 13,
+  "kind": "synthetic CPU fixtures",
+  "scheduler_calls": 0,
+  "secret_reads": 0,
+  "source_sha256": {
+    "worker.py": "ede269a84fb5faf63715bd71e3130ae14b0e1c702cc9de3afcd7afbe9c0d9142",
+    "submit.py": "850726234e58fa443d84cc2d72e3e4d236061af53f2c2377bec97f72daf0df0d",
+    "launch_gates.py": "540b3eb94a2b2d0000492f9a8adcc2edaf22bd29de03b05db6dcfa6be3897248",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "test_submit.py": "86da4487d5f032812444ee0c50c21bd342d9b7fcbe0df4125be66327be68b850",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "test_launch_gates.py": "e65cbe5f763176cccaada9060d1a855fc916e34915fcf98855147ac44b9df2bf"
+  },
+  "template_source_hashes_verified": true,
+  "submitted": false
+}
