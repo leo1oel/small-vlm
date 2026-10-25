@@ -23,7 +23,7 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: ea3c0ef98ee59446, arm: hub-stream-throughput, kind: benchmark}
+  - {id: 6c53957c9d1a436c, arm: stage1-smoke, kind: smoke}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,8 +34,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: CPU exclusion preparation passed the exact approved SHA, 7,004,909 hashes and zero undecodable failures. The compute-node Hub-stream benchmark is submitted with fresh job-start 1Password authentication. Stage-1 smoke and formal training remain gated on measured throughput.
-  eta: CPU benchmark is queued; start time is unknown. No formal training has started.
+  progress: Compute-node Hub streaming passed at 220.6 images/s/rank versus the 157 threshold, with zero source decode failures. The prescribed one-GPU Stage-1 smoke is submitted. Formal training will proceed after its complete checkpoint and stream-state gates pass.
+  eta: Stage-1 smoke is initially queued; its worker start time is unknown.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -213,3 +213,11 @@ The fresh [CPU benchmark package](setup/merlin-a03-stream/README.md) was [submit
 Twenty-one CPU fixtures passed locally and on the submission host across copy integrity/cache reuse, auth secrecy and one-shot submission. The remote auth fixture needed only its repository locator bound to the approved checkout in memory; no deployed source changed and no real secret or scheduler call occurred in tests. [Local validation](setup/merlin-a03-stream/local-validation.json), [remote validation](setup/merlin-a03-stream/evidence/remote-validation.json) and [deployment readback](setup/merlin-a03-stream/evidence/deployment.json) are retained. The new submit invocation is consumed.
 
 No compute-node Hub throughput result, Stage-1 smoke or formal training result exists yet. A measured gpu-bound verdict or better permits the prescribed smoke; otherwise the approved local prefetch/cache path is required. The successful shared ReCap preparation recorded on SMA-58 is retained for SMA-57 Stage-2; it does not replace any Stage-1 mixture source. No automation was created.
+
+### 2026-10-25 — compute-node throughput passed; Stage-1 smoke submitted
+
+Benchmark `ea3c0ef98ee59446` completed at 13:54:05 UTC. It measured **220.6 images/s/rank**, 1.41 times the 157 threshold, with a `gpu-bound` verdict. All five pinned sources decoded images and reported zero failures; mixture stream resume reached its first microbatch in 53.6 s. HF authentication was freshly resolved through 1Password at job start; these successful compute-node reads now establish actual Hub access for this run. [Gate and per-source/mix evidence](setup/merlin-a04-s1/evidence/benchmark/benchmark-gate.json). The terminal benchmark is removed from active polling.
+
+Submitted prescribed Stage-1 smoke `6c53957c9d1a436c`, trial `303960706`, once at 14:07:08 UTC: 1 H100 / 8 CPUs / 128,000 MiB, original four optimizer steps with full 12,520-step horizon, batch 128 x accumulation 8 x world 1 = 1,024 images. It runs the approved code `ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce`, original schedule, seed 42, exact mixture/exclusion SHA and the same validated pinned ImageNet Hub fallback. Only original Qwen/SigLIP2 model inputs (21 files, 6.10 GB) and the exclusion artifacts copy to worker-local verified caches; no ReCap corpus copy. Runtime and Hub dataset caches remain local. [Launch package and tests](setup/merlin-a04-s1/README.md), [submission](setup/merlin-a04-s1/evidence/submission.json), [initial queued observation](setup/merlin-a04-s1/evidence/initial-observation.json). Control `setup/2026-10-23-stage1-hf-mix/a04-s1/jobs/s1-smoke-a04`, output `runs/2026-10-23-stage1-hf-mix-smoke-a04/s1-arm-e-mix/0.6b/s42/cosine-smoke`. The invocation is consumed; no controller replay.
+
+The owner explicitly instructed proceeding to formal GPU allocation after smoke without another prompt. Successful exit, checkpoint-4 completeness, finite loss/gradients, every rank's stream state at 4 x GA microbatches, full training horizon and exact mixture/exclusion contract are required. Formal Stage-1 remains 4 GPUs / global 1,024 images / 12,520 steps, followed by the approved Stage-2 runs. No scientific acceptance or formal training result is claimed.

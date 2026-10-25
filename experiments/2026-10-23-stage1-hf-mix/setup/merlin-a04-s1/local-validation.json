@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-25T14:05:27.819730+00:00",
+  "status": "passed",
+  "tests": 27,
+  "real_secret_reads": 0,
+  "real_scheduler_calls": 0,
+  "stage1_gate_tests": [
+    "full horizon",
+    "exact exclusion",
+    "all rank states",
+    "four steps times accumulation",
+    "finite gradients"
+  ]
+}

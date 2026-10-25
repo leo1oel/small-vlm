@@ -1,0 +1,7 @@
+# PR80 Stage-1 smoke a04
+
+The completed CPU benchmark measured 220.6 images/s/rank, exceeding 157, with gpu-bound verdict and zero source decode failures. This fresh one-GPU smoke runs the original approved train_campaign.slurm s1-arm-e-mix, size 0.6b, seed 42, four optimizer steps with full 12,520-step horizon. One rank uses batch 128 and accumulation 8 as the original launcher prescribes; the global batch remains 1,024. Exactly the validated pinned ImageNet Hub fallback is used.
+
+Worker-local preparation copies only the original 21 pinned Qwen/SigLIP2 model files (6,100,646,296 bytes) and the verified exclusion artifact, using the existing eight-reader full-SHA/identity cache protocol. No ReCap corpus copy is needed. Runtime, compiled caches and Hub dataset caches stay local. The original job-start 1Password auth wrapper loads HF_TOKEN in memory only; frozen source and credential handling stay unchanged.
+
+Public smoke gate requires exit 0, complete checkpoint-4, finite losses and gradients, every rank's stream state at 4 x GA microbatches, the original 12,520-step/seed42/LR/precision contract and exact dataset mixture/exclusion SHA. It does not imply scientific acceptance. Formal Stage-1 remains 4 GPUs with original schedule and settings, gated on this successful smoke. The package contains no timer or automatic resubmission loop. All controls are one-shot and unknown outcomes must be reconciled.

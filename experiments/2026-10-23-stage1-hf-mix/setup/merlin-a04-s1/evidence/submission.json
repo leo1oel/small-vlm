@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-25T14:07:08.423338+00:00",
+  "job_id": "6c53957c9d1a436c",
+  "cli_exit_code": 0,
+  "config_sha256": "c2feb3c6eca0501f9659f87e92e02d3fecd0b9838455c763e4980622dd865b10",
+  "manifest_sha256": "ef7cafacc7bab5dbb115dbf1e44cf9241d191b276981b201035659bd54a0d532",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "kind": "stage1-smoke",
+  "gpus": 1,
+  "cpus": 8
+}
