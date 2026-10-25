@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-25T14:24:01.890073+00:00",
+  "status": "passed",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s <package> -p test*.py -v",
+  "tests": 12,
+  "scheduler_calls": 0,
+  "secret_reads": 0,
+  "kind": "synthetic CPU fixtures",
+  "sources": {
+    "worker.py": "df977c5f38cc2980b5abd1878a7d877a97c529dd681f14fb623917b8c7bb7b4c",
+    "submit.py": "65761150bafa857ad8e01646f0a45e5ec23d87dba60c95e4d1cd15ba9f646d84",
+    "hf_job_env.py": "bc7edeb9cabfe2afca93e83a44ee9e365e6df7a922a08a8f6d5c674fbd7c4945",
+    "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "input_cache.py": "4f49a855c17ecfe8f816ff3456cd63821cbda3e76bf4824d394ae5c383e8c737",
+    "test_submit.py": "e85c743e8021fecd0bd5ebe6a2101bade7ddc6d77251ffe4f456fe7999314960",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "ranged_copy.py": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816",
+    "test_actual_gate.py": "a1d1d389e6cac821a9e9a088e9194c32bbc6534c6e908f6fe265826299c81336",
+    "verify_stage1.py": "5b0bfcdf8142cf28419e27dcb0c9e0f780082762e41622ab36dbeaf6e5783088",
+    "test_verify_stage1.py": "2552b607512be1652435fe4477c4c9981017fc1ade5cabfe944375a500ad9ba7"
+  }
+}

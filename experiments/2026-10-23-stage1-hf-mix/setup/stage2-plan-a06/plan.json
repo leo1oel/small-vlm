@@ -1,0 +1,139 @@
+{
+  "status": "prepared plan only; no Stage-2 jobs submitted",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "units": [
+    {
+      "arm": "n-dist",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr80-approved-a01/devtools/train_campaign.slurm",
+        "n-dist",
+        "--size",
+        "0.6b",
+        "--seed",
+        "42",
+        "--mode",
+        "full",
+        "--root",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix"
+      ],
+      "gpus": 4,
+      "cpus": 32,
+      "steps": 22667,
+      "per_gpu_token_budget": 8000,
+      "gradient_accumulation": 2,
+      "global_tokens": 64000,
+      "lr": 2e-05,
+      "master_precision": "fp32",
+      "compute_precision": "bf16",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist/0.6b/s42/cosine",
+      "prior": "original ImageNet ARM-E checkpoint-12520",
+      "dependency": "passed prescribed Stage-1 smoke"
+    },
+    {
+      "arm": "x-dist",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr80-approved-a01/devtools/train_campaign.slurm",
+        "x-dist",
+        "--size",
+        "0.6b",
+        "--seed",
+        "42",
+        "--mode",
+        "full",
+        "--root",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix"
+      ],
+      "gpus": 4,
+      "cpus": 32,
+      "steps": 22667,
+      "per_gpu_token_budget": 8000,
+      "gradient_accumulation": 2,
+      "global_tokens": 64000,
+      "lr": 2e-05,
+      "master_precision": "fp32",
+      "compute_precision": "bf16",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/x-dist/0.6b/s42/cosine",
+      "prior": "original ImageNet ARM-E checkpoint-12520",
+      "dependency": "passed prescribed Stage-1 smoke"
+    },
+    {
+      "arm": "n-dist-mix",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr80-approved-a01/devtools/train_campaign.slurm",
+        "n-dist-mix",
+        "--size",
+        "0.6b",
+        "--seed",
+        "42",
+        "--mode",
+        "full",
+        "--root",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix"
+      ],
+      "gpus": 4,
+      "cpus": 32,
+      "steps": 22667,
+      "per_gpu_token_budget": 8000,
+      "gradient_accumulation": 2,
+      "global_tokens": 64000,
+      "lr": 2e-05,
+      "master_precision": "fp32",
+      "compute_precision": "bf16",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist-mix/0.6b/s42/cosine",
+      "prior": "same campaign s1-arm-e-mix checkpoint-12520",
+      "dependency": "completed validated mixed Stage-1"
+    },
+    {
+      "arm": "x-dist-mix",
+      "command": [
+        "bash",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr80-approved-a01/devtools/train_campaign.slurm",
+        "x-dist-mix",
+        "--size",
+        "0.6b",
+        "--seed",
+        "42",
+        "--mode",
+        "full",
+        "--root",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix"
+      ],
+      "gpus": 4,
+      "cpus": 32,
+      "steps": 22667,
+      "per_gpu_token_budget": 8000,
+      "gradient_accumulation": 2,
+      "global_tokens": 64000,
+      "lr": 2e-05,
+      "master_precision": "fp32",
+      "compute_precision": "bf16",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/x-dist-mix/0.6b/s42/cosine",
+      "prior": "same campaign s1-arm-e-mix checkpoint-12520",
+      "dependency": "completed validated mixed Stage-1"
+    }
+  ],
+  "source_sha256": {
+    "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+    "devtools/campaign.py": "447d5835655d10ef168944c5be78518e1e8dc89f0ceb6d84f3a6a664f32f19ec",
+    "src/vlm/config/exp-campaign-n-dist.yaml": "e1e4a524172c742880283996ee60b7d6a3991632d3d446f670eec3ea7deb6ccd",
+    "src/vlm/config/exp-campaign-x-dist.yaml": "8bc04f14c1f6da4c913507247d1cd187ab60607818b4297bf725c0c7b1ada414"
+  },
+  "shared_inputs": "Reuse the complete SHA-verified SMA-58 persistent shared copy; its publication belongs to approved PR82 code and must retain that provenance, while every SMA-57 train runs at approved PR80 code. Do not copy the corpus on GPU allocations.",
+  "required_gate": "Bind actual successful Stage-1 smoke and mixed-prior completion/checkpoint hashes before their dependent submissions. Fresh controls and output directories only.",
+  "evaluation": {
+    "final_tier_a": 4,
+    "milestones": [
+      1000,
+      2500,
+      5000,
+      10000
+    ],
+    "centroid": true,
+    "judge_passes": 12,
+    "return_optimizer": false
+  },
+  "scientific_limits": "Exactly one seed42 per arm, no extra ImageNet Stage-1, no changed source revisions or scientific settings. Captain decides acceptance and follow-on work."
+}
