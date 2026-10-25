@@ -23,7 +23,7 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: cf263137d9b906dc, arm: exclusion-hashes, kind: prep}
+  - {id: ea3c0ef98ee59446, arm: hub-stream-throughput, kind: benchmark}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,8 +34,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: CPU exclusion-hash preparation continues. ImageNet gated access is resolved via the runner 1Password reference; subsequent jobs will load HF_TOKEN at startup. Compute-node streaming throughput and Stage-1 smoke remain pending, with no formal training submitted.
-  eta:
+  progress: CPU exclusion preparation passed the exact approved SHA, 7,004,909 hashes and zero undecodable failures. The compute-node Hub-stream benchmark is submitted with fresh job-start 1Password authentication. Stage-1 smoke and formal training remain gated on measured throughput.
+  eta: CPU benchmark is queued; start time is unknown. No formal training has started.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -203,3 +203,13 @@ Filled at the results stage.
 - 2026-10-24 (seed, 20:47 SGT): CPU preparation `e3c82f86a233d9c4` failed at 20:35 SGT in `cache-recap-inputs` with `TimeoutError`, before exclusion hashing. Last transfer counter was 408,949,553,152 / 575,135,408,302 bytes, not completed SHA validation. Its polling and controller are retired. Targeted CPU-only recovery `cf263137d9b906dc` was submitted once with an eight-hour ReCap cache budget and twelve-hour outer budget, retaining 32 CPUs, original input identities, eight readers, full SHA checks, strict cache reuse and the approved scientific code. Fourteen CPU checks passed before submission. Partials remain untouched; no cross-worker resume is claimed. ImageNet gated access remains unresolved; no GPU smoke or formal training was submitted. [Original failure](setup/evidence/prepare-exclusion-a01-timeout/README.md) · [Recovery package and verified submission](setup/merlin-a02-cpu/README.md).
 
 - 2026-10-24 (seed, 22:16 SGT): The owner and [firstmate](https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6385161424) confirmed gated ImageNet access through the runner 1Password HF_TOKEN reference. Cleared the ImageNet item from `tldr.needs_decision`. Prepared and CPU-tested a job-start environment wrapper using the approved secret loader; no real token was read for this update. The active CPU exclusion preparation remains unchanged. Its successful completion and exact exclusion SHA are required before the compute-node stream benchmark, followed by the prescribed Stage-1 smoke and approved runs. [Authentication integration and launch plan](setup/hf-auth-a01/README.md).
+
+### 2026-10-25 — exclusion preparation passed; compute-node benchmark submitted
+
+CPU recovery `cf263137d9b906dc` completed at 2026-10-24 16:38:57 UTC with exit 0. The canonical exclusion file has 7,004,909 hashes, zero undecodable failures, 112,078,672 bytes and the exact approved SHA `7a6b794df55024c6f5ca7ef27290a4c84e10cf129715d49c30b1747e448c9738`. [Completion](setup/merlin-a03-stream/evidence/preparation-completion.json), [exclusion verification](setup/merlin-a03-stream/evidence/preparation-exclusion-verification.json) and [manifest](setup/merlin-a03-stream/evidence/exclusion-manifest.json) are retained. This completed job is removed from active polling.
+
+The fresh [CPU benchmark package](setup/merlin-a03-stream/README.md) was [submitted once](setup/merlin-a03-stream/evidence/submission.json) at 13:11:22 UTC on 2026-10-25 as `ea3c0ef98ee59446` (trial `303959971`), with 0 GPUs / 8 CPUs / 48,000 MiB. [Initial native observation](setup/merlin-a03-stream/evidence/initial-observation.json) at 13:12 UTC is queued, with no worker start. Control: `setup/2026-10-23-stage1-hf-mix/a03-stream/jobs/stream-benchmark-a03`. The clean scientific checkout remains `ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce`. It runs the original `benchmark_stage1_stream.slurm sources mix`, 120 seconds per source and 900 seconds for the mixture plus resume, rank 0/world 4/batch 128/157 images per second per rank threshold, using the previously composed pinned ImageNet Hub fallback. Runtime and HF/dataset caches are worker-local; both exclusion files get full SHA verification locally. HF_TOKEN is resolved afresh from the runner's 1Password reference at job start, in memory only.
+
+Twenty-one CPU fixtures passed locally and on the submission host across copy integrity/cache reuse, auth secrecy and one-shot submission. The remote auth fixture needed only its repository locator bound to the approved checkout in memory; no deployed source changed and no real secret or scheduler call occurred in tests. [Local validation](setup/merlin-a03-stream/local-validation.json), [remote validation](setup/merlin-a03-stream/evidence/remote-validation.json) and [deployment readback](setup/merlin-a03-stream/evidence/deployment.json) are retained. The new submit invocation is consumed.
+
+No compute-node Hub throughput result, Stage-1 smoke or formal training result exists yet. A measured gpu-bound verdict or better permits the prescribed smoke; otherwise the approved local prefetch/cache path is required. The successful shared ReCap preparation recorded on SMA-58 is retained for SMA-57 Stage-2; it does not replace any Stage-1 mixture source. No automation was created.

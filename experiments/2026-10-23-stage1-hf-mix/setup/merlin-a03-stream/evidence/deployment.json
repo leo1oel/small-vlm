@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/worker.py",
+      "bytes": 11094,
+      "sha256": "fa0a085e6ed30ab9c7297d2bdeb3bb5013fa9f10a4a006a12b72091ec60f602b"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/submit.py",
+      "bytes": 3875,
+      "sha256": "d739720ce98a894aa3e2de3cefc4c33f89d57401de3c4b9b8f2686f5135a59f9"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/hf_job_env.py",
+      "bytes": 4255,
+      "sha256": "bc7edeb9cabfe2afca93e83a44ee9e365e6df7a922a08a8f6d5c674fbd7c4945"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/exclusion-inputs.json",
+      "bytes": 673,
+      "sha256": "ecfc9f487e4aa4843fb0d2aa9ebffbae7416f424d30c742c503093b87d4189b7"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/input_cache.py",
+      "bytes": 6241,
+      "sha256": "4f49a855c17ecfe8f816ff3456cd63821cbda3e76bf4824d394ae5c383e8c737"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/hf-token.env",
+      "bytes": 125,
+      "sha256": "e35fb6833a353cdae617c78fcf0a5bbe3146d9ac9c39dbe2d3cd42d9195c8e22"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/README.md",
+      "bytes": 1479,
+      "sha256": "130f9dc53a5a7d16b0be27650f59b67bbc1c646aac705c4c6a8d8230e62b6b10"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/local-validation.json",
+      "bytes": 482,
+      "sha256": "df0946a60e25df6e2c57bba714db2b6c21722d4a136fcabef0e1393a37b84843"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/test_ranged_copy.py",
+      "bytes": 6866,
+      "sha256": "9e4d3870b9283c520ccf3381115224a355d7b1077fa6b57da879d0dc224cbe77"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/test_submit.py",
+      "bytes": 3258,
+      "sha256": "85ae2b578ac1d7d97193cfe6e82db0e99ceccb3897337a3871cd1e9853f17dc7"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/ranged_copy.py",
+      "bytes": 7281,
+      "sha256": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/test_hf_job_env.py",
+      "bytes": 3984,
+      "sha256": "e1247f24d59f1f811510ba776fa2fb4f3f359efdd9565d8afd785bb6d6f1acd1"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/configs/stream-benchmark-a03.json",
+      "bytes": 2019,
+      "sha256": "fec0735264e0275a58a238d9ddac4ae47944e70f3299ea0755e130bc87b513f0"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/manifests/stream-benchmark-a03.yaml",
+      "bytes": 2104,
+      "sha256": "d4d7d699cb39f444efe77852d63000f31f3e9df712cfc5f0dfe0dea201f141a9"
+    }
+  ]
+}
