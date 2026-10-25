@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "frozen_source_preserved": true,
+  "default_diff_check_note": "One trailing space in deployed submit.py line 48; retained to keep launch source SHA identical.",
+  "remaining_whitespace_checks": "passed with blank-at-eol disabled"
+}

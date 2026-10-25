@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-25T14:02:03.315241+00:00",
+  "status": "passed",
+  "tests": 6,
+  "negative_gates": [
+    "failed smoke",
+    "formal_allowed false",
+    "wrong world size",
+    "wrong smoke steps",
+    "tampered score"
+  ],
+  "one_shot_unknown_timeout_no_replay": true,
+  "worker_byte_identical_to_passed_smoke": true,
+  "real_scheduler_calls_in_tests": 0
+}

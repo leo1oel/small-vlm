@@ -1,0 +1,16 @@
+{"at": "2026-10-25T13:30:17.021854+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-10-25T13:31:29.995676+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:31:30.063717+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-10-25T13:31:32.175892+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:31:32.243024+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-10-25T13:31:40.393259+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:35:43.640997+00:00", "phase": "train-x-route", "event": "start"}
+{"at": "2026-10-25T13:45:09.657057+00:00", "phase": "train-x-route", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:45:09.805206+00:00", "phase": "train-n-selfdistill", "event": "start"}
+{"at": "2026-10-25T13:47:25.695417+00:00", "phase": "train-n-selfdistill", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:47:25.841847+00:00", "phase": "coco-x-route-single", "event": "start"}
+{"at": "2026-10-25T13:48:30.805429+00:00", "phase": "coco-x-route-single", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:48:30.896658+00:00", "phase": "coco-n-selfdistill-two_pass", "event": "start"}
+{"at": "2026-10-25T13:49:11.479107+00:00", "phase": "coco-n-selfdistill-two_pass", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:49:11.571715+00:00", "phase": "coco-n-selfdistill-single", "event": "start"}
+{"at": "2026-10-25T13:49:39.989118+00:00", "phase": "coco-n-selfdistill-single", "event": "exit", "exit_code": 0}

@@ -2,7 +2,7 @@
 id: 2026-10-24-route-selfdistill
 title: Routed X-dist and shared-weight self-distillation at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-route-selfdistill)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -23,7 +23,10 @@ output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
 gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 9cf63e55cd3f04e8, arm: new-arms-smoke, kind: smoke}
+  - {id: 93bfdcd175ee385a, arm: n-dist, kind: train}
+  - {id: aded2e55fa790750, arm: x-dist, kind: train}
+  - {id: 7c0dda75acffe878, arm: x-route, kind: train}
+  - {id: ab7a1385a8964581, arm: n-selfdistill, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,8 +37,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: Shared input preparation passed full SHA verification for all 15,765 files (585.6 GB). The replacement four-GPU smoke is submitted and reads this persistent copy directly; no corpus copy runs on GPUs. Four formal runs remain gated on the original smoke checks.
-  eta: Smoke is queued; start time is unknown. Formal training has not started.
+  progress: Both new-arm smokes and all three COCO-20 checks passed. Four formal runs have been submitted with the approved four-GPU slice and original settings; they read the fully verified shared inputs directly. No formal training result is available yet.
+  eta: Four formal jobs are initially queued; worker start times are unknown.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -255,3 +258,20 @@ CPU staging `c2bd5b63e2a4f7b1` completed successfully at 04:31:55 UTC. All 15,76
 Replacement smoke `9cf63e55cd3f04e8`, trial `303959925`, was [submitted once](setup/merlin-a03-shared-gpu/evidence/submission.json) at 13:07:44 UTC, with 4 H100 / 32 CPUs / 512,000 MiB. [Initial observation](setup/merlin-a03-shared-gpu/evidence/initial-observation.json) at 13:09 UTC is native queued, with no worker start. Its fresh control is `setup/2026-10-24-route-selfdistill/a03-shared-gpu/jobs/smoke-new-arms-a03-shared`, campaign `runs/2026-10-24-route-selfdistill-smoke-a03-shared`. The [package](setup/merlin-a03-shared-gpu/README.md) pins the approved scientific head `0c06930c2717cca10d9494822fbb57f97b1bcb8c`, full input manifest and passed publication receipts. GPU workers perform strict metadata identity verification and read shared inputs directly; only runtime staging remains local. Five one-shot submission fixtures passed locally and on the submission host without real scheduler calls. The submission invocation is now consumed.
 
 This is preparation completion and smoke submission, not smoke success or scientific acceptance. The two prescribed four-step new-arm smokes and three COCO-20 checks must all pass before `formal_allowed` opens. No formal job has been submitted; old failed smoke controllers remain consumed. No automation was created.
+
+### 2026-10-25 — smoke passed; all four formal runs submitted
+
+The replacement smoke `9cf63e55cd3f04e8` passed at 13:50:06 UTC. Independent verification confirmed four optimizer steps on four GPUs, finite losses/gradients, peak allocated memory 33.34 GiB (R) / 40.00 GiB (S), all 28 R keep fractions 1, gate about 0.9526 and penalty 0, and positive S CE/KL. All three COCO20 outputs passed exact checkpoint/path/MATH checks; S single/two-pass NLLs were 14.0677 / 15.1106. These are four-step smoke diagnostics, not experiment results. Actual GPU-worker shared-cache verification recorded zero corpus bytes copied. [Complete smoke evidence](setup/merlin-a04-formal/evidence/smoke/independent-validation.json).
+
+The owner instructed proceeding to formal GPU allocation after smoke without another prompt. At 14:03 UTC, submitted each approved formal run exactly once:
+
+| Arm | Native job | Trial |
+| --- | --- | --- |
+| n-dist | 93bfdcd175ee385a | 303960660 |
+| x-dist | aded2e55fa790750 | 303960667 |
+| x-route | 7c0dda75acffe878 | 303960668 |
+| n-selfdistill | ab7a1385a8964581 | 303960672 |
+
+Each has 4 H100 / 32 CPUs / 512,000 MiB, 22,667 steps, seed 42, 4 x GA2 x 8,000 tokens, LR 2e-5, fp32 masters/bf16, at `0c06930c2717cca10d9494822fbb57f97b1bcb8c`. The full-run worker is byte-identical to the passed-smoke worker. It reads the retained shared copy directly and revalidates its identity. The 16-hour outer limit covers bounded staging plus up to 12 hours of training. Fresh controls are under `setup/2026-10-24-route-selfdistill/a04-formal/jobs/`; outputs use the original campaign root `runs/2026-10-24-route-selfdistill/<arm>/0.6b/s42/cosine`. [Package, six CPU gate/submission tests and evidence](setup/merlin-a04-formal/README.md); [initial queued states](setup/merlin-a04-formal/evidence/initial-observation.json). Smoke gate SHA is `5f3df7a89169ca958051a698887bd7abd84cb134c37e311dac40400e1e6fa0c6`, completion SHA `ad2c4c030621d573e1a675eb4cc7ca110e3d4a50841e84e7aff1c26fd487ab19`. Every invocation is now consumed; no replay or timer was installed.
+
+Formal completion, all final/milestone Tier-A evaluations, S's additional two-pass COCO1000 evaluations, checkpoint returns and the original statistical decision rules remain outstanding. No scientific acceptance is claimed.
