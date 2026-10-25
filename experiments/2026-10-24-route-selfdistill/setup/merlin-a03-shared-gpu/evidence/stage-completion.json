@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-25T04:31:55.544702+00:00",
+  "elapsed_s": 38140.062,
+  "error_class": null,
+  "exit_code": 0,
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "phase": "copy-verify-shared-inputs",
+  "shared_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "status": "passed"
+}

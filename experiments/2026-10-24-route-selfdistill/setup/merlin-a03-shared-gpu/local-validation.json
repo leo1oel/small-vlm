@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-25T13:02:13.045280+00:00",
+  "scheduler_fixture_tests": 5,
+  "passed": true,
+  "real_scheduler_calls_in_tests": 0,
+  "training_and_score_block_byte_identical": true,
+  "cpu_completion_sha256": "2d5167c2f7345fc57c0c2be93a69d9f991f2f6ce1e8f5a5a6459a04d087d9421",
+  "shared_completion_sha256": "e618f02dac7efb32d089cc8084e21e520b004ec86590d539b039b49f324e5e45"
+}

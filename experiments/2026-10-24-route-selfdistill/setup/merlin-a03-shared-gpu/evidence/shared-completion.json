@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-25T04:31:22.635057+00:00",
+  "bytes": 585613985799,
+  "files": 15765,
+  "free_bytes": 9995420618166272,
+  "full_sha256_verified": true,
+  "host": "n124-173-211",
+  "identity_stat": [
+    2097262,
+    5348026249785152,
+    141,
+    1792864609317330000,
+    1792864609365698322,
+    33060
+  ],
+  "index_sha256": "d11cfe01373297881fc9d13263caec701765923b6e93eaa2addfd009ae592429",
+  "manifest_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "mount": {
+    "fstype": "virtio_pfs_010309",
+    "source": "BF-bytefuse-tiktok-mm-5",
+    "target": "/mnt/bn/tiktok-mm-5"
+  },
+  "policy": "CPU full SHA; immutable files; cross-worker mount-device mapping plus exact inode/size/mtime/ctime/mode",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "root_device": 2097262,
+  "root_id": "c0f20d4cfbac4f4e9191ded985343286",
+  "schema": 1,
+  "status": "passed"
+}

@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-25T13:07:44.203712+00:00",
+  "job_id": "9cf63e55cd3f04e8",
+  "cli_exit_code": 0,
+  "config_sha256": "481ca09e65830b9bf870683eb8c1ec85c4bb8fb88782c154de6952579e5d1290",
+  "manifest_sha256": "b79c5537cfd6b05578336ae0ac55f0d3b272f694f2d6042611b58d235a1409af",
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "kind": "smoke",
+  "gpus": 4,
+  "cpus": 32
+}
