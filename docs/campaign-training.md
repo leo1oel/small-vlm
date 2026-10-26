@@ -19,7 +19,7 @@ All Stage-2 arms inherit `src/vlm/config/exp-campaign-caption.yaml`, the report'
 | Optimizer        | AdamW (0.9, 0.999), weight decay 0, gradient clipping 1.0, LR 2e-5 for every group unless the arm varies it                                                                                    |
 | Schedule         | cosine over 22,667 steps with 3% warmup (Phase 1); WSD for the Phase-2 ladder                                                                                                                  |
 | Checkpoints      | full checkpoints every 1,000 steps (3 kept), milestones outside rotation at 0, 1k, 2.5k, 5k, 10k and 22,667 steps and at every WSD branch point and endpoint                                   |
-| Throughput       | the default levers on, `compile_decoder_layers` off                                                                                                                                            |
+| Throughput       | the default levers on, `compile_decoder_layers` off; a new line may instead run `--throughput fast` (docs/training-throughput.md), which its slice record pins                                 |
 
 A full run refuses any slice but its size's preset, and the first full run of a size under a campaign root writes `<root>/slices/<size>.json` (GPUs, accumulation, tokens per GPU, ZeRO, cluster); every later run of that size under the root must match it, so a comparison never mixes slice shapes or clusters.
 Each run directory also holds `campaign-plan-<job>.json` (the resolved overrides), `precision-contract.json` (how trainable tensors are stored) and the usual provenance files.

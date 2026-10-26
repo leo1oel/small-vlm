@@ -3181,6 +3181,73 @@ def routing_select_mask(mask: Tensor) -> Tensor:
     return _RoutingSelectCache.select
 
 
+class _PermuteRows(torch.autograd.Function):
+    """Rows of ``x`` in ``order``. The backward gathers the gradient by the inverse
+    permutation, where ``index_select``'s would scatter-add into a zero-filled
+    tensor."""
+
+    @staticmethod
+    def forward(ctx: Any, x: Tensor, order: Tensor, inverse: Tensor) -> Tensor:
+        ctx.save_for_backward(inverse)
+        return x.index_select(0, order)
+
+    @staticmethod
+    def backward(ctx: Any, grad: Tensor) -> tuple[Tensor, None, None]:
+        (inverse,) = ctx.saved_tensors
+        return grad.index_select(0, inverse), None, None
+
+
+class _RowGroupCache:
+    """The last regrouped input of the row route, keyed on (input, route) identity."""
+
+    key: tuple[Tensor, tuple[Tensor, ...], bool] | None = None
+    grouped: Tensor | None = None
+
+
+def group_rows(hidden_states: Tensor, route: tuple[Tensor, Tensor, Tensor, Tensor]) -> Tensor:
+    """``hidden_states`` flattened to rows, text rows first, in route order.
+
+    q/k/v read one input, so caching on identity regroups it once per layer
+    instead of once per projection: one gather in forward, one in backward, and
+    one saved copy instead of three. A compiled layer deduplicates the gathers
+    itself instead of tracing the cache.
+    """
+    _, order, inverse, _ = route
+    if torch.compiler.is_compiling():
+        return _PermuteRows.apply(
+            hidden_states.reshape(-1, hidden_states.shape[-1]), order, inverse
+        )
+    key = (hidden_states, route, torch.is_grad_enabled())
+    cached, grouped = _RowGroupCache.key, _RowGroupCache.grouped
+    if (
+        cached is None
+        or grouped is None
+        or any(a is not b for a, b in zip(cached, key, strict=True))
+    ):
+        grouped = _PermuteRows.apply(
+            hidden_states.reshape(-1, hidden_states.shape[-1]), order, inverse
+        )
+        _RowGroupCache.key, _RowGroupCache.grouped = key, grouped
+    return grouped
+
+
+def visual_row_route(mask: Tensor) -> tuple[Tensor, Tensor, Tensor, Tensor]:
+    """A {0, 1} routing mask as a row permutation (trainer.routed_expert_rows).
+
+    Returns ``(mask, order, inverse, text_rows)``: ``order`` lists the flattened
+    text rows, then the routed rows, each in their original order; ``inverse``
+    undoes it; ``text_rows`` is the text part of ``order``, whose length a
+    compiled layer reads as a dynamic size rather than a constant. Counting the
+    rows synchronizes with the host once per mask, outside any compiled layer.
+    """
+    rows = mask.reshape(-1).bool()
+    order = torch.argsort(rows.to(torch.int32), stable=True)
+    text_count = rows.numel() - int(rows.sum())
+    inverse = torch.empty_like(order)
+    inverse[order] = torch.arange(order.numel(), device=order.device)
+    return mask, order, inverse, order[:text_count].clone()
+
+
 def unpad_image_rows(features: Tensor, masks: Tensor, *, by_slice: bool) -> list[Tensor]:
     """Each image's valid rows of a padded (B, N, D) feature batch.
 
@@ -3240,6 +3307,9 @@ def _routed_expert_forward(self: Any, hidden_states: Tensor) -> Tensor:
         if self._expert_gate:
             visual_out = torch.sigmoid(self.expert_gate_visual(hidden_states)) * visual_out
         return visual_out.to(torch.promote_types(visual_out.dtype, self._visual_mask.dtype))
+    route = getattr(self, "_visual_row_route", None)
+    if route is not None and route[0] is self._visual_mask:
+        return _row_routed_expert_forward(self, hidden_states, route)
     text_out = self._text_cls_forward(self, hidden_states)
     gated = self._expert_gate
     if gated:
@@ -3265,6 +3335,32 @@ def _routed_expert_forward(self: Any, hidden_states: Tensor) -> Tensor:
         selected = torch.where(routing_select_mask(mask), visual_out, text_out)
         return selected.to(torch.promote_types(selected.dtype, mask.dtype))
     return text_out * (1.0 - mask) + visual_out * mask
+
+
+def _row_routed_expert_forward(
+    self: Any, hidden_states: Tensor, route: tuple[Tensor, Tensor, Tensor, Tensor]
+) -> Tensor:
+    """Training-throughput route (trainer.routed_expert_rows) of
+    _routed_expert_forward: each row runs only its own expert, instead of both
+    experts on every row followed by a select. Rows are grouped by the route
+    that _set_visual_mask computed for the current mask, and the outputs are put
+    back in place. Per row this is the select's value up to GEMM kernel choice,
+    and each expert's weight gradient sums the same rows' terms without the
+    other expert's zeros. An expert with no rows still runs a zero-row GEMM, so
+    its parameters get a zero gradient every step, as DDP and ZeRO require.
+    """
+    mask, order, inverse, text_rows = route
+    shape = hidden_states.shape
+    grouped = group_rows(hidden_states, route)
+    text_in, visual_in = grouped.split([text_rows.shape[0], grouped.shape[0] - text_rows.shape[0]])
+    text_out = self._text_cls_forward(self, text_in)
+    visual_out = getattr(self, self._visual_sibling_attr)(visual_in)
+    if self._expert_gate:
+        text_out = torch.sigmoid(self.expert_gate_text(text_in)) * text_out
+        visual_out = torch.sigmoid(self.expert_gate_visual(visual_in)) * visual_out
+    out = _PermuteRows.apply(torch.cat((text_out, visual_out)), inverse, order)
+    out = out.view(*shape[:-1], out.shape[-1])
+    return out.to(torch.promote_types(out.dtype, mask.dtype))
 
 
 class SharedDownVisualFFN(nn.Module):
@@ -13623,11 +13719,20 @@ def create_dynamic_causal_vlm_class(
         """Stash the per-token image mask (B, N, 1) on every routed visual-expert
         sublayer (FFN mlp + norm + attention projections) so _routed_expert_forward
         can blend text/visual outputs. No-op unless experts are installed
-        (install_visual_experts populated the list)."""
+        (install_visual_experts populated the list). Sublayers that route by rows
+        (trainer.routed_expert_rows) also get the mask's row permutation,
+        computed once here, outside any compiled layer; a mask stashed any other
+        way does not match it, so those sublayers fall back to running both
+        experts on every row."""
         modules = getattr(self.model, "_visual_routed_modules", None)
         if modules:
+            route = None
             for module in modules:
                 module._visual_mask = mask
+                if getattr(module, "_route_by_rows", False):
+                    if route is None and mask is not None:
+                        route = visual_row_route(mask)
+                    module._visual_row_route = route
 
     def _set_delayed_vision_entry_mask(self: Any, mask: Tensor | None) -> None:
         """Identity-hold external image rows before their configured entry layer."""

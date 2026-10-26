@@ -1895,6 +1895,14 @@ class TrainerConfig:
     # Pick routed visual-expert outputs with torch.where instead of the
     # arithmetic text*(1-m)+visual*m blend: identical values, fewer kernels.
     routed_expert_select: bool = True
+    # Run each routed visual-expert projection and FFN of the language model on
+    # its own rows (text rows through the text weights, image rows through the
+    # visual sibling) instead of both experts on every row followed by the
+    # select: the same per-row values up to GEMM kernel choice. On the 0.6B
+    # ARM-E attention arms the skipped half was 29% of the decoder's linear FLOPs.
+    # Opt-in, so existing lines keep their exact numerics; campaign.py
+    # --throughput fast turns it on for new lines (docs/training-throughput.md).
+    routed_expert_rows: bool = False
     # Train cross_modal_mask.mode=image_encoder layers with compiled
     # FlexAttention on a block-sparse mask instead of memory-efficient SDPA on a
     # dense (B, 1, L, L) mask. Same edges; skips fully masked tiles and the
@@ -1921,7 +1929,9 @@ class TrainerConfig:
     # (dynamic shapes), fusing the remaining elementwise work and removing most
     # per-op Python/launch overhead (2.11x vs 1.79x steady-state). Its 300-step
     # loss deviation from the baseline reached 0.084% against a 0.068%
-    # old-vs-old noise ceiling, so it is not on by default.
+    # old-vs-old noise ceiling, so it is not on by default; it later passed a
+    # paired-seed check, and campaign.py --throughput fast turns it on for new
+    # lines (docs/training-throughput.md).
     compile_decoder_layers: bool = False
     # A separate ARM-E image tower (X-none/X-dist) runs only the visual sibling
     # of each routed attention projection: every valid tower row is an image

@@ -87,6 +87,7 @@ Only the projection weights split per token, so RoPE, `q_norm` / `k_norm`, masks
 
 All experts share one mechanism: `_install_routed_sibling` attaches the sibling and overrides the sublayer's `forward` with `_routed_expert_forward` (`text * (1 - mask) + visual * mask`), and `_set_visual_mask` stashes the image-plus-query mask on every routed sublayer.
 With `trainer.routed_expert_select` the blend becomes `torch.where(mask, visual, text)`, exact only because every routing mask is {0, 1}; a fractional mask would need the arithmetic blend back.
+With `trainer.routed_expert_rows` the language model's routed projections and FFNs run each expert only on its own rows, using the row permutation `_set_visual_mask` stores beside the mask (`_visual_row_route`); it applies only while the stashed mask is the very tensor the route was built from, so code that stashes a mask directly (as several schedules do with `_visual_mask = ...`) silently gets the select path, and a new mask path that should be fast must go through `_set_visual_mask`.
 `init_visual_experts_from_text` copies the text weights into each sibling on a fresh build.
 The optional per-expert sigmoid gate (`visual_expert.gate`) is initialized near identity by `init_visual_expert_gates` (zero weight, bias 4, so about 1.8% attenuation from step 0, not an exact no-op).
 `init_visual_experts_from_text` must exclude `expert_gate*` keys, since the gateless sibling has no such keys and `load_state_dict` would raise.
