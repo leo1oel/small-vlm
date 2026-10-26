@@ -176,6 +176,8 @@ def test_fast_throughput_profile_compiles_and_doubles_accumulated_microbatches()
     assert plan.out.endswith("/cosine") and plan.run.endswith("-cosine-fast")
     composed = _compose(plan)
     assert composed.trainer.compile_decoder_layers and composed.trainer.compile_tower_layers
+    assert composed.trainer.routed_expert_rows
+    assert not _compose(campaign.make_plan(_args("n-dist"), 4, 4)).trainer.routed_expert_rows
     assert composed.dataset.batch_token_budget == 16000
     # Without accumulation to halve (1.7B: 8 x GA 1 x 8k) only the compiled layers change.
     wide = campaign.make_plan(_args("n-dist", "1.7b", throughput="fast"), 8, 8)

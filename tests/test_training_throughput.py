@@ -231,6 +231,26 @@ def test_routed_expert_rows_match_select(autocast_activations, single_thread):
             assert max_scaled_diff(rows_grads[name], grad) <= tolerance, name
 
 
+def test_routed_expert_rows_off_leaves_the_select_path_untouched(single_thread):
+    reference = control_arm_model()
+    default = copy.deepcopy(reference)
+    flags = {"autocast_activations": True, "routed_expert_select": True}
+    configure_training_throughput(reference, throughput_args(**flags))
+    record = configure_training_throughput(
+        default, throughput_args(routed_expert_rows=False, **flags)
+    )
+    assert "routed_expert_rows" not in record["applied"]
+    for inputs in (batch(), text_only_batch()):
+        reference_loss, reference_grads = loss_and_grads(reference, inputs)
+        default_loss, default_grads = loss_and_grads(default, inputs)
+        torch.testing.assert_close(default_loss, reference_loss, rtol=0, atol=0)
+        for name, grad in reference_grads.items():
+            torch.testing.assert_close(default_grads[name], grad, rtol=0, atol=0, msg=name)
+    for module in default.modules():
+        assert not getattr(module, "_route_by_rows", False)
+        assert getattr(module, "_visual_row_route", None) is None
+
+
 def routed_linear(gate):
     from vlm.models.modeling_vlm import _install_routed_sibling
 
@@ -374,7 +394,6 @@ def test_trainer_config_defaults_on_validated_levers_and_reach_training_argument
     validated = (
         "autocast_activations",
         "routed_expert_select",
-        "routed_expert_rows",
         "flex_attention",
         "fused_elementwise_kernels",
     )
@@ -382,6 +401,8 @@ def test_trainer_config_defaults_on_validated_levers_and_reach_training_argument
     assert all(getattr(config, flag) for flag in validated)
     assert config.fused_linear_ce_chunk_size == 4096
     assert not config.compile_decoder_layers
+    # Opt-in: default runs keep their numerics; the fast campaign profile turns it on.
+    assert not config.routed_expert_rows
     args = get_training_args(config)
     assert args.throughput_levers and all(getattr(args, flag) for flag in validated)
     assert args.fused_linear_ce_chunk_size == 4096 and not args.compile_decoder_layers

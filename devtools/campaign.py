@@ -25,9 +25,10 @@ that size under the root must match it, so slicing never becomes a confound and 
 comparison never spans two clusters.
 
 `--throughput fast` is the faster profile for a new campaign line only: compiled decoder
-(and ARM-E tower) layers, and a size whose slice accumulates gradients runs half as many
-microbatches of twice the tokens (0.6B: 4 x GA 1 x 16k). It changes rounding and how the
-loss weights microbatches, so the slice record holds it and a root never mixes profiles
+(and ARM-E tower) layers, row-routed visual experts, and a size whose slice accumulates
+gradients runs half as many microbatches of twice the tokens (0.6B: 4 x GA 1 x 16k). It
+changes rounding and how the loss weights microbatches, so the slice record holds it and a
+root never mixes profiles
 (docs/training-throughput.md, "Row-routed experts and the fast profile").
 """
 
@@ -108,7 +109,11 @@ WSD_WARMUP_STEPS = 680  # Phase 1's 3% of 22,667, absolute so every branch share
 PHASE1_STEPS = 22667
 MILESTONES = (1000, 2500, 5000, 10000, 22667)
 # --throughput fast: the opt-in levers it turns on (the microbatch change is in make_plan).
-THROUGHPUT_FAST = ("trainer.compile_decoder_layers=true", "trainer.compile_tower_layers=true")
+THROUGHPUT_FAST = (
+    "trainer.compile_decoder_layers=true",
+    "trainer.compile_tower_layers=true",
+    "trainer.routed_expert_rows=true",
+)
 
 
 def cooldown_steps(total: int) -> int:

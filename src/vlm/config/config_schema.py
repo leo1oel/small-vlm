@@ -1900,7 +1900,9 @@ class TrainerConfig:
     # visual sibling) instead of both experts on every row followed by the
     # select: the same per-row values up to GEMM kernel choice. On the 0.6B
     # ARM-E attention arms the skipped half was 29% of the decoder's linear FLOPs.
-    routed_expert_rows: bool = True
+    # Opt-in, so existing lines keep their exact numerics; campaign.py
+    # --throughput fast turns it on for new lines (docs/training-throughput.md).
+    routed_expert_rows: bool = False
     # Train cross_modal_mask.mode=image_encoder layers with compiled
     # FlexAttention on a block-sparse mask instead of memory-efficient SDPA on a
     # dense (B, 1, L, L) mask. Same edges; skips fully masked tiles and the
