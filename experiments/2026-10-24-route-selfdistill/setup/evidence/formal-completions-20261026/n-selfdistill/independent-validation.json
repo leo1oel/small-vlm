@@ -1,0 +1,155 @@
+{
+  "pr": 82,
+  "arm": "n-selfdistill",
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "completion": {
+    "at": "2026-10-25T21:11:43.293086+00:00",
+    "child_exit_code": 0,
+    "elapsed_seconds": 24226.066704571247,
+    "error_class": null,
+    "exit_code": 0,
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "phase": "completed",
+    "status": "passed"
+  },
+  "global_step": 22667,
+  "world_size": 4,
+  "last_row": {
+    "caption_self_distill_kl": 0.026307499036192894,
+    "caption_single_ce": 1.364116907119751,
+    "caption_two_pass_ce": 1.3474268913269043,
+    "caption_valid_tokens": 36383.0,
+    "epoch": 0.02573461792601709,
+    "grad_norm": 3.4188003540039062,
+    "learning_rate": 1.0208861311866714e-13,
+    "loss": 2.737964630126953,
+    "num_input_tokens_seen": 783757445,
+    "peak_memory_allocated_gib": 40.8454704284668,
+    "samples_seen": 1279113.0,
+    "samples_seen_session": 1279113.0,
+    "step": 22667,
+    "step_time_s": 1.0378141179680824,
+    "tflops_per_gpu": 35.92038308102841,
+    "total_flos": 3.4080730289390223e+18,
+    "train_runtime": 23760.6765,
+    "train_tokens_per_second": 32985.485
+  },
+  "all_loss_grad_finite": true,
+  "required_milestones": {
+    "1000": true,
+    "2500": true,
+    "5000": true,
+    "10000": true
+  },
+  "trainer_state_sha256": "22572e98ef99fd1114e0f8f5f8e59c8214447d81657e43e54909a9116066a768",
+  "public_file_transfers": [
+    {
+      "source": "setup/2026-10-24-route-selfdistill/a04-formal/jobs/train-n-selfdistill-a04/worker/completion.json",
+      "bytes": 253,
+      "sha256": "7c98c4173fbf569632265199e40724c7dd8a05c48a692cf3b309f74beee4f4f2"
+    },
+    {
+      "source": "setup/2026-10-24-route-selfdistill/a04-formal/jobs/train-n-selfdistill-a04/worker/n-selfdistill-training-verification.json",
+      "bytes": 1130,
+      "sha256": "d3fef8c81bba1039ffb0ac277698eff80c99cfa55309ee2502788343c8041fe4"
+    },
+    {
+      "source": "setup/2026-10-24-route-selfdistill/a04-formal/jobs/train-n-selfdistill-a04/worker/phases.jsonl",
+      "bytes": 752,
+      "sha256": "e92afbfd8466eadcef2d50abbbe6ad126179459c75128f8db83e1f2148b64aeb"
+    },
+    {
+      "source": "runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667/checkpoint_complete.json",
+      "bytes": 39,
+      "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+    }
+  ],
+  "checkpoint_inventory": [
+    {
+      "name": "chat_template.jinja",
+      "bytes": 4168
+    },
+    {
+      "name": "checkpoint_complete.json",
+      "bytes": 39
+    },
+    {
+      "name": "config.json",
+      "bytes": 17030
+    },
+    {
+      "name": "energon_state_rank0.pt",
+      "bytes": 777077
+    },
+    {
+      "name": "energon_state_rank1.pt",
+      "bytes": 779317
+    },
+    {
+      "name": "energon_state_rank2.pt",
+      "bytes": 778677
+    },
+    {
+      "name": "energon_state_rank3.pt",
+      "bytes": 778357
+    },
+    {
+      "name": "generation_config.json",
+      "bytes": 214
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 3092042848
+    },
+    {
+      "name": "optimizer.pt",
+      "bytes": 6184354539
+    },
+    {
+      "name": "preprocessor_config.json",
+      "bytes": 341
+    },
+    {
+      "name": "processor_config.json",
+      "bytes": 437
+    },
+    {
+      "name": "rng_state_0.pth",
+      "bytes": 15365
+    },
+    {
+      "name": "rng_state_1.pth",
+      "bytes": 15429
+    },
+    {
+      "name": "rng_state_2.pth",
+      "bytes": 15429
+    },
+    {
+      "name": "rng_state_3.pth",
+      "bytes": 15429
+    },
+    {
+      "name": "scheduler.pt",
+      "bytes": 1465
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 11422650
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 754
+    },
+    {
+      "name": "trainer_state.json",
+      "bytes": 17024058
+    },
+    {
+      "name": "training_args.bin",
+      "bytes": 7057
+    }
+  ],
+  "status": "passed",
+  "scientific_acceptance": false
+}

@@ -23,6 +23,7 @@ output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
 gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
+  - {id: 93bfdcd175ee385a, arm: n-dist, kind: train}
   - {id: aded2e55fa790750, arm: x-dist, kind: train}
   - {id: 7c0dda75acffe878, arm: x-route, kind: train}
   - {id: ab7a1385a8964581, arm: n-selfdistill, kind: train}
@@ -33,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the separate-tower model skip most of its second pass over the image with a learned router, and can a native model learn that second pass's benefit by distilling from a weight-shared copy of itself?
-  answer:
-  meaning:
+  answer: All four training runs finished; the held-out comparison is not available yet.
+  meaning: Technical training completion is verified; scientific acceptance requires the prescribed evaluations.
   needs_decision:
-  progress: One of four formal training runs completed and passed final-checkpoint validation; the other three are training. Evaluation, checkpoint return and scientific comparisons remain pending.
-  eta: Three formal training runs are active; completion times remain estimates and no scientific result is ready.
+  progress: Four of four formal runs completed at 22,667 steps, with successful final checkpoint verification. Tier-A, milestone and two-pass evaluations, checkpoint return and scientific comparisons remain pending.
+  eta: Training is finished; no formal evaluation has been submitted yet.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -282,3 +283,17 @@ Formal N-dist job `93bfdcd175ee385a` completed at 17:45:58 UTC (2026-10-26 01:45
 At 18:06 UTC the other three native jobs were still running. Their newest complete saved checkpoints were X-dist 18,000/22,667 (79.4%), routed X-dist 12,000/22,667 (52.9%) and self-distilled native 12,000/22,667 (52.9%); live training may be ahead of these saved steps. All recorded losses in these snapshots were finite. The routed arm's last saved training row has keep fraction zero in all 28 layers; this is an interim training diagnostic and does not establish a held-out NLL/compute tradeoff or trigger a change to the approved run. [Checkpoint snapshot](setup/evidence/formal-n-dist-completed-20261025T1745Z/checkpoint-progress-snapshot.json).
 
 The completed N-dist job moves from active `jobs` to this Log and receives no further native polling. Tier-A, milestone evaluations, checkpoint return and scientific acceptance remain pending; no formal evaluation has been submitted by this progress check. Original outputs, milestones and scientific settings are preserved.
+
+### 2026-10-26 — All four formal training runs completed
+
+The three remaining formal runs completed successfully at the approved `0c06930c2717cca10d9494822fbb57f97b1bcb8c`:
+
+| Arm | Native job | Completion (UTC) | Final step | Training loss |
+| --- | --- | --- | --- | --- |
+| X-dist | aded2e55fa790750 | 2026-10-25 18:57:08 | 22,667 | 1.33635 |
+| Routed X-dist | 7c0dda75acffe878 | 2026-10-25 21:00:55 | 22,667 | 1.43577 |
+| Self-distilled native | ab7a1385a8964581 | 2026-10-25 21:11:43 | 22,667 | 2.73796 |
+
+N-dist's earlier completion was already reported. All four wrapper/child exit codes are zero, final checkpoint markers record world 4 and step 22,667, and the full trainer histories have finite recorded loss and gradient values. Required milestone markers at 1,000/2,500/5,000/10,000 exist for every arm. Full public receipts and independently checked trainer-state SHA values are in [completion evidence](setup/evidence/formal-completions-20261026/index.json). Training losses use different objectives and are not held-out metrics or a scientific comparison. The routed arm's final training keep fraction is zero; the prescribed held-out NLL comparison is still required before applying its decision rule.
+
+All completed training jobs are retired from native polling. Their ids remain in the spec as the completed training inventory until evaluation jobs are registered; this does not mean they are still running. Tier-A, milestones, S two-pass evaluation, checkpoint return and scientific acceptance remain pending. This update submits no evaluation or follow-on experiment and changes no scientific parameter.
