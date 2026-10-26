@@ -5,7 +5,7 @@ import logging
 import math
 import os
 from pathlib import Path
-from typing import Any, override
+from typing import Any, cast, override
 
 import torch
 import torch.nn as nn
@@ -3197,6 +3197,36 @@ class _PermuteRows(torch.autograd.Function):
         return grad.index_select(0, inverse), None, None
 
 
+class _RowGroupCache:
+    """The last regrouped input of the row route, keyed on (input, route) identity."""
+
+    key: tuple[Tensor, tuple[Tensor, ...], bool] | None = None
+    grouped: Tensor | None = None
+
+
+def group_rows(hidden_states: Tensor, route: tuple[Tensor, Tensor, Tensor, Tensor]) -> Tensor:
+    """``hidden_states`` flattened to rows, text rows first, in route order.
+
+    q/k/v (and an FFN expert's gate/up) read one input, so caching on identity
+    regroups it once per layer instead of once per projection: one gather in
+    forward, one in backward, and one saved copy instead of three. A compiled
+    layer deduplicates the gathers itself instead of tracing the cache.
+    """
+    _, order, inverse, _ = route
+    if torch.compiler.is_compiling():
+        return _PermuteRows.apply(
+            hidden_states.reshape(-1, hidden_states.shape[-1]), order, inverse
+        )
+    key = (hidden_states, route, torch.is_grad_enabled())
+    cached = _RowGroupCache.key
+    if cached is None or any(a is not b for a, b in zip(cached, key, strict=True)):
+        _RowGroupCache.key = key
+        _RowGroupCache.grouped = _PermuteRows.apply(
+            hidden_states.reshape(-1, hidden_states.shape[-1]), order, inverse
+        )
+    return cast(Tensor, _RowGroupCache.grouped)
+
+
 def visual_row_route(mask: Tensor) -> tuple[Tensor, Tensor, Tensor, Tensor]:
     """A {0, 1} routing mask as a row permutation (trainer.routed_expert_rows).
 
@@ -3317,7 +3347,7 @@ def _row_routed_expert_forward(
     """
     mask, order, inverse, text_rows = route
     shape = hidden_states.shape
-    grouped = _PermuteRows.apply(hidden_states.reshape(-1, shape[-1]), order, inverse)
+    grouped = group_rows(hidden_states, route)
     text_in, visual_in = grouped.split([text_rows.shape[0], grouped.shape[0] - text_rows.shape[0]])
     text_out = self._text_cls_forward(self, text_in)
     visual_out = getattr(self, self._visual_sibling_attr)(visual_in)
