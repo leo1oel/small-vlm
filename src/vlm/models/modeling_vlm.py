@@ -5,7 +5,7 @@ import logging
 import math
 import os
 from pathlib import Path
-from typing import Any, cast, override
+from typing import Any, override
 
 import torch
 import torch.nn as nn
@@ -3207,10 +3207,10 @@ class _RowGroupCache:
 def group_rows(hidden_states: Tensor, route: tuple[Tensor, Tensor, Tensor, Tensor]) -> Tensor:
     """``hidden_states`` flattened to rows, text rows first, in route order.
 
-    q/k/v (and an FFN expert's gate/up) read one input, so caching on identity
-    regroups it once per layer instead of once per projection: one gather in
-    forward, one in backward, and one saved copy instead of three. A compiled
-    layer deduplicates the gathers itself instead of tracing the cache.
+    q/k/v read one input, so caching on identity regroups it once per layer
+    instead of once per projection: one gather in forward, one in backward, and
+    one saved copy instead of three. A compiled layer deduplicates the gathers
+    itself instead of tracing the cache.
     """
     _, order, inverse, _ = route
     if torch.compiler.is_compiling():
@@ -3218,13 +3218,17 @@ def group_rows(hidden_states: Tensor, route: tuple[Tensor, Tensor, Tensor, Tenso
             hidden_states.reshape(-1, hidden_states.shape[-1]), order, inverse
         )
     key = (hidden_states, route, torch.is_grad_enabled())
-    cached = _RowGroupCache.key
-    if cached is None or any(a is not b for a, b in zip(cached, key, strict=True)):
-        _RowGroupCache.key = key
-        _RowGroupCache.grouped = _PermuteRows.apply(
+    cached, grouped = _RowGroupCache.key, _RowGroupCache.grouped
+    if (
+        cached is None
+        or grouped is None
+        or any(a is not b for a, b in zip(cached, key, strict=True))
+    ):
+        grouped = _PermuteRows.apply(
             hidden_states.reshape(-1, hidden_states.shape[-1]), order, inverse
         )
-    return cast(Tensor, _RowGroupCache.grouped)
+        _RowGroupCache.key, _RowGroupCache.grouped = key, grouped
+    return grouped
 
 
 def visual_row_route(mask: Tensor) -> tuple[Tensor, Tensor, Tensor, Tensor]:
