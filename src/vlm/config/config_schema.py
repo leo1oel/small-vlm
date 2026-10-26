@@ -1895,6 +1895,12 @@ class TrainerConfig:
     # Pick routed visual-expert outputs with torch.where instead of the
     # arithmetic text*(1-m)+visual*m blend: identical values, fewer kernels.
     routed_expert_select: bool = True
+    # Run each routed visual-expert projection and FFN of the language model on
+    # its own rows (text rows through the text weights, image rows through the
+    # visual sibling) instead of both experts on every row followed by the
+    # select: the same per-row values up to GEMM kernel choice. On the 0.6B
+    # ARM-E attention arms the skipped half was 29% of the decoder's linear FLOPs.
+    routed_expert_rows: bool = True
     # Train cross_modal_mask.mode=image_encoder layers with compiled
     # FlexAttention on a block-sparse mask instead of memory-efficient SDPA on a
     # dense (B, 1, L, L) mask. Same edges; skips fully masked tiles and the

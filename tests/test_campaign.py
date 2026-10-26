@@ -167,6 +167,46 @@ def test_a_campaign_root_holds_one_slice_per_size(tmp_path):
     assert record["gpus"] == 4 and record["grad_accum"] == 2 and record["token_budget"] == 8000
 
 
+def test_fast_throughput_profile_compiles_and_doubles_accumulated_microbatches():
+    plan = campaign.make_plan(_args("n-dist", throughput="fast"), 4, 4)
+    assert (plan.grad_accum, plan.token_budget, plan.throughput) == (1, 16000, "fast")
+    assert "dataset.batch_token_budget=16000" in plan.overrides
+    assert "trainer.gradient_accumulation_steps=1" in plan.overrides
+    assert set(campaign.THROUGHPUT_FAST) <= set(plan.overrides)
+    assert plan.out.endswith("/cosine") and plan.run.endswith("-cosine-fast")
+    composed = _compose(plan)
+    assert composed.trainer.compile_decoder_layers and composed.trainer.compile_tower_layers
+    assert composed.dataset.batch_token_budget == 16000
+    # Without accumulation to halve (1.7B: 8 x GA 1 x 8k) only the compiled layers change.
+    wide = campaign.make_plan(_args("n-dist", "1.7b", throughput="fast"), 8, 8)
+    assert (wide.grad_accum, wide.token_budget) == (1, 8000)
+    assert set(campaign.THROUGHPUT_FAST) <= set(wide.overrides)
+    # A bench of the profile does not share the default bench's directory.
+    bench = campaign.make_plan(_args("n-dist", mode="bench", throughput="fast"), 1, 1)
+    assert bench.out.endswith("cosine-bench-fast")
+    default = campaign.make_plan(_args("n-dist"), 4, 4)
+    assert not set(campaign.THROUGHPUT_FAST) & set(default.overrides)
+    with pytest.raises(SystemExit, match="caption arms"):
+        campaign.make_plan(_args("s1-arm-e", throughput="fast"), 4, 4)
+
+
+@pytest.mark.parametrize("size,gpus", [("0.6b", 4), ("1.7b", 8)])
+def test_a_campaign_root_never_mixes_throughput_profiles(size, gpus):
+    default = campaign.make_plan(_args("n-dist", size), gpus, gpus)
+    fast = campaign.make_plan(_args("n-dist", size, throughput="fast"), gpus, gpus)
+    root = campaign.campaign_root(default)
+    campaign.check_slice(root, default, "tillicum")
+    # Records predating the profiles carry no throughput key and stay default.
+    assert "throughput" not in json.loads((root / f"slices/{size}.json").read_text())
+    with pytest.raises(SystemExit, match="slice differs"):
+        campaign.check_slice(root, fast, "tillicum")
+    (root / f"slices/{size}.json").unlink()
+    campaign.check_slice(root, fast, "tillicum")
+    campaign.check_slice(root, fast, "tillicum")
+    with pytest.raises(SystemExit, match="slice differs"):
+        campaign.check_slice(root, default, "tillicum")
+
+
 def test_seeds_change_the_sample_order_and_seed_42_keeps_it():
     assert "dataset.stream_seed_offset=0" in campaign.make_plan(_args("n-none"), 4, 4).overrides
     assert (

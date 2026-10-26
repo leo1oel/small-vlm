@@ -211,6 +211,30 @@ def install_routed_expert_select(model: nn.Module) -> int:
     return installed
 
 
+def install_routed_expert_rows(model: nn.Module) -> int:
+    """Run each routed visual-expert projection and FFN only on its own rows.
+
+    Covers the language model's routed sublayers (``_visual_routed_modules``),
+    whose mask ``_set_visual_mask`` stashes with its row permutation. Norm
+    experts keep the select (an elementwise op costs less than the regrouping),
+    and so do the shared-down FFN, the write-before-read FFN and LoRA adapters,
+    which route differently. A separate image tower has its own route
+    (``tower_visual_rows_only``).
+    """
+    installed = 0
+    for module in getattr(model.model, "_visual_routed_modules", None) or []:
+        if (
+            getattr(module, "_visual_expert_installed", False)
+            and hasattr(module, "_visual_sibling_attr")
+            and not getattr(module, "_visual_shared_down_projection", False)
+            and not getattr(module, "_visual_write_before_read", False)
+            and (isinstance(module, nn.Linear) or type(module).__name__ in _GATED_MLP_CLASSES)
+        ):
+            module._route_by_rows = True
+            installed += 1
+    return installed
+
+
 def install_flex_causal_attention(model: nn.Module) -> int:
     """Route the language model's padded causal SDPA masks through FlexAttention.
 
@@ -275,6 +299,10 @@ def configure_training_throughput(model: nn.Module, args: Any) -> dict[str, Any]
         applied["autocast_rms_norms"] = install_autocast_rms_norms(model)
     if enabled("routed_expert_select"):
         applied["routed_expert_select"] = install_routed_expert_select(model)
+    if enabled("routed_expert_rows"):
+        routed = install_routed_expert_rows(model)
+        if routed:
+            applied["routed_expert_rows"] = routed
     if enabled("tower_visual_rows_only"):
         towers = install_tower_visual_rows_only(model)
         if towers:
