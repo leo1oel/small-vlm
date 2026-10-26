@@ -1,0 +1,271 @@
+{
+  "at": "2026-10-25T22:23:55.855509+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-12520",
+  "dataset_mixture": {
+    "balance_unit": "post-decode individual_image_rows",
+    "exclusion": {
+      "count": 7004909,
+      "hamming_radius": 2,
+      "hash": "dhash-hv-2x64-rgb-l-box-v2",
+      "sha256": "7a6b794df55024c6f5ca7ef27290a4c84e10cf129715d49c30b1747e448c9738"
+    },
+    "expected_images_global": {
+      "cc12m": 3205120,
+      "docmatix": 1602560,
+      "imagenet": 3205120,
+      "places365": 3205120,
+      "websight": 1602560
+    },
+    "expected_images_per_rank": {
+      "cc12m": 801280,
+      "docmatix": 400640,
+      "imagenet": 801280,
+      "places365": 801280,
+      "websight": 400640
+    },
+    "micro_batches_per_rank": 25040,
+    "scheduler": "carry_over_apportionment_by_weight",
+    "source_order": [
+      "imagenet",
+      "cc12m",
+      "places365",
+      "docmatix",
+      "websight"
+    ],
+    "source_workers_per_rank": {
+      "cc12m": 1,
+      "docmatix": 2,
+      "imagenet": 2,
+      "places365": 1,
+      "websight": 2
+    },
+    "total_expected_images_global": 12820480,
+    "weights": {
+      "cc12m": 0.25,
+      "docmatix": 0.125,
+      "imagenet": 0.25,
+      "places365": 0.25,
+      "websight": 0.125
+    }
+  },
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "manifest_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "rows": [
+    {
+      "distill_amplitude": 0.7463954091072083,
+      "distill_connector_decay_lr": 1.6730781760010418e-11,
+      "distill_connector_no_decay_lr": 1.6730781760010418e-11,
+      "distill_direction": 0.34243103861808777,
+      "distill_model_decay_lr": 5.0192345280031244e-12,
+      "distill_pooled_cosine": 0.9314401149749756,
+      "distill_student_diversity": 0.25825703144073486,
+      "distill_student_rms": 0.8771012145067391,
+      "distill_student_spread": 0.4787571132183075,
+      "distill_teacher_diversity": 0.6124415993690491,
+      "distill_teacher_rms": 1.3173468876854368,
+      "distill_teacher_spread": 1.0523725748062134,
+      "distill_token_cosine": 0.6575689613819122,
+      "distill_total": 0.3828274756669998,
+      "distill_valid_images": 1024.0,
+      "distill_valid_tokens": 258015.0,
+      "epoch": 1.0,
+      "grad_norm": 0.04023682698607445,
+      "learning_rate": 5.0192345280031244e-12,
+      "loss": 0.3828274607658386,
+      "step": 12520
+    }
+  ],
+  "status": "passed",
+  "step": 12520,
+  "stream_states": [
+    {
+      "micro_batches": 25040,
+      "rank": 0,
+      "sha256": "7fe89c25e860e70a8f472f9532e04bbeac1da42229b8c369c55292e6cc03bf89",
+      "stats": {
+        "cc12m": {
+          "bytes": 82709214200,
+          "examples": 813227,
+          "excluded": 11947,
+          "failed": 0,
+          "images": 801280
+        },
+        "docmatix": {
+          "bytes": 96781967877,
+          "examples": 221120,
+          "excluded": 28169,
+          "failed": 1,
+          "images": 400640
+        },
+        "imagenet": {
+          "bytes": 91779716559,
+          "examples": 802154,
+          "excluded": 874,
+          "failed": 0,
+          "images": 801280
+        },
+        "places365": {
+          "bytes": 10962447605,
+          "examples": 802993,
+          "excluded": 1713,
+          "failed": 0,
+          "images": 801280
+        },
+        "websight": {
+          "bytes": 81267228758,
+          "examples": 427309,
+          "excluded": 26669,
+          "failed": 0,
+          "images": 400640
+        }
+      }
+    },
+    {
+      "micro_batches": 25040,
+      "rank": 1,
+      "sha256": "8348478ebc6c39516174e306c469c2b8cfe5ec58d2a86ebfa77181de5d297f39",
+      "stats": {
+        "cc12m": {
+          "bytes": 82636553240,
+          "examples": 813097,
+          "excluded": 11817,
+          "failed": 0,
+          "images": 801280
+        },
+        "docmatix": {
+          "bytes": 95991835679,
+          "examples": 221724,
+          "excluded": 28451,
+          "failed": 0,
+          "images": 400640
+        },
+        "imagenet": {
+          "bytes": 92246453136,
+          "examples": 802238,
+          "excluded": 958,
+          "failed": 0,
+          "images": 801280
+        },
+        "places365": {
+          "bytes": 10895353718,
+          "examples": 802908,
+          "excluded": 1628,
+          "failed": 0,
+          "images": 801280
+        },
+        "websight": {
+          "bytes": 81069778184,
+          "examples": 428899,
+          "excluded": 28259,
+          "failed": 0,
+          "images": 400640
+        }
+      }
+    },
+    {
+      "micro_batches": 25040,
+      "rank": 2,
+      "sha256": "f2a31a37dbd9dc6b2c027e4156ee93c9b33583ebc765c4b11308a8280d9f723f",
+      "stats": {
+        "cc12m": {
+          "bytes": 82628610522,
+          "examples": 812979,
+          "excluded": 11699,
+          "failed": 0,
+          "images": 801280
+        },
+        "docmatix": {
+          "bytes": 93731971268,
+          "examples": 220753,
+          "excluded": 28271,
+          "failed": 0,
+          "images": 400640
+        },
+        "imagenet": {
+          "bytes": 91822305633,
+          "examples": 802253,
+          "excluded": 973,
+          "failed": 0,
+          "images": 801280
+        },
+        "places365": {
+          "bytes": 10907713106,
+          "examples": 802923,
+          "excluded": 1643,
+          "failed": 0,
+          "images": 801280
+        },
+        "websight": {
+          "bytes": 81380139491,
+          "examples": 428473,
+          "excluded": 27833,
+          "failed": 0,
+          "images": 400640
+        }
+      }
+    },
+    {
+      "micro_batches": 25040,
+      "rank": 3,
+      "sha256": "c63be91caf6ee9a63b6f21457ff9dda37a251fd06a34789d215e93fb718265fb",
+      "stats": {
+        "cc12m": {
+          "bytes": 82739231900,
+          "examples": 812959,
+          "excluded": 11679,
+          "failed": 0,
+          "images": 801280
+        },
+        "docmatix": {
+          "bytes": 92767123709,
+          "examples": 221094,
+          "excluded": 28461,
+          "failed": 0,
+          "images": 400640
+        },
+        "imagenet": {
+          "bytes": 92116989286,
+          "examples": 802224,
+          "excluded": 944,
+          "failed": 0,
+          "images": 801280
+        },
+        "places365": {
+          "bytes": 11420812500,
+          "examples": 802541,
+          "excluded": 1261,
+          "failed": 0,
+          "images": 801280
+        },
+        "websight": {
+          "bytes": 81352643160,
+          "examples": 427421,
+          "excluded": 26781,
+          "failed": 0,
+          "images": 400640
+        }
+      }
+    }
+  ],
+  "training_contract": {
+    "bf16": true,
+    "connector_lr": 0.001,
+    "connector_wd": 0.01,
+    "dataset_num_workers": 8,
+    "fp16": false,
+    "gradient_accumulation_steps": 2,
+    "language_model_lr": 0.0003,
+    "language_model_wd": 0.01,
+    "lr_scheduler_type": "SchedulerType.COSINE",
+    "max_samples_per_sequence": 100,
+    "max_steps": 12520,
+    "optim": "OptimizerNames.ADAMW_TORCH_FUSED",
+    "per_device_train_batch_size": 128,
+    "seed": 42,
+    "shuffle_buffer_size": 1000,
+    "tf32": true,
+    "warmup_steps": 376,
+    "world_size": 4
+  },
+  "world_size": 4
+}

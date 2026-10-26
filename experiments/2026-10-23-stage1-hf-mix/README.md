@@ -23,9 +23,8 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: a2404d60cdff73ec, arm: s1-arm-e-mix, kind: train}
-  - {id: bb7e549f6d3b828d, arm: n-dist, kind: train}
-  - {id: 31ff7ab356692817, arm: x-dist, kind: train}
+  - {id: ee57ad6f4a7f6147, arm: n-dist-mix, kind: train}
+  - {id: 86d3e868c5302ceb, arm: x-dist-mix, kind: train}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -33,11 +32,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer: No formal result yet; the prescribed smoke and its independent validation passed.
-  meaning: Execution gates are satisfied; scientific comparison and acceptance remain pending.
+  answer: Mixed Stage-1 and both ImageNet-prior baselines completed; the matched prior comparison remains pending.
+  meaning: The mixed prior passed its complete training contract; its downstream benefit requires the two mixed-prior runs and held-out evaluation.
   needs_decision:
-  progress: Stage-1 smoke passed. Formal mixed-data Stage-1 and both ImageNet-prior caption baselines are submitted at the approved commit. The two mixed-prior caption runs wait for validated Stage-1 completion and its final checkpoint.
-  eta: New formal jobs are initially queued; their worker start times are not yet known.
+  progress: Stage-1 and both ImageNet-prior baselines completed successfully. The two mixed-prior caption runs are now submitted against the fully SHA-verified final Stage-1 checkpoint; original settings and scientific commit are unchanged.
+  eta: The two mixed-prior runs are newly submitted; evaluation and checkpoint return remain pending.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -241,3 +240,26 @@ All three are initially queued. Every run retains seed42, original LR/schedule, 
 [Stage-1 package, exact gates and submission](setup/merlin-a05-s1-formal/README.md) · [Stage-2 baseline package, shared-cache reuse and submissions](setup/merlin-a06-stage2/README.md). Twelve Stage-1 and thirteen Stage-2 CPU fixtures passed locally and on the submission host; fresh live receipt gates passed before any scheduler invocation. Pure approved-launcher plans confirmed all four caption arms' world4/GA2/8000-token/22667-step contract and correct prior paths. The SHA-verified SMA-58 shared publication retains its original producer provenance; PR80 GPU workers verify the immutable copy and do not copy the corpus.
 
 All three submit invocations are consumed. Failed or unknown outcomes must be reconciled before further action. Training results, evaluations, checkpoint return and scientific acceptance are pending. No automation or recurring monitor was created.
+
+### 2026-10-26 — Stage-1 and baselines completed; mixed-prior pair submitted
+
+All three preceding formal jobs completed with child/wrapper exit 0 at approved `ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce`:
+
+| Run | Native job | Completion (UTC) | Final step |
+| --- | --- | --- | --- |
+| Mixed Stage-1 | a2404d60cdff73ec | 2026-10-25 22:24:21 | 12,520 |
+| N-dist ImageNet baseline | bb7e549f6d3b828d | 2026-10-25 18:29:53 | 22,667 |
+| X-dist ImageNet baseline | 31ff7ab356692817 | 2026-10-25 19:29:12 | 22,667 |
+
+[Public completions and independent validation](setup/evidence/formal-completions-20261026/index.json) confirm world 4 and finite complete loss/gradient histories. Stage-1 additionally reproduces the approved schedule, mixture and exclusion contract, with 25,040 microbatches on each of four ranks. Its 2,474,436,008-byte `model.safetensors` has full SHA256 `1160f9bfeb910949351c6624fa442dbb80152f2189b5f5c69ec25b95a3d9b55a`; its manifest and checkpoint marker are also pinned. [Final prior identity](setup/merlin-a06-stage2/evidence/stage1-final-prior-20261026.json). No scientific acceptance is implied.
+
+The original follow-on pair was submitted exactly once after these gates passed:
+
+| Run | Native job | Submission (UTC) |
+| --- | --- | --- |
+| N-dist mixed prior | ee57ad6f4a7f6147 | 2026-10-26 04:14:29 |
+| X-dist mixed prior | 86d3e868c5302ceb | 2026-10-26 04:14:49 |
+
+Each retains the original four-H100 slice, seed42, 22,667 steps, 4 x GA2 x 8,000 tokens, LR/schedule and fp32-master/bf16 precision. Only fresh config/manifest files were added to the frozen a06 adapter; no deployed worker source was edited. Both configs bind the exact successful Stage-1 completion/verification SHA and complete prior weights/manifest identity. The original shared corpus is reused directly. [N-dist-mix submission](setup/merlin-a06-stage2/evidence/train-n-dist-mix-a06-submission.json) · [X-dist-mix submission](setup/merlin-a06-stage2/evidence/train-x-dist-mix-a06-submission.json). Both submit invocations are consumed.
+
+The three completed native jobs are retired from polling and moved to the Log. Only the new pair remains active. No timer, extra arm, extra seed or ImageNet-only Stage-1 was added. Formal evaluation, checkpoint return and scientific comparison remain pending.

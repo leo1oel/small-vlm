@@ -1,0 +1,12 @@
+{"at": "2026-10-25T14:49:38.148529+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-10-25T14:50:51.139646+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T14:50:51.199753+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-10-25T14:50:53.278697+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T14:50:54.129225+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-10-25T14:51:02.488791+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T14:51:02.563882+00:00", "phase": "cache-model-inputs", "event": "start"}
+{"at": "2026-10-25T14:52:29.679260+00:00", "phase": "cache-model-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T14:52:29.759996+00:00", "phase": "cache-exclusion-inputs", "event": "start"}
+{"at": "2026-10-25T14:52:56.203567+00:00", "phase": "cache-exclusion-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T14:52:56.277503+00:00", "phase": "train-s1-arm-e-mix", "event": "start"}
+{"at": "2026-10-25T22:23:52.839676+00:00", "phase": "train-s1-arm-e-mix", "event": "exit", "exit_code": 0}
