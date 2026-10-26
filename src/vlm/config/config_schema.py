@@ -1927,7 +1927,9 @@ class TrainerConfig:
     # (dynamic shapes), fusing the remaining elementwise work and removing most
     # per-op Python/launch overhead (2.11x vs 1.79x steady-state). Its 300-step
     # loss deviation from the baseline reached 0.084% against a 0.068%
-    # old-vs-old noise ceiling, so it is not on by default.
+    # old-vs-old noise ceiling, so it is not on by default; it later passed a
+    # paired-seed check, and campaign.py --throughput fast turns it on for new
+    # lines (docs/training-throughput.md).
     compile_decoder_layers: bool = False
     # A separate ARM-E image tower (X-none/X-dist) runs only the visual sibling
     # of each routed attention projection: every valid tower row is an image

@@ -28,7 +28,7 @@ comparison never spans two clusters.
 (and ARM-E tower) layers, and a size whose slice accumulates gradients runs half as many
 microbatches of twice the tokens (0.6B: 4 x GA 1 x 16k). It changes rounding and how the
 loss weights microbatches, so the slice record holds it and a root never mixes profiles
-(docs/training-throughput.md, "The fast profile").
+(docs/training-throughput.md, "Row-routed experts and the fast profile").
 """
 
 from __future__ import annotations
