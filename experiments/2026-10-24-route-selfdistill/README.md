@@ -23,10 +23,10 @@ output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
 gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 70d21001f5725f2f, arm: n-selfdistill, kind: eval, state: killed, native_polling: false}
-  - {id: 78f42d09b27bc704, arm: x-route, kind: eval, state: killed, native_polling: false}
-  - {id: b1c3e3c35fb12411, arm: n-dist, kind: eval, state: killed, native_polling: false}
-  - {id: d727e5226bfaac36, arm: x-dist, kind: eval, state: killed, native_polling: false}
+  - {id: 4f3a03ecbce57b9b, arm: n-dist, kind: eval-captions, state: queued}
+  - {id: 6c0de42a9ca901f9, arm: n-selfdistill, kind: eval-captions, state: queued}
+  - {id: 5eb391adbf4821d6, arm: x-dist, kind: eval-captions, state: queued}
+  - {id: 94890172d35a8d63, arm: x-route, kind: eval-captions, state: queued}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the separate-tower model skip most of its second pass over the image with a learned router, and can a native model learn that second pass's benefit by distilling from a weight-shared copy of itself?
-  answer: All approved training finished; the platform killed all four evaluation jobs for low SM utilization. The scientific comparison remains incomplete.
-  meaning: Training and the final numerical score artifacts are verified and preserved. Partial captions cannot establish the complete scientific result.
+  answer: All approved training finished. Sharded recovery of the remaining evaluation is submitted; the scientific comparison remains incomplete.
+  meaning: Completed numerical scores and captions are preserved. Recovery retains the approved scientific protocol; the new execution layout still needs worker validation.
   needs_decision:
-  progress: 4 of 4 formal trainings completed. All four final score units passed and their file SHAs were reverified at October 27 06:31 UTC; 628 of 1200 captions are retained. All four evaluation jobs are native-terminal and retired; milestones, judges, statistics and returns remain pending.
-  eta: No completion estimate until an efficient, validated evaluation recovery is ready.
+  progress: 4 of 4 formal trainings completed; all four final score units passed. Four one-GPU caption recovery jobs submitted once and initially queued at October 27 07:03 UTC, preserving 628 of 1200 captions. Fixed missing-image shards run four processes per GPU. Milestones and five two-pass scores, judges, statistics and returns remain pending.
+  eta: Await worker startup and measured sharded throughput; no reliable final ETA yet.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -330,3 +330,19 @@ Native observation at 06:27:50 UTC confirmed all four jobs `killed` (status 7), 
 All four final score units survived and every artifact SHA/size was reverified. Retained CAPEval captions: n-dist 165/300, n-selfdistill 155/300, x-dist 139/300, x-route 169/300 (628/1200 total). Checkpoint identities and caption provenance/keys/nonempty values passed. Partial captions can be resumed under the original settings, but no restart was submitted. Milestones, judges, statistics, checkpoint returns, and the five self-distillation two-pass COCO evaluations remain pending.
 
 [Terminal identity evidence, full-SHA validation and retained caption snapshots](setup/evidence/eval-killed-20261027T0631Z/README.md). Recover only missing work after an efficient execution plan is verified; no scientific source/settings changes, extra arms/seeds, blind replay or timer.
+
+
+### 2026-10-27 07:03 UTC — finite caption recovery submitted
+
+Four new one-H100 / eight-CPU jobs were submitted exactly once from `setup/merlin-a06-eval-shards`. Native readback: queued; worker execution is not yet established. The common budget ledger reserves eight GPU slots across PR80 and PR82, including queued or unknown submissions.
+
+| Arm | New job | Trial | Missing captions | Fixed shard sizes |
+| --- | --- | --- | --- | --- |
+| n-dist | `4f3a03ecbce57b9b` | 304014074 | 135 | 34, 34, 34, 33 |
+| n-selfdistill | `6c0de42a9ca901f9` | 304014083 | 145 | 37, 36, 36, 36 |
+| x-dist | `5eb391adbf4821d6` | 304014106 | 161 | 41, 40, 40, 40 |
+| x-route | `94890172d35a8d63` | 304014112 | 131 | 33, 33, 33, 32 |
+
+[Configurations, full source hashes, 28 CPU fixtures, SHA-verified deployment, validation and native receipts](setup/merlin-a06-eval-shards/README.md). Each fixed shard checks one saved caption for exact equivalence before missing-only generation; validation anchors are excluded from coverage. Four useful concurrent processes share the one allocated GPU. Model assets and image inputs use SHA-verified local caches; the full training corpus is not copied. Original checkpoints, greedy/2048/MATH settings, seeds and arms are unchanged. The finite job exits when done; it has no timer, automatic retry or fake GPU load.
+
+`setup/merlin-a06-eval-shards/remaining-work.json` records 21 unsubmitted checkpoint evaluation units for subsequent finite jobs within the same capacity. Complete caption gates enable the original three CPU judge passes per arm. Statistical analysis and original checkpoint returns remain required. Submission is not scientific completion.

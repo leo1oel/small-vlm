@@ -1,0 +1,200 @@
+{
+  "checkpoint_return": "pending original required checkpoints without optimizer",
+  "cpu_judges": {
+    "passes_per_arm": 3,
+    "state": "pending complete 300-image caption gate"
+  },
+  "gpu_units": [
+    {
+      "arm": "n-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-1000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "n-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-2500",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "n-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-5000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "n-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-dist-s42-10000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 10000
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-22667.json",
+      "part": "coco-two-pass",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 22667
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-1000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-1000.json",
+      "part": "coco-two-pass",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-2500",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-2500.json",
+      "part": "coco-two-pass",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-5000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-5000.json",
+      "part": "coco-two-pass",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-10000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 10000
+    },
+    {
+      "arm": "n-selfdistill",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/n-selfdistill-s42-twopass/coco1000-10000.json",
+      "part": "coco-two-pass",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 10000
+    },
+    {
+      "arm": "x-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-1000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "x-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-2500",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "x-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-5000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "x-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-dist-s42-10000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 10000
+    },
+    {
+      "arm": "x-route",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-1000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "x-route",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-2500",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "x-route",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-5000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "x-route",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval/x-route-s42-10000",
+      "part": "milestone",
+      "pr": 82,
+      "state": "not-submitted",
+      "step": 10000
+    }
+  ],
+  "scientific_acceptance": false,
+  "statistics": "pending original protocol"
+}
