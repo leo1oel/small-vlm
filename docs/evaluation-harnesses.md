@@ -27,6 +27,11 @@ Final checkpoints get four jobs:
 1. **`summary` (no GPU).**
     `devtools/eval_stats.py summarize <eval dir>`, which writes `tier_a.json` with every measurement and its interval, after the others.
 
+Every measurement script runs its items in `VLM_EVAL_WORKERS` model processes that share the job's GPU (`devtools/eval_workers.py`): one model load per process, and each COCO pair, ReCap sample, likelihood image, centroid batch or caption still runs alone, so the outputs do not depend on the count and greedy captions stay token-identical.
+`eval_tier_a.slurm` sets one worker per CPU of the job, as many as the GPU and host memory hold (a worker needs about the checkpoint's weight files plus 2 GB of GPU memory), and with more than one starts a CUDA MPS daemon inside the job, so the workers' kernels run side by side instead of taking turns (`VLM_EVAL_MPS=0` turns it off; the daemon ends with the job).
+A single process cannot keep a GPU busy here: it spends about 26 ms of CPU launching some 1,850 small kernels per generated token against about 5 ms of GPU work.
+To use the workers, give the GPU jobs a whole GPU and 8 CPUs, for example `--partition=gpu-h200 --gpus=h200:1 --cpus-per-task=8 --mem=120G` on Tillicum; the profile's default eval shape, a one-CPU MIG slice, still runs one process as before.
+
 `--milestone` runs one GPU job instead: COCO-1000, ReCap-256, the centroid probe, and the per-layer attention and dispersion of geometry on the first 256 COCO-1000 pairs (the N7 training-dynamics curves: attention mass and image-use gap along training).
 `devtools/submit.sh eval devtools/eval_tier_a.slurm <checkpoint> <eval dir> centroid` runs the centroid probe alone, with each validation image's hit per layer (`centroid_correct.json`), which `devtools/geometry_stats.py --arm <name>=<eval dir> --pair <a>:<b>` turns into image-bootstrap intervals per layer and paired differences between checkpoints; an ARM-E tower adds its own layers `T00` to `T28` (the prior-retention probe, SMA-55).
 `--attentive` adds the one-epoch ImageNet-1k attentive probe of the image rows after every layer (`devtools/eval_imagenet_attentive_probe.slurm`, the training shape, into `imagenet-attentive-probe/`).
@@ -55,6 +60,7 @@ the `scores` job took 63 minutes and 2.5 GB of GPU memory, of which COCO-1000 to
 It reproduced the audits' numbers for that checkpoint, a caption-token COCO-1000 shuffled gap of 0.734 and a ReCap-256 shuffled gap of +0.250.
 The `captions` job generated about 27 seconds per caption at the 2048 cap in the smoke (the earlier fp32 evaluations measured 50-60 MIG-minutes for COCO-1000 and all 300 captions), and one judge pass of 300 captions takes about 10 minutes of API time.
 A milestone job takes about 15 minutes.
+On one full H200 with 8 CPUs (2026-10-27, the 0.6B N-dist and X-dist final checkpoints, `devtools/benchmark_eval_tier_a.slurm`), eight workers took the `scores` job from 21 to 11 minutes for N-dist and from 26 to 12 for X-dist (the likelihood suite 12 to 7 and 15 to 7, geometry with the centroid probe 6 to 2.4 and 6.5 to 2.9), and all 300 CAPEval captions from about 94 minutes (48 measured at 19 seconds each) to 15 and 16.
 On that checkpoint the unpaired FOSCTTM stayed near chance (0.44-0.55) while the paired Procrustes FOSCTTM fell from 0.22 at the input rows to 0.017 at the last layer, so read the unpaired score as a coarse comparison between arms, not as an absolute measure.
 
 ### Statistics
