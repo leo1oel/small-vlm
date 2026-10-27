@@ -31,9 +31,11 @@ nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used --format=csv,nohead
 SAMPLER=$!
 DCGM=""
 if command -v dcgmi > /dev/null; then
-  # DCGM numbers GPUs like the /dev/nvidia<minor> device this job holds.
-  minor=$(nvidia-smi -q | awk '/Minor Number/ {print $4}' | head -1) || true
-  { dcgmi dmon -e 1002 -d 1000 -i "$minor" 2>&1 | while IFS= read -r line; do
+  # DCGM numbers every GPU of the node; find this job's by its UUID.
+  uuid=$(nvidia-smi --query-gpu=uuid --format=csv,noheader | head -1) || true
+  gpu_id=$(dcgmi discovery -l 2>/dev/null \
+    | awk -v uuid="$uuid" '$2 ~ /^[0-9]+$/ {id = $2} uuid != "" && index($0, uuid) {print id; exit}') || true
+  { [[ -n "$gpu_id" ]] && dcgmi dmon -e 1002 -d 1000 -i "$gpu_id" 2>&1 | while IFS= read -r line; do
       echo "$(date +%s) $line"
     done; } > "$ROOT/dcgm-$SLURM_JOB_ID.txt" &
   DCGM=$!
