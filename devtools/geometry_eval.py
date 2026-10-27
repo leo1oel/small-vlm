@@ -34,6 +34,10 @@ sampled token rows, and the per-image attention and write values) and
 centroid_correct.json (each validation image's hit per layer), from which
 devtools/geometry_stats.py bootstraps intervals over images and pairs arms.
 
+--workers runs that many model processes on the GPU (eval_workers.ItemPool): each COCO pair
+and each 16-image centroid batch still runs alone, and the statistics are computed from
+all of them in the calling process.
+
 `centroid` (milestones): a 100-class nearest-centroid probe of the mean image-row state
 at every layer, centroids from 50 training images per class, accuracy on the 50
 validation images per class of ImageNet-100 (every tenth synset). External arms add
@@ -59,6 +63,7 @@ from typing import Any
 
 import numpy as np
 import torch
+from eval_workers import ItemPool, default_workers
 
 # ---------------------------------------------------------------------------
 # Geometry math (numpy / torch, CPU-testable)
@@ -437,28 +442,137 @@ def _sample_rows(count: int, k: int, generator: torch.Generator) -> torch.Tensor
     return torch.randperm(count, generator=generator)[: min(k, count)]
 
 
+def _layer_names(n_layers: int) -> list[str]:
+    return [f"L{index:02d}" for index in range(n_layers + 1)]  # L00 = spliced input rows
+
+
+def model_shape(scorer: Any, _item: None) -> tuple[int, bool]:
+    """(decoder layers, whether the model has an external tower)."""
+    model = scorer.model
+    return len(model.model.layers), model.model.vision_model is not None
+
+
+def load_geometry_pair(item: dict[str, Any]) -> dict[str, Any]:
+    from PIL import Image
+
+    with Image.open(item["image"]) as handle:
+        return {**item, "picture": handle.convert("RGB")}
+
+
 @torch.inference_mode()
-def run_geometry(
-    scorer: Any,
-    coco_dir: Path,
-    limit: int,
-    tokens_per_image: int,
-    fosc_layers: str,
-    features_path: Path | None = None,
-) -> dict:
+def geometry_pair(scorer: Any, item: dict[str, Any]) -> dict[str, Any]:
+    """One COCO-1000 pair's measurements: the image forward's per-layer attention records,
+    writes and reconstruction closure, pooled and sampled rows, and the text-only forward's
+    pooled caption states (fp16 samples and fp32 pools as NumPy arrays)."""
     from attention_bridge_common import prepare_backbone_batch, run_prepared_backbone
     from caption_gradient_geometry import reference_inputs
-    from PIL import Image
     from reader_handoff_audit import ReaderCapture
 
     from vlm.inference.eval import prepare_media_inputs
 
     model, processor = scorer.model, scorer.processor
     external = model.model.vision_model is not None
+    n_layers = len(model.model.layers)
+    names = _layer_names(n_layers)
+    index, tokens_per_image = item["index"], item["tokens_per_image"]
+    generator = torch.Generator().manual_seed(index)
+    out: dict[str, Any] = {
+        kind: [] for kind in ("image_pooled", "image", "caption", "message", "intra")
+    }
+    blocks = PostBlockCapture(model, tower=external)
+    # The attention capture hooks every layer, so it exists only around the image
+    # forward and never sees the text-only forward below.
+    bridge = ReaderCapture(model, query_mode="caption", capture_layers=set(range(1, n_layers + 1)))
+    try:
+        input_ids, labels, data_args = reference_inputs(model, processor, item["reference"])
+        media = prepare_media_inputs(model, processor, [item["picture"]], [], data_args)
+        batch = prepare_backbone_batch(model, input_ids, torch.ones_like(input_ids), labels, media)
+        output = run_prepared_backbone(model, batch, bridge)
+        if any(r is None for r in bridge.layer_records):
+            raise RuntimeError("attention capture missed a layer")
+        out["record"] = [dict(r) for r in bridge.layer_records if r is not None]
+        image_mask = batch.image_mask[0]
+        caption_positions = bridge.query_indices
+        assert caption_positions is not None
+        states = [batch.inputs_embeds[0]] + [layer[0] for layer in blocks.layers]  # type: ignore[index]
+        img_pick = _sample_rows(int(image_mask.sum()), tokens_per_image, generator)
+        cap_pick = _sample_rows(len(caption_positions), tokens_per_image, generator)
+        out["picked"] = (len(img_pick), len(cap_pick))
+        out["write"] = [float(bridge.write[i].float().mean()) for i in range(n_layers)]
+        out["closure"] = [bridge.closure[i] for i in range(n_layers)]
+        for layer, (_, state) in enumerate(zip(names, states, strict=True)):
+            normed = output.last_hidden_state[0] if layer == n_layers else _norm(model, state)
+            rows = state[image_mask]
+            out["image_pooled"].append(normed[image_mask].float().mean(0).cpu().numpy())
+            out["image"].append(rows[img_pick.to(rows.device)].half().cpu().numpy())
+            out["caption"].append(
+                state[caption_positions[cap_pick.to(state.device)]].half().cpu().numpy()
+            )
+            out["intra"].append(intra_image_omega(rows))
+            if layer > 0:
+                message = bridge.messages[layer - 1][0]
+                out["message"].append(message[cap_pick.to(message.device)].half().cpu().numpy())
+        bridge.close()
+        if external and blocks.tower is not None:
+            tower = blocks.tower[0]
+            mask = media.get("pixel_attention_mask")
+            if mask is not None:
+                tower = tower[mask[0].bool().to(tower.device)]
+            out["tower_pooled"] = tower.float().mean(0).cpu().numpy()
+            out["tower_tokens"] = (
+                tower[_sample_rows(len(tower), tokens_per_image, generator).to(tower.device)]
+                .half()
+                .cpu()
+                .numpy()
+            )
+        # Text-only forward of the caption: the language model's own text geometry.
+        caption_ids = processor.tokenizer(item["reference"], add_special_tokens=False)["input_ids"]
+        ids = torch.tensor([caption_ids], device=model.device)
+        blocks.reset()
+        text_out = model.model(input_ids=ids, use_cache=False, return_dict=True)
+        embeddings = model.model.embed_tokens(ids)[0]
+        text_states = [embeddings] + [layer[0] for layer in blocks.layers]  # type: ignore[index]
+        out["caption_pooled"] = [
+            (text_out.last_hidden_state[0] if layer == n_layers else _norm(model, state))
+            .float()
+            .mean(0)
+            .cpu()
+            .numpy()
+            for layer, state in enumerate(text_states)
+        ]
+        return out
+    finally:
+        bridge.close()
+        blocks.close()
+
+
+@torch.inference_mode()
+def embedding_reference(scorer: Any, _item: None) -> dict[str, float]:
+    """Dispersion of 4,096 rows of the input embedding table, the text reference."""
+    table = scorer.model.model.embed_tokens.weight
+    rows = torch.randperm(table.shape[0], generator=torch.Generator().manual_seed(0))[:4096]
+    return dispersion(table[rows.to(table.device)])
+
+
+def peak_memory_gb(_scorer: Any, _item: None) -> float | None:
+    if not torch.cuda.is_available():
+        return None
+    return round(torch.cuda.max_memory_allocated() / 2**30, 2)
+
+
+@torch.inference_mode()
+def run_geometry(
+    pool: ItemPool,
+    coco_dir: Path,
+    limit: int,
+    tokens_per_image: int,
+    fosc_layers: str,
+    features_path: Path | None = None,
+) -> dict:
     manifest = json.loads((coco_dir / "manifest.json").read_text())
     samples = manifest["samples"][: limit or None]
-    n_layers = len(model.model.layers)
-    names = [f"L{index:02d}" for index in range(n_layers + 1)]  # L00 = spliced input rows
+    ((_, (n_layers, _)),) = pool.map(model_shape, [None])
+    names = _layer_names(n_layers)
     image_pooled = {name: [] for name in names}
     caption_pooled = {name: [] for name in names}
     tower_pooled: list[np.ndarray] = []
@@ -471,90 +585,39 @@ def run_geometry(
     writes: list[list[float]] = []
     bridge_closure = np.zeros(n_layers)
     token_owner: dict[str, list[int]] = {"image": [], "caption": []}
-    blocks = PostBlockCapture(model, tower=external)
-    bridge: ReaderCapture | None = None
     start = time.time()
-    try:
-        for index, sample in enumerate(samples):
-            generator = torch.Generator().manual_seed(index)
-            # The attention capture hooks every layer, so it exists only around the
-            # image forward and never sees the text-only forward below.
-            bridge = ReaderCapture(
-                model, query_mode="caption", capture_layers=set(range(1, n_layers + 1))
+    work = [
+        {
+            "index": index,
+            "image": coco_dir / sample["image"],
+            "reference": sample["reference"],
+            "tokens_per_image": tokens_per_image,
+        }
+        for index, sample in enumerate(samples)
+    ]
+    for item, out in pool.map(geometry_pair, work, load_geometry_pair):
+        index = item["index"]
+        records.append(out["record"])
+        token_owner["image"] += [index] * out["picked"][0]
+        token_owner["caption"] += [index] * out["picked"][1]
+        writes.append(out["write"])
+        bridge_closure = np.maximum(bridge_closure, out["closure"])
+        for layer, name in enumerate(names):
+            image_pooled[name].append(out["image_pooled"][layer])
+            token_sample["image"][name].append(torch.from_numpy(out["image"][layer]))
+            token_sample["caption"][name].append(torch.from_numpy(out["caption"][layer]))
+            intra[name].append(out["intra"][layer])
+            if layer > 0:
+                token_sample["message"][name].append(torch.from_numpy(out["message"][layer - 1]))
+            caption_pooled[name].append(out["caption_pooled"][layer])
+        if "tower_pooled" in out:
+            tower_pooled.append(out["tower_pooled"])
+            tower_tokens.append(torch.from_numpy(out["tower_tokens"]))
+        if (index + 1) % 50 == 0 or index + 1 == len(samples):
+            print(
+                f"[geometry] {index + 1}/{len(samples)} ({time.time() - start:.0f}s)",
+                flush=True,
             )
-            with Image.open(coco_dir / sample["image"]) as handle:
-                image = handle.convert("RGB")
-            input_ids, labels, data_args = reference_inputs(model, processor, sample["reference"])
-            media = prepare_media_inputs(model, processor, [image], [], data_args)
-            blocks.reset()
-            with torch.inference_mode():
-                batch = prepare_backbone_batch(
-                    model, input_ids, torch.ones_like(input_ids), labels, media
-                )
-                output = run_prepared_backbone(model, batch, bridge)
-            if any(r is None for r in bridge.layer_records):
-                raise RuntimeError("attention capture missed a layer")
-            records.append([dict(r) for r in bridge.layer_records if r is not None])
-            image_mask = batch.image_mask[0]
-            caption_positions = bridge.query_indices
-            assert caption_positions is not None
-            states = [batch.inputs_embeds[0]] + [layer[0] for layer in blocks.layers]  # type: ignore[index]
-            img_pick = _sample_rows(int(image_mask.sum()), tokens_per_image, generator)
-            cap_pick = _sample_rows(len(caption_positions), tokens_per_image, generator)
-            token_owner["image"] += [index] * len(img_pick)
-            token_owner["caption"] += [index] * len(cap_pick)
-            writes.append([float(bridge.write[i].float().mean()) for i in range(n_layers)])
-            bridge_closure = np.maximum(
-                bridge_closure, [bridge.closure[i] for i in range(n_layers)]
-            )
-            for layer, (name, state) in enumerate(zip(names, states, strict=True)):
-                normed = output.last_hidden_state[0] if layer == n_layers else _norm(model, state)
-                rows = state[image_mask]
-                image_pooled[name].append(normed[image_mask].float().mean(0).cpu().numpy())
-                token_sample["image"][name].append(rows[img_pick.to(rows.device)].half().cpu())
-                token_sample["caption"][name].append(
-                    state[caption_positions[cap_pick.to(state.device)]].half().cpu()
-                )
-                intra[name].append(intra_image_omega(rows))
-                if layer > 0:
-                    message = bridge.messages[layer - 1][0]
-                    token_sample["message"][name].append(
-                        message[cap_pick.to(message.device)].half().cpu()
-                    )
-            bridge.close()
-            if external and blocks.tower is not None:
-                tower = blocks.tower[0]
-                mask = media.get("pixel_attention_mask")
-                if mask is not None:
-                    tower = tower[mask[0].bool().to(tower.device)]
-                tower_pooled.append(tower.float().mean(0).cpu().numpy())
-                tower_tokens.append(
-                    tower[_sample_rows(len(tower), tokens_per_image, generator).to(tower.device)]
-                    .half()
-                    .cpu()
-                )
-            # Text-only forward of the caption: the language model's own text geometry.
-            caption_ids = processor.tokenizer(sample["reference"], add_special_tokens=False)[
-                "input_ids"
-            ]
-            ids = torch.tensor([caption_ids], device=model.device)
-            blocks.reset()
-            with torch.inference_mode():
-                text_out = model.model(input_ids=ids, use_cache=False, return_dict=True)
-                embeddings = model.model.embed_tokens(ids)[0]
-            text_states = [embeddings] + [layer[0] for layer in blocks.layers]  # type: ignore[index]
-            for layer, (name, state) in enumerate(zip(names, text_states, strict=True)):
-                normed = text_out.last_hidden_state[0] if layer == n_layers else _norm(model, state)
-                caption_pooled[name].append(normed.float().mean(0).cpu().numpy())
-            if (index + 1) % 50 == 0 or index + 1 == len(samples):
-                print(
-                    f"[geometry] {index + 1}/{len(samples)} ({time.time() - start:.0f}s)",
-                    flush=True,
-                )
-    finally:
-        if bridge is not None:
-            bridge.close()
-        blocks.close()
 
     x = {name: np.stack(v) for name, v in image_pooled.items()}
     y = {name: np.stack(v) for name, v in caption_pooled.items()}
@@ -600,7 +663,7 @@ def run_geometry(
         step = max(1, n_layers // 4)
         chosen = sorted({names[i] for i in [0, *range(step, n_layers + 1, step), n_layers]})
     best_caption = int(cka.max(0).argmax())
-    device = model.device
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     for layer, name in enumerate(names):
         entry: dict[str, Any] = {
             "cka_matched": float(cka[layer, layer]),
@@ -642,9 +705,7 @@ def run_geometry(
             **unpaired_procrustes(t, y[names[int(np.argmax(tower_cka))]]),
             "dispersion": dispersion(torch.cat(tower_tokens).to(device)),
         }
-    table = model.model.embed_tokens.weight
-    rows = torch.randperm(table.shape[0], generator=torch.Generator().manual_seed(0))[:4096]
-    result["input_embedding_reference"] = dispersion(table[rows.to(table.device)])
+    ((_, result["input_embedding_reference"]),) = pool.map(embedding_reference, [None])
     layers = result["per_layer"]
     result["summary"] = {
         "n_pairs": len(samples),
@@ -680,8 +741,71 @@ def run_geometry(
 
 
 @torch.inference_mode()
+def load_centroid_batch(item: dict[str, Any]) -> dict[str, Any]:
+    from likelihood_suite import open_rgb
+
+    return {**item, "pictures": [open_rgb(path) for path in item["images"]]}
+
+
+@torch.inference_mode()
+def centroid_batch(scorer: Any, item: dict[str, Any]) -> dict[str, np.ndarray]:
+    """One batch's mean image row after every layer (and the tower's), by layer name."""
+    from attention_bridge_common import (
+        padded_image_rows,
+        prepare_backbone_batch,
+        run_prepared_backbone,
+    )
+
+    from vlm.inference.eval import prepare_media_inputs
+
+    model, processor = scorer.model, scorer.processor
+    external = model.model.vision_model is not None
+    n_layers = len(model.model.layers)
+    blocks = PostBlockCapture(model, tower=external)
+    tower_model = arm_e_tower(model) if external else None
+    tower_layers = TowerLayerCapture(tower_model) if tower_model is not None else None
+    try:
+        images = item["pictures"]
+        media = prepare_media_inputs(model, processor, images, [], scorer.data_args)
+        ids = torch.full((len(images), 1), scorer.data_args.image_token_index, device=model.device)
+        batch = prepare_backbone_batch(model, ids, torch.ones_like(ids), None, media)
+        output = run_prepared_backbone(model, batch)
+        pooled: dict[str, np.ndarray] = {}
+        states = [batch.inputs_embeds] + list(blocks.layers)
+        for layer, state in enumerate(states):
+            assert state is not None
+            normed = output.last_hidden_state if layer == n_layers else _norm(model, state)
+            rows, valid = padded_image_rows(normed, batch.image_mask)
+            mean = (rows.float() * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
+            pooled[f"L{layer:02d}"] = mean.cpu().numpy()
+        if external and blocks.tower is not None:
+            tower = blocks.tower.float()
+            valid = _tower_valid(media, tower)
+            mean = (tower * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
+            pooled["tower"] = mean.cpu().numpy()
+        if tower_layers is not None:
+            assert tower_layers.layers[0] is not None
+            valid = _tower_valid(media, tower_layers.layers[0])
+            for name, mean in tower_layers.pooled(valid).items():
+                pooled[name] = mean.cpu().numpy()
+        return pooled
+    finally:
+        blocks.close()
+        if tower_layers is not None:
+            tower_layers.close()
+
+
+def tower_layer_names(scorer: Any, _item: None) -> list[str] | None:
+    """The ARM-E tower's layer names (T00 on), or None without one."""
+    model = scorer.model
+    tower = arm_e_tower(model) if model.model.vision_model is not None else None
+    if tower is None:
+        return None
+    return [f"T{index:02d}" for index in range(len(tower.student.model.layers) + 1)]
+
+
 def run_centroid(
-    scorer: Any,
+    pool: ItemPool,
     imagenet: Path,
     train_per_class: int,
     val_per_class: int,
@@ -689,72 +813,35 @@ def run_centroid(
     limit: int,
     correct_path: Path | None = None,
 ) -> dict:
-    from attention_bridge_common import (
-        padded_image_rows,
-        prepare_backbone_batch,
-        run_prepared_backbone,
-    )
-    from likelihood_suite import imagenet100_classes, imagenet100_train, imagenet100_val, open_rgb
+    from likelihood_suite import imagenet100_classes, imagenet100_train, imagenet100_val
 
-    from vlm.inference.eval import prepare_media_inputs
-
-    model, processor = scorer.model, scorer.processor
-    external = model.model.vision_model is not None
     classes = imagenet100_classes(imagenet)
     train = imagenet100_train(imagenet, classes, train_per_class)
     val = imagenet100_val(imagenet, classes, val_per_class)
     if limit:
         train = [s for i, s in enumerate(train) if i % train_per_class < max(1, limit // 100)]
         val = [s for i, s in enumerate(val) if i % val_per_class < max(1, limit // 100)]
-    n_layers = len(model.model.layers)
-    blocks = PostBlockCapture(model, tower=external)
-    tower_model = arm_e_tower(model) if external else None
-    tower_layers = TowerLayerCapture(tower_model) if tower_model is not None else None
-    image_token = scorer.data_args.image_token_index
+    ((_, (n_layers, _)),) = pool.map(model_shape, [None])
+    ((_, tower_names),) = pool.map(tower_layer_names, [None])
 
     def features(samples: list[dict]) -> dict[str, np.ndarray]:
         pooled: dict[str, list[np.ndarray]] = {}
         start = time.time()
-        for begin in range(0, len(samples), batch_size):
-            chunk = samples[begin : begin + batch_size]
-            images = [open_rgb(imagenet / s["image"]) for s in chunk]
-            media = prepare_media_inputs(model, processor, images, [], scorer.data_args)
-            ids = torch.full((len(chunk), 1), image_token, device=model.device)
-            blocks.reset()
-            if tower_layers is not None:
-                tower_layers.reset()
-            with torch.inference_mode():
-                batch = prepare_backbone_batch(model, ids, torch.ones_like(ids), None, media)
-                output = run_prepared_backbone(model, batch)
-            states = [batch.inputs_embeds] + list(blocks.layers)
-            for layer, state in enumerate(states):
-                assert state is not None
-                normed = output.last_hidden_state if layer == n_layers else _norm(model, state)
-                rows, valid = padded_image_rows(normed, batch.image_mask)
-                mean = (rows.float() * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
-                pooled.setdefault(f"L{layer:02d}", []).append(mean.cpu().numpy())
-            if external and blocks.tower is not None:
-                tower = blocks.tower.float()
-                valid = _tower_valid(media, tower)
-                mean = (tower * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
-                pooled.setdefault("tower", []).append(mean.cpu().numpy())
-            if tower_layers is not None:
-                assert tower_layers.layers[0] is not None
-                valid = _tower_valid(media, tower_layers.layers[0])
-                for name, mean in tower_layers.pooled(valid).items():
-                    pooled.setdefault(name, []).append(mean.cpu().numpy())
-            done = begin + len(chunk)
+        chunks = [
+            {"images": [imagenet / s["image"] for s in samples[begin : begin + batch_size]]}
+            for begin in range(0, len(samples), batch_size)
+        ]
+        done = 0
+        for chunk, batch in pool.map(centroid_batch, chunks, load_centroid_batch):
+            for name, mean in batch.items():
+                pooled.setdefault(name, []).append(mean)
+            done += len(chunk["images"])
             if done % (batch_size * 20) == 0 or done == len(samples):
                 print(f"[centroid] {done}/{len(samples)} ({time.time() - start:.0f}s)", flush=True)
         return {k: np.concatenate(v) for k, v in pooled.items()}
 
-    try:
-        train_features = features(train)
-        val_features = features(val)
-    finally:
-        blocks.close()
-        if tower_layers is not None:
-            tower_layers.close()
+    train_features = features(train)
+    val_features = features(val)
     train_labels = np.asarray([s["label"] for s in train])
     val_labels = np.asarray([s["label"] for s in val])
     accuracy = {}
@@ -791,10 +878,10 @@ def run_centroid(
         "n_val": len(val),
         "chance": 0.01,
     }
-    if tower_layers is not None:
-        best_tower = max(tower_layers.names, key=accuracy.__getitem__)
+    if tower_names is not None:
+        best_tower = max(tower_names, key=accuracy.__getitem__)
         summary.update(
-            accuracy_tower_last_layer=accuracy[tower_layers.names[-1]],
+            accuracy_tower_last_layer=accuracy[tower_names[-1]],
             accuracy_tower_best_layer=accuracy[best_tower],
             best_tower_layer=best_tower,
         )
@@ -882,6 +969,13 @@ def main() -> None:
         action="store_true",
         help="also write geometry_features.npz and centroid_correct.json (geometry_stats.py)",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=default_workers(),
+        help="model processes sharing the GPU (default $VLM_EVAL_WORKERS or 1); each COCO "
+        "pair and centroid batch still runs alone",
+    )
     args = parser.parse_args()
     from likelihood_suite import CaptionScorer
 
@@ -889,7 +983,11 @@ def main() -> None:
     if set(tasks) - {"geometry", "centroid"}:
         raise ValueError(f"unknown tasks {tasks}")
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    scorer = CaptionScorer(args.checkpoint)
+    with ItemPool(CaptionScorer, (args.checkpoint,), args.workers) as pool:
+        run_tasks(pool, tasks, args)
+
+
+def run_tasks(scorer: ItemPool, tasks: list[str], args: argparse.Namespace) -> None:
     for task in tasks:
         start = time.time()
         if task == "geometry":
@@ -916,11 +1014,8 @@ def main() -> None:
         result["checkpoint"] = str(args.checkpoint.resolve())
         result["limit"] = args.limit
         result["seconds"] = round(time.time() - start, 1)
-        result["max_cuda_memory_gb"] = (
-            round(torch.cuda.max_memory_allocated() / 2**30, 2)
-            if torch.cuda.is_available()
-            else None
-        )
+        # A worker's peak, which is the whole run's with one worker.
+        ((_, result["max_cuda_memory_gb"]),) = scorer.map(peak_memory_gb, [None])
         write_json(args.output_dir / name, result)
         print(
             f"[{task}] done in {result['seconds']}s: {json.dumps(result['summary'], default=_json_default)[:600]}",
