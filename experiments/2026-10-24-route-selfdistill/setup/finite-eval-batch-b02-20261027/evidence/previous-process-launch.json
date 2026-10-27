@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-27T07:47:04.666252+00:00",
+  "dispatch": "detached single finite batch; start/latest receipts still require readback",
+  "fixed_tasks": 49,
+  "gpu_cap": 8,
+  "no_recurring_automation": true,
+  "pid": 56818,
+  "plan_sha256": "83d59790be2c755be7c5c7b9c13b8b07addb0897b568979413db7eaa929d8768",
+  "python": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+  "script": "/Users/bytedance/Desktop/code/pr-80/experiments/2026-10-23-stage1-hf-mix/setup/finite-eval-batch-20261027/batch.py",
+  "script_sha256": "da42ef6c1d422517b48b7738673969f2259dc87d2f35eaf1390d5a921388ae61"
+}
