@@ -1,0 +1,9 @@
+.....{"at": "2026-10-27T06:52:06.740240+00:00", "phase": "model-cache-copy", "free_bytes": 1099511627776, "state": "copying", "copied_bytes": 0, "total_bytes": 1031, "elapsed_s": 0.0, "mib_s": 0.0, "read_workers": 8, "chunk_bytes": 134217728}
+{"at": "2026-10-27T06:52:06.741448+00:00", "phase": "model-cache-copy", "free_bytes": 1099511627776, "state": "verifying", "copied_bytes": 1031, "total_bytes": 1031, "elapsed_s": 0.0, "mib_s": 0.8, "read_workers": 8, "chunk_bytes": 134217728}
+{"at": "2026-10-27T06:52:06.743097+00:00", "phase": "model-cache-copy", "free_bytes": 1099511627776, "state": "verified", "copied_bytes": 1031, "total_bytes": 1031, "elapsed_s": 0.0, "mib_s": 0.3, "read_workers": 8, "chunk_bytes": 134217728}
+....................{"at": "2026-10-27T06:52:06.852934+00:00", "config_sha256": "bece0459aca2a4b7c21cad28cfa35be5371ac3d256ac8aa9bb444f4b88d2b62b", "manifest_sha256": "9be92cab9bd43ace7cf8c1c7c1ec294fc541e30252555195e1f3ce73fd96cd66", "original_job": "bbbbbbbbbbbbbbbb", "state": "submitted", "gpus": 1, "job_id": "1234567890abcdef", "cli_exit_code": 0, "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "pr": 80, "arm": "n-dist", "kind": "caption-shards", "workers": 4, "missing_count": 4}
+...
+----------------------------------------------------------------------
+Ran 28 tests in 0.337s
+
+OK

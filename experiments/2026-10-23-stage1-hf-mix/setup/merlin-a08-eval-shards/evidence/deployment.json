@@ -1,0 +1,162 @@
+{
+  "at": "2026-10-27T06:59:32.433569+00:00",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards",
+  "status": "verified",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2411,
+      "sha256": "2812b37aa7ba7493ffed2904b6a3712d6f87b00462f286abe1e402b163059e0c"
+    },
+    {
+      "name": "authorization.json",
+      "bytes": 711,
+      "sha256": "b03fcdc21ac70e14e3432afd27f0b1da5985b59e01174858110f6c0971f6f455"
+    },
+    {
+      "name": "cache_cli.py",
+      "bytes": 596,
+      "sha256": "10515d5347d531149e8bd00a66a8112eb6d66986101b877977248d0de48f5f47"
+    },
+    {
+      "name": "caption_child.py",
+      "bytes": 2710,
+      "sha256": "3197b89d5d59ab50b224f95bf0e8e7fcde1edcd7ddd9cfd441b5fbec8fee9e45"
+    },
+    {
+      "name": "checkpoint-manifests/n-dist-mix.json",
+      "bytes": 3422,
+      "sha256": "ea471e142b5c1b39a67e855d05bf9fe8bcc8d37cc2965ffa483708162cfca463"
+    },
+    {
+      "name": "checkpoint-manifests/n-dist.json",
+      "bytes": 3378,
+      "sha256": "1ad2f61f40f5a6641e13ed21a4752f4d9e814a9c0602e3f8dee3c0f586159adf"
+    },
+    {
+      "name": "checkpoint-manifests/x-dist-mix.json",
+      "bytes": 3087,
+      "sha256": "df90cc84b79e67fd60031c352e4c16dda0844782a50e571a6e6eae054f2cd12d"
+    },
+    {
+      "name": "checkpoint-manifests/x-dist.json",
+      "bytes": 3047,
+      "sha256": "4d87f10507366197a742e309c65466e2f6fc82b3a8702e388fe0ffec06cf4297"
+    },
+    {
+      "name": "configs/captions-n-dist-a08.json",
+      "bytes": 9230,
+      "sha256": "2eb47be34f85cd8820b1cc2fbc9218aa787bb85e306e1a13746b63645af6889e"
+    },
+    {
+      "name": "configs/captions-n-dist-mix-a08.json",
+      "bytes": 9316,
+      "sha256": "d596766419d3f50dd033e41ef323cf1f1a693d95318085181e7aac6ab3f9cb13"
+    },
+    {
+      "name": "configs/captions-x-dist-a08.json",
+      "bytes": 10236,
+      "sha256": "db1ec81f7650465fa060e697c6eceff23da1a2b90723d12c7734934e73c0e982"
+    },
+    {
+      "name": "configs/captions-x-dist-mix-a08.json",
+      "bytes": 9151,
+      "sha256": "25121310a3ddf75381bc367e73829caac88837b0ebccebc078a6a370cd94ca22"
+    },
+    {
+      "name": "cpu-fixtures.txt",
+      "bytes": 1323,
+      "sha256": "cfdbdda238dc46024e51840befe3ffaaf4f208095fe3e27aa8643b9cf98d0123"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input-manifest.json",
+      "bytes": 126923,
+      "sha256": "a2f7f1cf716c5fc9fe6a847968544a2d1d8df57b866af3415baceecbf579fc47"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6241,
+      "sha256": "4f49a855c17ecfe8f816ff3456cd63821cbda3e76bf4824d394ae5c383e8c737"
+    },
+    {
+      "name": "manifests/captions-n-dist-a08.yaml",
+      "bytes": 2141,
+      "sha256": "3f5d5e587e4c978e83bc00aacc4fc8248a57d0f28ed266e96591a99eee1cf068"
+    },
+    {
+      "name": "manifests/captions-n-dist-mix-a08.yaml",
+      "bytes": 2153,
+      "sha256": "1437205efda8e2931388fd13c1f50c225a5ce2623f4f99e731a178a0cafe71b4"
+    },
+    {
+      "name": "manifests/captions-x-dist-a08.yaml",
+      "bytes": 2141,
+      "sha256": "07795642469fa3957d422171da1db800578b08c5edae4374b3f86c438e58746f"
+    },
+    {
+      "name": "manifests/captions-x-dist-mix-a08.yaml",
+      "bytes": 2153,
+      "sha256": "27684282a72c0cbc6c3eeb4fe3349c43aace116fe047cee6b2ae8e834fe0f484"
+    },
+    {
+      "name": "native-terminal.json",
+      "bytes": 6013,
+      "sha256": "5dc41759731f5cc858655d217d66c495b87aaf682350e25c13298a6a4995dc8b"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "remaining-work.json",
+      "bytes": 5736,
+      "sha256": "b4a5499be818cb4c0d2cc5078c0d17ada5d7970b72169081fbf439fe0b7ef5de"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "shard_ops.py",
+      "bytes": 3447,
+      "sha256": "e69d810205b34333c168c56d72d42e62909f7f3bb00685915e3177a94d6442a9"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 3233,
+      "sha256": "650c499cd52825fa74b13b5486967ee5ac29f72298a6e424012334661c8c9e87"
+    },
+    {
+      "name": "telemetry.py",
+      "bytes": 1769,
+      "sha256": "3e36a3052397b0f507f62c746c4abd07a43ff12a1b6755a018a6763963fbd95f"
+    },
+    {
+      "name": "test_ranged_copy.py",
+      "bytes": 6866,
+      "sha256": "9e4d3870b9283c520ccf3381115224a355d7b1077fa6b57da879d0dc224cbe77"
+    },
+    {
+      "name": "test_shard_ops.py",
+      "bytes": 3398,
+      "sha256": "739bc608710365ab40f8059cbcbb5693f522bf8dee307f3e235abe8420003000"
+    },
+    {
+      "name": "test_submit.py",
+      "bytes": 3170,
+      "sha256": "ba8706b9987f083aac7f80e018515c7149c5309c75e7913b964c012abcc797af"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 13549,
+      "sha256": "9ac828bf51ed18fb4ca4c0fe7aaf629561c0859627b65699098d3f815b1ed62e"
+    }
+  ]
+}

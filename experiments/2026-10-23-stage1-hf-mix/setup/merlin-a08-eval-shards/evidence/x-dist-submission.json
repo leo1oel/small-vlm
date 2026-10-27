@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-27T07:01:34.958538+00:00",
+  "config_sha256": "db1ec81f7650465fa060e697c6eceff23da1a2b90723d12c7734934e73c0e982",
+  "manifest_sha256": "07795642469fa3957d422171da1db800578b08c5edae4374b3f86c438e58746f",
+  "original_job": "93ed83bc1ec96802",
+  "state": "submitted",
+  "gpus": 1,
+  "job_id": "48d1f391031b48e1",
+  "cli_exit_code": 0,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "pr": 80,
+  "arm": "x-dist",
+  "kind": "caption-shards",
+  "workers": 4,
+  "missing_count": 191
+}

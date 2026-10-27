@@ -23,10 +23,10 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 93ed83bc1ec96802, arm: x-dist, kind: eval, state: killed, native_polling: false}
-  - {id: a940c39012312362, arm: n-dist, kind: eval, state: killed, native_polling: false}
-  - {id: afc4320973e58dd9, arm: n-dist-mix, kind: eval, state: killed, native_polling: false}
-  - {id: c73536a48f9e602a, arm: x-dist-mix, kind: eval, state: killed, native_polling: false}
+  - {id: 7fa560d222c0be92, arm: n-dist, kind: eval-captions, state: queued}
+  - {id: 2471efa95bcd543c, arm: n-dist-mix, kind: eval-captions, state: queued}
+  - {id: 48d1f391031b48e1, arm: x-dist, kind: eval-captions, state: queued}
+  - {id: b82eee665e0a34b1, arm: x-dist-mix, kind: eval-captions, state: queued}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer: All approved training finished; the platform killed all four evaluation jobs for low SM utilization. The scientific comparison remains incomplete.
-  meaning: Training and the final numerical score artifacts are verified and preserved. Partial captions cannot establish the complete scientific result.
+  answer: All approved training finished. Sharded recovery of the remaining evaluation is submitted; the scientific comparison remains incomplete.
+  meaning: Completed numerical scores and captions are preserved. Recovery retains the approved scientific protocol; the new execution layout still needs worker validation.
   needs_decision:
-  progress: 5 of 5 formal trainings completed. All four final score units passed and their file SHAs were reverified at October 27 06:31 UTC; 619 of 1200 captions are retained. All four evaluation jobs are native-terminal and retired; milestones, judges, statistics and returns remain pending.
-  eta: No completion estimate until an efficient, validated evaluation recovery is ready.
+  progress: 5 of 5 formal trainings completed; all four final score units passed. Four one-GPU caption recovery jobs submitted once and initially queued at October 27 07:03 UTC, preserving 619 of 1200 captions. Fixed missing-image shards run four processes per GPU. Milestones, judges, statistics and returns remain pending.
+  eta: Await worker startup and measured sharded throughput; no reliable final ETA yet.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -300,3 +300,19 @@ Native observation at 06:27:50 UTC confirmed all four jobs `killed` (status 7), 
 All four final score units survived and every artifact SHA/size was reverified. Retained CAPEval captions: n-dist 172/300, n-dist-mix 170/300, x-dist 109/300, x-dist-mix 168/300 (619/1200 total). Checkpoint identities and caption provenance/keys/nonempty values passed. Partial captions can be resumed under the original settings, but no restart was submitted. Milestones, judges, statistics, checkpoint returns remain pending.
 
 [Terminal identity evidence, full-SHA validation and retained caption snapshots](setup/evidence/eval-killed-20261027T0631Z/README.md). Recover only missing work after an efficient execution plan is verified; no scientific source/settings changes, extra arms/seeds, blind replay or timer.
+
+
+### 2026-10-27 07:03 UTC — finite caption recovery submitted
+
+Four new one-H100 / eight-CPU jobs were submitted exactly once from `setup/merlin-a08-eval-shards`. Native readback: queued; worker execution is not yet established. The common budget ledger reserves eight GPU slots across PR80 and PR82, including queued or unknown submissions.
+
+| Arm | New job | Trial | Missing captions | Fixed shard sizes |
+| --- | --- | --- | --- | --- |
+| n-dist | `7fa560d222c0be92` | 304014043 | 128 | 32, 32, 32, 32 |
+| n-dist-mix | `2471efa95bcd543c` | 304014049 | 130 | 33, 33, 32, 32 |
+| x-dist | `48d1f391031b48e1` | 304014056 | 191 | 48, 48, 48, 47 |
+| x-dist-mix | `b82eee665e0a34b1` | 304014066 | 132 | 33, 33, 33, 33 |
+
+[Configurations, full source hashes, 28 CPU fixtures, SHA-verified deployment, validation and native receipts](setup/merlin-a08-eval-shards/README.md). Each fixed shard checks one saved caption for exact equivalence before missing-only generation; validation anchors are excluded from coverage. Four useful concurrent processes share the one allocated GPU. Model assets and image inputs use SHA-verified local caches; the full training corpus is not copied. Original checkpoints, greedy/2048/MATH settings, seeds and arms are unchanged. The finite job exits when done; it has no timer, automatic retry or fake GPU load.
+
+`setup/merlin-a08-eval-shards/remaining-work.json` records 16 unsubmitted checkpoint evaluation units for subsequent finite jobs within the same capacity. Complete caption gates enable the original three CPU judge passes per arm. Statistical analysis and original checkpoint returns remain required. Submission is not scientific completion.
