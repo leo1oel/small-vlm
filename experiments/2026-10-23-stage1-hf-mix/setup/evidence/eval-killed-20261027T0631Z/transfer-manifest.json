@@ -1,0 +1,212 @@
+[
+  {
+    "path": "n-dist/start.json",
+    "stored_bytes": 264,
+    "stored_sha256": "4cf4949151f1495b80155ccf7a474f6ff649e8c82b28d331e9907947065bfaf6",
+    "source_bytes": 264,
+    "source_sha256": "4cf4949151f1495b80155ccf7a474f6ff649e8c82b28d331e9907947065bfaf6"
+  },
+  {
+    "path": "n-dist/phases.jsonl",
+    "stored_bytes": 826,
+    "stored_sha256": "5d9d1593bf3b3d66021bbe7bd600bbd23bb449727cd51e7197a8da67ee67955a",
+    "source_bytes": 826,
+    "source_sha256": "5d9d1593bf3b3d66021bbe7bd600bbd23bb449727cd51e7197a8da67ee67955a"
+  },
+  {
+    "path": "n-dist/22667-scores-verification.json",
+    "stored_bytes": 3368,
+    "stored_sha256": "03426383c0e17defd55ad9a2dba621b430d9b8cfbd00c2902c7e8cd5d7437e4e",
+    "source_bytes": 3368,
+    "source_sha256": "03426383c0e17defd55ad9a2dba621b430d9b8cfbd00c2902c7e8cd5d7437e4e"
+  },
+  {
+    "path": "n-dist/capeval-captions.json.gz",
+    "stored_bytes": 168780,
+    "stored_sha256": "f7fe052c936f5c3c78379c1e01c0a6956225ce8192ba632a910a3d75a98cfce3",
+    "source_bytes": 659757,
+    "source_sha256": "b47f9441a9b5282a0e2c2cb92acee4c3f5e4b16d5c202f4240b517c03c0d3fac"
+  },
+  {
+    "path": "n-dist/capeval-captions.provenance.json",
+    "stored_bytes": 922,
+    "stored_sha256": "65ab02a8b7329e20cd01b57ec9791f20fb23a030be4104bd584e25c622ab3cff",
+    "source_bytes": 922,
+    "source_sha256": "65ab02a8b7329e20cd01b57ec9791f20fb23a030be4104bd584e25c622ab3cff"
+  },
+  {
+    "path": "n-dist/timings-scores.tsv",
+    "stored_bytes": 56,
+    "stored_sha256": "c99444bf213b35bd4669777809e2c672c65b5f224d14bd7bf36c657d4247f459",
+    "source_bytes": 56,
+    "source_sha256": "c99444bf213b35bd4669777809e2c672c65b5f224d14bd7bf36c657d4247f459"
+  },
+  {
+    "path": "n-dist/checkpoint-sha256.txt",
+    "stored_bytes": 1268,
+    "stored_sha256": "607cdece98f533562af157f5578ef85ad74527bca13753375c316a98e5814672",
+    "source_bytes": 1268,
+    "source_sha256": "607cdece98f533562af157f5578ef85ad74527bca13753375c316a98e5814672"
+  },
+  {
+    "path": "n-dist-mix/start.json",
+    "stored_bytes": 264,
+    "stored_sha256": "6ff92defddb67cb9e1f0c495f2b031a578c57b8fe5bce5fa171b8a68c9da582d",
+    "source_bytes": 264,
+    "source_sha256": "6ff92defddb67cb9e1f0c495f2b031a578c57b8fe5bce5fa171b8a68c9da582d"
+  },
+  {
+    "path": "n-dist-mix/phases.jsonl",
+    "stored_bytes": 826,
+    "stored_sha256": "e8aed6af5729bfca95bb8f07e4d3daa1b48089097ef42b30ccd1221698de8220",
+    "source_bytes": 826,
+    "source_sha256": "e8aed6af5729bfca95bb8f07e4d3daa1b48089097ef42b30ccd1221698de8220"
+  },
+  {
+    "path": "n-dist-mix/completion.json",
+    "stored_bytes": 269,
+    "stored_sha256": "c74926e15c4fabaf711d034a9012e8ff233fdf94aeac735b4c862ffdd91ddd0b",
+    "source_bytes": 269,
+    "source_sha256": "c74926e15c4fabaf711d034a9012e8ff233fdf94aeac735b4c862ffdd91ddd0b"
+  },
+  {
+    "path": "n-dist-mix/error-public.json",
+    "stored_bytes": 493,
+    "stored_sha256": "fbb5ee1ec43b1fc6e36b6449471bf8aefc0054e719417689d48467c0bba75fab",
+    "source_bytes": 493,
+    "source_sha256": "fbb5ee1ec43b1fc6e36b6449471bf8aefc0054e719417689d48467c0bba75fab"
+  },
+  {
+    "path": "n-dist-mix/22667-scores-verification.json",
+    "stored_bytes": 3420,
+    "stored_sha256": "a1488890d08b18954457696641e244cbac559536443dd413357a1575c2442bf9",
+    "source_bytes": 3420,
+    "source_sha256": "a1488890d08b18954457696641e244cbac559536443dd413357a1575c2442bf9"
+  },
+  {
+    "path": "n-dist-mix/capeval-captions.json.gz",
+    "stored_bytes": 165619,
+    "stored_sha256": "0ccf491ee52fccd5fa0ee5334792ebd59eb08a38ec34c4d26aa92752d714192b",
+    "source_bytes": 634125,
+    "source_sha256": "b065ad4dce1dcd3e97cd8f4dd6e78dc1773523fc70ca9e061ea4cb391623b6d2"
+  },
+  {
+    "path": "n-dist-mix/capeval-captions.provenance.json",
+    "stored_bytes": 926,
+    "stored_sha256": "5c64b567febb74a5f0f6e4f6e3691d62f1dd000d5c5ffead513b836c4759e3c1",
+    "source_bytes": 926,
+    "source_sha256": "5c64b567febb74a5f0f6e4f6e3691d62f1dd000d5c5ffead513b836c4759e3c1"
+  },
+  {
+    "path": "n-dist-mix/timings-scores.tsv",
+    "stored_bytes": 56,
+    "stored_sha256": "9bf391a14c1b9794506db6d0579ae0d1eee9defdb14b59d3a1a872872dbbaa95",
+    "source_bytes": 56,
+    "source_sha256": "9bf391a14c1b9794506db6d0579ae0d1eee9defdb14b59d3a1a872872dbbaa95"
+  },
+  {
+    "path": "n-dist-mix/checkpoint-sha256.txt",
+    "stored_bytes": 1292,
+    "stored_sha256": "bbbff3fe405057842c3dc7d2beddcb80a9d2f5d033a030d72d31813b1e5f08f4",
+    "source_bytes": 1292,
+    "source_sha256": "bbbff3fe405057842c3dc7d2beddcb80a9d2f5d033a030d72d31813b1e5f08f4"
+  },
+  {
+    "path": "x-dist/start.json",
+    "stored_bytes": 264,
+    "stored_sha256": "21c68e08a4080a5c5c67bd07d8f9c46649535b3810d49d4308cd11a5a2a3944d",
+    "source_bytes": 264,
+    "source_sha256": "21c68e08a4080a5c5c67bd07d8f9c46649535b3810d49d4308cd11a5a2a3944d"
+  },
+  {
+    "path": "x-dist/phases.jsonl",
+    "stored_bytes": 826,
+    "stored_sha256": "c846f5a03345b4b4f1e7f7dd327c76d7914f22b64854f468fe87f1f6aa917b5c",
+    "source_bytes": 826,
+    "source_sha256": "c846f5a03345b4b4f1e7f7dd327c76d7914f22b64854f468fe87f1f6aa917b5c"
+  },
+  {
+    "path": "x-dist/22667-scores-verification.json",
+    "stored_bytes": 3367,
+    "stored_sha256": "f8ac4b2b0bba820d46ff5c927831995b645a4ea1e01b5c3454c6acc9fa21fbcd",
+    "source_bytes": 3367,
+    "source_sha256": "f8ac4b2b0bba820d46ff5c927831995b645a4ea1e01b5c3454c6acc9fa21fbcd"
+  },
+  {
+    "path": "x-dist/capeval-captions.json.gz",
+    "stored_bytes": 111678,
+    "stored_sha256": "93bfde8e488789d731b8e8d9e92a64cd0e4e36c191e9d8d33443650b60909e05",
+    "source_bytes": 458758,
+    "source_sha256": "c8a505119c5ba206c4b75618639ab18f7fb97415accef06fa3364cb153b91352"
+  },
+  {
+    "path": "x-dist/capeval-captions.provenance.json",
+    "stored_bytes": 844,
+    "stored_sha256": "cc422e3a4d736fc507fb81b655714f0c97eea6ca21563ec6a1a505ef31a39241",
+    "source_bytes": 844,
+    "source_sha256": "cc422e3a4d736fc507fb81b655714f0c97eea6ca21563ec6a1a505ef31a39241"
+  },
+  {
+    "path": "x-dist/timings-scores.tsv",
+    "stored_bytes": 56,
+    "stored_sha256": "0c5a54279b1e0c3f2595fca3e86235b1d826a452866159d22c08b9f6bce36177",
+    "source_bytes": 56,
+    "source_sha256": "0c5a54279b1e0c3f2595fca3e86235b1d826a452866159d22c08b9f6bce36177"
+  },
+  {
+    "path": "x-dist/checkpoint-sha256.txt",
+    "stored_bytes": 1052,
+    "stored_sha256": "49d13f6f5637f5a9db0da47ffca5c3ab056b993bc43d39213db16f194cd0c7ec",
+    "source_bytes": 1052,
+    "source_sha256": "49d13f6f5637f5a9db0da47ffca5c3ab056b993bc43d39213db16f194cd0c7ec"
+  },
+  {
+    "path": "x-dist-mix/start.json",
+    "stored_bytes": 264,
+    "stored_sha256": "89eb0267a5e665109e7f64ef842f7defd00552100a0beae670e857c86f4cba0e",
+    "source_bytes": 264,
+    "source_sha256": "89eb0267a5e665109e7f64ef842f7defd00552100a0beae670e857c86f4cba0e"
+  },
+  {
+    "path": "x-dist-mix/phases.jsonl",
+    "stored_bytes": 826,
+    "stored_sha256": "efe1ce2217b2831f9304ba4065384911fe384b83c943c8a1963838178eb7a151",
+    "source_bytes": 826,
+    "source_sha256": "efe1ce2217b2831f9304ba4065384911fe384b83c943c8a1963838178eb7a151"
+  },
+  {
+    "path": "x-dist-mix/22667-scores-verification.json",
+    "stored_bytes": 3419,
+    "stored_sha256": "a0d8d76af0fbcc686add363d32d12fd1458bbefe0d6d1f7464e2aad2ad3c4289",
+    "source_bytes": 3419,
+    "source_sha256": "a0d8d76af0fbcc686add363d32d12fd1458bbefe0d6d1f7464e2aad2ad3c4289"
+  },
+  {
+    "path": "x-dist-mix/capeval-captions.json.gz",
+    "stored_bytes": 167452,
+    "stored_sha256": "9477f413b7dfcfdeac063e8b3062e14869586e6e4925b34038b8b9ed2af5722c",
+    "source_bytes": 651461,
+    "source_sha256": "35c889e067ae254350a2c1cf2e74ee2327662494644cdfc2ca56a06c2ab5086f"
+  },
+  {
+    "path": "x-dist-mix/capeval-captions.provenance.json",
+    "stored_bytes": 848,
+    "stored_sha256": "aee83aceaae479de0407ebc4160ae5692754be922a9b601464b9af402786c0b2",
+    "source_bytes": 848,
+    "source_sha256": "aee83aceaae479de0407ebc4160ae5692754be922a9b601464b9af402786c0b2"
+  },
+  {
+    "path": "x-dist-mix/timings-scores.tsv",
+    "stored_bytes": 56,
+    "stored_sha256": "4ae7df677c9f598631f05c3bf736bbbd8188a1628c06a92fdb4ae3310efca6aa",
+    "source_bytes": 56,
+    "source_sha256": "4ae7df677c9f598631f05c3bf736bbbd8188a1628c06a92fdb4ae3310efca6aa"
+  },
+  {
+    "path": "x-dist-mix/checkpoint-sha256.txt",
+    "stored_bytes": 1072,
+    "stored_sha256": "017a99867a98f11e56eef04636d0f69f3da7167644b50e47c5e94ab815ee9e04",
+    "source_bytes": 1072,
+    "source_sha256": "017a99867a98f11e56eef04636d0f69f3da7167644b50e47c5e94ab815ee9e04"
+  }
+]

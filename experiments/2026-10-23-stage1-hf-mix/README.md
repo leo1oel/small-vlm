@@ -23,10 +23,10 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: a940c39012312362, arm: n-dist, kind: eval}
-  - {id: afc4320973e58dd9, arm: n-dist-mix, kind: eval}
-  - {id: 93ed83bc1ec96802, arm: x-dist, kind: eval}
-  - {id: c73536a48f9e602a, arm: x-dist-mix, kind: eval}
+  - {id: 93ed83bc1ec96802, arm: x-dist, kind: eval, state: killed, native_polling: false}
+  - {id: a940c39012312362, arm: n-dist, kind: eval, state: killed, native_polling: false}
+  - {id: afc4320973e58dd9, arm: n-dist-mix, kind: eval, state: killed, native_polling: false}
+  - {id: c73536a48f9e602a, arm: x-dist-mix, kind: eval, state: killed, native_polling: false}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer: All approved training runs finished; evaluation is producing outputs, with low-utilization alerts and the scientific comparison still pending.
-  meaning: Training success is verified. Partial evaluation progress is not a completed comparison; sustained low GPU utilization risks platform termination.
+  answer: All approved training finished; the platform killed all four evaluation jobs for low SM utilization. The scientific comparison remains incomplete.
+  meaning: Training and the final numerical score artifacts are verified and preserved. Partial captions cannot establish the complete scientific result.
   needs_decision:
-  progress: Five of five formal trainings completed. At October 27 05:07 UTC, 3 of four final score units passed and entered captions; remaining score units and all milestones/judge/returns remain pending. Two-hour SM averages are 5.1-5.2 percent, with platform low-utilization alerts.
-  eta: No reliable completion estimate; continued low utilization risks platform termination.
+  progress: 5 of 5 formal trainings completed. All four final score units passed and their file SHAs were reverified at October 27 06:31 UTC; 619 of 1200 captions are retained. All four evaluation jobs are native-terminal and retired; milestones, judges, statistics and returns remain pending.
+  eta: No completion estimate until an efficient, validated evaluation recovery is ready.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -292,3 +292,11 @@ Merlin reported two-hour mean **SM 5.1–5.2%**, and **GPU utilization 8.5–9.9
 Final score verification passed for `n-dist`, `n-dist-mix`, `x-dist-mix`; caption files are actively being produced. All four arms have COCO-1000, ReCap-256 and likelihood output files, while the remaining score work has not passed its full gate. Native states were running at 05:03 UTC and the 05:07 public snapshot contains no completion/error receipt. Completed geometry-plus-centroid work took about 70–72 minutes. Sequential image evaluation and mixed CPU/GPU work are potential efficiency limits; no measured NAS, disk or hardware root cause is claimed.
 
 [Warning evidence, raw public verification/timings, and execution-efficiency review](setup/evidence/eval-low-util-20261027T0507Z/README.md). Current jobs, sources and outputs are preserved; no restart, extra allocation, hot edit, scientific change or watchdog exception was performed. Core batching/pipeline changes require review under the frozen-code rule; unchanged authorized work retains its existing authorization. Evaluation, statistical conclusions and scientific acceptance remain incomplete.
+
+### 2026-10-27 06:31 UTC — Platform killed all four evaluation jobs; outputs preserved
+
+Native observation at 06:27:50 UTC confirmed all four jobs `killed` (status 7), with the platform reason explicitly naming three-hour mean SM below 20%. Exact kill times are unknown. Retired jobs: `93ed83bc1ec96802`, `a940c39012312362`, `afc4320973e58dd9`, `c73536a48f9e602a`. They remain listed as terminal history until replacement jobs exist and have been removed from native polling; the original submission invocations remain consumed. Training remains 5/5 complete.
+
+All four final score units survived and every artifact SHA/size was reverified. Retained CAPEval captions: n-dist 172/300, n-dist-mix 170/300, x-dist 109/300, x-dist-mix 168/300 (619/1200 total). Checkpoint identities and caption provenance/keys/nonempty values passed. Partial captions can be resumed under the original settings, but no restart was submitted. Milestones, judges, statistics, checkpoint returns remain pending.
+
+[Terminal identity evidence, full-SHA validation and retained caption snapshots](setup/evidence/eval-killed-20261027T0631Z/README.md). Recover only missing work after an efficient execution plan is verified; no scientific source/settings changes, extra arms/seeds, blind replay or timer.

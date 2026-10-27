@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-27T06:11:09.165582+00:00",
+  "errno": null,
+  "error_class": "SystemExit",
+  "frames": [
+    {
+      "file": "worker.py",
+      "function": "<module>",
+      "line": 185
+    },
+    {
+      "file": "worker.py",
+      "function": "run",
+      "line": 101
+    },
+    {
+      "file": "worker.py",
+      "function": "interrupted",
+      "line": 80
+    },
+    {
+      "file": "worker.py",
+      "function": "interrupted",
+      "line": 82
+    }
+  ],
+  "phase": "22667-captions"
+}

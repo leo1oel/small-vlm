@@ -1,0 +1,41 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/x-dist/0.6b/s42/cosine/checkpoint-22667",
+  "files": {
+    "checkpoint_complete.json": [
+      39,
+      1792956505916546000
+    ],
+    "config.json": [
+      16014,
+      1792956483550544000
+    ],
+    "generation_config.json": [
+      214,
+      1792956483597860000
+    ],
+    "model.safetensors": [
+      3810627992,
+      1792956494120396000
+    ],
+    "processor_config.json": [
+      422,
+      1792956495076752000
+    ],
+    "tokenizer.json": [
+      11422650,
+      1792956494972500000
+    ],
+    "tokenizer_config.json": [
+      754,
+      1792956494811353000
+    ],
+    "trainer_state.json": [
+      12739439,
+      1792956505784000000
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048
+  }
+}
