@@ -1,0 +1,59 @@
+{
+  "jobs": [
+    {
+      "pr": 82,
+      "arm": "n-selfdistill",
+      "job_id": "70d21001f5725f2f",
+      "trial_id": "304006771",
+      "status": 7,
+      "trial_status": "killed",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "stop_reason": "低 GPU 利用率查杀，过去 3 小时平均SM 利用率 4.39%（查杀阈值 <= 20%）",
+      "config_sha256": "1cfb380833857fbd091d00ca68f562208c524f49c54ec7b55014a97fb99f87e8",
+      "manifest_sha256": "6c0b21542a7ef6f1b93f15e720e51b513280188a578e58917b676a551ad3c628",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a05-eval/jobs/eval-n-selfdistill-a05"
+    },
+    {
+      "pr": 82,
+      "arm": "x-route",
+      "job_id": "78f42d09b27bc704",
+      "trial_id": "304006801",
+      "status": 7,
+      "trial_status": "killed",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "stop_reason": "低 GPU 利用率查杀，过去 3 小时平均SM 利用率 4.52%（查杀阈值 <= 20%）",
+      "config_sha256": "4488f74a7b7dad4e8394ec357939dae35d50104ee3d55dc92e2a74cc0cea7717",
+      "manifest_sha256": "6343d8e588942fac4f91a64f8cc0085a0af94aa64c9861fda418899cb60bc971",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a05-eval/jobs/eval-x-route-a05"
+    },
+    {
+      "pr": 82,
+      "arm": "n-dist",
+      "job_id": "b1c3e3c35fb12411",
+      "trial_id": "304006761",
+      "status": 7,
+      "trial_status": "killed",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "stop_reason": "低 GPU 利用率查杀，过去 3 小时平均SM 利用率 4.46%（查杀阈值 <= 20%）",
+      "config_sha256": "555efc7f2660219e867a0c52821803d6885a79aa8165a675c8b50d80f1af9fc2",
+      "manifest_sha256": "bccaa1a8d9b8dc1092fbb0bcdfd49ba9d7c72f867927d9c2700a55ce836216b5",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a05-eval/jobs/eval-n-dist-a05"
+    },
+    {
+      "pr": 82,
+      "arm": "x-dist",
+      "job_id": "d727e5226bfaac36",
+      "trial_id": "304006790",
+      "status": 7,
+      "trial_status": "killed",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "stop_reason": "低 GPU 利用率查杀，过去 3 小时平均SM 利用率 4.52%（查杀阈值 <= 20%）",
+      "config_sha256": "694170cf4cedb0fb63a8dd9395167d8bfba3e8923a2731e21b1e99d72691cb92",
+      "manifest_sha256": "5e695386ef2f764e12d3346e055b23ccf9d62bd4c8d93cc22a5c9447102a92d8",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a05-eval/jobs/eval-x-dist-a05"
+    }
+  ],
+  "source_receipt_sha256": "0285c115462a0a8ada73dda6af11b151c1bd800641f2df4478325719894488bf",
+  "identity_crosscheck": "Local submission, config and manifest SHA matched the native entrypoint and monitoring receipt. No additional native query after terminal evidence.",
+  "exact_kill_time_known": false
+}

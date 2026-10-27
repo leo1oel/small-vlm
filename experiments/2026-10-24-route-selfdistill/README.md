@@ -23,10 +23,10 @@ output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
 gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: b1c3e3c35fb12411, arm: n-dist, kind: eval}
-  - {id: 70d21001f5725f2f, arm: n-selfdistill, kind: eval}
-  - {id: d727e5226bfaac36, arm: x-dist, kind: eval}
-  - {id: 78f42d09b27bc704, arm: x-route, kind: eval}
+  - {id: 70d21001f5725f2f, arm: n-selfdistill, kind: eval, state: killed, native_polling: false}
+  - {id: 78f42d09b27bc704, arm: x-route, kind: eval, state: killed, native_polling: false}
+  - {id: b1c3e3c35fb12411, arm: n-dist, kind: eval, state: killed, native_polling: false}
+  - {id: d727e5226bfaac36, arm: x-dist, kind: eval, state: killed, native_polling: false}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the separate-tower model skip most of its second pass over the image with a learned router, and can a native model learn that second pass's benefit by distilling from a weight-shared copy of itself?
-  answer: All approved training runs finished; evaluation is producing outputs, with low-utilization alerts and the scientific comparison still pending.
-  meaning: Training success is verified. Partial evaluation progress is not a completed comparison; sustained low GPU utilization risks platform termination.
+  answer: All approved training finished; the platform killed all four evaluation jobs for low SM utilization. The scientific comparison remains incomplete.
+  meaning: Training and the final numerical score artifacts are verified and preserved. Partial captions cannot establish the complete scientific result.
   needs_decision:
-  progress: Four of four formal trainings completed. At October 27 05:07 UTC, 2 of four final score units passed and entered captions; remaining score units and all milestones/judge/returns remain pending. Two-hour SM averages are 4.9-6.1 percent, with platform low-utilization alerts.
-  eta: No reliable completion estimate; continued low utilization risks platform termination.
+  progress: 4 of 4 formal trainings completed. All four final score units passed and their file SHAs were reverified at October 27 06:31 UTC; 628 of 1200 captions are retained. All four evaluation jobs are native-terminal and retired; milestones, judges, statistics and returns remain pending.
+  eta: No completion estimate until an efficient, validated evaluation recovery is ready.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -322,3 +322,11 @@ Merlin reported two-hour mean **SM 4.9–6.1%**, and **GPU utilization 8.3–12.
 Final score verification passed for `n-dist`, `n-selfdistill`; caption files are actively being produced. All four arms have COCO-1000, ReCap-256 and likelihood output files, while the remaining score work has not passed its full gate. Native states were running at 05:03 UTC and the 05:07 public snapshot contains no completion/error receipt. Completed geometry-plus-centroid work took about 70–72 minutes. Sequential image evaluation and mixed CPU/GPU work are potential efficiency limits; no measured NAS, disk or hardware root cause is claimed.
 
 [Warning evidence, raw public verification/timings, and execution-efficiency review](setup/evidence/eval-low-util-20261027T0507Z/README.md). Current jobs, sources and outputs are preserved; no restart, extra allocation, hot edit, scientific change or watchdog exception was performed. Core batching/pipeline changes require review under the frozen-code rule; unchanged authorized work retains its existing authorization. Evaluation, statistical conclusions and scientific acceptance remain incomplete.
+
+### 2026-10-27 06:31 UTC — Platform killed all four evaluation jobs; outputs preserved
+
+Native observation at 06:27:50 UTC confirmed all four jobs `killed` (status 7), with the platform reason explicitly naming three-hour mean SM below 20%. Exact kill times are unknown. Retired jobs: `70d21001f5725f2f`, `78f42d09b27bc704`, `b1c3e3c35fb12411`, `d727e5226bfaac36`. They remain listed as terminal history until replacement jobs exist and have been removed from native polling; the original submission invocations remain consumed. Training remains 4/4 complete.
+
+All four final score units survived and every artifact SHA/size was reverified. Retained CAPEval captions: n-dist 165/300, n-selfdistill 155/300, x-dist 139/300, x-route 169/300 (628/1200 total). Checkpoint identities and caption provenance/keys/nonempty values passed. Partial captions can be resumed under the original settings, but no restart was submitted. Milestones, judges, statistics, checkpoint returns, and the five self-distillation two-pass COCO evaluations remain pending.
+
+[Terminal identity evidence, full-SHA validation and retained caption snapshots](setup/evidence/eval-killed-20261027T0631Z/README.md). Recover only missing work after an efficient execution plan is verified; no scientific source/settings changes, extra arms/seeds, blind replay or timer.
