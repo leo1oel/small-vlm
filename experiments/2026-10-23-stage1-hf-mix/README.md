@@ -23,8 +23,10 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: ee57ad6f4a7f6147, arm: n-dist-mix, kind: train}
-  - {id: 86d3e868c5302ceb, arm: x-dist-mix, kind: train}
+  - {id: a940c39012312362, arm: n-dist, kind: eval}
+  - {id: afc4320973e58dd9, arm: n-dist-mix, kind: eval}
+  - {id: 93ed83bc1ec96802, arm: x-dist, kind: eval}
+  - {id: c73536a48f9e602a, arm: x-dist-mix, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -32,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer: Mixed Stage-1 and both ImageNet-prior baselines completed; the matched prior comparison remains pending.
-  meaning: The mixed prior passed its complete training contract; its downstream benefit requires the two mixed-prior runs and held-out evaluation.
+  answer: All approved training runs finished; prescribed evaluations are submitted and the scientific comparison is pending.
+  meaning: Technical training completion is verified; the primary comparison requires the prescribed evaluations, judge passes and statistical analysis.
   needs_decision:
-  progress: Stage-1 and both ImageNet-prior baselines completed successfully. The two mixed-prior caption runs are now submitted against the fully SHA-verified final Stage-1 checkpoint; original settings and scientific commit are unchanged.
-  eta: The two mixed-prior runs are newly submitted; evaluation and checkpoint return remain pending.
+  progress: Five of five formal training runs completed. Four one-GPU evaluation jobs now cover all four Stage-2 arms and required milestones. CAPEval judging, checkpoint return and scientific comparisons remain pending.
+  eta: Evaluation submitted; no measured completion estimate yet.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -263,3 +265,22 @@ The original follow-on pair was submitted exactly once after these gates passed:
 Each retains the original four-H100 slice, seed42, 22,667 steps, 4 x GA2 x 8,000 tokens, LR/schedule and fp32-master/bf16 precision. Only fresh config/manifest files were added to the frozen a06 adapter; no deployed worker source was edited. Both configs bind the exact successful Stage-1 completion/verification SHA and complete prior weights/manifest identity. The original shared corpus is reused directly. [N-dist-mix submission](setup/merlin-a06-stage2/evidence/train-n-dist-mix-a06-submission.json) · [X-dist-mix submission](setup/merlin-a06-stage2/evidence/train-x-dist-mix-a06-submission.json). Both submit invocations are consumed.
 
 The three completed native jobs are retired from polling and moved to the Log. Only the new pair remains active. No timer, extra arm, extra seed or ImageNet-only Stage-1 was added. Formal evaluation, checkpoint return and scientific comparison remain pending.
+
+### 2026-10-27: all training complete; prescribed evaluation submitted
+
+The mixed-prior native and tower runs completed at 2026-10-26 07:56:12 and 09:07:14 UTC respectively. Both reached 22,667 steps/world 4 with child and wrapper exit 0, finite complete recorded loss/gradient histories, and all required checkpoint markers. This completes all five formal training runs including Stage-1. [Fresh checkpoint and public receipt verification](setup/evidence/formal-completions-20261027/index.json).
+
+All completed training jobs are retired from native polling. The owner already authorized continuing through evaluation without another prompt; firstmate reiterated that instruction on October 26. The original scientific commit, eight arm-specific training outcomes across the two PRs, seeds and evaluation contracts are unchanged.
+
+| Arm | Evaluation job | Submitted UTC | GPU |
+| --- | --- | --- | --- |
+| n-dist | `a940c39012312362` | 2026-10-27T02:35:37.270820+00:00 | 1 H100 |
+| n-dist-mix | `afc4320973e58dd9` | 2026-10-27T02:35:52.785953+00:00 | 1 H100 |
+| x-dist | `93ed83bc1ec96802` | 2026-10-27T02:36:10.412763+00:00 | 1 H100 |
+| x-dist-mix | `c73536a48f9e602a` | 2026-10-27T02:36:24.338835+00:00 | 1 H100 |
+
+Each job executes final Tier-A scores and full CAPEval captions, then milestones 1,000 / 2,500 / 5,000 / 10,000 through the original approved launchers. The original per-layer ImageNet-100 centroid probe is included at each prescribed checkpoint. Inputs bind successful training receipts, complete checkpoints and strict source identities. Workers compute full weight SHA256, verify unchanged inputs and validate full output coverage, exact checkpoint, MATH backend and inference path. All jobs read the SHA-verified persistent shared inputs directly, with zero corpus copying on GPU allocations. The existing local runtime lock, source/runtime pins and hardware guards remain intact.
+
+[Operational package, 11 CPU submission/integrity fixtures, deployment readback and four one-shot submissions](setup/merlin-a07-eval/README.md). Each job uses 8 CPUs / 128000 MiB and a 12-hour outer safety limit; this is a timeout bound, not a claimed runtime. No new scientific runs, seeds, parameters, low-utilization exception or scheduled monitor was introduced.
+
+Three CAPEval judge passes per arm will run on CPU after validated captions; full statistics and checkpoint return without optimizer remain required. GPU evaluation submission is not evaluation completion, results-ready, or scientific acceptance.

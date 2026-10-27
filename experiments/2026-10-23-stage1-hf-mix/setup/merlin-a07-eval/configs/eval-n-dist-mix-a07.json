@@ -1,0 +1,439 @@
+{
+  "pr": 80,
+  "experiment": "2026-10-23-stage1-hf-mix",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr80-approved-a01",
+  "campaign_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix",
+  "shared_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "shared_mount": {
+    "target": "/mnt/bn/tiktok-mm-5",
+    "fstype": "virtio_pfs_010309"
+  },
+  "stage_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a02-shared/jobs/prepare-shared-a02/worker/completion.json",
+  "stage_completion_sha256": "2d5167c2f7345fc57c0c2be93a69d9f991f2f6ce1e8f5a5a6459a04d087d9421",
+  "shared_receipt_sha256": "e618f02dac7efb32d089cc8084e21e520b004ec86590d539b039b49f324e5e45",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-n-dist-mix-a07",
+  "kind": "eval",
+  "gpus": 1,
+  "cpus": 8,
+  "timeout_seconds": 43100,
+  "sources": {
+    "worker.py": "575d630eb4f75a33aea542734b1cce6c81b89cd6322a77cf831177823a40f22f",
+    "eval_ops.py": "6dcf9ed8fe78fbffc9cc74dad6de76f749256571f3156de772247281dd9fb973",
+    "submit.py": "f2c07b6d6ee1ef3e4d808f5b923f0c2a9b2efcca7bb419cb6c52ba4c57c6b4ef",
+    "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "all-inputs.json": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+  },
+  "arm": "n-dist-mix",
+  "training_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a06-stage2/jobs/train-n-dist-mix-a06/worker/completion.json",
+  "training_completion_sha256": "273e4016eeff760fe602dbfde69ffa9f55fbfc56154164b3b8dd038a4ab220c2",
+  "training_verification": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a06-stage2/jobs/train-n-dist-mix-a06/worker/n-dist-mix-training-verification.json",
+  "training_verification_sha256": "57b6af06cd077ee451525fa23e4e448d5c1de1ce39033c757dc1a59b8506d17f",
+  "checkpoints": {
+    "1000": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist-mix/0.6b/s42/cosine/checkpoint-1000",
+      "marker": {
+        "global_step": 1000,
+        "world_size": 4
+      },
+      "marker_sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5",
+      "config_sha256": "5b8d6a7b1e94a95c4c0ded95616f2055d6419152260dbed532c1a49186d802e5",
+      "files": {
+        "chat_template.jinja": {
+          "ino": 5348026257799890,
+          "size": 4168,
+          "mtime_ns": 1792990303374002000,
+          "ctime_ns": 1792990303374002000,
+          "mode": 33152
+        },
+        "checkpoint_complete.json": {
+          "ino": 5348026257806925,
+          "size": 38,
+          "mtime_ns": 1792990313690247000,
+          "ctime_ns": 1792990313710138667,
+          "mode": 33152
+        },
+        "config.json": {
+          "ino": 5348026257794061,
+          "size": 16590,
+          "mtime_ns": 1792990294656722000,
+          "ctime_ns": 1792990294656722000,
+          "mode": 33152
+        },
+        "generation_config.json": {
+          "ino": 5348026257794092,
+          "size": 214,
+          "mtime_ns": 1792990294697380000,
+          "ctime_ns": 1792990294697380000,
+          "mode": 33152
+        },
+        "model.safetensors": {
+          "ino": 5348026257795350,
+          "size": 3092042848,
+          "mtime_ns": 1792990303019922000,
+          "ctime_ns": 1792990303019922000,
+          "mode": 33152
+        },
+        "preprocessor_config.json": {
+          "ino": 5348026257800092,
+          "size": 341,
+          "mtime_ns": 1792990303684607000,
+          "ctime_ns": 1792990303684607000,
+          "mode": 33152
+        },
+        "processor_config.json": {
+          "ino": 5348026257800066,
+          "size": 437,
+          "mtime_ns": 1792990303649540000,
+          "ctime_ns": 1792990303649540000,
+          "mode": 33152
+        },
+        "tokenizer.json": {
+          "ino": 5348026257799991,
+          "size": 11422650,
+          "mtime_ns": 1792990303555758000,
+          "ctime_ns": 1792990303555758000,
+          "mode": 33152
+        },
+        "tokenizer_config.json": {
+          "ino": 5348026257799904,
+          "size": 754,
+          "mtime_ns": 1792990303402018000,
+          "ctime_ns": 1792990303402018000,
+          "mode": 33152
+        }
+      }
+    },
+    "2500": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist-mix/0.6b/s42/cosine/checkpoint-2500",
+      "marker": {
+        "global_step": 2500,
+        "world_size": 4
+      },
+      "marker_sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4",
+      "config_sha256": "5b8d6a7b1e94a95c4c0ded95616f2055d6419152260dbed532c1a49186d802e5",
+      "files": {
+        "chat_template.jinja": {
+          "ino": 5348026258231324,
+          "size": 4168,
+          "mtime_ns": 1792991102073180000,
+          "ctime_ns": 1792991102073180000,
+          "mode": 33152
+        },
+        "checkpoint_complete.json": {
+          "ino": 5348026258236219,
+          "size": 38,
+          "mtime_ns": 1792991113244170000,
+          "ctime_ns": 1792991113264307526,
+          "mode": 33152
+        },
+        "config.json": {
+          "ino": 5348026258227777,
+          "size": 16590,
+          "mtime_ns": 1792991094079221000,
+          "ctime_ns": 1792991094079221000,
+          "mode": 33152
+        },
+        "generation_config.json": {
+          "ino": 5348026258227809,
+          "size": 214,
+          "mtime_ns": 1792991094124410000,
+          "ctime_ns": 1792991094124410000,
+          "mode": 33152
+        },
+        "model.safetensors": {
+          "ino": 5348026258228688,
+          "size": 3092042848,
+          "mtime_ns": 1792991101843733000,
+          "ctime_ns": 1792991101843733000,
+          "mode": 33152
+        },
+        "preprocessor_config.json": {
+          "ino": 5348026258231469,
+          "size": 341,
+          "mtime_ns": 1792991102382468000,
+          "ctime_ns": 1792991102382468000,
+          "mode": 33152
+        },
+        "processor_config.json": {
+          "ino": 5348026258231440,
+          "size": 437,
+          "mtime_ns": 1792991102323887000,
+          "ctime_ns": 1792991102323887000,
+          "mode": 33152
+        },
+        "tokenizer.json": {
+          "ino": 5348026258231398,
+          "size": 11422650,
+          "mtime_ns": 1792991102250609000,
+          "ctime_ns": 1792991102250609000,
+          "mode": 33152
+        },
+        "tokenizer_config.json": {
+          "ino": 5348026258231338,
+          "size": 754,
+          "mtime_ns": 1792991102100921000,
+          "ctime_ns": 1792991102100921000,
+          "mode": 33152
+        }
+      }
+    },
+    "5000": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist-mix/0.6b/s42/cosine/checkpoint-5000",
+      "marker": {
+        "global_step": 5000,
+        "world_size": 4
+      },
+      "marker_sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0",
+      "config_sha256": "5b8d6a7b1e94a95c4c0ded95616f2055d6419152260dbed532c1a49186d802e5",
+      "files": {
+        "chat_template.jinja": {
+          "ino": 5348026258712866,
+          "size": 4168,
+          "mtime_ns": 1792992382343984000,
+          "ctime_ns": 1792992382343984000,
+          "mode": 33152
+        },
+        "checkpoint_complete.json": {
+          "ino": 5348026258717853,
+          "size": 38,
+          "mtime_ns": 1792992393927028000,
+          "ctime_ns": 1792992393948855399,
+          "mode": 33152
+        },
+        "config.json": {
+          "ino": 5348026258709031,
+          "size": 16590,
+          "mtime_ns": 1792992373661333000,
+          "ctime_ns": 1792992373661333000,
+          "mode": 33152
+        },
+        "generation_config.json": {
+          "ino": 5348026258709056,
+          "size": 214,
+          "mtime_ns": 1792992373707104000,
+          "ctime_ns": 1792992373707104000,
+          "mode": 33152
+        },
+        "model.safetensors": {
+          "ino": 5348026258709832,
+          "size": 3092042848,
+          "mtime_ns": 1792992382067351000,
+          "ctime_ns": 1792992382067351000,
+          "mode": 33152
+        },
+        "preprocessor_config.json": {
+          "ino": 5348026258713039,
+          "size": 341,
+          "mtime_ns": 1792992382703331000,
+          "ctime_ns": 1792992382703331000,
+          "mode": 33152
+        },
+        "processor_config.json": {
+          "ino": 5348026258713020,
+          "size": 437,
+          "mtime_ns": 1792992382667064000,
+          "ctime_ns": 1792992382667064000,
+          "mode": 33152
+        },
+        "tokenizer.json": {
+          "ino": 5348026258712976,
+          "size": 11422650,
+          "mtime_ns": 1792992382587095000,
+          "ctime_ns": 1792992382587095000,
+          "mode": 33152
+        },
+        "tokenizer_config.json": {
+          "ino": 5348026258712914,
+          "size": 754,
+          "mtime_ns": 1792992382441040000,
+          "ctime_ns": 1792992382441040000,
+          "mode": 33152
+        }
+      }
+    },
+    "10000": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist-mix/0.6b/s42/cosine/checkpoint-10000",
+      "marker": {
+        "global_step": 10000,
+        "world_size": 4
+      },
+      "marker_sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517",
+      "config_sha256": "5b8d6a7b1e94a95c4c0ded95616f2055d6419152260dbed532c1a49186d802e5",
+      "files": {
+        "chat_template.jinja": {
+          "ino": 5348026259802217,
+          "size": 4168,
+          "mtime_ns": 1792994945922433000,
+          "ctime_ns": 1792994945922433000,
+          "mode": 33152
+        },
+        "checkpoint_complete.json": {
+          "ino": 5348026259808545,
+          "size": 39,
+          "mtime_ns": 1792994960656502000,
+          "ctime_ns": 1792994960675516877,
+          "mode": 33152
+        },
+        "config.json": {
+          "ino": 5348026259798494,
+          "size": 16590,
+          "mtime_ns": 1792994937254196000,
+          "ctime_ns": 1792994937254196000,
+          "mode": 33152
+        },
+        "generation_config.json": {
+          "ino": 5348026259798520,
+          "size": 214,
+          "mtime_ns": 1792994937301174000,
+          "ctime_ns": 1792994937301174000,
+          "mode": 33152
+        },
+        "model.safetensors": {
+          "ino": 5348026259799321,
+          "size": 3092042848,
+          "mtime_ns": 1792994945427408000,
+          "ctime_ns": 1792994945427408000,
+          "mode": 33152
+        },
+        "preprocessor_config.json": {
+          "ino": 5348026259802442,
+          "size": 341,
+          "mtime_ns": 1792994946436100000,
+          "ctime_ns": 1792994946436100000,
+          "mode": 33152
+        },
+        "processor_config.json": {
+          "ino": 5348026259802427,
+          "size": 437,
+          "mtime_ns": 1792994946401519000,
+          "ctime_ns": 1792994946401519000,
+          "mode": 33152
+        },
+        "tokenizer.json": {
+          "ino": 5348026259802350,
+          "size": 11422650,
+          "mtime_ns": 1792994946254682000,
+          "ctime_ns": 1792994946254682000,
+          "mode": 33152
+        },
+        "tokenizer_config.json": {
+          "ino": 5348026259802289,
+          "size": 754,
+          "mtime_ns": 1792994946097209000,
+          "ctime_ns": 1792994946097209000,
+          "mode": 33152
+        }
+      }
+    },
+    "22667": {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist-mix/0.6b/s42/cosine/checkpoint-22667",
+      "marker": {
+        "global_step": 22667,
+        "world_size": 4
+      },
+      "marker_sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11",
+      "config_sha256": "5b8d6a7b1e94a95c4c0ded95616f2055d6419152260dbed532c1a49186d802e5",
+      "files": {
+        "chat_template.jinja": {
+          "ino": 5348026262533835,
+          "size": 4168,
+          "mtime_ns": 1793001317825507000,
+          "ctime_ns": 1793001317825507000,
+          "mode": 33152
+        },
+        "checkpoint_complete.json": {
+          "ino": 5348026262537954,
+          "size": 39,
+          "mtime_ns": 1793001327696581000,
+          "ctime_ns": 1793001327719200079,
+          "mode": 33152
+        },
+        "config.json": {
+          "ino": 5348026262530293,
+          "size": 16590,
+          "mtime_ns": 1793001309245674000,
+          "ctime_ns": 1793001309245674000,
+          "mode": 33152
+        },
+        "generation_config.json": {
+          "ino": 5348026262530313,
+          "size": 214,
+          "mtime_ns": 1793001309308737000,
+          "ctime_ns": 1793001309308737000,
+          "mode": 33152
+        },
+        "model.safetensors": {
+          "ino": 5348026262531098,
+          "size": 3092042848,
+          "mtime_ns": 1793001317512556000,
+          "ctime_ns": 1793001317512556000,
+          "mode": 33152
+        },
+        "preprocessor_config.json": {
+          "ino": 5348026262533961,
+          "size": 341,
+          "mtime_ns": 1793001318124669000,
+          "ctime_ns": 1793001318124669000,
+          "mode": 33152
+        },
+        "processor_config.json": {
+          "ino": 5348026262533944,
+          "size": 437,
+          "mtime_ns": 1793001318091952000,
+          "ctime_ns": 1793001318091952000,
+          "mode": 33152
+        },
+        "tokenizer.json": {
+          "ino": 5348026262533916,
+          "size": 11422650,
+          "mtime_ns": 1793001318033471000,
+          "ctime_ns": 1793001318033471000,
+          "mode": 33152
+        },
+        "tokenizer_config.json": {
+          "ino": 5348026262533850,
+          "size": 754,
+          "mtime_ns": 1793001317856945000,
+          "ctime_ns": 1793001317856945000,
+          "mode": 33152
+        }
+      }
+    }
+  },
+  "units": [
+    {
+      "step": 22667,
+      "part": "scores",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42"
+    },
+    {
+      "step": 22667,
+      "part": "captions",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42"
+    },
+    {
+      "step": 1000,
+      "part": "milestone",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42-1000"
+    },
+    {
+      "step": 2500,
+      "part": "milestone",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42-2500"
+    },
+    {
+      "step": 5000,
+      "part": "milestone",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42-5000"
+    },
+    {
+      "step": 10000,
+      "part": "milestone",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42-10000"
+    }
+  ]
+}
