@@ -34,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer: All approved training runs finished; prescribed evaluations are submitted and the scientific comparison is pending.
-  meaning: Technical training completion is verified; the primary comparison requires the prescribed evaluations, judge passes and statistical analysis.
+  answer: All approved training runs finished; evaluation is producing outputs, with low-utilization alerts and the scientific comparison still pending.
+  meaning: Training success is verified. Partial evaluation progress is not a completed comparison; sustained low GPU utilization risks platform termination.
   needs_decision:
-  progress: Five of five formal training runs completed. Four one-GPU evaluation jobs now cover all four Stage-2 arms and required milestones. CAPEval judging, checkpoint return and scientific comparisons remain pending.
-  eta: Evaluation submitted; no measured completion estimate yet.
+  progress: Five of five formal trainings completed. At October 27 05:07 UTC, 3 of four final score units passed and entered captions; remaining score units and all milestones/judge/returns remain pending. Two-hour SM averages are 5.1-5.2 percent, with platform low-utilization alerts.
+  eta: No reliable completion estimate; continued low utilization risks platform termination.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -284,3 +284,11 @@ Each job executes final Tier-A scores and full CAPEval captions, then milestones
 [Operational package, 11 CPU submission/integrity fixtures, deployment readback and four one-shot submissions](setup/merlin-a07-eval/README.md). Each job uses 8 CPUs / 128000 MiB and a 12-hour outer safety limit; this is a timeout bound, not a claimed runtime. No new scientific runs, seeds, parameters, low-utilization exception or scheduled monitor was introduced.
 
 Three CAPEval judge passes per arm will run on CPU after validated captions; full statistics and checkpoint return without optimizer remain required. GPU evaluation submission is not evaluation completion, results-ready, or scientific acceptance.
+
+### 2026-10-27 05:07 UTC — Evaluation advancing; low-utilization warning
+
+Merlin reported two-hour mean **SM 5.1–5.2%**, and **GPU utilization 8.5–9.9%**, on all four original evaluation jobs at 13:01–13:03 SGT. The reported policy warns after two hours and terminates after three sustained hours; no exact termination time or actual kill is established.
+
+Final score verification passed for `n-dist`, `n-dist-mix`, `x-dist-mix`; caption files are actively being produced. All four arms have COCO-1000, ReCap-256 and likelihood output files, while the remaining score work has not passed its full gate. Native states were running at 05:03 UTC and the 05:07 public snapshot contains no completion/error receipt. Completed geometry-plus-centroid work took about 70–72 minutes. Sequential image evaluation and mixed CPU/GPU work are potential efficiency limits; no measured NAS, disk or hardware root cause is claimed.
+
+[Warning evidence, raw public verification/timings, and execution-efficiency review](setup/evidence/eval-low-util-20261027T0507Z/README.md). Current jobs, sources and outputs are preserved; no restart, extra allocation, hot edit, scientific change or watchdog exception was performed. Core batching/pipeline changes require review under the frozen-code rule; unchanged authorized work retains its existing authorization. Evaluation, statistical conclusions and scientific acceptance remain incomplete.
