@@ -23,10 +23,10 @@ output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
 gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 93bfdcd175ee385a, arm: n-dist, kind: train}
-  - {id: aded2e55fa790750, arm: x-dist, kind: train}
-  - {id: 7c0dda75acffe878, arm: x-route, kind: train}
-  - {id: ab7a1385a8964581, arm: n-selfdistill, kind: train}
+  - {id: b1c3e3c35fb12411, arm: n-dist, kind: eval}
+  - {id: 70d21001f5725f2f, arm: n-selfdistill, kind: eval}
+  - {id: d727e5226bfaac36, arm: x-dist, kind: eval}
+  - {id: 78f42d09b27bc704, arm: x-route, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the separate-tower model skip most of its second pass over the image with a learned router, and can a native model learn that second pass's benefit by distilling from a weight-shared copy of itself?
-  answer: All four training runs finished; the held-out comparison is not available yet.
-  meaning: Technical training completion is verified; scientific acceptance requires the prescribed evaluations.
+  answer: All approved training runs finished; prescribed evaluations are submitted and the scientific comparison is pending.
+  meaning: Technical training completion is verified; the primary comparison requires the prescribed evaluations, judge passes and statistical analysis.
   needs_decision:
-  progress: Four of four formal runs completed at 22,667 steps, with successful final checkpoint verification. Tier-A, milestone and two-pass evaluations, checkpoint return and scientific comparisons remain pending.
-  eta: Training is finished; no formal evaluation has been submitted yet.
+  progress: Four of four formal training runs completed. Four one-GPU evaluation jobs now cover Tier-A, required milestones and the self-distilled two-pass scores. CAPEval judging, checkpoint return and scientific comparisons remain pending.
+  eta: Evaluation submitted; no measured completion estimate yet.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -297,3 +297,20 @@ The three remaining formal runs completed successfully at the approved `0c06930c
 N-dist's earlier completion was already reported. All four wrapper/child exit codes are zero, final checkpoint markers record world 4 and step 22,667, and the full trainer histories have finite recorded loss and gradient values. Required milestone markers at 1,000/2,500/5,000/10,000 exist for every arm. Full public receipts and independently checked trainer-state SHA values are in [completion evidence](setup/evidence/formal-completions-20261026/index.json). Training losses use different objectives and are not held-out metrics or a scientific comparison. The routed arm's final training keep fraction is zero; the prescribed held-out NLL comparison is still required before applying its decision rule.
 
 All completed training jobs are retired from native polling. Their ids remain in the spec as the completed training inventory until evaluation jobs are registered; this does not mean they are still running. Tier-A, milestones, S two-pass evaluation, checkpoint return and scientific acceptance remain pending. This update submits no evaluation or follow-on experiment and changes no scientific parameter.
+
+### 2026-10-27: all training complete; prescribed evaluation submitted
+
+All completed training jobs are retired from native polling. The owner already authorized continuing through evaluation without another prompt; firstmate reiterated that instruction on October 26. The original scientific commit, eight arm-specific training outcomes across the two PRs, seeds and evaluation contracts are unchanged.
+
+| Arm | Evaluation job | Submitted UTC | GPU |
+| --- | --- | --- | --- |
+| n-dist | `b1c3e3c35fb12411` | 2026-10-27T02:34:36.004214+00:00 | 1 H100 |
+| n-selfdistill | `70d21001f5725f2f` | 2026-10-27T02:34:50.502195+00:00 | 1 H100 |
+| x-dist | `d727e5226bfaac36` | 2026-10-27T02:35:07.815191+00:00 | 1 H100 |
+| x-route | `78f42d09b27bc704` | 2026-10-27T02:35:21.964675+00:00 | 1 H100 |
+
+Each job executes final Tier-A scores and full CAPEval captions, then milestones 1,000 / 2,500 / 5,000 / 10,000 through the original approved launchers. The self-distilled arm additionally scores two-pass COCO-1000 at all five checkpoints. Inputs bind successful training receipts, complete checkpoints and strict source identities. Workers compute full weight SHA256, verify unchanged inputs and validate full output coverage, exact checkpoint, MATH backend and inference path. All jobs read the SHA-verified persistent shared inputs directly, with zero corpus copying on GPU allocations. The existing local runtime lock, source/runtime pins and hardware guards remain intact.
+
+[Operational package, 11 CPU submission/integrity fixtures, deployment readback and four one-shot submissions](setup/merlin-a05-eval/README.md). Each job uses 8 CPUs / 128000 MiB and a 12-hour outer safety limit; this is a timeout bound, not a claimed runtime. No new scientific runs, seeds, parameters, low-utilization exception or scheduled monitor was introduced.
+
+Three CAPEval judge passes per arm will run on CPU after validated captions; full statistics and checkpoint return without optimizer remain required. GPU evaluation submission is not evaluation completion, results-ready, or scientific acceptance.

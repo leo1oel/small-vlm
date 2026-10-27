@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-27T02:35:21.964675+00:00",
+  "job_id": "78f42d09b27bc704",
+  "cli_exit_code": 0,
+  "config_sha256": "4488f74a7b7dad4e8394ec357939dae35d50104ee3d55dc92e2a74cc0cea7717",
+  "manifest_sha256": "6343d8e588942fac4f91a64f8cc0085a0af94aa64c9861fda418899cb60bc971",
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "kind": "eval",
+  "gpus": 1,
+  "cpus": 8
+}

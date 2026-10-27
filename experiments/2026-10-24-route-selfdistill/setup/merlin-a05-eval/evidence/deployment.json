@@ -1,0 +1,98 @@
+{
+  "pr": 82,
+  "at": "2026-10-27T02:33:23.401283+00:00",
+  "status": "passed",
+  "files": {
+    "worker.py": {
+      "bytes": 10462,
+      "sha256": "575d630eb4f75a33aea542734b1cce6c81b89cd6322a77cf831177823a40f22f"
+    },
+    "submit.py": {
+      "bytes": 2674,
+      "sha256": "f2c07b6d6ee1ef3e4d808f5b923f0c2a9b2efcca7bb419cb6c52ba4c57c6b4ef"
+    },
+    "all-inputs.json.gz": {
+      "bytes": 833118,
+      "sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691"
+    },
+    "shared_cache.py": {
+      "bytes": 6262,
+      "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+    },
+    "manifest-storage.json": {
+      "bytes": 251,
+      "sha256": "9fd4afde676bb8926f5214218c41a94deab18e54407756c0aace48df13a83ac5"
+    },
+    "runtime_stage.py": {
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    "README.md": {
+      "bytes": 1403,
+      "sha256": "d705de8693c3a0f9929d1db41edee27175c8ab52d810079dd77756e891fb38f9"
+    },
+    "local-validation.json": {
+      "bytes": 627,
+      "sha256": "e5a6ff5f30cab95ab69c05f5b8fc9e1834235d74b80c5abdb59a1f043968e6a1"
+    },
+    "test_eval_adapter.py": {
+      "bytes": 5297,
+      "sha256": "8f7e03671a5525b0570297a3b796ce55d97cec4b078f2b66a43af23dc9beedfa"
+    },
+    "hardware.py": {
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    "eval_ops.py": {
+      "bytes": 7335,
+      "sha256": "6dcf9ed8fe78fbffc9cc74dad6de76f749256571f3156de772247281dd9fb973"
+    },
+    "ranged_copy.py": {
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    "evidence/training-inputs.json": {
+      "bytes": 62115,
+      "sha256": "e37374b1d28339bcdcb65947fbf5aafe194d1b324d28fba58774d7cb001ed7dd"
+    },
+    "configs/eval-x-route-a05.json": {
+      "bytes": 14437,
+      "sha256": "4488f74a7b7dad4e8394ec357939dae35d50104ee3d55dc92e2a74cc0cea7717"
+    },
+    "configs/eval-x-dist-a05.json": {
+      "bytes": 14421,
+      "sha256": "694170cf4cedb0fb63a8dd9395167d8bfba3e8923a2731e21b1e99d72691cb92"
+    },
+    "configs/eval-n-dist-a05.json": {
+      "bytes": 15506,
+      "sha256": "555efc7f2660219e867a0c52821803d6885a79aa8165a675c8b50d80f1af9fc2"
+    },
+    "configs/eval-n-selfdistill-a05.json": {
+      "bytes": 16727,
+      "sha256": "1cfb380833857fbd091d00ca68f562208c524f49c54ec7b55014a97fb99f87e8"
+    },
+    "manifests/eval-n-dist-a05.yaml": {
+      "bytes": 2132,
+      "sha256": "bccaa1a8d9b8dc1092fbb0bcdfd49ba9d7c72f867927d9c2700a55ce836216b5"
+    },
+    "manifests/eval-x-route-a05.yaml": {
+      "bytes": 2135,
+      "sha256": "6343d8e588942fac4f91a64f8cc0085a0af94aa64c9861fda418899cb60bc971"
+    },
+    "manifests/eval-x-dist-a05.yaml": {
+      "bytes": 2132,
+      "sha256": "5e695386ef2f764e12d3346e055b23ccf9d62bd4c8d93cc22a5c9447102a92d8"
+    },
+    "manifests/eval-n-selfdistill-a05.yaml": {
+      "bytes": 2153,
+      "sha256": "6c0b21542a7ef6f1b93f15e720e51b513280188a578e58917b676a551ad3c628"
+    },
+    "all-inputs.json": {
+      "bytes": 5609421,
+      "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+    }
+  },
+  "remote_cpu_tests": 11,
+  "launch_gates": 4,
+  "jobs_submitted": 0
+}
