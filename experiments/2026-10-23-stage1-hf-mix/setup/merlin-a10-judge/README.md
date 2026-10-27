@@ -1,0 +1,5 @@
+# Gated CPU judge jobs
+
+One new CPU job per arm runs the approved three CAPEval passes sequentially (300 images / 14965 checklist items each, original workers=8 and max_completion_tokens=8192). No GPU. Original official code commit, prompts, model/deployment selection, retry protocol and frozen scientific checkout are unchanged. Runtime and the exact official judge code/data/images are verified on worker-local disk. Secrets are resolved by the approved 1Password loader in memory, never by this adapter.
+
+Templates are NOT runnable submissions: a passed 300-caption gate and completion must first exist. The finite batch fills only their exact SHA256 and caption SHA into a fresh config, then validates and submits once. Existing control/output or uncertain submission stops. The batch permits at most two concurrent CPU judge jobs. No automatic recovery or extra passes. Public pass gates verify complete exact coverage, original captions/protocol and zero failed images; statistics and checkpoint returns remain required after these jobs.

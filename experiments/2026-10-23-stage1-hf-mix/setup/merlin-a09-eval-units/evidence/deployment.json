@@ -1,0 +1,362 @@
+{
+  "at": "2026-10-27T07:15:45.480302+00:00",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a09-eval-units",
+  "status": "verified",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2691,
+      "sha256": "81ef27bc6f3d1179124dce9388aa59a139e05058ee0514dd7603ee95ca54bcc2"
+    },
+    {
+      "name": "authorization.json",
+      "bytes": 711,
+      "sha256": "b03fcdc21ac70e14e3432afd27f0b1da5985b59e01174858110f6c0971f6f455"
+    },
+    {
+      "name": "benchmark-manifest.json",
+      "bytes": 5027386,
+      "sha256": "0ded4add42726b5eac338493addd8968aa9ca42d5043a19c6237c4d45b8cf751"
+    },
+    {
+      "name": "cache_cli.py",
+      "bytes": 596,
+      "sha256": "10515d5347d531149e8bd00a66a8112eb6d66986101b877977248d0de48f5f47"
+    },
+    {
+      "name": "caption_child.py",
+      "bytes": 2710,
+      "sha256": "3197b89d5d59ab50b224f95bf0e8e7fcde1edcd7ddd9cfd441b5fbec8fee9e45"
+    },
+    {
+      "name": "checkpoint-identities/n-dist-1000.json",
+      "bytes": 2067,
+      "sha256": "913d22fe72836d0b08161bb5c4d6144689e84d54ddace68357ab845d1c036717"
+    },
+    {
+      "name": "checkpoint-identities/n-dist-10000.json",
+      "bytes": 2069,
+      "sha256": "1c71aeffe6dd4a0261d89ca87a3c88e2890f523694d3ae7a44200f6f5e686b30"
+    },
+    {
+      "name": "checkpoint-identities/n-dist-2500.json",
+      "bytes": 2067,
+      "sha256": "fb94a89f129d68fe1b5879f3a44bcbf428dda2b9d25f1aa61d46cab2cd3a6657"
+    },
+    {
+      "name": "checkpoint-identities/n-dist-5000.json",
+      "bytes": 2067,
+      "sha256": "45fa272e64506169dbca40afdf721021e28da42c17a904c8877dab3d35aba1da"
+    },
+    {
+      "name": "checkpoint-identities/n-dist-mix-1000.json",
+      "bytes": 2071,
+      "sha256": "8e9c36c3272ef3512f9a2ffb5565abe23b1342bc1051a436c7c094e0c353c8b4"
+    },
+    {
+      "name": "checkpoint-identities/n-dist-mix-10000.json",
+      "bytes": 2073,
+      "sha256": "b61765a45b3e1bc46ed7b135d453709309728618a23caa971ecffa704cc145cb"
+    },
+    {
+      "name": "checkpoint-identities/n-dist-mix-2500.json",
+      "bytes": 2071,
+      "sha256": "f4e0fdf1f4c8bbc9f674c38c6d1df176e2c4915c9e27e77120ed8244745ebba6"
+    },
+    {
+      "name": "checkpoint-identities/n-dist-mix-5000.json",
+      "bytes": 2071,
+      "sha256": "5f2b8b1fc91ddff14cefddcde032ed9978c8f93ca299edf2be6ef31bf781923e"
+    },
+    {
+      "name": "checkpoint-identities/x-dist-1000.json",
+      "bytes": 1878,
+      "sha256": "0526dbabe50b4fb9a15d400d4591bc82655e1adafb9c043fca8c67390ae8b91e"
+    },
+    {
+      "name": "checkpoint-identities/x-dist-10000.json",
+      "bytes": 1880,
+      "sha256": "0b3d649698d67d011fe03be8f1f3371dfc572d1675203de42ce70bd5de3c1ed4"
+    },
+    {
+      "name": "checkpoint-identities/x-dist-2500.json",
+      "bytes": 1878,
+      "sha256": "7dac3aeb99e7eabbbeb958027a1a15eaefc4b53c2c8eb3a280273fdb190697af"
+    },
+    {
+      "name": "checkpoint-identities/x-dist-5000.json",
+      "bytes": 1878,
+      "sha256": "f912a0feaa3e3f3b0d359edb1917fa016350bafc1d96f294db15e168df42c7f0"
+    },
+    {
+      "name": "checkpoint-identities/x-dist-mix-1000.json",
+      "bytes": 1882,
+      "sha256": "efb45eaa7c0cbd98c953ddf61e0cec49ba4371eda72e0f16e88234dc8f54e14b"
+    },
+    {
+      "name": "checkpoint-identities/x-dist-mix-10000.json",
+      "bytes": 1884,
+      "sha256": "68917a97ca986d912df7ffd590e9db2e9a90207b5b87bfa8b234dbfc71e57b56"
+    },
+    {
+      "name": "checkpoint-identities/x-dist-mix-2500.json",
+      "bytes": 1882,
+      "sha256": "c77a207d7409d74dc0b3c194823a872241c346d73dac657034f3a5ee865650ba"
+    },
+    {
+      "name": "checkpoint-identities/x-dist-mix-5000.json",
+      "bytes": 1882,
+      "sha256": "a88e0c6b3516df471f6d8136456285886f8f3418852f44687e29be183d0e57b1"
+    },
+    {
+      "name": "checkpoint_cache.py",
+      "bytes": 3577,
+      "sha256": "0c475351acc335d1441605575b7494dee6bbd98f8ad4df81552413a05e2fa8c0"
+    },
+    {
+      "name": "configs/unit-n-dist-1000-a09.json",
+      "bytes": 9145,
+      "sha256": "3778eadb8b3aa93019939b2bd717cc41be916a12a41cebe1706179f86ab0f554"
+    },
+    {
+      "name": "configs/unit-n-dist-10000-a09.json",
+      "bytes": 9157,
+      "sha256": "3e3fdbb52f4d281237f3f3efb4ebea938c1be2411a0e045bdd59daa9e3f934fa"
+    },
+    {
+      "name": "configs/unit-n-dist-2500-a09.json",
+      "bytes": 9145,
+      "sha256": "b25ed898d75b56ea4b0e2e4c69442eddd64bba72faee03a958fe370f0dca9430"
+    },
+    {
+      "name": "configs/unit-n-dist-5000-a09.json",
+      "bytes": 9145,
+      "sha256": "3d0c655951f5ab36f6e8f85b2cb777f18c3edae9c8aed0a53756b8aa22ac0dec"
+    },
+    {
+      "name": "configs/unit-n-dist-mix-1000-a09.json",
+      "bytes": 9193,
+      "sha256": "bb316faf7015a0bfdb589210b2948891dfd2b1445fa9a28a964086ec02661dff"
+    },
+    {
+      "name": "configs/unit-n-dist-mix-10000-a09.json",
+      "bytes": 9205,
+      "sha256": "50d5235438ca466d09120126b0ed9eaf39a51597496c5b29a37b9a67ae2a0f6c"
+    },
+    {
+      "name": "configs/unit-n-dist-mix-2500-a09.json",
+      "bytes": 9193,
+      "sha256": "3429d294e4dd5bffda30ff7f4035222cae1a6590f256e5b814ce4993d6b4d768"
+    },
+    {
+      "name": "configs/unit-n-dist-mix-5000-a09.json",
+      "bytes": 9193,
+      "sha256": "db0072dd3bb6a11df3cbf019df9a3a14fd31b0b658f698563a9fbdae8cf010b2"
+    },
+    {
+      "name": "configs/unit-x-dist-1000-a09.json",
+      "bytes": 8725,
+      "sha256": "a23fe62ab8dcc0b352325a80dd61dbe8a90b4b6927d19e40d3b9947fdc596830"
+    },
+    {
+      "name": "configs/unit-x-dist-10000-a09.json",
+      "bytes": 8737,
+      "sha256": "ae1a9262c542917b61c950f6ba459ef76a8694792f38cf3df719bdf060ba6bce"
+    },
+    {
+      "name": "configs/unit-x-dist-2500-a09.json",
+      "bytes": 8725,
+      "sha256": "5d995c239862930cb3e55364759e30f93b986e84ca1b50476531d802297566d6"
+    },
+    {
+      "name": "configs/unit-x-dist-5000-a09.json",
+      "bytes": 8725,
+      "sha256": "288175d5b7b040e3bcde301dd9e5c5a3646b3cc29816d8a5ef25e911ff4cb5d1"
+    },
+    {
+      "name": "configs/unit-x-dist-mix-1000-a09.json",
+      "bytes": 8773,
+      "sha256": "8bd3e5d44c98218886f40fcf8c05f7a7be11d5fb7ea4141ef6f88ae949aaca77"
+    },
+    {
+      "name": "configs/unit-x-dist-mix-10000-a09.json",
+      "bytes": 8785,
+      "sha256": "ab3bcd8cd407d22bbf72654e1f111d2ee3722d5a70ac4b751038a3826556eb70"
+    },
+    {
+      "name": "configs/unit-x-dist-mix-2500-a09.json",
+      "bytes": 8773,
+      "sha256": "fc5ff95c96613b5bb590cf2185b61999ce1d3ebf581e114372092717fc23c86d"
+    },
+    {
+      "name": "configs/unit-x-dist-mix-5000-a09.json",
+      "bytes": 8773,
+      "sha256": "85e5b25673a5ec83ac70f83293fff7af9f0b437552e9476053dcfd9965a3d7cd"
+    },
+    {
+      "name": "cpu-fixtures.txt",
+      "bytes": 1809,
+      "sha256": "f6ffab2068b06e2a41cbd307ce0c13c5cb8ca08c73a6b944e5067b5a43f6101d"
+    },
+    {
+      "name": "eval_ops.py",
+      "bytes": 7335,
+      "sha256": "6dcf9ed8fe78fbffc9cc74dad6de76f749256571f3156de772247281dd9fb973"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input-manifest.json",
+      "bytes": 126923,
+      "sha256": "a2f7f1cf716c5fc9fe6a847968544a2d1d8df57b866af3415baceecbf579fc47"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6241,
+      "sha256": "4f49a855c17ecfe8f816ff3456cd63821cbda3e76bf4824d394ae5c383e8c737"
+    },
+    {
+      "name": "manifests/unit-n-dist-1000-a09.yaml",
+      "bytes": 2142,
+      "sha256": "858450551b44c1e76c92ac69a2d1af3153f4d871944ff398ccb3d8ccd4ac137b"
+    },
+    {
+      "name": "manifests/unit-n-dist-10000-a09.yaml",
+      "bytes": 2145,
+      "sha256": "edc3d9d9f2c927a2deb891b859e0d33695d97450828fffa45f54ef70488f8c45"
+    },
+    {
+      "name": "manifests/unit-n-dist-2500-a09.yaml",
+      "bytes": 2142,
+      "sha256": "c34ff751f60bb83e69c31b2a2bc1f6075f8b3df314d312fe5f723f4114de29c7"
+    },
+    {
+      "name": "manifests/unit-n-dist-5000-a09.yaml",
+      "bytes": 2142,
+      "sha256": "cd89b722c1cc6077977627231a8982631ea775b115f527b2a5b864d60db41de1"
+    },
+    {
+      "name": "manifests/unit-n-dist-mix-1000-a09.yaml",
+      "bytes": 2154,
+      "sha256": "c566df3600cbc646dc7e962cf487d5b6d954127faeab678f2f9a66c41fa7d353"
+    },
+    {
+      "name": "manifests/unit-n-dist-mix-10000-a09.yaml",
+      "bytes": 2157,
+      "sha256": "edeeb5d9957c6ec7d07be6c7ec12ad1af72518c50a624d9041fd3dc5234dabfd"
+    },
+    {
+      "name": "manifests/unit-n-dist-mix-2500-a09.yaml",
+      "bytes": 2154,
+      "sha256": "fd37a96e33d9c7dadc4b99ad9c23c6897906f1651a2838cf9e626aa1a8336e1c"
+    },
+    {
+      "name": "manifests/unit-n-dist-mix-5000-a09.yaml",
+      "bytes": 2154,
+      "sha256": "0dd59a23f6841284cc92edb8065ebdbe8d6ea2b4ffca11e9de3ad6a89f70ffd4"
+    },
+    {
+      "name": "manifests/unit-x-dist-1000-a09.yaml",
+      "bytes": 2142,
+      "sha256": "92a7545197f70764c776c5637ac49d67233f1af513b41b615448fc9a264c7743"
+    },
+    {
+      "name": "manifests/unit-x-dist-10000-a09.yaml",
+      "bytes": 2145,
+      "sha256": "b6b343458ac30dea9ed3ba522f87acec86fd1aa30679743069f0b1604deda30c"
+    },
+    {
+      "name": "manifests/unit-x-dist-2500-a09.yaml",
+      "bytes": 2142,
+      "sha256": "0ecdf6cf6489cf4286a9ed9c623a32f008c25c079de562e115bcab23591cf810"
+    },
+    {
+      "name": "manifests/unit-x-dist-5000-a09.yaml",
+      "bytes": 2142,
+      "sha256": "8fc671c0ac5af308e4c7aac4ad4b8697cfbcfca6f83eaf3d61ab656bb273c543"
+    },
+    {
+      "name": "manifests/unit-x-dist-mix-1000-a09.yaml",
+      "bytes": 2154,
+      "sha256": "63f83d7131f50ff86b2e21199b28badff5298937c2a5eff911b6e554ecec056e"
+    },
+    {
+      "name": "manifests/unit-x-dist-mix-10000-a09.yaml",
+      "bytes": 2157,
+      "sha256": "938fd9287e472820f674b7a18d14c06af1ae377ea8345c0957c0f0d459bcf247"
+    },
+    {
+      "name": "manifests/unit-x-dist-mix-2500-a09.yaml",
+      "bytes": 2154,
+      "sha256": "9571817260c0d10008cfe58553bcf7bad42b4f2df5d17caf1a1e3fe3c154ca9f"
+    },
+    {
+      "name": "manifests/unit-x-dist-mix-5000-a09.yaml",
+      "bytes": 2154,
+      "sha256": "ff41fa2f43975828fe334bc7ec41a8d1d9ecd7f4b242f6e30d73be2b2ee32e83"
+    },
+    {
+      "name": "native-terminal.json",
+      "bytes": 6013,
+      "sha256": "5dc41759731f5cc858655d217d66c495b87aaf682350e25c13298a6a4995dc8b"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "shard_ops.py",
+      "bytes": 3447,
+      "sha256": "e69d810205b34333c168c56d72d42e62909f7f3bb00685915e3177a94d6442a9"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 3252,
+      "sha256": "0dd3953cbee81043d4990661b14468d1e9c1a74a3b70889942b7216c58e56a21"
+    },
+    {
+      "name": "telemetry.py",
+      "bytes": 1769,
+      "sha256": "3e36a3052397b0f507f62c746c4abd07a43ff12a1b6755a018a6763963fbd95f"
+    },
+    {
+      "name": "test_checkpoint_cache.py",
+      "bytes": 3011,
+      "sha256": "3ef0113f44068685aa4bb685282c8eb651314e67e66358e94991d60f8dbb300e"
+    },
+    {
+      "name": "test_submit.py",
+      "bytes": 3199,
+      "sha256": "0d96f4a4b609c7fd3ade0300bcb4175d8151a1f4ab6a4da5a9ebcd0e56fabb93"
+    },
+    {
+      "name": "test_unit_child.py",
+      "bytes": 1782,
+      "sha256": "fdefa6b94d85f3b1757a7b986491df37d87b8bbd8401665c60be9f2c680dabfa"
+    },
+    {
+      "name": "unit_child.py",
+      "bytes": 2944,
+      "sha256": "b0a67f20b0ac0164a31047564993db4daf76b4262e428f4dd8f297ed201550d4"
+    },
+    {
+      "name": "unit_ops.py",
+      "bytes": 1806,
+      "sha256": "0ffe9fa1a271fb075966349090a2f1ddc9132d96bb7563aec715ae2a1c4c74a4"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 12530,
+      "sha256": "a3bc46f48a1ff324601c5ae9f3535a11c2db1359fd2a80f96acc743adfa1deb1"
+    }
+  ]
+}
