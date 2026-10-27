@@ -23,10 +23,9 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 7fa560d222c0be92, arm: n-dist, kind: eval-captions, state: queued}
-  - {id: 2471efa95bcd543c, arm: n-dist-mix, kind: eval-captions, state: queued}
-  - {id: 48d1f391031b48e1, arm: x-dist, kind: eval-captions, state: queued}
-  - {id: b82eee665e0a34b1, arm: x-dist-mix, kind: eval-captions, state: queued}
+  - {id: 2471efa95bcd543c, arm: n-dist-mix, kind: eval-captions, state: running}
+  - {id: 48d1f391031b48e1, arm: x-dist, kind: eval-captions, state: running}
+  - {id: b82eee665e0a34b1, arm: x-dist-mix, kind: eval-captions, state: running}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -37,7 +36,7 @@ tldr:
   answer: All approved training finished. Sharded recovery of the remaining evaluation is submitted; the scientific comparison remains incomplete.
   meaning: Completed numerical scores and captions are preserved. Recovery retains the approved scientific protocol; the new execution layout still needs worker validation.
   needs_decision:
-  progress: 5 of 5 formal trainings completed; all four final score units passed. Four finite caption recovery jobs are running (October 27 07:35 UTC); two had entered caption computation. The remaining 16 checkpoint measurements and three CPU judge passes per arm are packaged in a fixed continuation queue with a shared eight-GPU cap. Statistics and returns remain pending.
+  progress: 5 of 5 trainings and all four final score units completed. One of four caption recovery jobs passed the full 300-image gate; three remain running at October 27 07:51 UTC. The fixed queue covers all remaining checkpoint measures and CPU judges under the shared eight-GPU cap. Statistics and returns remain pending.
   eta: Caption computation is progressing; end-to-end evaluation ETA awaits the first complete shard and checkpoint unit.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
@@ -327,3 +326,9 @@ Prepared and SHA-verified deployment of 16 finite one-GPU checkpoint jobs in [th
 The owner authorized finite evaluation shards and disabled the recurring Merlin monitor. The remaining work is now executable in a single closed [batch package](setup/finite-eval-batch-20261027/README.md): 33 one-GPU checkpoint jobs across both PRs (32 milestones plus five S two-pass measurements), and eight caption-gated CPU jobs, each with the original three judge passes. The queue adopts the existing eight caption jobs; it cannot discover other experiments or exceed eight queued/running/unknown GPU allocations, and limits CPU judges to two. It checks fresh PR heads/comments/reviews/approval before each submission, retires native terminal jobs, and stops new dispatch on failure, uncertain submission, changed PR instructions, STOP or its 48-hour deadline. No automatic retry, recurring automation, scientific change or artificial GPU load.
 
 Nine queue CPU fixtures, seven judge fixtures, the prior 18 checkpoint fixtures and remote source/config/resource validation passed without scheduler or judge API calls. All templates/configs/manifests were transferred with full bytes/SHA readback. The batch is prepared at this commit; its exclusive local `evidence/batch-start.json`, `latest.json` and per-task submission receipts distinguish activation from actual downstream submissions. Existing frozen GPU jobs are unchanged. At 07:35 UTC three of eight workers had entered caption computation; DCGM SM samples were unavailable, so GPU-Util readings do not establish SMA recovery. Statistical analysis, checkpoint returns and captain acceptance remain required.
+
+### 2026-10-27 — first caption recovery passed; continuation lock validated
+
+N-dist recovery `7fa560d222c0be92` completed successfully: exactly 300 captions, four saved-output equivalence anchors, retained captions preserved, all output byte/SHA gates passed. Native terminal state is recorded, its GPU slot released and native polling retired. The other three caption jobs were running at 07:51 UTC. [Completion and output gates](setup/finite-eval-batch-b02-20261027/evidence/completed-caption-gates.json).
+
+The first finite queue process stopped before any downstream submission because this NAS rejects blocking flock (errno 38). The corrected [B02 continuation](setup/finite-eval-batch-b02-20261027/README.md) uses the nonblocking lock already used by all one-shot submitters. Ten CPU fixtures and an actual NAS nonblocking lock plus terminal-slot-release transaction passed. Original failed process/state receipts remain preserved; B02 adopts terminal evidence without querying or resubmitting completed jobs. It will be activated once after this status commit; exclusive launch and subsequent submission receipts live under its evidence directory. This is operational recovery only; scientific worker packages are unchanged.

@@ -1,0 +1,253 @@
+{
+  "at": "2026-10-27T07:47:06.111605+00:00",
+  "auto_retry": false,
+  "cpu_judge_cap": 2,
+  "deadline_seconds": 172800,
+  "dependent_cpu_judges": 8,
+  "fixed_task_count": 49,
+  "github": {
+    "80": {
+      "data": {
+        "comments": [
+          {
+            "body": "<!-- linear-linkback -->\n<details>\n<summary><a href=\"https://linear.app/leonardo6/issue/SMA-57/stage-1-on-a-streamed-image-mixture-does-a-more-diverse-distilled\">SMA-57 Stage-1 on a streamed image mixture: does a more diverse distilled prior close the teacher-fidelity gap?</a></summary>\n<p>\n\n\ud83e\udd16 firstmate\n\n**TL;DR**\n\n* **Status:** being planned (no PR yet)\n* **Question:** Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?\n* **Answer:** not yet\n* **Meaning:** known once the results are in\n* **Needs you:** none\n\n| Setup |  |\n| -- | -- |\n| Arms | a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs) |\n| Model | Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything |\n| Data | Stage-1: 25% ImageNet, 25% CC12M web images, 25% Places365 scenes, 12.5% Docmatix PDF pages, 12.5% WebSight screenshots, streamed from Hugging Face, with every Stage-2 and evaluation image removed; captions: encoder-recap as in E1.1 |\n| Steps x batch | Stage-1 12,520 x 1,024 images, as the ImageNet Stage-1; caption runs 22,667 x 64k tokens |\n| LR schedule | Stage-1 3e-4 / 1e-3 cosine with 376 warmup steps; caption runs 2e-5 cosine with 680 |\n| Precision | fp32 masters with bf16 autocast; the Stage-1 teacher under bf16 autocast, like the ImageNet prior's |\n| Seeds | 42 (43 added when a difference lands between one and two seed spreads) |\n| Compute | seed's cluster, 4-GPU slices, about 72 GPU-h plus evaluation |\n\n---\n\nExperiment `2026-10-23-stage1-hf-mix`: At Qwen3-0.6B and matched Stage-1 compute, does distilling Stage-1 on a category-balanced streamed mixture (ImageNet, web, scenes, documents and screens) instead of ImageNet alone lower COCO-1000 caption NLL for X-dist and N-dist?\n\nSpec and record: `experiments/2026-10-23-stage1-hf-mix/README.md` (pushed with the PR)\nPR: not open yet\n</p>\n</details>\n<!-- linear-review-link -->\n<p><a href=\"https://linear.app/leonardo6/review/sma-57-stage-1-on-a-streamed-image-mixture-does-a-more-diverse-526fd7dc9e3e?openGuide=true\">Review in Linear</a></p>\n",
+            "commit_id": null,
+            "id": 6381166988,
+            "state": null,
+            "updated_at": "2026-10-24T06:57:07Z"
+          },
+          {
+            "body": "\ud83e\udd16 firstmate\n\napproved: the captain moved SMA-57 to Approved in Linear (https://linear.app/leonardo6/issue/SMA-57/stage-1-on-a-streamed-image-mixture-does-a-more-diverse-distilled), which approves running this PR's head ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce. `devtools/experiments.py sync` copied that approval here as `exp:approved`; the runner records the head as `commit:` and launches it.",
+            "commit_id": null,
+            "id": 6381694553,
+            "state": null,
+            "updated_at": "2026-10-24T07:55:28Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\nSubmitted the CPU-only exclusion-hash rebuild; Merlin reports it queued. The rebuild must match the spec's pinned SHA exactly. Formal training is not submitted.\n\n**Decision needed:** the existing runner token receives HTTP 403 / `GatedRepo` for the pinned ImageNet training shard. Please enable ImageNet-1k access and gated-read permission for the runner token (share only a secure server file path, never the token). The compute-node stream benchmark and Stage-1 smoke remain pending; `tldr.needs_decision` records this. PR82 proceeds independently.\n\n[Submission, launch configuration and validation evidence](https://github.com/leo1oel/small-vlm/tree/3a8b2b6ea54abfb22cd6caa589f684ddbee6d8c2/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a01)\n",
+            "commit_id": null,
+            "id": 6382488005,
+            "state": null,
+            "updated_at": "2026-10-24T09:21:41Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\nCPU preparation hit its fixed three-hour cache deadline before exclusion hashing. A targeted **CPU-only recovery is submitted**, with an eight-hour cache budget, full SHA verification and the same approved code; original partials are retained.\n\n[Failure evidence](https://github.com/leo1oel/small-vlm/tree/6e0125d324fb2ebd574f2258c074b470da54da3e/experiments/2026-10-23-stage1-hf-mix/setup/evidence/prepare-exclusion-a01-timeout) \u00b7 [Recovery and verified submission](https://github.com/leo1oel/small-vlm/tree/6e0125d324fb2ebd574f2258c074b470da54da3e/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a02-cpu).\n\nNo formal training submitted. ImageNet gated access is still needed; the spec TL;DR is current.\n",
+            "commit_id": null,
+            "id": 6384422117,
+            "state": null,
+            "updated_at": "2026-10-24T12:50:23Z"
+          },
+          {
+            "body": "\ud83e\udd16 firstmate\n**ImageNet access resolved.** The Hugging Face token for the gated `ILSVRC/imagenet-1k` is in 1Password: `op://small-vlm-runners/HF_TOKEN/password` (readable with the runner service-account token). Verified 2026-10-24: a gated ImageNet parquet shard downloads with it. Read it into `HF_TOKEN` at job start from 1Password; never write it to disk or argv. This clears the ImageNet item in `tldr.needs_decision`.",
+            "commit_id": null,
+            "id": 6385161424,
+            "state": null,
+            "updated_at": "2026-10-24T14:05:19Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Exclusion preparation passed:** 7,004,909 hashes, zero undecodable failures, and the exact approved SHA `7a6b794d\u2026c9738`.\n\n**Compute-node Hub benchmark submitted:** `ea3c0ef98ee59446` (0 GPU / 8 CPU, initially queued), at unchanged approved code `ca9812f`. It runs the prescribed five-source and mixture measurements with the pinned ImageNet Hub revision, worker-local caches and fresh in-memory 1Password authentication at job start.\n\nStage-1 smoke waits for measured throughput of at least 157 images/s/rank and the prescribed gpu-bound verdict; otherwise the approved prefetch/cache fallback applies. No smoke or formal training has started.\n\n[Completion, exact SHA, validation and benchmark submission evidence](https://github.com/leo1oel/small-vlm/tree/f2b4ebc20b9f120a0e59601691513e75149195bc/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a03-stream) \u00b7 [Updated spec](https://github.com/leo1oel/small-vlm/blob/f2b4ebc20b9f120a0e59601691513e75149195bc/experiments/2026-10-23-stage1-hf-mix/README.md).\n",
+            "commit_id": null,
+            "id": 6398090098,
+            "state": null,
+            "updated_at": "2026-10-25T13:13:25Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Compute-node streaming benchmark passed:** 220.6 images/s/rank versus the 157 threshold, gpu-bound verdict, and zero source decode failures. The approved pinned Hub sources and exclusion artifact were used.\n\n**Stage-1 smoke submitted:** `6c53957c9d1a436c` (1 H100, initially queued), at approved `ca9812f`. It runs the prescribed four steps with the full 12,520-step schedule and global batch 1,024. Fresh job-start HF authentication remains in memory only.\n\nFormal Stage-1 will be submitted after the original checkpoint, finite-loss/gradient, stream-state and configuration checks pass. No formal Stage-1 training has started. [Benchmark and smoke submission evidence](https://github.com/leo1oel/small-vlm/tree/06a15ce81a85dae712e3129138b6a360b9d7dfb3/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a04-s1).\n",
+            "commit_id": null,
+            "id": 6398753852,
+            "state": null,
+            "updated_at": "2026-10-25T14:16:42Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Stage-1 smoke passed:** four finite loss/gradient steps, complete checkpoint-4 and stream state, full 12,520-step horizon, and exact approved source/mixture/exclusion identity independently verified.\n\n**Three formal jobs submitted once**, each with 4 H100 at unchanged scientific code `ca9812f`:\n- Mixed Stage-1: `a2404d60cdff73ec`, 12,520 steps.\n- N-dist ImageNet baseline: `bb7e549f6d3b828d`, 22,667 steps.\n- X-dist ImageNet baseline: `31ff7ab356692817`, 22,667 steps.\n\nInitial receipt at 14:41 UTC: all three queued. Original seed42, batch, LR/schedule and precision are preserved. The baseline jobs reuse the fully SHA-verified shared corpus without copying it on GPU workers. The two mixed-prior caption runs wait for successful formal Stage-1 and verified checkpoint-12520; no additional ImageNet Stage-1 is run.\n\n[Smoke validation and Stage-1 submission](https://github.com/leo1oel/small-vlm/tree/d90bd82410c0dadf651be0eb41805870d8296c58/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a05-s1-formal) \u00b7 [Stage-2 submissions and gates](https://github.com/leo1oel/small-vlm/tree/d90bd82410c0dadf651be0eb41805870d8296c58/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a06-stage2). Formal results and scientific acceptance remain pending.\n",
+            "commit_id": null,
+            "id": 6399079555,
+            "state": null,
+            "updated_at": "2026-10-25T14:47:33Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Mixed Stage-1 and both ImageNet-prior baselines completed successfully.** Stage-1 reached 12,520 steps; N-dist and X-dist reached 22,667, all with world 4, finite recorded losses/gradients and child/wrapper exit 0 at approved `ca9812f`. Stage-1's exact mixture/exclusion/schedule and 25,040 microbatches per rank passed independent validation; its complete 2.47 GB weight SHA is pinned.\n\n**The two approved mixed-prior runs are now submitted once:** `ee57ad6f4a7f6147` (N-dist mixed, trial303976048) and `86d3e868c5302ceb` (X-dist mixed, trial303976064), each 4 H100, seed42, 22,667 steps and unchanged 64k-token/LR/precision settings. Both were queued at 04:16 UTC on October 26. They reuse the verified shared corpus and bind the exact completed Stage-1; no deployed worker source changed.\n\n[Completion validation](https://github.com/leo1oel/small-vlm/tree/94d8f4d8545eae4bc4738238469a1529b98952bb/experiments/2026-10-23-stage1-hf-mix/setup/evidence/formal-completions-20261026) \u00b7 [Prior SHA, fresh configurations and submission receipts](https://github.com/leo1oel/small-vlm/tree/94d8f4d8545eae4bc4738238469a1529b98952bb/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a06-stage2).\n\nThe earlier three jobs are retired from native polling. Evaluation, checkpoint return and scientific comparison remain pending; no additional arm, seed, ImageNet Stage-1 or timer was added.\n",
+            "commit_id": null,
+            "id": 6408120462,
+            "state": null,
+            "updated_at": "2026-10-26T04:18:12Z"
+          },
+          {
+            "body": "\ud83e\udd16 firstmate\n**Owner's instruction (2026-10-26):** keep going without waiting for prompts between steps. When the two mixed-prior runs finish, evaluate all four Stage-2 runs as the spec prescribes (tier A, milestones, CAPEval with three judge passes, the SMA-55 centroid probe), collect them, then write Results and the tldr answer/meaning on this PR. Report at milestones only; no extra seeds, arms or runs.",
+            "commit_id": null,
+            "id": 6412326106,
+            "state": null,
+            "updated_at": "2026-10-26T09:10:46Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**All five formal training runs completed.** The mixed-prior native/tower pair finished October 26 at 07:56 / 09:07 UTC, both at 22,667 steps, world 4 and child/wrapper exit 0. Complete recorded loss/gradient histories are finite and all required checkpoint markers passed independent validation.\n\n**Prescribed evaluations submitted once:** four jobs, each 1 H100 / 8 CPU. Initial native readback at 02:37 UTC on October 27: all queued.\n- n-dist: `a940c39012312362`\n- n-dist-mix: `afc4320973e58dd9`\n- x-dist: `93ed83bc1ec96802`\n- x-dist-mix: `c73536a48f9e602a`\n\nEach executes original final Tier-A scores/CAPEval captions and four milestones. The original per-layer centroid probe is included. Scientific code remains `ca9812f`; GPU jobs read the verified shared inputs without copying the corpus. All training jobs are retired from native polling.\n\n[Launch configurations, 11 CPU fixtures, deployment checks and submission receipts](https://github.com/leo1oel/small-vlm/tree/3d790800e3ee44b6c9b98a7a392518b02845422d/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a07-eval). Three CPU judge passes per arm, checkpoint return, statistical comparisons and scientific acceptance remain pending. No timer or extra scientific arm/run was added.\n",
+            "commit_id": null,
+            "id": 6432391063,
+            "state": null,
+            "updated_at": "2026-10-27T02:39:44Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Evaluation low-utilization warning (October 27):** all four original jobs received platform alerts at 13:01\u201313:03 SGT. Two-hour mean SM is 5.1\u20135.2%; GPU utilization is 8.5\u20139.9%. The reported rule terminates after three sustained low-utilization hours; no actual kill or exact termination time is established.\n\nAt 05:07 UTC, **3/4 final score units passed full verification** (n-dist, n-dist-mix, x-dist-mix) and are generating captions. All four have COCO/ReCap/likelihood outputs; remaining score work, milestones and judges are incomplete. Completed geometry-plus-centroid calls took about 70\u201372 minutes. Sequential small-batch evaluation and CPU/GPU transfers are efficiency candidates, not a measured root cause.\n\n[Public phases, score gates, timing receipts, alert sources and execution review](https://github.com/leo1oel/small-vlm/tree/ab3bb04d11e4f217cb62dbf7fbcac1df064d7d19/experiments/2026-10-23-stage1-hf-mix/setup/evidence/eval-low-util-20261027T0507Z). Current jobs and outputs are preserved; no restart, extra allocation, hot edit or scientific change. Core batching/pipeline changes need review under the existing frozen-code rule. Training remains complete; scientific acceptance remains pending.\n",
+            "commit_id": null,
+            "id": 6434309243,
+            "state": null,
+            "updated_at": "2026-10-27T05:10:36Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**All four evaluation jobs are now confirmed killed by the platform.** Native receipts at 06:27 UTC on October 27 name three-hour mean SM below 20%; exact kill timestamps are unavailable. They are retired from polling. All approved training remains complete.\n\n**Completed work is preserved:** all four final score units passed fresh artifact size/SHA checks at 06:31 UTC; 619/1200 captions remain valid with the original checkpoint provenance. Milestones, judges, statistics and returns remain pending. Only PR80 n-dist-mix has a failed worker completion; native terminal evidence establishes the other jobs' termination.\n\n[Terminal identity checks, successful score receipts and SHA-verified caption snapshots](https://github.com/leo1oel/small-vlm/tree/450e35ae9c75b14876193c943a78dc3f8a310b27/experiments/2026-10-23-stage1-hf-mix/setup/evidence/eval-killed-20261027T0631Z). The owner subsequently authorized sharded recovery; preparation is underway, with no new job submitted yet. Recovery will retain finished work and the scientific protocol, remain within eight GPUs across both PRs, and use no timer or artificial GPU load.\n",
+            "commit_id": null,
+            "id": 6435528060,
+            "state": null,
+            "updated_at": "2026-10-27T06:40:19Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Finite caption recovery submitted once** (October 27, 07:01\u201307:03 UTC): four jobs, each 1 H100 / 8 CPU; initial native readback at 07:03 UTC was queued for all four. No worker start is claimed.\n\n- n-dist: `7fa560d222c0be92` \u2014 128 missing captions, four disjoint shards on one GPU\n- n-dist-mix: `2471efa95bcd543c` \u2014 130 missing captions, four disjoint shards on one GPU\n- x-dist: `48d1f391031b48e1` \u2014 191 missing captions, four disjoint shards on one GPU\n- x-dist-mix: `b82eee665e0a34b1` \u2014 132 missing captions, four disjoint shards on one GPU\n\nOriginal final score outputs and 619/1200 completed captions are preserved. Each concurrent shard validates one saved caption before missing-only generation and retains the approved checkpoint, greedy/2048/MATH protocol. Local input copies require full SHA checks. Both PRs share a locked eight-GPU reservation cap; jobs finish their fixed work and exit, with no timer, auto-retry or artificial load.\n\n[Configurations, 28 CPU fixtures, deployment, validation and submission receipts](https://github.com/leo1oel/small-vlm/tree/5d157fd745d13c6270709d6ec560f5939c09b0e3/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a08-eval-shards). The remaining 16 checkpoint evaluation units (16 milestones) still require subsequent finite jobs as capacity is released; three CPU judge passes per arm, statistics and checkpoint returns also remain pending. This is the first recovery wave, not evaluation or scientific completion.\n",
+            "commit_id": null,
+            "id": 6435923565,
+            "state": null,
+            "updated_at": "2026-10-27T07:07:35Z"
+          }
+        ],
+        "head": {
+          "head": "25bd01b91784c5c538b86c137059e85a467653aa",
+          "labels": [
+            "exp:approved",
+            "experiment"
+          ],
+          "state": "open"
+        },
+        "reviewcomments": [],
+        "reviews": []
+      },
+      "sha256": "ffa55985ab41d214c7568cc4a8b488a78333b468eb64fe16801fdddb56b5e4e8"
+    },
+    "82": {
+      "data": {
+        "comments": [
+          {
+            "body": "<!-- linear-linkback -->\n<details>\n<summary><a href=\"https://linear.app/leonardo6/issue/SMA-58/routed-x-dist-and-shared-weight-self-distillation-at-06b\">SMA-58 Routed X-dist and shared-weight self-distillation at 0.6B</a></summary>\n<p>\n\n\ud83e\udd16 firstmate\n\n**TL;DR**\n\n* **Status:** being planned (no PR yet)\n* **Question:** The one question this experiment answers, phrased so the result can say yes or no.\n* **Answer:** not yet\n* **Meaning:** known once the results are in\n* **Needs you:** none\n\n---\n\nExperiment `2026-10-24-route-selfdistill`: The one question this experiment answers, phrased so the result can say yes or no.\n\nSpec and record: `experiments/2026-10-24-route-selfdistill/README.md` (pushed with the PR)\nPR: not open yet\n</p>\n</details>\n<!-- linear-review-link -->\n<p><a href=\"https://linear.app/leonardo6/review/sma-58-routed-x-dist-and-shared-weight-self-distillation-at-06b-2aebd541bf76?openGuide=true\">Review in Linear</a></p>\n",
+            "commit_id": null,
+            "id": 6381398895,
+            "state": null,
+            "updated_at": "2026-10-24T07:22:32Z"
+          },
+          {
+            "body": "\ud83e\udd16 firstmate\n\napproved: the captain moved SMA-58 to Approved in Linear (https://linear.app/leonardo6/issue/SMA-58/routed-x-dist-and-shared-weight-self-distillation-at-06b), which approves running this PR's head 0c06930c2717cca10d9494822fbb57f97b1bcb8c. `devtools/experiments.py sync` copied that approval here as `exp:approved`; the runner records the head as `commit:` and launches it.",
+            "commit_id": null,
+            "id": 6381695644,
+            "state": null,
+            "updated_at": "2026-10-24T07:55:36Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\nSubmitted the prescribed **4-H100 smoke** at the approved commit; Merlin reports it queued. It covers both new arms (4 full-horizon steps each), worker preflight, and the three COCO-20 scores.\n\nThe four formal runs have not been submitted; they follow only after the original smoke gates pass. `commit:`, `jobs:` and TL;DR progress are current.\n\n[Submission, launch configuration and validation evidence](https://github.com/leo1oel/small-vlm/tree/fea0f5fc01dfea21d9e6aa970ace44b4d1da38d3/experiments/2026-10-24-route-selfdistill/setup/merlin-a01)\n",
+            "commit_id": null,
+            "id": 6382488401,
+            "state": null,
+            "updated_at": "2026-10-24T09:21:43Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\nLow-utilization alert during input staging; smoke training has not started. At 20:11 SGT, 57.3% was copied. The last ten-minute rate projects copy completion around 21:44, before SHA verification, beyond the adapter\u2019s 20:45 cache deadline. The possible platform kill window is about 21:02\u201321:03; exact enforcement time is unverified.\n\nCurrent free disk could not be measured: the read-only worker SSH probe stopped at host-key verification. The frozen attempt and partials remain intact; no restart, new allocation or rule bypass. Formal training remains gated on smoke passing. Recovery requires terminal evidence and a preparation plan compatible with these limits.\n\n[Public evidence and diagnosis](https://github.com/leo1oel/small-vlm/blob/16b5861beec0e450925cce2039c39c2760a1b95a/experiments/2026-10-24-route-selfdistill/setup/evidence/alert-low-util-20261024T1210Z/README.md). TL;DR updated.\n",
+            "commit_id": null,
+            "id": 6384085450,
+            "state": null,
+            "updated_at": "2026-10-24T12:15:08Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\nThe smoke worker **failed during data preparation** at 20:44 SGT: its three-hour cache deadline expired at 74.5% transferred, before full SHA verification. No smoke training steps or formal runs started.\n\nGPU retry is held pending a verified local-input preparation/placement plan that fits the low-utilization window; extending its timeout alone is insufficient. This is recorded in `tldr.needs_decision`. Original partials and approved code are preserved.\n\n[Terminal evidence and next-step constraint](https://github.com/leo1oel/small-vlm/tree/153f96f5c32b1c0a8c44d39df6499f2478622a8f/experiments/2026-10-24-route-selfdistill/setup/evidence/smoke-a01-preparation-timeout).\n",
+            "commit_id": null,
+            "id": 6384422757,
+            "state": null,
+            "updated_at": "2026-10-24T12:50:27Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\nSubmitted the owner-approved **CPU-only shared-input preparation**: `c2bd5b63e2a4f7b1` (0 GPU, 32 CPU; initially queued). It copies and fully SHA-verifies the original corpus, models and evaluation inputs once: 15,765 files / 585.6 GB, with a 48-hour safety limit and no three-hour cache deadline. The persistent cache path is recorded in the spec Log and retained for SMA-57 Stage-2.\n\nThe preparation decision is cleared. GPU jobs will read the verified shared copy directly; no GPU corpus copy. The replacement smoke and four formal runs remain unsubmitted until their original gates pass. Approved code `0c06930`, settings, seed and arms are unchanged.\n\n[Staging job, cache path and integrity/submission evidence](https://github.com/leo1oel/small-vlm/tree/bb77e4ce221b07de37bc9bedff4abf6d7b3b1da0/experiments/2026-10-24-route-selfdistill/setup/merlin-a02-shared) \u00b7 [Prepared GPU adapter and science invariance check](https://github.com/leo1oel/small-vlm/tree/bb77e4ce221b07de37bc9bedff4abf6d7b3b1da0/experiments/2026-10-24-route-selfdistill/setup/merlin-a03-shared-gpu).\n",
+            "commit_id": null,
+            "id": 6387543791,
+            "state": null,
+            "updated_at": "2026-10-24T17:50:50Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Shared preparation passed:** all 15,765 files / 585.6 GB are fully SHA-verified; cross-host identity verification also passed. The persistent copy is retained for SMA-58 and SMA-57 Stage-2.\n\n**Replacement smoke submitted:** `9cf63e55cd3f04e8` (4 H100, initially queued), at the unchanged approved code `0c06930`. GPU jobs read the verified shared inputs directly and do not copy the corpus. The four formal runs remain gated on the original two four-step smokes and three COCO-20 checks; no formal training has started.\n\n[Preparation, shared path and submission evidence](https://github.com/leo1oel/small-vlm/tree/c5938bda0dfb99a7cfc245ff2d4cee115e186053/experiments/2026-10-24-route-selfdistill/setup/merlin-a03-shared-gpu/evidence) \u00b7 [Updated spec](https://github.com/leo1oel/small-vlm/blob/c5938bda0dfb99a7cfc245ff2d4cee115e186053/experiments/2026-10-24-route-selfdistill/README.md).\n",
+            "commit_id": null,
+            "id": 6398082905,
+            "state": null,
+            "updated_at": "2026-10-25T13:12:43Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Smoke passed** on four H100: both four-step traces are finite; peak memory 33.34 / 40.00 GiB; routing and self-distillation gates passed. All three COCO20 outputs passed exact checkpoint/path/MATH checks, and S single/two-pass NLLs differ. The actual GPU worker copied zero corpus bytes.\n\n**All four formal runs submitted**, each at approved `0c06930`, seed 42, 4 H100, 22,667 steps and unchanged 64k-token/LR/precision settings:\n- n-dist: `93bfdcd175ee385a`\n- x-dist: `aded2e55fa790750`\n- x-route: `7c0dda75acffe878`\n- n-selfdistill: `ab7a1385a8964581`\n\nInitial states are queued. Training results, evaluations and scientific acceptance remain pending. [Verified smoke and formal launch evidence](https://github.com/leo1oel/small-vlm/tree/789536266605ae71750a36352e0da1cbd4a22afc/experiments/2026-10-24-route-selfdistill/setup/merlin-a04-formal).\n",
+            "commit_id": null,
+            "id": 6398698262,
+            "state": null,
+            "updated_at": "2026-10-25T14:11:38Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Formal N-dist training completed:** `93bfdcd175ee385a` finished at 2026-10-25 17:45:58 UTC with child/wrapper exit 0. Independent verification confirms complete checkpoint-22667, world 4, matching trainer-state SHA and finite recorded losses/gradients at unchanged approved code `0c06930`.\n\nTraining is now **1 of 4 complete**. X-dist, routed X-dist and self-distilled native remain running; their latest complete saved checkpoints at 18:06 UTC are 18,000, 12,000 and 12,000 of 22,667. The terminal N-dist job is removed from native polling.\n\n[Completion and verification evidence](https://github.com/leo1oel/small-vlm/tree/fefbca1ab98e715b06815c96e254108bea98fc5f/experiments/2026-10-24-route-selfdistill/setup/evidence/formal-n-dist-completed-20261025T1745Z). Tier-A/milestone evaluation, checkpoint return and scientific acceptance remain pending; no evaluation was submitted by this progress check.\n",
+            "commit_id": null,
+            "id": 6401253502,
+            "state": null,
+            "updated_at": "2026-10-25T18:08:22Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**All four formal training runs completed.** The remaining X-dist, routed X-dist and self-distilled native runs finished at 18:57, 21:00 and 21:11 UTC on October 25, each with child/wrapper exit 0, final step 22,667 and world 4. Full trainer histories have finite recorded losses/gradients, and every required milestone marker is present. Scientific code remains `0c06930`.\n\nThe completed jobs are retired from native polling. [Public completion receipts and independent checkpoint validation](https://github.com/leo1oel/small-vlm/tree/77d5d2b4e1ac36f3ed2147ff57727e09cad5bd98/experiments/2026-10-24-route-selfdistill/setup/evidence/formal-completions-20261026).\n\nThis is technical training completion. Tier-A, milestone and S two-pass evaluations, checkpoint return and scientific acceptance remain pending; no formal evaluation has been submitted yet.\n",
+            "commit_id": null,
+            "id": 6408092673,
+            "state": null,
+            "updated_at": "2026-10-26T04:15:56Z"
+          },
+          {
+            "body": "\ud83e\udd16 firstmate\n**Owner's instruction (2026-10-26):** keep going without waiting for prompts between steps. All four trainings are done: submit the evaluations the spec prescribes now (tier A, milestones, the S arm's single- and two-pass evaluation, CAPEval with three judge passes), collect them, then write Results and the tldr answer/meaning on this PR. Report at milestones only; no extra seeds, arms or runs.",
+            "commit_id": null,
+            "id": 6412325788,
+            "state": null,
+            "updated_at": "2026-10-26T09:10:45Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Prescribed evaluations submitted once:** four jobs, each 1 H100 / 8 CPU. Initial native readback at 02:37 UTC on October 27: all queued.\n- n-dist: `b1c3e3c35fb12411`\n- n-selfdistill: `70d21001f5725f2f`\n- x-dist: `d727e5226bfaac36`\n- x-route: `78f42d09b27bc704`\n\nEach executes original final Tier-A scores/CAPEval captions and four milestones. S also gets its five two-pass COCO-1000 scores. Scientific code remains `0c06930`; GPU jobs read the verified shared inputs without copying the corpus. All training jobs are retired from native polling.\n\n[Launch configurations, 11 CPU fixtures, deployment checks and submission receipts](https://github.com/leo1oel/small-vlm/tree/3c549c4c2965f2601b2794e76c9de8df25002aa8/experiments/2026-10-24-route-selfdistill/setup/merlin-a05-eval). Three CPU judge passes per arm, checkpoint return, statistical comparisons and scientific acceptance remain pending. No timer or extra scientific arm/run was added.\n",
+            "commit_id": null,
+            "id": 6432394046,
+            "state": null,
+            "updated_at": "2026-10-27T02:39:58Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Evaluation low-utilization warning (October 27):** all four original jobs received platform alerts at 13:01\u201313:03 SGT. Two-hour mean SM is 4.9\u20136.1%; GPU utilization is 8.3\u201312.5%. The reported rule terminates after three sustained low-utilization hours; no actual kill or exact termination time is established.\n\nAt 05:07 UTC, **2/4 final score units passed full verification** (n-dist, n-selfdistill) and are generating captions. All four have COCO/ReCap/likelihood outputs; remaining score work, milestones and judges are incomplete. Completed geometry-plus-centroid calls took about 70\u201372 minutes. Sequential small-batch evaluation and CPU/GPU transfers are efficiency candidates, not a measured root cause.\n\n[Public phases, score gates, timing receipts, alert sources and execution review](https://github.com/leo1oel/small-vlm/tree/bdeb1996a3a48512535cb0bc664c0f312ea9e9c9/experiments/2026-10-24-route-selfdistill/setup/evidence/eval-low-util-20261027T0507Z). Current jobs and outputs are preserved; no restart, extra allocation, hot edit or scientific change. Core batching/pipeline changes need review under the existing frozen-code rule. Training remains complete; scientific acceptance remains pending.\n",
+            "commit_id": null,
+            "id": 6434311308,
+            "state": null,
+            "updated_at": "2026-10-27T05:10:44Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**All four evaluation jobs are now confirmed killed by the platform.** Native receipts at 06:27 UTC on October 27 name three-hour mean SM below 20%; exact kill timestamps are unavailable. They are retired from polling. All approved training remains complete.\n\n**Completed work is preserved:** all four final score units passed fresh artifact size/SHA checks at 06:31 UTC; 628/1200 captions remain valid with the original checkpoint provenance. Milestones, judges, statistics and returns remain pending. Only PR80 n-dist-mix has a failed worker completion; native terminal evidence establishes the other jobs' termination.\n\n[Terminal identity checks, successful score receipts and SHA-verified caption snapshots](https://github.com/leo1oel/small-vlm/tree/93b28e3189887759facb3a7b5b85fbca38124f3e/experiments/2026-10-24-route-selfdistill/setup/evidence/eval-killed-20261027T0631Z). The owner subsequently authorized sharded recovery; preparation is underway, with no new job submitted yet. Recovery will retain finished work and the scientific protocol, remain within eight GPUs across both PRs, and use no timer or artificial GPU load.\n",
+            "commit_id": null,
+            "id": 6435530971,
+            "state": null,
+            "updated_at": "2026-10-27T06:40:29Z"
+          },
+          {
+            "body": "\ud83e\udd16 seed (runner seed)\n\n**Finite caption recovery submitted once** (October 27, 07:01\u201307:03 UTC): four jobs, each 1 H100 / 8 CPU; initial native readback at 07:03 UTC was queued for all four. No worker start is claimed.\n\n- n-dist: `4f3a03ecbce57b9b` \u2014 135 missing captions, four disjoint shards on one GPU\n- n-selfdistill: `6c0de42a9ca901f9` \u2014 145 missing captions, four disjoint shards on one GPU\n- x-dist: `5eb391adbf4821d6` \u2014 161 missing captions, four disjoint shards on one GPU\n- x-route: `94890172d35a8d63` \u2014 131 missing captions, four disjoint shards on one GPU\n\nOriginal final score outputs and 628/1200 completed captions are preserved. Each concurrent shard validates one saved caption before missing-only generation and retains the approved checkpoint, greedy/2048/MATH protocol. Local input copies require full SHA checks. Both PRs share a locked eight-GPU reservation cap; jobs finish their fixed work and exit, with no timer, auto-retry or artificial load.\n\n[Configurations, 28 CPU fixtures, deployment, validation and submission receipts](https://github.com/leo1oel/small-vlm/tree/24479565a352178fbddf7a65636d0388ee0252f5/experiments/2026-10-24-route-selfdistill/setup/merlin-a06-eval-shards). The remaining 21 checkpoint evaluation units (16 milestones plus five S two-pass scores) still require subsequent finite jobs as capacity is released; three CPU judge passes per arm, statistics and checkpoint returns also remain pending. This is the first recovery wave, not evaluation or scientific completion.\n",
+            "commit_id": null,
+            "id": 6435925804,
+            "state": null,
+            "updated_at": "2026-10-27T07:07:45Z"
+          }
+        ],
+        "head": {
+          "head": "2988bef374fb44c2baa1ab48e4fcd9089bdaa23b",
+          "labels": [
+            "exp:approved",
+            "experiment"
+          ],
+          "state": "open"
+        },
+        "reviewcomments": [],
+        "reviews": []
+      },
+      "sha256": "ddc29dc4341b0115a222edad0dd907f6ba93daed9a71fd3d9ed5e64790b96374"
+    }
+  },
+  "gpu_cap": 8,
+  "initial_caption_jobs": 8,
+  "pid": 56818,
+  "plan_sha256": "83d59790be2c755be7c5c7b9c13b8b07addb0897b568979413db7eaa929d8768",
+  "recurring_automation": false,
+  "remaining_gpu_jobs": 33
+}

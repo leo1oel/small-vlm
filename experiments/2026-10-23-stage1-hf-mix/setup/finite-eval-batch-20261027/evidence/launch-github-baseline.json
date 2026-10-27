@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-27T07:47:04.662972+00:00",
+  "fingerprints": {
+    "80": "ffa55985ab41d214c7568cc4a8b488a78333b468eb64fe16801fdddb56b5e4e8",
+    "82": "ddc29dc4341b0115a222edad0dd907f6ba93daed9a71fd3d9ed5e64790b96374"
+  },
+  "heads": {
+    "80": "25bd01b91784c5c538b86c137059e85a467653aa",
+    "82": "2988bef374fb44c2baa1ab48e4fcd9089bdaa23b"
+  }
+}
