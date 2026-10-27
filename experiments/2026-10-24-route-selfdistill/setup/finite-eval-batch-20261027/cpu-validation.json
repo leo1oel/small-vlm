@@ -1,0 +1,16 @@
+{
+  "cases": [
+    "queued and unknown retain GPU slots",
+    "worker success alone does not release allocation",
+    "exact native terminal required",
+    "job/config identity binding",
+    "caption-gated judges",
+    "consumed invocations excluded",
+    "failure stops new dispatch",
+    "output SHA corruption rejected",
+    "native finished is not scientific completion"
+  ],
+  "real_scheduler_calls": 0,
+  "status": "passed",
+  "tests": 9
+}

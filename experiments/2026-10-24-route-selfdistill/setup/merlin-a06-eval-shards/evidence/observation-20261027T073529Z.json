@@ -1,0 +1,1700 @@
+[
+  {
+    "pr": 82,
+    "arm": "n-dist",
+    "job_id": "4f3a03ecbce57b9b",
+    "at": "2026-10-27T07:35:24.123234+00:00",
+    "public": {
+      "start.json": {
+        "bytes": 274,
+        "sha256": "6c3f0fbf00393e327f72c6071a777892e22db8c8d0e4d0eb8e71c56115a6817c",
+        "data": {
+          "at": "2026-10-27T07:15:00.454382+00:00",
+          "config_sha256": "aedc5acbef1e0e7723349c8ed28dee4142ad9698835ef3738ac2fa730b982d99",
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "host": "n124-174-066",
+          "job_id": "4f3a03ecbce57b9b",
+          "kind": "caption-shards"
+        }
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "c4bcdc5740647bcbd551b7ba407312a16b766cdaf7cd314cb0708038ed085504",
+        "data": {
+          "CUDA_CACHE_PATH": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-4f3a03ecbce57b9b/cuda",
+            "required": [
+              "compiled"
+            ]
+          },
+          "MSC_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-4f3a03ecbce57b9b/msc-cache",
+            "required": [
+              "flock",
+              "mkdir"
+            ]
+          },
+          "TMPDIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-4f3a03ecbce57b9b/tmp",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TORCHINDUCTOR_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-4f3a03ecbce57b9b/inductor",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TORCH_EXTENSIONS_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-4f3a03ecbce57b9b/torch-extensions",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TRITON_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-4f3a03ecbce57b9b/triton",
+            "required": [
+              "compiled"
+            ]
+          },
+          "VLM_RUNS_ROOT": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs",
+            "required": [
+              "mkdir"
+            ]
+          },
+          "VLM_SCRATCH": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+            "required": [
+              "mkdir"
+            ]
+          },
+          "XDG_CACHE_HOME": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-4f3a03ecbce57b9b/cache",
+            "required": [
+              "compiled"
+            ]
+          }
+        }
+      },
+      "hardware.json": {
+        "bytes": 270,
+        "sha256": "56daeb196fef868b9b018c2a387172571b6f4416b9845f50092a51d40a9d7f26",
+        "data": {
+          "status": "passed",
+          "host": "n124-174-066",
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA H100 80GB HBM3",
+              "uuid": "209db73b-8782-1966-4cb9-3d2a99ec2d88",
+              "total_memory": 84942979072
+            }
+          ],
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0"
+        }
+      },
+      "local-inputs.json": {
+        "bytes": 659,
+        "sha256": "9187877061fbcdac5b3535173e6e3c23f4f267931bb9d4ca13e0e9daa80cd81e",
+        "data": {
+          "free_bytes": 2714027110400,
+          "receipt": {
+            "at": "2026-10-27T07:24:20.383521+00:00",
+            "bytes": 8699309334,
+            "file_count": 324,
+            "files_sha256": "b7d0a519a38205028fdfad58ea5c0d9c4faa6b2993e1c87a9bc45fe4ff757a1d",
+            "filesystem": {
+              "fstype": "overlay",
+              "source": "overlay",
+              "target": "/"
+            },
+            "host": "n124-174-066",
+            "manifest_sha256": "a2f7f1cf716c5fc9fe6a847968544a2d1d8df57b866af3415baceecbf579fc47",
+            "seconds": 515.7359956791624,
+            "status": "passed"
+          },
+          "reused": false,
+          "root": "/tmp/small-vlm-eval-inputs/a2f7f1cf716c5fc9fe6a847968544a2d1d8df57b866af3415baceecbf579fc47",
+          "status": "passed"
+        }
+      },
+      "local-checkpoint.json": {
+        "bytes": 663,
+        "sha256": "2c72895df768b3008bc62a6e1ea85bb77a259a8a5f6149e84469c28da965d878",
+        "data": {
+          "free_bytes": 2707709911040,
+          "receipt": {
+            "at": "2026-10-27T07:29:03.126946+00:00",
+            "bytes": 3103488482,
+            "file_count": 9,
+            "files_sha256": "64c74afd1b76c922de4e77f1ba849f2dc3db01e9489bea0da8b6a708c6f4151d",
+            "filesystem": {
+              "fstype": "overlay",
+              "source": "overlay",
+              "target": "/"
+            },
+            "host": "n124-174-066",
+            "manifest_sha256": "f3307e90327d09055f295b41a01f0b2764471e870def9c2f8edcde62a3c2d9a6",
+            "seconds": 281.33933358453214,
+            "status": "passed"
+          },
+          "reused": false,
+          "root": "/tmp/small-vlm-eval-checkpoints/f3307e90327d09055f295b41a01f0b2764471e870def9c2f8edcde62a3c2d9a6",
+          "status": "passed"
+        }
+      },
+      "phases.jsonl": [
+        {
+          "at": "2026-10-27T07:15:44.156427+00:00",
+          "phase": "local-inputs",
+          "event": "start"
+        },
+        {
+          "at": "2026-10-27T07:24:21.474898+00:00",
+          "phase": "local-inputs",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-10-27T07:24:21.540438+00:00",
+          "phase": "local-checkpoint",
+          "event": "start"
+        },
+        {
+          "at": "2026-10-27T07:29:05.447957+00:00",
+          "phase": "local-checkpoint",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-10-27T07:29:06.243216+00:00",
+          "phase": "caption-shards",
+          "event": "start",
+          "shards": 4,
+          "missing": 135
+        }
+      ],
+      "gpu-telemetry.jsonl": [
+        {
+          "at": "2026-10-27T07:32:38.344563+00:00",
+          "sm_active": null,
+          "sm_source": "unavailable",
+          "gpu": [
+            {
+              "index": 0,
+              "uuid": "GPU-209db73b-8782-1966-4cb9-3d2a99ec2d88",
+              "memory_used_mib": 10361.0,
+              "memory_total_mib": 81559.0,
+              "gpu_util_percent": 100.0,
+              "power_watts": 167.35
+            }
+          ],
+          "sm_error": "dcgmi_unavailable"
+        },
+        {
+          "at": "2026-10-27T07:33:08.489463+00:00",
+          "sm_active": null,
+          "sm_source": "unavailable",
+          "gpu": [
+            {
+              "index": 0,
+              "uuid": "GPU-209db73b-8782-1966-4cb9-3d2a99ec2d88",
+              "memory_used_mib": 10361.0,
+              "memory_total_mib": 81559.0,
+              "gpu_util_percent": 100.0,
+              "power_watts": 162.89
+            }
+          ],
+          "sm_error": "dcgmi_unavailable"
+        },
+        {
+          "at": "2026-10-27T07:33:38.615395+00:00",
+          "sm_active": null,
+          "sm_source": "unavailable",
+          "gpu": [
+            {
+              "index": 0,
+              "uuid": "GPU-209db73b-8782-1966-4cb9-3d2a99ec2d88",
+              "memory_used_mib": 10437.0,
+              "memory_total_mib": 81559.0,
+              "gpu_util_percent": 100.0,
+              "power_watts": 160.28
+            }
+          ],
+          "sm_error": "dcgmi_unavailable"
+        },
+        {
+          "at": "2026-10-27T07:34:08.859736+00:00",
+          "sm_active": null,
+          "sm_source": "unavailable",
+          "gpu": [
+            {
+              "index": 0,
+              "uuid": "GPU-209db73b-8782-1966-4cb9-3d2a99ec2d88",
+              "memory_used_mib": 10437.0,
+              "memory_total_mib": 81559.0,
+              "gpu_util_percent": 100.0,
+              "power_watts": 149.17
+            }
+          ],
+          "sm_error": "dcgmi_unavailable"
+        },
+        {
+          "at": "2026-10-27T07:34:39.061107+00:00",
+          "sm_active": null,
+          "sm_source": "unavailable",
+          "gpu": [
+            {
+              "index": 0,
+              "uuid": "GPU-209db73b-8782-1966-4cb9-3d2a99ec2d88",
+              "memory_used_mib": 10437.0,
+              "memory_total_mib": 81559.0,
+              "gpu_util_percent": 100.0,
+              "power_watts": 163.86
+            }
+          ],
+          "sm_error": "dcgmi_unavailable"
+        }
+      ]
+    },
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304014074"
+    },
+    "transfer_progress": {
+      "runtime.log": [
+        {
+          "phase": "extract-local-tar"
+        },
+        {
+          "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+          "manifest": {
+            "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+            "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+            "created_utc": "2026-10-15T04:55:24.801781+00:00",
+            "external_symlinks": [],
+            "packages": {
+              "deepspeed": "0.19.7",
+              "flash-attn": "2.8.3+cu130torch2.14",
+              "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+              "multi-storage-client": "0.49.0",
+              "small-vlm": "0.9.3.dev302+54d535b",
+              "torch": "2.14.1",
+              "transformers": "5.19.0",
+              "triton": "3.8.0"
+            },
+            "paths": {
+              "bin": "/tmp/small-vlm-seed-runtime/bin",
+              "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+              "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+              "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+              "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+              "python_root": "/tmp/small-vlm-seed-runtime/python",
+              "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+            },
+            "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+            "python_version": "3.13.16",
+            "symlink_count": 1065,
+            "torch_build_metadata": {
+              "__version__": "2.14.1+cu130",
+              "cuda": "13.0"
+            },
+            "uv": {
+              "bytes": 39437000,
+              "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+              "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+            },
+            "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+          },
+          "reused": false,
+          "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+          "staging": {
+            "buffer_bytes": 4194304,
+            "copied_bytes": 8320860160,
+            "copy_mb_per_second": 1463.765,
+            "copy_seconds": 5.685,
+            "extract_seconds": 10.537,
+            "hashed_local_bytes": 8320860160,
+            "method": "parallel_nas_ranges_then_local_sha256",
+            "range_bytes": 134217728,
+            "ranges": 62,
+            "sha256_seconds": 7.949,
+            "source_bytes": 8320860160,
+            "source_unchanged": true,
+            "total_seconds": 29.765,
+            "workers": 16
+          }
+        }
+      ],
+      "local-inputs.log": [
+        {
+          "at": "2026-10-27T07:24:20.364218+00:00",
+          "phase": "model-cache-copy",
+          "free_bytes": 2714027581440,
+          "state": "verified",
+          "copied_bytes": 8699309334,
+          "total_bytes": 8699309334,
+          "elapsed_s": 510.5,
+          "mib_s": 16.2,
+          "read_workers": 8,
+          "chunk_bytes": 134217728
+        },
+        {
+          "status": "passed",
+          "bytes": 8699309334,
+          "seconds": 515.7359956791624,
+          "reused": false,
+          "free_bytes": 2714026749952
+        }
+      ],
+      "local-checkpoint.log": [
+        {
+          "at": "2026-10-27T07:29:03.126041+00:00",
+          "phase": "model-cache-copy",
+          "free_bytes": 2707709939712,
+          "state": "verified",
+          "copied_bytes": 3103488482,
+          "total_bytes": 3103488482,
+          "elapsed_s": 281.1,
+          "mib_s": 10.5,
+          "read_workers": 8,
+          "chunk_bytes": 134217728
+        },
+        {
+          "status": "passed",
+          "bytes": 3103488482,
+          "seconds": 281.33933358453214,
+          "reused": false,
+          "free_bytes": 2707709870080
+        }
+      ]
+    },
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 17
+      },
+      {
+        "slot": 1,
+        "captions": 14
+      },
+      {
+        "slot": 2,
+        "captions": 13
+      },
+      {
+        "slot": 3,
+        "captions": 13
+      }
+    ]
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "job_id": "6c0de42a9ca901f9",
+    "at": "2026-10-27T07:35:24.135787+00:00",
+    "public": {
+      "start.json": {
+        "bytes": 274,
+        "sha256": "0ed26729dbbb2b57aaab77c4e0d662af7c598cabd5501f4b17726ffd1fbbe8be",
+        "data": {
+          "at": "2026-10-27T07:26:08.958014+00:00",
+          "config_sha256": "1d35faa573dd9480acb31e4855d19842a8d6353603dec2abed577a8eb0d52543",
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "host": "n124-253-208",
+          "job_id": "6c0de42a9ca901f9",
+          "kind": "caption-shards"
+        }
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "bd01ecb58349004cbe6aaf831fabca8b09742ecb95f1ffdd6c19bf251a903894",
+        "data": {
+          "CUDA_CACHE_PATH": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-6c0de42a9ca901f9/cuda",
+            "required": [
+              "compiled"
+            ]
+          },
+          "MSC_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-6c0de42a9ca901f9/msc-cache",
+            "required": [
+              "flock",
+              "mkdir"
+            ]
+          },
+          "TMPDIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-6c0de42a9ca901f9/tmp",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TORCHINDUCTOR_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-6c0de42a9ca901f9/inductor",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TORCH_EXTENSIONS_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-6c0de42a9ca901f9/torch-extensions",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TRITON_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-6c0de42a9ca901f9/triton",
+            "required": [
+              "compiled"
+            ]
+          },
+          "VLM_RUNS_ROOT": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs",
+            "required": [
+              "mkdir"
+            ]
+          },
+          "VLM_SCRATCH": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+            "required": [
+              "mkdir"
+            ]
+          },
+          "XDG_CACHE_HOME": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-6c0de42a9ca901f9/cache",
+            "required": [
+              "compiled"
+            ]
+          }
+        }
+      },
+      "hardware.json": {
+        "bytes": 270,
+        "sha256": "2cf90580d0ab5350f2ae7494cfa6192756084cb6edfef7f0b96d13ed702f59bb",
+        "data": {
+          "status": "passed",
+          "host": "n124-253-208",
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA H100 80GB HBM3",
+              "uuid": "58835498-de62-4451-2a81-7aeceb1d96f8",
+              "total_memory": 84942979072
+            }
+          ],
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0"
+        }
+      },
+      "phases.jsonl": [
+        {
+          "at": "2026-10-27T07:32:10.925562+00:00",
+          "phase": "worker-preflight",
+          "event": "start"
+        },
+        {
+          "at": "2026-10-27T07:32:13.319410+00:00",
+          "phase": "worker-preflight",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-10-27T07:32:13.504186+00:00",
+          "phase": "hardware",
+          "event": "start"
+        },
+        {
+          "at": "2026-10-27T07:32:21.897801+00:00",
+          "phase": "hardware",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-10-27T07:32:22.350360+00:00",
+          "phase": "local-inputs",
+          "event": "start"
+        }
+      ]
+    },
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304014083"
+    },
+    "transfer_progress": {
+      "runtime.log": [
+        {
+          "phase": "extract-local-tar"
+        },
+        {
+          "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+          "manifest": {
+            "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+            "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+            "created_utc": "2026-10-15T04:55:24.801781+00:00",
+            "external_symlinks": [],
+            "packages": {
+              "deepspeed": "0.19.7",
+              "flash-attn": "2.8.3+cu130torch2.14",
+              "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+              "multi-storage-client": "0.49.0",
+              "small-vlm": "0.9.3.dev302+54d535b",
+              "torch": "2.14.1",
+              "transformers": "5.19.0",
+              "triton": "3.8.0"
+            },
+            "paths": {
+              "bin": "/tmp/small-vlm-seed-runtime/bin",
+              "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+              "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+              "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+              "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+              "python_root": "/tmp/small-vlm-seed-runtime/python",
+              "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+            },
+            "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+            "python_version": "3.13.16",
+            "symlink_count": 1065,
+            "torch_build_metadata": {
+              "__version__": "2.14.1+cu130",
+              "cuda": "13.0"
+            },
+            "uv": {
+              "bytes": 39437000,
+              "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+              "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+            },
+            "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+          },
+          "reused": false,
+          "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+          "staging": {
+            "buffer_bytes": 4194304,
+            "copied_bytes": 8320860160,
+            "copy_mb_per_second": 24.715,
+            "copy_seconds": 336.673,
+            "extract_seconds": 9.683,
+            "hashed_local_bytes": 8320860160,
+            "method": "parallel_nas_ranges_then_local_sha256",
+            "range_bytes": 134217728,
+            "ranges": 62,
+            "sha256_seconds": 7.828,
+            "source_bytes": 8320860160,
+            "source_unchanged": true,
+            "total_seconds": 359.603,
+            "workers": 16
+          }
+        }
+      ],
+      "local-inputs.log": [
+        {
+          "at": "2026-10-27T07:34:28.992345+00:00",
+          "phase": "model-cache-copy",
+          "free_bytes": 2568029134848,
+          "state": "copying",
+          "copied_bytes": 1342177280,
+          "total_bytes": 8699309334,
+          "elapsed_s": 120.0,
+          "mib_s": 10.7,
+          "read_workers": 8,
+          "chunk_bytes": 134217728
+        },
+        {
+          "at": "2026-10-27T07:34:58.992706+00:00",
+          "phase": "model-cache-copy",
+          "free_bytes": 2561878790144,
+          "state": "copying",
+          "copied_bytes": 2147483648,
+          "total_bytes": 8699309334,
+          "elapsed_s": 150.0,
+          "mib_s": 13.7,
+          "read_workers": 8,
+          "chunk_bytes": 134217728
+        }
+      ]
+    },
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ]
+  },
+  {
+    "pr": 82,
+    "arm": "x-dist",
+    "job_id": "5eb391adbf4821d6",
+    "at": "2026-10-27T07:35:24.692199+00:00",
+    "public": {
+      "start.json": {
+        "bytes": 274,
+        "sha256": "0cd8ad670927de73624a27f5c43c4b5bfb6da176242769248ef6a9155e8860ab",
+        "data": {
+          "at": "2026-10-27T07:26:09.999407+00:00",
+          "config_sha256": "70beb04bd3a70fdca50c9436026f8be869136c37c92c2c1d741dca07cb599e1f",
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "host": "n124-173-192",
+          "job_id": "5eb391adbf4821d6",
+          "kind": "caption-shards"
+        }
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "8854eb1b7ae0f293cdb85cf62d7ed8cb64f5bbdbe056a19da5e712cd4cfea75f",
+        "data": {
+          "CUDA_CACHE_PATH": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-5eb391adbf4821d6/cuda",
+            "required": [
+              "compiled"
+            ]
+          },
+          "MSC_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-5eb391adbf4821d6/msc-cache",
+            "required": [
+              "flock",
+              "mkdir"
+            ]
+          },
+          "TMPDIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-5eb391adbf4821d6/tmp",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TORCHINDUCTOR_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-5eb391adbf4821d6/inductor",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TORCH_EXTENSIONS_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-5eb391adbf4821d6/torch-extensions",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TRITON_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-5eb391adbf4821d6/triton",
+            "required": [
+              "compiled"
+            ]
+          },
+          "VLM_RUNS_ROOT": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs",
+            "required": [
+              "mkdir"
+            ]
+          },
+          "VLM_SCRATCH": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+            "required": [
+              "mkdir"
+            ]
+          },
+          "XDG_CACHE_HOME": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-5eb391adbf4821d6/cache",
+            "required": [
+              "compiled"
+            ]
+          }
+        }
+      },
+      "hardware.json": {
+        "bytes": 270,
+        "sha256": "5b74bbf1fe0394d9e8b16ae457e0b2e9c2d4c0e4fcdd84d7e71ef10383528ba8",
+        "data": {
+          "status": "passed",
+          "host": "n124-173-192",
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA H100 80GB HBM3",
+              "uuid": "510e478d-8ca7-e10c-c165-03b83ea3f111",
+              "total_memory": 84942979072
+            }
+          ],
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0"
+        }
+      },
+      "phases.jsonl": [
+        {
+          "at": "2026-10-27T07:32:11.728821+00:00",
+          "phase": "worker-preflight",
+          "event": "start"
+        },
+        {
+          "at": "2026-10-27T07:32:13.946797+00:00",
+          "phase": "worker-preflight",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-10-27T07:32:14.322948+00:00",
+          "phase": "hardware",
+          "event": "start"
+        },
+        {
+          "at": "2026-10-27T07:32:22.590842+00:00",
+          "phase": "hardware",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-10-27T07:32:22.774120+00:00",
+          "phase": "local-inputs",
+          "event": "start"
+        }
+      ]
+    },
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304014106"
+    },
+    "transfer_progress": {
+      "runtime.log": [
+        {
+          "phase": "extract-local-tar"
+        },
+        {
+          "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+          "manifest": {
+            "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+            "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+            "created_utc": "2026-10-15T04:55:24.801781+00:00",
+            "external_symlinks": [],
+            "packages": {
+              "deepspeed": "0.19.7",
+              "flash-attn": "2.8.3+cu130torch2.14",
+              "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+              "multi-storage-client": "0.49.0",
+              "small-vlm": "0.9.3.dev302+54d535b",
+              "torch": "2.14.1",
+              "transformers": "5.19.0",
+              "triton": "3.8.0"
+            },
+            "paths": {
+              "bin": "/tmp/small-vlm-seed-runtime/bin",
+              "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+              "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+              "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+              "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+              "python_root": "/tmp/small-vlm-seed-runtime/python",
+              "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+            },
+            "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+            "python_version": "3.13.16",
+            "symlink_count": 1065,
+            "torch_build_metadata": {
+              "__version__": "2.14.1+cu130",
+              "cuda": "13.0"
+            },
+            "uv": {
+              "bytes": 39437000,
+              "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+              "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+            },
+            "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+          },
+          "reused": false,
+          "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+          "staging": {
+            "buffer_bytes": 4194304,
+            "copied_bytes": 8320860160,
+            "copy_mb_per_second": 24.728,
+            "copy_seconds": 336.497,
+            "extract_seconds": 10.486,
+            "hashed_local_bytes": 8320860160,
+            "method": "parallel_nas_ranges_then_local_sha256",
+            "range_bytes": 134217728,
+            "ranges": 62,
+            "sha256_seconds": 7.846,
+            "source_bytes": 8320860160,
+            "source_unchanged": true,
+            "total_seconds": 360.245,
+            "workers": 16
+          }
+        }
+      ],
+      "local-inputs.log": [
+        {
+          "at": "2026-10-27T07:34:29.065702+00:00",
+          "phase": "model-cache-copy",
+          "free_bytes": 2188818886656,
+          "state": "copying",
+          "copied_bytes": 1342177280,
+          "total_bytes": 8699309334,
+          "elapsed_s": 120.0,
+          "mib_s": 10.7,
+          "read_workers": 8,
+          "chunk_bytes": 134217728
+        },
+        {
+          "at": "2026-10-27T07:34:59.073231+00:00",
+          "phase": "model-cache-copy",
+          "free_bytes": 2182085771264,
+          "state": "copying",
+          "copied_bytes": 2147483648,
+          "total_bytes": 8699309334,
+          "elapsed_s": 150.0,
+          "mib_s": 13.7,
+          "read_workers": 8,
+          "chunk_bytes": 134217728
+        }
+      ]
+    },
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ]
+  },
+  {
+    "pr": 82,
+    "arm": "x-route",
+    "job_id": "94890172d35a8d63",
+    "at": "2026-10-27T07:35:25.462273+00:00",
+    "public": {
+      "start.json": {
+        "bytes": 274,
+        "sha256": "a853385a9e0454a7b1a2f4d6831c708b9edb470d4c30360f11e39b6b386ac921",
+        "data": {
+          "at": "2026-10-27T07:31:50.415693+00:00",
+          "config_sha256": "c673cfa6c7168b431ecd1481002b08201793a8cb84955e9f810f8b760726edc1",
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "host": "n124-174-012",
+          "job_id": "94890172d35a8d63",
+          "kind": "caption-shards"
+        }
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "5b6a17e6d096acac0b02e1ebfdd4a20ba4637907fa2830ca8575774f5397ee53",
+        "data": {
+          "CUDA_CACHE_PATH": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-94890172d35a8d63/cuda",
+            "required": [
+              "compiled"
+            ]
+          },
+          "MSC_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-94890172d35a8d63/msc-cache",
+            "required": [
+              "flock",
+              "mkdir"
+            ]
+          },
+          "TMPDIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-94890172d35a8d63/tmp",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TORCHINDUCTOR_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-94890172d35a8d63/inductor",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TORCH_EXTENSIONS_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-94890172d35a8d63/torch-extensions",
+            "required": [
+              "compiled"
+            ]
+          },
+          "TRITON_CACHE_DIR": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-94890172d35a8d63/triton",
+            "required": [
+              "compiled"
+            ]
+          },
+          "VLM_RUNS_ROOT": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs",
+            "required": [
+              "mkdir"
+            ]
+          },
+          "VLM_SCRATCH": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+            "required": [
+              "mkdir"
+            ]
+          },
+          "XDG_CACHE_HOME": {
+            "checks": {
+              "compiled": {
+                "detail": "compiled helpers load",
+                "ok": true
+              },
+              "flock": {
+                "detail": "flock works",
+                "ok": true
+              },
+              "mkdir": {
+                "detail": "atomic mkdir lock works",
+                "ok": true
+              }
+            },
+            "noexec": false,
+            "ok": true,
+            "path": "/tmp/small-vlm-jobs/job-94890172d35a8d63/cache",
+            "required": [
+              "compiled"
+            ]
+          }
+        }
+      },
+      "hardware.json": {
+        "bytes": 270,
+        "sha256": "a4b2290908654a91f0b65219977c1bf198b417dc44dded7126e2a15a9ae88d91",
+        "data": {
+          "status": "passed",
+          "host": "n124-174-012",
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA H100 80GB HBM3",
+              "uuid": "5d20bdfb-f44e-cf08-c194-76c4729ade1b",
+              "total_memory": 84942979072
+            }
+          ],
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0"
+        }
+      },
+      "phases.jsonl": [
+        {
+          "at": "2026-10-27T07:32:21.391059+00:00",
+          "phase": "worker-preflight",
+          "event": "start"
+        },
+        {
+          "at": "2026-10-27T07:32:23.472748+00:00",
+          "phase": "worker-preflight",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-10-27T07:32:23.536139+00:00",
+          "phase": "hardware",
+          "event": "start"
+        },
+        {
+          "at": "2026-10-27T07:32:31.690392+00:00",
+          "phase": "hardware",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-10-27T07:32:31.760862+00:00",
+          "phase": "local-inputs",
+          "event": "start"
+        }
+      ]
+    },
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304014112"
+    },
+    "transfer_progress": {
+      "runtime.log": [
+        {
+          "phase": "extract-local-tar"
+        },
+        {
+          "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+          "manifest": {
+            "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+            "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+            "created_utc": "2026-10-15T04:55:24.801781+00:00",
+            "external_symlinks": [],
+            "packages": {
+              "deepspeed": "0.19.7",
+              "flash-attn": "2.8.3+cu130torch2.14",
+              "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+              "multi-storage-client": "0.49.0",
+              "small-vlm": "0.9.3.dev302+54d535b",
+              "torch": "2.14.1",
+              "transformers": "5.19.0",
+              "triton": "3.8.0"
+            },
+            "paths": {
+              "bin": "/tmp/small-vlm-seed-runtime/bin",
+              "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+              "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+              "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+              "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+              "python_root": "/tmp/small-vlm-seed-runtime/python",
+              "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+            },
+            "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+            "python_version": "3.13.16",
+            "symlink_count": 1065,
+            "torch_build_metadata": {
+              "__version__": "2.14.1+cu130",
+              "cuda": "13.0"
+            },
+            "uv": {
+              "bytes": 39437000,
+              "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+              "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+            },
+            "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+          },
+          "reused": false,
+          "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+          "staging": {
+            "buffer_bytes": 4194304,
+            "copied_bytes": 8320860160,
+            "copy_mb_per_second": 1563.854,
+            "copy_seconds": 5.321,
+            "extract_seconds": 9.833,
+            "hashed_local_bytes": 8320860160,
+            "method": "parallel_nas_ranges_then_local_sha256",
+            "range_bytes": 134217728,
+            "ranges": 62,
+            "sha256_seconds": 7.905,
+            "source_bytes": 8320860160,
+            "source_unchanged": true,
+            "total_seconds": 28.772,
+            "workers": 16
+          }
+        }
+      ],
+      "local-inputs.log": [
+        {
+          "at": "2026-10-27T07:34:37.283504+00:00",
+          "phase": "model-cache-copy",
+          "free_bytes": 2954697052160,
+          "state": "copying",
+          "copied_bytes": 5884970208,
+          "total_bytes": 8699309334,
+          "elapsed_s": 120.0,
+          "mib_s": 46.8,
+          "read_workers": 8,
+          "chunk_bytes": 134217728
+        },
+        {
+          "at": "2026-10-27T07:35:07.291152+00:00",
+          "phase": "model-cache-copy",
+          "free_bytes": 2953680498688,
+          "state": "copying",
+          "copied_bytes": 6421841120,
+          "total_bytes": 8699309334,
+          "elapsed_s": 150.0,
+          "mib_s": 40.8,
+          "read_workers": 8,
+          "chunk_bytes": 134217728
+        }
+      ]
+    },
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ]
+  }
+]

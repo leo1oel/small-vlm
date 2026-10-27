@@ -1,0 +1,117 @@
+{
+  "at": "2026-10-27T07:43:34.938681+00:00",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a08-judge",
+  "status": "verified",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1045,
+      "sha256": "aa5417074d50a12f0baeb5a7436d2c4ff654cacfa94700329ac3b927d09c4d18"
+    },
+    {
+      "name": "authorization.json",
+      "bytes": 711,
+      "sha256": "b03fcdc21ac70e14e3432afd27f0b1da5985b59e01174858110f6c0971f6f455"
+    },
+    {
+      "name": "benchmark-manifest.json",
+      "bytes": 128319,
+      "sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7"
+    },
+    {
+      "name": "cache_cli.py",
+      "bytes": 596,
+      "sha256": "10515d5347d531149e8bd00a66a8112eb6d66986101b877977248d0de48f5f47"
+    },
+    {
+      "name": "cpu-validation.json",
+      "bytes": 67,
+      "sha256": "ba317e09529eada05754e140dd9c76c4c49e1afcf06e0ba57c34d1372555ec40"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6241,
+      "sha256": "4f49a855c17ecfe8f816ff3456cd63821cbda3e76bf4824d394ae5c383e8c737"
+    },
+    {
+      "name": "judge_ops.py",
+      "bytes": 3030,
+      "sha256": "6031e73cf431b8ee99ce8f95a816713063bf1e0e4fd746e65beac7c5d04c7837"
+    },
+    {
+      "name": "manifests/judge-n-dist-a08.yaml",
+      "bytes": 2101,
+      "sha256": "9febc49c47366e9a942ae684d09413bc7007213edd9bc1b6041ee7ad6a802c20"
+    },
+    {
+      "name": "manifests/judge-n-selfdistill-a08.yaml",
+      "bytes": 2122,
+      "sha256": "137732d16eff479fb305e4381c92900a2f73b422670b4f1d2ab47613139293b2"
+    },
+    {
+      "name": "manifests/judge-x-dist-a08.yaml",
+      "bytes": 2101,
+      "sha256": "aa3da9bac13274bfee8e6abfac400289474472c69a03ce0b646e01b9a4dd185c"
+    },
+    {
+      "name": "manifests/judge-x-route-a08.yaml",
+      "bytes": 2104,
+      "sha256": "6b36ed151b41fc631f68b329c95d69549df307e0775cb4c03e7af1154dfc64e3"
+    },
+    {
+      "name": "official-source-verification.json",
+      "bytes": 132,
+      "sha256": "6fd37e556b4adbffc61f641a28b4a3a1d646ee04adbdd3f3d0a64645a7db481c"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "shard_ops.py",
+      "bytes": 3447,
+      "sha256": "e69d810205b34333c168c56d72d42e62909f7f3bb00685915e3177a94d6442a9"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2354,
+      "sha256": "a68f37f7049aa90419a2e7551413d8cfc2b9c1bc340d351769bb296ff5bf5e6b"
+    },
+    {
+      "name": "templates/judge-n-dist-a08.json",
+      "bytes": 2302,
+      "sha256": "80353219d7dbd0fb49626939cb46f476e2eaf6d91735092bf127ff79020a043a"
+    },
+    {
+      "name": "templates/judge-n-selfdistill-a08.json",
+      "bytes": 2351,
+      "sha256": "6913f07bda7ba64db7aeccf85d012361330cd2217c49d6762bd78536fe93c20b"
+    },
+    {
+      "name": "templates/judge-x-dist-a08.json",
+      "bytes": 2302,
+      "sha256": "5383b7eb90d55743a91040fcf9057b60199e47529d77cbe4810e14f6732ec151"
+    },
+    {
+      "name": "templates/judge-x-route-a08.json",
+      "bytes": 2309,
+      "sha256": "4d6bfeffe2e20bd3ca8b6d83ce0740a10e71ec5dffa850f9715429101852fdf0"
+    },
+    {
+      "name": "test_judge_ops.py",
+      "bytes": 2336,
+      "sha256": "d9db9d0fed560ed81e78286ffda7a3b236f669d0e06960cec121461adbb0e05f"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 8742,
+      "sha256": "936729ef1276cd60aa1fd4e880e0ee6213978be068467c7f691902c0100cf77f"
+    }
+  ]
+}
