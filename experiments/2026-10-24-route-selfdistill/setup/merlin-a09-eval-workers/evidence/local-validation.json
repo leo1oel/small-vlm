@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-28T13:00:32.916276+00:00",
+  "status": "passed",
+  "tests": 22,
+  "scope": "CPU byte integrity, concurrency, partial/corruption refusal, one-shot submission mocks, original command arguments and spawn mapping/backend isolation",
+  "real_scheduler_calls": 0,
+  "gpu_validation": false,
+  "stderr": "----------------------------------------------------------------------\nRan 22 tests in 1.987s\n\nOK\n"
+}

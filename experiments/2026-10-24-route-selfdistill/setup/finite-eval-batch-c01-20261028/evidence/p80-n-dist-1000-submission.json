@@ -1,0 +1,22 @@
+{
+  "arm": "n-dist",
+  "at": "2026-10-28T13:07:45.978381+00:00",
+  "cli_exit_code": 0,
+  "components": [
+    "coco",
+    "recap",
+    "geometry",
+    "centroid"
+  ],
+  "config_sha256": "607c94db46bdd3cb44769e3f1356f2ce40bd266306279b35a1cea5a2b6229d42",
+  "gpus": 1,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "job_id": "4c99068ba4b21d4b",
+  "kind": "eval-unit",
+  "manifest_sha256": "e621f29dc1d7a806f8b39ea9fba4d8e1b45f9a8034cf19aef395a2d0f42cc4a9",
+  "original_job": "a940c39012312362",
+  "part": "milestone",
+  "pr": 80,
+  "state": "submitted",
+  "step": 1000
+}

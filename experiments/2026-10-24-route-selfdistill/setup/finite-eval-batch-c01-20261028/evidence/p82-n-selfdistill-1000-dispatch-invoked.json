@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-28T13:07:52.700590+00:00",
+  "github": {
+    "at": "2026-10-28T13:07:52.700443+00:00",
+    "fingerprints": {
+      "80": "6593a8112a532e81bf66ff5e9102164fc380b39fa154ce5324fe997a8ae6db2b",
+      "82": "423c8ad238364f1e562e70616e5463c810962005d561875cebb988fdaa63971c"
+    },
+    "heads": {
+      "80": "afb5f4baf75033c6c096dff51b15e9657315cfe1",
+      "82": "462b2405c008a341acf8eb433cc6b64c6ba54eb7"
+    },
+    "status": "unchanged-approved"
+  },
+  "task": {
+    "arm": "n-selfdistill",
+    "config": "unit-n-selfdistill-1000-a09.json",
+    "config_sha256": "29283d8bdaaaf1e24cefac7ef6d562a9b03f656b1ccedee13246cc6fff6944f3",
+    "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-n-selfdistill-1000-a09",
+    "depends_on": [],
+    "gate": "unit-gate.json",
+    "gpus": 1,
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "include_two_pass": true,
+    "key": "p82-n-selfdistill-1000",
+    "kind": "eval-unit",
+    "local": "/Users/bytedance/Desktop/code/pr-82/experiments/2026-10-24-route-selfdistill/setup/merlin-a09-eval-workers",
+    "manifest_sha256": "a2969e67189881a66485662c589afb51a6eb0945a1a0c2c509e20263c9e85ffa",
+    "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a09/n-selfdistill-s42-1000",
+    "part": "milestone",
+    "pr": 82,
+    "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers",
+    "state": "prepared-not-submitted",
+    "step": 1000,
+    "two_pass_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a07/n-selfdistill-s42-twopass/coco1000-1000.json"
+  }
+}
