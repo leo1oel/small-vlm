@@ -1,0 +1,21 @@
+{
+  "approved_eval_files_sha256": {
+    "eval_tier_a.slurm": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1",
+    "eval_workers.py": "4e9576d8246faa8579a594dc62e1ea3d77c79980fbf20d7fa9763928b60557bd",
+    "geometry_eval.py": "15751e400188e228e89176c0591c83f140bf34ba84f2e4ac455a44923f0c2d2a",
+    "likelihood_suite.py": "80027a7f97463bce23a7f867812a5f024399a0e6b1dd5ee2f83af1346f1198ad",
+    "paper_heldout_score.py": "fa8dff4e4edc62e2ee7575013ce66fe48baddd9d731958f137f2112bd10e0526",
+    "read_shock_score.py": "20ea865aa316f4967a5af170ac0675751cb04a7ac8b2dbb66a360a3bf27cb274",
+    "test_eval_tier_a_workers.py": "e10e943c85b99966b6277f63681369aa61a133c5ca3b5c6a639e2610ab73175a",
+    "test_eval_workers.py": "051b0b4611d33b18b67d4d26c33a660c526e32107a859dad73413ae895b126d1"
+  },
+  "copy_read_streams": 8,
+  "eval_commit": "462646cc02d55dd03df0a5778a3f2dcc887c18af",
+  "firstmate_comment": 6468321756,
+  "gpu_cap_across_prs": 8,
+  "job_shape": "1 H100 / 8 CPUs / 128000 MiB",
+  "model_commit": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "model_specific_helpers": "Original frozen devtools/attention_bridge_common.py and model src; the PR80 head predates self-distillation helper imports.",
+  "owner_relaunch_message": "\u73b0\u5728\u91cd\u65b0launch\u4e00\u4e0b\u5427\u8981\u4e0d\uff1f\u800c\u4e14\u5982\u679c\u662ftimeout\u7684\u8bdd\u53ef\u4ee5\u6309\u7167\u6211\u4eec\u4e4b\u524dinference\u9898\u76ee\u5206\u7247\u63d0\u591a\u4e2asession inference\uff1f",
+  "scope": "Only remaining PR80/82 checkpoint evaluation; preserve original training and completed results"
+}

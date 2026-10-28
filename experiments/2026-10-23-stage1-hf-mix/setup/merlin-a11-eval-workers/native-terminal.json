@@ -1,0 +1,110 @@
+{
+  "jobs": [
+    {
+      "arm": "n-selfdistill",
+      "config_sha256": "1cfb380833857fbd091d00ca68f562208c524f49c54ec7b55014a97fb99f87e8",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a05-eval/jobs/eval-n-selfdistill-a05",
+      "job_id": "70d21001f5725f2f",
+      "manifest_sha256": "6c0b21542a7ef6f1b93f15e720e51b513280188a578e58917b676a551ad3c628",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "pr": 82,
+      "status": 7,
+      "stop_reason": "\u4f4e GPU \u5229\u7528\u7387\u67e5\u6740\uff0c\u8fc7\u53bb 3 \u5c0f\u65f6\u5e73\u5747SM \u5229\u7528\u7387 4.39%\uff08\u67e5\u6740\u9608\u503c <= 20%\uff09",
+      "trial_id": "304006771",
+      "trial_status": "killed"
+    },
+    {
+      "arm": "x-route",
+      "config_sha256": "4488f74a7b7dad4e8394ec357939dae35d50104ee3d55dc92e2a74cc0cea7717",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a05-eval/jobs/eval-x-route-a05",
+      "job_id": "78f42d09b27bc704",
+      "manifest_sha256": "6343d8e588942fac4f91a64f8cc0085a0af94aa64c9861fda418899cb60bc971",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "pr": 82,
+      "status": 7,
+      "stop_reason": "\u4f4e GPU \u5229\u7528\u7387\u67e5\u6740\uff0c\u8fc7\u53bb 3 \u5c0f\u65f6\u5e73\u5747SM \u5229\u7528\u7387 4.52%\uff08\u67e5\u6740\u9608\u503c <= 20%\uff09",
+      "trial_id": "304006801",
+      "trial_status": "killed"
+    },
+    {
+      "arm": "x-dist",
+      "config_sha256": "3486c48e53e77dbf37810ce483811b712530be2e6abd4090304ac8c99a7634bb",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-x-dist-a07",
+      "job_id": "93ed83bc1ec96802",
+      "manifest_sha256": "d499cbfcd359aafff6f2f60309439d7edd8a9341d30e967320816552318a159f",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "pr": 80,
+      "status": 7,
+      "stop_reason": "\u4f4e GPU \u5229\u7528\u7387\u67e5\u6740\uff0c\u8fc7\u53bb 3 \u5c0f\u65f6\u5e73\u5747SM \u5229\u7528\u7387 4.33%\uff08\u67e5\u6740\u9608\u503c <= 20%\uff09",
+      "trial_id": "304006827",
+      "trial_status": "killed"
+    },
+    {
+      "arm": "n-dist",
+      "config_sha256": "391638923c1a2690ee78f2489abed83f625364ad1e18ea169d1cc3b9640a25d9",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-n-dist-a07",
+      "job_id": "a940c39012312362",
+      "manifest_sha256": "a9cfa4a646e46face51ed53cf2d5c6765d78009f1c5d4dce0ceeb1b614502c47",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "pr": 80,
+      "status": 7,
+      "stop_reason": "\u4f4e GPU \u5229\u7528\u7387\u67e5\u6740\uff0c\u8fc7\u53bb 3 \u5c0f\u65f6\u5e73\u5747SM \u5229\u7528\u7387 4.58%\uff08\u67e5\u6740\u9608\u503c <= 20%\uff09",
+      "trial_id": "304006810",
+      "trial_status": "killed"
+    },
+    {
+      "arm": "n-dist-mix",
+      "config_sha256": "284f73081c540f468a40ef8025f351a5c579aa1fac1281229c15c9c012723da8",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-n-dist-mix-a07",
+      "job_id": "afc4320973e58dd9",
+      "manifest_sha256": "0eac3c39d1dc3208750a03f04fdbf59b528e3234f6fa3d821ae60aad7fd0e368",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "pr": 80,
+      "status": 7,
+      "stop_reason": "\u4f4e GPU \u5229\u7528\u7387\u67e5\u6740\uff0c\u8fc7\u53bb 3 \u5c0f\u65f6\u5e73\u5747SM \u5229\u7528\u7387 4.55%\uff08\u67e5\u6740\u9608\u503c <= 20%\uff09",
+      "trial_id": "304006818",
+      "trial_status": "killed"
+    },
+    {
+      "arm": "n-dist",
+      "config_sha256": "555efc7f2660219e867a0c52821803d6885a79aa8165a675c8b50d80f1af9fc2",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a05-eval/jobs/eval-n-dist-a05",
+      "job_id": "b1c3e3c35fb12411",
+      "manifest_sha256": "bccaa1a8d9b8dc1092fbb0bcdfd49ba9d7c72f867927d9c2700a55ce836216b5",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "pr": 82,
+      "status": 7,
+      "stop_reason": "\u4f4e GPU \u5229\u7528\u7387\u67e5\u6740\uff0c\u8fc7\u53bb 3 \u5c0f\u65f6\u5e73\u5747SM \u5229\u7528\u7387 4.46%\uff08\u67e5\u6740\u9608\u503c <= 20%\uff09",
+      "trial_id": "304006761",
+      "trial_status": "killed"
+    },
+    {
+      "arm": "x-dist-mix",
+      "config_sha256": "e88efbbc43f5ad06f754c0ba6c11d3877624eb886f3ceceb66265cd93001ca36",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-x-dist-mix-a07",
+      "job_id": "c73536a48f9e602a",
+      "manifest_sha256": "007a77ab35c0066aa0eae6c048f60b717b3bb08aa011c3bf04ba3bb0693544c7",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "pr": 80,
+      "status": 7,
+      "stop_reason": "\u4f4e GPU \u5229\u7528\u7387\u67e5\u6740\uff0c\u8fc7\u53bb 3 \u5c0f\u65f6\u5e73\u5747SM \u5229\u7528\u7387 4.64%\uff08\u67e5\u6740\u9608\u503c <= 20%\uff09",
+      "trial_id": "304006835",
+      "trial_status": "killed"
+    },
+    {
+      "arm": "x-dist",
+      "config_sha256": "694170cf4cedb0fb63a8dd9395167d8bfba3e8923a2731e21b1e99d72691cb92",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a05-eval/jobs/eval-x-dist-a05",
+      "job_id": "d727e5226bfaac36",
+      "manifest_sha256": "5e695386ef2f764e12d3346e055b23ccf9d62bd4c8d93cc22a5c9447102a92d8",
+      "observed_at": "2026-10-27T06:27:50.518552+00:00",
+      "pr": 82,
+      "status": 7,
+      "stop_reason": "\u4f4e GPU \u5229\u7528\u7387\u67e5\u6740\uff0c\u8fc7\u53bb 3 \u5c0f\u65f6\u5e73\u5747SM \u5229\u7528\u7387 4.52%\uff08\u67e5\u6740\u9608\u503c <= 20%\uff09",
+      "trial_id": "304006790",
+      "trial_status": "killed"
+    }
+  ],
+  "native_polling_allowed": false,
+  "source_receipt_sha256": "0285c115462a0a8ada73dda6af11b151c1bd800641f2df4478325719894488bf"
+}

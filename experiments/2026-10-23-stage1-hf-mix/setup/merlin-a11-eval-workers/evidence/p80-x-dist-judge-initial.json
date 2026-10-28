@@ -1,0 +1,53 @@
+{
+  "at": "2026-10-28T13:09:25.885573+00:00",
+  "task": {
+    "arm": "x-dist",
+    "caption_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards/jobs/captions-x-dist-a08/worker/completion.json",
+    "caption_gate": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards/jobs/captions-x-dist-a08/worker/captions-gate.json",
+    "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/x-dist-s42/capeval-captions.json",
+    "config": "judge-x-dist-a10.json",
+    "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a10-judge/jobs/judge-x-dist-a10",
+    "depends_on": [],
+    "gate": "judge-gate.json",
+    "gpus": 0,
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "key": "p80-x-dist-judge",
+    "kind": "judge",
+    "local": "/Users/bytedance/Desktop/code/pr-80/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a10-judge",
+    "manifest_sha256": "453212bd97d0731f89b02551e5e50c557df48d9658388b27d24d944d33bbef36",
+    "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/x-dist-s42/judge",
+    "pr": 80,
+    "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a10-judge",
+    "state": "gated-not-submitted",
+    "template": "judge-x-dist-a10.json",
+    "template_sha256": "430515ec4763c5083ca7297a62693d90a3864e1c645ca8f337723464e4f70ecb"
+  },
+  "state": {
+    "attention": null,
+    "completion": null,
+    "invoked": true,
+    "native": {
+      "arnold_trial_id": "304055076",
+      "arnold_trial_status": "queued",
+      "status": 3
+    },
+    "native_terminal": null,
+    "passed": null,
+    "submission": {
+      "arm": "x-dist",
+      "at": "2026-10-28T13:08:24.634736+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "839a06afd0cfa4340db8f15190ef6fd01867f8ab46b4bd31de109c781a8a4285",
+      "gpus": 0,
+      "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+      "job_id": "1a1f44ea32596287",
+      "kind": "judge",
+      "manifest_sha256": "453212bd97d0731f89b02551e5e50c557df48d9658388b27d24d944d33bbef36",
+      "passes": 3,
+      "pr": 80,
+      "state": "submitted"
+    },
+    "terminal_established": null,
+    "worker_terminal": null
+  }
+}

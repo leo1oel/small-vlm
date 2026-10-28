@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-28T13:08:30.120938+00:00",
+  "github": {
+    "at": "2026-10-28T13:08:30.120819+00:00",
+    "fingerprints": {
+      "80": "6593a8112a532e81bf66ff5e9102164fc380b39fa154ce5324fe997a8ae6db2b",
+      "82": "423c8ad238364f1e562e70616e5463c810962005d561875cebb988fdaa63971c"
+    },
+    "heads": {
+      "80": "afb5f4baf75033c6c096dff51b15e9657315cfe1",
+      "82": "462b2405c008a341acf8eb433cc6b64c6ba54eb7"
+    },
+    "status": "unchanged-approved"
+  },
+  "task": {
+    "arm": "n-dist",
+    "caption_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a06-eval-shards/jobs/captions-n-dist-a06/worker/completion.json",
+    "caption_gate": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a06-eval-shards/jobs/captions-n-dist-a06/worker/captions-gate.json",
+    "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a06/n-dist-s42/capeval-captions.json",
+    "config": "judge-n-dist-a08.json",
+    "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a08-judge/jobs/judge-n-dist-a08",
+    "depends_on": [],
+    "gate": "judge-gate.json",
+    "gpus": 0,
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "key": "p82-n-dist-judge",
+    "kind": "judge",
+    "local": "/Users/bytedance/Desktop/code/pr-82/experiments/2026-10-24-route-selfdistill/setup/merlin-a08-judge",
+    "manifest_sha256": "9febc49c47366e9a942ae684d09413bc7007213edd9bc1b6041ee7ad6a802c20",
+    "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a06/n-dist-s42/judge",
+    "pr": 82,
+    "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a08-judge",
+    "state": "gated-not-submitted",
+    "template": "judge-n-dist-a08.json",
+    "template_sha256": "80353219d7dbd0fb49626939cb46f476e2eaf6d91735092bf127ff79020a043a"
+  }
+}

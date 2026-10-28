@@ -23,21 +23,19 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 2471efa95bcd543c, arm: n-dist-mix, kind: eval-captions, state: running}
-  - {id: 48d1f391031b48e1, arm: x-dist, kind: eval-captions, state: running}
-  - {id: b82eee665e0a34b1, arm: x-dist-mix, kind: eval-captions, state: running}
-#  - {id: 123456, arm: baseline, kind: train}
+  - {id: 4c99068ba4b21d4b, arm: n-dist, kind: eval-unit, step: 1000, state: submitted}
+  - {id: 1a1f44ea32596287, arm: x-dist, kind: judge, state: submitted}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer: All approved training finished. Sharded recovery of the remaining evaluation is submitted; the scientific comparison remains incomplete.
-  meaning: Completed numerical scores and captions are preserved. Recovery retains the approved scientific protocol; the new execution layout still needs worker validation.
+  answer: All approved training and final numerical scores are complete. Remaining checkpoint evaluation and CAPEval judging were relaunched; the scientific comparison is still incomplete.
+  meaning: Completed outputs are preserved. The new checkpoint path uses bounded range copying and full SHA verification; remaining GPU evaluation uses the owner-approved item-worker scripts from 462646cc with the original model source and protocol.
   needs_decision:
-  progress: 5 of 5 trainings and all four final score units completed. One of four caption recovery jobs passed the full 300-image gate; three remain running at October 27 07:51 UTC. The fixed queue covers all remaining checkpoint measures and CPU judges under the shared eight-GPU cap. Statistics and returns remain pending.
-  eta: Caption computation is progressing; end-to-end evaluation ETA awaits the first complete shard and checkpoint unit.
+  progress: 5/5 training runs, 4/4 final score units and 4/4 caption jobs passed; 2/4 three-pass CPU judges passed. At October 28 13:09 UTC, one checkpoint canary and one CPU judge were newly submitted for this PR. Across both PRs, 33 checkpoint jobs remain; the other 31 require both canaries. Statistics and checkpoint returns remain pending.
+  eta: Pending actual worker preparation and item-worker throughput; speedups measured on another cluster are not a Merlin ETA.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -332,3 +330,13 @@ Nine queue CPU fixtures, seven judge fixtures, the prior 18 checkpoint fixtures 
 N-dist recovery `7fa560d222c0be92` completed successfully: exactly 300 captions, four saved-output equivalence anchors, retained captions preserved, all output byte/SHA gates passed. Native terminal state is recorded, its GPU slot released and native polling retired. The other three caption jobs were running at 07:51 UTC. [Completion and output gates](setup/finite-eval-batch-b02-20261027/evidence/completed-caption-gates.json).
 
 The first finite queue process stopped before any downstream submission because this NAS rejects blocking flock (errno 38). The corrected [B02 continuation](setup/finite-eval-batch-b02-20261027/README.md) uses the nonblocking lock already used by all one-shot submitters. Ten CPU fixtures and an actual NAS nonblocking lock plus terminal-slot-release transaction passed. Original failed process/state receipts remain preserved; B02 adopts terminal evidence without querying or resubmitting completed jobs. It will be activated once after this status commit; exclusive launch and subsequent submission receipts live under its evidence directory. This is operational recovery only; scientific worker packages are unchanged.
+
+### 2026-10-28: preparation-timeout diagnosis and approved item-worker relaunch
+
+Fresh public receipts confirm all four caption jobs passed (300 images each), with all retained captions and equivalence anchors preserved. PR80 N-dist and N-dist-mix each completed all three CPU judge passes (300 images / 14,965 checklist items per pass, zero failed items). Six CPU judges had not been submitted. Across both PRs, none of the 33 continuation checkpoint jobs scored: the eight attempted jobs failed at `local-checkpoint` after the 1200-second preparation bound, and 25 were never submitted. The old fixed B02 queue stopped on failure; these terminal jobs are retired from polling. This is a checkpoint preparation timeout, not an established watchdog kill, disk exhaustion, training failure or NAS fault. [SHA-verified public receipts](setup/merlin-a11-eval-workers/evidence/previous-workers.json.gz).
+
+The owner authorized relaunch; [firstmate's instruction](https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6468321756) authorizes the item-worker evaluation scripts from merge `462646cc02d55dd03df0a5778a3f2dcc887c18af`. The [new package](setup/merlin-a11-eval-workers/README.md) retains the original scientific model commit and checkpoint bytes. It fixes single-reader large-weight preparation with at most eight range readers total, complete streamed-source and local SHA256, strict identities, atomic publication and public byte/rate/free-disk progress. Original partials remain untouched. Each GPU job remains 1 H100 / 8 CPUs / 128000 MiB; sequential components each use eight item workers, with job-scoped MPS when available and normal CUDA fallback. Numerical backend settings are isolated by fresh component processes. No training, final scores or captions are repeated.
+
+Submitted exactly once: checkpoint canary `4c99068ba4b21d4b` (n-dist, step 1000, including S two-pass where required), and CPU judge `1a1f44ea32596287` (x-dist, the original three passes). The [fixed C01 continuation](setup/finite-eval-batch-c01-20261028/README.md) contains the original remaining 33 GPU jobs plus six CPU judges. PR80 N/1000 and PR82 S/1000 must both pass before the other 31 GPU jobs may launch; limits remain eight GPU jobs and two CPU judges. The initial two GPU and two CPU submissions are actual; other tasks are prepared, not submitted. It stops new dispatch on any failure, uncertain submission, changed PR instructions, STOP or its finite deadline. No recurring automation, automatic retry, new arms or scientific acceptance. [Submission and observation evidence](setup/finite-eval-batch-c01-20261028/evidence).
+
+Validation: 22 CPU adapter fixtures per package, 12 finite-queue fixtures, 33 remote configuration checks, six existing caption/judge-input gates and imports in the pinned PyTorch 2.14.1+cu130 runtime passed. Every deployed file was SHA verified. Runtime import checks did not load a model or perform GPU work. Real canary outputs remain the execution gate.

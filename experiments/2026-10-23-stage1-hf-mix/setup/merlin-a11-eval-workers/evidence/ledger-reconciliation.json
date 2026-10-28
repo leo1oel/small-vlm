@@ -1,0 +1,45 @@
+{
+  "at": "2026-10-28T13:04:03.154602+00:00",
+  "status": "reconciled",
+  "changes": [
+    {
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a09-eval-units/jobs/unit-n-dist-1000-a09",
+      "job_id": "5dfed00e1a9004b8",
+      "completion_sha256": "9ecc778bdf4053e85f43167e1999719a1e0455650dd3e9550665cb54c190a63a"
+    },
+    {
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a09-eval-units/jobs/unit-n-dist-mix-1000-a09",
+      "job_id": "a561d143f249dd13",
+      "completion_sha256": "d0e7feeed57edacf0eb3f8b7a1b41e3e19079ccd25499596e199279bc18e9479"
+    },
+    {
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a09-eval-units/jobs/unit-x-dist-1000-a09",
+      "job_id": "61c051b9fd15ebcd",
+      "completion_sha256": "113e09f63b5076f50acc2e0f4f1a4035213aee042eff2ec8841a05ccf2123e83"
+    },
+    {
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a09-eval-units/jobs/unit-x-dist-mix-1000-a09",
+      "job_id": "e8050e5206f3390f",
+      "completion_sha256": "4a7db19b364e8c5573e9a4c7e11b070fe44cecfdeec03b9697a05e8e5d699ee0"
+    },
+    {
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a07-eval-units/jobs/unit-n-selfdistill-1000-a07",
+      "job_id": "7a87d9f3dfc2c76d",
+      "completion_sha256": "02e63a34919b0e5cd0ff79ec27144ad183794ac4be750aab265d5b14daad4d10"
+    },
+    {
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a07-eval-units/jobs/unit-n-selfdistill-22667-a07",
+      "job_id": "d6177fb8050c5451",
+      "completion_sha256": "d37a7ad08541402e9a79d932ea1ae8ea995fba03af5ea107102e55244082505a"
+    },
+    {
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a07-eval-units/jobs/unit-x-dist-1000-a07",
+      "job_id": "02a3519652461870",
+      "completion_sha256": "4191b757663aa8f7d7a8506f0e8492f7fe47c155210098d1a449fe3521e74acd"
+    }
+  ],
+  "before_sha256": "193de55ec0822cf166722a018663fc2bdfcb31df7c8e9402e8d50749f3aa7a50",
+  "after_sha256": "cd6735d65fd26cbfc6703054cb1378e71a6c10069b5184b1b9cfedc7dd4a69ae",
+  "native_queries": 0,
+  "allocation_release_verified": false
+}
