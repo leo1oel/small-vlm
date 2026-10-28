@@ -26,7 +26,10 @@ POPE and SugarCrepe read sets built by devtools/materialize_eval_sets.py under
 $VLM_BENCHMARKS; ImageNet-100 is selected from $VLM_IMAGENET at run time.
 
   python devtools/likelihood_suite.py --checkpoint <ckpt> --output-dir <eval>/likelihood \
-      --tasks pope,sugarcrepe,imagenet100_zeroshot [--limit N]
+      --tasks pope,sugarcrepe,imagenet100_zeroshot [--limit N] [--workers N]
+
+--workers runs that many scorer processes on the GPU (eval_workers.ItemPool); each item is
+still scored alone, with the same batches of texts as a single process uses.
 """
 
 from __future__ import annotations
@@ -44,6 +47,7 @@ from typing import Any
 import numpy as np
 import torch
 import torch.nn.functional as F
+from eval_workers import ItemPool, default_workers
 from PIL import Image
 
 GRAY = (128, 128, 128)  # the COCO-1000 blank image
@@ -307,6 +311,59 @@ def gray_like(image: Image.Image) -> Image.Image:
     return Image.new("RGB", image.size, GRAY)
 
 
+def load_image(item: tuple[Path | None, Sequence[str]]) -> tuple[Image.Image | None, Sequence[str]]:
+    """An item's image (None for none) and texts, read ahead of scoring."""
+    path, texts = item
+    return (None if path is None else open_rgb(path)), texts
+
+
+def score_image(
+    scorer: CaptionScorer, item: tuple[Image.Image | None, Sequence[str]]
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any] | None]:
+    """(log-probs, token counts, the scorer's validation) of the texts given the image,
+    or given the 224-pixel gray image (the class prior) when there is none."""
+    image, texts = item
+    if image is None:
+        image = Image.new("RGB", (224, 224), GRAY)
+    logp, tokens = scorer.score(image, texts)
+    return logp, tokens, scorer.validation
+
+
+def score_image_and_gray(
+    scorer: CaptionScorer, item: tuple[Image.Image | None, Sequence[str]]
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, Any] | None]:
+    """(log-probs given the image, token counts, log-probs given a gray image of its
+    size, the scorer's validation)."""
+    image, texts = item
+    assert image is not None
+    with_image, tokens = scorer.score(image, texts)
+    with_gray, _ = scorer.score(gray_like(image), texts)
+    return with_image, tokens, with_gray, scorer.validation
+
+
+def scorer_provenance(scorer: CaptionScorer, _item: None) -> dict[str, Any]:
+    return scorer.provenance()
+
+
+class ScorerPool(ItemPool):
+    """CaptionScorer processes, keeping the validation of the first scored item: the one
+    a single process checks on its first `score` call."""
+
+    def __init__(self, checkpoint: Path, bf16: bool, workers: int):
+        super().__init__(CaptionScorer, (checkpoint, bf16), workers)
+        self.validation: dict[str, Any] | None = None
+
+    def scored(self, results: Any) -> Any:
+        for item, result in results:
+            if self.validation is None:
+                self.validation = result[-1]
+            yield item, result[:-1]
+
+    def provenance(self) -> dict[str, Any]:
+        ((_, provenance),) = self.map(scorer_provenance, [None])
+        return {**provenance, "validation": self.validation}
+
+
 def _progress(task: str, done: int, total: int, start: float) -> None:
     if done % 50 == 0 or done == total:
         print(f"[{task}] {done}/{total} ({time.time() - start:.0f}s)", flush=True)
@@ -317,7 +374,7 @@ def _progress(task: str, done: int, total: int, start: float) -> None:
 # ---------------------------------------------------------------------------
 
 
-def run_pope(scorer: CaptionScorer, set_dir: Path, output_dir: Path, limit: int) -> dict:
+def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) -> dict:
     from eval_stats import clustered_auroc
 
     manifest = json.loads((set_dir / "manifest.json").read_text())
@@ -328,17 +385,26 @@ def run_pope(scorer: CaptionScorer, set_dir: Path, output_dir: Path, limit: int)
     images = sorted(by_image)[: limit or None]
     sink = RowSink(output_dir / "pope.jsonl")
     start = time.time()
+    pending = {key: [s for s in by_image[key] if s["key"] not in sink.done] for key in images}
+    statements = {key: sorted({s["object"] for s in pending[key]}) for key in images}
+    work = [
+        (
+            set_dir / pending[key][0]["image"],
+            [POPE_TEMPLATE.format(article=article(o), object=o) for o in statements[key]],
+        )
+        for key in images
+        if pending[key]
+    ]
+    results = iter(scorer.scored(scorer.map(score_image_and_gray, work, load_image)))
     for count, image_key in enumerate(images, 1):
-        items = [s for s in by_image[image_key] if s["key"] not in sink.done]
+        items = pending[image_key]
         if items:
-            image = open_rgb(set_dir / items[0]["image"])
-            statements = sorted({s["object"] for s in items})
-            texts = [POPE_TEMPLATE.format(article=article(o), object=o) for o in statements]
-            with_image, tokens = scorer.score(image, texts)
-            with_gray, _ = scorer.score(gray_like(image), texts)
+            _, (with_image, tokens, with_gray) = next(results)
             scored = {
                 o: (float(a), float(b), int(n))
-                for o, a, b, n in zip(statements, with_image, with_gray, tokens, strict=True)
+                for o, a, b, n in zip(
+                    statements[image_key], with_image, with_gray, tokens, strict=True
+                )
             }
             for item in items:
                 a, b, n = scored[item["object"]]
@@ -387,7 +453,7 @@ def run_pope(scorer: CaptionScorer, set_dir: Path, output_dir: Path, limit: int)
 # ---------------------------------------------------------------------------
 
 
-def run_sugarcrepe(scorer: CaptionScorer, set_dir: Path, output_dir: Path, limit: int) -> dict:
+def run_sugarcrepe(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) -> dict:
     from eval_stats import mean_bootstrap
 
     manifest = json.loads((set_dir / "manifest.json").read_text())
@@ -404,12 +470,15 @@ def run_sugarcrepe(scorer: CaptionScorer, set_dir: Path, output_dir: Path, limit
         samples = chosen
     sink = RowSink(output_dir / "sugarcrepe.jsonl")
     start = time.time()
+    work = [
+        (set_dir / s["image"], [s["positive"], s["negative"]])
+        for s in samples
+        if s["key"] not in sink.done
+    ]
+    results = iter(scorer.scored(scorer.map(score_image_and_gray, work, load_image)))
     for count, sample in enumerate(samples, 1):
         if sample["key"] not in sink.done:
-            image = open_rgb(set_dir / sample["image"])
-            texts = [sample["positive"], sample["negative"]]
-            logp, tokens = scorer.score(image, texts)
-            prior, _ = scorer.score(gray_like(image), texts)
+            _, (logp, tokens, prior) = next(results)
             sink.write(
                 {
                     "key": sample["key"],
@@ -517,7 +586,7 @@ def imagenet100_train(root: Path, classes: list[dict], per_class: int) -> list[d
 
 
 def run_imagenet_zeroshot(
-    scorer: CaptionScorer, root: Path, output_dir: Path, per_class: int, limit: int
+    scorer: ScorerPool, root: Path, output_dir: Path, per_class: int, limit: int
 ) -> dict:
     from eval_stats import mean_bootstrap
 
@@ -527,12 +596,14 @@ def run_imagenet_zeroshot(
     if limit:
         samples = samples[:: max(1, len(samples) // limit)][:limit]
     # The class prior: every prompt given one gray image (224 px, the probe size).
-    prior, _ = scorer.score(Image.new("RGB", (224, 224), GRAY), texts)
+    ((_, (prior, _)),) = scorer.scored(scorer.map(score_image, [(None, texts)], load_image))
     sink = RowSink(output_dir / "imagenet100_zeroshot.jsonl")
     start = time.time()
+    work = [(root / s["image"], texts) for s in samples if s["key"] not in sink.done]
+    results = iter(scorer.scored(scorer.map(score_image, work, load_image)))
     for count, sample in enumerate(samples, 1):
         if sample["key"] not in sink.done:
-            logp, _ = scorer.score(open_rgb(root / sample["image"]), texts)
+            _, (logp, _) = next(results)
             debiased = logp - prior
             sink.write(
                 {
@@ -595,10 +666,20 @@ def main(argv: Iterable[str] | None = None) -> None:
         help="a smoke run: POPE images, SugarCrepe pairs (spread over the subsets), ImageNet images",
     )
     parser.add_argument("--fp32", action="store_true", help="score in fp32 instead of bf16")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=default_workers(),
+        help="scorer processes sharing the GPU (default $VLM_EVAL_WORKERS or 1)",
+    )
     args = parser.parse_args(argv)
     tasks = parse_tasks(args.tasks)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    scorer = CaptionScorer(args.checkpoint, bf16=not args.fp32)
+    with ScorerPool(args.checkpoint, not args.fp32, args.workers) as scorer:
+        run_tasks(scorer, tasks, args)
+
+
+def run_tasks(scorer: ScorerPool, tasks: list[str], args: argparse.Namespace) -> None:
     for task in tasks:
         start = time.time()
         if task == "pope":
