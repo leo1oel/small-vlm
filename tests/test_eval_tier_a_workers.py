@@ -92,27 +92,144 @@ def test_captions_do_not_depend_on_the_worker_count(
 def test_likelihood_scores_do_not_depend_on_the_worker_count(
     checkpoint: Path, images: list[Path], require_deepspeed: None
 ) -> None:
-    from likelihood_suite import ScorerPool, load_image, score_image, score_image_and_gray
+    from likelihood_suite import (
+        ScorerPool,
+        load_image,
+        score_conditions,
+        score_image,
+        score_text_only,
+    )
 
     work = [(path, ["A red ball.", "Two dogs play in the snow."]) for path in images]
     results = {}
     for workers in (1, 2):
         with ScorerPool(checkpoint, False, workers) as pool:
-            scored = [r for _, r in pool.scored(pool.map(score_image_and_gray, work, load_image))]
+            scored = [r for _, r in pool.scored(pool.map(score_conditions, work, load_image))]
             ((_, prior),) = pool.scored(pool.map(score_image, [(None, work[0][1])], load_image))
-            results[workers] = (scored, prior, pool.validation, pool.provenance())
+            ((_, text_prior),) = pool.scored(
+                pool.map(score_text_only, [(None, work[0][1])], load_image)
+            )
+            results[workers] = (scored, prior, text_prior, pool.validation, pool.provenance())
     (
-        (scored_1, prior_1, validation_1, provenance_1),
-        (scored_2, prior_2, validation_2, provenance_2),
+        (scored_1, prior_1, text_prior_1, validation_1, provenance_1),
+        (scored_2, prior_2, text_prior_2, validation_2, provenance_2),
     ) = (
         results[1],
         results[2],
     )
-    for a, b in zip(scored_1, scored_2, strict=True):
-        for x, y in zip(a, b, strict=True):
-            np.testing.assert_array_equal(x, y)
-    for x, y in zip(prior_1, prior_2, strict=True):
+    for (a,), (b,) in zip(scored_1, scored_2, strict=True):
+        assert set(a) == set(b) == {"image", "tokens", "image_first", "gray", "text", "text_tokens"}
+        for name in a:
+            np.testing.assert_array_equal(a[name], b[name])
+    for x, y in zip(prior_1 + text_prior_1, prior_2 + text_prior_2, strict=True):
         np.testing.assert_array_equal(x, y)
+    # The text-only score does not depend on the image, and is the one the prior has.
+    for (a,) in scored_1:
+        np.testing.assert_allclose(a["text"], text_prior_1[0], rtol=1e-5)
+        np.testing.assert_array_equal(a["text_tokens"], a["tokens"] - 1)
     # The validation is the first item's, as a single process checks it.
     assert validation_1 is not None and validation_2 == validation_1
     assert provenance_2 == provenance_1
+
+
+def test_text_only_and_first_token_scores_match_unbatched_forwards(
+    checkpoint: Path, images: list[Path], require_deepspeed: None
+) -> None:
+    import torch.nn.functional as F
+    from likelihood_suite import CaptionScorer, open_rgb
+
+    from vlm.inference.eval import prepare_media_inputs
+
+    scorer = CaptionScorer(checkpoint, bf16=False)
+    texts = ["A red ball.", "Two dogs play in the snow.", "A photo of an apple."]
+    image = open_rgb(images[0])
+    logp, tokens, first = scorer.score(image, texts)
+    text, text_tokens = scorer.score_text(texts)
+    media = prepare_media_inputs(scorer.model, scorer.processor, [image], [], scorer.data_args)
+    for i, caption in enumerate(texts):
+        ids, labels = scorer.text_inputs(caption)
+        scored = [j for j, label in enumerate(labels) if label != scorer.ignore_index]
+        with torch.inference_mode():
+            spliced = scorer.model(
+                input_ids=torch.tensor([ids]), use_cache=False, return_dict=True, **media
+            ).logits[0]
+            alone = scorer.model(
+                input_ids=torch.tensor([ids[1:]]), use_cache=False, return_dict=True
+            ).logits[0]
+        # The caption's text occupies the last len(ids) - 1 positions of the spliced row.
+        shift = spliced.shape[0] - len(ids)
+        steps = [
+            F.log_softmax(spliced[shift + j - 1].float(), -1)[ids[j]].item() for j in scored
+        ]
+        assert tokens[i] == len(scored)
+        assert logp[i] == pytest.approx(sum(steps), abs=1e-3)
+        assert first[i] == pytest.approx(steps[0], abs=1e-4)
+        # No image: the same tokens after the first, from the image-free sequence.
+        rest = [F.log_softmax(alone[j - 2].float(), -1)[ids[j]].item() for j in scored[1:]]
+        assert text_tokens[i] == len(scored) - 1
+        assert text[i] == pytest.approx(sum(rest), abs=1e-3)
+
+
+def test_pope_and_sugarcrepe_rows_carry_every_reference(
+    checkpoint: Path, images: list[Path], tmp_path: Path, require_deepspeed: None
+) -> None:
+    from likelihood_suite import ScorerPool, run_pope, run_sugarcrepe
+
+    pope_dir, crepe_dir, out = tmp_path / "pope", tmp_path / "crepe", tmp_path / "out"
+    pope_dir.mkdir()
+    crepe_dir.mkdir()
+    for directory in (pope_dir, crepe_dir):
+        for path in images:
+            (directory / path.name).symlink_to(path)
+    samples = [
+        {
+            "key": f"{split}-{p.stem}-{o}",
+            "image_key": p.stem,
+            "image": p.name,
+            "split": split,
+            "object": o,
+            "label": int(o == "dog") ^ (i % 2),
+        }
+        for i, p in enumerate(images)
+        for split in ("adversarial", "random")
+        for o in ("dog", "apple")
+    ]
+    (pope_dir / "manifest.json").write_text(json.dumps({"samples": samples}))
+    pairs = [
+        {
+            "key": f"pair{i}",
+            "subset": "replace_obj",
+            "image": p.name,
+            "positive": "A red ball.",
+            "negative": "Two dogs play.",
+        }
+        for i, p in enumerate(images)
+    ]
+    (crepe_dir / "manifest.json").write_text(json.dumps({"samples": pairs}))
+    # A row written before the text-only reference existed is scored again.
+    out.mkdir()
+    stale = {**samples[0], "logp_image": 0.0, "logp_gray": 0.0, "llr": 0.0, "tokens": 1}
+    (out / "pope.jsonl").write_text(json.dumps(stale) + "\n")
+    with ScorerPool(checkpoint, False, 1) as pool:
+        pope = run_pope(pool, pope_dir, out, 0)
+        crepe = run_sugarcrepe(pool, crepe_dir, out, 0)
+    assert pope["n_items"] == len(samples)
+    for split in ("adversarial", "random", "all"):
+        assert set(pope["summary"][split]) == {"auroc_llr", "auroc_logp_image", "auroc_llr_text"}
+    rows = [json.loads(line) for line in (out / "pope.jsonl").read_text().splitlines()]
+    assert len(rows) == len(samples) + 1 and rows[1]["key"] == samples[0]["key"]
+    for row in rows[1:]:
+        assert row["llr"] == pytest.approx(row["logp_image"] - row["logp_gray"])
+        assert row["llr_text"] == pytest.approx(row["logp_image_tail"] - row["logp_text"])
+        assert row["tokens_text"] == row["tokens"] - 1
+    assert set(crepe["summary"]["all"]) == {
+        "accuracy",
+        "accuracy_debiased",
+        "accuracy_text_debiased",
+    }
+    rows = [json.loads(line) for line in (out / "sugarcrepe.jsonl").read_text().splitlines()]
+    for row in rows:
+        margin = (row["tail_positive"] - row["text_positive"]) - (
+            row["tail_negative"] - row["text_negative"]
+        )
+        assert row["correct_text_debiased"] == int(margin > 0)
