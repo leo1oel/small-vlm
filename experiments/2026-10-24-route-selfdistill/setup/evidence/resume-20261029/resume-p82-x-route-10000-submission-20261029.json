@@ -1,0 +1,22 @@
+{
+  "arm": "x-route",
+  "at": "2026-10-29T04:48:20.165297+00:00",
+  "cli_exit_code": 0,
+  "components": [
+    "coco",
+    "recap",
+    "geometry",
+    "centroid"
+  ],
+  "config_sha256": "e98fb30a4d9773aaef3ad2688be530c7ad1f8acad8845a335f54963b0f290913",
+  "gpus": 1,
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "job_id": "e2da83159eccc2f2",
+  "kind": "eval-unit",
+  "manifest_sha256": "232abd524869227bfdd9e599b11ff1e1cdf7744af04c40be045b40630edceafe",
+  "original_job": "78f42d09b27bc704",
+  "part": "milestone",
+  "pr": 82,
+  "state": "submitted",
+  "step": 10000
+}

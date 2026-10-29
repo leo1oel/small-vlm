@@ -1,0 +1,83 @@
+{
+  "source": "/private/tmp/small-vlm-relaunch-20261028/final-scores-20261029/82/x-route-s42",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-29T04:53:15+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "ab719b994f0946d5c57fe9dd35b56261cf77cd94c5e77bbd09025adc41ebec97",
+      "bytes": 1803
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "1e146f9247199ba5557bd27be8b06cc6a7716e01fcaa80dfca32a0389ae7dc75",
+      "bytes": 1077
+    },
+    "coco1000.json.gz": {
+      "sha256": "b4a70ccf2561a1214ff76c2f734876bc6579e7b643e42d45b11fab8bc7c19d2f",
+      "bytes": 356545
+    },
+    "geometry.json": {
+      "sha256": "1714624a80f8fd48b960f50cb44357af605c29276ba529a102bf42acbe5d6e46",
+      "bytes": 57548
+    },
+    "recap256.header.json": {
+      "sha256": "aba01d139b458b50a8de25f3b5ede125b6b1a477d846c33173176d83575f367d",
+      "bytes": 455
+    },
+    "recap256.jsonl": {
+      "sha256": "ff055490b2daf3ece39351530ea20a8acaeec69c5003bd182c2f26083933a2e6",
+      "bytes": 81512
+    },
+    "tier_a.json": {
+      "sha256": "b5f5e78732d43771481d67ec90cd87d7a78e98315c8293c313e19af4db9c0581",
+      "bytes": 15821
+    },
+    "judge/pass-1/judge_errors.json": {
+      "sha256": "38e987f11c6cfb882c27b1af6d24c84b5d0f282b1cc78f1a8cae2557fa373d77",
+      "bytes": 169
+    },
+    "judge/pass-1/judge_metadata.json": {
+      "sha256": "24c8def019683dc4a5709a031fbf8066e020308722e91b5958e06be969cff749",
+      "bytes": 683
+    },
+    "judge/pass-1/verdicts.jsonl": {
+      "sha256": "8fd6f6ece2edbb4c946bccbffff4c394ea01cfd6fed468f7e5ed5dc9f0e2cf0d",
+      "bytes": 54485
+    },
+    "judge/pass-2/judge_errors.json": {
+      "sha256": "38e987f11c6cfb882c27b1af6d24c84b5d0f282b1cc78f1a8cae2557fa373d77",
+      "bytes": 169
+    },
+    "judge/pass-2/judge_metadata.json": {
+      "sha256": "24c8def019683dc4a5709a031fbf8066e020308722e91b5958e06be969cff749",
+      "bytes": 683
+    },
+    "judge/pass-2/verdicts.jsonl": {
+      "sha256": "54219b46700822cb98107745eac840388dcb764161735c95dcbc13f715401bea",
+      "bytes": 54477
+    },
+    "judge/pass-3/judge_errors.json": {
+      "sha256": "38e987f11c6cfb882c27b1af6d24c84b5d0f282b1cc78f1a8cae2557fa373d77",
+      "bytes": 169
+    },
+    "judge/pass-3/judge_metadata.json": {
+      "sha256": "24c8def019683dc4a5709a031fbf8066e020308722e91b5958e06be969cff749",
+      "bytes": 683
+    },
+    "judge/pass-3/verdicts.jsonl": {
+      "sha256": "db89142b723cc2a1c741f7f432b9de892834b2ef79a5425a819c4ad08f2fdaba",
+      "bytes": 54476
+    },
+    "likelihood/imagenet100_zeroshot.json": {
+      "sha256": "60c9a81593fd173fbb6c63db587277b3f7d64f7ff5d2231d569e5ec7d6b70bf5",
+      "bytes": 1180
+    },
+    "likelihood/pope.json": {
+      "sha256": "e425256c62a03ca58bbd4b6e38bda1640372f50b08dbd0305c56144c44fff94a",
+      "bytes": 2754
+    },
+    "likelihood/sugarcrepe.json": {
+      "sha256": "ddbae42adb45666a69ef921c7f13be7e123a3d258580bfc34f3bf3a3f559e133",
+      "bytes": 4015
+    }
+  }
+}

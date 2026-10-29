@@ -11,3 +11,7 @@ All units share the already-existing eight-GPU budget ledger with caption recove
 Verification reuses the original score gate: exact image-key coverage, finite values, CP/config/weight/manifest SHA, original path (single/two_pass), MATH for COCO, fp32 for ReCap, full centroid counts, and the routed/tower layer checks. Public per-component receipts and allocation-scoped telemetry expose execution outcomes; no private log or credential content is read.
 
 Eighteen CPU fixtures validate checkpoint stream hashing, local corruption/source mutation refusal, atomic publication, strict reuse, partial refusal and exact command construction, one-shot submission and the shared capacity limit. Original evaluator self-checks remain enabled. Complete caption gates separately allow the original three CPU judge passes per arm. Stats and checkpoint returns remain required for experiment closeout.
+
+## Archived review mirror
+
+The consumed a07 package's benchmark manifest is stored losslessly as `benchmark-manifest.json.gz`; [identity receipt](benchmark-manifest-storage.json) preserves the original bytes and SHA. The deployed original remains unchanged. This archive does not authorize replaying the package.
