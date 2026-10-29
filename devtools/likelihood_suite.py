@@ -289,7 +289,9 @@ class CaptionScorer:
                 input_ids[row, : len(ids)] = torch.tensor(ids)
                 labels[row, : len(ids)] = torch.tensor(row_labels)
                 attention[row, : len(ids)] = 1
-            input_ids, labels, attention = (x.to(self.device) for x in (input_ids, labels, attention))
+            input_ids, labels, attention = (
+                x.to(self.device) for x in (input_ids, labels, attention)
+            )
             logits = self.model(
                 input_ids=input_ids, attention_mask=attention, use_cache=False, return_dict=True
             ).logits

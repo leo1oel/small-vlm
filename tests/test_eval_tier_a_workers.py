@@ -146,21 +146,20 @@ def test_text_only_and_first_token_scores_match_unbatched_forwards(
     logp, tokens, first = scorer.score(image, texts)
     text, text_tokens = scorer.score_text(texts)
     media = prepare_media_inputs(scorer.model, scorer.processor, [image], [], scorer.data_args)
+    device = scorer.device
     for i, caption in enumerate(texts):
         ids, labels = scorer.text_inputs(caption)
         scored = [j for j, label in enumerate(labels) if label != scorer.ignore_index]
         with torch.inference_mode():
             spliced = scorer.model(
-                input_ids=torch.tensor([ids]), use_cache=False, return_dict=True, **media
+                input_ids=torch.tensor([ids], device=device), use_cache=False, return_dict=True, **media
             ).logits[0]
             alone = scorer.model(
-                input_ids=torch.tensor([ids[1:]]), use_cache=False, return_dict=True
+                input_ids=torch.tensor([ids[1:]], device=device), use_cache=False, return_dict=True
             ).logits[0]
         # The caption's text occupies the last len(ids) - 1 positions of the spliced row.
         shift = spliced.shape[0] - len(ids)
-        steps = [
-            F.log_softmax(spliced[shift + j - 1].float(), -1)[ids[j]].item() for j in scored
-        ]
+        steps = [F.log_softmax(spliced[shift + j - 1].float(), -1)[ids[j]].item() for j in scored]
         assert tokens[i] == len(scored)
         assert logp[i] == pytest.approx(sum(steps), abs=1e-3)
         assert first[i] == pytest.approx(steps[0], abs=1e-4)
