@@ -152,7 +152,10 @@ def test_text_only_and_first_token_scores_match_unbatched_forwards(
         scored = [j for j, label in enumerate(labels) if label != scorer.ignore_index]
         with torch.inference_mode():
             spliced = scorer.model(
-                input_ids=torch.tensor([ids], device=device), use_cache=False, return_dict=True, **media
+                input_ids=torch.tensor([ids], device=device),
+                use_cache=False,
+                return_dict=True,
+                **media,
             ).logits[0]
             alone = scorer.model(
                 input_ids=torch.tensor([ids[1:]], device=device), use_cache=False, return_dict=True
