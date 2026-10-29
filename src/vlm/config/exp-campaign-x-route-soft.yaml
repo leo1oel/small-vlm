@@ -1,0 +1,15 @@
+defaults:
+  - exp-campaign-x-route
+  - _self_
+
+# Arm R with soft training gates: x-route, but training processes every image row,
+# scales its layer update by its gate and adds log(gate) to its key's attention logits,
+# so the caption loss sees what lowering a gate costs (SMA-58's hard router collapsed
+# to no kept rows). Inference keeps the gate > 0.5 rule; the sigmoid temperature anneals
+# from 1 at half the schedule to 0.05 at its end so gates settle at 0 or 1.
+model:
+  image_depth_router:
+    gating: soft
+
+trainer:
+  run_name: campaign-x-route-soft

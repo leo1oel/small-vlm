@@ -1135,6 +1135,14 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             image_router_errors.append("penalty_weight and penalty_ramp must be non-negative")
         if not 0.0 <= image_router.penalty_start < 1.0:
             image_router_errors.append("penalty_start must be in [0, 1)")
+        if image_router.gating not in ("hard", "soft"):
+            image_router_errors.append("gating must be hard or soft")
+        if not 0.0 < image_router.temperature_end <= 1.0:
+            image_router_errors.append("temperature_end must be in (0, 1]")
+        if not 0.0 <= image_router.anneal_start < 1.0:
+            image_router_errors.append("anneal_start must be in [0, 1)")
+        if image_router.blind_alarm_logs < 0:
+            image_router_errors.append("blind_alarm_logs must be non-negative")
         if image_router_errors:
             raise ValueError("invalid image_depth_router config: " + "; ".join(image_router_errors))
     if self_distill.enabled:
@@ -2334,6 +2342,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         # Image-row router (Arm R): structural, serialized with checkpoints.
         config.image_depth_router = bool(image_router.enabled)
         config.image_depth_router_init_bias = float(image_router.init_bias)
+        config.image_depth_router_gating = str(image_router.gating)
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
         config.global_lora = bool(model_cfg.global_lora.enabled)
@@ -3059,12 +3068,21 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         raise ValueError(
             "model.image_depth_router.enabled differs from the checkpoint's router structure"
         )
+    if image_router.enabled and str(
+        getattr(model.config, "image_depth_router_gating", "hard") or "hard"
+    ) != str(image_router.gating):
+        raise ValueError(
+            "model.image_depth_router.gating differs from the checkpoint's router structure"
+        )
     # The router penalty and self-distillation are training losses; their
     # settings follow the run config.
     model.config.image_depth_router_penalty_weight = float(image_router.penalty_weight)
     model.config.image_depth_router_penalty_start = float(image_router.penalty_start)
     model.config.image_depth_router_penalty_ramp = float(image_router.penalty_ramp)
     model.config.image_depth_router_schedule_steps = int(trainer_cfg.max_steps)
+    model.config.image_depth_router_temperature_end = float(image_router.temperature_end)
+    model.config.image_depth_router_anneal_start = float(image_router.anneal_start)
+    model.config.image_depth_router_blind_alarm_logs = int(image_router.blind_alarm_logs)
     model.config.self_distill = bool(self_distill.enabled)
     model.config.self_distill_two_pass_ce_weight = float(self_distill.two_pass_ce_weight)
     model.config.self_distill_kl_weight = float(self_distill.kl_weight)

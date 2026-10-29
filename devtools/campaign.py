@@ -632,6 +632,16 @@ def _arms() -> list[Arm]:
             stage1="tower",
         ),
         Arm(
+            "x-route-soft",
+            "exp-campaign-x-route-soft",
+            "SMA-58",
+            "1b",
+            "x-route with soft training gates and the hard keep rule only at inference",
+            TOWER_DIST,
+            ("0.6b",),
+            stage1="tower",
+        ),
+        Arm(
             "n-selfdistill",
             "exp-campaign-n-selfdistill",
             "SMA-58",

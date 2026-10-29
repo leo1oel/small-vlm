@@ -191,7 +191,12 @@ Pinned by `tests/test_read_depth_self_retention.py`.
 
 `model.image_depth_router` (Arm R) hooks every decoder layer of a plain causal reader (X-dist's LM: no visual experts, `cross_modal_mask.mode=none`, plain `sdpa`).
 `forward` names the image rows (`ImageDepthRouter.begin`), the pre-hook scores them and ANDs the routed-out image keys out of that layer's attention mask (rebuilding the causal mask when SDPA elided it, and keeping each skipped row's own diagonal so no query row is empty), and the output hook gives kept rows `input + gate * update` and skipped rows their input.
-The keep decision is `gate > 0.5` in training and at inference alike; only kept rows get a caption gradient on their gate, and the penalty `penalty_weight * mean(gate)` reads the gates the forward kept.
+With `gating: hard` (SMA-58's router, the default) the keep decision is `gate > 0.5` in training and at inference alike; only kept rows get a caption gradient on their gate, and the penalty `penalty_weight * mean(gate)` reads the gates the forward kept.
+That router collapsed to no kept row at any layer: a skipped row has no caption gradient, so the penalty is the only force on it (diagnosis in the SMA-58 thread).
+With `gating: soft` (`exp-campaign-x-route-soft`), training processes every image row: its update is scaled by its gate and `log(gate)` (a `logsigmoid` of the logit, so it stays finite) is added to its key's logits, which turns the mask into a float bias with a gradient; the FlexAttention lever then falls back to SDPA for these layers.
+At inference (`router.training` false) the 0.5 rule drops rows, and a kept row takes the same scale and key bias as in training; cached decode keeps both the key mask and the key bias.
+The sigmoid temperature is a saved buffer that only training forwards set (`image_router_temperature`: 1 until `anneal_start`, log-linear to `temperature_end`), so a checkpoint scores with the temperature it trained at; the 0.5 threshold is temperature-invariant.
+`VLMTrainer` stops a routed run (`RouteBlindError`) after `blind_alarm_logs` consecutive logged steps with keep 0 at every layer from `penalty_start` on, and logs the streak as `route_blind_logs`.
 Generation stashes the prompt's image rows (`_image_router_gen_rows`), the prefill keeps each layer's key mask, and cached decode steps extend it with visible text keys, so the KV cache never exposes a routed-out row; `generate` clears the router at the end.
 Training masks rows rather than gathering them, so it saves no compute or memory; the prefill FLOPs and image KV come from the recorded keep fractions (`ImageDepthRouter.summary`, written by `paper_heldout_score.py`).
 `run_prepared_backbone` names the rows too, so every scorer built on it routes like `forward`.
