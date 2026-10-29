@@ -1,0 +1,106 @@
+{
+  "task": "pope",
+  "template": "The image shows {article} {object}.",
+  "primary": "auroc_llr per split (adversarial is the hardest)",
+  "set": {
+    "dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315/benchmarks/pope-statements",
+    "manifest_sha256": "93c84216ea9a38a5aa072c74ae7cbf2ca65fbef2d21ef268db2a63ea47576a7c"
+  },
+  "n_items": 9000,
+  "summary": {
+    "adversarial": {
+      "auroc_llr": {
+        "value": 0.49471377777777775,
+        "ci95": [
+          0.47690454444444447,
+          0.5128264333333333
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.597738,
+        "ci95": [
+          0.5847966222222223,
+          0.6112804777777777
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "popular": {
+      "auroc_llr": {
+        "value": 0.5090711111111111,
+        "ci95": [
+          0.4921449111111111,
+          0.5258637333333332
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6578095555555555,
+        "ci95": [
+          0.6412756555555555,
+          0.6753454999999999
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "random": {
+      "auroc_llr": {
+        "value": 0.5558986666666667,
+        "ci95": [
+          0.5378782444444444,
+          0.5734767444444444
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.7278446666666667,
+        "ci95": [
+          0.7137438611111111,
+          0.7424844944444444
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "all": {
+      "auroc_llr": {
+        "value": 0.5198945185185185,
+        "ci95": [
+          0.5036811814814814,
+          0.5355127666666667
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6611307407407407,
+        "ci95": [
+          0.6488858518518519,
+          0.6736988407407407
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      }
+    }
+  },
+  "scorer": {
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/x-dist-mix/0.6b/s42/cosine/checkpoint-22667",
+    "config_sha256": "2152e5af5a0fff572406d874512209596ae96dbf6088556b3af1971e6168f45d",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.793018817901611,
+      "scorer_mean_nll": 4.771988232930501
+    }
+  },
+  "limit": 0,
+  "seconds": 276.5
+}

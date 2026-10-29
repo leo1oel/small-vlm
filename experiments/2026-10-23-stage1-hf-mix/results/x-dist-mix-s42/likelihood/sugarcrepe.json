@@ -1,0 +1,170 @@
+{
+  "task": "sugarcrepe",
+  "primary": "accuracy (positive caption has the higher log-likelihood), per subset",
+  "set": {
+    "dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315/benchmarks/sugarcrepe",
+    "manifest_sha256": "d3fd8c37ba409c2bb03be0ca1a40982241c48e861c214c3a41322bab665a521a"
+  },
+  "n_items": 7511,
+  "summary": {
+    "add_att": {
+      "accuracy": {
+        "value": 0.9494219653179191,
+        "ci95": [
+          0.9320809248554913,
+          0.9653179190751445
+        ],
+        "n": 692
+      },
+      "accuracy_debiased": {
+        "value": 0.1791907514450867,
+        "ci95": [
+          0.15173410404624277,
+          0.20809248554913296
+        ],
+        "n": 692
+      }
+    },
+    "add_obj": {
+      "accuracy": {
+        "value": 0.9393792434529583,
+        "ci95": [
+          0.9287099903006789,
+          0.9495635305528612
+        ],
+        "n": 2062
+      },
+      "accuracy_debiased": {
+        "value": 0.17701260911736177,
+        "ci95": [
+          0.16052376333656643,
+          0.19350145489815712
+        ],
+        "n": 2062
+      }
+    },
+    "replace_att": {
+      "accuracy": {
+        "value": 0.7398477157360406,
+        "ci95": [
+          0.7093908629441624,
+          0.7703045685279187
+        ],
+        "n": 788
+      },
+      "accuracy_debiased": {
+        "value": 0.7068527918781726,
+        "ci95": [
+          0.6738578680203046,
+          0.7373096446700508
+        ],
+        "n": 788
+      }
+    },
+    "replace_obj": {
+      "accuracy": {
+        "value": 0.652542372881356,
+        "ci95": [
+          0.6289346246973365,
+          0.6755447941888619
+        ],
+        "n": 1652
+      },
+      "accuracy_debiased": {
+        "value": 0.6513317191283293,
+        "ci95": [
+          0.6277239709443099,
+          0.6743341404358354
+        ],
+        "n": 1652
+      }
+    },
+    "replace_rel": {
+      "accuracy": {
+        "value": 0.7126600284495022,
+        "ci95": [
+          0.6884779516358464,
+          0.7354196301564723
+        ],
+        "n": 1406
+      },
+      "accuracy_debiased": {
+        "value": 0.5604551920341394,
+        "ci95": [
+          0.534850640113798,
+          0.5867709815078236
+        ],
+        "n": 1406
+      }
+    },
+    "swap_att": {
+      "accuracy": {
+        "value": 0.8288288288288288,
+        "ci95": [
+          0.8003003003003003,
+          0.8573573573573574
+        ],
+        "n": 666
+      },
+      "accuracy_debiased": {
+        "value": 0.7327327327327328,
+        "ci95": [
+          0.6981981981981982,
+          0.7657657657657657
+        ],
+        "n": 666
+      }
+    },
+    "swap_obj": {
+      "accuracy": {
+        "value": 0.7428571428571429,
+        "ci95": [
+          0.6857142857142857,
+          0.7959183673469388
+        ],
+        "n": 245
+      },
+      "accuracy_debiased": {
+        "value": 0.6244897959183674,
+        "ci95": [
+          0.563265306122449,
+          0.6857142857142857
+        ],
+        "n": 245
+      }
+    },
+    "all": {
+      "accuracy": {
+        "value": 0.7976301424577287,
+        "ci95": [
+          0.7885767540939955,
+          0.8068166688856344
+        ],
+        "n": 7511
+      },
+      "accuracy_debiased": {
+        "value": 0.47277326587671414,
+        "ci95": [
+          0.4615896684862202,
+          0.48409000133138064
+        ],
+        "n": 7511
+      }
+    },
+    "mean_of_subsets": 0.7950767567891068
+  },
+  "scorer": {
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/x-dist-mix/0.6b/s42/cosine/checkpoint-22667",
+    "config_sha256": "2152e5af5a0fff572406d874512209596ae96dbf6088556b3af1971e6168f45d",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.793018817901611,
+      "scorer_mean_nll": 4.771988232930501
+    }
+  },
+  "limit": 0,
+  "seconds": 1294.7
+}

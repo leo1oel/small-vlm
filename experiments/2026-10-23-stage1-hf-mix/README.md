@@ -23,19 +23,37 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 4c99068ba4b21d4b, arm: n-dist, kind: eval-unit, step: 1000, state: submitted}
-  - {id: 1a1f44ea32596287, arm: x-dist, kind: judge, state: submitted}
+  - {id: 4c99068ba4b21d4b, arm: n-dist, kind: eval-unit, step: 1000, state: COMPLETED}
+  - {id: bbde915b2e64be4a, arm: n-dist, kind: eval-unit, step: 10000, state: COMPLETED}
+  - {id: 02e266cdbf593792, arm: n-dist, kind: eval-unit, step: 2500, state: COMPLETED}
+  - {id: a3f3d13ebe2df7dc, arm: n-dist, kind: eval-unit, step: 5000, state: COMPLETED}
+  - {id: 6270eff9a245c904, arm: n-dist-mix, kind: eval-unit, step: 1000, state: COMPLETED}
+  - {id: 6bb3e2aa5d76fba2, arm: n-dist-mix, kind: eval-unit, step: 10000, state: COMPLETED}
+  - {id: eacf97c178da61b8, arm: n-dist-mix, kind: eval-unit, step: 2500, state: COMPLETED}
+  - {id: bdc22e28b0f6b8ec, arm: n-dist-mix, kind: eval-unit, step: 5000, state: COMPLETED}
+  - {id: a8f4380331556b49, arm: x-dist, kind: eval-unit, step: 1000, state: COMPLETED}
+  - {id: 20abc436f76a0013, arm: x-dist, kind: eval-unit, step: 10000, state: COMPLETED}
+  - {id: 0bc4d3b75524ddfd, arm: x-dist, kind: eval-unit, step: 2500, state: COMPLETED}
+  - {id: a3baec2e093eb209, arm: x-dist, kind: eval-unit, step: 5000, state: COMPLETED}
+  - {id: 1a1f44ea32596287, arm: x-dist, kind: judge, state: COMPLETED}
+  - {id: 113f3abb7525f69d, arm: x-dist-mix, kind: eval-unit, step: 1000, state: COMPLETED}
+  - {id: 7df5bf10fe97a05c, arm: x-dist-mix, kind: eval-unit, step: 10000, state: COMPLETED}
+  - {id: 3981c2aefd6192f1, arm: x-dist-mix, kind: eval-unit, step: 2500, state: COMPLETED}
+  - {id: a7d69829a8582290, arm: x-dist-mix, kind: eval-unit, step: 5000, state: COMPLETED}
+  - {id: 9b7f6b890862ae60, arm: x-dist-mix, kind: judge, state: COMPLETED}
+  - {id: b08e90e6ca43d44c, arm: n-dist, kind: judge, state: COMPLETED}
+  - {id: b882e46901ec1ee7, arm: n-dist-mix, kind: judge, state: COMPLETED}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer: All approved training and final numerical scores are complete. Remaining checkpoint evaluation and CAPEval judging were relaunched; the scientific comparison is still incomplete.
-  meaning: Completed outputs are preserved. The new checkpoint path uses bounded range copying and full SHA verification; remaining GPU evaluation uses the owner-approved item-worker scripts from 462646cc with the original model source and protocol.
+  answer: Approved training and final numerical scores are complete; preliminary numerical and CAPEval summaries are available. Final scientific conclusions remain pending the complete analysis and delivery.
+  meaning: Both checkpoint canaries and all 29 previously submitted checkpoint evaluations passed. Only the four never-submitted PR82 evaluations were dispatched; completed training and evaluation were preserved.
   needs_decision:
-  progress: 5/5 training runs, 4/4 final score units and 4/4 caption jobs passed; 2/4 three-pass CPU judges passed. At October 28 13:09 UTC, one checkpoint canary and one CPU judge were newly submitted for this PR. Across both PRs, 33 checkpoint jobs remain; the other 31 require both canaries. Statistics and checkpoint returns remain pending.
-  eta: Pending actual worker preparation and item-worker throughput; speedups measured on another cluster are not a Merlin ETA.
+  progress: 5/5 training runs, 4/4 final score units, 4/4 captions and 4/4 three-pass judges passed. All 16 milestone jobs passed; numerical and CAPEval summaries are collected. Final analysis and checkpoint returns remain pending.
+  eta: Remaining PR82 jobs have a 9000-second allocation bound; this is a limit, not a measured finish estimate. Checkpoint return time is not yet measured.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -340,3 +358,11 @@ The owner authorized relaunch; [firstmate's instruction](https://github.com/leo1
 Submitted exactly once: checkpoint canary `4c99068ba4b21d4b` (n-dist, step 1000, including S two-pass where required), and CPU judge `1a1f44ea32596287` (x-dist, the original three passes). The [fixed C01 continuation](setup/finite-eval-batch-c01-20261028/README.md) contains the original remaining 33 GPU jobs plus six CPU judges. PR80 N/1000 and PR82 S/1000 must both pass before the other 31 GPU jobs may launch; limits remain eight GPU jobs and two CPU judges. The initial two GPU and two CPU submissions are actual; other tasks are prepared, not submitted. It stops new dispatch on any failure, uncertain submission, changed PR instructions, STOP or its finite deadline. No recurring automation, automatic retry, new arms or scientific acceptance. [Submission and observation evidence](setup/finite-eval-batch-c01-20261028/evidence).
 
 Validation: 22 CPU adapter fixtures per package, 12 finite-queue fixtures, 33 remote configuration checks, six existing caption/judge-input gates and imports in the pinned PyTorch 2.14.1+cu130 runtime passed. Every deployed file was SHA verified. Runtime import checks did not load a model or perform GPU work. Real canary outputs remain the execution gate.
+
+### 2026-10-29: reconcile stopped finite driver and resume only missing evaluations
+
+The local C01 driver stopped at 2026-10-28 15:30:58 UTC on an assertion that a remote observation transaction exited successfully. The public receipt does not establish the underlying SSH/platform cause. Previously submitted workers continued independently: fresh completion-first validation on October 29 verified both canaries, all 29 submitted GPU checkpoint jobs, and all six remaining three-pass judges, including every artifact byte count and SHA. The two earlier PR80 judges also remain fully verified: all eight arms now have three complete passes, 300 images per pass, with zero failed images. Terminal jobs were retired from native polling.
+
+All 16 milestone units and four three-pass judges for this PR have passed. No new GPU job was submitted for PR80. The separate PR82 continuation submitted only its four never-invoked configurations.
+
+[Public recovery evidence](setup/evidence/resume-20261029/) records the audit and exact submissions. [Preliminary final-checkpoint numbers and paired intervals](preliminary-final-20261029.md) answer firstmate's request; [full summaries](preliminary-final-20261029.json) and `results/<arm>-s42/` retain the numerical evidence. COCO intervals use 10,000 paired image-bootstrap draws at seed 20261014; CAPEval intervals resample images and judge passes. Results remain preliminary and single-seed; no follow-on experiment is authorized by these measurements. Required checkpoint returns remain pending.
