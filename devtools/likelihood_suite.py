@@ -11,14 +11,24 @@ whole one:
                        image-conditional log-likelihood ratio, log p(s | image) -
                        log p(s | gray image of the same size), and the metric is the
                        AUROC of that ratio for present vs absent objects, per split
-                       and pooled (CI from resampling images)
+                       and pooled (CI from resampling images); co-primary, without the
+                       gray reference: the AUROC of log p(s | image) alone and of the
+                       ratio to the text-only likelihood (below)
   sugarcrepe           the 7,511 SugarCrepe positive / hard-negative caption pairs; a
                        pair is correct when the positive caption has the higher total
                        log-likelihood given the image (also reported: the same with
-                       the gray-image prior subtracted)
+                       the gray-image prior, and with the text-only prior, subtracted)
   imagenet100_zeroshot 100 ImageNet classes (every tenth synset) by caption
                        likelihood: "A photo of a <class>." for all 100 classes, top-1
-                       of the total log-likelihood and of the gray-prior-corrected one
+                       of the total log-likelihood and of the gray-prior-corrected and
+                       text-prior-corrected ones
+
+The gray reference is not neutral for every checkpoint (a tower arm can assign ordinary
+captions a very low likelihood given a flat gray image), so each gray-referenced score
+has a text-only twin: log p(s | image) - log p(s | no image), the text-only input being
+the template without the image (ReCap-256's text_only condition). With no image nothing
+predicts a text's first token, so both terms of a text-referenced score cover the
+tokens after the first.
 
 Each task writes <output dir>/<task>.jsonl (one row per item; a rerun resumes after
 the rows already written) and <task>.json (summary and provenance).
@@ -107,8 +117,11 @@ class CaptionScorer:
             else self.processor.tokenizer.eos_token_id
         )
         self.max_batch_tokens = max_batch_tokens
+        # The text-only forward returns logits for every position, so it batches fewer.
+        self.max_text_batch_tokens = 2048
         self.dtype = "bf16" if bf16 else "fp32"
         self._ids: dict[str, tuple[list[int], list[int]]] = {}
+        self._text_ids: dict[str, tuple[list[int], list[int]]] = {}
         self.validation: dict[str, Any] | None = None
 
     @property
@@ -138,6 +151,17 @@ class CaptionScorer:
                 raise ValueError(f"text {text!r} has no scored tokens")
             self._ids[text] = (ids, labels)
         return self._ids[text]
+
+    def text_only_inputs(self, text: str) -> tuple[list[int], list[int]]:
+        """(input ids, labels) of `text` with no image: the plain template without its
+        image token, the first text token unscored (nothing before it to predict it)."""
+        if text not in self._text_ids:
+            ids, labels = self.text_inputs(text)
+            ids, labels = ids[1:], list(labels[1:])
+            first = next(i for i, label in enumerate(labels) if label != self.ignore_index)
+            labels[first] = self.ignore_index
+            self._text_ids[text] = (ids, labels)
+        return self._text_ids[text]
 
     def encode(self, image: Image.Image) -> tuple[torch.Tensor, torch.Tensor | None]:
         """One image's spliceable features (and its 2D positions on the native path)."""
@@ -199,7 +223,7 @@ class CaptionScorer:
     @torch.inference_mode()
     def _score_batch(
         self, features: torch.Tensor, positions: torch.Tensor | None, texts: Sequence[str]
-    ) -> tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         from attention_bridge_common import run_prepared_backbone
 
         batch = self._batch(features, positions, texts)
@@ -220,22 +244,75 @@ class CaptionScorer:
         counts = torch.zeros(len(texts), device=self.device).index_add_(
             0, rows, torch.ones_like(logprobs)
         )
-        return sums.cpu().numpy().astype(np.float64), counts.cpu().numpy().astype(np.int64)
+        # nonzero() is row-major, so each row's first target is its first scored token.
+        first = logprobs[torch.searchsorted(rows, torch.arange(len(texts), device=self.device))]
+        return (
+            sums.cpu().numpy().astype(np.float64),
+            counts.cpu().numpy().astype(np.int64),
+            first.cpu().numpy().astype(np.float64),
+        )
 
-    def score(self, image: Image.Image, texts: Sequence[str]) -> tuple[np.ndarray, np.ndarray]:
-        """(sum log-prob, scored token count) of every text given the image."""
+    def score(
+        self, image: Image.Image, texts: Sequence[str]
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """(sum log-prob, scored token count, log-prob of the first scored token) of every
+        text given the image."""
         features, positions = self.encode(image)
         per_text = int(features.shape[0]) + max(len(self.text_inputs(t)[0]) for t in texts)
         chunk = max(1, self.max_batch_tokens // per_text)
-        sums, counts = [], []
+        sums, counts, firsts = [], [], []
         for start in range(0, len(texts), chunk):
-            s, c = self._score_batch(features, positions, texts[start : start + chunk])
+            s, c, f = self._score_batch(features, positions, texts[start : start + chunk])
             sums.append(s)
             counts.append(c)
-        result = np.concatenate(sums), np.concatenate(counts)
+            firsts.append(f)
+        result = np.concatenate(sums), np.concatenate(counts), np.concatenate(firsts)
         if self.validation is None:
             self._validate(image, texts[-1], result[0][-1], int(result[1][-1]))
         return result
+
+    @torch.inference_mode()
+    def score_text(self, texts: Sequence[str]) -> tuple[np.ndarray, np.ndarray]:
+        """(sum log-prob, scored token count) of every text after its first token, given
+        no image, through the model's own text-only forward."""
+        rows = [self.text_only_inputs(text) for text in texts]
+        chunk = max(1, self.max_text_batch_tokens // max(len(ids) for ids, _ in rows))
+        sums = np.zeros(len(rows), dtype=np.float64)
+        counts = np.zeros(len(rows), dtype=np.int64)
+        for start in range(0, len(rows), chunk):
+            batch = rows[start : start + chunk]
+            length = max(len(ids) for ids, _ in batch)
+            input_ids = torch.full((len(batch), length), self.pad_id, dtype=torch.long)
+            labels = torch.full_like(input_ids, self.ignore_index)
+            attention = torch.zeros_like(input_ids)
+            for row, (ids, row_labels) in enumerate(batch):
+                input_ids[row, : len(ids)] = torch.tensor(ids)
+                labels[row, : len(ids)] = torch.tensor(row_labels)
+                attention[row, : len(ids)] = 1
+            input_ids, labels, attention = (
+                x.to(self.device) for x in (input_ids, labels, attention)
+            )
+            logits = self.model(
+                input_ids=input_ids, attention_mask=attention, use_cache=False, return_dict=True
+            ).logits
+            shifted = F.pad(labels, (0, 1), value=self.ignore_index)[..., 1:]
+            valid = shifted.ne(self.ignore_index)
+            picked, cols = valid.nonzero(as_tuple=True)
+            logprobs = (
+                logits[picked, cols]
+                .float()
+                .log_softmax(-1)
+                .gather(-1, shifted[picked, cols, None])
+                .squeeze(-1)
+            )
+            sums[start : start + len(batch)] = (
+                torch.zeros(len(batch), device=self.device)
+                .index_add_(0, picked, logprobs)
+                .cpu()
+                .numpy()
+            )
+            counts[start : start + len(batch)] = valid.sum(-1).cpu().numpy()
+        return sums, counts
 
     @torch.inference_mode()
     def _validate(self, image: Image.Image, text: str, batched: float, count: int) -> None:
@@ -276,7 +353,10 @@ class CaptionScorer:
 
 
 class RowSink:
-    def __init__(self, path: Path):
+    """Rows already written, by key; a row without `required` (written before that field
+    existed) is not done, so a rerun scores it again and appends the full row."""
+
+    def __init__(self, path: Path, required: str = "key"):
         self.path = path
         path.parent.mkdir(parents=True, exist_ok=True)
         self.done: dict[str, dict] = {}
@@ -284,7 +364,8 @@ class RowSink:
             for line in path.read_text().splitlines():
                 if line.strip():
                     row = json.loads(line)
-                    self.done[row["key"]] = row
+                    if required in row:
+                        self.done[row["key"]] = row
         self._handle = path.open("a")
 
     def write(self, row: dict[str, Any]) -> None:
@@ -319,26 +400,47 @@ def load_image(item: tuple[Path | None, Sequence[str]]) -> tuple[Image.Image | N
 
 def score_image(
     scorer: CaptionScorer, item: tuple[Image.Image | None, Sequence[str]]
-) -> tuple[np.ndarray, np.ndarray, dict[str, Any] | None]:
-    """(log-probs, token counts, the scorer's validation) of the texts given the image,
-    or given the 224-pixel gray image (the class prior) when there is none."""
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, Any] | None]:
+    """(log-probs, token counts, first-token log-probs, the scorer's validation) of the
+    texts given the image, or given the 224-pixel gray image (the class prior) when
+    there is none."""
     image, texts = item
     if image is None:
         image = Image.new("RGB", (224, 224), GRAY)
-    logp, tokens = scorer.score(image, texts)
+    logp, tokens, first = scorer.score(image, texts)
+    return logp, tokens, first, scorer.validation
+
+
+def score_text_only(
+    scorer: CaptionScorer, item: tuple[None, Sequence[str]]
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any] | None]:
+    """(log-probs after the first token, their token counts, the scorer's validation)
+    of the texts given no image."""
+    _, texts = item
+    logp, tokens = scorer.score_text(texts)
     return logp, tokens, scorer.validation
 
 
-def score_image_and_gray(
+def score_conditions(
     scorer: CaptionScorer, item: tuple[Image.Image | None, Sequence[str]]
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, Any] | None]:
-    """(log-probs given the image, token counts, log-probs given a gray image of its
-    size, the scorer's validation)."""
+) -> tuple[dict[str, np.ndarray], dict[str, Any] | None]:
+    """The texts' log-probs given the image (`image`, with `tokens` and the first
+    token's `image_first`), given a gray image of its size (`gray`), and given no image
+    after the first token (`text`, `text_tokens`); and the scorer's validation."""
     image, texts = item
     assert image is not None
-    with_image, tokens = scorer.score(image, texts)
-    with_gray, _ = scorer.score(gray_like(image), texts)
-    return with_image, tokens, with_gray, scorer.validation
+    with_image, tokens, first = scorer.score(image, texts)
+    with_gray, _, _ = scorer.score(gray_like(image), texts)
+    with_text, text_tokens = scorer.score_text(texts)
+    scores = {
+        "image": with_image,
+        "tokens": tokens,
+        "image_first": first,
+        "gray": with_gray,
+        "text": with_text,
+        "text_tokens": text_tokens,
+    }
+    return scores, scorer.validation
 
 
 def scorer_provenance(scorer: CaptionScorer, _item: None) -> dict[str, Any]:
@@ -383,7 +485,7 @@ def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) ->
     for sample in samples:
         by_image.setdefault(sample["image_key"], []).append(sample)
     images = sorted(by_image)[: limit or None]
-    sink = RowSink(output_dir / "pope.jsonl")
+    sink = RowSink(output_dir / "pope.jsonl", required="llr_text")
     start = time.time()
     pending = {key: [s for s in by_image[key] if s["key"] not in sink.done] for key in images}
     statements = {key: sorted({s["object"] for s in pending[key]}) for key in images}
@@ -395,19 +497,17 @@ def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) ->
         for key in images
         if pending[key]
     ]
-    results = iter(scorer.scored(scorer.map(score_image_and_gray, work, load_image)))
+    results = iter(scorer.scored(scorer.map(score_conditions, work, load_image)))
     for count, image_key in enumerate(images, 1):
         items = pending[image_key]
         if items:
-            _, (with_image, tokens, with_gray) = next(results)
-            scored = {
-                o: (float(a), float(b), int(n))
-                for o, a, b, n in zip(
-                    statements[image_key], with_image, with_gray, tokens, strict=True
-                )
-            }
+            _, (scores,) = next(results)
             for item in items:
-                a, b, n = scored[item["object"]]
+                i = statements[image_key].index(item["object"])
+                a, b = float(scores["image"][i]), float(scores["gray"][i])
+                # The image term over the tokens the text-only term covers.
+                tail = a - float(scores["image_first"][i])
+                text = float(scores["text"][i])
                 sink.write(
                     {
                         "key": item["key"],
@@ -418,7 +518,11 @@ def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) ->
                         "logp_image": a,
                         "logp_gray": b,
                         "llr": a - b,
-                        "tokens": n,
+                        "tokens": int(scores["tokens"][i]),
+                        "logp_image_tail": tail,
+                        "logp_text": text,
+                        "llr_text": tail - text,
+                        "tokens_text": int(scores["text_tokens"][i]),
                     }
                 )
         _progress("pope", count, len(images), start)
@@ -434,11 +538,15 @@ def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) ->
             "auroc_logp_image": clustered_auroc(
                 np.asarray([r["logp_image"] for r in chosen]), labels, clusters
             ),
+            "auroc_llr_text": clustered_auroc(
+                np.asarray([r["llr_text"] for r in chosen]), labels, clusters
+            ),
         }
     return {
         "task": "pope",
         "template": POPE_TEMPLATE,
         "primary": "auroc_llr per split (adversarial is the hardest)",
+        "co_primary": "auroc_logp_image and auroc_llr_text (no gray reference) per split",
         "set": {
             "dir": str(set_dir.resolve()),
             "manifest_sha256": sha256_file(set_dir / "manifest.json"),
@@ -468,17 +576,24 @@ def run_sugarcrepe(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: i
                 seen[sample["subset"]] = seen.get(sample["subset"], 0) + 1
                 chosen.append(sample)
         samples = chosen
-    sink = RowSink(output_dir / "sugarcrepe.jsonl")
+    sink = RowSink(output_dir / "sugarcrepe.jsonl", required="correct_text_debiased")
     start = time.time()
     work = [
         (set_dir / s["image"], [s["positive"], s["negative"]])
         for s in samples
         if s["key"] not in sink.done
     ]
-    results = iter(scorer.scored(scorer.map(score_image_and_gray, work, load_image)))
+    results = iter(scorer.scored(scorer.map(score_conditions, work, load_image)))
     for count, sample in enumerate(samples, 1):
         if sample["key"] not in sink.done:
-            _, (logp, tokens, prior) = next(results)
+            _, (scores,) = next(results)
+            logp, tokens, prior, text = (
+                scores["image"],
+                scores["tokens"],
+                scores["gray"],
+                scores["text"],
+            )
+            tail = logp - scores["image_first"]
             sink.write(
                 {
                     "key": sample["key"],
@@ -490,6 +605,12 @@ def run_sugarcrepe(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: i
                     "tokens": tokens.tolist(),
                     "correct": int(logp[0] > logp[1]),
                     "correct_debiased": int(logp[0] - prior[0] > logp[1] - prior[1]),
+                    "tail_positive": float(tail[0]),
+                    "tail_negative": float(tail[1]),
+                    "text_positive": float(text[0]),
+                    "text_negative": float(text[1]),
+                    "tokens_text": scores["text_tokens"].tolist(),
+                    "correct_text_debiased": int(tail[0] - text[0] > tail[1] - text[1]),
                 }
             )
         _progress("sugarcrepe", count, len(samples), start)
@@ -502,6 +623,9 @@ def run_sugarcrepe(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: i
             "accuracy": mean_bootstrap(np.asarray([r["correct"] for r in chosen])),
             "accuracy_debiased": mean_bootstrap(
                 np.asarray([r["correct_debiased"] for r in chosen])
+            ),
+            "accuracy_text_debiased": mean_bootstrap(
+                np.asarray([r["correct_text_debiased"] for r in chosen])
             ),
         }
     # SugarCrepe reports the mean of its seven subsets as well as the pooled accuracy.
@@ -596,15 +720,20 @@ def run_imagenet_zeroshot(
     if limit:
         samples = samples[:: max(1, len(samples) // limit)][:limit]
     # The class prior: every prompt given one gray image (224 px, the probe size).
-    ((_, (prior, _)),) = scorer.scored(scorer.map(score_image, [(None, texts)], load_image))
-    sink = RowSink(output_dir / "imagenet100_zeroshot.jsonl")
+    ((_, (prior, _, _)),) = scorer.scored(scorer.map(score_image, [(None, texts)], load_image))
+    # And every prompt after its first token given no image.
+    ((_, (text_prior, _)),) = scorer.scored(
+        scorer.map(score_text_only, [(None, texts)], load_image)
+    )
+    sink = RowSink(output_dir / "imagenet100_zeroshot.jsonl", required="correct_text_debiased")
     start = time.time()
     work = [(root / s["image"], texts) for s in samples if s["key"] not in sink.done]
     results = iter(scorer.scored(scorer.map(score_image, work, load_image)))
     for count, sample in enumerate(samples, 1):
         if sample["key"] not in sink.done:
-            _, (logp, _) = next(results)
+            _, (logp, _, first) = next(results)
             debiased = logp - prior
+            text_debiased = logp - first - text_prior
             sink.write(
                 {
                     "key": sample["key"],
@@ -614,6 +743,8 @@ def run_imagenet_zeroshot(
                     "correct": int(np.argmax(logp) == sample["label"]),
                     "correct_debiased": int(np.argmax(debiased) == sample["label"]),
                     "rank_of_true": int((logp > logp[sample["label"]]).sum()),
+                    "prediction_text_debiased": int(np.argmax(text_debiased)),
+                    "correct_text_debiased": int(np.argmax(text_debiased) == sample["label"]),
                 }
             )
         _progress("imagenet100_zeroshot", count, len(samples), start)
@@ -630,6 +761,9 @@ def run_imagenet_zeroshot(
         "summary": {
             "top1": mean_bootstrap(np.asarray([r["correct"] for r in rows])),
             "top1_debiased": mean_bootstrap(np.asarray([r["correct_debiased"] for r in rows])),
+            "top1_text_debiased": mean_bootstrap(
+                np.asarray([r["correct_text_debiased"] for r in rows])
+            ),
             "top5": float(np.mean([r["rank_of_true"] < 5 for r in rows])),
             "chance": 0.01,
         },
