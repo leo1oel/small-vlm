@@ -1329,11 +1329,21 @@ class SelfDistillConfig:
     caption CE; the single pass also matches the two-pass caption-token
     distribution with ``kl_weight * KL(two-pass || single)``, the teacher detached.
     Inference uses the single pass only.
+
+    The two teacher options give the second pass parameters of its own, which the
+    single pass never uses, so they train only through the two-pass CE; off keeps
+    Arm S bit-identical. ``teacher_norms``: the second pass runs on its own RMSNorm
+    gains (input, post-attention, query and key norms of every layer, and the final
+    norm), copied from the LM's at a fresh build. ``teacher_connector``: a residual
+    two-layer GELU MLP on the spliced image rows, its output layer zero-initialized,
+    the analog of X-dist's connector. Both start the teacher at the shared-weight path.
     """
 
     enabled: bool = False
     two_pass_ce_weight: float = 1.0
     kl_weight: float = 1.0
+    teacher_norms: bool = False
+    teacher_connector: bool = False
 
 
 @dataclass

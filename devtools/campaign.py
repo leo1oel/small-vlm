@@ -651,6 +651,17 @@ def _arms() -> list[Arm]:
             ("0.6b",),
             stage1="transplant",
         ),
+        # SMA-58 follow-up: Arm S whose second pass has its own norms and connector.
+        Arm(
+            "n-selfdistill-own",
+            "exp-campaign-n-selfdistill-own",
+            "SMA-58",
+            "1b",
+            "n-selfdistill whose two-pass teacher has its own norm gains and image connector",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
         Arm(
             "n5-beta2",
             "exp-campaign-n-dist",
