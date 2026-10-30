@@ -23,38 +23,122 @@ output_root: $VLM_RUNS_ROOT/2026-10-24-route-selfdistill
 gpu_budget: 4 jobs x 4 GPUs x 3.3-7 h, about 87 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 8 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 5809afdaefa81526, arm: n-dist, kind: eval-unit, step: 1000, state: COMPLETED}
-  - {id: 0897b8cfbb31a7a0, arm: n-dist, kind: eval-unit, step: 10000, state: COMPLETED}
-  - {id: 38907dfad3c3d44e, arm: n-dist, kind: eval-unit, step: 2500, state: COMPLETED}
-  - {id: 87e1af65dc5b859f, arm: n-dist, kind: eval-unit, step: 5000, state: COMPLETED}
-  - {id: 8fbc0708174e4693, arm: n-dist, kind: judge, state: COMPLETED}
-  - {id: 4f7c14b0f5e61b9c, arm: n-selfdistill, kind: eval-unit, step: 1000, state: COMPLETED}
-  - {id: d12524b619bfe040, arm: n-selfdistill, kind: eval-unit, step: 10000, state: submitted}
-  - {id: 7d1af1d81f4efc01, arm: n-selfdistill, kind: eval-unit, step: 22667, state: submitted}
-  - {id: 5bdba8f3b615b67f, arm: n-selfdistill, kind: eval-unit, step: 2500, state: COMPLETED}
-  - {id: 8b95eb8bea1e7d0e, arm: n-selfdistill, kind: eval-unit, step: 5000, state: COMPLETED}
-  - {id: 477c890fdd2704dd, arm: n-selfdistill, kind: judge, state: COMPLETED}
-  - {id: 1540b8d4d057819c, arm: x-dist, kind: eval-unit, step: 1000, state: COMPLETED}
-  - {id: ce43d5b3d56854a5, arm: x-dist, kind: eval-unit, step: 10000, state: submitted}
-  - {id: 28a370d5b9a0e133, arm: x-dist, kind: eval-unit, step: 2500, state: COMPLETED}
-  - {id: 44bfc4f306f0ceed, arm: x-dist, kind: eval-unit, step: 5000, state: COMPLETED}
-  - {id: 9308dec67564657a, arm: x-dist, kind: judge, state: COMPLETED}
-  - {id: f52c3f6bc3d07164, arm: x-route, kind: eval-unit, step: 1000, state: COMPLETED}
-  - {id: e2da83159eccc2f2, arm: x-route, kind: eval-unit, step: 10000, state: submitted}
-  - {id: c4618634ea464e28, arm: x-route, kind: eval-unit, step: 2500, state: COMPLETED}
-  - {id: f0da924279b07fa8, arm: x-route, kind: eval-unit, step: 5000, state: COMPLETED}
-  - {id: 062e537d9d80e8c1, arm: x-route, kind: judge, state: COMPLETED}
-result: # one line, filled at the results stage
+  - id: 5809afdaefa81526
+    arm: n-dist
+    kind: eval-unit
+    step: 1000
+    state: COMPLETED
+  - id: 0897b8cfbb31a7a0
+    arm: n-dist
+    kind: eval-unit
+    step: 10000
+    state: COMPLETED
+  - id: 38907dfad3c3d44e
+    arm: n-dist
+    kind: eval-unit
+    step: 2500
+    state: COMPLETED
+  - id: 87e1af65dc5b859f
+    arm: n-dist
+    kind: eval-unit
+    step: 5000
+    state: COMPLETED
+  - id: 8fbc0708174e4693
+    arm: n-dist
+    kind: judge
+    state: COMPLETED
+  - id: 4f7c14b0f5e61b9c
+    arm: n-selfdistill
+    kind: eval-unit
+    step: 1000
+    state: COMPLETED
+  - id: d12524b619bfe040
+    arm: n-selfdistill
+    kind: eval-unit
+    step: 10000
+    state: COMPLETED
+  - id: 7d1af1d81f4efc01
+    arm: n-selfdistill
+    kind: eval-unit
+    step: 22667
+    state: COMPLETED
+  - id: 5bdba8f3b615b67f
+    arm: n-selfdistill
+    kind: eval-unit
+    step: 2500
+    state: COMPLETED
+  - id: 8b95eb8bea1e7d0e
+    arm: n-selfdistill
+    kind: eval-unit
+    step: 5000
+    state: COMPLETED
+  - id: 477c890fdd2704dd
+    arm: n-selfdistill
+    kind: judge
+    state: COMPLETED
+  - id: 1540b8d4d057819c
+    arm: x-dist
+    kind: eval-unit
+    step: 1000
+    state: COMPLETED
+  - id: ce43d5b3d56854a5
+    arm: x-dist
+    kind: eval-unit
+    step: 10000
+    state: COMPLETED
+  - id: 28a370d5b9a0e133
+    arm: x-dist
+    kind: eval-unit
+    step: 2500
+    state: COMPLETED
+  - id: 44bfc4f306f0ceed
+    arm: x-dist
+    kind: eval-unit
+    step: 5000
+    state: COMPLETED
+  - id: 9308dec67564657a
+    arm: x-dist
+    kind: judge
+    state: COMPLETED
+  - id: f52c3f6bc3d07164
+    arm: x-route
+    kind: eval-unit
+    step: 1000
+    state: COMPLETED
+  - id: e2da83159eccc2f2
+    arm: x-route
+    kind: eval-unit
+    step: 10000
+    state: COMPLETED
+  - id: c4618634ea464e28
+    arm: x-route
+    kind: eval-unit
+    step: 2500
+    state: COMPLETED
+  - id: f0da924279b07fa8
+    arm: x-route
+    kind: eval-unit
+    step: 5000
+    state: COMPLETED
+  - id: 062e537d9d80e8c1
+    arm: x-route
+    kind: judge
+    state: COMPLETED
+  - id: 2c6e0a838a9a6f4c
+    arm: checkpoint-return
+    kind: checkpoint-return
+    state: SUBMITTED
+result: Routing loses image use and fails the quality gate (+0.65588 nats); self-distillation closes 13.4% of the native-tower gap, while its two-pass teacher remains +0.09108 [0.07704, 0.10555] worse than the tower.
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the separate-tower model skip most of its second pass over the image with a learned router, and can a native model learn that second pass's benefit by distilling from a weight-shared copy of itself?
-  answer: Approved training and final numerical scores are complete; preliminary numerical and CAPEval summaries are available. Final scientific conclusions remain pending the complete analysis and delivery.
-  meaning: Both checkpoint canaries and all 29 previously submitted checkpoint evaluations passed. Only the four never-submitted PR82 evaluations were dispatched; completed training and evaluation were preserved.
-  needs_decision:
-  progress: 4/4 training runs, 4/4 final score units, 4/4 captions and 4/4 three-pass judges passed. 13/17 checkpoint evaluation jobs passed. The four never-submitted jobs were submitted on October 29 at 04:47-04:48 UTC; final analysis, remaining two-pass scores and checkpoint returns remain pending.
-  eta: Remaining PR82 jobs have a 9000-second allocation bound; this is a limit, not a measured finish estimate. Checkpoint return time is not yet measured.
+  answer: Routing loses image use and fails the quality gate (+0.65588 nats); self-distillation closes 13.4% of the native-tower gap, while its two-pass teacher remains +0.09108 [0.07704, 0.10555] worse than the tower.
+  meaning: The original rule rejects routing and selects the shared-weight teacher-quality branch for self-distillation; any follow-up requires a new captain decision.
+  needs_decision: Captain scientific review after verified delivery; no follow-on experiments launched.
+  progress: 4/4 training runs, 4/4 final Tier-A score units, 17/17 additional checkpoint units (including all five S two-pass scores) and 4/4 three-pass judges passed. Final statistics and figures are collected; CPU-only delivery of 20 checkpoints and W&B synchronization submitted.
+  eta: Delivery has a 24-hour hard bound; no measured finish ETA yet.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -243,7 +327,11 @@ R and S are read independently; both failing means the full second pass is the p
 
 ## Results
 
-Not yet.
+Routing fails the approved quality/cost gate: R minus X is +0.65588 nats/token [0.61886, 0.69322], and all 28 held-out keep fractions are zero from step 2,500 onward. Self-distillation gives a counting single-pass gain of 0.03972 nats [0.02467, 0.05473], closing 13.4% [8.5%, 18.3%] of the N-X gap, below half. Its two-pass path is 4.65668 nats, worse than X by +0.09108 [0.07704, 0.10555]; the prespecified decision therefore selects the shared-weight teacher-quality branch. No follow-on run is launched.
+
+The final analysis, all milestone curves, three-pass CAPEval intervals, centroid retention and measured training costs are in [the final report](final-report-20261030.md), with [machine-readable statistics](final-analysis-20261030.json.gz) and [collected outputs](results/). One training seed (42); paired image intervals do not capture training-seed uncertainty. The original fixed final checkpoint remains the primary comparison.
+
+Training and evaluation are technically complete. CPU-only Azure delivery of 20 checkpoints without optimizer state and synchronization of the original W&B runs are submitted; delivery is not yet claimed complete. No further training/evaluation is launched, and scientific acceptance remains with the captain.
 
 ## Log
 
@@ -397,3 +485,11 @@ The local C01 driver stopped at 2026-10-28 15:30:58 UTC on an assertion that a r
 The owner asked to continue. Only four never-invoked configurations were dispatched, exactly once: S/10000 `d12524b619bfe040`, X/10000 `ce43d5b3d56854a5`, R/10000 `e2da83159eccc2f2`, and S/22667 two-pass `7d1af1d81f4efc01`. All preserve the already approved a09 package (1 H100 / 8 CPUs, 9000 seconds); no new driver or recurring automation was installed. Initial native observation at 04:49 UTC: S/10000 running, the other three queued. Public worker starts subsequently appeared for X/10000 and R/10000. No new passed unit is claimed here.
 
 [Public recovery evidence](setup/evidence/resume-20261029/) records the audit and exact submissions. [Preliminary final-checkpoint numbers and paired intervals](preliminary-final-20261029.md) answer firstmate's request; [full summaries](preliminary-final-20261029.json) and `results/<arm>-s42/` retain the numerical evidence. COCO intervals use 10,000 paired image-bootstrap draws at seed 20261014; CAPEval intervals resample images and judge passes. Results remain preliminary and single-seed; no follow-on experiment is authorized by these measurements. Required checkpoint returns remain pending.
+
+### 2026-10-30 — final evaluation verified; checkpoint delivery submitted
+
+Completion-first artifact audit verified every prescribed evaluation and judge, including the last four PR82 units completed on October 29. Terminal job gates and full bytes/SHA are in [closeout evidence](setup/evidence/closeout-20261030/). No terminal job was polled natively or rerun. Final report contains the original primary contrasts/decision rules, learning curves and cost/retention analyses. Original model commits, settings, seed and arms remain unchanged.
+
+CPU-only return `2c6e0a838a9a6f4c` submitted once at 2026-10-30T14:20:59.143345+00:00: 8 CPUs / 32 GB / zero GPUs, fixed 24-hour bound. [Package and submission evidence](setup/checkpoint-return-r01-20261030/README.md). Returns 20 approved checkpoints to `data/yiming/small-vlm/runs/seed/2026-10-24-route-selfdistill/<arm>-s42/checkpoint-<step>/`, model/config/tokenizer/trainer and Stage1 stream-state files only; no optimizer. The existing eight-reader cache computes source-order SHA during one NAS copy and rechecks the local SHA; the approved Azure utility performs complete blob byte/SHA readback. Reuse remains strict and partials fail closed. Thirty-two CPU fixtures passed without real scheduler/secret calls. W&B synchronization is restricted to this experiment's completed training run directories. No recurring automation was created.
+
+The review copy of the now-terminal evaluation package's large benchmark manifest was losslessly gzipped to respect repository artifact limits; original byte/SHA identity is recorded and remote deployed bytes remain unchanged. Original checkpoints and outputs remain on Merlin pending captain confirmation.

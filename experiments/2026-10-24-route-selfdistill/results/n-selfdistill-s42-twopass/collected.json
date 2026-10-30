@@ -1,0 +1,27 @@
+{
+  "source": "/private/tmp/small-vlm-relaunch-20261028/closeout-20261030/remote/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a09/n-selfdistill-s42-twopass",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-30T14:22:33+00:00",
+  "files": {
+    "coco1000-1000.json.gz": {
+      "sha256": "e8e3a736333b45d982810297d4d8f1fa95b64cd4a15e6d17686862463335c69e",
+      "bytes": 355874
+    },
+    "coco1000-10000.json.gz": {
+      "sha256": "5bda182bcf0959c78757b84c4e8c487a06ac2118c3234729debd70ddc2c0e0ea",
+      "bytes": 355595
+    },
+    "coco1000-22667.json.gz": {
+      "sha256": "d98fa99780dc6592c7f2ae7bc75e2e0cb72bb5ef1bc0f9d83f6e824cf16be8a9",
+      "bytes": 355565
+    },
+    "coco1000-2500.json.gz": {
+      "sha256": "dc03f8d70f2e2627c14baba1741fd36125d91e448e39fe58e484326bc17765fc",
+      "bytes": 355640
+    },
+    "coco1000-5000.json.gz": {
+      "sha256": "d53a909c93d414be162bc6a45368860e483348ff4fc4afc13d0e13268de8d9f2",
+      "bytes": 355529
+    }
+  }
+}
