@@ -1288,6 +1288,16 @@ class ImageDepthRouterConfig:
     adds ``penalty_weight * mean(gate)`` over image rows and layers, ramped from 0
     at ``penalty_start`` to full at ``penalty_start + penalty_ramp`` (fractions of
     the schedule's steps).
+
+    ``gating`` sets how training applies the gate. ``hard`` (SMA-58's router)
+    skips a row with gate at most 0.5 in training as at inference; the caption
+    loss then never sees the cost of a skip, and the routed run collapsed to no
+    kept rows. ``soft`` processes every image row in training, scales its update
+    by the gate and adds ``log(gate)`` to its key's attention logits at that
+    layer. Inference keeps the 0.5 rule, and a kept row takes the same scale and
+    key bias as in training. The sigmoid temperature falls log-linearly from 1 at
+    ``anneal_start`` to ``temperature_end`` at the schedule's end, pushing gates
+    toward 0 or 1 so training approaches the hard rule.
     """
 
     enabled: bool = False
@@ -1297,6 +1307,14 @@ class ImageDepthRouterConfig:
     penalty_weight: float = 0.03
     penalty_start: float = 0.03
     penalty_ramp: float = 0.07
+    # "hard" or "soft"; structural, saved with the checkpoint.
+    gating: str = "hard"
+    # Soft gating's temperature schedule (fractions of the schedule; 1.0 disables).
+    temperature_end: float = 0.05
+    anneal_start: float = 0.5
+    # Stop the run after this many consecutive logged steps with no image row kept
+    # at any layer, counted from penalty_start; 0 disables.
+    blind_alarm_logs: int = 20
 
 
 @dataclass

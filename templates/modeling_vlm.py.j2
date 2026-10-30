@@ -5473,17 +5473,32 @@ class ImageDepthRouter(nn.Module):
     residual and out of that layer's keys and values. Text rows are never routed.
     The gates of one forward are kept for the compute penalty, and a prefill's key
     masks are kept for the cached decode steps that follow it.
+
+    ``soft`` gating changes training only where the hard rule has no gradient: in
+    training every image row is processed, its update scaled by its gate and
+    ``log(gate)`` added to its key's attention logits at that layer, so lowering a
+    gate removes the row gradually and the caption loss sees each step of it. At
+    inference the 0.5 rule still drops a row, and a kept row takes the same scale
+    and key bias as in training. The sigmoid's ``temperature`` buffer, annealed
+    during training and saved with the weights, pushes gates toward 0 or 1 so the
+    two agree; the 0.5 threshold does not depend on it.
     """
 
-    def __init__(self, num_layers: int, hidden_size: int, *, init_bias: float) -> None:
+    def __init__(
+        self, num_layers: int, hidden_size: int, *, init_bias: float, soft: bool = False
+    ) -> None:
         super().__init__()
         self.num_layers = int(num_layers)
         self.init_bias = float(init_bias)
+        self.soft = bool(soft)
         self.weight = nn.Parameter(torch.zeros(self.num_layers, int(hidden_size)))
         self.bias = nn.Parameter(torch.full((self.num_layers,), self.init_bias))
+        if self.soft:
+            self.register_buffer("temperature", torch.ones(()))
         self._rows: Tensor | None = None
         self._remember_keys = False
         self._key_keep: list[Tensor | None] = [None] * self.num_layers
+        self._key_bias: list[Tensor | None] = [None] * self.num_layers
         self._gates: list[Tensor] = []
         self._kept: list[Tensor] = []
         # Analysis hook: a dict accumulates kept and total image rows per layer.
@@ -5499,12 +5514,20 @@ class ImageDepthRouter(nn.Module):
         self.bias = nn.Parameter(
             torch.full((self.num_layers,), self.init_bias, device=device, dtype=dtype)
         )
+        if self.soft:
+            self.register_buffer("temperature", torch.ones((), device=device))
+
+    def set_temperature(self, value: float) -> None:
+        """Soft gating: the sigmoid temperature for this training step."""
+        with torch.no_grad():
+            self.temperature.fill_(float(value))
 
     def begin(self, rows: Tensor | None, *, remember_keys: bool = False) -> None:
         """Start a forward over image rows ``rows`` (B, L), or none."""
         self._rows = rows
         self._remember_keys = bool(remember_keys)
         self._key_keep = [None] * self.num_layers
+        self._key_bias = [None] * self.num_layers
         self._gates = []
         self._kept = []
 
@@ -5514,13 +5537,19 @@ class ImageDepthRouter(nn.Module):
         self._gates = []
         self._kept = []
 
-    def gate(self, index: int, rows: Tensor) -> Tensor:
-        """Gates of image rows (N, hidden) at layer ``index``, in fp32."""
+    def logits(self, index: int, rows: Tensor) -> Tensor:
+        """Gate logits of image rows (N, hidden) at layer ``index``, in fp32."""
         x = rows.float()
         x = x * torch.rsqrt(x.square().mean(-1, keepdim=True) + 1e-6)
         # An elementwise product and sum stays in fp32 under autocast.
         logits = (x * self.weight[index].float()).sum(-1) + self.bias[index].float()
-        return torch.sigmoid(logits)
+        if self.soft:
+            logits = logits / self.temperature.float()
+        return logits
+
+    def gate(self, index: int, rows: Tensor) -> Tensor:
+        """Gates of image rows (N, hidden) at layer ``index``, in fp32."""
+        return torch.sigmoid(self.logits(index, rows))
 
     def note(self, index: int, gate: Tensor, kept: Tensor) -> None:
         self._gates.append(gate)
@@ -5589,10 +5618,32 @@ def image_router_penalty_weight(config: Any, step: int) -> float:
     return weight * min(max(progress / ramp, 0.0), 1.0)
 
 
+def image_router_temperature(config: Any, step: int) -> float:
+    """Soft router's sigmoid temperature at an optimizer step: 1 until
+    ``anneal_start`` (a fraction of the schedule), then log-linear to
+    ``temperature_end`` at the schedule's end."""
+    end = float(getattr(config, "image_depth_router_temperature_end", 1.0))
+    steps = int(getattr(config, "image_depth_router_schedule_steps", 0) or 0)
+    start = float(getattr(config, "image_depth_router_anneal_start", 0.0))
+    if end == 1.0 or steps <= 0:
+        return 1.0
+    progress = min(max((step / steps - start) / (1.0 - start), 0.0), 1.0)
+    return end**progress
+
+
 def _image_router_attention_mask(
-    mask: Tensor | None, key_keep: Tensor, query_len: int, past_len: int
+    mask: Tensor | None,
+    key_keep: Tensor,
+    query_len: int,
+    past_len: int,
+    key_bias: Tensor | None = None,
+    dtype: torch.dtype | None = None,
 ) -> Tensor:
-    """The layer's attention mask with the routed-out image keys removed."""
+    """The layer's attention mask with the routed-out image keys removed.
+
+    ``key_bias`` (B, K), the soft router's ``log(gate)`` per key, is added to the
+    logits of every visible key, giving a ``dtype`` float mask.
+    """
     batch, key_len = key_keep.shape
     device = key_keep.device
     if mask is None:
@@ -5614,6 +5665,14 @@ def _image_router_attention_mask(
         # its output is discarded by the layer's output hook.
         eye = torch.eye(key_len, dtype=torch.bool, device=device)[None, None]
         routed = routed | eye if routed.dtype == torch.bool else routed.masked_fill(eye, 0.0)
+    if key_bias is not None:
+        if dtype is None:
+            raise ValueError("a biased image router mask needs a dtype")
+        bias = key_bias[:, None, None, :].to(dtype)
+        if routed.dtype == torch.bool:
+            routed = torch.where(routed, bias, torch.finfo(dtype).min)
+        else:
+            routed = routed.to(dtype) + bias
     return routed
 
 
@@ -5626,17 +5685,36 @@ def _image_router_pre_hook(layer: Any, args: Any, kwargs: dict[str, Any]) -> Any
     if rows is not None:
         if tuple(rows.shape) != tuple(hidden.shape[:2]):
             raise RuntimeError("image router rows do not match the layer input")
-        gate = router.gate(index, hidden[rows])
+        logits = router.logits(index, hidden[rows])
+        gate = torch.sigmoid(logits)
         kept = gate > 0.5
+        # Hard gating, and soft gating at inference, process only kept rows; soft
+        # training processes every row.
+        active = torch.ones_like(kept) if router.soft and router.training else kept
         skipped = rows.clone()
-        skipped[rows] = ~kept
+        skipped[rows] = ~active
         key_keep = ~skipped
-        layer._image_router_state = (hidden, rows, gate, kept)
+        key_bias = None
+        if router.soft:
+            # log(gate) on each processed image row's key; text keys and dropped
+            # rows (hidden by key_keep) take 0.
+            log_gate = torch.where(
+                active, nn.functional.logsigmoid(logits), torch.zeros_like(logits)
+            )
+            key_bias = torch.zeros(rows.shape, dtype=gate.dtype, device=gate.device)
+            key_bias = key_bias.masked_scatter(rows, log_gate)
+        layer._image_router_state = (hidden, rows, gate, active)
         router.note(index, gate, kept)
         if router._remember_keys:
             router._key_keep[index] = key_keep
+            router._key_bias[index] = None if key_bias is None else key_bias.detach()
         mask = _image_router_attention_mask(
-            kwargs.get("attention_mask"), key_keep, int(hidden.shape[1]), 0
+            kwargs.get("attention_mask"),
+            key_keep,
+            int(hidden.shape[1]),
+            0,
+            key_bias,
+            hidden.dtype,
         )
     elif router._key_keep[index] is not None:
         # Cached decode: newly decoded text keys stay visible, routed-out
@@ -5656,8 +5734,13 @@ def _image_router_pre_hook(layer: Any, args: Any, kwargs: dict[str, Any]) -> Any
         if key_keep.shape[1] > key_len:
             raise ValueError("image router key mask is longer than the KV cache")
         key_keep = nn.functional.pad(key_keep, (0, key_len - key_keep.shape[1]), value=True)
+        key_bias = router._key_bias[index]
+        if key_bias is not None:
+            if key_bias.shape[0] != batch:
+                key_bias = key_bias.repeat_interleave(batch // key_bias.shape[0], dim=0)
+            key_bias = nn.functional.pad(key_bias, (0, key_len - key_bias.shape[1]), value=0.0)
         mask = _image_router_attention_mask(
-            kwargs.get("attention_mask"), key_keep, query_len, past_len
+            kwargs.get("attention_mask"), key_keep, query_len, past_len, key_bias, hidden.dtype
         )
     else:
         return None
@@ -5665,15 +5748,15 @@ def _image_router_pre_hook(layer: Any, args: Any, kwargs: dict[str, Any]) -> Any
 
 
 def _image_router_output_hook(layer: Any, _args: Any, output: Any) -> Any:
-    """Kept image rows take the gate-scaled layer update; skipped rows keep their input."""
+    """Processed image rows take the gate-scaled layer update; skipped rows keep their input."""
     state = layer._image_router_state
     if state is None:
         return None
     layer._image_router_state = None
-    hidden_in, rows, gate, kept = state
+    hidden_in, rows, gate, active = state
     hidden = output[0] if isinstance(output, tuple) else output
     before = hidden_in[rows].float()
-    scale = torch.where(kept, gate, torch.zeros_like(gate))[:, None]
+    scale = torch.where(active, gate, torch.zeros_like(gate))[:, None]
     routed = before + scale * (hidden[rows].float() - before)
     replaced = hidden.masked_scatter(rows.unsqueeze(-1), routed.to(hidden.dtype))
     return (replaced, *output[1:]) if isinstance(output, tuple) else replaced
@@ -5696,10 +5779,14 @@ def install_image_depth_router(model: Any, config: Any) -> None:
             "the image router needs a plain causal reader: no visual experts, cross-modal "
             "mask, source routing, read depth, shared preparation or DeepStack"
         )
+    gating = str(getattr(config, "image_depth_router_gating", "hard") or "hard")
+    if gating not in ("hard", "soft"):
+        raise ValueError(f"image router gating must be hard or soft, got {gating!r}")
     router = ImageDepthRouter(
         len(model.layers),
         int(config.hidden_size),
         init_bias=float(getattr(config, "image_depth_router_init_bias", 3.0)),
+        soft=gating == "soft",
     )
     model.image_depth_router = router
     for index, layer in enumerate(model.layers):
@@ -5711,9 +5798,10 @@ def install_image_depth_router(model: Any, config: Any) -> None:
         layer.register_forward_pre_hook(_image_router_pre_hook, with_kwargs=True)
         layer.register_forward_hook(_image_router_output_hook)
     log.info(
-        "Installed the image-row router in all %d layers (bias %.3g).",
+        "Installed the image-row router in all %d layers (bias %.3g, %s gating).",
         len(model.layers),
         router.init_bias,
+        gating,
     )
 
 
@@ -11836,6 +11924,10 @@ class VLMForCausalLM({{ causal_parent_class }}):
         # the cached decode steps, which carry no image rows.
         image_router = getattr(self.model, "image_depth_router", None)
         if image_router is not None:
+            if image_router.soft and self.training:
+                image_router.set_temperature(
+                    image_router_temperature(self.config, int(self._caption_dropout_step))
+                )
             router_gen = getattr(self, "_image_router_gen_rows", None)
             if (
                 router_gen is not None

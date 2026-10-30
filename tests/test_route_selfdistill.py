@@ -17,11 +17,17 @@ from vlm.models.modeling_vlm import (
     _image_router_output_hook,
     _image_router_pre_hook,
     image_router_penalty_weight,
+    image_router_temperature,
     init_image_depth_router,
     run_image_only_backbone,
 )
 from vlm.train.optimizer import configure_optimizers
-from vlm.train.vlm_trainer import reduce_counted_components
+from vlm.train.vlm_trainer import (
+    RouteBlindAlarm,
+    RouteBlindError,
+    reduce_counted_components,
+    route_blind_alarm,
+)
 from vlm.vlm import CONFIG_PATH, load_model
 
 LAYERS = 4
@@ -58,6 +64,10 @@ def routed(**overrides):
     model = reader(image_depth_router=True, image_depth_router_init_bias=3.0, **overrides)
     init_image_depth_router(model.model)
     return model
+
+
+def soft_routed(**overrides):
+    return routed(image_depth_router_gating="soft", **overrides)
 
 
 def set_bias(model, values):
@@ -230,6 +240,161 @@ def test_penalty_ramps_in_reaches_the_router_and_logs_the_keep_fraction():
     assert (router.bias.grad > 0).all()
 
 
+def test_soft_gates_below_half_still_get_caption_gradient_in_training():
+    grads = {}
+    for gating in ("hard", "soft"):
+        model = routed(
+            image_depth_router_gating=gating,
+            loss_chunk_size=4,
+            image_depth_router_penalty_weight=0.0,
+        ).train()
+        set_bias(model, [3.0, -1.0, 3.0, 3.0])
+        model(**batch()).loss.backward()
+        router = model.model.image_depth_router
+        # Layer 2's gates are sigmoid(-1) = 0.27: no row passes the inference rule.
+        assert int(router._kept[1]) == 0
+        grads[gating] = (router.bias.grad.clone(), router.weight.grad.clone())
+    # Hard gating skips layer 2's rows, so the caption loss never reaches their gate
+    # (SMA-58's absorbing state); soft gating still prices them.
+    assert grads["hard"][0][1] == 0 and grads["hard"][1][1].abs().sum() == 0
+    assert grads["soft"][0][1] != 0 and grads["soft"][1][1].abs().sum() > 0
+    assert all(torch.isfinite(g).all() for g in grads["soft"])
+
+
+def layer_rows(model, data, index):
+    """Model logits (None in chunked training) and layer ``index``'s input and output
+    (after the router)."""
+    states = {}
+    hook = model.model.layers[index].register_forward_hook(
+        lambda _m, a, out: states.__setitem__("io", (a[0].detach(), out.detach()))
+    )
+    try:
+        with torch.no_grad():
+            logits = model(**data).logits
+    finally:
+        hook.remove()
+    return (logits, *states["io"])
+
+
+def test_soft_gating_processes_every_row_in_training_and_applies_the_hard_rule_at_inference():
+    soft, hard = soft_routed(loss_chunk_size=4), routed(loss_chunk_size=4)
+    missing, unexpected = soft.load_state_dict(hard.state_dict(), strict=False)
+    # The temperature buffer is the soft router's only extra state.
+    assert not unexpected and missing == ["model.image_depth_router.temperature"]
+    for model in (soft, hard):
+        set_bias(model, [1e4, -1.0, 1e4, 1e4])
+    data = batch()
+    # Training: layer 2's image rows (gate 0.27) still take a scaled update, and the
+    # text reads them there.
+    _, train_in, train_out = layer_rows(soft.train(), data, 1)
+    assert not torch.allclose(train_out[:, :4], train_in[:, :4])
+    # Inference drops them exactly as the hard router does, and with saturated kept
+    # gates (log gate 0, scale 1) the two routers agree.
+    soft_logits, eval_in, eval_out = layer_rows(soft.eval(), data, 1)
+    torch.testing.assert_close(eval_in, train_in, atol=1e-6, rtol=1e-6)
+    torch.testing.assert_close(eval_out[:, :4], eval_in[:, :4], atol=0, rtol=0)
+    assert not torch.allclose(eval_out[:, 4:], train_out[:, 4:])
+    hard_logits, _, _ = layer_rows(hard.eval(), data, 1)
+    torch.testing.assert_close(soft_logits, hard_logits, atol=1e-5, rtol=1e-5)
+    # A kept row's key carries log(gate) at inference as in training.
+    set_bias(soft, [0.5, -1.0, 1e4, 1e4])
+    set_bias(hard, [0.5, -1.0, 1e4, 1e4])
+    assert not torch.allclose(layer_rows(soft, data, 0)[0], layer_rows(hard, data, 0)[0])
+
+
+def test_soft_temperature_anneals_without_moving_the_inference_rule():
+    config = types.SimpleNamespace(
+        image_depth_router_temperature_end=0.05,
+        image_depth_router_anneal_start=0.5,
+        image_depth_router_schedule_steps=1000,
+    )
+    assert image_router_temperature(config, 0) == 1.0
+    assert image_router_temperature(config, 500) == 1.0
+    assert image_router_temperature(config, 750) == pytest.approx(0.05**0.5)
+    assert image_router_temperature(config, 1000) == pytest.approx(0.05)
+    assert image_router_temperature(config, 2000) == pytest.approx(0.05)
+    config.image_depth_router_temperature_end = 1.0
+    assert image_router_temperature(config, 1000) == 1.0
+    model = soft_routed(
+        loss_chunk_size=4,
+        image_depth_router_temperature_end=0.05,
+        image_depth_router_anneal_start=0.5,
+        image_depth_router_schedule_steps=1000,
+    ).train()
+    with torch.no_grad():
+        model.model.image_depth_router.weight.normal_(std=0.5)
+    set_bias(model, [0.3, -0.3, 0.1, 0.0])
+    router = model.model.image_depth_router
+    data = batch()
+    model(**data)
+    warm = router._gates[0].detach()
+    assert float(router.temperature) == 1.0
+    # A training forward reads the optimizer step and anneals the gates toward 0 or 1;
+    # layer 1's input does not depend on the gates, so its rows are the same rows.
+    model._caption_dropout_step.fill_(1000)
+    model(**data)
+    cold = router._gates[0].detach()
+    assert float(router.temperature) == pytest.approx(0.05)
+    assert torch.equal(warm > 0.5, cold > 0.5)
+    assert ((cold - 0.5).abs() > (warm - 0.5).abs()).all()
+    # Inference uses the saved temperature; it never reads the step.
+    model.eval()
+    model._caption_dropout_step.fill_(0)
+    with torch.no_grad():
+        model(**data)
+    assert float(router.temperature) == pytest.approx(0.05)
+
+
+def test_blind_alarm_stops_a_run_with_no_kept_row_at_any_layer():
+    blind = {f"route_keep_l{i:02d}": 0.0 for i in range(1, LAYERS + 1)}
+    alarm = RouteBlindAlarm(patience=3, start_step=10)
+
+    def log(keeps, step):
+        logs = {"loss": 1.0, **keeps}
+        alarm.update(logs, step)
+        alarm.check(step)
+        return logs
+
+    # Before the penalty starts, a blind router is not counted.
+    assert "route_blind_logs" not in log(blind, 9)
+    assert log(blind, 10)["route_blind_logs"] == 1
+    assert log(blind, 11)["route_blind_logs"] == 2
+    # One kept row anywhere resets the streak.
+    assert log({**blind, "route_keep_l03": 1e-4}, 12)["route_blind_logs"] == 0
+    assert log(blind, 13)["route_blind_logs"] == 1
+    assert log(blind, 14)["route_blind_logs"] == 2
+    with pytest.raises(RouteBlindError, match="no image row kept at any layer for 3"):
+        log(blind, 15)
+    # Logs without router keys (eval records) leave it alone.
+    quiet = RouteBlindAlarm(patience=1, start_step=0)
+    quiet.update({"eval_loss": 1.0}, 5)
+    quiet.check(5)
+    # The run config: counted from the first step with a nonzero penalty.
+    config = types.SimpleNamespace(
+        image_depth_router=True,
+        image_depth_router_blind_alarm_logs=20,
+        image_depth_router_schedule_steps=22_667,
+        image_depth_router_penalty_start=0.03,
+    )
+    built = route_blind_alarm(config)
+    assert built is not None and (built.patience, built.start_step) == (20, 681)
+    assert (
+        image_router_penalty_weight(
+            types.SimpleNamespace(
+                image_depth_router_penalty_weight=0.03,
+                image_depth_router_schedule_steps=22_667,
+                image_depth_router_penalty_start=0.03,
+                image_depth_router_penalty_ramp=0.07,
+            ),
+            680,
+        )
+        == 0.0
+    )
+    config.image_depth_router_blind_alarm_logs = 0
+    assert route_blind_alarm(config) is None
+    assert route_blind_alarm(types.SimpleNamespace(image_depth_router=False)) is None
+
+
 def test_router_is_force_trained_and_reaches_the_optimizer():
     from vlm.train.set_trainable import set_trainable_params
 
@@ -265,16 +430,23 @@ def test_router_is_force_trained_and_reaches_the_optimizer():
     assert all(id(p) in stepped for p in model.parameters() if p.requires_grad)
 
 
-def test_router_generation_cache_matches_uncached_and_reload(tmp_path):
-    model = routed().eval()
+@pytest.mark.parametrize("gating", ["hard", "soft"])
+def test_router_generation_cache_matches_uncached_and_reload(tmp_path, gating):
+    model = routed(image_depth_router_gating=gating).eval()
     with torch.no_grad():
         model.model.image_depth_router.weight.normal_(std=2.0)
     set_bias(model, [0.0, -1e4, 0.5, 0.0])
+    if gating == "soft":
+        model.model.image_depth_router.set_temperature(0.5)
     model.save_pretrained(tmp_path)
     restored = type(model).from_pretrained(tmp_path).eval()
     torch.testing.assert_close(
         restored.model.image_depth_router.weight, model.model.image_depth_router.weight
     )
+    assert restored.model.image_depth_router.soft == (gating == "soft")
+    if gating == "soft":
+        # The annealed temperature is part of the checkpoint.
+        assert float(restored.model.image_depth_router.temperature) == 0.5
     data = inputs()
     kwargs = dict(
         inputs=data["input_ids"][:, :1],
@@ -294,6 +466,7 @@ def test_router_generation_cache_matches_uncached_and_reload(tmp_path):
     # Decoding never leaves routing state behind.
     router = restored.model.image_depth_router
     assert router._rows is None and all(keep is None for keep in router._key_keep)
+    assert all(bias is None for bias in router._key_bias)
 
 
 def test_single_pass_image_rows_are_the_image_only_pass():
@@ -378,10 +551,10 @@ def test_two_pass_ce_trains_the_image_stream_through_the_second_pass():
     assert with_two.abs().sum() > 0
 
 
-@pytest.mark.parametrize("arm", ["router", "self_distill"])
+@pytest.mark.parametrize("arm", ["router", "soft_router", "self_distill"])
 def test_scorer_backbone_matches_the_model_forward(arm):
-    if arm == "router":
-        model = routed().eval()
+    if arm in ("router", "soft_router"):
+        model = (soft_routed() if arm == "soft_router" else routed()).eval()
         with torch.no_grad():
             model.model.image_depth_router.weight.normal_(std=2.0)
         set_bias(model, [0.0, -1e4, 0.5, 0.0])
@@ -403,7 +576,9 @@ def test_scorer_backbone_matches_the_model_forward(arm):
             assert not torch.allclose(model(**data).logits, direct)
 
 
-@pytest.mark.parametrize("config", ["exp-campaign-x-route", "exp-campaign-n-selfdistill"])
+@pytest.mark.parametrize(
+    "config", ["exp-campaign-x-route", "exp-campaign-x-route-soft", "exp-campaign-n-selfdistill"]
+)
 def test_arm_configs_pass_load_time_validation(config, monkeypatch):
     with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
         cfg = compose(config_name=config)
@@ -503,6 +678,20 @@ def router_with_flex_causal_attention_matches_sdpa_on_cuda():
     assert not bool(flex.model.image_depth_router._kept[1])
 
 
+def soft_router_trains_under_the_flex_lever_on_cuda():
+    def build():
+        model = soft_routed(head_dim=16, loss_chunk_size=4)
+        with torch.no_grad():
+            model.model.image_depth_router.weight.normal_(std=2.0)
+        set_bias(model, [0.0, -2.0, 0.5, 0.0])
+        return model
+
+    # The soft mask is a float bias with a gradient, so the lever leaves it on SDPA.
+    flex = flex_levers_match_stock_attention_on_cuda(build, {"flex_causal_attention": True})
+    grad = flex.model.image_depth_router.bias.grad
+    assert grad is not None and torch.isfinite(grad).all() and (grad != 0).all()
+
+
 def self_distill_with_flex_attention_matches_sdpa_on_cuda():
     flex_levers_match_stock_attention_on_cuda(
         lambda: self_distilled(head_dim=16), {"flex_attention": True}
@@ -514,6 +703,7 @@ def self_distill_with_flex_attention_matches_sdpa_on_cuda():
     "check",
     [
         "router_with_flex_causal_attention_matches_sdpa_on_cuda",
+        "soft_router_trains_under_the_flex_lever_on_cuda",
         "self_distill_with_flex_attention_matches_sdpa_on_cuda",
     ],
 )
