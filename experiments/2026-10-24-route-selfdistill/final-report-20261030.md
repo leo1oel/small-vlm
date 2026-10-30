@@ -107,9 +107,9 @@ GPU-h above are `4 × train_runtime / 3600`, excluding preparation, evaluations,
 - Centroid validation is in-distribution for the ImageNet prior, which saw four times more ImageNet; a drop indicates retention rather than the primary outcome.
 - Technical completion and Azure delivery do not constitute captain scientific acceptance.
 
-[Complete machine-readable analysis](final-analysis-20261030.json.gz) · [Raw per-arm/milestone outputs](results/) · [Public terminal audit and transfer SHA records](setup/evidence/closeout-20261030/) · [Checkpoint-return package](setup/checkpoint-return-r01-20261030/README.md).
+[Complete machine-readable analysis](final-analysis-20261030.json.gz) · [Raw per-arm/milestone outputs](results/) · [Public terminal audit and transfer SHA records](setup/evidence/closeout-20261030/) · [Parallel checkpoint-return package](setup/checkpoint-return-r02-parallel-20261030/README.md).
 
-Azure delivery status: **running, not yet verified complete**. Per-run `results/<arm>-s42/checkpoints.json` will be committed after the return gates pass. Original checkpoints remain on Merlin until captain confirmation.
+Azure delivery status: **9/20 checkpoints verified; remaining 11 submitted in two disjoint CPU shards**. Per-run `results/<arm>-s42/checkpoints.json` will be committed after the return gates pass. Original checkpoints remain on Merlin until captain confirmation.
 
 ## W&B delivery
 

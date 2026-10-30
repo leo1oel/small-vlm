@@ -124,10 +124,14 @@ jobs:
     arm: x-route
     kind: judge
     state: COMPLETED
-  - id: 2c6e0a838a9a6f4c
-    arm: checkpoint-return
+  - id: fed295d691cd1a32
+    arm: checkpoint-return-s0
     kind: checkpoint-return
-    state: RUNNING
+    state: SUBMITTED
+  - id: c427beb2d86bff81
+    arm: checkpoint-return-s1
+    kind: checkpoint-return
+    state: SUBMITTED
 result: Routing loses image use and fails the quality gate (+0.65588 nats); self-distillation closes 13.4% of the native-tower gap, while its two-pass teacher remains +0.09108 [0.07704, 0.10555] worse than the tower.
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -137,8 +141,8 @@ tldr:
   answer: Routing loses image use and fails the quality gate (+0.65588 nats); self-distillation closes 13.4% of the native-tower gap, while its two-pass teacher remains +0.09108 [0.07704, 0.10555] worse than the tower.
   meaning: The original rule rejects routing and selects the shared-weight teacher-quality branch for self-distillation; any follow-up requires a new captain decision.
   needs_decision: Captain scientific review after verified delivery; no follow-on experiments launched.
-  progress: 4/4 training runs, 4/4 final Tier-A score units, 17/17 additional checkpoint units (including all five S two-pass scores) and 4/4 three-pass judges passed. Final statistics and figures are collected; All 4 original W&B runs are synced and API-verified; CPU-only Azure delivery of 20 checkpoints is running, not yet fully verified.
-  eta: Delivery has a 24-hour hard bound; no measured finish ETA yet.
+  progress: 4/4 training runs, 4/4 final Tier-A score units, 17/17 additional checkpoint units (including all five S two-pass scores) and 4/4 three-pass judges passed. Final statistics and figures are collected. All 4 original W&B runs are synced and API-verified. 9/20 checkpoints are fully returned; the remaining 11 are assigned once to two disjoint CPU shards after an owner-requested boundary handoff. Full delivery is pending.
+  eta: Two parallel CPU shards have a 24-hour hard bound each; finish ETA awaits measured shard upload rates.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -335,7 +339,7 @@ Routing fails the approved quality/cost gate: R minus X is +0.65588 nats/token [
 
 The final analysis, all milestone curves, three-pass CAPEval intervals, centroid retention and measured training costs are in [the final report](final-report-20261030.md), with [machine-readable statistics](final-analysis-20261030.json.gz) and [collected outputs](results/). One training seed (42); paired image intervals do not capture training-seed uncertainty. The original fixed final checkpoint remains the primary comparison.
 
-Training and evaluation are technically complete. All 4 original W&B runs are synced and API-verified. CPU-only Azure delivery of 20 checkpoints without optimizer state is running; delivery is not yet claimed complete. No further training/evaluation is launched, and scientific acceptance remains with the captain.
+Training and evaluation are technically complete. All 4 original W&B runs are synced and API-verified. Azure delivery has retained 9/20 fully verified checkpoints. Two disjoint CPU shards now own the remaining 11 without optimizer state; full delivery is not yet claimed complete. No further training/evaluation is launched, and scientific acceptance remains with the captain.
 
 ## Log
 
@@ -501,3 +505,13 @@ The review copy of the now-terminal evaluation package's large benchmark manifes
 ### 2026-10-30 — W&B delivery verified
 
 All 4 original training runs passed synchronization and API name/group readback at the approved scientific commit. The [public W&B gate](setup/checkpoint-return-r01-20261030/evidence/worker/wandb-gate.json) binds every run URL. Azure upload/readback is running separately; no completion or allocation-release claim is made.
+
+### 2026-10-30 — owner-requested parallel checkpoint return
+
+The owner requested parallel/multiple-shard delivery. Original r01 was stopped through its existing STOP interface after a newly verified checkpoint, with public terminal evidence: 9 complete checkpoint records retained. This was an operational handoff, not a training/evaluation failure. W&B sync is already complete and is not repeated. No hot edits or checkpoint deletion occurred; old incomplete local caches remain preserved.
+
+Fresh CPU submissions: `fed295d691cd1a32` (5 checkpoints, 17727173811 bytes) and `c427beb2d86bff81` (6 checkpoints, 20830698939 bytes), each 8 CPU / 32 GB / zero GPU / 24-hour bound. Across the two PRs there are four disjoint shards. Every old parent terminal/config/STOP/cache record is pinned; partition coverage and non-overlap are checked before submission and worker start. Final checkpoints are visited first within each owned run.
+
+The original Azure uploader still uses one stream per shard and complete byte/SHA readback; verified Azure files are reused. Worker-local staging stays at eight bounded reads under one lock, with strict complete-cache reuse. The final aggregate rejects duplicate/missing steps and byte/model-SHA mismatches before emitting fetch-compatible checkpoint records. All 52 CPU fixtures passed without real scheduler/secret calls. [Frozen parallel package and submission receipts](setup/checkpoint-return-r02-parallel-20261030/README.md). No recurring automation or scientific changes.
+
+The initial boundary observer was reconciled without job replay after an observation transaction error. A subsequent public receipt identified FileNotFoundError during atomic progress publication; PR80's issued STOP was preserved, and PR82 was stopped separately at its already verified checkpoint boundary. Both terminal receipts were checked before any replacement submission.
