@@ -2,7 +2,7 @@
 
 Routing fails the approved quality/cost gate: R minus X is +0.65588 nats/token [0.61886, 0.69322], and all 28 held-out keep fractions are zero from step 2,500 onward. Self-distillation gives a counting single-pass gain of 0.03972 nats [0.02467, 0.05473], closing 13.4% [8.5%, 18.3%] of the N-X gap, below half. Its two-pass path is 4.65668 nats, worse than X by +0.09108 [0.07704, 0.10555]; the prespecified decision therefore selects the shared-weight teacher-quality branch. No follow-on run is launched.
 
-All original training and evaluation requirements are complete. Azure checkpoint delivery and W&B synchronization are being verified separately; scientific acceptance remains with the captain.
+All original training and evaluation requirements are complete. All original W&B runs are synced and API-verified. Azure checkpoint delivery is running and remains subject to complete byte/SHA verification; scientific acceptance remains with the captain.
 
 ## Final checkpoint results
 
@@ -56,6 +56,16 @@ Paired changes in percentage points:
 | x-route minus x-dist | -10.13476 [-14.12564, -6.09272] | -44.12016 [-46.93935, -41.27694] | -20.14701 [-21.52143, -18.80517] |
 | n-selfdistill minus n-dist | -0.10914 [-2.69408, +2.39122] | +0.76475 [-1.98947, +3.51117] | +0.26506 [-0.57193, +1.08782] |
 
+## Paired ReCap image-use contrasts
+
+Shuffled-image minus correct-image NLL; B minus A, nats/token, 256 paired examples and 10,000 bootstrap draws. All four original image-use ablations and intervals are retained in the JSON.
+
+| B minus A | Change in shuffled gap, 95% CI |
+| --- | --- |
+| x-dist minus n-dist | +0.05174 [+0.04676, +0.05686] |
+| x-route minus x-dist | -0.30293 [-0.31659, -0.28990] |
+| n-selfdistill minus n-dist | -0.02438 [-0.02669, -0.02214] |
+
 ## Learning curves and retention
 
 ![COCO learning curves](figures/coco-learning-curves.png)
@@ -82,6 +92,8 @@ Centroid: 5,000 train and 5,000 validation images from 100 classes, chance 0.01.
 | x-route | 6.322 | 25.288 | 0.9999 / 0.9386 | 36.775 |
 | n-selfdistill | 6.608 | 26.431 | 1.0464 / 0.9970 | 41.401 |
 
+Stage-2 training totals 81.589 GPU-h. The original training estimate was about 87 GPU-h.
+
 GPU-h above are `4 × train_runtime / 3600`, excluding preparation, evaluations, retries and delivery. Step times and memory are the rank-0 trainer logs, not independent whole-node measurements. Training losses differ in objective across arms and should not be compared as a common quality metric.
 
 ![Training and image use](figures/training-and-image-use.png)
@@ -97,4 +109,13 @@ GPU-h above are `4 × train_runtime / 3600`, excluding preparation, evaluations,
 
 [Complete machine-readable analysis](final-analysis-20261030.json.gz) · [Raw per-arm/milestone outputs](results/) · [Public terminal audit and transfer SHA records](setup/evidence/closeout-20261030/) · [Checkpoint-return package](setup/checkpoint-return-r01-20261030/README.md).
 
-Azure delivery status: **submitted, not yet verified complete**. Per-run `results/<arm>-s42/checkpoints.json` will be committed after the return gates pass. Original checkpoints remain on Merlin until captain confirmation.
+Azure delivery status: **running, not yet verified complete**. Per-run `results/<arm>-s42/checkpoints.json` will be committed after the return gates pass. Original checkpoints remain on Merlin until captain confirmation.
+
+## W&B delivery
+
+All original training runs passed upload and API name/group readback. [Verification gate](setup/checkpoint-return-r01-20261030/evidence/worker/wandb-gate.json).
+
+- [n-dist-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/9xpqa5mz)
+- [n-selfdistill-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/0vodrwf6)
+- [x-dist-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/89kke5ym)
+- [x-route-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/x25996tz)

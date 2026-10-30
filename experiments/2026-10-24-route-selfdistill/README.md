@@ -127,7 +127,7 @@ jobs:
   - id: 2c6e0a838a9a6f4c
     arm: checkpoint-return
     kind: checkpoint-return
-    state: SUBMITTED
+    state: RUNNING
 result: Routing loses image use and fails the quality gate (+0.65588 nats); self-distillation closes 13.4% of the native-tower gap, while its two-pass teacher remains +0.09108 [0.07704, 0.10555] worse than the tower.
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -137,7 +137,7 @@ tldr:
   answer: Routing loses image use and fails the quality gate (+0.65588 nats); self-distillation closes 13.4% of the native-tower gap, while its two-pass teacher remains +0.09108 [0.07704, 0.10555] worse than the tower.
   meaning: The original rule rejects routing and selects the shared-weight teacher-quality branch for self-distillation; any follow-up requires a new captain decision.
   needs_decision: Captain scientific review after verified delivery; no follow-on experiments launched.
-  progress: 4/4 training runs, 4/4 final Tier-A score units, 17/17 additional checkpoint units (including all five S two-pass scores) and 4/4 three-pass judges passed. Final statistics and figures are collected; CPU-only delivery of 20 checkpoints and W&B synchronization submitted.
+  progress: 4/4 training runs, 4/4 final Tier-A score units, 17/17 additional checkpoint units (including all five S two-pass scores) and 4/4 three-pass judges passed. Final statistics and figures are collected; All 4 original W&B runs are synced and API-verified; CPU-only Azure delivery of 20 checkpoints is running, not yet fully verified.
   eta: Delivery has a 24-hour hard bound; no measured finish ETA yet.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
@@ -152,7 +152,11 @@ tldr:
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs:
+    n-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/9xpqa5mz
+    n-selfdistill-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/0vodrwf6
+    x-dist-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/89kke5ym
+    x-route-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/x25996tz
   report:
 ---
 
@@ -331,7 +335,7 @@ Routing fails the approved quality/cost gate: R minus X is +0.65588 nats/token [
 
 The final analysis, all milestone curves, three-pass CAPEval intervals, centroid retention and measured training costs are in [the final report](final-report-20261030.md), with [machine-readable statistics](final-analysis-20261030.json.gz) and [collected outputs](results/). One training seed (42); paired image intervals do not capture training-seed uncertainty. The original fixed final checkpoint remains the primary comparison.
 
-Training and evaluation are technically complete. CPU-only Azure delivery of 20 checkpoints without optimizer state and synchronization of the original W&B runs are submitted; delivery is not yet claimed complete. No further training/evaluation is launched, and scientific acceptance remains with the captain.
+Training and evaluation are technically complete. All 4 original W&B runs are synced and API-verified. CPU-only Azure delivery of 20 checkpoints without optimizer state is running; delivery is not yet claimed complete. No further training/evaluation is launched, and scientific acceptance remains with the captain.
 
 ## Log
 
@@ -493,3 +497,7 @@ Completion-first artifact audit verified every prescribed evaluation and judge, 
 CPU-only return `2c6e0a838a9a6f4c` submitted once at 2026-10-30T14:20:59.143345+00:00: 8 CPUs / 32 GB / zero GPUs, fixed 24-hour bound. [Package and submission evidence](setup/checkpoint-return-r01-20261030/README.md). Returns 20 approved checkpoints to `data/yiming/small-vlm/runs/seed/2026-10-24-route-selfdistill/<arm>-s42/checkpoint-<step>/`, model/config/tokenizer/trainer and Stage1 stream-state files only; no optimizer. The existing eight-reader cache computes source-order SHA during one NAS copy and rechecks the local SHA; the approved Azure utility performs complete blob byte/SHA readback. Reuse remains strict and partials fail closed. Thirty-two CPU fixtures passed without real scheduler/secret calls. W&B synchronization is restricted to this experiment's completed training run directories. No recurring automation was created.
 
 The review copy of the now-terminal evaluation package's large benchmark manifest was losslessly gzipped to respect repository artifact limits; original byte/SHA identity is recorded and remote deployed bytes remain unchanged. Original checkpoints and outputs remain on Merlin pending captain confirmation.
+
+### 2026-10-30 — W&B delivery verified
+
+All 4 original training runs passed synchronization and API name/group readback at the approved scientific commit. The [public W&B gate](setup/checkpoint-return-r01-20261030/evidence/worker/wandb-gate.json) binds every run URL. Azure upload/readback is running separately; no completion or allocation-release claim is made.
