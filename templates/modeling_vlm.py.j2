@@ -5866,7 +5866,7 @@ class SelfDistillTeacher(nn.Module):
             else None
         )
 
-    def reset_parameters(self, backbone: nn.Module) -> None:
+    def reset_parameters(self, backbone: Any) -> None:
         """Gains from the backbone's current norms; a fresh, zero-output connector."""
         if self.norms:
             for name, path in self.LAYER_NORMS:
@@ -5881,7 +5881,7 @@ class SelfDistillTeacher(nn.Module):
             nn.init.zeros_(self.connector[2].weight)
             nn.init.zeros_(self.connector[2].bias)
 
-    def norm_swaps(self, backbone: nn.Module) -> list[tuple[nn.Module, nn.Parameter]]:
+    def norm_swaps(self, backbone: Any) -> list[tuple[Any, nn.Parameter]]:
         """(norm module, teacher gain) pairs of the second pass; none without norms."""
         if not self.norms:
             return []
