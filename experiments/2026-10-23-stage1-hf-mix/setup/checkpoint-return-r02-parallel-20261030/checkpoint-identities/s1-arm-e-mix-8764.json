@@ -1,0 +1,68 @@
+{
+  "config_filename": "vision_distill_config.json",
+  "config_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "files": {
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792958929901568963,
+      "ino": 5348026251130509,
+      "mode": 33152,
+      "mtime_ns": 1792958929848006000,
+      "size": 38
+    },
+    "hf_stream_state_rank0.json": {
+      "ctime_ns": 1792958929826760167,
+      "ino": 5348026251130507,
+      "mode": 33152,
+      "mtime_ns": 1792958929798053000,
+      "size": 7067
+    },
+    "hf_stream_state_rank1.json": {
+      "ctime_ns": 1792958919640653901,
+      "ino": 5348026251130339,
+      "mode": 33152,
+      "mtime_ns": 1792958919600746000,
+      "size": 7077
+    },
+    "hf_stream_state_rank2.json": {
+      "ctime_ns": 1792958919671537462,
+      "ino": 5348026251130341,
+      "mode": 33152,
+      "mtime_ns": 1792958919631591000,
+      "size": 7075
+    },
+    "hf_stream_state_rank3.json": {
+      "ctime_ns": 1792958919656654504,
+      "ino": 5348026251130340,
+      "mode": 33152,
+      "mtime_ns": 1792958919616652000,
+      "size": 7075
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792958926475369000,
+      "ino": 5348026251130353,
+      "mode": 33152,
+      "mtime_ns": 1792958926475369000,
+      "size": 2474436008
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792958929361500000,
+      "ino": 5348026251130497,
+      "mode": 33152,
+      "mtime_ns": 1792958929361500000,
+      "size": 8707966
+    },
+    "vision_distill_config.json": {
+      "ctime_ns": 1792958926673537000,
+      "ino": 5348026251130441,
+      "mode": 33152,
+      "mtime_ns": 1792958926673537000,
+      "size": 6592
+    }
+  },
+  "marker": {
+    "global_step": 8764,
+    "world_size": 4
+  },
+  "marker_sha256": "ead928a113aa8805a063ecc146a5e49b41455d5912faa6343d99ffac37c0a2a8",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-8764"
+}

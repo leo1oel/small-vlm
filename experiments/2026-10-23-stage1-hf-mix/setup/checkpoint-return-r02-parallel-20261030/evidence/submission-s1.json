@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-30T15:59:08.691637+00:00",
+  "config_sha256": "d58459f5c96a72257a519e938dd8c6a00920256b3cbf32969ff32b6b2e1e7998",
+  "manifest_sha256": "1ddb1c777093a8b4bb5d64e894683a4b307e9b4dfe4929cb98801f85f9d10acc",
+  "state": "submitted",
+  "gpus": 0,
+  "job_id": "5e15bebead904577",
+  "cli_exit_code": 0,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "pr": 80,
+  "arm": "return-shard-1",
+  "kind": "checkpoint-return",
+  "checkpoints": 9
+}

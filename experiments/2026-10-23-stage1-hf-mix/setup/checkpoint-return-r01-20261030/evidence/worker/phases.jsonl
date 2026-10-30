@@ -1,0 +1,7 @@
+{"at": "2026-10-30T14:27:46.771588+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-10-30T14:31:33.758656+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-10-30T14:31:33.812376+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-10-30T14:31:35.885073+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-10-30T14:31:35.982986+00:00", "phase": "wandb-sync", "event": "start"}
+{"at": "2026-10-30T14:36:47.977165+00:00", "phase": "wandb-sync", "event": "exit", "exit_code": 0}
+{"at": "2026-10-30T14:36:48.118278+00:00", "phase": "return-checkpoints", "event": "start"}

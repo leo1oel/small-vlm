@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-30T15:52:34.550520+00:00",
+  "errno": null,
+  "error_class": "RuntimeError",
+  "frames": [
+    {
+      "file": "worker.py",
+      "function": "<module>",
+      "line": 154
+    },
+    {
+      "file": "worker.py",
+      "function": "run",
+      "line": 101
+    },
+    {
+      "file": "worker.py",
+      "function": "stop_check",
+      "line": 69
+    }
+  ],
+  "phase": "return-checkpoints"
+}

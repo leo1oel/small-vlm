@@ -1,0 +1,9 @@
+{
+  "arm": "n-dist",
+  "at": "2026-10-30T15:49:54.016570+00:00",
+  "elapsed_seconds": 4385.54671369167,
+  "phase": "local-stage",
+  "step": 2500,
+  "verified_bytes": 27917176941,
+  "verified_checkpoints": 11
+}
