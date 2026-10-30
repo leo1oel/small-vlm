@@ -368,6 +368,118 @@ def test_soft_temperature_anneals_without_moving_the_inference_rule():
     assert float(router.temperature) == pytest.approx(0.05)
 
 
+def test_anneal_end_holds_the_end_temperature_and_its_default_is_the_schedule_end():
+    config = types.SimpleNamespace(
+        image_depth_router_temperature_end=0.05,
+        image_depth_router_anneal_start=0.03,
+        image_depth_router_schedule_steps=1000,
+    )
+
+    def unheld(step):  # the schedule before anneal_end existed
+        return 0.05 ** min(max((step / 1000 - 0.03) / (1.0 - 0.03), 0.0), 1.0)
+
+    for step in (0, 30, 100, 517, 999, 1000, 1500):
+        assert image_router_temperature(config, step) == unheld(step)
+    config.image_depth_router_anneal_end = 1.0
+    for step in (0, 30, 100, 517, 999, 1000, 1500):
+        assert image_router_temperature(config, step) == unheld(step)
+    config.image_depth_router_anneal_end = 0.53
+    assert image_router_temperature(config, 30) == 1.0
+    assert image_router_temperature(config, 280) == pytest.approx(0.05**0.5)
+    for step in (530, 700, 1000):
+        assert image_router_temperature(config, step) == pytest.approx(0.05)
+
+
+def gated_soft(spread=True, **overrides):
+    """A soft router whose layer 2 keeps no row; with ``spread``, the other layers' gates
+    vary by row, and without it every row's logit is its layer's bias."""
+    model = soft_routed(loss_chunk_size=4, image_depth_router_penalty_weight=0.0, **overrides)
+    if spread:
+        with torch.no_grad():
+            weight = model.model.image_depth_router.weight
+            weight.copy_(
+                0.1 * torch.randn(weight.shape, generator=torch.Generator().manual_seed(0))
+            )
+    set_bias(model, [3.0, -3.0, 0.0, 3.0])
+    return model
+
+
+def test_straight_through_trains_on_the_inference_forward_and_prices_skipped_rows():
+    data = batch()
+    model = gated_soft(image_depth_router_straight_through=True)
+    eval_rows = [layer_rows(model.eval(), data, index)[1:] for index in range(LAYERS)]
+    model.train()
+    router = model.model.image_depth_router
+    for index in range(LAYERS):
+        _, train_in, train_out = layer_rows(model, data, index)
+        assert router.straight_through
+        # Bitwise the inference forward: skipped rows stay out of the keys and updates.
+        torch.testing.assert_close(train_in, eval_rows[index][0], atol=0, rtol=0)
+        torch.testing.assert_close(train_out, eval_rows[index][1], atol=0, rtol=0)
+    model.zero_grad(set_to_none=True)
+    model(**data).loss.backward()
+    assert int(router._kept[1]) == 0
+    # Layer 2 keeps no row, yet its router still gets the caption gradient of its updates.
+    assert router.bias.grad[1] != 0 and router.weight.grad[1].abs().sum() > 0
+    assert torch.isfinite(router.bias.grad).all() and torch.isfinite(router.weight.grad).all()
+    # Off (the default), the same weights train on the soft forward.
+    soft = gated_soft()
+    soft.load_state_dict(model.state_dict())
+    _, soft_in, _ = layer_rows(soft.train(), data, 3)
+    assert not soft.model.image_depth_router.straight_through
+    assert not torch.allclose(soft_in, eval_rows[3][0])
+
+
+def test_grad_floor_moves_saturated_gates_without_changing_the_forward():
+    data = batch()
+    runs = {}
+    for floor in (0.0, 0.05):
+        model = gated_soft(
+            spread=False,
+            image_depth_router_grad_floor=floor,
+            image_depth_router_temperature_end=0.01,
+            image_depth_router_anneal_start=0.0,
+            image_depth_router_schedule_steps=10,
+        ).train()
+        model._caption_dropout_step.fill_(10)
+        loss = model(**data).loss
+        loss.backward()
+        router = model.model.image_depth_router
+        assert router.grad_floor == floor
+        runs[floor] = (loss.detach(), router.bias.grad.clone(), router.weight.grad.clone())
+    torch.testing.assert_close(runs[0.05][0], runs[0.0][0], atol=0, rtol=0)
+    # At T = 0.01 layer 1's and 4's gates (logit 3 / 0.01) are saturated open: their
+    # sigmoid derivative underflows to 0, and only the floor gives them a gradient.
+    for layer in (0, 3):
+        assert runs[0.0][1][layer] == 0
+        assert runs[0.05][1][layer] != 0
+    assert all(torch.isfinite(g).all() for g in runs[0.05][1:])
+
+
+def test_floored_gate_backward_is_the_sigmoid_backward_above_the_floor():
+    from vlm.models.modeling_vlm import _FlooredGate
+
+    logits = torch.tensor([-60.0, -8.0, -1.0, 0.0, 0.5, 2.0, 9.0, 80.0], requires_grad=True)
+    weights = (torch.linspace(-1.0, 1.0, 8), torch.linspace(0.5, -0.5, 8))
+    floor = torch.tensor(0.01)
+    gate, log_gate = _FlooredGate.apply(logits, floor)
+    ((gate * weights[0]).sum() + (log_gate * weights[1]).sum()).backward()
+    floored = logits.grad.clone()
+    logits.grad = None
+    plain = torch.sigmoid(logits), torch.nn.functional.logsigmoid(logits)
+    torch.testing.assert_close(gate, plain[0], atol=0, rtol=0)
+    torch.testing.assert_close(log_gate, plain[1], atol=0, rtol=0)
+    ((plain[0] * weights[0]).sum() + (plain[1] * weights[1]).sum()).backward()
+    slope = (plain[0] * (1 - plain[0])).detach()
+    above = slope >= floor
+    torch.testing.assert_close(floored[above], logits.grad[above])
+    # Below the floor: d g / d u = floor on both paths, d log g / d u = floor / g.
+    g = plain[0].detach()
+    value = weights[0] + torch.where(g > 0, weights[1] / g.clamp_min(1e-38), 0.0)
+    torch.testing.assert_close(floored[~above], (value * floor)[~above])
+    assert torch.isfinite(floored).all()
+
+
 def test_blind_alarm_stops_a_run_with_no_kept_row_at_any_layer():
     blind = {f"route_keep_l{i:02d}": 0.0 for i in range(1, LAYERS + 1)}
     alarm = RouteBlindAlarm(patience=3, start_step=10)
@@ -756,8 +868,25 @@ def test_invalid_stacks_are_rejected(monkeypatch):
         teacher_alone = compose(
             config_name="exp-campaign-n-dist", overrides=["model.self_distill.teacher_norms=true"]
         )
+        bad_routers = [
+            compose(config_name="exp-campaign-x-route", overrides=[override])
+            for override in (
+                "model.image_depth_router.straight_through=true",
+                "model.image_depth_router.grad_floor=0.05",
+            )
+        ] + [
+            compose(config_name="exp-campaign-x-route-soft", overrides=overrides)
+            for overrides in (
+                ["model.image_depth_router.anneal_end=0.5"],
+                ["model.image_depth_router.anneal_end=1.5"],
+                ["model.image_depth_router.grad_floor=-0.1"],
+            )
+        ]
     with pytest.raises(ValueError, match="invalid image_depth_router config"):
         load_model(routed_native.model, routed_native.trainer)
+    for cfg in bad_routers:
+        with pytest.raises(ValueError, match="invalid image_depth_router config"):
+            load_model(cfg.model, cfg.trainer)
     with pytest.raises(ValueError, match="invalid self_distill config"):
         load_model(distilled_tower.model, distilled_tower.trainer)
     with pytest.raises(ValueError, match="teacher options require enabled=true"):

@@ -5728,6 +5728,16 @@ class ImageDepthRouter(nn.Module):
     and key bias as in training. The sigmoid's ``temperature`` buffer, annealed
     during training and saved with the weights, pushes gates toward 0 or 1 so the
     two agree; the 0.5 threshold does not depend on it.
+
+    Two training-only options (off by default) let a soft router's gradient keep
+    reading a row's value once its gate saturates. ``straight_through`` makes the
+    training forward the inference forward (only rows above 0.5 are processed or
+    visible as keys), while a skipped row's gate still gets the gradient of its
+    gate-scaled update, ``dL/dscale``, which the layer computes for every row.
+    ``grad_floor`` floors ``d gate / d logit`` (the logit before the temperature)
+    at that value, so a saturated gate, whose sigmoid derivative ``g(1 - g) / T``
+    is about 0, still moves with the caption loss and the penalty. The trainer
+    sets both on every training forward from the run config.
     """
 
     def __init__(
@@ -5741,6 +5751,8 @@ class ImageDepthRouter(nn.Module):
         self.bias = nn.Parameter(torch.full((self.num_layers,), self.init_bias))
         if self.soft:
             self.register_buffer("temperature", torch.ones(()))
+        self.straight_through = False
+        self.grad_floor = 0.0
         self._rows: Tensor | None = None
         self._remember_keys = False
         self._key_keep: list[Tensor | None] = [None] * self.num_layers
@@ -5797,6 +5809,15 @@ class ImageDepthRouter(nn.Module):
         """Gates of image rows (N, hidden) at layer ``index``, in fp32."""
         return torch.sigmoid(self.logits(index, rows))
 
+    def gate_and_log(self, logits: Tensor) -> tuple[Tensor, Tensor]:
+        """``sigmoid`` and ``logsigmoid`` of tempered gate logits; in training with a
+        ``grad_floor``, their backward floors ``d gate / d logit`` (pre-temperature)."""
+        if self.training and self.grad_floor > 0.0 and self.soft:
+            # The logits are divided by the temperature, so the floor in their units is
+            # grad_floor * T (a tensor, so the step needs no host sync).
+            return _FlooredGate.apply(logits, self.grad_floor * self.temperature.float())
+        return torch.sigmoid(logits), nn.functional.logsigmoid(logits)
+
     def note(self, index: int, gate: Tensor, kept: Tensor) -> None:
         self._gates.append(gate)
         self._kept.append(kept.sum().detach())
@@ -5850,6 +5871,32 @@ class ImageDepthRouter(nn.Module):
         }
 
 
+class _FlooredGate(torch.autograd.Function):
+    """``(sigmoid(u), logsigmoid(u))`` whose backward uses ``max(g(1 - g), floor)`` as
+    ``d g / d u``, so a saturated gate keeps a gradient. The log-gate path takes the
+    same factor through ``d log g = d g / g``, as the soft forward's key bias does;
+    below the floor this is the plain sigmoid backward."""
+
+    @staticmethod
+    def forward(ctx: Any, logits: Tensor, floor: Tensor) -> tuple[Tensor, Tensor]:
+        gate = torch.sigmoid(logits)
+        ctx.save_for_backward(logits, gate, floor)
+        return gate, nn.functional.logsigmoid(logits)
+
+    @staticmethod
+    def backward(ctx: Any, grad_gate: Tensor, grad_log: Tensor) -> tuple[Tensor, None]:
+        logits, gate, floor = ctx.saved_tensors
+        closed = torch.sigmoid(-logits)
+        slope = gate * closed
+        floored = slope < floor
+        # d/dg of the loss through both paths; a gate that underflowed to 0 has no
+        # attention mass and so no log-gate gradient.
+        safe = torch.where(gate > 0, gate, torch.ones_like(gate))
+        value = grad_gate + torch.where(gate > 0, grad_log / safe, torch.zeros_like(gate))
+        grad = torch.where(floored, value * floor, grad_gate * slope + grad_log * closed)
+        return grad, None
+
+
 def image_router_penalty_weight(config: Any, step: int) -> float:
     """Router penalty weight at an optimizer step: 0 until ``penalty_start``, then a
     linear ramp over ``penalty_ramp`` (fractions of the schedule) to full."""
@@ -5866,14 +5913,15 @@ def image_router_penalty_weight(config: Any, step: int) -> float:
 
 def image_router_temperature(config: Any, step: int) -> float:
     """Soft router's sigmoid temperature at an optimizer step: 1 until
-    ``anneal_start`` (a fraction of the schedule), then log-linear to
-    ``temperature_end`` at the schedule's end."""
+    ``anneal_start``, then log-linear to ``temperature_end`` at ``anneal_end``
+    (fractions of the schedule; 1.0 is the schedule's end), held after it."""
     end = float(getattr(config, "image_depth_router_temperature_end", 1.0))
     steps = int(getattr(config, "image_depth_router_schedule_steps", 0) or 0)
     start = float(getattr(config, "image_depth_router_anneal_start", 0.0))
+    stop = float(getattr(config, "image_depth_router_anneal_end", 1.0))
     if end == 1.0 or steps <= 0:
         return 1.0
-    progress = min(max((step / steps - start) / (1.0 - start), 0.0), 1.0)
+    progress = min(max((step / steps - start) / (stop - start), 0.0), 1.0)
     return end**progress
 
 
@@ -5932,11 +5980,12 @@ def _image_router_pre_hook(layer: Any, args: Any, kwargs: dict[str, Any]) -> Any
         if tuple(rows.shape) != tuple(hidden.shape[:2]):
             raise RuntimeError("image router rows do not match the layer input")
         logits = router.logits(index, hidden[rows])
-        gate = torch.sigmoid(logits)
+        gate, log_gate = router.gate_and_log(logits)
         kept = gate > 0.5
-        # Hard gating, and soft gating at inference, process only kept rows; soft
-        # training processes every row.
-        active = torch.ones_like(kept) if router.soft and router.training else kept
+        # Hard gating, soft gating at inference and straight-through training process
+        # only kept rows; soft training processes every row.
+        soft_train = router.soft and router.training and not router.straight_through
+        active = torch.ones_like(kept) if soft_train else kept
         skipped = rows.clone()
         skipped[rows] = ~active
         key_keep = ~skipped
@@ -5944,9 +5993,7 @@ def _image_router_pre_hook(layer: Any, args: Any, kwargs: dict[str, Any]) -> Any
         if router.soft:
             # log(gate) on each processed image row's key; text keys and dropped
             # rows (hidden by key_keep) take 0.
-            log_gate = torch.where(
-                active, nn.functional.logsigmoid(logits), torch.zeros_like(logits)
-            )
+            log_gate = torch.where(active, log_gate, torch.zeros_like(logits))
             key_bias = torch.zeros(rows.shape, dtype=gate.dtype, device=gate.device)
             key_bias = key_bias.masked_scatter(rows, log_gate)
         layer._image_router_state = (hidden, rows, gate, active)
@@ -6002,7 +6049,13 @@ def _image_router_output_hook(layer: Any, _args: Any, output: Any) -> Any:
     hidden_in, rows, gate, active = state
     hidden = output[0] if isinstance(output, tuple) else output
     before = hidden_in[rows].float()
-    scale = torch.where(active, gate, torch.zeros_like(gate))[:, None]
+    router = layer._image_depth_router[0]
+    if router.straight_through and router.training:
+        # Forward: the inference scale (gate if kept, else 0, exactly). Backward: every
+        # row's gate gets d loss / d scale, the value of its computed layer update.
+        scale = (gate - torch.where(active, torch.zeros_like(gate), gate).detach())[:, None]
+    else:
+        scale = torch.where(active, gate, torch.zeros_like(gate))[:, None]
     routed = before + scale * (hidden[rows].float() - before)
     replaced = hidden.masked_scatter(rows.unsqueeze(-1), routed.to(hidden.dtype))
     return (replaced, *output[1:]) if isinstance(output, tuple) else replaced
@@ -8920,6 +8973,12 @@ def create_dynamic_causal_vlm_class(
             if image_router.soft and self.training:
                 image_router.set_temperature(
                     image_router_temperature(self.config, int(self._caption_dropout_step))
+                )
+                image_router.straight_through = bool(
+                    getattr(self.config, "image_depth_router_straight_through", False)
+                )
+                image_router.grad_floor = float(
+                    getattr(self.config, "image_depth_router_grad_floor", 0.0) or 0.0
                 )
             router_gen = getattr(self, "_image_router_gen_rows", None)
             if (
