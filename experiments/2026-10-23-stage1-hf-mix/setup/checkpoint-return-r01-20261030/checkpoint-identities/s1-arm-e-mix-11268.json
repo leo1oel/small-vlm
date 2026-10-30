@@ -1,0 +1,68 @@
+{
+  "config_filename": "vision_distill_config.json",
+  "config_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "files": {
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792964291976468354,
+      "ino": 5348026251190484,
+      "mode": 33152,
+      "mtime_ns": 1792964291950335000,
+      "size": 39
+    },
+    "hf_stream_state_rank0.json": {
+      "ctime_ns": 1792964291928260708,
+      "ino": 5348026251190483,
+      "mode": 33152,
+      "mtime_ns": 1792964291889030000,
+      "size": 7074
+    },
+    "hf_stream_state_rank1.json": {
+      "ctime_ns": 1792964282326577353,
+      "ino": 5348026251190443,
+      "mode": 33152,
+      "mtime_ns": 1792964282186223000,
+      "size": 7063
+    },
+    "hf_stream_state_rank2.json": {
+      "ctime_ns": 1792964282234162834,
+      "ino": 5348026251190444,
+      "mode": 33152,
+      "mtime_ns": 1792964282207473000,
+      "size": 7062
+    },
+    "hf_stream_state_rank3.json": {
+      "ctime_ns": 1792964282251274065,
+      "ino": 5348026251190445,
+      "mode": 33152,
+      "mtime_ns": 1792964282223015000,
+      "size": 7071
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792964289048813000,
+      "ino": 5348026251190451,
+      "mode": 33152,
+      "mtime_ns": 1792964289048813000,
+      "size": 2474436008
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792964291628406000,
+      "ino": 5348026251190482,
+      "mode": 33152,
+      "mtime_ns": 1792964291628406000,
+      "size": 11197117
+    },
+    "vision_distill_config.json": {
+      "ctime_ns": 1792964289234459000,
+      "ino": 5348026251190476,
+      "mode": 33152,
+      "mtime_ns": 1792964289234459000,
+      "size": 6592
+    }
+  },
+  "marker": {
+    "global_step": 11268,
+    "world_size": 4
+  },
+  "marker_sha256": "11b5e3597c45e6f36d07e62a435de940474830575cc12eeb3fe2b4b70ce357a0",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-11268"
+}

@@ -9,3 +9,7 @@ This fresh package uses at most eight source range readers total, source-order f
 Each job requests one H100, eight CPUs and 128000 MiB, with a 9000-second outer limit. COCO, ReCap, geometry and centroid components run sequentially in fresh parent processes, preserving independent numerical backend settings. Each uses eight item workers from the approved evaluator. Job-scoped CUDA MPS is attempted when available and stopped on exit; ordinary CUDA scheduling is the fallback. No artificial GPU load or platform rule bypass. The original model-specific attention helper stays at the respective scientific head; PR80 predates self-distillation helper imports.
 
 The fixed C01 queue first runs PR80 N/1000 and PR82 S/1000. Other GPU jobs require both output gates. Six unsubmitted CPU judges can run independently (two maximum). No automatic retry, recurring automation, training rerun or new experiment is included. Existing submit invocations are consumed; every new config is also one-shot. A failed or unknown outcome stops further dispatch.
+
+## Review storage after completion (2026-10-30)
+
+All consumers are terminal. The local review copy of `benchmark-manifest.json` is now losslessly gzipped; `benchmark-manifest-storage.json` records its original bytes/SHA. Remote deployed files and source pins are unchanged. This consumed launch package must not be rerun.

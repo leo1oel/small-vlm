@@ -1,0 +1,68 @@
+{
+  "config_filename": "vision_distill_config.json",
+  "config_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "files": {
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792961612330738693,
+      "ino": 5348026251173180,
+      "mode": 33152,
+      "mtime_ns": 1792961612311384000,
+      "size": 39
+    },
+    "hf_stream_state_rank0.json": {
+      "ctime_ns": 1792961612289325358,
+      "ino": 5348026251173178,
+      "mode": 33152,
+      "mtime_ns": 1792961612269554000,
+      "size": 7081
+    },
+    "hf_stream_state_rank1.json": {
+      "ctime_ns": 1792961601363096094,
+      "ino": 5348026251173053,
+      "mode": 33152,
+      "mtime_ns": 1792961601324546000,
+      "size": 7073
+    },
+    "hf_stream_state_rank2.json": {
+      "ctime_ns": 1792961601392345861,
+      "ino": 5348026251173054,
+      "mode": 33152,
+      "mtime_ns": 1792961601354373000,
+      "size": 7071
+    },
+    "hf_stream_state_rank3.json": {
+      "ctime_ns": 1792961601410180221,
+      "ino": 5348026251173055,
+      "mode": 33152,
+      "mtime_ns": 1792961601383447000,
+      "size": 7068
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792961607996393000,
+      "ino": 5348026251173066,
+      "mode": 33152,
+      "mtime_ns": 1792961607996393000,
+      "size": 2474436008
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792961611976520000,
+      "ino": 5348026251173174,
+      "mode": 33152,
+      "mtime_ns": 1792961611976520000,
+      "size": 9952323
+    },
+    "vision_distill_config.json": {
+      "ctime_ns": 1792961608134942000,
+      "ino": 5348026251173149,
+      "mode": 33152,
+      "mtime_ns": 1792961608134942000,
+      "size": 6592
+    }
+  },
+  "marker": {
+    "global_step": 10016,
+    "world_size": 4
+  },
+  "marker_sha256": "5798e8730c00ed80f2e366ce03614a4afbe3178f16d7dc0f5230eaaa054876dd",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-10016"
+}

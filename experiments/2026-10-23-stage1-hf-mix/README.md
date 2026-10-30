@@ -23,41 +23,121 @@ output_root: $VLM_RUNS_ROOT/2026-10-23-stage1-hf-mix
 gpu_budget: 1 Stage-1 job x 4 GPUs x 6-8 h + 4 Stage-2 jobs x 4 GPUs x 2.5-4 h, about 72-80 GPU-h, plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 4c99068ba4b21d4b, arm: n-dist, kind: eval-unit, step: 1000, state: COMPLETED}
-  - {id: bbde915b2e64be4a, arm: n-dist, kind: eval-unit, step: 10000, state: COMPLETED}
-  - {id: 02e266cdbf593792, arm: n-dist, kind: eval-unit, step: 2500, state: COMPLETED}
-  - {id: a3f3d13ebe2df7dc, arm: n-dist, kind: eval-unit, step: 5000, state: COMPLETED}
-  - {id: 6270eff9a245c904, arm: n-dist-mix, kind: eval-unit, step: 1000, state: COMPLETED}
-  - {id: 6bb3e2aa5d76fba2, arm: n-dist-mix, kind: eval-unit, step: 10000, state: COMPLETED}
-  - {id: eacf97c178da61b8, arm: n-dist-mix, kind: eval-unit, step: 2500, state: COMPLETED}
-  - {id: bdc22e28b0f6b8ec, arm: n-dist-mix, kind: eval-unit, step: 5000, state: COMPLETED}
-  - {id: a8f4380331556b49, arm: x-dist, kind: eval-unit, step: 1000, state: COMPLETED}
-  - {id: 20abc436f76a0013, arm: x-dist, kind: eval-unit, step: 10000, state: COMPLETED}
-  - {id: 0bc4d3b75524ddfd, arm: x-dist, kind: eval-unit, step: 2500, state: COMPLETED}
-  - {id: a3baec2e093eb209, arm: x-dist, kind: eval-unit, step: 5000, state: COMPLETED}
-  - {id: 1a1f44ea32596287, arm: x-dist, kind: judge, state: COMPLETED}
-  - {id: 113f3abb7525f69d, arm: x-dist-mix, kind: eval-unit, step: 1000, state: COMPLETED}
-  - {id: 7df5bf10fe97a05c, arm: x-dist-mix, kind: eval-unit, step: 10000, state: COMPLETED}
-  - {id: 3981c2aefd6192f1, arm: x-dist-mix, kind: eval-unit, step: 2500, state: COMPLETED}
-  - {id: a7d69829a8582290, arm: x-dist-mix, kind: eval-unit, step: 5000, state: COMPLETED}
-  - {id: 9b7f6b890862ae60, arm: x-dist-mix, kind: judge, state: COMPLETED}
-  - {id: b08e90e6ca43d44c, arm: n-dist, kind: judge, state: COMPLETED}
-  - {id: b882e46901ec1ee7, arm: n-dist-mix, kind: judge, state: COMPLETED}
-result: # one line, filled at the results stage
+  - id: 4c99068ba4b21d4b
+    arm: n-dist
+    kind: eval-unit
+    step: 1000
+    state: COMPLETED
+  - id: bbde915b2e64be4a
+    arm: n-dist
+    kind: eval-unit
+    step: 10000
+    state: COMPLETED
+  - id: 02e266cdbf593792
+    arm: n-dist
+    kind: eval-unit
+    step: 2500
+    state: COMPLETED
+  - id: a3f3d13ebe2df7dc
+    arm: n-dist
+    kind: eval-unit
+    step: 5000
+    state: COMPLETED
+  - id: 6270eff9a245c904
+    arm: n-dist-mix
+    kind: eval-unit
+    step: 1000
+    state: COMPLETED
+  - id: 6bb3e2aa5d76fba2
+    arm: n-dist-mix
+    kind: eval-unit
+    step: 10000
+    state: COMPLETED
+  - id: eacf97c178da61b8
+    arm: n-dist-mix
+    kind: eval-unit
+    step: 2500
+    state: COMPLETED
+  - id: bdc22e28b0f6b8ec
+    arm: n-dist-mix
+    kind: eval-unit
+    step: 5000
+    state: COMPLETED
+  - id: a8f4380331556b49
+    arm: x-dist
+    kind: eval-unit
+    step: 1000
+    state: COMPLETED
+  - id: 20abc436f76a0013
+    arm: x-dist
+    kind: eval-unit
+    step: 10000
+    state: COMPLETED
+  - id: 0bc4d3b75524ddfd
+    arm: x-dist
+    kind: eval-unit
+    step: 2500
+    state: COMPLETED
+  - id: a3baec2e093eb209
+    arm: x-dist
+    kind: eval-unit
+    step: 5000
+    state: COMPLETED
+  - id: 1a1f44ea32596287
+    arm: x-dist
+    kind: judge
+    state: COMPLETED
+  - id: 113f3abb7525f69d
+    arm: x-dist-mix
+    kind: eval-unit
+    step: 1000
+    state: COMPLETED
+  - id: 7df5bf10fe97a05c
+    arm: x-dist-mix
+    kind: eval-unit
+    step: 10000
+    state: COMPLETED
+  - id: 3981c2aefd6192f1
+    arm: x-dist-mix
+    kind: eval-unit
+    step: 2500
+    state: COMPLETED
+  - id: a7d69829a8582290
+    arm: x-dist-mix
+    kind: eval-unit
+    step: 5000
+    state: COMPLETED
+  - id: 9b7f6b890862ae60
+    arm: x-dist-mix
+    kind: judge
+    state: COMPLETED
+  - id: b08e90e6ca43d44c
+    arm: n-dist
+    kind: judge
+    state: COMPLETED
+  - id: b882e46901ec1ee7
+    arm: n-dist-mix
+    kind: judge
+    state: COMPLETED
+  - id: 4ea12a8cd2dafa79
+    arm: checkpoint-return
+    kind: checkpoint-return
+    state: SUBMITTED
+result: At matched compute, the mixed prior does not improve tower NLL (-0.00011 [-0.01110, +0.01089]) and worsens native NLL (+0.03572 [+0.02164, +0.04988]); retain ImageNet.
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
-  answer: Approved training and final numerical scores are complete; preliminary numerical and CAPEval summaries are available. Final scientific conclusions remain pending the complete analysis and delivery.
-  meaning: Both checkpoint canaries and all 29 previously submitted checkpoint evaluations passed. Only the four never-submitted PR82 evaluations were dispatched; completed training and evaluation were preserved.
-  needs_decision:
-  progress: 5/5 training runs, 4/4 final score units, 4/4 captions and 4/4 three-pass judges passed. All 16 milestone jobs passed; numerical and CAPEval summaries are collected. Final analysis and checkpoint returns remain pending.
-  eta: Remaining PR82 jobs have a 9000-second allocation bound; this is a limit, not a measured finish estimate. Checkpoint return time is not yet measured.
+  answer: At matched compute, the mixed prior does not improve tower NLL (-0.00011 [-0.01110, +0.01089]) and worsens native NLL (+0.03572 [+0.02164, +0.04988]); retain ImageNet.
+  meaning: The original decision rule selects ImageNet at this budget. A later objective/compute experiment would require a new captain decision.
+  needs_decision: Captain scientific review after verified delivery; no follow-on experiments launched.
+  progress: 5/5 training runs, 4/4 final Tier-A score units, 16/16 milestone units and 4/4 three-pass judges passed. Final statistics and figures are collected; CPU-only delivery of 30 checkpoints and W&B synchronization submitted.
+  eta: Delivery has a 24-hour hard bound; no measured finish ETA yet.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
-    Data: "Stage-1: 25% ImageNet, 25% CC12M web images, 25% Places365 scenes, 12.5% Docmatix PDF pages, 12.5% WebSight screenshots, streamed from Hugging Face, with every Stage-2 and evaluation image removed; captions: encoder-recap as in E1.1"
+    Data: 'Stage-1: 25% ImageNet, 25% CC12M web images, 25% Places365 scenes, 12.5% Docmatix PDF pages, 12.5% WebSight screenshots, streamed from Hugging Face, with every Stage-2 and evaluation image removed; captions: encoder-recap as in E1.1'
     Steps x batch: Stage-1 12,520 x 1,024 images, as the ImageNet Stage-1; caption runs 22,667 x 64k tokens
     LR schedule: Stage-1 3e-4 / 1e-3 cosine with 376 warmup steps; caption runs 2e-5 cosine with 680
     Precision: fp32 masters with bf16 autocast; the Stage-1 teacher under bf16 autocast, like the ImageNet prior's
@@ -209,7 +289,11 @@ The metrics, checkpoints, primary metric and decision rule are in the Design sec
 
 ## Results
 
-Filled at the results stage.
+The category-balanced mixed Stage-1 does not improve the tower at the final checkpoint: X-mix minus X is -0.00011 nats/token (95% paired CI [-0.01110, +0.01089]). It worsens the native arm by +0.03572 [+0.02164, +0.04988]. At this budget the approved rule selects retaining ImageNet; image diversity is not supported as the limiting lever in these matched runs.
+
+The final analysis, all milestone curves, three-pass CAPEval intervals, centroid retention and measured training costs are in [the final report](final-report-20261030.md), with [machine-readable statistics](final-analysis-20261030.json.gz) and [collected outputs](results/). One training seed (42); paired image intervals do not capture training-seed uncertainty. The original fixed final checkpoint remains the primary comparison.
+
+Training and evaluation are technically complete. CPU-only Azure delivery of 30 checkpoints without optimizer state and synchronization of the original W&B runs are submitted; delivery is not yet claimed complete. No further training/evaluation is launched, and scientific acceptance remains with the captain.
 
 ## Log
 
@@ -366,3 +450,11 @@ The local C01 driver stopped at 2026-10-28 15:30:58 UTC on an assertion that a r
 All 16 milestone units and four three-pass judges for this PR have passed. No new GPU job was submitted for PR80. The separate PR82 continuation submitted only its four never-invoked configurations.
 
 [Public recovery evidence](setup/evidence/resume-20261029/) records the audit and exact submissions. [Preliminary final-checkpoint numbers and paired intervals](preliminary-final-20261029.md) answer firstmate's request; [full summaries](preliminary-final-20261029.json) and `results/<arm>-s42/` retain the numerical evidence. COCO intervals use 10,000 paired image-bootstrap draws at seed 20261014; CAPEval intervals resample images and judge passes. Results remain preliminary and single-seed; no follow-on experiment is authorized by these measurements. Required checkpoint returns remain pending.
+
+### 2026-10-30 — final evaluation verified; checkpoint delivery submitted
+
+Completion-first artifact audit verified every prescribed evaluation and judge, including the last four PR82 units completed on October 29. Terminal job gates and full bytes/SHA are in [closeout evidence](setup/evidence/closeout-20261030/). No terminal job was polled natively or rerun. Final report contains the original primary contrasts/decision rules, learning curves and cost/retention analyses. Original model commits, settings, seed and arms remain unchanged.
+
+CPU-only return `4ea12a8cd2dafa79` submitted once at 2026-10-30T14:20:41.620731+00:00: 8 CPUs / 32 GB / zero GPUs, fixed 24-hour bound. [Package and submission evidence](setup/checkpoint-return-r01-20261030/README.md). Returns 30 approved checkpoints to `data/yiming/small-vlm/runs/seed/2026-10-23-stage1-hf-mix/<arm>-s42/checkpoint-<step>/`, model/config/tokenizer/trainer and Stage1 stream-state files only; no optimizer. The existing eight-reader cache computes source-order SHA during one NAS copy and rechecks the local SHA; the approved Azure utility performs complete blob byte/SHA readback. Reuse remains strict and partials fail closed. Thirty-two CPU fixtures passed without real scheduler/secret calls. W&B synchronization is restricted to this experiment's completed training run directories. No recurring automation was created.
+
+The review copy of the now-terminal evaluation package's large benchmark manifest was losslessly gzipped to respect repository artifact limits; original byte/SHA identity is recorded and remote deployed bytes remain unchanged. Original checkpoints and outputs remain on Merlin pending captain confirmation.
