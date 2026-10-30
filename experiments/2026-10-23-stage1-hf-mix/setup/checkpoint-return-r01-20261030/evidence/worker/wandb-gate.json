@@ -1,0 +1,11 @@
+{
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "runs": {
+    "n-dist-mix-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/9nxd4gi3",
+    "n-dist-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/ykuj3n37",
+    "s1-arm-e-mix-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/4ut6jbre",
+    "x-dist-mix-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/yw4rqcwj",
+    "x-dist-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/gpq613c4"
+  },
+  "status": "passed"
+}

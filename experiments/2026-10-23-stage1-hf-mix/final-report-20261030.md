@@ -2,7 +2,7 @@
 
 The category-balanced mixed Stage-1 does not improve the tower at the final checkpoint: X-mix minus X is -0.00011 nats/token (95% paired CI [-0.01110, +0.01089]). It worsens the native arm by +0.03572 [+0.02164, +0.04988]. At this budget the approved rule selects retaining ImageNet; image diversity is not supported as the limiting lever in these matched runs.
 
-All original training and evaluation requirements are complete. Azure checkpoint delivery and W&B synchronization are being verified separately; scientific acceptance remains with the captain.
+All original training and evaluation requirements are complete. All original W&B runs are synced and API-verified. Azure checkpoint delivery is running and remains subject to complete byte/SHA verification; scientific acceptance remains with the captain.
 
 ## Final checkpoint results
 
@@ -49,6 +49,17 @@ Paired changes in percentage points:
 | x-dist minus n-dist | +3.52601 [+0.88144, +6.06866] | +8.39467 [+5.48186, +11.30444] | +5.23889 [+4.21816, +6.26787] |
 | x-dist-mix minus n-dist-mix | +2.09155 [-0.50324, +4.68008] | +8.95738 [+5.96445, +11.89751] | +4.87805 [+3.76642, +5.99690] |
 
+## Paired ReCap image-use contrasts
+
+Shuffled-image minus correct-image NLL; B minus A, nats/token, 256 paired examples and 10,000 bootstrap draws. All four original image-use ablations and intervals are retained in the JSON.
+
+| B minus A | Change in shuffled gap, 95% CI |
+| --- | --- |
+| x-dist-mix minus x-dist | +0.01057 [+0.00793, +0.01318] |
+| n-dist-mix minus n-dist | -0.00266 [-0.00540, -0.00003] |
+| x-dist minus n-dist | +0.05217 [+0.04723, +0.05720] |
+| x-dist-mix minus n-dist-mix | +0.06540 [+0.06029, +0.07052] |
+
 ## Learning curves and retention
 
 ![COCO learning curves](figures/coco-learning-curves.png)
@@ -75,6 +86,8 @@ Centroid: 5,000 train and 5,000 validation images from 100 classes, chance 0.01.
 | n-dist-mix | 3.225 | 12.900 | 0.5085 / 0.4756 | 30.260 |
 | x-dist-mix | 4.367 | 17.469 | 0.6892 / 0.6504 | 35.474 |
 
+Stage-2 training totals 59.786 GPU-h. With the separately measured Stage-1 command, the total is 89.849 GPU-h, above the original rough 72–80 GPU-h estimate; no extra arms or steps were run.
+
 GPU-h above are `4 × train_runtime / 3600`, excluding preparation, evaluations, retries and delivery. Step times and memory are the rank-0 trainer logs, not independent whole-node measurements. Training losses differ in objective across arms and should not be compared as a common quality metric.
 
 Stage-1 completed 12,520 steps; the training-command wall time was 7.516 h (30.063 GPU-h, includes training-command startup/checkpoint writes). Its trainer did not log step time or peak memory, so neither is inferred. The exact mixture delivered 3,205,120 images each from ImageNet/CC12M/Places365 and 1,602,560 each from Docmatix/WebSight (12,820,480 total). Stream state records one skipped Docmatix decode failure across all ranks; accepted image counts and fractions still match exactly. This is separate from the exclusion-hash build, whose decode-failure gate passed at zero.
@@ -92,4 +105,14 @@ Stage-1 completed 12,520 steps; the training-command wall time was 7.516 h (30.0
 
 [Complete machine-readable analysis](final-analysis-20261030.json.gz) · [Raw per-arm/milestone outputs](results/) · [Public terminal audit and transfer SHA records](setup/evidence/closeout-20261030/) · [Checkpoint-return package](setup/checkpoint-return-r01-20261030/README.md).
 
-Azure delivery status: **submitted, not yet verified complete**. Per-run `results/<arm>-s42/checkpoints.json` will be committed after the return gates pass. Original checkpoints remain on Merlin until captain confirmation.
+Azure delivery status: **running, not yet verified complete**. Per-run `results/<arm>-s42/checkpoints.json` will be committed after the return gates pass. Original checkpoints remain on Merlin until captain confirmation.
+
+## W&B delivery
+
+All original training runs passed upload and API name/group readback. [Verification gate](setup/checkpoint-return-r01-20261030/evidence/worker/wandb-gate.json).
+
+- [n-dist-mix-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/9nxd4gi3)
+- [n-dist-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/ykuj3n37)
+- [s1-arm-e-mix-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/4ut6jbre)
+- [x-dist-mix-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/yw4rqcwj)
+- [x-dist-s42](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/gpq613c4)
