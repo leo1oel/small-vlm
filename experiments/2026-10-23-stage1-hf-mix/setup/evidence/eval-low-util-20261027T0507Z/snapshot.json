@@ -1,0 +1,81 @@
+[
+  {
+    "pr": 80,
+    "arm": "n-dist",
+    "at": "2026-10-27T05:07:41.415915+00:00",
+    "files": {
+      "phases.jsonl": {
+        "bytes": 826,
+        "sha256": "5d9d1593bf3b3d66021bbe7bd600bbd23bb449727cd51e7197a8da67ee67955a"
+      },
+      "22667-scores-verification.json": {
+        "bytes": 3368,
+        "sha256": "03426383c0e17defd55ad9a2dba621b430d9b8cfbd00c2902c7e8cd5d7437e4e"
+      },
+      "timings-scores.tsv": {
+        "bytes": 56,
+        "sha256": "c99444bf213b35bd4669777809e2c672c65b5f224d14bd7bf36c657d4247f459"
+      }
+    },
+    "caption_count": 5,
+    "caption_mtime_utc": "2026-10-27T05:07:40.047151+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist-mix",
+    "at": "2026-10-27T05:07:41.416301+00:00",
+    "files": {
+      "phases.jsonl": {
+        "bytes": 826,
+        "sha256": "e8aed6af5729bfca95bb8f07e4d3daa1b48089097ef42b30ccd1221698de8220"
+      },
+      "22667-scores-verification.json": {
+        "bytes": 3420,
+        "sha256": "a1488890d08b18954457696641e244cbac559536443dd413357a1575c2442bf9"
+      },
+      "timings-scores.tsv": {
+        "bytes": 56,
+        "sha256": "9bf391a14c1b9794506db6d0579ae0d1eee9defdb14b59d3a1a872872dbbaa95"
+      }
+    },
+    "caption_count": 4,
+    "caption_mtime_utc": "2026-10-27T05:07:27.067677+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist",
+    "at": "2026-10-27T05:07:41.416477+00:00",
+    "files": {
+      "phases.jsonl": {
+        "bytes": 637,
+        "sha256": "46cb2feec558cc4c422b526c15ff315f52e1d1df58511b306d0611f0dd8aefa8"
+      },
+      "timings-scores.tsv": {
+        "bytes": 42,
+        "sha256": "640ac88465a9c72e87baa561ca08956d7859d60b0be2ccbbe69aa471e4bd466a"
+      }
+    },
+    "caption_count": null
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist-mix",
+    "at": "2026-10-27T05:07:41.416674+00:00",
+    "files": {
+      "phases.jsonl": {
+        "bytes": 826,
+        "sha256": "efe1ce2217b2831f9304ba4065384911fe384b83c943c8a1963838178eb7a151"
+      },
+      "22667-scores-verification.json": {
+        "bytes": 3419,
+        "sha256": "a0d8d76af0fbcc686add363d32d12fd1458bbefe0d6d1f7464e2aad2ad3c4289"
+      },
+      "timings-scores.tsv": {
+        "bytes": 56,
+        "sha256": "4ae7df677c9f598631f05c3bf736bbbd8188a1628c06a92fdb4ae3310efca6aa"
+      }
+    },
+    "caption_count": 6,
+    "caption_mtime_utc": "2026-10-27T05:07:39.758321+00:00"
+  }
+]

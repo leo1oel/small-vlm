@@ -1,0 +1,75 @@
+{
+  "config_filename": "config.json",
+  "config_sha256": "73bee7e9145dd1ae428aae807f6eb51c5088cbb52e5403226042aa6894c35539",
+  "files": {
+    "chat_template.jinja": {
+      "ctime_ns": 1792948056802084000,
+      "ino": 5348026250867887,
+      "mode": 33152,
+      "mtime_ns": 1792948056802084000,
+      "size": 4168
+    },
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792948069030483656,
+      "ino": 5348026250868018,
+      "mode": 33152,
+      "mtime_ns": 1792948069005716000,
+      "size": 39
+    },
+    "config.json": {
+      "ctime_ns": 1792948046074443000,
+      "ino": 5348026250867697,
+      "mode": 33152,
+      "mtime_ns": 1792948046074443000,
+      "size": 16014
+    },
+    "generation_config.json": {
+      "ctime_ns": 1792948046120922000,
+      "ino": 5348026250867701,
+      "mode": 33152,
+      "mtime_ns": 1792948046120922000,
+      "size": 214
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792948056685404000,
+      "ino": 5348026250867767,
+      "mode": 33152,
+      "mtime_ns": 1792948056685404000,
+      "size": 3810627992
+    },
+    "processor_config.json": {
+      "ctime_ns": 1792948057058774000,
+      "ino": 5348026250867891,
+      "mode": 33152,
+      "mtime_ns": 1792948057058774000,
+      "size": 422
+    },
+    "tokenizer.json": {
+      "ctime_ns": 1792948056969493000,
+      "ino": 5348026250867890,
+      "mode": 33152,
+      "mtime_ns": 1792948056969493000,
+      "size": 11422650
+    },
+    "tokenizer_config.json": {
+      "ctime_ns": 1792948056830880000,
+      "ino": 5348026250867888,
+      "mode": 33152,
+      "mtime_ns": 1792948056830880000,
+      "size": 754
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792948068374592000,
+      "ino": 5348026250868013,
+      "mode": 33152,
+      "mtime_ns": 1792948068374592000,
+      "size": 5605778
+    }
+  },
+  "marker": {
+    "global_step": 10000,
+    "world_size": 4
+  },
+  "marker_sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/x-dist/0.6b/s42/cosine/checkpoint-10000"
+}

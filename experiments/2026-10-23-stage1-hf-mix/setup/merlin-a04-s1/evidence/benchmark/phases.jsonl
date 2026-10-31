@@ -1,0 +1,8 @@
+{"at": "2026-10-25T13:24:18.995316+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-10-25T13:25:30.007853+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:25:30.067366+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-10-25T13:25:32.142420+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:25:32.411254+00:00", "phase": "cache-exclusion-inputs", "event": "start"}
+{"at": "2026-10-25T13:25:50.739845+00:00", "phase": "cache-exclusion-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-10-25T13:25:51.052473+00:00", "phase": "stream-benchmark", "event": "start"}
+{"at": "2026-10-25T13:53:37.897730+00:00", "phase": "stream-benchmark", "event": "exit", "exit_code": 0}

@@ -1,0 +1,18 @@
+{
+  "action": "Preserve running jobs and outputs; review public receipts before any restart.",
+  "at": "2026-10-27T07:47:15.200751+00:00",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "batch.py",
+      "function": "main",
+      "line": 49
+    },
+    {
+      "file": "batch.py",
+      "function": "remote",
+      "line": 27
+    }
+  ],
+  "status": "blocked"
+}

@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "case": "success",
+      "duplicate_native_calls": 0,
+      "passed": true
+    },
+    {
+      "case": "unknown",
+      "duplicate_native_calls": 0,
+      "passed": true
+    },
+    {
+      "case": "timeout",
+      "duplicate_native_calls": 0,
+      "passed": true
+    }
+  ],
+  "uses_real_scheduler": false
+}

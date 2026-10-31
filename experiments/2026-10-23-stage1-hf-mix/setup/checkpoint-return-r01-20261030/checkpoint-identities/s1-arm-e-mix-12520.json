@@ -1,0 +1,68 @@
+{
+  "config_filename": "vision_distill_config.json",
+  "config_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "files": {
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792967015062162624,
+      "ino": 5348026251206519,
+      "mode": 33152,
+      "mtime_ns": 1792967014967650000,
+      "size": 39
+    },
+    "hf_stream_state_rank0.json": {
+      "ctime_ns": 1792967014945368972,
+      "ino": 5348026251206518,
+      "mode": 33152,
+      "mtime_ns": 1792967014917384000,
+      "size": 7079
+    },
+    "hf_stream_state_rank1.json": {
+      "ctime_ns": 1792966993510538194,
+      "ino": 5348026251206448,
+      "mode": 33152,
+      "mtime_ns": 1792966993012414000,
+      "size": 7081
+    },
+    "hf_stream_state_rank2.json": {
+      "ctime_ns": 1792966993724004782,
+      "ino": 5348026251206449,
+      "mode": 33152,
+      "mtime_ns": 1792966993091064000,
+      "size": 7072
+    },
+    "hf_stream_state_rank3.json": {
+      "ctime_ns": 1792966993350233776,
+      "ino": 5348026251206447,
+      "mode": 33152,
+      "mtime_ns": 1792966992991301000,
+      "size": 7075
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792967008001725000,
+      "ino": 5348026251206452,
+      "mode": 33152,
+      "mtime_ns": 1792967008001725000,
+      "size": 2474436008
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792967014405668000,
+      "ino": 5348026251206516,
+      "mode": 33152,
+      "mtime_ns": 1792967014405668000,
+      "size": 12442016
+    },
+    "vision_distill_config.json": {
+      "ctime_ns": 1792967009374020000,
+      "ino": 5348026251206500,
+      "mode": 33152,
+      "mtime_ns": 1792967009374020000,
+      "size": 6592
+    }
+  },
+  "marker": {
+    "global_step": 12520,
+    "world_size": 4
+  },
+  "marker_sha256": "edb411faa8c000987c2e0aa09d7e6c56a3fefaaa783144844c972825a6f68eda",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-12520"
+}

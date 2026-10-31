@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-27T07:43:36.214152+00:00",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/finite-eval-batch-20261027",
+  "status": "verified",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2726,
+      "sha256": "a775ee79958edfe8265acb5c609ccecc2e7076a824784d5be7293f131fd76fc5"
+    },
+    {
+      "name": "authorization.json",
+      "bytes": 711,
+      "sha256": "b03fcdc21ac70e14e3432afd27f0b1da5985b59e01174858110f6c0971f6f455"
+    },
+    {
+      "name": "batch.py",
+      "bytes": 5709,
+      "sha256": "da42ef6c1d422517b48b7738673969f2259dc87d2f35eaf1390d5a921388ae61"
+    },
+    {
+      "name": "cpu-validation.json",
+      "bytes": 446,
+      "sha256": "f6d2949ac62375dc7f1516c9df2deac3c0c2e936914be86c112e29e5bab6e83a"
+    },
+    {
+      "name": "plan.json",
+      "bytes": 61577,
+      "sha256": "83d59790be2c755be7c5c7b9c13b8b07addb0897b568979413db7eaa929d8768"
+    },
+    {
+      "name": "remote_queue.py",
+      "bytes": 7900,
+      "sha256": "64b56bfcb6d2ce4dd06cc8c7ca4bc7dbdd005daecdfaca51e55f1eb78cd41486"
+    },
+    {
+      "name": "test_batch.py",
+      "bytes": 2824,
+      "sha256": "7efefdd07b078c736a41bd1de0a1113202a7987befb204fe1a5b2b6a547fdd94"
+    }
+  ]
+}

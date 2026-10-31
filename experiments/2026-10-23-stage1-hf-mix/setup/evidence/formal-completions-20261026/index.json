@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "s1-arm-e-mix",
+    "status": "passed",
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "global_step": 12520,
+    "world_size": 4,
+    "trainer_state_sha256": "b59efb6d780f4f5fc60e9f23262261d57efeba6aee59537494e7e5ddf025ff58"
+  },
+  {
+    "arm": "n-dist",
+    "status": "passed",
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "global_step": 22667,
+    "world_size": 4,
+    "trainer_state_sha256": "06871ea32c4636c17d400392498246737bbfefc0e864005ac70fff0bd0993fe1"
+  },
+  {
+    "arm": "x-dist",
+    "status": "passed",
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "global_step": 22667,
+    "world_size": 4,
+    "trainer_state_sha256": "808c8aa7ba9e933eca4e85d8735007299e23c5627a6ddec3e8bfa259ca472518"
+  }
+]

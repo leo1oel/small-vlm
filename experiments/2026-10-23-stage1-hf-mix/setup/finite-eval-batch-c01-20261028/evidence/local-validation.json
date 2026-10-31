@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "tests": 12,
+  "real_scheduler_calls": 0,
+  "stderr": "----------------------------------------------------------------------\nRan 12 tests in 0.049s\n\nOK\n"
+}

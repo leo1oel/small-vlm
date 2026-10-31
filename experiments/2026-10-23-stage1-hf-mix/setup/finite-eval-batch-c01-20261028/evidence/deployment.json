@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-28T13:01:44.069872+00:00",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/finite-eval-batch-c01-20261028",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1271,
+      "sha256": "892cbe96654d021c8758297e92466542c086772accf3196806c4db6c790d127c"
+    },
+    {
+      "name": "batch.py",
+      "bytes": 5700,
+      "sha256": "b7ffe060e4aed8c9916ceb7902e448061433c1b4ea197a35d2debf4843ec94cb"
+    },
+    {
+      "name": "evidence/local-validation.json",
+      "bytes": 187,
+      "sha256": "d6fdb689ad376c7ce356fcdf759e0749ffba760bcfd9e5608880ab36cd1234c8"
+    },
+    {
+      "name": "plan.json",
+      "bytes": 51955,
+      "sha256": "91108339ab1e8159d47deaef91d48bc1218055a89c863dd3bf6d7372a32fac38"
+    },
+    {
+      "name": "remote_queue.py",
+      "bytes": 8789,
+      "sha256": "89b928bc87fa06edad33443ae910594b24269869dc761e57622d1ae8a3d8ebec"
+    },
+    {
+      "name": "test_batch.py",
+      "bytes": 4431,
+      "sha256": "b50862c42d92c8da850bf6f065ed5f9102da6b5a6a7ea6132ace6edc0494f9a3"
+    }
+  ],
+  "status": "verified",
+  "submitted": false
+}

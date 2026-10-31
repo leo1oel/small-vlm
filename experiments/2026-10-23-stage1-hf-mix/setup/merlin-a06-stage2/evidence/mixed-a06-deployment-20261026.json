@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a06-stage2/configs/train-n-dist-mix-a06.json",
+      "bytes": 3399,
+      "sha256": "fcd2048c099ffea34f83bd1d27f40d9b66c375eb6661a1900a4846392b114170"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a06-stage2/manifests/train-n-dist-mix-a06.yaml",
+      "bytes": 2144,
+      "sha256": "1b0506a145aaa5c2fd44eab0aa0c6fa26df0b2cf3021d968e14e30c7d264ef0d"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a06-stage2/configs/train-x-dist-mix-a06.json",
+      "bytes": 3399,
+      "sha256": "0ad701b4b1c6613d108e31be0e3b5d42a48e440e9f8024f2fdb5993277d90af7"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a06-stage2/manifests/train-x-dist-mix-a06.yaml",
+      "bytes": 2144,
+      "sha256": "73bb9a31aaaba8533885f27c6cffd300c4c4f3218a8ebfbea00f00af63d00bce"
+    }
+  ]
+}

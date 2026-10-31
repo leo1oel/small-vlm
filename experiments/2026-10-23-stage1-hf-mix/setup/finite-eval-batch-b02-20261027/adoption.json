@@ -1,0 +1,10 @@
+{
+  "known_terminal_job": "7fa560d222c0be92",
+  "new_plan_sha256": "1125f8598a6fd480e7c05039fe62e3e94fb35714d12d1f47405537774d2d0339",
+  "new_scheduler_calls_before_recovery": 0,
+  "preserved_native_terminal": true,
+  "previous_local_blocked_sha256": "99a2b4601de6ef6186b23a77720b636980b989f19d3f5c6089083b1e28190658",
+  "previous_remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/finite-eval-batch-20261027",
+  "previous_state_sha256": "110024cd6bd9d02f7d14cf2ad8dbd8b7359b04679fcfe5bab0e003f18e4cc8e6",
+  "reason": "First finite-batch process exited on unsupported blocking flock before any downstream submission. Nonblocking LOCK_EX|LOCK_NB is verified on the same NAS ledger and matches all existing submitters. No scientific worker changes."
+}

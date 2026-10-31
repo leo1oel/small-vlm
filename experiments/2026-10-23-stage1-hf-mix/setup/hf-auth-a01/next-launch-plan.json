@@ -1,0 +1,46 @@
+{
+  "status": "prepared_not_submitted",
+  "pr": 80,
+  "approved_head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "after": {
+    "job_id": "cf263137d9b906dc",
+    "require_worker_completion": "passed/completed/exit0",
+    "require_exclusion_sha256": "7a6b794df55024c6f5ca7ef27290a4c84e10cf129715d49c30b1747e448c9738",
+    "count": 7004909,
+    "undecodable_failures": 0
+  },
+  "authentication": {
+    "adapter": "hf_job_env.py",
+    "template": "hf-token.env",
+    "secret_reference": "op://small-vlm-runners/HF_TOKEN/password",
+    "loader": "devtools/op_secrets.py",
+    "loader_sha256": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+    "load_when": "every benchmark or Stage-1 worker starts",
+    "token_transport": "in-memory pipe to HF_TOKEN environment; no disk or argv"
+  },
+  "benchmark": {
+    "entrypoint": "devtools/benchmark_stage1_stream.slurm",
+    "steps": [
+      "sources",
+      "mix"
+    ],
+    "gpus": 0,
+    "cpus": 8,
+    "memory_mib": 48000,
+    "source_duration_seconds": 120,
+    "mix_duration_seconds": 900,
+    "rank": 0,
+    "world_size": 4,
+    "batch_size": 128,
+    "need_images_per_second_per_rank": 157,
+    "local_hf_and_dataset_caches_required": true,
+    "full_exclusion_copy_sha_required": true,
+    "overrides": [
+      "dataset.stream_sources.imagenet.imagenet_root=null",
+      "+dataset.stream_sources.imagenet.repo=ILSVRC/imagenet-1k",
+      "+dataset.stream_sources.imagenet.revision=49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+      "+dataset.stream_sources.imagenet.data_files=[data/train-*.parquet]"
+    ]
+  },
+  "next": "Validate fresh config/manifests, worker preflight and immutable source hashes before one-shot submission. Require actual compute-node measurements before smoke. If loader-bound, use spec-authorized local shard prefetch/cache before Stage-1; do not change sources or revisions."
+}

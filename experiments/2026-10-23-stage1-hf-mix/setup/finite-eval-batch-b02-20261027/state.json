@@ -1,0 +1,31 @@
+{
+  "plan_sha256": "1125f8598a6fd480e7c05039fe62e3e94fb35714d12d1f47405537774d2d0339",
+  "tasks": {
+    "p80-n-dist-captions": {
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304014043",
+        "arnold_trial_status": "finished",
+        "status": 4
+      },
+      "native_terminal": true,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-27T07:01:04.680110+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "2eb47be34f85cd8820b1cc2fbc9218aa787bb85e306e1a13746b63645af6889e",
+        "gpus": 1,
+        "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+        "job_id": "7fa560d222c0be92",
+        "kind": "caption-shards",
+        "manifest_sha256": "3f5d5e587e4c978e83bc00aacc4fc8248a57d0f28ed266e96591a99eee1cf068",
+        "missing_count": 128,
+        "original_job": "a940c39012312362",
+        "pr": 80,
+        "state": "submitted",
+        "workers": 4
+      },
+      "terminal_at": "2026-10-27T07:47:14.269196+00:00"
+    }
+  }
+}

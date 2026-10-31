@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-25T13:53:38.250472+00:00",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "images_per_second_per_rank": 220.6,
+  "need": 157,
+  "smoke_allowed": true,
+  "source_failures": {
+    "cc12m": 0,
+    "docmatix": 0,
+    "imagenet": 0,
+    "places365": 0,
+    "websight": 0
+  },
+  "technical_completion": true,
+  "verdict": "gpu-bound"
+}

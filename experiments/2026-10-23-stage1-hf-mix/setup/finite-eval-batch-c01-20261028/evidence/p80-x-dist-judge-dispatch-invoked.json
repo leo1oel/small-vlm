@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-28T13:08:11.854325+00:00",
+  "github": {
+    "at": "2026-10-28T13:08:11.854200+00:00",
+    "fingerprints": {
+      "80": "6593a8112a532e81bf66ff5e9102164fc380b39fa154ce5324fe997a8ae6db2b",
+      "82": "423c8ad238364f1e562e70616e5463c810962005d561875cebb988fdaa63971c"
+    },
+    "heads": {
+      "80": "afb5f4baf75033c6c096dff51b15e9657315cfe1",
+      "82": "462b2405c008a341acf8eb433cc6b64c6ba54eb7"
+    },
+    "status": "unchanged-approved"
+  },
+  "task": {
+    "arm": "x-dist",
+    "caption_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards/jobs/captions-x-dist-a08/worker/completion.json",
+    "caption_gate": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards/jobs/captions-x-dist-a08/worker/captions-gate.json",
+    "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/x-dist-s42/capeval-captions.json",
+    "config": "judge-x-dist-a10.json",
+    "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a10-judge/jobs/judge-x-dist-a10",
+    "depends_on": [],
+    "gate": "judge-gate.json",
+    "gpus": 0,
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "key": "p80-x-dist-judge",
+    "kind": "judge",
+    "local": "/Users/bytedance/Desktop/code/pr-80/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a10-judge",
+    "manifest_sha256": "453212bd97d0731f89b02551e5e50c557df48d9658388b27d24d944d33bbef36",
+    "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/x-dist-s42/judge",
+    "pr": 80,
+    "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a10-judge",
+    "state": "gated-not-submitted",
+    "template": "judge-x-dist-a10.json",
+    "template_sha256": "430515ec4763c5083ca7297a62693d90a3864e1c645ca8f337723464e4f70ecb"
+  }
+}

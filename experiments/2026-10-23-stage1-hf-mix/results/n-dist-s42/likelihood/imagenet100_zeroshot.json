@@ -1,0 +1,42 @@
+{
+  "task": "imagenet100_zeroshot",
+  "template": "A photo of {article} {name}.",
+  "primary": "top-1 accuracy of the total caption log-likelihood over 100 class prompts",
+  "classes": "every tenth of the sorted 1000 ImageNet-1k synsets",
+  "selection_sha256": "e993563efd25c8c3b3c80e1a9b07cdcbccf88cf93c27d85d747a82d8a4d70e1f",
+  "n_items": 1000,
+  "summary": {
+    "top1": {
+      "value": 0.167,
+      "ci95": [
+        0.145,
+        0.19
+      ],
+      "n": 1000
+    },
+    "top1_debiased": {
+      "value": 0.144,
+      "ci95": [
+        0.122,
+        0.166
+      ],
+      "n": 1000
+    },
+    "top5": 0.359,
+    "chance": 0.01
+  },
+  "scorer": {
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist/0.6b/s42/cosine/checkpoint-22667",
+    "config_sha256": "c2e4ca551125d7d8c1a012478c918cddab0f77f5436032b9ca9fe75b19e05fcf",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.567403793334961,
+      "scorer_mean_nll": 4.584149996439616
+    }
+  },
+  "limit": 0,
+  "seconds": 621.3
+}

@@ -1,0 +1,12 @@
+{"phase": "checkpoint-stream-copy", "verified_bytes": 20, "total_bytes": 128030, "seconds": 0.0049790840000000225, "mib_s": 0.0038307219416512986, "free_bytes": 1099511627776, "read_workers": 8}
+{"phase": "checkpoint-stream-copy", "verified_bytes": 30, "total_bytes": 128030, "seconds": 0.005101292000000007, "mib_s": 0.005608428118246801, "free_bytes": 1099511627776, "read_workers": 8}
+{"phase": "checkpoint-stream-copy", "verified_bytes": 128030, "total_bytes": 128030, "seconds": 0.006726916999999999, "mib_s": 18.150799650046554, "free_bytes": 1099511627776, "read_workers": 8}
+.{"phase": "checkpoint-stream-copy", "verified_bytes": 10, "total_bytes": 128030, "seconds": 0.0020145000000000024, "mib_s": 0.004734049721550007, "free_bytes": 1099511627776, "read_workers": 8}
+{"phase": "checkpoint-stream-copy", "verified_bytes": 30, "total_bytes": 128030, "seconds": 0.0020680000000000143, "mib_s": 0.013834733796995794, "free_bytes": 1099511627776, "read_workers": 8}
+{"phase": "checkpoint-stream-copy", "verified_bytes": 128030, "total_bytes": 128030, "seconds": 0.006721083000000017, "mib_s": 18.166554814081582, "free_bytes": 1099511627776, "read_workers": 8}
+..........{"at": "2026-10-27T07:13:25.683559+00:00", "config_sha256": "ca11f2cd8c51ba5d4958206b985d39ed3f20351f6b3277f677f61cc45cbfee59", "manifest_sha256": "ef148aa953bef86daa9b5010e255c173cbd95dcbcf59f54dc183f2b20829dd14", "original_job": "bbbbbbbbbbbbbbbb", "state": "submitted", "gpus": 1, "job_id": "1234567890abcdef", "cli_exit_code": 0, "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "pr": 80, "arm": "n-dist", "kind": "eval-unit", "step": 1000, "part": "milestone", "components": ["coco", "recap", "geometry", "centroid"]}
+.......
+----------------------------------------------------------------------
+Ran 18 tests in 0.242s
+
+OK

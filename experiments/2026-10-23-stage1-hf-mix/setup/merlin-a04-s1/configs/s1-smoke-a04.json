@@ -1,0 +1,38 @@
+{
+  "pr": 80,
+  "experiment": "2026-10-23-stage1-hf-mix",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr80-approved-a01",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a04-s1/jobs/s1-smoke-a04",
+  "kind": "stage1-smoke",
+  "gpus": 1,
+  "cpus": 8,
+  "timeout_seconds": 14300,
+  "exclusion_sha256": "7a6b794df55024c6f5ca7ef27290a4c84e10cf129715d49c30b1747e448c9738",
+  "auth_loader_sha256": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+  "hub_overrides": [
+    "dataset.stream_sources.imagenet.imagenet_root=null",
+    "+dataset.stream_sources.imagenet.repo=ILSVRC/imagenet-1k",
+    "+dataset.stream_sources.imagenet.revision=49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+    "+dataset.stream_sources.imagenet.data_files=[data/train-*.parquet]"
+  ],
+  "sources": {
+    "worker.py": "df977c5f38cc2980b5abd1878a7d877a97c529dd681f14fb623917b8c7bb7b4c",
+    "verify_stage1.py": "5b0bfcdf8142cf28419e27dcb0c9e0f780082762e41622ab36dbeaf6e5783088",
+    "submit.py": "6c2a8043fe75aff4db9fff321fb0edf909e896c2dd0bcb2a4bd1a329269801a2",
+    "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "input_cache.py": "4f49a855c17ecfe8f816ff3456cd63821cbda3e76bf4824d394ae5c383e8c737",
+    "ranged_copy.py": "30f6573938e112af1c7607d2ba3a5629c2260adbf7e2dd48b2d4fcd80caf5816",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "model-inputs.json": "93f2cc0eeab800e099bf6d1e270ab1580e86de85b457ab825ce7c927085705c1",
+    "exclusion-inputs.json": "ecfc9f487e4aa4843fb0d2aa9ebffbae7416f424d30c742c503093b87d4189b7",
+    "hf_job_env.py": "bc7edeb9cabfe2afca93e83a44ee9e365e6df7a922a08a8f6d5c674fbd7c4945",
+    "hf-token.env": "e35fb6833a353cdae617c78fcf0a5bbe3146d9ac9c39dbe2d3cd42d9195c8e22"
+  },
+  "campaign_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix-smoke-a04",
+  "benchmark_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/jobs/stream-benchmark-a03/worker/completion.json",
+  "benchmark_completion_sha256": "e0d67198e21ded93392b1eb50019bd1aa8ca3c421fb9c567a267f01eb795d365",
+  "benchmark_gate": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a03-stream/jobs/stream-benchmark-a03/worker/benchmark-gate.json",
+  "benchmark_gate_sha256": "a167a98a4047f2de8d72b560711311f4c93f729e89b18ec4547f9a54a74f7ce8"
+}

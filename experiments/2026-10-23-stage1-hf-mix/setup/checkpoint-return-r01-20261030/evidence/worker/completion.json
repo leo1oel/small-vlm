@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-30T15:52:34.651443+00:00",
+  "child_exit_code": null,
+  "elapsed_seconds": 5183.749423566274,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "phase": "return-checkpoints",
+  "status": "failed"
+}

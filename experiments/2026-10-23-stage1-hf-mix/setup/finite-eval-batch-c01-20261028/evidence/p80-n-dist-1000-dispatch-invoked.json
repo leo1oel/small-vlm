@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-28T13:07:32.009217+00:00",
+  "github": {
+    "at": "2026-10-28T13:07:32.006449+00:00",
+    "fingerprints": {
+      "80": "6593a8112a532e81bf66ff5e9102164fc380b39fa154ce5324fe997a8ae6db2b",
+      "82": "423c8ad238364f1e562e70616e5463c810962005d561875cebb988fdaa63971c"
+    },
+    "heads": {
+      "80": "afb5f4baf75033c6c096dff51b15e9657315cfe1",
+      "82": "462b2405c008a341acf8eb433cc6b64c6ba54eb7"
+    },
+    "status": "unchanged-approved"
+  },
+  "task": {
+    "arm": "n-dist",
+    "config": "unit-n-dist-1000-a11.json",
+    "config_sha256": "607c94db46bdd3cb44769e3f1356f2ce40bd266306279b35a1cea5a2b6229d42",
+    "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a11-eval-workers/jobs/unit-n-dist-1000-a11",
+    "depends_on": [],
+    "gate": "unit-gate.json",
+    "gpus": 1,
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "include_two_pass": false,
+    "key": "p80-n-dist-1000",
+    "kind": "eval-unit",
+    "local": "/Users/bytedance/Desktop/code/pr-80/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a11-eval-workers",
+    "manifest_sha256": "e621f29dc1d7a806f8b39ea9fba4d8e1b45f9a8034cf19aef395a2d0f42cc4a9",
+    "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a11/n-dist-s42-1000",
+    "part": "milestone",
+    "pr": 80,
+    "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a11-eval-workers",
+    "state": "prepared-not-submitted",
+    "step": 1000,
+    "two_pass_output": null
+  }
+}

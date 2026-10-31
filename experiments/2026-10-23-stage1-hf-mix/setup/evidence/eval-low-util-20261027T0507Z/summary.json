@@ -1,0 +1,33 @@
+{
+  "as_of_utc": "2026-10-27T05:07:41Z",
+  "pr": 80,
+  "all_training_complete": true,
+  "final_scores_verified_arms": [
+    "n-dist",
+    "n-dist-mix",
+    "x-dist-mix"
+  ],
+  "evaluation_jobs_complete": 0,
+  "two_hour_sm_range_percent": [
+    5.1,
+    5.2
+  ],
+  "two_hour_gpu_util_range_percent": [
+    8.5,
+    9.9
+  ],
+  "alerts_are_instantaneous_measurements": false,
+  "native_observed_running_at_utc": "2026-10-27T05:03:20Z to 05:03:23Z",
+  "completion_or_error_public_at_050741": false,
+  "completed_geometry_plus_centroid_seconds": [
+    4196,
+    4198
+  ],
+  "root_cause_established": false,
+  "worker_metric_probe": {
+    "result": "host_key_verification_failed",
+    "exit_code": 255,
+    "retried_or_bypassed": false
+  },
+  "mutations_to_jobs": []
+}

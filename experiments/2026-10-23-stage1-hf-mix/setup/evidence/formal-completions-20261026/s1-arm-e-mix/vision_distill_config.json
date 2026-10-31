@@ -1,0 +1,215 @@
+{
+  "adapter_state_dict_schema": null,
+  "amplitude_loss": "smooth_l1",
+  "amplitude_weight": 0.1,
+  "arm": "E",
+  "attention": "sdpa",
+  "caption_field": null,
+  "dataset": "hf-stream:imagenet+cc12m+places365+docmatix+websight",
+  "dataset_mixture": {
+    "balance_unit": "post-decode individual_image_rows",
+    "exclusion": {
+      "count": 7004909,
+      "hamming_radius": 2,
+      "hash": "dhash-hv-2x64-rgb-l-box-v2",
+      "sha256": "7a6b794df55024c6f5ca7ef27290a4c84e10cf129715d49c30b1747e448c9738"
+    },
+    "expected_images_global": {
+      "cc12m": 3205120,
+      "docmatix": 1602560,
+      "imagenet": 3205120,
+      "places365": 3205120,
+      "websight": 1602560
+    },
+    "expected_images_per_rank": {
+      "cc12m": 801280,
+      "docmatix": 400640,
+      "imagenet": 801280,
+      "places365": 801280,
+      "websight": 400640
+    },
+    "micro_batches_per_rank": 25040,
+    "scheduler": "carry_over_apportionment_by_weight",
+    "source_order": [
+      "imagenet",
+      "cc12m",
+      "places365",
+      "docmatix",
+      "websight"
+    ],
+    "source_workers_per_rank": {
+      "cc12m": 1,
+      "docmatix": 2,
+      "imagenet": 2,
+      "places365": 1,
+      "websight": 2
+    },
+    "total_expected_images_global": 12820480,
+    "weights": {
+      "cc12m": 0.25,
+      "docmatix": 0.125,
+      "imagenet": 0.25,
+      "places365": 0.25,
+      "websight": 0.125
+    }
+  },
+  "dataset_provenance": {
+    "kind": "hf-stream-vision-distill-mixture",
+    "sources": {
+      "cc12m": {
+        "builder": "webdataset",
+        "data_files": [
+          "cc12m-train-*.tar"
+        ],
+        "exclusion_applied": true,
+        "file_count": 2176,
+        "file_inventory_sha256": "4f20dcb5df2c3585fcfc095a85ac7619396cafa438a9001cad50c47ed6976ee7",
+        "image_key": "jpg",
+        "kind": "hf-stream",
+        "max_frames": 1,
+        "repository": "pixparse/cc12m-wds",
+        "revision": "796118f2eabdb9984f23f7f15d1e74d388612fc6",
+        "shuffle_buffer": 1000,
+        "total_bytes": 1182794567680
+      },
+      "docmatix": {
+        "builder": "parquet",
+        "data_files": [
+          "data/train-*.parquet"
+        ],
+        "exclusion_applied": true,
+        "file_count": 1106,
+        "file_inventory_sha256": "34d4666f60125948c64baf0884af43d9cb96951de208c52b57ace2d04e99a34c",
+        "image_key": "images",
+        "kind": "hf-stream",
+        "max_frames": 4,
+        "repository": "HuggingFaceM4/Docmatix",
+        "revision": "0725b65616e0e5f6024be10e38ddf8d8c48664fd",
+        "shuffle_buffer": 500,
+        "total_bytes": 549370569322
+      },
+      "imagenet": {
+        "builder": "parquet",
+        "data_files": [
+          "data/train-*.parquet"
+        ],
+        "exclusion_applied": true,
+        "file_count": 294,
+        "file_inventory_sha256": "bd955febc6f25a00a96cfe0a3cde0f4bfb905a13f9dec3d26a7d725ae6c3eb0a",
+        "image_key": "image",
+        "kind": "hf-stream",
+        "max_frames": 1,
+        "repository": "ILSVRC/imagenet-1k",
+        "revision": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+        "shuffle_buffer": 1000,
+        "total_bytes": 146477630673
+      },
+      "places365": {
+        "builder": "parquet",
+        "data_files": [
+          "data/train-*.parquet"
+        ],
+        "exclusion_applied": true,
+        "file_count": 39,
+        "file_inventory_sha256": "a53891a8e90d77bfc76ef3919ce40db1ebcb3d17f682dcfe36b70f9aa5d8ea5a",
+        "image_key": "image",
+        "kind": "hf-stream",
+        "max_frames": 1,
+        "repository": "ljnlonoljpiljm/places365-256px",
+        "revision": "2bcb4953a4cd2081ace0c81c97081891551128a2",
+        "shuffle_buffer": 1000,
+        "total_bytes": 24690721884
+      },
+      "websight": {
+        "builder": "parquet",
+        "data_files": [
+          "v0.2/train-*.parquet"
+        ],
+        "exclusion_applied": true,
+        "file_count": 738,
+        "file_inventory_sha256": "c45f3ed883503bbd28c8cb40f5512dfea693243a27744d3dfd58ebb682e16794",
+        "image_key": "image",
+        "kind": "hf-stream",
+        "max_frames": 1,
+        "repository": "HuggingFaceM4/WebSight",
+        "revision": "b11f8172f89c992b56ac702319e02c428cca4a4e",
+        "shuffle_buffer": 1000,
+        "total_bytes": 285785923573
+      }
+    }
+  },
+  "dataset_resume_policy": "model_optimizer_exact; per_worker_stream_state_in_checkpoint; shuffle_buffers_and_partial_batches_skipped",
+  "direction_weight": 0.9,
+  "geometry": "transformers.Siglip2ImageProcessor",
+  "max_num_patches": 256,
+  "mrope_section": [
+    24,
+    20,
+    20
+  ],
+  "normalization": {
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "num_source_layers": 28,
+  "objective": "distillation_only",
+  "padding_policy": "right_pad_to_256_excluded_from_attention_loss_metrics",
+  "patch_size": 16,
+  "random_init": false,
+  "random_init_ffn": false,
+  "schema": 2,
+  "shared_down_initialization": null,
+  "smooth_l1_beta": 0.001,
+  "source": "Qwen/Qwen3-0.6B",
+  "source_revision": null,
+  "student_input_normalization": "raw_rgb_[0,1]",
+  "teacher_dim": 1152,
+  "teacher_input_normalization": "siglip2_mean_std_0.5",
+  "teacher_kind": "siglip2",
+  "teacher_name": "google/siglip2-so400m-patch16-naflex",
+  "teacher_out_size": 224,
+  "teacher_output_layer": -1,
+  "teacher_revision": "cc24074f717b612951c2dead130904ab9b65a81e",
+  "teacher_target": "last_hidden_state",
+  "train_support_projections": false,
+  "trainable_parameter_count": 178129024,
+  "trainable_parameter_names_sha256": "25a504145bea2e64f1975bccf81c7c6e6d711cd121dffe473eefba84fd82d570",
+  "training_contract": {
+    "bf16": true,
+    "connector_lr": 0.001,
+    "connector_wd": 0.01,
+    "dataset_num_workers": 8,
+    "fp16": false,
+    "gradient_accumulation_steps": 2,
+    "language_model_lr": 0.0003,
+    "language_model_wd": 0.01,
+    "lr_scheduler_type": "SchedulerType.COSINE",
+    "max_samples_per_sequence": 100,
+    "max_steps": 12520,
+    "optim": "OptimizerNames.ADAMW_TORCH_FUSED",
+    "per_device_train_batch_size": 128,
+    "seed": 42,
+    "shuffle_buffer_size": 1000,
+    "tf32": true,
+    "warmup_steps": 376,
+    "world_size": 4
+  },
+  "visual_attention_initialization": "copy",
+  "visual_attention_shared_text_k": false,
+  "visual_attention_shared_text_o": false,
+  "visual_attention_shared_text_q": false,
+  "visual_attention_train_norms": false,
+  "visual_expert_message_only": false,
+  "visual_expert_shared_down_projection": false,
+  "visual_expert_state_dict_schema": "canonical_vlm_v1",
+  "visual_expert_write_before_read": false,
+  "visual_lora": null
+}

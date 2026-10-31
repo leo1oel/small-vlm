@@ -1,0 +1,142 @@
+[
+  {
+    "pr": 80,
+    "arm": "n-dist",
+    "job_id": "7fa560d222c0be92",
+    "at": "2026-10-27T07:10:53.707636+00:00",
+    "public": {
+      "start.json": {
+        "bytes": 274,
+        "sha256": "e8281862ee01006fdc9e7f8aa71f8e35f1f35e4f068cbccf5b32c2a1d0ca6a58",
+        "data": {
+          "at": "2026-10-27T07:07:41.798295+00:00",
+          "config_sha256": "2eb47be34f85cd8820b1cc2fbc9218aa787bb85e306e1a13746b63645af6889e",
+          "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+          "host": "n124-174-066",
+          "job_id": "7fa560d222c0be92",
+          "kind": "caption-shards"
+        }
+      },
+      "phases.jsonl": [
+        {
+          "at": "2026-10-27T07:07:42.442597+00:00",
+          "phase": "runtime",
+          "event": "start"
+        }
+      ]
+    },
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304014043"
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist-mix",
+    "job_id": "2471efa95bcd543c",
+    "at": "2026-10-27T07:10:53.707831+00:00",
+    "public": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014049"
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist",
+    "job_id": "48d1f391031b48e1",
+    "at": "2026-10-27T07:10:53.707972+00:00",
+    "public": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014056"
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist-mix",
+    "job_id": "b82eee665e0a34b1",
+    "at": "2026-10-27T07:10:53.708146+00:00",
+    "public": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014066"
+    }
+  }
+]

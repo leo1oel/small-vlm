@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-24T12:47:02.220778+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "d9bd86c29130c4a60408cf26a2cc46a99b894492af1eb5574503bf0655a33963",
+  "cpus": 32,
+  "gpus": 0,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "job_id": "cf263137d9b906dc",
+  "kind": "prepare-exclusion",
+  "manifest_sha256": "24dfa8d7d3a32149bdb5fd26cb75d1849810feedcb57d1ee0143173aa34cfb56"
+}

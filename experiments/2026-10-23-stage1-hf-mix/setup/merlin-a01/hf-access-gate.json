@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-24T09:08:20.706945+00:00",
+  "site": "submission host; compute-node streaming remains untested",
+  "dataset": "ILSVRC/imagenet-1k",
+  "revision": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+  "dataset_tree_http_status": 200,
+  "shard_head_http_status": 403,
+  "error_code": "GatedRepo",
+  "local_imagenet": "ImageNet-100 only",
+  "token_content_disclosed": false,
+  "required_action": "Grant the existing token access to gated ImageNet-1k, or provide an already authorized mode-600 token file; no token in chat.",
+  "formal_allowed": false
+}

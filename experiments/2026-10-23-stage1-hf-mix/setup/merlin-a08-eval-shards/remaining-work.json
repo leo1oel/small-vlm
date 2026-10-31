@@ -1,0 +1,155 @@
+{
+  "checkpoint_return": "pending original required checkpoints without optimizer",
+  "cpu_judges": {
+    "passes_per_arm": 3,
+    "state": "pending complete 300-image caption gate"
+  },
+  "gpu_units": [
+    {
+      "arm": "n-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-s42-1000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "n-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-s42-2500",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "n-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-s42-5000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "n-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-s42-10000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 10000
+    },
+    {
+      "arm": "n-dist-mix",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42-1000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "n-dist-mix",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42-2500",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "n-dist-mix",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42-5000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "n-dist-mix",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/n-dist-mix-s42-10000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 10000
+    },
+    {
+      "arm": "x-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/x-dist-s42-1000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "x-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/x-dist-s42-2500",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "x-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/x-dist-s42-5000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "x-dist",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/x-dist-s42-10000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 10000
+    },
+    {
+      "arm": "x-dist-mix",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/x-dist-mix-s42-1000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 1000
+    },
+    {
+      "arm": "x-dist-mix",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/x-dist-mix-s42-2500",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 2500
+    },
+    {
+      "arm": "x-dist-mix",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/x-dist-mix-s42-5000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 5000
+    },
+    {
+      "arm": "x-dist-mix",
+      "gate": "native terminal slot release and fresh unit validation",
+      "original_output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval/x-dist-mix-s42-10000",
+      "part": "milestone",
+      "pr": 80,
+      "state": "not-submitted",
+      "step": 10000
+    }
+  ],
+  "scientific_acceptance": false,
+  "statistics": "pending original protocol"
+}

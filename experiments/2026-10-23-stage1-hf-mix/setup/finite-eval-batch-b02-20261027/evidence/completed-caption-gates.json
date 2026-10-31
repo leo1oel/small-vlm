@@ -1,0 +1,89 @@
+{
+  "source_state_sha256": "dd0f8a66406b779adaf6c3a83641f0e4b94c65fc6409759b90ec37139aeac8c0",
+  "tasks": {
+    "p80-n-dist-captions": {
+      "completion": {
+        "data": {
+          "at": "2026-10-27T07:46:37.763933+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 2383.3797221584246,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards/jobs/captions-n-dist-a08/worker/completion.json",
+        "sha256": "786c47c5c9407da0d75dfed871158e2a744c3930bd5731181f1a604fea597e68"
+      },
+      "gate": {
+        "data": {
+          "all_gpu_evaluations_complete": false,
+          "arm": "n-dist",
+          "at": "2026-10-27T07:46:11.546270+00:00",
+          "caption_count": 300,
+          "caption_sha256": "47fce0742ca10a65aa826b514e8ac438c65754d3c720515838e8f77bcffc6e2b",
+          "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/n-dist/0.6b/s42/cosine/checkpoint-22667",
+          "equivalence_passed": true,
+          "files": [
+            {
+              "bytes": 1179178,
+              "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/n-dist-s42/capeval-captions.json",
+              "sha256": "47fce0742ca10a65aa826b514e8ac438c65754d3c720515838e8f77bcffc6e2b"
+            },
+            {
+              "bytes": 922,
+              "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/n-dist-s42/capeval-captions.provenance.json",
+              "sha256": "65ab02a8b7329e20cd01b57ec9791f20fb23a030be4104bd584e25c622ab3cff"
+            },
+            {
+              "bytes": 5627,
+              "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/n-dist-s42/capeval-captions.metadata.json",
+              "sha256": "928e11aef485ee8413beea6234eb12663d404e6c8986fad225fcbf72e0ab4ace"
+            },
+            {
+              "bytes": 268,
+              "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/n-dist-s42/capeval-caption-stats.json",
+              "sha256": "635a0cfede892f03ebef2eff5d046dd3b0a76cf4fbb496f72a5d8c98392b87a1"
+            }
+          ],
+          "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+          "judge_inputs_ready": true,
+          "new_count": 128,
+          "retained_count": 172,
+          "scientific_acceptance": false,
+          "status": "passed",
+          "step": 22667,
+          "validation_anchors": 4
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards/jobs/captions-n-dist-a08/worker/captions-gate.json",
+        "sha256": "aa582ea0f5d749822a73fe0bb2f417286a9be230c841089be8ef1a00aac5d8b7"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304014043",
+        "arnold_trial_status": "finished",
+        "status": 4
+      },
+      "native_terminal": true,
+      "passed": true,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-27T07:01:04.680110+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "2eb47be34f85cd8820b1cc2fbc9218aa787bb85e306e1a13746b63645af6889e",
+        "gpus": 1,
+        "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+        "job_id": "7fa560d222c0be92",
+        "kind": "caption-shards",
+        "manifest_sha256": "3f5d5e587e4c978e83bc00aacc4fc8248a57d0f28ed266e96591a99eee1cf068",
+        "missing_count": 128,
+        "original_job": "a940c39012312362",
+        "pr": 80,
+        "state": "submitted",
+        "workers": 4
+      },
+      "terminal_at": "2026-10-27T07:47:14.269196+00:00"
+    }
+  }
+}

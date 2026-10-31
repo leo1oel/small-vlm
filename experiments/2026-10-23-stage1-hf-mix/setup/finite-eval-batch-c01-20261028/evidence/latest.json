@@ -1,0 +1,520 @@
+{
+  "at": "2026-10-28T13:09:25.885573+00:00",
+  "cpu_judge_active": 2,
+  "gpu_active": 2,
+  "tasks": {
+    "p80-n-dist-1000": {
+      "attention": null,
+      "completion": null,
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055051",
+        "arnold_trial_status": "staging",
+        "status": 3
+      },
+      "native_terminal": null,
+      "passed": null,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-28T13:07:45.978381+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "607c94db46bdd3cb44769e3f1356f2ce40bd266306279b35a1cea5a2b6229d42",
+        "gpus": 1,
+        "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+        "job_id": "4c99068ba4b21d4b",
+        "kind": "eval-unit",
+        "manifest_sha256": "e621f29dc1d7a806f8b39ea9fba4d8e1b45f9a8034cf19aef395a2d0f42cc4a9",
+        "original_job": "a940c39012312362",
+        "part": "milestone",
+        "pr": 80,
+        "state": "submitted",
+        "step": 1000
+      },
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-n-dist-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-n-dist-2500": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-n-dist-5000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-n-dist-mix-1000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-n-dist-mix-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-n-dist-mix-2500": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-n-dist-mix-5000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-1000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-2500": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-5000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-judge": {
+      "attention": null,
+      "completion": null,
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055076",
+        "arnold_trial_status": "queued",
+        "status": 3
+      },
+      "native_terminal": null,
+      "passed": null,
+      "submission": {
+        "arm": "x-dist",
+        "at": "2026-10-28T13:08:24.634736+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "839a06afd0cfa4340db8f15190ef6fd01867f8ab46b4bd31de109c781a8a4285",
+        "gpus": 0,
+        "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+        "job_id": "1a1f44ea32596287",
+        "kind": "judge",
+        "manifest_sha256": "453212bd97d0731f89b02551e5e50c557df48d9658388b27d24d944d33bbef36",
+        "passes": 3,
+        "pr": 80,
+        "state": "submitted"
+      },
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-mix-1000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-mix-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-mix-2500": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-mix-5000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p80-x-dist-mix-judge": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-dist-1000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-dist-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-dist-2500": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-dist-5000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-dist-judge": {
+      "attention": null,
+      "completion": null,
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055079",
+        "arnold_trial_status": "queued",
+        "status": 3
+      },
+      "native_terminal": null,
+      "passed": null,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-28T13:08:42.699362+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "ca5882a24c9f6c18e482db70ee5d8357a85e7565a17145cb8eacf2c18dba951b",
+        "gpus": 0,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "8fbc0708174e4693",
+        "kind": "judge",
+        "manifest_sha256": "9febc49c47366e9a942ae684d09413bc7007213edd9bc1b6041ee7ad6a802c20",
+        "passes": 3,
+        "pr": 82,
+        "state": "submitted"
+      },
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-selfdistill-1000": {
+      "attention": null,
+      "completion": null,
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055056",
+        "arnold_trial_status": "queued",
+        "status": 3
+      },
+      "native_terminal": null,
+      "passed": null,
+      "submission": {
+        "arm": "n-selfdistill",
+        "at": "2026-10-28T13:08:05.965913+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "29283d8bdaaaf1e24cefac7ef6d562a9b03f656b1ccedee13246cc6fff6944f3",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "4f7c14b0f5e61b9c",
+        "kind": "eval-unit",
+        "manifest_sha256": "a2969e67189881a66485662c589afb51a6eb0945a1a0c2c509e20263c9e85ffa",
+        "original_job": "70d21001f5725f2f",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 1000
+      },
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-selfdistill-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-selfdistill-22667": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-selfdistill-2500": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-selfdistill-5000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-selfdistill-judge": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-dist-1000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-dist-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-dist-2500": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-dist-5000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-dist-judge": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-route-1000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-route-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-route-2500": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-route-5000": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-route-judge": {
+      "attention": null,
+      "completion": null,
+      "invoked": null,
+      "native": null,
+      "native_terminal": null,
+      "passed": null,
+      "submission": null,
+      "terminal_established": null,
+      "worker_terminal": null
+    }
+  }
+}
