@@ -1,0 +1,31 @@
+{
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-18-p1a-prior-retention-probe/eval/x-dist-step0",
+  "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+  "collected": "2026-10-21T03:58:44+00:00",
+  "files": {
+    "centroid_correct.json.gz": {
+      "sha256": "d71a269a91e47757bb8e9ba10fe4926f1a5180aff381e925b345b641fd0e1c00",
+      "bytes": 635458
+    },
+    "centroid_probe.json": {
+      "sha256": "51b64170cbceaa7773854fef5b728e593780c6b799868a13675df93eb1cb7d7d",
+      "bytes": 1788
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "b0a41e0f8ed53b08d44ab6a0be5ac5947a1d6a83649cefd5a35c28eb29907aca",
+      "bytes": 1042
+    },
+    "env-freeze-386e11b27147db3d.txt": {
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "bytes": 3787
+    },
+    "env-torch-386e11b27147db3d.txt": {
+      "sha256": "130874e85eadd390d7c20338bac50a1a3ab087dc3a67e3e81d93557a5132f6d4",
+      "bytes": 206
+    },
+    "timings-centroid.tsv": {
+      "sha256": "09d4fa6c598c6a158ec1b4c2c55d4500cfebf7c9076d7c1c755fce9e833741ff",
+      "bytes": 14
+    }
+  }
+}

@@ -146,3 +146,37 @@ def test_decide_applies_the_seed_spread_rule(tmp_path):
         "noise",
         "add a seed",
     )
+
+
+def _pope(path, shift, text_reference=True):
+    rng = np.random.default_rng(0)
+    rows = []
+    for i in range(60):
+        label = i % 2
+        row = {
+            "key": f"q{i}",
+            "image_key": f"img{i // 6}",
+            "label": label,
+            "llr": float(rng.normal(label * shift)),
+            "logp_image": float(rng.normal(label)),
+        }
+        if text_reference:
+            row["llr_text"] = float(rng.normal(label * 2 * shift))
+        rows.append(row)
+    path.parent.mkdir(parents=True)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+def test_compare_pairs_every_pope_score_both_dirs_hold(tmp_path):
+    a, b, old = tmp_path / "a", tmp_path / "b", tmp_path / "old"
+    _pope(a / "likelihood" / "pope.jsonl", 0.0)
+    _pope(b / "likelihood" / "pope.jsonl", 1.0)
+    _pope(old / "likelihood" / "pope.jsonl", 1.0, text_reference=False)
+    diff = compare(a, b, draws=200)
+    assert set(diff) >= {"pope", "pope_logp_image", "pope_llr_text"}
+    assert diff["pope_logp_image"]["difference"] == pytest.approx(0.0)
+    assert diff["pope_llr_text"]["difference"] > diff["pope"]["difference"] > 0
+    # A pope.jsonl from before the text-only reference keeps its llr and logp_image.
+    diff = compare(a, old, draws=200)
+    assert "pope_llr_text" not in diff
+    assert diff["pope"]["difference"] > 0 and "pope_logp_image" in diff

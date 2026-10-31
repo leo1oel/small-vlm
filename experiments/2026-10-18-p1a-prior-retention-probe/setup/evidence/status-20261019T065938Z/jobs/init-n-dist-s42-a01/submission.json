@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-19T06:48:12.453983+00:00",
+  "name": "init-n-dist-s42-a01",
+  "job_id": "029815a3211f6ea3",
+  "head": "aec74eead28ebb702aad60e6750a55fc8facfd64",
+  "kind": "init",
+  "gpus": 1,
+  "manifest_sha256": "ee0a1e72aa7700f6f272dd9c9ae905820ee299e597b63d2d5962296d8306ce3b",
+  "config_sha256": "04ad64ea677813e1b0d264f73aee51efdceea2df10d74b51f2f34bb69c9f6993",
+  "exit_code": 0
+}

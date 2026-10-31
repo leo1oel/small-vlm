@@ -283,6 +283,7 @@ class TrainingArguments(transformers.TrainingArguments):
     throughput_levers: bool = True
     autocast_activations: bool = False
     routed_expert_select: bool = False
+    routed_expert_rows: bool = False
     flex_attention: bool = False
     flex_causal_attention: bool = False
     fused_linear_ce_chunk_size: int = 0
@@ -389,6 +390,7 @@ def get_training_args(config: TrainerConfig) -> TrainingArguments:
         throughput_levers=config.throughput_levers,
         autocast_activations=config.autocast_activations,
         routed_expert_select=config.routed_expert_select,
+        routed_expert_rows=config.routed_expert_rows,
         flex_attention=config.flex_attention,
         flex_causal_attention=config.flex_causal_attention,
         fused_linear_ce_chunk_size=config.fused_linear_ce_chunk_size,

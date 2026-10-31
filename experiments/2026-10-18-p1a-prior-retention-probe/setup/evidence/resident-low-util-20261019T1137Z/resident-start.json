@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-19T08:58:52.414727+00:00",
+  "worker": "small-vlm-dedicated-resident8-a01",
+  "job_id": "0b60fe632d43c0af",
+  "host": "n124-254-023",
+  "physical_host": null,
+  "gpu_cap": 8,
+  "device_uuids": [
+    "GPU-7e9c9f1a-a447-a908-c2fb-e1a570b89dd3",
+    "GPU-0202eeea-8d8c-230d-7dba-049f509071fe",
+    "GPU-736c22f1-6e1c-0950-8aad-70abb9475a14",
+    "GPU-c36d2fd0-e285-d711-e8ad-658559d3078f",
+    "GPU-5a11c422-0197-0c5a-a47c-e115efc366ba",
+    "GPU-b8039c01-1b5f-8089-3afc-fd86851e6a85",
+    "GPU-b7373140-db37-814a-cbd9-21c23d266fa4",
+    "GPU-3af509b5-6f25-a8c3-bada-de3481047ed8"
+  ]
+}

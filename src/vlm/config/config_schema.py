@@ -1288,6 +1288,16 @@ class ImageDepthRouterConfig:
     adds ``penalty_weight * mean(gate)`` over image rows and layers, ramped from 0
     at ``penalty_start`` to full at ``penalty_start + penalty_ramp`` (fractions of
     the schedule's steps).
+
+    ``gating`` sets how training applies the gate. ``hard`` (SMA-58's router)
+    skips a row with gate at most 0.5 in training as at inference; the caption
+    loss then never sees the cost of a skip, and the routed run collapsed to no
+    kept rows. ``soft`` processes every image row in training, scales its update
+    by the gate and adds ``log(gate)`` to its key's attention logits at that
+    layer. Inference keeps the 0.5 rule, and a kept row takes the same scale and
+    key bias as in training. The sigmoid temperature falls log-linearly from 1 at
+    ``anneal_start`` to ``temperature_end`` at the schedule's end, pushing gates
+    toward 0 or 1 so training approaches the hard rule.
     """
 
     enabled: bool = False
@@ -1297,6 +1307,14 @@ class ImageDepthRouterConfig:
     penalty_weight: float = 0.03
     penalty_start: float = 0.03
     penalty_ramp: float = 0.07
+    # "hard" or "soft"; structural, saved with the checkpoint.
+    gating: str = "hard"
+    # Soft gating's temperature schedule (fractions of the schedule; 1.0 disables).
+    temperature_end: float = 0.05
+    anneal_start: float = 0.5
+    # Stop the run after this many consecutive logged steps with no image row kept
+    # at any layer, counted from penalty_start; 0 disables.
+    blind_alarm_logs: int = 20
 
 
 @dataclass
@@ -1476,6 +1494,33 @@ class ModelConfig:
 
 
 @dataclass
+class StreamSourceConfig:
+    # One image source of dataset.type "hf_stream_mix" (vlm.data.hf_stream_distill).
+    # Its share of every microbatch's image rows is weight / (sum of weights).
+    weight: float = 1.0
+    # Loader workers of this source per rank; a streaming worker holds one HTTP
+    # connection, and dataset.max_stream_connections_per_rank bounds their sum.
+    workers: int = 1
+    # Hugging Face dataset repository and the revision (commit sha) it is pinned to.
+    repo: str | None = None
+    revision: str | None = None
+    # Repository-relative globs of the files to read (all parquet or all tar).
+    data_files: list[str] = field(default_factory=list)
+    # Image column (parquet) or tar member extension (WebDataset).
+    image_key: str = "image"
+    # Images read per row: frames of a multi-frame image (a document TIFF) or items of
+    # a list-of-images column (the pages of a Docmatix document).
+    max_frames: int = 1
+    # Examples in the source's `datasets` shuffle buffer; null uses dataset.shuffle_buffer_size.
+    shuffle_buffer: int | None = None
+    # Directory holding any already-downloaded files with the repository's layout; those
+    # are read from disk and the rest streamed. With repo null, the files are all local.
+    local_dir: str | None = None
+    # Instead of a repository: the local ImageNet root, read map-style like dataset.type imagenet.
+    imagenet_root: str | None = None
+
+
+@dataclass
 class DatasetConfig:
     name: str = MISSING
     # type "json": local LLaVA-style json/jsonl/yaml-mixture (path + image_folder
@@ -1513,6 +1558,16 @@ class DatasetConfig:
     # keys are imagenet, dcvlm, and cc12m; values are local dataset roots. Every
     # configured source receives an equal share of actual decoded image rows.
     sources: dict[str, str] | None = None
+    # Image sources of type "hf_stream_mix": Hugging Face datasets streamed at pinned
+    # revisions and optionally the local ImageNet, mixed by weight (StreamSourceConfig).
+    stream_sources: dict[str, StreamSourceConfig] | None = None
+    # (horizontal, vertical) difference-hash pairs (.npy) of images Stage-1 must not see, from
+    # devtools/build_stage1_exclusion_hashes.py, and the file's sha256 the run checks.
+    exclusion_hashes: str | None = None
+    exclusion_hashes_sha256: str | None = None
+    # An image is excluded when both of its hashes are within this many bits of a listed pair.
+    exclusion_hamming_radius: int = 2
+    max_stream_connections_per_rank: int = 8
     # Alternate ImageNet-only and ordinary caption microbatches from step zero.
     # ImageNet rows per microbatch are fixed independently of caption batching.
     joint_imagenet_root: str | None = None
@@ -1858,6 +1913,14 @@ class TrainerConfig:
     # Pick routed visual-expert outputs with torch.where instead of the
     # arithmetic text*(1-m)+visual*m blend: identical values, fewer kernels.
     routed_expert_select: bool = True
+    # Run each routed visual-expert projection and FFN of the language model on
+    # its own rows (text rows through the text weights, image rows through the
+    # visual sibling) instead of both experts on every row followed by the
+    # select: the same per-row values up to GEMM kernel choice. On the 0.6B
+    # ARM-E attention arms the skipped half was 29% of the decoder's linear FLOPs.
+    # Opt-in, so existing lines keep their exact numerics; campaign.py
+    # --throughput fast turns it on for new lines (docs/training-throughput.md).
+    routed_expert_rows: bool = False
     # Train cross_modal_mask.mode=image_encoder layers with compiled
     # FlexAttention on a block-sparse mask instead of memory-efficient SDPA on a
     # dense (B, 1, L, L) mask. Same edges; skips fully masked tiles and the
@@ -1884,7 +1947,9 @@ class TrainerConfig:
     # (dynamic shapes), fusing the remaining elementwise work and removing most
     # per-op Python/launch overhead (2.11x vs 1.79x steady-state). Its 300-step
     # loss deviation from the baseline reached 0.084% against a 0.068%
-    # old-vs-old noise ceiling, so it is not on by default.
+    # old-vs-old noise ceiling, so it is not on by default; it later passed a
+    # paired-seed check, and campaign.py --throughput fast turns it on for new
+    # lines (docs/training-throughput.md).
     compile_decoder_layers: bool = False
     # A separate ARM-E image tower (X-none/X-dist) runs only the visual sibling
     # of each routed attention projection: every valid tower row is an image

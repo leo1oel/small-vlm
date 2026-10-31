@@ -8,6 +8,7 @@ them, with the arm, the model size and the seed as its arguments:
   devtools/campaign.py list                           # every arm, its experiment and sizes
   devtools/campaign.py show  <arm> --size 0.6b         # the slice, overrides and run directory
   devtools/campaign.py submit <arm> --size 0.6b --seed 42 [--schedule wsd|wsd-0.33m] [--mode smoke|bench]
+                                                      [--throughput fast]
   devtools/campaign.py preflight                      # the cluster check before Phase 1a
   devtools/campaign.py bench-summary <run dir>        # throughput of a 150-step bench run
 
@@ -22,6 +23,13 @@ run refuses any other slice, and the first full run of a size under a campaign r
 records its slice and cluster in <root>/slices/<size>.json, after which every run of
 that size under the root must match it, so slicing never becomes a confound and a
 comparison never spans two clusters.
+
+`--throughput fast` is the faster profile for a new campaign line only: compiled decoder
+(and ARM-E tower) layers, row-routed visual experts, and a size whose slice accumulates
+gradients runs half as many microbatches of twice the tokens (0.6B: 4 x GA 1 x 16k). It
+changes rounding and how the loss weights microbatches, so the slice record holds it and a
+root never mixes profiles
+(docs/training-throughput.md, "Row-routed experts and the fast profile").
 """
 
 from __future__ import annotations
@@ -100,6 +108,12 @@ COOLDOWN_FRACTION = 0.2
 WSD_WARMUP_STEPS = 680  # Phase 1's 3% of 22,667, absolute so every branch shares it
 PHASE1_STEPS = 22667
 MILESTONES = (1000, 2500, 5000, 10000, 22667)
+# --throughput fast: the opt-in levers it turns on (the microbatch change is in make_plan).
+THROUGHPUT_FAST = (
+    "trainer.compile_decoder_layers=true",
+    "trainer.compile_tower_layers=true",
+    "trainer.routed_expert_rows=true",
+)
 
 
 def cooldown_steps(total: int) -> int:
@@ -124,6 +138,11 @@ class Arm:
     # Where --stage1 goes: the native transplant or the external tower.
     stage1: str | None = None
     stage1_defaults: dict[str, str] = field(default_factory=dict)
+    # A Stage-1 arm whose final checkpoint under the same campaign root and seed is the
+    # default --stage1, for a Stage-2 arm that reads a Stage-1 trained in its experiment.
+    stage1_from: str | None = None
+    # Reads its training images from the Hugging Face Hub, so the job keeps the Hub online.
+    hub_online: bool = False
     # Hydra keys that receive --teacher (an external VLM checkpoint, usually X-sig's).
     teacher_keys: tuple[str, ...] = ()
     # Needs --init-state (a safetensors of initial weights, devtools/campaign_init_state.py).
@@ -305,6 +324,37 @@ def _arms() -> list[Arm]:
             "native16",
             kind="stage1",
             max_steps=12520,
+        ),
+        # SMA Stage-1 data: the same Stage-1 on a streamed Hugging Face mixture, and the two
+        # E1.1 interfaces read from it; n-dist and x-dist give the ImageNet prior's pair.
+        Arm(
+            "s1-arm-e-mix",
+            "exp-campaign-s1-arm-e-mix",
+            "S1-data",
+            "1b",
+            "the ImageNet Stage-1 N-dist reads (bf16-autocast teacher), images streamed from ImageNet + CC12M + Places365 + Docmatix + WebSight",
+            "native16",
+            ("0.6b",),
+            kind="stage1",
+            max_steps=12520,
+            hub_online=True,
+        ),
+        *(
+            Arm(
+                f"{base}-mix",
+                f"exp-campaign-{base}",
+                "S1-data",
+                "1b",
+                f"{label} from the mixed-data Stage-1 (s1-arm-e-mix) instead of the ImageNet one",
+                model,
+                ("0.6b",),
+                stage1=stage1,
+                stage1_from="s1-arm-e-mix",
+            )
+            for base, label, model, stage1 in (
+                ("n-dist", "N-dist", NATIVE_DIST, "transplant"),
+                ("x-dist", "X-dist", TOWER_DIST, "tower"),
+            )
         ),
         # D2.4: supervision depth, CE-only Stage-2 from existing fp32-trained Stage-1 checkpoints.
         *(
@@ -582,6 +632,16 @@ def _arms() -> list[Arm]:
             stage1="tower",
         ),
         Arm(
+            "x-route-soft",
+            "exp-campaign-x-route-soft",
+            "SMA-58",
+            "1b",
+            "x-route with soft training gates and the hard keep rule only at inference",
+            TOWER_DIST,
+            ("0.6b",),
+            stage1="tower",
+        ),
+        Arm(
             "n-selfdistill",
             "exp-campaign-n-selfdistill",
             "SMA-58",
@@ -698,6 +758,8 @@ class Plan:
     segment_steps: int | None = None
     passes: int = 1
     pass_steps: int | None = None
+    hub_online: bool = False
+    throughput: str = "default"
 
     def shell(self) -> str:
         values = {
@@ -710,6 +772,7 @@ class Plan:
             "CAMPAIGN_SEGMENT_STEPS": "" if self.segment_steps is None else str(self.segment_steps),
             "CAMPAIGN_PASSES": str(self.passes),
             "CAMPAIGN_PASS_STEPS": "" if self.pass_steps is None else str(self.pass_steps),
+            "CAMPAIGN_HUB_ONLINE": "1" if self.hub_online else "0",
         }
         lines = [f"{key}={shlex.quote(value)}" for key, value in values.items()]
         lines.append(
@@ -822,6 +885,16 @@ def make_plan(args: argparse.Namespace, world: int, nproc: int, pin_teacher: boo
         overrides.append(f"model={model_file}")
     checkpoints = _env("VLM_CHECKPOINTS")
     stage1 = args.stage1
+    if arm.stage1 is not None and stage1 is None and arm.stage1_from is not None:
+        source = ARMS[arm.stage1_from]
+        stage1 = str(
+            root
+            / source.name
+            / size.name
+            / f"s{args.seed}"
+            / "cosine"
+            / f"checkpoint-{source.max_steps}"
+        )
     if arm.stage1 is not None and stage1 is None:
         default = arm.stage1_defaults.get(size.name) or STAGE1_DEFAULTS.get(size.name)
         if default is None:
@@ -861,7 +934,10 @@ def make_plan(args: argparse.Namespace, world: int, nproc: int, pin_teacher: boo
     if arm.data_env:
         # Streamed from Azure unless the profile names a local copy (docs/clusters/data.md).
         overrides.append(f"dataset.wds_path={_env(arm.data_env, DATA_DEFAULTS[arm.data_env])}")
+    throughput = getattr(args, "throughput", "default")
     if arm.kind == "stage1":
+        if throughput != "default":
+            raise SystemExit("--throughput applies to caption arms; Stage-1 keeps its own slice")
         return _stage1_plan(args, arm, size, run_root, overrides, world, nproc)
 
     max_steps = int(args.max_steps or arm.max_steps)
@@ -871,20 +947,26 @@ def make_plan(args: argparse.Namespace, world: int, nproc: int, pin_teacher: boo
     overrides += schedule_overrides
     if branch is not None:
         overrides.append(f"trainer.branch_from_checkpoint={branch}")
+    grad_accum, token_budget = size.grad_accum, size.token_budget
+    if throughput == "fast" and grad_accum % 2 == 0:
+        # Same 64k tokens per step in half as many, twice as large microbatches.
+        grad_accum, token_budget = grad_accum // 2, token_budget * 2
     if world != size.gpus and args.mode == "full":
         raise SystemExit(
-            f"a full {size.name} run needs the {size.gpus}-GPU slice ({size.gpus} x GA {size.grad_accum} x "
-            f"{size.token_budget} tokens), got {world} GPUs; comparisons never mix slice shapes"
+            f"a full {size.name} run needs the {size.gpus}-GPU slice ({size.gpus} x GA {grad_accum} x "
+            f"{token_budget} tokens), got {world} GPUs; comparisons never mix slice shapes"
         )
     overrides += [
-        f"dataset.batch_token_budget={size.token_budget}",
-        f"trainer.gradient_accumulation_steps={size.grad_accum}",
+        f"dataset.batch_token_budget={token_budget}",
+        f"trainer.gradient_accumulation_steps={grad_accum}",
         f"trainer.deepspeed={size.deepspeed or 'null'}",
         f"trainer.max_steps={max_steps}",
         f"trainer.seed={args.seed}",
         f"dataset.stream_seed_offset={args.seed - SEED_ORIGIN}",
     ]
     overrides += list(arm.overrides)
+    if throughput == "fast":
+        overrides += list(THROUGHPUT_FAST)
     return _finish(
         args,
         arm,
@@ -894,8 +976,8 @@ def make_plan(args: argparse.Namespace, world: int, nproc: int, pin_teacher: boo
         world,
         nproc,
         max_steps,
-        size.grad_accum,
-        size.token_budget,
+        grad_accum,
+        token_budget,
         size.deepspeed,
     )
 
@@ -939,8 +1021,12 @@ def _finish(
     args, arm, size, run_root, overrides, world, nproc, max_steps, grad_accum, budget, deepspeed
 ) -> Plan:
     schedule = args.schedule
-    out = run_root / (schedule if args.mode == "full" else f"{schedule}-{args.mode}")
-    run = f"{arm.name}-{size.slug}-s{args.seed}-{schedule.replace('.', 'p')}" + (
+    throughput = getattr(args, "throughput", "default")
+    fast = "" if throughput == "default" else f"-{throughput}"
+    # A full run of the fast profile lives under its own campaign root (check_slice), so
+    # only smoke and bench directories, which share a root, carry the profile.
+    out = run_root / (schedule if args.mode == "full" else f"{schedule}-{args.mode}{fast}")
+    run = f"{arm.name}-{size.slug}-s{args.seed}-{schedule.replace('.', 'p')}{fast}" + (
         "" if args.mode == "full" else f"-{args.mode}"
     )
     segment = None
@@ -977,17 +1063,23 @@ def _finish(
         segment_steps=segment,
         passes=arm.passes,
         pass_steps=max_steps // arm.passes if arm.passes > 1 else None,
+        hub_online=arm.hub_online,
+        throughput=throughput,
     )
 
 
 def slice_record(plan: Plan, cluster: str) -> dict[str, Any]:
-    return {
+    record = {
         "gpus": plan.world,
         "grad_accum": plan.grad_accum,
         "token_budget": plan.token_budget,
         "deepspeed": plan.deepspeed,
         "cluster": cluster,
     }
+    if plan.throughput != "default":
+        # Records written before the profiles existed are default ones.
+        record["throughput"] = plan.throughput
+    return record
 
 
 def check_slice(root: Path, plan: Plan, cluster: str) -> None:
@@ -1003,8 +1095,9 @@ def check_slice(root: Path, plan: Plan, cluster: str) -> None:
             path.write_text(json.dumps({**record, "first_run": plan.out}, indent=2, sort_keys=True))
             return
         saved = json.loads(path.read_text())
+    keys = sorted((record.keys() | saved.keys()) - {"first_run"})
     differ = {
-        key: (saved.get(key), value) for key, value in record.items() if saved.get(key) != value
+        key: (saved.get(key), record.get(key)) for key in keys if saved.get(key) != record.get(key)
     }
     if differ:
         raise SystemExit(
@@ -1121,6 +1214,7 @@ def cmd_submit(args: argparse.Namespace) -> int:
         ("--init-state", args.init_state),
         ("--steps", args.steps),
         ("--max-steps", args.max_steps),
+        ("--throughput", None if args.throughput == "default" else args.throughput),
     ):
         if value is not None:
             job_args += [flag, str(value)]
@@ -1309,6 +1403,12 @@ def _common(parser: argparse.ArgumentParser) -> None:
         "--steps", type=int, help="optimizer steps of a smoke (4) or bench (150) run"
     )
     parser.add_argument("--max-steps", type=int, help="the schedule horizon, for arms that vary it")
+    parser.add_argument(
+        "--throughput",
+        default="default",
+        choices=("default", "fast"),
+        help="fast: compiled layers and half as many, twice as large microbatches (new lines only)",
+    )
     parser.add_argument("overrides", nargs="*", help="extra Hydra overrides after --")
 
 

@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-21T04:06:06.211225+00:00",
+  "head": "d06dee7b02d77a3ee382eac9084f730a0abb028c",
+  "state": "open",
+  "labels": [
+    "experiment",
+    "exp:approved"
+  ],
+  "latest_comment_id": 6272041077,
+  "comments": 7,
+  "reviews": 0,
+  "reviewcomments": 0,
+  "changes_since_first_read": false
+}

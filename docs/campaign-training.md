@@ -19,7 +19,7 @@ All Stage-2 arms inherit `src/vlm/config/exp-campaign-caption.yaml`, the report'
 | Optimizer        | AdamW (0.9, 0.999), weight decay 0, gradient clipping 1.0, LR 2e-5 for every group unless the arm varies it                                                                                    |
 | Schedule         | cosine over 22,667 steps with 3% warmup (Phase 1); WSD for the Phase-2 ladder                                                                                                                  |
 | Checkpoints      | full checkpoints every 1,000 steps (3 kept), milestones outside rotation at 0, 1k, 2.5k, 5k, 10k and 22,667 steps and at every WSD branch point and endpoint                                   |
-| Throughput       | the default levers on, `compile_decoder_layers` off                                                                                                                                            |
+| Throughput       | the default levers on, `compile_decoder_layers` off; a new line may instead run `--throughput fast` (docs/training-throughput.md), which its slice record pins                                 |
 
 A full run refuses any slice but its size's preset, and the first full run of a size under a campaign root writes `<root>/slices/<size>.json` (GPUs, accumulation, tokens per GPU, ZeRO, cluster); every later run of that size under the root must match it, so a comparison never mixes slice shapes or clusters.
 Each run directory also holds `campaign-plan-<job>.json` (the resolved overrides), `precision-contract.json` (how trainable tensors are stored) and the usual provenance files.
@@ -117,6 +117,7 @@ Every Phase-1b arm is launched the same way; `campaign.py list` marks the arms t
 | E1.1 at 1.7B | `n-none` ... `x-sig` with `--size 1.7b`                                               | 8-GPU slice                                                                                                             |
 | D2.2         | `d22-ret-w03`, `d22-ret-w3`, `d22-ret-cosine`, `d22-ret-first-half`                   | retention weight 0.3 or 3; cosine-decayed or first half only (`vision_distill_transplant.distillation_weight_schedule`) |
 | D2.3         | `s1-arm-e` then `n-dist --stage1 <its checkpoint>`                                    | Stage-1 with an fp32 SigLIP2 teacher; DINOv3 and multi-teacher are not implemented (below)                              |
+| S1-data      | `s1-arm-e-mix`, then `n-dist-mix` and `x-dist-mix` against `n-dist` and `x-dist`      | Stage-1 on streamed ImageNet + CC12M + Places365 + Docmatix + WebSight; `-mix` arms read its final checkpoint           |
 | D2.4         | `d24-layerwise`, `d24-intermediate-only`, `d24-final-target` (final-only is `n-dist`) | the existing Stage-1 checkpoint transplanted                                                                            |
 | D2.5         | `d25-direct`                                                                          | SigLIP2 feature distillation from step 0, no Stage-1                                                                    |
 | D2.6         | `d26-logit-kd`, `d26-attn-kd`, `d26-both-kd`                                          | logit KD and/or text-to-image attention-map KD from X-sig                                                               |

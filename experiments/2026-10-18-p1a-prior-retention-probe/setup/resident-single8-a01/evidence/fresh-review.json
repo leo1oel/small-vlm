@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-19T08:10:16.912508+00:00",
+  "prs": [
+    {
+      "pr": 72,
+      "head": "4f4faef7e9e6449a8cfad8fd9fbb0e47080ec9a5",
+      "labels": [
+        "experiment",
+        "exp:approved"
+      ],
+      "state": "open",
+      "comments": [
+        {
+          "id": 6261613632,
+          "created_at": "2026-10-19T07:01:45Z",
+          "updated_at": "2026-10-19T07:01:45Z",
+          "submitted_at": null,
+          "body": "\ud83e\udd16 seed (runner seed)\n\nTwo step-0 builds submitted and running; both worker preflights passed. ImageNet-100 is fetched and verified. The active one-shot release will submit exactly 32 single-GPU probes after both builds pass (0/32 submitted at this snapshot); no training or automatic retry.\n\n[Current spec and progress](https://github.com/leo1oel/small-vlm/blob/86c054ff61542f577e940fcd0169e0d4764d6a1b/experiments/2026-10-18-p1a-prior-retention-probe/README.md) \u00b7 [worker/input evidence](https://github.com/leo1oel/small-vlm/tree/86c054ff61542f577e940fcd0169e0d4764d6a1b/experiments/2026-10-18-p1a-prior-retention-probe/setup/evidence/status-20261019T065938Z).",
+          "state": null,
+          "html_url": "https://github.com/leo1oel/small-vlm/pull/72#issuecomment-6261613632"
+        }
+      ],
+      "reviews": [],
+      "reviewcomments": []
+    },
+    {
+      "pr": 73,
+      "head": "d704ad2d7902a1dd17cef402b4c6cd553e6d4ee6",
+      "labels": [
+        "experiment",
+        "exp:approved"
+      ],
+      "state": "open",
+      "comments": [
+        {
+          "id": 6261614846,
+          "created_at": "2026-10-19T07:01:50Z",
+          "updated_at": "2026-10-19T07:01:50Z",
+          "submitted_at": null,
+          "body": "\ud83e\udd16 seed (runner seed)\n\nFive eight-GPU launch smokes submitted; the first worker passed preflight. Formal training is 0/5 submitted; the one-shot release requires all five full smokes (4 steps + 4-image scoring/captions + 1 judge pass) before submitting the approved five seed-42 runs.\n\nDecision before evaluation: the spec lists legacy COCO/ReCap/CAPEval, but the approved launcher also runs likelihood/geometry/centroid. Should this run include those extra probes? Recorded in `tldr.needs_decision`; training can proceed.\n\n[Spec, jobs and evidence](https://github.com/leo1oel/small-vlm/blob/d704ad2d7902a1dd17cef402b4c6cd553e6d4ee6/experiments/2026-10-14-p1b-e11-factorial-1p7b/README.md).",
+          "state": null,
+          "html_url": "https://github.com/leo1oel/small-vlm/pull/73#issuecomment-6261614846"
+        }
+      ],
+      "reviews": [],
+      "reviewcomments": []
+    }
+  ]
+}
