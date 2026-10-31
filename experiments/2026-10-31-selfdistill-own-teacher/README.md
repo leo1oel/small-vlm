@@ -2,7 +2,7 @@
 id: 2026-10-31-selfdistill-own-teacher
 title: Self-distillation with an own-norm, connector two-pass teacher at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-selfdistill-v2-exp)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-59
 # Becomes exp/sma-12-2026-10-31-selfdistill-own-teacher when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-59-2026-10-31-selfdistill-own-teacher
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 8eed62e5a59cff2981d6d1a2125961521b8ce322
 config: exp-campaign-n-selfdistill-own (the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit n-selfdistill-own --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint and SELF_DISTILL_PATH=two_pass devtools/paper_heldout_eval.slurm
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -228,3 +228,5 @@ Not yet run.
     Evidence at that code, from PR #88: `tests/test_route_selfdistill.py` 33 passed on a Tillicum MIG slice; full suite 1685 passed, 3 skipped, 1 failed (`test_eval_tier_a_workers.py::test_captions_do_not_depend_on_the_worker_count`, a cuDNN `SUBLIBRARY_LOADING_FAILED` that fails the same way on `origin/main` 15fede58); lint passed.
     The 2,000-step short check on 1 H200 (old S vs S-own, same sample order) exited cleanly at 0.7488 s median step time and 38.54 GiB peak; its COCO-1000 scores are in the PR #88 body.
     No formal run was launched on Tillicum. The seed runner runs the smoke above on merlin before the formal run.
+
+- 2026-10-31: approved. The captain's issue SMA-59 moved to Approved in Linear (by firstmate under the owner's one-time instruction of 2026-10-30); `sync` copied it onto the PR as `exp:approved` and recorded the PR head 8eed62e5a59cff2981d6d1a2125961521b8ce322 as `commit:`. The seed runner launches from a checkout at that commit, smoke first.
