@@ -16,6 +16,7 @@ Resuming a checkpoint whose record differs from the current levers (including an
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `autocast_activations` (on)                                                         | Casts the spliced input embeddings to the autocast dtype and makes RMSNorm apply a bf16 view of its fp32 gain, so the residual stream stays bf16 while master weights stay fp32 (the Megatron/torchtitan layout). Without it, fp32 parameter storage promotes the residual stream, norms, RoPE and routing masks to fp32 under autocast. On CPU it reproduces the bf16-storage arm's loss and gradients bit for bit. | bf16 or fp16 AMP                                             |
 | `routed_expert_select` (on)                                                         | Picks routed visual-expert outputs with `torch.where` instead of `text*(1-m)+visual*m`; identical values for the {0, 1} routing mask, one kernel instead of three.                                                                                                                                                                                                                                                   | visual experts installed                                     |
+| `routed_expert_rows` (off; on in `--throughput fast`)                               | Runs each routed visual-expert projection (and FFN) of the language model only on its own rows: text rows through the text weights, image rows through the visual sibling, regrouped by one row permutation per forward and put back in place. Per row the select's value up to GEMM kernel choice; an expert with no rows runs a zero-row GEMM, so DDP still sees its gradient. Norm experts keep the select. | visual experts installed (N arms)                            |
 | `flex_attention` (on)                                                               | Runs `cross_modal_mask.mode: image_encoder` layers with compiled FlexAttention on a block-sparse mask built from the dense mask (same edges), instead of memory-efficient SDPA on a dense `(B, 1, L, L)` mask with `repeat_kv`. Fully masked 128x128 tiles (future keys, text keys of image rows, padding) are skipped. Eval and generation keep SDPA.                                                               | `attn_implementation: sdpa_xmodal` and `image_encoder` masks |
 | `fused_linear_ce_chunk_size` (4096)                                                 | Computes the chunked caption CE with a fused linear-CE that forms the lm_head and hidden-state gradients chunk by chunk in forward (Liger-style), so no logits are kept and nothing is recomputed in backward; replaces the `VLM_CHECKPOINT_CHUNKED_CE` loop. 4096 rows per chunk is the validated setting.                                                                                                          | `loss_chunk_size > 0`, plain caption CE                      |
 | `fused_elementwise_kernels` (on)                                                    | Runs HF RMSNorm, SiLU gating and rotary embedding as compiled fused kernels (one dynamic-shape compilation each, shared by every layer). Also applies the RMSNorm gain in the activation dtype.                                                                                                                                                                                                                      | Qwen3/Qwen2/Llama backbones                                  |
@@ -64,7 +65,7 @@ The likely cause, not isolated per lever, is that its smooth-L1 feature regressi
 
 A 1-H200 profile of the baseline step showed 17% of device time in GEMMs, about 50% in elementwise and dtype-cast kernels, 17% in memory-efficient attention (mostly its backward), and the GPU idle 17% of the time between thousands of small kernels.
 The fp32 master weights were the main source of the elementwise cost: under autocast the fp32 embedding and norm gains made the residual stream, every RMSNorm, RoPE and the routed-expert blends fp32.
-After the flags, the remaining cost is mostly GEMMs (including the routed attention projections, which still run both the text and the visual weights on every token) and padding in token-budget microbatches.
+After the flags, the remaining cost was mostly GEMMs (including the routed attention projections, which ran both the text and the visual weights on every token until `routed_expert_rows`) and padding in token-budget microbatches.
 
 ## Validation
 
@@ -170,6 +171,69 @@ The read-depth arms (SMA-56) write the mixed image K/V and the image-only pass's
 With `masked_scatter`, whose backward gathers the source gradient with a host-synchronizing `masked_select`, that was three host syncs per layer in every backward (504 per 6 microbatches in the profile), with the GPU busy 36% of the step.
 They now scatter by the flat image-row indices (`scatter_image_rows`), which needs no sync: 1.06x, with loss and grad norm bitwise identical over 300 steps (the arm is deterministic).
 The rest of the gap to N-dist is the image-only pass itself, which this change does not touch.
+
+## Row-routed experts and the fast profile
+
+Two further steps, measured together on 2026-10-26 (scout report `svlm-speedup-scout`):
+
+- `routed_expert_rows` (off by default) runs each routed visual-expert projection only on its own rows.
+    Before it, every ARM-E attention projection ran both the text and the visual weights on every token and selected one, so half of the attention-projection GEMMs (29% of the 0.6B decoder's linear FLOPs) computed discarded rows.
+    `_set_visual_mask` turns the mask into a row permutation once per forward (one host sync); q/k/v share one regrouped input, and the outputs are gathered back by the inverse permutation.
+    It applies to the N arms, whose language model carries routed experts; the X arms' reader has none, so the lever is skipped there.
+    It changes rounding like any GEMM-shape change, so it stays off by default and existing lines keep their exact numerics; the fast profile below turns it on.
+- `devtools/campaign.py ... --throughput fast` is the fastest profile, for new campaign lines only.
+    It turns on `compile_decoder_layers`, `compile_tower_layers` and `routed_expert_rows` and, for a size whose slice accumulates gradients, runs half as many microbatches of twice the tokens at the same 64k tokens per step (0.6B: 4 x GA 1 x 16k instead of 4 x GA 2 x 8k).
+    The compiled layers change rounding, and the larger microbatch changes which samples share a microbatch and makes each step one token mean instead of the average of two microbatch means, so a fast line is never compared with a default line.
+    The slice record of a campaign root holds the profile, so a root refuses to mix the two (`check_slice`); start a fast line under a new `VLM_EXPERIMENT`.
+
+### Measured gains
+
+300-step campaign bench runs (`--mode bench --steps 300`, seed 42) on one H200, the per-GPU work of the 4-GPU slice, median s/step over steps 21-300 with p10-p90, and microseconds per logged token (the 16k microbatches pack 9,024 tokens per step instead of 8,656, because bucket sizes floor at the budget).
+"vs. main" compares µs/token with the defaults, which this change leaves as they were.
+
+| Configuration                                                   | N-dist s/step (p10-p90)  | µs/token | vs. main  | X-dist s/step (p10-p90) | µs/token | vs. main  |
+| --------------------------------------------------------------- | ------------------------ | -------- | --------- | ----------------------- | -------- | --------- |
+| main defaults (two runs)                                        | 0.327, 0.326 (0.30-0.34) | 37.7     | 1.00x     | 0.419 (0.39-0.43)       | 48.4     | 1.00x     |
+| + `routed_expert_rows` (two runs)                               | 0.317, 0.319 (0.29-0.33) | 36.8     | 1.03x     | 0.421 (lever skipped)   | 48.6     | 1.00x     |
+| + `compile_decoder_layers` (X: + `compile_tower_layers`), no rows | 0.268 (0.24-0.28)      | 31.0     | 1.22x     | 0.372 (0.35-0.41)       | 43.0     | 1.13x     |
+| + `compile_decoder_layers` with rows                            | 0.253 (0.23-0.26)        | 29.2     | 1.29x     | -                       | -        | -         |
+| `--throughput fast` without rows                                | 0.243 (0.23-0.25)        | 26.9     | 1.40x     | -                       | -        | -         |
+| `--throughput fast` (two runs)                                  | 0.222, 0.222 (0.21-0.23) | 24.6     | **1.54x** | 0.337 (0.31-0.38)       | 37.3     | **1.30x** |
+
+Row routing gains 1.03x eager, 1.06x with compiled layers and 1.10x inside the fast profile.
+Eager, the regrouping (a gather of the shared input, a concatenation and a gather of each output, and their backward) spends most of what the skipped GEMMs saved; compiled layers fuse it.
+It adds 0.8 GiB of peak memory (28.2 vs 27.4 GiB) eager and 1.6 GiB in the fast profile (36.5 vs 34.9 GiB), of 141.
+X-dist repeats at seeds 43 and 44 ran 0.418-0.419 s/step eager and 0.369-0.372 compiled.
+
+### Validation
+
+`routed_expert_rows` computes each row with the same weights as the select, so it is exact up to GEMM kernel choice: the GEMMs see fewer rows, and each weight gradient sums the same terms without the other expert's zero rows.
+`tests/test_training_throughput.py` checks it against the select in float64 (outputs, input and parameter gradients to 1e-12) for mixed rows, left padding, no image rows and all image rows, with and without expert gates; the whole model in fp32 and under bf16 autocast, on image and text-only batches; that every parameter of both experts receives a gradient under DDP with `find_unused_parameters=False` (with a control that fails without it); and the compiled layers against eager on CUDA while the row counts change between calls.
+In training, the first three steps' losses are bitwise identical and their gradient norms agree to 1e-7; after that the runs diverge as bf16 runs do.
+
+N-dist with the default levers is deterministic (two main runs were bitwise identical), so its old-vs-old noise comes from two levers-off runs, as in the Validation section above; the same seed and token stream everywhere:
+
+| Comparison (N-dist, 300 steps)                        | Mean abs rel loss diff | Max step diff | 50-step MA diff at 300 | Grad-norm diff after 50 |
+| ----------------------------------------------------- | ---------------------- | ------------- | ---------------------- | ----------------------- |
+| levers off A vs B (noise)                             | 0.102%                 | 0.88%         | 0.020%                 | 4.7%                    |
+| main defaults vs levers off A                         | 0.398%                 | 2.89%         | 0.011%                 | 6.3%                    |
+| `fused_elementwise_kernels=false` vs main             | 0.182%                 | 2.01%         | 0.014%                 | 5.0%                    |
+| `routed_expert_rows` vs main                          | 0.173%                 | 1.80%         | 0.020%                 | 3.8%                    |
+| compiled layers, `routed_expert_rows` vs without      | 0.106%                 | 0.65%         | 0.009%                 | 3.3%                    |
+
+`routed_expert_rows` stays inside the band on the 50-step MA and the grad norm.
+Its per-step mean and max exceed the one levers-off pair (1.7x and 2x), but they match the rounding perturbation of `fused_elementwise_kernels`, a validated default lever, and both are smaller than the distance of the current defaults from levers off; in this warmup regime (loss 11.5 to 2.4, grad norm 240 to 4) any change of rounding grows to this size.
+Because of that per-step excess it is opt-in rather than a default, and comes on only with the fast profile, whose compiled layers change rounding anyway.
+
+Compiled layers had narrowly missed the band in the original single-pair check, so they got a paired-seed check: eager and compiled runs at seeds 42, 43 and 44 (with `routed_expert_rows`, 8k x GA 2), accepted if each seed's compiled-minus-eager 50-step MA at step 300 is within twice the seed-to-seed standard deviation of the eager endpoints.
+
+| Arm    | Eager endpoints (s42 / s43 / s44) | Compiled endpoints        | Paired differences          | 2 x seed std | Result |
+| ------ | --------------------------------- | ------------------------- | --------------------------- | ------------ | ------ |
+| N-dist | 2.4560 / 2.4487 / 2.4374          | 2.4544 / 2.4467 / 2.4374  | -0.0016 / -0.0020 / -0.0001 | 0.0187       | pass   |
+| X-dist | 2.3728 / 2.3687 / 2.3592          | 2.3733 / 2.3677 / 2.3586  | +0.0006 / -0.0010 / -0.0006 | 0.0139       | pass   |
+
+X-dist compiles both `compile_decoder_layers` and `compile_tower_layers`.
+The fast profile's microbatch change is not a rounding change and is not checked against the default line; it is a different training setup, which is why it is for new lines.
 
 ## Not adopted
 

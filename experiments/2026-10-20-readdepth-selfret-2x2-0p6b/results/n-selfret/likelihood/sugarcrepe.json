@@ -1,0 +1,170 @@
+{
+  "task": "sugarcrepe",
+  "primary": "accuracy (positive caption has the higher log-likelihood), per subset",
+  "set": {
+    "dir": "/gpfs/scrubbed/jiawei/benchmarks/sugarcrepe",
+    "manifest_sha256": "d3fd8c37ba409c2bb03be0ca1a40982241c48e861c214c3a41322bab665a521a"
+  },
+  "n_items": 7511,
+  "summary": {
+    "add_att": {
+      "accuracy": {
+        "value": 0.9436416184971098,
+        "ci95": [
+          0.9263005780346821,
+          0.9595375722543352
+        ],
+        "n": 692
+      },
+      "accuracy_debiased": {
+        "value": 0.3786127167630058,
+        "ci95": [
+          0.342485549132948,
+          0.4147398843930636
+        ],
+        "n": 692
+      }
+    },
+    "add_obj": {
+      "accuracy": {
+        "value": 0.9316197866149369,
+        "ci95": [
+          0.9204655674102813,
+          0.9422890397672163
+        ],
+        "n": 2062
+      },
+      "accuracy_debiased": {
+        "value": 0.18186226964112512,
+        "ci95": [
+          0.16537342386032977,
+          0.1988360814742968
+        ],
+        "n": 2062
+      }
+    },
+    "replace_att": {
+      "accuracy": {
+        "value": 0.6751269035532995,
+        "ci95": [
+          0.6434010152284264,
+          0.7081218274111675
+        ],
+        "n": 788
+      },
+      "accuracy_debiased": {
+        "value": 0.6078680203045685,
+        "ci95": [
+          0.5736040609137056,
+          0.6421319796954315
+        ],
+        "n": 788
+      }
+    },
+    "replace_obj": {
+      "accuracy": {
+        "value": 0.572639225181598,
+        "ci95": [
+          0.5490314769975787,
+          0.5962469733656174
+        ],
+        "n": 1652
+      },
+      "accuracy_debiased": {
+        "value": 0.5211864406779662,
+        "ci95": [
+          0.49697336561743344,
+          0.5453995157384988
+        ],
+        "n": 1652
+      }
+    },
+    "replace_rel": {
+      "accuracy": {
+        "value": 0.6934566145092461,
+        "ci95": [
+          0.6692745376955903,
+          0.7176386913229018
+        ],
+        "n": 1406
+      },
+      "accuracy_debiased": {
+        "value": 0.5405405405405406,
+        "ci95": [
+          0.5149359886201992,
+          0.566145092460882
+        ],
+        "n": 1406
+      }
+    },
+    "swap_att": {
+      "accuracy": {
+        "value": 0.7492492492492493,
+        "ci95": [
+          0.7162162162162162,
+          0.7822822822822822
+        ],
+        "n": 666
+      },
+      "accuracy_debiased": {
+        "value": 0.6291291291291291,
+        "ci95": [
+          0.5915915915915916,
+          0.6637012012012007
+        ],
+        "n": 666
+      }
+    },
+    "swap_obj": {
+      "accuracy": {
+        "value": 0.673469387755102,
+        "ci95": [
+          0.6122448979591837,
+          0.7306122448979592
+        ],
+        "n": 245
+      },
+      "accuracy_debiased": {
+        "value": 0.5428571428571428,
+        "ci95": [
+          0.4775510204081633,
+          0.6040816326530613
+        ],
+        "n": 245
+      }
+    },
+    "all": {
+      "accuracy": {
+        "value": 0.7576887232059646,
+        "ci95": [
+          0.7478365064571961,
+          0.7671448542138196
+        ],
+        "n": 7511
+      },
+      "accuracy_debiased": {
+        "value": 0.4378910930635069,
+        "ci95": [
+          0.4267041672214086,
+          0.4490746904540008
+        ],
+        "n": 7511
+      }
+    },
+    "mean_of_subsets": 0.7484575407657915
+  },
+  "scorer": {
+    "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-selfret/0.6b/s42/cosine/checkpoint-22667",
+    "config_sha256": "7ee66d257f0ee04c7efce6ed39979039b7e79bdbbfa341bed5caa2b8cdb243dc",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.748072624206543,
+      "scorer_mean_nll": 4.725735982259114
+    }
+  },
+  "limit": 0,
+  "seconds": 684.0
+}

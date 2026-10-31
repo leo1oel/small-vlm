@@ -1,0 +1,37 @@
+{
+  "benchmark": "CAPEval",
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-selfret/0.6b/s42/cosine/checkpoint-22667",
+  "checklist_jsonl": "/gpfs/scrubbed/jiawei/benchmarks/CAPEval/data/checklist.jsonl",
+  "images_dir": "/gpfs/scrubbed/jiawei/benchmarks/CAPEval/data/image",
+  "num_images": 300,
+  "disabled_reader_layers": [],
+  "conversation_mode": "plain",
+  "plain_caption_terminal": "eos",
+  "requested_query": "Analyze the image in a comprehensive and detailed manner.",
+  "effective_query": "",
+  "plain_template_drops_query_text": true,
+  "decoding": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_new_tokens": 2048,
+    "stop_strings": null,
+    "plain_terminal_separator_postprocess": false
+  },
+  "caption_words": {
+    "mean": 590.9266666666666,
+    "min": 136,
+    "max": 1885
+  },
+  "model_info": {
+    "image_token_index": -200,
+    "image_start_token": "<im_start>",
+    "image_end_token": "<im_end>",
+    "image_token": "<image>",
+    "use_start_end_tokens": false,
+    "audio_token": "<audio>",
+    "audio_token_index": -201,
+    "conversation_version": "plain",
+    "encoder_free": true,
+    "has_audio": false
+  }
+}

@@ -77,6 +77,7 @@ COUNT_COMPONENTS = (
     "self_retention_amplitude_count",
     "self_retention_direction_count",
     "self_retention_valid_images",
+    "route_image_rows",
     "reverse_valid_samples",
     "visual_effect_valid_tokens",
     "final_token_valid_tokens",
@@ -164,6 +165,9 @@ def reduce_counted_components(
                 count = retention_direction_count
             elif key in ("self_retention_amplitude_sum", "self_retention_direction_sum"):
                 count = reduced.get(key.removesuffix("_sum") + "_count")
+            elif key.startswith("route_"):
+                # Router keep counts and gate sums per image row (Arm R).
+                count = reduced.get("route_image_rows")
             elif key.startswith("distill_"):
                 if key in (
                     "distill_sum",
@@ -230,6 +234,53 @@ def reduce_counted_components(
     if "self_retention_direction" in output:
         output["self_retention_token_cosine"] = 1.0 - output["self_retention_direction"]
     return output
+
+
+class RouteBlindError(RuntimeError):
+    """A routed run keeps no image row at any layer: the model is text-only."""
+
+
+class RouteBlindAlarm:
+    """Stop a routed run (Arm R) once its router keeps no image row anywhere.
+
+    SMA-58's routed run logged keep 0 at all 28 layers from step 12,000 to the
+    end without anything stopping it. From ``start_step`` (where the router
+    penalty starts) every logged step with ``route_keep_lNN`` 0 at every layer
+    extends a streak, which a kept row resets; at ``patience`` logged steps the
+    alarm raises. Logs carry the streak as ``route_blind_logs``.
+    """
+
+    def __init__(self, patience: int, start_step: int) -> None:
+        self.patience = int(patience)
+        self.start_step = int(start_step)
+        self.streak = 0
+
+    def update(self, logs: dict[str, float], step: int) -> None:
+        keep = [value for key, value in logs.items() if key.startswith("route_keep_l")]
+        if self.patience <= 0 or not keep or step < self.start_step:
+            return
+        self.streak = self.streak + 1 if max(keep) <= 0.0 else 0
+        logs["route_blind_logs"] = float(self.streak)
+
+    def check(self, step: int) -> None:
+        if self.patience > 0 and self.streak >= self.patience:
+            raise RouteBlindError(
+                f"image router blind at step {step}: no image row kept at any layer for "
+                f"{self.streak} consecutive logged steps (model.image_depth_router."
+                f"blind_alarm_logs={self.patience}); stopping the run"
+            )
+
+
+def route_blind_alarm(config: Any) -> RouteBlindAlarm | None:
+    """The alarm a routed model's run config asks for, or None."""
+    if not bool(getattr(config, "image_depth_router", False)):
+        return None
+    patience = int(getattr(config, "image_depth_router_blind_alarm_logs", 0) or 0)
+    if patience <= 0:
+        return None
+    steps = int(getattr(config, "image_depth_router_schedule_steps", 0) or 0)
+    start = float(getattr(config, "image_depth_router_penalty_start", 0.0) or 0.0)
+    return RouteBlindAlarm(patience, math.ceil(start * steps))
 
 
 def _energon_state_path(checkpoint_dir: str, process_index: int) -> str:
@@ -554,6 +605,9 @@ class VLMTrainer(Trainer):
         self._pending_rotation_dir: str | None = None
         # Checkpoint saved this step, marked complete after every rank's on_save.
         self._saved_checkpoint_dir: str | None = None
+        self._route_blind_alarm = route_blind_alarm(
+            self.accelerator.unwrap_model(self.model).config
+        )
 
     @override
     def _save_checkpoint(self, model: torch.nn.Module, trial: Any) -> None:
@@ -748,6 +802,8 @@ class VLMTrainer(Trainer):
                 for key, value in reduced.items():
                     logs[key] = float(value)
                 self._component_accumulator = {}
+                if self._route_blind_alarm is not None:
+                    self._route_blind_alarm.update(logs, int(self.state.global_step))
             mixer = getattr(getattr(unwrapped, "model", None), "read_depth_mixer", None)
             if mixer is not None:
                 # Parameters are replicated, so every rank logs the same values.
@@ -764,6 +820,13 @@ class VLMTrainer(Trainer):
                         (self.state.total_flos - flos0) / (now - t0) / self.args.world_size / 1e12
                     )
         super().log(logs, start_time)
+        if self._route_blind_alarm is not None:
+            # After the record is written, so the log shows the streak that stopped it.
+            try:
+                self._route_blind_alarm.check(int(self.state.global_step))
+            except RouteBlindError as exc:
+                log.error(str(exc))
+                raise
 
     @override
     def get_train_dataloader(self):

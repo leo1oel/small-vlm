@@ -192,6 +192,173 @@ def test_routed_expert_select_is_exact(autocast_activations, single_thread):
         torch.testing.assert_close(select_grads[name], grad, rtol=0, atol=0, msg=name)
 
 
+def text_only_batch():
+    ids = torch.tensor([[0, 0, 10, 11, 4, 20, 21, 63], [12, 13, 14, 15, 16, 17, 18, 63]])
+    return dict(
+        input_ids=ids,
+        labels=ids.masked_fill(ids.le(0), -100),
+        attention_mask=ids.ne(0).long(),
+        use_cache=False,
+    )
+
+
+def max_scaled_diff(actual, expected):
+    return ((actual - expected).abs().max() / expected.abs().max().clamp_min(1e-6)).item()
+
+
+@pytest.mark.parametrize("autocast_activations", [False, True])
+def test_routed_expert_rows_match_select(autocast_activations, single_thread):
+    select = control_arm_model()
+    rows = copy.deepcopy(select)
+    flags = {"autocast_activations": autocast_activations, "routed_expert_select": True}
+    configure_training_throughput(select, throughput_args(**flags))
+    applied = configure_training_throughput(
+        rows, throughput_args(routed_expert_rows=True, **flags)
+    )["applied"]
+    assert applied["routed_expert_rows"] == 8  # q/k/v/o on both layers
+    # Per row the values match up to GEMM blocking; bf16 autocast rounds the
+    # differently ordered weight-gradient sums to bf16.
+    tolerance = 2e-2 if autocast_activations else 1e-5
+    for inputs in (batch(), text_only_batch()):
+        select_loss, select_grads = loss_and_grads(select, inputs, autocast_activations)
+        rows_loss, rows_grads = loss_and_grads(rows, inputs, autocast_activations)
+        q_proj = rows.model.layers[0].self_attn.q_proj
+        assert q_proj._visual_row_route[0] is q_proj._visual_mask  # the row route ran
+        torch.testing.assert_close(rows_loss, select_loss, rtol=tolerance, atol=tolerance)
+        # Text-only batches still give the visual siblings a (zero) gradient.
+        assert rows_grads.keys() == select_grads.keys()
+        for name, grad in select_grads.items():
+            assert max_scaled_diff(rows_grads[name], grad) <= tolerance, name
+
+
+def test_routed_expert_rows_off_leaves_the_select_path_untouched(single_thread):
+    reference = control_arm_model()
+    default = copy.deepcopy(reference)
+    flags = {"autocast_activations": True, "routed_expert_select": True}
+    configure_training_throughput(reference, throughput_args(**flags))
+    record = configure_training_throughput(
+        default, throughput_args(routed_expert_rows=False, **flags)
+    )
+    assert "routed_expert_rows" not in record["applied"]
+    for inputs in (batch(), text_only_batch()):
+        reference_loss, reference_grads = loss_and_grads(reference, inputs)
+        default_loss, default_grads = loss_and_grads(default, inputs)
+        torch.testing.assert_close(default_loss, reference_loss, rtol=0, atol=0)
+        for name, grad in reference_grads.items():
+            torch.testing.assert_close(default_grads[name], grad, rtol=0, atol=0, msg=name)
+    for module in default.modules():
+        assert not getattr(module, "_route_by_rows", False)
+        assert getattr(module, "_visual_row_route", None) is None
+
+
+def routed_linear(gate):
+    from vlm.models.modeling_vlm import _install_routed_sibling
+
+    torch.manual_seed(3)
+    linear = torch.nn.Linear(6, 5).double()
+    config = SimpleNamespace(visual_expert_gate=gate, hidden_size=6)
+    _install_routed_sibling(linear, "proj_visual", copy.deepcopy(linear), config)
+    with torch.no_grad():
+        for name, parameter in linear.named_parameters():
+            if "visual" in name or "gate" in name:
+                parameter.copy_(torch.randn_like(parameter))
+    return linear.double()
+
+
+ROUTING_MASKS = {
+    "mixed": [[0, 0, 1, 1, 1, 0, 0], [1, 1, 1, 1, 0, 0, 0]],
+    "left_padding": [[0, 0, 0, 1, 1, 0, 0], [0, 1, 1, 0, 1, 0, 1]],
+    "no_image_rows": [[0] * 7, [0] * 7],
+    "all_image_rows": [[1] * 7, [1] * 7],
+}
+
+
+def routed_mask(rows):
+    return torch.tensor(rows, dtype=torch.float64)[..., None]
+
+
+@pytest.mark.parametrize("gate", [False, True])
+@pytest.mark.parametrize("rows", list(ROUTING_MASKS))
+def test_row_routed_projection_matches_select_per_row(rows, gate):
+    from vlm.models.modeling_vlm import visual_row_route
+
+    mask = routed_mask(ROUTING_MASKS[rows])
+    select = routed_linear(gate)
+    select._route_by_select = True
+    routed = copy.deepcopy(select)
+    select._visual_mask = routed._visual_mask = mask
+    routed._visual_row_route = visual_row_route(mask)
+    torch.manual_seed(4)
+    x = torch.randn(2, 7, 6, dtype=torch.float64)
+    weights = torch.randn(2, 7, 5, dtype=torch.float64)
+    results = []
+    for module in (select, routed):
+        inputs = x.clone().requires_grad_()
+        out = module(inputs)
+        (out * weights).sum().backward()
+        grads = {n: p.grad for n, p in module.named_parameters()}
+        results.append((out.detach(), inputs.grad, grads))
+    (select_out, select_dx, select_grads), (rows_out, rows_dx, rows_grads) = results
+    assert rows_out.dtype == select_out.dtype and rows_out.shape == select_out.shape
+    torch.testing.assert_close(rows_out, select_out, rtol=1e-12, atol=1e-12)
+    torch.testing.assert_close(rows_dx, select_dx, rtol=1e-12, atol=1e-12)
+    for name, grad in select_grads.items():
+        # Every parameter of both experts takes part, even with no rows of its own.
+        assert rows_grads[name] is not None, name
+        torch.testing.assert_close(rows_grads[name], grad, rtol=1e-12, atol=1e-12, msg=name)
+    if rows in ("no_image_rows", "all_image_rows"):
+        idle = "visual" if rows == "no_image_rows" else "text"
+        for name, grad in rows_grads.items():
+            if ("visual" in name) == (idle == "visual"):
+                assert not grad.any(), name
+
+
+def test_row_route_falls_back_for_a_mask_it_was_not_built_for():
+    from vlm.models.modeling_vlm import visual_row_route
+
+    module = routed_linear(False)
+    module._route_by_select = True
+    stale = routed_mask(ROUTING_MASKS["mixed"])
+    module._visual_row_route = visual_row_route(stale)
+    module._visual_mask = routed_mask(ROUTING_MASKS["left_padding"])
+    reference = copy.deepcopy(module)
+    reference._visual_row_route = None
+    x = torch.randn(2, 7, 6, dtype=torch.float64)
+    assert torch.equal(module(x), reference(x))
+
+
+def test_row_routed_experts_keep_every_parameter_in_the_ddp_graph(tmp_path):
+    """find_unused_parameters=False fails on the next step once any parameter
+    misses its gradient; text-only and image-only microbatches must not."""
+    import torch.distributed as dist
+    from torch.nn.parallel import DistributedDataParallel
+
+    from vlm.models.modeling_vlm import visual_row_route
+
+    assert not dist.is_initialized()
+    dist.init_process_group("gloo", init_method=f"file://{tmp_path}/store", rank=0, world_size=1)
+    try:
+        x = torch.randn(2, 7, 6, dtype=torch.float64)
+
+        def steps(module, masks):
+            ddp = DistributedDataParallel(module, find_unused_parameters=False)
+            for rows in masks:
+                mask = None if rows is None else routed_mask(ROUTING_MASKS[rows])
+                module._visual_mask = mask
+                module._visual_row_route = None if mask is None else visual_row_route(mask)
+                ddp(x).sum().backward()
+
+        module = routed_linear(True)
+        module._route_by_rows = True
+        steps(module, ["no_image_rows", "all_image_rows", "mixed", "no_image_rows"])
+        # Control: the text-only path (no mask) leaves the visual sibling unused,
+        # which this DDP setup rejects.
+        with pytest.raises(RuntimeError, match="reduction"):
+            steps(routed_linear(True), [None, None])
+    finally:
+        dist.destroy_process_group()
+
+
 def test_autocast_rms_norm_matches_stock_for_matching_dtypes_and_covers_routed_norms():
     from transformers.models.qwen3.modeling_qwen3 import Qwen3RMSNorm
 
@@ -234,6 +401,8 @@ def test_trainer_config_defaults_on_validated_levers_and_reach_training_argument
     assert all(getattr(config, flag) for flag in validated)
     assert config.fused_linear_ce_chunk_size == 4096
     assert not config.compile_decoder_layers
+    # Opt-in: default runs keep their numerics; the fast campaign profile turns it on.
+    assert not config.routed_expert_rows
     args = get_training_args(config)
     assert args.throughput_levers and all(getattr(args, flag) for flag in validated)
     assert args.fused_linear_ce_chunk_size == 4096 and not args.compile_decoder_layers
@@ -251,6 +420,7 @@ def test_master_switch_off_leaves_the_model_untouched_and_bit_identical(single_t
     every_lever = dict(
         autocast_activations=True,
         routed_expert_select=True,
+        routed_expert_rows=True,
         flex_attention=True,
         fused_linear_ce_chunk_size=8,
         fused_elementwise_kernels=True,
@@ -268,6 +438,7 @@ def test_master_switch_off_leaves_the_model_untouched_and_bit_identical(single_t
     for module in legacy.modules():
         assert "forward" not in vars(module) or getattr(module, "_visual_expert_installed", False)
         assert not getattr(module, "_route_by_select", False)
+        assert not getattr(module, "_route_by_rows", False)
     inputs = batch()
     reference_loss, reference_grads = loss_and_grads(reference, inputs)
     legacy_loss, legacy_grads = loss_and_grads(legacy, inputs)
@@ -742,6 +913,55 @@ def compiled_tower_layers_match_eager_on_cuda():
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="compiled kernels need CUDA")
 def test_compiled_tower_layers_match_eager_on_cuda():
     run_in_clean_interpreter("compiled_tower_layers_match_eager_on_cuda")
+
+
+def compiled_routed_expert_rows_match_eager_on_cuda():
+    eager = control_arm_model(head_dim=16).cuda()
+    compiled = copy.deepcopy(eager)
+    flags = dict(routed_expert_select=True, routed_expert_rows=True)
+    configure_training_throughput(eager, throughput_args(**flags))
+    record = configure_training_throughput(
+        compiled, throughput_args(**flags, compile_decoder_layers=True)
+    )
+    assert record["applied"]["routed_expert_rows"] == 8
+
+    def on_cuda(inputs):
+        return {
+            k: [v.cuda() for v in value]
+            if isinstance(value, list)
+            else value.cuda()
+            if isinstance(value, torch.Tensor)
+            else value
+            for k, value in inputs.items()
+        }
+
+    def run(model, inputs):
+        # fp32, as in compiled_tower_layers_match_eager_on_cuda.
+        model.zero_grad(set_to_none=True)
+        loss = model(**inputs).loss
+        loss.backward()
+        return loss.detach(), {n: p.grad for n, p in model.named_parameters() if p.grad is not None}
+
+    cudnn = torch.backends.cuda.cudnn_sdp_enabled()
+    torch.backends.cuda.enable_cudnn_sdp(False)
+    try:
+        # Mixed, then text-only (no visual rows), then mixed again: the row
+        # counts change between calls and the compiled layers follow them.
+        for inputs in (batch(), text_only_batch(), batch()):
+            inputs = on_cuda(inputs)
+            eager_loss, eager_grads = run(eager, inputs)
+            compiled_loss, compiled_grads = run(compiled, inputs)
+            torch.testing.assert_close(compiled_loss, eager_loss, rtol=1e-5, atol=1e-5)
+            assert compiled_grads.keys() == eager_grads.keys()
+            for name, grad in eager_grads.items():
+                assert max_scaled_diff(compiled_grads[name], grad) < 1e-4, name
+    finally:
+        torch.backends.cuda.enable_cudnn_sdp(cudnn)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="compiled kernels need CUDA")
+def test_compiled_routed_expert_rows_match_eager_on_cuda():
+    run_in_clean_interpreter("compiled_routed_expert_rows_match_eager_on_cuda")
 
 
 @pytest.mark.parametrize("suffix_padded", [True, False])

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from caption_output_provenance import bind_caption_output
+from eval_workers import ItemPool, default_workers
 from PIL import Image
 
 from vlm.inference.eval import generate_response, load_model, resolve_conv_mode
@@ -25,6 +26,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=default_workers(),
+        help="processes sharing the GPU, one model each (default $VLM_EVAL_WORKERS or 1); "
+        "every caption is still generated alone, so the text does not depend on it",
+    )
     parser.add_argument(
         "--disable-reader-layers",
         default="",
@@ -55,10 +63,80 @@ def load_filenames(path: Path) -> list[str]:
     return filenames
 
 
+def setup_captioner(checkpoint: Path, disabled: tuple[int, ...]) -> dict[str, Any]:
+    """One process's model, with the diagnostic reader-layer ablation hooks installed."""
+    model, processor, model_info = load_model(str(checkpoint), bf16=True)
+    conv_mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
+    plain_caption_terminal = str(getattr(model.config, "plain_caption_terminal", "newline"))
+    if conv_mode == "plain" and plain_caption_terminal not in ("eos", "newline"):
+        raise ValueError(
+            "checkpoint plain_caption_terminal must be 'eos' or 'newline', "
+            f"got {plain_caption_terminal!r}"
+        )
+    if disabled:
+        from caption_conditional_reader_causal_audit import reader_modules
+
+        modules = reader_modules(model)
+        if max(disabled) > len(modules):
+            raise ValueError("disabled reader layer exceeds model depth")
+        for layer in disabled:
+            modules[layer - 1].register_forward_hook(lambda _module, _args, output: output * 0.0)
+    return {
+        "model": model,
+        "processor": processor,
+        "model_info": model_info,
+        "conv_mode": conv_mode,
+        "plain_caption_terminal": plain_caption_terminal,
+        # All current caption checkpoints use the plain template, which discards
+        # human query text. Preserve that native image-only inference protocol.
+        "query": "" if conv_mode == "plain" else DEFAULT_QUERY,
+    }
+
+
+def captioner_info(state: dict[str, Any], _item: None) -> tuple[str, str, str, dict[str, Any]]:
+    return state["conv_mode"], state["plain_caption_terminal"], state["query"], state["model_info"]
+
+
+def caption_image(state: dict[str, Any], item: tuple[Path, int]) -> str:
+    """One image's greedy caption, post-processed as the plain template requires."""
+    path, max_new_tokens = item
+    conv_mode = state["conv_mode"]
+    legacy_plain_terminal = conv_mode == "plain" and state["plain_caption_terminal"] == "newline"
+    with Image.open(path) as source:
+        image = source.convert("RGB")
+    caption = generate_response(
+        state["model"],
+        state["processor"],
+        state["query"],
+        images=image,
+        conv_mode=conv_mode,
+        temperature=0.0,
+        do_sample=False,
+        max_new_tokens=max_new_tokens,
+        # The recap targets contain internal paragraph newlines. The
+        # legacy plain-template default stops at the first newline,
+        # which would silently score only the first generated paragraph.
+        # EOS-trained checkpoints instead use their natural terminal.
+        stop_strings=[] if legacy_plain_terminal else None,
+    ).strip()
+    if legacy_plain_terminal:
+        # Internal recap paragraphs use double newlines, while training
+        # appends one terminal newline as the plain-template separator.
+        # Generation has no distinct EOS after that separator, so it can
+        # continue out of distribution. Keep content through the first
+        # standalone newline and discard that unconstrained continuation.
+        caption = re.split(r"(?<!\n)\n(?!\n)", caption, maxsplit=1)[0].strip()
+    if not caption:
+        raise ValueError(f"checkpoint generated an empty caption for {path.name}")
+    return caption
+
+
 def main() -> None:
     args = parse_args()
-    if args.max_new_tokens < 1 or args.limit < 0:
-        raise ValueError("max-new-tokens must be positive and limit must be non-negative")
+    if args.max_new_tokens < 1 or args.limit < 0 or args.workers < 1:
+        raise ValueError(
+            "max-new-tokens and workers must be positive and limit must be non-negative"
+        )
     filenames = load_filenames(args.checklist_jsonl)
     if args.limit:
         filenames = filenames[: args.limit]
@@ -98,69 +176,20 @@ def main() -> None:
         if not all(isinstance(value, str) and value.strip() for value in captions.values()):
             raise ValueError("existing output contains an empty or non-string caption")
 
-    model, processor, model_info = load_model(str(args.checkpoint), bf16=True)
-    conv_mode = resolve_conv_mode(model.config, pretrained=str(args.checkpoint))
-    plain_caption_terminal = str(getattr(model.config, "plain_caption_terminal", "newline"))
-    if conv_mode == "plain" and plain_caption_terminal not in ("eos", "newline"):
-        raise ValueError(
-            "checkpoint plain_caption_terminal must be 'eos' or 'newline', "
-            f"got {plain_caption_terminal!r}"
-        )
-    legacy_plain_terminal = conv_mode == "plain" and plain_caption_terminal == "newline"
-    # All current caption checkpoints use the plain template, which discards
-    # human query text. Preserve that native image-only inference protocol.
-    query = "" if conv_mode == "plain" else DEFAULT_QUERY
-
-    handles = []
-    if disabled:
-        from caption_conditional_reader_causal_audit import reader_modules
-
-        modules = reader_modules(model)
-        if max(disabled) > len(modules):
-            raise ValueError("disabled reader layer exceeds model depth")
-        for layer in disabled:
-            handles.append(
-                modules[layer - 1].register_forward_hook(
-                    lambda _module, _args, output: output * 0.0
-                )
-            )
-    try:
-        for index, filename in enumerate(filenames, start=1):
-            if filename in captions:
-                continue
-            with Image.open(args.images_dir / filename) as source:
-                image = source.convert("RGB")
-            caption = generate_response(
-                model,
-                processor,
-                query,
-                images=image,
-                conv_mode=conv_mode,
-                temperature=0.0,
-                do_sample=False,
-                max_new_tokens=args.max_new_tokens,
-                # The recap targets contain internal paragraph newlines. The
-                # legacy plain-template default stops at the first newline,
-                # which would silently score only the first generated paragraph.
-                # EOS-trained checkpoints instead use their natural terminal.
-                stop_strings=[] if legacy_plain_terminal else None,
-            ).strip()
-            if legacy_plain_terminal:
-                # Internal recap paragraphs use double newlines, while training
-                # appends one terminal newline as the plain-template separator.
-                # Generation has no distinct EOS after that separator, so it can
-                # continue out of distribution. Keep content through the first
-                # standalone newline and discard that unconstrained continuation.
-                caption = re.split(r"(?<!\n)\n(?!\n)", caption, maxsplit=1)[0].strip()
-            if not caption:
-                raise ValueError(f"checkpoint generated an empty caption for {filename}")
-            captions[filename] = caption
+    pending = [name for name in filenames if name not in captions]
+    with ItemPool(setup_captioner, (args.checkpoint, tuple(disabled)), args.workers) as pool:
+        ((_, info),) = pool.map(captioner_info, [None])
+        conv_mode, plain_caption_terminal, query, model_info = info
+        legacy_plain_terminal = conv_mode == "plain" and plain_caption_terminal == "newline"
+        try:
+            work = [(args.images_dir / name, args.max_new_tokens) for name in pending]
+            for name, (_, caption) in zip(pending, pool.map(caption_image, work), strict=True):
+                captions[name] = caption
+                write_json(args.output, captions)
+                index = filenames.index(name) + 1
+                print(f"[{index}/{len(filenames)}] {name}: {caption[:160]}", flush=True)
+        finally:
             write_json(args.output, captions)
-            print(f"[{index}/{len(filenames)}] {filename}: {caption[:160]}", flush=True)
-    finally:
-        for handle in handles:
-            handle.remove()
-        write_json(args.output, captions)
 
     if set(captions) != set(filenames):
         raise RuntimeError(f"generated {len(captions)} of {len(filenames)} CAPEval captions")

@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-19T06:34:52.726225+00:00",
+  "attempts": [
+    {
+      "step": "local worktree creation",
+      "commands": [
+        "git worktree add --track ../pr-72 origin/exp/sma-55-2026-10-18-p1a-prior-retention-probe",
+        "git worktree add --track ../pr-73 origin/exp/sma-23-2026-10-14-p1b-e11-factorial-1p7b"
+      ],
+      "error": "--track can only be used if a new branch is created",
+      "resolution": "Verified both local branches absent, then used explicit -b with exact branch names; passed"
+    },
+    {
+      "step": "remote clone via HTTPS",
+      "error": "could not read Username",
+      "resolution": "Use local approved Git bundle over SSH stdin; no token forwarding"
+    },
+    {
+      "step": "bundle raw SHA positive ref",
+      "error": "Refusing to create empty bundle",
+      "resolution": "Use named approved branch as positive ref; bundle created"
+    }
+  ]
+}

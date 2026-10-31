@@ -1277,6 +1277,66 @@ class ImageSelfRetentionConfig:
 
 
 @dataclass
+class ImageDepthRouterConfig:
+    """Learned per-layer routing of image rows in the LM pass (X-dist, Arm R).
+
+    At every decoder layer a linear sigmoid router scores each image row from its
+    RMS-normalized residual. A row with gate above 0.5 is processed and its layer
+    update scaled by the gate (Mixture-of-Depths); any other row carries its
+    residual unchanged and is removed from that layer's keys and values, so it
+    costs neither compute nor KV cache there. Text rows are never routed. The loss
+    adds ``penalty_weight * mean(gate)`` over image rows and layers, ramped from 0
+    at ``penalty_start`` to full at ``penalty_start + penalty_ramp`` (fractions of
+    the schedule's steps).
+
+    ``gating`` sets how training applies the gate. ``hard`` (SMA-58's router)
+    skips a row with gate at most 0.5 in training as at inference; the caption
+    loss then never sees the cost of a skip, and the routed run collapsed to no
+    kept rows. ``soft`` processes every image row in training, scales its update
+    by the gate and adds ``log(gate)`` to its key's attention logits at that
+    layer. Inference keeps the 0.5 rule, and a kept row takes the same scale and
+    key bias as in training. The sigmoid temperature falls log-linearly from 1 at
+    ``anneal_start`` to ``temperature_end`` at the schedule's end, pushing gates
+    toward 0 or 1 so training approaches the hard rule.
+    """
+
+    enabled: bool = False
+    # Router bias at step 0; sigmoid(3) = 0.95 keeps every row.
+    init_bias: float = 3.0
+    # Price of keeping every image row at every layer, in caption nats per token.
+    penalty_weight: float = 0.03
+    penalty_start: float = 0.03
+    penalty_ramp: float = 0.07
+    # "hard" or "soft"; structural, saved with the checkpoint.
+    gating: str = "hard"
+    # Soft gating's temperature schedule (fractions of the schedule; 1.0 disables).
+    temperature_end: float = 0.05
+    anneal_start: float = 0.5
+    # Stop the run after this many consecutive logged steps with no image row kept
+    # at any layer, counted from penalty_start; 0 disables.
+    blind_alarm_logs: int = 20
+
+
+@dataclass
+class SelfDistillConfig:
+    """Shared-weight two-pass self-distillation of a native model (Arm S).
+
+    Each sample runs the native single pass and a two-pass path with the same
+    weights: the single pass's final image rows (the image-only pass, since the
+    image_encoder mask keeps image rows on their own image) are scaled back to
+    their stem RMS and enter a second pass with the text as plain causal tokens
+    on the text weights, as X-dist's reader reads its tower. Both paths train on
+    caption CE; the single pass also matches the two-pass caption-token
+    distribution with ``kl_weight * KL(two-pass || single)``, the teacher detached.
+    Inference uses the single pass only.
+    """
+
+    enabled: bool = False
+    two_pass_ce_weight: float = 1.0
+    kl_weight: float = 1.0
+
+
+@dataclass
 class GlobalLoraConfig:
     """Ordinary modality-agnostic LoRA on the shared decoder projections.
 
@@ -1388,6 +1448,8 @@ class ModelConfig:
     )
     read_depth_mix: ReadDepthMixConfig = field(default_factory=ReadDepthMixConfig)
     image_self_retention: ImageSelfRetentionConfig = field(default_factory=ImageSelfRetentionConfig)
+    image_depth_router: ImageDepthRouterConfig = field(default_factory=ImageDepthRouterConfig)
+    self_distill: SelfDistillConfig = field(default_factory=SelfDistillConfig)
     global_lora: GlobalLoraConfig = field(default_factory=GlobalLoraConfig)
     # Audio port of the vision LoRA (nepacap F1): routed to the audio soft tokens.
     audio_lora: AudioLoraConfig = field(default_factory=AudioLoraConfig)
@@ -1851,6 +1913,14 @@ class TrainerConfig:
     # Pick routed visual-expert outputs with torch.where instead of the
     # arithmetic text*(1-m)+visual*m blend: identical values, fewer kernels.
     routed_expert_select: bool = True
+    # Run each routed visual-expert projection and FFN of the language model on
+    # its own rows (text rows through the text weights, image rows through the
+    # visual sibling) instead of both experts on every row followed by the
+    # select: the same per-row values up to GEMM kernel choice. On the 0.6B
+    # ARM-E attention arms the skipped half was 29% of the decoder's linear FLOPs.
+    # Opt-in, so existing lines keep their exact numerics; campaign.py
+    # --throughput fast turns it on for new lines (docs/training-throughput.md).
+    routed_expert_rows: bool = False
     # Train cross_modal_mask.mode=image_encoder layers with compiled
     # FlexAttention on a block-sparse mask instead of memory-efficient SDPA on a
     # dense (B, 1, L, L) mask. Same edges; skips fully masked tiles and the
@@ -1877,7 +1947,9 @@ class TrainerConfig:
     # (dynamic shapes), fusing the remaining elementwise work and removing most
     # per-op Python/launch overhead (2.11x vs 1.79x steady-state). Its 300-step
     # loss deviation from the baseline reached 0.084% against a 0.068%
-    # old-vs-old noise ceiling, so it is not on by default.
+    # old-vs-old noise ceiling, so it is not on by default; it later passed a
+    # paired-seed check, and campaign.py --throughput fast turns it on for new
+    # lines (docs/training-throughput.md).
     compile_decoder_layers: bool = False
     # A separate ARM-E image tower (X-none/X-dist) runs only the visual sibling
     # of each routed attention projection: every valid tower row is an image

@@ -87,6 +87,7 @@ Only the projection weights split per token, so RoPE, `q_norm` / `k_norm`, masks
 
 All experts share one mechanism: `_install_routed_sibling` attaches the sibling and overrides the sublayer's `forward` with `_routed_expert_forward` (`text * (1 - mask) + visual * mask`), and `_set_visual_mask` stashes the image-plus-query mask on every routed sublayer.
 With `trainer.routed_expert_select` the blend becomes `torch.where(mask, visual, text)`, exact only because every routing mask is {0, 1}; a fractional mask would need the arithmetic blend back.
+With `trainer.routed_expert_rows` the language model's routed projections and FFNs run each expert only on its own rows, using the row permutation `_set_visual_mask` stores beside the mask (`_visual_row_route`); it applies only while the stashed mask is the very tensor the route was built from, so code that stashes a mask directly (as several schedules do with `_visual_mask = ...`) silently gets the select path, and a new mask path that should be fast must go through `_set_visual_mask`.
 `init_visual_experts_from_text` copies the text weights into each sibling on a fresh build.
 The optional per-expert sigmoid gate (`visual_expert.gate`) is initialized near identity by `init_visual_expert_gates` (zero weight, bias 4, so about 1.8% attenuation from step 0, not an exact no-op).
 `init_visual_experts_from_text` must exclude `expert_gate*` keys, since the gateless sibling has no such keys and `load_state_dict` would raise.
@@ -185,6 +186,26 @@ The image-only pass equals native's image rows only when the caption pass applie
 The depth logits are their own optimizer group (`read_depth_mixer`, own LR from `model.read_depth_mix.lr`, no decay), and `VLMTrainer` writes the weights to `read_depth_weights.json` in every checkpoint.
 `model.image_self_retention` snapshots the image path's parameters in `train.py` after the model is built and before the trainer loads resumed weights, as a plain attribute that is absent from the state dict and the optimizer; the snapshot moves to the live parameters' device on first use, because the trainer moves only registered parameters.
 Pinned by `tests/test_read_depth_self_retention.py`.
+
+## Routed X-dist and shared-weight self-distillation (Arm R and Arm S)
+
+`model.image_depth_router` (Arm R) hooks every decoder layer of a plain causal reader (X-dist's LM: no visual experts, `cross_modal_mask.mode=none`, plain `sdpa`).
+`forward` names the image rows (`ImageDepthRouter.begin`), the pre-hook scores them and ANDs the routed-out image keys out of that layer's attention mask (rebuilding the causal mask when SDPA elided it, and keeping each skipped row's own diagonal so no query row is empty), and the output hook gives kept rows `input + gate * update` and skipped rows their input.
+With `gating: hard` (SMA-58's router, the default) the keep decision is `gate > 0.5` in training and at inference alike; only kept rows get a caption gradient on their gate, and the penalty `penalty_weight * mean(gate)` reads the gates the forward kept.
+That router collapsed to no kept row at any layer: a skipped row has no caption gradient, so the penalty is the only force on it (diagnosis in the SMA-58 thread).
+With `gating: soft` (`exp-campaign-x-route-soft`), training processes every image row: its update is scaled by its gate and `log(gate)` (a `logsigmoid` of the logit, so it stays finite) is added to its key's logits, which turns the mask into a float bias with a gradient; the FlexAttention lever then falls back to SDPA for these layers.
+At inference (`router.training` false) the 0.5 rule drops rows, and a kept row takes the same scale and key bias as in training; cached decode keeps both the key mask and the key bias.
+The sigmoid temperature is a saved buffer that only training forwards set (`image_router_temperature`: 1 until `anneal_start`, log-linear to `temperature_end`), so a checkpoint scores with the temperature it trained at; the 0.5 threshold is temperature-invariant.
+`VLMTrainer` stops a routed run (`RouteBlindError`) after `blind_alarm_logs` consecutive logged steps with keep 0 at every layer from `penalty_start` on, and logs the streak as `route_blind_logs`.
+Generation stashes the prompt's image rows (`_image_router_gen_rows`), the prefill keeps each layer's key mask, and cached decode steps extend it with visible text keys, so the KV cache never exposes a routed-out row; `generate` clears the router at the end.
+Training masks rows rather than gathering them, so it saves no compute or memory; the prefill FLOPs and image KV come from the recorded keep fractions (`ImageDepthRouter.summary`, written by `paper_heldout_score.py`).
+`run_prepared_backbone` names the rows too, so every scorer built on it routes like `forward`.
+
+`model.self_distill` (Arm S) adds a second pass to the chunked training loss of an N-dist model and no parameters.
+Under the `image_encoder` mask the single pass's image rows never see the text, so its final-norm image rows are the image-only pass; `self_distill_two_pass_embeds` rescales them to their stem RMS and splices them in, and `plain_reader_pass` clears the per-layer cross-modal masks, the visual-expert routing mask and the mixed MRoPE positions, so the second pass is a plain causal pass on the text weights over the base mask.
+Both passes train on caption CE; the KL teacher is the second pass detached, so the KL reaches only the single pass, while the second pass's CE reaches the image stream through the spliced rows.
+Inference and generation run the single pass; `model.config.self_distill_eval_path = "two_pass"` (an eval-time attribute, never saved) makes `forward` and `run_prepared_backbone` score the two-pass path instead (`paper_heldout_score.py --self-distill-path two_pass`).
+Pinned by `tests/test_route_selfdistill.py`.
 
 ## Self-describing checkpoint fields
 

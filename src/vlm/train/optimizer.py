@@ -90,6 +90,10 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         # Read-depth logits move O(1) logit units; at the LM LR Adam could move
         # them by under half a unit over a whole run (SMA-56).
         "read_depth_mixer": "read_depth_mixer",
+        # The image-row router's linear weight moves every row's logit at the LM
+        # LR fast enough (Adam steps each of its 1,024 inputs at once), so it
+        # needs no LR of its own (Arm R).
+        "image_depth_router": "model",
         "cross_modal_logit": "cross_modal_logit",
         "edge_read_adapter": "model",
         "separate_image_reader": "model",

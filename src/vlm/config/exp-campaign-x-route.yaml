@@ -1,0 +1,15 @@
+defaults:
+  - exp-campaign-x-dist
+  - _self_
+
+# Arm R, routed X-dist: X-dist with a learned per-layer router on image rows in the
+# LM pass (Mixture-of-Depths). A kept row's layer update is scaled by its gate; a
+# skipped row keeps its residual and leaves that layer's keys and values. The loss
+# adds 0.03 * mean(gate), ramped in from 3% to 10% of the schedule; the learned keep
+# fraction per layer measures how much LM-pass depth the image rows need.
+model:
+  image_depth_router:
+    enabled: true
+
+trainer:
+  run_name: campaign-x-route

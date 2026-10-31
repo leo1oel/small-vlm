@@ -16,7 +16,8 @@ Conditions
   shuffled      another sample's image, resized to this image's size
 
 Writes one JSON line per sample with per-condition NLL sums and the shared
-target-token count.
+target-token count. --workers runs that many scorer processes on the GPU
+(eval_workers.ItemPool); each sample is still scored alone and written in order.
 """
 
 from __future__ import annotations
@@ -25,9 +26,11 @@ import argparse
 import json
 import time
 from pathlib import Path
+from typing import Any
 
 import torch
 import torch.nn.functional as F
+from eval_workers import ItemPool, default_workers
 from PIL import Image
 
 from vlm.data.dataset import preprocess
@@ -56,6 +59,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--max-caption-tokens", type=int, default=0)
     parser.add_argument("--bf16", action="store_true")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=default_workers(),
+        help="scorer processes sharing the GPU (default $VLM_EVAL_WORKERS or 1)",
+    )
     return parser.parse_args()
 
 
@@ -100,15 +109,13 @@ def score(model, ids: list[int], media: dict | None, image_token_index: int) -> 
     return nll, first
 
 
-def main() -> None:
-    args = parse_args()
-    conditions = [c for c in args.conditions.split(",") if c]
-    gates = [float(g) for g in args.gates.split(",") if g]
-    manifest = json.loads((args.eval_dir / "manifest.json").read_text())
-    samples = manifest["samples"][: args.limit or None]
-    model, processor, _ = load_model(str(args.checkpoint), bf16=args.bf16)
+def setup_scorer(
+    checkpoint: Path, bf16: bool, conditions: list[str], gates: list[float], base: float | None
+) -> dict[str, Any]:
+    """One process's model and the conditions and gates it can score."""
+    model, processor, _ = load_model(str(checkpoint), bf16=bf16)
     model.eval()
-    mode = resolve_conv_mode(model.config, pretrained=str(args.checkpoint))
+    mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
     if mode != "plain":
         raise ValueError(f"expected plain caption checkpoints, got {mode}")
     conversation_lib.default_conversation = conversation_lib.conv_templates[mode]
@@ -116,120 +123,182 @@ def main() -> None:
     xmodal = str(getattr(model.config, "cross_modal_mask_mode", "none") or "none")
     source_routed = str(getattr(model.config, "source_routed_attention_mode", "none") or "none")
     can_gate = xmodal == "image_encoder" and source_routed == "none"
+    dropped: list[str] = []
     if not can_gate:
         dropped = [c for c in conditions if c == "text_blocked"] + [f"gate={g}" for g in gates]
-        if dropped:
-            print(f"skipping {dropped}: mask mode {xmodal}, source routing {source_routed}")
         conditions = [c for c in conditions if c != "text_blocked"]
         gates = []
     saved_gate = float(getattr(model.config, "cross_modal_text_image_gate", 1.0))
-    base_gate = saved_gate if args.base_gate is None else args.base_gate
+    return {
+        "model": model,
+        "processor": processor,
+        "data_args": data_args,
+        "can_gate": can_gate,
+        "conditions": conditions,
+        "gates": gates,
+        "dropped": dropped,
+        "xmodal": xmodal,
+        "source_routed": source_routed,
+        "saved_gate": saved_gate,
+        "base_gate": saved_gate if base is None else base,
+    }
+
+
+def scorer_plan(state: dict[str, Any], _item: None) -> dict[str, Any]:
+    keys = ("conditions", "gates", "dropped", "xmodal", "source_routed", "saved_gate", "base_gate")
+    return {key: state[key] for key in keys}
+
+
+def load_sample(item: dict[str, Any]) -> dict[str, Any]:
+    with Image.open(item["image"]) as handle:
+        image = handle.convert("RGB")
+    return {**item, "picture": image}
+
+
+def score_sample(state: dict[str, Any], item: dict[str, Any]) -> tuple[dict[str, Any], Any]:
+    """One sample's row, and the full-model check of the scorer when asked."""
+    model, processor, data_args = state["model"], state["processor"], state["data_args"]
+    conditions, base_gate, saved_gate = state["conditions"], state["base_gate"], state["saved_gate"]
 
     def set_gate(value: float) -> None:
-        if can_gate:
+        if state["can_gate"]:
             model.config.cross_modal_text_image_gate = value
 
+    image = item["picture"]
+    ids = caption_ids(processor, data_args, item["reference"], item["max_caption_tokens"])
+    row = {"key": item["key"], "target_tokens": len(ids) - 1}
+
+    def media_for(picture):
+        return prepare_media_inputs(model, processor, [picture], [], data_args)
+
+    real_media = media_for(image)
+    row["image_tokens"] = (
+        int(real_media["images"][0].shape[0])
+        if isinstance(real_media.get("images"), list)
+        else None
+    )
+    for condition in conditions:
+        if condition == "text_only":
+            set_gate(base_gate)
+            row["text_only"], _ = score(model, ids, None, data_args.image_token_index)
+            continue
+        if condition == "image":
+            set_gate(base_gate)
+            media = real_media
+        elif condition == "text_blocked":
+            set_gate(0.0)
+            media = real_media
+        elif condition == "gray":
+            set_gate(base_gate)
+            media = media_for(Image.new("RGB", image.size, (127, 127, 127)))
+        elif condition == "shuffled":
+            set_gate(base_gate)
+            with Image.open(item["donor_image"]) as handle:
+                donor = handle.convert("RGB").resize(image.size, Image.Resampling.BICUBIC)
+            media = media_for(donor)
+            row["donor_key"] = item["donor_key"]
+        else:
+            raise ValueError(f"unknown condition {condition}")
+        row[condition], row[f"{condition}_first"] = score(
+            model, ids, media, data_args.image_token_index
+        )
+    for gate in state["gates"]:
+        set_gate(gate)
+        row[f"gate={gate:g}"], _ = score(model, ids, real_media, data_args.image_token_index)
+    set_gate(saved_gate)
+    validation = None
+    if item["validate"] and "image" in conditions:
+        # The full-model training loss on [image]+caption+EOS must equal
+        # this scorer's mean over all caption targets incl. the first.
+        set_gate(base_gate)
+        input_ids = torch.tensor([[data_args.image_token_index, *ids]], device=model.device)
+        labels = input_ids.clone()
+        labels[0, 0] = -100
+        with torch.inference_mode():
+            loss = model(
+                input_ids=input_ids,
+                attention_mask=torch.ones_like(input_ids),
+                labels=labels,
+                use_cache=False,
+                return_dict=True,
+                **real_media,
+            ).loss.item()
+        set_gate(saved_gate)
+        mine = (row["image"] + row["image_first"]) / len(ids)
+        validation = {"key": item["key"], "model_loss": loss, "scorer": mine}
+    return row, validation
+
+
+def main() -> None:
+    args = parse_args()
+    conditions = [c for c in args.conditions.split(",") if c]
+    gates = [float(g) for g in args.gates.split(",") if g]
+    manifest = json.loads((args.eval_dir / "manifest.json").read_text())
+    samples = manifest["samples"][: args.limit or None]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     done = set()
     if args.output.exists():
         done = {json.loads(line)["key"] for line in args.output.read_text().splitlines() if line}
-    header = {
-        "checkpoint": str(args.checkpoint.resolve()),
-        "saved_gate": saved_gate,
-        "base_gate": base_gate,
-        "dtype": "bf16" if args.bf16 else "fp32",
-        "conditions": conditions,
-        "gates": gates,
-        "max_caption_tokens": args.max_caption_tokens,
-    }
-    args.output.with_suffix(".header.json").write_text(json.dumps(header, indent=2) + "\n")
-    validated = False
-    start = time.time()
-    with args.output.open("a") as sink:
-        for index, sample in enumerate(samples):
-            if sample["key"] in done:
-                continue
-            with Image.open(args.eval_dir / sample["image"]) as handle:
-                image = handle.convert("RGB")
-            donor_sample = samples[(index + 1) % len(samples)]
-            ids = caption_ids(processor, data_args, sample["reference"], args.max_caption_tokens)
-            row = {"key": sample["key"], "target_tokens": len(ids) - 1}
-
-            def media_for(picture):
-                return prepare_media_inputs(model, processor, [picture], [], data_args)
-
-            real_media = media_for(image)
-            row["image_tokens"] = (
-                int(real_media["images"][0].shape[0])
-                if isinstance(real_media.get("images"), list)
-                else None
-            )
-            for condition in conditions:
-                if condition == "text_only":
-                    set_gate(base_gate)
-                    row["text_only"], _ = score(model, ids, None, data_args.image_token_index)
-                    continue
-                if condition == "image":
-                    set_gate(base_gate)
-                    media = real_media
-                elif condition == "text_blocked":
-                    set_gate(0.0)
-                    media = real_media
-                elif condition == "gray":
-                    set_gate(base_gate)
-                    media = media_for(Image.new("RGB", image.size, (127, 127, 127)))
-                elif condition == "shuffled":
-                    set_gate(base_gate)
-                    with Image.open(args.eval_dir / donor_sample["image"]) as handle:
-                        donor = handle.convert("RGB").resize(image.size, Image.Resampling.BICUBIC)
-                    media = media_for(donor)
-                    row["donor_key"] = donor_sample["key"]
-                else:
-                    raise ValueError(f"unknown condition {condition}")
-                row[condition], row[f"{condition}_first"] = score(
-                    model, ids, media, data_args.image_token_index
-                )
-            for gate in gates:
-                set_gate(gate)
-                row[f"gate={gate:g}"], _ = score(
-                    model, ids, real_media, data_args.image_token_index
-                )
-            set_gate(saved_gate)
-            if not validated and "image" in conditions:
-                # The full-model training loss on [image]+caption+EOS must equal
-                # this scorer's mean over all caption targets incl. the first.
-                set_gate(base_gate)
-                input_ids = torch.tensor([[data_args.image_token_index, *ids]], device=model.device)
-                labels = input_ids.clone()
-                labels[0, 0] = -100
-                with torch.inference_mode():
-                    loss = model(
-                        input_ids=input_ids,
-                        attention_mask=torch.ones_like(input_ids),
-                        labels=labels,
-                        use_cache=False,
-                        return_dict=True,
-                        **real_media,
-                    ).loss.item()
-                set_gate(saved_gate)
-                mine = (row["image"] + row["image_first"]) / len(ids)
-                print(f"validation: model loss {loss:.5f} scorer {mine:.5f}", flush=True)
-                header["validation"] = {"key": sample["key"], "model_loss": loss, "scorer": mine}
-                args.output.with_suffix(".header.json").write_text(
-                    json.dumps(header, indent=2) + "\n"
-                )
-                validated = True
-            sink.write(json.dumps(row) + "\n")
-            sink.flush()
-            means = {
-                k: round(v / row["target_tokens"], 3)
-                for k, v in row.items()
-                if isinstance(v, float) and not k.endswith("_first")
+    work = []
+    for index, sample in enumerate(samples):
+        if sample["key"] in done:
+            continue
+        donor_sample = samples[(index + 1) % len(samples)]
+        work.append(
+            {
+                "key": sample["key"],
+                "reference": sample["reference"],
+                "image": args.eval_dir / sample["image"],
+                "donor_key": donor_sample["key"],
+                "donor_image": args.eval_dir / donor_sample["image"],
+                "max_caption_tokens": args.max_caption_tokens,
+                "validate": not work,
+                "index": index,
             }
+        )
+    setup = (args.checkpoint, args.bf16, conditions, gates, args.base_gate)
+    with ItemPool(setup_scorer, setup, args.workers) as pool:
+        ((_, plan),) = pool.map(scorer_plan, [None])
+        if plan["dropped"]:
             print(
-                f"[{index + 1}/{len(samples)}] {sample['key']} {means} ({time.time() - start:.0f}s)",
-                flush=True,
+                f"skipping {plan['dropped']}: mask mode {plan['xmodal']}, "
+                f"source routing {plan['source_routed']}"
             )
+        header = {
+            "checkpoint": str(args.checkpoint.resolve()),
+            "saved_gate": plan["saved_gate"],
+            "base_gate": plan["base_gate"],
+            "dtype": "bf16" if args.bf16 else "fp32",
+            "conditions": plan["conditions"],
+            "gates": plan["gates"],
+            "max_caption_tokens": args.max_caption_tokens,
+        }
+        args.output.with_suffix(".header.json").write_text(json.dumps(header, indent=2) + "\n")
+        start = time.time()
+        with args.output.open("a") as sink:
+            for item, (row, validation) in pool.map(score_sample, work, load_sample):
+                if validation is not None:
+                    print(
+                        f"validation: model loss {validation['model_loss']:.5f} "
+                        f"scorer {validation['scorer']:.5f}",
+                        flush=True,
+                    )
+                    header["validation"] = validation
+                    args.output.with_suffix(".header.json").write_text(
+                        json.dumps(header, indent=2) + "\n"
+                    )
+                sink.write(json.dumps(row) + "\n")
+                sink.flush()
+                means = {
+                    k: round(v / row["target_tokens"], 3)
+                    for k, v in row.items()
+                    if isinstance(v, float) and not k.endswith("_first")
+                }
+                print(
+                    f"[{item['index'] + 1}/{len(samples)}] {item['key']} {means} "
+                    f"({time.time() - start:.0f}s)",
+                    flush=True,
+                )
 
 
 if __name__ == "__main__":

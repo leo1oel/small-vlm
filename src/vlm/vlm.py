@@ -1108,6 +1108,71 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             raise ValueError(
                 "invalid image_self_retention config: " + "; ".join(self_retention_errors)
             )
+    image_router = model_cfg.image_depth_router
+    self_distill = model_cfg.self_distill
+    if image_router.enabled:
+        image_router_errors = []
+        if model_cfg.visual_expert.enabled or model_cfg.visual_lora.enabled:
+            image_router_errors.append("requires a plain reader without visual experts")
+        if str(model_cfg.cross_modal_mask.mode) != "none":
+            image_router_errors.append("requires cross_modal_mask.mode=none (a causal reader)")
+        if trainer_cfg.attn_implementation != "sdpa":
+            image_router_errors.append("requires trainer.attn_implementation=sdpa")
+        if trainer_cfg.gradient_checkpointing:
+            image_router_errors.append("does not support gradient checkpointing")
+        if int(trainer_cfg.loss_chunk_size) <= 0:
+            image_router_errors.append("requires the chunked training loss (loss_chunk_size > 0)")
+        if (
+            source_routing_mode != "none"
+            or model_cfg.shared_image_preparation
+            or read_depth.enabled
+            or model_cfg.deepstack_layers
+        ):
+            image_router_errors.append(
+                "cannot stack with source routing, shared preparation, read depth or DeepStack"
+            )
+        if image_router.penalty_weight < 0 or image_router.penalty_ramp < 0:
+            image_router_errors.append("penalty_weight and penalty_ramp must be non-negative")
+        if not 0.0 <= image_router.penalty_start < 1.0:
+            image_router_errors.append("penalty_start must be in [0, 1)")
+        if image_router.gating not in ("hard", "soft"):
+            image_router_errors.append("gating must be hard or soft")
+        if not 0.0 < image_router.temperature_end <= 1.0:
+            image_router_errors.append("temperature_end must be in (0, 1]")
+        if not 0.0 <= image_router.anneal_start < 1.0:
+            image_router_errors.append("anneal_start must be in [0, 1)")
+        if image_router.blind_alarm_logs < 0:
+            image_router_errors.append("blind_alarm_logs must be non-negative")
+        if image_router_errors:
+            raise ValueError("invalid image_depth_router config: " + "; ".join(image_router_errors))
+    if self_distill.enabled:
+        self_distill_errors = []
+        if not (model_cfg.visual_expert.enabled and model_cfg.visual_expert.attention):
+            self_distill_errors.append("requires ARM-E visual attention experts")
+        if str(model_cfg.cross_modal_mask.mode) != "image_encoder":
+            # Only then are the single pass's image rows an image-only pass.
+            self_distill_errors.append("requires cross_modal_mask.mode=image_encoder")
+        if trainer_cfg.attn_implementation != "sdpa_xmodal":
+            self_distill_errors.append("requires trainer.attn_implementation=sdpa_xmodal")
+        if trainer_cfg.gradient_checkpointing:
+            self_distill_errors.append("does not support gradient checkpointing")
+        if int(trainer_cfg.loss_chunk_size) <= 0:
+            self_distill_errors.append("requires the chunked training loss (loss_chunk_size > 0)")
+        if (
+            source_routing_mode != "none"
+            or model_cfg.shared_image_preparation
+            or read_depth.enabled
+            or image_router.enabled
+            or model_cfg.deepstack_layers
+        ):
+            self_distill_errors.append(
+                "cannot stack with source routing, shared preparation, read depth, the image "
+                "router or DeepStack"
+            )
+        if self_distill.two_pass_ce_weight < 0 or self_distill.kl_weight < 0:
+            self_distill_errors.append("weights must be non-negative")
+        if self_distill_errors:
+            raise ValueError("invalid self_distill config: " + "; ".join(self_distill_errors))
     if reverse_native.enabled:
         reverse_errors = []
         # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.
@@ -2274,6 +2339,10 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.read_depth_mix_depth_norm = str(read_depth.depth_norm)
         config.read_depth_mix_stop_gradient = bool(read_depth.stop_gradient)
         config.read_depth_mix_granularity = str(read_depth.granularity)
+        # Image-row router (Arm R): structural, serialized with checkpoints.
+        config.image_depth_router = bool(image_router.enabled)
+        config.image_depth_router_init_bias = float(image_router.init_bias)
+        config.image_depth_router_gating = str(image_router.gating)
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
         config.global_lora = bool(model_cfg.global_lora.enabled)
@@ -2705,6 +2774,10 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             from .models.modeling_vlm import init_read_depth_mix
 
             init_read_depth_mix(model.model)
+        if getattr(config, "image_depth_router", False):
+            from .models.modeling_vlm import init_image_depth_router
+
+            init_image_depth_router(model.model)
         # nepacap F3: fresh-build only — set the CapPa [MASK] token to the mean input
         # embedding (missing key otherwise). Reloads carry the trained token. No-op off.
         if float(getattr(config, "cappa_parallel_fraction", 0.0) or 0.0) > 0.0:
@@ -2991,6 +3064,28 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     model.config.image_self_retention_amplitude_weight = float(self_retention.amplitude_weight)
     model.config.image_self_retention_direction_weight = float(self_retention.direction_weight)
     model.config.image_self_retention_smooth_l1_beta = float(self_retention.smooth_l1_beta)
+    if bool(getattr(model.config, "image_depth_router", False)) != bool(image_router.enabled):
+        raise ValueError(
+            "model.image_depth_router.enabled differs from the checkpoint's router structure"
+        )
+    if image_router.enabled and str(
+        getattr(model.config, "image_depth_router_gating", "hard") or "hard"
+    ) != str(image_router.gating):
+        raise ValueError(
+            "model.image_depth_router.gating differs from the checkpoint's router structure"
+        )
+    # The router penalty and self-distillation are training losses; their
+    # settings follow the run config.
+    model.config.image_depth_router_penalty_weight = float(image_router.penalty_weight)
+    model.config.image_depth_router_penalty_start = float(image_router.penalty_start)
+    model.config.image_depth_router_penalty_ramp = float(image_router.penalty_ramp)
+    model.config.image_depth_router_schedule_steps = int(trainer_cfg.max_steps)
+    model.config.image_depth_router_temperature_end = float(image_router.temperature_end)
+    model.config.image_depth_router_anneal_start = float(image_router.anneal_start)
+    model.config.image_depth_router_blind_alarm_logs = int(image_router.blind_alarm_logs)
+    model.config.self_distill = bool(self_distill.enabled)
+    model.config.self_distill_two_pass_ce_weight = float(self_distill.two_pass_ce_weight)
+    model.config.self_distill_kl_weight = float(self_distill.kl_weight)
     log.info(model.config)
 
     total_params = sum(p.numel() for p in model.parameters())

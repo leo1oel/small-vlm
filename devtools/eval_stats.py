@@ -550,20 +550,32 @@ def compare(dir_a: Path, dir_b: Path, draws: int = DRAWS) -> dict[str, Any]:
     pa = _find(dir_a / "likelihood", "pope.jsonl")
     pb = _find(dir_b / "likelihood", "pope.jsonl")
     if pa and pb:
-        out["pope"] = pope_paired_auroc(read_jsonl(pa), read_jsonl(pb), min(draws, 2000))
+        rows_a, rows_b = read_jsonl(pa), read_jsonl(pb)
+        out["pope"] = pope_paired_auroc(rows_a, rows_b, min(draws, 2000))
+        # The scores without the gray reference (llr_text only in newer pope.jsonl).
+        for field in ("logp_image", "llr_text"):
+            if all(field in r for r in rows_a + rows_b):
+                out[f"pope_{field}"] = pope_paired_auroc(
+                    rows_a, rows_b, min(draws, 2000), score=field
+                )
     return out
 
 
 def pope_paired_auroc(
-    rows_a: list[dict], rows_b: list[dict], draws: int = 2000, seed: int = SEED
+    rows_a: list[dict],
+    rows_b: list[dict],
+    draws: int = 2000,
+    seed: int = SEED,
+    score: str = "llr",
 ) -> dict[str, Any]:
-    """Paired image-cluster bootstrap of AUROC(B) - AUROC(A) on the LLR score."""
+    """Paired image-cluster bootstrap of AUROC(B) - AUROC(A) on one score (the LLR by
+    default)."""
     by_key_a = {r["key"]: r for r in rows_a}
     by_key_b = {r["key"]: r for r in rows_b}
     keys = sorted(set(by_key_a) & set(by_key_b))
     labels = np.asarray([by_key_a[k]["label"] for k in keys])
-    sa = np.asarray([by_key_a[k]["llr"] for k in keys])
-    sb = np.asarray([by_key_b[k]["llr"] for k in keys])
+    sa = np.asarray([by_key_a[k][score] for k in keys])
+    sb = np.asarray([by_key_b[k][score] for k in keys])
     images = np.asarray([by_key_a[k]["image_key"] for k in keys])
     names, inverse = np.unique(images, return_inverse=True)
     members = [np.flatnonzero(inverse == k) for k in range(len(names))]
@@ -601,6 +613,11 @@ HEADLINE = (
     ("capeval.P", ("capeval", "P", "mean_over_passes")),
     ("pope.adversarial.auroc_llr", ("pope", "adversarial", "auroc_llr", "value")),
     ("pope.all.auroc_llr", ("pope", "all", "auroc_llr", "value")),
+    # Co-primary: no gray reference, which is not neutral for every checkpoint.
+    ("pope.adversarial.auroc_logp_image", ("pope", "adversarial", "auroc_logp_image", "value")),
+    ("pope.all.auroc_logp_image", ("pope", "all", "auroc_logp_image", "value")),
+    ("pope.adversarial.auroc_llr_text", ("pope", "adversarial", "auroc_llr_text", "value")),
+    ("pope.all.auroc_llr_text", ("pope", "all", "auroc_llr_text", "value")),
     ("sugarcrepe.all.accuracy", ("sugarcrepe", "all", "accuracy", "value")),
     ("imagenet100_zeroshot.top1", ("imagenet100_zeroshot", "top1", "value")),
     ("centroid_probe.best_layer", ("centroid_probe", "accuracy_best_layer")),
@@ -617,6 +634,8 @@ HEADLINE_COMPARE = {
     "sugarcrepe.all.accuracy": ("sugarcrepe",),
     "imagenet100_zeroshot.top1": ("imagenet100_zeroshot",),
     "pope.all.auroc_llr": ("pope",),
+    "pope.all.auroc_logp_image": ("pope_logp_image",),
+    "pope.all.auroc_llr_text": ("pope_llr_text",),
 }
 
 

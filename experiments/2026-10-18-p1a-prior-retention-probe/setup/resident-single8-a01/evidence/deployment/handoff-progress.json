@@ -1,0 +1,9 @@
+{
+ "at": "2026-10-19T08:14:57.866664+00:00",
+ "phase": "waiting-for-two-original-probes",
+ "completed": 0,
+ "remaining": [
+  "probe-n-dist-s42-1000-a01",
+  "probe-n-dist-s42-2500-a01"
+ ]
+}
