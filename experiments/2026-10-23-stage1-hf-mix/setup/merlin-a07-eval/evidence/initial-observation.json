@@ -1,0 +1,57 @@
+{
+  "observation": "/tmp/small-vlm-new-80-82-20261024/eval-observation-20261027T023700Z",
+  "jobs": [
+    {
+      "pr": 80,
+      "arm": "n-dist",
+      "job_id": "a940c39012312362",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-n-dist-a07",
+      "at": "2026-10-27T02:36:54.975760+00:00",
+      "public": {},
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "304006810"
+      }
+    },
+    {
+      "pr": 80,
+      "arm": "n-dist-mix",
+      "job_id": "afc4320973e58dd9",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-n-dist-mix-a07",
+      "at": "2026-10-27T02:36:54.975954+00:00",
+      "public": {},
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "304006818"
+      }
+    },
+    {
+      "pr": 80,
+      "arm": "x-dist",
+      "job_id": "93ed83bc1ec96802",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-x-dist-a07",
+      "at": "2026-10-27T02:36:54.976095+00:00",
+      "public": {},
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "304006827"
+      }
+    },
+    {
+      "pr": 80,
+      "arm": "x-dist-mix",
+      "job_id": "c73536a48f9e602a",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a07-eval/jobs/eval-x-dist-mix-a07",
+      "at": "2026-10-27T02:36:54.976248+00:00",
+      "public": {},
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "304006835"
+      }
+    }
+  ]
+}

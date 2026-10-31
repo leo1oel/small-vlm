@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-25T14:40:46.434030+00:00",
+  "job_id": "31ff7ab356692817",
+  "cli_exit_code": 0,
+  "config_sha256": "c7e903b59a32c6dc1c9dfb4fdba5120c31cc0d9f36928e2edd4a115577a88594",
+  "manifest_sha256": "f3f1aead6dcf596af138cca9298df2b5d76354e9aff824b0090bc360080f8403",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "kind": "train",
+  "gpus": 4,
+  "cpus": 32
+}

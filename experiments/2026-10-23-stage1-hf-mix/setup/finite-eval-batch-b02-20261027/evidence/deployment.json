@@ -1,0 +1,67 @@
+{
+  "at": "2026-10-27T07:51:07.904304+00:00",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/finite-eval-batch-b02-20261027",
+  "status": "verified",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 3182,
+      "sha256": "adc6a877594928d8af8c9c49b9546c98419143c4fb9f684c3acf12f17dfb6df8"
+    },
+    {
+      "name": "adoption.json",
+      "bytes": 795,
+      "sha256": "06d6c378180d77815fbdcb1968b5502cae8e1a9b7ef44a7351224901bb1163eb"
+    },
+    {
+      "name": "authorization.json",
+      "bytes": 711,
+      "sha256": "b03fcdc21ac70e14e3432afd27f0b1da5985b59e01174858110f6c0971f6f455"
+    },
+    {
+      "name": "batch.py",
+      "bytes": 5709,
+      "sha256": "da42ef6c1d422517b48b7738673969f2259dc87d2f35eaf1390d5a921388ae61"
+    },
+    {
+      "name": "cpu-validation.json",
+      "bytes": 105,
+      "sha256": "a58079514fcc2849e41276c5b31acb8e671ec3b3d1a49e94d50ee4ccd801b342"
+    },
+    {
+      "name": "evidence/previous-batch-blocked.json",
+      "bytes": 382,
+      "sha256": "99a2b4601de6ef6186b23a77720b636980b989f19d3f5c6089083b1e28190658"
+    },
+    {
+      "name": "evidence/previous-batch-start.json",
+      "bytes": 35398,
+      "sha256": "7b337376c96471d0b7de838673a54a316ff9798646c152e243c4b6466208c689"
+    },
+    {
+      "name": "evidence/previous-process-launch.json",
+      "bytes": 603,
+      "sha256": "ef51a34d58d7c90c76a9599a9292ce7e96c8c25869b7ea13c87cadee6f08eb51"
+    },
+    {
+      "name": "plan.json",
+      "bytes": 61581,
+      "sha256": "1125f8598a6fd480e7c05039fe62e3e94fb35714d12d1f47405537774d2d0339"
+    },
+    {
+      "name": "remote_queue.py",
+      "bytes": 8079,
+      "sha256": "d8b171cc12dedacdd71297e9f05b4c60b5f11e5821699727ce4bc2a7604dd49b"
+    },
+    {
+      "name": "state.json",
+      "bytes": 997,
+      "sha256": "bf550e150e55af7a76658c394cca00376d79fa196a53096dbc83082d384d8da1"
+    },
+    {
+      "name": "test_batch.py",
+      "bytes": 3430,
+      "sha256": "e3c863ff9435bcba9c6e57b1aa1f452cb393790c824921a9681a6999ca5f3f85"
+    }
+  ]
+}

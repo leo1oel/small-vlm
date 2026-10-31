@@ -1,0 +1,798 @@
+[
+  {
+    "pr": 80,
+    "arm": "n-dist",
+    "at": "2026-10-27T05:05:04.870728+00:00",
+    "units": [
+      {
+        "step": 22667,
+        "part": "scores",
+        "files": [
+          {
+            "name": "capeval-captions.provenance.json",
+            "bytes": 922,
+            "mtime": "2026-10-27T05:04:55.845872+00:00"
+          },
+          {
+            "name": "centroid_probe.json",
+            "bytes": 1107,
+            "mtime": "2026-10-27T05:03:53.171404+00:00"
+          },
+          {
+            "name": "checkpoint-sha256.txt",
+            "bytes": 1268,
+            "mtime": "2026-10-27T05:04:15.138222+00:00"
+          },
+          {
+            "name": "coco1000.json",
+            "bytes": 355156,
+            "mtime": "2026-10-27T03:13:38.114150+00:00",
+            "rows": 1000,
+            "sdpa_backend": "math",
+            "self_distill_path": null
+          },
+          {
+            "name": "env-freeze-a940c39012312362.txt",
+            "bytes": 3787,
+            "mtime": "2026-10-27T05:04:15.798129+00:00"
+          },
+          {
+            "name": "env-torch-a940c39012312362.txt",
+            "bytes": 206,
+            "mtime": "2026-10-27T05:04:32.116612+00:00"
+          },
+          {
+            "name": "geometry.json",
+            "bytes": 61439,
+            "mtime": "2026-10-27T04:01:14.690190+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.json",
+            "bytes": 1176,
+            "mtime": "2026-10-27T03:53:56.370052+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.jsonl",
+            "bytes": 149234,
+            "mtime": "2026-10-27T03:53:55.951874+00:00",
+            "line_count": 1000
+          },
+          {
+            "name": "likelihood/pope.json",
+            "bytes": 2731,
+            "mtime": "2026-10-27T03:21:34.182718+00:00"
+          },
+          {
+            "name": "likelihood/pope.jsonl",
+            "bytes": 2047800,
+            "mtime": "2026-10-27T03:20:26.299725+00:00",
+            "line_count": 9000
+          },
+          {
+            "name": "likelihood/sugarcrepe.json",
+            "bytes": 4027,
+            "mtime": "2026-10-27T03:43:34.136741+00:00"
+          },
+          {
+            "name": "likelihood/sugarcrepe.jsonl",
+            "bytes": 1917393,
+            "mtime": "2026-10-27T03:43:31.521950+00:00",
+            "line_count": 7511
+          },
+          {
+            "name": "recap256.header.json",
+            "bytes": 470,
+            "mtime": "2026-10-27T03:14:04.831100+00:00"
+          },
+          {
+            "name": "recap256.jsonl",
+            "bytes": 101182,
+            "mtime": "2026-10-27T03:16:27.415579+00:00",
+            "line_count": 256
+          },
+          {
+            "name": "timings-scores.tsv",
+            "bytes": 56,
+            "mtime": "2026-10-27T05:03:56.866834+00:00",
+            "timings": "coco1000\t567\nrecap256\t168\nlikelihood\t2250\ngeometry\t4197\n"
+          }
+        ]
+      },
+      {
+        "step": 22667,
+        "part": "captions",
+        "files": [
+          {
+            "name": "capeval-captions.provenance.json",
+            "bytes": 922,
+            "mtime": "2026-10-27T05:04:55.845872+00:00"
+          },
+          {
+            "name": "centroid_probe.json",
+            "bytes": 1107,
+            "mtime": "2026-10-27T05:03:53.171404+00:00"
+          },
+          {
+            "name": "checkpoint-sha256.txt",
+            "bytes": 1268,
+            "mtime": "2026-10-27T05:04:15.138222+00:00"
+          },
+          {
+            "name": "coco1000.json",
+            "bytes": 355156,
+            "mtime": "2026-10-27T03:13:38.114150+00:00",
+            "rows": 1000,
+            "sdpa_backend": "math",
+            "self_distill_path": null
+          },
+          {
+            "name": "env-freeze-a940c39012312362.txt",
+            "bytes": 3787,
+            "mtime": "2026-10-27T05:04:15.798129+00:00"
+          },
+          {
+            "name": "env-torch-a940c39012312362.txt",
+            "bytes": 206,
+            "mtime": "2026-10-27T05:04:32.116612+00:00"
+          },
+          {
+            "name": "geometry.json",
+            "bytes": 61439,
+            "mtime": "2026-10-27T04:01:14.690190+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.json",
+            "bytes": 1176,
+            "mtime": "2026-10-27T03:53:56.370052+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.jsonl",
+            "bytes": 149234,
+            "mtime": "2026-10-27T03:53:55.951874+00:00",
+            "line_count": 1000
+          },
+          {
+            "name": "likelihood/pope.json",
+            "bytes": 2731,
+            "mtime": "2026-10-27T03:21:34.182718+00:00"
+          },
+          {
+            "name": "likelihood/pope.jsonl",
+            "bytes": 2047800,
+            "mtime": "2026-10-27T03:20:26.299725+00:00",
+            "line_count": 9000
+          },
+          {
+            "name": "likelihood/sugarcrepe.json",
+            "bytes": 4027,
+            "mtime": "2026-10-27T03:43:34.136741+00:00"
+          },
+          {
+            "name": "likelihood/sugarcrepe.jsonl",
+            "bytes": 1917393,
+            "mtime": "2026-10-27T03:43:31.521950+00:00",
+            "line_count": 7511
+          },
+          {
+            "name": "recap256.header.json",
+            "bytes": 470,
+            "mtime": "2026-10-27T03:14:04.831100+00:00"
+          },
+          {
+            "name": "recap256.jsonl",
+            "bytes": 101182,
+            "mtime": "2026-10-27T03:16:27.415579+00:00",
+            "line_count": 256
+          },
+          {
+            "name": "timings-scores.tsv",
+            "bytes": 56,
+            "mtime": "2026-10-27T05:03:56.866834+00:00",
+            "timings": "coco1000\t567\nrecap256\t168\nlikelihood\t2250\ngeometry\t4197\n"
+          }
+        ]
+      }
+    ],
+    "public": {
+      "22667-scores-verification.json": {
+        "bytes": 3368,
+        "sha256": "03426383c0e17defd55ad9a2dba621b430d9b8cfbd00c2902c7e8cd5d7437e4e"
+      },
+      "shared-input-verification.json": {
+        "bytes": 687,
+        "sha256": "9db3d329680720267dc88913ef7d9d3ca502318605c7799e2b5e6e6f262f4932"
+      }
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist-mix",
+    "at": "2026-10-27T05:05:04.871084+00:00",
+    "units": [
+      {
+        "step": 22667,
+        "part": "scores",
+        "files": [
+          {
+            "name": "capeval-captions.provenance.json",
+            "bytes": 926,
+            "mtime": "2026-10-27T05:04:56.160046+00:00"
+          },
+          {
+            "name": "centroid_probe.json",
+            "bytes": 1112,
+            "mtime": "2026-10-27T05:03:53.092825+00:00"
+          },
+          {
+            "name": "checkpoint-sha256.txt",
+            "bytes": 1292,
+            "mtime": "2026-10-27T05:04:17.297026+00:00"
+          },
+          {
+            "name": "coco1000.json",
+            "bytes": 355521,
+            "mtime": "2026-10-27T03:14:18.959349+00:00",
+            "rows": 1000,
+            "sdpa_backend": "math",
+            "self_distill_path": null
+          },
+          {
+            "name": "env-freeze-afc4320973e58dd9.txt",
+            "bytes": 3787,
+            "mtime": "2026-10-27T05:04:17.763264+00:00"
+          },
+          {
+            "name": "env-torch-afc4320973e58dd9.txt",
+            "bytes": 206,
+            "mtime": "2026-10-27T05:04:33.063467+00:00"
+          },
+          {
+            "name": "geometry.json",
+            "bytes": 61419,
+            "mtime": "2026-10-27T04:01:25.277328+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.json",
+            "bytes": 1182,
+            "mtime": "2026-10-27T03:53:56.284350+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.jsonl",
+            "bytes": 149272,
+            "mtime": "2026-10-27T03:53:55.698208+00:00",
+            "line_count": 1000
+          },
+          {
+            "name": "likelihood/pope.json",
+            "bytes": 2715,
+            "mtime": "2026-10-27T03:21:56.756475+00:00"
+          },
+          {
+            "name": "likelihood/pope.jsonl",
+            "bytes": 2044964,
+            "mtime": "2026-10-27T03:20:49.692394+00:00",
+            "line_count": 9000
+          },
+          {
+            "name": "likelihood/sugarcrepe.json",
+            "bytes": 4028,
+            "mtime": "2026-10-27T03:43:33.137515+00:00"
+          },
+          {
+            "name": "likelihood/sugarcrepe.jsonl",
+            "bytes": 1917568,
+            "mtime": "2026-10-27T03:43:30.285585+00:00",
+            "line_count": 7511
+          },
+          {
+            "name": "recap256.header.json",
+            "bytes": 473,
+            "mtime": "2026-10-27T03:14:44.147007+00:00"
+          },
+          {
+            "name": "recap256.jsonl",
+            "bytes": 101188,
+            "mtime": "2026-10-27T03:16:59.425054+00:00",
+            "line_count": 256
+          },
+          {
+            "name": "timings-scores.tsv",
+            "bytes": 56,
+            "mtime": "2026-10-27T05:03:56.232885+00:00",
+            "timings": "coco1000\t560\nrecap256\t160\nlikelihood\t2218\ngeometry\t4196\n"
+          }
+        ]
+      },
+      {
+        "step": 22667,
+        "part": "captions",
+        "files": [
+          {
+            "name": "capeval-captions.provenance.json",
+            "bytes": 926,
+            "mtime": "2026-10-27T05:04:56.160046+00:00"
+          },
+          {
+            "name": "centroid_probe.json",
+            "bytes": 1112,
+            "mtime": "2026-10-27T05:03:53.092825+00:00"
+          },
+          {
+            "name": "checkpoint-sha256.txt",
+            "bytes": 1292,
+            "mtime": "2026-10-27T05:04:17.297026+00:00"
+          },
+          {
+            "name": "coco1000.json",
+            "bytes": 355521,
+            "mtime": "2026-10-27T03:14:18.959349+00:00",
+            "rows": 1000,
+            "sdpa_backend": "math",
+            "self_distill_path": null
+          },
+          {
+            "name": "env-freeze-afc4320973e58dd9.txt",
+            "bytes": 3787,
+            "mtime": "2026-10-27T05:04:17.763264+00:00"
+          },
+          {
+            "name": "env-torch-afc4320973e58dd9.txt",
+            "bytes": 206,
+            "mtime": "2026-10-27T05:04:33.063467+00:00"
+          },
+          {
+            "name": "geometry.json",
+            "bytes": 61419,
+            "mtime": "2026-10-27T04:01:25.277328+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.json",
+            "bytes": 1182,
+            "mtime": "2026-10-27T03:53:56.284350+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.jsonl",
+            "bytes": 149272,
+            "mtime": "2026-10-27T03:53:55.698208+00:00",
+            "line_count": 1000
+          },
+          {
+            "name": "likelihood/pope.json",
+            "bytes": 2715,
+            "mtime": "2026-10-27T03:21:56.756475+00:00"
+          },
+          {
+            "name": "likelihood/pope.jsonl",
+            "bytes": 2044964,
+            "mtime": "2026-10-27T03:20:49.692394+00:00",
+            "line_count": 9000
+          },
+          {
+            "name": "likelihood/sugarcrepe.json",
+            "bytes": 4028,
+            "mtime": "2026-10-27T03:43:33.137515+00:00"
+          },
+          {
+            "name": "likelihood/sugarcrepe.jsonl",
+            "bytes": 1917568,
+            "mtime": "2026-10-27T03:43:30.285585+00:00",
+            "line_count": 7511
+          },
+          {
+            "name": "recap256.header.json",
+            "bytes": 473,
+            "mtime": "2026-10-27T03:14:44.147007+00:00"
+          },
+          {
+            "name": "recap256.jsonl",
+            "bytes": 101188,
+            "mtime": "2026-10-27T03:16:59.425054+00:00",
+            "line_count": 256
+          },
+          {
+            "name": "timings-scores.tsv",
+            "bytes": 56,
+            "mtime": "2026-10-27T05:03:56.232885+00:00",
+            "timings": "coco1000\t560\nrecap256\t160\nlikelihood\t2218\ngeometry\t4196\n"
+          }
+        ]
+      }
+    ],
+    "public": {
+      "22667-scores-verification.json": {
+        "bytes": 3420,
+        "sha256": "a1488890d08b18954457696641e244cbac559536443dd413357a1575c2442bf9"
+      },
+      "shared-input-verification.json": {
+        "bytes": 687,
+        "sha256": "6a999c6568a9f4a8d184737ff4ecd6dd09dcdcdba12d010e50b846f4eac2d80d"
+      }
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist",
+    "at": "2026-10-27T05:05:04.871270+00:00",
+    "units": [
+      {
+        "step": 22667,
+        "part": "scores",
+        "files": [
+          {
+            "name": "checkpoint-sha256.txt",
+            "bytes": 1052,
+            "mtime": "2026-10-27T03:05:45.317861+00:00"
+          },
+          {
+            "name": "coco1000.json",
+            "bytes": 354955,
+            "mtime": "2026-10-27T03:18:18.427748+00:00",
+            "rows": 1000,
+            "sdpa_backend": "math",
+            "self_distill_path": null
+          },
+          {
+            "name": "env-freeze-93ed83bc1ec96802.txt",
+            "bytes": 3787,
+            "mtime": "2026-10-27T03:05:46.065721+00:00"
+          },
+          {
+            "name": "env-torch-93ed83bc1ec96802.txt",
+            "bytes": 206,
+            "mtime": "2026-10-27T03:06:03.472275+00:00"
+          },
+          {
+            "name": "geometry.json",
+            "bytes": 62266,
+            "mtime": "2026-10-27T04:15:44.340046+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.json",
+            "bytes": 1176,
+            "mtime": "2026-10-27T04:07:48.367845+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.jsonl",
+            "bytes": 149112,
+            "mtime": "2026-10-27T04:07:47.984606+00:00",
+            "line_count": 1000
+          },
+          {
+            "name": "likelihood/pope.json",
+            "bytes": 2750,
+            "mtime": "2026-10-27T03:26:22.300362+00:00"
+          },
+          {
+            "name": "likelihood/pope.jsonl",
+            "bytes": 2046230,
+            "mtime": "2026-10-27T03:25:14.311324+00:00",
+            "line_count": 9000
+          },
+          {
+            "name": "likelihood/sugarcrepe.json",
+            "bytes": 4020,
+            "mtime": "2026-10-27T03:56:11.629038+00:00"
+          },
+          {
+            "name": "likelihood/sugarcrepe.jsonl",
+            "bytes": 1918438,
+            "mtime": "2026-10-27T03:56:08.982259+00:00",
+            "line_count": 7511
+          },
+          {
+            "name": "recap256.header.json",
+            "bytes": 450,
+            "mtime": "2026-10-27T03:18:46.575068+00:00"
+          },
+          {
+            "name": "recap256.jsonl",
+            "bytes": 81346,
+            "mtime": "2026-10-27T03:20:56.898694+00:00",
+            "line_count": 256
+          },
+          {
+            "name": "timings-scores.tsv",
+            "bytes": 42,
+            "mtime": "2026-10-27T04:07:51.185519+00:00",
+            "timings": "coco1000\t738\nrecap256\t157\nlikelihood\t2813\n"
+          }
+        ]
+      },
+      {
+        "step": 22667,
+        "part": "captions",
+        "files": [
+          {
+            "name": "checkpoint-sha256.txt",
+            "bytes": 1052,
+            "mtime": "2026-10-27T03:05:45.317861+00:00"
+          },
+          {
+            "name": "coco1000.json",
+            "bytes": 354955,
+            "mtime": "2026-10-27T03:18:18.427748+00:00",
+            "rows": 1000,
+            "sdpa_backend": "math",
+            "self_distill_path": null
+          },
+          {
+            "name": "env-freeze-93ed83bc1ec96802.txt",
+            "bytes": 3787,
+            "mtime": "2026-10-27T03:05:46.065721+00:00"
+          },
+          {
+            "name": "env-torch-93ed83bc1ec96802.txt",
+            "bytes": 206,
+            "mtime": "2026-10-27T03:06:03.472275+00:00"
+          },
+          {
+            "name": "geometry.json",
+            "bytes": 62266,
+            "mtime": "2026-10-27T04:15:44.340046+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.json",
+            "bytes": 1176,
+            "mtime": "2026-10-27T04:07:48.367845+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.jsonl",
+            "bytes": 149112,
+            "mtime": "2026-10-27T04:07:47.984606+00:00",
+            "line_count": 1000
+          },
+          {
+            "name": "likelihood/pope.json",
+            "bytes": 2750,
+            "mtime": "2026-10-27T03:26:22.300362+00:00"
+          },
+          {
+            "name": "likelihood/pope.jsonl",
+            "bytes": 2046230,
+            "mtime": "2026-10-27T03:25:14.311324+00:00",
+            "line_count": 9000
+          },
+          {
+            "name": "likelihood/sugarcrepe.json",
+            "bytes": 4020,
+            "mtime": "2026-10-27T03:56:11.629038+00:00"
+          },
+          {
+            "name": "likelihood/sugarcrepe.jsonl",
+            "bytes": 1918438,
+            "mtime": "2026-10-27T03:56:08.982259+00:00",
+            "line_count": 7511
+          },
+          {
+            "name": "recap256.header.json",
+            "bytes": 450,
+            "mtime": "2026-10-27T03:18:46.575068+00:00"
+          },
+          {
+            "name": "recap256.jsonl",
+            "bytes": 81346,
+            "mtime": "2026-10-27T03:20:56.898694+00:00",
+            "line_count": 256
+          },
+          {
+            "name": "timings-scores.tsv",
+            "bytes": 42,
+            "mtime": "2026-10-27T04:07:51.185519+00:00",
+            "timings": "coco1000\t738\nrecap256\t157\nlikelihood\t2813\n"
+          }
+        ]
+      }
+    ],
+    "public": {
+      "shared-input-verification.json": {
+        "bytes": 687,
+        "sha256": "3f9f493c6ff6a963f9644d41b83641da819c299886934e4dadec2446dcef9a3a"
+      }
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist-mix",
+    "at": "2026-10-27T05:05:04.871472+00:00",
+    "units": [
+      {
+        "step": 22667,
+        "part": "scores",
+        "files": [
+          {
+            "name": "capeval-captions.provenance.json",
+            "bytes": 848,
+            "mtime": "2026-10-27T05:04:56.167339+00:00"
+          },
+          {
+            "name": "centroid_probe.json",
+            "bytes": 1803,
+            "mtime": "2026-10-27T05:03:54.552529+00:00"
+          },
+          {
+            "name": "checkpoint-sha256.txt",
+            "bytes": 1072,
+            "mtime": "2026-10-27T05:04:15.337802+00:00"
+          },
+          {
+            "name": "coco1000.json",
+            "bytes": 356180,
+            "mtime": "2026-10-27T03:14:31.654538+00:00",
+            "rows": 1000,
+            "sdpa_backend": "math",
+            "self_distill_path": null
+          },
+          {
+            "name": "env-freeze-c73536a48f9e602a.txt",
+            "bytes": 3787,
+            "mtime": "2026-10-27T05:04:16.977918+00:00"
+          },
+          {
+            "name": "env-torch-c73536a48f9e602a.txt",
+            "bytes": 206,
+            "mtime": "2026-10-27T05:04:33.691413+00:00"
+          },
+          {
+            "name": "geometry.json",
+            "bytes": 62243,
+            "mtime": "2026-10-27T04:01:45.434897+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.json",
+            "bytes": 1178,
+            "mtime": "2026-10-27T03:53:56.085427+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.jsonl",
+            "bytes": 149309,
+            "mtime": "2026-10-27T03:53:55.671865+00:00",
+            "line_count": 1000
+          },
+          {
+            "name": "likelihood/pope.json",
+            "bytes": 2747,
+            "mtime": "2026-10-27T03:21:58.323051+00:00"
+          },
+          {
+            "name": "likelihood/pope.jsonl",
+            "bytes": 2040376,
+            "mtime": "2026-10-27T03:20:49.736175+00:00",
+            "line_count": 9000
+          },
+          {
+            "name": "likelihood/sugarcrepe.json",
+            "bytes": 4031,
+            "mtime": "2026-10-27T03:43:33.105551+00:00"
+          },
+          {
+            "name": "likelihood/sugarcrepe.jsonl",
+            "bytes": 1923116,
+            "mtime": "2026-10-27T03:43:30.326649+00:00",
+            "line_count": 7511
+          },
+          {
+            "name": "recap256.header.json",
+            "bytes": 454,
+            "mtime": "2026-10-27T03:14:56.086463+00:00"
+          },
+          {
+            "name": "recap256.jsonl",
+            "bytes": 81368,
+            "mtime": "2026-10-27T03:16:59.432897+00:00",
+            "line_count": 256
+          },
+          {
+            "name": "timings-scores.tsv",
+            "bytes": 56,
+            "mtime": "2026-10-27T05:03:57.391324+00:00",
+            "timings": "coco1000\t368\nrecap256\t147\nlikelihood\t2216\ngeometry\t4198\n"
+          }
+        ]
+      },
+      {
+        "step": 22667,
+        "part": "captions",
+        "files": [
+          {
+            "name": "capeval-captions.provenance.json",
+            "bytes": 848,
+            "mtime": "2026-10-27T05:04:56.167339+00:00"
+          },
+          {
+            "name": "centroid_probe.json",
+            "bytes": 1803,
+            "mtime": "2026-10-27T05:03:54.552529+00:00"
+          },
+          {
+            "name": "checkpoint-sha256.txt",
+            "bytes": 1072,
+            "mtime": "2026-10-27T05:04:15.337802+00:00"
+          },
+          {
+            "name": "coco1000.json",
+            "bytes": 356180,
+            "mtime": "2026-10-27T03:14:31.654538+00:00",
+            "rows": 1000,
+            "sdpa_backend": "math",
+            "self_distill_path": null
+          },
+          {
+            "name": "env-freeze-c73536a48f9e602a.txt",
+            "bytes": 3787,
+            "mtime": "2026-10-27T05:04:16.977918+00:00"
+          },
+          {
+            "name": "env-torch-c73536a48f9e602a.txt",
+            "bytes": 206,
+            "mtime": "2026-10-27T05:04:33.691413+00:00"
+          },
+          {
+            "name": "geometry.json",
+            "bytes": 62243,
+            "mtime": "2026-10-27T04:01:45.434897+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.json",
+            "bytes": 1178,
+            "mtime": "2026-10-27T03:53:56.085427+00:00"
+          },
+          {
+            "name": "likelihood/imagenet100_zeroshot.jsonl",
+            "bytes": 149309,
+            "mtime": "2026-10-27T03:53:55.671865+00:00",
+            "line_count": 1000
+          },
+          {
+            "name": "likelihood/pope.json",
+            "bytes": 2747,
+            "mtime": "2026-10-27T03:21:58.323051+00:00"
+          },
+          {
+            "name": "likelihood/pope.jsonl",
+            "bytes": 2040376,
+            "mtime": "2026-10-27T03:20:49.736175+00:00",
+            "line_count": 9000
+          },
+          {
+            "name": "likelihood/sugarcrepe.json",
+            "bytes": 4031,
+            "mtime": "2026-10-27T03:43:33.105551+00:00"
+          },
+          {
+            "name": "likelihood/sugarcrepe.jsonl",
+            "bytes": 1923116,
+            "mtime": "2026-10-27T03:43:30.326649+00:00",
+            "line_count": 7511
+          },
+          {
+            "name": "recap256.header.json",
+            "bytes": 454,
+            "mtime": "2026-10-27T03:14:56.086463+00:00"
+          },
+          {
+            "name": "recap256.jsonl",
+            "bytes": 81368,
+            "mtime": "2026-10-27T03:16:59.432897+00:00",
+            "line_count": 256
+          },
+          {
+            "name": "timings-scores.tsv",
+            "bytes": 56,
+            "mtime": "2026-10-27T05:03:57.391324+00:00",
+            "timings": "coco1000\t368\nrecap256\t147\nlikelihood\t2216\ngeometry\t4198\n"
+          }
+        ]
+      }
+    ],
+    "public": {
+      "22667-scores-verification.json": {
+        "bytes": 3419,
+        "sha256": "a0d8d76af0fbcc686add363d32d12fd1458bbefe0d6d1f7464e2aad2ad3c4289"
+      },
+      "shared-input-verification.json": {
+        "bytes": 687,
+        "sha256": "e762a0451bcdd38b655ccf72a56d9ded93d5407794e9d0deb3d5376fb9619832"
+      }
+    }
+  }
+]

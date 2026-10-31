@@ -1,0 +1,31 @@
+{
+  "source": "/private/tmp/small-vlm-relaunch-20261028/closeout-20261030/remote/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a11/n-dist-s42-5000",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-30T14:22:32+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "2a3b8c7b18c543727e7e11011903fdcb3c74aa2df1074c6c60a1b69266b60fef",
+      "bytes": 1108
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "025e1c8fa6a05d629f142eebb586a86db20ba8113cbdb3fb6807bb717359e548",
+      "bytes": 1262
+    },
+    "coco1000.json.gz": {
+      "sha256": "a8846b20b4a41592ee8a3bca884aaa82e9b448e4b21eb37181860e35df84bfb6",
+      "bytes": 355952
+    },
+    "geometry.json": {
+      "sha256": "322d8139964898e959ec8957bc11438a17da7d56397d8dc0be55fb10e7740d4e",
+      "bytes": 61481
+    },
+    "recap256.header.json": {
+      "sha256": "0cd42a503a0a2ae6a346ca5206f953ff35c6282ed3fbabab3d1f58f0d7b219c4",
+      "bytes": 469
+    },
+    "recap256.jsonl": {
+      "sha256": "21c0bb186a2a53b640feea841d54945043b4916e2fa2e76256283c1934266a8e",
+      "bytes": 101145
+    }
+  }
+}

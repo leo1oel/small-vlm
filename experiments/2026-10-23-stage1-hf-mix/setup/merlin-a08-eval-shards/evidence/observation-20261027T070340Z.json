@@ -1,0 +1,122 @@
+[
+  {
+    "pr": 80,
+    "arm": "n-dist",
+    "job_id": "7fa560d222c0be92",
+    "at": "2026-10-27T07:03:34.214003+00:00",
+    "public": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014043"
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist-mix",
+    "job_id": "2471efa95bcd543c",
+    "at": "2026-10-27T07:03:34.214311+00:00",
+    "public": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014049"
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist",
+    "job_id": "48d1f391031b48e1",
+    "at": "2026-10-27T07:03:34.214566+00:00",
+    "public": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014056"
+    }
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist-mix",
+    "job_id": "b82eee665e0a34b1",
+    "at": "2026-10-27T07:03:34.214750+00:00",
+    "public": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014066"
+    }
+  }
+]

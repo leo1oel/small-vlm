@@ -1,0 +1,68 @@
+{
+  "config_filename": "vision_distill_config.json",
+  "config_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "files": {
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792948210701334435,
+      "ino": 5348026250870682,
+      "mode": 33152,
+      "mtime_ns": 1792948210675535000,
+      "size": 38
+    },
+    "hf_stream_state_rank0.json": {
+      "ctime_ns": 1792948210654293217,
+      "ino": 5348026250870681,
+      "mode": 33152,
+      "mtime_ns": 1792948210623520000,
+      "size": 7065
+    },
+    "hf_stream_state_rank1.json": {
+      "ctime_ns": 1792948200690081707,
+      "ino": 5348026250870489,
+      "mode": 33152,
+      "mtime_ns": 1792948200649025000,
+      "size": 7061
+    },
+    "hf_stream_state_rank2.json": {
+      "ctime_ns": 1792948200721605504,
+      "ino": 5348026250870491,
+      "mode": 33152,
+      "mtime_ns": 1792948200680036000,
+      "size": 7068
+    },
+    "hf_stream_state_rank3.json": {
+      "ctime_ns": 1792948200705931787,
+      "ino": 5348026250870490,
+      "mode": 33152,
+      "mtime_ns": 1792948200664457000,
+      "size": 7067
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792948207840578000,
+      "ino": 5348026250870516,
+      "mode": 33152,
+      "mtime_ns": 1792948207840578000,
+      "size": 2474436008
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792948210398825000,
+      "ino": 5348026250870678,
+      "mode": 33152,
+      "mtime_ns": 1792948210398825000,
+      "size": 3731443
+    },
+    "vision_distill_config.json": {
+      "ctime_ns": 1792948208031880000,
+      "ino": 5348026250870657,
+      "mode": 33152,
+      "mtime_ns": 1792948208031880000,
+      "size": 6592
+    }
+  },
+  "marker": {
+    "global_step": 3756,
+    "world_size": 4
+  },
+  "marker_sha256": "efdb3949590e123929493ac799e689fd9b86f74f7176516e98fb611c24733abe",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-3756"
+}

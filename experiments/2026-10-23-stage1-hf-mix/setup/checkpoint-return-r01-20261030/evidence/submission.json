@@ -1,0 +1,14 @@
+{
+  "arm": "all-approved-checkpoints",
+  "at": "2026-10-30T14:20:41.620731+00:00",
+  "checkpoints": 30,
+  "cli_exit_code": 0,
+  "config_sha256": "dda5380855bbd95d99806bec6efa2fc2c2f05371c4ea3ee29098bc4b6b81a1ac",
+  "gpus": 0,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "job_id": "4ea12a8cd2dafa79",
+  "kind": "checkpoint-return",
+  "manifest_sha256": "73abf193bafa5a63efc05c6d08f9d0c75b2a222cdd9da321d66d8ee2be8a6fe0",
+  "pr": 80,
+  "state": "submitted"
+}

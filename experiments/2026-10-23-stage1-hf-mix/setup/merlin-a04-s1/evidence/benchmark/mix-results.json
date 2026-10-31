@@ -1,0 +1,77 @@
+{
+  "batch_size": 128,
+  "cpus": "8",
+  "first_batch_s": 36.2,
+  "host": "n124-174-031",
+  "need_rows_per_s": 157.0,
+  "net_rx_mb_per_s": 53.7,
+  "rank": 0,
+  "resume_first_batch_s": 53.6,
+  "resumed_source_rows": {
+    "cc12m": 47936,
+    "docmatix": 23968,
+    "imagenet": 47936,
+    "places365": 47936,
+    "websight": 23968
+  },
+  "rows_per_s": 220.6,
+  "saved_source_rows": {
+    "cc12m": 47904,
+    "docmatix": 23952,
+    "imagenet": 47904,
+    "places365": 47904,
+    "websight": 23952
+  },
+  "state_bytes": 6839,
+  "stats": {
+    "cc12m": {
+      "bytes": 4950243279,
+      "examples": 48708,
+      "excluded": 708,
+      "failed": 0,
+      "images": 48000
+    },
+    "docmatix": {
+      "bytes": 5170808796,
+      "examples": 13333,
+      "excluded": 1687,
+      "failed": 0,
+      "images": 24064
+    },
+    "imagenet": {
+      "bytes": 5569780224,
+      "examples": 48053,
+      "excluded": 53,
+      "failed": 0,
+      "images": 48000
+    },
+    "places365": {
+      "bytes": 629287295,
+      "examples": 48105,
+      "excluded": 105,
+      "failed": 0,
+      "images": 48000
+    },
+    "websight": {
+      "bytes": 4728187934,
+      "examples": 26553,
+      "excluded": 2489,
+      "failed": 0,
+      "images": 24064
+    }
+  },
+  "times_need": 1.41,
+  "topology": {
+    "batch_size": 128,
+    "source_workers": {
+      "cc12m": 1,
+      "docmatix": 2,
+      "imagenet": 2,
+      "places365": 1,
+      "websight": 2
+    },
+    "world_size": 4
+  },
+  "verdict": "gpu-bound",
+  "world_size": 4
+}

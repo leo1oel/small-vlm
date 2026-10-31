@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-25T13:09:05.793476+00:00",
+  "status": "passed",
+  "cpu_fixtures": 21,
+  "fixture_scope": [
+    "copy-integrity-concurrency-partial-atomic-cache",
+    "secret-environment-no-argv-no-legacy-fallback",
+    "submission-once-unknown-timeout-no-replay-resource-preparation-gate"
+  ],
+  "syntax": "passed",
+  "pinned_sources": 9,
+  "real_scheduler_calls_in_tests": 0,
+  "real_secret_reads_in_tests": 0,
+  "scientific_head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce"
+}

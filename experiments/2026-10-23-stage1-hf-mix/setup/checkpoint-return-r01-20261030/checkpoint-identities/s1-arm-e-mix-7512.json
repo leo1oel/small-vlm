@@ -1,0 +1,68 @@
+{
+  "config_filename": "vision_distill_config.json",
+  "config_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "files": {
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792956251663789751,
+      "ino": 5348026251077011,
+      "mode": 33152,
+      "mtime_ns": 1792956251594929000,
+      "size": 38
+    },
+    "hf_stream_state_rank0.json": {
+      "ctime_ns": 1792956251573634548,
+      "ino": 5348026251077008,
+      "mode": 33152,
+      "mtime_ns": 1792956251483490000,
+      "size": 7073
+    },
+    "hf_stream_state_rank1.json": {
+      "ctime_ns": 1792956240702160049,
+      "ino": 5348026251076745,
+      "mode": 33152,
+      "mtime_ns": 1792956240668720000,
+      "size": 7061
+    },
+    "hf_stream_state_rank2.json": {
+      "ctime_ns": 1792956240623634875,
+      "ino": 5348026251076743,
+      "mode": 33152,
+      "mtime_ns": 1792956240593424000,
+      "size": 7077
+    },
+    "hf_stream_state_rank3.json": {
+      "ctime_ns": 1792956240641243193,
+      "ino": 5348026251076744,
+      "mode": 33152,
+      "mtime_ns": 1792956240608630000,
+      "size": 7066
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792956248545412000,
+      "ino": 5348026251076771,
+      "mode": 33152,
+      "mtime_ns": 1792956248545412000,
+      "size": 2474436008
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792956251292971000,
+      "ino": 5348026251077001,
+      "mode": 33152,
+      "mtime_ns": 1792956251292971000,
+      "size": 7464654
+    },
+    "vision_distill_config.json": {
+      "ctime_ns": 1792956248974336000,
+      "ino": 5348026251076944,
+      "mode": 33152,
+      "mtime_ns": 1792956248974336000,
+      "size": 6592
+    }
+  },
+  "marker": {
+    "global_step": 7512,
+    "world_size": 4
+  },
+  "marker_sha256": "e034ee6b9f83f067e2395fbbe080450ecd5d5e83bf094b1a27ea8d1b03b684be",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-7512"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "tests": 11,
+  "ast_parse": "passed",
+  "real_scheduler_calls": 0,
+  "stdout": "{\"at\": \"2026-10-27T02:31:45.612056+00:00\", \"job_id\": \"0123456789abcdef\", \"cli_exit_code\": 0, \"config_sha256\": \"c5fbc82ad35a83c55e9cec82e2f551b55f383cb82dc88d938dc0c2f1d856bd42\", \"manifest_sha256\": \"7f5ec5776753ca8984c57e8a46ff916d61ec56c271b0a548ad4d74b17db84e8c\", \"head\": \"ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce\", \"kind\": \"eval\", \"gpus\": 1, \"cpus\": 8}\n",
+  "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.240s\n\nOK\n"
+}

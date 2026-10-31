@@ -1,0 +1,73 @@
+{
+  "batch_size": 128,
+  "cc12m": {
+    "first_batch_s": 20.8,
+    "net_rx_mb_per_s": 16.2,
+    "rows_per_s": 48.7,
+    "stats": {
+      "bytes": 611445680,
+      "examples": 5981,
+      "excluded": 93,
+      "failed": 0,
+      "images": 5888
+    },
+    "workers": 1
+  },
+  "cpus": "8",
+  "docmatix": {
+    "first_batch_s": 27.7,
+    "net_rx_mb_per_s": 28.3,
+    "rows_per_s": 52.9,
+    "stats": {
+      "bytes": 1210118386,
+      "examples": 3471,
+      "excluded": 457,
+      "failed": 0,
+      "images": 6272
+    },
+    "workers": 2
+  },
+  "host": "n124-174-031",
+  "imagenet": {
+    "first_batch_s": 12.7,
+    "net_rx_mb_per_s": 62.0,
+    "rows_per_s": 199.5,
+    "stats": {
+      "bytes": 2837535172,
+      "examples": 24344,
+      "excluded": 24,
+      "failed": 0,
+      "images": 24320
+    },
+    "workers": 2
+  },
+  "need_rows_per_s": 157.0,
+  "places365": {
+    "first_batch_s": 7.1,
+    "net_rx_mb_per_s": 12.1,
+    "rows_per_s": 207.8,
+    "stats": {
+      "bytes": 289691474,
+      "examples": 25000,
+      "excluded": 40,
+      "failed": 0,
+      "images": 24960
+    },
+    "workers": 1
+  },
+  "rank": 0,
+  "websight": {
+    "first_batch_s": 24.6,
+    "net_rx_mb_per_s": 23.8,
+    "rows_per_s": 38.1,
+    "stats": {
+      "bytes": 951754688,
+      "examples": 4922,
+      "excluded": 314,
+      "failed": 0,
+      "images": 4608
+    },
+    "workers": 2
+  },
+  "world_size": 4
+}

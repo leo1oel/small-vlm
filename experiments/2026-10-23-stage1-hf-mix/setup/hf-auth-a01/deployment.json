@@ -1,0 +1,23 @@
+{
+  "destination": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/hf-auth-a01",
+  "all_sha256_verified": true,
+  "approved_head_clean": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "loader_sha256": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+  "service_account_metadata_verified": true,
+  "secret_value_read": false,
+  "authentication_executed": false,
+  "job_submitted": false,
+  "at": "2026-10-24T14:22:42.911741+00:00",
+  "files": [
+    {
+      "name": "hf_job_env.py",
+      "bytes": 4255,
+      "sha256": "bc7edeb9cabfe2afca93e83a44ee9e365e6df7a922a08a8f6d5c674fbd7c4945"
+    },
+    {
+      "name": "hf-token.env",
+      "bytes": 125,
+      "sha256": "e35fb6833a353cdae617c78fcf0a5bbe3146d9ac9c39dbe2d3cd42d9195c8e22"
+    }
+  ]
+}

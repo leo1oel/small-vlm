@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-24T12:47:46.176933+00:00",
+  "removed_terminal_jobs": [
+    "e3c82f86a233d9c4",
+    "429eb138dd92690c"
+  ],
+  "active_job_ids": [
+    "cf263137d9b906dc"
+  ],
+  "observer": "/tmp/small-vlm-new-80-82-20261024/observe.py",
+  "native_poll_after_terminal": false,
+  "old_submit_controllers_consumed": true
+}

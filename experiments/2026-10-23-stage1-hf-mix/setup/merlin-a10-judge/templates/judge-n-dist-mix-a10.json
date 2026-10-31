@@ -1,0 +1,33 @@
+{
+  "arm": "n-dist-mix",
+  "benchmark_manifest_sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+  "caption_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards/jobs/captions-n-dist-mix-a08/worker/completion.json",
+  "caption_gate": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a08-eval-shards/jobs/captions-n-dist-mix-a08/worker/captions-gate.json",
+  "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/n-dist-mix-s42/capeval-captions.json",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a10-judge/jobs/judge-n-dist-mix-a10",
+  "cpus": 2,
+  "experiment": "2026-10-23-stage1-hf-mix",
+  "gpus": 0,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "kind": "judge",
+  "model_name": "2026-10-23-stage1-hf-mix-n-dist-mix",
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a08/n-dist-mix-s42/judge",
+  "passes": 3,
+  "pr": 80,
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr80-approved-a01",
+  "sources": {
+    "authorization.json": "b03fcdc21ac70e14e3432afd27f0b1da5985b59e01174858110f6c0971f6f455",
+    "benchmark-manifest.json": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+    "cache_cli.py": "10515d5347d531149e8bd00a66a8112eb6d66986101b877977248d0de48f5f47",
+    "input_cache.py": "4f49a855c17ecfe8f816ff3456cd63821cbda3e76bf4824d394ae5c383e8c737",
+    "judge_ops.py": "6031e73cf431b8ee99ce8f95a816713063bf1e0e4fd746e65beac7c5d04c7837",
+    "official-source-verification.json": "6fd37e556b4adbffc61f641a28b4a3a1d646ee04adbdd3f3d0a64645a7db481c",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "shard_ops.py": "e69d810205b34333c168c56d72d42e62909f7f3bb00685915e3177a94d6442a9",
+    "submit.py": "a68f37f7049aa90419a2e7551413d8cfc2b9c1bc340d351769bb296ff5bf5e6b",
+    "worker.py": "936729ef1276cd60aa1fd4e880e0ee6213978be068467c7f691902c0100cf77f"
+  },
+  "timeout_seconds": 17900,
+  "workers": 8
+}

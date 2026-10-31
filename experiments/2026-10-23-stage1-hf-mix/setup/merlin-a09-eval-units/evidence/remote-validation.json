@@ -1,0 +1,162 @@
+[
+  {
+    "pr": 80,
+    "arm": "n-dist",
+    "step": 1000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "3778eadb8b3aa93019939b2bd717cc41be916a12a41cebe1706179f86ab0f554",
+    "manifest_sha256": "858450551b44c1e76c92ac69a2d1af3153f4d871944ff398ccb3d8ccd4ac137b",
+    "at": "2026-10-27T07:16:27.038503+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist",
+    "step": 2500,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "b25ed898d75b56ea4b0e2e4c69442eddd64bba72faee03a958fe370f0dca9430",
+    "manifest_sha256": "c34ff751f60bb83e69c31b2a2bc1f6075f8b3df314d312fe5f723f4114de29c7",
+    "at": "2026-10-27T07:16:27.231590+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist",
+    "step": 5000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "3d0c655951f5ab36f6e8f85b2cb777f18c3edae9c8aed0a53756b8aa22ac0dec",
+    "manifest_sha256": "cd89b722c1cc6077977627231a8982631ea775b115f527b2a5b864d60db41de1",
+    "at": "2026-10-27T07:16:27.424055+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist",
+    "step": 10000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "3e3fdbb52f4d281237f3f3efb4ebea938c1be2411a0e045bdd59daa9e3f934fa",
+    "manifest_sha256": "edc3d9d9f2c927a2deb891b859e0d33695d97450828fffa45f54ef70488f8c45",
+    "at": "2026-10-27T07:16:27.615862+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist-mix",
+    "step": 1000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "bb316faf7015a0bfdb589210b2948891dfd2b1445fa9a28a964086ec02661dff",
+    "manifest_sha256": "c566df3600cbc646dc7e962cf487d5b6d954127faeab678f2f9a66c41fa7d353",
+    "at": "2026-10-27T07:16:27.829865+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist-mix",
+    "step": 2500,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "3429d294e4dd5bffda30ff7f4035222cae1a6590f256e5b814ce4993d6b4d768",
+    "manifest_sha256": "fd37a96e33d9c7dadc4b99ad9c23c6897906f1651a2838cf9e626aa1a8336e1c",
+    "at": "2026-10-27T07:16:28.024936+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist-mix",
+    "step": 5000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "db0072dd3bb6a11df3cbf019df9a3a14fd31b0b658f698563a9fbdae8cf010b2",
+    "manifest_sha256": "0dd59a23f6841284cc92edb8065ebdbe8d6ea2b4ffca11e9de3ad6a89f70ffd4",
+    "at": "2026-10-27T07:16:28.219635+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "n-dist-mix",
+    "step": 10000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "50d5235438ca466d09120126b0ed9eaf39a51597496c5b29a37b9a67ae2a0f6c",
+    "manifest_sha256": "edeeb5d9957c6ec7d07be6c7ec12ad1af72518c50a624d9041fd3dc5234dabfd",
+    "at": "2026-10-27T07:16:28.414615+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist",
+    "step": 1000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "a23fe62ab8dcc0b352325a80dd61dbe8a90b4b6927d19e40d3b9947fdc596830",
+    "manifest_sha256": "92a7545197f70764c776c5637ac49d67233f1af513b41b615448fc9a264c7743",
+    "at": "2026-10-27T07:16:28.625832+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist",
+    "step": 2500,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "5d995c239862930cb3e55364759e30f93b986e84ca1b50476531d802297566d6",
+    "manifest_sha256": "0ecdf6cf6489cf4286a9ed9c623a32f008c25c079de562e115bcab23591cf810",
+    "at": "2026-10-27T07:16:28.816944+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist",
+    "step": 5000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "288175d5b7b040e3bcde301dd9e5c5a3646b3cc29816d8a5ef25e911ff4cb5d1",
+    "manifest_sha256": "8fc671c0ac5af308e4c7aac4ad4b8697cfbcfca6f83eaf3d61ab656bb273c543",
+    "at": "2026-10-27T07:16:29.011626+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist",
+    "step": 10000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "ae1a9262c542917b61c950f6ba459ef76a8694792f38cf3df719bdf060ba6bce",
+    "manifest_sha256": "b6b343458ac30dea9ed3ba522f87acec86fd1aa30679743069f0b1604deda30c",
+    "at": "2026-10-27T07:16:29.200773+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist-mix",
+    "step": 1000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "8bd3e5d44c98218886f40fcf8c05f7a7be11d5fb7ea4141ef6f88ae949aaca77",
+    "manifest_sha256": "63f83d7131f50ff86b2e21199b28badff5298937c2a5eff911b6e554ecec056e",
+    "at": "2026-10-27T07:16:29.406897+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist-mix",
+    "step": 2500,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "fc5ff95c96613b5bb590cf2185b61999ce1d3ebf581e114372092717fc23c86d",
+    "manifest_sha256": "9571817260c0d10008cfe58553bcf7bad42b4f2df5d17caf1a1e3fe3c154ca9f",
+    "at": "2026-10-27T07:16:29.597368+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist-mix",
+    "step": 5000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "85e5b25673a5ec83ac70f83293fff7af9f0b437552e9476053dcfd9965a3d7cd",
+    "manifest_sha256": "ff41fa2f43975828fe334bc7ec41a8d1d9ecd7f4b242f6e30d73be2b2ee32e83",
+    "at": "2026-10-27T07:16:29.784878+00:00"
+  },
+  {
+    "pr": 80,
+    "arm": "x-dist-mix",
+    "step": 10000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "ab3bcd8cd407d22bbf72654e1f111d2ee3722d5a70ac4b751038a3826556eb70",
+    "manifest_sha256": "938fd9287e472820f674b7a18d14c06af1ae377ea8345c0957c0f0d459bcf247",
+    "at": "2026-10-27T07:16:29.976593+00:00"
+  }
+]

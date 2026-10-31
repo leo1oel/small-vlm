@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-25T14:39:39.057278+00:00",
+  "status": "passed",
+  "results": [
+    {
+      "package": "a05-s1-formal",
+      "status": "passed",
+      "tests": 12,
+      "live_gates": [
+        "s1-formal-a05"
+      ],
+      "scheduler_calls": 0,
+      "secret_reads": 0
+    },
+    {
+      "package": "a06-stage2",
+      "status": "passed",
+      "tests": 13,
+      "live_gates": [
+        "train-n-dist-a06",
+        "train-x-dist-a06"
+      ],
+      "scheduler_calls": 0,
+      "secret_reads": 0
+    }
+  ]
+}

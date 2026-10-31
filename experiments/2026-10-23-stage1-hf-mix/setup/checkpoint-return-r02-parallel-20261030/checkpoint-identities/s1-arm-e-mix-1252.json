@@ -1,0 +1,68 @@
+{
+  "config_filename": "vision_distill_config.json",
+  "config_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "files": {
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792942870569137418,
+      "ino": 5348026250748720,
+      "mode": 33152,
+      "mtime_ns": 1792942870545702000,
+      "size": 38
+    },
+    "hf_stream_state_rank0.json": {
+      "ctime_ns": 1792942870526202411,
+      "ino": 5348026250748719,
+      "mode": 33152,
+      "mtime_ns": 1792942870488176000,
+      "size": 7023
+    },
+    "hf_stream_state_rank1.json": {
+      "ctime_ns": 1792942860348363340,
+      "ino": 5348026250748585,
+      "mode": 33152,
+      "mtime_ns": 1792942860305963000,
+      "size": 7026
+    },
+    "hf_stream_state_rank2.json": {
+      "ctime_ns": 1792942860378737251,
+      "ino": 5348026250748587,
+      "mode": 33152,
+      "mtime_ns": 1792942860336966000,
+      "size": 7023
+    },
+    "hf_stream_state_rank3.json": {
+      "ctime_ns": 1792942860363503176,
+      "ino": 5348026250748586,
+      "mode": 33152,
+      "mtime_ns": 1792942860321432000,
+      "size": 7021
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792942867853343000,
+      "ino": 5348026250748637,
+      "mode": 33152,
+      "mtime_ns": 1792942867853343000,
+      "size": 2474436008
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792942870419316000,
+      "ino": 5348026250748717,
+      "mode": 33152,
+      "mtime_ns": 1792942870419316000,
+      "size": 1243896
+    },
+    "vision_distill_config.json": {
+      "ctime_ns": 1792942868148790000,
+      "ino": 5348026250748694,
+      "mode": 33152,
+      "mtime_ns": 1792942868148790000,
+      "size": 6592
+    }
+  },
+  "marker": {
+    "global_step": 1252,
+    "world_size": 4
+  },
+  "marker_sha256": "e0daf560a7e8fd70f3bee9dcdf7644b2a110ae7f9e7e9cd7203de4f3af82fa72",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-1252"
+}

@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-28T13:06:37.584434+00:00",
+  "status": "passed",
+  "results": [
+    {
+      "pr": 80,
+      "config_validation": {
+        "status": "passed",
+        "configs": 16
+      },
+      "runtime_import": {
+        "status": "passed",
+        "torch": "2.14.1+cu130",
+        "model_loads": 0,
+        "gpu_work": false
+      }
+    },
+    {
+      "pr": 82,
+      "config_validation": {
+        "status": "passed",
+        "configs": 17
+      },
+      "runtime_import": {
+        "status": "passed",
+        "torch": "2.14.1+cu130",
+        "model_loads": 0,
+        "gpu_work": false
+      }
+    },
+    {
+      "judge": "p80-x-dist-judge",
+      "status": "passed"
+    },
+    {
+      "judge": "p80-x-dist-mix-judge",
+      "status": "passed"
+    },
+    {
+      "judge": "p82-n-dist-judge",
+      "status": "passed"
+    },
+    {
+      "judge": "p82-n-selfdistill-judge",
+      "status": "passed"
+    },
+    {
+      "judge": "p82-x-dist-judge",
+      "status": "passed"
+    },
+    {
+      "judge": "p82-x-route-judge",
+      "status": "passed"
+    }
+  ],
+  "submissions": 0
+}

@@ -1,0 +1,68 @@
+{
+  "config_filename": "vision_distill_config.json",
+  "config_sha256": "96f6c6bb9e48c4aef8c8f6ee86a4d837da3ebf6da736c7f816a9a8c7cb2d8de9",
+  "files": {
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792945536760265198,
+      "ino": 5348026250786642,
+      "mode": 33152,
+      "mtime_ns": 1792945536732921000,
+      "size": 38
+    },
+    "hf_stream_state_rank0.json": {
+      "ctime_ns": 1792945536712815045,
+      "ino": 5348026250786641,
+      "mode": 33152,
+      "mtime_ns": 1792945536690945000,
+      "size": 7056
+    },
+    "hf_stream_state_rank1.json": {
+      "ctime_ns": 1792945527495967022,
+      "ino": 5348026250786518,
+      "mode": 33152,
+      "mtime_ns": 1792945527379726000,
+      "size": 7055
+    },
+    "hf_stream_state_rank2.json": {
+      "ctime_ns": 1792945527472622528,
+      "ino": 5348026250786521,
+      "mode": 33152,
+      "mtime_ns": 1792945527442931000,
+      "size": 7058
+    },
+    "hf_stream_state_rank3.json": {
+      "ctime_ns": 1792945527452619053,
+      "ino": 5348026250786519,
+      "mode": 33152,
+      "mtime_ns": 1792945527420258000,
+      "size": 7056
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792945534010809000,
+      "ino": 5348026250786566,
+      "mode": 33152,
+      "mtime_ns": 1792945534010809000,
+      "size": 2474436008
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792945536613653000,
+      "ino": 5348026250786640,
+      "mode": 33152,
+      "mtime_ns": 1792945536613653000,
+      "size": 2487641
+    },
+    "vision_distill_config.json": {
+      "ctime_ns": 1792945534173641000,
+      "ino": 5348026250786627,
+      "mode": 33152,
+      "mtime_ns": 1792945534173641000,
+      "size": 6592
+    }
+  },
+  "marker": {
+    "global_step": 2504,
+    "world_size": 4
+  },
+  "marker_sha256": "fa79bc01407916941ee5289b83489876f6e370ee2b3e72057759fc1f73895e64",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-2504"
+}

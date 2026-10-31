@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "copy_submission_fixtures": 16,
+  "auth_fixtures": 5,
+  "initial_remote_discovery": "auth fixture path assumed repository-relative layout; no production failure",
+  "correction": "Executed unchanged auth tests with only REPO bound to the clean approved checkout in memory; no remote files modified.",
+  "real_scheduler_calls_in_tests": 0,
+  "real_secret_reads_in_tests": 0
+}

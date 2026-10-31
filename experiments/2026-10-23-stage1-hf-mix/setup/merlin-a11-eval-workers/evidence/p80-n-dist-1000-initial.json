@@ -1,0 +1,61 @@
+{
+  "at": "2026-10-28T13:09:25.885573+00:00",
+  "task": {
+    "arm": "n-dist",
+    "config": "unit-n-dist-1000-a11.json",
+    "config_sha256": "607c94db46bdd3cb44769e3f1356f2ce40bd266306279b35a1cea5a2b6229d42",
+    "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a11-eval-workers/jobs/unit-n-dist-1000-a11",
+    "depends_on": [],
+    "gate": "unit-gate.json",
+    "gpus": 1,
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "include_two_pass": false,
+    "key": "p80-n-dist-1000",
+    "kind": "eval-unit",
+    "local": "/Users/bytedance/Desktop/code/pr-80/experiments/2026-10-23-stage1-hf-mix/setup/merlin-a11-eval-workers",
+    "manifest_sha256": "e621f29dc1d7a806f8b39ea9fba4d8e1b45f9a8034cf19aef395a2d0f42cc4a9",
+    "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-23-stage1-hf-mix/eval-recovery-a11/n-dist-s42-1000",
+    "part": "milestone",
+    "pr": 80,
+    "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/a11-eval-workers",
+    "state": "prepared-not-submitted",
+    "step": 1000,
+    "two_pass_output": null
+  },
+  "state": {
+    "attention": null,
+    "completion": null,
+    "invoked": true,
+    "native": {
+      "arnold_trial_id": "304055051",
+      "arnold_trial_status": "staging",
+      "status": 3
+    },
+    "native_terminal": null,
+    "passed": null,
+    "submission": {
+      "arm": "n-dist",
+      "at": "2026-10-28T13:07:45.978381+00:00",
+      "cli_exit_code": 0,
+      "components": [
+        "coco",
+        "recap",
+        "geometry",
+        "centroid"
+      ],
+      "config_sha256": "607c94db46bdd3cb44769e3f1356f2ce40bd266306279b35a1cea5a2b6229d42",
+      "gpus": 1,
+      "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+      "job_id": "4c99068ba4b21d4b",
+      "kind": "eval-unit",
+      "manifest_sha256": "e621f29dc1d7a806f8b39ea9fba4d8e1b45f9a8034cf19aef395a2d0f42cc4a9",
+      "original_job": "a940c39012312362",
+      "part": "milestone",
+      "pr": 80,
+      "state": "submitted",
+      "step": 1000
+    },
+    "terminal_established": null,
+    "worker_terminal": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-25T13:11:22.488116+00:00",
+  "job_id": "ea3c0ef98ee59446",
+  "cli_exit_code": 0,
+  "config_sha256": "fec0735264e0275a58a238d9ddac4ae47944e70f3299ea0755e130bc87b513f0",
+  "manifest_sha256": "d4d7d699cb39f444efe77852d63000f31f3e9df712cfc5f0dfe0dea201f141a9",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "kind": "stream-benchmark",
+  "gpus": 0,
+  "cpus": 8
+}

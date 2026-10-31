@@ -1,0 +1,151 @@
+{
+  "pr": 80,
+  "arm": "n-dist",
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "completion": {
+    "at": "2026-10-25T18:29:53.254358+00:00",
+    "child_exit_code": 0,
+    "elapsed_seconds": 12478.406129800016,
+    "error_class": null,
+    "exit_code": 0,
+    "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+    "phase": "completed",
+    "status": "passed"
+  },
+  "global_step": 22667,
+  "world_size": 4,
+  "last_row": {
+    "epoch": 0.02573461792601709,
+    "grad_norm": 1.7184903621673584,
+    "learning_rate": 1.0208861311866714e-13,
+    "loss": 1.3654325008392334,
+    "num_input_tokens_seen": 783757445,
+    "peak_memory_allocated_gib": 30.075292110443115,
+    "samples_seen": 1279113.0,
+    "samples_seen_session": 1279113.0,
+    "step": 22667,
+    "step_time_s": 0.46060480002779514,
+    "tflops_per_gpu": 76.22880785426636,
+    "total_flos": 3.4080730289390223e+18,
+    "train_runtime": 11245.7853,
+    "train_tokens_per_second": 69693.438
+  },
+  "all_loss_grad_finite": true,
+  "required_milestones": {
+    "1000": true,
+    "2500": true,
+    "5000": true,
+    "10000": true
+  },
+  "trainer_state_sha256": "06871ea32c4636c17d400392498246737bbfefc0e864005ac70fff0bd0993fe1",
+  "public_file_transfers": [
+    {
+      "source": "setup/2026-10-23-stage1-hf-mix/a06-stage2/jobs/train-n-dist-a06/worker/completion.json",
+      "bytes": 253,
+      "sha256": "1762ce2cb22b494d2a1b3abe5c0c2b7a9aac38ebe1650f29440aede4a7651d6a"
+    },
+    {
+      "source": "setup/2026-10-23-stage1-hf-mix/a06-stage2/jobs/train-n-dist-a06/worker/n-dist-training-verification.json",
+      "bytes": 934,
+      "sha256": "0bbe3693f9251033f129cc7909d51e1f56c31973c4c85faeebeb374373e68b36"
+    },
+    {
+      "source": "setup/2026-10-23-stage1-hf-mix/a06-stage2/jobs/train-n-dist-a06/worker/phases.jsonl",
+      "bytes": 738,
+      "sha256": "5dec65437d398a84422d87b710e9ab48123e492a12d02a800d687b3fd801fc30"
+    },
+    {
+      "source": "runs/2026-10-23-stage1-hf-mix/n-dist/0.6b/s42/cosine/checkpoint-22667/checkpoint_complete.json",
+      "bytes": 39,
+      "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+    }
+  ],
+  "checkpoint_inventory": [
+    {
+      "name": "chat_template.jinja",
+      "bytes": 4168
+    },
+    {
+      "name": "checkpoint_complete.json",
+      "bytes": 39
+    },
+    {
+      "name": "config.json",
+      "bytes": 16683
+    },
+    {
+      "name": "energon_state_rank0.pt",
+      "bytes": 777653
+    },
+    {
+      "name": "energon_state_rank1.pt",
+      "bytes": 778997
+    },
+    {
+      "name": "energon_state_rank2.pt",
+      "bytes": 778549
+    },
+    {
+      "name": "energon_state_rank3.pt",
+      "bytes": 779189
+    },
+    {
+      "name": "generation_config.json",
+      "bytes": 214
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 3092042848
+    },
+    {
+      "name": "optimizer.pt",
+      "bytes": 6184354539
+    },
+    {
+      "name": "preprocessor_config.json",
+      "bytes": 341
+    },
+    {
+      "name": "processor_config.json",
+      "bytes": 437
+    },
+    {
+      "name": "rng_state_0.pth",
+      "bytes": 15365
+    },
+    {
+      "name": "rng_state_1.pth",
+      "bytes": 15429
+    },
+    {
+      "name": "rng_state_2.pth",
+      "bytes": 15429
+    },
+    {
+      "name": "rng_state_3.pth",
+      "bytes": 15429
+    },
+    {
+      "name": "scheduler.pt",
+      "bytes": 1465
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 11422650
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 754
+    },
+    {
+      "name": "trainer_state.json",
+      "bytes": 12752196
+    },
+    {
+      "name": "training_args.bin",
+      "bytes": 6993
+    }
+  ],
+  "status": "passed",
+  "scientific_acceptance": false
+}

@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-30T17:26:38.007195+00:00",
+  "bytes": 31569971793,
+  "checkpoints": 9,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "optimizer": false,
+  "readback": "approved checkpoint_return.upload_file: full SHA256 and bytes, or existing full-readback verified metadata",
+  "records": {
+    "n-dist-mix-s42": {
+      "bytes": 3252,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s1/worker/results/n-dist-mix-s42/checkpoints.json",
+      "sha256": "2acf341730fef0661c5b79f1643dfe9739fa4a6b1e7243abee035fbe59f2aa9e"
+    },
+    "n-dist-s42": {
+      "bytes": 8905,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s1/worker/results/n-dist-s42/checkpoints.json",
+      "sha256": "af90f6a4b220b0396a4d5522ef471138e1fa60a9efab8effca9c47654297de87"
+    },
+    "x-dist-mix-s42": {
+      "bytes": 8157,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s1/worker/results/x-dist-mix-s42/checkpoints.json",
+      "sha256": "d1c7cdbab0cf2d3d4b8346327e2db283c3403cad71369a55ffa194ebce7f2766"
+    },
+    "x-dist-s42": {
+      "bytes": 5492,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-23-stage1-hf-mix/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s1/worker/results/x-dist-s42/checkpoints.json",
+      "sha256": "1adec6e5b4f6333c08cc685570ab62d8826d31b715490a6bac65be2b99a56db6"
+    }
+  },
+  "scientific_acceptance": false,
+  "status": "passed"
+}
