@@ -1,0 +1,11 @@
+{
+  "cpu_fixtures_passed": 32,
+  "secret_reads": 0,
+  "scheduler_calls": 0,
+  "includes": [
+    "twelve cache safety fixtures and Stage1 vision-config fixture",
+    "six approved Azure upload/readback fixtures",
+    "consumed submission refusal"
+  ],
+  "scientific_code_changed": false
+}

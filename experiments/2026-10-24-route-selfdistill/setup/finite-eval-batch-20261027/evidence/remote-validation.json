@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "judge_templates": [
+    {
+      "key": "p80-n-dist-judge",
+      "status": "template-validated",
+      "gate": "not-resolved-before-caption-completion"
+    },
+    {
+      "key": "p80-n-dist-mix-judge",
+      "status": "template-validated",
+      "gate": "not-resolved-before-caption-completion"
+    },
+    {
+      "key": "p80-x-dist-judge",
+      "status": "template-validated",
+      "gate": "not-resolved-before-caption-completion"
+    },
+    {
+      "key": "p80-x-dist-mix-judge",
+      "status": "template-validated",
+      "gate": "not-resolved-before-caption-completion"
+    },
+    {
+      "key": "p82-n-dist-judge",
+      "status": "template-validated",
+      "gate": "not-resolved-before-caption-completion"
+    },
+    {
+      "key": "p82-n-selfdistill-judge",
+      "status": "template-validated",
+      "gate": "not-resolved-before-caption-completion"
+    },
+    {
+      "key": "p82-x-dist-judge",
+      "status": "template-validated",
+      "gate": "not-resolved-before-caption-completion"
+    },
+    {
+      "key": "p82-x-route-judge",
+      "status": "template-validated",
+      "gate": "not-resolved-before-caption-completion"
+    }
+  ],
+  "batch_status": {
+    "at": "2026-10-27T07:44:25.518997+00:00",
+    "gpu_active": 0,
+    "cpu_judge_active": 0,
+    "tasks": {}
+  },
+  "scheduler_calls": 0
+}

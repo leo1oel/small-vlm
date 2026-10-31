@@ -1,0 +1,74 @@
+{
+  "config_sha256": "a7c226a2c3296170f0b9020780934fe07e2ee4e44352544a8e3a1513882616ce",
+  "files": {
+    "chat_template.jinja": {
+      "ctime_ns": 1792939347583837000,
+      "ino": 5348026250698921,
+      "mode": 33152,
+      "mtime_ns": 1792939347583837000,
+      "size": 4168
+    },
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792939358233939094,
+      "ino": 5348026250698977,
+      "mode": 33152,
+      "mtime_ns": 1792939358206862000,
+      "size": 38
+    },
+    "config.json": {
+      "ctime_ns": 1792939339255168000,
+      "ino": 5348026250698866,
+      "mode": 33152,
+      "mtime_ns": 1792939339255168000,
+      "size": 17031
+    },
+    "generation_config.json": {
+      "ctime_ns": 1792939339342195000,
+      "ino": 5348026250698871,
+      "mode": 33152,
+      "mtime_ns": 1792939339342195000,
+      "size": 214
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792939347238467000,
+      "ino": 5348026250698879,
+      "mode": 33152,
+      "mtime_ns": 1792939347238467000,
+      "size": 3092042848
+    },
+    "preprocessor_config.json": {
+      "ctime_ns": 1792939347919956000,
+      "ino": 5348026250698927,
+      "mode": 33152,
+      "mtime_ns": 1792939347919956000,
+      "size": 341
+    },
+    "processor_config.json": {
+      "ctime_ns": 1792939347888163000,
+      "ino": 5348026250698926,
+      "mode": 33152,
+      "mtime_ns": 1792939347888163000,
+      "size": 437
+    },
+    "tokenizer.json": {
+      "ctime_ns": 1792939347746830000,
+      "ino": 5348026250698924,
+      "mode": 33152,
+      "mtime_ns": 1792939347746830000,
+      "size": 11422650
+    },
+    "tokenizer_config.json": {
+      "ctime_ns": 1792939347609483000,
+      "ino": 5348026250698922,
+      "mode": 33152,
+      "mtime_ns": 1792939347609483000,
+      "size": 754
+    }
+  },
+  "marker": {
+    "global_step": 1000,
+    "world_size": 4
+  },
+  "marker_sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-1000"
+}

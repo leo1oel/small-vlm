@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-27T07:02:59.355221+00:00",
+  "config_sha256": "c673cfa6c7168b431ecd1481002b08201793a8cb84955e9f810f8b760726edc1",
+  "manifest_sha256": "cbb45c1bf7f7e1be55ae6f87ac9f80086cbf4e0d74dc34a5f7f6075636b183da",
+  "original_job": "78f42d09b27bc704",
+  "state": "submitted",
+  "gpus": 1,
+  "job_id": "94890172d35a8d63",
+  "cli_exit_code": 0,
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "pr": 82,
+  "arm": "x-route",
+  "kind": "caption-shards",
+  "workers": 4,
+  "missing_count": 131
+}

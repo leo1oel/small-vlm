@@ -1,0 +1,89 @@
+{
+  "source_state_sha256": "dd0f8a66406b779adaf6c3a83641f0e4b94c65fc6409759b90ec37139aeac8c0",
+  "tasks": {
+    "p82-n-dist-captions": {
+      "completion": {
+        "data": {
+          "at": "2026-10-27T07:47:46.115729+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 2005.4566644793376,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a06-eval-shards/jobs/captions-n-dist-a06/worker/completion.json",
+        "sha256": "b563de98e4b1acf16cec7a0d1abcac8d23fe8dd7bbbf9e260dc22f85a56bb34b"
+      },
+      "gate": {
+        "data": {
+          "all_gpu_evaluations_complete": false,
+          "arm": "n-dist",
+          "at": "2026-10-27T07:47:19.959695+00:00",
+          "caption_count": 300,
+          "caption_sha256": "47fce0742ca10a65aa826b514e8ac438c65754d3c720515838e8f77bcffc6e2b",
+          "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667",
+          "equivalence_passed": true,
+          "files": [
+            {
+              "bytes": 1179178,
+              "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a06/n-dist-s42/capeval-captions.json",
+              "sha256": "47fce0742ca10a65aa826b514e8ac438c65754d3c720515838e8f77bcffc6e2b"
+            },
+            {
+              "bytes": 926,
+              "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a06/n-dist-s42/capeval-captions.provenance.json",
+              "sha256": "79a608a090d142706db138a20439213dc91152552575d97f2768cf6956655bee"
+            },
+            {
+              "bytes": 5655,
+              "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a06/n-dist-s42/capeval-captions.metadata.json",
+              "sha256": "98264f14a48040c1f649c67d608c1d17fd9f3322eb03eb6809dc3b6f14f40a51"
+            },
+            {
+              "bytes": 268,
+              "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a06/n-dist-s42/capeval-caption-stats.json",
+              "sha256": "635a0cfede892f03ebef2eff5d046dd3b0a76cf4fbb496f72a5d8c98392b87a1"
+            }
+          ],
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "judge_inputs_ready": true,
+          "new_count": 135,
+          "retained_count": 165,
+          "scientific_acceptance": false,
+          "status": "passed",
+          "step": 22667,
+          "validation_anchors": 4
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a06-eval-shards/jobs/captions-n-dist-a06/worker/captions-gate.json",
+        "sha256": "d16d2452f58041e54b16c0ef89ec0a3813b727d3ce1ccc05007f1b2f197b78fb"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304014074",
+        "arnold_trial_status": "finished",
+        "status": 4
+      },
+      "native_terminal": true,
+      "passed": true,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-27T07:02:06.313700+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "aedc5acbef1e0e7723349c8ed28dee4142ad9698835ef3738ac2fa730b982d99",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "4f3a03ecbce57b9b",
+        "kind": "caption-shards",
+        "manifest_sha256": "f12f1400f2ef1525833ceaae6691568fff0c738d4f9ee49d95934664358df738",
+        "missing_count": 135,
+        "original_job": "b1c3e3c35fb12411",
+        "pr": 82,
+        "state": "submitted",
+        "workers": 4
+      },
+      "terminal_at": "2026-10-27T07:51:44.283546+00:00"
+    }
+  }
+}

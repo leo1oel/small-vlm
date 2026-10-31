@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "scientific_head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "verified_at": "2026-10-31T04:25:14.753425+00:00",
+  "workers_finished_at": "2026-10-30T17:13:58.898963+00:00",
+  "checkpoints": 20,
+  "files": 190,
+  "bytes": 69397081706,
+  "optimizer": false,
+  "gate": "setup/checkpoint-return-r02-parallel-20261030/evidence/delivery-gate.json",
+  "gate_sha256": "7e8da83b80ded0ba9ac8b876714a13d6dbf95b490ac843f9d196c3cb607ef735",
+  "runs": {
+    "n-dist-s42": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 50,
+      "bytes": 15540563374,
+      "record": "results/n-dist-s42/checkpoints.json",
+      "record_sha256": "df90b5a3dddb8d6c5d57f82f34d2348d8d248c6e119d6b738e352d04c22cf40d"
+    },
+    "n-selfdistill-s42": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 50,
+      "bytes": 15548313267,
+      "record": "results/n-selfdistill-s42/checkpoints.json",
+      "record_sha256": "58cfc1f548c5442b2a55d227647257216cd8191452c92e12c889012f67b305c0"
+    },
+    "x-dist-s42": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 45,
+      "bytes": 19133457533,
+      "record": "results/x-dist-s42/checkpoints.json",
+      "record_sha256": "272a5430d6c4ce5703d6b16274013f32cfacba18bde51a099ec13be230ce93df"
+    },
+    "x-route-s42": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 45,
+      "bytes": 19174747532,
+      "record": "results/x-route-s42/checkpoints.json",
+      "record_sha256": "e5b087cc4233d6f72320be213a2bc43f8915cb061dc794d9aa8962a1c6b9d34d"
+    }
+  },
+  "owner_acceptance": {
+    "accepted": true,
+    "comment": "https://github.com/leo1oel/small-vlm/pull/82#issuecomment-6529805993",
+    "comment_body_sha256": "1608431e02e027c7ff7984d8acbc5f3d2dca8758379af30c91be6eafbcd4d8ab"
+  },
+  "merge_status": "pending-firstmate",
+  "original_outputs_retained": true,
+  "additional_runs": false,
+  "native_terminal_polled": false
+}

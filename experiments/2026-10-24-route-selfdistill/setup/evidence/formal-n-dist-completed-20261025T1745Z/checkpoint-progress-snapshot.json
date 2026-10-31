@@ -1,0 +1,209 @@
+[
+  {
+    "pr": 82,
+    "arm": "n-dist",
+    "at": "2026-10-25T18:06:09.416277+00:00",
+    "horizon": 22667,
+    "checkpoints": [
+      0,
+      1000,
+      2500,
+      5000,
+      10000,
+      20000,
+      21000,
+      22000,
+      22667
+    ],
+    "saved_step": 22667,
+    "checkpoint_complete": {
+      "global_step": 22667,
+      "world_size": 4
+    },
+    "trainer_state_sha256": "8e55fd32960914dc829f51d9b7c8920d26b20977667fcdbe22a4b84ceef378f6",
+    "last_loss": {
+      "epoch": 0.02573461792601709,
+      "grad_norm": 1.7184903621673584,
+      "learning_rate": 1.0208861311866714e-13,
+      "loss": 1.3654325008392334,
+      "num_input_tokens_seen": 783757445,
+      "peak_memory_allocated_gib": 30.075292110443115,
+      "samples_seen": 1279113.0,
+      "samples_seen_session": 1279113.0,
+      "step": 22667,
+      "step_time_s": 0.48202360048890114,
+      "tflops_per_gpu": 74.3976755288618,
+      "total_flos": 3.4080730289390223e+18,
+      "train_runtime": 11529.8732,
+      "train_tokens_per_second": 67976.242
+    },
+    "all_logged_loss_finite": true,
+    "files": {
+      "runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667/trainer_state.json": {
+        "bytes": 12752078,
+        "sha256": "8e55fd32960914dc829f51d9b7c8920d26b20977667fcdbe22a4b84ceef378f6"
+      },
+      "runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667/checkpoint_complete.json": {
+        "bytes": 39,
+        "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+      },
+      "setup/2026-10-24-route-selfdistill/a04-formal/jobs/train-n-dist-a04/worker/n-dist-training-verification.json": {
+        "bytes": 937,
+        "sha256": "ad6e0a4e58c7327fb8d6aa3f5fa9d15ae0d88dc5f347007c1ce16ca326befed8"
+      }
+    }
+  },
+  {
+    "pr": 82,
+    "arm": "x-dist",
+    "at": "2026-10-25T18:06:11.323058+00:00",
+    "horizon": 22667,
+    "checkpoints": [
+      0,
+      1000,
+      2500,
+      5000,
+      10000,
+      16000,
+      17000,
+      18000
+    ],
+    "saved_step": 18000,
+    "checkpoint_complete": {
+      "global_step": 18000,
+      "world_size": 4
+    },
+    "trainer_state_sha256": "6e7da2ab04995c21eb90f13b169b34e182fa0d46661f2bc9ac1b80ca8e204004",
+    "last_loss": {
+      "epoch": 0.02043601370575319,
+      "grad_norm": 1.8218384981155396,
+      "learning_rate": 2.1432713664009765e-06,
+      "loss": 1.354055404663086,
+      "num_input_tokens_seen": 622345194,
+      "peak_memory_allocated_gib": 32.57260179519653,
+      "samples_seen": 1015511.0,
+      "samples_seen_session": 1015511.0,
+      "step": 18000,
+      "step_time_s": 0.6257768989307806,
+      "tflops_per_gpu": 71.9939763515282,
+      "total_flos": 3.493460004898341e+18,
+      "train_runtime": 12197.9652,
+      "train_tokens_per_second": 51020.411
+    },
+    "all_logged_loss_finite": true
+  },
+  {
+    "pr": 82,
+    "arm": "x-route",
+    "at": "2026-10-25T18:06:12.046206+00:00",
+    "horizon": 22667,
+    "checkpoints": [
+      0,
+      1000,
+      2500,
+      5000,
+      9000,
+      10000,
+      11000,
+      12000
+    ],
+    "saved_step": 12000,
+    "checkpoint_complete": {
+      "global_step": 12000,
+      "world_size": 4
+    },
+    "trainer_state_sha256": "e70448b45957bdbf1b3471d4a8d18085a162fa84bfbd54291f26a7f04ece3862",
+    "last_loss": {
+      "epoch": 0.013624009137168795,
+      "grad_norm": 1.718737006187439,
+      "learning_rate": 9.535772464072782e-06,
+      "loss": 1.5438945293426514,
+      "num_input_tokens_seen": 414903919,
+      "peak_memory_allocated_gib": 31.135765075683594,
+      "route_gate": 1.3534332538256422e-05,
+      "route_image_rows": 10794.0,
+      "route_keep": 0.0,
+      "route_keep_l01": 0.0,
+      "route_keep_l02": 0.0,
+      "route_keep_l03": 0.0,
+      "route_keep_l04": 0.0,
+      "route_keep_l05": 0.0,
+      "route_keep_l06": 0.0,
+      "route_keep_l07": 0.0,
+      "route_keep_l08": 0.0,
+      "route_keep_l09": 0.0,
+      "route_keep_l10": 0.0,
+      "route_keep_l11": 0.0,
+      "route_keep_l12": 0.0,
+      "route_keep_l13": 0.0,
+      "route_keep_l14": 0.0,
+      "route_keep_l15": 0.0,
+      "route_keep_l16": 0.0,
+      "route_keep_l17": 0.0,
+      "route_keep_l18": 0.0,
+      "route_keep_l19": 0.0,
+      "route_keep_l20": 0.0,
+      "route_keep_l21": 0.0,
+      "route_keep_l22": 0.0,
+      "route_keep_l23": 0.0,
+      "route_keep_l24": 0.0,
+      "route_keep_l25": 0.0,
+      "route_keep_l26": 0.0,
+      "route_keep_l27": 0.0,
+      "route_keep_l28": 0.0,
+      "route_penalty_weight": 0.029999999329447746,
+      "samples_seen": 677491.0,
+      "samples_seen_session": 677491.0,
+      "step": 12000,
+      "step_time_s": 0.9171972870826721,
+      "tflops_per_gpu": 49.00964352025059,
+      "total_flos": 2.329175551555666e+18,
+      "train_runtime": 11948.1976,
+      "train_tokens_per_second": 34725.231
+    },
+    "all_logged_loss_finite": true
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "at": "2026-10-25T18:06:13.737856+00:00",
+    "horizon": 22667,
+    "checkpoints": [
+      0,
+      1000,
+      2500,
+      5000,
+      9000,
+      10000,
+      11000,
+      12000
+    ],
+    "saved_step": 12000,
+    "checkpoint_complete": {
+      "global_step": 12000,
+      "world_size": 4
+    },
+    "trainer_state_sha256": "fcf4df1cd74029c088f422185290ac5bbbd15c988ad0e96b67cfd18076956225",
+    "last_loss": {
+      "caption_self_distill_kl": 0.026926783844828606,
+      "caption_single_ce": 1.4762189388275146,
+      "caption_two_pass_ce": 1.4613524675369263,
+      "caption_valid_tokens": 34911.0,
+      "epoch": 0.013624009137168795,
+      "grad_norm": 3.384618043899536,
+      "learning_rate": 9.535772464072782e-06,
+      "loss": 2.968275785446167,
+      "num_input_tokens_seen": 414903919,
+      "peak_memory_allocated_gib": 36.80923795700073,
+      "samples_seen": 677491.0,
+      "samples_seen_session": 677491.0,
+      "step": 12000,
+      "step_time_s": 1.0167694687843323,
+      "tflops_per_gpu": 36.09016059770071,
+      "total_flos": 1.80416813757943e+18,
+      "train_runtime": 12538.6953,
+      "train_tokens_per_second": 33089.88
+    },
+    "all_logged_loss_finite": true
+  }
+]

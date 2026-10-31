@@ -1,0 +1,9 @@
+{
+  "attempted": 300,
+  "counts": {},
+  "failed": 0,
+  "failures": [],
+  "images": 300,
+  "kept_before_run": 0,
+  "model_name": "2026-10-24-route-selfdistill-x-route"
+}

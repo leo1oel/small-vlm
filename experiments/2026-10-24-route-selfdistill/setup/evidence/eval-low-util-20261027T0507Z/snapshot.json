@@ -1,0 +1,76 @@
+[
+  {
+    "pr": 82,
+    "arm": "n-dist",
+    "at": "2026-10-27T05:07:41.449877+00:00",
+    "files": {
+      "phases.jsonl": {
+        "bytes": 826,
+        "sha256": "8ccda0afc98e619eb66d7090bddb35ba3e323e8cc78fbdceb0e6b0b5391e54d4"
+      },
+      "22667-scores-verification.json": {
+        "bytes": 3420,
+        "sha256": "2848838b1c9605169edffa49036c3e8e7e82d3794d121f6c65f63a38bce2ab15"
+      },
+      "timings-scores.tsv": {
+        "bytes": 56,
+        "sha256": "70b2cf8a00ec8bd0efe83a170549e86b7132393fc31fc92e31159dfdff7ee579"
+      }
+    },
+    "caption_count": 5,
+    "caption_mtime_utc": "2026-10-27T05:06:56.733069+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "at": "2026-10-27T05:07:41.502335+00:00",
+    "files": {
+      "phases.jsonl": {
+        "bytes": 826,
+        "sha256": "b4c592005efa792dfcf922677603f42061874ab93503ce5f7e47274b33e317b9"
+      },
+      "22667-scores-verification.json": {
+        "bytes": 3511,
+        "sha256": "4aa431bef722caa01ea971b607af59c705dbf03b42c1ee7f9b7514736a12e1f7"
+      },
+      "timings-scores.tsv": {
+        "bytes": 56,
+        "sha256": "c04b7e8a6954a956f169ce53437c887fbacfbdca1044f0f0df6dbd7cec3a59b8"
+      }
+    },
+    "caption_count": 5,
+    "caption_mtime_utc": "2026-10-27T05:07:26.135120+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-dist",
+    "at": "2026-10-27T05:07:41.589654+00:00",
+    "files": {
+      "phases.jsonl": {
+        "bytes": 637,
+        "sha256": "b02fc4e8854f02f95a9ff79549b0c09f63b31e19277480c469fcf9d93495e097"
+      },
+      "timings-scores.tsv": {
+        "bytes": 42,
+        "sha256": "e316df30d2d30a62d84c2787191d1bca70bdc5b5fc74a65a9c2114b093a5fcb3"
+      }
+    },
+    "caption_count": null
+  },
+  {
+    "pr": 82,
+    "arm": "x-route",
+    "at": "2026-10-27T05:07:41.607959+00:00",
+    "files": {
+      "phases.jsonl": {
+        "bytes": 637,
+        "sha256": "a27ce5c704fe2b8ebd22db41d7c0641b924b1bf183a22e98aa69e03a56fd81a2"
+      },
+      "timings-scores.tsv": {
+        "bytes": 42,
+        "sha256": "51f1d9ff7ded68712dd89fdc4d5552c28e71465568c0012e432483bd46836165"
+      }
+    },
+    "caption_count": null
+  }
+]

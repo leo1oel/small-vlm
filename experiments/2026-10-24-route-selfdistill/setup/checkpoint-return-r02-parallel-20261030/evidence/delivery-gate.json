@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-31T04:25:14.753425+00:00",
+  "bytes": 69397081706,
+  "checkpoints": 20,
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "inherited_records": [
+    {
+      "bytes": 14831,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r01-20261030/jobs/return-r01/worker/results/n-dist-s42/checkpoints.json",
+      "sha256": "df90b5a3dddb8d6c5d57f82f34d2348d8d248c6e119d6b738e352d04c22cf40d"
+    },
+    {
+      "bytes": 10770,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r01-20261030/jobs/return-r01/worker/results/x-dist-s42/checkpoints.json",
+      "sha256": "a71579850d8ab27d9d9462f0cb06195c2ac71607e7060907f9eb1ccc5ab523b1"
+    }
+  ],
+  "optimizer": false,
+  "records": {
+    "n-dist-s42": {
+      "bytes": 14831,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/aggregate/results/n-dist-s42/checkpoints.json",
+      "sha256": "df90b5a3dddb8d6c5d57f82f34d2348d8d248c6e119d6b738e352d04c22cf40d"
+    },
+    "n-selfdistill-s42": {
+      "bytes": 15202,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/aggregate/results/n-selfdistill-s42/checkpoints.json",
+      "sha256": "58cfc1f548c5442b2a55d227647257216cd8191452c92e12c889012f67b305c0"
+    },
+    "x-dist-s42": {
+      "bytes": 13384,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/aggregate/results/x-dist-s42/checkpoints.json",
+      "sha256": "272a5430d6c4ce5703d6b16274013f32cfacba18bde51a099ec13be230ce93df"
+    },
+    "x-route-s42": {
+      "bytes": 13434,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/aggregate/results/x-route-s42/checkpoints.json",
+      "sha256": "e5b087cc4233d6f72320be213a2bc43f8915cb061dc794d9aa8962a1c6b9d34d"
+    }
+  },
+  "scientific_acceptance": false,
+  "shards": [
+    {
+      "completion_sha256": "dad9961bd10e05a5ff07ac16ffb86c3e11090b7c34a66e825ecc3087f97eac59",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s0",
+      "gate_sha256": "4bdb2edf8be5d1fc0c4d582e43bbcd649021cd4d437a97c0ac7d708e1c51ad8d"
+    },
+    {
+      "completion_sha256": "a6ad267b26af5a3718818115c6f1f3fe68547a63805f5bc907a1919883750ebf",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s1",
+      "gate_sha256": "2b971905ac2d9cc108f79d2730191d51a1e80bbf4e1c679fc703f165ac38e088"
+    }
+  ],
+  "status": "passed"
+}

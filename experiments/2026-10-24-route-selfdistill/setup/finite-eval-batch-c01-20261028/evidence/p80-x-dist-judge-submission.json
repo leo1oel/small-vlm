@@ -1,0 +1,14 @@
+{
+  "arm": "x-dist",
+  "at": "2026-10-28T13:08:24.634736+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "839a06afd0cfa4340db8f15190ef6fd01867f8ab46b4bd31de109c781a8a4285",
+  "gpus": 0,
+  "head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "job_id": "1a1f44ea32596287",
+  "kind": "judge",
+  "manifest_sha256": "453212bd97d0731f89b02551e5e50c557df48d9658388b27d24d944d33bbef36",
+  "passes": 3,
+  "pr": 80,
+  "state": "submitted"
+}

@@ -1,0 +1,19 @@
+{
+  "arm": "n-selfdistill",
+  "at": "2026-10-29T04:48:37.774233+00:00",
+  "cli_exit_code": 0,
+  "components": [
+    "coco"
+  ],
+  "config_sha256": "404d6a12544f5b8b251aa904f159d57a7743ce846b772e31300181baad3aa75f",
+  "gpus": 1,
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "job_id": "7d1af1d81f4efc01",
+  "kind": "eval-unit",
+  "manifest_sha256": "a1c8dede1ddbbb44d435cab6ae7877ef893a038c47c92fc9e6e84e62dcb15b9f",
+  "original_job": "70d21001f5725f2f",
+  "part": "coco-two-pass",
+  "pr": 82,
+  "state": "submitted",
+  "step": 22667
+}

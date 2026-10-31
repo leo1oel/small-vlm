@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-25T17:45:33.968355+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667",
+  "global_step": 22667,
+  "rows": [
+    {
+      "epoch": 0.02573461792601709,
+      "grad_norm": 1.7184903621673584,
+      "learning_rate": 1.0208861311866714e-13,
+      "loss": 1.3654325008392334,
+      "num_input_tokens_seen": 783757445,
+      "peak_memory_allocated_gib": 30.075292110443115,
+      "samples_seen": 1279113.0,
+      "samples_seen_session": 1279113.0,
+      "step": 22667,
+      "step_time_s": 0.48202360048890114,
+      "tflops_per_gpu": 74.3976755288618,
+      "total_flos": 3.4080730289390223e+18,
+      "train_runtime": 11529.8732,
+      "train_tokens_per_second": 67976.242
+    }
+  ],
+  "status": "passed",
+  "trainer_state_sha256": "8e55fd32960914dc829f51d9b7c8920d26b20977667fcdbe22a4b84ceef378f6",
+  "world_size": 4
+}

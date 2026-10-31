@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-30T15:55:27.756015+00:00",
+  "reason": "owner-requested-parallel-checkpoint-return",
+  "checkpoint_boundary_observed": true,
+  "initial_verified_checkpoints": 8,
+  "verified_checkpoints": 9,
+  "progress_sha256": "a0634a61af3bc35fe4f6a92ac77bd848f90835607d9997eec1bda1135a4f4118",
+  "progress": {
+    "arm": "x-dist",
+    "at": "2026-10-30T15:54:21.419929+00:00",
+    "elapsed_seconds": 4747.743973545264,
+    "phase": "local-stage",
+    "step": 22667,
+    "verified_bytes": 30839208956,
+    "verified_checkpoints": 9
+  },
+  "preserve_all_partials": true
+}

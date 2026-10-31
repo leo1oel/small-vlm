@@ -1,0 +1,12 @@
+{
+  "original_path": "benchmark-manifest.json",
+  "original_bytes": 5027386,
+  "original_sha256": "0ded4add42726b5eac338493addd8968aa9ca42d5043a19c6237c4d45b8cf751",
+  "storage_path": "benchmark-manifest.json.gz",
+  "stored_bytes": 600126,
+  "stored_sha256": "aae8e7717f2daca4b9897a33cf4ef90d284018557ed0545b4cb6b25c327a7c47",
+  "status": "lossless-review-mirror-only",
+  "remote_deployed_original_unchanged": true,
+  "all_consumers_terminal": true,
+  "evidence": "../evidence/closeout-20261030/terminal-audit.json.gz"
+}

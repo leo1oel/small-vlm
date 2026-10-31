@@ -1,0 +1,172 @@
+[
+  {
+    "pr": 82,
+    "arm": "n-dist",
+    "step": 1000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "e046e9bd12ba170c31aeab83ef47564ddc2a5e3a914d9820f7a3996339b11133",
+    "manifest_sha256": "595375662a9e80ac7348986f3804642a6abc494d96451455d0cf9075eba6f9e3",
+    "at": "2026-10-27T07:16:35.831765+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-dist",
+    "step": 2500,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "6b92c2232dda301af1ef94ea12c3493f7e1e37b8bb4be87a5c685ba1bc0c1137",
+    "manifest_sha256": "b134d150f708ea0a027b39ebb8167191a3d7852171a9365cf2fbb07a60719de0",
+    "at": "2026-10-27T07:16:36.028596+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-dist",
+    "step": 5000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "247a121ef929b5d835db95cd22f4d8a0a3b4f2d0573232ca1418175b47cfc87f",
+    "manifest_sha256": "eaf47c1504ae9ef4b4176b966848c71345f2336f06ab6f9f832e82fbcb557617",
+    "at": "2026-10-27T07:16:36.221877+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-dist",
+    "step": 10000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "77c45dd18c154337a612c0be8daad0875d35a81009cfad6dd50ea64a4fbcf6db",
+    "manifest_sha256": "e2ff5d3299aea41924372f9c16b894d411ba0ab06f99d933a87efb25d6bb0fa6",
+    "at": "2026-10-27T07:16:36.415943+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "step": 1000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "977b79263a320cb0366ea61df8156382ed8361a01b5ab1585e15730b6601a7ab",
+    "manifest_sha256": "974e0a31a8a0e350192728becbca602060b8082ebcca429aacf75d439f86a661",
+    "at": "2026-10-27T07:16:36.635454+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "step": 2500,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "c4f0030db31da92b0b43222c4e0ccf3fea9eef2e586b65891f7fdd0ab1daa4ca",
+    "manifest_sha256": "b43e3507ed0f68bc186ef7e32b4921675990d49220169db194dc2c10c9e34889",
+    "at": "2026-10-27T07:16:36.836153+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "step": 5000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "a8b81403964ceae387c3d1807e42c14a2dd95723e6a888bab10b4ed7ba834c09",
+    "manifest_sha256": "168a9a160600091e0ecd3187711b807ba02d61a9aea56c922b659f22a1aea285",
+    "at": "2026-10-27T07:16:37.031708+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "step": 10000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "e139f5b68c99b4925f79710146684edbda9ee4a219cda4e37a84ce46b1b1c093",
+    "manifest_sha256": "a9bffa35f54dd93609479e56ffd8ddfaa58bc086c6d5a40893b080719b1ea13a",
+    "at": "2026-10-27T07:16:37.223417+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "step": 22667,
+    "part": "coco-two-pass",
+    "status": "passed",
+    "config_sha256": "0179613c8e0264ac8cb9090b278bb187b9f7551c8e4863f60359cac442fab062",
+    "manifest_sha256": "48a603d5f91f74ba44cf6a70e4289d677f0a4adefd1747b8563b5cc0e8ac0dc9",
+    "at": "2026-10-27T07:16:37.419138+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-dist",
+    "step": 1000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "79850d726cb5f2721c100111872ecf8e579c20280dacea38975f2a2eec6cc80c",
+    "manifest_sha256": "49c5dbd1f566d1d4a20a82d777cbdfd4b6da44079d8dceeba0b105f778892abf",
+    "at": "2026-10-27T07:16:37.629532+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-dist",
+    "step": 2500,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "a8c51bda602a569619d6b7dbed1c9eefbe7f357ef5f0212a66643973a2a3dfee",
+    "manifest_sha256": "a6efddb9e78e134685f6ddc3538c902d0417ccd0ebb56727236e8eba8015d471",
+    "at": "2026-10-27T07:16:37.819387+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-dist",
+    "step": 5000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "2a24fdc661bd401bb995b4bfa497df98db2d1b1f18d1fd6d432f58ca719ff6ae",
+    "manifest_sha256": "6c82c286814a17d4a367321137da0cfaacbbd27ed8c0fc5fe8255d4bcdda79d4",
+    "at": "2026-10-27T07:16:38.006501+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-dist",
+    "step": 10000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "0ec33a4813d8b47deee82150c81c5e17b2fc3b0ef5e64860f3e88d4aa57530ba",
+    "manifest_sha256": "d857a320833ce464d4b453187e991c3dc6594629f6e4d2f3810292fee1a0326e",
+    "at": "2026-10-27T07:16:38.194122+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-route",
+    "step": 1000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "9e8c7bee0ce2818c6c2276e25d1281239ee0839301881a891a3af8e32c0ae5e1",
+    "manifest_sha256": "6bffeba107de068a1365a22fcf3346ed3d8a1bfa53ad0f962fb483df4052c3a1",
+    "at": "2026-10-27T07:16:38.400256+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-route",
+    "step": 2500,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "9c834d42ed116d3ff69af66862e73b0e2b08b8b8bf664142556c57e346f78d95",
+    "manifest_sha256": "0aed70e07a68c886a9887f96ebfd53100d513625c65976b6ad4a62e1da0f1451",
+    "at": "2026-10-27T07:16:38.591112+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-route",
+    "step": 5000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "dd05583f3151344915a1f669c00b4e8ec35e89948924094343dc80216bb40be2",
+    "manifest_sha256": "a73675e7f9bd0b16a9bcebe82da0364856d7c73836bee44fd12ade02a18a7fcf",
+    "at": "2026-10-27T07:16:38.780730+00:00"
+  },
+  {
+    "pr": 82,
+    "arm": "x-route",
+    "step": 10000,
+    "part": "milestone",
+    "status": "passed",
+    "config_sha256": "8a715921dbdcad0acf3b17f5f283161f5b58909d7ab2a8424d3914c6106ae45b",
+    "manifest_sha256": "df950cbc82922f4226771633edfda52ed8c2e3daf2ade2b78b7d54e56f316aa1",
+    "at": "2026-10-27T07:16:38.965701+00:00"
+  }
+]

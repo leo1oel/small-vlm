@@ -1,0 +1,8 @@
+{
+  "authority": "owner direct message in this conversation",
+  "date_sgt": "2026-10-25",
+  "scope": "CPU-only copy once to persistent shared Merlin storage, full SHA; all GPU jobs directly read verified copy; retain for SMA-57 Stage-2; then prescribed PR82 smoke and four approved formal runs",
+  "scientific_head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "no_scientific_changes": true,
+  "no_automation": true
+}

@@ -1,0 +1,20 @@
+{
+  "verification": {
+    "at": "2026-10-25T12:59:22.288824+00:00",
+    "status": "passed",
+    "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "files": 15765,
+    "bytes": 585613985799,
+    "manifest_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "receipt_sha256": "e618f02dac7efb32d089cc8084e21e520b004ec86590d539b039b49f324e5e45",
+    "producer_device": 2097262,
+    "consumer_device": 1048755,
+    "mount": {
+      "target": "/mnt/bn/tiktok-mm-5",
+      "source": "BF-fuse-14589-data-pv-u0wa1fq",
+      "fstype": "virtio_pfs_010309"
+    },
+    "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+    "corpus_bytes_copied": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "at": "2026-10-25T13:49:40.073196+00:00",
+  "formal_allowed": true,
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "scores": [
+    {
+      "arm": "x-route",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill-smoke-a03-shared/eval/x-route-single.json",
+      "path": "single",
+      "sha256": "6b29a54a87a60f90d1ecf688102439ef3e5770d49ba3391656787e314cc10643"
+    },
+    {
+      "arm": "n-selfdistill",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill-smoke-a03-shared/eval/n-selfdistill-two_pass.json",
+      "path": "two_pass",
+      "sha256": "93e5fb6406abcebc1a8b2f949ff4ed33a71debc369fe5c4e2b2d49e358509054"
+    },
+    {
+      "arm": "n-selfdistill",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill-smoke-a03-shared/eval/n-selfdistill-single.json",
+      "path": "single",
+      "sha256": "7606de0d7af22756b63d7c63c93a0a124d97eb3628888fffab3617abbc73a4a7"
+    }
+  ],
+  "self_distill_nll": {
+    "single": 14.067715365311194,
+    "two_pass": 15.110575963710916
+  },
+  "status": "passed",
+  "train_arms": [
+    "x-route",
+    "n-selfdistill"
+  ],
+  "train_gpus": 4,
+  "train_steps": 4
+}

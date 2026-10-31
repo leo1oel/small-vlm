@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "job_id": "93bfdcd175ee385a",
+  "completed_at": "2026-10-25T17:45:58.849074+00:00",
+  "global_step": 22667,
+  "world_size": 4,
+  "all_logged_losses_and_gradients_finite": true,
+  "final_loss": 1.3654325008392334,
+  "scientific_metrics_ready": false,
+  "evaluation_submitted": false,
+  "checkpoint_return_complete": false,
+  "transfer": [
+    {
+      "source": "/tmp/small-vlm-new-80-82-20261024/observation-20261025T180512Z/pr82-93bfdcd175ee385a/worker/completion.json",
+      "stored": "completion.json",
+      "bytes": 253,
+      "sha256": "2f80ab93c5f752cdd13565a1338ef8bc8fc352024d1740cc0aac0d3eddc3fa36"
+    },
+    {
+      "source": "/tmp/small-vlm-new-80-82-20261024/observation-20261025T180512Z/pr82-93bfdcd175ee385a/worker/phases.jsonl",
+      "stored": "phases.jsonl",
+      "bytes": 738,
+      "sha256": "fd31dcf08c46ef740401ddd05927d9ee0a5580dac95af86a8cfa99cec63b3db3"
+    },
+    {
+      "source": "/tmp/small-vlm-new-80-82-20261024/progress-checkpoints-20261025T180620Z/setup/2026-10-24-route-selfdistill/a04-formal/jobs/train-n-dist-a04/worker/n-dist-training-verification.json",
+      "stored": "training-verification.json",
+      "bytes": 937,
+      "sha256": "ad6e0a4e58c7327fb8d6aa3f5fa9d15ae0d88dc5f347007c1ce16ca326befed8"
+    },
+    {
+      "source": "/tmp/small-vlm-new-80-82-20261024/progress-checkpoints-20261025T180620Z/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667/trainer_state.json",
+      "stored": "trainer_state.json.gz",
+      "bytes": 12752078,
+      "sha256": "8e55fd32960914dc829f51d9b7c8920d26b20977667fcdbe22a4b84ceef378f6"
+    },
+    {
+      "source": "/tmp/small-vlm-new-80-82-20261024/progress-checkpoints-20261025T180620Z/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667/checkpoint_complete.json",
+      "stored": "checkpoint_complete.json",
+      "bytes": 39,
+      "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+    }
+  ]
+}

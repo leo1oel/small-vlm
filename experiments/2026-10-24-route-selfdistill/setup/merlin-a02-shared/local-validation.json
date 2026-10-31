@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-24T17:45:41.967520+00:00",
+  "passed": true,
+  "tests": 24,
+  "scheduler_calls": 0,
+  "gpu_allocations": 0,
+  "coverage": [
+    "bounded total read concurrency",
+    "full bytes SHA",
+    "atomic publication",
+    "corruption rejection",
+    "partial preservation",
+    "cross-host shared identity validation",
+    "CPU-only manifest",
+    "one-shot success/unknown/timeout"
+  ]
+}

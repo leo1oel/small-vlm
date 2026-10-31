@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-24T12:10:16.112551+00:00",
+  "operation": "one read-only SSH worker filesystem/disk probe",
+  "host": "n124-174-041",
+  "exit_code": 255,
+  "error_category": "host_key",
+  "current_worker_free_bytes": null,
+  "current_worker_disk_verified": false,
+  "retry_count": 0,
+  "note": "Did not bypass host-key verification. Existing cache receipt proves overlay filesystem and code checks initial capacity, not current free bytes."
+}

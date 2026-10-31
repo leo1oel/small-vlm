@@ -1,0 +1,9 @@
+{"at": "2026-10-27T02:42:12.799359+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-10-27T02:44:32.641681+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-10-27T02:44:32.725027+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-10-27T02:44:34.845654+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-10-27T02:44:34.935607+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-10-27T02:44:41.117589+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-10-27T03:04:04.933605+00:00", "phase": "22667-scores", "event": "start"}
+{"at": "2026-10-27T05:16:00.158740+00:00", "phase": "22667-scores", "event": "exit", "exit_code": 0}
+{"at": "2026-10-27T05:16:03.058259+00:00", "phase": "22667-captions", "event": "start"}

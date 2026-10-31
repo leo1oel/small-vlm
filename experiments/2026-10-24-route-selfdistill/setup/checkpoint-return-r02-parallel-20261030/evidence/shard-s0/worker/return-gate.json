@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-30T17:13:28.486009+00:00",
+  "bytes": 17727173811,
+  "checkpoints": 5,
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "optimizer": false,
+  "readback": "approved checkpoint_return.upload_file: full SHA256 and bytes, or existing full-readback verified metadata",
+  "records": {
+    "n-selfdistill-s42": {
+      "bytes": 6305,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s0/worker/results/n-selfdistill-s42/checkpoints.json",
+      "sha256": "6665fc638b1c839535ada1cf67920f76e2edf7b6bba7ae547cd199344fc9ae6c"
+    },
+    "x-route-s42": {
+      "bytes": 8199,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s0/worker/results/x-route-s42/checkpoints.json",
+      "sha256": "7ae3c2b0a9f924f7d62569a14c67ed7cd27cf9b3aac0f56ece66b2cf9fc8762c"
+    }
+  },
+  "scientific_acceptance": false,
+  "status": "passed"
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-30T15:45:34.102645+00:00",
+  "reason": "owner-requested-parallel-checkpoint-return",
+  "initial_verified_checkpoints": 8,
+  "wait_bound_seconds": 1200,
+  "no_hot_edits": true
+}

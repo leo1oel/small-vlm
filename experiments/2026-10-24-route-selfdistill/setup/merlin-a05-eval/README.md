@@ -1,0 +1,7 @@
+# Prescribed evaluations on Merlin
+
+One fresh one-GPU job per approved arm executes the original frozen evaluation launchers, with the final scores and CAPEval captions first, then four milestones. PR82 S additionally scores the two-pass path at all five checkpoints. No scientific source, seed, decoding setting, sample limit or arm changes. Each job is 1 H100 / 8 CPU / 128000 MiB, with a 12-hour outer safety limit. Jobs perform no corpus copying; they verify the CPU-published shared input receipt and immutable file identities. Runtime staging uses the existing local lock and verified helper.
+
+Training completion and checkpoint markers/configuration/file identities are checked before submission and again at worker start. Workers compute full checkpoint weight SHA256, check unchanged source identity, then verify output coverage and checkpoint/MATH/path provenance. Subprocess logs remain private. Public phase, per-unit validation and terminal receipts are the status evidence.
+
+One-shot submit.py creates an exclusive control directory before the scheduler call. Never replay an invocation or existing output. Failed or unknown submissions must be reconciled. Judge jobs (three original passes on CPU), statistical comparisons and checkpoint return without optimizer are separate next steps; GPU completion alone is not results-ready or scientific acceptance. No timer or monitor is created.

@@ -1,0 +1,31 @@
+{
+  "source": "/private/tmp/small-vlm-relaunch-20261028/closeout-20261030/remote/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/eval-recovery-a09/x-dist-s42-2500",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-10-30T14:22:33+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "9116d8aae1341f2b2aba72569d1c7872e037070a5f6dbe72c576ba5b0079717d",
+      "bytes": 1791
+    },
+    "checkpoint-sha256.txt": {
+      "sha256": "1788ced218dbb53afa8796165f375129b16649641008af61d00454373ccde2fd",
+      "bytes": 1067
+    },
+    "coco1000.json.gz": {
+      "sha256": "9bb8bf85e15049d43dd89da75ac4c9f5f4d548758e01a09ec75f5760b981befe",
+      "bytes": 355205
+    },
+    "geometry.json": {
+      "sha256": "fcf4b512fd2a34560e9a6dc660019c6799e4e5fac1fb4095d295741bf7e31432",
+      "bytes": 62306
+    },
+    "recap256.header.json": {
+      "sha256": "9daf110d28af4ba088ccd4c3184ace114662c92735b7cb1d1475d5ad97899d14",
+      "bytes": 453
+    },
+    "recap256.jsonl": {
+      "sha256": "7f0edc4bfa2beaaa3bb7962fa16e4aff602372cf48b76804ab76485f9fb6acbb",
+      "bytes": 81341
+    }
+  }
+}

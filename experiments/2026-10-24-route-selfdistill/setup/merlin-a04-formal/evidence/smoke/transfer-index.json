@@ -1,0 +1,46 @@
+{
+  "completion.json": {
+    "sha256": "ad2c4c030621d573e1a675eb4cc7ca110e3d4a50841e84e7aff1c26fd487ab19",
+    "bytes": 253
+  },
+  "smoke-gate.json": {
+    "sha256": "5f3df7a89169ca958051a698887bd7abd84cb134c37e311dac40400e1e6fa0c6",
+    "bytes": 1272
+  },
+  "x-route-training-verification.json": {
+    "sha256": "bdd95837341332cdca3376cccfe3d6bfbef44b40478563cea355ee197494d8a6",
+    "bytes": 6234
+  },
+  "n-selfdistill-training-verification.json": {
+    "sha256": "9b73770e71a574f3e711699c97cfd06ccd208899be175d16272ffc3f3ddad72b",
+    "bytes": 3206
+  },
+  "start.json": {
+    "sha256": "af12973cd43c458e3bcaf4629952873638e47cf9bbe31f71ef1d79165be5da09",
+    "bytes": 265
+  },
+  "phases.jsonl": {
+    "sha256": "2731100f7555e21178cdaafd0c9a438a9404c6834082637e1b3982259c4ba3e8",
+    "bytes": 1572
+  },
+  "hardware.json": {
+    "sha256": "0687a365794999b94593b94123360984e283c6d52e85b4ff3885f47b6890fdfc",
+    "bytes": 744
+  },
+  "shared-input-verification.json": {
+    "sha256": "e54c46e333e5dc70fc8e0041a846e1ec1c6618bdb0863a1d6c6e095021af7467",
+    "bytes": 687
+  },
+  "scores/x-route-single.json": {
+    "sha256": "6b29a54a87a60f90d1ecf688102439ef3e5770d49ba3391656787e314cc10643",
+    "bytes": 10907
+  },
+  "scores/n-selfdistill-two_pass.json": {
+    "sha256": "93e5fb6406abcebc1a8b2f949ff4ed33a71debc369fe5c4e2b2d49e358509054",
+    "bytes": 10102
+  },
+  "scores/n-selfdistill-single.json": {
+    "sha256": "7606de0d7af22756b63d7c63c93a0a124d97eb3628888fffab3617abbc73a4a7",
+    "bytes": 10105
+  }
+}

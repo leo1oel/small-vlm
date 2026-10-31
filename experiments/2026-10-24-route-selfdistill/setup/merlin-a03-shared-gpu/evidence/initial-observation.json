@@ -1,0 +1,22 @@
+[
+  {
+    "pr": 82,
+    "at": "2026-10-25T13:09:12.495061+00:00",
+    "job_id": "9cf63e55cd3f04e8",
+    "public": {
+      "submit-invoked.json": {
+        "bytes": 223,
+        "sha256": "9c4b1959da542f38fae70a3e63e922811fe5c15ffe3237183799ac3c15c70a71"
+      },
+      "submission.json": {
+        "bytes": 377,
+        "sha256": "d385539ff017483e223b87817f1c6e2c8f8fa774f08105d92d050af8e4a8cae0"
+      }
+    },
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "303959925"
+    }
+  }
+]

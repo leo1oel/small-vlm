@@ -1,0 +1,82 @@
+{
+  "config_filename": "config.json",
+  "config_sha256": "e137a5a84c90de681ee98ff6d2e0a1958d2899513d6b60aa41db2d96c2d96aaa",
+  "files": {
+    "chat_template.jinja": {
+      "ctime_ns": 1792962638396830000,
+      "ino": 5348026251182382,
+      "mode": 33152,
+      "mtime_ns": 1792962638396830000,
+      "size": 4168
+    },
+    "checkpoint_complete.json": {
+      "ctime_ns": 1792962653810798289,
+      "ino": 5348026251182479,
+      "mode": 33152,
+      "mtime_ns": 1792962653784326000,
+      "size": 39
+    },
+    "config.json": {
+      "ctime_ns": 1792962626424266000,
+      "ino": 5348026251182335,
+      "mode": 33152,
+      "mtime_ns": 1792962626424266000,
+      "size": 17030
+    },
+    "generation_config.json": {
+      "ctime_ns": 1792962626487694000,
+      "ino": 5348026251182340,
+      "mode": 33152,
+      "mtime_ns": 1792962626487694000,
+      "size": 214
+    },
+    "model.safetensors": {
+      "ctime_ns": 1792962637118407000,
+      "ino": 5348026251182348,
+      "mode": 33152,
+      "mtime_ns": 1792962637118407000,
+      "size": 3092042848
+    },
+    "preprocessor_config.json": {
+      "ctime_ns": 1792962639112089000,
+      "ino": 5348026251182386,
+      "mode": 33152,
+      "mtime_ns": 1792962639112089000,
+      "size": 341
+    },
+    "processor_config.json": {
+      "ctime_ns": 1792962639073750000,
+      "ino": 5348026251182385,
+      "mode": 33152,
+      "mtime_ns": 1792962639073750000,
+      "size": 437
+    },
+    "tokenizer.json": {
+      "ctime_ns": 1792962638611780000,
+      "ino": 5348026251182384,
+      "mode": 33152,
+      "mtime_ns": 1792962638611780000,
+      "size": 11422650
+    },
+    "tokenizer_config.json": {
+      "ctime_ns": 1792962638435916000,
+      "ino": 5348026251182383,
+      "mode": 33152,
+      "mtime_ns": 1792962638435916000,
+      "size": 754
+    },
+    "trainer_state.json": {
+      "ctime_ns": 1792962653174254000,
+      "ino": 5348026251182476,
+      "mode": 33152,
+      "mtime_ns": 1792962653174254000,
+      "size": 17024058
+    }
+  },
+  "marker": {
+    "global_step": 22667,
+    "world_size": 4
+  },
+  "marker_sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667"
+}

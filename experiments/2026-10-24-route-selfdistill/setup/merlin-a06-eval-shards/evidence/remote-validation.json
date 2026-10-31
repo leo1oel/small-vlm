@@ -1,0 +1,74 @@
+[
+  {
+    "at": "2026-10-27T07:00:22.650146+00:00",
+    "pr": 82,
+    "arm": "n-dist",
+    "status": "passed",
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667",
+    "retained": 165,
+    "missing": 135,
+    "shards": [
+      34,
+      34,
+      34,
+      33
+    ],
+    "config_sha256": "aedc5acbef1e0e7723349c8ed28dee4142ad9698835ef3738ac2fa730b982d99",
+    "manifest_sha256": "f12f1400f2ef1525833ceaae6691568fff0c738d4f9ee49d95934664358df738"
+  },
+  {
+    "at": "2026-10-27T07:00:22.945896+00:00",
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "status": "passed",
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/n-selfdistill/0.6b/s42/cosine/checkpoint-22667",
+    "retained": 155,
+    "missing": 145,
+    "shards": [
+      37,
+      36,
+      36,
+      36
+    ],
+    "config_sha256": "1d35faa573dd9480acb31e4855d19842a8d6353603dec2abed577a8eb0d52543",
+    "manifest_sha256": "60692800eb2d1c450e964d1e4f23e4e220c0664e4629729d2b4553658058875d"
+  },
+  {
+    "at": "2026-10-27T07:00:23.237534+00:00",
+    "pr": 82,
+    "arm": "x-dist",
+    "status": "passed",
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-22667",
+    "retained": 139,
+    "missing": 161,
+    "shards": [
+      41,
+      40,
+      40,
+      40
+    ],
+    "config_sha256": "70beb04bd3a70fdca50c9436026f8be869136c37c92c2c1d741dca07cb599e1f",
+    "manifest_sha256": "789e118225b5fe661bba09114ad9baed7ba76c3549c55045594a1e702ce74d5a"
+  },
+  {
+    "at": "2026-10-27T07:00:23.524311+00:00",
+    "pr": 82,
+    "arm": "x-route",
+    "status": "passed",
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-24-route-selfdistill/x-route/0.6b/s42/cosine/checkpoint-22667",
+    "retained": 169,
+    "missing": 131,
+    "shards": [
+      33,
+      33,
+      33,
+      32
+    ],
+    "config_sha256": "c673cfa6c7168b431ecd1481002b08201793a8cb84955e9f810f8b760726edc1",
+    "manifest_sha256": "cbb45c1bf7f7e1be55ae6f87ac9f80086cbf4e0d74dc34a5f7f6075636b183da"
+  }
+]

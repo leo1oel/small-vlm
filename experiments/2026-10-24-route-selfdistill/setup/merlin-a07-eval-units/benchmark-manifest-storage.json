@@ -1,0 +1,9 @@
+{
+  "original": "benchmark-manifest.json",
+  "original_bytes": 5027386,
+  "original_sha256": "0ded4add42726b5eac338493addd8968aa9ca42d5043a19c6237c4d45b8cf751",
+  "stored": "benchmark-manifest.json.gz",
+  "stored_bytes": 600126,
+  "stored_sha256": "d203b78d21c3bf7a2704a42147905caadaf725400053b32c269c63c602498914",
+  "scope": "Lossless compression of the local review mirror of a consumed historical package only; deployed original and current a09 workers unchanged."
+}

@@ -1,0 +1,10 @@
+{
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "runs": {
+    "n-dist-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/9xpqa5mz",
+    "n-selfdistill-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/0vodrwf6",
+    "x-dist-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/89kke5ym",
+    "x-route-s42": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/x25996tz"
+  },
+  "status": "passed"
+}

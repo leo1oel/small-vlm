@@ -1,0 +1,148 @@
+[
+  {
+    "pr": 82,
+    "arm": "n-dist",
+    "job_id": "4f3a03ecbce57b9b",
+    "at": "2026-10-27T07:15:08.672080+00:00",
+    "public": {
+      "start.json": {
+        "bytes": 274,
+        "sha256": "6c3f0fbf00393e327f72c6071a777892e22db8c8d0e4d0eb8e71c56115a6817c",
+        "data": {
+          "at": "2026-10-27T07:15:00.454382+00:00",
+          "config_sha256": "aedc5acbef1e0e7723349c8ed28dee4142ad9698835ef3738ac2fa730b982d99",
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "host": "n124-174-066",
+          "job_id": "4f3a03ecbce57b9b",
+          "kind": "caption-shards"
+        }
+      },
+      "phases.jsonl": [
+        {
+          "at": "2026-10-27T07:15:00.816614+00:00",
+          "phase": "runtime",
+          "event": "start"
+        }
+      ]
+    },
+    "transfer_progress": {
+      "runtime.log": []
+    },
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304014074"
+    }
+  },
+  {
+    "pr": 82,
+    "arm": "n-selfdistill",
+    "job_id": "6c0de42a9ca901f9",
+    "at": "2026-10-27T07:15:08.807564+00:00",
+    "public": {},
+    "transfer_progress": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014083"
+    }
+  },
+  {
+    "pr": 82,
+    "arm": "x-dist",
+    "job_id": "5eb391adbf4821d6",
+    "at": "2026-10-27T07:15:09.046286+00:00",
+    "public": {},
+    "transfer_progress": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014106"
+    }
+  },
+  {
+    "pr": 82,
+    "arm": "x-route",
+    "job_id": "94890172d35a8d63",
+    "at": "2026-10-27T07:15:09.126259+00:00",
+    "public": {},
+    "transfer_progress": {},
+    "shards": [
+      {
+        "slot": 0,
+        "captions": 0
+      },
+      {
+        "slot": 1,
+        "captions": 0
+      },
+      {
+        "slot": 2,
+        "captions": 0
+      },
+      {
+        "slot": 3,
+        "captions": 0
+      }
+    ],
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304014112"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "pr": 82,
+  "approved_head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "approval_comment": "https://github.com/leo1oel/small-vlm/pull/82#issuecomment-6381695644",
+  "labels_verified": [
+    "experiment",
+    "exp:approved"
+  ],
+  "scope": "Exact approved head; original arms and seed 42 only; worker preflight and prescribed smokes before formal runs.",
+  "at": "2026-10-24T09:01:05.231103+00:00"
+}

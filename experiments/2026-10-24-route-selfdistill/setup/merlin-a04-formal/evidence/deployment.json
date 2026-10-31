@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/worker.py",
+      "bytes": 12500,
+      "sha256": "8f39ecf24ca02f7d1411222e9edb0c54768739a1472821ca32dc3618dd83e217"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/submit.py",
+      "bytes": 4626,
+      "sha256": "37cc0d65b28359ee7f3ce015051bd0b4fd451fd122df0508c0e2fc1719f695d8"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/all-inputs.json",
+      "bytes": 5609421,
+      "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/shared_cache.py",
+      "bytes": 6262,
+      "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/manifest-storage.json",
+      "bytes": 451,
+      "sha256": "4576119795e67cfc41dd89d7996663ce3b02007158ae0f6ece52500e51ce9bc3"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/README.md",
+      "bytes": 1358,
+      "sha256": "98b18cf6f2394939d4f3c9f3dfb505594904184a433b1250bf5c477589fed26e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/local-validation.json",
+      "bytes": 361,
+      "sha256": "ae02b0cf5558c3126fbd556062ab94f69308d6c009852f539e2401458a32867e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/test_submit.py",
+      "bytes": 5801,
+      "sha256": "f5f5d12f49e9964540b4c1b8fbc0bc8d17568279b31b1540ef23cdcbd5eae39e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/configs/train-x-dist-a04.json",
+      "bytes": 2360,
+      "sha256": "836ea67e580305564e26ec2e8c1eb00b9ea8fd8877cd4fc2e56c149483f7cb5e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/configs/train-x-route-a04.json",
+      "bytes": 2362,
+      "sha256": "ca016c5786f8e0bcb1e32f8f2cc00f8f71dea17ff1f899a844f8271b3393909e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/configs/train-n-dist-a04.json",
+      "bytes": 2360,
+      "sha256": "37acb58bf15f03864d694cc8975d9d93dc584e29f9a9dbb7e2b8c45486fa2ccc"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/configs/train-n-selfdistill-a04.json",
+      "bytes": 2374,
+      "sha256": "b31144291190c0f7cadcae3a5517fcad52d8d04de15031b4d3bcba02621c9ee9"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/manifests/train-n-selfdistill-a04.yaml",
+      "bytes": 2161,
+      "sha256": "7df7ca381e585e86755b8867842dc133951e7365d39419c26a5edf8d01b85082"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/manifests/train-n-dist-a04.yaml",
+      "bytes": 2140,
+      "sha256": "f314ec580ea004fcbc34b2eaa40ccac4237ff0af23ebcbc39de8c58da0f9b39c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/manifests/train-x-route-a04.yaml",
+      "bytes": 2143,
+      "sha256": "d742845d00aadc5bb4833023a5bda758687b55753773ae96c8ca66799cad93cd"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a04-formal/manifests/train-x-dist-a04.yaml",
+      "bytes": 2140,
+      "sha256": "7a67c4e7e854e75dca97d4087cd7cfc8b770628aeb0ed964377602e8fe4f4ea8"
+    }
+  ]
+}

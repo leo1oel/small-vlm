@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "n-dist",
+    "status": "passed",
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "global_step": 22667,
+    "world_size": 4,
+    "trainer_state_sha256": "8e55fd32960914dc829f51d9b7c8920d26b20977667fcdbe22a4b84ceef378f6"
+  },
+  {
+    "arm": "x-dist",
+    "status": "passed",
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "global_step": 22667,
+    "world_size": 4,
+    "trainer_state_sha256": "970eaebf46b63ba5ff9fa21a8a34eec46ff59df88110ce44e69dbf5e4df0976c"
+  },
+  {
+    "arm": "x-route",
+    "status": "passed",
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "global_step": 22667,
+    "world_size": 4,
+    "trainer_state_sha256": "a5bdb3180542b609e0b197b717b14512653aae3c686d7fa861fea94897d16b97"
+  },
+  {
+    "arm": "n-selfdistill",
+    "status": "passed",
+    "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+    "global_step": 22667,
+    "world_size": 4,
+    "trainer_state_sha256": "22572e98ef99fd1114e0f8f5f8e59c8214447d81657e43e54909a9116066a768"
+  }
+]

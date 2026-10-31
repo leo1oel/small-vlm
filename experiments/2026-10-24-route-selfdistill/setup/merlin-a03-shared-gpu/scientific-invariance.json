@@ -1,0 +1,8 @@
+{
+  "approved_head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "train_and_score_block_byte_identical": true,
+  "verify_training_ast_identical": true,
+  "original_worker_sha256": "3f33f95cdaa69253de15206f7ba8dff45283dc7f0d7585e04210e33971da09c4",
+  "gpu_corpus_copy_removed": true,
+  "launchable_configs_created": false
+}

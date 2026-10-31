@@ -1,0 +1,949 @@
+{
+  "at": "2026-10-29T04:49:12.027355+00:00",
+  "cpu_judge_active": 0,
+  "gpu_active": 4,
+  "tasks": {
+    "p82-n-dist-1000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T14:18:09.732704+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1514.1575018577278,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-n-dist-1000-a09/worker/completion.json",
+        "sha256": "477a245ccd81932afb14c43bd344c72a15e165bae89a5e73d024d737bfe8203a"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055625",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-28T13:39:41.000995+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "7076907d93bfff4977bd5ff7363eb11118c5837aaac6cde3514b1a3b604a4d9d",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "5809afdaefa81526",
+        "kind": "eval-unit",
+        "manifest_sha256": "3db191ff3fbe3bc12cc004472f101070b7f38612a73502b2c953c9c14f3839c9",
+        "original_job": "b1c3e3c35fb12411",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 1000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-n-dist-10000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:39:45.180892+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1349.814548711991,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-n-dist-10000-a09/worker/completion.json",
+        "sha256": "506ca78fa313572cee39ab4978b4a5f51544bb81498c6840b38e4c201103ee1e"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304057367",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-28T15:12:45.154301+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "7bb15c76749aa2ded6e366df308af1cd87f9136649d6772658972467b845cf14",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "0897b8cfbb31a7a0",
+        "kind": "eval-unit",
+        "manifest_sha256": "fd8b61dbf982b74ae926579ee84c0e27559cef5e8920e16591540c593fc52890",
+        "original_job": "b1c3e3c35fb12411",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 10000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-n-dist-2500": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T14:45:49.205849+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1108.2839562509907,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-n-dist-2500-a09/worker/completion.json",
+        "sha256": "de217730dcc36b663736b50478af870105c327aa7c53e008f9b41c2b760ef23e"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304056413",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-28T14:19:48.601179+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "d15b591d0c7e694cef049790170fef4d42a0c56965085a89c1c26abd65f83012",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "38907dfad3c3d44e",
+        "kind": "eval-unit",
+        "manifest_sha256": "0df1f4b4e5a1a181d9a782ffbf3d33095b04e2262253a7db442cfa16931af03b",
+        "original_job": "b1c3e3c35fb12411",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 2500
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-n-dist-5000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:09:40.731574+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 992.5644914871082,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-n-dist-5000-a09/worker/completion.json",
+        "sha256": "f9613c9406e05b1d05f0a448bc6c82f1ae86d2b018d10ac9f9e90586e5e8e202"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304056956",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-28T14:47:57.847227+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "8d23ddfe678244d83e55ce4d5197974a95310faa330c0248c4dd4550267d9868",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "87e1af65dc5b859f",
+        "kind": "eval-unit",
+        "manifest_sha256": "c75ba76314cf0450f799ec332940b368bd7c9174945fa1789a9eb668dc57d66b",
+        "original_job": "b1c3e3c35fb12411",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 5000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-n-dist-judge": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T13:48:55.642506+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 2088.507540844381,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a08-judge/jobs/judge-n-dist-a08/worker/completion.json",
+        "sha256": "9ab9f8f64799a9620928edab616bfc5f4311175d06ce8c392175cf21a0203497"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055079",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-dist",
+        "at": "2026-10-28T13:08:42.699362+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "ca5882a24c9f6c18e482db70ee5d8357a85e7565a17145cb8eacf2c18dba951b",
+        "gpus": 0,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "8fbc0708174e4693",
+        "kind": "judge",
+        "manifest_sha256": "9febc49c47366e9a942ae684d09413bc7007213edd9bc1b6041ee7ad6a802c20",
+        "passes": 3,
+        "pr": 82,
+        "state": "submitted"
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-n-selfdistill-1000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T13:37:38.501312+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1534.008925703005,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-n-selfdistill-1000-a09/worker/completion.json",
+        "sha256": "8978115c139ad4726bcaf0947ce776488dcb3deb371ac066cdd262447f8788c9"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055056",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-selfdistill",
+        "at": "2026-10-28T13:08:05.965913+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "29283d8bdaaaf1e24cefac7ef6d562a9b03f656b1ccedee13246cc6fff6944f3",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "4f7c14b0f5e61b9c",
+        "kind": "eval-unit",
+        "manifest_sha256": "a2969e67189881a66485662c589afb51a6eb0945a1a0c2c509e20263c9e85ffa",
+        "original_job": "70d21001f5725f2f",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 1000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-n-selfdistill-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304074012",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": null,
+      "submission": {
+        "arm": "n-selfdistill",
+        "at": "2026-10-29T04:47:38.997568+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "90d6508b799a35250b4abe505d2c3e3e00326cb58523ab5b12a9f358915c99c9",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "d12524b619bfe040",
+        "kind": "eval-unit",
+        "manifest_sha256": "6b6d441339815f85b4898ada468ea4c9b804efdf056e04b3d6a571a2272966fd",
+        "original_job": "70d21001f5725f2f",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 10000
+      },
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-selfdistill-22667": {
+      "attention": null,
+      "completion": null,
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304074035",
+        "arnold_trial_status": "queued",
+        "status": 3
+      },
+      "native_terminal": null,
+      "passed": null,
+      "submission": {
+        "arm": "n-selfdistill",
+        "at": "2026-10-29T04:48:37.774233+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco"
+        ],
+        "config_sha256": "404d6a12544f5b8b251aa904f159d57a7743ce846b772e31300181baad3aa75f",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "7d1af1d81f4efc01",
+        "kind": "eval-unit",
+        "manifest_sha256": "a1c8dede1ddbbb44d435cab6ae7877ef893a038c47c92fc9e6e84e62dcb15b9f",
+        "original_job": "70d21001f5725f2f",
+        "part": "coco-two-pass",
+        "pr": 82,
+        "state": "submitted",
+        "step": 22667
+      },
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-n-selfdistill-2500": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T14:59:47.659648+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1688.0882512230892,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-n-selfdistill-2500-a09/worker/completion.json",
+        "sha256": "88e8152f094b78d88b6144df17bce65a5e8adfe02ef5979cb8aa6769f8ce89e7"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304056421",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-selfdistill",
+        "at": "2026-10-28T14:20:06.576466+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "48b53476cda20d80840128fe3b49ba9165a6b0758a0fb8a65807c06ea0b3ba1c",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "5bdba8f3b615b67f",
+        "kind": "eval-unit",
+        "manifest_sha256": "0aa1c0aa672774843b9d5c2c5c29acb1f08a8ba156b24c410115fd2ef159c309",
+        "original_job": "70d21001f5725f2f",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 2500
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-n-selfdistill-5000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:36:25.882601+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1742.033826990053,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-n-selfdistill-5000-a09/worker/completion.json",
+        "sha256": "11ed1ac110c97d524c7e163f9010d0d310b449f21cdc380bd58487ca488258d7"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304057172",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-selfdistill",
+        "at": "2026-10-28T15:00:58.657340+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "a2fd52e3eff702f70465617f280026c9140f71b245d3cfd6a8e412019f8241bb",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "8b95eb8bea1e7d0e",
+        "kind": "eval-unit",
+        "manifest_sha256": "67169b147fcbde54ed57934f827bf3e9d36fabc34b65ca49122e2fa2fd82dfa1",
+        "original_job": "70d21001f5725f2f",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 5000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-n-selfdistill-judge": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T14:32:38.512157+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 2208.9381222836673,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a08-judge/jobs/judge-n-selfdistill-a08/worker/completion.json",
+        "sha256": "cd1028614b3d532e3b123966e32d1b22abf111a2f1c6cf2de2e8c726f407c962"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055917",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "n-selfdistill",
+        "at": "2026-10-28T13:51:01.322695+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "401cd973fd07c9d7c23a94203ef0edf1e8eef885347f932bad2c0e4caef193e2",
+        "gpus": 0,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "477c890fdd2704dd",
+        "kind": "judge",
+        "manifest_sha256": "137732d16eff479fb305e4381c92900a2f73b422670b4f1d2ab47613139293b2",
+        "passes": 3,
+        "pr": 82,
+        "state": "submitted"
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-x-dist-1000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T14:18:53.711417+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1476.9090374698862,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-x-dist-1000-a09/worker/completion.json",
+        "sha256": "de043c835d2fdae17ceb5525d7c3b8f669e526bee89312c0b9e386b479314602"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055629",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "x-dist",
+        "at": "2026-10-28T13:39:57.155654+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "42fa3b4b1a742005b17f796bb36f352b4c6e3598bafbb2098a95b97b023cb477",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "1540b8d4d057819c",
+        "kind": "eval-unit",
+        "manifest_sha256": "66414aaa1ec3c1557d1c74c66637996cb6b08647f4824d681a2438632b5ec0bf",
+        "original_job": "d727e5226bfaac36",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 1000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-x-dist-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304074023",
+        "arnold_trial_status": "queued",
+        "status": 3
+      },
+      "native_terminal": null,
+      "passed": null,
+      "submission": {
+        "arm": "x-dist",
+        "at": "2026-10-29T04:47:58.204703+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "0bc620da2a92a6f1d328399389faffcc5388fb7a115dee1286293caafda6d38e",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "ce43d5b3d56854a5",
+        "kind": "eval-unit",
+        "manifest_sha256": "7ca9afc134093a08fb9facfe277a570eb1a0f4209cb3acab58210e2c4189c58c",
+        "original_job": "d727e5226bfaac36",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 10000
+      },
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-dist-2500": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:04:12.707155+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1760.4707485148683,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-x-dist-2500-a09/worker/completion.json",
+        "sha256": "21403d81eec6e50ed329de8cc29cbe92da150e8942f5907e9f23dafc0df1245b"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304056428",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "x-dist",
+        "at": "2026-10-28T14:20:29.296968+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "63800d7366c90cd0dac4e483ad9eccce6b1e1cceae74126aba8f1f42c14f376d",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "28a370d5b9a0e133",
+        "kind": "eval-unit",
+        "manifest_sha256": "0695f59ab1540bdbae0cf88de0035caf357218b14fe497432ffa77d0c479889a",
+        "original_job": "d727e5226bfaac36",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 2500
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-x-dist-5000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:35:40.196448+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1632.1997987842187,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-x-dist-5000-a09/worker/completion.json",
+        "sha256": "cc16f645e501da33ee4e349493173023c41c03ce50cdf49555dadfe8b1cbafd8"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304057179",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "x-dist",
+        "at": "2026-10-28T15:01:22.477271+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "1629f557566f770cec63ad703cdf25e4114d7a01181fee1ae897dca6c47ae38c",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "44bfc4f306f0ceed",
+        "kind": "eval-unit",
+        "manifest_sha256": "e214e4e54fe6db7ba61afda06611c9d2b36ef10f6c19349cd417e8fd883851ed",
+        "original_job": "d727e5226bfaac36",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 5000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-x-dist-judge": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:14:20.197661+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 2112.586019616574,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a08-judge/jobs/judge-x-dist-a08/worker/completion.json",
+        "sha256": "09445ce237ccbad5c81f683c37c5dd101189c5caf3019d709b7c745be7d4b26b"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304056646",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "x-dist",
+        "at": "2026-10-28T14:34:35.609418+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "936c48721032a7f93ea465df7325fb24c5408553f9b8163c969cbadbf15dad20",
+        "gpus": 0,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "9308dec67564657a",
+        "kind": "judge",
+        "manifest_sha256": "aa3da9bac13274bfee8e6abfac400289474472c69a03ce0b646e01b9a4dd185c",
+        "passes": 3,
+        "pr": 82,
+        "state": "submitted"
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-x-route-1000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T14:22:19.524509+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1681.7689919490367,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-x-route-1000-a09/worker/completion.json",
+        "sha256": "69d8b68cb8adcb642a456d946f8c8cfbeb06f42be190419cec3b622d162587a1"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304055637",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "x-route",
+        "at": "2026-10-28T13:40:17.857527+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "f02211c1233d6f1dd7174df2ac49978779c5d1a5bd796bb734ce3df9a0a9e1a6",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "f52c3f6bc3d07164",
+        "kind": "eval-unit",
+        "manifest_sha256": "4c22a7b05226b6d5b2890c0720c78304cab66508185d532dba7ca31b2f42ff0c",
+        "original_job": "78f42d09b27bc704",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 1000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-x-route-10000": {
+      "attention": null,
+      "completion": null,
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304074027",
+        "arnold_trial_status": "queued",
+        "status": 3
+      },
+      "native_terminal": null,
+      "passed": null,
+      "submission": {
+        "arm": "x-route",
+        "at": "2026-10-29T04:48:20.165297+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "e98fb30a4d9773aaef3ad2688be530c7ad1f8acad8845a335f54963b0f290913",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "e2da83159eccc2f2",
+        "kind": "eval-unit",
+        "manifest_sha256": "232abd524869227bfdd9e599b11ff1e1cdf7744af04c40be045b40630edceafe",
+        "original_job": "78f42d09b27bc704",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 10000
+      },
+      "terminal_established": null,
+      "worker_terminal": null
+    },
+    "p82-x-route-2500": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:01:17.193490+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1708.2267708650324,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-x-route-2500-a09/worker/completion.json",
+        "sha256": "ad7d70f8e52670b6e667bebff41efcc029db7137619a44c05af0117cb79075d6"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304056432",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "x-route",
+        "at": "2026-10-28T14:20:45.280466+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "f4e79c8cacc76df23638bc13df12a0257d419b60a96691fd206f5b28b2a5afaf",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "c4618634ea464e28",
+        "kind": "eval-unit",
+        "manifest_sha256": "828bba9b772bb2d12a4d36054d8b652299a37c80fa027de9b4ed42ff2c0eb1e5",
+        "original_job": "78f42d09b27bc704",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 2500
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-x-route-5000": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:38:00.087739+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 1687.6767823709815,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a09-eval-workers/jobs/unit-x-route-5000-a09/worker/completion.json",
+        "sha256": "a420ed7db76999cb5c2eeb17f405f70d76e21528907cf0d9c6505718b14cf581"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304057203",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "x-route",
+        "at": "2026-10-28T15:03:10.090127+00:00",
+        "cli_exit_code": 0,
+        "components": [
+          "coco",
+          "recap",
+          "geometry",
+          "centroid"
+        ],
+        "config_sha256": "7e4a8e460d2e98363500dd513f7a677cabf8d08ad09f124122a7cdcabd5c063b",
+        "gpus": 1,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "f0da924279b07fa8",
+        "kind": "eval-unit",
+        "manifest_sha256": "36ee856dcb1e33885b2517785e7e15a64872a44264da75f9555bd0b7f818b9f0",
+        "original_job": "78f42d09b27bc704",
+        "part": "milestone",
+        "pr": 82,
+        "state": "submitted",
+        "step": 5000
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    },
+    "p82-x-route-judge": {
+      "attention": null,
+      "completion": {
+        "data": {
+          "at": "2026-10-28T15:15:22.549180+00:00",
+          "child_exit_code": 0,
+          "elapsed_seconds": 2128.1176698631607,
+          "error_class": null,
+          "exit_code": 0,
+          "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+          "phase": "completed",
+          "status": "passed"
+        },
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a08-judge/jobs/judge-x-route-a08/worker/completion.json",
+        "sha256": "4674c09e8ffdb97e638524f1d17037a144e34e4b3cb026ddaf2f13168a07fa9f"
+      },
+      "invoked": true,
+      "native": {
+        "arnold_trial_id": "304056649",
+        "arnold_trial_status": "running",
+        "status": 8
+      },
+      "native_terminal": null,
+      "passed": true,
+      "submission": {
+        "arm": "x-route",
+        "at": "2026-10-28T14:34:53.141955+00:00",
+        "cli_exit_code": 0,
+        "config_sha256": "17a89135391e9d52299a901111c9eac3cd8f665454fcd23c69b33061e2768dab",
+        "gpus": 0,
+        "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+        "job_id": "062e537d9d80e8c1",
+        "kind": "judge",
+        "manifest_sha256": "6b36ed151b41fc631f68b329c95d69549df307e0775cb4c03e7af1154dfc64e3",
+        "passes": 3,
+        "pr": 82,
+        "state": "submitted"
+      },
+      "terminal_established": true,
+      "worker_terminal": true
+    }
+  }
+}
