@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "scientific_head": "ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce",
+  "verified_at": "2026-10-31T04:24:14.271067+00:00",
+  "workers_finished_at": "2026-10-30T17:39:59.450578+00:00",
+  "checkpoints": 30,
+  "files": 270,
+  "bytes": 94161165479,
+  "optimizer": false,
+  "gate": "setup/checkpoint-return-r02-parallel-20261030/evidence/delivery-gate.json",
+  "gate_sha256": "bfdac50a2834c075381d4877d0ffb5077aa2d8beae8d7e497648c55cfb131a29",
+  "runs": {
+    "n-dist-mix-s42": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 50,
+      "bytes": 15540560479,
+      "record": "results/n-dist-mix-s42/checkpoints.json",
+      "record_sha256": "52f8f758a4b6b1f5df20f62b4f3fe153de262c489d38c49d939d3196099b4e84"
+    },
+    "n-dist-s42": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 50,
+      "bytes": 15540561517,
+      "record": "results/n-dist-s42/checkpoints.json",
+      "record_sha256": "c6b71053d94cfba846d4b609f161dab4da2103bfa1370321235ba72fa82cbe10"
+    },
+    "s1-arm-e-mix-s42": {
+      "steps": [
+        1252,
+        2504,
+        3756,
+        5008,
+        6260,
+        7512,
+        8764,
+        10016,
+        11268,
+        12520
+      ],
+      "files": 80,
+      "bytes": 24813131635,
+      "record": "results/s1-arm-e-mix-s42/checkpoints.json",
+      "record_sha256": "924182e877363a66488b37111e42ae5e9df332dde75084c47884c23df0ad6b66"
+    },
+    "x-dist-mix-s42": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 45,
+      "bytes": 19133455790,
+      "record": "results/x-dist-mix-s42/checkpoints.json",
+      "record_sha256": "780097bf6b63b90a00d14c6b7008f27b513edbae962946d7ee98fcb32c3f7001"
+    },
+    "x-dist-s42": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 45,
+      "bytes": 19133456058,
+      "record": "results/x-dist-s42/checkpoints.json",
+      "record_sha256": "1cb3cba4d8c3fcbcf9336e5a0272b62e6868530f21f5f6f60e6559fa664eeb91"
+    }
+  },
+  "owner_acceptance": {
+    "accepted": true,
+    "comment": "https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6529805332",
+    "comment_body_sha256": "1608431e02e027c7ff7984d8acbc5f3d2dca8758379af30c91be6eafbcd4d8ab"
+  },
+  "merge_status": "pending-firstmate",
+  "original_outputs_retained": true,
+  "additional_runs": false,
+  "native_terminal_polled": false
+}

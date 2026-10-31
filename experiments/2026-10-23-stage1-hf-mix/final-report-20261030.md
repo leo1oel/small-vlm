@@ -2,7 +2,7 @@
 
 The category-balanced mixed Stage-1 does not improve the tower at the final checkpoint: X-mix minus X is -0.00011 nats/token (95% paired CI [-0.01110, +0.01089]). It worsens the native arm by +0.03572 [+0.02164, +0.04988]. At this budget the approved rule selects retaining ImageNet; image diversity is not supported as the limiting lever in these matched runs.
 
-All original training and evaluation requirements are complete. All original W&B runs are synced and API-verified. Azure checkpoint delivery is running and remains subject to complete byte/SHA verification; scientific acceptance remains with the captain.
+All original training, evaluation and delivery requirements are complete. All original W&B runs are synced and API-verified; all 30 checkpoints have passed Azure byte/SHA verification. The [owner decision recorded by firstmate](https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6529805332) accepts the conclusions and requests no further runs. Firstmate merge is pending. Delivery and acceptance metadata updated 2026-10-31; the reported measurements are unchanged.
 
 ## Final checkpoint results
 
@@ -101,11 +101,11 @@ Stage-1 completed 12,520 steps; the training-command wall time was 7.516 h (30.0
 - Caption-training membership audit remains UNPROVEN in the approved evaluator; no claim of web/ReCap decontamination. Stage1 exclusion hashes were separately verified.
 - R prefill image-pass and KV estimates are analytical from measured keep fractions; no inference-kernel speedup is measured.
 - Centroid validation is in-distribution for the ImageNet prior, which saw four times more ImageNet; a drop indicates retention rather than the primary outcome.
-- Technical completion and Azure delivery do not constitute captain scientific acceptance.
+- Scientific acceptance is recorded separately in the [owner decision](https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6529805332); it is not inferred from technical delivery gates.
 
 [Complete machine-readable analysis](final-analysis-20261030.json.gz) · [Raw per-arm/milestone outputs](results/) · [Public terminal audit and transfer SHA records](setup/evidence/closeout-20261030/) · [Parallel checkpoint-return package](setup/checkpoint-return-r02-parallel-20261030/README.md).
 
-Azure delivery status: **11/30 checkpoints verified; remaining 19 submitted in two disjoint CPU shards**. Per-run `results/<arm>-s42/checkpoints.json` will be committed after the return gates pass. Original checkpoints remain on Merlin until captain confirmation.
+Azure delivery status: **30/30 checkpoints / 270 files / 94,161,165,479 bytes fully verified**, without optimizer state. [Delivery summary and per-run record links](setup/evidence/delivery-verified-20261031/summary.json) and [aggregate gate](setup/checkpoint-return-r02-parallel-20261030/evidence/delivery-gate.json). All per-run `results/<arm>-s42/checkpoints.json` records are committed and fetch-compatible. Original checkpoints remain on Merlin until captain confirmation.
 
 ## W&B delivery
 

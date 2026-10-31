@@ -2,7 +2,7 @@
 id: 2026-10-23-stage1-hf-mix
 title: "Stage-1 on a streamed image mixture: does a more diverse distilled prior close the teacher-fidelity gap?"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-stage1-mix-stream)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -122,11 +122,11 @@ jobs:
   - id: b02585c0fc56f2a4
     arm: checkpoint-return-s0
     kind: checkpoint-return
-    state: SUBMITTED
+    state: COMPLETED
   - id: 5e15bebead904577
     arm: checkpoint-return-s1
     kind: checkpoint-return
-    state: SUBMITTED
+    state: COMPLETED
 result: At matched compute, the mixed prior does not improve tower NLL (-0.00011 [-0.01110, +0.01089]) and worsens native NLL (+0.03572 [+0.02164, +0.04988]); retain ImageNet.
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -134,10 +134,10 @@ result: At matched compute, the mixed prior does not improve tower NLL (-0.00011
 tldr:
   question: Does a Stage-1 distilled on more diverse images, at the same compute, give a better visual prior than the ImageNet-only one?
   answer: At matched compute, the mixed prior does not improve tower NLL (-0.00011 [-0.01110, +0.01089]) and worsens native NLL (+0.03572 [+0.02164, +0.04988]); retain ImageNet.
-  meaning: The original decision rule selects ImageNet at this budget. A later objective/compute experiment would require a new captain decision.
-  needs_decision: Captain scientific review after verified delivery; no follow-on experiments launched.
-  progress: 5/5 training runs, 4/4 final Tier-A score units, 16/16 milestone units and 4/4 three-pass judges passed. Final statistics and figures are collected. All 5 original W&B runs are synced and API-verified. 11/30 checkpoints are fully returned; the remaining 19 are assigned once to two disjoint CPU shards after an owner-requested boundary handoff. Full delivery is pending.
-  eta: Two parallel CPU shards have a 24-hour hard bound each; finish ETA awaits measured shard upload rates.
+  meaning: The original decision rule selects ImageNet at this budget. The owner accepted this conclusion; no further runs on this PR.
+  needs_decision: ''
+  progress: 5/5 training runs, 4/4 final Tier-A score units, 16/16 milestone units and 4/4 three-pass judges passed. Final statistics and figures are collected. All 5 original W&B runs are synced and API-verified. All 30/30 required checkpoints (94,161,165,479 bytes) are returned to Azure with complete byte/SHA verification and no optimizer. The owner accepted the conclusions; firstmate merge is pending.
+  eta: Complete; firstmate merge pending.
   setup:
     Arms: a mixed-data Stage-1, then N-dist and X-dist from it and from the existing ImageNet Stage-1 (four caption runs)
     Model: Qwen3-0.6B; Stage-1 trains the visual Q/K/V/O and the patch stem, the caption runs train everything
@@ -302,7 +302,7 @@ The category-balanced mixed Stage-1 does not improve the tower at the final chec
 
 The final analysis, all milestone curves, three-pass CAPEval intervals, centroid retention and measured training costs are in [the final report](final-report-20261030.md), with [machine-readable statistics](final-analysis-20261030.json.gz) and [collected outputs](results/). One training seed (42); paired image intervals do not capture training-seed uncertainty. The original fixed final checkpoint remains the primary comparison.
 
-Training and evaluation are technically complete. All 5 original W&B runs are synced and API-verified. Azure delivery has retained 11/30 fully verified checkpoints. Two disjoint CPU shards now own the remaining 19 without optimizer state; full delivery is not yet claimed complete. No further training/evaluation is launched, and scientific acceptance remains with the captain.
+Training, evaluation and delivery are complete. All 5 original W&B runs are synced and API-verified. All **30/30 checkpoints (94,161,165,479 bytes)** are returned to Azure, with complete byte/SHA verification and no optimizer state; [delivery proof and per-run records](setup/evidence/delivery-verified-20261031/summary.json). The [owner decision recorded by firstmate](https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6529805332) accepts the final-report conclusions and requests no further runs. Firstmate will land the results on main; originals remain preserved until receipt is confirmed.
 
 ## Log
 
@@ -481,3 +481,11 @@ Fresh CPU submissions: `b02585c0fc56f2a4` (10 checkpoints, 34674016745 bytes) an
 The original Azure uploader still uses one stream per shard and complete byte/SHA readback; verified Azure files are reused. Worker-local staging stays at eight bounded reads under one lock, with strict complete-cache reuse. The final aggregate rejects duplicate/missing steps and byte/model-SHA mismatches before emitting fetch-compatible checkpoint records. All 52 CPU fixtures passed without real scheduler/secret calls. [Frozen parallel package and submission receipts](setup/checkpoint-return-r02-parallel-20261030/README.md). No recurring automation or scientific changes.
 
 The initial boundary observer was reconciled without job replay after an observation transaction error. A subsequent public receipt identified FileNotFoundError during atomic progress publication; PR80's issued STOP was preserved, and PR82 was stopped separately at its already verified checkpoint boundary. Both terminal receipts were checked before any replacement submission.
+
+### 2026-10-31 — delivery verified; owner conclusions accepted
+
+The [owner decision](https://github.com/leo1oel/small-vlm/pull/80#issuecomment-6529805332), recorded at 2026-10-30T17:57:33Z, accepts the final-report conclusions and requests no further runs. Both finite CPU return shards passed (child and wrapper exit 0); the last worker finished at 2026-10-30T17:39:59.450578+00:00. Completion-first collection made no post-terminal native queries.
+
+Full delivery was aggregated and independently checked on 2026-10-31: **30 checkpoints / 270 files / 94,161,165,479 bytes**, with exact prescribed step coverage, disjoint shard ownership, source-model identity, byte/SHA verification and no optimizer state. Verified parent records were retained; fetch-compatible `results/<arm>-s42/checkpoints.json` records are committed for every run. [Delivery summary](setup/evidence/delivery-verified-20261031/summary.json), [aggregate gate](setup/checkpoint-return-r02-parallel-20261030/evidence/delivery-gate.json), and [public receipt transfer SHA records](setup/evidence/delivery-verified-20261031/public-artifact-transfer.json). The raw technical gates remain unchanged: their `scientific_acceptance: false` means the gate itself grants no scientific acceptance; the separate owner decision supplies that acceptance.
+
+All original W&B runs were already synced and verified. No training/evaluation was repeated and no recurring task was created. Runner work is complete; firstmate handles the main merge. Checkpoints, partials and original outputs remain preserved pending captain confirmation of receipt.
