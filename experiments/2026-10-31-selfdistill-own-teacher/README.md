@@ -7,7 +7,7 @@ owner: firstmate (svlm-selfdistill-v2-exp)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: Does giving Arm S's two-pass teacher its own norm gains and an image-row connector make the native single pass, distilled toward it, better on COCO-1000 caption NLL than SMA-58's shared-weight Arm S at 0.6B?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/89
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-59
 # Becomes exp/sma-12-2026-10-31-selfdistill-own-teacher when linked, so Linear's GitHub integration links the PR.
