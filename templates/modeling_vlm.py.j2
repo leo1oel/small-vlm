@@ -5812,24 +5812,133 @@ def init_image_depth_router(model: Any) -> None:
         router.reset_parameters()
 
 
+class SelfDistillTeacher(nn.Module):
+    """Parameters of Arm S's two-pass path that the single pass never uses.
+
+    ``norms``: the second pass's own RMSNorm gains, one per decoder layer for the
+    input, post-attention, query and key norms, plus the final norm.
+    ``plain_reader_pass`` swaps them in for the LM's gains, which the single pass
+    keeps. ``connector``: a residual two-layer GELU MLP on the spliced image rows,
+    applied in RMS-normalized units (``self_distill_two_pass_embeds``). At a fresh
+    build the gains copy the LM's and the connector's output layer is zero, so the
+    teacher starts exactly at the shared-weight path; the KL teacher is detached,
+    so these parameters train only through the two-pass CE.
+    """
+
+    # The norms of one decoder layer that the teacher owns: attribute, module path.
+    LAYER_NORMS = (
+        ("input_norms", "input_layernorm"),
+        ("post_attention_norms", "post_attention_layernorm"),
+        ("q_norms", "self_attn.q_norm"),
+        ("k_norms", "self_attn.k_norm"),
+    )
+
+    def __init__(
+        self,
+        num_layers: int,
+        hidden_size: int,
+        head_dim: int,
+        *,
+        norms: bool,
+        connector: bool,
+    ) -> None:
+        super().__init__()
+        self.norms = bool(norms)
+        if self.norms:
+            widths = {"q_norms": head_dim, "k_norms": head_dim}
+            for name, _ in self.LAYER_NORMS:
+                width = int(widths.get(name, hidden_size))
+                setattr(
+                    self,
+                    name,
+                    nn.ParameterList(
+                        nn.Parameter(torch.ones(width)) for _ in range(int(num_layers))
+                    ),
+                )
+            self.final_norm = nn.Parameter(torch.ones(int(hidden_size)))
+        self.connector = (
+            nn.Sequential(
+                nn.Linear(hidden_size, hidden_size),
+                nn.GELU(),
+                nn.Linear(hidden_size, hidden_size),
+            )
+            if connector
+            else None
+        )
+
+    def reset_parameters(self, backbone: Any) -> None:
+        """Gains from the backbone's current norms; a fresh, zero-output connector."""
+        if self.norms:
+            for name, path in self.LAYER_NORMS:
+                gains = nn.ParameterList(
+                    nn.Parameter(layer.get_submodule(path).weight.detach().clone())
+                    for layer in backbone.layers
+                )
+                setattr(self, name, gains)
+            self.final_norm = nn.Parameter(backbone.norm.weight.detach().clone())
+        if self.connector is not None:
+            self.connector[0].reset_parameters()
+            nn.init.zeros_(self.connector[2].weight)
+            nn.init.zeros_(self.connector[2].bias)
+
+    def norm_swaps(self, backbone: Any) -> list[tuple[Any, nn.Parameter]]:
+        """(norm module, teacher gain) pairs of the second pass; none without norms."""
+        if not self.norms:
+            return []
+        swaps = [
+            (layer.get_submodule(path), getattr(self, name)[index])
+            for name, path in self.LAYER_NORMS
+            for index, layer in enumerate(backbone.layers)
+        ]
+        return [*swaps, (backbone.norm, self.final_norm)]
+
+
+def install_self_distill_teacher(model: Any, config: Any) -> None:
+    """Build the two-pass teacher's own parameters (Arm S follow-up), when configured."""
+    norms = bool(getattr(config, "self_distill_teacher_norms", False))
+    connector = bool(getattr(config, "self_distill_teacher_connector", False))
+    if not (norms or connector):
+        return
+    hidden = int(config.hidden_size)
+    head_dim = int(getattr(config, "head_dim", None) or hidden // config.num_attention_heads)
+    model.self_distill_teacher = SelfDistillTeacher(
+        len(model.layers), hidden, head_dim, norms=norms, connector=connector
+    )
+
+
+def init_self_distill_teacher(model: Any) -> None:
+    """Fresh builds: copy the LM's norm gains and zero the connector's output."""
+    teacher = getattr(model, "self_distill_teacher", None)
+    if teacher is not None:
+        teacher.reset_parameters(model)
+
+
 def self_distill_two_pass_embeds(
-    inputs_embeds: Tensor, single_hidden: Tensor, image_block_ids: Tensor
+    inputs_embeds: Tensor,
+    single_hidden: Tensor,
+    image_block_ids: Tensor,
+    teacher: SelfDistillTeacher | None = None,
 ) -> Tensor:
     """Second-pass inputs of the shared-weight two-pass path (Arm S).
 
     Image rows become the single pass's final-norm image rows, which equal an
     image-only pass under the image_encoder mask, each scaled back to the RMS of
     its own stem row (as shared image preparation does) so final-layer amplitude
-    does not enter at layer 1. Text rows keep their embeddings.
+    does not enter at layer 1. A teacher connector adds its residual MLP of the
+    RMS-normalized row at that same scale. Text rows keep their embeddings.
     """
     rows = image_block_ids.ge(0).to(inputs_embeds.device)
     stem = inputs_embeds[rows].float()
     mature = single_hidden[rows].float()
     scale = stem.square().mean(-1, keepdim=True).clamp_min(1e-12).sqrt()
     rms = mature.square().mean(-1, keepdim=True).clamp_min(1e-12).sqrt()
-    return inputs_embeds.masked_scatter(
-        rows.unsqueeze(-1), (mature * (scale / rms)).to(inputs_embeds.dtype)
-    )
+    spliced = mature * (scale / rms)
+    connector = None if teacher is None else teacher.connector
+    if connector is not None:
+        weight = connector[0].weight
+        update = connector((mature / rms).to(weight.dtype)).float()
+        spliced = spliced + scale * update
+    return inputs_embeds.masked_scatter(rows.unsqueeze(-1), spliced.to(inputs_embeds.dtype))
 
 
 def plain_reader_pass(model: Any) -> Any:
@@ -5838,6 +5947,7 @@ def plain_reader_pass(model: Any) -> Any:
     Clears the per-layer cross-modal masks (the caller passes the base causal
     mask), the visual-expert routing mask, so image rows run on the text weights,
     and the mixed MRoPE positions, so every row gets 1D RoPE, then restores them.
+    A ``SelfDistillTeacher`` with norms swaps its gains in for the LM's meanwhile.
     """
     names = (
         "_xmodal_mask",
@@ -5853,14 +5963,21 @@ def plain_reader_pass(model: Any) -> Any:
     saved_masks = [getattr(module, "_visual_mask", None) for module in modules]
     rotary = getattr(model.model, "rotary_emb", None)
     saved_mrope = getattr(rotary, "_mrope_positions", None)
+    teacher = getattr(model.model, "self_distill_teacher", None)
+    swaps = [] if teacher is None else teacher.norm_swaps(model.model)
+    saved_gains = [norm._parameters["weight"] for norm, _ in swaps]
     try:
         for layer in model.model.layers:
             for name in names:
                 setattr(layer.self_attn, name, None)
         model._set_visual_mask(None)
         model._set_mrope_positions(None)
+        for norm, gain in swaps:
+            norm._parameters["weight"] = gain
         yield
     finally:
+        for (norm, _), gain in zip(swaps, saved_gains, strict=True):
+            norm._parameters["weight"] = gain
         for layer, state in zip(model.model.layers, saved_layers, strict=True):
             for name, value in state.items():
                 setattr(layer.self_attn, name, value)
@@ -5907,17 +6024,23 @@ def compute_self_distill_loss(
     """Arm S: the two-pass path's caption CE plus KL(two-pass || single) on caption tokens.
 
     The second pass runs the same backbone on the text weights with the base
-    causal mask (``plain_reader_pass``). Its caption CE trains every weight it
-    touches, including the image stream through the single pass's final image
-    rows; the KL teacher is detached, so the KL trains only the single pass. Each
-    KL chunk is checkpointed, so no full-vocabulary state outlives its chunk.
+    causal mask (``plain_reader_pass``), plus any ``SelfDistillTeacher``
+    parameters. Its caption CE trains every weight it touches, including the image
+    stream through the single pass's final image rows; the KL teacher is
+    detached, so the KL trains only the single pass. Each KL chunk is
+    checkpointed, so no full-vocabulary state outlives its chunk.
     """
     if inputs_embeds is None:
         raise ValueError("self-distillation needs the spliced input embeddings")
     embeds = (
         inputs_embeds
         if image_block_ids is None
-        else self_distill_two_pass_embeds(inputs_embeds, single_hidden, image_block_ids)
+        else self_distill_two_pass_embeds(
+            inputs_embeds,
+            single_hidden,
+            image_block_ids,
+            getattr(model.model, "self_distill_teacher", None),
+        )
     )
     with plain_reader_pass(model):
         two_pass = model.model(
@@ -7633,6 +7756,8 @@ class VLM({{ parent_class }}):
         install_read_depth_mix(self, config)
         # Learned image-row routing in the LM pass (Arm R): per-layer keep gates.
         install_image_depth_router(self, config)
+        # Arm S's two-pass teacher: its own norm gains and image-row connector.
+        install_self_distill_teacher(self, config)
         if not config.lazy_load:
             self.vision_model = self._build_vision_model(config)
             self.connector = self._build_connector(config)
@@ -12086,7 +12211,10 @@ class VLMForCausalLM({{ causal_parent_class }}):
             with plain_reader_pass(self):
                 return super().forward(
                     inputs_embeds=self_distill_two_pass_embeds(
-                        inputs_embeds, single, image_block_ids
+                        inputs_embeds,
+                        single,
+                        image_block_ids,
+                        getattr(self.model, "self_distill_teacher", None),
                     ),
                     attention_mask=attention_mask,
                     position_ids=position_ids,

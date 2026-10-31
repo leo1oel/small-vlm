@@ -94,6 +94,9 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         # LR fast enough (Adam steps each of its 1,024 inputs at once), so it
         # needs no LR of its own (Arm R).
         "image_depth_router": "model",
+        # Arm S's two-pass teacher (own norm gains, image-row connector) starts at
+        # the shared-weight path and adapts at the LM LR, like the weights it shadows.
+        "self_distill_teacher": "model",
         "cross_modal_logit": "cross_modal_logit",
         "edge_read_adapter": "model",
         "separate_image_reader": "model",
