@@ -5627,9 +5627,14 @@ class ImageDepthRouter(nn.Module):
 
 class _FlooredGate(torch.autograd.Function):
     """``(sigmoid(u), logsigmoid(u))`` whose backward uses ``max(g(1 - g), floor)`` as
-    ``d g / d u``, so a saturated gate keeps a gradient. The log-gate path takes the
-    same factor through ``d log g = d g / g``, as the soft forward's key bias does;
-    below the floor this is the plain sigmoid backward."""
+    ``d g / d u``, so a saturated gate keeps a gradient; above the floor this is the
+    plain sigmoid backward. On a floored row the log-gate path (the soft forward's key
+    bias) uses ``max(1 - g, min(floor / g, 1))`` as ``d log g / d u``: the floored
+    ``d g / d u`` divided by ``g`` for a gate saturated open, but never more than 1,
+    the largest value of the true ``d log g / d u``. Uncapped, ``floor / g`` grows
+    without bound as a closed gate goes to 0, and a closed key with a high attention
+    score then gives the router a gradient orders of magnitude above the rest of the
+    model's (svlm-route-value-gate run F's grad-norm spikes)."""
 
     @staticmethod
     def forward(ctx: Any, logits: Tensor, floor: Tensor) -> tuple[Tensor, Tensor]:
@@ -5643,11 +5648,11 @@ class _FlooredGate(torch.autograd.Function):
         closed = torch.sigmoid(-logits)
         slope = gate * closed
         floored = slope < floor
-        # d/dg of the loss through both paths; a gate that underflowed to 0 has no
-        # attention mass and so no log-gate gradient.
+        # floor / g, capped at 1; a gate that underflowed to 0 takes the cap.
         safe = torch.where(gate > 0, gate, torch.ones_like(gate))
-        value = grad_gate + torch.where(gate > 0, grad_log / safe, torch.zeros_like(gate))
-        grad = torch.where(floored, value * floor, grad_gate * slope + grad_log * closed)
+        lifted = torch.where(gate > 0, torch.clamp(floor / safe, max=1.0), torch.ones_like(gate))
+        floored_grad = grad_gate * floor + grad_log * torch.maximum(closed, lifted)
+        grad = torch.where(floored, floored_grad, grad_gate * slope + grad_log * closed)
         return grad, None
 
 

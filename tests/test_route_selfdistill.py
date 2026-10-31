@@ -473,10 +473,14 @@ def test_floored_gate_backward_is_the_sigmoid_backward_above_the_floor():
     slope = (plain[0] * (1 - plain[0])).detach()
     above = slope >= floor
     torch.testing.assert_close(floored[above], logits.grad[above])
-    # Below the floor: d g / d u = floor on both paths, d log g / d u = floor / g.
+    # Below the floor: d g / d u = floor, and d log g / d u = floor / g capped at 1 (the
+    # most the true d log g / d u reaches), so a gate saturated closed keeps its plain
+    # log-gate gradient instead of one scaled by 1 / g.
     g = plain[0].detach()
-    value = weights[0] + torch.where(g > 0, weights[1] / g.clamp_min(1e-38), 0.0)
-    torch.testing.assert_close(floored[~above], (value * floor)[~above])
+    lifted = torch.maximum(1 - g, torch.clamp(floor / g.clamp_min(1e-38), max=1.0))
+    expected = weights[0] * floor + weights[1] * lifted
+    torch.testing.assert_close(floored[~above], expected[~above])
+    assert floored[~above].abs().max() <= weights[0].abs().max() * floor + weights[1].abs().max()
     assert torch.isfinite(floored).all()
 
 
