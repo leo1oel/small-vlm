@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-30T17:02:05.586672+00:00",
+  "bytes": 20830698939,
+  "checkpoints": 6,
+  "head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "optimizer": false,
+  "readback": "approved checkpoint_return.upload_file: full SHA256 and bytes, or existing full-readback verified metadata",
+  "records": {
+    "n-selfdistill-s42": {
+      "bytes": 9267,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s1/worker/results/n-selfdistill-s42/checkpoints.json",
+      "sha256": "73d4508f82c034604940c0c044eea9d8e155bf03ad3949c81140050e3419443d"
+    },
+    "x-dist-s42": {
+      "bytes": 2963,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s1/worker/results/x-dist-s42/checkpoints.json",
+      "sha256": "9d9c866ba47e418bfbfbad41e82551ff8d2263c6220abbdae414e6bdb4a0bb5a"
+    },
+    "x-route-s42": {
+      "bytes": 5587,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/checkpoint-return-r02-parallel-20261030/jobs/return-r02-s1/worker/results/x-route-s42/checkpoints.json",
+      "sha256": "9a6b5d7408dc1aa17847f88efc24f79e87363a1dfb280df599409cf347d03ba9"
+    }
+  },
+  "scientific_acceptance": false,
+  "status": "passed"
+}

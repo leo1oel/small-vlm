@@ -2,7 +2,7 @@
 id: 2026-10-24-route-selfdistill
 title: Routed X-dist and shared-weight self-distillation at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-route-selfdistill)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -127,11 +127,11 @@ jobs:
   - id: fed295d691cd1a32
     arm: checkpoint-return-s0
     kind: checkpoint-return
-    state: SUBMITTED
+    state: COMPLETED
   - id: c427beb2d86bff81
     arm: checkpoint-return-s1
     kind: checkpoint-return
-    state: SUBMITTED
+    state: COMPLETED
 result: Routing loses image use and fails the quality gate (+0.65588 nats); self-distillation closes 13.4% of the native-tower gap, while its two-pass teacher remains +0.09108 [0.07704, 0.10555] worse than the tower.
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -139,10 +139,10 @@ result: Routing loses image use and fails the quality gate (+0.65588 nats); self
 tldr:
   question: Can the separate-tower model skip most of its second pass over the image with a learned router, and can a native model learn that second pass's benefit by distilling from a weight-shared copy of itself?
   answer: Routing loses image use and fails the quality gate (+0.65588 nats); self-distillation closes 13.4% of the native-tower gap, while its two-pass teacher remains +0.09108 [0.07704, 0.10555] worse than the tower.
-  meaning: The original rule rejects routing and selects the shared-weight teacher-quality branch for self-distillation; any follow-up requires a new captain decision.
-  needs_decision: Captain scientific review after verified delivery; no follow-on experiments launched.
-  progress: 4/4 training runs, 4/4 final Tier-A score units, 17/17 additional checkpoint units (including all five S two-pass scores) and 4/4 three-pass judges passed. Final statistics and figures are collected. All 4 original W&B runs are synced and API-verified. 9/20 checkpoints are fully returned; the remaining 11 are assigned once to two disjoint CPU shards after an owner-requested boundary handoff. Full delivery is pending.
-  eta: Two parallel CPU shards have a 24-hour hard bound each; finish ETA awaits measured shard upload rates.
+  meaning: The original rule rejects routing and selects the shared-weight teacher-quality branch for self-distillation. The owner accepted this conclusion; no further runs on this PR.
+  needs_decision: ''
+  progress: 4/4 training runs, 4/4 final Tier-A score units, 17/17 additional checkpoint units (including all five S two-pass scores) and 4/4 three-pass judges passed. Final statistics and figures are collected. All 4 original W&B runs are synced and API-verified. All 20/20 required checkpoints (69,397,081,706 bytes) are returned to Azure with complete byte/SHA verification and no optimizer. The owner accepted the conclusions; firstmate merge is pending.
+  eta: Complete; firstmate merge pending.
   setup:
     Arms: native baseline and separate-tower baseline (both rerun on this commit); routed tower (learned keep/skip per image row per LM layer, compute penalty 0.03 nats/token); self-distilled native (single pass distilled toward its own weight-shared two-pass path)
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -339,7 +339,7 @@ Routing fails the approved quality/cost gate: R minus X is +0.65588 nats/token [
 
 The final analysis, all milestone curves, three-pass CAPEval intervals, centroid retention and measured training costs are in [the final report](final-report-20261030.md), with [machine-readable statistics](final-analysis-20261030.json.gz) and [collected outputs](results/). One training seed (42); paired image intervals do not capture training-seed uncertainty. The original fixed final checkpoint remains the primary comparison.
 
-Training and evaluation are technically complete. All 4 original W&B runs are synced and API-verified. Azure delivery has retained 9/20 fully verified checkpoints. Two disjoint CPU shards now own the remaining 11 without optimizer state; full delivery is not yet claimed complete. No further training/evaluation is launched, and scientific acceptance remains with the captain.
+Training, evaluation and delivery are complete. All 4 original W&B runs are synced and API-verified. All **20/20 checkpoints (69,397,081,706 bytes)** are returned to Azure, with complete byte/SHA verification and no optimizer state; [delivery proof and per-run records](setup/evidence/delivery-verified-20261031/summary.json). The [owner decision recorded by firstmate](https://github.com/leo1oel/small-vlm/pull/82#issuecomment-6529805993) accepts the final-report conclusions and requests no further runs. Firstmate will land the results on main; originals remain preserved until receipt is confirmed.
 
 ## Log
 
@@ -515,3 +515,11 @@ Fresh CPU submissions: `fed295d691cd1a32` (5 checkpoints, 17727173811 bytes) and
 The original Azure uploader still uses one stream per shard and complete byte/SHA readback; verified Azure files are reused. Worker-local staging stays at eight bounded reads under one lock, with strict complete-cache reuse. The final aggregate rejects duplicate/missing steps and byte/model-SHA mismatches before emitting fetch-compatible checkpoint records. All 52 CPU fixtures passed without real scheduler/secret calls. [Frozen parallel package and submission receipts](setup/checkpoint-return-r02-parallel-20261030/README.md). No recurring automation or scientific changes.
 
 The initial boundary observer was reconciled without job replay after an observation transaction error. A subsequent public receipt identified FileNotFoundError during atomic progress publication; PR80's issued STOP was preserved, and PR82 was stopped separately at its already verified checkpoint boundary. Both terminal receipts were checked before any replacement submission.
+
+### 2026-10-31 — delivery verified; owner conclusions accepted
+
+The [owner decision](https://github.com/leo1oel/small-vlm/pull/82#issuecomment-6529805993), recorded at 2026-10-30T17:57:35Z, accepts the final-report conclusions and requests no further runs. Both finite CPU return shards passed (child and wrapper exit 0); the last worker finished at 2026-10-30T17:13:58.898963+00:00. Completion-first collection made no post-terminal native queries.
+
+Full delivery was aggregated and independently checked on 2026-10-31: **20 checkpoints / 190 files / 69,397,081,706 bytes**, with exact prescribed step coverage, disjoint shard ownership, source-model identity, byte/SHA verification and no optimizer state. Verified parent records were retained; fetch-compatible `results/<arm>-s42/checkpoints.json` records are committed for every run. [Delivery summary](setup/evidence/delivery-verified-20261031/summary.json), [aggregate gate](setup/checkpoint-return-r02-parallel-20261030/evidence/delivery-gate.json), and [public receipt transfer SHA records](setup/evidence/delivery-verified-20261031/public-artifact-transfer.json). The raw technical gates remain unchanged: their `scientific_acceptance: false` means the gate itself grants no scientific acceptance; the separate owner decision supplies that acceptance.
+
+All original W&B runs were already synced and verified. No training/evaluation was repeated and no recurring task was created. Runner work is complete; firstmate handles the main merge. Checkpoints, partials and original outputs remain preserved pending captain confirmation of receipt.

@@ -1,0 +1,175 @@
+{
+  "observed_at": "2026-10-31T04:25:27.368041+00:00",
+  "files": [
+    {
+      "relative": "evidence/shard-s0/submission.json",
+      "bytes": 458,
+      "sha256": "fadf82c486faee1ce1280a42ca1aaad52c620bb6f3cb83b9f66a3410c199e633"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/completion.json",
+      "bytes": 252,
+      "sha256": "dad9961bd10e05a5ff07ac16ffb86c3e11090b7c34a66e825ecc3087f97eac59"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/return-progress.json",
+      "bytes": 173,
+      "sha256": "82f18d6c8c704c523835c50171ad1516f4aaeccf649127c01c7358ff4a10c7dc"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/return-gate.json",
+      "bytes": 1062,
+      "sha256": "4bdb2edf8be5d1fc0c4d582e43bbcd649021cd4d437a97c0ac7d708e1c51ad8d"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/start.json",
+      "bytes": 277,
+      "sha256": "8c150e97a9470ae719e2d6085db58f89b3faf469c2f65ae991251f498dd44751"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/cache-n-selfdistill-10000.json",
+      "bytes": 5189,
+      "sha256": "ff4c507ccc37a418d1d9140911c6195bd079c1ae858a9ed1fd3acec4a240a505"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/cache-n-selfdistill-2500.json",
+      "bytes": 5189,
+      "sha256": "e1dbd972751c421d78af7b2814b915300a935537a8b44eeef823466b43f14131"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/cache-x-route-1000.json",
+      "bytes": 4715,
+      "sha256": "728b34c5edaac6034054cf3f29aaa81b4c6070dcad85440dea593690908ee18b"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/cache-x-route-22667.json",
+      "bytes": 4718,
+      "sha256": "17c711fd746d10d3ca02e55ba13cea55989f7c9ad92be22bdd7edabb93d81f06"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/cache-x-route-5000.json",
+      "bytes": 4715,
+      "sha256": "bb710bde3436a24b75e509a9769939bac81dff4a4667e891f8029d8290eda738"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/runtime.json",
+      "bytes": 2305,
+      "sha256": "7b25d23621f565bf159d80da64c66f9f37a2a4df679e243a1b49cc15229252b6"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/wandb-reused.json",
+      "bytes": 280,
+      "sha256": "bdb464bc3c739e1be706b8cd06457900a602934ec2fa801dd18d53711715e79b"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "04d33e19e850609be473eec8d144b0215b30db6b1fa233f7da8a564f825b9938"
+    },
+    {
+      "relative": "evidence/shard-s0/worker/phases.jsonl",
+      "bytes": 571,
+      "sha256": "8df6b9faca0bbe7f1efaafb840c005d580e87dd7fa6d4bf5e99b52434a6b0d5d"
+    },
+    {
+      "relative": "evidence/shard-s1/submission.json",
+      "bytes": 458,
+      "sha256": "73942df0382d707a4d90c6e2adf17b24f8db5ed9c524518d0cd2d7f13b6f1878"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/completion.json",
+      "bytes": 253,
+      "sha256": "a6ad267b26af5a3718818115c6f1f3fe68547a63805f5bc907a1919883750ebf"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/return-progress.json",
+      "bytes": 174,
+      "sha256": "e8fe23709804f20977ece73770f44c53d6eab75da87557f943b991a01f392dc2"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/return-gate.json",
+      "bytes": 1402,
+      "sha256": "2b971905ac2d9cc108f79d2730191d51a1e80bbf4e1c679fc703f165ac38e088"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/start.json",
+      "bytes": 277,
+      "sha256": "2a013520f961c34a033aa17a97b2b0ec68e5c9918c083371a8e963f63f91e286"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/cache-n-selfdistill-1000.json",
+      "bytes": 5176,
+      "sha256": "db1a915c4122f79e02321abb152c54db01cf0c05c9e3d3ffc79eaf21bdbeb55c"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/cache-n-selfdistill-22667.json",
+      "bytes": 5182,
+      "sha256": "cf5b20a9600769b2e1ea766b064bbfec6d4c00b22c0c28e9bacabfce63426940"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/cache-n-selfdistill-5000.json",
+      "bytes": 5179,
+      "sha256": "9b2e683869420437a0fa075af9ab54ff84fcc76db853edfb901f2d1d13b0714d"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/cache-x-dist-22667.json",
+      "bytes": 4709,
+      "sha256": "d77811a421f2808b6c07a7fcba5455af1c1f4b5b4a9ed1a6159ff67bb0826ac9"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/cache-x-route-10000.json",
+      "bytes": 4709,
+      "sha256": "a261330df63d51430bdce0534c6051317de422dffe4da872e9f179a8b348fce1"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/cache-x-route-2500.json",
+      "bytes": 4706,
+      "sha256": "c7ad583c438d6ae088651e07ccb4d192d33e1f9fa4e2c697346d2d226bdc146b"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/runtime.json",
+      "bytes": 2306,
+      "sha256": "7b4f3bc2b7522cfbc8a676bc3e9519ced919707dad766b52a20ff25436bb7360"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/wandb-reused.json",
+      "bytes": 280,
+      "sha256": "bdb464bc3c739e1be706b8cd06457900a602934ec2fa801dd18d53711715e79b"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "545567be4c338cb2e82b7f6378db2fd2203f545562cf3e8ab82024965629198e"
+    },
+    {
+      "relative": "evidence/shard-s1/worker/phases.jsonl",
+      "bytes": 571,
+      "sha256": "6a00ae4825a3bad4ef738a4715ee9ff326c2395b265e01624ed49fc795437790"
+    },
+    {
+      "relative": "canonical/n-dist-s42/checkpoints.json",
+      "bytes": 14831,
+      "sha256": "df90b5a3dddb8d6c5d57f82f34d2348d8d248c6e119d6b738e352d04c22cf40d"
+    },
+    {
+      "relative": "canonical/n-selfdistill-s42/checkpoints.json",
+      "bytes": 15202,
+      "sha256": "58cfc1f548c5442b2a55d227647257216cd8191452c92e12c889012f67b305c0"
+    },
+    {
+      "relative": "canonical/x-dist-s42/checkpoints.json",
+      "bytes": 13384,
+      "sha256": "272a5430d6c4ce5703d6b16274013f32cfacba18bde51a099ec13be230ce93df"
+    },
+    {
+      "relative": "canonical/x-route-s42/checkpoints.json",
+      "bytes": 13434,
+      "sha256": "e5b087cc4233d6f72320be213a2bc43f8915cb061dc794d9aa8962a1c6b9d34d"
+    },
+    {
+      "relative": "evidence/delivery-gate.json",
+      "bytes": 2966,
+      "sha256": "7e8da83b80ded0ba9ac8b876714a13d6dbf95b490ac843f9d196c3cb607ef735"
+    }
+  ]
+}

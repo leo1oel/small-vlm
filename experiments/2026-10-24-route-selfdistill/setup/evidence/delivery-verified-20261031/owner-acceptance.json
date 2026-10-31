@@ -1,0 +1,11 @@
+{
+  "id": 6529805993,
+  "html_url": "https://github.com/leo1oel/small-vlm/pull/82#issuecomment-6529805993",
+  "created_at": "2026-10-30T17:57:35Z",
+  "updated_at": "2026-10-30T17:57:35Z",
+  "body": "🤖 firstmate\n**Owner decision (2026-10-30):** the conclusions in the final report are accepted. Please finish the checkpoint returns to Azure as planned and report when every checkpoint is byte/SHA-verified; firstmate then lands the results on `main`. No further runs on this PR.\n",
+  "body_sha256": "1608431e02e027c7ff7984d8acbc5f3d2dca8758379af30c91be6eafbcd4d8ab",
+  "author": "Kuvvius",
+  "observed_at": "2026-10-31T04:26:25.503330+00:00",
+  "pr_head_at_observation": "e93701417a2cb9aebf8e3cdf9bcd459668ee20d1"
+}

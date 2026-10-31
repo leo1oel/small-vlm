@@ -2,7 +2,7 @@
 
 Routing fails the approved quality/cost gate: R minus X is +0.65588 nats/token [0.61886, 0.69322], and all 28 held-out keep fractions are zero from step 2,500 onward. Self-distillation gives a counting single-pass gain of 0.03972 nats [0.02467, 0.05473], closing 13.4% [8.5%, 18.3%] of the N-X gap, below half. Its two-pass path is 4.65668 nats, worse than X by +0.09108 [0.07704, 0.10555]; the prespecified decision therefore selects the shared-weight teacher-quality branch. No follow-on run is launched.
 
-All original training and evaluation requirements are complete. All original W&B runs are synced and API-verified. Azure checkpoint delivery is running and remains subject to complete byte/SHA verification; scientific acceptance remains with the captain.
+All original training, evaluation and delivery requirements are complete. All original W&B runs are synced and API-verified; all 20 checkpoints have passed Azure byte/SHA verification. The [owner decision recorded by firstmate](https://github.com/leo1oel/small-vlm/pull/82#issuecomment-6529805993) accepts the conclusions and requests no further runs. Firstmate merge is pending. Delivery and acceptance metadata updated 2026-10-31; the reported measurements are unchanged.
 
 ## Final checkpoint results
 
@@ -105,11 +105,11 @@ GPU-h above are `4 × train_runtime / 3600`, excluding preparation, evaluations,
 - Caption-training membership audit remains UNPROVEN in the approved evaluator; no claim of web/ReCap decontamination. Stage1 exclusion hashes were separately verified.
 - R prefill image-pass and KV estimates are analytical from measured keep fractions; no inference-kernel speedup is measured.
 - Centroid validation is in-distribution for the ImageNet prior, which saw four times more ImageNet; a drop indicates retention rather than the primary outcome.
-- Technical completion and Azure delivery do not constitute captain scientific acceptance.
+- Scientific acceptance is recorded separately in the [owner decision](https://github.com/leo1oel/small-vlm/pull/82#issuecomment-6529805993); it is not inferred from technical delivery gates.
 
 [Complete machine-readable analysis](final-analysis-20261030.json.gz) · [Raw per-arm/milestone outputs](results/) · [Public terminal audit and transfer SHA records](setup/evidence/closeout-20261030/) · [Parallel checkpoint-return package](setup/checkpoint-return-r02-parallel-20261030/README.md).
 
-Azure delivery status: **9/20 checkpoints verified; remaining 11 submitted in two disjoint CPU shards**. Per-run `results/<arm>-s42/checkpoints.json` will be committed after the return gates pass. Original checkpoints remain on Merlin until captain confirmation.
+Azure delivery status: **20/20 checkpoints / 190 files / 69,397,081,706 bytes fully verified**, without optimizer state. [Delivery summary and per-run record links](setup/evidence/delivery-verified-20261031/summary.json) and [aggregate gate](setup/checkpoint-return-r02-parallel-20261030/evidence/delivery-gate.json). All per-run `results/<arm>-s42/checkpoints.json` records are committed and fetch-compatible. Original checkpoints remain on Merlin until captain confirmation.
 
 ## W&B delivery
 
