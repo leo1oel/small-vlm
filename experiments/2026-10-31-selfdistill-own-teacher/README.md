@@ -1,0 +1,230 @@
+---
+id: 2026-10-31-selfdistill-own-teacher
+title: Self-distillation with an own-norm, connector two-pass teacher at 0.6B
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-selfdistill-v2-exp)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: Does giving Arm S's two-pass teacher its own norm gains and an image-row connector make the native single pass, distilled toward it, better on COCO-1000 caption NLL than SMA-58's shared-weight Arm S at 0.6B?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-59
+# Becomes exp/sma-12-2026-10-31-selfdistill-own-teacher when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-59-2026-10-31-selfdistill-own-teacher
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-n-selfdistill-own (the model file follows --size)
+launcher: uv run --no-sync python devtools/campaign.py submit n-selfdistill-own --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint and SELF_DISTILL_PATH=two_pass devtools/paper_heldout_eval.slurm
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-10-31-selfdistill-own-teacher
+gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 3 GPU-h) and 3 judge passes
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
+# question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
+# progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
+tldr:
+  question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
+  answer:
+  meaning:
+  needs_decision:
+  progress:
+  eta:
+  setup:
+    Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
+    Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
+    Data: encoder-recap-clean-v1, the same sample order as SMA-58
+    Steps x batch: 22,667 steps x 64k tokens (about 1.28M captions)
+    LR schedule: 2e-5 for every group, 3% warmup, cosine to 0
+    Precision: fp32 master weights, bf16 autocast
+    Seeds: 42 (one run)
+    Compute: seed cluster (merlin), 4 H100, about 26.5 GPU-h training plus about 3 GPU-h evaluation
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# Self-distillation with an own-norm, connector two-pass teacher at 0.6B
+
+Runs on the external cluster (runner `seed`, cluster `merlin`), as SMA-58 did; the Linear issue carries `runner:seed`.
+The code is on `main` (https://github.com/leo1oel/small-vlm/pull/88, merge 2097989e; flags default off), and this branch adds only `experiments/`.
+
+## Question and hypothesis
+
+SMA-58 ([SMA-58](https://linear.app/leonardo6/issue/SMA-58), https://github.com/leo1oel/small-vlm/pull/82, `experiments/2026-10-24-route-selfdistill`) trained Arm S: a native single pass (N-dist) distilled toward a two-pass path through the same weights, X-dist's structure without a separate tower.
+At the final checkpoint (22,667 steps, seed 42, COCO-1000 caption NLL, EOS excluded):
+
+| Model | COCO NLL | Contrast, 95% CI |
+| --- | ---: | --- |
+| N-dist | 4.86274 | |
+| X-dist | 4.56560 | X - N = -0.29714 [-0.32731, -0.26646] (the gap G) |
+| S, single pass | 4.82302 | S - N = -0.03972 [-0.05473, -0.02467], 13.4% of G |
+| S, two-pass teacher | 4.65668 | teacher - X = +0.09108 [+0.07704, +0.10555] |
+
+SMA-58's decision rule read this as "S closes a counting amount but less than half of G, and the teacher is more than 0.03 worse than X-dist: weight sharing cost the teacher its quality; next, give the second pass its own norms or a connector".
+The owner agreed on 2026-10-30 to try that step ("是的, 我同意").
+PR #88 implements it as arm `n-selfdistill-own`: the second pass runs on its own RMSNorm gains (every layer's input, post-attention, query and key norms plus the final norm, starting as the LM's), and the spliced image rows pass a residual GELU MLP connector whose output layer starts at zero.
+The 2.2M new parameters train only through the two-pass CE, so step 0 is exactly SMA-58's Arm S, and inference is the unchanged single pass at N-dist's cost.
+
+PR #88's short check on Tillicum (1 H200, steps 1-2,000 of the approved 22,667-step schedule, a quarter of the per-step batch) found the own teacher's two-pass NLL 0.079 [0.069, 0.090] better than the shared-weight teacher's at step 2,000, close to SMA-58's final 0.091 deficit to X-dist, with its lead over its own single pass doubled (0.17 vs 0.09 nats).
+The single pass did not move yet (+0.007 [-0.004, +0.018]).
+
+The question is whether a better teacher, trained for the full horizon, also makes a better student.
+Expected: the own teacher ends within about 0.03 of X-dist, and the single pass improves on S's by a counting amount, still short of half of G.
+
+## Design
+
+### Settings
+
+Everything is SMA-58's Arm S on the E1.1 0.6B recipe (full tables in `experiments/2026-10-24-route-selfdistill/README.md` and `experiments/2026-10-14-p1a-e11-factorial-0p6b/README.md`):
+
+| Setting | Value |
+| --- | --- |
+| Language model | Qwen3-0.6B, pretrained, fully trainable, DDP |
+| Steps and tokens | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the teacher's, 3% warmup (680 steps), cosine to 0 |
+| Precision | fp32 master weights, bf16 autocast; default throughput profile (not `--throughput fast`), `compile_decoder_layers` off |
+| Data and order | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58 arm |
+| Vision input | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image |
+| Visual prior | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, transplanted into the LM |
+| Loss | CE(single) + CE(two-pass) + KL(two-pass ‖ single, teacher detached), weights 1, temperature 1, as SMA-58's S |
+| Prompt contract | plain caption template, EOS terminal, no read token |
+| Checkpoints | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure |
+| Environment | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node |
+
+### Arms
+
+| Arm | What runs | Launcher arm / config | Source |
+| --- | --- | --- | --- |
+| S-own (new) | Arm S whose two-pass teacher has its own norm gains and image-row connector | `n-selfdistill-own` / `exp-campaign-n-selfdistill-own` | trained here |
+| S (comparator) | Arm S, shared-weight teacher | `n-selfdistill` | SMA-58, reused |
+| N-dist (comparator) | native ARM-E, CE only | `n-dist` | SMA-58, reused |
+| X-dist (comparator) | ARM-E tower + connector + plain LM, CE only | `x-dist` | SMA-58, reused |
+
+One seed (42), one new training run.
+
+### Reusing SMA-58's comparators
+
+The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#results-and-figures)) puts two runs into one comparison only on the same cluster and hardware, or through a matched anchor run at the same commit and config; SMA-58 added the owner's request for same-code comparisons and therefore reran N-dist and X-dist rather than reusing E1.1's.
+Here the comparators are reused without reruns, because what that rule protects holds:
+
+- **Same cluster and hardware.** S-own runs on merlin on 4 H100 80 GB, as all of SMA-58's arms did, under the same lock and launcher profile.
+- **Same code on the compared paths.** SMA-58 ran at 0c06930c; this run uses 2097989e.
+    Between them, `uv.lock` and the `exp-campaign-n-dist`, `-x-dist` and `-n-selfdistill` configs are unchanged, and every model, trainer and throughput change sits behind a flag that defaults off (the repository rule that the default path stays bit-identical): the new `trainer.routed_expert_rows` lever is off, and `--throughput fast` is not used.
+    The own-teacher options are the only switches this arm turns on; PR #88's tests show its train loss and single- and two-pass eval logits bitwise equal to Arm S at the start (atol 0), and the code at 2097989e is identical to the short check's commit dba84e8d.
+- **A free anchor inside the run.** Because step 0 of S-own is exactly SMA-58's S, with the same init, data order and logging every step, the first logged step of the formal run (loss, `caption_single_ce`, `caption_two_pass_ce`, `caption_self_distill_kl` at step 1, all computed before any update) must reproduce SMA-58 S's step-1 values (W&B run `0vodrwf6` and its trainer log on merlin) to within 1e-4 relative.
+    This checks the cluster, data order, init and forward at the new commit at no extra cost.
+    If it fails, the runner stops the run, records the values in the Log and asks firstmate; the comparators would then need reruns at this commit (S, N-dist and X-dist, about 56 GPU-h by SMA-58's measured costs), which this proposal does not include.
+
+The comparators' per-image COCO-1000 scores are committed in `experiments/2026-10-24-route-selfdistill/results/` (`n-dist-s42`, `x-dist-s42`, `n-selfdistill-s42`, and `n-selfdistill-s42-twopass` for S's teacher at every milestone), so every contrast below is paired on the same 1,000 images without re-scoring old checkpoints.
+
+### Why the budget answers the question
+
+SMA-58 found the S gain and the teacher deficit at this same 22,667-step horizon, so the full horizon is the only budget whose result is directly comparable.
+PR #88's 2,000-step check is too short to judge the student (the single pass had not moved), which is why this run is needed at all.
+
+### Cost
+
+SMA-58's S trained in 6.608 h on 4 H100 (26.431 GPU-h, mean step 1.046 s).
+PR #88's short check measured the own teacher's median step time at 0.7488 s against 0.7494 s for old S on the same H200, and peak memory 38.54 vs 38.49 GiB, so S-own should cost the same.
+
+| Item | GPU-h (estimate) | Basis |
+| --- | ---: | --- |
+| Smoke on merlin (4 steps, three COCO-20 scores) | under 1 | SMA-58's smoke |
+| S-own training | about 26.5 | SMA-58 S measured, x 1.00 step-time ratio |
+| Tier A (final + 4 milestones) and five two-pass COCO-1000 scores | about 3 | one arm's share of SMA-58's about 8 GPU-h for four arms plus S's two-pass scores |
+| Total | about 30 | plus 3 CPU/API judge passes |
+
+## Run
+
+Environment: cluster profile `merlin` ([docs/clusters/merlin.md](../../docs/clusters/merlin.md)), the verified runtime bundle built from `uv.lock` (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node; launch from a checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md)).
+The inputs are SMA-58's (the 0.6B Stage-1 checkpoint, encoder-recap-clean-v1, COCO-1000, CAPEval), already on merlin; nothing new to fetch.
+Merlin has no `sbatch`: submit each command through the native scheduler with the same arguments, as for SMA-58, and record the native ids in `jobs:`.
+
+### Smoke (before the formal run)
+
+```bash
+SMOKE=$VLM_RUNS_ROOT/2026-10-31-selfdistill-own-teacher-smoke; export VLM_EXPERIMENT=2026-10-31-selfdistill-own-teacher-smoke
+VLM_ARM=n-selfdistill-own-smoke uv run --no-sync python devtools/campaign.py submit n-selfdistill-own --size 0.6b --seed 42 --mode smoke --root $SMOKE
+# pass: exit 0, finite losses, peak memory under 80 GB; the log shows the self_distill_teacher group trained at the LM LR
+#   and caption_single_ce, caption_two_pass_ce and a positive caption_self_distill_kl.
+for PATH_ in two_pass single; do
+  CHECKPOINT=$SMOKE/n-selfdistill-own/0.6b/s42/cosine-smoke/checkpoint-4 EVAL_DIR=$VLM_COCO1000 OUTPUT=$SMOKE/eval/own-$PATH_.json \
+    LIMIT=20 ALLOW_UNVERIFIED_OVERLAP=1 SELF_DISTILL_PATH=$PATH_ devtools/submit.sh eval devtools/paper_heldout_eval.slurm
+done
+# pass: both exit 0, report self_distill_path two_pass and single, and give different NLLs.
+```
+
+### Formal run
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-10-31-selfdistill-own-teacher; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-10-31-selfdistill-own-teacher
+ARM=n-selfdistill-own; RUN=$ARM-s42; OUT=$ROOT/$ARM/0.6b/s42/cosine
+TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --no-eval --sbatch=--parsable)
+# anchor gate: compare step 1's loss, caption_single_ce, caption_two_pass_ce and caption_self_distill_kl with SMA-58 S's step 1 (see Design)
+devtools/eval_tier_a.sh $OUT/checkpoint-22667 $ROOT/eval/$RUN --name 2026-10-31-selfdistill-own-teacher-$RUN --after $TRAIN
+for STEP in 1000 2500 5000 10000; do devtools/eval_tier_a.sh $OUT/checkpoint-$STEP $ROOT/eval/$RUN-$STEP --milestone --after $TRAIN; done
+# the own teacher's two-pass path on COCO-1000, final checkpoint and milestones (single GPU each)
+for STEP in 1000 2500 5000 10000 22667; do
+  CHECKPOINT=$OUT/checkpoint-$STEP EVAL_DIR=$VLM_COCO1000 ALLOW_UNVERIFIED_OVERLAP=1 \
+    OUTPUT=$ROOT/eval/$RUN-twopass/coco1000-$STEP.json SELF_DISTILL_PATH=two_pass \
+    devtools/submit.sh eval --dependency=afterok:$TRAIN devtools/paper_heldout_eval.slurm
+done
+```
+
+## Expected outputs
+
+- One training run under `$VLM_RUNS_ROOT/2026-10-31-selfdistill-own-teacher/n-selfdistill-own/0.6b/s42/cosine/`, with checkpoints at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state.
+- Tier-A results per checkpoint under `eval/n-selfdistill-own-s42[-<step>]/` (COCO-1000 `coco1000.json` of the single pass; CAPEval at the final checkpoint), and the two-pass COCO-1000 scores under `eval/n-selfdistill-own-s42-twopass/`, collected into `results/`.
+- Trainer logs with `step_time_s`, `peak_memory_allocated_gib`, `caption_single_ce`, `caption_two_pass_ce` and `caption_self_distill_kl`.
+
+## Evaluation plan
+
+### Readouts
+
+| Readout | How |
+| --- | --- |
+| **Primary:** COCO-1000 caption-token NLL of S-own's single pass (EOS excluded) at the final checkpoint, 22,667 steps | tier A; paired against S's single pass and N-dist |
+| Teacher: COCO-1000 caption NLL of S-own's two-pass path at the final checkpoint | `SELF_DISTILL_PATH=two_pass devtools/paper_heldout_eval.slurm`; paired against X-dist and S's two-pass path |
+| Fraction of G closed: (N-dist - S-own single) / G, G = 0.29714 | from the primary metric |
+| Single- and two-pass curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection) | the same scorers on the milestones, against SMA-58's milestone scores |
+| Shuffled and blank gaps, CAPEval C and P (three judge passes) | tier A, final checkpoint; secondary |
+| Step time, peak memory, training GPU-h | trainer log |
+
+### Decision rule
+
+Fixed before launch.
+Noise yardstick, as in SMA-58: the E1.1 0.6B within-arm seed spread of the primary metric, 0.0059 nats for the distilled pair (owner-confirmed, SMA-23).
+A difference counts when its paired image-level 95% CI (10,000 draws, seed 20261014, identical 1,000 keys and token counts) excludes zero and it exceeds twice that spread (0.012 nats); between one and two spreads it is unresolved.
+All contrasts use the final checkpoint; S-own's run is one seed against single-seed comparators, so the intervals do not include training-seed variation.
+
+Let D = NLL(S-own single) - NLL(S single) and T = NLL(S-own two-pass) - NLL(X-dist).
+
+| Outcome | What it changes next |
+| --- | --- |
+| S-own's single pass closes at least half of G (NLL at most 4.71417, N-dist - G/2) | Native stays single-pass with the second pass as a training-time device; next, S-own at 1.7B and stacked with the best native levers |
+| D counts (S-own single better than S single) but less than half of G is closed, and the teacher is within 0.03 of X-dist (T at most +0.03) | The teacher is now good and distillation is the bottleneck; next, a stronger or longer KL schedule on S-own |
+| D counts but less than half of G is closed, and the teacher is still more than 0.03 worse than X-dist | Teacher quality still limits the student; next, more teacher-only capacity (for example own attention adapters), a captain decision |
+| D does not count, and the teacher improves on S's teacher by a counting amount | A better teacher alone does not transfer through this KL; next, a stronger KL schedule, or stop the self-distillation line, a captain decision |
+| D does not count, and the teacher does not improve on S's teacher by a counting amount | The short check's teacher gain did not survive the full horizon; norms and a connector do not fix the shared-weight teacher; stop this line |
+| D counts the other way (S-own single worse than S single) | The own teacher hurts the student; drop it |
+
+## Results
+
+Not yet run.
+
+## Log
+
+- 2026-10-31: proposed by firstmate (svlm-selfdistill-v2-exp) as SMA-59, following SMA-58's decision rule, which the owner agreed to try on 2026-10-30.
+    Code: https://github.com/leo1oel/small-vlm/pull/88 (merged as 2097989e; identical to its short-check commit dba84e8d).
+    Evidence at that code, from PR #88: `tests/test_route_selfdistill.py` 33 passed on a Tillicum MIG slice; full suite 1685 passed, 3 skipped, 1 failed (`test_eval_tier_a_workers.py::test_captions_do_not_depend_on_the_worker_count`, a cuDNN `SUBLIBRARY_LOADING_FAILED` that fails the same way on `origin/main` 15fede58); lint passed.
+    The 2,000-step short check on 1 H200 (old S vs S-own, same sample order) exited cleanly at 0.7488 s median step time and 38.54 GiB peak; its COCO-1000 scores are in the PR #88 body.
+    No formal run was launched on Tillicum. The seed runner runs the smoke above on merlin before the formal run.
