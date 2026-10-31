@@ -1,0 +1,18 @@
+defaults:
+  - exp-campaign-n-selfdistill
+  - _self_
+
+# Arm S with a teacher of its own (SMA-58 follow-up): SMA-58's shared-weight two-pass
+# teacher scored 0.091 nats worse than X-dist, so the second pass gets parameters the
+# single pass never uses. It runs on its own RMSNorm gains (every layer's input,
+# post-attention, query and key norms and the final norm, starting as the LM's), and
+# the spliced image rows pass a residual GELU MLP connector (output layer starting at
+# zero), the analog of X-dist's connector. Step 0 is exactly Arm S; these parameters
+# train only through the two-pass CE. Inference is the unchanged single pass.
+model:
+  self_distill:
+    teacher_norms: true
+    teacher_connector: true
+
+trainer:
+  run_name: campaign-n-selfdistill-own

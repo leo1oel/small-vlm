@@ -19,6 +19,7 @@ from vlm.models.modeling_vlm import (
     image_router_penalty_weight,
     image_router_temperature,
     init_image_depth_router,
+    init_self_distill_teacher,
     run_image_only_backbone,
 )
 from vlm.train.optimizer import configure_optimizers
@@ -97,6 +98,28 @@ def self_distilled(**overrides):
     )
     settings.update(overrides)
     return native(**settings)
+
+
+def own_teacher(perturb=True, **overrides):
+    """Arm S with the teacher's own norms and connector, its shared weights equal to
+    ``self_distilled(**overrides)``'s; ``perturb`` moves every teacher parameter off
+    its start so a wrong path cannot pass by coincidence."""
+    base = self_distilled(**overrides)
+    with torch.no_grad():
+        for name, parameter in base.model.named_parameters():
+            if name.endswith("norm.weight"):
+                parameter.mul_(1 + 0.2 * torch.randn_like(parameter))
+    model = self_distilled(
+        self_distill_teacher_norms=True, self_distill_teacher_connector=True, **overrides
+    )
+    missing, unexpected = model.load_state_dict(base.state_dict(), strict=False)
+    assert not unexpected and all(key.startswith("model.self_distill_teacher.") for key in missing)
+    init_self_distill_teacher(model.model)
+    if perturb:
+        with torch.no_grad():
+            for parameter in model.model.self_distill_teacher.parameters():
+                parameter.add_(0.1 * torch.randn_like(parameter))
+    return base, model
 
 
 def test_options_off_leave_the_models_untouched():
@@ -469,6 +492,128 @@ def test_router_generation_cache_matches_uncached_and_reload(tmp_path, gating):
     assert all(bias is None for bias in router._key_bias)
 
 
+def test_teacher_options_off_build_no_teacher():
+    default = self_distilled()
+    off = self_distilled(self_distill_teacher_norms=False, self_distill_teacher_connector=False)
+    assert getattr(off.model, "self_distill_teacher", None) is None
+    assert set(off.state_dict()) == set(default.state_dict())
+    _, model = own_teacher(perturb=False)
+    teacher = model.model.self_distill_teacher
+    names = {name for name, _ in teacher.named_parameters()}
+    assert {"final_norm", "q_norms.0", "k_norms.3", "connector.0.weight"} <= names
+    assert len(teacher.input_norms) == LAYERS
+    assert teacher.q_norms[0].shape == model.model.layers[0].self_attn.q_norm.weight.shape
+
+
+def test_own_teacher_starts_exactly_at_the_shared_weight_path():
+    base, model = own_teacher(perturb=False)
+    teacher = model.model.self_distill_teacher
+    torch.testing.assert_close(teacher.final_norm, model.model.norm.weight, atol=0, rtol=0)
+    torch.testing.assert_close(
+        teacher.k_norms[2], model.model.layers[2].self_attn.k_norm.weight, atol=0, rtol=0
+    )
+    assert not torch.equal(teacher.final_norm, torch.ones_like(teacher.final_norm))
+    assert teacher.connector[2].weight.abs().sum() == 0
+    data = batch()
+    first, second = base.train()(**data), model.train()(**data)
+    torch.testing.assert_close(second.loss, first.loss, atol=0, rtol=0)
+    base.eval(), model.eval()
+    for path in ("single", "two_pass"):
+        base.config.self_distill_eval_path = model.config.self_distill_eval_path = path
+        with torch.no_grad():
+            torch.testing.assert_close(model(**data).logits, base(**data).logits, atol=0, rtol=0)
+
+
+def test_own_teacher_leaves_the_single_pass_and_restores_the_lm_norms():
+    base, model = own_teacher()
+    norms = {name: p for name, p in model.named_parameters() if name.endswith("norm.weight")}
+    data = batch()
+    model.train()(**data).loss.backward()
+    # The swap is undone: the LM's norm modules hold their own parameters again.
+    after = {n: p for n, p in model.named_parameters() if n.endswith("norm.weight")}
+    assert set(after) == set(norms) and all(after[n] is p for n, p in norms.items())
+    base.eval(), model.eval()
+    with torch.no_grad():
+        torch.testing.assert_close(model(**data).logits, base(**data).logits, atol=0, rtol=0)
+        model.config.self_distill_eval_path = base.config.self_distill_eval_path = "two_pass"
+        assert not torch.allclose(model(**data).logits, base(**data).logits)
+    single = dict(
+        inputs=data["input_ids"][:1, :1],
+        images=data["images"][:1],
+        image_position_ids=data["image_position_ids"][:1],
+        max_new_tokens=4,
+        do_sample=False,
+    )
+    model.config.self_distill_eval_path = base.config.self_distill_eval_path = "single"
+    torch.testing.assert_close(model.generate(**single), base.generate(**single))
+
+
+def test_own_teacher_trains_only_through_the_two_pass_ce():
+    data = batch()
+    _, model = own_teacher(self_distill_kl_weight=0.0)
+    model.train()(**data).loss.backward()
+    teacher = dict(model.model.self_distill_teacher.named_parameters())
+    for name, parameter in teacher.items():
+        assert parameter.grad is not None and parameter.grad.abs().sum() > 0, name
+    # CE(single) + KL: the teacher gets nothing and the KL reads the teacher's own
+    # path, so the student's gradient is CE(single) + KL to the eval two-pass logits.
+    _, model = own_teacher(self_distill_two_pass_ce_weight=0.0)
+    model.train()(**data).loss.backward()
+    actual = {name: p.grad.clone() for name, p in model.named_parameters() if p.grad is not None}
+    for name, parameter in model.model.self_distill_teacher.named_parameters():
+        assert parameter.grad is None or parameter.grad.abs().sum() == 0, name
+    model.zero_grad()
+    kl_reference(model, data).backward()
+    expected = {name: p.grad for name, p in model.named_parameters() if p.grad is not None}
+    assert set(expected) <= set(actual)
+    assert not any(name.startswith("model.self_distill_teacher.") for name in expected)
+    for name, grad in expected.items():
+        torch.testing.assert_close(actual[name], grad, atol=2e-5, rtol=2e-3, msg=name)
+
+
+def test_own_teacher_is_force_trained_reaches_the_optimizer_and_reloads(tmp_path):
+    from vlm.train.set_trainable import set_trainable_params
+
+    _, model = own_teacher()
+    set_trainable_params(
+        model,
+        types.SimpleNamespace(
+            train_language_model=False, train_vision_model=False, train_connector=False
+        ),
+    )
+    teacher = list(model.model.self_distill_teacher.parameters())
+    assert all(p.requires_grad for p in teacher)
+    trainer_config = types.SimpleNamespace(
+        visual_encoder_lr=1.0,
+        visual_encoder_wd=0.01,
+        language_model_lr=2.0,
+        language_model_wd=0.0,
+        connector_lr=3.0,
+        connector_wd=0.03,
+        visual_aux_head_lr=None,
+        visual_aux_head_wd=None,
+        cross_modal_value_gate_lr=4.0,
+        cross_modal_logit_lr=5.0,
+        learning_rate=9.0,
+        weight_decay_matrices_only=False,
+    )
+    groups = configure_optimizers(model, trainer_config)
+    ids = {id(p) for p in teacher}
+    owning = [g for g in groups if ids & {id(p) for p in g["params"]}]
+    assert owning and all(group["lr"] == 2.0 for group in owning)
+    assert ids <= {id(p) for group in owning for p in group["params"]}
+    # The checkpoint rebuilds the teacher from config.json and carries its weights.
+    model.save_pretrained(tmp_path)
+    restored = type(model).from_pretrained(tmp_path)
+    assert restored.config.self_distill_teacher_norms
+    assert restored.config.self_distill_teacher_connector
+    saved, loaded = model.state_dict(), restored.state_dict()
+    assert set(loaded) == set(saved)
+    for name in saved:
+        if name.startswith("model.self_distill_teacher."):
+            torch.testing.assert_close(loaded[name], saved[name], atol=0, rtol=0, msg=name)
+
+
 def test_single_pass_image_rows_are_the_image_only_pass():
     model = self_distilled().eval()
     data = batch()
@@ -551,7 +696,7 @@ def test_two_pass_ce_trains_the_image_stream_through_the_second_pass():
     assert with_two.abs().sum() > 0
 
 
-@pytest.mark.parametrize("arm", ["router", "soft_router", "self_distill"])
+@pytest.mark.parametrize("arm", ["router", "soft_router", "self_distill", "own_teacher"])
 def test_scorer_backbone_matches_the_model_forward(arm):
     if arm in ("router", "soft_router"):
         model = (soft_routed() if arm == "soft_router" else routed()).eval()
@@ -559,7 +704,7 @@ def test_scorer_backbone_matches_the_model_forward(arm):
             model.model.image_depth_router.weight.normal_(std=2.0)
         set_bias(model, [0.0, -1e4, 0.5, 0.0])
     else:
-        model = self_distilled().eval()
+        model = (own_teacher()[1] if arm == "own_teacher" else self_distilled()).eval()
         model.config.self_distill_eval_path = "two_pass"
     data = inputs()
     media = {"images": data["images"], "image_position_ids": data["image_position_ids"]}
@@ -570,14 +715,20 @@ def test_scorer_backbone_matches_the_model_forward(arm):
         )
         hidden = run_prepared_backbone(model, prepared).last_hidden_state
     torch.testing.assert_close(model.lm_head(hidden), direct, atol=1e-5, rtol=1e-5)
-    if arm == "self_distill":
+    if arm in ("self_distill", "own_teacher"):
         model.config.self_distill_eval_path = "single"
         with torch.no_grad():
             assert not torch.allclose(model(**data).logits, direct)
 
 
 @pytest.mark.parametrize(
-    "config", ["exp-campaign-x-route", "exp-campaign-x-route-soft", "exp-campaign-n-selfdistill"]
+    "config",
+    [
+        "exp-campaign-x-route",
+        "exp-campaign-x-route-soft",
+        "exp-campaign-n-selfdistill",
+        "exp-campaign-n-selfdistill-own",
+    ],
 )
 def test_arm_configs_pass_load_time_validation(config, monkeypatch):
     with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
@@ -602,10 +753,15 @@ def test_invalid_stacks_are_rejected(monkeypatch):
         distilled_tower = compose(
             config_name="exp-campaign-x-dist", overrides=["model.self_distill.enabled=true"]
         )
+        teacher_alone = compose(
+            config_name="exp-campaign-n-dist", overrides=["model.self_distill.teacher_norms=true"]
+        )
     with pytest.raises(ValueError, match="invalid image_depth_router config"):
         load_model(routed_native.model, routed_native.trainer)
     with pytest.raises(ValueError, match="invalid self_distill config"):
         load_model(distilled_tower.model, distilled_tower.trainer)
+    with pytest.raises(ValueError, match="teacher options require enabled=true"):
+        load_model(teacher_alone.model, teacher_alone.trainer)
 
 
 def run_in_clean_interpreter(function_name):
@@ -619,8 +775,9 @@ def run_in_clean_interpreter(function_name):
     )
 
 
-def flex_levers_match_stock_attention_on_cuda(build, flags):
-    """Loss and gradients of ``build()`` with the FlexAttention levers ``flags`` on and off."""
+def flex_levers_match_stock_attention_on_cuda(build, flags, applied=None):
+    """Loss and gradients of ``build()`` with the FlexAttention levers ``flags`` on and off;
+    ``applied`` names the levers the record must show (default: ``flags``)."""
     from vlm.train.throughput import configure_training_throughput
 
     stock = build().cuda().train()
@@ -628,7 +785,7 @@ def flex_levers_match_stock_attention_on_cuda(build, flags):
     base = {"bf16": True, "fp16": False, "autocast_activations": True}
     configure_training_throughput(stock, types.SimpleNamespace(**base))
     record = configure_training_throughput(flex, types.SimpleNamespace(**base, **flags))
-    assert set(flags) <= set(record["applied"]), record
+    assert set(applied or flags) <= set(record["applied"]), record
     data = batch()
     data = {
         key: [v.cuda() for v in value] if isinstance(value, list) else value
@@ -698,6 +855,15 @@ def self_distill_with_flex_attention_matches_sdpa_on_cuda():
     )
 
 
+def own_teacher_under_the_default_levers_matches_stock_on_cuda():
+    # The fused RMSNorm reads each norm's swapped-in teacher gain.
+    flex_levers_match_stock_attention_on_cuda(
+        lambda: own_teacher(head_dim=16)[1],
+        {"flex_attention": True, "fused_elementwise_kernels": True},
+        applied={"flex_attention", "fused_rms_norms"},
+    )
+
+
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="FlexAttention kernels need CUDA")
 @pytest.mark.parametrize(
     "check",
@@ -705,6 +871,7 @@ def self_distill_with_flex_attention_matches_sdpa_on_cuda():
         "router_with_flex_causal_attention_matches_sdpa_on_cuda",
         "soft_router_trains_under_the_flex_lever_on_cuda",
         "self_distill_with_flex_attention_matches_sdpa_on_cuda",
+        "own_teacher_under_the_default_levers_matches_stock_on_cuda",
     ],
 )
 def test_arms_match_stock_attention_under_the_flex_levers_on_cuda(check):

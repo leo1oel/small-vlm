@@ -163,7 +163,10 @@ def run_prepared_backbone(
             with plain_reader_pass(model):
                 outputs = model.model(
                     inputs_embeds=self_distill_two_pass_embeds(
-                        batch.inputs_embeds, outputs.last_hidden_state, batch.image_block_ids
+                        batch.inputs_embeds,
+                        outputs.last_hidden_state,
+                        batch.image_block_ids,
+                        getattr(model.model, "self_distill_teacher", None),
                     ),
                     attention_mask=backbone_mask,
                     use_cache=False,
