@@ -1173,6 +1173,8 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             self_distill_errors.append("weights must be non-negative")
         if self_distill_errors:
             raise ValueError("invalid self_distill config: " + "; ".join(self_distill_errors))
+    elif self_distill.teacher_norms or self_distill.teacher_connector:
+        raise ValueError("invalid self_distill config: teacher options require enabled=true")
     if reverse_native.enabled:
         reverse_errors = []
         # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.
@@ -2343,6 +2345,9 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.image_depth_router = bool(image_router.enabled)
         config.image_depth_router_init_bias = float(image_router.init_bias)
         config.image_depth_router_gating = str(image_router.gating)
+        # The self-distillation teacher's own parameters: structural, serialized.
+        config.self_distill_teacher_norms = bool(model_cfg.self_distill.teacher_norms)
+        config.self_distill_teacher_connector = bool(model_cfg.self_distill.teacher_connector)
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
         config.global_lora = bool(model_cfg.global_lora.enabled)
@@ -2778,6 +2783,14 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             from .models.modeling_vlm import init_image_depth_router
 
             init_image_depth_router(model.model)
+        # Fresh-build only: the teacher norms start as the (transplanted) LM's gains
+        # and the connector as zero; reloads carry the trained values.
+        if getattr(config, "self_distill_teacher_norms", False) or getattr(
+            config, "self_distill_teacher_connector", False
+        ):
+            from .models.modeling_vlm import init_self_distill_teacher
+
+            init_self_distill_teacher(model.model)
         # nepacap F3: fresh-build only — set the CapPa [MASK] token to the mean input
         # embedding (missing key otherwise). Reloads carry the trained token. No-op off.
         if float(getattr(config, "cappa_parallel_fraction", 0.0) or 0.0) > 0.0:
@@ -3083,6 +3096,13 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     model.config.image_depth_router_temperature_end = float(image_router.temperature_end)
     model.config.image_depth_router_anneal_start = float(image_router.anneal_start)
     model.config.image_depth_router_blind_alarm_logs = int(image_router.blind_alarm_logs)
+    for option in ("teacher_norms", "teacher_connector"):
+        if bool(getattr(model.config, f"self_distill_{option}", False)) != bool(
+            getattr(self_distill, option)
+        ):
+            raise ValueError(
+                f"model.self_distill.{option} differs from the checkpoint's teacher structure"
+            )
     model.config.self_distill = bool(self_distill.enabled)
     model.config.self_distill_two_pass_ce_weight = float(self_distill.two_pass_ce_weight)
     model.config.self_distill_kl_weight = float(self_distill.kl_weight)
