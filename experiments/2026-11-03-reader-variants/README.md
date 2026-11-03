@@ -7,7 +7,7 @@ owner: firstmate (svlm-reader-rce)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: On SMA-58's CE-only N-dist recipe at 0.6B, does a text-to-image reader (the conditional image reader or one of five variants) lower COCO-1000 caption NLL by a counting amount through image use, and which reader mechanism carries it?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/93
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-60
 # Becomes exp/sma-12-2026-11-03-reader-variants when linked, so Linear's GitHub integration links the PR.
