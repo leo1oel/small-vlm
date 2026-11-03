@@ -1296,8 +1296,15 @@ class ImageDepthRouterConfig:
     by the gate and adds ``log(gate)`` to its key's attention logits at that
     layer. Inference keeps the 0.5 rule, and a kept row takes the same scale and
     key bias as in training. The sigmoid temperature falls log-linearly from 1 at
-    ``anneal_start`` to ``temperature_end`` at the schedule's end, pushing gates
-    toward 0 or 1 so training approaches the hard rule.
+    ``anneal_start`` to ``temperature_end`` at ``anneal_end`` and stays there,
+    pushing gates toward 0 or 1 so training approaches the hard rule.
+
+    Two soft-gating training options let the gradient keep reading a row's value
+    once the anneal saturates its gate; both are off by default.
+    ``straight_through`` trains on the inference forward (the 0.5 rule), and a
+    skipped row's gate still gets the gradient of its gate-scaled layer update.
+    ``grad_floor`` is the least ``d gate / d logit`` (before the temperature) the
+    backward uses, so a saturated gate still moves.
     """
 
     enabled: bool = False
@@ -1312,6 +1319,11 @@ class ImageDepthRouterConfig:
     # Soft gating's temperature schedule (fractions of the schedule; 1.0 disables).
     temperature_end: float = 0.05
     anneal_start: float = 0.5
+    # Fraction of the schedule where the anneal reaches temperature_end; 1.0 is its end.
+    anneal_end: float = 1.0
+    # Soft gating's training gradient (off: the soft forward and the sigmoid derivative).
+    straight_through: bool = False
+    grad_floor: float = 0.0
     # Stop the run after this many consecutive logged steps with no image row kept
     # at any layer, counted from penalty_start; 0 disables.
     blind_alarm_logs: int = 20

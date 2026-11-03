@@ -1141,6 +1141,14 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             image_router_errors.append("temperature_end must be in (0, 1]")
         if not 0.0 <= image_router.anneal_start < 1.0:
             image_router_errors.append("anneal_start must be in [0, 1)")
+        if not image_router.anneal_start < image_router.anneal_end <= 1.0:
+            image_router_errors.append("anneal_end must be in (anneal_start, 1]")
+        if image_router.grad_floor < 0:
+            image_router_errors.append("grad_floor must be non-negative")
+        if image_router.gating != "soft" and (
+            image_router.straight_through or image_router.grad_floor > 0
+        ):
+            image_router_errors.append("straight_through and grad_floor need gating=soft")
         if image_router.blind_alarm_logs < 0:
             image_router_errors.append("blind_alarm_logs must be non-negative")
         if image_router_errors:
@@ -3095,6 +3103,9 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     model.config.image_depth_router_schedule_steps = int(trainer_cfg.max_steps)
     model.config.image_depth_router_temperature_end = float(image_router.temperature_end)
     model.config.image_depth_router_anneal_start = float(image_router.anneal_start)
+    model.config.image_depth_router_anneal_end = float(image_router.anneal_end)
+    model.config.image_depth_router_straight_through = bool(image_router.straight_through)
+    model.config.image_depth_router_grad_floor = float(image_router.grad_floor)
     model.config.image_depth_router_blind_alarm_logs = int(image_router.blind_alarm_logs)
     for option in ("teacher_norms", "teacher_connector"):
         if bool(getattr(model.config, f"self_distill_{option}", False)) != bool(
