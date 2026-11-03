@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-x-route-anneal
+  - _self_
+
+# SMA-61 arm T: arm Q trained on the inference forward
+# (straight-through) with the grad floor. Only rows above 0.5 are processed or
+# visible as keys; every row's gate still gets the gradient of its gate-scaled update.
+model:
+  image_depth_router:
+    straight_through: true
+    grad_floor: 0.05
+
+trainer:
+  run_name: campaign-x-route-straight

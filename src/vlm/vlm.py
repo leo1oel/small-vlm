@@ -1149,6 +1149,13 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             image_router.straight_through or image_router.grad_floor > 0
         ):
             image_router_errors.append("straight_through and grad_floor need gating=soft")
+        if image_router.soft_keys and not image_router.straight_through:
+            image_router_errors.append("soft_keys needs straight_through")
+        if not all(
+            math.isfinite(float(weight)) and float(weight) >= 0
+            for weight in image_router.penalty_layer_weights
+        ):
+            image_router_errors.append("penalty_layer_weights must be finite and non-negative")
         if image_router.blind_alarm_logs < 0:
             image_router_errors.append("blind_alarm_logs must be non-negative")
         if image_router_errors:
@@ -3106,6 +3113,15 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     model.config.image_depth_router_anneal_end = float(image_router.anneal_end)
     model.config.image_depth_router_straight_through = bool(image_router.straight_through)
     model.config.image_depth_router_grad_floor = float(image_router.grad_floor)
+    model.config.image_depth_router_soft_keys = bool(image_router.soft_keys)
+    layer_weights = [float(weight) for weight in image_router.penalty_layer_weights]
+    router = getattr(model.model, "image_depth_router", None)
+    if layer_weights and router is not None and len(layer_weights) != router.num_layers:
+        raise ValueError(
+            f"model.image_depth_router.penalty_layer_weights lists {len(layer_weights)} "
+            f"weights for {router.num_layers} routed layers"
+        )
+    model.config.image_depth_router_penalty_layer_weights = layer_weights
     model.config.image_depth_router_blind_alarm_logs = int(image_router.blind_alarm_logs)
     for option in ("teacher_norms", "teacher_connector"):
         if bool(getattr(model.config, f"self_distill_{option}", False)) != bool(

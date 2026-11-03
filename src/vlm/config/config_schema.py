@@ -1305,6 +1305,15 @@ class ImageDepthRouterConfig:
     skipped row's gate still gets the gradient of its gate-scaled layer update.
     ``grad_floor`` is the least ``d gate / d logit`` (before the temperature) the
     backward uses, so a saturated gate still moves.
+    ``soft_keys`` (with ``straight_through``) keeps every image row visible as a
+    key in training with its ``log(gate)`` bias, the soft forward's key path, while
+    each row's update still follows the inference rule; off, a skipped row leaves
+    the keys in training as at inference and its key gets no gradient.
+
+    ``penalty_layer_weights`` prices each layer's gates separately: the penalty
+    is the mean over image rows and layers of ``weight[l] * gate``, so a layer
+    with weight 0 can keep its rows for free. Empty (the default) weights every
+    layer 1; otherwise it lists one non-negative weight per LM layer.
     """
 
     enabled: bool = False
@@ -1314,6 +1323,8 @@ class ImageDepthRouterConfig:
     penalty_weight: float = 0.03
     penalty_start: float = 0.03
     penalty_ramp: float = 0.07
+    # Per-layer multipliers of the penalty (one per LM layer); empty prices every layer 1.
+    penalty_layer_weights: list[float] = field(default_factory=list)
     # "hard" or "soft"; structural, saved with the checkpoint.
     gating: str = "hard"
     # Soft gating's temperature schedule (fractions of the schedule; 1.0 disables).
@@ -1324,6 +1335,8 @@ class ImageDepthRouterConfig:
     # Soft gating's training gradient (off: the soft forward and the sigmoid derivative).
     straight_through: bool = False
     grad_floor: float = 0.0
+    # Straight-through only: every row stays a key in training, with its log(gate) bias.
+    soft_keys: bool = False
     # Stop the run after this many consecutive logged steps with no image row kept
     # at any layer, counted from penalty_start; 0 disables.
     blind_alarm_logs: int = 20
