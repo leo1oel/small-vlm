@@ -421,6 +421,7 @@ SMA60_READERS = {
     "n-reader-gains": {
         "separate_image_reader.enabled": True,
         "separate_image_reader.reuse_native_projections": True,
+        "separate_image_reader.reader_lr_multiplier": 10.0,
     },
 }
 
