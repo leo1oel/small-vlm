@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-n-reader
+  - _self_
+
+# SMA-60 R-SEP: text reads text and image in two separate softmaxes. The text-only
+# message goes through the native O; the image-only message, over the same visual K/V
+# as R-CE's, goes through the zero-initialized reader W_O. Image rows keep their
+# Stage-1 mask, so only how text reads changes; at step 0 text does not see the image.
+model:
+  source_routed_attention:
+    conditional_separate_sources: true
+
+trainer:
+  run_name: campaign-n-reader-sep

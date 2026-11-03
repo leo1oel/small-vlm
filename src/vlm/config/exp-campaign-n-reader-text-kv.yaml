@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-n-reader-sep
+  - _self_
+
+# SMA-60 R-TKV: R-SEP whose image-only read takes the image rows' keys and values from
+# the text K/V projections instead of the visual ones, the format X-dist's LM pass
+# reads; image rows are still built on their visual K/V. No new parameters over R-SEP,
+# and step 0 equals R-SEP's (text does not see the image until the reader W_O moves).
+model:
+  source_routed_attention:
+    conditional_text_kv_image_read: true
+
+trainer:
+  run_name: campaign-n-reader-text-kv

@@ -399,3 +399,62 @@ def test_recap_558k_arms_stream_the_staged_copy_by_default(monkeypatch):
         "dataset.wds_path=/data/llava-recap-558k"
         in campaign.make_plan(_args("pt3-x-sig"), 4, 4).overrides
     )
+
+
+# SMA-60's reader family and the only Hydra keys each arm changes from n-dist.
+SMA60_READERS = {
+    "n-reader": {"source_routed_attention.mode": "conditional_image_reader"},
+    "n-reader-avr": {
+        "source_routed_attention.mode": "conditional_image_reader",
+        "source_routed_attention.conditional_query_gate": True,
+    },
+    "n-reader-sep": {
+        "source_routed_attention.mode": "conditional_image_reader",
+        "source_routed_attention.conditional_separate_sources": True,
+    },
+    "n-reader-text-kv": {
+        "source_routed_attention.mode": "conditional_image_reader",
+        "source_routed_attention.conditional_separate_sources": True,
+        "source_routed_attention.conditional_text_kv_image_read": True,
+    },
+    "n-reader-kv-copy": {"separate_image_reader.enabled": True},
+    "n-reader-gains": {
+        "separate_image_reader.enabled": True,
+        "separate_image_reader.reuse_native_projections": True,
+    },
+}
+
+
+def _flat(tree, prefix=""):
+    if not isinstance(tree, dict):
+        return {prefix: tree}
+    flat = {}
+    for key, value in tree.items():
+        flat.update(_flat(value, f"{prefix}.{key}" if prefix else str(key)))
+    return flat
+
+
+def _recipe(arm, size):
+    gpus = campaign.SIZES[size].gpus
+    container = OmegaConf.to_container(
+        _compose(campaign.make_plan(_args(arm, size), gpus, gpus)), resolve=True
+    )
+    # The run's name and directory and the model file's name follow the arm.
+    container["model"].pop("name")
+    container["trainer"].pop("run_name")
+    container["trainer"].pop("output_dir")
+    return _flat(container)
+
+
+@pytest.mark.parametrize("size", ["0.6b", "1.7b"])
+@pytest.mark.parametrize("arm", SMA60_READERS)
+def test_sma60_readers_differ_from_n_dist_by_the_reader_alone(arm, size):
+    # SMA-60 reuses SMA-58's n-dist run as every reader's comparator, so a reader arm is
+    # n-dist's CE-only recipe (no retention, no teacher, the same Stage-1 transplant, data
+    # order and slice) with only the reader's keys changed.
+    assert campaign.ARMS[arm].experiment == "SMA-60"
+    base, reader = _recipe("n-dist", size), _recipe(arm, size)
+    assert set(reader) == set(base)
+    changed = {key: value for key, value in reader.items() if value != base[key]}
+    assert changed == {f"model.{key}": value for key, value in SMA60_READERS[arm].items()}
+    assert not reader["model.vision_distill_transplant.continue_distillation"]

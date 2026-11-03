@@ -1,0 +1,15 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# SMA-60 R-GAIN: N-dist plus an image-only softmax over the native Q and visual K/V,
+# added before the native text O with one zero-initialized gain per head and layer
+# (448 parameters). Step 0 is N-dist; no new projection (the D2.8 "gains" reader).
+model:
+  separate_image_reader:
+    enabled: true
+    reuse_native_projections: true
+
+trainer:
+  separate_image_reader_only: false
+  run_name: campaign-n-reader-gains
