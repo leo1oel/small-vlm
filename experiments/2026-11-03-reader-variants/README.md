@@ -1,0 +1,330 @@
+---
+id: 2026-11-03-reader-variants
+title: Conditional image reader and five reader variants on the CE-only N-dist recipe at 0.6B
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-reader-rce)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: On SMA-58's CE-only N-dist recipe at 0.6B, does a text-to-image reader (the conditional image reader or one of five variants) lower COCO-1000 caption NLL by a counting amount through image use, and which reader mechanism carries it?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-60
+# Becomes exp/sma-12-2026-11-03-reader-variants when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-60-2026-11-03-reader-variants
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-n-reader, -n-reader-avr, -n-reader-sep, -n-reader-text-kv, -n-reader-kv-copy, -n-reader-gains (the model file follows --size)
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster:
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-11-03-reader-variants
+gpu_budget: 6 jobs x 4 GPUs x about 3.7-4.8 h, about 102 GPU-h for training (one seed per arm), plus smoke (about 2 GPU-h), tier-A evaluation (about 12 GPU-h) and 18 judge passes
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
+# question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
+# progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
+tldr:
+  question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
+  answer:
+  meaning:
+  needs_decision:
+  progress:
+  eta:
+  # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
+  setup:
+    Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
+    Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior; the readers add between 448 and 117M parameters
+    Data: encoder-recap-clean-v1, the same sample order as SMA-58
+    Steps x batch: 22,667 steps x 64k tokens (about 1.28M captions)
+    LR schedule: 2e-5 for every group (the 448 per-head gains 2e-4), 3% warmup, cosine to 0
+    Precision: fp32 master weights, bf16 autocast
+    Seeds: 42 (one run per arm)
+    Compute: seed cluster (merlin), 4 H100 per run, about 102 GPU-h training plus about 14 GPU-h smoke and evaluation
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# Conditional image reader and five reader variants on the CE-only N-dist recipe at 0.6B
+
+Runs on the external cluster (runner `seed`, cluster `merlin`), as SMA-58 and SMA-59 did; the Linear issue carries `runner:seed`.
+The captain's instruction (2026-11-03), answering the R-CE option of the reader investigation (`/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-modality-gap-reader/report.md`): "我 merge 了, 然后我们 seed 上有很多 gpu, 可以并行跑很多实验, reader 这条线本身也有很多变体, 我们可以并行跑很多实验".
+So the reader line runs as six arms in parallel instead of the report's single R-CE arm.
+
+**The first GPU run of every arm happens on seed.**
+The Tillicum MIG partition was fully allocated when this was proposed, and the owner said (2026-11-03) "如果 mig 排队很紧张, 很难用 gpu 进行短训练, 那么你检查一下, 没啥问题我们先交给 seed 去跑, 不用跑短训练测试了".
+This PR was therefore verified by code review and CPU-only tests (see [Verification before approval](#verification-before-approval)), not by a GPU smoke.
+The seed runner runs each arm's 4-step smoke first and stops and reports on the PR if any arm fails it, misses its step-1 anchor, or shows non-finite losses or grad-norm spikes early in the formal run (no arm routes rows, so there is no keep fraction to collapse).
+
+## Question and hypothesis
+
+SMA-58 ([SMA-58](https://linear.app/leonardo6/issue/SMA-58), `experiments/2026-10-24-route-selfdistill`) reran the E1.1 0.6B pair on merlin (step 22,667, seed 42, COCO-1000 caption-token NLL, EOS excluded):
+
+| Model | COCO NLL | Contrast, 95% CI |
+| --- | ---: | --- |
+| N-dist | 4.86274 | |
+| X-dist | 4.56560 | X - N = -0.29714 [-0.32731, -0.26646], the gap G |
+| S, single pass | 4.82302 | S - N = -0.03972 [-0.05473, -0.02467], 13.4% of G |
+
+The reader investigation found that all of G is image-specific and that most of it follows the missing second pass: X-dist's LM re-encodes the finished image rows with its own text weights, so text at layer l reads keys and values in its own layer-l format, while native text reads a parallel visual stream through the visual K/V.
+Reading-side fixes inside one pass recovered single-digit shares of G on the campaign recipe (SMA-56: learned read depth -0.0118 [-0.0249, +0.0010], 4% of G).
+The one reader with a larger record is the conditional image reader: on the pre-campaign fp32 recipe with retention on, it lowered COCO caption NLL from 4.839 to 4.780 (-0.059, 20% of today's G) and raised CAPEval P by 5.15 [2.34, 7.96] (`experiments/2026-10-14-p0-coco1000-caption-token-rederive/results/claims/claims.md:36-37`, `experiments/2026-10-14-p0-capeval-rejudge-2048/README.md:55`).
+It has never run on the CE-only campaign contract, and its D2.8 campaign arm (`d28-conditional`, SMA-31) carries retention and a SigLIP2 teacher whose control was canceled.
+
+The six arms ask three things at once:
+
+1. **Does the conditional reader's gain survive the CE-only campaign recipe (R-CE)?**
+    Expected: D = NLL(R-CE) - NLL(N-dist) between -0.03 and -0.06, 10-20% of G.
+1. **Which part of the reader carries a gain**: the separate write basis (R-GAIN against R-CE), a per-token gate on the image message (R-AVR against R-CE), removing the native mixed read (R-SEP against R-CE), or an own text-initialized K/V read (R-KVC against R-CE)?
+1. **Does reading image rows in the text's own K/V format help inside one pass (R-TKV against R-SEP)?**
+    This is the read-format half of the second-pass mechanism; R-TKV does not re-encode the image rows, so it cannot test the other half.
+    Expected: at most an R-CE-sized gain.
+
+## Design
+
+### Settings shared by every arm
+
+Everything is SMA-58's N-dist on the E1.1 0.6B recipe (`experiments/2026-10-24-route-selfdistill/README.md`, `experiments/2026-10-14-p1a-e11-factorial-0p6b/README.md`):
+
+| Setting | Value |
+| --- | --- |
+| Language model | Qwen3-0.6B, pretrained, fully trainable, DDP |
+| Steps and tokens | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group, 3% warmup (680 steps), cosine to 0; only R-GAIN's 448 gains train at 2e-4 (below) |
+| Precision | fp32 master weights, bf16 autocast; default throughput profile (not `--throughput fast`), `compile_decoder_layers` off |
+| Data and order | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58 arm |
+| Vision input | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image |
+| Visual prior | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, transplanted into the LM |
+| Loss | caption CE only: no retention, no teacher, no auxiliary loss |
+| Prompt contract | plain caption template, EOS terminal, no read token |
+| Checkpoints | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure |
+| Environment | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node per run |
+
+### Arms
+
+Each arm is N-dist with only how text reads the image rows changed; image rows are built exactly as in N-dist (same visual Q/K/V/O, same `image_encoder` mask), and `tests/test_campaign.py::test_sma60_readers_differ_from_n_dist_by_the_reader_alone` checks that each composed config differs from `n-dist`'s by the reader keys alone.
+
+| Arm | How text reads the image rows | Added parameters (0.6B) | Step 0 | Launcher arm / config |
+| --- | --- | ---: | --- | --- |
+| R-CE | the native mixed softmax, plus its image-only normalized message (same Q and visual K/V) written into text rows through a zero-initialized W_O per layer | 58.7M (+7.6%) | N-dist | `n-reader` / `exp-campaign-n-reader` |
+| R-AVR | R-CE with a per-query, per-head gate 2·sigmoid(Wh + b) on the image message (the draft's AVR); W and b start at zero | 59.2M (+7.7%) | N-dist | `n-reader-avr` / `exp-campaign-n-reader-avr` |
+| R-SEP | two softmaxes: text over text through the native O, and text over image (visual K/V) through the zero-initialized W_O; no mixed read | 58.7M (+7.6%) | N-dist with text blind to the image | `n-reader-sep` / `exp-campaign-n-reader-sep` |
+| R-TKV | R-SEP whose image read takes the image rows' keys and values from the text K/V projections, the format X-dist's LM pass reads | 58.7M (+7.6%) | equal to R-SEP | `n-reader-text-kv` / `exp-campaign-n-reader-text-kv` |
+| R-KVC | the native mixed read, plus a second, image-only softmax with its own RMSNorm and K/V copied from the text K/V at build, written through a zero-initialized O (the D2.8 K/V-copy reader) | 117.5M (+15.2%) | N-dist | `n-reader-kv-copy` / `exp-campaign-n-reader-kv-copy` |
+| R-GAIN | the native mixed read, plus an image-only softmax over the native Q and visual K/V added before the native text O with one zero-initialized gain per head and layer (the D2.8 "gains" reader) | 448 | N-dist | `n-reader-gains` / `exp-campaign-n-reader-gains` |
+
+Comparators, reused from SMA-58 (below): N-dist (`n-dist`), X-dist (`x-dist`), and S (`n-selfdistill`, single pass).
+One seed (42) per arm, six new training runs, no reruns.
+
+R-GAIN's gains train at 10x the LR (2e-4, `separate_image_reader.reader_lr_multiplier`, these 448 scalars only).
+They start at zero and their useful range is O(1), and Adam moves a parameter by at most about the LR per step, so at 2e-5 a gain could travel about 0.23 over the whole cosine run; 2e-4 lets it reach about 2, the same reasoning that gave SMA-56's read-depth logits their own LR.
+Without it a null R-GAIN result would only say that the gains could not move.
+Every other reader tensor trains at the LM's LR: the writers and R-KVC's K/V are matrices, R-AVR's gate is a linear map over the 1,024-wide hidden state, and R-KVC's norm gains start at their copied values.
+
+### What each comparison isolates
+
+All contrasts are paired on the same 1,000 COCO images.
+
+| Contrast | What differs | Question |
+| --- | --- | --- |
+| each arm - N-dist | the reader | does this reader lower caption NLL, and by how much of G |
+| R-AVR - R-CE | a per-token, per-head gate on the image message | does letting each text token scale its image message add to the reader |
+| R-GAIN - R-CE | the write basis: the native text O with 448 gains against a new 58.7M-parameter W_O on the same image message | is the reader's gain the separately normalized image message or the new parameters |
+| R-SEP - R-CE | the native mixed read removed, the same image message and W_O kept | does text also need the image inside its mixed softmax |
+| R-TKV - R-SEP | the image read's K/V basis: text projections against visual ones | does reading image rows in the text's own K/V format help inside one pass |
+| R-KVC - R-CE | an own, trainable, text-initialized K/V for the image read against the visual K/V | does the reader need its own key/value view of the image rows |
+
+### Variants considered and not run
+
+- **R-CE stacked with S-own (the self-distillation line).**
+    Not run here: SMA-59 (S-own) has not reported, and nothing tests that a reader composes with the two-pass path, where the spliced image rows re-enter as plain causal tokens and the reader's image-key mask may be absent.
+    Follow-up, gated on SMA-59's result, a counting reader here, and a composition test.
+- **Mass-preserving conditional reader** (`conditional_preserve_image_mass`) and **PT6** (R-CE with a moment-matched W_O init, SMA-36): both ask how R-CE's reader should be normalized or initialized, which is worth asking only if R-CE counts.
+- **Independent-K/V shared-O and shared-K/V independent-O readers** (the bf16-era factorized controls): R-CE is the shared-K/V independent-O reader in one softmax (`tests/test_source_routed_attention.py::test_conditional_reader_matches_second_image_only_softmax`), R-GAIN is the shared-K/V shared-O one, and R-KVC is independent K/V and O; the remaining cell (own K/V, text O) is a follow-up only if R-KVC - R-CE counts.
+- **Where-to-read variants** (cross-layer and precomputed sources, N4's final-layer read, reused visual Q or O, a low-rank or full reader Q, a per-head temperature, a content-only read): they change which image rows or depth text reads, which SMA-56 measured on this recipe at 4-9% of G, and N4 is its own arm (`n4-final-read`).
+- **Single-softmax routing modes** (`balanced`, `image_bias`, `query_router`, `multimodal_text_o`): they reweight or route the one mixed softmax rather than add a separately normalized image read, which is the family the reader investigation and D2.8 test.
+
+### Reusing SMA-58's comparators
+
+The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#results-and-figures)) puts runs into one comparison only on the same cluster and hardware, or through a matched anchor run, one arm rerun on the second cluster at the same commit and config.
+This experiment reuses SMA-58's N-dist, X-dist and S without reruns, the argument SMA-59 made (`experiments/2026-10-31-selfdistill-own-teacher/README.md`, "Reusing SMA-58's comparators"):
+
+- **Same cluster and hardware.** Every arm runs on merlin on 4 H100 80 GB under the same lock and launcher profile, as all of SMA-58's arms did.
+- **Same code on the compared path.** SMA-58 ran at 0c06930c; this runs at this PR's approved head.
+    Between them `uv.lock` is unchanged and so is every YAML file N-dist composes (`git diff --name-only 0c06930c HEAD -- src/vlm/config/` lists only new arms' configs and `config_schema.py`, whose new fields default off); `train_campaign.slurm` only gained a Hub-online switch for streamed Stage-1 arms; every model, trainer and throughput change since sits behind a flag that defaults off (the repository rule), including `trainer.routed_expert_rows`, added after SMA-58 as opt-in; and this PR adds configs, launcher entries and tests only.
+- **A free anchor inside each run.** Step 1's logged `loss` is computed before any update, on the same init, data order and slice as SMA-58's runs, so it checks the cluster, data order, transplant and forward at the new commit at no extra cost.
+    The reference is SMA-58 N-dist's step-1 `loss`: W&B run [9xpqa5mz](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/9xpqa5mz), the first `log_history` entry of its `checkpoint-1000/trainer_state.json` on merlin (also returned to Azure).
+    The smoke's step 1 is the formal run's step 1 (same slice and sample order), so the check runs at smoke time, before any formal GPU-hour.
+
+| Arm | Step-1 `loss` must equal | Relative tolerance | Why that tolerance |
+| --- | --- | ---: | --- |
+| R-KVC | SMA-58 N-dist | 1e-4 | the native read runs N-dist's exact kernels (FlexAttention, the compiled rotary); the reader adds an exact zero |
+| R-CE, R-AVR | SMA-58 N-dist | 1e-3 | same function, but the one softmax runs on SDPA with widened values instead of FlexAttention, and the attention forward uses the uncompiled rotary |
+| R-GAIN | SMA-58 N-dist | 1e-3 | FlexAttention kept, but the replaced attention forward uses the uncompiled rotary |
+| R-TKV | R-SEP's step 1 in this launch | 1e-4 | the same function at step 0 (text blind to the image until the W_O moves), on the same kernels |
+| R-SEP | no SMA-58 counterpart (text starts blind) | | covered by the four arms above, which run the same checkout, data and cluster |
+
+Only `loss` is compared: `grad_norm` differs by design, because each zero-initialized writer gets gradient at step 1.
+If R-KVC misses, the environment changed: stop every arm, record the values in the Log, and ask firstmate; the comparator reruns (N-dist, about 12.8 GPU-h, and X-dist, about 17 GPU-h, at this commit) are not in this budget.
+If an SDPA-path arm misses while R-KVC passes, stop that arm and report; its kernel path differs more than expected.
+
+### Confounds
+
+- **Parameters.** R-CE, R-SEP and R-TKV add 58.7M parameters (7.6% over N-dist's 773.0M), R-AVR 59.2M, R-KVC 117.5M (15.2%), R-GAIN 448; X-dist has 776.5M.
+    A win of a large-reader arm is not parameter-matched; R-GAIN against R-CE is the parameter control.
+- **Kernels.** The four source-routed arms (R-CE, R-AVR, R-SEP, R-TKV) run SDPA instead of FlexAttention, because the throughput levers skip Flex for source-routed readers (`src/vlm/train/throughput.py`); every reader forward but R-KVC's native read also uses the uncompiled rotary.
+    Both are rounding-level, and the step-1 anchors bound them.
+- **Start.** R-SEP and R-TKV start with text blind to the image, so they skip N-dist's step-0 read shock; removing that shock did not help before (`experiments/2026-10-10-read-shock-control/README.md:28`), so it is unlikely to favor them.
+- **R-GAIN's own LR** on its 448 gains (above).
+- **One seed per arm** against single-seed comparators: the paired intervals do not include training-seed variation, and with six arms one arm crossing the threshold by chance is possible near it.
+
+### Cost
+
+SMA-58's N-dist trained in 3.209 h on 4 H100 (12.835 GPU-h, mean step 0.505 s, peak 30.26 GiB).
+The step-time factors below are estimates: losing FlexAttention costs 1.14x on this workload (0.541 vs 0.473 s/step, `docs/training-throughput.md`), and the reader's own work (wider values or a second softmax, the reader's projections) is unmeasured; the seed smoke and the first formal steps measure it, and a run more than 1.5x its estimate is reported on the PR.
+
+| Arm | Factor over N-dist | Training GPU-h | Basis |
+| --- | ---: | ---: | --- |
+| R-CE | about 1.31 | about 16.8 | no Flex (1.14) x values 2d+1 wide and one more 2048x1024 projection per layer (about 1.15) |
+| R-AVR | about 1.31 | about 16.9 | as R-CE; the gate is 16 outputs per layer |
+| R-SEP | about 1.37 | about 17.6 | no Flex (1.14) x a second full-width softmax and the W_O (about 1.2) |
+| R-TKV | about 1.48 | about 19.0 | as R-SEP, plus text K/V on image rows and one host sync per layer (about 1.3) |
+| R-KVC | about 1.35 | about 17.3 | Flex kept; a second softmax with its own K/V and O (about a third more projection work) |
+| R-GAIN | about 1.15 | about 14.8 | Flex kept; a second softmax, no projections |
+| Training total | | about 102 | six 4-GPU jobs in parallel, about 4.8 h wall for the slowest |
+| Smoke | | about 2 | six 4-step smokes on 4 GPUs plus COCO-20 and 20 short captions per arm on one GPU |
+| Tier A (final checkpoint plus four milestones per arm) | | about 12 | SMA-58's about 8 GPU-h for four arms, without S's two-pass scores |
+| **Total** | | **about 116** | plus 18 judge passes (three per arm), on CPU and the API |
+
+Peak memory should stay well under 80 GB: N-dist peaks at 30.26 GiB, and the largest reader adds 117.5M fp32 parameters with gradients and Adam state (about 1.9 GB) plus its activations.
+
+## Verification before approval
+
+Done on Tillicum without a GPU (owner's instruction above); the seed smoke is the first GPU run.
+
+- **CPU tests** (Slurm CPU-only jobs on `gpu-h200` with no GPU, at this branch):
+    - 414721: `tests/test_campaign.py`, `tests/test_source_routed_attention.py`, `tests/test_paper_reader_controls.py`, `tests/test_source_routing_reload_contract.py`, `tests/test_training_throughput.py`: 264 passed, 4 skipped (FlexAttention and compiled kernels need CUDA).
+    - 414727: the new `tests/test_sma60_readers.py` and `tests/test_campaign.py`: 182 passed.
+- **`tests/test_sma60_readers.py`** builds each arm on a tiny ARM-E backbone whose visual Q/K/V/O differ from the text ones, in the production order (readers installed, base weights loaded, fresh-build reader init), and checks: R-CE, R-AVR, R-KVC and R-GAIN reproduce N-dist's forward; R-SEP and R-TKV reproduce N-dist with text blind to the image and equal each other exactly, and differ once the W_O moves; image rows equal N-dist's in every arm; each arm's writer gets gradient at step 0 and every reader tensor is in the graph (DDP); every tensor is in an optimizer group at 2e-5, except R-GAIN's gains at 2e-4.
+- **Code review of the campaign-only paths** (none of these arms ever ran on the campaign contract):
+    - Wrapped forwards: N-dist's attention runs its class forward (only the projections are routed per instance), so R-KVC's reader, which wraps the class forward, leaves N-dist's native read intact; the source-routed readers and R-GAIN replace the forward and reproduce it, as the CPU tests check.
+    - Init order: the Stage-1 transplant loads before the fresh-build reader init (`src/vlm/vlm.py`, `transplant_vision_distill_checkpoint` before `init_separate_image_readers` / `init_source_routed_attention`), so R-KVC copies the pretrained text K/V and every writer starts at zero.
+    - Trainability and optimizer: the conditional reader's W_O and gate are visual-expert tensors (force-trained, mapped to the LM's group); the separate readers' tensors have their own force-trained group mapped to the LM's, scaled only by `reader_lr_multiplier`.
+    - Throughput levers: FlexAttention is skipped for the four source-routed arms and kept for R-KVC and R-GAIN, whose reader softmax runs SDPA on the same dense `image_encoder` mask the Flex BlockMask reproduces; `routed_expert_rows` is off by default.
+    - Evaluation: every reader is rebuilt at load from the config fields it writes into `config.json`, and the reload contract is tested for source-routed readers (`tests/test_source_routing_reload_contract.py`, `test_reader_architecture_writer_cache_and_reload`), and the seed smoke's COCO-20 and caption jobs exercise the reload of every arm.
+      Cached decoding, which CAPEval captions use, is tested for the conditional, separate-source and text-K/V readers (`test_source_routing_state_roundtrip_and_cached_decode`) and both separate image readers (`tests/test_vision_lora.py`); R-AVR's gate acts per query and adds no cache state.
+
+## Run
+
+Environment: cluster profile `merlin` ([docs/clusters/merlin.md](../../docs/clusters/merlin.md)), the verified runtime bundle built from `uv.lock` (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node per run; launch from a checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md)).
+The inputs are SMA-58's (the 0.6B Stage-1 checkpoint, encoder-recap-clean-v1, COCO-1000, CAPEval), already on merlin; nothing new to fetch.
+Merlin has no `sbatch`: submit each command through the native scheduler with the same arguments, as for SMA-58, and record the native ids in `jobs:`.
+
+### Smoke (before any formal run)
+
+```bash
+ARMS="n-reader n-reader-avr n-reader-sep n-reader-text-kv n-reader-kv-copy n-reader-gains"
+SMOKE=$VLM_RUNS_ROOT/2026-11-03-reader-variants-smoke; export VLM_EXPERIMENT=2026-11-03-reader-variants-smoke
+for ARM in $ARMS; do
+  VLM_ARM=$ARM-smoke uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --mode smoke --root $SMOKE
+done
+# pass, per arm: exit 0; finite losses over the 4 steps; peak memory under 80 GB; the "Training throughput levers
+#   applied" line skips flex_attention ("source-routed attention readers keep SDPA") for n-reader, -avr, -sep, -text-kv
+#   and applies it for -kv-copy and -gains; the parameter overview counts the reader tensors as trainable
+#   (visual_expert for the first four, separate_image_reader for the last two);
+#   and step 1's loss meets its anchor (Design, "Reusing SMA-58's comparators").
+# COCO-20 scores (correct, shuffled, blank) and 20 CAPEval captions of at most 64 tokens per smoke checkpoint
+for ARM in $ARMS; do
+  LIMIT=20 MAX_NEW_TOKENS=64 devtools/submit.sh eval devtools/eval_precision_control.slurm \
+    $SMOKE/$ARM/0.6b/s42/cosine-smoke/checkpoint-4 $SMOKE/eval/$ARM
+done
+# pass: every job exits 0 with finite COCO-20 scores and 20 non-empty captions per arm
+#   (the checkpoint reload tier A uses, and cached decoding through each reader).
+```
+
+If any arm fails, record it in the Log and on the PR and launch none of the formal runs until firstmate answers.
+
+### Formal runs
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-11-03-reader-variants; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-11-03-reader-variants
+for ARM in n-reader n-reader-avr n-reader-sep n-reader-text-kv n-reader-kv-copy n-reader-gains; do
+  RUN=$ARM-s42; OUT=$ROOT/$ARM/0.6b/s42/cosine
+  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --no-eval --sbatch=--parsable)
+  devtools/eval_tier_a.sh $OUT/checkpoint-22667 $ROOT/eval/$RUN --name 2026-11-03-reader-variants-$RUN --after $TRAIN
+  for STEP in 1000 2500 5000 10000; do devtools/eval_tier_a.sh $OUT/checkpoint-$STEP $ROOT/eval/$RUN-$STEP --milestone --after $TRAIN; done
+done
+# early check of every formal run (first 200 steps): finite losses, no grad_norm spike above 10x its
+#   step-20-to-200 median; stop the arm and report on the PR otherwise.
+```
+
+## Expected outputs
+
+- Six training runs under `$VLM_RUNS_ROOT/2026-11-03-reader-variants/<arm>/0.6b/s42/cosine/`, with checkpoints at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state.
+- Tier-A results per arm and checkpoint under `eval/<arm>-s42[-<step>]/` (COCO-1000 `coco1000.json` with shuffled and blank scores, ReCap-256, CAPEval at the final checkpoint with three judge passes, `tier_a.json`), collected into `results/<arm>-s42[-<step>]/`.
+- Trainer logs with `loss`, `grad_norm`, `step_time_s` and `peak_memory_allocated_gib`; R-AVR's gate statistics where the trainer logs them.
+
+## Evaluation plan
+
+### Readouts
+
+Fixed before launch.
+
+| Readout | How |
+| --- | --- |
+| **Primary:** COCO-1000 caption-token NLL (EOS excluded) at the final checkpoint, 22,667 steps, per arm | tier A; D = NLL(arm) - 4.86274, paired against SMA-58 N-dist's per-image scores (`experiments/2026-10-24-route-selfdistill/results/n-dist-s42/coco1000.json.gz`) |
+| Fraction of G closed: -D / 0.29714 | from the primary metric; G = NLL(N-dist) - NLL(X-dist) from SMA-58 |
+| COCO-1000 shuffled and blank gaps (wrong-image NLL minus correct, blank-image NLL minus correct) | tier A; paired change against N-dist (0.76262 and 1.33212) |
+| ReCap-256 gaps (shuffled, text-only, gray) | tier A; paired change against N-dist |
+| CAPEval C, P and yes-rate, three judge passes, 2048-token cap | tier A; two-level intervals (images, then judge passes) against N-dist (C 41.09, P 40.56) |
+| Learning curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection) | tier-A milestone subset, against SMA-58's milestone scores |
+| Step time, peak memory, training GPU-h | trainer log (`step_time_s`, `peak_memory_allocated_gib`, `train_runtime`) |
+| Diagnostics | tier A's geometry (CKA and FOSCTTM at L28) and ImageNet-100 centroid profile, as in SMA-58; each against S's single pass too (S - N = -0.03972) |
+
+### Decision rule
+
+Fixed before launch.
+Noise yardstick, as in SMA-58 and SMA-59: the E1.1 0.6B within-arm seed spread of the primary metric, 0.0059 nats for the distilled pair (owner-confirmed, SMA-23).
+A difference counts when its paired image-level 95% CI (10,000 draws, seed 20261014, identical 1,000 keys and token counts) excludes zero and it exceeds twice that spread (0.012 nats); between one and two spreads it is unresolved.
+A gap "rises" when its paired change against N-dist is positive with a 95% CI that excludes zero.
+
+**Each arm against N-dist**, with D = NLL(arm) - 4.86274:
+
+| Outcome | What it means |
+| --- | --- |
+| D ≤ -G/2 (NLL at most 4.71417) | the reader is a primary native lever |
+| D counts, above -G/2, and the COCO shuffled gap rises | a real secondary lever; its size, with intervals, replaces D2.8's question |
+| D counts but the COCO shuffled gap does not rise | the gain is caption prior, not image use; this arm is not a candidate |
+| D does not count | the reader does not transfer to the CE-only campaign recipe |
+| D counts the wrong way | the reader hurts; drop it |
+
+**Across arms.**
+A candidate is an arm in the first two rows.
+The mechanism contrasts of the Design table are read with the same yardstick, and only when at least one of their two arms is a candidate.
+The reader carried forward is the candidate with the lowest NLL; when the next candidate is not worse by a counting amount, the one with fewer added parameters is carried instead (R-GAIN, then R-CE, R-SEP and R-TKV, then R-AVR, then R-KVC), since it explains the same gain more cheaply.
+
+| Across-arm outcome | What it changes next |
+| --- | --- |
+| The carried reader reaches D ≤ -G/2 | make it the native reading path: repeat it at 1.7B, and stack it with the self-distillation line once SMA-59 reports and a test shows the two compose |
+| The carried reader counts but stays above -G/2 | report the reader family's sizes with intervals; one stacked run with S or S-own once composition is verified; close D2.8 (SMA-31) and PT6 (SMA-36) as specified, since this table answers them on the campaign recipe |
+| R-TKV - R-SEP counts in R-TKV's favor | reading image rows in the text's own K/V format helps inside one pass, direct evidence for the read-format half of the second-pass mechanism; the next native reader reads in that format |
+| R-GAIN is a candidate and R-CE - R-GAIN does not count | the gain is the separately normalized image message, not the 58.7M new parameters; carry R-GAIN |
+| No arm is a candidate | reading-side fixes do not close G on the campaign recipe; close SMA-31 and SMA-36, keep the old fp32 reader result as a pre-campaign note, and spend the native line's GPU-hours on the second-pass mechanism |
+
+## Results
+
+Not yet run.
+
+## Log
+
+- 2026-11-03: proposed by firstmate (svlm-reader-rce) as SMA-60 from the reader investigation's R-CE option, widened to six reader arms on the captain's instruction of 2026-11-03.
+    A MIG debug smoke (414719) was queued and canceled unstarted: the MIG partition was fully allocated behind urgent-QoS jobs, and the owner's instruction of the same day moved the first GPU run to seed.
+    Verification on Tillicum was CPU-only (see Verification before approval).
