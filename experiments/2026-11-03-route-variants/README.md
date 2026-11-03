@@ -7,7 +7,7 @@ owner: firstmate (svlm-route-next2)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: Does any of five soft-router training rules (anneal only, capped grad floor, straight-through, straight-through with soft keys, skip-cost-priced penalty) keep routed X-dist within 0.03 nats/token of X-dist's COCO-1000 caption NLL while keeping at most half of its LM-pass image rows, at 0.6B?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/94
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-61
 # Becomes exp/sma-12-2026-11-03-route-variants when linked, so Linear's GitHub integration links the PR.
