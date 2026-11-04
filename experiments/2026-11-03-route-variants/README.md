@@ -2,7 +2,7 @@
 id: 2026-11-03-route-variants
 title: Routed X-dist with five soft-router variants at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-route-next2)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -23,12 +23,13 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-route-variants
 gpu_budget: 5 jobs x 4 GPUs x 6.3-8.3 h, about 150 GPU-h for training (one seed), plus the smoke (about 3 GPU-h), tier-A evaluation (about 10 GPU-h), skip-cost probes (about 2 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "0e965b4464ff2082", "arm": "x-dist", "kind": "smoke", "state": "FAILED"}
-  - {"id": "67ae6e9b5fabe7eb", "arm": "x-route-anneal", "kind": "smoke", "state": "FAILED"}
-  - {"id": "c96e88185e938ada", "arm": "x-route-floor", "kind": "smoke", "state": "FAILED"}
-  - {"id": "27e6dcf72fcc2761", "arm": "x-route-priced", "kind": "smoke", "state": "FAILED"}
-  - {"id": "047a5fdb8d0d579e", "arm": "x-route-straight-keys", "kind": "smoke", "state": "FAILED"}
-  - {"id": "a09d5337d30df298", "arm": "x-route-straight", "kind": "smoke", "state": "FAILED"}
+  - {"id": "710b1a3964b0964e", "arm": "x-dist", "kind": "eval", "state": "PENDING"}
+  - {"id": "a18d82409676c3b0", "arm": "x-route-anneal", "kind": "eval", "state": "PENDING"}
+  - {"id": "331c5b3ff2d0951a", "arm": "x-route-floor", "kind": "eval", "state": "PENDING"}
+  - {"id": "9ef7faa2a5f33dc0", "arm": "x-route-priced", "kind": "eval", "state": "PENDING"}
+  - {"id": "287e17d9177cf19d", "arm": "x-route-straight-keys", "kind": "eval", "state": "PENDING"}
+  - {"id": "9dc52a87106cab43", "arm": "x-route-straight", "kind": "eval", "state": "PENDING"}
+
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,11 +37,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "No formal result. Four-step checkpoints are complete, but the live public-metric gate failed before smoke evaluation."
-  meaning: "Post-hoc checkpoint anchors, finite metrics and memory checks pass; this does not replace the missing live observation and evaluation gates."
-  needs_decision: "Choose recovery after the failed observation gate: recommended, accept the SHA-bound post-hoc four-step audit and complete only missing smoke evaluations, with the tested display-only log fix for future jobs; otherwise authorize fresh smokes. No formal arm released."
-  progress: "6/6 fresh smoke wrappers failed after child exit 0 and complete checkpoint-4; 0 live metric rows, 0 smoke evaluations and 0 formal submissions."
-  eta: Awaiting the recovery decision required by the owner's failed-gate stop instruction.
+  answer: "The owner accepted the labelled four-step checkpoint audit. Missing evaluations/probes are being recovered after a diagnosed native resource rejection; no formal result yet."
+  meaning: "The retained training evidence passes the unchanged checks. Each formal arm releases after its own remaining evaluation gates, using the approved public metrics and display-only fix."
+  needs_decision:
+  progress: "6 replacement single-H100 evaluation/probe jobs submitted after correcting the native resource ratio; no smoke training repeated and no formal job submitted yet."
+  eta: "Pending actual evaluation completion and per-arm release."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -405,3 +406,39 @@ All checkpoint metrics are finite, all peak-memory checks are under 80 GiB, and 
 This is a runner observation defect. The initial CPU tests exercised PrinterCallback and Rich startup formatting but missed ProgressCallback with merged stdout/stderr and LF-only framing. [The pinned-callback CPU reproduction](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-reproduction.json) emits four full-precision records but the reader accepts zero; `TQDM_DISABLE=1` before Python starts gives [4/4 exact records through the unchanged reader](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-display-fix.json). The actual private stream remains unread, so its prefix is not asserted as directly observed. No divergence, non-finite loss, anchor mismatch or router collapse is evidenced by these four-step checkpoints.
 
 Following the owner's explicit failed-gate stop instruction, all affected arms are held. [Concrete recovery choice](setup/metric-framing-recovery/README.md): prefer accepting the SHA-bound post-hoc four-step audit and running only missing smoke evaluations/probes, then per-arm formal release with the display-only fix; otherwise authorize fresh smokes. The [prepared formal source package](setup/merlin-metrics-formal-a01/README.md) has zero configs/submissions and is protected by STOP. Its source checks passed before the smoke outcome, which did not grant permission to submit. The existing failed attempts, frozen code and checkpoint-4 outputs remain preserved; no hot edit, controller replay or new GPU retry occurred after these terminal outcomes.
+
+### 2026-11-05 SGT: owner accepts the retained smoke audit; missing-only evaluations
+
+[Owner decision via firstmate](https://github.com/leo1oel/small-vlm/pull/94#issuecomment-6635536429) accepts the labelled post-hoc checkpoint-4 audit and authorizes only the missing prescribed evaluations/probes, followed by independent per-arm formal release. The approved executable head remains `1e20ab67c581d1ef1b8d8abe9deef7ed971559e1`; the scientific base and all settings remain unchanged. The old failed receipts and held packages remain intact. No smoke optimizer steps are rerun.
+
+The [fresh recovery package](setup/merlin-recovery-a01/README.md) sets `TQDM_DISABLE=1` before Python starts and preserves the approved hook/reader. Checkpoint weights, tokenizer/chat template and configuration stage once to actual worker-local disk with source-stream and local SHA checks; optimizer state and the corpus are not copied. 33 CPU integrity, gate and one-shot fixtures passed. Each evaluation uses 1 H100 / 16 CPUs; each eligible formal arm uses its unchanged 4-H100 recipe. Runtime/input manifests and the global staging lock retain their original identity.
+
+| Arm | Native evaluation job | Submitted UTC |
+| --- | --- | --- |
+| x-dist | `775b415862eb1203` | 2026-11-04T16:27:48.369538+00:00 |
+| x-route-anneal | `033ec5b0b5e17ef0` | 2026-11-04T16:27:53.756072+00:00 |
+| x-route-floor | `740d24356c7d0c45` | 2026-11-04T16:27:59.028520+00:00 |
+| x-route-priced | `a9186e518f607caa` | 2026-11-04T16:28:04.391220+00:00 |
+| x-route-straight-keys | `cf8d729d5b5c8073` | 2026-11-04T16:28:09.755723+00:00 |
+| x-route-straight | `7f0db4ce057a15d8` | 2026-11-04T16:28:15.019420+00:00 |
+
+[Submission and source evidence](setup/merlin-recovery-a01/evidence/evaluation-submissions.json). All listed recovery-a01 jobs subsequently reached native terminal failure before any worker receipt or evaluation output; the resource correction is documented below. The original failed smoke job IDs remain in the preceding Log. Observation-only runner fixes may proceed under the owner’s direct instruction, with scientific settings and tolerances unchanged.
+
+### 2026-11-05 SGT: correct the single-GPU evaluation resource ratio
+
+All recovery-a01 evaluation jobs are native-terminal failed; no worker directory, model evaluation or formal training started. A read-only view of PR89's Merlin run information identifies exit `-80002`: the CPU/memory request exceeds the machine limit for the GPU count. The common request was 1 H100 / 16 CPU / 128000 MiB. This exact exit code was inspected for PR89 only; the other jobs used the same shape and have independently recorded native failure and absent worker receipts. [Diagnosis and terminal evidence](setup/merlin-recovery-a01/evidence/resource-failure-diagnosis.json). No private logs were opened.
+
+The fresh [recovery-a02 package](setup/merlin-recovery-a02/README.md) uses the previously successful 1 H100 / 8 CPU / 128000 MiB evaluation shape. Nine mocked one-shot submission tests pass, including rejection of the failed CPU shape; deployed bytes and all 13 configs passed verification. The evaluation worker, approved scientific code and metrics hook/reader are byte-identical to recovery-a01. Formal resources remain 4 H100 / 32 CPU. Old jobs and frozen launch packages are retained and never replayed.
+
+Replacement native jobs (one-shot submissions, seed/settings unchanged):
+
+| Arm | Native evaluation/probe ID | Submitted UTC |
+| --- | --- | --- |
+| x-dist | `710b1a3964b0964e` | 2026-11-04T16:48:30.426554+00:00 |
+| x-route-anneal | `a18d82409676c3b0` | 2026-11-04T16:48:42.006038+00:00 |
+| x-route-floor | `331c5b3ff2d0951a` | 2026-11-04T16:48:54.826881+00:00 |
+| x-route-priced | `9ef7faa2a5f33dc0` | 2026-11-04T16:49:07.155901+00:00 |
+| x-route-straight-keys | `287e17d9177cf19d` | 2026-11-04T16:49:18.850717+00:00 |
+| x-route-straight | `9dc52a87106cab43` | 2026-11-04T16:49:30.539615+00:00 |
+
+[Replacement receipts](setup/merlin-recovery-a02/evidence/evaluation-submissions.json). The first corrected allocation, SMA-59, produced its worker start receipt at 16:46:14 UTC, establishing that the corrected shape reaches the worker. Every formal release still requires its own completed prescribed evaluations and original anchor/probe gates.

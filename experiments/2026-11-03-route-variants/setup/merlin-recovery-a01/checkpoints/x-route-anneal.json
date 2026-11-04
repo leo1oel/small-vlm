@@ -1,0 +1,107 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-anneal/0.6b/s42/cosine-smoke/checkpoint-4",
+  "files": [
+    {
+      "bytes": 35,
+      "identity": [
+        5348026362771206,
+        35,
+        1793804032835782000,
+        1793804032855074510,
+        33152
+      ],
+      "name": "checkpoint_complete.json",
+      "sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93"
+    },
+    {
+      "bytes": 16786,
+      "identity": [
+        5348026362770466,
+        16786,
+        1793803993447557000,
+        1793803993447557000,
+        33152
+      ],
+      "name": "config.json",
+      "sha256": "492d6b176aa99e5c5d634c0f30bb47ee42c41d9a0038fd694cdf8b0767fc04bd"
+    },
+    {
+      "bytes": 214,
+      "identity": [
+        5348026362770470,
+        214,
+        1793803993490299000,
+        1793803993490299000,
+        33152
+      ],
+      "name": "generation_config.json"
+    },
+    {
+      "bytes": 3810743108,
+      "identity": [
+        5348026362770524,
+        3810743108,
+        1793804007443172000,
+        1793804007443172000,
+        33152
+      ],
+      "name": "model.safetensors"
+    },
+    {
+      "bytes": 422,
+      "identity": [
+        5348026362770774,
+        422,
+        1793804008225542000,
+        1793804008225542000,
+        33152
+      ],
+      "name": "processor_config.json"
+    },
+    {
+      "bytes": 11422650,
+      "identity": [
+        5348026362770770,
+        11422650,
+        1793804008132457000,
+        1793804008132457000,
+        33152
+      ],
+      "name": "tokenizer.json"
+    },
+    {
+      "bytes": 754,
+      "identity": [
+        5348026362770767,
+        754,
+        1793804007963439000,
+        1793804007963439000,
+        33152
+      ],
+      "name": "tokenizer_config.json"
+    },
+    {
+      "bytes": 6647,
+      "identity": [
+        5348026362771158,
+        6647,
+        1793804030645783000,
+        1793804030645783000,
+        33152
+      ],
+      "name": "trainer_state.json",
+      "sha256": "b3a85ec02716295b8ef1bb4186281b838f21fa3fce679ed682e187ec949a691e"
+    },
+    {
+      "bytes": 4168,
+      "identity": [
+        5348026362770765,
+        4168,
+        1793804007937734000,
+        1793804007937734000,
+        33152
+      ],
+      "name": "chat_template.jinja"
+    }
+  ]
+}
