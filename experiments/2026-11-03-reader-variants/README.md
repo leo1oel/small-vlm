@@ -23,12 +23,18 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-reader-variants
 gpu_budget: 6 jobs x 4 GPUs x about 3.7-4.8 h, about 102 GPU-h for training (one seed per arm), plus smoke (about 2 GPU-h), tier-A evaluation (about 12 GPU-h) and 18 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "174921233813cae8", "arm": "n-reader-avr", "kind": "eval", "state": "RUNNING"}
-  - {"id": "b348d1ebe6b7dc7a", "arm": "n-reader-gains", "kind": "eval", "state": "PENDING"}
-  - {"id": "a47c8ab3105f9e01", "arm": "n-reader-kv-copy", "kind": "eval", "state": "PENDING"}
-  - {"id": "461d30925190441b", "arm": "n-reader-sep", "kind": "eval", "state": "PENDING"}
-  - {"id": "e3cafbbdb6f18037", "arm": "n-reader-text-kv", "kind": "eval", "state": "PENDING"}
-  - {"id": "269e66f426693cb0", "arm": "n-reader", "kind": "eval", "state": "PENDING"}
+  - {"id": "174921233813cae8", "arm": "n-reader-avr", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "b348d1ebe6b7dc7a", "arm": "n-reader-gains", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "a47c8ab3105f9e01", "arm": "n-reader-kv-copy", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "461d30925190441b", "arm": "n-reader-sep", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "e3cafbbdb6f18037", "arm": "n-reader-text-kv", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "269e66f426693cb0", "arm": "n-reader", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "8bb096510ee0aa11", "arm": "n-reader-avr", "kind": "train", "state": "PENDING"}
+  - {"id": "bc5e93dda2692446", "arm": "n-reader-gains", "kind": "train", "state": "RUNNING"}
+  - {"id": "da487f0a63c37587", "arm": "n-reader-kv-copy", "kind": "train", "state": "RUNNING"}
+  - {"id": "deb36f4db1a54e79", "arm": "n-reader-sep", "kind": "train", "state": "RUNNING"}
+  - {"id": "e677fba279057a25", "arm": "n-reader-text-kv", "kind": "train", "state": "PENDING"}
+  - {"id": "a8552d7ff15ab99f", "arm": "n-reader", "kind": "train", "state": "RUNNING"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -37,11 +43,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "The owner accepted the labelled four-step checkpoint audit. Missing evaluations/probes are being recovered after a diagnosed native resource rejection; no formal result yet."
-  meaning: "The retained training evidence passes the unchanged checks. Each formal arm releases after its own remaining evaluation gates, using the approved public metrics and display-only fix."
+  answer: "6/6 arms passed the owner-approved recovery gates and have native formal submissions; no formal result yet."
+  meaning: "The labelled post-hoc training audit and newly completed prescribed evaluations satisfy the release gates. Scientific conclusions await full training and evaluation."
   needs_decision:
-  progress: "6 replacement single-H100 evaluation/probe jobs submitted after correcting the native resource ratio; no smoke training repeated and no formal job submitted yet."
-  eta: "Pending actual evaluation completion and per-arm release."
+  progress: "6/6 formal arms submitted on 4 H100 each, seed 42, after their own gates. TQDM_DISABLE=1 and the approved full-precision hook/reader are enabled; smoke training was not repeated."
+  eta: "Pending actual formal-worker throughput; submission is not evidence of optimizer progress."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -438,3 +444,20 @@ Replacement native jobs (one-shot submissions, seed/settings unchanged):
 | n-reader | `269e66f426693cb0` | 2026-11-04T16:47:55.040254+00:00 |
 
 [Replacement receipts](setup/merlin-recovery-a02/evidence/evaluation-submissions.json). The first corrected allocation, SMA-59, produced its worker start receipt at 16:46:14 UTC, establishing that the corrected shape reaches the worker. Every formal release still requires its own completed prescribed evaluations and original anchor/probe gates.
+
+### 2026-11-05 SGT: per-arm recovery gates passed; formal training released
+
+<!-- seed-formal-release-pr93-count6 -->
+
+The owner-approved labelled checkpoint-4 audit is accepted together with the completed missing-only evaluation receipts. The executable head remains `bd1aefa3609435708d065dc467f148833095b523`; original arms, seed 42, default throughput, 22,667-step horizon, 4 GPU x GA2 x 8,000-token batch, LR and tolerances are unchanged. `TQDM_DISABLE=1` and the approved hook/reader are enabled before the training child starts. The actual-worker synthetic callback/reader fixture must pass before any optimizer step; the original failed smoke receipts are preserved.
+
+| Arm | Native formal job | Submitted UTC | Gate / public evaluation evidence |
+| --- | --- | --- | --- |
+| n-reader-avr | `8bb096510ee0aa11` | 2026-11-04T17:12:54.038611+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-reader-avr-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-reader-avr/worker/completion.json) |
+| n-reader-gains | `bc5e93dda2692446` | 2026-11-04T17:13:14.557400+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-reader-gains-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-reader-gains/worker/completion.json) |
+| n-reader-kv-copy | `da487f0a63c37587` | 2026-11-04T17:10:46.771393+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-reader-kv-copy-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-reader-kv-copy/worker/completion.json) |
+| n-reader-sep | `deb36f4db1a54e79` | 2026-11-04T17:08:16.430707+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-reader-sep-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-reader-sep/worker/completion.json) |
+| n-reader-text-kv | `e677fba279057a25` | 2026-11-04T17:15:17.782356+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-reader-text-kv-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-reader-text-kv/worker/completion.json) |
+| n-reader | `a8552d7ff15ab99f` | 2026-11-04T17:14:56.668992+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-reader-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-reader/worker/completion.json) |
+
+[Formal native/config receipts](setup/merlin-recovery-a02/evidence/formal-submissions.json). Each arm was submitted only after its own gate passed, without waiting for unrelated arms. Submission does not establish training progress or scientific acceptance. The worker preserves the finite/gradient/router guards and stops the affected arm on a violation; no extra arm, seed or smoke-training replay is included.

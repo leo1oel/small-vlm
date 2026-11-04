@@ -1,0 +1,66 @@
+{
+  "arm": "n-reader-avr",
+  "at": "2026-11-04T17:10:16.808547+00:00",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "passed": {
+    "checkpoint": "/tmp/small-vlm-checkpoints/16fed2b37ab63a61e7e5ada88d96807af3a17d119cdc5395e2edb4c57e7b0288",
+    "scores": [
+      {
+        "nll": 14.14223284556948,
+        "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-eval-recovery-a02/eval/n-reader-avr/coco1000.json",
+        "sha256": "d92ac55bf8d2c095349a5cf14469e1fd3f89c0610cd9e5e866982489c469927f"
+      },
+      {
+        "caption_count": 20,
+        "max_new_tokens": 64,
+        "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-eval-recovery-a02/eval/n-reader-avr/capeval-captions.json",
+        "sha256": "f692103407f418fb81139d92c20b714afbe1db7e4e410156e5a87930661aa1f4"
+      }
+    ],
+    "step1": {
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 228.6702880859375,
+      "learning_rate": 0.0,
+      "loss": 11.716082572937012,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 29.907320499420166,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 167051343691776.0,
+      "train_runtime": 47.4962,
+      "train_tokens_per_second": 741.154
+    }
+  },
+  "probes": [],
+  "scientific_acceptance": false,
+  "status": "passed",
+  "training_evidence": {
+    "approval_id": 6635535910,
+    "arm": "n-reader-avr",
+    "audit_sha256": "768e7fb676fce469bf221e51e9188317bb485ca9b584500e13a0ea6812f030d7",
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-metrics-a01/n-reader-avr/0.6b/s42/cosine-smoke/checkpoint-4",
+    "checkpoint_step": 4,
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "live_guard_validated": false,
+    "original_receipts_unchanged": true,
+    "original_worker_status": "failed",
+    "status": "accepted-posthoc",
+    "step1": {
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 228.6702880859375,
+      "learning_rate": 0.0,
+      "loss": 11.716082572937012,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 29.907320499420166,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 167051343691776.0,
+      "train_runtime": 47.4962,
+      "train_tokens_per_second": 741.154
+    },
+    "world_size": 4
+  },
+  "training_steps_executed": 0
+}

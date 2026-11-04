@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-04T17:17:09.357798+00:00",
+  "pr": 93,
+  "arm": "n-reader-sep",
+  "job_id": "deb36f4db1a54e79",
+  "worker_started": true,
+  "status": 8,
+  "arnold_trial_status": "running",
+  "arnold_trial_id": "304254237"
+}

@@ -1,0 +1,10 @@
+{"at": "2026-11-04T16:50:44.609296+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-04T16:52:26.967018+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:52:27.077244+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-04T16:55:44.201920+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:55:44.266221+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-04T16:55:45.478253+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:55:45.530146+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-04T16:55:51.954427+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T17:09:01.860467+00:00", "phase": "eval-n-reader-gains", "event": "start"}
+{"at": "2026-11-04T17:11:32.626384+00:00", "phase": "eval-n-reader-gains", "event": "exit", "exit_code": 0}
