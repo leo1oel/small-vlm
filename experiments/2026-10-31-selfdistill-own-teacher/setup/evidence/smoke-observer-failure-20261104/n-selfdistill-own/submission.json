@@ -1,0 +1,12 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-04T04:59:56.808007+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "ed2530c260e56b247748ee954ab86188714a3dca8270c8821fa8710f7fc6a18c",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "8eed62e5a59cff2981d6d1a2125961521b8ce322",
+  "job_id": "46c52a01499a76a8",
+  "kind": "smoke",
+  "manifest_sha256": "3365ad0bf078ae9fa1287d867453785575bbf90fdd1960f8ef15aa761203356d"
+}

@@ -1,0 +1,77 @@
+{
+  "at": "2026-11-04T05:26:07.033534+00:00",
+  "status": "passed",
+  "pr": 89,
+  "arm": "n-selfdistill-own",
+  "checkpoint4_present": false,
+  "files": [
+    {
+      "name": "submission.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/submission.json",
+      "sha256": "34c5d02e9febead81a92eb9bbbb44d955aac63d71fad5148565a735ac49402a2",
+      "bytes": 407
+    },
+    {
+      "name": "worker/start.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/start.json",
+      "sha256": "c556bd88db323d22549339dbcd2367acb1c0482caadee218d95d3a6c114e0289",
+      "bytes": 265
+    },
+    {
+      "name": "worker/phases.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/phases.jsonl",
+      "sha256": "e7202e4faa614ac42065b437e319879f3335a86e1d3adb6babbc6bacbb9f6969",
+      "bytes": 845
+    },
+    {
+      "name": "worker/completion.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/completion.json",
+      "sha256": "8be76074ca6e7a584767c141f85cce6345414e8af30812554514194ec7b47a95",
+      "bytes": 324
+    },
+    {
+      "name": "worker/smoke-gate.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/smoke-gate.json",
+      "sha256": "724e02ace96126698626d86548ac80c02c22893e89952dc00f77780113daa392",
+      "bytes": 451
+    },
+    {
+      "name": "worker/shared-input-verification.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/shared-input-verification.json",
+      "sha256": "d8ed75c0fe0b3310f51d29a62ac2ca2763f0bc30958cab47f2caa51c05d433d3",
+      "bytes": 720
+    },
+    {
+      "name": "worker/hardware.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/hardware.json",
+      "sha256": "333d4e7264633051d2b66e71d76a1eb8c84013aaf8bbf1d3b34dd1809b2ba549",
+      "bytes": 744
+    },
+    {
+      "name": "worker/models-cache.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/models-cache.json",
+      "sha256": "33eaeda0ed72ee8b560c0182cef4c90a7a038e14d991a7f7cc0e9f535642ed4c",
+      "bytes": 544
+    },
+    {
+      "name": "worker/n-selfdistill-own-failure.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/n-selfdistill-own-failure.json",
+      "sha256": "e289f39cb1ffa1d80e0db52e0607344eef3e453c08fa320513cce21d4c44f98a",
+      "bytes": 173
+    },
+    {
+      "name": "worker/train-n-selfdistill-own-startup.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/a02-parallel/jobs/smoke-n-selfdistill-own-a02/worker/train-n-selfdistill-own-startup.jsonl",
+      "sha256": "40b85f03076ef3b9d6100159d001abff0f83ca29d0364bb27266474d40820f8c",
+      "bytes": 227
+    },
+    {
+      "name": "run/precision-contract.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-a02/n-selfdistill-own/0.6b/s42/cosine-smoke/precision-contract.json",
+      "sha256": "71b401a2f2512100130fe30797269cd195b37e4939216d750792711d1ddd7f5f",
+      "bytes": 177
+    }
+  ],
+  "all_bytes_sha256_verified": true,
+  "private_logs_read": false
+}

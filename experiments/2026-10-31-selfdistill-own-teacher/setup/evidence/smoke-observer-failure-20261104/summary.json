@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-04T05:32:26.865873+00:00",
+  "pr": 89,
+  "status": "all_smokes_failed_observer",
+  "jobs": [
+    {
+      "arm": "n-selfdistill-own",
+      "job_id": "46c52a01499a76a8",
+      "trial_id": null,
+      "completion_at": "2026-11-04T05:16:51.137172+00:00",
+      "rule": "nonnumeric-training-record",
+      "checkpoint4_complete": false,
+      "actual_step1_values": null,
+      "completion_sha256": "8be76074ca6e7a584767c141f85cce6345414e8af30812554514194ec7b47a95"
+    }
+  ],
+  "formal_submissions": 0,
+  "full_precision_step1_available": false,
+  "anchor_assessed": false,
+  "gpu_retries_submitted": 0,
+  "private_logs_read": false,
+  "source_diagnosis": "numeric-log-format-diagnosis.json",
+  "decision": "Approve full-precision metric export or an approved observation-only alternative, then fresh prescribed smoke attempts."
+}

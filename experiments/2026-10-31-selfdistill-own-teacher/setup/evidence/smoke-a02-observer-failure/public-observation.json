@@ -1,0 +1,202 @@
+{
+  "at": "2026-11-04T05:17:29.847913+00:00",
+  "pr": 89,
+  "arm": "n-selfdistill-own",
+  "submission": {
+    "arm": "n-selfdistill-own",
+    "at": "2026-11-04T04:59:56.808007+00:00",
+    "cli_exit_code": 0,
+    "config_sha256": "ed2530c260e56b247748ee954ab86188714a3dca8270c8821fa8710f7fc6a18c",
+    "cpus": 32,
+    "gpus": 4,
+    "head": "8eed62e5a59cff2981d6d1a2125961521b8ce322",
+    "job_id": "46c52a01499a76a8",
+    "kind": "smoke",
+    "manifest_sha256": "3365ad0bf078ae9fa1287d867453785575bbf90fdd1960f8ef15aa761203356d"
+  },
+  "public": {
+    "start.json": {
+      "sha256": "c556bd88db323d22549339dbcd2367acb1c0482caadee218d95d3a6c114e0289",
+      "bytes": 265,
+      "content": {
+        "at": "2026-11-04T05:05:04.962251+00:00",
+        "config_sha256": "ed2530c260e56b247748ee954ab86188714a3dca8270c8821fa8710f7fc6a18c",
+        "head": "8eed62e5a59cff2981d6d1a2125961521b8ce322",
+        "host": "n124-253-206",
+        "job_id": "46c52a01499a76a8",
+        "kind": "smoke"
+      }
+    },
+    "phases.jsonl": {
+      "sha256": "e7202e4faa614ac42065b437e319879f3335a86e1d3adb6babbc6bacbb9f6969",
+      "bytes": 845,
+      "content": [
+        {
+          "at": "2026-11-04T05:09:49.327715+00:00",
+          "phase": "models-eval-cache",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-11-04T05:09:49.423515+00:00",
+          "phase": "worker-preflight",
+          "event": "start"
+        },
+        {
+          "at": "2026-11-04T05:09:50.624610+00:00",
+          "phase": "worker-preflight",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-11-04T05:09:50.706179+00:00",
+          "phase": "hardware",
+          "event": "start"
+        },
+        {
+          "at": "2026-11-04T05:09:58.525227+00:00",
+          "phase": "hardware",
+          "event": "exit",
+          "exit_code": 0
+        },
+        {
+          "at": "2026-11-04T05:13:52.071573+00:00",
+          "phase": "train-n-selfdistill-own",
+          "event": "start"
+        }
+      ]
+    },
+    "completion.json": {
+      "sha256": "8be76074ca6e7a584767c141f85cce6345414e8af30812554514194ec7b47a95",
+      "bytes": 324,
+      "content": {
+        "at": "2026-11-04T05:16:51.137172+00:00",
+        "child_exit_code": null,
+        "elapsed_seconds": 737.4000982120633,
+        "error_class": null,
+        "exit_code": 2,
+        "failed_arms": [
+          "n-selfdistill-own"
+        ],
+        "head": "8eed62e5a59cff2981d6d1a2125961521b8ce322",
+        "passed_arms": [],
+        "phase": "completed",
+        "status": "failed"
+      }
+    },
+    "smoke-gate.json": {
+      "sha256": "724e02ace96126698626d86548ac80c02c22893e89952dc00f77780113daa392",
+      "bytes": 451,
+      "content": {
+        "at": "2026-11-04T05:16:25.166868+00:00",
+        "failures": {
+          "n-selfdistill-own": {
+            "error_class": "GateFailure",
+            "phase": "train-n-selfdistill-own",
+            "rule": "nonnumeric-training-record",
+            "values": {}
+          }
+        },
+        "formal_allowed": false,
+        "head": "8eed62e5a59cff2981d6d1a2125961521b8ce322",
+        "passed": {},
+        "probes": [],
+        "requires_cross_job_gate": true,
+        "status": "failed",
+        "train_gpus": 4,
+        "train_steps": 4
+      }
+    },
+    "models-cache.json": {
+      "sha256": "33eaeda0ed72ee8b560c0182cef4c90a7a038e14d991a7f7cc0e9f535642ed4c",
+      "bytes": 544,
+      "content": {
+        "at": "2026-11-04T05:09:49.032950+00:00",
+        "status": "passed",
+        "host": "n124-253-206",
+        "manifest_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+        "files_sha256": "5fb834e4749648a45e4d4b8e151b0957bd7d1afa8e6d3c6ddda6dc1257807b4a",
+        "file_count": 1583,
+        "bytes": 8878502225,
+        "seconds": 193.8678995333612,
+        "filesystem": {
+          "target": "/",
+          "source": "overlay",
+          "fstype": "overlay"
+        },
+        "local_root": "/tmp/small-vlm-inputs/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+      }
+    },
+    "shared-input-verification.json": {
+      "sha256": "d8ed75c0fe0b3310f51d29a62ac2ca2763f0bc30958cab47f2caa51c05d433d3",
+      "bytes": 720,
+      "content": {
+        "at": "2026-11-04T05:13:51.888646+00:00",
+        "bytes": 585613985799,
+        "consumer_device": 106,
+        "corpus_bytes_copied": 0,
+        "files": 15765,
+        "host": "n124-253-206",
+        "local_free_bytes": 2344773148672,
+        "manifest_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+        "mount": {
+          "fstype": "virtio_pfs_010309",
+          "source": "BF-bytefuse-tiktok-mm-5",
+          "target": "/mnt/bn/tiktok-mm-5"
+        },
+        "producer_device": 2097262,
+        "receipt_sha256": "e618f02dac7efb32d089cc8084e21e520b004ec86590d539b039b49f324e5e45",
+        "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+        "status": "passed"
+      }
+    },
+    "hardware.json": {
+      "sha256": "333d4e7264633051d2b66e71d76a1eb8c84013aaf8bbf1d3b34dd1809b2ba549",
+      "bytes": 744,
+      "content": {
+        "status": "passed",
+        "host": "n124-253-206",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "a159f1ad-cc46-d9e3-f4c9-0aae8cdbd856",
+            "total_memory": 84942979072
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "5c83d879-034d-4c8e-6eaa-d6a6391ba938",
+            "total_memory": 84942979072
+          },
+          {
+            "index": 2,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "1ebf71db-b381-6c7d-79fe-6800e584fa9a",
+            "total_memory": 84942979072
+          },
+          {
+            "index": 3,
+            "name": "NVIDIA H100 80GB HBM3",
+            "uuid": "fc3064b2-fc8e-310a-3679-90acb0c0e3d9",
+            "total_memory": 84942979072
+          }
+        ],
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      }
+    },
+    "n-selfdistill-own-failure.json": {
+      "sha256": "e289f39cb1ffa1d80e0db52e0607344eef3e453c08fa320513cce21d4c44f98a",
+      "bytes": 173,
+      "content": {
+        "at": "2026-11-04T05:16:25.038594+00:00",
+        "error_class": "GateFailure",
+        "phase": "train-n-selfdistill-own",
+        "rule": "nonnumeric-training-record",
+        "values": {}
+      }
+    }
+  },
+  "native_query_skipped": "worker terminal receipt"
+}

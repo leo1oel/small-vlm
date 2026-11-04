@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-04T05:16:25.166868+00:00",
+  "failures": {
+    "n-selfdistill-own": {
+      "error_class": "GateFailure",
+      "phase": "train-n-selfdistill-own",
+      "rule": "nonnumeric-training-record",
+      "values": {}
+    }
+  },
+  "formal_allowed": false,
+  "head": "8eed62e5a59cff2981d6d1a2125961521b8ce322",
+  "passed": {},
+  "probes": [],
+  "requires_cross_job_gate": true,
+  "status": "failed",
+  "train_gpus": 4,
+  "train_steps": 4
+}

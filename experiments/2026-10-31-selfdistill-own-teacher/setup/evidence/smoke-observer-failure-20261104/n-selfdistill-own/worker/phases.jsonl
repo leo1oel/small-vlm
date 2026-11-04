@@ -1,0 +1,9 @@
+{"at": "2026-11-04T05:05:05.183864+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-04T05:06:34.795420+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T05:06:34.899567+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-04T05:09:49.327715+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T05:09:49.423515+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-04T05:09:50.624610+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T05:09:50.706179+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-04T05:09:58.525227+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T05:13:52.071573+00:00", "phase": "train-n-selfdistill-own", "event": "start"}
