@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-04T14:33:19.345265+00:00",
+  "status": "passed",
+  "cpu_fixtures": 46,
+  "real_scheduler_calls": 0,
+  "actual_callback_sha256": "a9703b60f3d585627054ed976eca3dbea69fddcfd4eb01b1cc19bff67bccf00a",
+  "coverage": [
+    "pinned Transformers PrinterCallback plus applied hook",
+    "default-off and rank-zero behavior",
+    "exact metric roundtrip and anchor",
+    "Rich 14.1.0 formatter at COLUMNS=4096",
+    "nonfinite/gradient/keep stop rules",
+    "one-shot and unknown-submission rejection",
+    "original bounded-copy integrity fixtures"
+  ],
+  "gpu_smokes_passed": false
+}

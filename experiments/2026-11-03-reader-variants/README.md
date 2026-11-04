@@ -23,12 +23,12 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-reader-variants
 gpu_budget: 6 jobs x 4 GPUs x about 3.7-4.8 h, about 102 GPU-h for training (one seed per arm), plus smoke (about 2 GPU-h), tier-A evaluation (about 12 GPU-h) and 18 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "49ed104af94c8172", "arm": "n-reader", "kind": "smoke", "state": "FAILED"}
-  - {"id": "86c9b1f25375ed3e", "arm": "n-reader-avr", "kind": "smoke", "state": "FAILED"}
-  - {"id": "9eb969323bf134c0", "arm": "n-reader-gains", "kind": "smoke", "state": "FAILED"}
-  - {"id": "ef33eb59350eb5fb", "arm": "n-reader-kv-copy", "kind": "smoke", "state": "FAILED"}
-  - {"id": "4ff97e9874238fca", "arm": "n-reader-sep", "kind": "smoke", "state": "FAILED"}
-  - {"id": "e74ea475043dcba7", "arm": "n-reader-text-kv", "kind": "smoke", "state": "FAILED"}
+  - {"id": "7185d9c3a1939442", "arm": "n-reader-avr", "kind": "smoke", "state": "PENDING"}
+  - {"id": "669f042b931a84f3", "arm": "n-reader-gains", "kind": "smoke", "state": "PENDING"}
+  - {"id": "8215f46b8ca9b362", "arm": "n-reader-kv-copy", "kind": "smoke", "state": "PENDING"}
+  - {"id": "d4795885fa599d21", "arm": "n-reader", "kind": "smoke", "state": "PENDING"}
+  - {"id": "e5903f43433e9fec", "arm": "n-reader-sep", "kind": "smoke", "state": "PENDING"}
+  - {"id": "86c784c908ed3078", "arm": "n-reader-text-kv", "kind": "smoke", "state": "PENDING"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,11 +36,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "No scientific result; the smoke observer stopped before a full-precision step-1 anchor was recorded."
-  meaning: "Technical failure in the runner log reader; model finiteness and anchor agreement remain unassessed."
-  needs_decision: "Approve the proposed full-precision metric export and fresh prescribed smokes, or provide an approved observation-only alternative? Recommend the full-precision protocol; keep all anchor tolerances unchanged."
-  progress: "6/6 smoke jobs failed in the public metric reader; no validated checkpoint-4 or smoke evaluations; no formal run submitted."
-  eta: "Pending the logging/retry decision and a successful prescribed smoke."
+  answer: "No scientific result yet; observation-only recovery approved and fresh prescribed smokes submitted."
+  meaning: "The prior logging failure was technical; every formal arm still needs its own smoke, anchor and evaluation gates."
+  needs_decision:
+  progress: "6 fresh four-H100 smoke jobs submitted in parallel at the approved metrics code; formal runs release independently after their own gates."
+  eta: Pending actual worker preparation, four-step smokes and prescribed evaluations.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -361,3 +361,24 @@ All 6 submitted smoke jobs reached their training phase after input and hardware
 The runner adapter is responsible for this technical failure. Its numeric-only parser rejected the pinned Transformers callbacks' four-significant-digit strings; the CPU fixtures missed that real callback representation. The [diagnosis](setup/evidence/smoke-observer-failure-20261104/numeric-log-format-diagnosis.json) binds the runtime source SHA and shows why converting the strings back to floats cannot establish the 1e-4 relative anchors. Historical baseline rounding examples are explicitly not measurements of these new arms. No model divergence, grad spike, router collapse, or anchor disagreement has been demonstrated.
 
 The [review-only remedy](setup/public-metrics-proposal/README.md) includes an opt-in, rank-zero full-precision public export and a matching reader, with 12 passing CPU protocol fixtures and clean patch checks at all three approved commits. It is **not applied or deployed**. The hook would touch `devtools/train_campaign.py`, so under onboarding step 11 / AGENTS.md the runner requests approval of that code identity (or explicit approval of an observation-only adapter alternative) and fresh smoke attempts. All existing launch trees, configs, outputs, and checkpoints remain preserved; no core change, consumed-controller replay, new GPU retry, or formal submission was made.
+
+### 2026-11-04: owner-approved full-precision observation recovery
+
+[Firstmate's copy of the owner's approval](https://github.com/leo1oel/small-vlm/pull/93#issuecomment-6628407000) authorizes the exact proposed opt-in, rank-zero public-metric export and matching reader, and fresh prescribed smokes in parallel. Scientific base remains `970547bc7aa9cfbf8fbd30ad11456fc47d336790`; the executable code identity is **`bd1aefa3609435708d065dc467f148833095b523`**, adding only `devtools/train_campaign.py`'s approved hook and `devtools/public_training_metrics.py` (patch SHA256 `d41a1999517cff14afb27285e761fd69e7c6c60d2d544985aab02b3aa52f8476`). The frozen launch checkout is `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr93-metrics-a01`; [code identity and source pins](setup/merlin-metrics-a01/evidence/code-identity.json) and [verified deployment](setup/merlin-metrics-a01/evidence/code-deployment.json).
+
+The fresh [metrics-a01 operational package](setup/merlin-metrics-a01/README.md) retains every original arm, seed 42, default throughput profile, batch, horizon, scientific parameter and anchor tolerance. Runtime/model caches and the full-SHA-verified shared corpus keep their original identities. Console width/color are operational presentation settings, to prevent Rich wrapping fixed startup facts across lines. The approved hook and reader were tested against the actual pinned Transformers callback and Rich 14.1.0 output, alongside existing safety, integrity and one-shot fixtures: **46 CPU tests passed**, no real scheduler calls in those tests.
+
+The owner explicitly replaces the experiment-wide completion barrier with per-arm release: submit a formal arm when its own completed smoke, anchor and evaluation gates pass. Text-KV still requires SEP's immutable step-1 row; routed arms still require the prescribed five-arm step-1 comparison and the X-dist step-1 comparator. These comparisons wait for the required public rows, not all other arms' completed evaluations. Failed arms are reported and held individually; there are no extra arms/seeds or automatic retries. The prior failures remain in the preceding Log and their original outputs are retained.
+
+Fresh one-shot smoke submissions (all seed 42 / 4 H100; previous failed job IDs are retained in the earlier Log):
+
+| Arm | Native job | Submitted UTC |
+| --- | --- | --- |
+| n-reader-avr | `7185d9c3a1939442` | 2026-11-04T14:37:43.230823+00:00 |
+| n-reader-gains | `669f042b931a84f3` | 2026-11-04T14:37:48.589173+00:00 |
+| n-reader-kv-copy | `8215f46b8ca9b362` | 2026-11-04T14:37:53.490305+00:00 |
+| n-reader | `d4795885fa599d21` | 2026-11-04T14:37:58.645570+00:00 |
+| n-reader-sep | `e5903f43433e9fec` | 2026-11-04T14:38:03.750933+00:00 |
+| n-reader-text-kv | `86c784c908ed3078` | 2026-11-04T14:38:08.774830+00:00 |
+
+No formal run was submitted by this smoke launch. The [native submission receipts](setup/merlin-metrics-a01/evidence/submissions.json) bind each config, manifest and code SHA.

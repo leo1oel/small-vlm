@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-11-04T14:23:07.555450+00:00",
+  "comment": {
+    "url": "https://api.github.com/repos/leo1oel/small-vlm/issues/comments/6628407000",
+    "html_url": "https://github.com/leo1oel/small-vlm/pull/93#issuecomment-6628407000",
+    "issue_url": "https://api.github.com/repos/leo1oel/small-vlm/issues/93",
+    "id": 6628407000,
+    "node_id": "IC_kwDOONRu7s8AAAABixV22A",
+    "user": {
+      "login": "Kuvvius",
+      "id": 48050001,
+      "node_id": "MDQ6VXNlcjQ4MDUwMDAx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/48050001?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Kuvvius",
+      "html_url": "https://github.com/Kuvvius",
+      "followers_url": "https://api.github.com/users/Kuvvius/followers",
+      "following_url": "https://api.github.com/users/Kuvvius/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Kuvvius/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Kuvvius/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Kuvvius/subscriptions",
+      "organizations_url": "https://api.github.com/users/Kuvvius/orgs",
+      "repos_url": "https://api.github.com/users/Kuvvius/repos",
+      "events_url": "https://api.github.com/users/Kuvvius/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Kuvvius/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-04T10:26:50Z",
+    "updated_at": "2026-11-04T10:26:50Z",
+    "body": "\ud83e\udd16 firstmate\n\n**Approved (2026-11-04), owner's decision:** apply the proposed full-precision public metrics export and matching reader from `experiments/2026-10-31-selfdistill-own-teacher/setup/public-metrics-proposal/` (opt-in `VLM_PUBLIC_TRAIN_METRICS=1`, rank-zero, reads the existing `TrainerState.log_history` only; default path unchanged) on top of each approved commit for SMA-59 (https://github.com/leo1oel/small-vlm/pull/89), SMA-60 (https://github.com/leo1oel/small-vlm/pull/93) and SMA-61 (https://github.com/leo1oel/small-vlm/pull/94). Record the resulting code identity in each spec's Log; this observation-only change does not need a new scientific approval.\n\nThen run fresh prescribed smokes for every arm in parallel, with the unchanged arms, seed 42, settings and tolerances. Submit each arm's formal run as soon as its own smoke, step-1 anchor and evaluation gates pass, without waiting for the other arms. Stop and report on the arm's PR only if an arm fails its smoke or anchor, or shows non-finite losses, grad-norm spikes or (SMA-61) router keep collapse early in the formal run. Report at milestones only; no extra seeds or arms.\n",
+    "author_association": "COLLABORATOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/leo1oel/small-vlm/issues/comments/6628407000/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  },
+  "reviews": [],
+  "reviewcomments": [],
+  "pull_head": "66cba5221e0fca2b7b5ff071d0d44c55b95ccd44"
+}
