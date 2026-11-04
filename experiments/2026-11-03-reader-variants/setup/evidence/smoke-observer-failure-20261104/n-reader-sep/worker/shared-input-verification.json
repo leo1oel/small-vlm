@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-04T05:18:33.392229+00:00",
+  "bytes": 585613985799,
+  "consumer_device": 2097276,
+  "corpus_bytes_copied": 0,
+  "files": 15765,
+  "host": "n124-253-225",
+  "local_free_bytes": 3069201154048,
+  "manifest_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "mount": {
+    "fstype": "virtio_pfs_010309",
+    "source": "BF-bytefuse-tiktok-mm-5",
+    "target": "/mnt/bn/tiktok-mm-5"
+  },
+  "producer_device": 2097262,
+  "receipt_sha256": "e618f02dac7efb32d089cc8084e21e520b004ec86590d539b039b49f324e5e45",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "status": "passed"
+}

@@ -23,12 +23,12 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-reader-variants
 gpu_budget: 6 jobs x 4 GPUs x about 3.7-4.8 h, about 102 GPU-h for training (one seed per arm), plus smoke (about 2 GPU-h), tier-A evaluation (about 12 GPU-h) and 18 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "49ed104af94c8172", "arm": "n-reader", "kind": "smoke", "state": "PENDING"}
-  - {"id": "86c9b1f25375ed3e", "arm": "n-reader-avr", "kind": "smoke", "state": "PENDING"}
-  - {"id": "9eb969323bf134c0", "arm": "n-reader-gains", "kind": "smoke", "state": "PENDING"}
-  - {"id": "ef33eb59350eb5fb", "arm": "n-reader-kv-copy", "kind": "smoke", "state": "PENDING"}
-  - {"id": "4ff97e9874238fca", "arm": "n-reader-sep", "kind": "smoke", "state": "PENDING"}
-  - {"id": "e74ea475043dcba7", "arm": "n-reader-text-kv", "kind": "smoke", "state": "PENDING"}
+  - {"id": "49ed104af94c8172", "arm": "n-reader", "kind": "smoke", "state": "FAILED"}
+  - {"id": "86c9b1f25375ed3e", "arm": "n-reader-avr", "kind": "smoke", "state": "FAILED"}
+  - {"id": "9eb969323bf134c0", "arm": "n-reader-gains", "kind": "smoke", "state": "FAILED"}
+  - {"id": "ef33eb59350eb5fb", "arm": "n-reader-kv-copy", "kind": "smoke", "state": "FAILED"}
+  - {"id": "4ff97e9874238fca", "arm": "n-reader-sep", "kind": "smoke", "state": "FAILED"}
+  - {"id": "e74ea475043dcba7", "arm": "n-reader-text-kv", "kind": "smoke", "state": "FAILED"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,11 +36,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: No scientific result yet; the four-step GPU smoke and anchor checks are pending.
-  meaning: Formal training remains gated on the prescribed smoke, reload and comparator checks.
-  needs_decision:
-  progress: 6 independent four-H100 smoke jobs submitted in parallel; no formal training submitted.
-  eta: Pending scheduler placement and measured worker preparation time.
+  answer: "No scientific result; the smoke observer stopped before a full-precision step-1 anchor was recorded."
+  meaning: "Technical failure in the runner log reader; model finiteness and anchor agreement remain unassessed."
+  needs_decision: "Approve the proposed full-precision metric export and fresh prescribed smokes, or provide an approved observation-only alternative? Recommend the full-precision protocol; keep all anchor tolerances unchanged."
+  progress: "6/6 smoke jobs failed in the public metric reader; no validated checkpoint-4 or smoke evaluations; no formal run submitted."
+  eta: "Pending the logging/retry decision and a successful prescribed smoke."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -344,3 +344,20 @@ Not yet run.
     - `n-reader-text-kv`: native job `e74ea475043dcba7`, submitted 2026-11-04T05:05:20.097674+00:00.
     - [Frozen operational package](setup/merlin-a02-parallel/README.md), [submission receipts](setup/merlin-a02-parallel/evidence/submissions.json), and [deployment evidence](setup/merlin-a02-parallel/evidence/parallel-deployment.json). Runtime/model inputs stage locally under a single bounded worker lock; the corpus uses the previously fully SHA-verified shared copy with strict consumer identity checks. No corpus is copied on GPU allocations.
     - Individual failures stop and are reported; independent arms may continue under the owner instruction. A failed shared comparator blocks its dependent comparisons. Local smoke passes alone do not authorize formal training: cross-job anchors and the prescribed score/probe checks remain required. No formal run or scientific result is claimed.
+
+### 2026-11-04: parallel smoke attempts stopped by the runner log reader
+
+All 6 submitted smoke jobs reached their training phase after input and hardware validation, then exited with public `nonnumeric-training-record` receipts (wrapper exit 2). The full public files were copied with byte-count and SHA256 verification; [the summary](setup/evidence/smoke-observer-failure-20261104/summary.json) links their identities. No checkpoint-4 completion marker or trainer state is present, no full-precision step-1 values were captured, and no smoke evaluation/anchor is accepted. Formal submissions: **0**. These terminal jobs are excluded from further native polling; a platform allocation-release time is not inferred from the worker receipts.
+
+| Arm | Native smoke job | Worker terminal time (UTC) |
+| --- | --- | --- |
+| n-reader | `49ed104af94c8172` | 2026-11-04T05:20:09.187724+00:00 |
+| n-reader-avr | `86c9b1f25375ed3e` | 2026-11-04T05:20:09.555343+00:00 |
+| n-reader-gains | `9eb969323bf134c0` | 2026-11-04T05:20:31.667012+00:00 |
+| n-reader-kv-copy | `ef33eb59350eb5fb` | 2026-11-04T05:19:09.164893+00:00 |
+| n-reader-sep | `4ff97e9874238fca` | 2026-11-04T05:21:02.901040+00:00 |
+| n-reader-text-kv | `e74ea475043dcba7` | 2026-11-04T05:19:38.929470+00:00 |
+
+The runner adapter is responsible for this technical failure. Its numeric-only parser rejected the pinned Transformers callbacks' four-significant-digit strings; the CPU fixtures missed that real callback representation. The [diagnosis](setup/evidence/smoke-observer-failure-20261104/numeric-log-format-diagnosis.json) binds the runtime source SHA and shows why converting the strings back to floats cannot establish the 1e-4 relative anchors. Historical baseline rounding examples are explicitly not measurements of these new arms. No model divergence, grad spike, router collapse, or anchor disagreement has been demonstrated.
+
+The [review-only remedy](setup/public-metrics-proposal/README.md) includes an opt-in, rank-zero full-precision public export and a matching reader, with 12 passing CPU protocol fixtures and clean patch checks at all three approved commits. It is **not applied or deployed**. The hook would touch `devtools/train_campaign.py`, so under onboarding step 11 / AGENTS.md the runner requests approval of that code identity (or explicit approval of an observation-only adapter alternative) and fresh smoke attempts. All existing launch trees, configs, outputs, and checkpoints remain preserved; no core change, consumed-controller replay, new GPU retry, or formal submission was made.
