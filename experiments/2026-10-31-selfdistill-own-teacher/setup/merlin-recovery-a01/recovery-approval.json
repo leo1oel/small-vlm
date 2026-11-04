@@ -1,0 +1,11 @@
+{
+  "accept_posthoc": true,
+  "body": "\ud83e\udd16 firstmate\n\n**Owner's decision (2026-11-04): start the formal training.** Take the recovery path you proposed: accept the labelled post-hoc checkpoint audit of the fresh smokes, run only the missing prescribed smoke evaluations/probes, then release every eligible formal arm with the tested display-only setting `TQDM_DISABLE=1` and the approved hook/reader. Do not rerun the smokes. Release each arm as soon as its own remaining gates pass, without waiting for the other arms, for SMA-59 (https://github.com/leo1oel/small-vlm/pull/89), SMA-60 (https://github.com/leo1oel/small-vlm/pull/93) and SMA-61 (https://github.com/leo1oel/small-vlm/pull/94).\n\nStop and report on an arm's PR only if it fails a remaining evaluation gate, or shows non-finite losses, grad-norm spikes or (SMA-61) router keep collapse early in the formal run. Report at milestones only; no extra seeds or arms.\n",
+  "body_sha256": "bca09704d8d77545f84c377705af49d77551d3ea8ed3b45e00bea7260ab9bc48",
+  "created_at": "2026-11-04T16:06:26Z",
+  "id": 6635535334,
+  "missing_evaluations_only": true,
+  "no_smoke_rerun": true,
+  "pr": 89,
+  "url": "https://github.com/leo1oel/small-vlm/pull/89#issuecomment-6635535334"
+}

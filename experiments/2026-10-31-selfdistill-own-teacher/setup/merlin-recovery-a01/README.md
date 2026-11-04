@@ -1,0 +1,7 @@
+# SMA recovery on PR 89
+
+Owner decision 6635535334 accepts the labelled SHA-bound post-hoc checkpoint-4 audit. Only missing prescribed smoke evaluations/probes run here; no smoke training is repeated. Each evaluation uses one H100, 16 CPUs, and fresh outputs. It preserves the exact approved metrics code, input identities, seed, MATH evaluation and limits. Checkpoint weights, configuration, tokenizer and chat template are copied to actual worker-local disk under the existing lock, with full source-stream SHA and independent local SHA, immutable source checks and atomic completion. No optimizer/data corpus is copied.
+
+Every new Python child starts with TQDM_DISABLE=1 and VLM_PUBLIC_TRAIN_METRICS=1. The core hook/reader remain unchanged. Formal release requires the accepted audit, that arm's completed evaluations and necessary shared anchors/probe; unrelated arms do not wait for one another. Formal training remains 4 H100, seed 42, default throughput, 22,667 steps and the original precision/schedule. A synthetic CPU callback fixture passes through the actual formal worker pipe before training. Live numeric/gradient/router guards remain enabled.
+
+All configs are one-shot. Old failed receipts, held packages and outputs remain unchanged. No recurring automation or old controller replay. Status: prepared, not submitted until a native receipt exists.

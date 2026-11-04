@@ -1,0 +1,1 @@
+The missing-only evaluation configs were submitted once; see evidence/evaluation-submissions.json. Every .json.gz mirror expands to the exact original .json SHA in source-pins.json; no source identity changes. Original failed smokes are retained and are not rerun. Formal configs are created only after their arm's remaining gates pass.

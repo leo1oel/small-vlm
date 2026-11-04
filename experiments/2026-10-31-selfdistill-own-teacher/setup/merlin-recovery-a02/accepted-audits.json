@@ -1,0 +1,92 @@
+{
+  "arms": {
+    "n-selfdistill-own": {
+      "audit": "audits/n-selfdistill-own.json",
+      "audit_sha256": "f68071a29452531ab4d4fba7665ece376f54142144271df5c568c21d9ad73837",
+      "bindings": [
+        {
+          "name": "submission.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/submission.json",
+          "sha256": "aafba08e2389f253eeb8039ec52c3a0f2ede1f2b1abc5d8f48aa3bc18c5b3f90"
+        },
+        {
+          "name": "training/campaign-plan-3ad2acacf197a679.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-metrics-a01/n-selfdistill-own/0.6b/s42/cosine-smoke/campaign-plan-3ad2acacf197a679.json",
+          "sha256": "4e7fa7a43d24c62cc4250ce2cf3af596305ca575ff22e93415325d18f7ca4636"
+        },
+        {
+          "name": "training/checkpoint-4/checkpoint_complete.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-metrics-a01/n-selfdistill-own/0.6b/s42/cosine-smoke/checkpoint-4/checkpoint_complete.json",
+          "sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93"
+        },
+        {
+          "name": "training/checkpoint-4/config.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-metrics-a01/n-selfdistill-own/0.6b/s42/cosine-smoke/checkpoint-4/config.json",
+          "sha256": "bc7f6abbff14f90a4820f20f39ec7e8360708c8ae843f81255353f3de4a5a0fd"
+        },
+        {
+          "name": "training/checkpoint-4/trainer_state.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-metrics-a01/n-selfdistill-own/0.6b/s42/cosine-smoke/checkpoint-4/trainer_state.json",
+          "sha256": "356b37db0be07b628101f57e2df294ba826bc1985d5f32f8bf8d69fcea80ff94"
+        },
+        {
+          "name": "training/precision-contract.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-metrics-a01/n-selfdistill-own/0.6b/s42/cosine-smoke/precision-contract.json",
+          "sha256": "71b401a2f2512100130fe30797269cd195b37e4939216d750792711d1ddd7f5f"
+        },
+        {
+          "name": "worker/completion.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/completion.json",
+          "sha256": "16365be1ec64f3283eb9328dfbdb145cbd5e437d612336c0b4a687a2d10f5eb1"
+        },
+        {
+          "name": "worker/hardware.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/hardware.json",
+          "sha256": "d511ad155ec6858bdcbbf5b7020bc84db42d5cd2ef1bb19151a125a5fcffb698"
+        },
+        {
+          "name": "worker/models-cache.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/models-cache.json",
+          "sha256": "3be08dd28fc0b30e111130fecf1809bf15620bc07bc0eeabf2b8d21fe32cb0bc"
+        },
+        {
+          "name": "worker/n-selfdistill-own-failure.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/n-selfdistill-own-failure.json",
+          "sha256": "ce3efe93a7bb615279df0d9dca27003af731a58ef4541621efb6c6df7c0673d4"
+        },
+        {
+          "name": "worker/phases.jsonl",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/phases.jsonl",
+          "sha256": "40b17b045336e5672aac2d23341597204592fbf846a8dfb3d91b58f0bd673b6f"
+        },
+        {
+          "name": "worker/shared-input-verification.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/shared-input-verification.json",
+          "sha256": "9b7540fadd8bbe0dbed3dbfc90110124918174133c1c2719e5921f5cd1400c50"
+        },
+        {
+          "name": "worker/smoke-gate.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/smoke-gate.json",
+          "sha256": "8d421fbe365229c71df8c55e60742448ae2fcf5dcb1c617ba23f1fbb57b6f1f7"
+        },
+        {
+          "name": "worker/start.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/start.json",
+          "sha256": "79cc3108fa0b75828d7f0ab173a84463a1bd6045f4f35cf3fbd10b5ae0779d0a"
+        },
+        {
+          "name": "worker/train-n-selfdistill-own-startup.jsonl",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/train-n-selfdistill-own-startup.jsonl",
+          "sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f"
+        },
+        {
+          "name": "worker/worker-preflight.json",
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-a01/jobs/smoke-n-selfdistill-own-m01/worker/worker-preflight.json",
+          "sha256": "953c28a04f47da26cc35440d29ba4c5e1544116ba3cafe5269affc249c9a7ab9"
+        }
+      ],
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-metrics-a01/n-selfdistill-own/0.6b/s42/cosine-smoke/checkpoint-4"
+    }
+  },
+  "pr": 89
+}

@@ -1,0 +1,247 @@
+[
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/README.md",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/README.md",
+    "stored": "README.md",
+    "bytes": 1928,
+    "sha256": "5d60a73cb42ed7a1611dec1ede05fb6e2c2f1181caad3b3030bad74020fe9445"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/accepted-audits.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/accepted-audits.json",
+    "stored": "accepted-audits.json",
+    "bytes": 6082,
+    "sha256": "0f766a7b692bf530ffb42d4094a3d0993f9cc31c5e3255dce925bc1472d1b998"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/all-inputs.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/all-inputs.json",
+    "stored": "all-inputs.json.gz",
+    "bytes": 5609421,
+    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/anchors.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/anchors.json",
+    "stored": "anchors.json",
+    "bytes": 2414,
+    "sha256": "8f3a7164da84ed5934e0d53ba45ef59f388fc3658685f9ed5d0191cde6a7e2df"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/approved_code.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/approved_code.json",
+    "stored": "approved_code.json",
+    "bytes": 3592,
+    "sha256": "dc84d70f8963396cb006f5434005d1260f11e8111dd3335f95c5cda85b7516dd"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/audits/n-selfdistill-own.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/audits/n-selfdistill-own.json",
+    "stored": "audits/n-selfdistill-own.json",
+    "bytes": 2371,
+    "sha256": "f68071a29452531ab4d4fba7665ece376f54142144271df5c568c21d9ad73837"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/cache_stage.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/cache_stage.py",
+    "stored": "cache_stage.py",
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/checkpoint_stage.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/checkpoint_stage.py",
+    "stored": "checkpoint_stage.py",
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/checkpoints/n-selfdistill-own.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/checkpoints/n-selfdistill-own.json",
+    "stored": "checkpoints/n-selfdistill-own.json",
+    "bytes": 2578,
+    "sha256": "a57d0ee8e56f960a3a7900a52621c55411cafcea76b7f3e3adad76279d471249"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/configs/eval-n-selfdistill-own-r02.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/configs/eval-n-selfdistill-own-r02.json",
+    "stored": "configs/eval-n-selfdistill-own-r02.json",
+    "bytes": 5265,
+    "sha256": "72c311ff30971e4b0f6ddad97e8e25a07795cd8c0e16d32e083f468ad1a35bbf"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/eval_gate.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/eval_gate.py",
+    "stored": "eval_gate.py",
+    "bytes": 3179,
+    "sha256": "4444ae812d14d807cf7f708c2839ff9723a954f9c79a6ccf73a8b4a55d556795"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/eval_submit.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/eval_submit.py",
+    "stored": "eval_submit.py",
+    "bytes": 4880,
+    "sha256": "3684e1c8d7d5e986a70b6170ebb2040f6fcb2c90ccf77e3d61c78fe95f0e69db"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/eval_worker.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/eval_worker.py",
+    "stored": "eval_worker.py",
+    "bytes": 19019,
+    "sha256": "b451d872c7a3681e9930b42d3010952d04b7f7a0d4a40babecb506d0348c9175"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/hardware.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/hardware.py",
+    "stored": "hardware.py",
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/input_cache.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/input_cache.py",
+    "stored": "input_cache.py",
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/manifests/eval-n-selfdistill-own-r02.yaml",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/manifests/eval-n-selfdistill-own-r02.yaml",
+    "stored": "manifests/eval-n-selfdistill-own-r02.yaml",
+    "bytes": 2184,
+    "sha256": "0f569dab1033f3538259478f3f542ff48e0134e0ca52fc3dbd13b2a035304d85"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/metric_guard.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/metric_guard.py",
+    "stored": "metric_guard.py",
+    "bytes": 6363,
+    "sha256": "3e3a3166d145e1dc5ee86105fc481e932eb82cc8d348b8156bc9f767ffd78c5f"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/models-eval-inputs.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/models-eval-inputs.json",
+    "stored": "models-eval-inputs.json.gz",
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/predecessor-native-terminals.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/predecessor-native-terminals.json",
+    "stored": "predecessor-native-terminals.json",
+    "bytes": 1537,
+    "sha256": "7117095b8fb920f146dee4e00afbbf823f2adc6ef20ffea091739177b8b06e41"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/probe_anchor.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/probe_anchor.py",
+    "stored": "probe_anchor.py",
+    "bytes": 599,
+    "sha256": "143ad4e9ad15ea7dd00fb3d65a7533410a3eacb2bf80532cf4ffaf63ed6ff041"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/protocol_fixture.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/protocol_fixture.py",
+    "stored": "protocol_fixture.py",
+    "bytes": 1400,
+    "sha256": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/ranged_copy.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/ranged_copy.py",
+    "stored": "ranged_copy.py",
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/recovery-approval.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/recovery-approval.json",
+    "stored": "recovery-approval.json",
+    "bytes": 1242,
+    "sha256": "c7bbe4ea7cc94076f7ed9bd3e0ae54e2b6cc2ebfc9662ff4d7ce2e1b98830d75"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/recovery_contract.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/recovery_contract.py",
+    "stored": "recovery_contract.py",
+    "bytes": 2661,
+    "sha256": "b987e211f5c0307d17a2b6ea2a834edd16ff6f4c5fa1004922b94282f59d34a0"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/recovery_gate.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/recovery_gate.py",
+    "stored": "recovery_gate.py",
+    "bytes": 4935,
+    "sha256": "a2fb8bdf2c2e12769578aaf7ae3448d662ac6259ac3b32d879081f8216c9c451"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/resource-failure-diagnosis.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/resource-failure-diagnosis.json",
+    "stored": "resource-failure-diagnosis.json",
+    "bytes": 944,
+    "sha256": "541b8e608f4d35fdd6f7eb2920adf4aba24d2357f994843aa9584a6912cc9987"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/runtime_stage.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/runtime_stage.py",
+    "stored": "runtime_stage.py",
+    "bytes": 11379,
+    "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/shared_cache.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/shared_cache.py",
+    "stored": "shared_cache.py",
+    "bytes": 6262,
+    "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/smoke_gate.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/smoke_gate.py",
+    "stored": "smoke_gate.py",
+    "bytes": 4062,
+    "sha256": "85cf325faa33986cffffd4890638ac39852cf6f6b25a1d42dca499ecb026ea3c"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/source-pins.json",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/source-pins.json",
+    "stored": "source-pins.json",
+    "bytes": 2950,
+    "sha256": "7c5e80496a856d6bfba48f39d93c75ae553da2d262a70f4531917c8578e63a83"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/test_checkpoint_stage.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/test_checkpoint_stage.py",
+    "stored": "test_checkpoint_stage.py",
+    "bytes": 3111,
+    "sha256": "5065854620c6e062aa2867db1d26c4622a715f05995c294c1b8116e71f4f449f"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/test_smoke_gate.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/test_smoke_gate.py",
+    "stored": "test_smoke_gate.py",
+    "bytes": 7349,
+    "sha256": "9dea038e6673c82aba9f5bf4a96b014c577533cf4790ce1b8e97923966b03b4e"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/test_train_submit.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/test_train_submit.py",
+    "stored": "test_train_submit.py",
+    "bytes": 5979,
+    "sha256": "de473b4bcf65fa975e08f23091f92402eb8ac28c0e108874c695d503d2402ed0"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/train_submit.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/train_submit.py",
+    "stored": "train_submit.py",
+    "bytes": 5137,
+    "sha256": "dada16ddf33f3eb0b21d579749b239fb3f7476a0632d8d95287294bbf503e756"
+  },
+  {
+    "source": "/tmp/small-vlm-sma59-61-recovery-20261105/a02/package-pr89/train_worker.py",
+    "deployed": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/train_worker.py",
+    "stored": "train_worker.py",
+    "bytes": 19473,
+    "sha256": "a14612dfcbf0117cfa241caceb5609fbe58330e97f29e7941ccf96c36a0944c5"
+  }
+]
