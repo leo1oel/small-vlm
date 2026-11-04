@@ -2,7 +2,7 @@
 id: 2026-11-03-reader-variants
 title: Conditional image reader and five reader variants on the CE-only N-dist recipe at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-reader-rce)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -23,12 +23,13 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-reader-variants
 gpu_budget: 6 jobs x 4 GPUs x about 3.7-4.8 h, about 102 GPU-h for training (one seed per arm), plus smoke (about 2 GPU-h), tier-A evaluation (about 12 GPU-h) and 18 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "7185d9c3a1939442", "arm": "n-reader-avr", "kind": "smoke", "state": "FAILED"}
-  - {"id": "669f042b931a84f3", "arm": "n-reader-gains", "kind": "smoke", "state": "FAILED"}
-  - {"id": "8215f46b8ca9b362", "arm": "n-reader-kv-copy", "kind": "smoke", "state": "FAILED"}
-  - {"id": "d4795885fa599d21", "arm": "n-reader", "kind": "smoke", "state": "FAILED"}
-  - {"id": "e5903f43433e9fec", "arm": "n-reader-sep", "kind": "smoke", "state": "FAILED"}
-  - {"id": "86c784c908ed3078", "arm": "n-reader-text-kv", "kind": "smoke", "state": "FAILED"}
+  - {"id": "174921233813cae8", "arm": "n-reader-avr", "kind": "eval", "state": "RUNNING"}
+  - {"id": "b348d1ebe6b7dc7a", "arm": "n-reader-gains", "kind": "eval", "state": "PENDING"}
+  - {"id": "a47c8ab3105f9e01", "arm": "n-reader-kv-copy", "kind": "eval", "state": "PENDING"}
+  - {"id": "461d30925190441b", "arm": "n-reader-sep", "kind": "eval", "state": "PENDING"}
+  - {"id": "e3cafbbdb6f18037", "arm": "n-reader-text-kv", "kind": "eval", "state": "PENDING"}
+  - {"id": "269e66f426693cb0", "arm": "n-reader", "kind": "eval", "state": "PENDING"}
+
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,11 +37,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "No formal result. Four-step checkpoints are complete, but the live public-metric gate failed before smoke evaluation."
-  meaning: "Post-hoc checkpoint anchors, finite metrics and memory checks pass; this does not replace the missing live observation and evaluation gates."
-  needs_decision: "Choose recovery after the failed observation gate: recommended, accept the SHA-bound post-hoc four-step audit and complete only missing smoke evaluations, with the tested display-only log fix for future jobs; otherwise authorize fresh smokes. No formal arm released."
-  progress: "6/6 fresh smoke wrappers failed after child exit 0 and complete checkpoint-4; 0 live metric rows, 0 smoke evaluations and 0 formal submissions."
-  eta: Awaiting the recovery decision required by the owner's failed-gate stop instruction.
+  answer: "The owner accepted the labelled four-step checkpoint audit. Missing evaluations/probes are being recovered after a diagnosed native resource rejection; no formal result yet."
+  meaning: "The retained training evidence passes the unchanged checks. Each formal arm releases after its own remaining evaluation gates, using the approved public metrics and display-only fix."
+  needs_decision:
+  progress: "6 replacement single-H100 evaluation/probe jobs submitted after correcting the native resource ratio; no smoke training repeated and no formal job submitted yet."
+  eta: "Pending actual evaluation completion and per-arm release."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -401,3 +402,39 @@ All checkpoint metrics are finite, all peak-memory checks are under 80 GiB, and 
 This is a runner observation defect. The initial CPU tests exercised PrinterCallback and Rich startup formatting but missed ProgressCallback with merged stdout/stderr and LF-only framing. [The pinned-callback CPU reproduction](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-reproduction.json) emits four full-precision records but the reader accepts zero; `TQDM_DISABLE=1` before Python starts gives [4/4 exact records through the unchanged reader](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-display-fix.json). The actual private stream remains unread, so its prefix is not asserted as directly observed. No divergence, non-finite loss, anchor mismatch or router collapse is evidenced by these four-step checkpoints.
 
 Following the owner's explicit failed-gate stop instruction, all affected arms are held. [Concrete recovery choice](setup/metric-framing-recovery/README.md): prefer accepting the SHA-bound post-hoc four-step audit and running only missing smoke evaluations/probes, then per-arm formal release with the display-only fix; otherwise authorize fresh smokes. The [prepared formal source package](setup/merlin-metrics-formal-a01/README.md) has zero configs/submissions and is protected by STOP. Its source checks passed before the smoke outcome, which did not grant permission to submit. The existing failed attempts, frozen code and checkpoint-4 outputs remain preserved; no hot edit, controller replay or new GPU retry occurred after these terminal outcomes.
+
+### 2026-11-05 SGT: owner accepts the retained smoke audit; missing-only evaluations
+
+[Owner decision via firstmate](https://github.com/leo1oel/small-vlm/pull/93#issuecomment-6635535910) accepts the labelled post-hoc checkpoint-4 audit and authorizes only the missing prescribed evaluations/probes, followed by independent per-arm formal release. The approved executable head remains `bd1aefa3609435708d065dc467f148833095b523`; the scientific base and all settings remain unchanged. The old failed receipts and held packages remain intact. No smoke optimizer steps are rerun.
+
+The [fresh recovery package](setup/merlin-recovery-a01/README.md) sets `TQDM_DISABLE=1` before Python starts and preserves the approved hook/reader. Checkpoint weights, tokenizer/chat template and configuration stage once to actual worker-local disk with source-stream and local SHA checks; optimizer state and the corpus are not copied. 33 CPU integrity, gate and one-shot fixtures passed. Each evaluation uses 1 H100 / 16 CPUs; each eligible formal arm uses its unchanged 4-H100 recipe. Runtime/input manifests and the global staging lock retain their original identity.
+
+| Arm | Native evaluation job | Submitted UTC |
+| --- | --- | --- |
+| n-reader-avr | `fda58a45def17928` | 2026-11-04T16:27:15.644958+00:00 |
+| n-reader-gains | `367a7a6a4f576680` | 2026-11-04T16:27:20.973702+00:00 |
+| n-reader-kv-copy | `c91525563ca35eaa` | 2026-11-04T16:27:26.219171+00:00 |
+| n-reader | `746b290b2b4e4987` | 2026-11-04T16:27:31.280056+00:00 |
+| n-reader-sep | `e0fa9868e905698f` | 2026-11-04T16:27:36.274028+00:00 |
+| n-reader-text-kv | `5bae89f266d362fd` | 2026-11-04T16:27:41.740042+00:00 |
+
+[Submission and source evidence](setup/merlin-recovery-a01/evidence/evaluation-submissions.json). All listed recovery-a01 jobs subsequently reached native terminal failure before any worker receipt or evaluation output; the resource correction is documented below. The original failed smoke job IDs remain in the preceding Log. Observation-only runner fixes may proceed under the owner’s direct instruction, with scientific settings and tolerances unchanged.
+
+### 2026-11-05 SGT: correct the single-GPU evaluation resource ratio
+
+All recovery-a01 evaluation jobs are native-terminal failed; no worker directory, model evaluation or formal training started. A read-only view of PR89's Merlin run information identifies exit `-80002`: the CPU/memory request exceeds the machine limit for the GPU count. The common request was 1 H100 / 16 CPU / 128000 MiB. This exact exit code was inspected for PR89 only; the other jobs used the same shape and have independently recorded native failure and absent worker receipts. [Diagnosis and terminal evidence](setup/merlin-recovery-a01/evidence/resource-failure-diagnosis.json). No private logs were opened.
+
+The fresh [recovery-a02 package](setup/merlin-recovery-a02/README.md) uses the previously successful 1 H100 / 8 CPU / 128000 MiB evaluation shape. Nine mocked one-shot submission tests pass, including rejection of the failed CPU shape; deployed bytes and all 13 configs passed verification. The evaluation worker, approved scientific code and metrics hook/reader are byte-identical to recovery-a01. Formal resources remain 4 H100 / 32 CPU. Old jobs and frozen launch packages are retained and never replayed.
+
+Replacement native jobs (one-shot submissions, seed/settings unchanged):
+
+| Arm | Native evaluation/probe ID | Submitted UTC |
+| --- | --- | --- |
+| n-reader-avr | `174921233813cae8` | 2026-11-04T16:47:19.783549+00:00 |
+| n-reader-gains | `b348d1ebe6b7dc7a` | 2026-11-04T16:47:31.410277+00:00 |
+| n-reader-kv-copy | `a47c8ab3105f9e01` | 2026-11-04T16:47:42.949434+00:00 |
+| n-reader-sep | `461d30925190441b` | 2026-11-04T16:48:06.207068+00:00 |
+| n-reader-text-kv | `e3cafbbdb6f18037` | 2026-11-04T16:48:17.857545+00:00 |
+| n-reader | `269e66f426693cb0` | 2026-11-04T16:47:55.040254+00:00 |
+
+[Replacement receipts](setup/merlin-recovery-a02/evidence/evaluation-submissions.json). The first corrected allocation, SMA-59, produced its worker start receipt at 16:46:14 UTC, establishing that the corrected shape reaches the worker. Every formal release still requires its own completed prescribed evaluations and original anchor/probe gates.
