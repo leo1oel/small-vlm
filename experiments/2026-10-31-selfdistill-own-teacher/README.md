@@ -24,7 +24,7 @@ gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one see
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
   - {"id": "de130c2b8fffb2e8", "arm": "n-selfdistill-own", "kind": "eval", "state": "COMPLETED"}
-  - {"id": "982171257eeed557", "arm": "n-selfdistill-own", "kind": "train", "state": "PENDING"}
+  - {"id": "982171257eeed557", "arm": "n-selfdistill-own", "kind": "train", "state": "RUNNING"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -33,11 +33,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
-  answer: "1/1 arms passed the owner-approved recovery gates and have native formal submissions; no formal result yet."
+  answer: "Formal training has started. All four live step-1 values exactly reproduce the SMA-58 anchor; no formal result yet."
   meaning: "The labelled post-hoc training audit and newly completed prescribed evaluations satisfy the release gates. Scientific conclusions await full training and evaluation."
   needs_decision:
-  progress: "1/1 formal arms submitted on 4 H100 each, seed 42, after their own gates. TQDM_DISABLE=1 and the approved full-precision hook/reader are enabled; smoke training was not repeated."
-  eta: "Pending actual formal-worker throughput; submission is not evidence of optimizer progress."
+  progress: "The 4-H100 formal worker passed the actual-runtime callback/reader fixture and recorded live step 1 with all four anchor relative errors 0. Training remains in progress."
+  eta: "Awaiting stable measured throughput; the first-step startup time is not a steady-state ETA."
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -318,3 +318,5 @@ The owner-approved labelled checkpoint-4 audit is accepted together with the com
 | n-selfdistill-own | `982171257eeed557` | 2026-11-04T17:04:59.595798+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-selfdistill-own-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-selfdistill-own/worker/completion.json) |
 
 [Formal native/config receipts](setup/merlin-recovery-a02/evidence/formal-submissions.json). Each arm was submitted only after its own gate passed, without waiting for unrelated arms. Submission does not establish training progress or scientific acceptance. The worker preserves the finite/gradient/router guards and stops the affected arm on a violation; no extra arm, seed or smoke-training replay is included.
+
+The formal worker now has **live full-precision step-1 evidence**, after its actual-runtime callback/reader fixture passed (4 synthetic rows, zero optimizer/model steps). [The four anchor comparisons](setup/evidence/formal-start/n-selfdistill-own/train-n-selfdistill-own-step1.json) all have relative error **0**: loss 32.089149475097656, single CE 11.711012840270996, two-pass CE 12.357720375061035 and KL 8.019526481628418. [SHA-verified public startup evidence](setup/evidence/formal-start/n-selfdistill-own/transfer.json). This establishes actual formal optimizer progress and working observation at startup; it does not retroactively turn the old smoke into live-guard evidence or establish full-run success.

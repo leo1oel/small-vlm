@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "host": "n124-174-121",
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "d9f9c651-188f-9d97-ac18-eb5007fbc700",
+      "total_memory": 84942979072
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "6014eaa4-93ab-8fa0-35fb-e995046dbb7f",
+      "total_memory": 84942979072
+    },
+    {
+      "index": 2,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "989ec44b-8e25-2590-bcf8-dffa5c0c52f2",
+      "total_memory": 84942979072
+    },
+    {
+      "index": 3,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "b83185cf-4272-b611-6130-169de73ea088",
+      "total_memory": 84942979072
+    }
+  ],
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0"
+}
