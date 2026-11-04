@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-04T14:56:26.894696+00:00",
+  "failures": {
+    "n-selfdistill-own": {
+      "error_class": "AssertionError",
+      "phase": "train-n-selfdistill-own",
+      "rule": "validation",
+      "values": {}
+    }
+  },
+  "formal_allowed": false,
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "passed": {},
+  "probes": [],
+  "requires_cross_job_gate": true,
+  "status": "failed",
+  "train_gpus": 4,
+  "train_steps": 4
+}

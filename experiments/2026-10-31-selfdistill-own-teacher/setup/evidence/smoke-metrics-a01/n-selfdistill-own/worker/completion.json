@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-04T14:56:36.094676+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 892.9020003327169,
+  "error_class": null,
+  "exit_code": 2,
+  "failed_arms": [
+    "n-selfdistill-own"
+  ],
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "passed_arms": [],
+  "phase": "completed",
+  "status": "failed"
+}

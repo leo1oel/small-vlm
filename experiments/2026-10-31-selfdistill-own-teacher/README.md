@@ -23,7 +23,7 @@ output_root: $VLM_RUNS_ROOT/2026-10-31-selfdistill-own-teacher
 gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 3 GPU-h) and 3 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "3ad2acacf197a679", "arm": "n-selfdistill-own", "kind": "smoke", "state": "PENDING"}
+  - {"id": "3ad2acacf197a679", "arm": "n-selfdistill-own", "kind": "smoke", "state": "FAILED"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -31,11 +31,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
-  answer: "No scientific result yet; observation-only recovery approved and fresh prescribed smokes submitted."
-  meaning: "The prior logging failure was technical; every formal arm still needs its own smoke, anchor and evaluation gates."
-  needs_decision:
-  progress: "The fresh four-H100 smoke submitted at the approved metrics code; formal runs release independently after their own gates."
-  eta: Pending actual worker preparation, four-step smokes and prescribed evaluations.
+  answer: "No formal result. Four-step checkpoints are complete, but the live public-metric gate failed before smoke evaluation."
+  meaning: "Post-hoc checkpoint anchors, finite metrics and memory checks pass; this does not replace the missing live observation and evaluation gates."
+  needs_decision: "Choose recovery after the failed observation gate: recommended, accept the SHA-bound post-hoc four-step audit and complete only missing smoke evaluations, with the tested display-only log fix for future jobs; otherwise authorize fresh smokes. No formal arm released."
+  progress: "1/1 fresh smoke wrappers failed after child exit 0 and complete checkpoint-4; 0 live metric rows, 0 smoke evaluations and 0 formal submissions."
+  eta: Awaiting the recovery decision required by the owner's failed-gate stop instruction.
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -264,3 +264,17 @@ Fresh one-shot smoke submissions (all seed 42 / 4 H100; previous failed job IDs 
 | n-selfdistill-own | `3ad2acacf197a679` | 2026-11-04T14:37:36.744043+00:00 |
 
 No formal run was submitted by this smoke launch. The [native submission receipts](setup/merlin-metrics-a01/evidence/submissions.json) bind each config, manifest and code SHA.
+
+### 2026-11-04: checkpoint-4 completed; live observation gate failed
+
+The fresh metrics-a01 smoke workers are all terminal with wrapper exit 2 after their training children exited 0. Each saved a complete step-4/world-4 checkpoint, but the runner captured **zero** public full-precision metric rows and failed its `public metric stream incomplete` assertion. The prescribed smoke scores/captions/probes did not start. Formal submissions: **0**. [Full public evidence and post-hoc audit](setup/evidence/smoke-metrics-a01/summary.json). Terminal jobs are excluded from further native polling; allocation-release time is not inferred.
+
+| Arm | Native smoke | Step-1 loss (checkpoint) | Peak GiB | Worker terminal UTC |
+| --- | --- | ---: | ---: | --- |
+| n-selfdistill-own | `3ad2acacf197a679` | 32.089149475098 | 40.059931 | 2026-11-04T14:56:36.094676+00:00 |
+
+All checkpoint metrics are finite, all peak-memory checks are under 80 GiB, and the original startup/config/precision checks pass in the separately labelled post-hoc audit. The total loss, single CE, two-pass CE and KL exactly match the four SMA-58 step-1 anchors. These saved values do not establish a working live guard or completed smoke evaluation, so no smoke/formal gate is accepted.
+
+This is a runner observation defect. The initial CPU tests exercised PrinterCallback and Rich startup formatting but missed ProgressCallback with merged stdout/stderr and LF-only framing. [The pinned-callback CPU reproduction](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-reproduction.json) emits four full-precision records but the reader accepts zero; `TQDM_DISABLE=1` before Python starts gives [4/4 exact records through the unchanged reader](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-display-fix.json). The actual private stream remains unread, so its prefix is not asserted as directly observed. No divergence, non-finite loss, anchor mismatch or router collapse is evidenced by these four-step checkpoints.
+
+Following the owner's explicit failed-gate stop instruction, all affected arms are held. [Concrete recovery choice](setup/metric-framing-recovery/README.md): prefer accepting the SHA-bound post-hoc four-step audit and running only missing smoke evaluations/probes, then per-arm formal release with the display-only fix; otherwise authorize fresh smokes. The [prepared formal source package](setup/merlin-metrics-formal-a01/README.md) has zero configs/submissions and is protected by STOP. Its source checks passed before the smoke outcome, which did not grant permission to submit. The existing failed attempts, frozen code and checkpoint-4 outputs remain preserved; no hot edit, controller replay or new GPU retry occurred after these terminal outcomes.
