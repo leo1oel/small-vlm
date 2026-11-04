@@ -1,0 +1,12 @@
+{
+  "arm": "x-route-floor",
+  "at": "2026-11-04T14:38:25.671297+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "99d409c37ef5e6d1ce6cc39e08033e96b2c718556791302aa6a2151f31c9cb2e",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "job_id": "c96e88185e938ada",
+  "kind": "smoke",
+  "manifest_sha256": "6c88b79ff37c3f060bae0065b5f25f8ed5bee21337667afb4b1ded9e316e0e1e"
+}

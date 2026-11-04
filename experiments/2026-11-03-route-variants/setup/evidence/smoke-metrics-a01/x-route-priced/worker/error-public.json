@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-04T14:53:57.972073+00:00",
+  "error_class": "GateFailure",
+  "frames": [
+    {
+      "file": "worker.py",
+      "function": "<module>",
+      "line": 245
+    }
+  ],
+  "phase": "train-x-route-priced",
+  "rule": "missing-probe-gate",
+  "values": {}
+}

@@ -23,12 +23,12 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-route-variants
 gpu_budget: 5 jobs x 4 GPUs x 6.3-8.3 h, about 150 GPU-h for training (one seed), plus the smoke (about 3 GPU-h), tier-A evaluation (about 10 GPU-h), skip-cost probes (about 2 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "0e965b4464ff2082", "arm": "x-dist", "kind": "smoke", "state": "PENDING"}
-  - {"id": "67ae6e9b5fabe7eb", "arm": "x-route-anneal", "kind": "smoke", "state": "PENDING"}
-  - {"id": "c96e88185e938ada", "arm": "x-route-floor", "kind": "smoke", "state": "PENDING"}
-  - {"id": "27e6dcf72fcc2761", "arm": "x-route-priced", "kind": "smoke", "state": "PENDING"}
-  - {"id": "047a5fdb8d0d579e", "arm": "x-route-straight-keys", "kind": "smoke", "state": "PENDING"}
-  - {"id": "a09d5337d30df298", "arm": "x-route-straight", "kind": "smoke", "state": "PENDING"}
+  - {"id": "0e965b4464ff2082", "arm": "x-dist", "kind": "smoke", "state": "FAILED"}
+  - {"id": "67ae6e9b5fabe7eb", "arm": "x-route-anneal", "kind": "smoke", "state": "FAILED"}
+  - {"id": "c96e88185e938ada", "arm": "x-route-floor", "kind": "smoke", "state": "FAILED"}
+  - {"id": "27e6dcf72fcc2761", "arm": "x-route-priced", "kind": "smoke", "state": "FAILED"}
+  - {"id": "047a5fdb8d0d579e", "arm": "x-route-straight-keys", "kind": "smoke", "state": "FAILED"}
+  - {"id": "a09d5337d30df298", "arm": "x-route-straight", "kind": "smoke", "state": "FAILED"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,11 +36,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "No scientific result yet; observation-only recovery approved and fresh prescribed smokes submitted."
-  meaning: "The prior logging failure was technical; every formal arm still needs its own smoke, anchor and evaluation gates."
-  needs_decision:
-  progress: "6 fresh four-H100 smoke jobs submitted in parallel at the approved metrics code; formal runs release independently after their own gates."
-  eta: Pending actual worker preparation, four-step smokes and prescribed evaluations.
+  answer: "No formal result. Four-step checkpoints are complete, but the live public-metric gate failed before smoke evaluation."
+  meaning: "Post-hoc checkpoint anchors, finite metrics and memory checks pass; this does not replace the missing live observation and evaluation gates."
+  needs_decision: "Choose recovery after the failed observation gate: recommended, accept the SHA-bound post-hoc four-step audit and complete only missing smoke evaluations, with the tested display-only log fix for future jobs; otherwise authorize fresh smokes. No formal arm released."
+  progress: "6/6 fresh smoke wrappers failed after child exit 0 and complete checkpoint-4; 0 live metric rows, 0 smoke evaluations and 0 formal submissions."
+  eta: Awaiting the recovery decision required by the owner's failed-gate stop instruction.
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -386,3 +386,22 @@ Fresh one-shot smoke submissions (all seed 42 / 4 H100; previous failed job IDs 
 | x-route-straight | `a09d5337d30df298` | 2026-11-04T14:38:41.460522+00:00 |
 
 No formal run was submitted by this smoke launch. The [native submission receipts](setup/merlin-metrics-a01/evidence/submissions.json) bind each config, manifest and code SHA.
+
+### 2026-11-04: checkpoint-4 completed; live observation gate failed
+
+The fresh metrics-a01 smoke workers are all terminal with wrapper exit 2 after their training children exited 0. Each saved a complete step-4/world-4 checkpoint, but the runner captured **zero** public full-precision metric rows and failed its `public metric stream incomplete` assertion. The prescribed smoke scores/captions/probes did not start. Formal submissions: **0**. [Full public evidence and post-hoc audit](setup/evidence/smoke-metrics-a01/summary.json). Terminal jobs are excluded from further native polling; allocation-release time is not inferred.
+
+| Arm | Native smoke | Step-1 loss (checkpoint) | Peak GiB | Worker terminal UTC |
+| --- | --- | ---: | ---: | --- |
+| x-dist | `0e965b4464ff2082` | 6.887552261353 | 32.597284 | 2026-11-04T14:56:32.384962+00:00 |
+| x-route-anneal | `67ae6e9b5fabe7eb` | 6.859247207642 | 34.474136 | 2026-11-04T14:54:09.803965+00:00 |
+| x-route-floor | `c96e88185e938ada` | 6.859247207642 | 34.474149 | 2026-11-04T14:54:09.699630+00:00 |
+| x-route-priced | `27e6dcf72fcc2761` | 6.859247207642 | 34.474136 | 2026-11-04T14:53:58.160203+00:00 |
+| x-route-straight | `a09d5337d30df298` | 6.859247207642 | 34.474149 | 2026-11-04T14:54:11.366002+00:00 |
+| x-route-straight-keys | `047a5fdb8d0d579e` | 6.859247207642 | 34.474149 | 2026-11-04T14:54:03.246925+00:00 |
+
+All checkpoint metrics are finite, all peak-memory checks are under 80 GiB, and the original startup/config/precision checks pass in the separately labelled post-hoc audit. X-dist exactly matches 6.887552261352539; all five routed losses equal 6.859247207641602 (relative span 0). All 28 keep fractions remain 1, gate is about 0.952574, and penalty weight is 0. These saved values do not establish a working live guard or completed smoke evaluation, so no smoke/formal gate is accepted.
+
+This is a runner observation defect. The initial CPU tests exercised PrinterCallback and Rich startup formatting but missed ProgressCallback with merged stdout/stderr and LF-only framing. [The pinned-callback CPU reproduction](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-reproduction.json) emits four full-precision records but the reader accepts zero; `TQDM_DISABLE=1` before Python starts gives [4/4 exact records through the unchanged reader](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-display-fix.json). The actual private stream remains unread, so its prefix is not asserted as directly observed. No divergence, non-finite loss, anchor mismatch or router collapse is evidenced by these four-step checkpoints.
+
+Following the owner's explicit failed-gate stop instruction, all affected arms are held. [Concrete recovery choice](setup/metric-framing-recovery/README.md): prefer accepting the SHA-bound post-hoc four-step audit and running only missing smoke evaluations/probes, then per-arm formal release with the display-only fix; otherwise authorize fresh smokes. The [prepared formal source package](setup/merlin-metrics-formal-a01/README.md) has zero configs/submissions and is protected by STOP. Its source checks passed before the smoke outcome, which did not grant permission to submit. The existing failed attempts, frozen code and checkpoint-4 outputs remain preserved; no hot edit, controller replay or new GPU retry occurred after these terminal outcomes.

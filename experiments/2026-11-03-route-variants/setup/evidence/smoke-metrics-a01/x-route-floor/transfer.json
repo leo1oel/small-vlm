@@ -1,0 +1,120 @@
+{
+  "at": "2026-11-04T14:56:52.166045+00:00",
+  "pr": 94,
+  "arm": "x-route-floor",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "completion": {
+    "at": "2026-11-04T14:54:09.699630+00:00",
+    "child_exit_code": 0,
+    "elapsed_seconds": 795.811872004997,
+    "error_class": null,
+    "exit_code": 2,
+    "failed_arms": [
+      "x-route-floor"
+    ],
+    "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+    "passed_arms": [],
+    "phase": "completed",
+    "status": "failed"
+  },
+  "files": [
+    {
+      "name": "submission.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/submission.json",
+      "bytes": 403,
+      "sha256": "060a326c838e06f86056c87ae70d620fdf0e298f517a10786b190d85cf0b8ccf"
+    },
+    {
+      "name": "training/campaign-plan-c96e88185e938ada.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-floor/0.6b/s42/cosine-smoke/campaign-plan-c96e88185e938ada.json",
+      "bytes": 1751,
+      "sha256": "2487f5d8de52ff555da45eb38d3579392649a2b07c67a14fcb1c4818c04ebc98"
+    },
+    {
+      "name": "training/checkpoint-4/checkpoint_complete.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-floor/0.6b/s42/cosine-smoke/checkpoint-4/checkpoint_complete.json",
+      "bytes": 35,
+      "sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93"
+    },
+    {
+      "name": "training/checkpoint-4/config.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-floor/0.6b/s42/cosine-smoke/checkpoint-4/config.json",
+      "bytes": 16787,
+      "sha256": "d1d2b53ed5b760fbd3483127dc3bd4e58e8b00fced5aa4e0e3760b8eb55aff6f"
+    },
+    {
+      "name": "training/checkpoint-4/trainer_state.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-floor/0.6b/s42/cosine-smoke/checkpoint-4/trainer_state.json",
+      "bytes": 6646,
+      "sha256": "65ff1e7aed8fa96c604a952b9e456ca5c8bff11debe8ebc77a05c521bc03c48f"
+    },
+    {
+      "name": "training/precision-contract.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-floor/0.6b/s42/cosine-smoke/precision-contract.json",
+      "bytes": 177,
+      "sha256": "1922839057e999a7acd2489f198866e383fe4e8c0315c5f8463b38f19304fdfe"
+    },
+    {
+      "name": "worker/completion.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/completion.json",
+      "bytes": 316,
+      "sha256": "d45aa0449aef265fcdc2c858cfe975134d4124e14dba4452ec0703c1d8e0f46b"
+    },
+    {
+      "name": "worker/hardware.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/hardware.json",
+      "bytes": 744,
+      "sha256": "c2771b0b53adddb0bf5634f8a6eac48535c9590011e1871e4e15729747f0e1c6"
+    },
+    {
+      "name": "worker/models-cache.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/models-cache.json",
+      "bytes": 543,
+      "sha256": "8d87b682903af5aa39ec4eaeaf6ab43dc0bc8914b76b4e7820c0fb87b72b9474"
+    },
+    {
+      "name": "worker/phases.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/phases.jsonl",
+      "bytes": 949,
+      "sha256": "bb4e4d11922d5821c99c929dfe833b28c6d1f0e5556bffcdf41368481c49b3b6"
+    },
+    {
+      "name": "worker/shared-input-verification.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/shared-input-verification.json",
+      "bytes": 720,
+      "sha256": "641c4896ffd34d9030c4771b7c34e4aee679c0975a90be862f73a4b3d31e75ae"
+    },
+    {
+      "name": "worker/smoke-gate.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/smoke-gate.json",
+      "bytes": 430,
+      "sha256": "01064090198103b313a9f8c950252883e7507839eef60ca233f628fa46805a5c"
+    },
+    {
+      "name": "worker/start.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/start.json",
+      "bytes": 265,
+      "sha256": "0649d5daf37b5d7e0b3791f75d593712b0889ec45f517cba8ba0a308f2d6a700"
+    },
+    {
+      "name": "worker/train-x-route-floor-startup.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/train-x-route-floor-startup.jsonl",
+      "bytes": 308,
+      "sha256": "4a88c098977d62af59939c87065067fe212f7b8ed82fbfe180c637f449d91957"
+    },
+    {
+      "name": "worker/worker-preflight.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "939f2287003a3205db9bcf5f7f4367e1f8ce7cfd44aeb9ff501ccfebb2d29a22"
+    },
+    {
+      "name": "worker/x-route-floor-failure.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-floor-m01/worker/x-route-floor-failure.json",
+      "bytes": 156,
+      "sha256": "7cbf0d75760e33736dce5797b88da3b3ad5077feb4102c236375bd4642c74bae"
+    }
+  ],
+  "transport_sha256": "471bea4a7b6b84911d0b6df795d10b8a856d6069058b27f5a46e091849794450",
+  "status": "full-bytes-and-sha-verified"
+}

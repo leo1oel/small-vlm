@@ -1,0 +1,1 @@
+All metrics-a01 smoke workers are terminal after a live-observation gate failure. This package has no formal configs or native jobs. Its remote STOP is recorded in evidence/held-after-smoke.json. Do not submit it; a recovery decision and fresh package are required.

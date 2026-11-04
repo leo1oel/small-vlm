@@ -1,0 +1,120 @@
+{
+  "at": "2026-11-04T14:56:52.873213+00:00",
+  "pr": 94,
+  "arm": "x-route-straight-keys",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "completion": {
+    "at": "2026-11-04T14:54:03.246925+00:00",
+    "child_exit_code": 0,
+    "elapsed_seconds": 759.1002066740766,
+    "error_class": null,
+    "exit_code": 2,
+    "failed_arms": [
+      "x-route-straight-keys"
+    ],
+    "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+    "passed_arms": [],
+    "phase": "completed",
+    "status": "failed"
+  },
+  "files": [
+    {
+      "name": "submission.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/submission.json",
+      "bytes": 411,
+      "sha256": "ec23bcbebeadd0130aedfb300cdcbf94526498c9240b3bc73a5a088baa862f8b"
+    },
+    {
+      "name": "training/campaign-plan-047a5fdb8d0d579e.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-straight-keys/0.6b/s42/cosine-smoke/campaign-plan-047a5fdb8d0d579e.json",
+      "bytes": 1815,
+      "sha256": "be0332cacc8c1b30bcb4b3aee06d83b6c0b8c41eb253e55dc390c728bbcaa6c4"
+    },
+    {
+      "name": "training/checkpoint-4/checkpoint_complete.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-straight-keys/0.6b/s42/cosine-smoke/checkpoint-4/checkpoint_complete.json",
+      "bytes": 35,
+      "sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93"
+    },
+    {
+      "name": "training/checkpoint-4/config.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-straight-keys/0.6b/s42/cosine-smoke/checkpoint-4/config.json",
+      "bytes": 16785,
+      "sha256": "edf19cf739752859a717863a2178472a5a476a711e5cd74915fc296a0210b84d"
+    },
+    {
+      "name": "training/checkpoint-4/trainer_state.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-straight-keys/0.6b/s42/cosine-smoke/checkpoint-4/trainer_state.json",
+      "bytes": 6650,
+      "sha256": "8c07dd3f647db2f7166bd8543fa6d8a057400817ff3756355825dea71dacf55b"
+    },
+    {
+      "name": "training/precision-contract.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-route-straight-keys/0.6b/s42/cosine-smoke/precision-contract.json",
+      "bytes": 177,
+      "sha256": "1922839057e999a7acd2489f198866e383fe4e8c0315c5f8463b38f19304fdfe"
+    },
+    {
+      "name": "worker/completion.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/completion.json",
+      "bytes": 325,
+      "sha256": "946ff5d0dd59dd9ac8d6793fb5a02d378223b5d32b44e466b9a132e8756cd7df"
+    },
+    {
+      "name": "worker/hardware.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/hardware.json",
+      "bytes": 744,
+      "sha256": "206f50156c04d0fc7ece0c8dd41671c37f0b2948476296a1c1dfdc17bccf94b7"
+    },
+    {
+      "name": "worker/models-cache.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/models-cache.json",
+      "bytes": 544,
+      "sha256": "479b69fa61df323b91388d90946b926e14a7da4e88ae79a2bfe2f6a0460fd781"
+    },
+    {
+      "name": "worker/phases.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/phases.jsonl",
+      "bytes": 965,
+      "sha256": "18cb9625b510cb03fd08f85f8aaca39b09803677b00afcec86f6b5138e91950f"
+    },
+    {
+      "name": "worker/shared-input-verification.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/shared-input-verification.json",
+      "bytes": 724,
+      "sha256": "90d97fadd66a21af31ac05a00510e407e51ccf82fa9346a3872367b810464ee0"
+    },
+    {
+      "name": "worker/smoke-gate.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/smoke-gate.json",
+      "bytes": 446,
+      "sha256": "65dcacc0bc66756dbff1b9ade9a10123812d8ac567b572bda13a7d66fe008954"
+    },
+    {
+      "name": "worker/start.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/start.json",
+      "bytes": 265,
+      "sha256": "8ed168065f83f564efbc1df1731f843967550022a27974169721558f623f3b8e"
+    },
+    {
+      "name": "worker/train-x-route-straight-keys-startup.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/train-x-route-straight-keys-startup.jsonl",
+      "bytes": 308,
+      "sha256": "4a88c098977d62af59939c87065067fe212f7b8ed82fbfe180c637f449d91957"
+    },
+    {
+      "name": "worker/worker-preflight.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "180d42140596114a33975b9ef5702af7898223426a2b7582fcaddfa5eda126f8"
+    },
+    {
+      "name": "worker/x-route-straight-keys-failure.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-a01/jobs/smoke-x-route-straight-keys-m01/worker/x-route-straight-keys-failure.json",
+      "bytes": 164,
+      "sha256": "5fe65a0a5d580ae9f1ec47372f5b3cbb92d088e7ccae6ac3187a30bc235fb5d0"
+    }
+  ],
+  "transport_sha256": "471bea4a7b6b84911d0b6df795d10b8a856d6069058b27f5a46e091849794450",
+  "status": "full-bytes-and-sha-verified"
+}

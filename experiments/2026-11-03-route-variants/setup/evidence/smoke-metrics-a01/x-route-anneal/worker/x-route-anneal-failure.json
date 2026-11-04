@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-04T14:54:00.202033+00:00",
+  "error_class": "AssertionError",
+  "phase": "train-x-route-anneal",
+  "rule": "validation",
+  "values": {}
+}
