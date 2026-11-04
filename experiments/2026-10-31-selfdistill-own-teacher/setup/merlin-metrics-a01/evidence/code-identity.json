@@ -1,0 +1,23 @@
+{
+  "pr": 89,
+  "experiment": "2026-10-31-selfdistill-own-teacher",
+  "scientific_base": "8eed62e5a59cff2981d6d1a2125961521b8ce322",
+  "status_parent": "e0c01384f1b7c0aab23b13bf20f4affef3480edb",
+  "code_head": "e044761943e8bc92b081e09553004f950028c10f",
+  "branch": "exp/sma-59-2026-10-31-selfdistill-own-teacher",
+  "approval_comment": "https://github.com/leo1oel/small-vlm/pull/89#issuecomment-6628406463",
+  "approval_id": 6628406463,
+  "approval_body_sha256": "36c2792b9a91e4d93e5b8389101953508fe4f7070699ae4073c4e8ea5557dba2",
+  "hook_patch_sha256": "d41a1999517cff14afb27285e761fd69e7c6c60d2d544985aab02b3aa52f8476",
+  "runtime_sources": {
+    "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+    "devtools/public_training_metrics.py": "83b02388d08db74e54900f08663c002f51c37db8ec71c4ae4e5112e706b047e1",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "bundle_sha256": "51d72e4d9b4ab86179fe38cf93faab25bbeaf235b70338e1c10479ea971c95a2",
+  "bundle_bytes": 990261,
+  "core_scope": [
+    "devtools/train_campaign.py",
+    "devtools/public_training_metrics.py"
+  ]
+}

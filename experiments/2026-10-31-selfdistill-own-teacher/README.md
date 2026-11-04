@@ -23,7 +23,7 @@ output_root: $VLM_RUNS_ROOT/2026-10-31-selfdistill-own-teacher
 gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 3 GPU-h) and 3 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "46c52a01499a76a8", "arm": "n-selfdistill-own", "kind": "smoke", "state": "FAILED"}
+  - {"id": "3ad2acacf197a679", "arm": "n-selfdistill-own", "kind": "smoke", "state": "PENDING"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -31,11 +31,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
-  answer: "No scientific result; the smoke observer stopped before a full-precision step-1 anchor was recorded."
-  meaning: "Technical failure in the runner log reader; model finiteness and anchor agreement remain unassessed."
-  needs_decision: "Approve the proposed full-precision metric export and fresh prescribed smokes, or provide an approved observation-only alternative? Recommend the full-precision protocol; keep all anchor tolerances unchanged."
-  progress: "1/1 smoke jobs failed in the public metric reader; no validated checkpoint-4 or smoke evaluations; no formal run submitted."
-  eta: "Pending the logging/retry decision and a successful prescribed smoke."
+  answer: "No scientific result yet; observation-only recovery approved and fresh prescribed smokes submitted."
+  meaning: "The prior logging failure was technical; every formal arm still needs its own smoke, anchor and evaluation gates."
+  needs_decision:
+  progress: "The fresh four-H100 smoke submitted at the approved metrics code; formal runs release independently after their own gates."
+  eta: Pending actual worker preparation, four-step smokes and prescribed evaluations.
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -248,3 +248,19 @@ All 1 submitted smoke jobs reached their training phase after input and hardware
 The runner adapter is responsible for this technical failure. Its numeric-only parser rejected the pinned Transformers callbacks' four-significant-digit strings; the CPU fixtures missed that real callback representation. The [diagnosis](setup/evidence/smoke-observer-failure-20261104/numeric-log-format-diagnosis.json) binds the runtime source SHA and shows why converting the strings back to floats cannot establish the 1e-4 relative anchors. Historical baseline rounding examples are explicitly not measurements of these new arms. No model divergence, grad spike, router collapse, or anchor disagreement has been demonstrated.
 
 The [review-only remedy](setup/public-metrics-proposal/README.md) includes an opt-in, rank-zero full-precision public export and a matching reader, with 12 passing CPU protocol fixtures and clean patch checks at all three approved commits. It is **not applied or deployed**. The hook would touch `devtools/train_campaign.py`, so under onboarding step 11 / AGENTS.md the runner requests approval of that code identity (or explicit approval of an observation-only adapter alternative) and fresh smoke attempts. All existing launch trees, configs, outputs, and checkpoints remain preserved; no core change, consumed-controller replay, new GPU retry, or formal submission was made.
+
+### 2026-11-04: owner-approved full-precision observation recovery
+
+[Firstmate's copy of the owner's approval](https://github.com/leo1oel/small-vlm/pull/89#issuecomment-6628406463) authorizes the exact proposed opt-in, rank-zero public-metric export and matching reader, and fresh prescribed smokes in parallel. Scientific base remains `8eed62e5a59cff2981d6d1a2125961521b8ce322`; the executable code identity is **`e044761943e8bc92b081e09553004f950028c10f`**, adding only `devtools/train_campaign.py`'s approved hook and `devtools/public_training_metrics.py` (patch SHA256 `d41a1999517cff14afb27285e761fd69e7c6c60d2d544985aab02b3aa52f8476`). The frozen launch checkout is `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr89-metrics-a01`; [code identity and source pins](setup/merlin-metrics-a01/evidence/code-identity.json) and [verified deployment](setup/merlin-metrics-a01/evidence/code-deployment.json).
+
+The fresh [metrics-a01 operational package](setup/merlin-metrics-a01/README.md) retains every original arm, seed 42, default throughput profile, batch, horizon, scientific parameter and anchor tolerance. Runtime/model caches and the full-SHA-verified shared corpus keep their original identities. Console width/color are operational presentation settings, to prevent Rich wrapping fixed startup facts across lines. The approved hook and reader were tested against the actual pinned Transformers callback and Rich 14.1.0 output, alongside existing safety, integrity and one-shot fixtures: **46 CPU tests passed**, no real scheduler calls in those tests.
+
+The owner explicitly replaces the experiment-wide completion barrier with per-arm release: submit a formal arm when its own completed smoke, anchor and evaluation gates pass. Text-KV still requires SEP's immutable step-1 row; routed arms still require the prescribed five-arm step-1 comparison and the X-dist step-1 comparator. These comparisons wait for the required public rows, not all other arms' completed evaluations. Failed arms are reported and held individually; there are no extra arms/seeds or automatic retries. The prior failures remain in the preceding Log and their original outputs are retained.
+
+Fresh one-shot smoke submissions (all seed 42 / 4 H100; previous failed job IDs are retained in the earlier Log):
+
+| Arm | Native job | Submitted UTC |
+| --- | --- | --- |
+| n-selfdistill-own | `3ad2acacf197a679` | 2026-11-04T14:37:36.744043+00:00 |
+
+No formal run was submitted by this smoke launch. The [native submission receipts](setup/merlin-metrics-a01/evidence/submissions.json) bind each config, manifest and code SHA.
