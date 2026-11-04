@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-04T17:14:24.323369+00:00",
+  "job_id": "913ce00d6032e68b",
+  "cli_exit_code": 0,
+  "config_sha256": "0c68402037016fa174d6874176146b12abc7ad794163f0501720e05ba08655de",
+  "manifest_sha256": "2474f6df0c975f0766ceda53f13c2b37d6c2649938cceb590c186c7855dc9433",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "train",
+  "arm": "x-route-straight-keys",
+  "gpus": 4,
+  "cpus": 32
+}

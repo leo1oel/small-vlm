@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-04T17:17:09.448591+00:00",
+  "pr": 94,
+  "arm": "x-route-anneal",
+  "job_id": "9897d4785e043999",
+  "worker_started": false,
+  "status": 3,
+  "arnold_trial_status": "queued",
+  "arnold_trial_id": "304254406"
+}

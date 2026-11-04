@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-04T17:16:18.528581+00:00",
+  "job_id": "9897d4785e043999",
+  "cli_exit_code": 0,
+  "config_sha256": "d87f59ee1d60c38f0490c4fb7ca0de3c47ced7b44d4a33bae5d85ea397276cb5",
+  "manifest_sha256": "3a2a6a3994f54caca9ee0174eacdc0ee1c4a6a29522b187f9ca513d48f37ccef",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "train",
+  "arm": "x-route-anneal",
+  "gpus": 4,
+  "cpus": 32
+}

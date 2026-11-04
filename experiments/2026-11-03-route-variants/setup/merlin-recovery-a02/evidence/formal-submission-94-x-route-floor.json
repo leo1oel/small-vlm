@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-04T17:13:38.389781+00:00",
+  "job_id": "7ea0d50738d48936",
+  "cli_exit_code": 0,
+  "config_sha256": "bf11be6a65a1f7c35e53cd0e705cb4e6db19ce5218857acf9e3e9e2229be0997",
+  "manifest_sha256": "f85e043e87c73faa5142ca22e52ef25b6f33795e6b0c5a8d3c0092665659a184",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "train",
+  "arm": "x-route-floor",
+  "gpus": 4,
+  "cpus": 32
+}

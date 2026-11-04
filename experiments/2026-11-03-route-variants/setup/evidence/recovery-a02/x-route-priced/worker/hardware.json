@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "host": "n124-254-074",
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "4204cc3a-1b82-3a3c-f44c-f31aea7a4b93",
+      "total_memory": 84942979072
+    }
+  ],
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0"
+}

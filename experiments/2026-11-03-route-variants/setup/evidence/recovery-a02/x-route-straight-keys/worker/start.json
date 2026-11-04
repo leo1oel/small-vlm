@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-04T16:51:47.111302+00:00",
+  "config_sha256": "2528ef4916f2f7c0273bca65f4203a44078a6d843d1613a819ef22f575e27d87",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "host": "n124-254-012",
+  "job_id": "287e17d9177cf19d",
+  "kind": "smoke-eval-recovery"
+}

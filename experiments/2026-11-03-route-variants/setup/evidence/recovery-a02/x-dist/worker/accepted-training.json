@@ -1,0 +1,27 @@
+{
+  "approval_id": 6635536429,
+  "arm": "x-dist",
+  "audit_sha256": "1876f871b677059dbe3d7d262b274c08dcee48274c2a3f23d41960b0ce6eeeb3",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-metrics-a01/x-dist/0.6b/s42/cosine-smoke/checkpoint-4",
+  "checkpoint_step": 4,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "live_guard_validated": false,
+  "original_receipts_unchanged": true,
+  "original_worker_status": "failed",
+  "status": "accepted-posthoc",
+  "step1": {
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 554.7095947265625,
+    "learning_rate": 0.0,
+    "loss": 6.887552261352539,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 27.973195552825928,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 196792398381056.0,
+    "train_runtime": 124.5666,
+    "train_tokens_per_second": 282.596
+  },
+  "world_size": 4
+}

@@ -1,0 +1,12 @@
+{
+  "arm": "x-route-straight",
+  "at": "2026-11-04T16:49:30.539615+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "6b6de38ff199c4796ef92158109ba61a82bdbb0121d2782d5d274c870262d584",
+  "cpus": 8,
+  "gpus": 1,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "job_id": "9dc52a87106cab43",
+  "kind": "smoke-eval-recovery",
+  "manifest_sha256": "74cb8793315044cb5709298b9f48a0b6ce821d144ae8e010d681e71205643a22"
+}

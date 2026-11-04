@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-04T17:17:12.003606+00:00",
+  "pr": 94,
+  "arm": "x-route-straight-keys",
+  "job_id": "913ce00d6032e68b",
+  "worker_started": false,
+  "status": 3,
+  "arnold_trial_status": "staging",
+  "arnold_trial_id": "304254372"
+}

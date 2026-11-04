@@ -1,0 +1,24 @@
+{
+  "status": "prepared-not-submitted",
+  "pr": 94,
+  "arm": "x-route-straight",
+  "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/configs/train-x-route-straight-r02.json",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/configs/train-x-route-straight-r02.json",
+      "sha256": "f6f901b6ab6df22404fed695e39208fb12fecc299b784272f13ecfe0d66a9e53",
+      "bytes": 8190
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/manifests/train-x-route-straight-r02.yaml",
+      "sha256": "50a8394ee5fc54f96919640f23893deecaa105d2642511eba2db68ed3e9042f9",
+      "bytes": 2168
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/gates/x-route-straight-r02.json",
+      "sha256": "23557b58580d42932783bc17f279dc175a6d4eae21f54dd83b21f12e1705a1d6",
+      "bytes": 36075
+    }
+  ]
+}

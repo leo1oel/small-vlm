@@ -1,0 +1,10 @@
+{"at": "2026-11-04T16:51:47.313423+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-04T16:53:21.792837+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:53:21.891575+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-04T16:56:34.208698+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:56:34.329654+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-04T16:56:35.395939+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:56:35.517133+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-04T16:56:41.697365+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T17:10:23.566981+00:00", "phase": "coco-x-route-straight-keys-single", "event": "start"}
+{"at": "2026-11-04T17:11:01.922322+00:00", "phase": "coco-x-route-straight-keys-single", "event": "exit", "exit_code": 0}

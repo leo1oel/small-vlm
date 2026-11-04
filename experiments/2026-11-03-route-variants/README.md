@@ -23,12 +23,17 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-route-variants
 gpu_budget: 5 jobs x 4 GPUs x 6.3-8.3 h, about 150 GPU-h for training (one seed), plus the smoke (about 3 GPU-h), tier-A evaluation (about 10 GPU-h), skip-cost probes (about 2 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "710b1a3964b0964e", "arm": "x-dist", "kind": "eval", "state": "PENDING"}
-  - {"id": "a18d82409676c3b0", "arm": "x-route-anneal", "kind": "eval", "state": "PENDING"}
-  - {"id": "331c5b3ff2d0951a", "arm": "x-route-floor", "kind": "eval", "state": "PENDING"}
-  - {"id": "9ef7faa2a5f33dc0", "arm": "x-route-priced", "kind": "eval", "state": "PENDING"}
-  - {"id": "287e17d9177cf19d", "arm": "x-route-straight-keys", "kind": "eval", "state": "PENDING"}
-  - {"id": "9dc52a87106cab43", "arm": "x-route-straight", "kind": "eval", "state": "PENDING"}
+  - {"id": "710b1a3964b0964e", "arm": "x-dist", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "a18d82409676c3b0", "arm": "x-route-anneal", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "331c5b3ff2d0951a", "arm": "x-route-floor", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "9ef7faa2a5f33dc0", "arm": "x-route-priced", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "287e17d9177cf19d", "arm": "x-route-straight-keys", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "9dc52a87106cab43", "arm": "x-route-straight", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "9897d4785e043999", "arm": "x-route-anneal", "kind": "train", "state": "PENDING"}
+  - {"id": "7ea0d50738d48936", "arm": "x-route-floor", "kind": "train", "state": "PENDING"}
+  - {"id": "8fb3a65cf01e1625", "arm": "x-route-priced", "kind": "train", "state": "PENDING"}
+  - {"id": "913ce00d6032e68b", "arm": "x-route-straight-keys", "kind": "train", "state": "PENDING"}
+  - {"id": "799142d179d5bbe2", "arm": "x-route-straight", "kind": "train", "state": "PENDING"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -37,11 +42,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "The owner accepted the labelled four-step checkpoint audit. Missing evaluations/probes are being recovered after a diagnosed native resource rejection; no formal result yet."
-  meaning: "The retained training evidence passes the unchanged checks. Each formal arm releases after its own remaining evaluation gates, using the approved public metrics and display-only fix."
+  answer: "5/5 arms passed the owner-approved recovery gates and have native formal submissions; no formal result yet."
+  meaning: "The labelled post-hoc training audit and newly completed prescribed evaluations satisfy the release gates. Scientific conclusions await full training and evaluation."
   needs_decision:
-  progress: "6 replacement single-H100 evaluation/probe jobs submitted after correcting the native resource ratio; no smoke training repeated and no formal job submitted yet."
-  eta: "Pending actual evaluation completion and per-arm release."
+  progress: "5/5 formal arms submitted on 4 H100 each, seed 42, after their own gates. TQDM_DISABLE=1 and the approved full-precision hook/reader are enabled; smoke training was not repeated."
+  eta: "Pending actual formal-worker throughput; submission is not evidence of optimizer progress."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -442,3 +447,19 @@ Replacement native jobs (one-shot submissions, seed/settings unchanged):
 | x-route-straight | `9dc52a87106cab43` | 2026-11-04T16:49:30.539615+00:00 |
 
 [Replacement receipts](setup/merlin-recovery-a02/evidence/evaluation-submissions.json). The first corrected allocation, SMA-59, produced its worker start receipt at 16:46:14 UTC, establishing that the corrected shape reaches the worker. Every formal release still requires its own completed prescribed evaluations and original anchor/probe gates.
+
+### 2026-11-05 SGT: per-arm recovery gates passed; formal training released
+
+<!-- seed-formal-release-pr94-count5 -->
+
+The owner-approved labelled checkpoint-4 audit is accepted together with the completed missing-only evaluation receipts. The executable head remains `1e20ab67c581d1ef1b8d8abe9deef7ed971559e1`; original arms, seed 42, default throughput, 22,667-step horizon, 4 GPU x GA2 x 8,000-token batch, LR and tolerances are unchanged. `TQDM_DISABLE=1` and the approved hook/reader are enabled before the training child starts. The actual-worker synthetic callback/reader fixture must pass before any optimizer step; the original failed smoke receipts are preserved.
+
+| Arm | Native formal job | Submitted UTC | Gate / public evaluation evidence |
+| --- | --- | --- | --- |
+| x-route-anneal | `9897d4785e043999` | 2026-11-04T17:16:18.528581+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-anneal-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-anneal/worker/completion.json) |
+| x-route-floor | `7ea0d50738d48936` | 2026-11-04T17:13:38.389781+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-floor-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-floor/worker/completion.json) |
+| x-route-priced | `8fb3a65cf01e1625` | 2026-11-04T17:15:42.077473+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-priced-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-priced/worker/completion.json) |
+| x-route-straight-keys | `913ce00d6032e68b` | 2026-11-04T17:14:24.323369+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-straight-keys-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-straight-keys/worker/completion.json) |
+| x-route-straight | `799142d179d5bbe2` | 2026-11-04T17:14:01.574030+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-straight-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-straight/worker/completion.json) |
+
+[Formal native/config receipts](setup/merlin-recovery-a02/evidence/formal-submissions.json). Each arm was submitted only after its own gate passed, without waiting for unrelated arms. Submission does not establish training progress or scientific acceptance. The worker preserves the finite/gradient/router guards and stops the affected arm on a violation; no extra arm, seed or smoke-training replay is included.

@@ -1,0 +1,12 @@
+{"at": "2026-11-04T16:50:51.102433+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-04T16:52:24.621035+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:52:25.248205+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-04T16:55:44.269292+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:55:44.382886+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-04T16:55:45.734770+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:55:45.795521+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-04T16:55:51.506286+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T17:10:04.773633+00:00", "phase": "probe-x-dist", "event": "start"}
+{"at": "2026-11-04T17:11:06.083527+00:00", "phase": "probe-x-dist", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T17:11:06.187423+00:00", "phase": "probe-anchor", "event": "start"}
+{"at": "2026-11-04T17:11:07.174075+00:00", "phase": "probe-anchor", "event": "exit", "exit_code": 0}

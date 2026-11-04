@@ -1,0 +1,128 @@
+{
+  "pr": 94,
+  "arm": "x-route-priced",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "completion": {
+    "at": "2026-11-04T17:12:29.309517+00:00",
+    "child_exit_code": 0,
+    "elapsed_seconds": 1169.1727930979105,
+    "error_class": null,
+    "exit_code": 0,
+    "failed_arms": [],
+    "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+    "passed_arms": [
+      "x-route-priced"
+    ],
+    "phase": "completed",
+    "status": "passed"
+  },
+  "files": [
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/submission.json",
+      "bytes": 417,
+      "sha256": "94c6264fb5cd1deabbe811bb827843d59e65d1726cdfb33f9ee6a549a574d151",
+      "name": "submission.json",
+      "stored": "submission.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/submit-invoked.json",
+      "bytes": 223,
+      "sha256": "cedb99b1705219635a5f2fe86091adef96af25422d070f4751e678596e522972",
+      "name": "submit-invoked.json",
+      "stored": "submit-invoked.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/start.json",
+      "bytes": 279,
+      "sha256": "7a20c2b19b9facae061a3e87905e914b8384b505fd6d7b94fdbffd37d5a9a315",
+      "name": "worker/start.json",
+      "stored": "worker/start.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/phases.jsonl",
+      "bytes": 1166,
+      "sha256": "e16ee6a3a8367ede1b217ad982f1178ecd867ed7ad1375f4e6de79351e3d6051",
+      "name": "worker/phases.jsonl",
+      "stored": "worker/phases.jsonl"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/completion.json",
+      "bytes": 319,
+      "sha256": "4e384141fda8f5a3fbfb6fedc4a5c851613ff907848ecf63f7bae3726c53e20e",
+      "name": "worker/completion.json",
+      "stored": "worker/completion.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/accepted-training.json",
+      "bytes": 1857,
+      "sha256": "bb9c9755e190fcdc8dba1b73f04727c1f75714479583bddd0aaefbfae106aa93",
+      "name": "worker/accepted-training.json",
+      "stored": "worker/accepted-training.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/checkpoint-cache.json",
+      "bytes": 4841,
+      "sha256": "793b2df04fd90fbb1948a9f32d697a04f82f732e0ef22786b46fb6134fc8a67b",
+      "name": "worker/checkpoint-cache.json",
+      "stored": "worker/checkpoint-cache.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/checkpoint-progress.jsonl",
+      "bytes": 2100,
+      "sha256": "e06642e98cb571c49338c2acdf9ef4934abc57c2fd945c25ae0b22be58019111",
+      "name": "worker/checkpoint-progress.jsonl",
+      "stored": "worker/checkpoint-progress.jsonl"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/models-cache.json",
+      "bytes": 545,
+      "sha256": "b1a454bc31bf4cecddc219ce603b648ca37982f85ea88c55d10bdcdfcaa97eb1",
+      "name": "worker/models-cache.json",
+      "stored": "worker/models-cache.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/shared-input-verification.json",
+      "bytes": 724,
+      "sha256": "8f410fc836e7ce0a46d9e941fc404984ed8cf950f85b350b8734fca595e64bde",
+      "name": "worker/shared-input-verification.json",
+      "stored": "worker/shared-input-verification.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/hardware.json",
+      "bytes": 270,
+      "sha256": "c119e742f2fffba31a110099454c3e9ca2516cf1c99c21816c6c462c4258b814",
+      "name": "worker/hardware.json",
+      "stored": "worker/hardware.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "08e4bec234d201940019f7ac7d5fcad276b97554b66ca20d772c7d595aa7a899",
+      "name": "worker/worker-preflight.json",
+      "stored": "worker/worker-preflight.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a02/jobs/eval-x-route-priced-r02/worker/evaluation-complete.json",
+      "bytes": 4352,
+      "sha256": "4de154dbf8259d3f47adfe1dde54a4a7541316bb16d10535b06d7d4ecfa0ea64",
+      "name": "worker/evaluation-complete.json",
+      "stored": "worker/evaluation-complete.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-eval-recovery-a02/eval/x-route-priced-single.json",
+      "bytes": 10849,
+      "sha256": "49018feb3da1b575d279e76c66ca7ab48e11d86925f37bb77543f8d7a7e50a6a",
+      "name": "outputs/eval/x-route-priced-single.json",
+      "stored": "outputs/eval/x-route-priced-single.json"
+    },
+    {
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-eval-recovery-a02/probe/x-route-priced.json",
+      "bytes": 5395,
+      "sha256": "d254536e5f2573378ccbc8abe2aa8e383073609a40c015f7f9bb6ab2006664bd",
+      "name": "outputs/probe/x-route-priced.json",
+      "stored": "outputs/probe/x-route-priced.json"
+    }
+  ],
+  "full_sha256_verified": true,
+  "private_logs_read": false
+}
