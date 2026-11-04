@@ -23,12 +23,12 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-route-variants
 gpu_budget: 5 jobs x 4 GPUs x 6.3-8.3 h, about 150 GPU-h for training (one seed), plus the smoke (about 3 GPU-h), tier-A evaluation (about 10 GPU-h), skip-cost probes (about 2 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "6fbc5e10d2081765", "arm": "x-dist", "kind": "smoke", "state": "FAILED"}
-  - {"id": "0babd86ea52feed8", "arm": "x-route-anneal", "kind": "smoke", "state": "FAILED"}
-  - {"id": "791863cea7226b86", "arm": "x-route-floor", "kind": "smoke", "state": "FAILED"}
-  - {"id": "a30f3a51eeddf4f2", "arm": "x-route-priced", "kind": "smoke", "state": "FAILED"}
-  - {"id": "30753c519f96a305", "arm": "x-route-straight", "kind": "smoke", "state": "FAILED"}
-  - {"id": "855b235c724dc12e", "arm": "x-route-straight-keys", "kind": "smoke", "state": "FAILED"}
+  - {"id": "0e965b4464ff2082", "arm": "x-dist", "kind": "smoke", "state": "PENDING"}
+  - {"id": "67ae6e9b5fabe7eb", "arm": "x-route-anneal", "kind": "smoke", "state": "PENDING"}
+  - {"id": "c96e88185e938ada", "arm": "x-route-floor", "kind": "smoke", "state": "PENDING"}
+  - {"id": "27e6dcf72fcc2761", "arm": "x-route-priced", "kind": "smoke", "state": "PENDING"}
+  - {"id": "047a5fdb8d0d579e", "arm": "x-route-straight-keys", "kind": "smoke", "state": "PENDING"}
+  - {"id": "a09d5337d30df298", "arm": "x-route-straight", "kind": "smoke", "state": "PENDING"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,11 +36,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "No scientific result; the smoke observer stopped before a full-precision step-1 anchor was recorded."
-  meaning: "Technical failure in the runner log reader; model finiteness and anchor agreement remain unassessed."
-  needs_decision: "Approve the proposed full-precision metric export and fresh prescribed smokes, or provide an approved observation-only alternative? Recommend the full-precision protocol; keep all anchor tolerances unchanged."
-  progress: "6/6 smoke jobs failed in the public metric reader; no validated checkpoint-4 or smoke evaluations; no formal run submitted."
-  eta: "Pending the logging/retry decision and a successful prescribed smoke."
+  answer: "No scientific result yet; observation-only recovery approved and fresh prescribed smokes submitted."
+  meaning: "The prior logging failure was technical; every formal arm still needs its own smoke, anchor and evaluation gates."
+  needs_decision:
+  progress: "6 fresh four-H100 smoke jobs submitted in parallel at the approved metrics code; formal runs release independently after their own gates."
+  eta: Pending actual worker preparation, four-step smokes and prescribed evaluations.
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -365,3 +365,24 @@ All 6 submitted smoke jobs reached their training phase after input and hardware
 The runner adapter is responsible for this technical failure. Its numeric-only parser rejected the pinned Transformers callbacks' four-significant-digit strings; the CPU fixtures missed that real callback representation. The [diagnosis](setup/evidence/smoke-observer-failure-20261104/numeric-log-format-diagnosis.json) binds the runtime source SHA and shows why converting the strings back to floats cannot establish the 1e-4 relative anchors. Historical baseline rounding examples are explicitly not measurements of these new arms. No model divergence, grad spike, router collapse, or anchor disagreement has been demonstrated.
 
 The [review-only remedy](setup/public-metrics-proposal/README.md) includes an opt-in, rank-zero full-precision public export and a matching reader, with 12 passing CPU protocol fixtures and clean patch checks at all three approved commits. It is **not applied or deployed**. The hook would touch `devtools/train_campaign.py`, so under onboarding step 11 / AGENTS.md the runner requests approval of that code identity (or explicit approval of an observation-only adapter alternative) and fresh smoke attempts. All existing launch trees, configs, outputs, and checkpoints remain preserved; no core change, consumed-controller replay, new GPU retry, or formal submission was made.
+
+### 2026-11-04: owner-approved full-precision observation recovery
+
+[Firstmate's copy of the owner's approval](https://github.com/leo1oel/small-vlm/pull/94#issuecomment-6628407391) authorizes the exact proposed opt-in, rank-zero public-metric export and matching reader, and fresh prescribed smokes in parallel. Scientific base remains `b40165213d4d29fd17d6196216a4e5ddcaff2192`; the executable code identity is **`1e20ab67c581d1ef1b8d8abe9deef7ed971559e1`**, adding only `devtools/train_campaign.py`'s approved hook and `devtools/public_training_metrics.py` (patch SHA256 `d41a1999517cff14afb27285e761fd69e7c6c60d2d544985aab02b3aa52f8476`). The frozen launch checkout is `/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr94-metrics-a01`; [code identity and source pins](setup/merlin-metrics-a01/evidence/code-identity.json) and [verified deployment](setup/merlin-metrics-a01/evidence/code-deployment.json).
+
+The fresh [metrics-a01 operational package](setup/merlin-metrics-a01/README.md) retains every original arm, seed 42, default throughput profile, batch, horizon, scientific parameter and anchor tolerance. Runtime/model caches and the full-SHA-verified shared corpus keep their original identities. Console width/color are operational presentation settings, to prevent Rich wrapping fixed startup facts across lines. The approved hook and reader were tested against the actual pinned Transformers callback and Rich 14.1.0 output, alongside existing safety, integrity and one-shot fixtures: **46 CPU tests passed**, no real scheduler calls in those tests.
+
+The owner explicitly replaces the experiment-wide completion barrier with per-arm release: submit a formal arm when its own completed smoke, anchor and evaluation gates pass. Text-KV still requires SEP's immutable step-1 row; routed arms still require the prescribed five-arm step-1 comparison and the X-dist step-1 comparator. These comparisons wait for the required public rows, not all other arms' completed evaluations. Failed arms are reported and held individually; there are no extra arms/seeds or automatic retries. The prior failures remain in the preceding Log and their original outputs are retained.
+
+Fresh one-shot smoke submissions (all seed 42 / 4 H100; previous failed job IDs are retained in the earlier Log):
+
+| Arm | Native job | Submitted UTC |
+| --- | --- | --- |
+| x-dist | `0e965b4464ff2082` | 2026-11-04T14:38:15.182545+00:00 |
+| x-route-anneal | `67ae6e9b5fabe7eb` | 2026-11-04T14:38:20.439683+00:00 |
+| x-route-floor | `c96e88185e938ada` | 2026-11-04T14:38:25.671297+00:00 |
+| x-route-priced | `27e6dcf72fcc2761` | 2026-11-04T14:38:30.861336+00:00 |
+| x-route-straight-keys | `047a5fdb8d0d579e` | 2026-11-04T14:38:35.913791+00:00 |
+| x-route-straight | `a09d5337d30df298` | 2026-11-04T14:38:41.460522+00:00 |
+
+No formal run was submitted by this smoke launch. The [native submission receipts](setup/merlin-metrics-a01/evidence/submissions.json) bind each config, manifest and code SHA.

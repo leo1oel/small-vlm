@@ -1,0 +1,140 @@
+[
+  {
+    "at": "2026-11-04T14:40:36.823477+00:00",
+    "pr": 94,
+    "arm": "x-dist",
+    "submission": {
+      "arm": "x-dist",
+      "at": "2026-11-04T14:38:15.182545+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "c5b0ca7b68a779a5f7ee4e4b560405f80d6503c857e7527fda84eda8b15cd8ee",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "job_id": "0e965b4464ff2082",
+      "kind": "smoke",
+      "manifest_sha256": "0f8520563d4d9f411268d550b78fce0489b9e2610f1200c8016a8c5d8e9e8ffe"
+    },
+    "public": {},
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "staging",
+      "arnold_trial_id": "304250943"
+    }
+  },
+  {
+    "at": "2026-11-04T14:40:39.282193+00:00",
+    "pr": 94,
+    "arm": "x-route-anneal",
+    "submission": {
+      "arm": "x-route-anneal",
+      "at": "2026-11-04T14:38:20.439683+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "65178a3c092211c25714165849448034019b0a1c694917716028138c38edaa84",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "job_id": "67ae6e9b5fabe7eb",
+      "kind": "smoke",
+      "manifest_sha256": "ceddd3003efc4dc8e5e0b6a8041cfb9d4ded65138d7a668f31a3114c63a98c9f"
+    },
+    "public": {},
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304250944"
+    }
+  },
+  {
+    "at": "2026-11-04T14:40:42.120574+00:00",
+    "pr": 94,
+    "arm": "x-route-floor",
+    "submission": {
+      "arm": "x-route-floor",
+      "at": "2026-11-04T14:38:25.671297+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "99d409c37ef5e6d1ce6cc39e08033e96b2c718556791302aa6a2151f31c9cb2e",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "job_id": "c96e88185e938ada",
+      "kind": "smoke",
+      "manifest_sha256": "6c88b79ff37c3f060bae0065b5f25f8ed5bee21337667afb4b1ded9e316e0e1e"
+    },
+    "public": {},
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304250945"
+    }
+  },
+  {
+    "at": "2026-11-04T14:40:44.458875+00:00",
+    "pr": 94,
+    "arm": "x-route-priced",
+    "submission": {
+      "arm": "x-route-priced",
+      "at": "2026-11-04T14:38:30.861336+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "7d2a1b5f20d635b9fcbc7836fa29549f0b2785f47db71ff6e12c470779e11045",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "job_id": "27e6dcf72fcc2761",
+      "kind": "smoke",
+      "manifest_sha256": "69c61b924ef58f3a1db93c70d19770390e5a750bba0b728e99ada7caa6ed8b30"
+    },
+    "public": {},
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304250946"
+    }
+  },
+  {
+    "at": "2026-11-04T14:40:47.082536+00:00",
+    "pr": 94,
+    "arm": "x-route-straight-keys",
+    "submission": {
+      "arm": "x-route-straight-keys",
+      "at": "2026-11-04T14:38:35.913791+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "f11b3c563bf2739478ead1d99f0b1dbcdb516e3dd0c83eb624edc118a16a46ed",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "job_id": "047a5fdb8d0d579e",
+      "kind": "smoke",
+      "manifest_sha256": "b550111c53d59da98cc332898e1127fc50023dc526244e80ef7cb70ebabd5a5d"
+    },
+    "public": {},
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "staging",
+      "arnold_trial_id": "304250949"
+    }
+  },
+  {
+    "at": "2026-11-04T14:40:49.579502+00:00",
+    "pr": 94,
+    "arm": "x-route-straight",
+    "submission": {
+      "arm": "x-route-straight",
+      "at": "2026-11-04T14:38:41.460522+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "3f769e811facfba8d4bc010be81f1d293014439791e5f4226ef5ead97232c37b",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "job_id": "a09d5337d30df298",
+      "kind": "smoke",
+      "manifest_sha256": "f7028d23629f62c2e1081ab452f51e508d61ae32186b305bc9c65da38bc54fc5"
+    },
+    "public": {},
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304250951"
+    }
+  }
+]

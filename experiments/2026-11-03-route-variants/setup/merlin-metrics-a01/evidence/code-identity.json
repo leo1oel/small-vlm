@@ -1,0 +1,23 @@
+{
+  "pr": 94,
+  "experiment": "2026-11-03-route-variants",
+  "scientific_base": "b40165213d4d29fd17d6196216a4e5ddcaff2192",
+  "status_parent": "b46b9962d1afff9644d3ab5daf67cbca5230a652",
+  "code_head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "branch": "exp/sma-61-2026-11-03-route-variants",
+  "approval_comment": "https://github.com/leo1oel/small-vlm/pull/94#issuecomment-6628407391",
+  "approval_id": 6628407391,
+  "approval_body_sha256": "36c2792b9a91e4d93e5b8389101953508fe4f7070699ae4073c4e8ea5557dba2",
+  "hook_patch_sha256": "d41a1999517cff14afb27285e761fd69e7c6c60d2d544985aab02b3aa52f8476",
+  "runtime_sources": {
+    "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+    "devtools/public_training_metrics.py": "83b02388d08db74e54900f08663c002f51c37db8ec71c4ae4e5112e706b047e1",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "bundle_sha256": "93519fa6a1ac96f252596b1b4679d89ccd38b355a5f0c796c4b6e77d422f8a1f",
+  "bundle_bytes": 1010859,
+  "core_scope": [
+    "devtools/train_campaign.py",
+    "devtools/public_training_metrics.py"
+  ]
+}
