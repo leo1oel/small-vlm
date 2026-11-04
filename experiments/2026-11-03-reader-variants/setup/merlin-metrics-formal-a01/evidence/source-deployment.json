@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-04T14:49:23.048987+00:00",
+  "status": "passed",
+  "payload_sha256": "e2c6768dee70b30dfd46004e54788537e0cc333083637ba3c8e6087384afa4e5",
+  "files": 60,
+  "packages": [
+    {
+      "package": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/metrics-formal-a01",
+      "configs": []
+    },
+    {
+      "package": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-formal-a01",
+      "configs": []
+    },
+    {
+      "package": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/metrics-formal-a01",
+      "configs": []
+    }
+  ],
+  "no_job_submission": true
+}

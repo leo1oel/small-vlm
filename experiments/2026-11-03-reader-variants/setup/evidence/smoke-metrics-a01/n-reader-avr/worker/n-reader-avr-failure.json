@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-04T14:52:43.097412+00:00",
+  "error_class": "AssertionError",
+  "phase": "train-n-reader-avr",
+  "rule": "validation",
+  "values": {}
+}

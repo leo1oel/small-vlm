@@ -1,0 +1,12 @@
+{
+  "arm": "n-reader-text-kv",
+  "at": "2026-11-04T14:38:08.774830+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "c3f23e7f550628d4912171ea80dde1b4fd0b34c7bf7bdea355d25fc77f52e588",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "job_id": "86c784c908ed3078",
+  "kind": "smoke",
+  "manifest_sha256": "d0d568febe4601e85b60280aab6a80b2edc62a491ded70e0f8c118c44247a6f7"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "reproduced",
+  "pinned_trainer_callback_sha256": "a9703b60f3d585627054ed976eca3dbea69fddcfd4eb01b1cc19bff67bccf00a",
+  "tqdm_version": "4.67.1",
+  "merged_stdout_stderr": true,
+  "line_delimiter": "LF",
+  "expected_records": 4,
+  "existing_reader_records": 0,
+  "protocol_occurrences": 4,
+  "protocol_at_line_start": 0,
+  "prefix_normalized_records": 4,
+  "exact_numeric_identity": true,
+  "leading_text_lengths": [
+    52,
+    52,
+    52,
+    52
+  ],
+  "private_log_reads": 0,
+  "gpu_jobs": 0,
+  "real_training_or_model_imports": 0,
+  "interpretation": "Pinned ProgressCallback redraws a carriage-return progress bar before the hook prints; LF-only splitting presents a non-prefix physical line. This reproduces a sufficient mechanism for observed missing records without reading actual private logs; actual stream prefix remains uninspected."
+}

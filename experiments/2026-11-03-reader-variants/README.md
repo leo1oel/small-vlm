@@ -23,12 +23,12 @@ output_root: $VLM_RUNS_ROOT/2026-11-03-reader-variants
 gpu_budget: 6 jobs x 4 GPUs x about 3.7-4.8 h, about 102 GPU-h for training (one seed per arm), plus smoke (about 2 GPU-h), tier-A evaluation (about 12 GPU-h) and 18 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "7185d9c3a1939442", "arm": "n-reader-avr", "kind": "smoke", "state": "PENDING"}
-  - {"id": "669f042b931a84f3", "arm": "n-reader-gains", "kind": "smoke", "state": "PENDING"}
-  - {"id": "8215f46b8ca9b362", "arm": "n-reader-kv-copy", "kind": "smoke", "state": "PENDING"}
-  - {"id": "d4795885fa599d21", "arm": "n-reader", "kind": "smoke", "state": "PENDING"}
-  - {"id": "e5903f43433e9fec", "arm": "n-reader-sep", "kind": "smoke", "state": "PENDING"}
-  - {"id": "86c784c908ed3078", "arm": "n-reader-text-kv", "kind": "smoke", "state": "PENDING"}
+  - {"id": "7185d9c3a1939442", "arm": "n-reader-avr", "kind": "smoke", "state": "FAILED"}
+  - {"id": "669f042b931a84f3", "arm": "n-reader-gains", "kind": "smoke", "state": "FAILED"}
+  - {"id": "8215f46b8ca9b362", "arm": "n-reader-kv-copy", "kind": "smoke", "state": "FAILED"}
+  - {"id": "d4795885fa599d21", "arm": "n-reader", "kind": "smoke", "state": "FAILED"}
+  - {"id": "e5903f43433e9fec", "arm": "n-reader-sep", "kind": "smoke", "state": "FAILED"}
+  - {"id": "86c784c908ed3078", "arm": "n-reader-text-kv", "kind": "smoke", "state": "FAILED"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,11 +36,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "No scientific result yet; observation-only recovery approved and fresh prescribed smokes submitted."
-  meaning: "The prior logging failure was technical; every formal arm still needs its own smoke, anchor and evaluation gates."
-  needs_decision:
-  progress: "6 fresh four-H100 smoke jobs submitted in parallel at the approved metrics code; formal runs release independently after their own gates."
-  eta: Pending actual worker preparation, four-step smokes and prescribed evaluations.
+  answer: "No formal result. Four-step checkpoints are complete, but the live public-metric gate failed before smoke evaluation."
+  meaning: "Post-hoc checkpoint anchors, finite metrics and memory checks pass; this does not replace the missing live observation and evaluation gates."
+  needs_decision: "Choose recovery after the failed observation gate: recommended, accept the SHA-bound post-hoc four-step audit and complete only missing smoke evaluations, with the tested display-only log fix for future jobs; otherwise authorize fresh smokes. No formal arm released."
+  progress: "6/6 fresh smoke wrappers failed after child exit 0 and complete checkpoint-4; 0 live metric rows, 0 smoke evaluations and 0 formal submissions."
+  eta: Awaiting the recovery decision required by the owner's failed-gate stop instruction.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -382,3 +382,22 @@ Fresh one-shot smoke submissions (all seed 42 / 4 H100; previous failed job IDs 
 | n-reader-text-kv | `86c784c908ed3078` | 2026-11-04T14:38:08.774830+00:00 |
 
 No formal run was submitted by this smoke launch. The [native submission receipts](setup/merlin-metrics-a01/evidence/submissions.json) bind each config, manifest and code SHA.
+
+### 2026-11-04: checkpoint-4 completed; live observation gate failed
+
+The fresh metrics-a01 smoke workers are all terminal with wrapper exit 2 after their training children exited 0. Each saved a complete step-4/world-4 checkpoint, but the runner captured **zero** public full-precision metric rows and failed its `public metric stream incomplete` assertion. The prescribed smoke scores/captions/probes did not start. Formal submissions: **0**. [Full public evidence and post-hoc audit](setup/evidence/smoke-metrics-a01/summary.json). Terminal jobs are excluded from further native polling; allocation-release time is not inferred.
+
+| Arm | Native smoke | Step-1 loss (checkpoint) | Peak GiB | Worker terminal UTC |
+| --- | --- | ---: | ---: | --- |
+| n-reader | `d4795885fa599d21` | 11.716082572937 | 35.286431 | 2026-11-04T14:56:08.149778+00:00 |
+| n-reader-avr | `7185d9c3a1939442` | 11.716082572937 | 36.071616 | 2026-11-04T14:52:52.498328+00:00 |
+| n-reader-gains | `669f042b931a84f3` | 11.717031478882 | 33.229822 | 2026-11-04T14:54:18.224129+00:00 |
+| n-reader-kv-copy | `8215f46b8ca9b362` | 11.713272094727 | 37.946405 | 2026-11-04T14:54:32.129252+00:00 |
+| n-reader-sep | `e5903f43433e9fec` | 3.469667911530 | 33.439366 | 2026-11-04T14:56:09.565278+00:00 |
+| n-reader-text-kv | `86c784c908ed3078` | 3.469667911530 | 35.101006 | 2026-11-04T14:56:06.491372+00:00 |
+
+All checkpoint metrics are finite, all peak-memory checks are under 80 GiB, and the original startup/config/precision checks pass in the separately labelled post-hoc audit. The N-dist anchors pass their original tolerances; KVC is exact. SEP and text-KV both have step-1 loss 3.469667911529541 (relative error 0). These saved values do not establish a working live guard or completed smoke evaluation, so no smoke/formal gate is accepted.
+
+This is a runner observation defect. The initial CPU tests exercised PrinterCallback and Rich startup formatting but missed ProgressCallback with merged stdout/stderr and LF-only framing. [The pinned-callback CPU reproduction](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-reproduction.json) emits four full-precision records but the reader accepts zero; `TQDM_DISABLE=1` before Python starts gives [4/4 exact records through the unchanged reader](setup/evidence/smoke-metrics-a01/diagnosis/progress-framing-display-fix.json). The actual private stream remains unread, so its prefix is not asserted as directly observed. No divergence, non-finite loss, anchor mismatch or router collapse is evidenced by these four-step checkpoints.
+
+Following the owner's explicit failed-gate stop instruction, all affected arms are held. [Concrete recovery choice](setup/metric-framing-recovery/README.md): prefer accepting the SHA-bound post-hoc four-step audit and running only missing smoke evaluations/probes, then per-arm formal release with the display-only fix; otherwise authorize fresh smokes. The [prepared formal source package](setup/merlin-metrics-formal-a01/README.md) has zero configs/submissions and is protected by STOP. Its source checks passed before the smoke outcome, which did not grant permission to submit. The existing failed attempts, frozen code and checkpoint-4 outputs remain preserved; no hot edit, controller replay or new GPU retry occurred after these terminal outcomes.

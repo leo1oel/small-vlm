@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "tests": 22,
+  "scope": [
+    "per-arm-gates",
+    "public-evaluation-integrity",
+    "one-shot-native-submission"
+  ],
+  "real_native_submissions": false,
+  "files": {
+    "train_worker.py": "6cdd09f1ba5793d21d204c6538e5761a086bae415e3fb55224658b43d8835f73",
+    "train_submit.py": "7179238bb9f0a2ba525a7f45cb81a4a05973a1db6862891c3fe77b1d02c89c0a",
+    "smoke_gate.py": "85cf325faa33986cffffd4890638ac39852cf6f6b25a1d42dca499ecb026ea3c",
+    "eval_gate.py": "4444ae812d14d807cf7f708c2839ff9723a954f9c79a6ccf73a8b4a55d556795",
+    "metric_guard.py": "3e3a3166d145e1dc5ee86105fc481e932eb82cc8d348b8156bc9f767ffd78c5f",
+    "anchors.json": "8f3a7164da84ed5934e0d53ba45ef59f388fc3658685f9ed5d0191cde6a7e2df",
+    "approved_code.json": "dc84d70f8963396cb006f5434005d1260f11e8111dd3335f95c5cda85b7516dd",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "probe_anchor.py": "143ad4e9ad15ea7dd00fb3d65a7533410a3eacb2bf80532cf4ffaf63ed6ff041",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "all-inputs.json": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "test_smoke_gate.py": "9dea038e6673c82aba9f5bf4a96b014c577533cf4790ce1b8e97923966b03b4e",
+    "test_train_submit.py": "de473b4bcf65fa975e08f23091f92402eb8ac28c0e108874c695d503d2402ed0"
+  }
+}
