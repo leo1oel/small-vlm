@@ -2,7 +2,7 @@
 id: 2026-11-03-reader-variants
 title: Conditional image reader and five reader variants on the CE-only N-dist recipe at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-reader-rce)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,16 +13,22 @@ linear: SMA-60
 # Becomes exp/sma-12-2026-11-03-reader-variants when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-60-2026-11-03-reader-variants
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 970547bc7aa9cfbf8fbd30ad11456fc47d336790
 config: exp-campaign-n-reader, -n-reader-avr, -n-reader-sep, -n-reader-text-kv, -n-reader-kv-copy, -n-reader-gains (the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-11-03-reader-variants
 gpu_budget: 6 jobs x 4 GPUs x about 3.7-4.8 h, about 102 GPU-h for training (one seed per arm), plus smoke (about 2 GPU-h), tier-A evaluation (about 12 GPU-h) and 18 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {"id": "49ed104af94c8172", "arm": "n-reader", "kind": "smoke", "state": "PENDING"}
+  - {"id": "86c9b1f25375ed3e", "arm": "n-reader-avr", "kind": "smoke", "state": "PENDING"}
+  - {"id": "9eb969323bf134c0", "arm": "n-reader-gains", "kind": "smoke", "state": "PENDING"}
+  - {"id": "ef33eb59350eb5fb", "arm": "n-reader-kv-copy", "kind": "smoke", "state": "PENDING"}
+  - {"id": "4ff97e9874238fca", "arm": "n-reader-sep", "kind": "smoke", "state": "PENDING"}
+  - {"id": "e74ea475043dcba7", "arm": "n-reader-text-kv", "kind": "smoke", "state": "PENDING"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -30,11 +36,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer:
-  meaning:
+  answer: No scientific result yet; the four-step GPU smoke and anchor checks are pending.
+  meaning: Formal training remains gated on the prescribed smoke, reload and comparator checks.
   needs_decision:
-  progress:
-  eta:
+  progress: 6 independent four-H100 smoke jobs submitted in parallel; no formal training submitted.
+  eta: Pending scheduler placement and measured worker preparation time.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -328,3 +334,13 @@ Not yet run.
 - 2026-11-03: proposed by firstmate (svlm-reader-rce) as SMA-60 from the reader investigation's R-CE option, widened to six reader arms on the captain's instruction of 2026-11-03.
     A MIG debug smoke (414719) was queued and canceled unstarted: the MIG partition was fully allocated behind urgent-QoS jobs, and the owner's instruction of the same day moved the first GPU run to seed.
     Verification on Tillicum was CPU-only (see Verification before approval).
+
+- 2026-11-04 (runner seed): owner requested all approved arms in parallel without an additional GPU concurrency cap. Launched the prescribed four-step smoke jobs from the unchanged approved scientific commit `970547bc7aa9cfbf8fbd30ad11456fc47d336790`, default throughput, seed 42, 4 H100 per job, 4 GPU x GA2 x 8000 tokens and the full 22,667-step schedule. SMA-61 X-dist is its prescribed smoke anchor, not an additional formal arm. The unsubmitted sequential a01 package was superseded before any native submission.
+    - `n-reader`: native job `49ed104af94c8172`, submitted 2026-11-04T05:03:59.262635+00:00.
+    - `n-reader-avr`: native job `86c9b1f25375ed3e`, submitted 2026-11-04T05:04:15.390006+00:00.
+    - `n-reader-gains`: native job `9eb969323bf134c0`, submitted 2026-11-04T05:04:31.949702+00:00.
+    - `n-reader-kv-copy`: native job `ef33eb59350eb5fb`, submitted 2026-11-04T05:04:48.738306+00:00.
+    - `n-reader-sep`: native job `4ff97e9874238fca`, submitted 2026-11-04T05:05:05.252525+00:00.
+    - `n-reader-text-kv`: native job `e74ea475043dcba7`, submitted 2026-11-04T05:05:20.097674+00:00.
+    - [Frozen operational package](setup/merlin-a02-parallel/README.md), [submission receipts](setup/merlin-a02-parallel/evidence/submissions.json), and [deployment evidence](setup/merlin-a02-parallel/evidence/parallel-deployment.json). Runtime/model inputs stage locally under a single bounded worker lock; the corpus uses the previously fully SHA-verified shared copy with strict consumer identity checks. No corpus is copied on GPU allocations.
+    - Individual failures stop and are reported; independent arms may continue under the owner instruction. A failed shared comparator blocks its dependent comparisons. Local smoke passes alone do not authorize formal training: cross-job anchors and the prescribed score/probe checks remain required. No formal run or scientific result is claimed.
