@@ -2,7 +2,7 @@
 id: 2026-11-03-route-variants
 title: Routed X-dist with five soft-router variants at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-route-next2)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,16 +13,22 @@ linear: SMA-61
 # Becomes exp/sma-12-2026-11-03-route-variants when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-61-2026-11-03-route-variants
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: b40165213d4d29fd17d6196216a4e5ddcaff2192
 config: exp-campaign-x-route-<variant> (anneal, floor, straight, straight-keys, priced; the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit x-route-<variant> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint and devtools/image_router_probe.slurm
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-11-03-route-variants
 gpu_budget: 5 jobs x 4 GPUs x 6.3-8.3 h, about 150 GPU-h for training (one seed), plus the smoke (about 3 GPU-h), tier-A evaluation (about 10 GPU-h), skip-cost probes (about 2 GPU-h) and 15 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {"id": "6fbc5e10d2081765", "arm": "x-dist", "kind": "smoke", "state": "PENDING"}
+  - {"id": "0babd86ea52feed8", "arm": "x-route-anneal", "kind": "smoke", "state": "PENDING"}
+  - {"id": "791863cea7226b86", "arm": "x-route-floor", "kind": "smoke", "state": "PENDING"}
+  - {"id": "a30f3a51eeddf4f2", "arm": "x-route-priced", "kind": "smoke", "state": "PENDING"}
+  - {"id": "30753c519f96a305", "arm": "x-route-straight", "kind": "smoke", "state": "PENDING"}
+  - {"id": "855b235c724dc12e", "arm": "x-route-straight-keys", "kind": "smoke", "state": "PENDING"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -30,11 +36,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer:
-  meaning:
+  answer: No scientific result yet; the four-step GPU smoke and anchor checks are pending.
+  meaning: Formal training remains gated on the prescribed smoke, reload and comparator checks.
   needs_decision:
-  progress:
-  eta:
+  progress: 6 independent four-H100 smoke jobs submitted in parallel; no formal training submitted.
+  eta: Pending scheduler placement and measured worker preparation time.
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -330,3 +336,15 @@ Not yet run.
     the five configs pass load-time validation and invalid stacks are refused;
     the probe's pass-through router reproduces the plain reader, and its skip, skip-all and static-curve sums match hand-set router biases.
     The first GPU run of every arm is seed's smoke.
+
+- 2026-11-04 (runner seed): owner requested all approved arms in parallel without an additional GPU concurrency cap. Launched the prescribed four-step smoke jobs from the unchanged approved scientific commit `b40165213d4d29fd17d6196216a4e5ddcaff2192`, default throughput, seed 42, 4 H100 per job, 4 GPU x GA2 x 8000 tokens and the full 22,667-step schedule. SMA-61 X-dist is its prescribed smoke anchor, not an additional formal arm. The unsubmitted sequential a01 package was superseded before any native submission.
+    - `x-dist`: native job `6fbc5e10d2081765`, submitted 2026-11-04T05:12:44.843047+00:00.
+    - `x-route-anneal`: native job `0babd86ea52feed8`, submitted 2026-11-04T05:12:50.131872+00:00.
+    - `x-route-floor`: native job `791863cea7226b86`, submitted 2026-11-04T05:12:55.268709+00:00.
+    - `x-route-priced`: native job `a30f3a51eeddf4f2`, submitted 2026-11-04T05:12:59.870262+00:00.
+    - `x-route-straight`: native job `30753c519f96a305`, submitted 2026-11-04T05:13:05.028770+00:00.
+    - `x-route-straight-keys`: native job `855b235c724dc12e`, submitted 2026-11-04T05:13:10.173919+00:00.
+    - [Frozen operational package](setup/merlin-a03-parallel/README.md), [submission receipts](setup/merlin-a03-parallel/evidence/submissions.json), and [deployment evidence](setup/merlin-a03-parallel/evidence/pr94-a03-deployment.json). Runtime/model inputs stage locally under a single bounded worker lock; the corpus uses the previously fully SHA-verified shared copy with strict consumer identity checks. No corpus is copied on GPU allocations.
+    - Individual failures stop and are reported; independent arms may continue under the owner instruction. A failed shared comparator blocks its dependent comparisons. Local smoke passes alone do not authorize formal training: cross-job anchors and the prescribed score/probe checks remain required. No formal run or scientific result is claimed.
+
+- 2026-11-04 (pre-submission operations): the first full checkout deployment exceeded the local transport deadline and left a partial PR94 checkout. It was preserved. A fresh sparse checkout at the same approved commit passed source, lock and clean-tree checks. Two operational paths in the unsubmitted a03 configs were corrected before submission; full old/new SHA evidence is retained in [path correction](setup/merlin-a03-parallel/evidence/pr94-config-path-correction.json), and [fresh validation](setup/merlin-a03-parallel/evidence/preflight-parallel-94-a03.json) passed all six configs. No scientific source, setting, input identity or seed changed; neither superseded a01 nor a02 was submitted.

@@ -1,0 +1,44 @@
+{
+  "at": "2026-11-04T05:07:36.911631+00:00",
+  "status": "passed",
+  "payload_sha256": "ebb918b63d228a6c100112ab9cc067602f76f17d4fe8d01025350ff8dfb525b8",
+  "files": 36,
+  "packages": [
+    {
+      "package": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel",
+      "configs": [
+        {
+          "arm": "x-dist",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/configs/smoke-x-dist-a03.json",
+          "config_sha256": "c23b7bfa78235aba47f1ebbc9e872a2a3b843dc27493a8df1db822afb0b41f16"
+        },
+        {
+          "arm": "x-route-anneal",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/configs/smoke-x-route-anneal-a03.json",
+          "config_sha256": "e0f2590a140466f1bef92e6f8702bf8f40a63d8738ba35d8ef9dad4bd930206e"
+        },
+        {
+          "arm": "x-route-floor",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/configs/smoke-x-route-floor-a03.json",
+          "config_sha256": "14ac257fdc861d40fc1fd1d2cd3708c8fbb524025166ea928bc0bae8d0da18ec"
+        },
+        {
+          "arm": "x-route-priced",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/configs/smoke-x-route-priced-a03.json",
+          "config_sha256": "14a8eb66a72995658c9aac2d13a3268ccfe69f1c48ae1c2cb03e5112112077d8"
+        },
+        {
+          "arm": "x-route-straight",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/configs/smoke-x-route-straight-a03.json",
+          "config_sha256": "7e624b2ab4c93e62c98f09bbe3315301e21c7925711cfc9483e5d3dcc9153208"
+        },
+        {
+          "arm": "x-route-straight-keys",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/configs/smoke-x-route-straight-keys-a03.json",
+          "config_sha256": "8f8658f823adfc91d61e79b56a7379c79976121196fa24657c3e72eecfcf27bc"
+        }
+      ]
+    }
+  ],
+  "no_job_submission": true
+}

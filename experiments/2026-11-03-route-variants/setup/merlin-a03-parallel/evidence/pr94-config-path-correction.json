@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-04T05:11:28.646202+00:00",
+  "status": "passed",
+  "correction": "repo and prior stage_completion only; no scientific config or source change",
+  "no_control_exists": true,
+  "configs": [
+    {
+      "name": "smoke-x-dist-a03.json",
+      "old_sha256": "c23b7bfa78235aba47f1ebbc9e872a2a3b843dc27493a8df1db822afb0b41f16",
+      "new_sha256": "ef19385f8f678d90b3384ab45728a4f01e0f7e00e0ccf928b32a056d800e7926"
+    },
+    {
+      "name": "smoke-x-route-anneal-a03.json",
+      "old_sha256": "e0f2590a140466f1bef92e6f8702bf8f40a63d8738ba35d8ef9dad4bd930206e",
+      "new_sha256": "8f8a84dad3caaf7aea4e286882b57ffb822774d15332e028f7453b6df7faf225"
+    },
+    {
+      "name": "smoke-x-route-floor-a03.json",
+      "old_sha256": "14ac257fdc861d40fc1fd1d2cd3708c8fbb524025166ea928bc0bae8d0da18ec",
+      "new_sha256": "84c39be55f888a73ac809cddb6120120ec187b3d0b9e74871254441cec3e9a6d"
+    },
+    {
+      "name": "smoke-x-route-priced-a03.json",
+      "old_sha256": "14a8eb66a72995658c9aac2d13a3268ccfe69f1c48ae1c2cb03e5112112077d8",
+      "new_sha256": "30721707738d0b6496040db64bcc73d6a0241ffc69c394338b651139efae2744"
+    },
+    {
+      "name": "smoke-x-route-straight-a03.json",
+      "old_sha256": "7e624b2ab4c93e62c98f09bbe3315301e21c7925711cfc9483e5d3dcc9153208",
+      "new_sha256": "94fc71972915feb134ca7ceffb8fb85b7930c019e96f4f336533b6e50f30b8de"
+    },
+    {
+      "name": "smoke-x-route-straight-keys-a03.json",
+      "old_sha256": "8f8658f823adfc91d61e79b56a7379c79976121196fa24657c3e72eecfcf27bc",
+      "new_sha256": "781232098a5907b668ff598f9eb80336bddedc35a9b3b870ef939d15c067fa07"
+    }
+  ]
+}
