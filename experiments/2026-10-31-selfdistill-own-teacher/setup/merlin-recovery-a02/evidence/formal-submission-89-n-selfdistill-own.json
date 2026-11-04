@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-04T17:04:59.595798+00:00",
+  "job_id": "982171257eeed557",
+  "cli_exit_code": 0,
+  "config_sha256": "2ebbccf02c6e62a3a3c1690b59cd02a24c33849ba2e0813fd83bd050c996b3d4",
+  "manifest_sha256": "6f0266cb83af46508124310920c2b76694b765aeac738b095ba0010915eb109d",
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "train",
+  "arm": "n-selfdistill-own",
+  "gpus": 4,
+  "cpus": 32
+}

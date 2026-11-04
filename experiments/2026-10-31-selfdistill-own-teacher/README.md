@@ -23,7 +23,8 @@ output_root: $VLM_RUNS_ROOT/2026-10-31-selfdistill-own-teacher
 gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 3 GPU-h) and 3 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "de130c2b8fffb2e8", "arm": "n-selfdistill-own", "kind": "eval", "state": "RUNNING"}
+  - {"id": "de130c2b8fffb2e8", "arm": "n-selfdistill-own", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "982171257eeed557", "arm": "n-selfdistill-own", "kind": "train", "state": "PENDING"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -32,11 +33,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
-  answer: "The owner accepted the labelled four-step checkpoint audit. Missing evaluations/probes are being recovered after a diagnosed native resource rejection; no formal result yet."
-  meaning: "The retained training evidence passes the unchanged checks. Each formal arm releases after its own remaining evaluation gates, using the approved public metrics and display-only fix."
+  answer: "1/1 arms passed the owner-approved recovery gates and have native formal submissions; no formal result yet."
+  meaning: "The labelled post-hoc training audit and newly completed prescribed evaluations satisfy the release gates. Scientific conclusions await full training and evaluation."
   needs_decision:
-  progress: "1 replacement single-H100 evaluation/probe jobs submitted after correcting the native resource ratio; no smoke training repeated and no formal job submitted yet."
-  eta: "Pending actual evaluation completion and per-arm release."
+  progress: "1/1 formal arms submitted on 4 H100 each, seed 42, after their own gates. TQDM_DISABLE=1 and the approved full-precision hook/reader are enabled; smoke training was not repeated."
+  eta: "Pending actual formal-worker throughput; submission is not evidence of optimizer progress."
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -305,3 +306,15 @@ Replacement native jobs (one-shot submissions, seed/settings unchanged):
 | n-selfdistill-own | `de130c2b8fffb2e8` | 2026-11-04T16:43:41.915610+00:00 |
 
 [Replacement receipts](setup/merlin-recovery-a02/evidence/evaluation-submissions.json). The first corrected allocation, SMA-59, produced its worker start receipt at 16:46:14 UTC, establishing that the corrected shape reaches the worker. Every formal release still requires its own completed prescribed evaluations and original anchor/probe gates.
+
+### 2026-11-05 SGT: per-arm recovery gates passed; formal training released
+
+<!-- seed-formal-release-pr89-count1 -->
+
+The owner-approved labelled checkpoint-4 audit is accepted together with the completed missing-only evaluation receipts. The executable head remains `e044761943e8bc92b081e09553004f950028c10f`; original arms, seed 42, default throughput, 22,667-step horizon, 4 GPU x GA2 x 8,000-token batch, LR and tolerances are unchanged. `TQDM_DISABLE=1` and the approved hook/reader are enabled before the training child starts. The actual-worker synthetic callback/reader fixture must pass before any optimizer step; the original failed smoke receipts are preserved.
+
+| Arm | Native formal job | Submitted UTC | Gate / public evaluation evidence |
+| --- | --- | --- | --- |
+| n-selfdistill-own | `982171257eeed557` | 2026-11-04T17:04:59.595798+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-selfdistill-own-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-selfdistill-own/worker/completion.json) |
+
+[Formal native/config receipts](setup/merlin-recovery-a02/evidence/formal-submissions.json). Each arm was submitted only after its own gate passed, without waiting for unrelated arms. Submission does not establish training progress or scientific acceptance. The worker preserves the finite/gradient/router guards and stops the affected arm on a violation; no extra arm, seed or smoke-training replay is included.

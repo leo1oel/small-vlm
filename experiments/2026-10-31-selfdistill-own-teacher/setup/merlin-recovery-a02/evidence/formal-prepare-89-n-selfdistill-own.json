@@ -1,0 +1,24 @@
+{
+  "status": "prepared-not-submitted",
+  "pr": 89,
+  "arm": "n-selfdistill-own",
+  "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/configs/train-n-selfdistill-own-r02.json",
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/configs/train-n-selfdistill-own-r02.json",
+      "sha256": "2ebbccf02c6e62a3a3c1690b59cd02a24c33849ba2e0813fd83bd050c996b3d4",
+      "bytes": 6284
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/manifests/train-n-selfdistill-own-r02.yaml",
+      "sha256": "6f0266cb83af46508124310920c2b76694b765aeac738b095ba0010915eb109d",
+      "bytes": 2189
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a02/gates/n-selfdistill-own-r02.json",
+      "sha256": "808b562a3d7e8c6c4c19fa6700a8ad798b6fe9d7bc3f679caa4d119c1d5917e6",
+      "bytes": 10295
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-04T17:03:55.828073+00:00",
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "passed": {
+    "checkpoint": "/tmp/small-vlm-checkpoints/a57d0ee8e56f960a3a7900a52621c55411cafcea76b7f3e3adad76279d471249",
+    "scores": [
+      {
+        "nll": 15.150622881692032,
+        "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-eval-recovery-a02/eval/n-selfdistill-own-two_pass.json",
+        "path": "two_pass",
+        "sha256": "a7fba1491f31608d64e434bdcfb0ea0ac1d1e884ae0cac004e58db2c973bab3f"
+      },
+      {
+        "nll": 14.123082637786865,
+        "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-eval-recovery-a02/eval/n-selfdistill-own-single.json",
+        "path": "single",
+        "sha256": "ad6ea96da408150850cd86b1b2eab777017f4e501e0e639bcaaabcf0b71de5eb"
+      }
+    ],
+    "step1": {
+      "caption_self_distill_kl": 8.019526481628418,
+      "caption_single_ce": 11.711012840270996,
+      "caption_two_pass_ce": 12.357720375061035,
+      "caption_valid_tokens": 35142.0,
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 522.6722412109375,
+      "learning_rate": 0.0,
+      "loss": 32.089149475097656,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 34.51955842971802,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 152974403829760.0,
+      "train_runtime": 97.7341,
+      "train_tokens_per_second": 360.181
+    }
+  },
+  "probes": [],
+  "scientific_acceptance": false,
+  "status": "passed",
+  "training_evidence": {
+    "approval_id": 6635535334,
+    "arm": "n-selfdistill-own",
+    "audit_sha256": "f68071a29452531ab4d4fba7665ece376f54142144271df5c568c21d9ad73837",
+    "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher-smoke-metrics-a01/n-selfdistill-own/0.6b/s42/cosine-smoke/checkpoint-4",
+    "checkpoint_step": 4,
+    "head": "e044761943e8bc92b081e09553004f950028c10f",
+    "live_guard_validated": false,
+    "original_receipts_unchanged": true,
+    "original_worker_status": "failed",
+    "status": "accepted-posthoc",
+    "step1": {
+      "caption_self_distill_kl": 8.019526481628418,
+      "caption_single_ce": 11.711012840270996,
+      "caption_two_pass_ce": 12.357720375061035,
+      "caption_valid_tokens": 35142.0,
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 522.6722412109375,
+      "learning_rate": 0.0,
+      "loss": 32.089149475097656,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 34.51955842971802,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 152974403829760.0,
+      "train_runtime": 97.7341,
+      "train_tokens_per_second": 360.181
+    },
+    "world_size": 4
+  },
+  "training_steps_executed": 0
+}

@@ -1,0 +1,12 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-04T16:43:41.915610+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "72c311ff30971e4b0f6ddad97e8e25a07795cd8c0e16d32e083f468ad1a35bbf",
+  "cpus": 8,
+  "gpus": 1,
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "job_id": "de130c2b8fffb2e8",
+  "kind": "smoke-eval-recovery",
+  "manifest_sha256": "0f569dab1033f3538259478f3f542ff48e0134e0ca52fc3dbd13b2a035304d85"
+}

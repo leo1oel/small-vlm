@@ -1,0 +1,12 @@
+{"at": "2026-11-04T16:46:14.800820+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-04T16:47:47.267797+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:47:47.407073+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-04T16:50:50.101999+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:50:50.167876+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-04T16:50:51.765360+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T16:50:51.815024+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-04T16:50:57.513545+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T17:02:51.958086+00:00", "phase": "coco-n-selfdistill-own-two_pass", "event": "start"}
+{"at": "2026-11-04T17:03:27.763876+00:00", "phase": "coco-n-selfdistill-own-two_pass", "event": "exit", "exit_code": 0}
+{"at": "2026-11-04T17:03:27.929870+00:00", "phase": "coco-n-selfdistill-own-single", "event": "start"}
+{"at": "2026-11-04T17:03:55.640103+00:00", "phase": "coco-n-selfdistill-own-single", "event": "exit", "exit_code": 0}
