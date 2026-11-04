@@ -17,12 +17,13 @@ commit: 8eed62e5a59cff2981d6d1a2125961521b8ce322
 config: exp-campaign-n-selfdistill-own (the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit n-selfdistill-own --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint and SELF_DISTILL_PATH=two_pass devtools/paper_heldout_eval.slurm
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-10-31-selfdistill-own-teacher
 gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one seed), plus tier-A and two-pass evaluation (about 3 GPU-h) and 3 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {"id": "46c52a01499a76a8", "arm": "n-selfdistill-own", "kind": "smoke", "state": "PENDING"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -30,11 +31,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
-  answer:
-  meaning:
+  answer: No scientific result yet; the four-step GPU smoke and anchor checks are pending.
+  meaning: Formal training remains gated on the prescribed smoke, reload and comparator checks.
   needs_decision:
-  progress:
-  eta:
+  progress: 1 independent four-H100 smoke jobs submitted in parallel; no formal training submitted.
+  eta: Pending scheduler placement and measured worker preparation time.
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -230,3 +231,8 @@ Not yet run.
     No formal run was launched on Tillicum. The seed runner runs the smoke above on merlin before the formal run.
 
 - 2026-10-31: approved. The captain's issue SMA-59 moved to Approved in Linear (by firstmate under the owner's one-time instruction of 2026-10-30); `sync` copied it onto the PR as `exp:approved` and recorded the PR head 8eed62e5a59cff2981d6d1a2125961521b8ce322 as `commit:`. The seed runner launches from a checkout at that commit, smoke first.
+
+- 2026-11-04 (runner seed): owner requested all approved arms in parallel without an additional GPU concurrency cap. Launched the prescribed four-step smoke jobs from the unchanged approved scientific commit `8eed62e5a59cff2981d6d1a2125961521b8ce322`, default throughput, seed 42, 4 H100 per job, 4 GPU x GA2 x 8000 tokens and the full 22,667-step schedule. SMA-61 X-dist is its prescribed smoke anchor, not an additional formal arm. The unsubmitted sequential a01 package was superseded before any native submission.
+    - `n-selfdistill-own`: native job `46c52a01499a76a8`, submitted 2026-11-04T04:59:56.808007+00:00.
+    - [Frozen operational package](setup/merlin-a02-parallel/README.md), [submission receipts](setup/merlin-a02-parallel/evidence/submissions.json), and [deployment evidence](setup/merlin-a02-parallel/evidence/parallel-deployment.json). Runtime/model inputs stage locally under a single bounded worker lock; the corpus uses the previously fully SHA-verified shared copy with strict consumer identity checks. No corpus is copied on GPU allocations.
+    - Individual failures stop and are reported; independent arms may continue under the owner instruction. A failed shared comparator blocks its dependent comparisons. Local smoke passes alone do not authorize formal training: cross-job anchors and the prescribed score/probe checks remain required. No formal run or scientific result is claimed.

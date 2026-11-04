@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "scope": "32 CPU fixtures; scheduler fully stubbed; no model or real scheduler calls",
+  "stderr": "................................\n----------------------------------------------------------------------\nRan 32 tests in 0.658s\n\nOK\n"
+}
