@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-04T05:28:39.115129+00:00",
+  "failures": {
+    "x-route-floor": {
+      "error_class": "GateFailure",
+      "phase": "train-x-route-floor",
+      "rule": "nonnumeric-training-record",
+      "values": {}
+    }
+  },
+  "formal_allowed": false,
+  "head": "b40165213d4d29fd17d6196216a4e5ddcaff2192",
+  "passed": {},
+  "probes": [],
+  "requires_cross_job_gate": true,
+  "status": "failed",
+  "train_gpus": 4,
+  "train_steps": 4
+}

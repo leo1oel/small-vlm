@@ -1,0 +1,12 @@
+{
+  "arm": "x-dist",
+  "at": "2026-11-04T05:12:44.843047+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "ef19385f8f678d90b3384ab45728a4f01e0f7e00e0ccf928b32a056d800e7926",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "b40165213d4d29fd17d6196216a4e5ddcaff2192",
+  "job_id": "6fbc5e10d2081765",
+  "kind": "smoke",
+  "manifest_sha256": "c4edd343d0822f28e72cd5432482f63f6654ad264049a9cd502d40fdac188b99"
+}

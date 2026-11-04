@@ -1,0 +1,4 @@
+{"kind": "throughput", "flex_applied": false, "source_reader_sdpa": false}
+{"kind": "optimizer", "group": "vision_model", "lr": 2e-05, "weight_decay": 0.0}
+{"kind": "optimizer", "group": "model", "lr": 2e-05, "weight_decay": 0.0}
+{"kind": "optimizer", "group": "connector", "lr": 2e-05, "weight_decay": 0.0}

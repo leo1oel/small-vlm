@@ -1,0 +1,12 @@
+{
+  "arm": "x-route-straight",
+  "at": "2026-11-04T05:13:05.028770+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "94fc71972915feb134ca7ceffb8fb85b7930c019e96f4f336533b6e50f30b8de",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "b40165213d4d29fd17d6196216a4e5ddcaff2192",
+  "job_id": "30753c519f96a305",
+  "kind": "smoke",
+  "manifest_sha256": "9a224848757b89edebf5be2b645c6392b94f7b45fb3ccb902eabb6aaa7cedf6e"
+}

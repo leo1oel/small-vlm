@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-04T05:31:16.051076+00:00",
+  "status": "passed",
+  "cpu_tests": 12,
+  "test_exit_code": 0,
+  "patch_checks": [
+    {
+      "pr": 89,
+      "exit_code": 0,
+      "check_only_no_changes": true
+    },
+    {
+      "pr": 93,
+      "exit_code": 0,
+      "check_only_no_changes": true
+    },
+    {
+      "pr": 94,
+      "exit_code": 0,
+      "check_only_no_changes": true
+    }
+  ],
+  "gpu_runs": 0,
+  "installed": false,
+  "deployed": false,
+  "approved": false,
+  "scientific_checkouts_modified": false,
+  "files": {
+    "test_public_export.py": "db0766140ebd09c17e7151733c61ab33af1152851f274e25cca84f20c7df3bf4",
+    "test_protocol.py": "847156ce4a001f27f78d209dab5a2f545dae7d17ee3a3915309c33e59365b75c",
+    "submitted_metric_guard.py": "182625b518c1094d1ba7dc1a70a2e62d4ac15484376fe20ab06717cc550c53f9",
+    "proposed-adapter-reader.patch": "f4b2b83691464d8612dbe918002a5039ccc219af4b1f883dd9d2b93b7c9c26d0",
+    "public_training_metrics.py": "83b02388d08db74e54900f08663c002f51c37db8ec71c4ae4e5112e706b047e1",
+    "proposed-public-metrics.patch": "d41a1999517cff14afb27285e761fd69e7c6c60d2d544985aab02b3aa52f8476",
+    "proposed_metric_guard.py": "3e3a3166d145e1dc5ee86105fc481e932eb82cc8d348b8156bc9f767ffd78c5f"
+  }
+}

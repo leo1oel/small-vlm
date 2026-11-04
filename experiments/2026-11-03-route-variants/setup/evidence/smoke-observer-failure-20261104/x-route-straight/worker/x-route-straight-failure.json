@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-04T05:26:46.807895+00:00",
+  "error_class": "GateFailure",
+  "phase": "train-x-route-straight",
+  "rule": "nonnumeric-training-record",
+  "values": {}
+}

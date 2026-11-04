@@ -1,0 +1,77 @@
+{
+  "at": "2026-11-04T05:29:53.148887+00:00",
+  "status": "passed",
+  "pr": 94,
+  "arm": "x-route-straight-keys",
+  "checkpoint4_present": false,
+  "files": [
+    {
+      "name": "submission.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/submission.json",
+      "sha256": "2f7c4e5dd784bd85e6ddb35befe1d5dbdbdf9226d8a0469ac566c2a17143db6a",
+      "bytes": 411
+    },
+    {
+      "name": "worker/start.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/start.json",
+      "sha256": "a8b77ab82aafc1ffb869b10d7acd6c83a5c8695afc5fdf05831ddc23ecfaab49",
+      "bytes": 265
+    },
+    {
+      "name": "worker/phases.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/phases.jsonl",
+      "sha256": "bc46615039e1713fbc6727601199f9b0d162be98ff153f7875f08e6f2f220b3d",
+      "bytes": 849
+    },
+    {
+      "name": "worker/completion.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/completion.json",
+      "sha256": "ace44356bf55ed6d87d19dd48dee3c63a9c3bf47f926f6c287a7d63ddc87eff5",
+      "bytes": 328
+    },
+    {
+      "name": "worker/smoke-gate.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/smoke-gate.json",
+      "sha256": "28327ba49588c5bcce5921d60f3591c40f954202ec6f0077bba71d736b7afa87",
+      "bytes": 459
+    },
+    {
+      "name": "worker/shared-input-verification.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/shared-input-verification.json",
+      "sha256": "b72f689377da5945219367d86f3aa12b6a67854c7c36fe4ff11e0d37bb764592",
+      "bytes": 724
+    },
+    {
+      "name": "worker/hardware.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/hardware.json",
+      "sha256": "1b97fb1129e54d62f9b02fbc1d20c7e8fe6e0c0d7c8efd39601dd5155731384b",
+      "bytes": 744
+    },
+    {
+      "name": "worker/models-cache.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/models-cache.json",
+      "sha256": "dd0dcafa0d9d023bf054b295b256b3f8b74d200ce56f676f4197a6e22515f89e",
+      "bytes": 544
+    },
+    {
+      "name": "worker/x-route-straight-keys-failure.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/x-route-straight-keys-failure.json",
+      "sha256": "1c3bb43bbc2ba56e48e3ec91512175ed782eca574dd23fb6431071dee60e79e9",
+      "bytes": 177
+    },
+    {
+      "name": "worker/train-x-route-straight-keys-startup.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/a03-parallel/jobs/smoke-x-route-straight-keys-a03/worker/train-x-route-straight-keys-startup.jsonl",
+      "sha256": "4a88c098977d62af59939c87065067fe212f7b8ed82fbfe180c637f449d91957",
+      "bytes": 308
+    },
+    {
+      "name": "run/precision-contract.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants-smoke-a03/x-route-straight-keys/0.6b/s42/cosine-smoke/precision-contract.json",
+      "sha256": "1922839057e999a7acd2489f198866e383fe4e8c0315c5f8463b38f19304fdfe",
+      "bytes": 177
+    }
+  ],
+  "all_bytes_sha256_verified": true,
+  "private_logs_read": false
+}

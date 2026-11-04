@@ -1,0 +1,74 @@
+{
+  "at": "2026-11-04T05:32:26.941773+00:00",
+  "pr": 94,
+  "status": "all_smokes_failed_observer",
+  "jobs": [
+    {
+      "arm": "x-dist",
+      "job_id": "6fbc5e10d2081765",
+      "trial_id": null,
+      "completion_at": "2026-11-04T05:28:58.094259+00:00",
+      "rule": "nonnumeric-training-record",
+      "checkpoint4_complete": false,
+      "actual_step1_values": null,
+      "completion_sha256": "61b5f2bcd9adf5d2e857e2f8ac80a84aca5167cbf2607a501b6b968b8465a746"
+    },
+    {
+      "arm": "x-route-anneal",
+      "job_id": "0babd86ea52feed8",
+      "trial_id": null,
+      "completion_at": "2026-11-04T05:26:54.896670+00:00",
+      "rule": "nonnumeric-training-record",
+      "checkpoint4_complete": false,
+      "actual_step1_values": null,
+      "completion_sha256": "6e3413bcf42b8ce91a5edc3dcc7ab786899589f1af3ba05696d09d054a744172"
+    },
+    {
+      "arm": "x-route-floor",
+      "job_id": "791863cea7226b86",
+      "trial_id": null,
+      "completion_at": "2026-11-04T05:28:47.181002+00:00",
+      "rule": "nonnumeric-training-record",
+      "checkpoint4_complete": false,
+      "actual_step1_values": null,
+      "completion_sha256": "79a8998eb12c5857c5b35ccf3b243d35add6432ab42b1eff78c1fdb13e8ea293"
+    },
+    {
+      "arm": "x-route-priced",
+      "job_id": "a30f3a51eeddf4f2",
+      "trial_id": null,
+      "completion_at": "2026-11-04T05:28:38.371178+00:00",
+      "rule": "nonnumeric-training-record",
+      "checkpoint4_complete": false,
+      "actual_step1_values": null,
+      "completion_sha256": "0039d50926ec502a4f7f54bb5a75a618e11a59ce626bac16333d46e0b104befa"
+    },
+    {
+      "arm": "x-route-straight",
+      "job_id": "30753c519f96a305",
+      "trial_id": null,
+      "completion_at": "2026-11-04T05:26:54.905487+00:00",
+      "rule": "nonnumeric-training-record",
+      "checkpoint4_complete": false,
+      "actual_step1_values": null,
+      "completion_sha256": "5dadf27ea331b6e9c7ec0987e39c9ed2c9fe1372f65a4132278b21ab178ca0a8"
+    },
+    {
+      "arm": "x-route-straight-keys",
+      "job_id": "855b235c724dc12e",
+      "trial_id": null,
+      "completion_at": "2026-11-04T05:28:45.951471+00:00",
+      "rule": "nonnumeric-training-record",
+      "checkpoint4_complete": false,
+      "actual_step1_values": null,
+      "completion_sha256": "ace44356bf55ed6d87d19dd48dee3c63a9c3bf47f926f6c287a7d63ddc87eff5"
+    }
+  ],
+  "formal_submissions": 0,
+  "full_precision_step1_available": false,
+  "anchor_assessed": false,
+  "gpu_retries_submitted": 0,
+  "private_logs_read": false,
+  "source_diagnosis": "numeric-log-format-diagnosis.json",
+  "decision": "Approve full-precision metric export or an approved observation-only alternative, then fresh prescribed smoke attempts."
+}
