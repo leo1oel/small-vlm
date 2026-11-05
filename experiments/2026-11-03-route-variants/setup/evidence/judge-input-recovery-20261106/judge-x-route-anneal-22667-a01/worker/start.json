@@ -1,0 +1,10 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T19:44:06.031056+00:00",
+  "config_sha256": "7d9a1691fe7e33fb392c0b16f7f6265a69ac4ad66e1e33cfab2b9e3ec83b2c5c",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "host": "n124-173-242",
+  "job_id": "f27bb6eb58e0504b",
+  "kind": "judge",
+  "step": 22667
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-05T20:04:45.115209+00:00",
+  "job_id": "b35e18e20a13a485",
+  "cli_exit_code": 0,
+  "config_sha256": "dbe607b8145ea8df41dc7a72f46df4fcfe80fa0f69980853bb98721b0a101e45",
+  "manifest_sha256": "b4bb71cfbeb749154c7e1bd90fa3fa8b0a97c34b5f8cbd07868381aabd0d9c98",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "judge",
+  "arm": "x-route-anneal",
+  "step": 22667,
+  "gpus": 0,
+  "cpus": 8,
+  "caption_bindings": {
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/captions-x-route-anneal-22667-a01/worker/completion.json": "435fdf94fb839059643095c52bbb475c6f8866a08dff72d7b74ff25390e2a316",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/captions-x-route-anneal-22667-a01/worker/evaluation-gate.json": "54d3a83ee0759ef7ca72821e4743b3197e1fd36483b7c19302eada0c92dcd8da",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/capeval-captions.json": "4052046c69ffcd2043ae95c81eedce4db1d1b08ee51c5b5bda4429df622ea520"
+  }
+}

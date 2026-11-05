@@ -1,0 +1,111 @@
+{
+  "at": "2026-11-05T20:02:01.333947+00:00",
+  "pr": 94,
+  "tag": "judge-x-route-anneal-22667-a01",
+  "accepted": false,
+  "completion": {
+    "arm": "x-route-anneal",
+    "at": "2026-11-05T19:57:24.820799+00:00",
+    "child_exit_code": 1,
+    "elapsed_seconds": 828.0154670909978,
+    "error_class": "RuntimeError",
+    "exit_code": 2,
+    "frames": [
+      {
+        "file": "closeout_worker.py",
+        "function": "<module>",
+        "line": 67
+      },
+      {
+        "file": "closeout_worker.py",
+        "function": "run",
+        "line": 33
+      }
+    ],
+    "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+    "kind": "judge",
+    "phase": "judge",
+    "status": "failed",
+    "step": 22667
+  },
+  "files": [
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-anneal-22667-a01",
+      "name": "worker/start.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-anneal-22667-a01/worker/start.json",
+      "bytes": 309,
+      "sha256": "588f5468463417fc9a9f47a049434ad4de94b4ab7214ec31b414fc6bcb22efe3",
+      "stored_bytes": 230,
+      "stored_sha256": "c9d00d330d09d66853db2f6cd541a7f54e3ef1954223ee634dad8d739a7cd0da",
+      "stored": "worker/start.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-anneal-22667-a01",
+      "name": "worker/completion.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-anneal-22667-a01/worker/completion.json",
+      "bytes": 526,
+      "sha256": "d300804a31201898f5a2e4387fa5583a7482f125f0dd80b16eeda7f3593b6c4a",
+      "stored_bytes": 306,
+      "stored_sha256": "2452a9812cdad495860f8223d017f9abdaf80f649ffcc2c4a204d2f6f727b493",
+      "stored": "worker/completion.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-anneal-22667-a01",
+      "name": "worker/phases.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-anneal-22667-a01/worker/phases.jsonl",
+      "bytes": 742,
+      "sha256": "b421e698d81007738e363d940c4cc1becc470badf36e9f671a83f29e6519fa02",
+      "stored_bytes": 223,
+      "stored_sha256": "f7ce3a1b51c374f90da8cdd8b9efaaa252af426310082e3484fb8b827d1b0719",
+      "stored": "worker/phases.jsonl",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-anneal-22667-a01",
+      "name": "worker/worker-preflight.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-anneal-22667-a01/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "b5cb66811f1386daeb193c5c3989a9ab7e557839409b8911064cfa9ab1ad5890",
+      "stored_bytes": 439,
+      "stored_sha256": "a4266a1c8d603344b8b5c95984b2843aa8e6c875ff5d0d46abcc15af49cd623b",
+      "stored": "worker/worker-preflight.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-anneal-22667-a01",
+      "name": "worker/models-cache.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-anneal-22667-a01/worker/models-cache.json",
+      "bytes": 545,
+      "sha256": "87e81cc6b801cd28c108f68acfc6c8e4497d3df065b0e5b5d172f5a184140907",
+      "stored_bytes": 325,
+      "stored_sha256": "5683c3f80b712ffa16799b60db203057aaa5b254074c9704066dd1c8dc3818ac",
+      "stored": "worker/models-cache.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-anneal-22667-a01",
+      "name": "worker/caption-bindings.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-anneal-22667-a01/worker/caption-bindings.json",
+      "bytes": 706,
+      "sha256": "8f0a533af2d7e730fd53c6dbb30ea8484611a28ea8ee4a12eebc046c4bc13ad9",
+      "stored_bytes": 319,
+      "stored_sha256": "cb51fac485c2ab992caa876a7d143a98bfda4abb425e56adf719ba4294e42852",
+      "stored": "worker/caption-bindings.json",
+      "encoding": "raw"
+    }
+  ]
+}

@@ -34,8 +34,10 @@ Submission is one-shot. An existing control directory means consumed even if the
 CLI failed; reconcile receipts/platform before any action. No scheduling loop,
 app automation, hidden follow-on arm, automatic retry or scientific edit.
 
-The repository mirror stores `all-inputs.json.gz` to meet the experiment file-size cap. Decompress it to `all-inputs.json` when reconstructing a deployment; the complete uncompressed SHA256 is `9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315`, as pinned in every config. The already deployed raw manifest and its identity are unchanged.
+The repository mirror stores `all-inputs.json.xz` to meet the experiment file-size cap. Decompress it to `all-inputs.json` when reconstructing a deployment; the complete uncompressed SHA256 is `9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315`, as pinned in every config. The already deployed raw manifest and its identity are unchanged.
 
 This unsubmitted-package revision changes only operational paths: the first complete-checkout deployment exceeded its transport budget and left a partial checkout. That original directory and its a02 package are preserved and never submitted. The fresh sparse launch checkout has the identical approved Git commit, clean tracked state, all scientific code/config/templates and the exact SMA-58 X-dist score artifact. It shares read-only objects with the retained approved PR93 clone. No scientific source, parameter, seed or input identity changes.
 
 The final submitted configs use `small-vlm-launch-pr94-approved-a02` directly and retain the original SMA-58 `a02-shared/jobs/prepare-shared-a02/worker/completion.json` input receipt. The deployment receipt predates a pre-submission path correction; `evidence/pr94-config-path-correction.json` records the exact final config SHAs and the submission receipts bind those final bytes.
+
+Review storage only (2026-11-06): selected manifests and large public receipts are losslessly XZ-compressed. Decompress `.xz` to the original filename before reconstructing a deployment. [Raw-byte identities and storage map](../evidence/lossless-review-storage-20261106.json) verify exact original SHA256; frozen remote sources/configs and all running processes are unchanged.

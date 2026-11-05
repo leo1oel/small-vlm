@@ -1,0 +1,117 @@
+{
+  "at": "2026-11-05T20:05:40.524746+00:00",
+  "method": "lossless XZ; full decompressed SHA verified; original bytes retained locally",
+  "remote_mutations": 0,
+  "files": [
+    {
+      "previous": "setup/merlin-a03-parallel/all-inputs.json.gz",
+      "stored": "setup/merlin-a03-parallel/all-inputs.json.xz",
+      "original_storage_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+      "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "raw_bytes": 5609421,
+      "previous_bytes": 833118,
+      "stored_bytes": 711712,
+      "stored_sha256": "a1954656a1fbd2f1138e887b7037d5cf01195a5821c6c296aee2defd96e45baa"
+    },
+    {
+      "previous": "setup/merlin-closeout-a01/all-inputs.json.gz",
+      "stored": "setup/merlin-closeout-a01/all-inputs.json.xz",
+      "original_storage_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+      "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "raw_bytes": 5609421,
+      "previous_bytes": 833118,
+      "stored_bytes": 711712,
+      "stored_sha256": "a1954656a1fbd2f1138e887b7037d5cf01195a5821c6c296aee2defd96e45baa"
+    },
+    {
+      "previous": "setup/merlin-metrics-a01/all-inputs.json.gz",
+      "stored": "setup/merlin-metrics-a01/all-inputs.json.xz",
+      "original_storage_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+      "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "raw_bytes": 5609421,
+      "previous_bytes": 833118,
+      "stored_bytes": 711712,
+      "stored_sha256": "a1954656a1fbd2f1138e887b7037d5cf01195a5821c6c296aee2defd96e45baa"
+    },
+    {
+      "previous": "setup/merlin-metrics-formal-a01/all-inputs.json.gz",
+      "stored": "setup/merlin-metrics-formal-a01/all-inputs.json.xz",
+      "original_storage_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+      "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "raw_bytes": 5609421,
+      "previous_bytes": 833118,
+      "stored_bytes": 711712,
+      "stored_sha256": "a1954656a1fbd2f1138e887b7037d5cf01195a5821c6c296aee2defd96e45baa"
+    },
+    {
+      "previous": "setup/merlin-recovery-a01/all-inputs.json.gz",
+      "stored": "setup/merlin-recovery-a01/all-inputs.json.xz",
+      "original_storage_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+      "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "raw_bytes": 5609421,
+      "previous_bytes": 833118,
+      "stored_bytes": 711712,
+      "stored_sha256": "a1954656a1fbd2f1138e887b7037d5cf01195a5821c6c296aee2defd96e45baa"
+    },
+    {
+      "previous": "setup/merlin-recovery-a02/all-inputs.json.gz",
+      "stored": "setup/merlin-recovery-a02/all-inputs.json.xz",
+      "original_storage_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+      "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "raw_bytes": 5609421,
+      "previous_bytes": 833118,
+      "stored_bytes": 711712,
+      "stored_sha256": "a1954656a1fbd2f1138e887b7037d5cf01195a5821c6c296aee2defd96e45baa"
+    },
+    {
+      "previous": "setup/merlin-score-tail-a02/all-inputs.json.gz",
+      "stored": "setup/merlin-score-tail-a02/all-inputs.json.xz",
+      "original_storage_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+      "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "raw_bytes": 5609421,
+      "previous_bytes": 833118,
+      "stored_bytes": 711712,
+      "stored_sha256": "a1954656a1fbd2f1138e887b7037d5cf01195a5821c6c296aee2defd96e45baa"
+    },
+    {
+      "previous": "setup/merlin-a03-parallel/models-eval-inputs.json",
+      "stored": "setup/merlin-a03-parallel/models-eval-inputs.json.xz",
+      "original_storage_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "raw_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "raw_bytes": 561927,
+      "previous_bytes": 561927,
+      "stored_bytes": 73836,
+      "stored_sha256": "0bbaedf1fa506189740f2b89a61c58a082b673ad72942126f0565cc1ed99cd14"
+    },
+    {
+      "previous": "setup/merlin-metrics-a01/models-eval-inputs.json",
+      "stored": "setup/merlin-metrics-a01/models-eval-inputs.json.xz",
+      "original_storage_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "raw_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "raw_bytes": 561927,
+      "previous_bytes": 561927,
+      "stored_bytes": 73836,
+      "stored_sha256": "0bbaedf1fa506189740f2b89a61c58a082b673ad72942126f0565cc1ed99cd14"
+    },
+    {
+      "previous": "setup/merlin-metrics-formal-a01/models-eval-inputs.json",
+      "stored": "setup/merlin-metrics-formal-a01/models-eval-inputs.json.xz",
+      "original_storage_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "raw_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "raw_bytes": 561927,
+      "previous_bytes": 561927,
+      "stored_bytes": 73836,
+      "stored_sha256": "0bbaedf1fa506189740f2b89a61c58a082b673ad72942126f0565cc1ed99cd14"
+    },
+    {
+      "previous": "setup/merlin-a03-parallel/evidence/config-composition.json",
+      "stored": "setup/merlin-a03-parallel/evidence/config-composition.json.xz",
+      "original_storage_sha256": "80a00d1f9649c68e9ccb82b02ddf3b28d1f27b39ac6fb1a1cfacc5fdd64b3944",
+      "raw_sha256": "80a00d1f9649c68e9ccb82b02ddf3b28d1f27b39ac6fb1a1cfacc5fdd64b3944",
+      "raw_bytes": 286144,
+      "previous_bytes": 286144,
+      "stored_bytes": 5936,
+      "stored_sha256": "7cbd550d9b796e1de783159c3740e2730be23d738c96e4c3b320bd8d7b12b0b6"
+    }
+  ]
+}

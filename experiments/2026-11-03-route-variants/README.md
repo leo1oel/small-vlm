@@ -51,12 +51,14 @@ jobs:
   - {"id": "53136d8bf4ca17b8", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 10000, "state": "COMPLETED"}
   - {"id": "5a805ecbfad59cfc", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 2500, "state": "COMPLETED"}
   - {"id": "060cf7eb60905f1c", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 5000, "state": "COMPLETED"}
-  - {"id": "f27bb6eb58e0504b", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
-  - {"id": "3bc234a568513b01", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
+  - {"id": "f27bb6eb58e0504b", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
+  - {"id": "3bc234a568513b01", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
   - {"id": "58d514f7714d132c", "arm": "x-route-anneal", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
   - {"id": "b46623622a395038", "arm": "x-route-anneal", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
   - {"id": "3f0270100b90ec6a", "arm": "x-route-priced", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
   - {"id": "a30710e36bddb45b", "arm": "x-route-priced", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "b35e18e20a13a485", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
+  - {"id": "28eace795c9f8977", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -68,7 +70,7 @@ tldr:
   answer: "Verified final COCO NLL is 4.59482 for anneal and 4.54901 for priced. Full ceiling-anchor and all remaining closeout components are required before final routing acceptance."
   meaning: "Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed."
   needs_decision:
-  progress: "Both completed arms have passed milestones, captions and own-arm probes. Final COCO/ReCap prefixes passed; missing-only score tails and CPU judges submitted. The three stopped arms remain held."
+  progress: "Anneal/priced milestones, own-arm probes and final COCO/ReCap/captions passed. Their CPU judges failed before results; complete-input recoveries are submitted. Full ceiling probe, score tails and Azure returns continue; three stopped arms remain held."
   eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
@@ -577,3 +579,20 @@ Every completed arm's 300-caption/2048-token gate passed before its three-pass C
 | geometry | x-route-priced | `a30710e36bddb45b` |
 
 The anneal/priced milestone and own-arm 200-image probe gates passed. Floor, straight and straight-keys remain held as the owner instructed.
+
+### 2026-11-06: complete official CAPEval inputs and recover CPU judging
+
+<!-- seed-judge-input-recovery-20261106 -->
+
+The original judge children exited 1 without writing any result files. Public manifest inspection found that the local image-only cache omitted the 45 official CAPEval Python modules and `gt_caption.jsonl`; the complete official input remains available at the pinned benchmark source. This is an operational diagnosis from public receipts and source/manifest checks; private exception text and logs were not read. [Original terminal evidence](setup/evidence/judge-input-recovery-20261106/).
+
+The [fresh CPU-only package](setup/merlin-judge-input-a02/README.md) stages all 347 files / 125,181,180 bytes with full SHA verification and strict local-cache reuse. The 45 Python files also match official commit `4097b9c8f246609b426f14791caf9f74e7e44657`. It checks the official imports/GT before loading credentials in memory or making API requests. Only value-free public stage/error receipts were added. The scientific executable commit, completed captions, three judge passes, eight API workers, 300 images / 14,965 items, token limits, retries and zero-error acceptance remain unchanged. No GPU/caption rerun and no original-output mutation. Twelve CPU fixtures passed without real API, credential or scheduler calls. [Source verification](setup/merlin-judge-input-a02/judge-source-validation.json), [deployment](setup/merlin-judge-input-a02/deployment.json), [submissions](setup/merlin-judge-input-a02/evidence/submissions.json).
+
+| Arm | New CPU judge ID | Original terminal ID |
+| --- | --- | --- |
+| `x-route-anneal` | `b35e18e20a13a485` | `f27bb6eb58e0504b` |
+| `x-route-priced` | `28eace795c9f8977` | `3bc234a568513b01` |
+
+All completion, error-free verdict coverage and Azure readback gates remain required before closeout. The published primary results and outstanding scientific decisions are unchanged.
+
+Historical review mirrors were losslessly XZ-compressed with full decompressed SHA checks to preserve the experiment storage cap; [storage map](setup/evidence/lossless-review-storage-20261106.json). Frozen remote files and running processes are unchanged.

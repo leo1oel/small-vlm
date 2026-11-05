@@ -23,3 +23,5 @@ SHA verification; the training corpus is never copied by GPU jobs.
 The original completed prefix plus both passed tail gates are required
 before claiming complete final scores. This package is not a controller;
 never replay a consumed submission, including for validation.
+
+Review storage only (2026-11-06): selected manifests and large public receipts are losslessly XZ-compressed. Decompress `.xz` to the original filename before reconstructing a deployment. [Raw-byte identities and storage map](../evidence/lossless-review-storage-20261106.json) verify exact original SHA256; frozen remote sources/configs and all running processes are unchanged.

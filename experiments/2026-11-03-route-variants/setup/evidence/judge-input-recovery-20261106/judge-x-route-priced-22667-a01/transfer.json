@@ -1,0 +1,111 @@
+{
+  "at": "2026-11-05T19:51:23.898831+00:00",
+  "pr": 94,
+  "tag": "judge-x-route-priced-22667-a01",
+  "accepted": false,
+  "completion": {
+    "arm": "x-route-priced",
+    "at": "2026-11-05T19:46:20.750430+00:00",
+    "child_exit_code": 1,
+    "elapsed_seconds": 678.8557016159175,
+    "error_class": "RuntimeError",
+    "exit_code": 2,
+    "frames": [
+      {
+        "file": "closeout_worker.py",
+        "function": "<module>",
+        "line": 67
+      },
+      {
+        "file": "closeout_worker.py",
+        "function": "run",
+        "line": 33
+      }
+    ],
+    "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+    "kind": "judge",
+    "phase": "judge",
+    "status": "failed",
+    "step": 22667
+  },
+  "files": [
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-priced-22667-a01",
+      "name": "worker/start.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-priced-22667-a01/worker/start.json",
+      "bytes": 309,
+      "sha256": "9fa16eae4b6230350d761651bcea11c96d4b0ef260072d4b839034844a89277b",
+      "stored_bytes": 230,
+      "stored_sha256": "f86a29d05ed0c47accf322edb59dfe185ee874776981d3729733f55664415309",
+      "stored": "worker/start.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-priced-22667-a01",
+      "name": "worker/completion.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-priced-22667-a01/worker/completion.json",
+      "bytes": 526,
+      "sha256": "78ffaf2cb5e8ca81f8395ba80622c826361732aab06a8e10afd9e5d3395e8fc8",
+      "stored_bytes": 306,
+      "stored_sha256": "ec9ba8762df27352abc96d4a8884e9da7d80413ad55cc1a0ef592300b3e76cc0",
+      "stored": "worker/completion.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-priced-22667-a01",
+      "name": "worker/phases.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-priced-22667-a01/worker/phases.jsonl",
+      "bytes": 742,
+      "sha256": "53d8bbd53699c84b24cddb6d587312ffa20cf4b1b15cc2bbad7ee1314c1581d6",
+      "stored_bytes": 226,
+      "stored_sha256": "df7724f23ed353f2c75b4818fa1c2cec7930a42865d2e212956b84ba01da1145",
+      "stored": "worker/phases.jsonl",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-priced-22667-a01",
+      "name": "worker/worker-preflight.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-priced-22667-a01/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "1f46f65b3c2e0d08aa22a1ccc0b0b7c831dd1bbb38406fe861d44749564f19a4",
+      "stored_bytes": 440,
+      "stored_sha256": "0fa47fa1319b81e42d5186a5cdd7aa635faf9a8320a153f2b2bd4d98c6e1708c",
+      "stored": "worker/worker-preflight.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-priced-22667-a01",
+      "name": "worker/models-cache.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-priced-22667-a01/worker/models-cache.json",
+      "bytes": 543,
+      "sha256": "5021667bf3c29fddfb72b21bd7770babd082ffa69ffcfc7b0c82a76309f322da",
+      "stored_bytes": 323,
+      "stored_sha256": "f9eb61534164aa28f68440477e594d74795549a21e27f6f617eb8f646cd41096",
+      "stored": "worker/models-cache.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "judge-x-route-priced-22667-a01",
+      "name": "worker/caption-bindings.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/judge-x-route-priced-22667-a01/worker/caption-bindings.json",
+      "bytes": 706,
+      "sha256": "e600375d32209516ae6d8cedb4d58c7c5007c80ea5a99fe5287eb744cbf10fe6",
+      "stored_bytes": 319,
+      "stored_sha256": "86fb072daf5f2e6477a0565615eb13f97bd421e8c552d823638083cdedd58962",
+      "stored": "worker/caption-bindings.json",
+      "encoding": "raw"
+    }
+  ]
+}

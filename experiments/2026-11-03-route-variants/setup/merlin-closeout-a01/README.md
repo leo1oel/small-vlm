@@ -20,3 +20,5 @@ and retain the originals. Judge configs are prepared but held until their own
 Three original judge passes, eight API workers. Secrets enter child memory only.
 Public receipts and gates are separate from private stdout, which is never read.
 No recurring controller or monitoring task is installed.
+
+Review storage only (2026-11-06): selected manifests and large public receipts are losslessly XZ-compressed. Decompress `.xz` to the original filename before reconstructing a deployment. [Raw-byte identities and storage map](../evidence/lossless-review-storage-20261106.json) verify exact original SHA256; frozen remote sources/configs and all running processes are unchanged.

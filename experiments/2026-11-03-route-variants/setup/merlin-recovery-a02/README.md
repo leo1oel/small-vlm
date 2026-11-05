@@ -9,3 +9,5 @@ All configs are one-shot. Old failed receipts, held packages and outputs remain 
 ## Native startup correction
 
 The preceding recovery-a01 evaluations reached native terminal failure without entering the worker. Merlin run information for PR89 reports exit -80002 (CPU/memory request exceeds the per-GPU machine limit). This new, one-shot package uses the previously successful 1 H100 / 8 CPU / 128000 MiB evaluation shape. Only evaluation CPU allocation changes; approved training code, metrics hook/reader, checkpoints, gates, seed, arms and formal resources remain unchanged. Old allocations and frozen packages are not replayed or modified.
+
+Review storage only (2026-11-06): selected manifests and large public receipts are losslessly XZ-compressed. Decompress `.xz` to the original filename before reconstructing a deployment. [Raw-byte identities and storage map](../evidence/lossless-review-storage-20261106.json) verify exact original SHA256; frozen remote sources/configs and all running processes are unchanged.

@@ -7,9 +7,10 @@
   },
   {
     "remote_name": "all-inputs.json",
-    "stored": "all-inputs.json.gz",
+    "stored": "all-inputs.json.xz",
     "bytes": 5609421,
-    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "encoding": "xz"
   },
   {
     "remote_name": "cache_stage.py",

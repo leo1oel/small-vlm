@@ -1,0 +1,10 @@
+{
+  "arm": "x-route-priced",
+  "at": "2026-11-05T19:35:23.471396+00:00",
+  "config_sha256": "30a741b88163d223e610e11a888069cfb672dd178ed386c0086f2d655130d0d9",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "host": "n124-174-057",
+  "job_id": "3bc234a568513b01",
+  "kind": "judge",
+  "step": 22667
+}
