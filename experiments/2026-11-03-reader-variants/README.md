@@ -29,12 +29,26 @@ jobs:
   - {"id": "461d30925190441b", "arm": "n-reader-sep", "kind": "eval", "state": "COMPLETED"}
   - {"id": "e3cafbbdb6f18037", "arm": "n-reader-text-kv", "kind": "eval", "state": "COMPLETED"}
   - {"id": "269e66f426693cb0", "arm": "n-reader", "kind": "eval", "state": "COMPLETED"}
-  - {"id": "8bb096510ee0aa11", "arm": "n-reader-avr", "kind": "train", "state": "FAILED"}
-  - {"id": "bc5e93dda2692446", "arm": "n-reader-gains", "kind": "train", "state": "FAILED"}
-  - {"id": "da487f0a63c37587", "arm": "n-reader-kv-copy", "kind": "train", "state": "FAILED"}
   - {"id": "deb36f4db1a54e79", "arm": "n-reader-sep", "kind": "train", "state": "COMPLETED"}
   - {"id": "e677fba279057a25", "arm": "n-reader-text-kv", "kind": "train", "state": "COMPLETED"}
-  - {"id": "a8552d7ff15ab99f", "arm": "n-reader", "kind": "train", "state": "FAILED"}
+  - {"id": "616f4ff0a23eb9ae", "arm": "n-reader-avr", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
+  - {"id": "f20072fe8918cb94", "arm": "n-reader-gains", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
+  - {"id": "7a2218135ba19c34", "arm": "n-reader-kv-copy", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
+  - {"id": "69f4547aeb946473", "arm": "n-reader", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
+  - {"id": "8557ceaf1886e137", "arm": "n-reader-sep", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "8b0e4e2fd6ab6098", "arm": "n-reader-text-kv", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "f74680a64e114b7d", "arm": "n-reader-sep", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "361f9eefedf20f59", "arm": "n-reader-text-kv", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "5d232aa8eeceb561", "arm": "n-reader-sep", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "c639d3aa76464083", "arm": "n-reader-text-kv", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "567c7b60e9391215", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
+  - {"id": "8228b290d0f3827c", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
+  - {"id": "18d293cc2280a19d", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
+  - {"id": "cebca490feac6ec5", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
+  - {"id": "c43c91e3dd84682c", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
+  - {"id": "c908c03af3610edd", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
+  - {"id": "6eccd7d59d2d6af3", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
+  - {"id": "30dc1c002718b1d4", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -43,11 +57,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "Formal training: 2 completed the full 22,667 steps; 4 stopped under the prescribed gradient rules. No final held-out comparison yet."
-  meaning: "Technical training completion is verified for the completed arms; held-out evaluation, checkpoint return and scientific acceptance remain pending. Stopped arms require an owner decision."
-  needs_decision: "Keep n-reader, n-reader-avr, n-reader-gains, n-reader-kv-copy held after the prescribed gradient guards. Should these arms be dropped, resumed or fixed? Recommend reviewing the bound public values before any recovery or threshold change."
-  progress: "All 6 formal jobs are terminal: 2 completed, 4 held after gradient guards. No formal training is currently active."
-  eta: "Training is terminal; final evaluation and checkpoint return remain pending."
+  answer: "Two original arms completed; their evaluation and delivery are submitted. Four owner-authorized fresh seed-42 reruns are submitted with the early gradient window shifted after warmup."
+  meaning: "Training, evaluation submission and verified scientific results are distinct. All original outputs remain retained; final metrics and Azure return verification are pending."
+  needs_decision:
+  progress: "14 independent evaluation/probe/CPU-return jobs submitted. Three-pass CPU judging will be released per arm after its own full-caption gate. Four fresh 4-H100 formal workers are active in preparation."
+  eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -491,3 +505,41 @@ The unchanged first-200-step rule checks the maximum grad norm against 10 times 
 The stated rule covers the first 200 steps, including early warmup; KVC’s maximum is at step 1. Step 200 is rejected before being appended to the public metric stream, so the audit bounds its median using steps 20–199 and verifies the violation even at the highest possible median. All published values remain finite and all step-1 loss anchors passed. These are recorded gradient-rule violations, not a new parser failure or a claim that the models cannot learn. Keep these four arms held for firstmate’s decision; no relaunch, threshold relaxation or added run was performed.
 
 The canonical formal evaluation/probe directories contain no JSON results in the current inventory. Final evaluation and required checkpoint return remain outstanding. The experiment remains `running` for this unfinished work and is not marked results-ready or scientifically accepted.
+
+### 2026-11-06: owner-authorized closeout and recovery
+
+<!-- seed-closeout-launch-20261106-pr93 -->
+
+The owner directly requested completion of all prescribed held-out evaluations, probes and checkpoint returns for the five completed arms across SMA-59/60/61. No extra seeds or arms are added. The executable code and the spec's scientific `commit` are unchanged. [Frozen native closeout adapter and source pins](setup/merlin-closeout-a01/README.md); [SHA-verified deployment](setup/merlin-closeout-a01/deployment.json); [one-shot native submissions](setup/merlin-closeout-a01/evidence/submissions.json).
+
+The owner authorized fresh runs of `n-reader`, `n-reader-avr`, `n-reader-gains` and `n-reader-kv-copy`, unchanged seed 42 and settings, and moved the early 10x-median gradient check after warmup 680. The original 200-step observation window is translated by 680: maximum over **681–880**, median over **700–880**, checked at **880**. Non-finite-value and step-1-anchor stops remain active from step 1; gradient clipping remains 1.0. This is an observer-rule change only, not a trainer/optimizer change. The old stopped outputs are preserved, and their superseded IDs remain in the preceding Log. No smoke is rerun. [Authorization, exact contract and CPU fixtures](setup/merlin-warmup-r03/README.md).
+
+| Arm | Fresh native training job | Submitted UTC |
+| --- | --- | --- |
+| n-reader-avr | `616f4ff0a23eb9ae` | 2026-11-05T18:27:39.908403+00:00 |
+| n-reader-gains | `f20072fe8918cb94` | 2026-11-05T18:27:55.924520+00:00 |
+| n-reader-kv-copy | `7a2218135ba19c34` | 2026-11-05T18:28:13.408808+00:00 |
+| n-reader | `69f4547aeb946473` | 2026-11-05T18:28:28.837303+00:00 |
+
+All four received active native allocations and passed public hardware preparation at the first snapshot. That snapshot did not yet contain optimizer-step metrics, so it does not claim training progress.
+
+Final Tier A is split into the original `scores` and `captions` parts; each milestone uses the original full COCO-1000/ReCap-256/centroid measurements and 256-pair geometry. Tier-A item parallelism uses the approved implementation with eight workers on one H100. All caption decoding remains greedy/MATH with a 2048-token cap. CPU return jobs verify every required 1k/2.5k/5k/10k/final checkpoint without optimizer, including full SHA readback from Azure. CPU judge configs remain unsubmitted until their own 300-caption gate passes, then run the original three independent judge passes.
+
+| Part | Arm | Step | Native job |
+| --- | --- | ---: | --- |
+| scores | n-reader-sep | 22667 | `8557ceaf1886e137` |
+| scores | n-reader-text-kv | 22667 | `8b0e4e2fd6ab6098` |
+| captions | n-reader-sep | 22667 | `f74680a64e114b7d` |
+| captions | n-reader-text-kv | 22667 | `361f9eefedf20f59` |
+| return | n-reader-sep | 22667 | `5d232aa8eeceb561` |
+| return | n-reader-text-kv | 22667 | `c639d3aa76464083` |
+| milestone | n-reader-sep | 1000 | `567c7b60e9391215` |
+| milestone | n-reader-sep | 10000 | `8228b290d0f3827c` |
+| milestone | n-reader-sep | 2500 | `18d293cc2280a19d` |
+| milestone | n-reader-sep | 5000 | `cebca490feac6ec5` |
+| milestone | n-reader-text-kv | 1000 | `c43c91e3dd84682c` |
+| milestone | n-reader-text-kv | 10000 | `c908c03af3610edd` |
+| milestone | n-reader-text-kv | 2500 | `6eccd7d59d2d6af3` |
+| milestone | n-reader-text-kv | 5000 | `30dc1c002718b1d4` |
+
+Checkpoints were inventoried read-only; their complete byte/SHA verification occurs on each actual worker before use. Runtime/model caches retain the existing lock, bounded readers, atomic publication and strict identity reuse. No GPU job copies the training corpus. Private logs remain unread; no old terminal job is polled or relaunched and no recurring monitor was installed. All results and original checkpoints remain retained pending captain confirmation.

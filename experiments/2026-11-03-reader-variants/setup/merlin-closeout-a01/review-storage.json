@@ -1,0 +1,368 @@
+[
+  {
+    "remote_name": "README.md",
+    "stored": "README.md",
+    "bytes": 1461,
+    "sha256": "7e4152c2368a98ee65f5f3f6c7fd76f105b92ef1657ce9080484613bcb2dfb9f"
+  },
+  {
+    "remote_name": "all-inputs.json",
+    "stored": "all-inputs.json.gz",
+    "bytes": 5609421,
+    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+  },
+  {
+    "remote_name": "cache_stage.py",
+    "stored": "cache_stage.py",
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+  },
+  {
+    "remote_name": "checkpoint_stage.py",
+    "stored": "checkpoint_stage.py",
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-1000.json",
+    "stored": "checkpoints/n-reader-sep-1000.json",
+    "bytes": 2487,
+    "sha256": "f88485d8db1a2b66c744864e94d7592caaae74d9b135714c3508c7b24f5fa56c"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-10000.json",
+    "stored": "checkpoints/n-reader-sep-10000.json",
+    "bytes": 2491,
+    "sha256": "a39be4a5e019712c3d8e9a13aeb6bed2721ec204e7c482eff298368e31a95359"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-22667.json",
+    "stored": "checkpoints/n-reader-sep-22667.json",
+    "bytes": 2493,
+    "sha256": "692e3f1ad6e510a39b55df376beef8cb1b74c6838b650b3c4898aa4575688ea5"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-2500.json",
+    "stored": "checkpoints/n-reader-sep-2500.json",
+    "bytes": 2489,
+    "sha256": "a3e0d41346fa682ba566816b602d1f5656960f558127be20419bac621d0b3c4e"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-5000.json",
+    "stored": "checkpoints/n-reader-sep-5000.json",
+    "bytes": 2489,
+    "sha256": "bd2444c83839582c474fba5ab4d6b7b28cab5224a8ff16536df5cdc3d81d823e"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-1000.json",
+    "stored": "checkpoints/n-reader-text-kv-1000.json",
+    "bytes": 2491,
+    "sha256": "07e3453396850810ac9fb8b071cdd46ed4376d10161a3de8e249920498015b3c"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-10000.json",
+    "stored": "checkpoints/n-reader-text-kv-10000.json",
+    "bytes": 2495,
+    "sha256": "9c7d5c5ed42652c9428ff97f010bc7b9b321ed660d114016417d632c6309fa7d"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-22667.json",
+    "stored": "checkpoints/n-reader-text-kv-22667.json",
+    "bytes": 2497,
+    "sha256": "1bc49d193496b2cd54a57ab6d2eaa7eb2f51281e8092b598c709cfbd0c861665"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-2500.json",
+    "stored": "checkpoints/n-reader-text-kv-2500.json",
+    "bytes": 2493,
+    "sha256": "443b20c8d7125c6b0e58e2526e8f3b0c717e6b7d58a72e8233b98c4e1916045e"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-5000.json",
+    "stored": "checkpoints/n-reader-text-kv-5000.json",
+    "bytes": 2493,
+    "sha256": "5e054c4f279620f012e38373bffcd7fb4bee7538da260afbe537c195fe5a5c21"
+  },
+  {
+    "remote_name": "closeout_ops.py",
+    "stored": "closeout_ops.py",
+    "bytes": 6954,
+    "sha256": "60ba576117a4512061ea376fbd7f31e8f2b8436d76ef791592c81f07b0638cd8"
+  },
+  {
+    "remote_name": "closeout_submit.py",
+    "stored": "closeout_submit.py",
+    "bytes": 2184,
+    "sha256": "9fa546cd7c934395192190b31219f3c949436d3d2d6c2f8b9927643a73015847"
+  },
+  {
+    "remote_name": "closeout_worker.py",
+    "stored": "closeout_worker.py",
+    "bytes": 8666,
+    "sha256": "1e3cc8f2a3b7f8c9af1bcc0dc26366d2d9950cb1266fbd2bf365ee27acf6187a"
+  },
+  {
+    "remote_name": "hardware.py",
+    "stored": "hardware.py",
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+  },
+  {
+    "remote_name": "input_cache.py",
+    "stored": "input_cache.py",
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+  },
+  {
+    "remote_name": "judge_check.py",
+    "stored": "judge_check.py",
+    "bytes": 1860,
+    "sha256": "5784543802f914d71d8516281ddcf02f7fa1c8bc0a19161eaf5a6e7aa4563fcc"
+  },
+  {
+    "remote_name": "models-eval-inputs.json",
+    "stored": "models-eval-inputs.json.gz",
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+  },
+  {
+    "remote_name": "probe_anchor.py",
+    "stored": "probe_anchor.py",
+    "bytes": 602,
+    "sha256": "f48d3db50b1e58b305f9f88f10b8098f163f8a779f877ef4d95be18ebfaa49c1"
+  },
+  {
+    "remote_name": "ranged_copy.py",
+    "stored": "ranged_copy.py",
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  },
+  {
+    "remote_name": "return_child.py",
+    "stored": "return_child.py",
+    "bytes": 3085,
+    "sha256": "c1ddf9a5502ec9b09e9a38c33102f8530ed32bcdb7c7e7fb29d3d59a185f9314"
+  },
+  {
+    "remote_name": "runtime_stage.py",
+    "stored": "runtime_stage.py",
+    "bytes": 11379,
+    "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+  },
+  {
+    "remote_name": "shared_cache.py",
+    "stored": "shared_cache.py",
+    "bytes": 6262,
+    "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+  },
+  {
+    "remote_name": "test_checkpoint_stage.py",
+    "stored": "test_checkpoint_stage.py",
+    "bytes": 3111,
+    "sha256": "5065854620c6e062aa2867db1d26c4622a715f05995c294c1b8116e71f4f449f"
+  },
+  {
+    "remote_name": "test_closeout.py",
+    "stored": "test_closeout.py",
+    "bytes": 1290,
+    "sha256": "e842b331e8b2cdf3e4a7173c3c5ad5359e17215d01cd623f684ba65f2d3c5084"
+  },
+  {
+    "remote_name": "source-pins.json",
+    "stored": "source-pins.json",
+    "bytes": 2724,
+    "sha256": "a3288469663699d1b339b1bb6cfe0cbaa1b7b6bb9ed75bf326a3c9c57c56441b"
+  },
+  {
+    "remote_name": "configs/scores-n-reader-sep-22667-a01.json",
+    "stored": "configs/scores-n-reader-sep-22667-a01.json",
+    "bytes": 6393,
+    "sha256": "a032f8faa38c92e52287af42c7326cad59202a358bdc0a06f1ba83f349f99064"
+  },
+  {
+    "remote_name": "configs/milestone-n-reader-sep-5000-a01.json",
+    "stored": "configs/milestone-n-reader-sep-5000-a01.json",
+    "bytes": 6398,
+    "sha256": "0cdef963dd497ab87f6b1875de99a3b885554eddd6684ef53ea9a23761d3ef7b"
+  },
+  {
+    "remote_name": "configs/milestone-n-reader-text-kv-2500-a01.json",
+    "stored": "configs/milestone-n-reader-text-kv-2500-a01.json",
+    "bytes": 6418,
+    "sha256": "c751c2a04e339330a65438e85fd684981f22dd8d8bfc8d0a9019e4c018c60e62"
+  },
+  {
+    "remote_name": "configs/scores-n-reader-text-kv-22667-a01.json",
+    "stored": "configs/scores-n-reader-text-kv-22667-a01.json",
+    "bytes": 6413,
+    "sha256": "52568cac8ef135b2822a8c80157d1ee7467c6eb045ebebec679a90b8071fe56b"
+  },
+  {
+    "remote_name": "configs/milestone-n-reader-text-kv-1000-a01.json",
+    "stored": "configs/milestone-n-reader-text-kv-1000-a01.json",
+    "bytes": 6418,
+    "sha256": "0a15ebc0fcfbe10fd03575202a818e70d9ab8c0c05a641e8aea0284d0dc702fd"
+  },
+  {
+    "remote_name": "configs/judge-n-reader-sep-22667-a01.json",
+    "stored": "configs/judge-n-reader-sep-22667-a01.json",
+    "bytes": 6935,
+    "sha256": "ecc4b4d0f5f0c2432f08b5b7bb81cf34f4a8064cfe1800f249ce3f34e35fce0d"
+  },
+  {
+    "remote_name": "configs/return-n-reader-text-kv-22667-a01.json",
+    "stored": "configs/return-n-reader-text-kv-22667-a01.json",
+    "bytes": 6597,
+    "sha256": "4f784790ac16651258c16ddc2fe51706286a39e731c527efc634689bd9c47b09"
+  },
+  {
+    "remote_name": "configs/milestone-n-reader-sep-1000-a01.json",
+    "stored": "configs/milestone-n-reader-sep-1000-a01.json",
+    "bytes": 6398,
+    "sha256": "fef00e7d9462f2df695025a2421b2a99b1fd01dabf73ec1fb160f48da0d4a040"
+  },
+  {
+    "remote_name": "configs/judge-n-reader-text-kv-22667-a01.json",
+    "stored": "configs/judge-n-reader-text-kv-22667-a01.json",
+    "bytes": 6967,
+    "sha256": "30507a767a778052869fdad88ccf63b124afed4c9dd8631c31d4ba85f719fadf"
+  },
+  {
+    "remote_name": "configs/captions-n-reader-text-kv-22667-a01.json",
+    "stored": "configs/captions-n-reader-text-kv-22667-a01.json",
+    "bytes": 6419,
+    "sha256": "399ac72989a0a9bdcec4089407bd0b45f8ed2c26c7af145a2bb042d098c40a3b"
+  },
+  {
+    "remote_name": "configs/return-n-reader-sep-22667-a01.json",
+    "stored": "configs/return-n-reader-sep-22667-a01.json",
+    "bytes": 6561,
+    "sha256": "b702999f57d4e18bd77df2dcc41fa3af29fff3b1b2c046da1706f9cb2a03b8e9"
+  },
+  {
+    "remote_name": "configs/captions-n-reader-sep-22667-a01.json",
+    "stored": "configs/captions-n-reader-sep-22667-a01.json",
+    "bytes": 6399,
+    "sha256": "15f42481114bea225f48593c3e52e663fcd9ccc8b3c7510683630959315a2817"
+  },
+  {
+    "remote_name": "configs/milestone-n-reader-sep-2500-a01.json",
+    "stored": "configs/milestone-n-reader-sep-2500-a01.json",
+    "bytes": 6398,
+    "sha256": "cf22497fb72a6502f8487743bc858a5c99af828c3ea0874ac45854630f1d3912"
+  },
+  {
+    "remote_name": "configs/milestone-n-reader-text-kv-5000-a01.json",
+    "stored": "configs/milestone-n-reader-text-kv-5000-a01.json",
+    "bytes": 6418,
+    "sha256": "52c3425891b28db7dd6c54a7bf049233f55d67b4361494ba5c0bdd33052103cd"
+  },
+  {
+    "remote_name": "configs/milestone-n-reader-sep-10000-a01.json",
+    "stored": "configs/milestone-n-reader-sep-10000-a01.json",
+    "bytes": 6402,
+    "sha256": "9a1fabc25f519ec20ec197a7bc994e39e56cce1b2d019e9d0edf63955eb149cd"
+  },
+  {
+    "remote_name": "configs/milestone-n-reader-text-kv-10000-a01.json",
+    "stored": "configs/milestone-n-reader-text-kv-10000-a01.json",
+    "bytes": 6422,
+    "sha256": "b1b0628db78532656f65653a48baee6a1556ec1d82a44c30b9220452c5626831"
+  },
+  {
+    "remote_name": "manifests/milestone-n-reader-sep-5000-a01.yaml",
+    "stored": "manifests/milestone-n-reader-sep-5000-a01.yaml",
+    "bytes": 2195,
+    "sha256": "430d90ac711f77e1dced532487f2ad8f1182a2989a04a0bd6508b0e805ad9157"
+  },
+  {
+    "remote_name": "manifests/scores-n-reader-sep-22667-a01.yaml",
+    "stored": "manifests/scores-n-reader-sep-22667-a01.yaml",
+    "bytes": 2189,
+    "sha256": "14401d8c5e586dd576a0708686527ab737a8fcd0972884e73d931c7b8b2f9605"
+  },
+  {
+    "remote_name": "manifests/scores-n-reader-text-kv-22667-a01.yaml",
+    "stored": "manifests/scores-n-reader-text-kv-22667-a01.yaml",
+    "bytes": 2201,
+    "sha256": "850dd34c7a998e57eba3e2ec63732ce53b6bf3ad36c068601880f94071df63b7"
+  },
+  {
+    "remote_name": "manifests/milestone-n-reader-text-kv-2500-a01.yaml",
+    "stored": "manifests/milestone-n-reader-text-kv-2500-a01.yaml",
+    "bytes": 2207,
+    "sha256": "c26752eb18d11ef95c06c8239b41fd7b9994c61958aa7ee6c5a8f3756b35658f"
+  },
+  {
+    "remote_name": "manifests/judge-n-reader-sep-22667-a01.yaml",
+    "stored": "manifests/judge-n-reader-sep-22667-a01.yaml",
+    "bytes": 2148,
+    "sha256": "30c57b26cf724d5fc5f653bd4d9d3b64c9e6e4307b8c562d2cc20402a6a87cd6"
+  },
+  {
+    "remote_name": "manifests/milestone-n-reader-text-kv-1000-a01.yaml",
+    "stored": "manifests/milestone-n-reader-text-kv-1000-a01.yaml",
+    "bytes": 2207,
+    "sha256": "a7ffcd8301c519efd0d9d6555ed104ff8f478a12eb0d8c4178051546c74f652e"
+  },
+  {
+    "remote_name": "manifests/judge-n-reader-text-kv-22667-a01.yaml",
+    "stored": "manifests/judge-n-reader-text-kv-22667-a01.yaml",
+    "bytes": 2160,
+    "sha256": "c1e4919dd4ed211de6d06f420825f06624cc634d298a27bcfe44d789527b5092"
+  },
+  {
+    "remote_name": "manifests/milestone-n-reader-sep-1000-a01.yaml",
+    "stored": "manifests/milestone-n-reader-sep-1000-a01.yaml",
+    "bytes": 2195,
+    "sha256": "90bfb68b65a9910b00b937566e09270466afe85a5ec0d7baaf663da08bee4158"
+  },
+  {
+    "remote_name": "manifests/return-n-reader-text-kv-22667-a01.yaml",
+    "stored": "manifests/return-n-reader-text-kv-22667-a01.yaml",
+    "bytes": 2163,
+    "sha256": "3ff21506004a2bb97f951032cadbcf6ed88762550b3ee54f535f8105f5fcd67f"
+  },
+  {
+    "remote_name": "manifests/milestone-n-reader-text-kv-10000-a01.yaml",
+    "stored": "manifests/milestone-n-reader-text-kv-10000-a01.yaml",
+    "bytes": 2210,
+    "sha256": "e71b799a4937292e27aa1bb9ceac63ed997192dea58f81d589a3dde0718845f7"
+  },
+  {
+    "remote_name": "manifests/milestone-n-reader-sep-2500-a01.yaml",
+    "stored": "manifests/milestone-n-reader-sep-2500-a01.yaml",
+    "bytes": 2195,
+    "sha256": "919d3045313d0cd96a1d7915e3a9c14f96d471fc4f77b83b04a268e49071b04f"
+  },
+  {
+    "remote_name": "manifests/captions-n-reader-sep-22667-a01.yaml",
+    "stored": "manifests/captions-n-reader-sep-22667-a01.yaml",
+    "bytes": 2195,
+    "sha256": "25007e6cc814decdbd3d381ff2a3bafc224b72bc3d56698b6e48b4374cfc56c0"
+  },
+  {
+    "remote_name": "manifests/return-n-reader-sep-22667-a01.yaml",
+    "stored": "manifests/return-n-reader-sep-22667-a01.yaml",
+    "bytes": 2151,
+    "sha256": "f4c9e4f665e9cb4d63aa310e037c3f730636aafed856d5d5ba9aaa905b7020ef"
+  },
+  {
+    "remote_name": "manifests/captions-n-reader-text-kv-22667-a01.yaml",
+    "stored": "manifests/captions-n-reader-text-kv-22667-a01.yaml",
+    "bytes": 2207,
+    "sha256": "7901811c10a92ea237eeb2c8acc4d6d7faf5f06bacb98a1560a361d03ede25e1"
+  },
+  {
+    "remote_name": "manifests/milestone-n-reader-sep-10000-a01.yaml",
+    "stored": "manifests/milestone-n-reader-sep-10000-a01.yaml",
+    "bytes": 2198,
+    "sha256": "e1bb40f0f2987b2d25069b68419582613b0c5508bd37ac64949653a2046875ad"
+  },
+  {
+    "remote_name": "manifests/milestone-n-reader-text-kv-5000-a01.yaml",
+    "stored": "manifests/milestone-n-reader-text-kv-5000-a01.yaml",
+    "bytes": 2207,
+    "sha256": "b10098d93580f0ba400993b94dbdaa8983e312ef8628ae10e2eb5ac8607a744b"
+  }
+]

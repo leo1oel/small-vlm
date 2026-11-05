@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-04T16:41:03.224096+00:00",
+  "source": "Merlin visible run information; no job logs opened",
+  "url": "https://ml.tiktok-row.net/development/instance/jobs/138ac35121178e8d?trialId=304253362",
+  "job_id": "138ac35121178e8d",
+  "trial_id": 304253362,
+  "exit_code": -80002,
+  "message": "角色配置中的内存、CPU 申请量超过对应卡型的机器上限，请参考 Arnold 资源使用手册 调整资源配比",
+  "worker_started": false,
+  "failed_resources": {
+    "gpu": 1,
+    "cpu": 16,
+    "memory": 128000
+  },
+  "correction": {
+    "gpu": 1,
+    "cpu": 8,
+    "memory": 128000
+  },
+  "reference_manifest": "2026-10-24-route-selfdistill/a05-eval/manifests/eval-n-dist-a05.yaml",
+  "private_logs_read": false,
+  "scope": "This exact code was read for PR89. The other twelve jobs have the same resource shape and terminal native failure with no worker receipts; their individual exit codes were not inspected."
+}

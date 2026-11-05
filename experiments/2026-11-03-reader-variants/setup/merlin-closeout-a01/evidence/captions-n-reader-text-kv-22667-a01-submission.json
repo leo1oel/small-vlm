@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-05T18:42:25.502786+00:00",
+  "job_id": "361f9eefedf20f59",
+  "cli_exit_code": 0,
+  "config_sha256": "399ac72989a0a9bdcec4089407bd0b45f8ed2c26c7af145a2bb042d098c40a3b",
+  "manifest_sha256": "7901811c10a92ea237eeb2c8acc4d6d7faf5f06bacb98a1560a361d03ede25e1",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "captions",
+  "arm": "n-reader-text-kv",
+  "step": 22667,
+  "gpus": 1,
+  "cpus": 8,
+  "caption_bindings": null
+}
