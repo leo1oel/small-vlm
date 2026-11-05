@@ -34,6 +34,23 @@ jobs:
   - {"id": "8fb3a65cf01e1625", "arm": "x-route-priced", "kind": "train", "state": "COMPLETED"}
   - {"id": "913ce00d6032e68b", "arm": "x-route-straight-keys", "kind": "train", "state": "FAILED"}
   - {"id": "799142d179d5bbe2", "arm": "x-route-straight", "kind": "train", "state": "FAILED"}
+  - {"id": "eb0511fe6b0fb773", "arm": "x-route-anneal", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "52973db88ee37059", "arm": "x-route-priced", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "4a70d2bdb0cb42d0", "arm": "x-route-anneal", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "f1f830704ff11643", "arm": "x-route-priced", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "9d629a07dacc507a", "arm": "x-route-anneal", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "ff13cb4419c086f6", "arm": "x-route-priced", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "f63ecfab295df2b7", "arm": "x-dist", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "65aea8204b4ff537", "arm": "x-route-anneal", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "ecb6430e361d9569", "arm": "x-route-priced", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "d7738fe780b12538", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
+  - {"id": "15f34fabd178d4a0", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
+  - {"id": "eaf47c20e25b9419", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
+  - {"id": "e2be98f7174e3f70", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
+  - {"id": "1f3ef0da2c155fec", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
+  - {"id": "53136d8bf4ca17b8", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
+  - {"id": "5a805ecbfad59cfc", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
+  - {"id": "060cf7eb60905f1c", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -42,11 +59,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "Formal training: 2 completed the full 22,667 steps; 3 stopped under the prescribed gradient rules. No final held-out comparison yet."
-  meaning: "Technical training completion is verified for the completed arms; held-out evaluation, checkpoint return and scientific acceptance remain pending. Stopped arms require an owner decision."
-  needs_decision: "Keep x-route-floor, x-route-straight, x-route-straight-keys held after the prescribed gradient guards. Should these arms be dropped, resumed or fixed? Recommend reviewing the bound public values before any recovery or threshold change."
-  progress: "All 5 formal jobs are terminal: 2 completed, 3 held after gradient guards. No formal training is currently active."
-  eta: "Training is terminal; final evaluation and checkpoint return remain pending."
+  answer: "Two arms completed; their evaluation, delivery and the full X-dist ceiling probe are submitted. The owner instructed that the other three arms stay held."
+  meaning: "Training, evaluation submission and verified scientific results are distinct. All original outputs remain retained; final metrics and Azure return verification are pending."
+  needs_decision:
+  progress: "17 independent evaluation/probe/CPU-return jobs submitted. Three-pass CPU judging will be released per arm after its own full-caption gate."
+  eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -491,3 +508,36 @@ The three stops match the original post-step-680 thresholds:
 The independent audit recomputes each rolling window from the public stream plus the triggering value in its stop receipt. The stopping row is intentionally absent from the accepted metric stream; its previous row is not the gate step. Recorded stop reasons are gradient violations, with finite published losses; no timeout or keep-collapse stop is claimed. Keep these three arms held for firstmate’s decision. Other arms completed independently; no relaunch, threshold relaxation or added run was performed.
 
 The canonical formal evaluation/probe directories contain no JSON results in the current inventory. Final evaluation and required checkpoint return remain outstanding. The experiment remains `running` for this unfinished work and is not marked results-ready or scientifically accepted.
+
+### 2026-11-06: owner-authorized closeout and recovery
+
+<!-- seed-closeout-launch-20261106-pr94 -->
+
+The owner directly requested completion of all prescribed held-out evaluations, probes and checkpoint returns for the five completed arms across SMA-59/60/61. No extra seeds or arms are added. The executable code and the spec's scientific `commit` are unchanged. [Frozen native closeout adapter and source pins](setup/merlin-closeout-a01/README.md); [SHA-verified deployment](setup/merlin-closeout-a01/deployment.json); [one-shot native submissions](setup/merlin-closeout-a01/evidence/submissions.json).
+
+The owner explicitly kept `x-route-floor`, `x-route-straight` and `x-route-straight-keys` held; none is relaunched. This resolves the previous recovery question without changing their failed receipts. The completed arms and the prescribed SMA-58 X-dist ceiling proceed independently.
+
+
+Final Tier A is split into the original `scores` and `captions` parts; each milestone uses the original full COCO-1000/ReCap-256/centroid measurements and 256-pair geometry. Tier-A item parallelism uses the approved implementation with eight workers on one H100. All caption decoding remains greedy/MATH with a 2048-token cap. CPU return jobs verify every required 1k/2.5k/5k/10k/final checkpoint without optimizer, including full SHA readback from Azure. CPU judge configs remain unsubmitted until their own 300-caption gate passes, then run the original three independent judge passes.
+
+| Part | Arm | Step | Native job |
+| --- | --- | ---: | --- |
+| scores | x-route-anneal | 22667 | `eb0511fe6b0fb773` |
+| scores | x-route-priced | 22667 | `52973db88ee37059` |
+| captions | x-route-anneal | 22667 | `4a70d2bdb0cb42d0` |
+| captions | x-route-priced | 22667 | `f1f830704ff11643` |
+| return | x-route-anneal | 22667 | `9d629a07dacc507a` |
+| return | x-route-priced | 22667 | `ff13cb4419c086f6` |
+| probe | x-dist | 22667 | `f63ecfab295df2b7` |
+| probe | x-route-anneal | 22667 | `65aea8204b4ff537` |
+| probe | x-route-priced | 22667 | `ecb6430e361d9569` |
+| milestone | x-route-anneal | 1000 | `d7738fe780b12538` |
+| milestone | x-route-anneal | 10000 | `15f34fabd178d4a0` |
+| milestone | x-route-anneal | 2500 | `eaf47c20e25b9419` |
+| milestone | x-route-anneal | 5000 | `e2be98f7174e3f70` |
+| milestone | x-route-priced | 1000 | `1f3ef0da2c155fec` |
+| milestone | x-route-priced | 10000 | `53136d8bf4ca17b8` |
+| milestone | x-route-priced | 2500 | `5a805ecbfad59cfc` |
+| milestone | x-route-priced | 5000 | `060cf7eb60905f1c` |
+
+Checkpoints were inventoried read-only; their complete byte/SHA verification occurs on each actual worker before use. Runtime/model caches retain the existing lock, bounded readers, atomic publication and strict identity reuse. No GPU job copies the training corpus. Private logs remain unread; no old terminal job is polled or relaunched and no recurring monitor was installed. All results and original checkpoints remain retained pending captain confirmation.

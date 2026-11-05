@@ -1,0 +1,66 @@
+{
+  "caption": "svlm_p94_judge_x_route_priced_22667_a01",
+  "complianceUserFilledInData": {
+    "enforcementServiceUserFilledInData": {
+      "isNotSupportedFileType": "NOT_SUPPORT",
+      "trainingFramework": "pytorch"
+    }
+  },
+  "isContainTiktokData": "no",
+  "jobDefVersion": {
+    "entrypointMode": "FULL_SCRIPT",
+    "imageMeta": {
+      "imageSource": "url",
+      "imageUrl": "aliyun-va-hub.byted.org/base/devbox.pytorch2:8697e2e48a19ad3a776df5b94fcf00a9",
+      "imageVid": "d8vk90s7ebmldi46dnm0"
+    },
+    "lazyDownloadCode": true,
+    "name": "svlm_p94_judge_x_route_priced_22667_a01",
+    "resource": {
+      "arnoldConfig": {
+        "bytenasVolumes": [
+          {
+            "accessMode": "RW",
+            "name": "tiktok-mm-5",
+            "roles": [
+              "worker"
+            ],
+            "subPath": "/"
+          }
+        ],
+        "clusterId": 4,
+        "clusterName": "cloudnative-maliva",
+        "groupIds": [
+          430
+        ],
+        "keepMins": 0,
+        "preemptible": false,
+        "roles": [
+          {
+            "cpu": 8,
+            "gpu": 0,
+            "memory": 64000,
+            "name": "worker",
+            "num": 1,
+            "ports": 10,
+            "queueName": "compute-590-aliyun.va-cloudnative-aiazure2-azure.test-guarantee",
+            "schedulingOptions": "{\"__PLATFORM_preemptible\":false}"
+          }
+        ]
+      },
+      "backend": "ARNOLD"
+    }
+  },
+  "jobRunParams": {
+    "entrypointFullScript": "set -euo pipefail\numask 077\nexec timeout --signal=TERM --kill-after=30s 25200s /usr/bin/python3 /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/closeout_worker.py /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/configs/judge-x-route-priced-22667-a01.json\n",
+    "envsList": {
+      "MERLIN_JOB_INSTANCE_TYPE": "Evaluation",
+      "ML_FRAMEWORK": "pytorch",
+      "NVIDIA_DRIVER_CAPABILITIES": "compute,utility",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "STORAGE_TYPE": "ByteNAS"
+    }
+  },
+  "jobType": "Evaluation",
+  "namespace": "/user/choiszt.liu"
+}

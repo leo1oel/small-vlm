@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-05T18:45:26.718655+00:00",
+  "job_id": "5a805ecbfad59cfc",
+  "cli_exit_code": 0,
+  "config_sha256": "fc6450eb30621c89ae2235590d5e3a9442c50db3b23d3085e9e6fe9b7fcbaed1",
+  "manifest_sha256": "fbf4e3bb7351902aef1478dc6f5e45067f7ad9042061734d0a4e6a5a43b2cf7c",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "milestone",
+  "arm": "x-route-priced",
+  "step": 2500,
+  "gpus": 1,
+  "cpus": 8,
+  "caption_bindings": null
+}

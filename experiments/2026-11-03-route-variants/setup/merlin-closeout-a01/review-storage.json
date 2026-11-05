@@ -1,0 +1,410 @@
+[
+  {
+    "remote_name": "README.md",
+    "stored": "README.md",
+    "bytes": 1461,
+    "sha256": "2ce4713ae8c78e88ccebab3dbb2a0f82a58257b869938a7bf0c4d3740f216010"
+  },
+  {
+    "remote_name": "all-inputs.json",
+    "stored": "all-inputs.json.gz",
+    "bytes": 5609421,
+    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+  },
+  {
+    "remote_name": "cache_stage.py",
+    "stored": "cache_stage.py",
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+  },
+  {
+    "remote_name": "checkpoint_stage.py",
+    "stored": "checkpoint_stage.py",
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+  },
+  {
+    "remote_name": "checkpoints/x-dist-22667.json",
+    "stored": "checkpoints/x-dist-22667.json",
+    "bytes": 2184,
+    "sha256": "d20600df4492df8c7a12cfe9e588ec9d61314ba1fbd8589a880ee9ddf11cb66d"
+  },
+  {
+    "remote_name": "checkpoints/x-route-anneal-1000.json",
+    "stored": "checkpoints/x-route-anneal-1000.json",
+    "bytes": 2276,
+    "sha256": "13598cd47eccc56155a9f86556974aafd8777d46459ab591cc8d776590c89895"
+  },
+  {
+    "remote_name": "checkpoints/x-route-anneal-10000.json",
+    "stored": "checkpoints/x-route-anneal-10000.json",
+    "bytes": 2280,
+    "sha256": "9f06475b2d109230070a9b2559be49a4fd870ecd3d50a3122ecbc8fdaeebbe92"
+  },
+  {
+    "remote_name": "checkpoints/x-route-anneal-22667.json",
+    "stored": "checkpoints/x-route-anneal-22667.json",
+    "bytes": 2280,
+    "sha256": "af48fe6e2275c1a50ed064aceda6d57e59fbf059fb52edd6f34ba777e9fa0e33"
+  },
+  {
+    "remote_name": "checkpoints/x-route-anneal-2500.json",
+    "stored": "checkpoints/x-route-anneal-2500.json",
+    "bytes": 2276,
+    "sha256": "614538f9d2b9e1b3555f5be0493247cd57ca877661e0ad23664eded04021d260"
+  },
+  {
+    "remote_name": "checkpoints/x-route-anneal-5000.json",
+    "stored": "checkpoints/x-route-anneal-5000.json",
+    "bytes": 2276,
+    "sha256": "ad2286029a5eb4d955c5866e85dd722f81da25d78c3563b06e226653505c9bc5"
+  },
+  {
+    "remote_name": "checkpoints/x-route-priced-1000.json",
+    "stored": "checkpoints/x-route-priced-1000.json",
+    "bytes": 2276,
+    "sha256": "d002f0f2adc590e7383de2915df19762ad749f8fc76bf54e1987bcb4e365612e"
+  },
+  {
+    "remote_name": "checkpoints/x-route-priced-10000.json",
+    "stored": "checkpoints/x-route-priced-10000.json",
+    "bytes": 2280,
+    "sha256": "022d76062fbeba9ec7b9f88de443ca41e1869ad30e9fcf74436241332a910330"
+  },
+  {
+    "remote_name": "checkpoints/x-route-priced-22667.json",
+    "stored": "checkpoints/x-route-priced-22667.json",
+    "bytes": 2280,
+    "sha256": "47c7f2191494cd09c90a8448b80002226ced4903f33625cf7ac0112eb82d9707"
+  },
+  {
+    "remote_name": "checkpoints/x-route-priced-2500.json",
+    "stored": "checkpoints/x-route-priced-2500.json",
+    "bytes": 2276,
+    "sha256": "ccc8313c2160b584d5fb20f2cbed7909664d24f80e4b0c957d5d849e1c7b2c77"
+  },
+  {
+    "remote_name": "checkpoints/x-route-priced-5000.json",
+    "stored": "checkpoints/x-route-priced-5000.json",
+    "bytes": 2276,
+    "sha256": "7091940b02ad1516eb76bbd6ab9e3c8a7b348bcac0618e0a392e2e9101054896"
+  },
+  {
+    "remote_name": "closeout_ops.py",
+    "stored": "closeout_ops.py",
+    "bytes": 6954,
+    "sha256": "60ba576117a4512061ea376fbd7f31e8f2b8436d76ef791592c81f07b0638cd8"
+  },
+  {
+    "remote_name": "closeout_submit.py",
+    "stored": "closeout_submit.py",
+    "bytes": 2184,
+    "sha256": "9fa546cd7c934395192190b31219f3c949436d3d2d6c2f8b9927643a73015847"
+  },
+  {
+    "remote_name": "closeout_worker.py",
+    "stored": "closeout_worker.py",
+    "bytes": 8666,
+    "sha256": "1e3cc8f2a3b7f8c9af1bcc0dc26366d2d9950cb1266fbd2bf365ee27acf6187a"
+  },
+  {
+    "remote_name": "hardware.py",
+    "stored": "hardware.py",
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+  },
+  {
+    "remote_name": "input_cache.py",
+    "stored": "input_cache.py",
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+  },
+  {
+    "remote_name": "judge_check.py",
+    "stored": "judge_check.py",
+    "bytes": 1860,
+    "sha256": "5784543802f914d71d8516281ddcf02f7fa1c8bc0a19161eaf5a6e7aa4563fcc"
+  },
+  {
+    "remote_name": "models-eval-inputs.json",
+    "stored": "models-eval-inputs.json.gz",
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+  },
+  {
+    "remote_name": "probe_anchor.py",
+    "stored": "probe_anchor.py",
+    "bytes": 602,
+    "sha256": "f48d3db50b1e58b305f9f88f10b8098f163f8a779f877ef4d95be18ebfaa49c1"
+  },
+  {
+    "remote_name": "ranged_copy.py",
+    "stored": "ranged_copy.py",
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  },
+  {
+    "remote_name": "return_child.py",
+    "stored": "return_child.py",
+    "bytes": 3085,
+    "sha256": "c1ddf9a5502ec9b09e9a38c33102f8530ed32bcdb7c7e7fb29d3d59a185f9314"
+  },
+  {
+    "remote_name": "runtime_stage.py",
+    "stored": "runtime_stage.py",
+    "bytes": 11379,
+    "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+  },
+  {
+    "remote_name": "shared_cache.py",
+    "stored": "shared_cache.py",
+    "bytes": 6262,
+    "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+  },
+  {
+    "remote_name": "test_checkpoint_stage.py",
+    "stored": "test_checkpoint_stage.py",
+    "bytes": 3111,
+    "sha256": "5065854620c6e062aa2867db1d26c4622a715f05995c294c1b8116e71f4f449f"
+  },
+  {
+    "remote_name": "test_closeout.py",
+    "stored": "test_closeout.py",
+    "bytes": 1290,
+    "sha256": "e842b331e8b2cdf3e4a7173c3c5ad5359e17215d01cd623f684ba65f2d3c5084"
+  },
+  {
+    "remote_name": "source-pins.json",
+    "stored": "source-pins.json",
+    "bytes": 2827,
+    "sha256": "289e659254d238886ba2c3e6e99e7e0283f96d7cba744ddb6636d92512b8c8f6"
+  },
+  {
+    "remote_name": "configs/probe-x-route-anneal-22667-a01.json",
+    "stored": "configs/probe-x-route-anneal-22667-a01.json",
+    "bytes": 6715,
+    "sha256": "fff26c2bb7f55dd476ccf4bef4b48226b973a211fc7be19d400f75be0473366f"
+  },
+  {
+    "remote_name": "configs/milestone-x-route-priced-10000-a01.json",
+    "stored": "configs/milestone-x-route-priced-10000-a01.json",
+    "bytes": 6728,
+    "sha256": "f0f2d451cdbf3e20b60b7899e267cb1bb02b5f39a474d4d792666b56754bc504"
+  },
+  {
+    "remote_name": "configs/milestone-x-route-anneal-10000-a01.json",
+    "stored": "configs/milestone-x-route-anneal-10000-a01.json",
+    "bytes": 6728,
+    "sha256": "bc1a9de15462621c8689935d66d6e659be9ac7ac1608579195b35ecf25974c02"
+  },
+  {
+    "remote_name": "configs/probe-x-route-priced-22667-a01.json",
+    "stored": "configs/probe-x-route-priced-22667-a01.json",
+    "bytes": 6715,
+    "sha256": "454dc8688d01131f3fb28a0cafe44401f15c03cc5e8861424c049c40bb83d40b"
+  },
+  {
+    "remote_name": "configs/probe-x-dist-22667-a01.json",
+    "stored": "configs/probe-x-dist-22667-a01.json",
+    "bytes": 6402,
+    "sha256": "f9b5ebcf39b9795e971b9fd4eb0d92103fdd5167207b5ee9811d73db2e5d5eb7"
+  },
+  {
+    "remote_name": "configs/milestone-x-route-priced-5000-a01.json",
+    "stored": "configs/milestone-x-route-priced-5000-a01.json",
+    "bytes": 6724,
+    "sha256": "b48ca702c2901fccfb696465d4026a278a7eac5a4c1fdb9faec3cc6b2d763901"
+  },
+  {
+    "remote_name": "configs/milestone-x-route-anneal-5000-a01.json",
+    "stored": "configs/milestone-x-route-anneal-5000-a01.json",
+    "bytes": 6724,
+    "sha256": "8ee56880423319f9556625df99151dfba72086215db620893f8a54d7acec283b"
+  },
+  {
+    "remote_name": "configs/return-x-route-anneal-22667-a01.json",
+    "stored": "configs/return-x-route-anneal-22667-a01.json",
+    "bytes": 6895,
+    "sha256": "53e7c26f89a0e7b1033452c6f70613528cfe333f366d48a115dd6d4765a333e3"
+  },
+  {
+    "remote_name": "configs/scores-x-route-priced-22667-a01.json",
+    "stored": "configs/scores-x-route-priced-22667-a01.json",
+    "bytes": 6719,
+    "sha256": "52dbb4d10d6469de8da9cb70e94926b08a44515f5d1426bef0365d35bc2efd0f"
+  },
+  {
+    "remote_name": "configs/return-x-route-priced-22667-a01.json",
+    "stored": "configs/return-x-route-priced-22667-a01.json",
+    "bytes": 6895,
+    "sha256": "5ddbb7e9c85f5675a2b7cb4e264550c158b8b59337541912eab7198889faf767"
+  },
+  {
+    "remote_name": "configs/scores-x-route-anneal-22667-a01.json",
+    "stored": "configs/scores-x-route-anneal-22667-a01.json",
+    "bytes": 6719,
+    "sha256": "b45bc3dd10d310b27a8ff584e83653619c83a80bb963a56d0f46f7b8513f5a02"
+  },
+  {
+    "remote_name": "configs/judge-x-route-anneal-22667-a01.json",
+    "stored": "configs/judge-x-route-anneal-22667-a01.json",
+    "bytes": 7264,
+    "sha256": "7d9a1691fe7e33fb392c0b16f7f6265a69ac4ad66e1e33cfab2b9e3ec83b2c5c"
+  },
+  {
+    "remote_name": "configs/judge-x-route-priced-22667-a01.json",
+    "stored": "configs/judge-x-route-priced-22667-a01.json",
+    "bytes": 7264,
+    "sha256": "30a741b88163d223e610e11a888069cfb672dd178ed386c0086f2d655130d0d9"
+  },
+  {
+    "remote_name": "configs/milestone-x-route-anneal-2500-a01.json",
+    "stored": "configs/milestone-x-route-anneal-2500-a01.json",
+    "bytes": 6724,
+    "sha256": "8eb5800393aac94b11c21df52e37665e2c8949ff304f0588a8bd39ae30ece1e2"
+  },
+  {
+    "remote_name": "configs/milestone-x-route-priced-1000-a01.json",
+    "stored": "configs/milestone-x-route-priced-1000-a01.json",
+    "bytes": 6724,
+    "sha256": "69b8b257832e02a1962fa25eaf0d57be6d428a39450348c7b6ef779eacb263ab"
+  },
+  {
+    "remote_name": "configs/captions-x-route-priced-22667-a01.json",
+    "stored": "configs/captions-x-route-priced-22667-a01.json",
+    "bytes": 6725,
+    "sha256": "8c6c64c3d7d77a3f97760d081264a1def3aef52db1ba4012f90f17d8f391cf26"
+  },
+  {
+    "remote_name": "configs/milestone-x-route-anneal-1000-a01.json",
+    "stored": "configs/milestone-x-route-anneal-1000-a01.json",
+    "bytes": 6724,
+    "sha256": "3a4300fee9f95e79092417eba0393bf050e39783a2502ceea4ba61a196375c36"
+  },
+  {
+    "remote_name": "configs/captions-x-route-anneal-22667-a01.json",
+    "stored": "configs/captions-x-route-anneal-22667-a01.json",
+    "bytes": 6725,
+    "sha256": "bb11415aaac02b3ea6c4ad8c27797be4f6e27973a960c383289b80785d37408c"
+  },
+  {
+    "remote_name": "configs/milestone-x-route-priced-2500-a01.json",
+    "stored": "configs/milestone-x-route-priced-2500-a01.json",
+    "bytes": 6724,
+    "sha256": "fc6450eb30621c89ae2235590d5e3a9442c50db3b23d3085e9e6fe9b7fcbaed1"
+  },
+  {
+    "remote_name": "manifests/probe-x-dist-22667-a01.yaml",
+    "stored": "manifests/probe-x-dist-22667-a01.yaml",
+    "bytes": 2166,
+    "sha256": "01fb1db64fff4574d73e3141a9f50c03d097a0d5380e7ae210f328b5c53ed432"
+  },
+  {
+    "remote_name": "manifests/milestone-x-route-priced-5000-a01.yaml",
+    "stored": "manifests/milestone-x-route-priced-5000-a01.yaml",
+    "bytes": 2199,
+    "sha256": "f817e3eaf894116d6280ca7b3b5aed56f719e7f176be89efe1aa1a2209435ead"
+  },
+  {
+    "remote_name": "manifests/milestone-x-route-priced-10000-a01.yaml",
+    "stored": "manifests/milestone-x-route-priced-10000-a01.yaml",
+    "bytes": 2202,
+    "sha256": "a24131f902cd89a6e1722a8c4cc1294c5ffca02430b06a5dd065ea149da15504"
+  },
+  {
+    "remote_name": "manifests/probe-x-route-anneal-22667-a01.yaml",
+    "stored": "manifests/probe-x-route-anneal-22667-a01.yaml",
+    "bytes": 2190,
+    "sha256": "becab7957cf8dbb5bce1a77d33d3edd6c8e240e4de3e62b6403604949d96b659"
+  },
+  {
+    "remote_name": "manifests/probe-x-route-priced-22667-a01.yaml",
+    "stored": "manifests/probe-x-route-priced-22667-a01.yaml",
+    "bytes": 2190,
+    "sha256": "3caa581208fa72384dfde942161c512f77ecc43bb1ef24c12010329ad53cdd64"
+  },
+  {
+    "remote_name": "manifests/milestone-x-route-anneal-10000-a01.yaml",
+    "stored": "manifests/milestone-x-route-anneal-10000-a01.yaml",
+    "bytes": 2202,
+    "sha256": "64e06e5b1083be139e1234bc0acbe8ae055298818f30e7dfc531edfa089a1876"
+  },
+  {
+    "remote_name": "manifests/judge-x-route-anneal-22667-a01.yaml",
+    "stored": "manifests/judge-x-route-anneal-22667-a01.yaml",
+    "bytes": 2152,
+    "sha256": "a5b5f9594bc1d9acb2a3ec34b5b2bd840bc45492c8c05e5022f0fd0d80bcef83"
+  },
+  {
+    "remote_name": "manifests/judge-x-route-priced-22667-a01.yaml",
+    "stored": "manifests/judge-x-route-priced-22667-a01.yaml",
+    "bytes": 2152,
+    "sha256": "c1270139919290c825d024433163a2b6f330171354cb6a793602f7b02f2358f1"
+  },
+  {
+    "remote_name": "manifests/scores-x-route-priced-22667-a01.yaml",
+    "stored": "manifests/scores-x-route-priced-22667-a01.yaml",
+    "bytes": 2193,
+    "sha256": "25163121f7bc6f837754d86eedd6f8d9e46b63ac6704f205593609f668fd9416"
+  },
+  {
+    "remote_name": "manifests/return-x-route-anneal-22667-a01.yaml",
+    "stored": "manifests/return-x-route-anneal-22667-a01.yaml",
+    "bytes": 2155,
+    "sha256": "ddc1748d0c877636ff8b846b218106125c661f8517571a48679df58e985df10e"
+  },
+  {
+    "remote_name": "manifests/milestone-x-route-anneal-5000-a01.yaml",
+    "stored": "manifests/milestone-x-route-anneal-5000-a01.yaml",
+    "bytes": 2199,
+    "sha256": "83e266d660f3fca89fcf3265f9af50eaa1730f0a3cf77937e3b6c32de2b2418a"
+  },
+  {
+    "remote_name": "manifests/scores-x-route-anneal-22667-a01.yaml",
+    "stored": "manifests/scores-x-route-anneal-22667-a01.yaml",
+    "bytes": 2193,
+    "sha256": "2f68d2f7fb7f15dfec6d1351a770facd6706d7e427cdf690253ee146abf0cea1"
+  },
+  {
+    "remote_name": "manifests/return-x-route-priced-22667-a01.yaml",
+    "stored": "manifests/return-x-route-priced-22667-a01.yaml",
+    "bytes": 2155,
+    "sha256": "41bad2d1f9f2f4b0f3874b387751fb1d1a5d341e522bb34af3cfa882c07e9389"
+  },
+  {
+    "remote_name": "manifests/milestone-x-route-priced-1000-a01.yaml",
+    "stored": "manifests/milestone-x-route-priced-1000-a01.yaml",
+    "bytes": 2199,
+    "sha256": "0ffbb4335a770832aadb42c536782a3d5eaefdb20f76c0c892aab159ca283e04"
+  },
+  {
+    "remote_name": "manifests/milestone-x-route-anneal-2500-a01.yaml",
+    "stored": "manifests/milestone-x-route-anneal-2500-a01.yaml",
+    "bytes": 2199,
+    "sha256": "bac9ecb8de56484a15450276224408575300d870cffb2343800dc3ea46500c5f"
+  },
+  {
+    "remote_name": "manifests/milestone-x-route-priced-2500-a01.yaml",
+    "stored": "manifests/milestone-x-route-priced-2500-a01.yaml",
+    "bytes": 2199,
+    "sha256": "fbf4e3bb7351902aef1478dc6f5e45067f7ad9042061734d0a4e6a5a43b2cf7c"
+  },
+  {
+    "remote_name": "manifests/milestone-x-route-anneal-1000-a01.yaml",
+    "stored": "manifests/milestone-x-route-anneal-1000-a01.yaml",
+    "bytes": 2199,
+    "sha256": "f9c9fdb1426e727c74a337d354cc8b6a742749b00395f2b0610ebfd455fea2c2"
+  },
+  {
+    "remote_name": "manifests/captions-x-route-priced-22667-a01.yaml",
+    "stored": "manifests/captions-x-route-priced-22667-a01.yaml",
+    "bytes": 2199,
+    "sha256": "a92ca45a036c0118b0d7a69f8de3762d221c6a2ace736e66c0322d45cbfae698"
+  },
+  {
+    "remote_name": "manifests/captions-x-route-anneal-22667-a01.yaml",
+    "stored": "manifests/captions-x-route-anneal-22667-a01.yaml",
+    "bytes": 2199,
+    "sha256": "aebdd302ea7616b8a79d242317f66b8db26d8ee4bbcf5ac6cffebbc2b074d275"
+  }
+]
