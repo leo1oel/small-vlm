@@ -1,0 +1,79 @@
+{
+  "at": "2026-11-05T10:38:21.095399+00:00",
+  "pr": 89,
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "training_completed": 1,
+  "training_stopped": 0,
+  "active_training_jobs": 0,
+  "scientific_acceptance": false,
+  "final_evaluation_pending": true,
+  "checkpoint_return_not_yet_verified": true,
+  "arms": [
+    {
+      "arm": "n-selfdistill-own",
+      "job_id": "982171257eeed557",
+      "completion": {
+        "at": "2026-11-04T23:49:18.787737+00:00",
+        "child_exit_code": 0,
+        "elapsed_seconds": 24068.031534615904,
+        "error_class": null,
+        "exit_code": 0,
+        "failed_arms": [],
+        "head": "e044761943e8bc92b081e09553004f950028c10f",
+        "passed_arms": [
+          "n-selfdistill-own"
+        ],
+        "phase": "completed",
+        "status": "passed"
+      },
+      "audit": {
+        "status": "passed",
+        "public_rows": 22667,
+        "last_public_step": 22667,
+        "first_metric_at": "2026-11-04T17:20:51.580008+00:00",
+        "last_metric_at": "2026-11-04T23:48:30.667798+00:00",
+        "final_logged_loss": 2.7386932373046875,
+        "public_finite": true,
+        "step1_anchor": {
+          "caption_self_distill_kl": {
+            "actual": 8.019526481628418,
+            "reference": 8.019526481628418,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          },
+          "caption_single_ce": {
+            "actual": 11.711012840270996,
+            "reference": 11.711012840270996,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          },
+          "caption_two_pass_ce": {
+            "actual": 12.357720375061035,
+            "reference": 12.357720375061035,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          },
+          "loss": {
+            "actual": 32.089149475097656,
+            "reference": 32.089149475097656,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/n-selfdistill-own/0.6b/s42/cosine/checkpoint-22667",
+        "required_checkpoints": [
+          1000,
+          2500,
+          5000,
+          10000,
+          22667
+        ],
+        "final_trainer_state_sha256": "68991533b5d4811adcac80ca5c5b5524cf71e49294b6ced291e8517ba310b06e",
+        "scientific_acceptance": false
+      },
+      "evidence": "n-selfdistill-own/transfer.json"
+    }
+  ],
+  "private_logs_read": false,
+  "terminal_native_queries": 0
+}

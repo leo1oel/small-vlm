@@ -24,7 +24,7 @@ gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one see
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
   - {"id": "de130c2b8fffb2e8", "arm": "n-selfdistill-own", "kind": "eval", "state": "COMPLETED"}
-  - {"id": "982171257eeed557", "arm": "n-selfdistill-own", "kind": "train", "state": "RUNNING"}
+  - {"id": "982171257eeed557", "arm": "n-selfdistill-own", "kind": "train", "state": "COMPLETED"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -33,11 +33,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
-  answer: "Formal training has started. All four live step-1 values exactly reproduce the SMA-58 anchor; no formal result yet."
-  meaning: "The labelled post-hoc training audit and newly completed prescribed evaluations satisfy the release gates. Scientific conclusions await full training and evaluation."
+  answer: "Formal training: 1 completed the full 22,667 steps; 0 stopped under the prescribed gradient rules. No final held-out comparison yet."
+  meaning: "The full training horizon and all required checkpoint markers are verified. Held-out evaluation, checkpoint return and scientific acceptance remain pending."
   needs_decision:
-  progress: "The 4-H100 formal worker passed the actual-runtime callback/reader fixture and recorded live step 1 with all four anchor relative errors 0. Training remains in progress."
-  eta: "Awaiting stable measured throughput; the first-step startup time is not a steady-state ETA."
+  progress: "The formal job completed all 22,667 steps. No formal training is currently active."
+  eta: "Training is terminal; final evaluation and checkpoint return remain pending."
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -222,7 +222,7 @@ Let D = NLL(S-own single) - NLL(S single) and T = NLL(S-own two-pass) - NLL(X-di
 
 ## Results
 
-Not yet run.
+Formal training is terminal: **1 completed** at step 22,667 and **0 stopped** by the prescribed gradient guards. [Verified public outcomes](setup/evidence/formal-outcomes-20261105/summary.json). Final Tier-A scores, required probes/two-pass scores and Azure checkpoint-return verification are pending; no scientific performance conclusion is claimed.
 
 ## Log
 
@@ -320,3 +320,17 @@ The owner-approved labelled checkpoint-4 audit is accepted together with the com
 [Formal native/config receipts](setup/merlin-recovery-a02/evidence/formal-submissions.json). Each arm was submitted only after its own gate passed, without waiting for unrelated arms. Submission does not establish training progress or scientific acceptance. The worker preserves the finite/gradient/router guards and stops the affected arm on a violation; no extra arm, seed or smoke-training replay is included.
 
 The formal worker now has **live full-precision step-1 evidence**, after its actual-runtime callback/reader fixture passed (4 synthetic rows, zero optimizer/model steps). [The four anchor comparisons](setup/evidence/formal-start/n-selfdistill-own/train-n-selfdistill-own-step1.json) all have relative error **0**: loss 32.089149475097656, single CE 11.711012840270996, two-pass CE 12.357720375061035 and KL 8.019526481628418. [SHA-verified public startup evidence](setup/evidence/formal-start/n-selfdistill-own/transfer.json). This establishes actual formal optimizer progress and working observation at startup; it does not retroactively turn the old smoke into live-guard evidence or establish full-run success.
+
+### 2026-11-05: formal training completion and prescribed gradient stops
+
+<!-- seed-formal-outcome-20261105-pr89 -->
+
+The formal worker is terminal. Its executable head remains `e044761943e8bc92b081e09553004f950028c10f`; arms, seed 42, settings and thresholds were not changed. [Full public receipts, metric streams and independent audits](setup/evidence/formal-outcomes-20261105/summary.json) were transferred with complete byte and SHA256 checks. Private logs were not opened; terminal jobs were removed from native polling. Worker completion does not independently prove the platform allocation-release time.
+
+| Arm | Native job | Outcome / gate step | Worker terminal UTC |
+| --- | --- | --- | --- |
+| n-selfdistill-own | `982171257eeed557` | Completed 22,667 | 2026-11-04T23:49:18.787737+00:00 |
+
+The completed arm has 22,667 sequential finite public metric rows, a passed training-verification receipt, final trainer-state SHA agreement, and verified checkpoint-completion markers at 1k, 2.5k, 5k, 10k and 22,667 (world 4). Final weights and all outputs are retained. These checks establish technical training completion, not the held-out result.
+
+The canonical formal evaluation/probe directories contain no JSON results in the current inventory. Final evaluation and required checkpoint return remain outstanding. The experiment remains `running` for this unfinished work and is not marked results-ready or scientifically accepted.

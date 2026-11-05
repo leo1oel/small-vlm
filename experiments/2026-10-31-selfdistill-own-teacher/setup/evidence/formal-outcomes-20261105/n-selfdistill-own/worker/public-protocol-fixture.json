@@ -1,0 +1,7 @@
+{
+  "model_or_optimizer_steps": 0,
+  "rows": 4,
+  "status": "passed",
+  "synthetic_cpu_fixture": true,
+  "tqdm_disable": 1
+}

@@ -1,0 +1,11 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-04T23:49:10.469086+00:00",
+  "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/n-selfdistill-own/0.6b/s42/cosine/checkpoint-22667",
+  "global_step": 22667,
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "scientific_acceptance": false,
+  "smoke_gate_sha256": "808b562a3d7e8c6c4c19fa6700a8ad798b6fe9d7bc3f679caa4d119c1d5917e6",
+  "status": "passed",
+  "train_gpus": 4
+}
