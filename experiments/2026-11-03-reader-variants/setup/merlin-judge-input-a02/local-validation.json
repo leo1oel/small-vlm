@@ -1,0 +1,9 @@
+{
+  "api_calls": 0,
+  "at": "2026-11-05T20:07:14.125795+00:00",
+  "cpu_fixtures": 12,
+  "native_calls": 0,
+  "secret_reads": 0,
+  "status": "passed",
+  "test_output_sha256": "3129d5cc0914e6372fe3f6a6492e0d2899f41b7e69cecf02c15c1c0410a2d7fc"
+}

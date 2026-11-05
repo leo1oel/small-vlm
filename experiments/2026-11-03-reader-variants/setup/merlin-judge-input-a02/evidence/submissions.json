@@ -1,0 +1,38 @@
+[
+  {
+    "at": "2026-11-05T20:07:57.268764+00:00",
+    "job_id": "a19badb5e67bbbd4",
+    "cli_exit_code": 0,
+    "config_sha256": "6da7b59c122decbe09c469f0c6c530a342e1678a89b492d335bd428ee5becc00",
+    "manifest_sha256": "0ff1f64677ff86647b7c21a0e8603a82600f617e3cafd8459e13fd7b040ffc0f",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "judge",
+    "arm": "n-reader-sep",
+    "step": 22667,
+    "gpus": 0,
+    "cpus": 8,
+    "caption_bindings": {
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/captions-n-reader-sep-22667-a01/worker/completion.json": "61e2ba338ad45f4e42b381ffe18a5bb069d5c4a2f7e0ffe17841b47eb526bf38",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/captions-n-reader-sep-22667-a01/worker/evaluation-gate.json": "da8e9df90bb014092f63bf2f823c20473c134da63494bcfe7fa98126743cb2fc",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/capeval-captions.json": "14c17f5c06b64d5c02c6e69359f08c20e2cc8513289af77efb6231a9a0f84c19"
+    }
+  },
+  {
+    "at": "2026-11-05T20:08:02.520530+00:00",
+    "job_id": "ac09b3d2ba515067",
+    "cli_exit_code": 0,
+    "config_sha256": "cac5fa8927ab74526bfecb479617c58cb081a79ee322106b8a052059e3421a75",
+    "manifest_sha256": "101390381bb0e3ad7a611ac82cd21f4e601309198e81a8f59b932cc9a460fb09",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "judge",
+    "arm": "n-reader-text-kv",
+    "step": 22667,
+    "gpus": 0,
+    "cpus": 8,
+    "caption_bindings": {
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/captions-n-reader-text-kv-22667-a01/worker/completion.json": "3b8db891840a8289ff4481125f0ae4a00f3c971959c1318214f48dfe99b85cf9",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/captions-n-reader-text-kv-22667-a01/worker/evaluation-gate.json": "9cca1109e22c8ab78658e12e6917864d9d463e34e30b044d6468b36e31bc5f0e",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-text-kv-22667-a01/capeval-captions.json": "49b547dac1a59cf2b48a8ad5d994acafa3030ca110b3c4e7b02427d60e5bd1d3"
+    }
+  }
+]

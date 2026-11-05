@@ -1,0 +1,111 @@
+{
+  "at": "2026-11-05T20:06:58.658279+00:00",
+  "pr": 93,
+  "tag": "judge-n-reader-text-kv-22667-a01",
+  "accepted": false,
+  "completion": {
+    "arm": "n-reader-text-kv",
+    "at": "2026-11-05T20:06:31.016862+00:00",
+    "child_exit_code": 1,
+    "elapsed_seconds": 850.2523167100735,
+    "error_class": "RuntimeError",
+    "exit_code": 2,
+    "frames": [
+      {
+        "file": "closeout_worker.py",
+        "function": "<module>",
+        "line": 67
+      },
+      {
+        "file": "closeout_worker.py",
+        "function": "run",
+        "line": 33
+      }
+    ],
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "judge",
+    "phase": "judge",
+    "status": "failed",
+    "step": 22667
+  },
+  "files": [
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "judge-n-reader-text-kv-22667-a01",
+      "name": "worker/start.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/judge-n-reader-text-kv-22667-a01/worker/start.json",
+      "bytes": 311,
+      "sha256": "a6b3abd8cad81a53829e58ee42f2dc1ca3a94919b74092bdd5d82ec66d9d37a7",
+      "stored_bytes": 234,
+      "stored_sha256": "baaaf29c6ea65e3e1be10b6fc45fc54420aee0ab563b83b3227f31315d2ce91a",
+      "stored": "worker/start.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "judge-n-reader-text-kv-22667-a01",
+      "name": "worker/completion.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/judge-n-reader-text-kv-22667-a01/worker/completion.json",
+      "bytes": 528,
+      "sha256": "8fc9e08dd746dcdea7d0c8390add0fc0a2617fecbe1eaca3519247df5c26b691",
+      "stored_bytes": 309,
+      "stored_sha256": "81eb815b218848e3381882e0244f4d16ea53bf43dffdee076f0ecbb3263b1f27",
+      "stored": "worker/completion.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "judge-n-reader-text-kv-22667-a01",
+      "name": "worker/phases.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/judge-n-reader-text-kv-22667-a01/worker/phases.jsonl",
+      "bytes": 742,
+      "sha256": "5a3e151fadb1d22dd449a80bc4d1798a5b1bca09f0d77727a4678d886ebad7db",
+      "stored_bytes": 228,
+      "stored_sha256": "579f38b246672101924a9a0f8ced17e0f1339fb4eca96e3f850a81585ccf0aee",
+      "stored": "worker/phases.jsonl",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "judge-n-reader-text-kv-22667-a01",
+      "name": "worker/worker-preflight.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/judge-n-reader-text-kv-22667-a01/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "77dff09fb149d250cc96ffcbea61dc2514fd7a89330a2691fdcba0ad1b280541",
+      "stored_bytes": 438,
+      "stored_sha256": "0d2093c1b170373c6a3614207cc27da317b402c857e113e7742283d8a585a4b3",
+      "stored": "worker/worker-preflight.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "judge-n-reader-text-kv-22667-a01",
+      "name": "worker/models-cache.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/judge-n-reader-text-kv-22667-a01/worker/models-cache.json",
+      "bytes": 545,
+      "sha256": "1f23ed153e36243cc3b447a72f9a25e01bf5166026b5e766dcfadde05ec237fe",
+      "stored_bytes": 325,
+      "stored_sha256": "efa83acbf3cde6ca92196c63b7638d397cfb33da8d5de6fbe2ad0e81aeb08a60",
+      "stored": "worker/models-cache.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "judge-n-reader-text-kv-22667-a01",
+      "name": "worker/caption-bindings.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/judge-n-reader-text-kv-22667-a01/worker/caption-bindings.json",
+      "bytes": 715,
+      "sha256": "0c3456765fce1c7873a0fda07a75ab5769441a80686db83fd069cecb59a3aa7f",
+      "stored_bytes": 321,
+      "stored_sha256": "6ff5d6e350077ba32c6d72df489b446d59505c16f5deb606e803923bc25ce1ef",
+      "stored": "worker/caption-bindings.json",
+      "encoding": "raw"
+    }
+  ]
+}

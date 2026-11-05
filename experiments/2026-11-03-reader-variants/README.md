@@ -49,12 +49,14 @@ jobs:
   - {"id": "c908c03af3610edd", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
   - {"id": "6eccd7d59d2d6af3", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
   - {"id": "30dc1c002718b1d4", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
-  - {"id": "63c99352b981785e", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
-  - {"id": "d565195e61e7818c", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
+  - {"id": "63c99352b981785e", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
+  - {"id": "d565195e61e7818c", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
   - {"id": "9fa62e4d4d9c8715", "arm": "n-reader-sep", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
   - {"id": "574f6fe61c8d8ac4", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
   - {"id": "5b6c383399022868", "arm": "n-reader-text-kv", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
   - {"id": "4ca65cffd7734081", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "a19badb5e67bbbd4", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
+  - {"id": "ac09b3d2ba515067", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -66,7 +68,7 @@ tldr:
   answer: "SEP and TKV improve NLL over N-dist by 0.05219 and 0.04784, respectively, with significant shuffled-gap increases; these are secondary-lever readouts while four reruns continue."
   meaning: "Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed."
   needs_decision:
-  progress: "All four fresh reruns passed their post-warmup gradient gate. Both completed arms have verified final COCO/ReCap and captions; their missing-only score tails and three-pass CPU judges are submitted."
+  progress: "Four reruns passed post-warmup gradient checks and continue. SEP/TKV final COCO/ReCap and captions passed; their judges failed before results and complete-input CPU recoveries are submitted. Other closeout components remain pending."
   eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -579,3 +581,18 @@ Every completed arm's 300-caption/2048-token gate passed before its three-pass C
 | geometry | n-reader-text-kv | `4ca65cffd7734081` |
 
 All four fresh formal arms passed their original 200-step gradient window shifted to 681–880 (median 700–880), with unchanged clipping and non-finite guards. They remain running.
+
+### 2026-11-06: complete official CAPEval inputs and recover CPU judging
+
+<!-- seed-judge-input-recovery-20261106 -->
+
+The original judge children exited 1 without writing any result files. Public manifest inspection found that the local image-only cache omitted the 45 official CAPEval Python modules and `gt_caption.jsonl`; the complete official input remains available at the pinned benchmark source. This is an operational diagnosis from public receipts and source/manifest checks; private exception text and logs were not read. [Original terminal evidence](setup/evidence/judge-input-recovery-20261106/).
+
+The [fresh CPU-only package](setup/merlin-judge-input-a02/README.md) stages all 347 files / 125,181,180 bytes with full SHA verification and strict local-cache reuse. The 45 Python files also match official commit `4097b9c8f246609b426f14791caf9f74e7e44657`. It checks the official imports/GT before loading credentials in memory or making API requests. Only value-free public stage/error receipts were added. The scientific executable commit, completed captions, three judge passes, eight API workers, 300 images / 14,965 items, token limits, retries and zero-error acceptance remain unchanged. No GPU/caption rerun and no original-output mutation. Twelve CPU fixtures passed without real API, credential or scheduler calls. [Source verification](setup/merlin-judge-input-a02/judge-source-validation.json), [deployment](setup/merlin-judge-input-a02/deployment.json), [submissions](setup/merlin-judge-input-a02/evidence/submissions.json).
+
+| Arm | New CPU judge ID | Original terminal ID |
+| --- | --- | --- |
+| `n-reader-sep` | `a19badb5e67bbbd4` | `63c99352b981785e` |
+| `n-reader-text-kv` | `ac09b3d2ba515067` | `d565195e61e7818c` |
+
+All completion, error-free verdict coverage and Azure readback gates remain required before closeout. The published primary results and outstanding scientific decisions are unchanged.

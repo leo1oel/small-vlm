@@ -1,0 +1,10 @@
+{
+  "arm": "n-reader-text-kv",
+  "at": "2026-11-05T19:52:43.346049+00:00",
+  "config_sha256": "30507a767a778052869fdad88ccf63b124afed4c9dd8631c31d4ba85f719fadf",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "host": "n124-173-198",
+  "job_id": "d565195e61e7818c",
+  "kind": "judge",
+  "step": 22667
+}
