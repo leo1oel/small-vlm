@@ -1,0 +1,186 @@
+{
+  "pr": 93,
+  "at": "2026-11-05T19:50:18.640446+00:00",
+  "state": "primary outputs verified; secondary evaluation and delivery pending",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261014,
+  "paired_images": 1000,
+  "training_seeds_per_arm": 1,
+  "interval_excludes_training_seed_variation": true,
+  "arms": {
+    "n-reader-sep": {
+      "single": {
+        "nll_correct": 4.8105417645381445,
+        "nll_shuffled": 5.66753043235234,
+        "nll_blank": 5.602932839297657,
+        "nll_correct_ci95": [
+          4.740538839732827,
+          4.879847131495327
+        ],
+        "gap_shuffled": 0.8569886678141954,
+        "gap_shuffled_ci95": [
+          0.820461446422697,
+          0.8939934418467882
+        ],
+        "gap_blank": 0.7923910747595125,
+        "gap_blank_ci95": [
+          0.7545425711904162,
+          0.8313888770452365
+        ]
+      },
+      "comparisons": {
+        "n-dist": {
+          "primary": {
+            "difference": -0.05219481417913574,
+            "ci95": [
+              -0.07003556357543543,
+              -0.03481486854255297
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "x-dist": {
+          "primary": {
+            "difference": 0.2449405715432551,
+            "ci95": [
+              0.21605465215579736,
+              0.2727628377531731
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "n-selfdistill": {
+          "primary": {
+            "difference": -0.012474927329709118,
+            "ci95": [
+              -0.031722798110940385,
+              0.006813584079860515
+            ],
+            "excludes_zero": false,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": false
+        }
+      },
+      "gap_fraction_closed": 0.17565731365395348,
+      "fixed_rule_readout": "Secondary lever; shuffled image-use gap rises.",
+      "candidate": true
+    },
+    "n-reader-text-kv": {
+      "single": {
+        "nll_correct": 4.814898450619358,
+        "nll_shuffled": 5.654565604340193,
+        "nll_blank": 5.561033856557992,
+        "nll_correct_ci95": [
+          4.744864729521296,
+          4.884401212472959
+        ],
+        "gap_shuffled": 0.8396671537208347,
+        "gap_shuffled_ci95": [
+          0.8035023399608681,
+          0.8761848469924386
+        ],
+        "gap_blank": 0.7461354059386336,
+        "gap_blank_ci95": [
+          0.7080804565226577,
+          0.7847960961953059
+        ]
+      },
+      "comparisons": {
+        "n-dist": {
+          "primary": {
+            "difference": -0.047838128097922095,
+            "ci95": [
+              -0.0651070977851949,
+              -0.030585357498749178
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "x-dist": {
+          "primary": {
+            "difference": 0.24929725762446875,
+            "ci95": [
+              0.22088917874870595,
+              0.2770387156585504
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "n-selfdistill": {
+          "primary": {
+            "difference": -0.008118241248495472,
+            "ci95": [
+              -0.02688259816447571,
+              0.010682661225265466
+            ],
+            "excludes_zero": false,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": false
+        }
+      },
+      "gap_fraction_closed": 0.16099524836077975,
+      "fixed_rule_readout": "Secondary lever; shuffled image-use gap rises.",
+      "candidate": true
+    }
+  },
+  "result_bindings": [
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/scores-n-reader-sep-22667-a01/coco1000.json",
+      "source_sha256": "a51270af80b7d64468ab39b3d50d5f5259fdc2f12399740855b34e1c0a278405",
+      "source_bytes": 355801,
+      "stored": "results/n-reader-sep-s42/coco1000.json.gz",
+      "stored_sha256": "f02768b5755d1e4a89f9ccc5aae61ddd82eaacdbc007ec46f99613116cf0c3ef"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/scores-n-reader-sep-22667-a01/recap256.jsonl",
+      "source_sha256": "800594e14840c6af714a64c4c0ea4e00afbd8cc159ed2cfbbd096dcf0352588c",
+      "source_bytes": 81493,
+      "stored": "results/n-reader-sep-s42/recap256.jsonl.gz",
+      "stored_sha256": "54002bbe8ea07a3e0b5f0fd176ce047eb67d2bb4ac0accd472b20d7b948a6eeb"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/scores-n-reader-sep-22667-a01/recap256.header.json",
+      "source_sha256": "e1a3d070595cd4154a248152ab2c772be73a87d714d26550bf063ff21b48de8c",
+      "source_bytes": 417,
+      "stored": "results/n-reader-sep-s42/recap256.header.json.gz",
+      "stored_sha256": "0f2aad28aaaa78d7dc5aebeae2cb832dc5b38e059e083c70a8ed4ff496166919"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/scores-n-reader-text-kv-22667-a01/coco1000.json",
+      "source_sha256": "5a2291740c04e8a02866c41a751c6270329af34eefbb2952f728efeee0918689",
+      "source_bytes": 355697,
+      "stored": "results/n-reader-text-kv-s42/coco1000.json.gz",
+      "stored_sha256": "bbd5fd83f89e70f148a0feeeb53104bac523a373e9d09f8a63c46ac29602ded2"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/scores-n-reader-text-kv-22667-a01/recap256.jsonl",
+      "source_sha256": "0d5469eb8df9b05038a86a11a2bdc7d17fb4c99b7cafac43af40090463a0be16",
+      "source_bytes": 81665,
+      "stored": "results/n-reader-text-kv-s42/recap256.jsonl.gz",
+      "stored_sha256": "28a4c519a91959ad7a0f5c9d17535bbfe151114156b2de06774fc0c4e3e16477"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/scores-n-reader-text-kv-22667-a01/recap256.header.json",
+      "source_sha256": "771036d13b82fde2682a29a7d2beb9352601bbd2fc35fbd256101ea0b94bb88c",
+      "source_bytes": 417,
+      "stored": "results/n-reader-text-kv-s42/recap256.header.json.gz",
+      "stored_sha256": "5cb71d322bebd2d4929dd0e08d78c8f97256e1714225832c1213585a305c755d"
+    }
+  ]
+}

@@ -35,9 +35,9 @@ jobs:
   - {"id": "f20072fe8918cb94", "arm": "n-reader-gains", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
   - {"id": "7a2218135ba19c34", "arm": "n-reader-kv-copy", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
   - {"id": "69f4547aeb946473", "arm": "n-reader", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
-  - {"id": "8557ceaf1886e137", "arm": "n-reader-sep", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "8b0e4e2fd6ab6098", "arm": "n-reader-text-kv", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "f74680a64e114b7d", "arm": "n-reader-sep", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "8557ceaf1886e137", "arm": "n-reader-sep", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
+  - {"id": "8b0e4e2fd6ab6098", "arm": "n-reader-text-kv", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
+  - {"id": "f74680a64e114b7d", "arm": "n-reader-sep", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
   - {"id": "361f9eefedf20f59", "arm": "n-reader-text-kv", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
   - {"id": "5d232aa8eeceb561", "arm": "n-reader-sep", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
   - {"id": "c639d3aa76464083", "arm": "n-reader-text-kv", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
@@ -49,6 +49,12 @@ jobs:
   - {"id": "c908c03af3610edd", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
   - {"id": "6eccd7d59d2d6af3", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
   - {"id": "30dc1c002718b1d4", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
+  - {"id": "63c99352b981785e", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
+  - {"id": "d565195e61e7818c", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
+  - {"id": "9fa62e4d4d9c8715", "arm": "n-reader-sep", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "574f6fe61c8d8ac4", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "5b6c383399022868", "arm": "n-reader-text-kv", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "4ca65cffd7734081", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -57,10 +63,10 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "Two original arms completed; their evaluation and delivery are submitted. Four owner-authorized fresh seed-42 reruns are submitted with the early gradient window shifted after warmup."
-  meaning: "Training, evaluation submission and verified scientific results are distinct. All original outputs remain retained; final metrics and Azure return verification are pending."
+  answer: "SEP and TKV improve NLL over N-dist by 0.05219 and 0.04784, respectively, with significant shuffled-gap increases; these are secondary-lever readouts while four reruns continue."
+  meaning: "Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed."
   needs_decision:
-  progress: "14 independent evaluation/probe/CPU-return jobs submitted. Three-pass CPU judging will be released per arm after its own full-caption gate. Four fresh 4-H100 formal workers are active in preparation."
+  progress: "All four fresh reruns passed their post-warmup gradient gate. Both completed arms have verified final COCO/ReCap and captions; their missing-only score tails and three-pass CPU judges are submitted."
   eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -348,7 +354,16 @@ The reader carried forward is the candidate with the lowest NLL; when the next c
 
 ## Results
 
-Formal training is terminal: **2 completed** at step 22,667 and **4 stopped** by the prescribed gradient guards. [Verified public outcomes](setup/evidence/formal-outcomes-20261105/summary.json). Final Tier-A scores, required probes/two-pass scores and Azure checkpoint-return verification are pending; no scientific performance conclusion is claimed.
+SEP and TKV improve NLL over N-dist by 0.05219 and 0.04784, respectively, with significant shuffled-gap increases; these are secondary-lever readouts while four reruns continue.
+
+| Arm | COCO NLL | Contrast | Paired 95% CI |
+| --- | ---: | ---: | --- |
+| `n-reader-sep` | 4.81054 | -0.05219 vs n-dist | [-0.07004, -0.03481] |
+| `n-reader-text-kv` | 4.81490 | -0.04784 vs n-dist | [-0.06511, -0.03059] |
+
+[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
+
+The four owner-authorized fresh arms are still training; no across-family choice is made before their results.
 
 ## Log
 
@@ -543,3 +558,24 @@ Final Tier A is split into the original `scores` and `captions` parts; each mile
 | milestone | n-reader-text-kv | 5000 | `30dc1c002718b1d4` |
 
 Checkpoints were inventoried read-only; their complete byte/SHA verification occurs on each actual worker before use. Runtime/model caches retain the existing lock, bounded readers, atomic publication and strict identity reuse. No GPU job copies the training corpus. Private logs remain unread; no old terminal job is polled or relaunched and no recurring monitor was installed. All results and original checkpoints remain retained pending captain confirmation.
+
+### 2026-11-06: preserve completed scores and submit only missing tails
+
+<!-- seed-score-tail-recovery-20261106 -->
+
+The original final-score children exited 1 after completing COCO-1000 and ReCap-256. Public phase/timing receipts, input-manifest inspection and a CPU reproduction identify an input mapping defect: POPE and SugarCrepe are absent from the local model/eval cache, but are present in the SHA-verified shared corpus. The private exception text and private logs were not read. [Diagnosis and five-arm CPU audit](setup/score-prefix-audit-a01/README.md). The SHA-bound prefix gates accept only the completed COCO/ReCap outputs; the original failed completion receipts remain unchanged.
+
+The fresh [missing-only package](setup/merlin-score-tail-a02/README.md) points likelihood to those same verified shared datasets and runs only the approved likelihood suite and geometry/centroid commands. Twelve CPU contract/sanitization fixtures per package and the shell check passed; the original launcher preamble, checkpoint, dataset identities, model code, sample counts, precision and eight-worker profile are unchanged. [Deployment](setup/merlin-score-tail-a02/deployment.json), [native submissions](setup/merlin-score-tail-a02/evidence/submissions.json), [launcher equivalence](setup/evidence/score-tail-recovery-20261106/launcher-equivalence.json). No completed score, smoke or training is repeated.
+
+Every completed arm's 300-caption/2048-token gate passed before its three-pass CPU judge submission. Checkpoint-return jobs retain the originals and still require full Azure SHA readback. New native jobs:
+
+| Part | Arm | Native job ID |
+| --- | --- | --- |
+| judge | n-reader-sep | `63c99352b981785e` |
+| judge | n-reader-text-kv | `d565195e61e7818c` |
+| likelihood | n-reader-sep | `9fa62e4d4d9c8715` |
+| geometry | n-reader-sep | `574f6fe61c8d8ac4` |
+| likelihood | n-reader-text-kv | `5b6c383399022868` |
+| geometry | n-reader-text-kv | `4ca65cffd7734081` |
+
+All four fresh formal arms passed their original 200-step gradient window shifted to 681–880 (median 700–880), with unchanged clipping and non-finite guards. They remain running.
