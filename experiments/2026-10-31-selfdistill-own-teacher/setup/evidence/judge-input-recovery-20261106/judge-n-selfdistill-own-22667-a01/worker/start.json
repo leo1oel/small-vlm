@@ -1,0 +1,10 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-05T19:43:02.198830+00:00",
+  "config_sha256": "bba16c5062098dcd2dd4bdd1132834f0041d99f670fab5f43ac74c70c5085a80",
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "host": "n124-253-244",
+  "job_id": "74955021cb789eee",
+  "kind": "judge",
+  "step": 22667
+}

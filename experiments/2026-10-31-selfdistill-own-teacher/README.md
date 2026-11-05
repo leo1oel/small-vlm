@@ -37,9 +37,10 @@ jobs:
   - {"id": "13a94147a102f317", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 10000, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
   - {"id": "a2ca306818ae0e0d", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 2500, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
   - {"id": "1423e341695a126b", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 5000, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "74955021cb789eee", "arm": "n-selfdistill-own", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
+  - {"id": "74955021cb789eee", "arm": "n-selfdistill-own", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
   - {"id": "9fca665e2635b731", "arm": "n-selfdistill-own", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
   - {"id": "469620c41761247d", "arm": "n-selfdistill-own", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "d8936d1bcc4ac366", "arm": "n-selfdistill-own", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -51,7 +52,7 @@ tldr:
   answer: "Single-pass NLL improves over SMA-58 S by 0.01414 (paired 95% CI -0.02163 to -0.00733); the teacher remains 0.09305 above X-dist."
   meaning: "Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed."
   needs_decision: "The fixed rule identifies teacher quality as the remaining limit. Choose whether to pursue additional teacher-only capacity or stop this branch after closeout; no follow-on run is authorized."
-  progress: "All five two-pass scores and four milestone evaluations passed labelled output audits. Final COCO/ReCap prefix passed; missing-only likelihood/geometry and three-pass CPU judge submitted; Azure return continues."
+  progress: "Primary, milestone and two-pass outputs verified. The CPU judge failed before results because its input cache omitted official scoring code/GT; a complete-input CPU recovery is submitted. Missing final score tails and full Azure return continue."
   eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
@@ -411,3 +412,17 @@ Every completed arm's 300-caption/2048-token gate passed before its three-pass C
 | geometry | n-selfdistill-own | `469620c41761247d` |
 
 All five prescribed two-pass and four milestone outputs passed the previously recorded reference-path-only post-hoc audit; no scoring was repeated. The primary readout above triggers the stated teacher-capacity decision while the already approved closeout work continues.
+
+### 2026-11-06: complete official CAPEval inputs and recover CPU judging
+
+<!-- seed-judge-input-recovery-20261106 -->
+
+The original judge children exited 1 without writing any result files. Public manifest inspection found that the local image-only cache omitted the 45 official CAPEval Python modules and `gt_caption.jsonl`; the complete official input remains available at the pinned benchmark source. This is an operational diagnosis from public receipts and source/manifest checks; private exception text and logs were not read. [Original terminal evidence](setup/evidence/judge-input-recovery-20261106/).
+
+The [fresh CPU-only package](setup/merlin-judge-input-a02/README.md) stages all 347 files / 125,181,180 bytes with full SHA verification and strict local-cache reuse. The 45 Python files also match official commit `4097b9c8f246609b426f14791caf9f74e7e44657`. It checks the official imports/GT before loading credentials in memory or making API requests. Only value-free public stage/error receipts were added. The scientific executable commit, completed captions, three judge passes, eight API workers, 300 images / 14,965 items, token limits, retries and zero-error acceptance remain unchanged. No GPU/caption rerun and no original-output mutation. Twelve CPU fixtures passed without real API, credential or scheduler calls. [Source verification](setup/merlin-judge-input-a02/judge-source-validation.json), [deployment](setup/merlin-judge-input-a02/deployment.json), [submissions](setup/merlin-judge-input-a02/evidence/submissions.json).
+
+| Arm | New CPU judge ID | Original terminal ID |
+| --- | --- | --- |
+| `n-selfdistill-own` | `d8936d1bcc4ac366` | `74955021cb789eee` |
+
+All completion, error-free verdict coverage and Azure readback gates remain required before closeout. The published primary results and outstanding scientific decisions are unchanged.

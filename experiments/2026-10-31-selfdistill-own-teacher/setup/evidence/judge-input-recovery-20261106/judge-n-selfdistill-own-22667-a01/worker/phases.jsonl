@@ -1,0 +1,8 @@
+{"at": "2026-11-05T19:43:02.351705+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-05T19:46:15.138077+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-05T19:46:15.531036+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-05T19:52:08.214866+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-05T19:52:08.356379+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-05T19:52:10.508811+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-05T19:56:36.731446+00:00", "phase": "judge", "event": "start"}
+{"at": "2026-11-05T19:57:01.399270+00:00", "phase": "judge", "event": "exit", "exit_code": 1}

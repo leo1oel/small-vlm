@@ -1,0 +1,111 @@
+{
+  "at": "2026-11-05T20:02:01.035011+00:00",
+  "pr": 89,
+  "tag": "judge-n-selfdistill-own-22667-a01",
+  "accepted": false,
+  "completion": {
+    "arm": "n-selfdistill-own",
+    "at": "2026-11-05T19:57:01.789634+00:00",
+    "child_exit_code": 1,
+    "elapsed_seconds": 861.5932562430389,
+    "error_class": "RuntimeError",
+    "exit_code": 2,
+    "frames": [
+      {
+        "file": "closeout_worker.py",
+        "function": "<module>",
+        "line": 67
+      },
+      {
+        "file": "closeout_worker.py",
+        "function": "run",
+        "line": 33
+      }
+    ],
+    "head": "e044761943e8bc92b081e09553004f950028c10f",
+    "kind": "judge",
+    "phase": "judge",
+    "status": "failed",
+    "step": 22667
+  },
+  "files": [
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "judge-n-selfdistill-own-22667-a01",
+      "name": "worker/start.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/judge-n-selfdistill-own-22667-a01/worker/start.json",
+      "bytes": 312,
+      "sha256": "4587cbfb9a03f4372d7ba084839ce1e0416984a77399a21366413798e65e9f2c",
+      "stored_bytes": 230,
+      "stored_sha256": "8c70b5871366cd29836599fe39e90d0a5da352648bc7db610b0792f786b737a3",
+      "stored": "worker/start.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "judge-n-selfdistill-own-22667-a01",
+      "name": "worker/completion.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/judge-n-selfdistill-own-22667-a01/worker/completion.json",
+      "bytes": 529,
+      "sha256": "9708541c33ca82f7ddd9a20cea6e3c207e1c30163b3af4bdfb8798da7203e166",
+      "stored_bytes": 309,
+      "stored_sha256": "7c8dd8d4677e000ae35072f9a8140c722079b3da36e0bf89ec50e5cb36b8698c",
+      "stored": "worker/completion.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "judge-n-selfdistill-own-22667-a01",
+      "name": "worker/phases.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/judge-n-selfdistill-own-22667-a01/worker/phases.jsonl",
+      "bytes": 742,
+      "sha256": "7da45140054ac6f983e6e1946643dd83b97ed91ca531e250872b88721ee97a40",
+      "stored_bytes": 223,
+      "stored_sha256": "a508b53e93921934f1884252fdec4134288454f5852715337388680a25bb91c5",
+      "stored": "worker/phases.jsonl",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "judge-n-selfdistill-own-22667-a01",
+      "name": "worker/worker-preflight.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/judge-n-selfdistill-own-22667-a01/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "71c1b77427b5760a229ed878b8a92bc7da77f920fec6092243517ac113f22e5e",
+      "stored_bytes": 439,
+      "stored_sha256": "88fdf2595e2f8a229f67fe829713e0cb6a891cf7da539024f9ed546074586891",
+      "stored": "worker/worker-preflight.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "judge-n-selfdistill-own-22667-a01",
+      "name": "worker/models-cache.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/judge-n-selfdistill-own-22667-a01/worker/models-cache.json",
+      "bytes": 544,
+      "sha256": "acb5d3ca8ef980c198bfde2635c0e8816bf843e597c9a5ffcd5d2aa4a866aee0",
+      "stored_bytes": 324,
+      "stored_sha256": "2a5b7b74b1aa6d97621b537df7ad181bb87673def24f781b55e77ed2a2a1c456",
+      "stored": "worker/models-cache.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "judge-n-selfdistill-own-22667-a01",
+      "name": "worker/caption-bindings.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/judge-n-selfdistill-own-22667-a01/worker/caption-bindings.json",
+      "bytes": 742,
+      "sha256": "d2bd9ddf2cb4ba5e5e06b63bfb5229693e59aa223873074cf9e562d1fbc07f9f",
+      "stored_bytes": 319,
+      "stored_sha256": "66734c087a7e89a83e122a98a4af4cb62087d1b297ecfc88f0339fe28ea0a9cb",
+      "stored": "worker/caption-bindings.json",
+      "encoding": "raw"
+    }
+  ]
+}
