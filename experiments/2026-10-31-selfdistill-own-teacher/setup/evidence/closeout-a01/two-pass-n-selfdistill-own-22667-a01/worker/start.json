@@ -1,0 +1,10 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-05T18:46:23.255702+00:00",
+  "config_sha256": "10044c421db1251c0c95c4c7da8ccc4c20586ad5d17412635ef5c7c8e6cd4f72",
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "host": "n124-173-229",
+  "job_id": "395ca0bbc4e8c6be",
+  "kind": "two-pass",
+  "step": 22667
+}

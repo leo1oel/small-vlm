@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-05T19:10:44.095185+00:00",
+  "transport_exit_code": 0,
+  "stdout_sha256": "fa5a9bfe4c5ebb619235b73a3093941c8cb5bffbcd4f156d504f46945b6a0052",
+  "stderr_sha256": "7ebe458d59b247a90e20d36550ddcd63d542935d5ca5d689da1b539041ac330d",
+  "status": "passed",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-reference-audit-a01",
+  "files": {
+    "audit_pr89_reference.py": {
+      "bytes": 2644,
+      "sha256": "2edefadbd2dd1a66717717cff0d2b68f4eaf7f0650e1eb0c361c9768e8a12d72"
+    },
+    "README.md": {
+      "bytes": 964,
+      "sha256": "fe7843739493c0afef857a000d6e10503bd6e65ffba92340cfbb8774ad4ad847"
+    },
+    "preparation.json": {
+      "bytes": 153,
+      "sha256": "98c9dea3080f68137b3c869e7158043b790c015ebb6989b58428a84acb1e7799"
+    },
+    "cpu-validation.json": {
+      "bytes": 278,
+      "sha256": "62ed9a13857afa5f1d65c61dafa5c3fa1944a8161e96e75a8864137aefa4dcb0"
+    },
+    "test_reference_audit.py": {
+      "bytes": 3992,
+      "sha256": "01b7b580658c10c332595547b8213853d2702334393d866d3286b2fca9c268a7"
+    }
+  },
+  "audit_executed": false,
+  "job_submitted": false
+}

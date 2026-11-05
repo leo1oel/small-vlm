@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-05T19:10:36.556917+00:00",
+  "cpu_fixtures_passed": 9,
+  "scope": "success plus wrong head/error/child/frame/phase/checkpoint/reference/reference-head rejection; original terminal receipt retained",
+  "real_scheduler_calls": 0,
+  "real_evaluation_calls": 0
+}
