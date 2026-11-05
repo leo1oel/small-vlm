@@ -1,0 +1,23 @@
+{
+  "reason": "Keep full original public streams within the experiment size cap; only lossless storage encoding changed. Raw bytes and SHA256 are identical, originals remain retained.",
+  "files": [
+    {
+      "arm": "x-route-floor",
+      "raw_sha256": "5f26eef68ab08b69e9c66f273c5b8a0e2ce2a5e0b1945be0ea7ab58ba4f9f493",
+      "old_bytes": 1819537,
+      "new_bytes": 1363128
+    },
+    {
+      "arm": "x-route-straight",
+      "raw_sha256": "c736ac4af84bda979f381d63ffb2d737bf467bbe1c57776cee9c732ae546f1ab",
+      "old_bytes": 1711622,
+      "new_bytes": 1270520
+    },
+    {
+      "arm": "x-route-straight-keys",
+      "raw_sha256": "3e64ff37ffbd0801156839f8b429dcb3409af1e8fd44a13021c8331110ebbc93",
+      "old_bytes": 2031115,
+      "new_bytes": 1500188
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-05T19:40:02.056480+00:00",
+  "cpu_fixture_tests": 12,
+  "native_calls": 0,
+  "shell_syntax": "passed",
+  "status": "passed",
+  "test_output_sha256": "9af0fdca0fc66b6ca9d7c7cea0e6dc0a282a957afde353e451ea8323b4f28633"
+}

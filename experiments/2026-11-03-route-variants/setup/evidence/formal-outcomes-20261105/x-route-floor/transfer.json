@@ -200,7 +200,10 @@
       "transport_bytes": 1819537,
       "transport_sha256": "d81c1ef670884997b4e108e8967ec2364a94e20964f5596a35af58c4285de20a",
       "name": "worker/train-x-route-floor-metrics.jsonl",
-      "stored": "worker/train-x-route-floor-metrics.jsonl.gz"
+      "stored": "worker/train-x-route-floor-metrics.jsonl.xz",
+      "stored_encoding": "xz",
+      "stored_bytes": 1363128,
+      "stored_sha256": "98a375a696a02f35acaa3927d2294565add77a461a50f1d338fdbab1ff28749b"
     }
   ],
   "full_sha256_verified": true,

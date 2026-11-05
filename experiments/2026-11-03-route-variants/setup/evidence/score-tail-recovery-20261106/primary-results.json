@@ -1,0 +1,182 @@
+{
+  "pr": 94,
+  "at": "2026-11-05T19:50:18.728936+00:00",
+  "state": "primary outputs verified; secondary evaluation and delivery pending",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261014,
+  "paired_images": 1000,
+  "training_seeds_per_arm": 1,
+  "interval_excludes_training_seed_variation": true,
+  "arms": {
+    "x-route-anneal": {
+      "single": {
+        "nll_correct": 4.594820027745336,
+        "nll_shuffled": 5.492581067024938,
+        "nll_blank": 5.4091149556309865,
+        "nll_correct_ci95": [
+          4.529052327693726,
+          4.659567548927365
+        ],
+        "gap_shuffled": 0.8977610392796018,
+        "gap_shuffled_ci95": [
+          0.8590656696657472,
+          0.9374044039279181
+        ],
+        "gap_blank": 0.8142949278856504,
+        "gap_blank_ci95": [
+          0.7672928405723831,
+          0.8606512139329896
+        ]
+      },
+      "comparisons": {
+        "n-dist": {
+          "primary": {
+            "difference": -0.2679165509719441,
+            "ci95": [
+              -0.29920207973206947,
+              -0.23627878996442658
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "x-dist": {
+          "primary": {
+            "difference": 0.02921883475044673,
+            "ci95": [
+              0.009447723718527557,
+              0.049368932673793775
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "n-selfdistill": {
+          "primary": {
+            "difference": -0.2281966641225175,
+            "ci95": [
+              -0.25806481377681734,
+              -0.19777162720173155
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        }
+      },
+      "gap_fraction_closed": 0.9016509085681634
+    },
+    "x-route-priced": {
+      "single": {
+        "nll_correct": 4.549006981548838,
+        "nll_shuffled": 5.578334896837986,
+        "nll_blank": 6.525406639068025,
+        "nll_correct_ci95": [
+          4.4842446716588,
+          4.613457197133454
+        ],
+        "gap_shuffled": 1.0293279152891475,
+        "gap_shuffled_ci95": [
+          0.989197872916594,
+          1.0709004053050957
+        ],
+        "gap_blank": 1.9763996575191873,
+        "gap_blank_ci95": [
+          1.9129422041476574,
+          2.0395152657826134
+        ]
+      },
+      "comparisons": {
+        "n-dist": {
+          "primary": {
+            "difference": -0.3137295971684422,
+            "ci95": [
+              -0.3435683307495198,
+              -0.2832879968764192
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "x-dist": {
+          "primary": {
+            "difference": -0.016594211446051332,
+            "ci95": [
+              -0.027531841089051445,
+              -0.005604939525599065
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "n-selfdistill": {
+          "primary": {
+            "difference": -0.27400971031901555,
+            "ci95": [
+              -0.3031533979818608,
+              -0.24376159604878492
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        }
+      },
+      "gap_fraction_closed": 1.055830911921795
+    }
+  },
+  "result_bindings": [
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/coco1000.json",
+      "source_sha256": "8b3f0b4c29484c70531ed24da141de3e2dd58e39d03bbf25a607ec18e2fa3102",
+      "source_bytes": 356406,
+      "stored": "results/x-route-anneal-s42/coco1000.json.gz",
+      "stored_sha256": "be1ac036e5e58770fdb39054d9ed7c9b7aef7301fb36a283b483675ee921d89d"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/recap256.jsonl",
+      "source_sha256": "a6199a16f76412ab9033f85f9e602a9dc7880926516c3b9369c1e929c50ca777",
+      "source_bytes": 81472,
+      "stored": "results/x-route-anneal-s42/recap256.jsonl.gz",
+      "stored_sha256": "5b7715dd9c1f93709de22b023db77e40382c8812c2269316ba842c99a6e1667c"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/recap256.header.json",
+      "source_sha256": "2204c18dedf3a35be067f9495cb8f1341208868d9dda28b257aa8739eb84e639",
+      "source_bytes": 416,
+      "stored": "results/x-route-anneal-s42/recap256.header.json.gz",
+      "stored_sha256": "4f1b1fe0d34f556fbe43133dc03f070cf69191dd3656cfe9401800c473cb5f39"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-priced-22667-a01/coco1000.json",
+      "source_sha256": "d7519523cf16fd95f61f83028cf3b3bbf1b4c83ab808216d351a59ecc9efb5a9",
+      "source_bytes": 356817,
+      "stored": "results/x-route-priced-s42/coco1000.json.gz",
+      "stored_sha256": "38488b43dfd74aad6c72722a40d41c88d019c0bb83dbebd0acf435ca52854dfd"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-priced-22667-a01/recap256.jsonl",
+      "source_sha256": "4c171cd1641fbd5b39db8371e05516bf996218126c35053520aca3023d1bc560",
+      "source_bytes": 81380,
+      "stored": "results/x-route-priced-s42/recap256.jsonl.gz",
+      "stored_sha256": "c0922ab55992aa0fffd6b8fa9ded6ff5770dbb31ff9813bcd016a45be859edb6"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-priced-22667-a01/recap256.header.json",
+      "source_sha256": "afc693e0dec5eeb5b171a46e83c996cc70a744459e71e88b51cc8ef0fb7ddf6d",
+      "source_bytes": 417,
+      "stored": "results/x-route-priced-s42/recap256.header.json.gz",
+      "stored_sha256": "19ef46700a926afc8b97a6b004abab7c1ef207129227c37bd7f972276f48455f"
+    }
+  ]
+}

@@ -34,23 +34,29 @@ jobs:
   - {"id": "8fb3a65cf01e1625", "arm": "x-route-priced", "kind": "train", "state": "COMPLETED"}
   - {"id": "913ce00d6032e68b", "arm": "x-route-straight-keys", "kind": "train", "state": "FAILED"}
   - {"id": "799142d179d5bbe2", "arm": "x-route-straight", "kind": "train", "state": "FAILED"}
-  - {"id": "eb0511fe6b0fb773", "arm": "x-route-anneal", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "52973db88ee37059", "arm": "x-route-priced", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "4a70d2bdb0cb42d0", "arm": "x-route-anneal", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "f1f830704ff11643", "arm": "x-route-priced", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "eb0511fe6b0fb773", "arm": "x-route-anneal", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
+  - {"id": "52973db88ee37059", "arm": "x-route-priced", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
+  - {"id": "4a70d2bdb0cb42d0", "arm": "x-route-anneal", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
+  - {"id": "f1f830704ff11643", "arm": "x-route-priced", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
   - {"id": "9d629a07dacc507a", "arm": "x-route-anneal", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
   - {"id": "ff13cb4419c086f6", "arm": "x-route-priced", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
   - {"id": "f63ecfab295df2b7", "arm": "x-dist", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "65aea8204b4ff537", "arm": "x-route-anneal", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "ecb6430e361d9569", "arm": "x-route-priced", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "d7738fe780b12538", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
-  - {"id": "15f34fabd178d4a0", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
-  - {"id": "eaf47c20e25b9419", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
-  - {"id": "e2be98f7174e3f70", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
-  - {"id": "1f3ef0da2c155fec", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
-  - {"id": "53136d8bf4ca17b8", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
-  - {"id": "5a805ecbfad59cfc", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
-  - {"id": "060cf7eb60905f1c", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
+  - {"id": "65aea8204b4ff537", "arm": "x-route-anneal", "kind": "eval", "part": "probe", "step": 22667, "state": "COMPLETED"}
+  - {"id": "ecb6430e361d9569", "arm": "x-route-priced", "kind": "eval", "part": "probe", "step": 22667, "state": "COMPLETED"}
+  - {"id": "d7738fe780b12538", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 1000, "state": "COMPLETED"}
+  - {"id": "15f34fabd178d4a0", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 10000, "state": "COMPLETED"}
+  - {"id": "eaf47c20e25b9419", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 2500, "state": "COMPLETED"}
+  - {"id": "e2be98f7174e3f70", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 5000, "state": "COMPLETED"}
+  - {"id": "1f3ef0da2c155fec", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 1000, "state": "COMPLETED"}
+  - {"id": "53136d8bf4ca17b8", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 10000, "state": "COMPLETED"}
+  - {"id": "5a805ecbfad59cfc", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 2500, "state": "COMPLETED"}
+  - {"id": "060cf7eb60905f1c", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 5000, "state": "COMPLETED"}
+  - {"id": "f27bb6eb58e0504b", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
+  - {"id": "3bc234a568513b01", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "closeout-a01"}
+  - {"id": "58d514f7714d132c", "arm": "x-route-anneal", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "b46623622a395038", "arm": "x-route-anneal", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "3f0270100b90ec6a", "arm": "x-route-priced", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "a30710e36bddb45b", "arm": "x-route-priced", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -59,10 +65,10 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "Two arms completed; their evaluation, delivery and the full X-dist ceiling probe are submitted. The owner instructed that the other three arms stay held."
-  meaning: "Training, evaluation submission and verified scientific results are distinct. All original outputs remain retained; final metrics and Azure return verification are pending."
+  answer: "Verified final COCO NLL is 4.59482 for anneal and 4.54901 for priced. Full ceiling-anchor and all remaining closeout components are required before final routing acceptance."
+  meaning: "Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed."
   needs_decision:
-  progress: "17 independent evaluation/probe/CPU-return jobs submitted. Three-pass CPU judging will be released per arm after its own full-caption gate."
+  progress: "Both completed arms have passed milestones, captions and own-arm probes. Final COCO/ReCap prefixes passed; missing-only score tails and CPU judges submitted. The three stopped arms remain held."
   eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
@@ -342,7 +348,16 @@ The arm contrasts say which rule moved the allocation, read only where they coun
 
 ## Results
 
-Formal training is terminal: **2 completed** at step 22,667 and **3 stopped** by the prescribed gradient guards. [Verified public outcomes](setup/evidence/formal-outcomes-20261105/summary.json). Final Tier-A scores, required probes/two-pass scores and Azure checkpoint-return verification are pending; no scientific performance conclusion is claimed.
+Verified final COCO NLL is 4.59482 for anneal and 4.54901 for priced. Full ceiling-anchor and all remaining closeout components are required before final routing acceptance.
+
+| Arm | COCO NLL | Contrast | Paired 95% CI |
+| --- | ---: | ---: | --- |
+| `x-route-anneal` | 4.59482 | +0.02922 vs x-dist | [+0.00945, +0.04937] |
+| `x-route-priced` | 4.54901 | -0.01659 vs x-dist | [-0.02753, -0.00560] |
+
+[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
+
+The full X-dist ceiling probe is still running; the table is a verified COCO contrast, not a completed routing decision.
 
 ## Log
 
@@ -541,3 +556,24 @@ Final Tier A is split into the original `scores` and `captions` parts; each mile
 | milestone | x-route-priced | 5000 | `060cf7eb60905f1c` |
 
 Checkpoints were inventoried read-only; their complete byte/SHA verification occurs on each actual worker before use. Runtime/model caches retain the existing lock, bounded readers, atomic publication and strict identity reuse. No GPU job copies the training corpus. Private logs remain unread; no old terminal job is polled or relaunched and no recurring monitor was installed. All results and original checkpoints remain retained pending captain confirmation.
+
+### 2026-11-06: preserve completed scores and submit only missing tails
+
+<!-- seed-score-tail-recovery-20261106 -->
+
+The original final-score children exited 1 after completing COCO-1000 and ReCap-256. Public phase/timing receipts, input-manifest inspection and a CPU reproduction identify an input mapping defect: POPE and SugarCrepe are absent from the local model/eval cache, but are present in the SHA-verified shared corpus. The private exception text and private logs were not read. [Diagnosis and five-arm CPU audit](setup/score-prefix-audit-a01/README.md). The SHA-bound prefix gates accept only the completed COCO/ReCap outputs; the original failed completion receipts remain unchanged.
+
+The fresh [missing-only package](setup/merlin-score-tail-a02/README.md) points likelihood to those same verified shared datasets and runs only the approved likelihood suite and geometry/centroid commands. Twelve CPU contract/sanitization fixtures per package and the shell check passed; the original launcher preamble, checkpoint, dataset identities, model code, sample counts, precision and eight-worker profile are unchanged. [Deployment](setup/merlin-score-tail-a02/deployment.json), [native submissions](setup/merlin-score-tail-a02/evidence/submissions.json), [launcher equivalence](setup/evidence/score-tail-recovery-20261106/launcher-equivalence.json). No completed score, smoke or training is repeated.
+
+Every completed arm's 300-caption/2048-token gate passed before its three-pass CPU judge submission. Checkpoint-return jobs retain the originals and still require full Azure SHA readback. New native jobs:
+
+| Part | Arm | Native job ID |
+| --- | --- | --- |
+| judge | x-route-anneal | `f27bb6eb58e0504b` |
+| judge | x-route-priced | `3bc234a568513b01` |
+| likelihood | x-route-anneal | `58d514f7714d132c` |
+| geometry | x-route-anneal | `b46623622a395038` |
+| likelihood | x-route-priced | `3f0270100b90ec6a` |
+| geometry | x-route-priced | `a30710e36bddb45b` |
+
+The anneal/priced milestone and own-arm 200-image probe gates passed. Floor, straight and straight-keys remain held as the owner instructed.

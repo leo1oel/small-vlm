@@ -1,0 +1,72 @@
+{
+  "accepted_scope": "COCO-1000 and ReCap-256 only",
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T19:30:49.524354+00:00",
+  "audit_source_sha256": "afe7dd7030d3ce5a74670aa2f73cf35bc796b0e90cd45dd0bfde4016aa0bd89b",
+  "coco1000": {
+    "images": 1000,
+    "nll": [
+      4.594820027745336,
+      5.492581067024938,
+      5.4091149556309865
+    ],
+    "self_distill_path": "single"
+  },
+  "diagnosis": {
+    "configuration_defect": "likelihood default benchmark root omits POPE and SugarCrepe; verified shared copies were not selected",
+    "missing_inputs": [
+      {
+        "absent_from_local_cache_manifest": true,
+        "bytes": 2475629,
+        "relative": "benchmarks/pope-statements/manifest.json",
+        "samples": 9000,
+        "sha256": "93c84216ea9a38a5aa072c74ae7cbf2ca65fbef2d21ef268db2a63ea47576a7c",
+        "shared_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315/benchmarks/pope-statements/manifest.json"
+      },
+      {
+        "absent_from_local_cache_manifest": true,
+        "bytes": 2175114,
+        "relative": "benchmarks/sugarcrepe/manifest.json",
+        "samples": 7511,
+        "sha256": "d3fd8c37ba409c2bb03be0ca1a40982241c48e861c214c3a41322bab665a521a",
+        "shared_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315/benchmarks/sugarcrepe/manifest.json"
+      }
+    ],
+    "private_exception_unobserved": true,
+    "timings_completed": [
+      "coco1000",
+      "recap256"
+    ]
+  },
+  "files": [
+    {
+      "bytes": 356406,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/coco1000.json",
+      "sha256": "8b3f0b4c29484c70531ed24da141de3e2dd58e39d03bbf25a607ec18e2fa3102"
+    },
+    {
+      "bytes": 81472,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/recap256.jsonl",
+      "sha256": "a6199a16f76412ab9033f85f9e602a9dc7880926516c3b9369c1e929c50ca777"
+    },
+    {
+      "bytes": 416,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/recap256.header.json",
+      "sha256": "2204c18dedf3a35be067f9495cb8f1341208868d9dda28b257aa8739eb84e639"
+    },
+    {
+      "bytes": 24,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/timings-scores.tsv",
+      "sha256": "a7b3cd0e350d2ac9782a4d61f69f5ec6835d1702f2fd442a076f3d716d649279"
+    }
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "score-prefix",
+  "new_gpu_work": false,
+  "original_completion_preserved": true,
+  "original_completion_sha256": "b75a526ef650a8b0a0ce86251a40cc70dd5916dbfab495db438370056445ca2d",
+  "original_config_sha256": "b45bc3dd10d310b27a8ff584e83653619c83a80bb963a56d0f46f7b8513f5a02",
+  "recap256": 256,
+  "status": "passed",
+  "step": 22667
+}

@@ -200,7 +200,10 @@
       "transport_bytes": 2031115,
       "transport_sha256": "958e6f46306f197d3436f0f3110e961791975524f979550ca12dbba6d969a0fe",
       "name": "worker/train-x-route-straight-keys-metrics.jsonl",
-      "stored": "worker/train-x-route-straight-keys-metrics.jsonl.gz"
+      "stored": "worker/train-x-route-straight-keys-metrics.jsonl.xz",
+      "stored_encoding": "xz",
+      "stored_bytes": 1500188,
+      "stored_sha256": "fc0b8b3b69a2b664337f79345991f75dd03c969fc2c7f730e23216774b56626b"
     }
   ],
   "full_sha256_verified": true,

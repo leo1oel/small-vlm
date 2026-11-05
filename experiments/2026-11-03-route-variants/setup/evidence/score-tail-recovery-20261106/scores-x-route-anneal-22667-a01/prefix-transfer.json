@@ -1,0 +1,70 @@
+{
+  "at": "2026-11-05T19:44:27.327818+00:00",
+  "pr": 94,
+  "tag": "scores-x-route-anneal-22667-a01",
+  "accepted": true,
+  "kind": "score-prefix",
+  "accepted_scope": "COCO-1000 and ReCap-256 only",
+  "original_failed_transfer_sha256": "872124b009dda749fb80c9581abdd7ba12a48e1e5b4c643cdce5bb6b2ca98190",
+  "original_completion_preserved": true,
+  "gate": {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/closeout-a01/jobs/scores-x-route-anneal-22667-a01/worker/score-prefix-gate.json",
+    "stored": "worker/score-prefix-gate.json",
+    "bytes": 3170,
+    "sha256": "e1f4fbad1f79ca3ca34b3770f310a027cfc455098ae89b879f4fca97d2902a4a"
+  },
+  "files": [
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "scores-x-route-anneal-22667-a01",
+      "name": "outputs/coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/coco1000.json",
+      "bytes": 356406,
+      "sha256": "8b3f0b4c29484c70531ed24da141de3e2dd58e39d03bbf25a607ec18e2fa3102",
+      "stored_bytes": 71184,
+      "stored_sha256": "8cf6a18d2387d66dd083d9e1c9cb3d544b1796267f71ff08f3be50d5051710c3",
+      "stored": "outputs/coco1000.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "scores-x-route-anneal-22667-a01",
+      "name": "outputs/recap256.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/recap256.jsonl",
+      "bytes": 81472,
+      "sha256": "a6199a16f76412ab9033f85f9e602a9dc7880926516c3b9369c1e929c50ca777",
+      "stored_bytes": 19008,
+      "stored_sha256": "b6bf7d5aded56d97240bdbaa17a9e1280564a5dd014d5e830c8c7738801fe53f",
+      "stored": "outputs/recap256.jsonl",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "scores-x-route-anneal-22667-a01",
+      "name": "outputs/recap256.header.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/recap256.header.json",
+      "bytes": 416,
+      "sha256": "2204c18dedf3a35be067f9495cb8f1341208868d9dda28b257aa8739eb84e639",
+      "stored_bytes": 274,
+      "stored_sha256": "2458c025aaa44f4f6e2b0df41bc042f9ee07f3fc03d89e878c9e9311ec8a71c0",
+      "stored": "outputs/recap256.header.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "scores-x-route-anneal-22667-a01",
+      "name": "outputs/timings-scores.tsv",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/scores-x-route-anneal-22667-a01/timings-scores.tsv",
+      "bytes": 24,
+      "sha256": "a7b3cd0e350d2ac9782a4d61f69f5ec6835d1702f2fd442a076f3d716d649279",
+      "stored_bytes": 44,
+      "stored_sha256": "9ebdb14435bf409432c98e0aff141492a019ae2f5e6f5d6995e1caa82c894ca7",
+      "stored": "outputs/timings-scores.tsv",
+      "encoding": "raw"
+    }
+  ]
+}

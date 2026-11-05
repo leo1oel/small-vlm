@@ -1,0 +1,25 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T19:23:31.839627+00:00",
+  "child_exit_code": 1,
+  "elapsed_seconds": 2259.3214444678742,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "frames": [
+    {
+      "file": "closeout_worker.py",
+      "function": "<module>",
+      "line": 80
+    },
+    {
+      "file": "closeout_worker.py",
+      "function": "run",
+      "line": 33
+    }
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "scores",
+  "phase": "scores",
+  "status": "failed",
+  "step": 22667
+}
