@@ -1,0 +1,25 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-05T19:20:45.709558+00:00",
+  "child_exit_code": 1,
+  "elapsed_seconds": 2188.174296888057,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "frames": [
+    {
+      "file": "closeout_worker.py",
+      "function": "<module>",
+      "line": 80
+    },
+    {
+      "file": "closeout_worker.py",
+      "function": "run",
+      "line": 33
+    }
+  ],
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "scores",
+  "phase": "scores",
+  "status": "failed",
+  "step": 22667
+}

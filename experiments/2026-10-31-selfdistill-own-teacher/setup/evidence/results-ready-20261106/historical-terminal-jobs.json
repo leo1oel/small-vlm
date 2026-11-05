@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ea20c20c09d34c70",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "scores",
+    "step": 22667,
+    "state": "FAILED",
+    "result_gate": "PREFIX_PASSED_TAIL_PENDING"
+  },
+  {
+    "id": "19f6134e30878840",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "two-pass",
+    "step": 1000,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "85df36eed50e786d",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "two-pass",
+    "step": 10000,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "395ca0bbc4e8c6be",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "two-pass",
+    "step": 22667,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "388f58128a8b2f67",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "two-pass",
+    "step": 2500,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "9184ec9af77b1ee7",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "two-pass",
+    "step": 5000,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "9d65034e60ce2fe7",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "milestone",
+    "step": 1000,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "13a94147a102f317",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "milestone",
+    "step": 10000,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "a2ca306818ae0e0d",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "milestone",
+    "step": 2500,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "1423e341695a126b",
+    "arm": "n-selfdistill-own",
+    "kind": "eval",
+    "part": "milestone",
+    "step": 5000,
+    "state": "FAILED",
+    "result_gate": "PASSED_POSTHOC"
+  },
+  {
+    "id": "74955021cb789eee",
+    "arm": "n-selfdistill-own",
+    "kind": "judge",
+    "part": "judge",
+    "step": 22667,
+    "state": "FAILED",
+    "attempt": "closeout-a01",
+    "failure": "judge-input-omission-before-results"
+  }
+]

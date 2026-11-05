@@ -1,0 +1,165 @@
+{
+  "at": "2026-11-05T19:41:13.848272+00:00",
+  "pr": 89,
+  "tag": "two-pass-n-selfdistill-own-10000-a01",
+  "accepted": true,
+  "completion": {
+    "arm": "n-selfdistill-own",
+    "at": "2026-11-05T19:20:25.663948+00:00",
+    "child_exit_code": 0,
+    "elapsed_seconds": 2068.7755778250284,
+    "error_class": "FileNotFoundError",
+    "exit_code": 2,
+    "frames": [
+      {
+        "file": "closeout_worker.py",
+        "function": "<module>",
+        "line": 88
+      },
+      {
+        "file": "closeout_ops.py",
+        "function": "evaluation_gate",
+        "line": 72
+      },
+      {
+        "file": "closeout_ops.py",
+        "function": "score_gate",
+        "line": 67
+      },
+      {
+        "file": "pathlib.py",
+        "function": "read_bytes",
+        "line": 1051
+      },
+      {
+        "file": "pathlib.py",
+        "function": "open",
+        "line": 1045
+      }
+    ],
+    "head": "e044761943e8bc92b081e09553004f950028c10f",
+    "kind": "two-pass",
+    "phase": "two-pass",
+    "status": "failed",
+    "step": 10000
+  },
+  "files": [
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "worker/start.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/two-pass-n-selfdistill-own-10000-a01/worker/start.json",
+      "bytes": 315,
+      "sha256": "373e1ccbd58833f7b6958890148e0e13cc07024bc94040ca1bd5afdb2095cf6e",
+      "stored_bytes": 234,
+      "stored_sha256": "b171128acb757e0a72c7d73d9b1ad0fd9e1872fd20fe140ae151ac1a4a554639",
+      "stored": "worker/start.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "worker/completion.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/two-pass-n-selfdistill-own-10000-a01/worker/completion.json",
+      "bytes": 823,
+      "sha256": "ff040863fb3174cd357cbc42c9eef0fb6e5823803ea804653591e02d6de41093",
+      "stored_bytes": 370,
+      "stored_sha256": "a50367f2a5ee65ec14dc66b46704b7af89b3a7d40f054ba4b9a5d5fabcb960b3",
+      "stored": "worker/completion.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "worker/phases.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/two-pass-n-selfdistill-own-10000-a01/worker/phases.jsonl",
+      "bytes": 927,
+      "sha256": "f8921834ac4865959d73d555483c0fa7670fe43d415bc55b49e7d21e78c65f9b",
+      "stored_bytes": 249,
+      "stored_sha256": "50d662109decd8118ce2712c9e634dee394d951a3041c76c15dc39ab64ba2656",
+      "stored": "worker/phases.jsonl",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "worker/worker-preflight.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/two-pass-n-selfdistill-own-10000-a01/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "1bf92e98643ed10aadbc6fcb5db6eb5faff9712ab3a8a58d2766f2ab943b6655",
+      "stored_bytes": 438,
+      "stored_sha256": "2ac8dfa4d3f820971858bb0e65e521ac1a86efeed106f91529347c0de751365e",
+      "stored": "worker/worker-preflight.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "worker/hardware.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/two-pass-n-selfdistill-own-10000-a01/worker/hardware.json",
+      "bytes": 270,
+      "sha256": "93856d832f2f7cad6f4d1b20006dcee6f252fc3ce4dd6c0655cb3b4f6b30a1e7",
+      "stored_bytes": 214,
+      "stored_sha256": "622b4f18798ff8437224522ee3f2ee34aabe93f93372c4242508ea1e27799ded",
+      "stored": "worker/hardware.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "worker/models-cache.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/two-pass-n-selfdistill-own-10000-a01/worker/models-cache.json",
+      "bytes": 544,
+      "sha256": "495a6f79caa71475bff6fa42bf40101e142cfdd2e8dc4fc08a43762b52a15ec8",
+      "stored_bytes": 325,
+      "stored_sha256": "cb96b9b33c578af05a69a6b01a8fb64af972058cb0fb37e62cfcd37470d0de25",
+      "stored": "worker/models-cache.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "worker/checkpoint-cache.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/two-pass-n-selfdistill-own-10000-a01/worker/checkpoint-cache.json",
+      "bytes": 5272,
+      "sha256": "051b8a611619ca0a6459075f8289bbb8365c06b37aca292085b273ef69fe3cce",
+      "stored_bytes": 1353,
+      "stored_sha256": "1aa4ba25dee953a07ab632067d1c78382e48899a1279745a65453d059894a083",
+      "stored": "worker/checkpoint-cache.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "worker/evaluation-gate-recovery.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/two-pass-n-selfdistill-own-10000-a01/worker/evaluation-gate-recovery.json",
+      "bytes": 1349,
+      "sha256": "0b072de27299a795a775a8c505682e84349a3d89b1d3aa6db9a7d49f8af707af",
+      "stored_bytes": 756,
+      "stored_sha256": "f90aa114b6bb2d2197f9f7d266a4bc7ced0ce93540e142646078e53dcdaaf183",
+      "stored": "worker/evaluation-gate-recovery.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 89,
+      "tag": "two-pass-n-selfdistill-own-10000-a01",
+      "name": "outputs/coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/two-pass-n-selfdistill-own-10000-a01/coco1000.json",
+      "bytes": 355252,
+      "sha256": "8520b0150253132522f02ca484ae2e5f09fd7b33812308e1aa94b0a76c252c97",
+      "stored_bytes": 70761,
+      "stored_sha256": "7575404e0b3b21f58ca23edcd32247deffc057b83ce28178a80f34382360aba9",
+      "stored": "outputs/coco1000.json",
+      "encoding": "raw"
+    }
+  ]
+}

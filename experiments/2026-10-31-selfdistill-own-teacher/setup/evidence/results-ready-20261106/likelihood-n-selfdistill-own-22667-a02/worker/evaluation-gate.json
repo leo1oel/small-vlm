@@ -1,0 +1,428 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-05T20:18:47.515368+00:00",
+  "files": [
+    {
+      "bytes": 1070,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/checkpoint-sha256.txt",
+      "sha256": "9296c0ebdc22143c824b4671ae4c7a21ed1a3d50deedc2308db1af0d3b4b02b5"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/env-freeze-9fca665e2635b731.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/env-torch-9fca665e2635b731.txt",
+      "sha256": "26660dc252e4a79c563ee28ff08190631eb90ae5196364c0d4eff0f1896f4ead"
+    },
+    {
+      "bytes": 1271,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/likelihood/imagenet100_zeroshot.json",
+      "sha256": "11d0dbf99edde23adcbe925165d2f177131c8353a559c7d84d5086d466533878"
+    },
+    {
+      "bytes": 208821,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/likelihood/imagenet100_zeroshot.jsonl",
+      "sha256": "affa76039240e8485775bcb91ba4b18c3604e77ce5bc913504dab5c2d5199958"
+    },
+    {
+      "bytes": 3637,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/likelihood/pope.json",
+      "sha256": "5179390054363ceafc014af838baebfcf425cfd2107ac612af210e86038b9e12"
+    },
+    {
+      "bytes": 3144772,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/likelihood/pope.jsonl",
+      "sha256": "25928a68e8e56de5951b3dd7d49b9e2c6cf77e480c5d528306f0059db67ff79e"
+    },
+    {
+      "bytes": 5459,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/likelihood/sugarcrepe.json",
+      "sha256": "8388c04539f99e8570f3c72a3b1e657379f81f84a786358eb33d822cf42d4087"
+    },
+    {
+      "bytes": 3427392,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/likelihood/sugarcrepe.jsonl",
+      "sha256": "58066b50c499bea21b88193ce7b43f5986d33dd073ed46b6db089f67c15ab48a"
+    },
+    {
+      "bytes": 15,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/likelihood-n-selfdistill-own-22667-a02/timings-likelihood.tsv",
+      "sha256": "5dd2341bd3c2fbe71cdfa9536e9a9458b5365be450dd215eef9d636ac1bfbd10"
+    }
+  ],
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "imagenet100_zeroshot": {
+    "rows": 1000,
+    "summary": {
+      "chance": 0.01,
+      "top1": {
+        "ci95": [
+          0.166,
+          0.214
+        ],
+        "n": 1000,
+        "value": 0.19
+      },
+      "top1_debiased": {
+        "ci95": [
+          0.056,
+          0.089
+        ],
+        "n": 1000,
+        "value": 0.072
+      },
+      "top1_text_debiased": {
+        "ci95": [
+          0.173,
+          0.222
+        ],
+        "n": 1000,
+        "value": 0.198
+      },
+      "top5": 0.409
+    }
+  },
+  "kind": "likelihood",
+  "missing_only": true,
+  "pope": {
+    "rows": 9000,
+    "summary": {
+      "adversarial": {
+        "auroc_llr": {
+          "ci95": [
+            0.5550110555555556,
+            0.5855812666666667
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.5709564444444445
+        },
+        "auroc_llr_text": {
+          "ci95": [
+            0.6822507222222222,
+            0.7138630222222222
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.6982031111111111
+        },
+        "auroc_logp_image": {
+          "ci95": [
+            0.5960552555555556,
+            0.6254545333333333
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.6109662222222222
+        }
+      },
+      "all": {
+        "auroc_llr": {
+          "ci95": [
+            0.6375863444444445,
+            0.6631317055555556
+          ],
+          "n_images": 500,
+          "n_items": 9000,
+          "value": 0.6505814074074074
+        },
+        "auroc_llr_text": {
+          "ci95": [
+            0.753880862962963,
+            0.7813845703703703
+          ],
+          "n_images": 500,
+          "n_items": 9000,
+          "value": 0.767761925925926
+        },
+        "auroc_logp_image": {
+          "ci95": [
+            0.6660368481481481,
+            0.6930552537037037
+          ],
+          "n_images": 500,
+          "n_items": 9000,
+          "value": 0.6794120740740741
+        }
+      },
+      "popular": {
+        "auroc_llr": {
+          "ci95": [
+            0.6609241444444445,
+            0.6958077944444444
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.6781982222222223
+        },
+        "auroc_llr_text": {
+          "ci95": [
+            0.8087179333333333,
+            0.8423240666666666
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.8258293333333333
+        },
+        "auroc_logp_image": {
+          "ci95": [
+            0.6544423888888888,
+            0.6918007666666667
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.6727035555555556
+        }
+      },
+      "random": {
+        "auroc_llr": {
+          "ci95": [
+            0.687562011111111,
+            0.7179388222222223
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.7025895555555556
+        },
+        "auroc_llr_text": {
+          "ci95": [
+            0.7648022666666667,
+            0.7942501555555556
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.7792533333333334
+        },
+        "auroc_logp_image": {
+          "ci95": [
+            0.7406326444444444,
+            0.7696818277777777
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.7545664444444444
+        }
+      }
+    }
+  },
+  "prefix_gate_sha256": "283498c9707cdb0ea5f0833e6df3d1045592c91eda2ffa41f1d8f73001530a23",
+  "status": "passed",
+  "step": 22667,
+  "sugarcrepe": {
+    "rows": 7511,
+    "summary": {
+      "add_att": {
+        "accuracy": {
+          "ci95": [
+            0.9075144508670521,
+            0.9465317919075145
+          ],
+          "n": 692,
+          "value": 0.9277456647398844
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.33236994219653176,
+            0.4046242774566474
+          ],
+          "n": 692,
+          "value": 0.3684971098265896
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.3930635838150289,
+            0.4682080924855491
+          ],
+          "n": 692,
+          "value": 0.430635838150289
+        }
+      },
+      "add_obj": {
+        "accuracy": {
+          "ci95": [
+            0.9097963142580019,
+            0.933074684772066
+          ],
+          "n": 2062,
+          "value": 0.9214354995150339
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.1542192046556741,
+            0.18671193016488846
+          ],
+          "n": 2062,
+          "value": 0.17022308438409312
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.40979631425800195,
+            0.4524733268671193
+          ],
+          "n": 2062,
+          "value": 0.43113482056256064
+        }
+      },
+      "all": {
+        "accuracy": {
+          "ci95": [
+            0.7479696445213686,
+            0.7674078018905605
+          ],
+          "n": 7511,
+          "value": 0.7576887232059646
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.44241778724537345,
+            0.46505125815470644
+          ],
+          "n": 7511,
+          "value": 0.45373452270003994
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.5609106643589402,
+            0.583011583011583
+          ],
+          "n": 7511,
+          "value": 0.571827985621089
+        }
+      },
+      "mean_of_subsets": 0.7502874387240434,
+      "replace_att": {
+        "accuracy": {
+          "ci95": [
+            0.6459390862944162,
+            0.7093908629441624
+          ],
+          "n": 788,
+          "value": 0.6776649746192893
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.5875634517766497,
+            0.6560913705583756
+          ],
+          "n": 788,
+          "value": 0.6218274111675127
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.6408629441624365,
+            0.7068527918781726
+          ],
+          "n": 788,
+          "value": 0.6738578680203046
+        }
+      },
+      "replace_obj": {
+        "accuracy": {
+          "ci95": [
+            0.5544794188861986,
+            0.6016949152542372
+          ],
+          "n": 1652,
+          "value": 0.5780871670702179
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.5314769975786925,
+            0.5792978208232445
+          ],
+          "n": 1652,
+          "value": 0.5550847457627118
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.6246973365617433,
+            0.6707021791767555
+          ],
+          "n": 1652,
+          "value": 0.6470944309927361
+        }
+      },
+      "replace_rel": {
+        "accuracy": {
+          "ci95": [
+            0.662873399715505,
+            0.7112553342816498
+          ],
+          "n": 1406,
+          "value": 0.6870554765291608
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.5263157894736842,
+            0.577524893314367
+          ],
+          "n": 1406,
+          "value": 0.5519203413940256
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.60099573257468,
+            0.6522048364153628
+          ],
+          "n": 1406,
+          "value": 0.6273115220483642
+        }
+      },
+      "swap_att": {
+        "accuracy": {
+          "ci95": [
+            0.7687687687687688,
+            0.8303303303303303
+          ],
+          "n": 666,
+          "value": 0.7987987987987988
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.6786786786786787,
+            0.7477477477477478
+          ],
+          "n": 666,
+          "value": 0.7132132132132132
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.6666666666666666,
+            0.7357357357357357
+          ],
+          "n": 666,
+          "value": 0.7012012012012012
+        }
+      },
+      "swap_obj": {
+        "accuracy": {
+          "ci95": [
+            0.6,
+            0.7183673469387755
+          ],
+          "n": 245,
+          "value": 0.6612244897959184
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.5265306122448979,
+            0.6489795918367347
+          ],
+          "n": 245,
+          "value": 0.5877551020408164
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.5877551020408164,
+            0.7061224489795919
+          ],
+          "n": 245,
+          "value": 0.6489795918367347
+        }
+      }
+    }
+  }
+}

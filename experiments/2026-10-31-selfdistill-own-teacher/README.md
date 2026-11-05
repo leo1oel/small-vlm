@@ -2,7 +2,7 @@
 id: 2026-10-31-selfdistill-own-teacher
 title: Self-distillation with an own-norm, connector two-pass teacher at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-selfdistill-v2-exp)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -25,35 +25,24 @@ gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one see
 jobs:
   - {"id": "de130c2b8fffb2e8", "arm": "n-selfdistill-own", "kind": "eval", "state": "COMPLETED"}
   - {"id": "982171257eeed557", "arm": "n-selfdistill-own", "kind": "train", "state": "COMPLETED"}
-  - {"id": "ea20c20c09d34c70", "arm": "n-selfdistill-own", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
   - {"id": "64d8c88ea386c31c", "arm": "n-selfdistill-own", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
-  - {"id": "ab291082cb9cc382", "arm": "n-selfdistill-own", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "19f6134e30878840", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 1000, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "85df36eed50e786d", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 10000, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "395ca0bbc4e8c6be", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 22667, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "388f58128a8b2f67", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 2500, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "9184ec9af77b1ee7", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 5000, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "9d65034e60ce2fe7", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 1000, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "13a94147a102f317", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 10000, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "a2ca306818ae0e0d", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 2500, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "1423e341695a126b", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 5000, "state": "FAILED", "result_gate": "PASSED_POSTHOC"}
-  - {"id": "74955021cb789eee", "arm": "n-selfdistill-own", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
-  - {"id": "9fca665e2635b731", "arm": "n-selfdistill-own", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
-  - {"id": "469620c41761247d", "arm": "n-selfdistill-own", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
-  - {"id": "d8936d1bcc4ac366", "arm": "n-selfdistill-own", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
+  - {"id": "ab291082cb9cc382", "arm": "n-selfdistill-own", "kind": "return", "part": "return", "step": 22667, "state": "COMPLETED"}
+  - {"id": "9fca665e2635b731", "arm": "n-selfdistill-own", "kind": "eval", "part": "likelihood", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
+  - {"id": "469620c41761247d", "arm": "n-selfdistill-own", "kind": "eval", "part": "geometry", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
+  - {"id": "d8936d1bcc4ac366", "arm": "n-selfdistill-own", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
 
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Own teacher improves single-pass NLL by 0.01414 versus shared S, closing 18.1% of G; its teacher remains 0.09305 worse than X-dist. All prescribed evaluations and five checkpoint returns verified; captain decision remains."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
   answer: "Single-pass NLL improves over SMA-58 S by 0.01414 (paired 95% CI -0.02163 to -0.00733); the teacher remains 0.09305 above X-dist."
-  meaning: "Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed."
+  meaning: "The own teacher yields a counting single-pass improvement, but still closes less than half the native-to-external gap. Teacher quality remains the fixed-rule limit; technical closeout is complete, scientific acceptance is pending captain review."
   needs_decision: "The fixed rule identifies teacher quality as the remaining limit. Choose whether to pursue additional teacher-only capacity or stop this branch after closeout; no follow-on run is authorized."
-  progress: "Primary, milestone and two-pass outputs verified. The CPU judge failed before results because its input cache omitted official scoring code/GT; a complete-input CPU recovery is submitted. Missing final score tails and full Azure return continue."
-  eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
+  progress: "One formal arm completed; final Tier A, all four milestones, all five two-pass scores and three zero-error CAPEval judge passes verified. All five required checkpoints returned to Azure without optimizer state."
+  eta: "Technical work complete; awaiting captain review and confirmation that returned checkpoints arrived."
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -67,7 +56,7 @@ tldr:
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs: {"n-selfdistill-own": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/7cyw5xc1"}
   report:
 ---
 
@@ -238,15 +227,46 @@ Let D = NLL(S-own single) - NLL(S single) and T = NLL(S-own two-pass) - NLL(X-di
 
 ## Results
 
-Single-pass NLL improves over SMA-58 S by 0.01414 (paired 95% CI -0.02163 to -0.00733); the teacher remains 0.09305 above X-dist.
+The own-norm/connector teacher produces a counting improvement in the native single pass over SMA-58 S: -0.01414 nats (paired 95% CI [-0.02163, -0.00733]). It closes 18.1% of G, below the prespecified half-gap threshold. The teacher is still +0.09305 nats worse than X-dist; the fixed rule identifies teacher quality as the remaining limit.
 
-| Arm | COCO NLL | Contrast | Paired 95% CI |
-| --- | ---: | ---: | --- |
-| `n-selfdistill-own` | 4.80887 | -0.01414 vs n-selfdistill | [-0.02163, -0.00733] |
+| Readout | Value | Paired 95% CI / scope |
+| --- | ---: | --- |
+| Single-pass COCO-1000 NLL, EOS excluded | 4.80887 | final checkpoint |
+| Own single minus SMA-58 S | -0.01414 | [-0.02163, -0.00733] |
+| Own single minus N-dist | -0.05386 | [-0.06822, -0.03945] |
+| Own two-pass COCO-1000 NLL | 4.65865 | same final checkpoint |
+| Own teacher minus X-dist | +0.09305 | [+0.07871, +0.10763] |
+| Own teacher minus shared S teacher | +0.00197 | [-0.00332, +0.00718], does not count |
+| CAPEval C (%), mean of three passes | 42.97361 | [40.43229, 45.60688], two-level |
+| CAPEval P (%), mean of three passes | 39.59038 | [36.81775, 42.38000], two-level |
+| Mean step time / peak memory | 1.0262 s / 41.457 GiB | 22,667 public finite metric rows |
+| Training / allocated GPU-hours | 25.957 / 26.742 | original 4 H100 run on merlin |
 
-[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
+[Full Tier-A statistics and intervals](results/n-selfdistill-own-s42/tier_a.json), [paired comparisons and diagnostic learning curves](results/analysis.json), [complete closeout bindings](setup/evidence/results-ready-20261106/closeout.json). Every COCO comparison uses the identical 1,000 image keys/token counts, 10,000 paired bootstrap draws and seed 20261014. The single training seed is 42; intervals do not include training-seed variation. The COCO decision uses the prescribed 0.012-nat counting threshold and final checkpoint, not checkpoint selection. CAPEval follows the official pinned judge/parser and original sampling protocol.
 
-The two-pass teacher has NLL 4.65865 and differs from SMA-58 S's teacher by +0.00197 (95% CI -0.00332 to +0.00718), which does not count. The single-pass improvement counts but closes only about 18.1% of G, below the half-gap rule. The fixed rule identifies teacher quality as the remaining limit. Choose whether to pursue additional teacher-only capacity or stop this branch after closeout; no follow-on run is authorized.
+Caption diagnostics are secondary: 44/300 captions meet the fixed repeated-12-gram heuristic and 31/300 meet the re-tokenized length-cap heuristic (>=2037 tokens). The original greedy decoding, 2048-token cap and judge protocol are unchanged; no recaptioning or selective exclusions.
+
+![Full public training curves](figures/training-curves.svg)
+
+![Prescribed held-out learning curves](figures/learning-curves.svg)
+
+Training traces are descriptive; the held-out curves use the prescribed checkpoints, with all decision rules applied at step 22,667. [Figure source and data bindings](setup/evidence/results-ready-20261106/figures/).
+
+All final Tier-A components (COCO/ReCap, POPE 9000, SugarCrepe 7511, ImageNet 1000, geometry 1000 pairs, centroid 5000 train/5000 validation, captions and three judge passes), four milestone suites, and five two-pass COCO scores are verified. The reference-path-only labelled audits are retained; they did not repeat training or scoring and do not replace live training guards.
+
+[Fetchable checkpoint record](results/n-selfdistill-own-s42/checkpoints.json) contains all five required steps (1000, 2500, 5000, 10000, 22667), without optimizer state: 50 files / 15,591,678,331 bytes. Original checkpoint names, sizes and SHA values match the frozen manifests and full worker verification, with Azure full readback or an existing readback-bound verified SHA. The original outputs and checkpoints remain preserved until captain confirmation.
+
+Technical closeout is complete. Scientific acceptance and whether to pursue additional teacher-only capacity or stop this branch remain the captain's decision; no follow-on arm, seed or experiment is launched.
+
+<!-- seed-verified-wandb-and-readout-20261106 -->
+
+[W&B group](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-10-31-selfdistill-own-teacher/workspace) · [n-selfdistill-own](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/7cyw5xc1). The original offline runs were uploaded and their final step, code identity, canonical name and group read back. [Upload and source-SHA receipts](setup/evidence/results-ready-20261106/wandb/). The uploader used an isolated transfer-node environment matching W&B 0.28.1; the training environment and outputs were unchanged.
+
+| Arm | CAPEval C contrast vs n-selfdistill (pp, paired 95% CI) | CAPEval P contrast (pp, paired 95% CI) |
+| --- | --- | --- |
+| `n-selfdistill-own` | +1.9891 [-0.3203, +4.3169] | -1.7352 [-4.2968, +0.7880] |
+
+CAPEval contrasts use the prescribed paired two-level image/pass bootstrap; point estimates and intervals are percentages / percentage points, not fractions. They are secondary readouts, not the COCO NLL decision criterion.
 
 ## Log
 
@@ -426,3 +446,9 @@ The [fresh CPU-only package](setup/merlin-judge-input-a02/README.md) stages all 
 | `n-selfdistill-own` | `d8936d1bcc4ac366` | `74955021cb789eee` |
 
 All completion, error-free verdict coverage and Azure readback gates remain required before closeout. The published primary results and outstanding scientific decisions are unchanged.
+
+### 2026-11-06: prescribed results and checkpoint return verified
+
+<!-- seed-results-ready-20261106 -->
+
+All required component gates and SHA transfers passed. Completed native work remains in `jobs`; superseded failed wrappers are retained in [historical terminal jobs](setup/evidence/results-ready-20261106/historical-terminal-jobs.json) and their original Log/evidence. The scientific base and approved observation-hook executable identity are unchanged. [Final closeout](setup/evidence/results-ready-20261106/closeout.json). No main push, merge, approval-label change, original-output deletion, or follow-on run.

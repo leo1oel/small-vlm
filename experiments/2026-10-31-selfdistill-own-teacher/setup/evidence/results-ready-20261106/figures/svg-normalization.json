@@ -1,0 +1,14 @@
+[
+  {
+    "path": "figures/training-curves.svg",
+    "original_sha256": "0be9959d3e538404bbb711e0ca1463291f80c02b0fdda0a5c70071f947cc4b1a",
+    "normalized_sha256": "01680151abccc5fd20e7de8a167bf9416393c0a7bcafa12263b4fe7893845660",
+    "only_trailing_whitespace_removed": true
+  },
+  {
+    "path": "figures/learning-curves.svg",
+    "original_sha256": "4cf8eab84a06e054a4e04ef39d3b5ac0b19fb8ea975d2884eed559e99319a81a",
+    "normalized_sha256": "cd43237ef2765f6bf3a6ec5d627d6ffb76b5be299937b0e03e62472ae037d44d",
+    "only_trailing_whitespace_removed": true
+  }
+]

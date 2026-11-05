@@ -1,0 +1,52 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-05T19:34:10.248550+00:00",
+  "caption_count": 300,
+  "files": [
+    {
+      "bytes": 268,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/captions-n-selfdistill-own-22667-a01/capeval-caption-stats.json",
+      "sha256": "3993f73fd4f7f3b9a02abb8c23e60197ba2b2d4ee251fbeb3f4e2f107b2f0e51"
+    },
+    {
+      "bytes": 1171655,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/captions-n-selfdistill-own-22667-a01/capeval-captions.json",
+      "sha256": "b630c524acaa6c41811329e9401abf7f66f43235a9e11a6a1fd16cb324ed8fc3"
+    },
+    {
+      "bytes": 1298,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/captions-n-selfdistill-own-22667-a01/capeval-captions.metadata.json",
+      "sha256": "76be0a193b784a5594511d9072cb2c6d8a58dcc6faf52a6b0db1c2ae264b8c2b"
+    },
+    {
+      "bytes": 963,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/captions-n-selfdistill-own-22667-a01/capeval-captions.provenance.json",
+      "sha256": "95a01be1f4b694a394a6a9bb154800cd663e00d6e6aff05940894ebf65500ba7"
+    },
+    {
+      "bytes": 1070,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/captions-n-selfdistill-own-22667-a01/checkpoint-sha256.txt",
+      "sha256": "9296c0ebdc22143c824b4671ae4c7a21ed1a3d50deedc2308db1af0d3b4b02b5"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/captions-n-selfdistill-own-22667-a01/env-freeze-64d8c88ea386c31c.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/captions-n-selfdistill-own-22667-a01/env-torch-64d8c88ea386c31c.txt",
+      "sha256": "b4729fa68be14385f1a13885e378b39a85c3fe7cc96a52bc5401250f7dfe9b0a"
+    },
+    {
+      "bytes": 39,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/captions-n-selfdistill-own-22667-a01/timings-captions.tsv",
+      "sha256": "e72f470feebd2a7af30c7558c3ab2d6b0bea990883da30f91aecd11f63d1a530"
+    }
+  ],
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "captions",
+  "max_new_tokens": 2048,
+  "status": "passed",
+  "step": 22667
+}

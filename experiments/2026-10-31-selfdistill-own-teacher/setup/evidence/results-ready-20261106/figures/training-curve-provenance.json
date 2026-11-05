@@ -1,0 +1,11 @@
+{
+  "source": "/tmp/small-vlm-sma59-61-20261104/pr-89/experiments/2026-10-31-selfdistill-own-teacher/setup/evidence/formal-outcomes-20261105/n-selfdistill-own/worker/train-n-selfdistill-own-metrics.jsonl.gz",
+  "raw_sha256": "c35ddafaf02d605d6b14b750fb0add3579884a1ca3d7a830d08d5a3d138530c6",
+  "rows": 22667,
+  "steps": [
+    1,
+    22667
+  ],
+  "smoothing": "200-step trailing arithmetic mean; full per-step series also shown",
+  "not_held_out_evidence": true
+}

@@ -1,0 +1,176 @@
+{
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "curves": {
+    "Own student": [
+      4.851183515924281,
+      4.6986658229197875,
+      4.756032329145368,
+      4.797744096312385,
+      4.808872380280541
+    ],
+    "Shared student (SMA-58)": [
+      4.849136677664509,
+      4.684296673117747,
+      4.769433607014147,
+      4.810686420704013,
+      4.823016691867854
+    ],
+    "N-dist (SMA-58)": [
+      4.73787782503387,
+      4.728282286678073,
+      4.759900164946318,
+      4.8079171438639055,
+      4.86273657871728
+    ],
+    "Own teacher": [
+      4.725120136022588,
+      4.497684851095208,
+      4.514860595214992,
+      4.588909072888933,
+      4.658651820870544
+    ],
+    "Shared teacher (SMA-58)": [
+      4.740409953308559,
+      4.512748959818183,
+      4.519190870744826,
+      4.5860435457983515,
+      4.656679522174318
+    ],
+    "X-dist (SMA-58)": [
+      4.525791901222988,
+      4.428843013254564,
+      4.445114478338572,
+      4.493227689549829,
+      4.565601192994889
+    ]
+  },
+  "sources": [
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-1000/coco1000.json",
+      "sha256": "f840d6b38daa0f1731a940197b460ec64362afc84e2f970731e463724fe18639"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-2500/coco1000.json",
+      "sha256": "0eef46f597f1f434c2fcab4e29d5990a3333ca74adf90c89f7d2427f5e22128d"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-5000/coco1000.json",
+      "sha256": "fb234405c0c258119fe3df69af70949934b255da5584ffaf9fb6b709eb3e427c"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-10000/coco1000.json",
+      "sha256": "d32b4ca2032cb16f8ccf6d3adb4cd5b0785d86af345b63cb192a54b8f93330a5"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42/coco1000.json",
+      "sha256": "cfc93747684f3b7547d3216d0b90facaa4dc14ad231fe04660620240f1654439"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-1000/coco1000.json.gz",
+      "sha256": "86797f0967d25309a6076cf793a2b7dde54ab4288800e5806751ea36161aa5c4"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-2500/coco1000.json.gz",
+      "sha256": "e4cc96c5f5eeab4cc0d31fd9c7093f636bced9a19640782720fe00574baa5b92"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-5000/coco1000.json.gz",
+      "sha256": "ea2c6679aca45c8a108354d002666dd3e7ef77ae3bcf24a4ac01d99f19d1cc47"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-10000/coco1000.json.gz",
+      "sha256": "d06663d42e7047696e73e29ebc85456bb846f018a22d2cb4afa066a1a717ecfa"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42/coco1000.json.gz",
+      "sha256": "bb533b3c9bd8ce8aa96e6278631472223aacf214ab172fd5e24a05e44c028d23"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-dist-s42-1000/coco1000.json.gz",
+      "sha256": "1c27ce240beeff3e2a1bc84a3d0d3f670a99644682e2fbcbb09e44f8fb5a14dd"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-dist-s42-2500/coco1000.json.gz",
+      "sha256": "ba889306338b2d099070eed22010d64d94c4685a41394631566e4b2f74f34d79"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-dist-s42-5000/coco1000.json.gz",
+      "sha256": "ef5f3d9b9b3177160a7987d42b6bfe644f5063bab90395fde67f60407b281100"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-dist-s42-10000/coco1000.json.gz",
+      "sha256": "5f0e8cd08c4f0ec6f7128372d35b90ff14e880e8e9e73e012ef3f1a350994e7f"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-dist-s42/coco1000.json.gz",
+      "sha256": "5f678d17f7e580bdd14e4708a0e97b3aa8b20256c1b89dd640e83161351a0f41"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-twopass/coco1000-1000.json",
+      "sha256": "831c3c54e0ba4d3c33eb3bc45ae777c6ab4fdeaf63047ed968f141d5039c3e2e"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-twopass/coco1000-2500.json",
+      "sha256": "7631094c08b983ac20b61da3c2f5fcaa42a3e2e4014fb573f94f5a6d6d15c3c7"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-twopass/coco1000-5000.json",
+      "sha256": "c5105bf4c149e28e22214370ff98bfcc71d215ebf172f5908f139acbb44cc88d"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-twopass/coco1000-10000.json",
+      "sha256": "8520b0150253132522f02ca484ae2e5f09fd7b33812308e1aa94b0a76c252c97"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/89/n-selfdistill-own-s42-twopass/coco1000-22667.json",
+      "sha256": "7c865b32cf9ee932f93013db11bae5de4ea394469f9e76edb06ebb264b697217"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-twopass/coco1000-1000.json.gz",
+      "sha256": "6572f70b0b86c6d28c32bb936691595eae81981a21bf6f91640fde9b8d74921d"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-twopass/coco1000-2500.json.gz",
+      "sha256": "20fac35a4ef8305f4400c59355b86f862c3af5e082a5f6477afc27eb436473f6"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-twopass/coco1000-5000.json.gz",
+      "sha256": "12b54cf83afb32b22adddb1232fa2c7df0390dc3622a9767b9ea5505fea291ab"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-twopass/coco1000-10000.json.gz",
+      "sha256": "0699055a21e385b6d587f08f7f722c7a3f0cccce22b5770406640ee322c51365"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42-twopass/coco1000-22667.json.gz",
+      "sha256": "bd4e1bcb8bff1d8ad861311aa74eadf29848aceef9d429880afe71cd2501280a"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/x-dist-s42-1000/coco1000.json.gz",
+      "sha256": "abce0e8758b366211bb4734d1588a9e32da76721390fbdc5698b5d3696091513"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/x-dist-s42-2500/coco1000.json.gz",
+      "sha256": "e348b0f1c6db6f68d3419d7c8fe588381b06a47fab265b8d8d532621163d2fe1"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/x-dist-s42-5000/coco1000.json.gz",
+      "sha256": "366485ce9792750654c15d3f20c0890189447a3845f3e977723e6e7c7f1e71fa"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/x-dist-s42-10000/coco1000.json.gz",
+      "sha256": "4463b0956b687d78b7d32e1e1f52219013ebb6ebcaecc58f1106dae2cdf74000"
+    },
+    {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/x-dist-s42/coco1000.json.gz",
+      "sha256": "d61ff5def3a7e50a177e5068d31e39b68e9feec426ad05e1f89dfacfa06e848c"
+    }
+  ],
+  "scope": "diagnostic only; no checkpoint selection"
+}

@@ -1,0 +1,32 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-05T19:25:38.159870+00:00",
+  "audit_source_sha256": "2edefadbd2dd1a66717717cff0d2b68f4eaf7f0650e1eb0c361c9768e8a12d72",
+  "coco1000": {
+    "images": 1000,
+    "nll": [
+      4.514860595214992,
+      5.30753729182876,
+      5.138652448653365
+    ],
+    "self_distill_path": "two_pass"
+  },
+  "config_sha256": "449044130f3f801187cc0076559c4ed7a6d1820d6b07ce89e209de14a9f3cc92",
+  "files": [
+    {
+      "bytes": 355827,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/two-pass-n-selfdistill-own-5000-a01/coco1000.json",
+      "sha256": "c5105bf4c149e28e22214370ff98bfcc71d215ebf172f5908f139acbb44cc88d"
+    }
+  ],
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "two-pass",
+  "label": "post-hoc observation-only reference-path recovery",
+  "new_gpu_work": false,
+  "original_completion_preserved": true,
+  "original_completion_sha256": "92bbf97a09c29a67d3cffbc5817acd08d4e1cd26bd4b19c774ca9f3cd429212e",
+  "reference_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr94-metrics-a01/experiments/2026-10-24-route-selfdistill/results/x-dist-s42/coco1000.json.gz",
+  "reference_sha256": "d61ff5def3a7e50a177e5068d31e39b68e9feec426ad05e1f89dfacfa06e848c",
+  "status": "passed",
+  "step": 5000
+}

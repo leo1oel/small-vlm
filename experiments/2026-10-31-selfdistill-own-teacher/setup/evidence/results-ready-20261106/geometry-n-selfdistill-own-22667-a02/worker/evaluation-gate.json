@@ -1,0 +1,45 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-05T20:16:49.637205+00:00",
+  "centroid_train": 5000,
+  "centroid_val": 5000,
+  "files": [
+    {
+      "bytes": 1076,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/geometry-n-selfdistill-own-22667-a02/centroid_probe.json",
+      "sha256": "2c380df1e31f9caeba9f5cf2adc8073e1958aae9654b9dc273bde9224df03c2e"
+    },
+    {
+      "bytes": 1070,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/geometry-n-selfdistill-own-22667-a02/checkpoint-sha256.txt",
+      "sha256": "9296c0ebdc22143c824b4671ae4c7a21ed1a3d50deedc2308db1af0d3b4b02b5"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/geometry-n-selfdistill-own-22667-a02/env-freeze-469620c41761247d.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/geometry-n-selfdistill-own-22667-a02/env-torch-469620c41761247d.txt",
+      "sha256": "fee581d71734332fea6c03778ff5209783e790d5458d9969ff63b14e77075252"
+    },
+    {
+      "bytes": 61368,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/geometry-n-selfdistill-own-22667-a02/geometry.json",
+      "sha256": "3f6b06099b97ecf248c20482aa08c9e49cfb82a352e199885a14ce1716c38170"
+    },
+    {
+      "bytes": 13,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/score-tail-a02/geometry-n-selfdistill-own-22667-a02/timings-geometry.tsv",
+      "sha256": "fed42173d349286d260f454b0eee661d2d68938f44f627f4938acd47a5b7bc79"
+    }
+  ],
+  "geometry_pairs": 1000,
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "geometry",
+  "missing_only": true,
+  "prefix_gate_sha256": "283498c9707cdb0ea5f0833e6df3d1045592c91eda2ffa41f1d8f73001530a23",
+  "status": "passed",
+  "step": 22667
+}

@@ -1,0 +1,40 @@
+{
+  "arm": "n-selfdistill-own",
+  "at": "2026-11-05T19:28:25.895139+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 2542.432666159002,
+  "error_class": "FileNotFoundError",
+  "exit_code": 2,
+  "frames": [
+    {
+      "file": "closeout_worker.py",
+      "function": "<module>",
+      "line": 88
+    },
+    {
+      "file": "closeout_ops.py",
+      "function": "evaluation_gate",
+      "line": 72
+    },
+    {
+      "file": "closeout_ops.py",
+      "function": "score_gate",
+      "line": 67
+    },
+    {
+      "file": "pathlib.py",
+      "function": "read_bytes",
+      "line": 1051
+    },
+    {
+      "file": "pathlib.py",
+      "function": "open",
+      "line": 1045
+    }
+  ],
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "milestone",
+  "phase": "milestone",
+  "status": "failed",
+  "step": 10000
+}
