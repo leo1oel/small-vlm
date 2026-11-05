@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-05T20:24:42.639736+00:00",
+  "status": "passed",
+  "cpu_fixtures": 15,
+  "api_calls": 0,
+  "secret_reads": 0,
+  "native_calls": 0,
+  "shell_syntax": "passed",
+  "actual_schema_fixture_sha256": "8e3fe8c377be4adf2ef5bf1a537f6b5c17e0f20062c3d99327e586cf921176d5",
+  "test_source_sha256": "a2a4636e311dd3fa291add77cfc69843e56016bc20cb613195f866f29a9a2401",
+  "schema_test_path_normalization": "Linux checkpoint path adapted to host temporary path only; actual schema and values retained"
+}

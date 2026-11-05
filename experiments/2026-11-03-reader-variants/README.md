@@ -38,25 +38,35 @@ jobs:
   - {"id": "8557ceaf1886e137", "arm": "n-reader-sep", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
   - {"id": "8b0e4e2fd6ab6098", "arm": "n-reader-text-kv", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
   - {"id": "f74680a64e114b7d", "arm": "n-reader-sep", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
-  - {"id": "361f9eefedf20f59", "arm": "n-reader-text-kv", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "361f9eefedf20f59", "arm": "n-reader-text-kv", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
   - {"id": "5d232aa8eeceb561", "arm": "n-reader-sep", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
   - {"id": "c639d3aa76464083", "arm": "n-reader-text-kv", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "567c7b60e9391215", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
-  - {"id": "8228b290d0f3827c", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
-  - {"id": "18d293cc2280a19d", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
-  - {"id": "cebca490feac6ec5", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
-  - {"id": "c43c91e3dd84682c", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
-  - {"id": "c908c03af3610edd", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
-  - {"id": "6eccd7d59d2d6af3", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
-  - {"id": "30dc1c002718b1d4", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
+  - {"id": "567c7b60e9391215", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 1000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
+  - {"id": "8228b290d0f3827c", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 10000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
+  - {"id": "18d293cc2280a19d", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 2500, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
+  - {"id": "cebca490feac6ec5", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 5000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
+  - {"id": "c43c91e3dd84682c", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 1000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
+  - {"id": "c908c03af3610edd", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 10000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
+  - {"id": "6eccd7d59d2d6af3", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 2500, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
+  - {"id": "30dc1c002718b1d4", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 5000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
   - {"id": "63c99352b981785e", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
   - {"id": "d565195e61e7818c", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
-  - {"id": "9fa62e4d4d9c8715", "arm": "n-reader-sep", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
-  - {"id": "574f6fe61c8d8ac4", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
-  - {"id": "5b6c383399022868", "arm": "n-reader-text-kv", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
-  - {"id": "4ca65cffd7734081", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "9fa62e4d4d9c8715", "arm": "n-reader-sep", "kind": "eval", "part": "likelihood", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
+  - {"id": "574f6fe61c8d8ac4", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "unsupported-source-separated-geometry", "result_gate": "NOT_PASSED"}
+  - {"id": "5b6c383399022868", "arm": "n-reader-text-kv", "kind": "eval", "part": "likelihood", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
+  - {"id": "4ca65cffd7734081", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "unsupported-source-separated-geometry", "result_gate": "NOT_PASSED"}
   - {"id": "a19badb5e67bbbd4", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
   - {"id": "ac09b3d2ba515067", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
+  - {"id": "d17cee8ccbc56033", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 1000, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "391cb434c78600a0", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 2500, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "8ddcdcec6d29a48b", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 5000, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "16fdc8bd69685ca5", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 10000, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "495a77280e27708e", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 1000, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "2294ecdbe6ce8e39", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 2500, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "ab813ad275700824", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 5000, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "f965e7e654052913", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 10000, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "ec4b77c3c0c231c5", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 22667, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "e385b67e7f9e457f", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 22667, "state": "SUBMITTED", "attempt": "centroid-a04"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -66,9 +76,9 @@ result: # one line, filled at the results stage
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
   answer: "SEP and TKV improve NLL over N-dist by 0.05219 and 0.04784, respectively, with significant shuffled-gap increases; these are secondary-lever readouts while four reruns continue."
-  meaning: "Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed."
-  needs_decision:
-  progress: "Four reruns passed post-warmup gradient checks and continue. SEP/TKV final COCO/ReCap and captions passed; their judges failed before results and complete-input CPU recoveries are submitted. Other closeout components remain pending."
+  meaning: "Primary secondary-lever readouts remain provisional. Core geometry is blocked; independent centroid, judging and full return gates remain required. All six arms must finish before family selection."
+  needs_decision: "Approve a compatible core geometry capture for source-separated SEP/TKV: the approved ReaderCapture explicitly rejects their checkpoint configuration. No guard bypass or substitute measurement is authorized; centroid, likelihood, judging and returns proceed independently."
+  progress: "SEP/TKV final likelihood and all eight milestone COCO/ReCap prefixes passed. Unsupported geometry workers stopped with originals preserved; ten independent centroid jobs submitted. Four post-warmup-safe reruns, CPU judging and checkpoint returns continue."
   eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -363,9 +373,19 @@ SEP and TKV improve NLL over N-dist by 0.05219 and 0.04784, respectively, with s
 | `n-reader-sep` | 4.81054 | -0.05219 vs n-dist | [-0.07004, -0.03481] |
 | `n-reader-text-kv` | 4.81490 | -0.04784 vs n-dist | [-0.06511, -0.03059] |
 
-[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
+[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Likelihood passed; source-separated geometry requires an approved compatible capture. Independent centroid, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
 
 The four owner-authorized fresh arms are still training; no across-family choice is made before their results.
+
+
+Additional accepted measurements (partial closeout; no arm selection):
+
+| Arm | POPE all AUROC LLR (95% CI) | SugarCrepe accuracy (95% CI) | ImageNet-100 zero-shot top-1 (95% CI) |
+| --- | --- | --- | --- |
+| `n-reader-sep` | 0.6970 [0.6841, 0.7095] | 0.7793 [0.7699, 0.7886] | 0.2350 [0.2090, 0.2610] |
+| `n-reader-text-kv` | 0.6678 [0.6543, 0.6810] | 0.7762 [0.7666, 0.7854] | 0.2340 [0.2080, 0.2600] |
+
+[Paired primary and milestone analysis](results/analysis-partial.json); complete accepted per-layer / per-item outputs are in the corresponding result directories. Likelihood confidence intervals follow the approved summarizer; centroid and geometry entries above are point estimates. Missing measurements are not imputed.
 
 ## Log
 
@@ -596,3 +616,26 @@ The [fresh CPU-only package](setup/merlin-judge-input-a02/README.md) stages all 
 | `n-reader-text-kv` | `ac09b3d2ba515067` | `d565195e61e7818c` |
 
 All completion, error-free verdict coverage and Azure readback gates remain required before closeout. The published primary results and outstanding scientific decisions are unchanged.
+
+### 2026-11-06: core evaluation blockers and independent closeout
+
+<!-- seed-eval-core-blockers-20261106 -->
+
+The approved `ReaderCapture` in `devtools/reader_handoff_audit.py:48` raises `ValueError` when `source_conditional_separate_sources=true`: mixed-base decomposition does not apply to source-separated text attention. Both final workers exposed this exact class/frame in public sanitized receipts. All ten SEP/TKV checkpoint configs have the flag; the eight milestone failures at the same geometry stage are inferred from this verified code/config identity, not from private logs. [Diagnosis and isolated exact-guard CPU fixture](setup/evidence/eval-core-blockers-20261106/reader-geometry-compatibility-diagnosis.json).
+
+The ten affected workers were terminated with their own STOP controls after preserving outputs. Terminal wrapper receipts report failure/STOP, not a successful geometry measurement; no native allocation-release claim is made. [Terminal/error/STOP evidence](setup/evidence/eval-core-blockers-20261106/). No training was stopped. A [labelled CPU prefix audit](setup/milestone-prefix-audit-a01/README.md) accepts only the completed COCO-1000 and ReCap-256 at 1k/2.5k/5k/10k. Both final likelihood suites also passed independently (POPE 9000, SugarCrepe 7511, ImageNet 1000).
+
+The ten independent prescribed nearest-centroid tasks (5000 training and 5000 validation images, eight workers, unchanged checkpoint/code/data/seed) are now separate one-shot jobs. [Fresh package](setup/merlin-centroid-a04/README.md), [15 CPU fixture checks](setup/merlin-centroid-a04/local-validation.json), [deployment](setup/merlin-centroid-a04/deployment.json), [native receipts](setup/merlin-centroid-a04/evidence/submissions.json). The unsubmitted a03 package was held when a prelaunch fixture caught an output-reader schema mismatch; a04 corrects only the reader to the existing descriptive `classes` string. No a03 native job or scientific change. Existing COCO/ReCap scoring is not repeated. Core geometry remains held for an approved compatible implementation.
+
+| Arm | Checkpoint | Centroid job |
+| --- | ---: | --- |
+| `n-reader-sep` | 1000 | `d17cee8ccbc56033` |
+| `n-reader-sep` | 2500 | `391cb434c78600a0` |
+| `n-reader-sep` | 5000 | `8ddcdcec6d29a48b` |
+| `n-reader-sep` | 10000 | `16fdc8bd69685ca5` |
+| `n-reader-text-kv` | 1000 | `495a77280e27708e` |
+| `n-reader-text-kv` | 2500 | `2294ecdbe6ce8e39` |
+| `n-reader-text-kv` | 5000 | `ab813ad275700824` |
+| `n-reader-text-kv` | 10000 | `f965e7e654052913` |
+| `n-reader-sep` | 22667 | `ec4b77c3c0c231c5` |
+| `n-reader-text-kv` | 22667 | `e385b67e7f9e457f` |
