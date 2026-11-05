@@ -1,0 +1,118 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/n-selfdistill-own/0.6b/s42/cosine/checkpoint-10000",
+  "completion_sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517",
+  "files": [
+    {
+      "bytes": 4168,
+      "identity": [
+        5348026363520736,
+        4168,
+        1793823192170126000,
+        1793823192170126000,
+        33152
+      ],
+      "name": "chat_template.jinja"
+    },
+    {
+      "bytes": 39,
+      "identity": [
+        5348026363520937,
+        39,
+        1793823202641404000,
+        1793823202663665822,
+        33152
+      ],
+      "name": "checkpoint_complete.json",
+      "sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517"
+    },
+    {
+      "bytes": 17228,
+      "identity": [
+        5348026363520548,
+        17228,
+        1793823181766980000,
+        1793823181766980000,
+        33152
+      ],
+      "name": "config.json"
+    },
+    {
+      "bytes": 214,
+      "identity": [
+        5348026363520552,
+        214,
+        1793823181810380000,
+        1793823181810380000,
+        33152
+      ],
+      "name": "generation_config.json"
+    },
+    {
+      "bytes": 3100715080,
+      "identity": [
+        5348026363520575,
+        3100715080,
+        1793823191025095000,
+        1793823191025095000,
+        33152
+      ],
+      "name": "model.safetensors"
+    },
+    {
+      "bytes": 341,
+      "identity": [
+        5348026363520743,
+        341,
+        1793823192499558000,
+        1793823192499558000,
+        33152
+      ],
+      "name": "preprocessor_config.json"
+    },
+    {
+      "bytes": 437,
+      "identity": [
+        5348026363520741,
+        437,
+        1793823192454780000,
+        1793823192454780000,
+        33152
+      ],
+      "name": "processor_config.json"
+    },
+    {
+      "bytes": 11422650,
+      "identity": [
+        5348026363520739,
+        11422650,
+        1793823192403501000,
+        1793823192403501000,
+        33152
+      ],
+      "name": "tokenizer.json"
+    },
+    {
+      "bytes": 754,
+      "identity": [
+        5348026363520737,
+        754,
+        1793823192198403000,
+        1793823192198403000,
+        33152
+      ],
+      "name": "tokenizer_config.json"
+    },
+    {
+      "bytes": 7493887,
+      "identity": [
+        5348026363520933,
+        7493887,
+        1793823202476481000,
+        1793823202476481000,
+        33152
+      ],
+      "name": "trainer_state.json"
+    }
+  ],
+  "step": 10000
+}

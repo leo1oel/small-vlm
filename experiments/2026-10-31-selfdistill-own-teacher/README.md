@@ -25,6 +25,18 @@ gpu_budget: 1 job x 4 GPUs x about 6.6 h, about 26.5 GPU-h for training (one see
 jobs:
   - {"id": "de130c2b8fffb2e8", "arm": "n-selfdistill-own", "kind": "eval", "state": "COMPLETED"}
   - {"id": "982171257eeed557", "arm": "n-selfdistill-own", "kind": "train", "state": "COMPLETED"}
+  - {"id": "ea20c20c09d34c70", "arm": "n-selfdistill-own", "kind": "eval", "part": "scores", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "64d8c88ea386c31c", "arm": "n-selfdistill-own", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "ab291082cb9cc382", "arm": "n-selfdistill-own", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "19f6134e30878840", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 1000, "state": "SUBMITTED"}
+  - {"id": "85df36eed50e786d", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 10000, "state": "SUBMITTED"}
+  - {"id": "395ca0bbc4e8c6be", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "388f58128a8b2f67", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 2500, "state": "SUBMITTED"}
+  - {"id": "9184ec9af77b1ee7", "arm": "n-selfdistill-own", "kind": "eval", "part": "two-pass", "step": 5000, "state": "SUBMITTED"}
+  - {"id": "9d65034e60ce2fe7", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 1000, "state": "SUBMITTED"}
+  - {"id": "13a94147a102f317", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 10000, "state": "SUBMITTED"}
+  - {"id": "a2ca306818ae0e0d", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 2500, "state": "SUBMITTED"}
+  - {"id": "1423e341695a126b", "arm": "n-selfdistill-own", "kind": "eval", "part": "milestone", "step": 5000, "state": "SUBMITTED"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -33,11 +45,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Does a native model's single pass get better when the copy of itself it distills from reads the image on its own norms and through a small connector, instead of on exactly the same weights?
-  answer: "Formal training: 1 completed the full 22,667 steps; 0 stopped under the prescribed gradient rules. No final held-out comparison yet."
-  meaning: "The full training horizon and all required checkpoint markers are verified. Held-out evaluation, checkpoint return and scientific acceptance remain pending."
+  answer: "The original run completed all 22,667 steps; prescribed held-out evaluation and checkpoint delivery are now submitted. No final comparison yet."
+  meaning: "Training, evaluation submission and verified scientific results are distinct. All original outputs remain retained; final metrics and Azure return verification are pending."
   needs_decision:
-  progress: "The formal job completed all 22,667 steps. No formal training is currently active."
-  eta: "Training is terminal; final evaluation and checkpoint return remain pending."
+  progress: "12 independent evaluation/probe/CPU-return jobs submitted. Three-pass CPU judging will be released per arm after its own full-caption gate."
+  eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   setup:
     Arms: self-distilled native whose two-pass teacher has its own norm gains and image-row connector (2.2M extra parameters, training only); compared with SMA-58's native baseline, separate-tower baseline and shared-weight self-distilled native on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior
@@ -334,3 +346,29 @@ The formal worker is terminal. Its executable head remains `e044761943e8bc92b081
 The completed arm has 22,667 sequential finite public metric rows, a passed training-verification receipt, final trainer-state SHA agreement, and verified checkpoint-completion markers at 1k, 2.5k, 5k, 10k and 22,667 (world 4). Final weights and all outputs are retained. These checks establish technical training completion, not the held-out result.
 
 The canonical formal evaluation/probe directories contain no JSON results in the current inventory. Final evaluation and required checkpoint return remain outstanding. The experiment remains `running` for this unfinished work and is not marked results-ready or scientifically accepted.
+
+### 2026-11-06: owner-authorized closeout and recovery
+
+<!-- seed-closeout-launch-20261106-pr89 -->
+
+The owner directly requested completion of all prescribed held-out evaluations, probes and checkpoint returns for the five completed arms across SMA-59/60/61. No extra seeds or arms are added. The executable code and the spec's scientific `commit` are unchanged. [Frozen native closeout adapter and source pins](setup/merlin-closeout-a01/README.md); [SHA-verified deployment](setup/merlin-closeout-a01/deployment.json); [one-shot native submissions](setup/merlin-closeout-a01/evidence/submissions.json).
+
+
+Final Tier A is split into the original `scores` and `captions` parts; each milestone uses the original full COCO-1000/ReCap-256/centroid measurements and 256-pair geometry. Tier-A item parallelism uses the approved implementation with eight workers on one H100. All caption decoding remains greedy/MATH with a 2048-token cap. CPU return jobs verify every required 1k/2.5k/5k/10k/final checkpoint without optimizer, including full SHA readback from Azure. CPU judge configs remain unsubmitted until their own 300-caption gate passes, then run the original three independent judge passes.
+
+| Part | Arm | Step | Native job |
+| --- | --- | ---: | --- |
+| scores | n-selfdistill-own | 22667 | `ea20c20c09d34c70` |
+| captions | n-selfdistill-own | 22667 | `64d8c88ea386c31c` |
+| return | n-selfdistill-own | 22667 | `ab291082cb9cc382` |
+| two-pass | n-selfdistill-own | 1000 | `19f6134e30878840` |
+| two-pass | n-selfdistill-own | 10000 | `85df36eed50e786d` |
+| two-pass | n-selfdistill-own | 22667 | `395ca0bbc4e8c6be` |
+| two-pass | n-selfdistill-own | 2500 | `388f58128a8b2f67` |
+| two-pass | n-selfdistill-own | 5000 | `9184ec9af77b1ee7` |
+| milestone | n-selfdistill-own | 1000 | `9d65034e60ce2fe7` |
+| milestone | n-selfdistill-own | 10000 | `13a94147a102f317` |
+| milestone | n-selfdistill-own | 2500 | `a2ca306818ae0e0d` |
+| milestone | n-selfdistill-own | 5000 | `1423e341695a126b` |
+
+Checkpoints were inventoried read-only; their complete byte/SHA verification occurs on each actual worker before use. Runtime/model caches retain the existing lock, bounded readers, atomic publication and strict identity reuse. No GPU job copies the training corpus. Private logs remain unread; no old terminal job is polled or relaunched and no recurring monitor was installed. All results and original checkpoints remain retained pending captain confirmation.

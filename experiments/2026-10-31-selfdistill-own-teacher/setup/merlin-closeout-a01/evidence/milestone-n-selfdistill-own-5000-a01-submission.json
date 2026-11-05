@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-05T18:44:04.756058+00:00",
+  "job_id": "1423e341695a126b",
+  "cli_exit_code": 0,
+  "config_sha256": "e4433382c0a2cd53989e89da91575f850e9228c1b7970f18b4771d3b86c914e8",
+  "manifest_sha256": "8e1467359fef733f2e062576897eb099b3d225d640ed0d8ea792900f9a020112",
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "milestone",
+  "arm": "n-selfdistill-own",
+  "step": 5000,
+  "gpus": 1,
+  "cpus": 8,
+  "caption_bindings": null
+}

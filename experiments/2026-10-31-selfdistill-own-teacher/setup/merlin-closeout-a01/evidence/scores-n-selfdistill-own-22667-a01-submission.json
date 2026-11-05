@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-05T18:41:37.508608+00:00",
+  "job_id": "ea20c20c09d34c70",
+  "cli_exit_code": 0,
+  "config_sha256": "bded75de5e00382458e03047e8cd7ae3c6d517d382cc6b153d310ceaeac1c038",
+  "manifest_sha256": "fb2bd4e7eee2d2751f40f2bb6a7637754ac932ea9357717ef204172de4dc52ce",
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "scores",
+  "arm": "n-selfdistill-own",
+  "step": 22667,
+  "gpus": 1,
+  "cpus": 8,
+  "caption_bindings": null
+}

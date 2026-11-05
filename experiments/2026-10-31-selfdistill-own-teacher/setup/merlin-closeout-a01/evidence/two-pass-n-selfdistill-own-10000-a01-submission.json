@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-05T18:43:13.993862+00:00",
+  "job_id": "85df36eed50e786d",
+  "cli_exit_code": 0,
+  "config_sha256": "4a6968c978f25661d2c126230b6eebb53a91c2e284a98878ac19c3550e2be096",
+  "manifest_sha256": "95bca6cdcc7cfd7e4b0999fe4db9be4e3b0fbeddd74c77935ddd58aa17568ea7",
+  "head": "e044761943e8bc92b081e09553004f950028c10f",
+  "kind": "two-pass",
+  "arm": "n-selfdistill-own",
+  "step": 10000,
+  "gpus": 1,
+  "cpus": 8,
+  "caption_bindings": null
+}

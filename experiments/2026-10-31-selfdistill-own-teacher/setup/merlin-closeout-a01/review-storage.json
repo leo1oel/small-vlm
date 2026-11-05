@@ -1,0 +1,302 @@
+[
+  {
+    "remote_name": "README.md",
+    "stored": "README.md",
+    "bytes": 1461,
+    "sha256": "c2f7bdb46db9bde9a8238fe3adc9ed67edd3579f7558fe7fa7054c0a2e31da3f"
+  },
+  {
+    "remote_name": "all-inputs.json",
+    "stored": "all-inputs.json.gz",
+    "bytes": 5609421,
+    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+  },
+  {
+    "remote_name": "cache_stage.py",
+    "stored": "cache_stage.py",
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+  },
+  {
+    "remote_name": "checkpoint_stage.py",
+    "stored": "checkpoint_stage.py",
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+  },
+  {
+    "remote_name": "checkpoints/n-selfdistill-own-1000.json",
+    "stored": "checkpoints/n-selfdistill-own-1000.json",
+    "bytes": 2500,
+    "sha256": "13f3062d5e7b25e4d0c1addbe381b0d28acccf48e74d9273f1c7d0687cef5ef4"
+  },
+  {
+    "remote_name": "checkpoints/n-selfdistill-own-10000.json",
+    "stored": "checkpoints/n-selfdistill-own-10000.json",
+    "bytes": 2504,
+    "sha256": "9dbc2586f1e6760cbb2d92e469aab155b5ff30c497fad2b1e75432ae9b2b4a28"
+  },
+  {
+    "remote_name": "checkpoints/n-selfdistill-own-22667.json",
+    "stored": "checkpoints/n-selfdistill-own-22667.json",
+    "bytes": 2506,
+    "sha256": "1e3f3ad3acdbe1c7ae1608a8eea56ca659012cc17b79bacf9bf5c44efd92b870"
+  },
+  {
+    "remote_name": "checkpoints/n-selfdistill-own-2500.json",
+    "stored": "checkpoints/n-selfdistill-own-2500.json",
+    "bytes": 2502,
+    "sha256": "524c809aae790547e68c031262d55149f53e6400d54270adb15dda83785b445e"
+  },
+  {
+    "remote_name": "checkpoints/n-selfdistill-own-5000.json",
+    "stored": "checkpoints/n-selfdistill-own-5000.json",
+    "bytes": 2502,
+    "sha256": "f4272792a55ad5c161accc4b3f7279cdbde118e6a4f51ac80feefa4994207e1b"
+  },
+  {
+    "remote_name": "closeout_ops.py",
+    "stored": "closeout_ops.py",
+    "bytes": 6954,
+    "sha256": "60ba576117a4512061ea376fbd7f31e8f2b8436d76ef791592c81f07b0638cd8"
+  },
+  {
+    "remote_name": "closeout_submit.py",
+    "stored": "closeout_submit.py",
+    "bytes": 2184,
+    "sha256": "9fa546cd7c934395192190b31219f3c949436d3d2d6c2f8b9927643a73015847"
+  },
+  {
+    "remote_name": "closeout_worker.py",
+    "stored": "closeout_worker.py",
+    "bytes": 8666,
+    "sha256": "1e3cc8f2a3b7f8c9af1bcc0dc26366d2d9950cb1266fbd2bf365ee27acf6187a"
+  },
+  {
+    "remote_name": "hardware.py",
+    "stored": "hardware.py",
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+  },
+  {
+    "remote_name": "input_cache.py",
+    "stored": "input_cache.py",
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+  },
+  {
+    "remote_name": "judge_check.py",
+    "stored": "judge_check.py",
+    "bytes": 1860,
+    "sha256": "5784543802f914d71d8516281ddcf02f7fa1c8bc0a19161eaf5a6e7aa4563fcc"
+  },
+  {
+    "remote_name": "models-eval-inputs.json",
+    "stored": "models-eval-inputs.json.gz",
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+  },
+  {
+    "remote_name": "probe_anchor.py",
+    "stored": "probe_anchor.py",
+    "bytes": 602,
+    "sha256": "f48d3db50b1e58b305f9f88f10b8098f163f8a779f877ef4d95be18ebfaa49c1"
+  },
+  {
+    "remote_name": "ranged_copy.py",
+    "stored": "ranged_copy.py",
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  },
+  {
+    "remote_name": "return_child.py",
+    "stored": "return_child.py",
+    "bytes": 3085,
+    "sha256": "c1ddf9a5502ec9b09e9a38c33102f8530ed32bcdb7c7e7fb29d3d59a185f9314"
+  },
+  {
+    "remote_name": "runtime_stage.py",
+    "stored": "runtime_stage.py",
+    "bytes": 11379,
+    "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+  },
+  {
+    "remote_name": "shared_cache.py",
+    "stored": "shared_cache.py",
+    "bytes": 6262,
+    "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+  },
+  {
+    "remote_name": "test_checkpoint_stage.py",
+    "stored": "test_checkpoint_stage.py",
+    "bytes": 3111,
+    "sha256": "5065854620c6e062aa2867db1d26c4622a715f05995c294c1b8116e71f4f449f"
+  },
+  {
+    "remote_name": "test_closeout.py",
+    "stored": "test_closeout.py",
+    "bytes": 1290,
+    "sha256": "e842b331e8b2cdf3e4a7173c3c5ad5359e17215d01cd623f684ba65f2d3c5084"
+  },
+  {
+    "remote_name": "source-pins.json",
+    "stored": "source-pins.json",
+    "bytes": 2187,
+    "sha256": "446b76974df1a7e389ecd2aeeced3fc92431b7b256be9a4b1d501768ea5b8338"
+  },
+  {
+    "remote_name": "configs/milestone-n-selfdistill-own-2500-a01.json",
+    "stored": "configs/milestone-n-selfdistill-own-2500-a01.json",
+    "bytes": 5908,
+    "sha256": "06da437105d0f6f82d332b077b178f8508b574cfa697b32f5115829b00529005"
+  },
+  {
+    "remote_name": "configs/judge-n-selfdistill-own-22667-a01.json",
+    "stored": "configs/judge-n-selfdistill-own-22667-a01.json",
+    "bytes": 6484,
+    "sha256": "bba16c5062098dcd2dd4bdd1132834f0041d99f670fab5f43ac74c70c5085a80"
+  },
+  {
+    "remote_name": "configs/two-pass-n-selfdistill-own-2500-a01.json",
+    "stored": "configs/two-pass-n-selfdistill-own-2500-a01.json",
+    "bytes": 5904,
+    "sha256": "8d1064ae4566ea2f0e3d9b9b3826614faf15f935f86270e1221385a6b4b72676"
+  },
+  {
+    "remote_name": "configs/return-n-selfdistill-own-22667-a01.json",
+    "stored": "configs/return-n-selfdistill-own-22667-a01.json",
+    "bytes": 6091,
+    "sha256": "5e93418263f7db74bde7a318707cde8130c602a12a19ed540ab33efae409dbde"
+  },
+  {
+    "remote_name": "configs/two-pass-n-selfdistill-own-22667-a01.json",
+    "stored": "configs/two-pass-n-selfdistill-own-22667-a01.json",
+    "bytes": 5908,
+    "sha256": "10044c421db1251c0c95c4c7da8ccc4c20586ad5d17412635ef5c7c8e6cd4f72"
+  },
+  {
+    "remote_name": "configs/scores-n-selfdistill-own-22667-a01.json",
+    "stored": "configs/scores-n-selfdistill-own-22667-a01.json",
+    "bytes": 5903,
+    "sha256": "bded75de5e00382458e03047e8cd7ae3c6d517d382cc6b153d310ceaeac1c038"
+  },
+  {
+    "remote_name": "configs/milestone-n-selfdistill-own-1000-a01.json",
+    "stored": "configs/milestone-n-selfdistill-own-1000-a01.json",
+    "bytes": 5908,
+    "sha256": "45d447b2a9ee77812ef79255701dc8f748cd513a22a26b4aa59c86ceee815fdd"
+  },
+  {
+    "remote_name": "configs/two-pass-n-selfdistill-own-1000-a01.json",
+    "stored": "configs/two-pass-n-selfdistill-own-1000-a01.json",
+    "bytes": 5904,
+    "sha256": "78ac5e5b3da430bc34aaf49029a6b9002c40919025bf4fe6fea0294342b06424"
+  },
+  {
+    "remote_name": "configs/captions-n-selfdistill-own-22667-a01.json",
+    "stored": "configs/captions-n-selfdistill-own-22667-a01.json",
+    "bytes": 5909,
+    "sha256": "8715b013f3f070d6f92ecc77b6782cfeafcfc7688e1501b4f44b35ca086bb9e1"
+  },
+  {
+    "remote_name": "configs/milestone-n-selfdistill-own-10000-a01.json",
+    "stored": "configs/milestone-n-selfdistill-own-10000-a01.json",
+    "bytes": 5912,
+    "sha256": "a0bcc9ceb00f23f9fe9fe2e65d43e886c2db19ee548b95d2e11d101f63133f5a"
+  },
+  {
+    "remote_name": "configs/milestone-n-selfdistill-own-5000-a01.json",
+    "stored": "configs/milestone-n-selfdistill-own-5000-a01.json",
+    "bytes": 5908,
+    "sha256": "e4433382c0a2cd53989e89da91575f850e9228c1b7970f18b4771d3b86c914e8"
+  },
+  {
+    "remote_name": "configs/two-pass-n-selfdistill-own-10000-a01.json",
+    "stored": "configs/two-pass-n-selfdistill-own-10000-a01.json",
+    "bytes": 5908,
+    "sha256": "4a6968c978f25661d2c126230b6eebb53a91c2e284a98878ac19c3550e2be096"
+  },
+  {
+    "remote_name": "configs/two-pass-n-selfdistill-own-5000-a01.json",
+    "stored": "configs/two-pass-n-selfdistill-own-5000-a01.json",
+    "bytes": 5904,
+    "sha256": "449044130f3f801187cc0076559c4ed7a6d1820d6b07ce89e209de14a9f3cc92"
+  },
+  {
+    "remote_name": "manifests/return-n-selfdistill-own-22667-a01.yaml",
+    "stored": "manifests/return-n-selfdistill-own-22667-a01.yaml",
+    "bytes": 2182,
+    "sha256": "cda1842a7f07c20bf79a50801d5f315cbe36e2bc8cb614306c07ed7861193346"
+  },
+  {
+    "remote_name": "manifests/judge-n-selfdistill-own-22667-a01.yaml",
+    "stored": "manifests/judge-n-selfdistill-own-22667-a01.yaml",
+    "bytes": 2179,
+    "sha256": "b16ec206056a63b03b1707a3c78a1753efccfc8548b431f2dd4dee133553ac75"
+  },
+  {
+    "remote_name": "manifests/milestone-n-selfdistill-own-2500-a01.yaml",
+    "stored": "manifests/milestone-n-selfdistill-own-2500-a01.yaml",
+    "bytes": 2226,
+    "sha256": "939f72d82cb9f284ee12201a09e6447e3f3e5400faa416f9038b9e1831118fa3"
+  },
+  {
+    "remote_name": "manifests/two-pass-n-selfdistill-own-2500-a01.yaml",
+    "stored": "manifests/two-pass-n-selfdistill-own-2500-a01.yaml",
+    "bytes": 2223,
+    "sha256": "b9a62babc8ccf4173ab0ce2173558e2e59f2e617a83901c99d9c0936c0f1dc9d"
+  },
+  {
+    "remote_name": "manifests/captions-n-selfdistill-own-22667-a01.yaml",
+    "stored": "manifests/captions-n-selfdistill-own-22667-a01.yaml",
+    "bytes": 2226,
+    "sha256": "2c54e164e40caf0baa30e8d949de01e2ea7c8be0d784b666b50c0ba6867d46f4"
+  },
+  {
+    "remote_name": "manifests/milestone-n-selfdistill-own-1000-a01.yaml",
+    "stored": "manifests/milestone-n-selfdistill-own-1000-a01.yaml",
+    "bytes": 2226,
+    "sha256": "69de8b9948afc0d575fe3f8f6ee771050ff9c56a40f91ac584641900da94205b"
+  },
+  {
+    "remote_name": "manifests/scores-n-selfdistill-own-22667-a01.yaml",
+    "stored": "manifests/scores-n-selfdistill-own-22667-a01.yaml",
+    "bytes": 2220,
+    "sha256": "fb2bd4e7eee2d2751f40f2bb6a7637754ac932ea9357717ef204172de4dc52ce"
+  },
+  {
+    "remote_name": "manifests/two-pass-n-selfdistill-own-22667-a01.yaml",
+    "stored": "manifests/two-pass-n-selfdistill-own-22667-a01.yaml",
+    "bytes": 2226,
+    "sha256": "973ce657223561722c8eb9f843fbeb1d7684e7b9be25729e9a54143464ea0736"
+  },
+  {
+    "remote_name": "manifests/two-pass-n-selfdistill-own-1000-a01.yaml",
+    "stored": "manifests/two-pass-n-selfdistill-own-1000-a01.yaml",
+    "bytes": 2223,
+    "sha256": "35a11f6b38c8d251d13010c06d7d8265b7d6ff8c917561afaedf57417f20a6e5"
+  },
+  {
+    "remote_name": "manifests/milestone-n-selfdistill-own-10000-a01.yaml",
+    "stored": "manifests/milestone-n-selfdistill-own-10000-a01.yaml",
+    "bytes": 2229,
+    "sha256": "73028f96e3ffa842f677b5ac4ec1b3931ee387daf37298a579dee9b933f11611"
+  },
+  {
+    "remote_name": "manifests/milestone-n-selfdistill-own-5000-a01.yaml",
+    "stored": "manifests/milestone-n-selfdistill-own-5000-a01.yaml",
+    "bytes": 2226,
+    "sha256": "8e1467359fef733f2e062576897eb099b3d225d640ed0d8ea792900f9a020112"
+  },
+  {
+    "remote_name": "manifests/two-pass-n-selfdistill-own-5000-a01.yaml",
+    "stored": "manifests/two-pass-n-selfdistill-own-5000-a01.yaml",
+    "bytes": 2223,
+    "sha256": "58c1de6e996701a9bd8037e6928e29364995092ea79986e782c641cc0c267d50"
+  },
+  {
+    "remote_name": "manifests/two-pass-n-selfdistill-own-10000-a01.yaml",
+    "stored": "manifests/two-pass-n-selfdistill-own-10000-a01.yaml",
+    "bytes": 2226,
+    "sha256": "95bca6cdcc7cfd7e4b0999fe4db9be4e3b0fbeddd74c77935ddd58aa17568ea7"
+  }
+]
