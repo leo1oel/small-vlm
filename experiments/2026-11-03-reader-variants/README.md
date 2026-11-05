@@ -29,12 +29,12 @@ jobs:
   - {"id": "461d30925190441b", "arm": "n-reader-sep", "kind": "eval", "state": "COMPLETED"}
   - {"id": "e3cafbbdb6f18037", "arm": "n-reader-text-kv", "kind": "eval", "state": "COMPLETED"}
   - {"id": "269e66f426693cb0", "arm": "n-reader", "kind": "eval", "state": "COMPLETED"}
-  - {"id": "8bb096510ee0aa11", "arm": "n-reader-avr", "kind": "train", "state": "PENDING"}
-  - {"id": "bc5e93dda2692446", "arm": "n-reader-gains", "kind": "train", "state": "RUNNING"}
-  - {"id": "da487f0a63c37587", "arm": "n-reader-kv-copy", "kind": "train", "state": "RUNNING"}
-  - {"id": "deb36f4db1a54e79", "arm": "n-reader-sep", "kind": "train", "state": "RUNNING"}
-  - {"id": "e677fba279057a25", "arm": "n-reader-text-kv", "kind": "train", "state": "PENDING"}
-  - {"id": "a8552d7ff15ab99f", "arm": "n-reader", "kind": "train", "state": "RUNNING"}
+  - {"id": "8bb096510ee0aa11", "arm": "n-reader-avr", "kind": "train", "state": "FAILED"}
+  - {"id": "bc5e93dda2692446", "arm": "n-reader-gains", "kind": "train", "state": "FAILED"}
+  - {"id": "da487f0a63c37587", "arm": "n-reader-kv-copy", "kind": "train", "state": "FAILED"}
+  - {"id": "deb36f4db1a54e79", "arm": "n-reader-sep", "kind": "train", "state": "COMPLETED"}
+  - {"id": "e677fba279057a25", "arm": "n-reader-text-kv", "kind": "train", "state": "COMPLETED"}
+  - {"id": "a8552d7ff15ab99f", "arm": "n-reader", "kind": "train", "state": "FAILED"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -43,11 +43,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "6/6 arms passed the owner-approved recovery gates and have native formal submissions; no formal result yet."
-  meaning: "The labelled post-hoc training audit and newly completed prescribed evaluations satisfy the release gates. Scientific conclusions await full training and evaluation."
-  needs_decision:
-  progress: "6/6 formal arms submitted on 4 H100 each, seed 42, after their own gates. TQDM_DISABLE=1 and the approved full-precision hook/reader are enabled; smoke training was not repeated."
-  eta: "Pending actual formal-worker throughput; submission is not evidence of optimizer progress."
+  answer: "Formal training: 2 completed the full 22,667 steps; 4 stopped under the prescribed gradient rules. No final held-out comparison yet."
+  meaning: "Technical training completion is verified for the completed arms; held-out evaluation, checkpoint return and scientific acceptance remain pending. Stopped arms require an owner decision."
+  needs_decision: "Keep n-reader, n-reader-avr, n-reader-gains, n-reader-kv-copy held after the prescribed gradient guards. Should these arms be dropped, resumed or fixed? Recommend reviewing the bound public values before any recovery or threshold change."
+  progress: "All 6 formal jobs are terminal: 2 completed, 4 held after gradient guards. No formal training is currently active."
+  eta: "Training is terminal; final evaluation and checkpoint return remain pending."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -334,7 +334,7 @@ The reader carried forward is the candidate with the lowest NLL; when the next c
 
 ## Results
 
-Not yet run.
+Formal training is terminal: **2 completed** at step 22,667 and **4 stopped** by the prescribed gradient guards. [Verified public outcomes](setup/evidence/formal-outcomes-20261105/summary.json). Final Tier-A scores, required probes/two-pass scores and Azure checkpoint-return verification are pending; no scientific performance conclusion is claimed.
 
 ## Log
 
@@ -461,3 +461,33 @@ The owner-approved labelled checkpoint-4 audit is accepted together with the com
 | n-reader | `a8552d7ff15ab99f` | 2026-11-04T17:14:56.668992+00:00 | [Release gate](setup/merlin-recovery-a02/gates/n-reader-r02.json), [evaluation completion](setup/evidence/recovery-a02/n-reader/worker/completion.json) |
 
 [Formal native/config receipts](setup/merlin-recovery-a02/evidence/formal-submissions.json). Each arm was submitted only after its own gate passed, without waiting for unrelated arms. Submission does not establish training progress or scientific acceptance. The worker preserves the finite/gradient/router guards and stops the affected arm on a violation; no extra arm, seed or smoke-training replay is included.
+
+### 2026-11-05: formal training completion and prescribed gradient stops
+
+<!-- seed-formal-outcome-20261105-pr93 -->
+
+All 6 formal workers are terminal. Their executable head remains `bd1aefa3609435708d065dc467f148833095b523`; arms, seed 42, settings and thresholds were not changed. [Full public receipts, metric streams and independent audits](setup/evidence/formal-outcomes-20261105/summary.json) were transferred with complete byte and SHA256 checks. Private logs were not opened; terminal jobs were removed from native polling. Worker completion does not independently prove the platform allocation-release time.
+
+| Arm | Native job | Outcome / gate step | Worker terminal UTC |
+| --- | --- | --- | --- |
+| n-reader | `a8552d7ff15ab99f` | Stopped at 200 (reader-grad-spike) | 2026-11-04T17:34:10.333410+00:00 |
+| n-reader-avr | `8bb096510ee0aa11` | Stopped at 200 (reader-grad-spike) | 2026-11-04T17:34:19.071090+00:00 |
+| n-reader-gains | `bc5e93dda2692446` | Stopped at 200 (reader-grad-spike) | 2026-11-04T17:29:32.068804+00:00 |
+| n-reader-kv-copy | `da487f0a63c37587` | Stopped at 200 (reader-grad-spike) | 2026-11-04T17:30:03.454550+00:00 |
+| n-reader-sep | `deb36f4db1a54e79` | Completed 22,667 | 2026-11-04T22:00:24.316380+00:00 |
+| n-reader-text-kv | `e677fba279057a25` | Completed 22,667 | 2026-11-04T23:07:23.419640+00:00 |
+
+Each of the 2 completed arms has 22,667 sequential finite public metric rows, a passed training-verification receipt, final trainer-state SHA agreement, and verified checkpoint-completion markers at 1k, 2.5k, 5k, 10k and 22,667 (world 4). Final weights and all outputs are retained. These checks establish technical training completion, not the held-out result.
+
+The unchanged first-200-step rule checks the maximum grad norm against 10 times the step-20-to-200 median. It fired at the step-200 check for four arms (last accepted public metric: step 199):
+
+| Arm | Offending earlier step | Grad norm | Median 20–200 | Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| n-reader | 20 | 253.95211792 | 3.35998296738 | 75.581 |
+| n-reader-avr | 6 | 245.048858643 | 3.44279766083 | 71.177 |
+| n-reader-gains | 6 | 228.75163269 | 3.76627278328 | 60.737 |
+| n-reader-kv-copy | 1 | 349.544189453 | 3.60017752647 | 97.091 |
+
+The stated rule covers the first 200 steps, including early warmup; KVC’s maximum is at step 1. Step 200 is rejected before being appended to the public metric stream, so the audit bounds its median using steps 20–199 and verifies the violation even at the highest possible median. All published values remain finite and all step-1 loss anchors passed. These are recorded gradient-rule violations, not a new parser failure or a claim that the models cannot learn. Keep these four arms held for firstmate’s decision; no relaunch, threshold relaxation or added run was performed.
+
+The canonical formal evaluation/probe directories contain no JSON results in the current inventory. Final evaluation and required checkpoint return remain outstanding. The experiment remains `running` for this unfinished work and is not marked results-ready or scientifically accepted.

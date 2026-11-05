@@ -1,0 +1,319 @@
+{
+  "at": "2026-11-05T10:41:49.470074+00:00",
+  "pr": 93,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "training_completed": 2,
+  "training_stopped": 4,
+  "active_training_jobs": 0,
+  "scientific_acceptance": false,
+  "final_evaluation_pending": true,
+  "checkpoint_return_not_yet_verified": true,
+  "arms": [
+    {
+      "arm": "n-reader",
+      "job_id": "a8552d7ff15ab99f",
+      "completion": {
+        "at": "2026-11-04T17:34:10.333410+00:00",
+        "child_exit_code": null,
+        "elapsed_seconds": 998.1319810679415,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "bd1aefa3609435708d065dc467f148833095b523",
+        "passed_arms": [],
+        "phase": "train-n-reader",
+        "status": "failed"
+      },
+      "audit": {
+        "status": "failed",
+        "public_rows": 199,
+        "last_public_step": 199,
+        "first_metric_at": "2026-11-04T17:30:39.723281+00:00",
+        "last_metric_at": "2026-11-04T17:34:09.124290+00:00",
+        "final_logged_loss": 2.3631997108459473,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 11.716082572937012,
+            "reference": 11.713272094726562,
+            "relative_error": 0.00023993963324001714,
+            "tolerance": 0.001
+          }
+        },
+        "stop": {
+          "at": "2026-11-04T17:34:10.096319+00:00",
+          "rule": "reader-grad-spike",
+          "status": "failed",
+          "values": {
+            "grad_norm": 253.95211791992188,
+            "median_20_200": 3.359982967376709,
+            "offending_step": 20,
+            "step": 200
+          }
+        },
+        "independent_guard_check": {
+          "status": "passed",
+          "median_20_200_bounds_without_unpublished_row200": [
+            3.359982967376709,
+            3.377539873123169
+          ],
+          "observed_ratio": 75.58137061575458
+        }
+      },
+      "evidence": "n-reader/transfer.json"
+    },
+    {
+      "arm": "n-reader-avr",
+      "job_id": "8bb096510ee0aa11",
+      "completion": {
+        "at": "2026-11-04T17:34:19.071090+00:00",
+        "child_exit_code": null,
+        "elapsed_seconds": 959.6549347853288,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "bd1aefa3609435708d065dc467f148833095b523",
+        "passed_arms": [],
+        "phase": "train-n-reader-avr",
+        "status": "failed"
+      },
+      "audit": {
+        "status": "failed",
+        "public_rows": 199,
+        "last_public_step": 199,
+        "first_metric_at": "2026-11-04T17:30:46.534057+00:00",
+        "last_metric_at": "2026-11-04T17:34:17.953923+00:00",
+        "final_logged_loss": 2.3615312576293945,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 11.716082572937012,
+            "reference": 11.713272094726562,
+            "relative_error": 0.00023993963324001714,
+            "tolerance": 0.001
+          }
+        },
+        "stop": {
+          "at": "2026-11-04T17:34:18.933225+00:00",
+          "rule": "reader-grad-spike",
+          "status": "failed",
+          "values": {
+            "grad_norm": 245.04885864257812,
+            "median_20_200": 3.4427976608276367,
+            "offending_step": 6,
+            "step": 200
+          }
+        },
+        "independent_guard_check": {
+          "status": "passed",
+          "median_20_200_bounds_without_unpublished_row200": [
+            3.4427976608276367,
+            3.491543769836426
+          ],
+          "observed_ratio": 71.17724675799542
+        }
+      },
+      "evidence": "n-reader-avr/transfer.json"
+    },
+    {
+      "arm": "n-reader-gains",
+      "job_id": "bc5e93dda2692446",
+      "completion": {
+        "at": "2026-11-04T17:29:32.068804+00:00",
+        "child_exit_code": null,
+        "elapsed_seconds": 783.5756866745651,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "bd1aefa3609435708d065dc467f148833095b523",
+        "passed_arms": [],
+        "phase": "train-n-reader-gains",
+        "status": "failed"
+      },
+      "audit": {
+        "status": "failed",
+        "public_rows": 199,
+        "last_public_step": 199,
+        "first_metric_at": "2026-11-04T17:27:08.905252+00:00",
+        "last_metric_at": "2026-11-04T17:29:30.522160+00:00",
+        "final_logged_loss": 2.387558698654175,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 11.717031478881836,
+            "reference": 11.713272094726562,
+            "relative_error": 0.0003209508090370368,
+            "tolerance": 0.001
+          }
+        },
+        "stop": {
+          "at": "2026-11-04T17:29:31.859705+00:00",
+          "rule": "reader-grad-spike",
+          "status": "failed",
+          "values": {
+            "grad_norm": 228.7516326904297,
+            "median_20_200": 3.766272783279419,
+            "offending_step": 6,
+            "step": 200
+          }
+        },
+        "independent_guard_check": {
+          "status": "passed",
+          "median_20_200_bounds_without_unpublished_row200": [
+            3.766272783279419,
+            3.8799924850463867
+          ],
+          "observed_ratio": 60.7368732572918
+        }
+      },
+      "evidence": "n-reader-gains/transfer.json"
+    },
+    {
+      "arm": "n-reader-kv-copy",
+      "job_id": "da487f0a63c37587",
+      "completion": {
+        "at": "2026-11-04T17:30:03.454550+00:00",
+        "child_exit_code": null,
+        "elapsed_seconds": 1001.3975894730538,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "bd1aefa3609435708d065dc467f148833095b523",
+        "passed_arms": [],
+        "phase": "train-n-reader-kv-copy",
+        "status": "failed"
+      },
+      "audit": {
+        "status": "failed",
+        "public_rows": 199,
+        "last_public_step": 199,
+        "first_metric_at": "2026-11-04T17:27:14.779787+00:00",
+        "last_metric_at": "2026-11-04T17:30:02.525643+00:00",
+        "final_logged_loss": 2.3566536903381348,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 11.713272094726562,
+            "reference": 11.713272094726562,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "stop": {
+          "at": "2026-11-04T17:30:03.314492+00:00",
+          "rule": "reader-grad-spike",
+          "status": "failed",
+          "values": {
+            "grad_norm": 349.544189453125,
+            "median_20_200": 3.600177526473999,
+            "offending_step": 1,
+            "step": 200
+          }
+        },
+        "independent_guard_check": {
+          "status": "passed",
+          "median_20_200_bounds_without_unpublished_row200": [
+            3.600177526473999,
+            3.635650157928467
+          ],
+          "observed_ratio": 97.0908203505918
+        }
+      },
+      "evidence": "n-reader-kv-copy/transfer.json"
+    },
+    {
+      "arm": "n-reader-sep",
+      "job_id": "deb36f4db1a54e79",
+      "completion": {
+        "at": "2026-11-04T22:00:24.316380+00:00",
+        "child_exit_code": 0,
+        "elapsed_seconds": 17381.939271513955,
+        "error_class": null,
+        "exit_code": 0,
+        "failed_arms": [],
+        "head": "bd1aefa3609435708d065dc467f148833095b523",
+        "passed_arms": [
+          "n-reader-sep"
+        ],
+        "phase": "completed",
+        "status": "passed"
+      },
+      "audit": {
+        "status": "passed",
+        "public_rows": 22667,
+        "last_public_step": 22667,
+        "first_metric_at": "2026-11-04T17:22:30.659088+00:00",
+        "last_metric_at": "2026-11-04T21:59:34.770914+00:00",
+        "final_logged_loss": 1.3437395095825195,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 3.469667911529541,
+            "reference": 3.469667911529541,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-22667",
+        "required_checkpoints": [
+          1000,
+          2500,
+          5000,
+          10000,
+          22667
+        ],
+        "final_trainer_state_sha256": "d8cc1eafaf4ce8b3d33f18486b017ada47b6860144da133803c0c531a2bd17ee",
+        "scientific_acceptance": false
+      },
+      "evidence": "n-reader-sep/transfer.json"
+    },
+    {
+      "arm": "n-reader-text-kv",
+      "job_id": "e677fba279057a25",
+      "completion": {
+        "at": "2026-11-04T23:07:23.419640+00:00",
+        "child_exit_code": 0,
+        "elapsed_seconds": 20841.86438738834,
+        "error_class": null,
+        "exit_code": 0,
+        "failed_arms": [],
+        "head": "bd1aefa3609435708d065dc467f148833095b523",
+        "passed_arms": [
+          "n-reader-text-kv"
+        ],
+        "phase": "completed",
+        "status": "passed"
+      },
+      "audit": {
+        "status": "passed",
+        "public_rows": 22667,
+        "last_public_step": 22667,
+        "first_metric_at": "2026-11-04T17:31:47.813694+00:00",
+        "last_metric_at": "2026-11-04T23:06:35.892364+00:00",
+        "final_logged_loss": 1.3457854986190796,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 3.469667911529541,
+            "reference": 3.469667911529541,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine/checkpoint-22667",
+        "required_checkpoints": [
+          1000,
+          2500,
+          5000,
+          10000,
+          22667
+        ],
+        "final_trainer_state_sha256": "1d5f053a443665ffaa3beed7a12ddc6b8ed77df7a0cba744d43703bd1fd7f6f5",
+        "scientific_acceptance": false
+      },
+      "evidence": "n-reader-text-kv/transfer.json"
+    }
+  ],
+  "private_logs_read": false,
+  "terminal_native_queries": 0
+}

@@ -1,0 +1,11 @@
+{
+  "arm": "n-reader-sep",
+  "at": "2026-11-04T22:00:14.610885+00:00",
+  "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-22667",
+  "global_step": 22667,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "scientific_acceptance": false,
+  "smoke_gate_sha256": "b23f9912443fd54731df001b901dc79512dfc17e9e2675821e8ab055b3666228",
+  "status": "passed",
+  "train_gpus": 4
+}
