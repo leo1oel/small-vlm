@@ -1,0 +1,144 @@
+{
+  "a": "/private/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-10-24-route-selfdistill/results/x-dist-s42",
+  "b": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/94/x-route-anneal-s42",
+  "coco1000": {
+    "caption_token": {
+      "nll_correct": {
+        "difference": 0.02921883475044673,
+        "ci95": [
+          0.009447723718527557,
+          0.049368932673793775
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_shuffled": {
+        "difference": -0.20391313629056462,
+        "ci95": [
+          -0.22798822550605835,
+          -0.18037479387612568
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_blank": {
+        "difference": 0.21515952136851213,
+        "ci95": [
+          0.17904248689953448,
+          0.25199287322780634
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      }
+    },
+    "with_eos": {
+      "nll_correct": {
+        "difference": -0.06900629325867325,
+        "ci95": [
+          -0.0876576909461664,
+          -0.04984214683630953
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_shuffled": {
+        "difference": -0.16834589479077244,
+        "ci95": [
+          -0.19084193616133963,
+          -0.14621216473231882
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_blank": {
+        "difference": 0.4798768130025739,
+        "ci95": [
+          0.44528680919098146,
+          0.514671329243567
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      }
+    }
+  },
+  "recap256": {
+    "nll_image": {
+      "difference": 0.0725460909491924,
+      "ci95": [
+        0.06894224076588307,
+        0.07621208291103679
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_shuffled": {
+      "difference": -0.039419893826213026,
+      "ci95": [
+        -0.04323701187922149,
+        -0.03570160440251293
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_text_only": {
+      "difference": -0.0743837088555579,
+      "ci95": [
+        -0.0781547248043675,
+        -0.0707823681059782
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_gray": {
+      "difference": -0.021396878723972,
+      "ci95": [
+        -0.027351817859570304,
+        -0.01585806142785654
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    }
+  },
+  "capeval": {
+    "C": {
+      "difference": -3.704198685822469,
+      "ci95": [
+        -6.2588604067566775,
+        -1.0491394714894682
+      ],
+      "excludes_zero": true
+    },
+    "P": {
+      "difference": -3.8707569172929652,
+      "ci95": [
+        -6.733477976713295,
+        -1.043554211409784
+      ],
+      "excludes_zero": true
+    },
+    "yes_rate": {
+      "difference": -3.3567212384452603,
+      "ci95": [
+        -4.428545634517713,
+        -2.312750651644985
+      ],
+      "excludes_zero": true
+    },
+    "n_images": 300,
+    "passes": [
+      3,
+      3
+    ],
+    "draws": 10000
+  }
+}

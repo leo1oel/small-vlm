@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-05T21:04:49.861331+00:00",
+  "status": "passed",
+  "pr": 94,
+  "arm": "x-route-priced",
+  "experiment": "2026-11-03-route-variants",
+  "run_id": "niz60i2g",
+  "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/niz60i2g",
+  "group_url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-11-03-route-variants/workspace",
+  "name": "2026-11-03-route-variants/x-route-priced",
+  "state": "finished",
+  "final_step": 22667,
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/x-route-priced/0.6b/s42/cosine/wandb/offline-run-20261104_173013-niz60i2g/run-niz60i2g.wandb",
+  "source_bytes": 151037399,
+  "source_sha256": "b45faffea665c36a134b115b91e109244075a5ef3a5342d4e3db2e17ef19fbd4",
+  "source_identity": [
+    10485933,
+    5348026363322937,
+    151037399,
+    1793835518066764000,
+    1793835518066764000,
+    33152
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "scientific_base": "b40165213d4d29fd17d6196216a4e5ddcaff2192",
+  "native_job_id": "8fb3a65cf01e1625",
+  "training_completion_sha256": "df86f808c96de4464b5c7a6d6ccbe0549850354b14b353cf0ca3a0e1db7bd6a5",
+  "existing_before_sync": false,
+  "source_pins": {
+    "devtools/wandb_runs.py": "e3310f1ced4df4e9edaa672f8b0153b8a8b9121cc4d48785286287112670c097",
+    "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+    "devtools/runner-secrets.env": "8e3347ba6c5530c5a91b059f8ada126b7883434b5ac8f66b10342b5bb6e0b56f"
+  },
+  "wandb_version": "0.28.1"
+}

@@ -1,0 +1,260 @@
+{
+  "checkpoints": {
+    "checkpoint-1000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/config.json",
+          "bytes": 16786,
+          "sha256": "492d6b176aa99e5c5d634c0f30bb47ee42c41d9a0038fd694cdf8b0767fc04bd"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "9f8c0edb11769df8b4f58a1207a3e5b1b3c0c25f4b88b16ac9b7577fccf0c396"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-1000/trainer_state.json",
+          "bytes": 1522188,
+          "sha256": "0d1056e226036f18b847fecd98807a1dfdb0ebcce593168e08d6f57708edef99"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-10000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/config.json",
+          "bytes": 16786,
+          "sha256": "492d6b176aa99e5c5d634c0f30bb47ee42c41d9a0038fd694cdf8b0767fc04bd"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "1d241f2d68b13b9507edb0a481b2936780b8c81f22a5db875d8921f6a45f1db8"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-10000/trainer_state.json",
+          "bytes": 18668551,
+          "sha256": "6bf44fda867eed03ea726bb98deaee9535e602cb9e2d21529555ab73f746e275"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-22667": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/config.json",
+          "bytes": 16786,
+          "sha256": "492d6b176aa99e5c5d634c0f30bb47ee42c41d9a0038fd694cdf8b0767fc04bd"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "a35e448ba1edf87ca1f2f6c8f4f059d84529aac4e929c0518bc97a65e0dc6f2d"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 43010722,
+          "sha256": "5d078943fa63a0099a009f72cdb13bbb31ebbc0912f3416228f1e6ae197dd663"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-2500": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/config.json",
+          "bytes": 16786,
+          "sha256": "492d6b176aa99e5c5d634c0f30bb47ee42c41d9a0038fd694cdf8b0767fc04bd"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "133fe1fc68d8d7c32290aff23c6953eaa92f063e36c46a5c96c62a6448353117"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-2500/trainer_state.json",
+          "bytes": 4306259,
+          "sha256": "cbebc72a4b8acd793b55267f5ed382e6102a7e367e37f50ac05487804c03a16f"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-5000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/config.json",
+          "bytes": 16786,
+          "sha256": "492d6b176aa99e5c5d634c0f30bb47ee42c41d9a0038fd694cdf8b0767fc04bd"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "328b72a957b4d7c893c3b4130fa6f7dac63a5cd6498cd37e6cc6590a93055d17"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42/checkpoint-5000/trainer_state.json",
+          "bytes": 9085889,
+          "sha256": "8c81912d3aa47f03e397d1366df9212da63fd984377b2d2f17ed82338a0833c4"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-11-03-route-variants",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-03-route-variants/x-route-anneal-s42",
+  "run": "x-route-anneal-s42",
+  "runner": "seed",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/x-route-anneal/0.6b/s42/cosine"
+}

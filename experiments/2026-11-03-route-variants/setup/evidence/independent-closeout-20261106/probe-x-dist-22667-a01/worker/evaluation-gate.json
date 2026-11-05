@@ -1,0 +1,17 @@
+{
+  "arm": "x-dist",
+  "at": "2026-11-05T20:59:59.050863+00:00",
+  "files": [
+    {
+      "bytes": 780874,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/probe-x-dist-22667-a01/probe.json",
+      "sha256": "fa86dc36d53378bcbd7efb5efa393b1c12e8112add7646c60fb1c43e83b824d4"
+    }
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "probe",
+  "probe_images": 1000,
+  "static_curve": true,
+  "status": "passed",
+  "step": 22667
+}

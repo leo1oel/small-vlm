@@ -1,0 +1,67 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T19:28:27.958042+00:00",
+  "centroid_val": 5000,
+  "coco1000": {
+    "images": 1000,
+    "nll": [
+      4.503980703099612,
+      5.351076382129861,
+      5.1742651087020874
+    ],
+    "self_distill_path": "single"
+  },
+  "files": [
+    {
+      "bytes": 1760,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/centroid_probe.json",
+      "sha256": "a09adade832a632aae2ff02c09a41bf417e54181f33b14fca12df65d6d3458c1"
+    },
+    {
+      "bytes": 887,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/checkpoint-sha256.txt",
+      "sha256": "914c261c9c0692a1bcc128878c711f6b36e47631a5e881170cbb6a46de2b21f2"
+    },
+    {
+      "bytes": 356604,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/coco1000.json",
+      "sha256": "b1de2e301ad812b44b8dbf18639abab43620253ccdc590396ed7ee03ea7d65f7"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/env-freeze-15f34fabd178d4a0.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/env-torch-15f34fabd178d4a0.txt",
+      "sha256": "0ff3f439ab2e8431ced9db975db997be0a050a1a5748986dda1ddc3e821a957d"
+    },
+    {
+      "bytes": 62198,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/geometry.json",
+      "sha256": "d21b8fc77cd0e385108149fba202daad30ead0f91c8fafde72c80f99ba50a095"
+    },
+    {
+      "bytes": 416,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/recap256.header.json",
+      "sha256": "11ca76b20e2f3a55c7628799fcd496e124161cad639c4110d2f3f78f4c73e024"
+    },
+    {
+      "bytes": 81494,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/recap256.jsonl",
+      "sha256": "a6a7dc1a96ad0b41997c8c9d96dba02b0b002ad547eab0e659be79ebc07faa0b"
+    },
+    {
+      "bytes": 49,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/milestone-x-route-anneal-10000-a01/timings-milestone.tsv",
+      "sha256": "344c2482d42053d43d819cd321a6ce7a2729a6f59ea51a0c59bea22551949494"
+    }
+  ],
+  "geometry_pairs": 256,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "milestone",
+  "recap256": 256,
+  "status": "passed",
+  "step": 10000
+}

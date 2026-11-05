@@ -1,0 +1,1377 @@
+{
+  "at": "2026-11-05T21:07:06.509502+00:00",
+  "pr": 94,
+  "technical_state": "partial: routed likelihood held",
+  "scientific_state": "completed-arm quality/compute readout; learned-versus-static counting and full closeout unresolved",
+  "components": {
+    "captions-x-route-anneal-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-anneal-22667-a01/transfer.json",
+      "transfer_sha256": "7fd4d9cf46f4e0857373b44eabe1d640b0c7e367c58b322b6e3f9e9e7a58be24",
+      "kind": "captions",
+      "arm": "x-route-anneal",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-anneal-s42/capeval-caption-stats.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-anneal-22667-a01/outputs/capeval-caption-stats.json",
+          "bytes": 257,
+          "sha256": "db0b32de35eff263906da8cac9ec28a6760f57c726e642adc0883870f323c7e5"
+        },
+        {
+          "path": "x-route-anneal-s42/capeval-captions.provenance.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-anneal-22667-a01/outputs/capeval-captions.provenance.json",
+          "bytes": 885,
+          "sha256": "6860a0e88d437deb2d711ec51f9e2fd2cee428ef1ed84eb15b079778059dbf2b"
+        },
+        {
+          "path": "x-route-anneal-s42/capeval-captions.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-anneal-22667-a01/outputs/capeval-captions.json",
+          "bytes": 1326291,
+          "sha256": "4052046c69ffcd2043ae95c81eedce4db1d1b08ee51c5b5bda4429df622ea520"
+        },
+        {
+          "path": "x-route-anneal-s42/capeval-captions.metadata.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-anneal-22667-a01/outputs/capeval-captions.metadata.json",
+          "bytes": 1299,
+          "sha256": "131d08b6ffe46ec364235d4b07852ab777a1012835abe337adba4552e74c3ca2"
+        }
+      ]
+    },
+    "captions-x-route-priced-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-priced-22667-a01/transfer.json",
+      "transfer_sha256": "ac61126812c2baebc83d0e84c0c9c514c96f76e8a115e4e2f8bf1f4c91a8b418",
+      "kind": "captions",
+      "arm": "x-route-priced",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-priced-s42/capeval-caption-stats.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-priced-22667-a01/outputs/capeval-caption-stats.json",
+          "bytes": 257,
+          "sha256": "bbfef4c26f3d0fe9913ed92d30aa2c1a33a06b96f24a1f4b8bdbd27c71ba228e"
+        },
+        {
+          "path": "x-route-priced-s42/capeval-captions.provenance.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-priced-22667-a01/outputs/capeval-captions.provenance.json",
+          "bytes": 885,
+          "sha256": "8e73e892bd3a4845c89d0676dcfe7340b4e9b6a44c491f67c8343b5bb7525860"
+        },
+        {
+          "path": "x-route-priced-s42/capeval-captions.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-priced-22667-a01/outputs/capeval-captions.json",
+          "bytes": 1239140,
+          "sha256": "eed5541b8b23f1f0c1cb06cee5a31f08ab740ea39dced276b12f9a09584d60a9"
+        },
+        {
+          "path": "x-route-priced-s42/capeval-captions.metadata.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/captions-x-route-priced-22667-a01/outputs/capeval-captions.metadata.json",
+          "bytes": 1289,
+          "sha256": "d876aa271513844be2b6ed19c8b16ac9f5a1deceaae9fa3a6b7a90633d111d63"
+        }
+      ]
+    },
+    "geometry-x-route-anneal-22667-a02": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/geometry-x-route-anneal-22667-a02/transfer.json",
+      "transfer_sha256": "e29d472295a37f3ca833baee5d79fe04ff42c874c3107550a7d7d4427142421b",
+      "kind": "geometry",
+      "arm": "x-route-anneal",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-anneal-s42/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/geometry-x-route-anneal-22667-a02/outputs/geometry.json",
+          "bytes": 62224,
+          "sha256": "4bb5718c754846e53267c97a5bd9701dcafc6c80e76b00322e0997e1ee354ffc"
+        },
+        {
+          "path": "x-route-anneal-s42/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/geometry-x-route-anneal-22667-a02/outputs/centroid_probe.json",
+          "bytes": 1757,
+          "sha256": "415518c645cdaeac05bb08174ea318a2e019d8660077a0128ee64e6d1c0258e2"
+        }
+      ]
+    },
+    "geometry-x-route-priced-22667-a02": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/geometry-x-route-priced-22667-a02/transfer.json",
+      "transfer_sha256": "2d214c4acece81462262342a636518b15797af0eaa04d29fac9c542a2d189a6c",
+      "kind": "geometry",
+      "arm": "x-route-priced",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-priced-s42/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/geometry-x-route-priced-22667-a02/outputs/geometry.json",
+          "bytes": 62206,
+          "sha256": "15b46614d1026314e35a250f2bd8a9da002df35864156ab876e5a97eb12263aa"
+        },
+        {
+          "path": "x-route-priced-s42/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/geometry-x-route-priced-22667-a02/outputs/centroid_probe.json",
+          "bytes": 1750,
+          "sha256": "3c1f64d5539406b8788e9142e3b7bc1976b2f2f099b38b6274a0eea61ef39178"
+        }
+      ]
+    },
+    "judge-x-route-anneal-22667-a02": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/transfer.json",
+      "transfer_sha256": "d894c0dc6cf7ae0f092cb2558f875e62420bb0b8be58676d96d46eb92c61edb4",
+      "kind": "judge",
+      "arm": "x-route-anneal",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-anneal-s42/judge/pass-1/verdicts.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-1/verdicts.jsonl",
+          "bytes": 54619,
+          "sha256": "4e168cbdbdad509d3dbdb15143d9b0b067b17545fdca11183f4248caabf791b7"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-1/judge_metadata.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-1/judge_metadata.json",
+          "bytes": 686,
+          "sha256": "95879742e5e4e9fac8ff6becc1e092d1f00eb12758138c7d87373297da01c86c"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-1/judge_errors.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-1/judge_errors.json",
+          "bytes": 177,
+          "sha256": "454d278d85f6c835058521ee0b53cd9fb53199b804e15f34d29441a234a8ec42"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-1/metrics.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-1/metrics.json",
+          "bytes": 7637,
+          "sha256": "6dd08f20c6e89c15f408a39de508c63e442e9b2f6eb7e94da783802f99494598"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-1/results_summary.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-1/results_summary.json",
+          "bytes": 1042,
+          "sha256": "fd574ad19e23a8aa04a8f01ef5cfadd1e98465b0a9999b268134680f85cfd5e0"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-2/verdicts.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-2/verdicts.jsonl",
+          "bytes": 54613,
+          "sha256": "039873d3fead403181cccc7d52bcd5354f60f16f3d4c5e7df4487294b0f9c703"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-2/judge_metadata.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-2/judge_metadata.json",
+          "bytes": 686,
+          "sha256": "95879742e5e4e9fac8ff6becc1e092d1f00eb12758138c7d87373297da01c86c"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-2/judge_errors.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-2/judge_errors.json",
+          "bytes": 177,
+          "sha256": "454d278d85f6c835058521ee0b53cd9fb53199b804e15f34d29441a234a8ec42"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-2/metrics.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-2/metrics.json",
+          "bytes": 7632,
+          "sha256": "349a830f033fc5f6b97ff6d5649180966f0f527c5f41aa0bb2d008ceefabb545"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-2/results_summary.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-2/results_summary.json",
+          "bytes": 1038,
+          "sha256": "b08dc4601a1a5732e5da46458115df84f4f39e7daca18e126f6b9c27ccf11391"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-3/verdicts.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-3/verdicts.jsonl",
+          "bytes": 54609,
+          "sha256": "278ebbc5119e0fdc753238c42c6c2c99308a56832d80e535697f28d1a72e253b"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-3/judge_metadata.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-3/judge_metadata.json",
+          "bytes": 686,
+          "sha256": "95879742e5e4e9fac8ff6becc1e092d1f00eb12758138c7d87373297da01c86c"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-3/judge_errors.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-3/judge_errors.json",
+          "bytes": 177,
+          "sha256": "454d278d85f6c835058521ee0b53cd9fb53199b804e15f34d29441a234a8ec42"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-3/metrics.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-3/metrics.json",
+          "bytes": 7637,
+          "sha256": "669a9489b790c5871fc084100830397845d7c25d68eb537e5354cfd8751a8d51"
+        },
+        {
+          "path": "x-route-anneal-s42/judge/pass-3/results_summary.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-anneal-22667-a02/outputs/pass-3/results_summary.json",
+          "bytes": 1042,
+          "sha256": "28f7ffd2874052af08edba4fe6b410995742e36ed5f7b57f5f255545d733a543"
+        }
+      ]
+    },
+    "judge-x-route-priced-22667-a02": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/transfer.json",
+      "transfer_sha256": "19e06ad42f3e14b228d39eb83b7adc40d8c851e78236152cdd3bd5947010104f",
+      "kind": "judge",
+      "arm": "x-route-priced",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-priced-s42/judge/pass-1/verdicts.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-1/verdicts.jsonl",
+          "bytes": 54653,
+          "sha256": "2e4514662065353d47fc1b8235710a3488b4b793eeb6d383e01ef8576aacffd2"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-1/judge_metadata.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-1/judge_metadata.json",
+          "bytes": 686,
+          "sha256": "0cdd05ac64e4b9b0d11c738190194dd5b26ae60e11b4182d01263d6dd55e0459"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-1/judge_errors.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-1/judge_errors.json",
+          "bytes": 177,
+          "sha256": "942165e4cc68b7a1cf6d948e49153bc7f949820ab3213632ec33475b711b7f46"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-1/metrics.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-1/metrics.json",
+          "bytes": 7642,
+          "sha256": "a0768af0a3750e53746ab629816fb5124abb9e10f8e6e73278506d9425b3cfa3"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-1/results_summary.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-1/results_summary.json",
+          "bytes": 1042,
+          "sha256": "57baabf7c230a539e1908c5da1c47fa41dd2636cfd08ffba180b50ac66499d58"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-2/verdicts.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-2/verdicts.jsonl",
+          "bytes": 54649,
+          "sha256": "1709e78f97c2a97a4522331fe26286f016bc4d0daa49036a9fe82d6718f408ac"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-2/judge_metadata.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-2/judge_metadata.json",
+          "bytes": 686,
+          "sha256": "0cdd05ac64e4b9b0d11c738190194dd5b26ae60e11b4182d01263d6dd55e0459"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-2/judge_errors.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-2/judge_errors.json",
+          "bytes": 177,
+          "sha256": "942165e4cc68b7a1cf6d948e49153bc7f949820ab3213632ec33475b711b7f46"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-2/metrics.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-2/metrics.json",
+          "bytes": 7641,
+          "sha256": "c34773fe9e52a30089c2c0df3c94558e773839eda98b500c78899b75b9dced1c"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-2/results_summary.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-2/results_summary.json",
+          "bytes": 1041,
+          "sha256": "f911a09c27be2a9834578999b09352b3a4893c081f564bd7c799a540cf845c62"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-3/verdicts.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-3/verdicts.jsonl",
+          "bytes": 54657,
+          "sha256": "4f0206d2c68bac598138797d82c8c18801c16bf52e559cea5bd12094fea6fc20"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-3/judge_metadata.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-3/judge_metadata.json",
+          "bytes": 686,
+          "sha256": "0cdd05ac64e4b9b0d11c738190194dd5b26ae60e11b4182d01263d6dd55e0459"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-3/judge_errors.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-3/judge_errors.json",
+          "bytes": 177,
+          "sha256": "942165e4cc68b7a1cf6d948e49153bc7f949820ab3213632ec33475b711b7f46"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-3/metrics.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-3/metrics.json",
+          "bytes": 7639,
+          "sha256": "903b04ad9cc9badcfdd78c140fbb25b61fc23725f139153baa7b28e11822ce3a"
+        },
+        {
+          "path": "x-route-priced-s42/judge/pass-3/results_summary.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/judge-x-route-priced-22667-a02/outputs/pass-3/results_summary.json",
+          "bytes": 1041,
+          "sha256": "5bddce26ccc711a603b7287ceaaebe41024c3a3efc94b397cd72a432936e305a"
+        }
+      ]
+    },
+    "milestone-x-route-anneal-1000-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-1000-a01/transfer.json",
+      "transfer_sha256": "001d69c549e43198fabc16e7691152d83358cff86c9e32e10f277f952da858d6",
+      "kind": "milestone",
+      "arm": "x-route-anneal",
+      "step": 1000,
+      "files": [
+        {
+          "path": "x-route-anneal-s42-1000/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-1000-a01/outputs/coco1000.json",
+          "bytes": 356491,
+          "sha256": "1e381e823342368d46c3b775696c8bdda0646cbd912670bda0423e3d2d3cbf40"
+        },
+        {
+          "path": "x-route-anneal-s42-1000/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-1000-a01/outputs/recap256.jsonl",
+          "bytes": 81498,
+          "sha256": "a8fe9a0ee7affec17fbd19730663a91a44e2d3ec3a0018a4e4ebc75e0b79c79b"
+        },
+        {
+          "path": "x-route-anneal-s42-1000/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-1000-a01/outputs/recap256.header.json",
+          "bytes": 417,
+          "sha256": "52d2c319924cd8f22882fb2ba71a7f71cbcc03b92572b21513b0416c51de0e03"
+        },
+        {
+          "path": "x-route-anneal-s42-1000/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-1000-a01/outputs/geometry.json",
+          "bytes": 62261,
+          "sha256": "7376535b6dc8b09186887d7d114ecc8909f88c117b7595264b150adfbaddaa92"
+        },
+        {
+          "path": "x-route-anneal-s42-1000/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-1000-a01/outputs/centroid_probe.json",
+          "bytes": 1754,
+          "sha256": "0c312427d1380f89ef044b635a99b08ef070df61b68f6ffb72dde646a254b2b5"
+        }
+      ]
+    },
+    "milestone-x-route-anneal-10000-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-10000-a01/transfer.json",
+      "transfer_sha256": "55946744e4767ddb8c26481bcd0316182274f341202ce24ef9585d0a17693012",
+      "kind": "milestone",
+      "arm": "x-route-anneal",
+      "step": 10000,
+      "files": [
+        {
+          "path": "x-route-anneal-s42-10000/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-10000-a01/outputs/coco1000.json",
+          "bytes": 356604,
+          "sha256": "b1de2e301ad812b44b8dbf18639abab43620253ccdc590396ed7ee03ea7d65f7"
+        },
+        {
+          "path": "x-route-anneal-s42-10000/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-10000-a01/outputs/recap256.jsonl",
+          "bytes": 81494,
+          "sha256": "a6a7dc1a96ad0b41997c8c9d96dba02b0b002ad547eab0e659be79ebc07faa0b"
+        },
+        {
+          "path": "x-route-anneal-s42-10000/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-10000-a01/outputs/recap256.header.json",
+          "bytes": 416,
+          "sha256": "11ca76b20e2f3a55c7628799fcd496e124161cad639c4110d2f3f78f4c73e024"
+        },
+        {
+          "path": "x-route-anneal-s42-10000/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-10000-a01/outputs/geometry.json",
+          "bytes": 62198,
+          "sha256": "d21b8fc77cd0e385108149fba202daad30ead0f91c8fafde72c80f99ba50a095"
+        },
+        {
+          "path": "x-route-anneal-s42-10000/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-10000-a01/outputs/centroid_probe.json",
+          "bytes": 1760,
+          "sha256": "a09adade832a632aae2ff02c09a41bf417e54181f33b14fca12df65d6d3458c1"
+        }
+      ]
+    },
+    "milestone-x-route-anneal-2500-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-2500-a01/transfer.json",
+      "transfer_sha256": "0783b8471c8b9678938c5fed0bddc7223c575e85ad90c889744528eef0c29afe",
+      "kind": "milestone",
+      "arm": "x-route-anneal",
+      "step": 2500,
+      "files": [
+        {
+          "path": "x-route-anneal-s42-2500/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-2500-a01/outputs/coco1000.json",
+          "bytes": 356137,
+          "sha256": "51fe5f6a312b2f76103c3c0e788a87878ae37ef9b3430aad18e6d7596794ac80"
+        },
+        {
+          "path": "x-route-anneal-s42-2500/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-2500-a01/outputs/recap256.jsonl",
+          "bytes": 81619,
+          "sha256": "de0bd40d56ebfee857113b1acdeeb4954d879b1b14ae1cd8bfea77d03eb6844e"
+        },
+        {
+          "path": "x-route-anneal-s42-2500/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-2500-a01/outputs/recap256.header.json",
+          "bytes": 417,
+          "sha256": "0d210f1676e716e743bda39875af0f3a4ee69ebb28125c6ef713fa0f69449375"
+        },
+        {
+          "path": "x-route-anneal-s42-2500/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-2500-a01/outputs/geometry.json",
+          "bytes": 62293,
+          "sha256": "ae677b49b7f64404f6731f72d79269fd11b8424488571ce4ba0a80952b30010c"
+        },
+        {
+          "path": "x-route-anneal-s42-2500/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-2500-a01/outputs/centroid_probe.json",
+          "bytes": 1756,
+          "sha256": "f14abd5d0671413082c2b25729b2b86e2b225681c00394e39dcc0c0b5906f8d9"
+        }
+      ]
+    },
+    "milestone-x-route-anneal-5000-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-5000-a01/transfer.json",
+      "transfer_sha256": "1232346461edbbaf52bec0dfe968be0f93bb77cc813f5fab0366aaddfb4360bb",
+      "kind": "milestone",
+      "arm": "x-route-anneal",
+      "step": 5000,
+      "files": [
+        {
+          "path": "x-route-anneal-s42-5000/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-5000-a01/outputs/coco1000.json",
+          "bytes": 356319,
+          "sha256": "1cd272f5649bb15d82a75f1b8afce488888f02ed06e60ad42801e9fd4aff5a90"
+        },
+        {
+          "path": "x-route-anneal-s42-5000/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-5000-a01/outputs/recap256.jsonl",
+          "bytes": 81324,
+          "sha256": "a5a4223738b61c8e0946ed8690e198c303815bff6fa8e150326679c69d14fd45"
+        },
+        {
+          "path": "x-route-anneal-s42-5000/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-5000-a01/outputs/recap256.header.json",
+          "bytes": 417,
+          "sha256": "9ae91ca0810a7cb878baed31153cf7eae26bf1c1088caf97ac5ecf5e4ff8afbf"
+        },
+        {
+          "path": "x-route-anneal-s42-5000/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-5000-a01/outputs/geometry.json",
+          "bytes": 62311,
+          "sha256": "8dbdab399df2c9623e2d0c190539c3314c3f825d78e93abec61f95268d108efb"
+        },
+        {
+          "path": "x-route-anneal-s42-5000/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-anneal-5000-a01/outputs/centroid_probe.json",
+          "bytes": 1760,
+          "sha256": "8237833fdadbbf4a6d5b97a7166bc294e9c40bdb39a337eaef493116dc5ee437"
+        }
+      ]
+    },
+    "milestone-x-route-priced-1000-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-1000-a01/transfer.json",
+      "transfer_sha256": "cb351f6990d8f67b7edd0ed49a7769e675ee1b67420331079a88cd692e1f0dab",
+      "kind": "milestone",
+      "arm": "x-route-priced",
+      "step": 1000,
+      "files": [
+        {
+          "path": "x-route-priced-s42-1000/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-1000-a01/outputs/coco1000.json",
+          "bytes": 356360,
+          "sha256": "116b8b98cb294f0a9d4ef82f42ac0ae5dfa289177e61e1757aca2818788e0271"
+        },
+        {
+          "path": "x-route-priced-s42-1000/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-1000-a01/outputs/recap256.jsonl",
+          "bytes": 81348,
+          "sha256": "3d203ba440d43136ced61815f1f4fc72d031b39b69a90fc7f75056bedb5a52b4"
+        },
+        {
+          "path": "x-route-priced-s42-1000/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-1000-a01/outputs/recap256.header.json",
+          "bytes": 417,
+          "sha256": "3b71b3063fb6fc2dde8e88a83175a42ad8420260e359ab7e3e9d941335358f58"
+        },
+        {
+          "path": "x-route-priced-s42-1000/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-1000-a01/outputs/geometry.json",
+          "bytes": 62269,
+          "sha256": "35a941f4c5f10ae45b47f4149af88bdf20dc1336d1dbbc65dc666c57883aafd3"
+        },
+        {
+          "path": "x-route-priced-s42-1000/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-1000-a01/outputs/centroid_probe.json",
+          "bytes": 1752,
+          "sha256": "2d7f7ad8f8b7976c20212fa0ef26dfa058b2d8b49c8e0fd172c601b113b9adb4"
+        }
+      ]
+    },
+    "milestone-x-route-priced-10000-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-10000-a01/transfer.json",
+      "transfer_sha256": "7cbca8cb2c0b2d9188b373384add26d5dac976510c7516a804c7f1640b64229b",
+      "kind": "milestone",
+      "arm": "x-route-priced",
+      "step": 10000,
+      "files": [
+        {
+          "path": "x-route-priced-s42-10000/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-10000-a01/outputs/coco1000.json",
+          "bytes": 356808,
+          "sha256": "a6f0b068fd1ec24e8210b862c9ce08ff032d2f68807fd4d2968ce7de09947082"
+        },
+        {
+          "path": "x-route-priced-s42-10000/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-10000-a01/outputs/recap256.jsonl",
+          "bytes": 81341,
+          "sha256": "ff693fe2438fbcac29233a83f01398bf2df1b140be65b2749d58f9cd21d580a0"
+        },
+        {
+          "path": "x-route-priced-s42-10000/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-10000-a01/outputs/recap256.header.json",
+          "bytes": 416,
+          "sha256": "4f428fa675614aeac2d4fffdd6ff63ff9e994ae5cd263c879c22f9f438910854"
+        },
+        {
+          "path": "x-route-priced-s42-10000/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-10000-a01/outputs/geometry.json",
+          "bytes": 62267,
+          "sha256": "64f47b69f5ed2a7cfe75e87a01fe5d263028ab39a20935fc94ee4c03655a8298"
+        },
+        {
+          "path": "x-route-priced-s42-10000/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-10000-a01/outputs/centroid_probe.json",
+          "bytes": 1761,
+          "sha256": "bb173601f266ebb41e67068aa103c26bf951452f35464ea75104c4f3d10dc0d8"
+        }
+      ]
+    },
+    "milestone-x-route-priced-2500-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-2500-a01/transfer.json",
+      "transfer_sha256": "4c09fa9af5f6d771c0933c707b7f83cb5c5868601f4c7d4cc5b2da84bcd3aab4",
+      "kind": "milestone",
+      "arm": "x-route-priced",
+      "step": 2500,
+      "files": [
+        {
+          "path": "x-route-priced-s42-2500/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-2500-a01/outputs/coco1000.json",
+          "bytes": 356033,
+          "sha256": "0d14ea3b7a7d231ff566c91a15e4826ec36c72a0d7af7c2e017794f604a282aa"
+        },
+        {
+          "path": "x-route-priced-s42-2500/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-2500-a01/outputs/recap256.jsonl",
+          "bytes": 81388,
+          "sha256": "29b34c60a5219e00c6c8de4568bfdb7957e9c29a03b26833971c06939ff14f5e"
+        },
+        {
+          "path": "x-route-priced-s42-2500/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-2500-a01/outputs/recap256.header.json",
+          "bytes": 416,
+          "sha256": "925466440da90ddfa3876079eaf6b5e8e4838e19dfeb13559fbba16944a55de4"
+        },
+        {
+          "path": "x-route-priced-s42-2500/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-2500-a01/outputs/geometry.json",
+          "bytes": 62262,
+          "sha256": "f8cd536888e35504adbdd69e6ed843f4c52138ca4544ff23404249384e2cc526"
+        },
+        {
+          "path": "x-route-priced-s42-2500/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-2500-a01/outputs/centroid_probe.json",
+          "bytes": 1761,
+          "sha256": "41c7688f5a9f47cf49b8f4c8b4cd18ece4bafd40efbab3f4b31b7f6a39b347be"
+        }
+      ]
+    },
+    "milestone-x-route-priced-5000-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-5000-a01/transfer.json",
+      "transfer_sha256": "5e7bf7fe39c96f4b78165bd61466ff0208bfe132b824674e259639e5def8c56a",
+      "kind": "milestone",
+      "arm": "x-route-priced",
+      "step": 5000,
+      "files": [
+        {
+          "path": "x-route-priced-s42-5000/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-5000-a01/outputs/coco1000.json",
+          "bytes": 356247,
+          "sha256": "625439203e0e2d1f14bf161850d7ddcc37365d0eb2488138cdec85159c80c84a"
+        },
+        {
+          "path": "x-route-priced-s42-5000/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-5000-a01/outputs/recap256.jsonl",
+          "bytes": 81415,
+          "sha256": "8ade8de56bd69c9066334d28adadc9f66d9af27670ca65920476e6b492f91d88"
+        },
+        {
+          "path": "x-route-priced-s42-5000/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-5000-a01/outputs/recap256.header.json",
+          "bytes": 417,
+          "sha256": "8e88ce78cfdd91d7fb8e4e94a3cb50749158c26b8bd6cc78f119f21c0786006c"
+        },
+        {
+          "path": "x-route-priced-s42-5000/geometry.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-5000-a01/outputs/geometry.json",
+          "bytes": 62262,
+          "sha256": "44fe0b48c5a13d3611a67869b3bfae0446ea8fd74fb6a54422eca3e9a7b336fc"
+        },
+        {
+          "path": "x-route-priced-s42-5000/centroid_probe.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/milestone-x-route-priced-5000-a01/outputs/centroid_probe.json",
+          "bytes": 1764,
+          "sha256": "36afba4fb47bab4751ba0394030f297d5f02b6f671a49b16f8fb83775fb43fd0"
+        }
+      ]
+    },
+    "probe-x-dist-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/probe-x-dist-22667-a01/transfer.json",
+      "transfer_sha256": "4a010679e958b37a73459b6e9e24d026fd3a9be85230fce5b257f80cb73ce102",
+      "kind": "probe",
+      "arm": "x-dist",
+      "step": 22667,
+      "files": [
+        {
+          "path": "probe/x-dist-s42.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/probe-x-dist-22667-a01/outputs/probe.json",
+          "bytes": 780874,
+          "sha256": "fa86dc36d53378bcbd7efb5efa393b1c12e8112add7646c60fb1c43e83b824d4"
+        }
+      ]
+    },
+    "probe-x-route-anneal-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/probe-x-route-anneal-22667-a01/transfer.json",
+      "transfer_sha256": "4d336a57483e892f1ba5d57aebb236bff72cfc0ecc15fe5944ec373514aaf457",
+      "kind": "probe",
+      "arm": "x-route-anneal",
+      "step": 22667,
+      "files": [
+        {
+          "path": "probe/x-route-anneal-s42.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/probe-x-route-anneal-22667-a01/outputs/probe.json",
+          "bytes": 156275,
+          "sha256": "e0f5b2c23031d40dfe24c00c382f78a2ef1238093932aa19bb2b6638503873ba"
+        }
+      ]
+    },
+    "probe-x-route-priced-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/probe-x-route-priced-22667-a01/transfer.json",
+      "transfer_sha256": "3a4e011dc60953dc650b850827dd39ac526d942ebdd3fb27ba3d04836c5a67fb",
+      "kind": "probe",
+      "arm": "x-route-priced",
+      "step": 22667,
+      "files": [
+        {
+          "path": "probe/x-route-priced-s42.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/probe-x-route-priced-22667-a01/outputs/probe.json",
+          "bytes": 156339,
+          "sha256": "f23ffef23cf74bba366f5f69343d812adb33a4d16fe330f066da8db74364af77"
+        }
+      ]
+    },
+    "return-x-route-anneal-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/return-x-route-anneal-22667-a01/transfer.json",
+      "transfer_sha256": "8378dfacb9b0c2809fba924015a789fb35a8de5e541fc15754f0a82d49fa67b7",
+      "kind": "return",
+      "arm": "x-route-anneal",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-anneal-s42/checkpoints.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/return-x-route-anneal-22667-a01/outputs/checkpoints.json",
+          "bytes": 13626,
+          "sha256": "4a354fcbf07e745a4be632393b60b91e70bbb0ab43d88c9421181b0cfa05beb4"
+        }
+      ]
+    },
+    "return-x-route-priced-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/return-x-route-priced-22667-a01/transfer.json",
+      "transfer_sha256": "0bd104bdfa83d7e1b037b84a88b68e72156decd788fcd22c52a4298091c6372f",
+      "kind": "return",
+      "arm": "x-route-priced",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-priced-s42/checkpoints.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/return-x-route-priced-22667-a01/outputs/checkpoints.json",
+          "bytes": 13626,
+          "sha256": "4d4632a8c0d4a44472b3110bb309641367e48fc8015282665bd9eb4f21fb9bed"
+        }
+      ]
+    },
+    "scores-x-route-anneal-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/scores-x-route-anneal-22667-a01/prefix-transfer.json",
+      "transfer_sha256": "8eb347ab54bbf8afde7df376a6da6fd794d53d017f4aa2ee7fb7e1d3c55cda32",
+      "kind": "score-prefix",
+      "arm": "x-route-anneal",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-anneal-s42/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/scores-x-route-anneal-22667-a01/outputs/coco1000.json",
+          "bytes": 356406,
+          "sha256": "8b3f0b4c29484c70531ed24da141de3e2dd58e39d03bbf25a607ec18e2fa3102"
+        },
+        {
+          "path": "x-route-anneal-s42/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/scores-x-route-anneal-22667-a01/outputs/recap256.jsonl",
+          "bytes": 81472,
+          "sha256": "a6199a16f76412ab9033f85f9e602a9dc7880926516c3b9369c1e929c50ca777"
+        },
+        {
+          "path": "x-route-anneal-s42/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/scores-x-route-anneal-22667-a01/outputs/recap256.header.json",
+          "bytes": 416,
+          "sha256": "2204c18dedf3a35be067f9495cb8f1341208868d9dda28b257aa8739eb84e639"
+        }
+      ]
+    },
+    "scores-x-route-priced-22667-a01": {
+      "transfer": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/scores-x-route-priced-22667-a01/prefix-transfer.json",
+      "transfer_sha256": "ec72daa96ae57a51af43a04a137786f79ca39bee1b0b0bb1aec528bf04579bff",
+      "kind": "score-prefix",
+      "arm": "x-route-priced",
+      "step": 22667,
+      "files": [
+        {
+          "path": "x-route-priced-s42/coco1000.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/scores-x-route-priced-22667-a01/outputs/coco1000.json",
+          "bytes": 356817,
+          "sha256": "d7519523cf16fd95f61f83028cf3b3bbf1b4c83ab808216d351a59ecc9efb5a9"
+        },
+        {
+          "path": "x-route-priced-s42/recap256.jsonl",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/scores-x-route-priced-22667-a01/outputs/recap256.jsonl",
+          "bytes": 81380,
+          "sha256": "4c171cd1641fbd5b39db8371e05516bf996218126c35053520aca3023d1bc560"
+        },
+        {
+          "path": "x-route-priced-s42/recap256.header.json",
+          "source": "/private/tmp/small-vlm-sma59-61-closeout-20261106/a01/collected/94/scores-x-route-priced-22667-a01/outputs/recap256.header.json",
+          "bytes": 417,
+          "sha256": "afc693e0dec5eeb5b171a46e83c996cc70a744459e71e88b51cc8ef0fb7ddf6d"
+        }
+      ]
+    }
+  },
+  "result_bindings": [
+    {
+      "path": "results/x-route-anneal-s42/capeval-caption-stats.json.gz",
+      "raw_bytes": 257,
+      "raw_sha256": "db0b32de35eff263906da8cac9ec28a6760f57c726e642adc0883870f323c7e5",
+      "stored_sha256": "81b04bd4e6de44fe571de49eed7dfea21a4036d0b5f16bbf56280464e0b00288"
+    },
+    {
+      "path": "results/x-route-anneal-s42/capeval-captions.provenance.json.gz",
+      "raw_bytes": 885,
+      "raw_sha256": "6860a0e88d437deb2d711ec51f9e2fd2cee428ef1ed84eb15b079778059dbf2b",
+      "stored_sha256": "72e9418758376f518d3d07b3782a2b26c7d2ee7d8e31130eeb90e35491fba702"
+    },
+    {
+      "path": "results/x-route-anneal-s42/capeval-captions.json.gz",
+      "raw_bytes": 1326291,
+      "raw_sha256": "4052046c69ffcd2043ae95c81eedce4db1d1b08ee51c5b5bda4429df622ea520",
+      "stored_sha256": "851517c1a7b87b37ca2206ceb04dfd3bb9e661bc64d1d923c716b39fd277ffd0"
+    },
+    {
+      "path": "results/x-route-anneal-s42/capeval-captions.metadata.json.gz",
+      "raw_bytes": 1299,
+      "raw_sha256": "131d08b6ffe46ec364235d4b07852ab777a1012835abe337adba4552e74c3ca2",
+      "stored_sha256": "59a413036b5c8e7521436b0b550ce870630a0cb0b45ba1b9f380334eb88b39db"
+    },
+    {
+      "path": "results/x-route-priced-s42/capeval-caption-stats.json.gz",
+      "raw_bytes": 257,
+      "raw_sha256": "bbfef4c26f3d0fe9913ed92d30aa2c1a33a06b96f24a1f4b8bdbd27c71ba228e",
+      "stored_sha256": "3600dea8bdf1af7f6951a03f83eeb2210457f45e54a00ec1080332358d98ea7a"
+    },
+    {
+      "path": "results/x-route-priced-s42/capeval-captions.provenance.json.gz",
+      "raw_bytes": 885,
+      "raw_sha256": "8e73e892bd3a4845c89d0676dcfe7340b4e9b6a44c491f67c8343b5bb7525860",
+      "stored_sha256": "e237a96531f9c5d0e1a2c4364b9897eda65299785ce36fb39b93daeb4cd0f857"
+    },
+    {
+      "path": "results/x-route-priced-s42/capeval-captions.json.gz",
+      "raw_bytes": 1239140,
+      "raw_sha256": "eed5541b8b23f1f0c1cb06cee5a31f08ab740ea39dced276b12f9a09584d60a9",
+      "stored_sha256": "97e10287f3461982b0728bd4ed37b9393f10cd87e9d74d1f0b2f2f1cb02032c3"
+    },
+    {
+      "path": "results/x-route-priced-s42/capeval-captions.metadata.json.gz",
+      "raw_bytes": 1289,
+      "raw_sha256": "d876aa271513844be2b6ed19c8b16ac9f5a1deceaae9fa3a6b7a90633d111d63",
+      "stored_sha256": "ae82f6bf224e7f2d519db911c526dde620b46672fa7f59ed5d9f66dfd97072be"
+    },
+    {
+      "path": "results/x-route-anneal-s42/geometry.json.gz",
+      "raw_bytes": 62224,
+      "raw_sha256": "4bb5718c754846e53267c97a5bd9701dcafc6c80e76b00322e0997e1ee354ffc",
+      "stored_sha256": "e476196316ca9fd40f3ba4e0752fda853a2247dc4391b91c6f9789b1016dabba"
+    },
+    {
+      "path": "results/x-route-anneal-s42/centroid_probe.json.gz",
+      "raw_bytes": 1757,
+      "raw_sha256": "415518c645cdaeac05bb08174ea318a2e019d8660077a0128ee64e6d1c0258e2",
+      "stored_sha256": "7173c488534cdbce2ef7fcee02107a2d27c5c7c7026406959f6113f157b1f09b"
+    },
+    {
+      "path": "results/x-route-priced-s42/geometry.json.gz",
+      "raw_bytes": 62206,
+      "raw_sha256": "15b46614d1026314e35a250f2bd8a9da002df35864156ab876e5a97eb12263aa",
+      "stored_sha256": "62ee5eb15fc444b602123559c79143aad983a137b8a6c3d5185559877f5ed7b1"
+    },
+    {
+      "path": "results/x-route-priced-s42/centroid_probe.json.gz",
+      "raw_bytes": 1750,
+      "raw_sha256": "3c1f64d5539406b8788e9142e3b7bc1976b2f2f099b38b6274a0eea61ef39178",
+      "stored_sha256": "d14a9a3b12be416779e5aad1a9dd436bd2ecd591ceff3bec82606271bda5ff0b"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-1/verdicts.jsonl.gz",
+      "raw_bytes": 54619,
+      "raw_sha256": "4e168cbdbdad509d3dbdb15143d9b0b067b17545fdca11183f4248caabf791b7",
+      "stored_sha256": "a0cfe53bb6e8a8eef7f557e6dcd14e0bee67ce7fa9dcc1de2c8b4b8f2289725b"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-1/judge_metadata.json.gz",
+      "raw_bytes": 686,
+      "raw_sha256": "95879742e5e4e9fac8ff6becc1e092d1f00eb12758138c7d87373297da01c86c",
+      "stored_sha256": "9b1b2454351afe9a4246bf04f0a7e30f4f23fca8bfe40dee5e5d46dac6a57989"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-1/judge_errors.json.gz",
+      "raw_bytes": 177,
+      "raw_sha256": "454d278d85f6c835058521ee0b53cd9fb53199b804e15f34d29441a234a8ec42",
+      "stored_sha256": "2bdb58b9fa0cdc8b2c656a2bf35669389acd639836d140c9a0dc30a8ea87f4f5"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-1/metrics.json.gz",
+      "raw_bytes": 7637,
+      "raw_sha256": "6dd08f20c6e89c15f408a39de508c63e442e9b2f6eb7e94da783802f99494598",
+      "stored_sha256": "f971cb46140b0da6f445fa0f20ab085533d5f25a18b207453befdb6c5fe4cb78"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-1/results_summary.json.gz",
+      "raw_bytes": 1042,
+      "raw_sha256": "fd574ad19e23a8aa04a8f01ef5cfadd1e98465b0a9999b268134680f85cfd5e0",
+      "stored_sha256": "c78d93e3032ec71001b8238aeb7467874e3dacc6a39d1b0ba437eab64ba4b73f"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-2/verdicts.jsonl.gz",
+      "raw_bytes": 54613,
+      "raw_sha256": "039873d3fead403181cccc7d52bcd5354f60f16f3d4c5e7df4487294b0f9c703",
+      "stored_sha256": "898366a1e7f8a94e4e3a18ae450242684bb70e24b6a2ec9421283ec70f16e6c1"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-2/judge_metadata.json.gz",
+      "raw_bytes": 686,
+      "raw_sha256": "95879742e5e4e9fac8ff6becc1e092d1f00eb12758138c7d87373297da01c86c",
+      "stored_sha256": "9b1b2454351afe9a4246bf04f0a7e30f4f23fca8bfe40dee5e5d46dac6a57989"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-2/judge_errors.json.gz",
+      "raw_bytes": 177,
+      "raw_sha256": "454d278d85f6c835058521ee0b53cd9fb53199b804e15f34d29441a234a8ec42",
+      "stored_sha256": "2bdb58b9fa0cdc8b2c656a2bf35669389acd639836d140c9a0dc30a8ea87f4f5"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-2/metrics.json.gz",
+      "raw_bytes": 7632,
+      "raw_sha256": "349a830f033fc5f6b97ff6d5649180966f0f527c5f41aa0bb2d008ceefabb545",
+      "stored_sha256": "2194b9917db3b883aca1505e0affa979c50494eba39ce866c8712b23b6a63ad1"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-2/results_summary.json.gz",
+      "raw_bytes": 1038,
+      "raw_sha256": "b08dc4601a1a5732e5da46458115df84f4f39e7daca18e126f6b9c27ccf11391",
+      "stored_sha256": "bd24cdf5c56c74e09854aa9824d52785dbe0c4bb4117dbd0e263ca0099e25dee"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-3/verdicts.jsonl.gz",
+      "raw_bytes": 54609,
+      "raw_sha256": "278ebbc5119e0fdc753238c42c6c2c99308a56832d80e535697f28d1a72e253b",
+      "stored_sha256": "488026826aade9c1a13d4d8ad1c95b7197b42794c480691ec1cc922c59d92a42"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-3/judge_metadata.json.gz",
+      "raw_bytes": 686,
+      "raw_sha256": "95879742e5e4e9fac8ff6becc1e092d1f00eb12758138c7d87373297da01c86c",
+      "stored_sha256": "9b1b2454351afe9a4246bf04f0a7e30f4f23fca8bfe40dee5e5d46dac6a57989"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-3/judge_errors.json.gz",
+      "raw_bytes": 177,
+      "raw_sha256": "454d278d85f6c835058521ee0b53cd9fb53199b804e15f34d29441a234a8ec42",
+      "stored_sha256": "2bdb58b9fa0cdc8b2c656a2bf35669389acd639836d140c9a0dc30a8ea87f4f5"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-3/metrics.json.gz",
+      "raw_bytes": 7637,
+      "raw_sha256": "669a9489b790c5871fc084100830397845d7c25d68eb537e5354cfd8751a8d51",
+      "stored_sha256": "e492b2d57a7b0be823f2287c9358dfe64d032c59933cfe3795af779bd076f299"
+    },
+    {
+      "path": "results/x-route-anneal-s42/judge/pass-3/results_summary.json.gz",
+      "raw_bytes": 1042,
+      "raw_sha256": "28f7ffd2874052af08edba4fe6b410995742e36ed5f7b57f5f255545d733a543",
+      "stored_sha256": "a426861e8e3dd033e7d4ce1cef7b01ac05e97074b82c55271607f82288e2b94a"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-1/verdicts.jsonl.gz",
+      "raw_bytes": 54653,
+      "raw_sha256": "2e4514662065353d47fc1b8235710a3488b4b793eeb6d383e01ef8576aacffd2",
+      "stored_sha256": "3a10d69bafcb60fb853757d84be2afb45db341f711b1b2b2e2e76d2b76c9160f"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-1/judge_metadata.json.gz",
+      "raw_bytes": 686,
+      "raw_sha256": "0cdd05ac64e4b9b0d11c738190194dd5b26ae60e11b4182d01263d6dd55e0459",
+      "stored_sha256": "e98923bcffd81a129213a3ab5334c404840b7cecca308a8414755d6752159dee"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-1/judge_errors.json.gz",
+      "raw_bytes": 177,
+      "raw_sha256": "942165e4cc68b7a1cf6d948e49153bc7f949820ab3213632ec33475b711b7f46",
+      "stored_sha256": "b7bfbc666e04b192c8bcf3b4c393b27110c0c057165247e2c6664d7365a98c58"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-1/metrics.json.gz",
+      "raw_bytes": 7642,
+      "raw_sha256": "a0768af0a3750e53746ab629816fb5124abb9e10f8e6e73278506d9425b3cfa3",
+      "stored_sha256": "578471a6f746e89d159723f1c52771f1a6252282246b83a4f80cc3bce969f1c2"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-1/results_summary.json.gz",
+      "raw_bytes": 1042,
+      "raw_sha256": "57baabf7c230a539e1908c5da1c47fa41dd2636cfd08ffba180b50ac66499d58",
+      "stored_sha256": "034207a7df18c506638d3824d0e85062bbb238b2dd4c2472f5a381ca1fb294dc"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-2/verdicts.jsonl.gz",
+      "raw_bytes": 54649,
+      "raw_sha256": "1709e78f97c2a97a4522331fe26286f016bc4d0daa49036a9fe82d6718f408ac",
+      "stored_sha256": "543792f7d0a7158791f227023f9e2eebb3232cc5d9835b97f08d397046c75bb2"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-2/judge_metadata.json.gz",
+      "raw_bytes": 686,
+      "raw_sha256": "0cdd05ac64e4b9b0d11c738190194dd5b26ae60e11b4182d01263d6dd55e0459",
+      "stored_sha256": "e98923bcffd81a129213a3ab5334c404840b7cecca308a8414755d6752159dee"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-2/judge_errors.json.gz",
+      "raw_bytes": 177,
+      "raw_sha256": "942165e4cc68b7a1cf6d948e49153bc7f949820ab3213632ec33475b711b7f46",
+      "stored_sha256": "b7bfbc666e04b192c8bcf3b4c393b27110c0c057165247e2c6664d7365a98c58"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-2/metrics.json.gz",
+      "raw_bytes": 7641,
+      "raw_sha256": "c34773fe9e52a30089c2c0df3c94558e773839eda98b500c78899b75b9dced1c",
+      "stored_sha256": "3c8122723e03d91be3afcb55995389c2fb343acc88d1d41848c1d65381699ea6"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-2/results_summary.json.gz",
+      "raw_bytes": 1041,
+      "raw_sha256": "f911a09c27be2a9834578999b09352b3a4893c081f564bd7c799a540cf845c62",
+      "stored_sha256": "af15864cb06b0abd911b3599f360c4fb301101727811fb10b625975a0499533f"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-3/verdicts.jsonl.gz",
+      "raw_bytes": 54657,
+      "raw_sha256": "4f0206d2c68bac598138797d82c8c18801c16bf52e559cea5bd12094fea6fc20",
+      "stored_sha256": "6ac6496d47f8f1f26bec4ad5b5bf6c03b10c835ba61621992203cfd7f4746b7a"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-3/judge_metadata.json.gz",
+      "raw_bytes": 686,
+      "raw_sha256": "0cdd05ac64e4b9b0d11c738190194dd5b26ae60e11b4182d01263d6dd55e0459",
+      "stored_sha256": "e98923bcffd81a129213a3ab5334c404840b7cecca308a8414755d6752159dee"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-3/judge_errors.json.gz",
+      "raw_bytes": 177,
+      "raw_sha256": "942165e4cc68b7a1cf6d948e49153bc7f949820ab3213632ec33475b711b7f46",
+      "stored_sha256": "b7bfbc666e04b192c8bcf3b4c393b27110c0c057165247e2c6664d7365a98c58"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-3/metrics.json.gz",
+      "raw_bytes": 7639,
+      "raw_sha256": "903b04ad9cc9badcfdd78c140fbb25b61fc23725f139153baa7b28e11822ce3a",
+      "stored_sha256": "a50305a78e5d95cb7f6d8309a262149658380a6372e21fd9d32dc502f1c9735f"
+    },
+    {
+      "path": "results/x-route-priced-s42/judge/pass-3/results_summary.json.gz",
+      "raw_bytes": 1041,
+      "raw_sha256": "5bddce26ccc711a603b7287ceaaebe41024c3a3efc94b397cd72a432936e305a",
+      "stored_sha256": "837a284b3cc4064960b0199e30b8016f259b6963a83c2b025ebc1e1b442a1385"
+    },
+    {
+      "path": "results/x-route-anneal-s42-1000/coco1000.json.gz",
+      "raw_bytes": 356491,
+      "raw_sha256": "1e381e823342368d46c3b775696c8bdda0646cbd912670bda0423e3d2d3cbf40",
+      "stored_sha256": "71bf3692234dac867514992df24b97fb8037376c8edc91dc0f614983420327d9"
+    },
+    {
+      "path": "results/x-route-anneal-s42-1000/recap256.jsonl.gz",
+      "raw_bytes": 81498,
+      "raw_sha256": "a8fe9a0ee7affec17fbd19730663a91a44e2d3ec3a0018a4e4ebc75e0b79c79b",
+      "stored_sha256": "09ec8c0fe8ef7b24543f1326f9dbde2b7669130a249e97a2dd11ec610ff0aaf5"
+    },
+    {
+      "path": "results/x-route-anneal-s42-1000/recap256.header.json.gz",
+      "raw_bytes": 417,
+      "raw_sha256": "52d2c319924cd8f22882fb2ba71a7f71cbcc03b92572b21513b0416c51de0e03",
+      "stored_sha256": "ba6e9c222035d890c82ff8f24ed1fe06c9272670518c70228e5e938d8f7c692f"
+    },
+    {
+      "path": "results/x-route-anneal-s42-1000/geometry.json.gz",
+      "raw_bytes": 62261,
+      "raw_sha256": "7376535b6dc8b09186887d7d114ecc8909f88c117b7595264b150adfbaddaa92",
+      "stored_sha256": "8e6c886802942f97142bee6635f5d98f5c57b05b4c83ff7e430433b2c02e8bea"
+    },
+    {
+      "path": "results/x-route-anneal-s42-1000/centroid_probe.json.gz",
+      "raw_bytes": 1754,
+      "raw_sha256": "0c312427d1380f89ef044b635a99b08ef070df61b68f6ffb72dde646a254b2b5",
+      "stored_sha256": "778bb1317556550670d9335ba9584c51a72d33db6d70bd54d57fc212c55d675c"
+    },
+    {
+      "path": "results/x-route-anneal-s42-10000/coco1000.json.gz",
+      "raw_bytes": 356604,
+      "raw_sha256": "b1de2e301ad812b44b8dbf18639abab43620253ccdc590396ed7ee03ea7d65f7",
+      "stored_sha256": "c495ba53997cd70003709cbfa47acf6feea4e7ca6bfdb8217bfb308742abfe6d"
+    },
+    {
+      "path": "results/x-route-anneal-s42-10000/recap256.jsonl.gz",
+      "raw_bytes": 81494,
+      "raw_sha256": "a6a7dc1a96ad0b41997c8c9d96dba02b0b002ad547eab0e659be79ebc07faa0b",
+      "stored_sha256": "4e0989cc09cc708def4367726930b5f644ad2ec2d3fe6b9066a9dd99a54187fb"
+    },
+    {
+      "path": "results/x-route-anneal-s42-10000/recap256.header.json.gz",
+      "raw_bytes": 416,
+      "raw_sha256": "11ca76b20e2f3a55c7628799fcd496e124161cad639c4110d2f3f78f4c73e024",
+      "stored_sha256": "b64cf097c03f65c2822e510d018692497de5f9b18e3f87a520ac1095561bd604"
+    },
+    {
+      "path": "results/x-route-anneal-s42-10000/geometry.json.gz",
+      "raw_bytes": 62198,
+      "raw_sha256": "d21b8fc77cd0e385108149fba202daad30ead0f91c8fafde72c80f99ba50a095",
+      "stored_sha256": "b46628a16fa46a35999f1055306068e95e866582e3a4cd50b8d8b6f011c1b602"
+    },
+    {
+      "path": "results/x-route-anneal-s42-10000/centroid_probe.json.gz",
+      "raw_bytes": 1760,
+      "raw_sha256": "a09adade832a632aae2ff02c09a41bf417e54181f33b14fca12df65d6d3458c1",
+      "stored_sha256": "72462ae758dc55c540b2eb2250c4b72ec59f019a48db7dca99173bd0039edbb9"
+    },
+    {
+      "path": "results/x-route-anneal-s42-2500/coco1000.json.gz",
+      "raw_bytes": 356137,
+      "raw_sha256": "51fe5f6a312b2f76103c3c0e788a87878ae37ef9b3430aad18e6d7596794ac80",
+      "stored_sha256": "6448a614d2349927ffb65e28d4d7af88f91b85482107c08644781983e22b488c"
+    },
+    {
+      "path": "results/x-route-anneal-s42-2500/recap256.jsonl.gz",
+      "raw_bytes": 81619,
+      "raw_sha256": "de0bd40d56ebfee857113b1acdeeb4954d879b1b14ae1cd8bfea77d03eb6844e",
+      "stored_sha256": "5723a8abdbde266359005e5722fa1ca31361a58187279282b03a50ef0af8302e"
+    },
+    {
+      "path": "results/x-route-anneal-s42-2500/recap256.header.json.gz",
+      "raw_bytes": 417,
+      "raw_sha256": "0d210f1676e716e743bda39875af0f3a4ee69ebb28125c6ef713fa0f69449375",
+      "stored_sha256": "e9e3abaa552a40b10e02ed6e9d56f4495fb295b4709d8a36d2a0277838e2702e"
+    },
+    {
+      "path": "results/x-route-anneal-s42-2500/geometry.json.gz",
+      "raw_bytes": 62293,
+      "raw_sha256": "ae677b49b7f64404f6731f72d79269fd11b8424488571ce4ba0a80952b30010c",
+      "stored_sha256": "c9809f3fc2e851d125debbd82e48203763fa1de3c6171eef75915bdf761d78a8"
+    },
+    {
+      "path": "results/x-route-anneal-s42-2500/centroid_probe.json.gz",
+      "raw_bytes": 1756,
+      "raw_sha256": "f14abd5d0671413082c2b25729b2b86e2b225681c00394e39dcc0c0b5906f8d9",
+      "stored_sha256": "76306579a980b79fd196f1cfd2eb0df6b6c6ef9c38cbd77377a9ba86a4733ff8"
+    },
+    {
+      "path": "results/x-route-anneal-s42-5000/coco1000.json.gz",
+      "raw_bytes": 356319,
+      "raw_sha256": "1cd272f5649bb15d82a75f1b8afce488888f02ed06e60ad42801e9fd4aff5a90",
+      "stored_sha256": "6c8da43d8d996d73e788b327bb19ebb5ae42a043c1a994b47cb3f3aee28d10fa"
+    },
+    {
+      "path": "results/x-route-anneal-s42-5000/recap256.jsonl.gz",
+      "raw_bytes": 81324,
+      "raw_sha256": "a5a4223738b61c8e0946ed8690e198c303815bff6fa8e150326679c69d14fd45",
+      "stored_sha256": "fc7ac31889e3753b5143db6764c2a224f449c8e4f429b70b5fc5d8bb43dd058a"
+    },
+    {
+      "path": "results/x-route-anneal-s42-5000/recap256.header.json.gz",
+      "raw_bytes": 417,
+      "raw_sha256": "9ae91ca0810a7cb878baed31153cf7eae26bf1c1088caf97ac5ecf5e4ff8afbf",
+      "stored_sha256": "f602e5fdd10a86710b0035f828bfc930531cb181ac0c184a87603672a07b8dc9"
+    },
+    {
+      "path": "results/x-route-anneal-s42-5000/geometry.json.gz",
+      "raw_bytes": 62311,
+      "raw_sha256": "8dbdab399df2c9623e2d0c190539c3314c3f825d78e93abec61f95268d108efb",
+      "stored_sha256": "dbc5a6c0c66f052a5adfae14132be56fcef587c3b04aaffb15f18c24e58caf52"
+    },
+    {
+      "path": "results/x-route-anneal-s42-5000/centroid_probe.json.gz",
+      "raw_bytes": 1760,
+      "raw_sha256": "8237833fdadbbf4a6d5b97a7166bc294e9c40bdb39a337eaef493116dc5ee437",
+      "stored_sha256": "614c1a3a8d500098ce64565ce1d3ef701f7cd845578d2baa0e67f5a3d6c9425a"
+    },
+    {
+      "path": "results/x-route-priced-s42-1000/coco1000.json.gz",
+      "raw_bytes": 356360,
+      "raw_sha256": "116b8b98cb294f0a9d4ef82f42ac0ae5dfa289177e61e1757aca2818788e0271",
+      "stored_sha256": "720600cfb413c61df7d04fce167ac422f75ce4fb9e0fc2a49f6b1f6e3a200632"
+    },
+    {
+      "path": "results/x-route-priced-s42-1000/recap256.jsonl.gz",
+      "raw_bytes": 81348,
+      "raw_sha256": "3d203ba440d43136ced61815f1f4fc72d031b39b69a90fc7f75056bedb5a52b4",
+      "stored_sha256": "1e50ae23e778e87208ba270c0914506c0cd13aef3b25500a3d04ee281adcc8f7"
+    },
+    {
+      "path": "results/x-route-priced-s42-1000/recap256.header.json.gz",
+      "raw_bytes": 417,
+      "raw_sha256": "3b71b3063fb6fc2dde8e88a83175a42ad8420260e359ab7e3e9d941335358f58",
+      "stored_sha256": "402dcea6fcfd4e8a385d91ec1330433f02e1a4235207cbe80ef3fc00610e54f1"
+    },
+    {
+      "path": "results/x-route-priced-s42-1000/geometry.json.gz",
+      "raw_bytes": 62269,
+      "raw_sha256": "35a941f4c5f10ae45b47f4149af88bdf20dc1336d1dbbc65dc666c57883aafd3",
+      "stored_sha256": "cf83821935d41876e4adb4a87daf13d10101c86d17b577d053ff3176a0324285"
+    },
+    {
+      "path": "results/x-route-priced-s42-1000/centroid_probe.json.gz",
+      "raw_bytes": 1752,
+      "raw_sha256": "2d7f7ad8f8b7976c20212fa0ef26dfa058b2d8b49c8e0fd172c601b113b9adb4",
+      "stored_sha256": "0af4b9dd7efad5efbe192874b048f43b4285dbaf9d3e66991aa07398b6603bd5"
+    },
+    {
+      "path": "results/x-route-priced-s42-10000/coco1000.json.gz",
+      "raw_bytes": 356808,
+      "raw_sha256": "a6f0b068fd1ec24e8210b862c9ce08ff032d2f68807fd4d2968ce7de09947082",
+      "stored_sha256": "7d1514602440719df4c0765a4004cca46c3061ebcd713f0ac953fa899e71ffb1"
+    },
+    {
+      "path": "results/x-route-priced-s42-10000/recap256.jsonl.gz",
+      "raw_bytes": 81341,
+      "raw_sha256": "ff693fe2438fbcac29233a83f01398bf2df1b140be65b2749d58f9cd21d580a0",
+      "stored_sha256": "18159655fb7acbb71536bdafe1f243d74d80a9303e93e9952bf1b98e4ea985eb"
+    },
+    {
+      "path": "results/x-route-priced-s42-10000/recap256.header.json.gz",
+      "raw_bytes": 416,
+      "raw_sha256": "4f428fa675614aeac2d4fffdd6ff63ff9e994ae5cd263c879c22f9f438910854",
+      "stored_sha256": "c896c8639998ef797c25acce5bb86004b1198eb6b975f663c0af7466ac47846f"
+    },
+    {
+      "path": "results/x-route-priced-s42-10000/geometry.json.gz",
+      "raw_bytes": 62267,
+      "raw_sha256": "64f47b69f5ed2a7cfe75e87a01fe5d263028ab39a20935fc94ee4c03655a8298",
+      "stored_sha256": "dc065bad2557b3f762485b6ba8050d9578ec813dde3c213975c45e8033adb736"
+    },
+    {
+      "path": "results/x-route-priced-s42-10000/centroid_probe.json.gz",
+      "raw_bytes": 1761,
+      "raw_sha256": "bb173601f266ebb41e67068aa103c26bf951452f35464ea75104c4f3d10dc0d8",
+      "stored_sha256": "5c8215c321b9943946af54ec836adab4b634dfe4be89a729eb0854d1adf0d555"
+    },
+    {
+      "path": "results/x-route-priced-s42-2500/coco1000.json.gz",
+      "raw_bytes": 356033,
+      "raw_sha256": "0d14ea3b7a7d231ff566c91a15e4826ec36c72a0d7af7c2e017794f604a282aa",
+      "stored_sha256": "2ca5087652d44b1f1f37c7cbe14af6d38f0c96ed4fe78770e4d40a606cb5b8af"
+    },
+    {
+      "path": "results/x-route-priced-s42-2500/recap256.jsonl.gz",
+      "raw_bytes": 81388,
+      "raw_sha256": "29b34c60a5219e00c6c8de4568bfdb7957e9c29a03b26833971c06939ff14f5e",
+      "stored_sha256": "c24fe08f32f6a68a21d49669ae7a7884f00efc3167908098cd75dc701560e942"
+    },
+    {
+      "path": "results/x-route-priced-s42-2500/recap256.header.json.gz",
+      "raw_bytes": 416,
+      "raw_sha256": "925466440da90ddfa3876079eaf6b5e8e4838e19dfeb13559fbba16944a55de4",
+      "stored_sha256": "5ec17860c41d9840727d7ab6e996eeb07a40124b014564e024216c782ea5ea16"
+    },
+    {
+      "path": "results/x-route-priced-s42-2500/geometry.json.gz",
+      "raw_bytes": 62262,
+      "raw_sha256": "f8cd536888e35504adbdd69e6ed843f4c52138ca4544ff23404249384e2cc526",
+      "stored_sha256": "ecc18b7bd3fc4ed14dbafecc1db42ed4eb85e10f00fc36447820c1cea8b3d8c8"
+    },
+    {
+      "path": "results/x-route-priced-s42-2500/centroid_probe.json.gz",
+      "raw_bytes": 1761,
+      "raw_sha256": "41c7688f5a9f47cf49b8f4c8b4cd18ece4bafd40efbab3f4b31b7f6a39b347be",
+      "stored_sha256": "ce17bfe3d824f011f3a57731f7bd2b753334b4ac71aafe2b5010f6acd10ba659"
+    },
+    {
+      "path": "results/x-route-priced-s42-5000/coco1000.json.gz",
+      "raw_bytes": 356247,
+      "raw_sha256": "625439203e0e2d1f14bf161850d7ddcc37365d0eb2488138cdec85159c80c84a",
+      "stored_sha256": "545ffc61b2e6590f9ad923c4fec7535764f1b3ac85c528a51c36d59e449a442c"
+    },
+    {
+      "path": "results/x-route-priced-s42-5000/recap256.jsonl.gz",
+      "raw_bytes": 81415,
+      "raw_sha256": "8ade8de56bd69c9066334d28adadc9f66d9af27670ca65920476e6b492f91d88",
+      "stored_sha256": "c3173062750708c19d82cb3ff06cb618015395bffdfd8629280ca99372cb3356"
+    },
+    {
+      "path": "results/x-route-priced-s42-5000/recap256.header.json.gz",
+      "raw_bytes": 417,
+      "raw_sha256": "8e88ce78cfdd91d7fb8e4e94a3cb50749158c26b8bd6cc78f119f21c0786006c",
+      "stored_sha256": "be1b155f4bba0e2410f951f40a773a7c792226f3e1e63a6008d32eb28d6c1c73"
+    },
+    {
+      "path": "results/x-route-priced-s42-5000/geometry.json.gz",
+      "raw_bytes": 62262,
+      "raw_sha256": "44fe0b48c5a13d3611a67869b3bfae0446ea8fd74fb6a54422eca3e9a7b336fc",
+      "stored_sha256": "8bef7f7d6beea0b79e77b2d19a087ff5183e18d68cfc5d4e3a0306e9848af6c4"
+    },
+    {
+      "path": "results/x-route-priced-s42-5000/centroid_probe.json.gz",
+      "raw_bytes": 1764,
+      "raw_sha256": "36afba4fb47bab4751ba0394030f297d5f02b6f671a49b16f8fb83775fb43fd0",
+      "stored_sha256": "e422c858761acaee1966263da5f47d2f23e5dfeebecacbf5af6b1f3307c03b68"
+    },
+    {
+      "path": "results/probe/x-dist-s42.json.gz",
+      "raw_bytes": 780874,
+      "raw_sha256": "fa86dc36d53378bcbd7efb5efa393b1c12e8112add7646c60fb1c43e83b824d4",
+      "stored_sha256": "b9e0cb98f6e956c3ab11b710d21b505dc7b85db492361ea4e826c659a034b251"
+    },
+    {
+      "path": "results/probe/x-route-anneal-s42.json.gz",
+      "raw_bytes": 156275,
+      "raw_sha256": "e0f5b2c23031d40dfe24c00c382f78a2ef1238093932aa19bb2b6638503873ba",
+      "stored_sha256": "48fc7dd6ffc5cd9659e857b86dee2525d3db09431171a06f7442f754ba7257ad"
+    },
+    {
+      "path": "results/probe/x-route-priced-s42.json.gz",
+      "raw_bytes": 156339,
+      "raw_sha256": "f23ffef23cf74bba366f5f69343d812adb33a4d16fe330f066da8db74364af77",
+      "stored_sha256": "342f99879f0930ec2edf93201235b0de31fba159de9eae0924ce6289d3743db4"
+    },
+    {
+      "path": "results/x-route-anneal-s42/checkpoints.json",
+      "raw_bytes": 13626,
+      "raw_sha256": "4a354fcbf07e745a4be632393b60b91e70bbb0ab43d88c9421181b0cfa05beb4",
+      "stored_sha256": "4a354fcbf07e745a4be632393b60b91e70bbb0ab43d88c9421181b0cfa05beb4"
+    },
+    {
+      "path": "results/x-route-priced-s42/checkpoints.json",
+      "raw_bytes": 13626,
+      "raw_sha256": "4d4632a8c0d4a44472b3110bb309641367e48fc8015282665bd9eb4f21fb9bed",
+      "stored_sha256": "4d4632a8c0d4a44472b3110bb309641367e48fc8015282665bd9eb4f21fb9bed"
+    },
+    {
+      "path": "results/x-route-anneal-s42/coco1000.json.gz",
+      "raw_bytes": 356406,
+      "raw_sha256": "8b3f0b4c29484c70531ed24da141de3e2dd58e39d03bbf25a607ec18e2fa3102",
+      "stored_sha256": "be1ac036e5e58770fdb39054d9ed7c9b7aef7301fb36a283b483675ee921d89d"
+    },
+    {
+      "path": "results/x-route-anneal-s42/recap256.jsonl.gz",
+      "raw_bytes": 81472,
+      "raw_sha256": "a6199a16f76412ab9033f85f9e602a9dc7880926516c3b9369c1e929c50ca777",
+      "stored_sha256": "5b7715dd9c1f93709de22b023db77e40382c8812c2269316ba842c99a6e1667c"
+    },
+    {
+      "path": "results/x-route-anneal-s42/recap256.header.json.gz",
+      "raw_bytes": 416,
+      "raw_sha256": "2204c18dedf3a35be067f9495cb8f1341208868d9dda28b257aa8739eb84e639",
+      "stored_sha256": "4f1b1fe0d34f556fbe43133dc03f070cf69191dd3656cfe9401800c473cb5f39"
+    },
+    {
+      "path": "results/x-route-priced-s42/coco1000.json.gz",
+      "raw_bytes": 356817,
+      "raw_sha256": "d7519523cf16fd95f61f83028cf3b3bbf1b4c83ab808216d351a59ecc9efb5a9",
+      "stored_sha256": "38488b43dfd74aad6c72722a40d41c88d019c0bb83dbebd0acf435ca52854dfd"
+    },
+    {
+      "path": "results/x-route-priced-s42/recap256.jsonl.gz",
+      "raw_bytes": 81380,
+      "raw_sha256": "4c171cd1641fbd5b39db8371e05516bf996218126c35053520aca3023d1bc560",
+      "stored_sha256": "c0922ab55992aa0fffd6b8fa9ded6ff5770dbb31ff9813bcd016a45be859edb6"
+    },
+    {
+      "path": "results/x-route-priced-s42/recap256.header.json.gz",
+      "raw_bytes": 417,
+      "raw_sha256": "afc693e0dec5eeb5b171a46e83c996cc70a744459e71e88b51cc8ef0fb7ddf6d",
+      "stored_sha256": "19ef46700a926afc8b97a6b004abab7c1ef207129227c37bd7f972276f48455f"
+    }
+  ],
+  "delivery_audits": [
+    {
+      "pr": 94,
+      "arm": "x-route-anneal",
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 45,
+      "bytes": 19187534311,
+      "optimizer": false,
+      "record_sha256": "4a354fcbf07e745a4be632393b60b91e70bbb0ab43d88c9421181b0cfa05beb4",
+      "record_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/return-x-route-anneal-22667-a01/checkpoints.json",
+      "manifest_binding": "all names, byte counts and SHA values agree with full worker verification",
+      "azure_verification": "approved upload_file: full SHA readback or metadata bound to an existing full verified readback",
+      "status": "passed"
+    },
+    {
+      "pr": 94,
+      "arm": "x-route-priced",
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "files": 45,
+      "bytes": 19180881790,
+      "optimizer": false,
+      "record_sha256": "4d4632a8c0d4a44472b3110bb309641367e48fc8015282665bd9eb4f21fb9bed",
+      "record_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/return-x-route-priced-22667-a01/checkpoints.json",
+      "manifest_binding": "all names, byte counts and SHA values agree with full worker verification",
+      "azure_verification": "approved upload_file: full SHA readback or metadata bound to an existing full verified readback",
+      "status": "passed"
+    }
+  ],
+  "wandb": [
+    {
+      "arm": "x-route-anneal",
+      "run_id": "b4no2hjt",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b4no2hjt",
+      "group_url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-11-03-route-variants/workspace",
+      "final_step": 22667,
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "source_sha256": "5d2ac8194530207125d2806e1e37658968b03421e77811226e0b2616c42ada41"
+    },
+    {
+      "arm": "x-route-priced",
+      "run_id": "niz60i2g",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/niz60i2g",
+      "group_url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-11-03-route-variants/workspace",
+      "final_step": 22667,
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "source_sha256": "b45faffea665c36a134b115b91e109244075a5ef3a5342d4e3db2e17ef19fbd4"
+    }
+  ]
+}

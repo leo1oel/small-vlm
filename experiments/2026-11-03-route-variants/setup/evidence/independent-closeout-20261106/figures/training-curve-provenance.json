@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "arm": "x-route-anneal",
+      "raw_sha256": "68cd079b4a953bb9d8b3cef1fba6d5ee66393441013fbe942b5d0fcd907f5739",
+      "rows": 22667,
+      "parts_manifest": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-11-03-route-variants/setup/evidence/formal-outcomes-20261105/x-route-anneal/worker/train-x-route-anneal-metrics.jsonl.xz.parts.json",
+      "parts_manifest_sha256": "6674b69e29c709e91cac9b5d8d84639271ae35a57884e45e9d9720629592a12d"
+    },
+    {
+      "arm": "x-route-priced",
+      "raw_sha256": "6cff579696b37aed8413c888713ba7afa9ab0afa13421846c606dcf14d38afb0",
+      "rows": 22667,
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-11-03-route-variants/setup/evidence/formal-outcomes-20261105/x-route-priced/worker/train-x-route-priced-metrics.jsonl.xz",
+      "stored_sha256": "bc8afa8d9ed4f47aeae8375bd6a9575e73761836ca4c699a72dd79935fae9d08"
+    }
+  ],
+  "smoothing": "200-step trailing arithmetic mean, with every raw step shown faintly",
+  "scope": "descriptive; guards use raw values, not smoothed curves"
+}

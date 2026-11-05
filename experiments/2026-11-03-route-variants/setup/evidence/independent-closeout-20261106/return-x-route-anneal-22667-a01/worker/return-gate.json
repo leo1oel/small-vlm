@@ -1,0 +1,13 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T20:48:09.606436+00:00",
+  "bytes": 19187534311,
+  "checkpoints": 5,
+  "elapsed_seconds": 6775.451863080263,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "optimizer": false,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/return-x-route-anneal-22667-a01/checkpoints.json",
+  "record_sha256": "4a354fcbf07e745a4be632393b60b91e70bbb0ab43d88c9421181b0cfa05beb4",
+  "status": "passed",
+  "verification": "approved upload_file: full SHA readback or metadata bound to an existing full verified readback"
+}

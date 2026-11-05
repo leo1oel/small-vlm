@@ -1,0 +1,17 @@
+{
+  "arm": "x-route-priced",
+  "at": "2026-11-05T19:33:44.799409+00:00",
+  "files": [
+    {
+      "bytes": 156339,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/probe-x-route-priced-22667-a01/probe.json",
+      "sha256": "f23ffef23cf74bba366f5f69343d812adb33a4d16fe330f066da8db74364af77"
+    }
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "probe",
+  "probe_images": 200,
+  "static_curve": false,
+  "status": "passed",
+  "step": 22667
+}

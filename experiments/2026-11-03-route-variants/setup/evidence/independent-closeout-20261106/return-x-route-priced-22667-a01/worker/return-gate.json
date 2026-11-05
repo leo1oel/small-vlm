@@ -1,0 +1,13 @@
+{
+  "arm": "x-route-priced",
+  "at": "2026-11-05T20:34:08.227754+00:00",
+  "bytes": 19180881790,
+  "checkpoints": 5,
+  "elapsed_seconds": 5934.08443643339,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "optimizer": false,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/return-x-route-priced-22667-a01/checkpoints.json",
+  "record_sha256": "4d4632a8c0d4a44472b3110bb309641367e48fc8015282665bd9eb4f21fb9bed",
+  "status": "passed",
+  "verification": "approved upload_file: full SHA readback or metadata bound to an existing full verified readback"
+}

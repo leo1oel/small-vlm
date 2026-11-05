@@ -1,0 +1,14 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T19:30:55.576119+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 2749.1890735189663,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "captions",
+  "phase": "completed",
+  "status": "passed",
+  "step": 22667
+}

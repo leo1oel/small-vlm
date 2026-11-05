@@ -1,0 +1,52 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T19:30:45.643120+00:00",
+  "caption_count": 300,
+  "files": [
+    {
+      "bytes": 257,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/capeval-caption-stats.json",
+      "sha256": "db0b32de35eff263906da8cac9ec28a6760f57c726e642adc0883870f323c7e5"
+    },
+    {
+      "bytes": 1326291,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/capeval-captions.json",
+      "sha256": "4052046c69ffcd2043ae95c81eedce4db1d1b08ee51c5b5bda4429df622ea520"
+    },
+    {
+      "bytes": 1299,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/capeval-captions.metadata.json",
+      "sha256": "131d08b6ffe46ec364235d4b07852ab777a1012835abe337adba4552e74c3ca2"
+    },
+    {
+      "bytes": 885,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/capeval-captions.provenance.json",
+      "sha256": "6860a0e88d437deb2d711ec51f9e2fd2cee428ef1ed84eb15b079778059dbf2b"
+    },
+    {
+      "bytes": 887,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/checkpoint-sha256.txt",
+      "sha256": "ae1f4638055ed86a65909b108f42014dcdae7b3293d385c32ebaf1f591ab9393"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/env-freeze-4a70d2bdb0cb42d0.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/env-torch-4a70d2bdb0cb42d0.txt",
+      "sha256": "8ae39b792a18dce6a9a805c0dc13364a76d7e7541a384e0831a08513b42e05f1"
+    },
+    {
+      "bytes": 39,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/captions-x-route-anneal-22667-a01/timings-captions.tsv",
+      "sha256": "e74b7b0b034318b4b1dc079c555fc3d1ec34fe8212352e90551adca7995c5603"
+    }
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "captions",
+  "max_new_tokens": 2048,
+  "status": "passed",
+  "step": 22667
+}

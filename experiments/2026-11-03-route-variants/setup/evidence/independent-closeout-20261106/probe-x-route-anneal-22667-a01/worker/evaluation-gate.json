@@ -1,0 +1,17 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T19:30:47.384252+00:00",
+  "files": [
+    {
+      "bytes": 156275,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/closeout-a01/probe-x-route-anneal-22667-a01/probe.json",
+      "sha256": "e0f5b2c23031d40dfe24c00c382f78a2ef1238093932aa19bb2b6638503873ba"
+    }
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "probe",
+  "probe_images": 200,
+  "static_curve": false,
+  "status": "passed",
+  "step": 22667
+}

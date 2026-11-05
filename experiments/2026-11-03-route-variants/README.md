@@ -38,9 +38,9 @@ jobs:
   - {"id": "52973db88ee37059", "arm": "x-route-priced", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
   - {"id": "4a70d2bdb0cb42d0", "arm": "x-route-anneal", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
   - {"id": "f1f830704ff11643", "arm": "x-route-priced", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
-  - {"id": "9d629a07dacc507a", "arm": "x-route-anneal", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "ff13cb4419c086f6", "arm": "x-route-priced", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "f63ecfab295df2b7", "arm": "x-dist", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "9d629a07dacc507a", "arm": "x-route-anneal", "kind": "return", "part": "return", "step": 22667, "state": "COMPLETED"}
+  - {"id": "ff13cb4419c086f6", "arm": "x-route-priced", "kind": "return", "part": "return", "step": 22667, "state": "COMPLETED"}
+  - {"id": "f63ecfab295df2b7", "arm": "x-dist", "kind": "eval", "part": "probe", "step": 22667, "state": "COMPLETED"}
   - {"id": "65aea8204b4ff537", "arm": "x-route-anneal", "kind": "eval", "part": "probe", "step": 22667, "state": "COMPLETED"}
   - {"id": "ecb6430e361d9569", "arm": "x-route-priced", "kind": "eval", "part": "probe", "step": 22667, "state": "COMPLETED"}
   - {"id": "d7738fe780b12538", "arm": "x-route-anneal", "kind": "eval", "part": "milestone", "step": 1000, "state": "COMPLETED"}
@@ -57,21 +57,21 @@ jobs:
   - {"id": "b46623622a395038", "arm": "x-route-anneal", "kind": "eval", "part": "geometry", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
   - {"id": "3f0270100b90ec6a", "arm": "x-route-priced", "kind": "eval", "part": "likelihood", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "scorer-model-loss-parity", "result_gate": "NOT_PASSED"}
   - {"id": "a30710e36bddb45b", "arm": "x-route-priced", "kind": "eval", "part": "geometry", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
-  - {"id": "b35e18e20a13a485", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
-  - {"id": "28eace795c9f8977", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
+  - {"id": "b35e18e20a13a485", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
+  - {"id": "28eace795c9f8977", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
 
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Anneal passes the primary point gates but CAPEval C/P worsens; all checkpoint returns verified. Routed likelihood and static counting remain held."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "Verified final COCO NLL is 4.59482 for anneal and 4.54901 for priced. Full ceiling-anchor and all remaining closeout components are required before final routing acceptance."
-  meaning: "Primary COCO contrasts are verified, but routed likelihood parity is unresolved. Full ceiling, judge and return gates remain required before technical closeout or scientific acceptance."
-  needs_decision: "Approve a core likelihood scorer/parity correction for routed checkpoints. Both completed routed arms fail the existing model-loss versus batched-scorer validation before any POPE item; actual numeric losses were not exported. Do not relax the tolerance or accept incomplete likelihood results."
-  progress: "Anneal/priced geometry, milestones, final COCO/ReCap and own probes passed. Both final likelihood workers stopped after scorer/model parity failures. Full X-dist ceiling probe, CPU judging and Azure returns continue; three stopped arms remain held."
-  eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
+  answer: "Anneal NLL 4.59482 / keep 0.48767 meets the primary point gates; priced NLL 4.54901 / keep 0.71550 meets quality only. Anneal CAPEval C/P decreases versus X-dist; static counting and likelihood parity remain unresolved."
+  meaning: "The completed-arm quality/compute readout is available. Core likelihood parity and the absent per-image static scores prevent full closeout and the counting comparison of learned routing against a fixed subset."
+  needs_decision: "Approve a core routed likelihood scorer/parity correction at the existing tolerance, and decide how to obtain the missing per-image static scores required for the prescribed delta-minus-static counting comparison. Aggregate static scores support point contrasts only. No held training arm or follow-on experiment is relaunched."
+  progress: "Anneal/priced milestone and own/ceiling probes, geometry/centroid, captions, three-pass CAPEval and all ten checkpoint returns verified. Routed likelihood remains held at its failed parity gate; the three stopped arms stay held."
+  eta: "Independent results delivered; remaining core evaluation changes require a captain decision."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -86,7 +86,7 @@ tldr:
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs: {"x-route-anneal": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b4no2hjt", "x-route-priced": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/niz60i2g"}
   report:
 ---
 
@@ -350,26 +350,73 @@ The arm contrasts say which rule moved the allocation, read only where they coun
 
 ## Results
 
-Verified final COCO NLL is 4.59482 for anneal and 4.54901 for priced. Full ceiling-anchor and all remaining closeout components are required before final routing acceptance.
+Among completed arms, x-route-anneal passes quality and keep<=0.5. Scaling or a kernel is a separate owner decision; learned-router versus static-subset counting is unresolved by the exported static data.
 
-| Arm | COCO NLL | Contrast | Paired 95% CI |
-| --- | ---: | ---: | --- |
-| `x-route-anneal` | 4.59482 | +0.02922 vs x-dist | [+0.00945, +0.04937] |
-| `x-route-priced` | 4.54901 | -0.01659 vs x-dist | [-0.02753, -0.00560] |
+| Completed arm | COCO NLL | Contrast vs X-dist (paired 95% CI) | CAPEval C (%) | CAPEval P (%) |
+| --- | ---: | --- | ---: | ---: |
+| `x-route-anneal` | 4.59482 | +0.02922 [+0.00945, +0.04937] | 41.1894 | 43.6028 |
+| `x-route-priced` | 4.54901 | -0.01659 [-0.02753, -0.00560] | 43.8022 | 45.8510 |
 
-[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Geometry/centroid passed; routed likelihood failed its scorer/model parity gate and needs an approved correction. Full ceiling probing, three-pass CAPEval and Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
+All comparisons use the final step 22,667, original seed 42 and the same Merlin baseline. COCO intervals use 10,000 paired image bootstrap draws (seed 20261014), identical 1,000 keys/token counts and EOS-excluded bf16/MATH scores; they exclude training-seed variation. CAPEval has three independent, zero-error passes per arm on all 300 images / 14,965 checklist items. Its two-level intervals and paired contrasts are in the [statistics and learning curves](results/analysis.json) and per-arm `tier_a.json` / comparison files. No checkpoint selection.
 
-The full X-dist ceiling probe is still running; the table is a verified COCO contrast, not a completed routing decision.
+| Arm | Mean keep / image KV fraction | Image prefill passes | Quality point gate | Compute gate |
+| --- | ---: | ---: | --- | --- |
+| `x-route-anneal` | 0.48767 | 1.48767 | pass | pass |
+| `x-route-priced` | 0.71550 | 1.71550 | pass | fail |
 
+Quality is the prespecified point threshold delta <= +0.03; the reported interval can extend above it. Mean keep must be <=0.5. [Full 1000-image ceiling anchor, per-layer skip/keep, costly layers kept and static point contrasts](results/probe/compare.json). The approved probe retains aggregate static curves but not per-image static scores, so no paired CI or counting claim is possible for delta minus S(k); this is an explicit analysis limitation, not evidence that the contrast is zero. Conclusions cover only anneal/priced, not the three owner-held arms.
 
-Additional accepted measurements (partial closeout; no arm selection):
+For each completed arm, all five prescribed checkpoints are delivered without optimizer state; the raw `checkpoints.json` records under [results](results/) are directly usable by `checkpoint_return.py fetch`. The immutable record hashes, full local SHA/cache evidence and Azure readback-bound verification are in the [closeout receipt](setup/evidence/independent-closeout-20261106/closeout.json). Original checkpoints/outputs remain until captain confirmation.
 
-| Arm | Final-layer centroid accuracy | Paired Procrustes FOSCTTM, L28 |
+The completed-arm quality/compute readout is available. Core likelihood parity and the absent per-image static scores prevent full closeout and the counting comparison of learned routing against a fixed subset.
+
+<!-- seed-verified-wandb-and-readout-20261106 -->
+
+[W&B group](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-11-03-route-variants/workspace) · [x-route-anneal](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b4no2hjt) · [x-route-priced](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/niz60i2g). The original offline runs were uploaded and their final step, code identity, canonical name and group read back. [Upload and source-SHA receipts](setup/evidence/independent-closeout-20261106/wandb/). The uploader used an isolated transfer-node environment matching W&B 0.28.1; the training environment and outputs were unchanged.
+
+![Completed arms: full public training record](figures/training-curves.png)
+
+The figure shows all 22,667 public metric rows with a trailing 200-step mean. Training keep is descriptive and is distinct from the inference keep used by the decision rule. [Figure bindings](setup/evidence/independent-closeout-20261106/figures/).
+
+| Arm | Step time, mean (s) | Peak memory (GiB) | Training / allocated GPU-h | Final centroid L28 accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| `x-route-anneal` | 0.9576 | 37.800 | 24.146 / 24.688 | 0.3776 |
+| `x-route-priced` | 0.9665 | 37.800 | 24.388 / 25.403 | 0.5912 |
+
+Centroid uses the prescribed 5,000 fit / 5,000 validation images; the full 29-layer profiles remain in the per-checkpoint records.
+
+| Step | x-route-anneal COCO NLL / centroid L28 | x-route-priced COCO NLL / centroid L28 |
+| ---: | ---: | ---: |
+| 1000 | 4.50342 / 0.3942 | 4.47161 / 0.4514 |
+| 2500 | 4.48364 / 0.4250 | 4.42546 / 0.5298 |
+| 5000 | 4.46671 / 0.4024 | 4.46633 / 0.5586 |
+| 10000 | 4.50398 / 0.3716 | 4.49478 / 0.5822 |
+| 22667 | 4.59482 / 0.3776 | 4.54901 / 0.5912 |
+
+These curves are diagnostic; the decision uses the final checkpoint only.
+
+| Arm | CAPEval C contrast vs x-dist (pp, paired 95% CI) | CAPEval P contrast (pp, paired 95% CI) |
+| --- | --- | --- |
+| `x-route-anneal` | -3.7042 [-6.2589, -1.0491] | -3.8708 [-6.7335, -1.0436] |
+| `x-route-priced` | -1.0914 [-3.2715, +1.0767] | -1.6225 [-4.0429, +0.8279] |
+
+CAPEval contrasts use the prescribed paired two-level image/pass bootstrap; point estimates and intervals are percentages / percentage points, not fractions. They are secondary readouts, not the COCO NLL decision criterion.
+
+Anneal meets the primary point gates, but its CAPEval C and P both decrease relative to X-dist with intervals excluding zero. This is evidence against an overall quality-improvement claim. Priced has no counting CAPEval C/P difference.
+
+| Arm | Spearman keep/skip rho | Costly layers kept | Static cost S(k) | Delta minus S(k), point only |
+| --- | ---: | ---: | ---: | ---: |
+| `x-route-anneal` | 0.2857 | 5/13 | 1.66425 | -1.63503 |
+| `x-route-priced` | 0.5533 | 12/13 | 0.13032 | -0.14692 |
+
+The full 1,000-image X-dist probe reproduces NLL 4.565601192 versus reference 4.565601193; maximum per-image discrepancy is 9.54e-07. S(0.5) = 1.54357. Priced minus anneal NLL is -0.04581 [-0.06534, -0.02656], a counting contrast. The reported static point contrasts have no paired intervals because the approved exporter omitted per-image static scores; they do not settle the required learned-versus-static decision.
+
+| Arm | Final paired Procrustes FOSCTTM L28 | Final matched CKA L28 |
 | --- | ---: | ---: |
-| `x-route-anneal` | 0.3776 | 0.0503 |
-| `x-route-priced` | 0.5912 | 0.0294 |
+| `x-route-anneal` | 0.0503 | 0.2209 |
+| `x-route-priced` | 0.0294 | 0.4522 |
 
-[Paired primary and milestone analysis](results/analysis-partial.json); complete accepted per-layer / per-item outputs are in the corresponding result directories. Likelihood confidence intervals follow the approved summarizer; centroid and geometry entries above are point estimates. Missing measurements are not imputed.
+Geometry is descriptive, from the prescribed 1,000 paired examples. Full layer profiles and the smaller milestone diagnostics remain in the accepted result records.
 
 ## Log
 
@@ -616,3 +663,9 @@ Both final likelihood workers exposed a `RuntimeError` at the approved `devtools
 Both affected workers are terminal after per-job STOP; all original outputs and the existing tolerance are preserved. No native allocation-release claim, blind retry, model/scorer patch or tolerance relaxation. [Public errors, terminal and STOP receipts](setup/evidence/eval-core-blockers-20261106/). A compatible core scorer/parity correction requires approval before these likelihood tasks can resume.
 
 Both independent final geometry/centroid jobs passed. Milestone COCO/ReCap/geometry/centroid, final COCO/ReCap/captions and own-arm probes remain valid within their individual gates. The full 1000-image X-dist ceiling probe, three-pass CPU judging and full Azure returns continue. No stopped training arm is relaunched and no final routing acceptance is claimed.
+
+### 2026-11-06: independent closeout results and checkpoint return verified
+
+<!-- seed-independent-closeout-20261106 -->
+
+Anneal/priced milestone and own/ceiling probes, geometry/centroid, captions, three-pass CAPEval and all ten checkpoint returns verified. Routed likelihood remains held at its failed parity gate; the three stopped arms stay held. The prior failed wrappers, stop receipts and core holds remain unchanged. No training/core-code change, new arm, extra seed, tolerance relaxation, or replay of completed scoring. [Full accepted component, transfer and delivery bindings](setup/evidence/independent-closeout-20261106/closeout.json).

@@ -1,0 +1,45 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T20:20:24.496236+00:00",
+  "centroid_train": 5000,
+  "centroid_val": 5000,
+  "files": [
+    {
+      "bytes": 1757,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/geometry-x-route-anneal-22667-a02/centroid_probe.json",
+      "sha256": "415518c645cdaeac05bb08174ea318a2e019d8660077a0128ee64e6d1c0258e2"
+    },
+    {
+      "bytes": 887,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/geometry-x-route-anneal-22667-a02/checkpoint-sha256.txt",
+      "sha256": "ae1f4638055ed86a65909b108f42014dcdae7b3293d385c32ebaf1f591ab9393"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/geometry-x-route-anneal-22667-a02/env-freeze-b46623622a395038.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/geometry-x-route-anneal-22667-a02/env-torch-b46623622a395038.txt",
+      "sha256": "eec68f538947b9beb9a36497002fe5bb04621fc33fb0449035c5adaed3b327e8"
+    },
+    {
+      "bytes": 62224,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/geometry-x-route-anneal-22667-a02/geometry.json",
+      "sha256": "4bb5718c754846e53267c97a5bd9701dcafc6c80e76b00322e0997e1ee354ffc"
+    },
+    {
+      "bytes": 13,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/geometry-x-route-anneal-22667-a02/timings-geometry.tsv",
+      "sha256": "a634104ec336b93b8e906acd6235ebb29f96bd983a2807c56b9bcf17cf527c73"
+    }
+  ],
+  "geometry_pairs": 1000,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "geometry",
+  "missing_only": true,
+  "prefix_gate_sha256": "e1f4fbad1f79ca3ca34b3770f310a027cfc455098ae89b879f4fca97d2902a4a",
+  "status": "passed",
+  "step": 22667
+}
