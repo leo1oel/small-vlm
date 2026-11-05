@@ -1,0 +1,90 @@
+{
+  "at": "2026-11-05T19:39:26.604022+00:00",
+  "pr": 89,
+  "tag": "milestone-n-selfdistill-own-10000-a01",
+  "job_id": "13a94147a102f317",
+  "transport_exit_code": 0,
+  "stdout_sha256": "39d082cb07122e0a2b1cb69c1fd19d693fdf78dc38c30d00a8a2ee01467ecbb5",
+  "stderr_sha256": "7ebe458d59b247a90e20d36550ddcd63d542935d5ca5d689da1b539041ac330d",
+  "status": "passed",
+  "arm": "n-selfdistill-own",
+  "step": 10000,
+  "kind": "milestone",
+  "gate": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/closeout-a01/jobs/milestone-n-selfdistill-own-10000-a01/worker/evaluation-gate-recovery.json",
+  "sha256": "19c9ca838a44e4a1e7ca060fa59a4a70f95bad874d786791fe0441fbf5c27a4e",
+  "receipt": {
+    "arm": "n-selfdistill-own",
+    "at": "2026-11-05T19:39:26.575894+00:00",
+    "audit_source_sha256": "2edefadbd2dd1a66717717cff0d2b68f4eaf7f0650e1eb0c361c9768e8a12d72",
+    "centroid_val": 5000,
+    "coco1000": {
+      "images": 1000,
+      "nll": [
+        4.797744096312385,
+        5.508445063622828,
+        5.940698155646637
+      ],
+      "self_distill_path": "single"
+    },
+    "config_sha256": "a0bcc9ceb00f23f9fe9fe2e65d43e886c2db19ee548b95d2e11d101f63133f5a",
+    "files": [
+      {
+        "bytes": 1074,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/centroid_probe.json",
+        "sha256": "b9b09ba3511da4a49d7f9c3c5f26b8908a8aea96f9334351e918302c0f16088f"
+      },
+      {
+        "bytes": 1070,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/checkpoint-sha256.txt",
+        "sha256": "c2c01746a6b09505b16b8fb7b1f38cb637d95e2e97630ed7bb4fc5f37ce6af97"
+      },
+      {
+        "bytes": 355409,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/coco1000.json",
+        "sha256": "d32b4ca2032cb16f8ccf6d3adb4cd5b0785d86af345b63cb192a54b8f93330a5"
+      },
+      {
+        "bytes": 3787,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/env-freeze-13a94147a102f317.txt",
+        "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+      },
+      {
+        "bytes": 206,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/env-torch-13a94147a102f317.txt",
+        "sha256": "75e9befa4a243771547dde65124d0737a1d00bbaedfd76d95a345ec4d15ebdfe"
+      },
+      {
+        "bytes": 61421,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/geometry.json",
+        "sha256": "32aac8992b11021c1d31320114e6e3632b2eeab6e3fa13acf6d4bc67f4a0ab88"
+      },
+      {
+        "bytes": 434,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/recap256.header.json",
+        "sha256": "d221dfa3ce431191280781c164447feb1ca29beb0080ef2d25d23cf6b00163f3"
+      },
+      {
+        "bytes": 101091,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/recap256.jsonl",
+        "sha256": "8688e8420352742d191cc224cb4505ac156946d08dd5972deed4558e45175535"
+      },
+      {
+        "bytes": 49,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/milestone-n-selfdistill-own-10000-a01/timings-milestone.tsv",
+        "sha256": "7b1fcd864f15ff2ed4fd81168e8544684634eccd54775c6844bf88730e3bd272"
+      }
+    ],
+    "geometry_pairs": 256,
+    "head": "e044761943e8bc92b081e09553004f950028c10f",
+    "kind": "milestone",
+    "label": "post-hoc observation-only reference-path recovery",
+    "new_gpu_work": false,
+    "original_completion_preserved": true,
+    "original_completion_sha256": "585638eec5a5a9c7032f9b0d821ba02083b69a9368cc9e9a3a86e5bcbd8d81e6",
+    "recap256": 256,
+    "reference_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr94-metrics-a01/experiments/2026-10-24-route-selfdistill/results/x-dist-s42/coco1000.json.gz",
+    "reference_sha256": "d61ff5def3a7e50a177e5068d31e39b68e9feec426ad05e1f89dfacfa06e848c",
+    "status": "passed",
+    "step": 10000
+  }
+}

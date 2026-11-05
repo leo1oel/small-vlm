@@ -1,0 +1,138 @@
+{
+  "pr": 89,
+  "at": "2026-11-05T19:50:18.583418+00:00",
+  "state": "primary outputs verified; secondary evaluation and delivery pending",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261014,
+  "paired_images": 1000,
+  "training_seeds_per_arm": 1,
+  "interval_excludes_training_seed_variation": true,
+  "arms": {
+    "n-selfdistill-own": {
+      "single": {
+        "nll_correct": 4.808872380280541,
+        "nll_shuffled": 5.64107753830267,
+        "nll_blank": 5.952880986429004,
+        "nll_correct_ci95": [
+          4.738446318820216,
+          4.8789054221232275
+        ],
+        "gap_shuffled": 0.8322051580221288,
+        "gap_shuffled_ci95": [
+          0.7955927343080434,
+          0.8694089193714355
+        ],
+        "gap_blank": 1.1440086061484624,
+        "gap_blank_ci95": [
+          1.0974637710167172,
+          1.1918026190359465
+        ]
+      },
+      "comparisons": {
+        "n-dist": {
+          "primary": {
+            "difference": -0.05386419843673895,
+            "ci95": [
+              -0.06821995089549442,
+              -0.039446763436865775
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "x-dist": {
+          "primary": {
+            "difference": 0.2432711872856519,
+            "ci95": [
+              0.2143983965354969,
+              0.2715378544320572
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        },
+        "n-selfdistill": {
+          "primary": {
+            "difference": -0.01414431158731233,
+            "ci95": [
+              -0.02163027884939859,
+              -0.0073268501671605035
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          },
+          "counts": true
+        }
+      },
+      "gap_fraction_closed": 0.18127548777256158,
+      "fixed_rule_readout": "Teacher remains more than +0.03 from X-dist: teacher quality limits transfer.",
+      "two_pass": {
+        "nll_correct": 4.658651820870544,
+        "nll_shuffled": 5.70203149505956,
+        "nll_blank": 5.553338888880453,
+        "nll_correct_ci95": [
+          4.593445364732754,
+          4.724253125065091
+        ],
+        "gap_shuffled": 1.043379674189016,
+        "gap_shuffled_ci95": [
+          1.0028454873651864,
+          1.0838798178986937
+        ],
+        "gap_blank": 0.8946870680099089,
+        "gap_blank_ci95": [
+          0.8467622568574171,
+          0.9422742486361396
+        ]
+      },
+      "teacher_minus_xdist": {
+        "difference": 0.09305062787565443,
+        "ci95": [
+          0.0787083424935333,
+          0.10763172914633465
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "teacher_minus_shared_teacher": {
+        "difference": 0.0019722986962262823,
+        "ci95": [
+          -0.003318441781009551,
+          0.007180616997908081
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000
+      }
+    }
+  },
+  "result_bindings": [
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/scores-n-selfdistill-own-22667-a01/coco1000.json",
+      "source_sha256": "cfc93747684f3b7547d3216d0b90facaa4dc14ad231fe04660620240f1654439",
+      "source_bytes": 355346,
+      "stored": "results/n-selfdistill-own-s42/coco1000.json.gz",
+      "stored_sha256": "366945449e6af7546c73811e82b118df7904371ded9153ca604f6fac2a29e21c"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/scores-n-selfdistill-own-22667-a01/recap256.jsonl",
+      "source_sha256": "332ed17600b4bfe2a55320f61389dba0f882846bd544cf0f8eafdafd6fff3044",
+      "source_bytes": 100956,
+      "stored": "results/n-selfdistill-own-s42/recap256.jsonl.gz",
+      "stored_sha256": "0364a02ad188e43912170a5e1b2ae78695d5a0fe64e49d7260a762ed6e1f8e42"
+    },
+    {
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/closeout-a01/scores-n-selfdistill-own-22667-a01/recap256.header.json",
+      "source_sha256": "2c7cdec235d10cea34a190209ce81d26c8fa5237fc39eac1a26796182ef2655d",
+      "source_bytes": 437,
+      "stored": "results/n-selfdistill-own-s42/recap256.header.json.gz",
+      "stored_sha256": "c7f1c4aa63aba4d9f5c1a0bbf13d791061ab798a7a3b30b239c9fd3e19440ac2"
+    }
+  ]
+}

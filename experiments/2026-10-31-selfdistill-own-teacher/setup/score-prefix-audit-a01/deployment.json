@@ -1,0 +1,19 @@
+{
+  "event": "deployed",
+  "pr": 89,
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/score-prefix-audit-a01",
+  "manifest": {
+    "likelihood-input-diagnosis.json": {
+      "bytes": 1102,
+      "sha256": "bc6eaefaecae9a6d3fe35c75ddfa5399af23c2d7580bfab4c09f6b5f87a5a54a"
+    },
+    "README.md": {
+      "bytes": 886,
+      "sha256": "36de68a8a1c0fa390dc2f18be69b600c7d573dd0fa05d5d7d3730e318ccd2b18"
+    },
+    "audit_score_prefix.py": {
+      "bytes": 4089,
+      "sha256": "afe7dd7030d3ce5a74670aa2f73cf35bc796b0e90cd45dd0bfde4016aa0bd89b"
+    }
+  }
+}
