@@ -1,0 +1,30 @@
+{
+  "arm": "x-route-priced",
+  "at": "2026-11-05T20:12:33.862473+00:00",
+  "child_exit_code": null,
+  "elapsed_seconds": 1626.606181946001,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "frames": [
+    {
+      "file": "missing_scores_worker.py",
+      "function": "<module>",
+      "line": 80
+    },
+    {
+      "file": "missing_scores_worker.py",
+      "function": "run",
+      "line": 28
+    },
+    {
+      "file": "missing_scores_worker.py",
+      "function": "stop",
+      "line": 13
+    }
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "likelihood",
+  "phase": "likelihood",
+  "status": "failed",
+  "step": 22667
+}

@@ -53,10 +53,10 @@ jobs:
   - {"id": "060cf7eb60905f1c", "arm": "x-route-priced", "kind": "eval", "part": "milestone", "step": 5000, "state": "COMPLETED"}
   - {"id": "f27bb6eb58e0504b", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
   - {"id": "3bc234a568513b01", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
-  - {"id": "58d514f7714d132c", "arm": "x-route-anneal", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
-  - {"id": "b46623622a395038", "arm": "x-route-anneal", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
-  - {"id": "3f0270100b90ec6a", "arm": "x-route-priced", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
-  - {"id": "a30710e36bddb45b", "arm": "x-route-priced", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "score-tail-a02"}
+  - {"id": "58d514f7714d132c", "arm": "x-route-anneal", "kind": "eval", "part": "likelihood", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "scorer-model-loss-parity", "result_gate": "NOT_PASSED"}
+  - {"id": "b46623622a395038", "arm": "x-route-anneal", "kind": "eval", "part": "geometry", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
+  - {"id": "3f0270100b90ec6a", "arm": "x-route-priced", "kind": "eval", "part": "likelihood", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "scorer-model-loss-parity", "result_gate": "NOT_PASSED"}
+  - {"id": "a30710e36bddb45b", "arm": "x-route-priced", "kind": "eval", "part": "geometry", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
   - {"id": "b35e18e20a13a485", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
   - {"id": "28eace795c9f8977", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
 
@@ -68,9 +68,9 @@ result: # one line, filled at the results stage
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
   answer: "Verified final COCO NLL is 4.59482 for anneal and 4.54901 for priced. Full ceiling-anchor and all remaining closeout components are required before final routing acceptance."
-  meaning: "Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed."
-  needs_decision:
-  progress: "Anneal/priced milestones, own-arm probes and final COCO/ReCap/captions passed. Their CPU judges failed before results; complete-input recoveries are submitted. Full ceiling probe, score tails and Azure returns continue; three stopped arms remain held."
+  meaning: "Primary COCO contrasts are verified, but routed likelihood parity is unresolved. Full ceiling, judge and return gates remain required before technical closeout or scientific acceptance."
+  needs_decision: "Approve a core likelihood scorer/parity correction for routed checkpoints. Both completed routed arms fail the existing model-loss versus batched-scorer validation before any POPE item; actual numeric losses were not exported. Do not relax the tolerance or accept incomplete likelihood results."
+  progress: "Anneal/priced geometry, milestones, final COCO/ReCap and own probes passed. Both final likelihood workers stopped after scorer/model parity failures. Full X-dist ceiling probe, CPU judging and Azure returns continue; three stopped arms remain held."
   eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
@@ -357,9 +357,19 @@ Verified final COCO NLL is 4.59482 for anneal and 4.54901 for priced. Full ceili
 | `x-route-anneal` | 4.59482 | +0.02922 vs x-dist | [+0.00945, +0.04937] |
 | `x-route-priced` | 4.54901 | -0.01659 vs x-dist | [-0.02753, -0.00560] |
 
-[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Final likelihood/geometry, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
+[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Geometry/centroid passed; routed likelihood failed its scorer/model parity gate and needs an approved correction. Full ceiling probing, three-pass CAPEval and Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
 
 The full X-dist ceiling probe is still running; the table is a verified COCO contrast, not a completed routing decision.
+
+
+Additional accepted measurements (partial closeout; no arm selection):
+
+| Arm | Final-layer centroid accuracy | Paired Procrustes FOSCTTM, L28 |
+| --- | ---: | ---: |
+| `x-route-anneal` | 0.3776 | 0.0503 |
+| `x-route-priced` | 0.5912 | 0.0294 |
+
+[Paired primary and milestone analysis](results/analysis-partial.json); complete accepted per-layer / per-item outputs are in the corresponding result directories. Likelihood confidence intervals follow the approved summarizer; centroid and geometry entries above are point estimates. Missing measurements are not imputed.
 
 ## Log
 
@@ -596,3 +606,13 @@ The [fresh CPU-only package](setup/merlin-judge-input-a02/README.md) stages all 
 All completion, error-free verdict coverage and Azure readback gates remain required before closeout. The published primary results and outstanding scientific decisions are unchanged.
 
 Historical review mirrors were losslessly XZ-compressed with full decompressed SHA checks to preserve the experiment storage cap; [storage map](setup/evidence/lossless-review-storage-20261106.json). Frozen remote files and running processes are unchanged.
+
+### 2026-11-06: core evaluation blockers and independent closeout
+
+<!-- seed-eval-core-blockers-20261106 -->
+
+Both final likelihood workers exposed a `RuntimeError` at the approved `devtools/likelihood_suite.py:337 _validate` parity gate: `abs(model_loss - scorer_mean_nll) <= 0.02 + 0.01 * abs(model_loss)`. They failed before any accepted POPE item or final likelihood JSON. The public error receipts contain class/frames but do not export the two numeric loss values; those values and the underlying cause remain unknown. Private logs were not read. [Exact-code diagnosis](setup/evidence/eval-core-blockers-20261106/likelihood-parity-diagnosis.json).
+
+Both affected workers are terminal after per-job STOP; all original outputs and the existing tolerance are preserved. No native allocation-release claim, blind retry, model/scorer patch or tolerance relaxation. [Public errors, terminal and STOP receipts](setup/evidence/eval-core-blockers-20261106/). A compatible core scorer/parity correction requires approval before these likelihood tasks can resume.
+
+Both independent final geometry/centroid jobs passed. Milestone COCO/ReCap/geometry/centroid, final COCO/ReCap/captions and own-arm probes remain valid within their individual gates. The full 1000-image X-dist ceiling probe, three-pass CPU judging and full Azure returns continue. No stopped training arm is relaunched and no final routing acceptance is claimed.

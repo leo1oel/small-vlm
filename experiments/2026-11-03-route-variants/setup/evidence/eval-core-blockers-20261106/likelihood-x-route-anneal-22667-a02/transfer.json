@@ -1,0 +1,194 @@
+{
+  "at": "2026-11-05T20:17:10.604715+00:00",
+  "pr": 94,
+  "tag": "likelihood-x-route-anneal-22667-a02",
+  "accepted": false,
+  "completion": {
+    "arm": "x-route-anneal",
+    "at": "2026-11-05T20:14:04.904412+00:00",
+    "child_exit_code": null,
+    "elapsed_seconds": 1726.1540667209774,
+    "error_class": "RuntimeError",
+    "exit_code": 2,
+    "frames": [
+      {
+        "file": "missing_scores_worker.py",
+        "function": "<module>",
+        "line": 80
+      },
+      {
+        "file": "missing_scores_worker.py",
+        "function": "run",
+        "line": 28
+      },
+      {
+        "file": "missing_scores_worker.py",
+        "function": "stop",
+        "line": 13
+      }
+    ],
+    "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+    "kind": "likelihood",
+    "phase": "likelihood",
+    "status": "failed",
+    "step": 22667
+  },
+  "files": [
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "worker/start.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-anneal-22667-a02/worker/start.json",
+      "bytes": 314,
+      "sha256": "10b9e8f2c2502aac65f03402f095b3b75d76349b4d9d17cd6fdf9d9d39970bb3",
+      "stored_bytes": 233,
+      "stored_sha256": "8e5e8cf0df1f52119bd149752d0b8fe0169dc99cf7e278c5973b7b8143a9ee82",
+      "stored": "worker/start.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "worker/completion.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-anneal-22667-a02/worker/completion.json",
+      "bytes": 650,
+      "sha256": "6f65b23fdd816c4cd10476b6af0ee70f2a6344ba09d356184675c74928354cdf",
+      "stored_bytes": 326,
+      "stored_sha256": "d844787efdccf76f8859bde8a7c40fc52a52a043816e5f94938326bcfe1abb73",
+      "stored": "worker/completion.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "worker/phases.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-anneal-22667-a02/worker/phases.jsonl",
+      "bytes": 832,
+      "sha256": "751a50865c4f30ba0da66c990a3ccc461cbaac10f8fecc4ee7534b09430f4457",
+      "stored_bytes": 238,
+      "stored_sha256": "62d80d54bd46e715fe7cefd4d3224cd3d79733ea258dcf1c47badda8fabbd8f3",
+      "stored": "worker/phases.jsonl",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "worker/worker-preflight.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-anneal-22667-a02/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "4072558fc9537b419a32908251bd2f90213c1fa480744fc693d73eed6dc0f444",
+      "stored_bytes": 439,
+      "stored_sha256": "d4832286a8198d2cd2fd731bb9d7063181ebff4105d66f38774bcd573cba532e",
+      "stored": "worker/worker-preflight.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "worker/hardware.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-anneal-22667-a02/worker/hardware.json",
+      "bytes": 270,
+      "sha256": "197c41d8c5abecc0d4d824258cd08cb3cd7414ea1d74b05397362d82634263b9",
+      "stored_bytes": 215,
+      "stored_sha256": "6431d7c0e1331e2ad8ddf485351bf06aced13ef5a61d381ac7caa6fda9577911",
+      "stored": "worker/hardware.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "worker/models-cache.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-anneal-22667-a02/worker/models-cache.json",
+      "bytes": 544,
+      "sha256": "1100b5d66550dac085da979eaa9b0e1f5713dcfaf3fbc960edf0e67ba7124bf1",
+      "stored_bytes": 324,
+      "stored_sha256": "280d8122c9ccce6005d37f6bdc205f663cbbcc61af96cfd387c5ad8e3ead73d4",
+      "stored": "worker/models-cache.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "worker/checkpoint-cache.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-anneal-22667-a02/worker/checkpoint-cache.json",
+      "bytes": 4798,
+      "sha256": "d247a97c3cca060c08594bbd7bd877543e80ac7c5c84abe45bbb5c39dc2c41f5",
+      "stored_bytes": 1280,
+      "stored_sha256": "aaaa7c28e121514828696998ea089fba96954efe7d2e05cbefd0c818cd9a5282",
+      "stored": "worker/checkpoint-cache.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "worker/likelihood-error-public.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-anneal-22667-a02/worker/likelihood-error-public.json",
+      "bytes": 2000,
+      "sha256": "d727ce85bc31eaf5b12d695b56f7a4c2e51a6b0d03b00ede9bf215649739adf9",
+      "stored_bytes": 408,
+      "stored_sha256": "60d30055dad7c7ca7aeb0b57a8da373c85e043a39cbc6ca71d1c2e754410df5a",
+      "stored": "worker/likelihood-error-public.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "outputs/checkpoint-sha256.txt",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/likelihood-x-route-anneal-22667-a02/checkpoint-sha256.txt",
+      "bytes": 887,
+      "sha256": "ae1f4638055ed86a65909b108f42014dcdae7b3293d385c32ebaf1f591ab9393",
+      "stored_bytes": 352,
+      "stored_sha256": "6d746c71f74e7dba44b664706e251c4e5bc49df5b09de116b288741fc1bd4477",
+      "stored": "outputs/checkpoint-sha256.txt",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "outputs/env-freeze-58d514f7714d132c.txt",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/likelihood-x-route-anneal-22667-a02/env-freeze-58d514f7714d132c.txt",
+      "bytes": 3787,
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be",
+      "stored_bytes": 1920,
+      "stored_sha256": "1c72e42e55eadcf99a1bbfe9996c2802bc66b0b3b7ed33e6498cd7407165006f",
+      "stored": "outputs/env-freeze-58d514f7714d132c.txt",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "outputs/env-torch-58d514f7714d132c.txt",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/likelihood-x-route-anneal-22667-a02/env-torch-58d514f7714d132c.txt",
+      "bytes": 206,
+      "sha256": "5bfefae54c9058d35bb9e88d59cfbf4dbb8532027672021659f78e9de15885c6",
+      "stored_bytes": 193,
+      "stored_sha256": "073578d09b8e769791ee9147be8b98570ec789694d9b2ca986403117088b59d0",
+      "stored": "outputs/env-torch-58d514f7714d132c.txt",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 94,
+      "tag": "likelihood-x-route-anneal-22667-a02",
+      "name": "outputs/likelihood/pope.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/likelihood-x-route-anneal-22667-a02/likelihood/pope.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "stored": "outputs/likelihood/pope.jsonl",
+      "encoding": "raw"
+    }
+  ]
+}

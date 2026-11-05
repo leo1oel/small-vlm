@@ -1,0 +1,89 @@
+{
+  "at": "2026-11-05T20:09:02.777050+00:00",
+  "status": "failed",
+  "exceptions": [
+    {
+      "error_class": "RuntimeError",
+      "frames": [
+        {
+          "file": "public_eval_error.py",
+          "function": "<module>",
+          "line": 18
+        },
+        {
+          "file": "<frozen runpy>",
+          "function": "run_path",
+          "line": 294
+        },
+        {
+          "file": "<frozen runpy>",
+          "function": "_run_module_code",
+          "line": 98
+        },
+        {
+          "file": "<frozen runpy>",
+          "function": "_run_code",
+          "line": 88
+        },
+        {
+          "file": "likelihood_suite.py",
+          "function": "<module>",
+          "line": 842
+        },
+        {
+          "file": "likelihood_suite.py",
+          "function": "main",
+          "line": 813
+        },
+        {
+          "file": "likelihood_suite.py",
+          "function": "run_tasks",
+          "line": 820
+        },
+        {
+          "file": "likelihood_suite.py",
+          "function": "run_pope",
+          "line": 504
+        },
+        {
+          "file": "likelihood_suite.py",
+          "function": "scored",
+          "line": 459
+        },
+        {
+          "file": "eval_workers.py",
+          "function": "map",
+          "line": 190
+        }
+      ],
+      "worker_frames": [
+        {
+          "file": "eval_workers.py",
+          "line": 122,
+          "function": "_worker_main"
+        },
+        {
+          "file": "likelihood_suite.py",
+          "line": 432,
+          "function": "score_conditions"
+        },
+        {
+          "file": "likelihood_suite.py",
+          "line": 271,
+          "function": "score"
+        },
+        {
+          "file": "_contextlib.py",
+          "line": 124,
+          "function": "decorate_context"
+        },
+        {
+          "file": "likelihood_suite.py",
+          "line": 337,
+          "function": "_validate"
+        }
+      ],
+      "worker_error_class": "RuntimeError"
+    }
+  ]
+}

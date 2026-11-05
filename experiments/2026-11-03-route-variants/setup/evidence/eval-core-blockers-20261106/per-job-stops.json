@@ -1,0 +1,28 @@
+[
+  {
+    "tag": "likelihood-x-route-priced-22667-a02",
+    "action": "per-job STOP written",
+    "stop_sha256": "e674836fb87972dc141b97ff715a9a8166ac26f2ec00c6dded1329c67e042d52",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.980145+00:00",
+      "pr": 94,
+      "tag": "likelihood-x-route-priced-22667-a02",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/score-tail-a02/jobs/likelihood-x-route-priced-22667-a02",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/score-tail-a02/likelihood-x-route-priced-22667-a02",
+      "reason": "public scientific evaluator error; terminate observation/exit cleanup wait without retry or tolerance changes",
+      "error_file": "likelihood-error-public.json",
+      "error_sha256": "5da995809a3ae4dad30e703f4dd600780ab7bb824fa7fa6cb506bfb1ae51ff43"
+    }
+  },
+  {
+    "action": "per-job STOP written",
+    "stop_sha256": "58dc4549e64fb4964e3e41ebd1f0a55bec465394d593b97c8e1bca31d36a11bc",
+    "receipt": {
+      "at": "2026-11-05T20:14:03.298836+00:00",
+      "reason": "public scorer/model parity gate failed; end cleanup wait; no blind retry or threshold change",
+      "error_sha256": "d727ce85bc31eaf5b12d695b56f7a4c2e51a6b0d03b00ede9bf215649739adf9",
+      "tag": "likelihood-x-route-anneal-22667-a02"
+    },
+    "tag": "likelihood-x-route-anneal-22667-a02"
+  }
+]

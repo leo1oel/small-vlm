@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-05T20:28:05.263235+00:00",
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "source_sha256": "fb2967778f1b7e5bd4a507d824a2cb14de5f15620228727c541a5e10719fd6f3",
+  "public_worker_frame": "likelihood_suite.py:337 _validate",
+  "worker_error_class": "RuntimeError",
+  "check": "abs(model_loss - scorer_mean_nll) <= 0.02 + 0.01 * abs(model_loss)",
+  "numeric_values_exported": false,
+  "accepted_likelihood_items": 0,
+  "root_cause": "unresolved; no value or model-routing explanation inferred",
+  "action": "stop affected likelihood workers; preserve original tolerance and outputs; require approved core correction"
+}

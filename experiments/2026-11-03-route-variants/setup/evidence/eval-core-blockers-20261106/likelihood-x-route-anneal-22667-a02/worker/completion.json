@@ -1,0 +1,30 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-05T20:14:04.904412+00:00",
+  "child_exit_code": null,
+  "elapsed_seconds": 1726.1540667209774,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "frames": [
+    {
+      "file": "missing_scores_worker.py",
+      "function": "<module>",
+      "line": 80
+    },
+    {
+      "file": "missing_scores_worker.py",
+      "function": "run",
+      "line": 28
+    },
+    {
+      "file": "missing_scores_worker.py",
+      "function": "stop",
+      "line": 13
+    }
+  ],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "kind": "likelihood",
+  "phase": "likelihood",
+  "status": "failed",
+  "step": 22667
+}
