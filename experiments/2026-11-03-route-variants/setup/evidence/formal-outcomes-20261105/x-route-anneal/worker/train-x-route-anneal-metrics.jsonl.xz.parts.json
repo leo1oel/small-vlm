@@ -1,0 +1,19 @@
+{
+  "encoding": "xz",
+  "parts": [
+    {
+      "name": "train-x-route-anneal-metrics.jsonl.xz.part-0001",
+      "bytes": 4194304,
+      "sha256": "61ae374b8aeb98410c5cac9fc6b270a8f74b72f0cebdc1b6a69e567f4312bfad"
+    },
+    {
+      "name": "train-x-route-anneal-metrics.jsonl.xz.part-0002",
+      "bytes": 1438672,
+      "sha256": "71272d8a4c2e0dc14e5da68f8fb4253a09dae020926536ae13380f889cf87fc4"
+    }
+  ],
+  "archive_bytes": 5632976,
+  "archive_sha256": "229a045e26bcafede22d81105ae77ce0fb157f4bd2a191b93a11629694d23297",
+  "uncompressed_bytes": 37324595,
+  "uncompressed_sha256": "68cd079b4a953bb9d8b3cef1fba6d5ee66393441013fbe942b5d0fcd907f5739"
+}

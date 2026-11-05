@@ -1,0 +1,263 @@
+{
+  "at": "2026-11-05T10:41:49.646584+00:00",
+  "pr": 94,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "training_completed": 2,
+  "training_stopped": 3,
+  "active_training_jobs": 0,
+  "scientific_acceptance": false,
+  "final_evaluation_pending": true,
+  "checkpoint_return_not_yet_verified": true,
+  "arms": [
+    {
+      "arm": "x-route-anneal",
+      "job_id": "9897d4785e043999",
+      "completion": {
+        "at": "2026-11-04T23:29:09.562258+00:00",
+        "child_exit_code": 0,
+        "elapsed_seconds": 22219.291009337874,
+        "error_class": null,
+        "exit_code": 0,
+        "failed_arms": [],
+        "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+        "passed_arms": [
+          "x-route-anneal"
+        ],
+        "phase": "completed",
+        "status": "passed"
+      },
+      "audit": {
+        "status": "passed",
+        "public_rows": 22667,
+        "last_public_step": 22667,
+        "first_metric_at": "2026-11-04T17:26:33.694864+00:00",
+        "last_metric_at": "2026-11-04T23:28:19.562907+00:00",
+        "final_logged_loss": 1.3507353067398071,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 6.859247207641602,
+            "reference": 6.859247207641602,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/x-route-anneal/0.6b/s42/cosine/checkpoint-22667",
+        "required_checkpoints": [
+          1000,
+          2500,
+          5000,
+          10000,
+          22667
+        ],
+        "final_trainer_state_sha256": "5d078943fa63a0099a009f72cdb13bbb31ebbc0912f3416228f1e6ae197dd663",
+        "scientific_acceptance": false
+      },
+      "evidence": "x-route-anneal/transfer.json"
+    },
+    {
+      "arm": "x-route-floor",
+      "job_id": "7ea0d50738d48936",
+      "completion": {
+        "at": "2026-11-04T18:51:27.485759+00:00",
+        "child_exit_code": null,
+        "elapsed_seconds": 5589.235375675955,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+        "passed_arms": [],
+        "phase": "train-x-route-floor",
+        "status": "failed"
+      },
+      "audit": {
+        "status": "failed",
+        "public_rows": 5006,
+        "last_public_step": 5006,
+        "first_metric_at": "2026-11-04T17:30:57.338353+00:00",
+        "last_metric_at": "2026-11-04T18:51:26.419813+00:00",
+        "final_logged_loss": 1.649899959564209,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 6.859247207641602,
+            "reference": 6.859247207641602,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "stop": {
+          "at": "2026-11-04T18:51:27.361204+00:00",
+          "rule": "router-grad-spike",
+          "status": "failed",
+          "values": {
+            "above10_in500": 31,
+            "grad_norm": 19.52090835571289,
+            "step": 5007
+          }
+        },
+        "independent_guard_check": {
+          "status": "passed",
+          "above10_in500": 31,
+          "thresholds": {
+            "single_grad_norm": 1000,
+            "above10_count": 30
+          }
+        }
+      },
+      "evidence": "x-route-floor/transfer.json"
+    },
+    {
+      "arm": "x-route-priced",
+      "job_id": "8fb3a65cf01e1625",
+      "completion": {
+        "at": "2026-11-04T23:38:57.602516+00:00",
+        "child_exit_code": 0,
+        "elapsed_seconds": 22862.299911935348,
+        "error_class": null,
+        "exit_code": 0,
+        "failed_arms": [],
+        "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+        "passed_arms": [
+          "x-route-priced"
+        ],
+        "phase": "completed",
+        "status": "passed"
+      },
+      "audit": {
+        "status": "passed",
+        "public_rows": 22667,
+        "last_public_step": 22667,
+        "first_metric_at": "2026-11-04T17:30:55.617718+00:00",
+        "last_metric_at": "2026-11-04T23:36:02.250247+00:00",
+        "final_logged_loss": 1.3459663391113281,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 6.859247207641602,
+            "reference": 6.859247207641602,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/x-route-priced/0.6b/s42/cosine/checkpoint-22667",
+        "required_checkpoints": [
+          1000,
+          2500,
+          5000,
+          10000,
+          22667
+        ],
+        "final_trainer_state_sha256": "9c3080963b604db3a709f9221a17b29396f3f0455ea772416e7da53584f00ebe",
+        "scientific_acceptance": false
+      },
+      "evidence": "x-route-priced/transfer.json"
+    },
+    {
+      "arm": "x-route-straight",
+      "job_id": "799142d179d5bbe2",
+      "completion": {
+        "at": "2026-11-04T18:48:46.064067+00:00",
+        "child_exit_code": null,
+        "elapsed_seconds": 5424.024034217,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+        "passed_arms": [],
+        "phase": "train-x-route-straight",
+        "status": "failed"
+      },
+      "audit": {
+        "status": "failed",
+        "public_rows": 4838,
+        "last_public_step": 4838,
+        "first_metric_at": "2026-11-04T17:30:56.779486+00:00",
+        "last_metric_at": "2026-11-04T18:48:43.471059+00:00",
+        "final_logged_loss": 1.576897382736206,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 6.859247207641602,
+            "reference": 6.859247207641602,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "stop": {
+          "at": "2026-11-04T18:48:44.422023+00:00",
+          "rule": "router-grad-spike",
+          "status": "failed",
+          "values": {
+            "above10_in500": 4,
+            "grad_norm": 1900.765625,
+            "step": 4839
+          }
+        },
+        "independent_guard_check": {
+          "status": "passed",
+          "above10_in500": 4,
+          "thresholds": {
+            "single_grad_norm": 1000,
+            "above10_count": 30
+          }
+        }
+      },
+      "evidence": "x-route-straight/transfer.json"
+    },
+    {
+      "arm": "x-route-straight-keys",
+      "job_id": "913ce00d6032e68b",
+      "completion": {
+        "at": "2026-11-04T19:02:54.160002+00:00",
+        "child_exit_code": null,
+        "elapsed_seconds": 6235.172686904669,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+        "passed_arms": [],
+        "phase": "train-x-route-straight-keys",
+        "status": "failed"
+      },
+      "audit": {
+        "status": "failed",
+        "public_rows": 5572,
+        "last_public_step": 5572,
+        "first_metric_at": "2026-11-04T17:31:59.009935+00:00",
+        "last_metric_at": "2026-11-04T19:02:52.085434+00:00",
+        "final_logged_loss": 1.6129062175750732,
+        "public_finite": true,
+        "step1_anchor": {
+          "loss": {
+            "actual": 6.859247207641602,
+            "reference": 6.859247207641602,
+            "relative_error": 0.0,
+            "tolerance": 0.0001
+          }
+        },
+        "stop": {
+          "at": "2026-11-04T19:02:52.260054+00:00",
+          "rule": "router-grad-spike",
+          "status": "failed",
+          "values": {
+            "above10_in500": 31,
+            "grad_norm": 13.781319618225098,
+            "step": 5573
+          }
+        },
+        "independent_guard_check": {
+          "status": "passed",
+          "above10_in500": 31,
+          "thresholds": {
+            "single_grad_norm": 1000,
+            "above10_count": 30
+          }
+        }
+      },
+      "evidence": "x-route-straight-keys/transfer.json"
+    }
+  ],
+  "private_logs_read": false,
+  "terminal_native_queries": 0
+}

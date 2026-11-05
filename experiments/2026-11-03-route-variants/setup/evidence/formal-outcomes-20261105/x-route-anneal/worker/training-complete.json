@@ -1,0 +1,11 @@
+{
+  "arm": "x-route-anneal",
+  "at": "2026-11-04T23:28:59.433430+00:00",
+  "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-route-variants/x-route-anneal/0.6b/s42/cosine/checkpoint-22667",
+  "global_step": 22667,
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "scientific_acceptance": false,
+  "smoke_gate_sha256": "826c7b5474e7b1391dfb3e790fa2761c942b443d4023e52cda4936cebe6122a2",
+  "status": "passed",
+  "train_gpus": 4
+}

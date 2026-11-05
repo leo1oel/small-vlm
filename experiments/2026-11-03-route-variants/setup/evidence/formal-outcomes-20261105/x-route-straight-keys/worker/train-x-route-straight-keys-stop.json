@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-04T19:02:52.260054+00:00",
+  "rule": "router-grad-spike",
+  "status": "failed",
+  "values": {
+    "above10_in500": 31,
+    "grad_norm": 13.781319618225098,
+    "step": 5573
+  }
+}

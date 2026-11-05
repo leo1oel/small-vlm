@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-04T18:48:46.064067+00:00",
+  "child_exit_code": null,
+  "elapsed_seconds": 5424.024034217,
+  "error_class": "GateFailure",
+  "exit_code": 2,
+  "failed_arms": [],
+  "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+  "passed_arms": [],
+  "phase": "train-x-route-straight",
+  "status": "failed"
+}

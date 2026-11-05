@@ -29,11 +29,11 @@ jobs:
   - {"id": "9ef7faa2a5f33dc0", "arm": "x-route-priced", "kind": "eval", "state": "COMPLETED"}
   - {"id": "287e17d9177cf19d", "arm": "x-route-straight-keys", "kind": "eval", "state": "COMPLETED"}
   - {"id": "9dc52a87106cab43", "arm": "x-route-straight", "kind": "eval", "state": "COMPLETED"}
-  - {"id": "9897d4785e043999", "arm": "x-route-anneal", "kind": "train", "state": "PENDING"}
-  - {"id": "7ea0d50738d48936", "arm": "x-route-floor", "kind": "train", "state": "PENDING"}
-  - {"id": "8fb3a65cf01e1625", "arm": "x-route-priced", "kind": "train", "state": "PENDING"}
-  - {"id": "913ce00d6032e68b", "arm": "x-route-straight-keys", "kind": "train", "state": "PENDING"}
-  - {"id": "799142d179d5bbe2", "arm": "x-route-straight", "kind": "train", "state": "PENDING"}
+  - {"id": "9897d4785e043999", "arm": "x-route-anneal", "kind": "train", "state": "COMPLETED"}
+  - {"id": "7ea0d50738d48936", "arm": "x-route-floor", "kind": "train", "state": "FAILED"}
+  - {"id": "8fb3a65cf01e1625", "arm": "x-route-priced", "kind": "train", "state": "COMPLETED"}
+  - {"id": "913ce00d6032e68b", "arm": "x-route-straight-keys", "kind": "train", "state": "FAILED"}
+  - {"id": "799142d179d5bbe2", "arm": "x-route-straight", "kind": "train", "state": "FAILED"}
 
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -42,11 +42,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "5/5 arms passed the owner-approved recovery gates and have native formal submissions; no formal result yet."
-  meaning: "The labelled post-hoc training audit and newly completed prescribed evaluations satisfy the release gates. Scientific conclusions await full training and evaluation."
-  needs_decision:
-  progress: "5/5 formal arms submitted on 4 H100 each, seed 42, after their own gates. TQDM_DISABLE=1 and the approved full-precision hook/reader are enabled; smoke training was not repeated."
-  eta: "Pending actual formal-worker throughput; submission is not evidence of optimizer progress."
+  answer: "Formal training: 2 completed the full 22,667 steps; 3 stopped under the prescribed gradient rules. No final held-out comparison yet."
+  meaning: "Technical training completion is verified for the completed arms; held-out evaluation, checkpoint return and scientific acceptance remain pending. Stopped arms require an owner decision."
+  needs_decision: "Keep x-route-floor, x-route-straight, x-route-straight-keys held after the prescribed gradient guards. Should these arms be dropped, resumed or fixed? Recommend reviewing the bound public values before any recovery or threshold change."
+  progress: "All 5 formal jobs are terminal: 2 completed, 3 held after gradient guards. No formal training is currently active."
+  eta: "Training is terminal; final evaluation and checkpoint return remain pending."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -325,7 +325,7 @@ The arm contrasts say which rule moved the allocation, read only where they coun
 
 ## Results
 
-Not yet run.
+Formal training is terminal: **2 completed** at step 22,667 and **3 stopped** by the prescribed gradient guards. [Verified public outcomes](setup/evidence/formal-outcomes-20261105/summary.json). Final Tier-A scores, required probes/two-pass scores and Azure checkpoint-return verification are pending; no scientific performance conclusion is claimed.
 
 ## Log
 
@@ -463,3 +463,31 @@ The owner-approved labelled checkpoint-4 audit is accepted together with the com
 | x-route-straight | `799142d179d5bbe2` | 2026-11-04T17:14:01.574030+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-straight-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-straight/worker/completion.json) |
 
 [Formal native/config receipts](setup/merlin-recovery-a02/evidence/formal-submissions.json). Each arm was submitted only after its own gate passed, without waiting for unrelated arms. Submission does not establish training progress or scientific acceptance. The worker preserves the finite/gradient/router guards and stops the affected arm on a violation; no extra arm, seed or smoke-training replay is included.
+
+### 2026-11-05: formal training completion and prescribed gradient stops
+
+<!-- seed-formal-outcome-20261105-pr94 -->
+
+All 5 formal workers are terminal. Their executable head remains `1e20ab67c581d1ef1b8d8abe9deef7ed971559e1`; arms, seed 42, settings and thresholds were not changed. [Full public receipts, metric streams and independent audits](setup/evidence/formal-outcomes-20261105/summary.json) were transferred with complete byte and SHA256 checks. Private logs were not opened; terminal jobs were removed from native polling. Worker completion does not independently prove the platform allocation-release time.
+
+| Arm | Native job | Outcome / gate step | Worker terminal UTC |
+| --- | --- | --- | --- |
+| x-route-anneal | `9897d4785e043999` | Completed 22,667 | 2026-11-04T23:29:09.562258+00:00 |
+| x-route-floor | `7ea0d50738d48936` | Stopped at 5007 (router-grad-spike) | 2026-11-04T18:51:27.485759+00:00 |
+| x-route-priced | `8fb3a65cf01e1625` | Completed 22,667 | 2026-11-04T23:38:57.602516+00:00 |
+| x-route-straight | `799142d179d5bbe2` | Stopped at 4839 (router-grad-spike) | 2026-11-04T18:48:46.064067+00:00 |
+| x-route-straight-keys | `913ce00d6032e68b` | Stopped at 5573 (router-grad-spike) | 2026-11-04T19:02:54.160002+00:00 |
+
+Each of the 2 completed arms has 22,667 sequential finite public metric rows, a passed training-verification receipt, final trainer-state SHA agreement, and verified checkpoint-completion markers at 1k, 2.5k, 5k, 10k and 22,667 (world 4). Final weights and all outputs are retained. These checks establish technical training completion, not the held-out result.
+
+The three stops match the original post-step-680 thresholds:
+
+| Arm | Gate step | Grad norm | Steps with grad >10 in the last 500 | Trigger |
+| --- | ---: | ---: | ---: | --- |
+| x-route-floor | 5007 | 19.5209083557 | 31 | 31 > 30 high-grad steps |
+| x-route-straight | 4839 | 1900.765625 | 4 | single grad >1000 |
+| x-route-straight-keys | 5573 | 13.7813196182 | 31 | 31 > 30 high-grad steps |
+
+The independent audit recomputes each rolling window from the public stream plus the triggering value in its stop receipt. The stopping row is intentionally absent from the accepted metric stream; its previous row is not the gate step. Recorded stop reasons are gradient violations, with finite published losses; no timeout or keep-collapse stop is claimed. Keep these three arms held for firstmate’s decision. Other arms completed independently; no relaunch, threshold relaxation or added run was performed.
+
+The canonical formal evaluation/probe directories contain no JSON results in the current inventory. Final evaluation and required checkpoint return remain outstanding. The experiment remains `running` for this unfinished work and is not marked results-ready or scientifically accepted.

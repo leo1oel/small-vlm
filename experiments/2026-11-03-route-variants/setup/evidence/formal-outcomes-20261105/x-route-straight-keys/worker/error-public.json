@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-04T19:02:54.058615+00:00",
+  "error_class": "GateFailure",
+  "frames": [
+    {
+      "file": "train_worker.py",
+      "function": "<module>",
+      "line": 242
+    },
+    {
+      "file": "train_worker.py",
+      "function": "run",
+      "line": 82
+    },
+    {
+      "file": "train_worker.py",
+      "function": "consume",
+      "line": 60
+    },
+    {
+      "file": "metric_guard.py",
+      "function": "update",
+      "line": 99
+    }
+  ],
+  "phase": "train-x-route-straight-keys",
+  "rule": "router-grad-spike",
+  "values": {
+    "above10_in500": 31,
+    "grad_norm": 13.781319618225098,
+    "step": 5573
+  }
+}
