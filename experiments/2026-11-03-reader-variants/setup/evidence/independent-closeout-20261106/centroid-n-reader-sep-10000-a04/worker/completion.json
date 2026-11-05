@@ -1,0 +1,14 @@
+{
+  "arm": "n-reader-sep",
+  "at": "2026-11-05T20:55:54.471722+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 1690.4368384326808,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "centroid",
+  "phase": "completed",
+  "status": "passed",
+  "step": 10000
+}

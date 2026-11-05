@@ -1,0 +1,18 @@
+{
+  "accepted_scope": "independent ImageNet-100 centroid only; geometry remains missing",
+  "arm": "n-reader-text-kv",
+  "at": "2026-11-05T20:55:04.650996+00:00",
+  "centroid_train": 5000,
+  "centroid_val": 5000,
+  "files": [
+    {
+      "bytes": 1075,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/centroid-a04/centroid-n-reader-text-kv-22667-a04/centroid_probe.json",
+      "sha256": "316455a6d747a0f803d1bae7bd341574ca799fa041a8081436d9eccf286c55f0"
+    }
+  ],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "centroid",
+  "status": "passed",
+  "step": 22667
+}

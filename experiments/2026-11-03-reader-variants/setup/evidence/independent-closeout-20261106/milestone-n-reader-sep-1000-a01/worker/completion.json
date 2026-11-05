@@ -1,0 +1,30 @@
+{
+  "arm": "n-reader-sep",
+  "at": "2026-11-05T20:12:33.184773+00:00",
+  "child_exit_code": null,
+  "elapsed_seconds": 5141.8553255889565,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "frames": [
+    {
+      "file": "closeout_worker.py",
+      "function": "<module>",
+      "line": 80
+    },
+    {
+      "file": "closeout_worker.py",
+      "function": "run",
+      "line": 27
+    },
+    {
+      "file": "closeout_worker.py",
+      "function": "stop",
+      "line": 12
+    }
+  ],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "milestone",
+  "phase": "milestone",
+  "status": "failed",
+  "step": 1000
+}

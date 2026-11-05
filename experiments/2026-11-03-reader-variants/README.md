@@ -39,8 +39,8 @@ jobs:
   - {"id": "8b0e4e2fd6ab6098", "arm": "n-reader-text-kv", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
   - {"id": "f74680a64e114b7d", "arm": "n-reader-sep", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
   - {"id": "361f9eefedf20f59", "arm": "n-reader-text-kv", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
-  - {"id": "5d232aa8eeceb561", "arm": "n-reader-sep", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
-  - {"id": "c639d3aa76464083", "arm": "n-reader-text-kv", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED"}
+  - {"id": "5d232aa8eeceb561", "arm": "n-reader-sep", "kind": "return", "part": "return", "step": 22667, "state": "COMPLETED"}
+  - {"id": "c639d3aa76464083", "arm": "n-reader-text-kv", "kind": "return", "part": "return", "step": 22667, "state": "COMPLETED"}
   - {"id": "567c7b60e9391215", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 1000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
   - {"id": "8228b290d0f3827c", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 10000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
   - {"id": "18d293cc2280a19d", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 2500, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
@@ -55,31 +55,31 @@ jobs:
   - {"id": "574f6fe61c8d8ac4", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "unsupported-source-separated-geometry", "result_gate": "NOT_PASSED"}
   - {"id": "5b6c383399022868", "arm": "n-reader-text-kv", "kind": "eval", "part": "likelihood", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
   - {"id": "4ca65cffd7734081", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "unsupported-source-separated-geometry", "result_gate": "NOT_PASSED"}
-  - {"id": "a19badb5e67bbbd4", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
-  - {"id": "ac09b3d2ba515067", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "judge-input-a02"}
-  - {"id": "d17cee8ccbc56033", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 1000, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "391cb434c78600a0", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 2500, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "8ddcdcec6d29a48b", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 5000, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "16fdc8bd69685ca5", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 10000, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "495a77280e27708e", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 1000, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "2294ecdbe6ce8e39", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 2500, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "ab813ad275700824", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 5000, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "f965e7e654052913", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 10000, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "ec4b77c3c0c231c5", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 22667, "state": "SUBMITTED", "attempt": "centroid-a04"}
-  - {"id": "e385b67e7f9e457f", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 22667, "state": "SUBMITTED", "attempt": "centroid-a04"}
+  - {"id": "a19badb5e67bbbd4", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
+  - {"id": "ac09b3d2ba515067", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
+  - {"id": "d17cee8ccbc56033", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 1000, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "391cb434c78600a0", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 2500, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "8ddcdcec6d29a48b", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 5000, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "16fdc8bd69685ca5", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 10000, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "495a77280e27708e", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 1000, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "2294ecdbe6ce8e39", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 2500, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "ab813ad275700824", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 5000, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "f965e7e654052913", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 10000, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "ec4b77c3c0c231c5", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 22667, "state": "COMPLETED", "attempt": "centroid-a04"}
+  - {"id": "e385b67e7f9e457f", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 22667, "state": "COMPLETED", "attempt": "centroid-a04"}
 
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "Completed-arm results and checkpoint returns verified; four prescribed reruns continue and core geometry remains held."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
   answer: "SEP and TKV improve NLL over N-dist by 0.05219 and 0.04784, respectively, with significant shuffled-gap increases; these are secondary-lever readouts while four reruns continue."
-  meaning: "Primary secondary-lever readouts remain provisional. Core geometry is blocked; independent centroid, judging and full return gates remain required. All six arms must finish before family selection."
-  needs_decision: "Approve a compatible core geometry capture for source-separated SEP/TKV: the approved ReaderCapture explicitly rejects their checkpoint configuration. No guard bypass or substitute measurement is authorized; centroid, likelihood, judging and returns proceed independently."
-  progress: "SEP/TKV final likelihood and all eight milestone COCO/ReCap prefixes passed. Unsupported geometry workers stopped with originals preserved; ten independent centroid jobs submitted. Four post-warmup-safe reruns, CPU judging and checkpoint returns continue."
-  eta: "Pending actual worker completion; no end-to-end ETA is claimed before live rates are available."
+  meaning: "SEP and TKV are secondary-lever readouts under the fixed rule. Four retrainings and compatible geometry remain outstanding, so no final family selection or full-closeout claim."
+  needs_decision: "Approve a compatible core CKA/FOSCTTM capture for source-separated SEP/TKV; the approved ReaderCapture rejects those configurations. All independent completed-arm components are verified. Four fresh formal arms continue; no capture guard bypass or substitute measurement."
+  progress: "SEP/TKV likelihood, captions, three-pass CAPEval, all ten centroids, four-checkpoint COCO/ReCap curves and all ten checkpoint returns verified. Core geometry remains held; four fresh formal arms continue."
+  eta: "Four formal runs remain active; core geometry requires a captain decision."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -94,7 +94,7 @@ tldr:
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs: {"n-reader-sep": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/rqpj9gim", "n-reader-text-kv": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/4utb2tp8"}
   report:
 ---
 
@@ -366,26 +366,57 @@ The reader carried forward is the candidate with the lowest NLL; when the next c
 
 ## Results
 
-SEP and TKV improve NLL over N-dist by 0.05219 and 0.04784, respectively, with significant shuffled-gap increases; these are secondary-lever readouts while four reruns continue.
+SEP and TKV lower final COCO NLL by counting amounts and increase the shuffled image-use gap. Both satisfy the secondary-lever rule; four other arms are still training, so there is no across-family selection.
 
-| Arm | COCO NLL | Contrast | Paired 95% CI |
-| --- | ---: | ---: | --- |
-| `n-reader-sep` | 4.81054 | -0.05219 vs n-dist | [-0.07004, -0.03481] |
-| `n-reader-text-kv` | 4.81490 | -0.04784 vs n-dist | [-0.06511, -0.03059] |
+| Completed arm | COCO NLL | Contrast vs N-dist (paired 95% CI) | CAPEval C (%) | CAPEval P (%) |
+| --- | ---: | --- | ---: | ---: |
+| `n-reader-sep` | 4.81054 | -0.05219 [-0.07004, -0.03481] | 43.1340 | 44.2990 |
+| `n-reader-text-kv` | 4.81490 | -0.04784 [-0.06511, -0.03059] | 44.1519 | 43.5980 |
 
-[Verified primary outputs and paired statistics](setup/evidence/score-tail-recovery-20261106/primary-results.json). The intervals use 10,000 paired image bootstrap draws at seed 20261014, the same 1,000 keys/token counts and one training seed per arm; they do not include training-seed variation. Likelihood passed; source-separated geometry requires an approved compatible capture. Independent centroid, three-pass CAPEval and full Azure readback remain pending; technical closeout and scientific acceptance are not claimed.
+All comparisons use the final step 22,667, original seed 42 and the same Merlin baseline. COCO intervals use 10,000 paired image bootstrap draws (seed 20261014), identical 1,000 keys/token counts and EOS-excluded bf16/MATH scores; they exclude training-seed variation. CAPEval has three independent, zero-error passes per arm on all 300 images / 14,965 checklist items. Its two-level intervals and paired contrasts are in the [statistics and learning curves](results/analysis.json) and per-arm `tier_a.json` / comparison files. No checkpoint selection.
 
-The four owner-authorized fresh arms are still training; no across-family choice is made before their results.
+For each completed arm, all five prescribed checkpoints are delivered without optimizer state; the raw `checkpoints.json` records under [results](results/) are directly usable by `checkpoint_return.py fetch`. The immutable record hashes, full local SHA/cache evidence and Azure readback-bound verification are in the [closeout receipt](setup/evidence/independent-closeout-20261106/closeout.json). Original checkpoints/outputs remain until captain confirmation.
 
+SEP and TKV are secondary-lever readouts under the fixed rule. Four retrainings and compatible geometry remain outstanding, so no final family selection or full-closeout claim.
 
-Additional accepted measurements (partial closeout; no arm selection):
+<!-- seed-verified-wandb-and-readout-20261106 -->
 
-| Arm | POPE all AUROC LLR (95% CI) | SugarCrepe accuracy (95% CI) | ImageNet-100 zero-shot top-1 (95% CI) |
-| --- | --- | --- | --- |
-| `n-reader-sep` | 0.6970 [0.6841, 0.7095] | 0.7793 [0.7699, 0.7886] | 0.2350 [0.2090, 0.2610] |
-| `n-reader-text-kv` | 0.6678 [0.6543, 0.6810] | 0.7762 [0.7666, 0.7854] | 0.2340 [0.2080, 0.2600] |
+[W&B group](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-11-03-reader-variants/workspace) · [n-reader-sep](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/rqpj9gim) · [n-reader-text-kv](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/4utb2tp8). The original offline runs were uploaded and their final step, code identity, canonical name and group read back. [Upload and source-SHA receipts](setup/evidence/independent-closeout-20261106/wandb/). The uploader used an isolated transfer-node environment matching W&B 0.28.1; the training environment and outputs were unchanged.
 
-[Paired primary and milestone analysis](results/analysis-partial.json); complete accepted per-layer / per-item outputs are in the corresponding result directories. Likelihood confidence intervals follow the approved summarizer; centroid and geometry entries above are point estimates. Missing measurements are not imputed.
+![Completed arms: full public training record](figures/training-curves.png)
+
+The figure shows all 22,667 public metric rows with a trailing 200-step mean. [Figure bindings](setup/evidence/independent-closeout-20261106/figures/).
+
+| Arm | Step time, mean (s) | Peak memory (GiB) | Training / allocated GPU-h | Final centroid L28 accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| `n-reader-sep` | 0.7334 | 34.347 | 18.528 / 19.313 | 0.7010 |
+| `n-reader-text-kv` | 0.8863 | 36.124 | 22.356 / 23.158 | 0.6900 |
+
+Centroid uses the prescribed 5,000 fit / 5,000 validation images; the full 29-layer profiles remain in the per-checkpoint records.
+
+| Step | n-reader-sep COCO NLL / centroid L28 | n-reader-text-kv COCO NLL / centroid L28 |
+| ---: | ---: | ---: |
+| 1000 | 4.58658 / 0.7572 | 4.62972 / 0.7440 |
+| 2500 | 4.71210 / 0.7140 | 4.72705 / 0.6120 |
+| 5000 | 4.68093 / 0.6688 | 4.69939 / 0.6174 |
+| 10000 | 4.79865 / 0.6974 | 4.78341 / 0.6584 |
+| 22667 | 4.81054 / 0.7010 | 4.81490 / 0.6900 |
+
+These curves are diagnostic; the decision uses the final checkpoint only.
+
+| Arm | CAPEval C contrast vs n-dist (pp, paired 95% CI) | CAPEval P contrast (pp, paired 95% CI) |
+| --- | --- | --- |
+| `n-reader-sep` | +2.0403 [-0.4106, +4.5698] | +3.7381 [+0.9350, +6.5214] |
+| `n-reader-text-kv` | +3.0582 [+0.5366, +5.5036] | +3.0372 [+0.2263, +5.8499] |
+
+CAPEval contrasts use the prescribed paired two-level image/pass bootstrap; point estimates and intervals are percentages / percentage points, not fractions. They are secondary readouts, not the COCO NLL decision criterion.
+
+| Arm | POPE AUROC (log-likelihood ratio) | SugarCrepe accuracy | ImageNet zero-shot accuracy |
+| --- | ---: | ---: | ---: |
+| `n-reader-sep` | 0.69702 | 0.77926 | 0.23500 |
+| `n-reader-text-kv` | 0.66782 | 0.77619 | 0.23400 |
+
+Complete likelihood intervals and per-item scores are linked in each `tier_a.json` and the likelihood records. These measurements passed; CKA/FOSCTTM remains unavailable because the approved capture rejects source-separated attention. No proxy or bypass is substituted.
 
 ## Log
 
@@ -639,3 +670,9 @@ The ten independent prescribed nearest-centroid tasks (5000 training and 5000 va
 | `n-reader-text-kv` | 10000 | `f965e7e654052913` |
 | `n-reader-sep` | 22667 | `ec4b77c3c0c231c5` |
 | `n-reader-text-kv` | 22667 | `e385b67e7f9e457f` |
+
+### 2026-11-06: independent closeout results and checkpoint return verified
+
+<!-- seed-independent-closeout-20261106 -->
+
+SEP/TKV likelihood, captions, three-pass CAPEval, all ten centroids, four-checkpoint COCO/ReCap curves and all ten checkpoint returns verified. Core geometry remains held; four fresh formal arms continue. The prior failed wrappers, stop receipts and core holds remain unchanged. No training/core-code change, new arm, extra seed, tolerance relaxation, or replay of completed scoring. [Full accepted component, transfer and delivery bindings](setup/evidence/independent-closeout-20261106/closeout.json).

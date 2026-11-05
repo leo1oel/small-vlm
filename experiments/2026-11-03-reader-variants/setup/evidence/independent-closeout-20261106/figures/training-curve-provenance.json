@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "arm": "n-reader-sep",
+      "raw_sha256": "374f7f8492047ae8cb01e1de40dcc024e4f86ad9c1fd5c5b9361db9cb5bd5b2c",
+      "rows": 22667,
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-93/experiments/2026-11-03-reader-variants/setup/evidence/formal-outcomes-20261105/n-reader-sep/worker/train-n-reader-sep-metrics.jsonl.gz",
+      "stored_sha256": "81cbcb1c6aa41e526739d3293a223768905d3a419fdddcb23022f09e1cd33026"
+    },
+    {
+      "arm": "n-reader-text-kv",
+      "raw_sha256": "a62c73bfa3dc79fe41bfa50d63f1e1e2498d67ff73444dd54d0cfaa697f031d9",
+      "rows": 22667,
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-93/experiments/2026-11-03-reader-variants/setup/evidence/formal-outcomes-20261105/n-reader-text-kv/worker/train-n-reader-text-kv-metrics.jsonl.gz",
+      "stored_sha256": "539eab9e02775c87cfb102a55171e248fd4a797accfec723a58e105301da92c7"
+    }
+  ],
+  "smoothing": "200-step trailing arithmetic mean, with every raw step shown faintly",
+  "scope": "descriptive; guards use raw values, not smoothed curves"
+}
