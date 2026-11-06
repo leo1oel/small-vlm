@@ -271,6 +271,11 @@ class AttentionBridgeCapture:
         self.matrices: dict[int, Tensor] = {}
         self.image_outputs: dict[int, Tensor] = {}
         self.image_head_outputs: dict[int, Tensor] = {}
+        # Per head and selected query, the reconstructed softmax mass on image keys.
+        self.image_masses: dict[int, Tensor] = {}
+        # Layers (0-based) whose native softmax gives a text query no image key: source-
+        # separated attention, where text reads the image in a softmax of its own.
+        self.text_only_layers: set[int] = set()
         self._pending_full_output: dict[int, tuple[Tensor, Tensor]] = {}
         self._handles = []
         for layer_index, layer in enumerate(model.model.layers):
@@ -296,6 +301,7 @@ class AttentionBridgeCapture:
         self.matrices = {}
         self.image_outputs = {}
         self.image_head_outputs = {}
+        self.image_masses = {}
         self._pending_full_output = {}
         image = batch.image_mask
         valid = batch.valid_mask
@@ -400,12 +406,19 @@ class AttentionBridgeCapture:
                     selected_mask = selected_mask.float()
                     allowed = selected_mask > -1.0e4
                     masked_logits = logits + selected_mask
+                if layer_index in self.text_only_layers:
+                    # The native softmax of these layers sees text keys only; every
+                    # later use of the mask reads this boolean one.
+                    allowed = allowed & ~self.batch.image_mask[:, None, None, :]
+                    selected_mask = allowed
+                    masked_logits = logits.masked_fill(~allowed, float("-inf"))
                 allowed_expanded = allowed.expand_as(logits)
                 weights = torch.softmax(masked_logits, dim=-1, dtype=torch.float32)
 
                 image = self.batch.image_mask[:, None, None, :]
                 image_weights = weights * image
                 image_mass = image_weights.sum(dim=-1)
+                self.image_masses[layer_index] = image_mass.detach()
                 image_heads = torch.matmul(image_weights, v.float())
                 self.image_head_outputs[layer_index] = (
                     image_heads.transpose(1, 2)
@@ -624,6 +637,16 @@ class AttentionBridgeCapture:
                         "num_caption_queries": int(q_selected.shape[2]),
                         "num_image_keys": int(image_key.sum()),
                     }
+                    if layer_index in self.text_only_layers:
+                        # No image key competes in this softmax, so the image mass, its
+                        # uniform share and the image message are 0 by construction, and
+                        # the image-versus-text margin (minus infinity) is undefined.
+                        record = {
+                            key: value
+                            for key, value in record.items()
+                            if not key.startswith("attention_modality_margin")
+                        }
+                        record["text_softmax_reads_image"] = False
                     self.layer_records[layer_index] = record
                     if layer_index + 1 in self.keep_matrices_at:
                         self.matrices[layer_index + 1] = weights[0].mean(dim=0).cpu()
