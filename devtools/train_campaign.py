@@ -15,6 +15,7 @@ Arguments are those of `python -m vlm` (-cn <config> and Hydra overrides).
 
 import importlib
 import json
+import os
 import time
 from collections import Counter
 from pathlib import Path
@@ -96,7 +97,12 @@ def install() -> None:
             if torch.cuda.is_available():
                 logs["peak_memory_allocated_gib"] = torch.cuda.max_memory_allocated() / 2**30
                 torch.cuda.reset_peak_memory_stats()
-        return log(self, logs, start_time)
+        result = log(self, logs, start_time)
+        if os.environ.get("VLM_PUBLIC_TRAIN_METRICS") == "1" and self.is_world_process_zero():
+            from public_training_metrics import emit_public_training_metrics
+
+            emit_public_training_metrics(self.state)
+        return result
 
     VLMTrainer.log = log_with_step_resources
 

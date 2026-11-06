@@ -180,6 +180,9 @@ packages = ["src/vlm"]
 [tool.ruff]
 # Set as desired, typically 88 (black standard) or 100 (wide).
 line-length = 100
+# The seed runner pins this hook by sha256 in its approved-code records (SMA-59, SMA-60
+# setup/merlin-recovery-a02/approved_code.json), so the lint gate must not rewrite it.
+extend-exclude = ["devtools/public_training_metrics.py"]
 
 [tool.ruff.lint]
 select = [
