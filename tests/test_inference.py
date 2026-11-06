@@ -772,12 +772,32 @@ def exported_pkg(tmp_path_factory: pytest.TempPathFactory):
     (pkg_dir / "modeling_vlm.py").write_text(modeling)
     (pkg_dir / "configuration_vlm.py").write_text(configuration)
 
+    # Importing the rendered package registers its VLMConfig and VLMForCausalLM with
+    # transformers' process-global Auto mappings (`AutoConfig.register("vlm", ...)`).
+    # Left in place, every later `AutoConfig.from_pretrained` of a `model_type: vlm`
+    # checkpoint in this pytest process resolves to the exported classes, so
+    # `get_dynamic_vlm_class` builds the repo's VLM on top of the exported one.
+    # Snapshot the registrations and restore them when the module's tests finish.
+    from transformers.models.auto import configuration_auto, modeling_auto
+    from transformers.models.auto.auto_factory import _LazyAutoMapping
+
+    mappings = [configuration_auto.CONFIG_MAPPING] + [
+        m for m in vars(modeling_auto).values() if isinstance(m, _LazyAutoMapping)
+    ]
+    registered = [dict(m._extra_content) for m in mappings]
+
     sys.path.insert(0, str(pkg_root))
     try:
         module = importlib.import_module("vlm_export_under_test.modeling_vlm")
     finally:
         sys.path.remove(str(pkg_root))
-    return module
+    yield module
+
+    for mapping, extra in zip(mappings, registered, strict=True):
+        mapping._extra_content.clear()
+        mapping._extra_content.update(extra)
+    for name in [n for n in sys.modules if n.split(".")[0] == "vlm_export_under_test"]:
+        del sys.modules[name]
 
 
 def test_exported_template_unified_generate(exported_pkg: Any, wav_path: Path):
