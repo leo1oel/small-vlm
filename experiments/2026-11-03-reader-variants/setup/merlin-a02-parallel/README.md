@@ -34,4 +34,10 @@ Submission is one-shot. An existing control directory means consumed even if the
 CLI failed; reconcile receipts/platform before any action. No scheduling loop,
 app automation, hidden follow-on arm, automatic retry or scientific edit.
 
-The repository mirror stores `all-inputs.json.gz` to meet the experiment file-size cap. Decompress it to `all-inputs.json` when reconstructing a deployment; the complete uncompressed SHA256 is `9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315`, as pinned in every config. The already deployed raw manifest and its identity are unchanged.
+The original tracked manifest bytes are preserved by the shared manifest references below; deployed manifests retain their exact pinned SHA256.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.

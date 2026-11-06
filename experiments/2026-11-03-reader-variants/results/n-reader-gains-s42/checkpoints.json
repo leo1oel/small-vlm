@@ -1,0 +1,285 @@
+{
+  "checkpoints": {
+    "checkpoint-1000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/config.json",
+          "bytes": 17356,
+          "sha256": "77a52752daed9e16fa6385afff095a558aa695d299865e6920cda15dce4861d9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/model.safetensors",
+          "bytes": 3092047952,
+          "sha256": "2045b31b7d8eee7a31e4beaaecae1072fb64cc79e67436eb91a653d40931e102"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-1000/trainer_state.json",
+          "bytes": 556694,
+          "sha256": "27e923b8ae46b5f86df56c00cccaa0f81bdc8d1f93e13360918808cf99e57803"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-10000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/config.json",
+          "bytes": 17356,
+          "sha256": "77a52752daed9e16fa6385afff095a558aa695d299865e6920cda15dce4861d9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/model.safetensors",
+          "bytes": 3092047952,
+          "sha256": "604556fa72fc7fb8fc5705696c552e76168970f177842370ea58a6c89c74792d"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-10000/trainer_state.json",
+          "bytes": 5608334,
+          "sha256": "5d68c9f7678d037f3cba70348917a757d33f7b401f9b318c543e8e7a0e4ca83b"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-22667": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/config.json",
+          "bytes": 17356,
+          "sha256": "77a52752daed9e16fa6385afff095a558aa695d299865e6920cda15dce4861d9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/model.safetensors",
+          "bytes": 3092047952,
+          "sha256": "c2fdbd50560c81eda3e7d298da8384a91279ae9252b9fe838dfe820bda1480fb"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 12747863,
+          "sha256": "1010c4ff4c60d9caf66d5f23c69427b2d4036741644ba60f9bbe7bab22340de8"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-2500": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/config.json",
+          "bytes": 17356,
+          "sha256": "77a52752daed9e16fa6385afff095a558aa695d299865e6920cda15dce4861d9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/model.safetensors",
+          "bytes": 3092047952,
+          "sha256": "30bb2342f89ca91d0a7ee7ecd2a33d8eafe81de85cc4049511b72abeebf42913"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-2500/trainer_state.json",
+          "bytes": 1396572,
+          "sha256": "ec185405adf44650cdeb7427cf53ac00db8408444003199c10309db66386fb31"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-5000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/config.json",
+          "bytes": 17356,
+          "sha256": "77a52752daed9e16fa6385afff095a558aa695d299865e6920cda15dce4861d9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/model.safetensors",
+          "bytes": 3092047952,
+          "sha256": "69c069c498ebe39e9eeb7565107b1d05cd9fb7c81c10ff2d98bfe23601d5d193"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42/checkpoint-5000/trainer_state.json",
+          "bytes": 2799905,
+          "sha256": "a688af9d7058bca716e956a51ba4fa0e12c4350a2e510251b026bfd5bd3e3c0f"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-11-03-reader-variants",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-03-reader-variants/n-reader-gains-s42",
+  "run": "n-reader-gains-s42",
+  "runner": "seed",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-warmup-r03/n-reader-gains/0.6b/s42/cosine"
+}

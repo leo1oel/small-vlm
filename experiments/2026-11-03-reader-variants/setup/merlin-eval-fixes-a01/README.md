@@ -21,3 +21,9 @@ split into missing-only geometry/likelihood and first-time nongeometry parts. Pu
 exception class/frame receipts remain separate from unread private child stdout.
 Each config is one-shot, with fresh controls/outputs; never replay a consumed submit.
 No recurring monitor is created. Judge configs wait for their own verified captions.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.

@@ -22,3 +22,9 @@ shared input. An observation-only wrapper exposes exception types/frames without
 private-log reads. Every centroid requires its own passed gate; it cannot make
 an unsupported geometry result complete. The original 10,800-second science
 budget plus bounded staging is retained. No timer or automatic submission loop.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.

@@ -5,3 +5,9 @@ Owner decision 6635535910 accepts the labelled SHA-bound post-hoc checkpoint-4 a
 Every new Python child starts with TQDM_DISABLE=1 and VLM_PUBLIC_TRAIN_METRICS=1. The core hook/reader remain unchanged. Formal release requires the accepted audit, that arm's completed evaluations and necessary shared anchors/probe; unrelated arms do not wait for one another. Formal training remains 4 H100, seed 42, default throughput, 22,667 steps and the original precision/schedule. A synthetic CPU callback fixture passes through the actual formal worker pipe before training. Live numeric/gradient/router guards remain enabled.
 
 All configs are one-shot. Old failed receipts, held packages and outputs remain unchanged. No recurring automation or old controller replay. Status: prepared, not submitted until a native receipt exists.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.

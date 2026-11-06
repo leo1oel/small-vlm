@@ -23,3 +23,9 @@ SHA verification; the training corpus is never copied by GPU jobs.
 The original completed prefix plus both passed tail gates are required
 before claiming complete final scores. This package is not a controller;
 never replay a consumed submission, including for validation.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.

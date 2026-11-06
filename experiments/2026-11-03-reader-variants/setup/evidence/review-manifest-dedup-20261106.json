@@ -1,0 +1,68 @@
+{
+  "pr": 93,
+  "status": "passed",
+  "before_git_head": "388baad83b411496f20553f8896192a131aaa1d0",
+  "original_manifest_files": 22,
+  "unique_manifests": 2,
+  "original_stored_bytes": 11549047,
+  "new_stored_bytes": 819045,
+  "saved_bytes": 10730002,
+  "restoration_checks": [
+    {
+      "status": "verified",
+      "package": "merlin-a02-parallel",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-centroid-a03",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-centroid-a04",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-closeout-a01",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-eval-fixes-a01",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-metrics-a01",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-metrics-formal-a01",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-recovery-a01",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-recovery-a02",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-score-tail-a02",
+      "files": 2
+    },
+    {
+      "status": "verified",
+      "package": "merlin-warmup-r03",
+      "files": 2
+    }
+  ],
+  "remote_writes": false
+}

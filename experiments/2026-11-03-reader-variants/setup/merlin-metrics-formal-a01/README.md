@@ -10,4 +10,10 @@ The formal timeout is 16 hours outside / 57,500 seconds inside, allowing bounded
 
 Source validation: 22 CPU per-arm evaluation/anchor and one-shot submission fixtures passed; native scheduler calls were mocked. Additional original smoke/parser/copy validation remains in the smoke package. The opt-in hook and scientific code are not edited by this package. Final training completion is technical evidence, not scientific acceptance: prescribed evaluations, checkpoint returns and analysis still follow.
 
-This tracked mirror stores all-inputs.json.gz; decompression must reproduce the original SHA 9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315. The deployed package contains the raw pinned manifest.
+The original tracked manifest bytes are preserved by the shared manifest references below; deployed manifests retain their exact pinned SHA256.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.

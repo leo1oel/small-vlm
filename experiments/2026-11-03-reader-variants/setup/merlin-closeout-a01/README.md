@@ -20,3 +20,9 @@ and retain the originals. Judge configs are prepared but held until their own
 Three original judge passes, eight API workers. Secrets enter child memory only.
 Public receipts and gates are separate from private stdout, which is never read.
 No recurring controller or monitoring task is installed.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.
