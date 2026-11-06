@@ -64,6 +64,14 @@ GRAY = (128, 128, 128)  # the COCO-1000 blank image
 POPE_TEMPLATE = "The image shows {article} {object}."
 ZEROSHOT_TEMPLATE = "A photo of {article} {name}."
 TASKS = ("pope", "sugarcrepe", "imagenet100_zeroshot")
+# Written to the output dir when the parity gate fails, with both losses it compared.
+PARITY_FAILURE = "parity-failure.json"
+MAX_BATCH_TOKENS = 16384
+
+
+def parity_tolerance(model_loss: float) -> float:
+    """How far the batched score may sit from the model's own loss (nats per token)."""
+    return 0.02 + 0.01 * abs(model_loss)
 
 
 def article(noun: str) -> str:
@@ -92,10 +100,18 @@ class CaptionScorer:
     preprocessing, splice, attention masks and image RoPE (attention_bridge_common).
 
     `score(image, texts)` encodes the image once and scores all texts in batches; the
-    first call checks the batched path against the model's own training loss.
+    first call checks the batched path against the model's own training loss. When that
+    check fails, the compared values are written to `<failure_dir>/parity-failure.json`
+    before it raises, since a worker's exception reaches the caller only as text.
     """
 
-    def __init__(self, checkpoint: Path, bf16: bool = True, max_batch_tokens: int = 16384):
+    def __init__(
+        self,
+        checkpoint: Path,
+        bf16: bool = True,
+        max_batch_tokens: int = MAX_BATCH_TOKENS,
+        failure_dir: Path | None = None,
+    ):
         from vlm.inference.eval import _data_args_from_config, load_model, resolve_conv_mode
         from vlm.utils import conversation as conversation_lib
 
@@ -123,6 +139,7 @@ class CaptionScorer:
         self._ids: dict[str, tuple[list[int], list[int]]] = {}
         self._text_ids: dict[str, tuple[list[int], list[int]]] = {}
         self.validation: dict[str, Any] | None = None
+        self.failure_dir = failure_dir
 
     @property
     def device(self) -> torch.device:
@@ -256,17 +273,28 @@ class CaptionScorer:
         self, image: Image.Image, texts: Sequence[str]
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """(sum log-prob, scored token count, log-prob of the first scored token) of every
-        text given the image."""
+        text given the image.
+
+        A batch holds only texts of one token length, so no row is padded and each text
+        scores exactly as it does alone. The splice left-pads, which moves a padded
+        row's RoPE positions and SDPA's key set; in bf16 that is noise of about 1e-3 on
+        the hidden states, but a routed checkpoint's annealed gates (temperature 0.05)
+        turn it into flipped keep decisions, which moved SMA-61's routed scores by
+        0.02-0.05 nats per token and failed the parity check below."""
         features, positions = self.encode(image)
-        per_text = int(features.shape[0]) + max(len(self.text_inputs(t)[0]) for t in texts)
-        chunk = max(1, self.max_batch_tokens // per_text)
-        sums, counts, firsts = [], [], []
-        for start in range(0, len(texts), chunk):
-            s, c, f = self._score_batch(features, positions, texts[start : start + chunk])
-            sums.append(s)
-            counts.append(c)
-            firsts.append(f)
-        result = np.concatenate(sums), np.concatenate(counts), np.concatenate(firsts)
+        by_length: dict[int, list[int]] = {}
+        for index, text in enumerate(texts):
+            by_length.setdefault(len(self.text_inputs(text)[0]), []).append(index)
+        sums = np.zeros(len(texts), dtype=np.float64)
+        counts = np.zeros(len(texts), dtype=np.int64)
+        firsts = np.zeros(len(texts), dtype=np.float64)
+        for length, indices in by_length.items():
+            chunk = max(1, self.max_batch_tokens // (int(features.shape[0]) + length))
+            for start in range(0, len(indices), chunk):
+                rows = indices[start : start + chunk]
+                s, c, f = self._score_batch(features, positions, [texts[i] for i in rows])
+                sums[rows], counts[rows], firsts[rows] = s, c, f
+        result = sums, counts, firsts
         if self.validation is None:
             self._validate(image, texts[-1], result[0][-1], int(result[1][-1]))
         return result
@@ -330,10 +358,24 @@ class CaptionScorer:
             return_dict=True,
             **media,
         ).loss.item()
-        mine = -batched / count
+        mine = float(-batched / count)
         self.validation = {"text": text, "model_loss": loss, "scorer_mean_nll": mine}
         print(f"validation: model loss {loss:.5f} batched scorer {mine:.5f}", flush=True)
-        if abs(loss - mine) > 0.02 + 0.01 * abs(loss):
+        tolerance = parity_tolerance(loss)
+        if abs(loss - mine) > tolerance:
+            if self.failure_dir is not None:
+                write_summary(
+                    self.failure_dir / PARITY_FAILURE,
+                    {
+                        **self.validation,
+                        "scored_tokens": count,
+                        "abs_difference": abs(loss - mine),
+                        "tolerance": tolerance,
+                        "check": "abs(model_loss - scorer_mean_nll) <= 0.02 + 0.01 * abs(model_loss)",
+                        "checkpoint": str(self.checkpoint.resolve()),
+                        "dtype": self.dtype,
+                    },
+                )
             raise RuntimeError(f"batched scorer disagrees with the model loss: {self.validation}")
 
     def provenance(self) -> dict[str, Any]:
@@ -451,8 +493,10 @@ class ScorerPool(ItemPool):
     """CaptionScorer processes, keeping the validation of the first scored item: the one
     a single process checks on its first `score` call."""
 
-    def __init__(self, checkpoint: Path, bf16: bool, workers: int):
-        super().__init__(CaptionScorer, (checkpoint, bf16), workers)
+    def __init__(
+        self, checkpoint: Path, bf16: bool, workers: int, failure_dir: Path | None = None
+    ):
+        super().__init__(CaptionScorer, (checkpoint, bf16, MAX_BATCH_TOKENS, failure_dir), workers)
         self.validation: dict[str, Any] | None = None
 
     def scored(self, results: Any) -> Any:
@@ -809,7 +853,7 @@ def main(argv: Iterable[str] | None = None) -> None:
     args = parser.parse_args(argv)
     tasks = parse_tasks(args.tasks)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    with ScorerPool(args.checkpoint, not args.fp32, args.workers) as scorer:
+    with ScorerPool(args.checkpoint, not args.fp32, args.workers, args.output_dir) as scorer:
         run_tasks(scorer, tasks, args)
 
 

@@ -349,7 +349,9 @@ def caption_stats(captions: dict[str, str], token_counts: dict[str, int] | None,
 
 
 def coco1000_rows(path: Path) -> dict[str, np.ndarray]:
-    data = json.loads(path.read_text())
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as handle:
+        data = json.load(handle)
     rows = sorted(data["rows"], key=lambda r: r["key"])
     conds = ("correct", "shuffled", "blank")
     out = {
