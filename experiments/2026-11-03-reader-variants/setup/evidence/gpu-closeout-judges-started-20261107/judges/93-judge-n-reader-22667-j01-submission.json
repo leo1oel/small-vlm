@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-06T16:46:25.090245+00:00",
+  "job_id": "1b9078efa0369a4a",
+  "cli_exit_code": 0,
+  "config_sha256": "cb441c3cccb16cc66e63094081626d374efd75fcb28e9c1eda1e27ca84e69ab3",
+  "manifest_sha256": "9e38f217985d502c54c9793c564d9c255bfb14346a2c03790b5d0af4d724d6fc",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "judge",
+  "arm": "n-reader",
+  "step": 22667,
+  "gpus": 0,
+  "cpus": 8,
+  "caption_bindings": {
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/eval-fixes-a01/jobs/captions-n-reader-22667-f01/worker/completion.json": "567452bd6deca4f2c5b0f86c68b1a219170a68848dad7585cd3504c1299e10da",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/eval-fixes-a01/jobs/captions-n-reader-22667-f01/worker/evaluation-gate.json": "8f2c98f21c90f2ed33adeade09bd44be3414893b5e39abd82b11820212ca1724",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/captions-n-reader-22667-f01/capeval-captions.json": "850e2127dc2fdd22cbb9965cfb3146f47d8ef6d3db309e8074e0e0e47a1e9cd2"
+  }
+}

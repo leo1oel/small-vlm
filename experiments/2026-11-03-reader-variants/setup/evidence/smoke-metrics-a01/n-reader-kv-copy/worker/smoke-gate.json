@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-04T14:54:22.739870+00:00",
+  "failures": {
+    "n-reader-kv-copy": {
+      "error_class": "AssertionError",
+      "phase": "train-n-reader-kv-copy",
+      "rule": "validation",
+      "values": {}
+    }
+  },
+  "formal_allowed": false,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "passed": {},
+  "probes": [],
+  "requires_cross_job_gate": true,
+  "status": "failed",
+  "train_gpus": 4,
+  "train_steps": 4
+}

@@ -1,0 +1,27 @@
+{
+  "approval_id": 6635535910,
+  "arm": "n-reader-kv-copy",
+  "audit_sha256": "24858c662492d8d172554fcb3a001a6ed362b1b0504a62faccbed031bba2a437",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-metrics-a01/n-reader-kv-copy/0.6b/s42/cosine-smoke/checkpoint-4",
+  "checkpoint_step": 4,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "live_guard_validated": false,
+  "original_receipts_unchanged": true,
+  "original_worker_status": "failed",
+  "status": "accepted-posthoc",
+  "step1": {
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 349.544189453125,
+    "learning_rate": 0.0,
+    "loss": 11.713272094726562,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 31.375380039215088,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 181443963650048.0,
+    "train_runtime": 61.0716,
+    "train_tokens_per_second": 576.406
+  },
+  "world_size": 4
+}

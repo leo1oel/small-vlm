@@ -1,0 +1,176 @@
+[
+  {
+    "remote_name": "README.md",
+    "stored": "README.md",
+    "bytes": 967,
+    "sha256": "0d218a55e3da937cac02ae37740b66d4f73e3994dc87250f91b68506c52fb6c7"
+  },
+  {
+    "remote_name": "benchmark-manifest.json",
+    "stored": "benchmark-manifest.json.gz",
+    "bytes": 128319,
+    "sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7"
+  },
+  {
+    "remote_name": "cache_stage.py",
+    "stored": "cache_stage.py",
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-22667.json",
+    "stored": "checkpoints/n-reader-22667.json.gz",
+    "bytes": 2500,
+    "sha256": "0873db42a8485d146b7db94f3c63e71a3deaa87a3293e772d2cc974397676b8c"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-avr-22667.json",
+    "stored": "checkpoints/n-reader-avr-22667.json.gz",
+    "bytes": 2504,
+    "sha256": "f5d03b980798de57b6bce4b81859dc777f717ddd1d52ea20d743bc594732adf6"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-gains-22667.json",
+    "stored": "checkpoints/n-reader-gains-22667.json.gz",
+    "bytes": 2506,
+    "sha256": "fb9fbe0504d91e9e207c9087a52f095fd86627f6e539ac24c33e569c37cd2c3c"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-kv-copy-22667.json",
+    "stored": "checkpoints/n-reader-kv-copy-22667.json.gz",
+    "bytes": 2508,
+    "sha256": "00cfc7d79803b22b8ca3f1948efeee4defe0c6368bc627b7703694eea0142516"
+  },
+  {
+    "remote_name": "closeout_ops.py",
+    "stored": "closeout_ops.py",
+    "bytes": 6954,
+    "sha256": "60ba576117a4512061ea376fbd7f31e8f2b8436d76ef791592c81f07b0638cd8"
+  },
+  {
+    "remote_name": "fixed_ops.py",
+    "stored": "fixed_ops.py",
+    "bytes": 6120,
+    "sha256": "bdc30606de89971331e105895233a654364c823b0333790755877d3f681abe0f"
+  },
+  {
+    "remote_name": "input_cache.py",
+    "stored": "input_cache.py",
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+  },
+  {
+    "remote_name": "judge-source-validation.json",
+    "stored": "judge-source-validation.json",
+    "bytes": 318,
+    "sha256": "a60df7e9ccab144e2dbe849bca3c7a0378b6b91d8f2e3dec207f16f58944a3b7"
+  },
+  {
+    "remote_name": "judge_check.py",
+    "stored": "judge_check.py",
+    "bytes": 1860,
+    "sha256": "5784543802f914d71d8516281ddcf02f7fa1c8bc0a19161eaf5a6e7aa4563fcc"
+  },
+  {
+    "remote_name": "judge_recovery_child.py",
+    "stored": "judge_recovery_child.py",
+    "bytes": 2704,
+    "sha256": "93390d11c9b975ed84dc57e1b1c5b27a68540192782263f63f9745b86334b1f3"
+  },
+  {
+    "remote_name": "judge_recovery_ops.py",
+    "stored": "judge_recovery_ops.py",
+    "bytes": 1075,
+    "sha256": "6156350b861e82d96d992c6b08db7e27db6e74c72ab15595e043ec7b10ab20cf"
+  },
+  {
+    "remote_name": "judge_recovery_submit.py",
+    "stored": "judge_recovery_submit.py",
+    "bytes": 2221,
+    "sha256": "03e43a5e34baff759117c78eb5164e0a648baf0283607f1d043176898e38e3bf"
+  },
+  {
+    "remote_name": "judge_recovery_worker.py",
+    "stored": "judge_recovery_worker.py",
+    "bytes": 5995,
+    "sha256": "51c62abe542775f05f8a4eac430a007b043bc20cfb8055f936c907aa88025dcf"
+  },
+  {
+    "remote_name": "local-validation.json",
+    "stored": "local-validation.json",
+    "bytes": 207,
+    "sha256": "3b2eebb848140eef90e66631a7b5bb45a20747afdc997c6711812ef2c2df8003"
+  },
+  {
+    "remote_name": "public_eval_error.py",
+    "stored": "public_eval_error.py",
+    "bytes": 1637,
+    "sha256": "a8e4aca40d21c1a1e53141b17306c6a1b1639401336caee5d218b4188fcc9b16"
+  },
+  {
+    "remote_name": "ranged_copy.py",
+    "stored": "ranged_copy.py",
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  },
+  {
+    "remote_name": "runtime_stage.py",
+    "stored": "runtime_stage.py",
+    "bytes": 11379,
+    "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+  },
+  {
+    "remote_name": "source-pins.json",
+    "stored": "source-pins.json",
+    "bytes": 1917,
+    "sha256": "1a1838520e40bd73adfaa853d3e34755e95bfed7da5f130013aaf6ff5bd226fa"
+  },
+  {
+    "remote_name": "configs/judge-n-reader-avr-22667-j01.json",
+    "stored": "configs/judge-n-reader-avr-22667-j01.json.gz",
+    "bytes": 6643,
+    "sha256": "dc9af9c577662879aa4624f6d09786ebffaa154668cfe1559bd50884887c8cf9"
+  },
+  {
+    "remote_name": "configs/judge-n-reader-kv-copy-22667-j01.json",
+    "stored": "configs/judge-n-reader-kv-copy-22667-j01.json.gz",
+    "bytes": 6679,
+    "sha256": "7465b6148b8515c138e8ebc9a0f3b9711496c986f4a3c44bbbb045b352a8edc6"
+  },
+  {
+    "remote_name": "configs/judge-n-reader-22667-j01.json",
+    "stored": "configs/judge-n-reader-22667-j01.json.gz",
+    "bytes": 6607,
+    "sha256": "cb441c3cccb16cc66e63094081626d374efd75fcb28e9c1eda1e27ca84e69ab3"
+  },
+  {
+    "remote_name": "configs/judge-n-reader-gains-22667-j01.json",
+    "stored": "configs/judge-n-reader-gains-22667-j01.json.gz",
+    "bytes": 6661,
+    "sha256": "11055a0efd48c1c9db094d732b5442b8db037272a7b640920d8e3cd45ac5cde2"
+  },
+  {
+    "remote_name": "manifests/judge-n-reader-avr-22667-j01.yaml",
+    "stored": "manifests/judge-n-reader-avr-22667-j01.yaml.gz",
+    "bytes": 2170,
+    "sha256": "4149d99f6cca292344e0ce00e43816c32eb9479d1f64864fed7d16e78f2629d2"
+  },
+  {
+    "remote_name": "manifests/judge-n-reader-kv-copy-22667-j01.yaml",
+    "stored": "manifests/judge-n-reader-kv-copy-22667-j01.yaml.gz",
+    "bytes": 2182,
+    "sha256": "05b02270ce0dd9761042a67164ce13bb0cc3bf053b4821bf6a54335aaa506faf"
+  },
+  {
+    "remote_name": "manifests/judge-n-reader-22667-j01.yaml",
+    "stored": "manifests/judge-n-reader-22667-j01.yaml.gz",
+    "bytes": 2158,
+    "sha256": "9e38f217985d502c54c9793c564d9c255bfb14346a2c03790b5d0af4d724d6fc"
+  },
+  {
+    "remote_name": "manifests/judge-n-reader-gains-22667-j01.yaml",
+    "stored": "manifests/judge-n-reader-gains-22667-j01.yaml.gz",
+    "bytes": 2176,
+    "sha256": "808504c269a0217cf5b45d67de6cb494c40be1f0d70639fd608daee4de486ed2"
+  }
+]

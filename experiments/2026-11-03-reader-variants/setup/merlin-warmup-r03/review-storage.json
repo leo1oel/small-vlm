@@ -1,0 +1,332 @@
+[
+  {
+    "remote_name": "recovery_contract.py",
+    "stored": "recovery_contract.py",
+    "bytes": 2661,
+    "sha256": "b987e211f5c0307d17a2b6ea2a834edd16ff6f4c5fa1004922b94282f59d34a0"
+  },
+  {
+    "remote_name": "test_checkpoint_stage.py",
+    "stored": "test_checkpoint_stage.py",
+    "bytes": 3111,
+    "sha256": "5065854620c6e062aa2867db1d26c4622a715f05995c294c1b8116e71f4f449f"
+  },
+  {
+    "remote_name": "test_smoke_gate.py",
+    "stored": "test_smoke_gate.py",
+    "bytes": 7349,
+    "sha256": "9dea038e6673c82aba9f5bf4a96b014c577533cf4790ce1b8e97923966b03b4e"
+  },
+  {
+    "remote_name": "test_warmup.py",
+    "stored": "test_warmup.py",
+    "bytes": 1602,
+    "sha256": "49abb3d3742ce85d564e383a110baf943b663723e81ee0e24d7c3d1b31cdd5d4"
+  },
+  {
+    "remote_name": "anchors.json",
+    "stored": "anchors.json",
+    "bytes": 2414,
+    "sha256": "8f3a7164da84ed5934e0d53ba45ef59f388fc3658685f9ed5d0191cde6a7e2df"
+  },
+  {
+    "remote_name": "protocol_fixture.py",
+    "stored": "protocol_fixture.py",
+    "bytes": 1400,
+    "sha256": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58"
+  },
+  {
+    "remote_name": "shared_cache.py",
+    "stored": "shared_cache.py",
+    "bytes": 6262,
+    "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+  },
+  {
+    "remote_name": "train_submit.py",
+    "stored": "train_submit.py",
+    "bytes": 5220,
+    "sha256": "1036699078fa1e4ccfe561ab8050d6b1a7baf098a074756f431a35fe1122054e"
+  },
+  {
+    "remote_name": "runtime_stage.py",
+    "stored": "runtime_stage.py",
+    "bytes": 11379,
+    "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+  },
+  {
+    "remote_name": "metric_guard.py",
+    "stored": "metric_guard.py",
+    "bytes": 6803,
+    "sha256": "813dbac88be82c150ef2cbf1c59f687a1a63ea60d35269838e3ac96050251479"
+  },
+  {
+    "remote_name": "resource-failure-diagnosis.json",
+    "stored": "resource-failure-diagnosis.json",
+    "bytes": 944,
+    "sha256": "541b8e608f4d35fdd6f7eb2920adf4aba24d2357f994843aa9584a6912cc9987"
+  },
+  {
+    "remote_name": "input_cache.py",
+    "stored": "input_cache.py",
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+  },
+  {
+    "remote_name": "train_worker.py",
+    "stored": "train_worker.py",
+    "bytes": 19795,
+    "sha256": "d2642fbe18e23e8d4c3eda8d55f5a8b4260df7824a0ab59c34ffee691a7c1b0e"
+  },
+  {
+    "remote_name": "recovery_gate.py",
+    "stored": "recovery_gate.py",
+    "bytes": 4935,
+    "sha256": "a2fb8bdf2c2e12769578aaf7ae3448d662ac6259ac3b32d879081f8216c9c451"
+  },
+  {
+    "remote_name": "probe_anchor.py",
+    "stored": "probe_anchor.py",
+    "bytes": 599,
+    "sha256": "143ad4e9ad15ea7dd00fb3d65a7533410a3eacb2bf80532cf4ffaf63ed6ff041"
+  },
+  {
+    "remote_name": "all-inputs.json",
+    "stored": "all-inputs.json.gz",
+    "bytes": 5609421,
+    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+  },
+  {
+    "remote_name": "eval_gate.py",
+    "stored": "eval_gate.py",
+    "bytes": 3179,
+    "sha256": "4444ae812d14d807cf7f708c2839ff9723a954f9c79a6ccf73a8b4a55d556795"
+  },
+  {
+    "remote_name": "predecessor-native-terminals.json",
+    "stored": "predecessor-native-terminals.json",
+    "bytes": 1537,
+    "sha256": "7117095b8fb920f146dee4e00afbbf823f2adc6ef20ffea091739177b8b06e41"
+  },
+  {
+    "remote_name": "README.md",
+    "stored": "README.md",
+    "bytes": 961,
+    "sha256": "573c413d1ea61c19bf156499135eace7b9447f6064e2f720698ccb228f2663be"
+  },
+  {
+    "remote_name": "warmup_contract.py",
+    "stored": "warmup_contract.py",
+    "bytes": 1186,
+    "sha256": "0d7aabbf0699518472b394b4522b30ffe831fbc795cd9fd4a401cf748d13e178"
+  },
+  {
+    "remote_name": "test_train_submit.py",
+    "stored": "test_train_submit.py",
+    "bytes": 5979,
+    "sha256": "de473b4bcf65fa975e08f23091f92402eb8ac28c0e108874c695d503d2402ed0"
+  },
+  {
+    "remote_name": "accepted-audits.json",
+    "stored": "accepted-audits.json",
+    "bytes": 34969,
+    "sha256": "b295bd096a631219ee975e666bf38b2f6ede2f0b878a6c5d0d91f08ba70427e9"
+  },
+  {
+    "remote_name": "eval_worker.py",
+    "stored": "eval_worker.py",
+    "bytes": 19019,
+    "sha256": "b451d872c7a3681e9930b42d3010952d04b7f7a0d4a40babecb506d0348c9175"
+  },
+  {
+    "remote_name": "models-eval-inputs.json",
+    "stored": "models-eval-inputs.json.gz",
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+  },
+  {
+    "remote_name": "hardware.py",
+    "stored": "hardware.py",
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+  },
+  {
+    "remote_name": "eval_submit.py",
+    "stored": "eval_submit.py",
+    "bytes": 4880,
+    "sha256": "3684e1c8d7d5e986a70b6170ebb2040f6fcb2c90ccf77e3d61c78fe95f0e69db"
+  },
+  {
+    "remote_name": "cache_stage.py",
+    "stored": "cache_stage.py",
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+  },
+  {
+    "remote_name": "checkpoint_stage.py",
+    "stored": "checkpoint_stage.py",
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+  },
+  {
+    "remote_name": "smoke_gate.py",
+    "stored": "smoke_gate.py",
+    "bytes": 4062,
+    "sha256": "85cf325faa33986cffffd4890638ac39852cf6f6b25a1d42dca499ecb026ea3c"
+  },
+  {
+    "remote_name": "owner-authorization.json",
+    "stored": "owner-authorization.json",
+    "bytes": 703,
+    "sha256": "060106a86f8eaa8ee1f327f873ca88a00aaef2409d683401fb47f59936e8a91d"
+  },
+  {
+    "remote_name": "ranged_copy.py",
+    "stored": "ranged_copy.py",
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  },
+  {
+    "remote_name": "recovery-approval.json",
+    "stored": "recovery-approval.json",
+    "bytes": 1242,
+    "sha256": "67dde1f8f6ffe7c43a7368144b00ffc50916cb63a4a54463d57458fd42872f0f"
+  },
+  {
+    "remote_name": "approved_code.json",
+    "stored": "approved_code.json",
+    "bytes": 3592,
+    "sha256": "dc84d70f8963396cb006f5434005d1260f11e8111dd3335f95c5cda85b7516dd"
+  },
+  {
+    "remote_name": "audits/n-reader-text-kv.json",
+    "stored": "audits/n-reader-text-kv.json",
+    "bytes": 1541,
+    "sha256": "5872e09358cb61b2f581ed588380828f0cd57ebf15207c74a95059e0ccdc7b14"
+  },
+  {
+    "remote_name": "audits/n-reader-avr.json",
+    "stored": "audits/n-reader-avr.json",
+    "bytes": 1709,
+    "sha256": "768e7fb676fce469bf221e51e9188317bb485ca9b584500e13a0ea6812f030d7"
+  },
+  {
+    "remote_name": "audits/n-reader-sep.json",
+    "stored": "audits/n-reader-sep.json",
+    "bytes": 1539,
+    "sha256": "8c59e2a3c8024e20d4b7c977975bb7a58fedbd5ec4629c1743371070f4504a73"
+  },
+  {
+    "remote_name": "audits/n-reader.json",
+    "stored": "audits/n-reader.json",
+    "bytes": 1705,
+    "sha256": "169974cbba7eddf7e3574a969ddd3b45c904d5c2fc02136a1ee655675ac2aec2"
+  },
+  {
+    "remote_name": "audits/n-reader-kv-copy.json",
+    "stored": "audits/n-reader-kv-copy.json",
+    "bytes": 1692,
+    "sha256": "24858c662492d8d172554fcb3a001a6ed362b1b0504a62faccbed031bba2a437"
+  },
+  {
+    "remote_name": "audits/n-reader-gains.json",
+    "stored": "audits/n-reader-gains.json",
+    "bytes": 1711,
+    "sha256": "4052ad7b84cbdaebf5e05fc0af010f4257c8f87954f91b3b16b4285da258ebaf"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv.json",
+    "stored": "checkpoints/n-reader-text-kv.json",
+    "bytes": 2569,
+    "sha256": "14da12db953bc5c9e1a9135d597422e871da53d3100d9f96a2564ae4ae108270"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-avr.json",
+    "stored": "checkpoints/n-reader-avr.json",
+    "bytes": 2565,
+    "sha256": "16fed2b37ab63a61e7e5ada88d96807af3a17d119cdc5395e2edb4c57e7b0288"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep.json",
+    "stored": "checkpoints/n-reader-sep.json",
+    "bytes": 2565,
+    "sha256": "112aa5361624c63bac1c1898a35814e1728f383b0c7fbd6b3247a5d35956f660"
+  },
+  {
+    "remote_name": "checkpoints/n-reader.json",
+    "stored": "checkpoints/n-reader.json",
+    "bytes": 2561,
+    "sha256": "048bf6f08c30a80bef7861ac74a67702b12c5e413882d67e98a0e2ded425a4a1"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-kv-copy.json",
+    "stored": "checkpoints/n-reader-kv-copy.json",
+    "bytes": 2569,
+    "sha256": "897d7535d3326b60cb2c92fc5b431e2c9c88a77353827f4527f5e391f193dce3"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-gains.json",
+    "stored": "checkpoints/n-reader-gains.json",
+    "bytes": 2567,
+    "sha256": "18ad165eba724244f1b3ebc0824bfe6b810d80d77837314ba49dfd595dd25f59"
+  },
+  {
+    "remote_name": "test_warmup_contract.py",
+    "stored": "test_warmup_contract.py",
+    "bytes": 2355,
+    "sha256": "1fd243e602160dd5375f704d607a5eea3f76821c573b73aad7ac69f9e3b93481"
+  },
+  {
+    "remote_name": "source-pins.json",
+    "stored": "source-pins.json",
+    "bytes": 4332,
+    "sha256": "c3ac8bfe671264a12361794fefe5f6475f4044e1fd870aa19bd544d6cb470ff8"
+  },
+  {
+    "remote_name": "configs/train-n-reader-r03.json",
+    "stored": "configs/train-n-reader-r03.json",
+    "bytes": 8196,
+    "sha256": "b2b3eef5915b21125529d236c8d0c66a31dd43cd8a2eccd0778fb51d58ee9607"
+  },
+  {
+    "remote_name": "configs/train-n-reader-avr-r03.json",
+    "stored": "configs/train-n-reader-avr-r03.json",
+    "bytes": 8232,
+    "sha256": "346a5e59967b5644407075e40c243f016d77431defa186d55ab0e909ac5e9cea"
+  },
+  {
+    "remote_name": "configs/train-n-reader-gains-r03.json",
+    "stored": "configs/train-n-reader-gains-r03.json",
+    "bytes": 8250,
+    "sha256": "7182de4a1f7e17640df7d49ca09a6d85a809ae76687d5afe79de27460030ed8b"
+  },
+  {
+    "remote_name": "configs/train-n-reader-kv-copy-r03.json",
+    "stored": "configs/train-n-reader-kv-copy-r03.json",
+    "bytes": 8269,
+    "sha256": "29ce0802d3d965931fe482e125f13b6501f86ab3ec7dc833ece297bed74ddcbe"
+  },
+  {
+    "remote_name": "manifests/train-n-reader-r03.yaml",
+    "stored": "manifests/train-n-reader-r03.yaml",
+    "bytes": 2152,
+    "sha256": "1acbf0c6a0838fbff0986f0a231c0c61af2e88a4cb86c48e97181145bf614dff"
+  },
+  {
+    "remote_name": "manifests/train-n-reader-gains-r03.yaml",
+    "stored": "manifests/train-n-reader-gains-r03.yaml",
+    "bytes": 2170,
+    "sha256": "6bfef94e99c4162c772e185eb958db6569611b5766cad4b3a9d756ec262f26cc"
+  },
+  {
+    "remote_name": "manifests/train-n-reader-avr-r03.yaml",
+    "stored": "manifests/train-n-reader-avr-r03.yaml",
+    "bytes": 2164,
+    "sha256": "91a9ceef524079860c5329860d8da777915106623d3586347775238fd9ed89bf"
+  },
+  {
+    "remote_name": "manifests/train-n-reader-kv-copy-r03.yaml",
+    "stored": "manifests/train-n-reader-kv-copy-r03.yaml",
+    "bytes": 2176,
+    "sha256": "fc2d1bc60fbbaf8eb88c18c29dd7efa639ee1e96feeb181ad4ddbda92cb8cb63"
+  }
+]

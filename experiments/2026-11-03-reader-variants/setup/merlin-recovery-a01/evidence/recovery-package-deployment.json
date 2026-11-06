@@ -1,0 +1,89 @@
+{
+  "at": "2026-11-04T16:25:22.934418+00:00",
+  "status": "passed",
+  "payload_sha256": "2471c8dc5282d58605c761692a5be355ca0388e3a463661e926bacab1a6161f9",
+  "files": 139,
+  "packages": [
+    {
+      "package": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a01",
+      "configs": [
+        {
+          "arm": "n-selfdistill-own",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-31-selfdistill-own-teacher/recovery-a01/configs/eval-n-selfdistill-own-r01.json",
+          "sha256": "6fb938fa246d023ea806a40c192f3b2f69de1fd5888a7a5272c4ad0e767a8970"
+        }
+      ]
+    },
+    {
+      "package": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a01",
+      "configs": [
+        {
+          "arm": "n-reader-avr",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a01/configs/eval-n-reader-avr-r01.json",
+          "sha256": "3b94d8c3fae08091e3fe4a380b88a47d74efc000cf197ecb087e0348360db6b6"
+        },
+        {
+          "arm": "n-reader-gains",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a01/configs/eval-n-reader-gains-r01.json",
+          "sha256": "ca3947881d9dc9085dc56bee237f6450d5786901baaf0fe8abba1ef2c33a89e8"
+        },
+        {
+          "arm": "n-reader-kv-copy",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a01/configs/eval-n-reader-kv-copy-r01.json",
+          "sha256": "ba79c1051037271abd77aa102b4afa04bede89da8832c4b3c6f8877326d24350"
+        },
+        {
+          "arm": "n-reader",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a01/configs/eval-n-reader-r01.json",
+          "sha256": "6e1fd3449aaf22ebebb81f76a4ae2afb5feecf71d788f32a281e52cdbbcf2b6f"
+        },
+        {
+          "arm": "n-reader-sep",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a01/configs/eval-n-reader-sep-r01.json",
+          "sha256": "b3753bb9d6d0729a732fabb3af6c41930fb2f2617e100ca2b17f56ee21fde7d0"
+        },
+        {
+          "arm": "n-reader-text-kv",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a01/configs/eval-n-reader-text-kv-r01.json",
+          "sha256": "f9bf2f73a196a2312ce373237f58e70b3f196de38b29e491af9ffa3273a525a3"
+        }
+      ]
+    },
+    {
+      "package": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a01",
+      "configs": [
+        {
+          "arm": "x-dist",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a01/configs/eval-x-dist-r01.json",
+          "sha256": "c8141da6aa5324e8aaa73ec95cfd305e75b5e4666c8b82ef538b021717c45e45"
+        },
+        {
+          "arm": "x-route-anneal",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a01/configs/eval-x-route-anneal-r01.json",
+          "sha256": "16d747e59eb9c99fd4a68066e14177255264810e3eecb6f58c64fc058bc1f197"
+        },
+        {
+          "arm": "x-route-floor",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a01/configs/eval-x-route-floor-r01.json",
+          "sha256": "e4f82fb3573e076044dea63f7727929949837f56c173ba2ec473eb98e2230848"
+        },
+        {
+          "arm": "x-route-priced",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a01/configs/eval-x-route-priced-r01.json",
+          "sha256": "36e45286e2b90f629045d0f007ab6c0233a7e1f46540f59494281e5286db11f6"
+        },
+        {
+          "arm": "x-route-straight-keys",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a01/configs/eval-x-route-straight-keys-r01.json",
+          "sha256": "cb477180a4d039f0cc2df855f84ce68e3b8133b75b497ccd282ce8739385772f"
+        },
+        {
+          "arm": "x-route-straight",
+          "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-route-variants/recovery-a01/configs/eval-x-route-straight-r01.json",
+          "sha256": "e2a1a3c695b03ea9290a7fa7fa44efa33044193f02265ce11c9a0c9643f83515"
+        }
+      ]
+    }
+  ],
+  "no_job_submission": true
+}

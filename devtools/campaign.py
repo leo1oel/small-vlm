@@ -662,6 +662,52 @@ def _arms() -> list[Arm]:
             ("0.6b",),
             stage1="transplant",
         ),
+        # SMA-60: the reader family on N-dist's CE-only recipe; each arm differs from
+        # n-dist by how text reads the image rows alone.
+        *(
+            Arm(
+                name,
+                f"exp-campaign-{name}",
+                "SMA-60",
+                "1b",
+                summary,
+                model,
+                SMALL,
+                stage1="transplant",
+            )
+            for name, model, summary in (
+                (
+                    "n-reader",
+                    CONDITIONAL,
+                    "N-dist plus the conditional image reader (zero-init W_O), CE only",
+                ),
+                (
+                    "n-reader-avr",
+                    CONDITIONAL,
+                    "n-reader with a per-query, per-head gate on the image message (AVR)",
+                ),
+                (
+                    "n-reader-sep",
+                    CONDITIONAL,
+                    "text reads text and image in separate softmaxes, image through the reader W_O",
+                ),
+                (
+                    "n-reader-text-kv",
+                    CONDITIONAL,
+                    "n-reader-sep reading image rows through the text K/V projections",
+                ),
+                (
+                    "n-reader-kv-copy",
+                    NATIVE_DIST,
+                    "N-dist plus an image-only reader with its own text-copied K/V and zero-init O",
+                ),
+                (
+                    "n-reader-gains",
+                    NATIVE_DIST,
+                    "N-dist plus an image-only read through the text O, one zero-init gain per head",
+                ),
+            )
+        ),
         Arm(
             "n5-beta2",
             "exp-campaign-n-dist",

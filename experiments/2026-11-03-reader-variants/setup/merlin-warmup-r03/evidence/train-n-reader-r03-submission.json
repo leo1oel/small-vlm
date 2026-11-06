@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-05T18:28:28.837303+00:00",
+  "job_id": "69f4547aeb946473",
+  "cli_exit_code": 0,
+  "config_sha256": "b2b3eef5915b21125529d236c8d0c66a31dd43cd8a2eccd0778fb51d58ee9607",
+  "manifest_sha256": "1acbf0c6a0838fbff0986f0a231c0c61af2e88a4cb86c48e97181145bf614dff",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "train",
+  "arm": "n-reader",
+  "gpus": 4,
+  "cpus": 32
+}

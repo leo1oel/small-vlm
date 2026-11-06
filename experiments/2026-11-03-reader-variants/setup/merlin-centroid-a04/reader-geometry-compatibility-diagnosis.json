@@ -1,0 +1,76 @@
+{
+  "at": "2026-11-05T20:12:04.801864+00:00",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "source_sha256": "7070bf1a3cb6ee2aa3955268dc86a0da934183042757326672118a5001a70c25",
+  "guard_fixture": {
+    "status": "passed",
+    "error_class": "ValueError",
+    "source_message": "mixed-base decomposition does not apply to source-separated text attention",
+    "isolated_approved_guard_only": true,
+    "gpu_calls": 0,
+    "secret_reads": 0
+  },
+  "checkpoints": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-5000/config.json",
+      "step": 5000,
+      "sha256": "aaf828bab06e310f87b41988bdf068f9f6bd00e41fef6188f49004244d6190af",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine/checkpoint-22667/config.json",
+      "step": 22667,
+      "sha256": "3c4adb24bc54215f7322ca18b45fe0c25c932ac360501cc42615dc889add400d",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine/checkpoint-1000/config.json",
+      "step": 1000,
+      "sha256": "3c4adb24bc54215f7322ca18b45fe0c25c932ac360501cc42615dc889add400d",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-22667/config.json",
+      "step": 22667,
+      "sha256": "aaf828bab06e310f87b41988bdf068f9f6bd00e41fef6188f49004244d6190af",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-2500/config.json",
+      "step": 2500,
+      "sha256": "aaf828bab06e310f87b41988bdf068f9f6bd00e41fef6188f49004244d6190af",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-10000/config.json",
+      "step": 10000,
+      "sha256": "aaf828bab06e310f87b41988bdf068f9f6bd00e41fef6188f49004244d6190af",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine/checkpoint-2500/config.json",
+      "step": 2500,
+      "sha256": "3c4adb24bc54215f7322ca18b45fe0c25c932ac360501cc42615dc889add400d",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-1000/config.json",
+      "step": 1000,
+      "sha256": "aaf828bab06e310f87b41988bdf068f9f6bd00e41fef6188f49004244d6190af",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine/checkpoint-10000/config.json",
+      "step": 10000,
+      "sha256": "3c4adb24bc54215f7322ca18b45fe0c25c932ac360501cc42615dc889add400d",
+      "source_conditional_separate_sources": true
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine/checkpoint-5000/config.json",
+      "step": 5000,
+      "sha256": "3c4adb24bc54215f7322ca18b45fe0c25c932ac360501cc42615dc889add400d",
+      "source_conditional_separate_sources": true
+    }
+  ],
+  "interpretation": "The approved geometry capture rejects SEP/TKV by construction before computing any geometry pair. Full final errors observed in public sanitized receipts; the same hard rejection for eight milestone checkpoints is inferred from verified config and exact code."
+}

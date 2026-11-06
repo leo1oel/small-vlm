@@ -1,0 +1,13 @@
+{
+  "package": "merlin-centroid-a04",
+  "raw_name": "all-inputs.json",
+  "raw_bytes": 5609421,
+  "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "artifact": "../public-input-manifests/9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315.json.xz",
+  "stored_bytes": 711712,
+  "stored_sha256": "221abb7e519a74537830e1035b9fe8d985b796a555d38608a7d2b21fb602400a",
+  "previous_review_path": "setup/merlin-centroid-a04/all-inputs.json.gz",
+  "previous_stored_bytes": 833118,
+  "previous_stored_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+  "previous_git_head": "388baad83b411496f20553f8896192a131aaa1d0"
+}

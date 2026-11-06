@@ -1,0 +1,459 @@
+{
+  "arm": "n-reader",
+  "at": "2026-11-06T08:53:32.138443+00:00",
+  "centroid_val": 5000,
+  "coco1000": {
+    "images": 1000,
+    "nll": [
+      4.857709068104965,
+      5.713730617321397,
+      5.555331931349437
+    ],
+    "self_distill_path": "single"
+  },
+  "files": [
+    {
+      "bytes": 1081,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/centroid_probe.json",
+      "sha256": "9f0b30ce9006dc33ab4dfda7b10dc5dbefa9c559557364e130dc6b91e70eeafb"
+    },
+    {
+      "bytes": 1070,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/checkpoint-sha256.txt",
+      "sha256": "c95acf447053b7bc12298c690d46180a4d41c6c507733542c6e815dc7a16c67d"
+    },
+    {
+      "bytes": 355617,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/coco1000.json",
+      "sha256": "f350005645bf39af3e7d82485c3624b2606f54f70cc69edd70c652d146d6d976"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/env-freeze-85c8d101bbe6cac6.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/env-torch-85c8d101bbe6cac6.txt",
+      "sha256": "9599553a406a090fd0fbb9df439ea5d7e44ae3bb563b48e3495414465fadf927"
+    },
+    {
+      "bytes": 1284,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/likelihood/imagenet100_zeroshot.json",
+      "sha256": "fc0bceb1a82a27fabb8d952d64f779091e69cbaa64809d098fa3be888aebd411"
+    },
+    {
+      "bytes": 209116,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/likelihood/imagenet100_zeroshot.jsonl",
+      "sha256": "aceac1d460dedb1e4a66a39b48e8bff70ebdd9f687819d8963e7f9ca38054d94"
+    },
+    {
+      "bytes": 3596,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/likelihood/pope.json",
+      "sha256": "3190d624d108f0906a3bc35b20892ea24b6d26228d5887fc9f57fdbe2adc4052"
+    },
+    {
+      "bytes": 3150794,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/likelihood/pope.jsonl",
+      "sha256": "fbab9118c3b14cc98ed1250e1596f3e29276b02848b71e0d242b643babc8169a"
+    },
+    {
+      "bytes": 5462,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/likelihood/sugarcrepe.json",
+      "sha256": "ea2428f2436faece67086d8a7089e32137d0c2d3a9536218e1c47e3835118b68"
+    },
+    {
+      "bytes": 3428473,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/likelihood/sugarcrepe.jsonl",
+      "sha256": "5fe1bb0e13a6f06d0fd4136643e073625d9262c84d7cd386294895be7a984a11"
+    },
+    {
+      "bytes": 416,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/recap256.header.json",
+      "sha256": "a7930509539679328444d3e082106c74b1e5f8376ec806cca17a42dfc2e72856"
+    },
+    {
+      "bytes": 81568,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/recap256.jsonl",
+      "sha256": "b9b2a2c09ccc1042aa1fd3d87b3723d4b3f18fe7976cc7c7b96ba4030be1b8fa"
+    },
+    {
+      "bytes": 52,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-scores-n-reader-22667-f01/timings-nongeo-scores.tsv",
+      "sha256": "49a638fa39727a36b8e24f4b087e9728c95c310c71489cd4ebf9431e60fe3c49"
+    }
+  ],
+  "geometry_separate": true,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "imagenet100_zeroshot": {
+    "rows": 1000,
+    "summary": {
+      "chance": 0.01,
+      "top1": {
+        "ci95": [
+          0.21597500000000003,
+          0.268
+        ],
+        "n": 1000,
+        "value": 0.242
+      },
+      "top1_debiased": {
+        "ci95": [
+          0.189,
+          0.239
+        ],
+        "n": 1000,
+        "value": 0.214
+      },
+      "top1_text_debiased": {
+        "ci95": [
+          0.315,
+          0.374
+        ],
+        "n": 1000,
+        "value": 0.344
+      },
+      "top5": 0.497
+    }
+  },
+  "kind": "nongeo-scores",
+  "pope": {
+    "rows": 9000,
+    "summary": {
+      "adversarial": {
+        "auroc_llr": {
+          "ci95": [
+            0.6222462777777777,
+            0.6505493555555555
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.6365557777777778
+        },
+        "auroc_llr_text": {
+          "ci95": [
+            0.6787143888888888,
+            0.7103155222222223
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.6947724444444444
+        },
+        "auroc_logp_image": {
+          "ci95": [
+            0.6060753777777778,
+            0.634758
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.6204177777777777
+        }
+      },
+      "all": {
+        "auroc_llr": {
+          "ci95": [
+            0.691723937037037,
+            0.716583174074074
+          ],
+          "n_images": 500,
+          "n_items": 9000,
+          "value": 0.7041572592592592
+        },
+        "auroc_llr_text": {
+          "ci95": [
+            0.7434902925925926,
+            0.7709806148148148
+          ],
+          "n_images": 500,
+          "n_items": 9000,
+          "value": 0.7573322962962963
+        },
+        "auroc_logp_image": {
+          "ci95": [
+            0.6667083703703703,
+            0.6933290777777777
+          ],
+          "n_images": 500,
+          "n_items": 9000,
+          "value": 0.6800295555555556
+        }
+      },
+      "popular": {
+        "auroc_llr": {
+          "ci95": [
+            0.7778064444444444,
+            0.8073268555555555
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.792424
+        },
+        "auroc_llr_text": {
+          "ci95": [
+            0.8018449,
+            0.8333649666666667
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.8179226666666667
+        },
+        "auroc_logp_image": {
+          "ci95": [
+            0.6640209833333334,
+            0.699073511111111
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.6813504444444445
+        }
+      },
+      "random": {
+        "auroc_llr": {
+          "ci95": [
+            0.6677309222222223,
+            0.6994456333333333
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.683492
+        },
+        "auroc_llr_text": {
+          "ci95": [
+            0.7443806111111111,
+            0.7744363444444444
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.7593017777777777
+        },
+        "auroc_logp_image": {
+          "ci95": [
+            0.7237483111111112,
+            0.7527942777777777
+          ],
+          "n_images": 500,
+          "n_items": 3000,
+          "value": 0.7383204444444444
+        }
+      }
+    }
+  },
+  "recap256": 256,
+  "status": "passed",
+  "step": 22667,
+  "sugarcrepe": {
+    "rows": 7511,
+    "summary": {
+      "add_att": {
+        "accuracy": {
+          "ci95": [
+            0.9161849710982659,
+            0.9523121387283237
+          ],
+          "n": 692,
+          "value": 0.934971098265896
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.2745664739884393,
+            0.3425216763005775
+          ],
+          "n": 692,
+          "value": 0.3092485549132948
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.4956647398843931,
+            0.5708092485549133
+          ],
+          "n": 692,
+          "value": 0.5332369942196532
+        }
+      },
+      "add_obj": {
+        "accuracy": {
+          "ci95": [
+            0.9117361784675073,
+            0.934529582929195
+          ],
+          "n": 2062,
+          "value": 0.9233753637245393
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.15664403491755577,
+            0.18913676042677013
+          ],
+          "n": 2062,
+          "value": 0.1726479146459748
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.5809893307468477,
+            0.6231813773035888
+          ],
+          "n": 2062,
+          "value": 0.6018428709990301
+        }
+      },
+      "all": {
+        "accuracy": {
+          "ci95": [
+            0.7558214618559446,
+            0.7747303954200506
+          ],
+          "n": 7511,
+          "value": 0.7652775928637997
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.4578618026893889,
+            0.4803621355345493
+          ],
+          "n": 7511,
+          "value": 0.4691785381440554
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.6241512448409,
+            0.64558647317268
+          ],
+          "n": 7511,
+          "value": 0.6349354280388763
+        }
+      },
+      "mean_of_subsets": 0.7612361161829144,
+      "replace_att": {
+        "accuracy": {
+          "ci95": [
+            0.667480964467005,
+            0.7309644670050761
+          ],
+          "n": 788,
+          "value": 0.699238578680203
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.6434010152284264,
+            0.7093908629441624
+          ],
+          "n": 788,
+          "value": 0.6763959390862944
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.6814720812182741,
+            0.7436548223350253
+          ],
+          "n": 788,
+          "value": 0.7131979695431472
+        }
+      },
+      "replace_obj": {
+        "accuracy": {
+          "ci95": [
+            0.5575060532687651,
+            0.6053268765133172
+          ],
+          "n": 1652,
+          "value": 0.5811138014527845
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.5708232445520581,
+            0.6180387409200968
+          ],
+          "n": 1652,
+          "value": 0.5944309927360775
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.637409200968523,
+            0.6828087167070218
+          ],
+          "n": 1652,
+          "value": 0.6598062953995157
+        }
+      },
+      "replace_rel": {
+        "accuracy": {
+          "ci95": [
+            0.6756756756756757,
+            0.7233285917496444
+          ],
+          "n": 1406,
+          "value": 0.6998577524893315
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.5682788051209103,
+            0.6209103840682788
+          ],
+          "n": 1406,
+          "value": 0.5953058321479374
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.6002844950213371,
+            0.6522048364153628
+          ],
+          "n": 1406,
+          "value": 0.6266002844950214
+        }
+      },
+      "swap_att": {
+        "accuracy": {
+          "ci95": [
+            0.7702702702702703,
+            0.8303678678678673
+          ],
+          "n": 666,
+          "value": 0.8003003003003003
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.6546546546546547,
+            0.7237237237237237
+          ],
+          "n": 666,
+          "value": 0.6891891891891891
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.6906906906906907,
+            0.7582582582582582
+          ],
+          "n": 666,
+          "value": 0.7252252252252253
+        }
+      },
+      "swap_obj": {
+        "accuracy": {
+          "ci95": [
+            0.6285714285714286,
+            0.746938775510204
+          ],
+          "n": 245,
+          "value": 0.689795918367347
+        },
+        "accuracy_debiased": {
+          "ci95": [
+            0.5224489795918368,
+            0.6448979591836734
+          ],
+          "n": 245,
+          "value": 0.5836734693877551
+        },
+        "accuracy_text_debiased": {
+          "ci95": [
+            0.5224489795918368,
+            0.6448979591836734
+          ],
+          "n": 245,
+          "value": 0.5836734693877551
+        }
+      }
+    }
+  },
+  "training_head": "bd1aefa3609435708d065dc467f148833095b523"
+}

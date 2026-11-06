@@ -1,0 +1,74 @@
+[
+  {
+    "at": "2026-11-04T14:37:43.230823+00:00",
+    "job_id": "7185d9c3a1939442",
+    "cli_exit_code": 0,
+    "config_sha256": "6034acbdfd94765e891174d7ccaff77ed2fec2d6b179d9306ef51d75dc776f43",
+    "manifest_sha256": "e0f1eb5829f17fa2cb40000eb9e658b3d20db489e5509f8244f03278421bfad2",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke",
+    "arm": "n-reader-avr",
+    "gpus": 4,
+    "cpus": 32
+  },
+  {
+    "at": "2026-11-04T14:37:48.589173+00:00",
+    "job_id": "669f042b931a84f3",
+    "cli_exit_code": 0,
+    "config_sha256": "b8a2803d97bad4cf0ff4b483a911f06344ea20250cc28f9311c59e6ed79101d0",
+    "manifest_sha256": "c6fd73ec23fc87a7629bc4e45ee9497a514be1af2dfd644816ab09f085e1a286",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke",
+    "arm": "n-reader-gains",
+    "gpus": 4,
+    "cpus": 32
+  },
+  {
+    "at": "2026-11-04T14:37:53.490305+00:00",
+    "job_id": "8215f46b8ca9b362",
+    "cli_exit_code": 0,
+    "config_sha256": "2e7357bcf672f81c3ac64b0f0dd2d10d27a5b770ca0cb15b873bf27dde701b91",
+    "manifest_sha256": "ea898b54d7acb41c39152d37bf34349a97019195d665ddef787c9e56737dc405",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke",
+    "arm": "n-reader-kv-copy",
+    "gpus": 4,
+    "cpus": 32
+  },
+  {
+    "at": "2026-11-04T14:37:58.645570+00:00",
+    "job_id": "d4795885fa599d21",
+    "cli_exit_code": 0,
+    "config_sha256": "e0937c87d3000c7ea2a4e7e179a29ca33e32cf3a8d3149f0bdb86b0daedb9277",
+    "manifest_sha256": "f7877ebc66b06f4962701cfac2355989fcb4f72ac9609ba3b183d283a38499cd",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke",
+    "arm": "n-reader",
+    "gpus": 4,
+    "cpus": 32
+  },
+  {
+    "at": "2026-11-04T14:38:03.750933+00:00",
+    "job_id": "e5903f43433e9fec",
+    "cli_exit_code": 0,
+    "config_sha256": "4caf29360c2821f998eeec1cb7f4c9f15d1383d1948beb2a2866868c9d64e6c1",
+    "manifest_sha256": "6dbc75337793afa7f749d5b72101066d702542fd9fe8a24fb32ad18e1247b8d8",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke",
+    "arm": "n-reader-sep",
+    "gpus": 4,
+    "cpus": 32
+  },
+  {
+    "at": "2026-11-04T14:38:08.774830+00:00",
+    "job_id": "86c784c908ed3078",
+    "cli_exit_code": 0,
+    "config_sha256": "c3f23e7f550628d4912171ea80dde1b4fd0b34c7bf7bdea355d25fc77f52e588",
+    "manifest_sha256": "d0d568febe4601e85b60280aab6a80b2edc62a491ded70e0f8c118c44247a6f7",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke",
+    "arm": "n-reader-text-kv",
+    "gpus": 4,
+    "cpus": 32
+  }
+]

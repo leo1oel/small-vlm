@@ -1,0 +1,96 @@
+{
+  "best_global_step": null,
+  "best_metric": null,
+  "best_model_checkpoint": null,
+  "epoch": 4.541336379056265e-06,
+  "eval_steps": 500,
+  "global_step": 4,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 220.79998779296875,
+      "learning_rate": 0.0,
+      "loss": 11.717031478881836,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 27.44037628173828,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 152440049500160.0,
+      "train_runtime": 60.8891,
+      "train_tokens_per_second": 578.133
+    },
+    {
+      "epoch": 2.2706681895281325e-06,
+      "grad_norm": 205.43392944335938,
+      "learning_rate": 2.9368575624082232e-08,
+      "loss": 11.601308822631836,
+      "num_input_tokens_seen": 70662,
+      "peak_memory_allocated_gib": 32.27929496765137,
+      "samples_seen": 113.0,
+      "samples_seen_session": 113.0,
+      "step": 2,
+      "step_time_s": 3.338275160174817,
+      "tflops_per_gpu": 11.619296298405864,
+      "total_flos": 307573261598720.0,
+      "train_runtime": 64.227,
+      "train_tokens_per_second": 1100.192
+    },
+    {
+      "epoch": 3.4060022842921987e-06,
+      "grad_norm": 228.45462036132812,
+      "learning_rate": 5.8737151248164464e-08,
+      "loss": 11.833176612854004,
+      "num_input_tokens_seen": 107146,
+      "peak_memory_allocated_gib": 33.22982168197632,
+      "samples_seen": 163.0,
+      "samples_seen_session": 163.0,
+      "step": 3,
+      "step_time_s": 0.6750282489228994,
+      "tflops_per_gpu": 19.47576500198863,
+      "total_flos": 465036594118656.0,
+      "train_runtime": 64.9018,
+      "train_tokens_per_second": 1650.895
+    },
+    {
+      "epoch": 4.541336379056265e-06,
+      "grad_norm": 212.23011779785156,
+      "learning_rate": 8.810572687224672e-08,
+      "loss": 11.590479850769043,
+      "num_input_tokens_seen": 143043,
+      "peak_memory_allocated_gib": 32.97296714782715,
+      "samples_seen": 216.0,
+      "samples_seen_session": 216.0,
+      "step": 4,
+      "step_time_s": 0.6545858199242502,
+      "tflops_per_gpu": 25.20794541489256,
+      "total_flos": 623000055447552.0,
+      "train_runtime": 65.5559,
+      "train_tokens_per_second": 2182.0
+    }
+  ],
+  "logging_steps": 1,
+  "max_steps": 22667,
+  "num_input_tokens_seen": 143043,
+  "num_train_epochs": 1,
+  "save_steps": 1000000,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": true
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 623000055447552.0,
+  "train_batch_size": 256,
+  "trial_name": null,
+  "trial_params": null
+}

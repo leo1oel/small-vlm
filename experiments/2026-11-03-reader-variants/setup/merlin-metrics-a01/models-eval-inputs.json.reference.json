@@ -1,0 +1,13 @@
+{
+  "package": "merlin-metrics-a01",
+  "raw_name": "models-eval-inputs.json",
+  "raw_bytes": 561927,
+  "raw_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "artifact": "../public-input-manifests/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f.json.xz",
+  "stored_bytes": 73836,
+  "stored_sha256": "94e389125d1b03f992b8b7a198f104b86cc24593c100a64a9fd800c14881527b",
+  "previous_review_path": "setup/merlin-metrics-a01/models-eval-inputs.json",
+  "previous_stored_bytes": 561927,
+  "previous_stored_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "previous_git_head": "388baad83b411496f20553f8896192a131aaa1d0"
+}

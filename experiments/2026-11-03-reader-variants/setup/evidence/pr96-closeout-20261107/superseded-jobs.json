@@ -1,0 +1,145 @@
+{
+  "reason": "Superseded failures retained verbatim; accepted prefixes reused and all missing tails passed. No failed attempt is relabelled as completed.",
+  "jobs": [
+    {
+      "id": "8557ceaf1886e137",
+      "arm": "n-reader-sep",
+      "kind": "eval",
+      "part": "scores",
+      "step": 22667,
+      "state": "FAILED",
+      "result_gate": "PREFIX_PASSED_TAIL_PENDING"
+    },
+    {
+      "id": "8b0e4e2fd6ab6098",
+      "arm": "n-reader-text-kv",
+      "kind": "eval",
+      "part": "scores",
+      "step": 22667,
+      "state": "FAILED",
+      "result_gate": "PREFIX_PASSED_TAIL_PENDING"
+    },
+    {
+      "id": "567c7b60e9391215",
+      "arm": "n-reader-sep",
+      "kind": "eval",
+      "part": "milestone",
+      "step": 1000,
+      "state": "FAILED",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "COCO_RECAP_PREFIX_ONLY"
+    },
+    {
+      "id": "8228b290d0f3827c",
+      "arm": "n-reader-sep",
+      "kind": "eval",
+      "part": "milestone",
+      "step": 10000,
+      "state": "FAILED",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "COCO_RECAP_PREFIX_ONLY"
+    },
+    {
+      "id": "18d293cc2280a19d",
+      "arm": "n-reader-sep",
+      "kind": "eval",
+      "part": "milestone",
+      "step": 2500,
+      "state": "FAILED",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "COCO_RECAP_PREFIX_ONLY"
+    },
+    {
+      "id": "cebca490feac6ec5",
+      "arm": "n-reader-sep",
+      "kind": "eval",
+      "part": "milestone",
+      "step": 5000,
+      "state": "FAILED",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "COCO_RECAP_PREFIX_ONLY"
+    },
+    {
+      "id": "c43c91e3dd84682c",
+      "arm": "n-reader-text-kv",
+      "kind": "eval",
+      "part": "milestone",
+      "step": 1000,
+      "state": "FAILED",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "COCO_RECAP_PREFIX_ONLY"
+    },
+    {
+      "id": "c908c03af3610edd",
+      "arm": "n-reader-text-kv",
+      "kind": "eval",
+      "part": "milestone",
+      "step": 10000,
+      "state": "FAILED",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "COCO_RECAP_PREFIX_ONLY"
+    },
+    {
+      "id": "6eccd7d59d2d6af3",
+      "arm": "n-reader-text-kv",
+      "kind": "eval",
+      "part": "milestone",
+      "step": 2500,
+      "state": "FAILED",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "COCO_RECAP_PREFIX_ONLY"
+    },
+    {
+      "id": "30dc1c002718b1d4",
+      "arm": "n-reader-text-kv",
+      "kind": "eval",
+      "part": "milestone",
+      "step": 5000,
+      "state": "FAILED",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "COCO_RECAP_PREFIX_ONLY"
+    },
+    {
+      "id": "63c99352b981785e",
+      "arm": "n-reader-sep",
+      "kind": "judge",
+      "part": "judge",
+      "step": 22667,
+      "state": "FAILED",
+      "attempt": "closeout-a01",
+      "failure": "judge-input-omission-before-results"
+    },
+    {
+      "id": "d565195e61e7818c",
+      "arm": "n-reader-text-kv",
+      "kind": "judge",
+      "part": "judge",
+      "step": 22667,
+      "state": "FAILED",
+      "attempt": "closeout-a01",
+      "failure": "judge-input-omission-before-results"
+    },
+    {
+      "id": "574f6fe61c8d8ac4",
+      "arm": "n-reader-sep",
+      "kind": "eval",
+      "part": "geometry",
+      "step": 22667,
+      "state": "FAILED",
+      "attempt": "score-tail-a02",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "NOT_PASSED"
+    },
+    {
+      "id": "4ca65cffd7734081",
+      "arm": "n-reader-text-kv",
+      "kind": "eval",
+      "part": "geometry",
+      "step": 22667,
+      "state": "FAILED",
+      "attempt": "score-tail-a02",
+      "failure": "unsupported-source-separated-geometry",
+      "result_gate": "NOT_PASSED"
+    }
+  ]
+}

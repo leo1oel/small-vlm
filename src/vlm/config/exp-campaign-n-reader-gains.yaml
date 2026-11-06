@@ -1,0 +1,20 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# SMA-60 R-GAIN: N-dist plus an image-only softmax over the native Q and visual K/V,
+# added before the native text O with one zero-initialized gain per head and layer
+# (448 parameters). Step 0 is N-dist; no new projection (the D2.8 "gains" reader).
+model:
+  separate_image_reader:
+    enabled: true
+    reuse_native_projections: true
+    # The gains are scalars starting at 0 whose useful range is O(1). Adam moves each
+    # by at most about the LR per step, so at the LM's 2e-5 a gain could travel about
+    # 0.23 over the whole cosine run; 10x (2e-4, these 448 scalars only) lets it reach
+    # about 2, as SMA-56 gave its read-depth logits their own LR.
+    reader_lr_multiplier: 10.0
+
+trainer:
+  separate_image_reader_only: false
+  run_name: campaign-n-reader-gains

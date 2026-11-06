@@ -1,0 +1,9 @@
+{
+  "cpu_contract_tests": 5,
+  "output_sha256": "bedc69ddc63d77b75aa91e9bcf59e11e843e0e5c863c8a442612f7e6ff898ba2",
+  "python_syntax": "passed",
+  "scheduler_calls": 0,
+  "shell_syntax": "passed",
+  "status": "passed",
+  "subcases": "all 30 geometry identities; altered settings; held arms; code split; missing/misaligned/nonfinite static rows"
+}

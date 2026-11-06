@@ -1,0 +1,24 @@
+{
+  "source": "owner direct message in this conversation, 2026-11-06 Asia/Singapore",
+  "pr": 93,
+  "arms": [
+    "n-reader",
+    "n-reader-avr",
+    "n-reader-gains",
+    "n-reader-kv-copy"
+  ],
+  "seed": 42,
+  "from_scratch": true,
+  "reader_guard_warmup_steps": 680,
+  "check_window": [
+    681,
+    880
+  ],
+  "median_window": [
+    700,
+    880
+  ],
+  "nonfinite_from_step": 1,
+  "scientific_head": "bd1aefa3609435708d065dc467f148833095b523",
+  "instruction": "Relaunch the four SMA-60 arms from scratch with unchanged settings and seed 42, but start the early 10x-median gradient check only after warmup (step 680); keep the non-finite-loss stop. Do not relaunch the three stopped SMA-61 arms."
+}

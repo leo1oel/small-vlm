@@ -1,0 +1,50 @@
+[
+  {
+    "at": "2026-11-05T18:27:39.908403+00:00",
+    "job_id": "616f4ff0a23eb9ae",
+    "cli_exit_code": 0,
+    "config_sha256": "346a5e59967b5644407075e40c243f016d77431defa186d55ab0e909ac5e9cea",
+    "manifest_sha256": "91a9ceef524079860c5329860d8da777915106623d3586347775238fd9ed89bf",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "train",
+    "arm": "n-reader-avr",
+    "gpus": 4,
+    "cpus": 32
+  },
+  {
+    "at": "2026-11-05T18:27:55.924520+00:00",
+    "job_id": "f20072fe8918cb94",
+    "cli_exit_code": 0,
+    "config_sha256": "7182de4a1f7e17640df7d49ca09a6d85a809ae76687d5afe79de27460030ed8b",
+    "manifest_sha256": "6bfef94e99c4162c772e185eb958db6569611b5766cad4b3a9d756ec262f26cc",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "train",
+    "arm": "n-reader-gains",
+    "gpus": 4,
+    "cpus": 32
+  },
+  {
+    "at": "2026-11-05T18:28:13.408808+00:00",
+    "job_id": "7a2218135ba19c34",
+    "cli_exit_code": 0,
+    "config_sha256": "29ce0802d3d965931fe482e125f13b6501f86ab3ec7dc833ece297bed74ddcbe",
+    "manifest_sha256": "fc2d1bc60fbbaf8eb88c18c29dd7efa639ee1e96feeb181ad4ddbda92cb8cb63",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "train",
+    "arm": "n-reader-kv-copy",
+    "gpus": 4,
+    "cpus": 32
+  },
+  {
+    "at": "2026-11-05T18:28:28.837303+00:00",
+    "job_id": "69f4547aeb946473",
+    "cli_exit_code": 0,
+    "config_sha256": "b2b3eef5915b21125529d236c8d0c66a31dd43cd8a2eccd0778fb51d58ee9607",
+    "manifest_sha256": "1acbf0c6a0838fbff0986f0a231c0c61af2e88a4cb86c48e97181145bf614dff",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "train",
+    "arm": "n-reader",
+    "gpus": 4,
+    "cpus": 32
+  }
+]

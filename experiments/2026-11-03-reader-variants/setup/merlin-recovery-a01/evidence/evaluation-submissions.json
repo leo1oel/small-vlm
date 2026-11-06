@@ -1,0 +1,74 @@
+[
+  {
+    "at": "2026-11-04T16:27:15.644958+00:00",
+    "job_id": "fda58a45def17928",
+    "cli_exit_code": 0,
+    "config_sha256": "3b94d8c3fae08091e3fe4a380b88a47d74efc000cf197ecb087e0348360db6b6",
+    "manifest_sha256": "2e4cf6d9bbb0e2aae67227908a670526a73ee0d9b1df1a04012c659051532b90",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke-eval-recovery",
+    "arm": "n-reader-avr",
+    "gpus": 1,
+    "cpus": 16
+  },
+  {
+    "at": "2026-11-04T16:27:20.973702+00:00",
+    "job_id": "367a7a6a4f576680",
+    "cli_exit_code": 0,
+    "config_sha256": "ca3947881d9dc9085dc56bee237f6450d5786901baaf0fe8abba1ef2c33a89e8",
+    "manifest_sha256": "869721a4a7b44eb2cd26a7f477005ab778f739f04e71ae83f112a00bb90ae93d",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke-eval-recovery",
+    "arm": "n-reader-gains",
+    "gpus": 1,
+    "cpus": 16
+  },
+  {
+    "at": "2026-11-04T16:27:26.219171+00:00",
+    "job_id": "c91525563ca35eaa",
+    "cli_exit_code": 0,
+    "config_sha256": "ba79c1051037271abd77aa102b4afa04bede89da8832c4b3c6f8877326d24350",
+    "manifest_sha256": "5246b70fcc295addf46b6703da51055611b59ac284687b459d2503cc9b161121",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke-eval-recovery",
+    "arm": "n-reader-kv-copy",
+    "gpus": 1,
+    "cpus": 16
+  },
+  {
+    "at": "2026-11-04T16:27:31.280056+00:00",
+    "job_id": "746b290b2b4e4987",
+    "cli_exit_code": 0,
+    "config_sha256": "6e1fd3449aaf22ebebb81f76a4ae2afb5feecf71d788f32a281e52cdbbcf2b6f",
+    "manifest_sha256": "95a17b8bebe08b48aed71ab9e9808ca7ee94672f6604656bcb341dd28e066f3f",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke-eval-recovery",
+    "arm": "n-reader",
+    "gpus": 1,
+    "cpus": 16
+  },
+  {
+    "at": "2026-11-04T16:27:36.274028+00:00",
+    "job_id": "e0fa9868e905698f",
+    "cli_exit_code": 0,
+    "config_sha256": "b3753bb9d6d0729a732fabb3af6c41930fb2f2617e100ca2b17f56ee21fde7d0",
+    "manifest_sha256": "2265a0f310e199c9e4028880103ebc10929d7a4d31088b6d09635351a230d7bc",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke-eval-recovery",
+    "arm": "n-reader-sep",
+    "gpus": 1,
+    "cpus": 16
+  },
+  {
+    "at": "2026-11-04T16:27:41.740042+00:00",
+    "job_id": "5bae89f266d362fd",
+    "cli_exit_code": 0,
+    "config_sha256": "f9bf2f73a196a2312ce373237f58e70b3f196de38b29e491af9ffa3273a525a3",
+    "manifest_sha256": "5fc88c9f65c2626e77cf274c46e964105ad615cb432470d3de29d6eacea87e06",
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "kind": "smoke-eval-recovery",
+    "arm": "n-reader-text-kv",
+    "gpus": 1,
+    "cpus": 16
+  }
+]

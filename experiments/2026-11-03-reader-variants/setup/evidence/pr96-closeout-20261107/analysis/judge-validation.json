@@ -1,0 +1,190 @@
+{
+  "at": "2026-11-06T17:30:06.994664+00:00",
+  "status": "passed",
+  "arms": {
+    "n-reader": {
+      "job_id": "1b9078efa0369a4a",
+      "completed_at": "2026-11-06T17:21:11.330720+00:00",
+      "completion_sha256": "a43a3734de201c7e575259b86c7ba02a494fc12bdda33132c2d8c47b67809862",
+      "gate_sha256": "00683dc72f31eeca0d3cb14fd0ff74b944157d46ae92b5ecda57284b6c3c677e",
+      "transfer_sha256": "b36995f7d6717ddac9117b47a3d62aaa996cde9e6a8ff47357671c0897a798fb",
+      "captions_sha256": "850e2127dc2fdd22cbb9965cfb3146f47d8ef6d3db309e8074e0e0e47a1e9cd2",
+      "passes": [
+        {
+          "number": 1,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "4bdb9d9f1ed847e3382070615f0ee27f6331d2a7facb67363b59ffbe8dce8eff",
+          "metadata_sha256": "16f2031d316d9535433b100b80390232eb8db286e97eb41e5c5f433ae7e784c8",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 44.624122953558306,
+          "P": 42.64749925127283
+        },
+        {
+          "number": 2,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "6d24cbe2bdd4a8ca19cb1f8de9fc2da1da6cb9400bfc79b274f0c7bfd5b6d2ef",
+          "metadata_sha256": "16f2031d316d9535433b100b80390232eb8db286e97eb41e5c5f433ae7e784c8",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 44.26328098897427,
+          "P": 42.91968599033817
+        },
+        {
+          "number": 3,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "f55f02e9067f2dabf52a3642c7e278267796877461895c0017c5d54bda1da29b",
+          "metadata_sha256": "16f2031d316d9535433b100b80390232eb8db286e97eb41e5c5f433ae7e784c8",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 44.463748747076515,
+          "P": 42.74120829576195
+        }
+      ]
+    },
+    "n-reader-avr": {
+      "job_id": "0070cd334509f764",
+      "completed_at": "2026-11-06T17:27:36.902944+00:00",
+      "completion_sha256": "85a2fde1a85fa5d4d6c281ed29ba2045e70d0e7b4a9c719e8af279208e5449fc",
+      "gate_sha256": "4298a1927d6804667629d8174e0df3eed663b2c360e9a17367a203298401662b",
+      "transfer_sha256": "f167640c361bac21e0092874f413c6bdcc78efb0bd701426e8e89dfd5fa78fc9",
+      "captions_sha256": "381ff6e95d53f7ad85817feeae00dc363d0c3aa0017409c0f08defe5137096c0",
+      "passes": [
+        {
+          "number": 1,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "decdbefb62cfc7623f13a05bb40bb9d70ea9193d36ef28884b0ec59417973e47",
+          "metadata_sha256": "5ff127dce96700ec2c2c4118e1060e6eeaf9d42eb8fd2b2507777799ea051c60",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 44.29001002338791,
+          "P": 44.16113458056729
+        },
+        {
+          "number": 2,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "ba61fd98ec83cf819c6b1693f0a2d0ede205b182f6b61d4888d569dc46a3c746",
+          "metadata_sha256": "5ff127dce96700ec2c2c4118e1060e6eeaf9d42eb8fd2b2507777799ea051c60",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 45.99398596725693,
+          "P": 42.161848031381666
+        },
+        {
+          "number": 3,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "15a5d5755d86c69ef82b2b7b59d47193fa14f71af69aa7b78b338ab78db5b79b",
+          "metadata_sha256": "5ff127dce96700ec2c2c4118e1060e6eeaf9d42eb8fd2b2507777799ea051c60",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 43.474774473772136,
+          "P": 44.58960959114663
+        }
+      ]
+    },
+    "n-reader-gains": {
+      "job_id": "36dcccfa20e238ea",
+      "completed_at": "2026-11-06T17:27:40.689246+00:00",
+      "completion_sha256": "d28eedd63e06d4c49dae9331dc1cc120ae6f8f6c8a151955995d7217d26cffd9",
+      "gate_sha256": "c50d58dff353e09eed89de48a31c39216cfaf43be7baeaba529e33d2461cbe2b",
+      "transfer_sha256": "9fc44bc1e917e05036591d54e1f54f756cdf5bd1f0774360a7c5e085e9745ae5",
+      "captions_sha256": "5d4025097ace1ee7e9f9e362983c1ad384c31b43c243538e6997ae3a63687f68",
+      "passes": [
+        {
+          "number": 1,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "6baf7d8b07f9f2821c24ed234a4bd0648bbe6d33a3f5c531460203f81ea0594e",
+          "metadata_sha256": "f31f710e2dccf080d0b30e898916261864139d89874d3fb3bef6863f014180c1",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 41.015703307718006,
+          "P": 39.91528185076572
+        },
+        {
+          "number": 2,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "ec30f48da5575fac2aea78c8c5aedcf8221576d18c6a3cc1748a06da9be673c0",
+          "metadata_sha256": "f31f710e2dccf080d0b30e898916261864139d89874d3fb3bef6863f014180c1",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 41.48346140995657,
+          "P": 39.49742268041237
+        },
+        {
+          "number": 3,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "b73c4f0a98cc7aadd521b4cb22a0c78f89a80f9a1b30aa9ddec863d112dd05c4",
+          "metadata_sha256": "f31f710e2dccf080d0b30e898916261864139d89874d3fb3bef6863f014180c1",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 41.770798529903104,
+          "P": 39.08174692049272
+        }
+      ]
+    },
+    "n-reader-kv-copy": {
+      "job_id": "7d8b9a86bc1d3bbf",
+      "completed_at": "2026-11-06T17:26:19.978970+00:00",
+      "completion_sha256": "e8e36582fad1e249ab1d29d6fa7170c2cd7b7558a7200740facc411848ad5cd0",
+      "gate_sha256": "2d75e594be47a7b6f13768d3c4fe6f393f49a8dec8e9d160d1ef7190fcedab6c",
+      "transfer_sha256": "893015faac41cfe3d90687f9f72814b23009e7ee6507acb7916b5fb68852171f",
+      "captions_sha256": "6fdb45912bf1b1f5a5dafc1d5f8e65136ab4fbf71b547d3f53f04406d79b0dd8",
+      "passes": [
+        {
+          "number": 1,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "659bbcefa2432af2a48db0b87f13ffedcc7da0c9413ca2e7097c3bbe323eb51d",
+          "metadata_sha256": "b7970e89f978e7bdac1c75298d83399cce6f9694ff00abe8d4c1ee99ce9f420b",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 43.04042766455062,
+          "P": 43.11442322620711
+        },
+        {
+          "number": 2,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "750582ae07998f10ee43f8010d4d394a92419b1ae6847bad4dd4a64b08908cee",
+          "metadata_sha256": "b7970e89f978e7bdac1c75298d83399cce6f9694ff00abe8d4c1ee99ce9f420b",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 43.06715669896425,
+          "P": 43.07214895267649
+        },
+        {
+          "number": 3,
+          "images": 300,
+          "items": 14965,
+          "failures": 0,
+          "verdicts_sha256": "c66257f717c02e731af00e0db143da9d6165476b7978f42463503099c720c30a",
+          "metadata_sha256": "b7970e89f978e7bdac1c75298d83399cce6f9694ff00abe8d4c1ee99ce9f420b",
+          "captions_identical_to_approved_input": true,
+          "official_metrics_reconstructed": true,
+          "C": 42.552622786501836,
+          "P": 43.79711055276382
+        }
+      ]
+    }
+  }
+}

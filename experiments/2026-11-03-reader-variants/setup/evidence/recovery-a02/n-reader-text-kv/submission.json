@@ -1,0 +1,12 @@
+{
+  "arm": "n-reader-text-kv",
+  "at": "2026-11-04T16:48:17.857545+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "80a54a5f888bd80f4b3f45c1c32ad8ccc6334696ab081323c10c80a3b5dadced",
+  "cpus": 8,
+  "gpus": 1,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "job_id": "e3cafbbdb6f18037",
+  "kind": "smoke-eval-recovery",
+  "manifest_sha256": "22e299a645d10051cdec0389b52d1bec7b20b02c5168693147dc8432add31fa5"
+}

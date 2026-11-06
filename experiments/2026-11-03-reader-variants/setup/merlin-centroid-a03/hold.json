@@ -1,0 +1,8 @@
+{
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/centroid-a03",
+  "stop_sha256": "9c013796f860f617aea37d31c21c15615a21629f9036a0d2a4b5de839c9e7b26",
+  "submitted": false,
+  "at": "2026-11-05T20:24:42.851024+00:00",
+  "status": "held-unsubmitted",
+  "reason": "Prelaunch CPU fixture found centroid classes is a descriptive string, not a list. Fresh a04 contains only the output-reader schema correction; no a03 job was submitted."
+}

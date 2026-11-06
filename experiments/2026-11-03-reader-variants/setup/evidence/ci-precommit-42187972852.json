@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-06T08:50:35.248597+00:00",
+  "workflow": "pre-commit",
+  "run_id": 42187972852,
+  "run_url": "https://github.com/leo1oel/small-vlm/actions/runs/42187972852",
+  "pr": 93,
+  "head": "388baad83b411496f20553f8896192a131aaa1d0",
+  "failing_hooks": [
+    "mdformat",
+    "markdownlint-fix"
+  ],
+  "markdownlint_rule": "MD024",
+  "file": "docs/training-throughput.md",
+  "lines": [
+    107,
+    126,
+    143,
+    189,
+    208
+  ],
+  "approved_scientific_commit": "970547bc7aa9cfbf8fbd30ad11456fc47d336790",
+  "unchanged_file_blob": "a34dd83b8802c0284876b42795a6fad01b7d2324",
+  "ci_scope": "all-files",
+  "main_fix_pr": "https://github.com/leo1oel/small-vlm/pull/98",
+  "main_fix_commit": "b5783b009ec5658f555647f3a3fcc4db712ed8ff",
+  "main_fix_merged_at": "2026-11-06T06:49:15Z",
+  "main_precommit_run_id": 42176866495,
+  "main_precommit_conclusion": "success",
+  "experiment_branch_global_fix_applied": false,
+  "merlin_job_action": "none"
+}

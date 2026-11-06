@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-04T05:18:38.678610+00:00",
+  "error_class": "GateFailure",
+  "phase": "train-n-reader-kv-copy",
+  "rule": "nonnumeric-training-record",
+  "values": {}
+}
