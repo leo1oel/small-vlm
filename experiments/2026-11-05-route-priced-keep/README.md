@@ -7,7 +7,7 @@ owner: firstmate (svlm-route-priced-next)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: Does SMA-61's priced soft router P, with its penalty raised three to eight times, keep at most half of X-dist's LM-pass image rows at inference while staying within 0.03 nats/token of X-dist's COCO-1000 caption NLL and losing no CAPEval coverage or precision, at 0.6B?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/95
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-62
 # Becomes exp/sma-12-2026-11-05-route-priced-keep when linked, so Linear's GitHub integration links the PR.
