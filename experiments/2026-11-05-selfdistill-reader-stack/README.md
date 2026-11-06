@@ -299,8 +299,10 @@ A stack's gain over a parent counts as image use only if the COCO shuffled gap a
     - the composed launcher recipes differ from S-own's and N-dist's by exactly the expected keys;
     - on CUDA, the stack under the default levers (Flex skipped, fused norms applied) matches the levers-off stack in loss and gradients.
 - **Validation tests** (`tests/test_route_selfdistill.py`): both configs pass load-time validation; S-own with R-CE's mixed reader, a content-only read, a cross-layer source or another routing mode is rejected.
-- **GPU check**: Tillicum MIG debug job 423406 (1g.18gb) ran every CUDA test of `tests/test_selfdistill_reader_stack.py` and `tests/test_route_selfdistill.py`: 5 passed.
-    No GPU training smoke ran on Tillicum; the seed smoke above is the first training run, as for SMA-59 and SMA-60.
+- **Test runs** at 74ca8251 (the code of this proposal; later commits touch only `experiments/`):
+    - CPU-only Slurm job 423430, the full suite: 1703 passed, 12 skipped (CUDA-only); lint passed.
+    - Tillicum MIG debug job 423429 (1g.18gb), every CUDA test of `tests/test_selfdistill_reader_stack.py` and `tests/test_route_selfdistill.py`: 5 passed.
+    - No GPU training smoke ran on Tillicum; the seed smoke above is the first training run, as for SMA-59 and SMA-60.
 
 ## Results
 
