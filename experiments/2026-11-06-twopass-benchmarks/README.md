@@ -23,7 +23,7 @@ output_root: /gpfs/scrubbed/jiawei/svlm-twopass-bench/run
 gpu_budget: no training; about 14 H200 MIG-slice hours (1g.18gb, about 2 full-H200 hours at 1/7 the rate each) for two two-pass and four single-path tier-A evaluations, the anchor and the cost job, plus 18 CAPEval judge passes as CPU jobs
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 425268, arm: anchor, kind: eval}
+  - {id: 425294, arm: anchor, kind: eval}
   - {id: 425269, arm: n-selfdistill-s42-twopass, kind: formal, part: eval-scores}
   - {id: 425270, arm: n-selfdistill-s42-twopass, kind: formal, part: eval-captions}
   - {id: 425271, arm: n-selfdistill-s42-twopass, kind: judge, part: judge}
@@ -229,7 +229,7 @@ NDIST=$CK/returned/seed/2026-10-24-route-selfdistill/n-dist-s42/checkpoint-22667
 XDIST=$CK/xdist-tillicum/checkpoint-22667
 sha256sum $S/model.safetensors $OWN/model.safetensors $NDIST/model.safetensors $XDIST/model.safetensors  # must equal Design, Arms
 # One MIG-slice job running a Python command in the venv.
-gpu() { devtools/submit.sh eval --time="$1" --wrap "cd $REPO && source $VLM_VENV/bin/activate && PYTHONPATH=src:devtools ${*:2}"; }
+gpu() { devtools/submit.sh eval --time="$1" --wrap "cd $REPO && source $VLM_VENV/bin/activate && export PYTHONPATH=src:devtools && ${*:2}"; }
 REF58=experiments/2026-10-24-route-selfdistill/results
 SMA59=origin/exp/sma-59-2026-10-31-selfdistill-own-teacher:experiments/2026-10-31-selfdistill-own-teacher/results
 mkdir -p $ROOT/ref && git show $SMA59/n-selfdistill-own-s42-twopass/coco1000-22667.json.gz > $ROOT/ref/own-twopass.json.gz
@@ -343,3 +343,4 @@ Not yet run.
     No formal GPU job is submitted before the issue is Approved.
 - 2026-11-06: approved. SMA-64 moved to Approved in Linear (owner: "可以, 那我们测一下这个吧"); `sync` recorded the PR head a2b62c359a1b39b255307bf923b2731c4efc783b (the pre-commit bot's table formatting of this README on top of ef1ad390) as `commit:`.
     Launched from the worktree at that code (`git diff --name-only a2b62c35 HEAD -- . ':!experiments'` empty) with the Run section's commands: the anchor job, the two two-pass and four single-path tier-A evaluations (scores and captions on MIG slices, judges and summaries as CPU jobs) and the cost job, 26 jobs in all; the four checkpoints' sha256 matched the Arms table.
+- 2026-11-06: anchor job 425268 failed after its first check (S, two-pass, 100 pairs: COCO exact, ReCap and likelihood within 1e-6 nats per image, forced decoding within 0.0011): the Run section's `gpu()` set `PYTHONPATH` for the first command of its `&&` chain only, so the second check imported the main checkout's `vlm`. The wrapper now exports it; the other three checks were resubmitted as 425294. The tier-A jobs export `PYTHONPATH` themselves and the cost job is a single command, so neither was affected.
