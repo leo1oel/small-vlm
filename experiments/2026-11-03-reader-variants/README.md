@@ -751,3 +751,10 @@ All six trainings, all 30 geometry checkpoints, all COCO/ReCap/centroid/likeliho
 All six formal arms, 30 checkpoint evaluations, six three-pass CAPEval suites, all 30 checkpoint returns and all six W&B histories are verified. PR96 geometry passed at every requested checkpoint. [Complete evidence and delivery audit](setup/evidence/pr96-closeout-20261107/closeout.json). Scientific training commits, original settings and accepted raw metrics remain unchanged. Repository review-storage deduplication is lossless and did not modify any remote deployment.
 
 The 14 unsuccessful superseded evaluation/judge attempts were moved out of the current `jobs:` list into [their full historical records](setup/evidence/pr96-closeout-20261107/superseded-jobs.json). Their accepted score prefixes remain in the component audit; the successful replacement tails complete the requested scope. No failed attempt was relabelled as successful.
+
+### 2026-11-06: main merged for the results record
+
+origin/main (`b5783b00`, with the evaluation fixes of <https://github.com/leo1oel/small-vlm/pull/96> and the CI fix of <https://github.com/leo1oel/small-vlm/pull/98>) is merged into this branch so the results record can land.
+The merge had no conflicts, and no result, score or setup record changed.
+Besides the merge, the only file changed outside this spec is `devtools/public_training_metrics.py`, which gets `ruff format` and a docstring that no longer calls the export unused.
+Its behavior is unchanged, but its sha256 is now `7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f`, so receipts that pin `83b02388d08db74e54900f08663c002f51c37db8ec71c4ae4e5112e706b047e1` refer to the version at the executable commit `bd1aefa3`.
