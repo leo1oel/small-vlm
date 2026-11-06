@@ -177,40 +177,40 @@ Fairness, as the owner set it: every Stage-2 run compared here trains on one clu
 
 ### Stage-1: only the image source differs
 
-| Setting                      | ImageNet prior (reused)                                                                                                         | Mixed prior (new, `s1-arm-e-mix`)                                                                                                                                                                                                                         |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Checkpoint                   | `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` (`fetch_azure_assets.py --only checkpoint`)          | `<output_root>/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-12520`                                                                                                                                                                                             |
-| Student and objective        | ARM-E attention copy on Qwen3-0.6B (28 layers), final-only 0.9 token cosine + 0.1 SmoothL1 toward SigLIP2 so400m NaFlex, bf16-autocast teacher | identical (`exp-campaign-s1-arm-e-mix` inherits the reused run's config `exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1`)                                                                                                                  |
-| Steps, batch, views          | 12,520 steps x 1,024 images = 12.82M image views; 4 GPUs x 128 x GA 2                                                           | identical                                                                                                                                                                                                                                                 |
-| Optimizer                    | AdamW, LR 3e-4 (visual experts) / 1e-3 (stem and head), 376 warmup steps, cosine, seed 42                                       | identical                                                                                                                                                                                                                                                 |
-| Images                       | ImageNet-1k train, 10 epochs                                                                                                     | equal shares of four categories per microbatch: ImageNet-1k 25%, CC12M (web) 25%, Places365 (scenes) 25%, text-rich 25% split into Docmatix PDF pages 12.5% and WebSight screenshots 12.5%                                                                 |
-| Exclusion                    | none needed (ImageNet train shares no image with Stage-2 data or the evaluation sets in E1.1's audit)                           | a streamed image is dropped when both of its difference hashes (horizontal and vertical luminance gradients) are within 2 bits of those of an encoder-recap-clean-v1 image (all 7,046,382) or an evaluation image (COCO-1000, ReCap-256, CAPEval, POPE, SugarCrepe)                                                                                |
-| Cluster and code             | Tillicum, September 2026 code                                                                                                    | the runner's cluster, this PR's commit                                                                                                                                                                                                                    |
+| Setting               | ImageNet prior (reused)                                                                                                                        | Mixed prior (new, `s1-arm-e-mix`)                                                                                                                                                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Checkpoint            | `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520` (`fetch_azure_assets.py --only checkpoint`)                           | `<output_root>/s1-arm-e-mix/0.6b/s42/cosine/checkpoint-12520`                                                                                                                                                                                                       |
+| Student and objective | ARM-E attention copy on Qwen3-0.6B (28 layers), final-only 0.9 token cosine + 0.1 SmoothL1 toward SigLIP2 so400m NaFlex, bf16-autocast teacher | identical (`exp-campaign-s1-arm-e-mix` inherits the reused run's config `exp-native-qwen3-siglip2-naflex-arm-e-attn-copy-imagenet-s1`)                                                                                                                              |
+| Steps, batch, views   | 12,520 steps x 1,024 images = 12.82M image views; 4 GPUs x 128 x GA 2                                                                          | identical                                                                                                                                                                                                                                                           |
+| Optimizer             | AdamW, LR 3e-4 (visual experts) / 1e-3 (stem and head), 376 warmup steps, cosine, seed 42                                                      | identical                                                                                                                                                                                                                                                           |
+| Images                | ImageNet-1k train, 10 epochs                                                                                                                   | equal shares of four categories per microbatch: ImageNet-1k 25%, CC12M (web) 25%, Places365 (scenes) 25%, text-rich 25% split into Docmatix PDF pages 12.5% and WebSight screenshots 12.5%                                                                          |
+| Exclusion             | none needed (ImageNet train shares no image with Stage-2 data or the evaluation sets in E1.1's audit)                                          | a streamed image is dropped when both of its difference hashes (horizontal and vertical luminance gradients) are within 2 bits of those of an encoder-recap-clean-v1 image (all 7,046,382) or an evaluation image (COCO-1000, ReCap-256, CAPEval, POPE, SugarCrepe) |
+| Cluster and code      | Tillicum, September 2026 code                                                                                                                  | the runner's cluster, this PR's commit                                                                                                                                                                                                                              |
 
 The mixed prior's 12.82M views are 3.21M ImageNet (2.5 epochs), 3.21M CC12M (0.29 of its 10.97M images), 3.21M Places365 (1.8 of its 1.80M), 1.60M Docmatix pages (up to the first 4 pages of each PDF) and 1.60M WebSight screenshots (0.83 of its 1.92M), exactly, per the run's `dataset_mixture` contract.
 
 ### Sources (verified on the Hugging Face Hub on 2026-10-23)
 
-| Source    | Repository @ revision                                     | Size                                       | License                                                       | Category                  |
-| --------- | --------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- | ------------------------- |
-| ImageNet  | local `VLM_IMAGENET` (or `ILSVRC/imagenet-1k` @ `49e2ee2`) | 1,281,167 images                           | ImageNet terms (research, non-commercial; gated on the Hub)   | object-centric            |
-| CC12M     | `pixparse/cc12m-wds` @ `796118f`                          | 10,968,539 images, 2,176 tar shards, 1.2 TB | CC12M terms (Google; use with attribution)                     | web                       |
-| Places365 | `ljnlonoljpiljm/places365-256px` @ `2bcb495`              | 1,803,460 images at 256 px, 39 parquet files, 24.7 GB | Places365 terms (research, non-commercial); the repack states none | scenes                    |
-| Docmatix  | `HuggingFaceM4/Docmatix` (images) @ `0725b65`             | 1,273,215 PDFs, about 2.4M rendered pages, 1,106 parquet files, 549 GB | MIT (pages of PDFA, Common Crawl PDFs)                       | text-rich: documents      |
-| WebSight  | `HuggingFaceM4/WebSight` v0.2 @ `b11f817`                 | 1,922,671 screenshots, 738 parquet files, 286 GB | CC-BY-4.0                                                      | text-rich: screens        |
+| Source    | Repository @ revision                                      | Size                                                                   | License                                                            | Category             |
+| --------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------- |
+| ImageNet  | local `VLM_IMAGENET` (or `ILSVRC/imagenet-1k` @ `49e2ee2`) | 1,281,167 images                                                       | ImageNet terms (research, non-commercial; gated on the Hub)        | object-centric       |
+| CC12M     | `pixparse/cc12m-wds` @ `796118f`                           | 10,968,539 images, 2,176 tar shards, 1.2 TB                            | CC12M terms (Google; use with attribution)                         | web                  |
+| Places365 | `ljnlonoljpiljm/places365-256px` @ `2bcb495`               | 1,803,460 images at 256 px, 39 parquet files, 24.7 GB                  | Places365 terms (research, non-commercial); the repack states none | scenes               |
+| Docmatix  | `HuggingFaceM4/Docmatix` (images) @ `0725b65`              | 1,273,215 PDFs, about 2.4M rendered pages, 1,106 parquet files, 549 GB | MIT (pages of PDFA, Common Crawl PDFs)                             | text-rich: documents |
+| WebSight  | `HuggingFaceM4/WebSight` v0.2 @ `b11f817`                  | 1,922,671 screenshots, 738 parquet files, 286 GB                       | CC-BY-4.0                                                          | text-rich: screens   |
 
 All decoded in Tillicum probes (jobs 384753, 384765); ImageNet from the Hub needs a token that accepted its terms.
 Sources considered and not used: IDL (`pixparse/idl-wds`) works but is 1-bit scans of tobacco-litigation documents at about 360 KB on the wire per page used; PDFA (`pixparse/pdfa-eng-wds`) ships only PDFs, which would need a renderer; ChartQA is 28k images under GPL-3.0; DataComp and Recap-DataComp ship URLs, not images; SA-1B repacks are 1.6 TB of 1,500-px images.
 
 ### Arms
 
-| Arm                    | Visual prior    | Interface                                       | Launcher arm           | GPU-h |
-| ---------------------- | --------------- | ----------------------------------------------- | ---------------------- | ----- |
-| Stage-1 mixed          | -               | Stage-1 distillation                            | `s1-arm-e-mix`         | 24    |
-| N-dist (ImageNet)      | ImageNet prior  | native ARM-E transplant, CE only                | `n-dist`               | 12    |
-| X-dist (ImageNet)      | ImageNet prior  | external ARM-E tower (the LM's FFN) + MLP       | `x-dist`               | 12    |
-| N-dist (mixed)         | mixed prior     | native ARM-E transplant, CE only                | `n-dist-mix`           | 12    |
-| X-dist (mixed)         | mixed prior     | external ARM-E tower (the LM's FFN) + MLP       | `x-dist-mix`           | 12    |
+| Arm               | Visual prior   | Interface                                 | Launcher arm   | GPU-h |
+| ----------------- | -------------- | ----------------------------------------- | -------------- | ----- |
+| Stage-1 mixed     | -              | Stage-1 distillation                      | `s1-arm-e-mix` | 24    |
+| N-dist (ImageNet) | ImageNet prior | native ARM-E transplant, CE only          | `n-dist`       | 12    |
+| X-dist (ImageNet) | ImageNet prior | external ARM-E tower (the LM's FFN) + MLP | `x-dist`       | 12    |
+| N-dist (mixed)    | mixed prior    | native ARM-E transplant, CE only          | `n-dist-mix`   | 12    |
+| X-dist (mixed)    | mixed prior    | external ARM-E tower (the LM's FFN) + MLP | `x-dist-mix`   | 12    |
 
 The four Stage-2 runs are E1.1's N-dist and X-dist recipe unchanged (Qwen3-0.6B fully trainable, 22,667 steps x 64k tokens on encoder-recap-clean-v1, LR 2e-5, fp32 masters, bf16 autocast, seed 42, 4-GPU slice) and differ only in the Stage-1 checkpoint they read; `n-dist-mix` and `x-dist-mix` read the mixed Stage-1 of the same campaign root and seed by default.
 The ImageNet-prior pair is rerun rather than reused so that all four Stage-2 runs share the cluster, the commit and the batch.
@@ -228,11 +228,11 @@ X-sig is not rerun: the change in the teacher-fidelity term, (X-sig - X-dist-mix
 
 ### Cost and placement
 
-| Setting | Value                                                                                                                                         |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Setting | Value                                                                                                                                                                                                                                                                  |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GPU-h   | about 72-80: Stage-1 about 24-31 (4 GPUs x 6-8 h; the stream costs up to 30% more step time at 8 CPUs per GPU, below), then four Stage-2 runs of about 12 (4 GPUs x 2.5-4 h, in parallel); plus tier-A evaluation (1-2 GPU-h per final checkpoint) and 12 judge passes |
-| Wall    | 6-8 h of Stage-1, then 3-4 h for the four Stage-2 runs in parallel                                                                            |
-| Where   | the external cluster, runner `seed`, the 4-GPU slices of the E1.1 0.6B factorial                                                              |
+| Wall    | 6-8 h of Stage-1, then 3-4 h for the four Stage-2 runs in parallel                                                                                                                                                                                                     |
+| Where   | the external cluster, runner `seed`, the 4-GPU slices of the E1.1 0.6B factorial                                                                                                                                                                                       |
 
 ### Streaming throughput, measured on Tillicum
 
@@ -251,9 +251,9 @@ The fallback when seed's benchmark says `loader-bound`: stage the two expensive 
 
 ### Code status
 
-| Piece                                                                   | Status                                       |
-| ----------------------------------------------------------------------- | -------------------------------------------- |
-| `hf_stream_mix` loader, exclusion hashes, `s1-arm-e-mix` and `-mix` arms | https://github.com/leo1oel/small-vlm/pull/79 |
+| Piece                                                                    | Status                                         |
+| ------------------------------------------------------------------------ | ---------------------------------------------- |
+| `hf_stream_mix` loader, exclusion hashes, `s1-arm-e-mix` and `-mix` arms | <https://github.com/leo1oel/small-vlm/pull/79> |
 
 ## Run
 
@@ -306,7 +306,8 @@ Training, evaluation and delivery are complete. All 5 original W&B runs are sync
 
 ## Log
 
-- 2026-10-23: proposed by firstmate (svlm-stage1-mix-stream) from the owner's request to distill Stage-1 on more data streamed from Hugging Face and compare it fairly on seed; the code lands in https://github.com/leo1oel/small-vlm/pull/79, and the stream was measured on Tillicum (jobs 384861, 384869 and 384890) and a one-GPU smoke saved and resumed it (jobs 384860 and 384864).
+- 2026-10-23: proposed by firstmate (svlm-stage1-mix-stream) from the owner's request to distill Stage-1 on more data streamed from Hugging Face and compare it fairly on seed; the code lands in <https://github.com/leo1oel/small-vlm/pull/79>, and the stream was measured on Tillicum (jobs 384861, 384869 and 384890) and a one-GPU smoke saved and resumed it (jobs 384860 and 384864).
+
 - 2026-10-24: the owner wants no defensive extra seeds: the rule adding seed 43 is removed, single-seed results are reported as they are, and the decision rule now says what each outcome changes next.
 
 - 2026-10-24 (seed, 09:17 UTC): CPU-only exclusion-hash preparation submitted (`e3c82f86a233d9c4`), queued at 09:17 UTC. The existing runner token gets HTTP 403 / GatedRepo for the pinned ImageNet training shard; formal work remains held pending authorized access, the compute-node stream benchmark and smoke. Rebuilding must match the spec's original exclusion SHA exactly; no new training or changed data is allowed. Approved code remains pinned in `commit:`. [Launch package and evidence](setup/merlin-a01/README.md).
@@ -339,11 +340,11 @@ Smoke `6c53957c9d1a436c` completed at 14:37:21 UTC with exit 0. Independent vali
 
 Submitted exactly once, at unchanged scientific code `ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce`:
 
-| Run | Native job | Trial | Submission (UTC) | Slice / horizon |
-| --- | --- | --- | --- | --- |
-| Mixed Stage-1 | a2404d60cdff73ec | 303961262 | 14:40:18 | 4 H100, 12,520 steps, global 1,024 images |
-| N-dist ImageNet baseline | bb7e549f6d3b828d | 303961265 | 14:40:32 | 4 H100, 22,667 steps, 64k tokens |
-| X-dist ImageNet baseline | 31ff7ab356692817 | 303961272 | 14:40:46 | 4 H100, 22,667 steps, 64k tokens |
+| Run                      | Native job       | Trial     | Submission (UTC) | Slice / horizon                           |
+| ------------------------ | ---------------- | --------- | ---------------- | ----------------------------------------- |
+| Mixed Stage-1            | a2404d60cdff73ec | 303961262 | 14:40:18         | 4 H100, 12,520 steps, global 1,024 images |
+| N-dist ImageNet baseline | bb7e549f6d3b828d | 303961265 | 14:40:32         | 4 H100, 22,667 steps, 64k tokens          |
+| X-dist ImageNet baseline | 31ff7ab356692817 | 303961272 | 14:40:46         | 4 H100, 22,667 steps, 64k tokens          |
 
 All three are initially queued. Every run retains seed42, original LR/schedule, fp32 masters and bf16 compute; 16-hour outer budgets include bounded preparation and up to 12 hours training. The original baseline pair has no dependency on new mixed weights in the approved run commands. The mixed-prior caption pair remains unsubmitted until formal Stage-1 succeeds and checkpoint-12520 identity is verified. No additional ImageNet Stage-1 is run.
 
@@ -355,18 +356,18 @@ All three submit invocations are consumed. Failed or unknown outcomes must be re
 
 All three preceding formal jobs completed with child/wrapper exit 0 at approved `ca9812f3ee6eee3ea9064af6a94aa1f26fdf62ce`:
 
-| Run | Native job | Completion (UTC) | Final step |
-| --- | --- | --- | --- |
-| Mixed Stage-1 | a2404d60cdff73ec | 2026-10-25 22:24:21 | 12,520 |
-| N-dist ImageNet baseline | bb7e549f6d3b828d | 2026-10-25 18:29:53 | 22,667 |
-| X-dist ImageNet baseline | 31ff7ab356692817 | 2026-10-25 19:29:12 | 22,667 |
+| Run                      | Native job       | Completion (UTC)    | Final step |
+| ------------------------ | ---------------- | ------------------- | ---------- |
+| Mixed Stage-1            | a2404d60cdff73ec | 2026-10-25 22:24:21 | 12,520     |
+| N-dist ImageNet baseline | bb7e549f6d3b828d | 2026-10-25 18:29:53 | 22,667     |
+| X-dist ImageNet baseline | 31ff7ab356692817 | 2026-10-25 19:29:12 | 22,667     |
 
 [Public completions and independent validation](setup/evidence/formal-completions-20261026/index.json) confirm world 4 and finite complete loss/gradient histories. Stage-1 additionally reproduces the approved schedule, mixture and exclusion contract, with 25,040 microbatches on each of four ranks. Its 2,474,436,008-byte `model.safetensors` has full SHA256 `1160f9bfeb910949351c6624fa442dbb80152f2189b5f5c69ec25b95a3d9b55a`; its manifest and checkpoint marker are also pinned. [Final prior identity](setup/merlin-a06-stage2/evidence/stage1-final-prior-20261026.json). No scientific acceptance is implied.
 
 The original follow-on pair was submitted exactly once after these gates passed:
 
-| Run | Native job | Submission (UTC) |
-| --- | --- | --- |
+| Run                | Native job       | Submission (UTC)    |
+| ------------------ | ---------------- | ------------------- |
 | N-dist mixed prior | ee57ad6f4a7f6147 | 2026-10-26 04:14:29 |
 | X-dist mixed prior | 86d3e868c5302ceb | 2026-10-26 04:14:49 |
 
@@ -380,11 +381,11 @@ The mixed-prior native and tower runs completed at 2026-10-26 07:56:12 and 09:07
 
 All completed training jobs are retired from native polling. The owner already authorized continuing through evaluation without another prompt; firstmate reiterated that instruction on October 26. The original scientific commit, eight arm-specific training outcomes across the two PRs, seeds and evaluation contracts are unchanged.
 
-| Arm | Evaluation job | Submitted UTC | GPU |
-| --- | --- | --- | --- |
-| n-dist | `a940c39012312362` | 2026-10-27T02:35:37.270820+00:00 | 1 H100 |
+| Arm        | Evaluation job     | Submitted UTC                    | GPU    |
+| ---------- | ------------------ | -------------------------------- | ------ |
+| n-dist     | `a940c39012312362` | 2026-10-27T02:35:37.270820+00:00 | 1 H100 |
 | n-dist-mix | `afc4320973e58dd9` | 2026-10-27T02:35:52.785953+00:00 | 1 H100 |
-| x-dist | `93ed83bc1ec96802` | 2026-10-27T02:36:10.412763+00:00 | 1 H100 |
+| x-dist     | `93ed83bc1ec96802` | 2026-10-27T02:36:10.412763+00:00 | 1 H100 |
 | x-dist-mix | `c73536a48f9e602a` | 2026-10-27T02:36:24.338835+00:00 | 1 H100 |
 
 Each job executes final Tier-A scores and full CAPEval captions, then milestones 1,000 / 2,500 / 5,000 / 10,000 through the original approved launchers. The original per-layer ImageNet-100 centroid probe is included at each prescribed checkpoint. Inputs bind successful training receipts, complete checkpoints and strict source identities. Workers compute full weight SHA256, verify unchanged inputs and validate full output coverage, exact checkpoint, MATH backend and inference path. All jobs read the SHA-verified persistent shared inputs directly, with zero corpus copying on GPU allocations. The existing local runtime lock, source/runtime pins and hardware guards remain intact.
@@ -409,22 +410,20 @@ All four final score units survived and every artifact SHA/size was reverified. 
 
 [Terminal identity evidence, full-SHA validation and retained caption snapshots](setup/evidence/eval-killed-20261027T0631Z/README.md). Recover only missing work after an efficient execution plan is verified; no scientific source/settings changes, extra arms/seeds, blind replay or timer.
 
-
 ### 2026-10-27 07:03 UTC — finite caption recovery submitted
 
 Four new one-H100 / eight-CPU jobs were submitted exactly once from `setup/merlin-a08-eval-shards`. Native readback: queued; worker execution is not yet established. The common budget ledger reserves eight GPU slots across PR80 and PR82, including queued or unknown submissions.
 
-| Arm | New job | Trial | Missing captions | Fixed shard sizes |
-| --- | --- | --- | --- | --- |
-| n-dist | `7fa560d222c0be92` | 304014043 | 128 | 32, 32, 32, 32 |
-| n-dist-mix | `2471efa95bcd543c` | 304014049 | 130 | 33, 33, 32, 32 |
-| x-dist | `48d1f391031b48e1` | 304014056 | 191 | 48, 48, 48, 47 |
-| x-dist-mix | `b82eee665e0a34b1` | 304014066 | 132 | 33, 33, 33, 33 |
+| Arm        | New job            | Trial     | Missing captions | Fixed shard sizes |
+| ---------- | ------------------ | --------- | ---------------- | ----------------- |
+| n-dist     | `7fa560d222c0be92` | 304014043 | 128              | 32, 32, 32, 32    |
+| n-dist-mix | `2471efa95bcd543c` | 304014049 | 130              | 33, 33, 32, 32    |
+| x-dist     | `48d1f391031b48e1` | 304014056 | 191              | 48, 48, 48, 47    |
+| x-dist-mix | `b82eee665e0a34b1` | 304014066 | 132              | 33, 33, 33, 33    |
 
 [Configurations, full source hashes, 28 CPU fixtures, SHA-verified deployment, validation and native receipts](setup/merlin-a08-eval-shards/README.md). Each fixed shard checks one saved caption for exact equivalence before missing-only generation; validation anchors are excluded from coverage. Four useful concurrent processes share the one allocated GPU. Model assets and image inputs use SHA-verified local caches; the full training corpus is not copied. Original checkpoints, greedy/2048/MATH settings, seeds and arms are unchanged. The finite job exits when done; it has no timer, automatic retry or fake GPU load.
 
 `setup/merlin-a08-eval-shards/remaining-work.json` records 16 unsubmitted checkpoint evaluation units for subsequent finite jobs within the same capacity. Complete caption gates enable the original three CPU judge passes per arm. Statistical analysis and original checkpoint returns remain required. Submission is not scientific completion.
-
 
 ### 2026-10-27 — remaining checkpoint units prepared
 

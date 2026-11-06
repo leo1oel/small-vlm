@@ -250,32 +250,32 @@ Five formal runs reached step 22,667. All 30 GPU evaluation units (five final sc
 
 ### Final checkpoint measurements
 
-| Arm | COCO caption-token NLL ↓ | Image-bootstrap 95% CI | COCO shuffled gap | ReCap shuffled gap | CAPEval C (%) | CAPEval P (%) |
-| --- | ---: | --- | ---: | ---: | ---: | ---: |
-| [N-NONE](results/n-none-s42/tier_a.json) | 4.8493 | [4.7852, 4.9130] | 0.3554 | 0.1011 | 30.55 | 25.91 |
-| [N-DIST](results/n-dist-s42/tier_a.json) | 4.7516 | [4.6858, 4.8189] | 0.7165 | 0.2283 | 42.40 | 36.21 |
-| [X-NONE](results/x-none-s42/tier_a.json) | 4.9412 | [4.8741, 5.0080] | 0.3417 | 0.0859 | 31.68 | 25.10 |
-| [X-DIST](results/x-dist-s42/tier_a.json) | 4.4711 | [4.4101, 4.5318] | 1.0953 | 0.2798 | 48.38 | 45.48 |
-| [X-SIG](results/x-sig-s42/tier_a.json) | 4.3535 | [4.2910, 4.4143] | 1.3902 | 0.5160 | 62.97 | 69.03 |
+| Arm                                      | COCO caption-token NLL ↓ | Image-bootstrap 95% CI | COCO shuffled gap | ReCap shuffled gap | CAPEval C (%) | CAPEval P (%) |
+| ---------------------------------------- | -----------------------: | ---------------------- | ----------------: | -----------------: | ------------: | ------------: |
+| [N-NONE](results/n-none-s42/tier_a.json) |                   4.8493 | [4.7852, 4.9130]       |            0.3554 |             0.1011 |         30.55 |         25.91 |
+| [N-DIST](results/n-dist-s42/tier_a.json) |                   4.7516 | [4.6858, 4.8189]       |            0.7165 |             0.2283 |         42.40 |         36.21 |
+| [X-NONE](results/x-none-s42/tier_a.json) |                   4.9412 | [4.8741, 5.0080]       |            0.3417 |             0.0859 |         31.68 |         25.10 |
+| [X-DIST](results/x-dist-s42/tier_a.json) |                   4.4711 | [4.4101, 4.5318]       |            1.0953 |             0.2798 |         48.38 |         45.48 |
+| [X-SIG](results/x-sig-s42/tier_a.json)   |                   4.3535 | [4.2910, 4.4143]       |            1.3902 |             0.5160 |         62.97 |         69.03 |
 
 CAPEval uses the same 300 images and 14,965 checklist items in each of three passes, the approved Azure GPT judge, and the original greedy MATH captions at a 2,048-token cap. Every pass contains 300 successful unique-image records and zero failed images. These C/P values are arithmetic means over the three passes; the two-level intervals and original per-pass values are in each linked summary. Caption loop/cap counts are descriptive diagnostics, not exclusion rules.
 
-| Arm | C two-level 95% CI (%) | P two-level 95% CI (%) | C pass spread (pp) | P pass spread (pp) | Looping / 300 | At cap / 300 |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| N-NONE | [27.9504, 33.2628] | [23.1069, 28.8472] | 1.677 | 1.051 | 18 | 17 |
-| N-DIST | [39.7053, 45.2205] | [33.3635, 39.1888] | 0.167 | 0.555 | 34 | 29 |
-| X-NONE | [28.9138, 34.6235] | [22.3853, 28.0114] | 0.434 | 0.451 | 34 | 23 |
-| X-DIST | [45.8537, 50.9237] | [42.6179, 48.4233] | 1.677 | 1.926 | 24 | 10 |
-| X-SIG | [61.1066, 64.8809] | [67.2911, 70.7924] | 0.267 | 0.144 | 30 | 21 |
+| Arm    | C two-level 95% CI (%) | P two-level 95% CI (%) | C pass spread (pp) | P pass spread (pp) | Looping / 300 | At cap / 300 |
+| ------ | ---------------------- | ---------------------- | -----------------: | -----------------: | ------------: | -----------: |
+| N-NONE | [27.9504, 33.2628]     | [23.1069, 28.8472]     |              1.677 |              1.051 |            18 |           17 |
+| N-DIST | [39.7053, 45.2205]     | [33.3635, 39.1888]     |              0.167 |              0.555 |            34 |           29 |
+| X-NONE | [28.9138, 34.6235]     | [22.3853, 28.0114]     |              0.434 |              0.451 |            34 |           23 |
+| X-DIST | [45.8537, 50.9237]     | [42.6179, 48.4233]     |              1.677 |              1.926 |            24 |           10 |
+| X-SIG  | [61.1066, 64.8809]     | [67.2911, 70.7924]     |              0.267 |              0.144 |            30 |           21 |
 
 ### Factorial contrasts and the baseline-spread discrepancy
 
-| Primary contrast (B − A) | 0.6B seed mean | 1.7B seed 42 | Paired 95% CI at 1.7B | Change, 1.7B − 0.6B | Verdict under both thresholds |
-| --- | ---: | ---: | --- | ---: | --- |
-| [Visual prior: N-dist − N-none](results/factorial-analysis/prior-paired.json) | -0.124185 | -0.097613 | [-0.1218, -0.0732] | +0.026572 | counts |
-| [Interface, distilled: X-dist − N-dist](results/factorial-analysis/interface-dist-paired.json) | -0.294193 | -0.280563 | [-0.3140, -0.2470] | +0.013630 | counts |
-| [Interface, no prior: X-none − N-none](results/factorial-analysis/interface-none-paired.json) | +0.024244 | +0.091950 | [0.0733, 0.1110] | +0.067706 | counts |
-| [Teacher fidelity: X-sig − X-dist](results/factorial-analysis/teacher-paired.json) | -0.099964 | -0.117612 | [-0.1427, -0.0929] | -0.017648 | counts |
+| Primary contrast (B − A)                                                                       | 0.6B seed mean | 1.7B seed 42 | Paired 95% CI at 1.7B | Change, 1.7B − 0.6B | Verdict under both thresholds |
+| ---------------------------------------------------------------------------------------------- | -------------: | -----------: | --------------------- | ------------------: | ----------------------------- |
+| [Visual prior: N-dist − N-none](results/factorial-analysis/prior-paired.json)                  |      -0.124185 |    -0.097613 | [-0.1218, -0.0732]    |           +0.026572 | counts                        |
+| [Interface, distilled: X-dist − N-dist](results/factorial-analysis/interface-dist-paired.json) |      -0.294193 |    -0.280563 | [-0.3140, -0.2470]    |           +0.013630 | counts                        |
+| [Interface, no prior: X-none − N-none](results/factorial-analysis/interface-none-paired.json)  |      +0.024244 |    +0.091950 | [0.0733, 0.1110]      |           +0.067706 | counts                        |
+| [Teacher fidelity: X-sig − X-dist](results/factorial-analysis/teacher-paired.json)             |      -0.099964 |    -0.117612 | [-0.1427, -0.0929]    |           -0.017648 | counts                        |
 
 The approved spec calls 0.0059 nats the largest within-arm spread across all five 0.6B arms. Recomputing from the original ten final summaries gives **0.0203575813** (N-none), while **0.0059477716** is the maximum for the distilled pair only. The frozen spec is preserved above. [Baseline provenance and all per-arm spreads](setup/evidence/closeout-20261020-a01/baseline-0p6b.json) and [both-threshold decisions](results/factorial-analysis/decisions.json) expose the discrepancy. The two primary cutoffs are 0.0118 (twice the spec’s rounded number) and 0.0407151627 (twice the actual five-arm maximum); **none of the four primary verdicts changes**. Secondary metric verdicts use each metric’s actual five-arm maximum spread. Please confirm this baseline wording correction at review.
 
@@ -289,13 +289,13 @@ Cross-scale changes in the table are descriptive point-estimate changes, not a c
 
 ### Additional approved probes
 
-| Arm | POPE all AUROC (LLR) | SugarCrepe accuracy | ImageNet-100 zero-shot top-1 | Centroid best-layer top-1 | Best layer | Tower centroid top-1 |
-| --- | ---: | ---: | ---: | ---: | --- | ---: |
-| N-NONE | 0.6243 | 74.46% | 5.60% | 20.42% | L27 | n/a |
-| N-DIST | 0.7025 | 76.01% | 14.70% | 50.54% | L23 | n/a |
-| X-NONE | 0.5731 | 73.68% | 5.50% | 32.08% | L00 | 33.64% |
-| X-DIST | 0.6941 | 80.95% | 28.80% | 72.20% | L00 | 76.46% |
-| X-SIG | 0.6638 | 84.42% | 46.30% | 78.46% | L26 | 83.04% |
+| Arm    | POPE all AUROC (LLR) | SugarCrepe accuracy | ImageNet-100 zero-shot top-1 | Centroid best-layer top-1 | Best layer | Tower centroid top-1 |
+| ------ | -------------------: | ------------------: | ---------------------------: | ------------------------: | ---------- | -------------------: |
+| N-NONE |               0.6243 |              74.46% |                        5.60% |                    20.42% | L27        |                  n/a |
+| N-DIST |               0.7025 |              76.01% |                       14.70% |                    50.54% | L23        |                  n/a |
+| X-NONE |               0.5731 |              73.68% |                        5.50% |                    32.08% | L00        |               33.64% |
+| X-DIST |               0.6941 |              80.95% |                       28.80% |                    72.20% | L00        |               76.46% |
+| X-SIG  |               0.6638 |              84.42% |                       46.30% |                    78.46% | L26        |               83.04% |
 
 POPE includes 9,000 items clustered by 500 images; SugarCrepe includes 7,511 items; ImageNet-100 zero-shot includes 1,000 images. Centroid probes use 100 classes, 5,000 train and 5,000 validation examples. Geometry uses 1,000 final pairs and 256 pairs at each milestone. Full likelihood intervals, debiased scores, geometry layer profiles and centroid outputs are retained in the linked final summaries and collected score files. Best-layer centroid accuracy uses the best evaluated layer and is a descriptive probe, not a separately held-out layer-selection estimate. No 0.6B seed-spread verdict is invented for probes without a matching baseline.
 
@@ -321,6 +321,7 @@ The plots retain the prescribed final checkpoint as the primary endpoint. COCO N
 ## Log
 
 - 2026-10-14: proposed by firstmate (svlm-campaign-linear) from the approved design report (section 14 decisions and the captain's two conditions).
+
 - 2026-10-18: brought current with the 0.6B factorial (SMA-10, PR 50) by firstmate (svlm-sma23-pr): the ARM-E tower arms share the language model's FFN (PR 50's `0b42da3`, carried on this branch); one seed per arm with the 0.6B seed spread as the noise yardstick; `--no-eval` with the explicit tier-A flow; judge failures recovered missing-only (on main); cluster profile `merlin`; GPU-h rescaled from the Tillicum 1.7B smoke's step times and PR 50's measured H100 runtimes; five-arm 1.7B smoke on one H200 (Smoke check). The 1.7B Stage-1 checkpoint, which was only on Tillicum, was uploaded to Azure and pinned (`fetch_azure_assets.py --only checkpoint-1.7b`). Its 84 FFN and 56 layer-norm tensors were compared with `Qwen/Qwen3-1.7B` at `70d244cc`: all 140 bit-identical, so the shared FFN leaves X-dist's initial tower unchanged.
 
 - 2026-10-19: runner seed verified the firstmate approval and `exp:approved`, recorded the exact approved head as `commit`, and prepared a separate immutable Merlin checkout at that head. New inputs are being fetched through the approved fetcher; native worker filesystem and GPU checks gate all computation. Existing experiment branches and jobs are unchanged.
@@ -328,7 +329,9 @@ The plots retain the prescribed final checkpoint as the primary endpoint. COCO N
 ### 2026-10-19 — first Merlin submissions
 
 - Submitted 5 eight-GPU launch smokes once. These are preparation, not completed scientific runs. [Submission receipts and initial native observation](setup/evidence/initial-submissions-20261019-a01/) record the actual IDs and time.
+
 - [Finite release controller](setup/dispatch_a01.py) and [fixed plan](setup/dispatch-plan-a01.json) wait up to 24 hours for the named predecessor receipts, submit the exact approved job set once, and exit. Any failed gate, STOP marker, changed input or ambiguous submission stops release; no automatic experiment retry. The paused recurring automation remains paused.
+
 - Full smoke means four optimizer steps on eight GPUs, four COCO scores, four greedy MATH captions (cap 1024), and one four-image judge pass. The original entrypoints at the approved SHA perform every scientific step. Formal evaluation waits for the scope clarification in `tldr.needs_decision`.
 
 - 2026-10-19 06:59 UTC: both input fetches completed successfully. The two step-0 workers and the first eight-GPU smoke worker passed the actual worker preflight. [Public worker/input evidence](setup/evidence/status-20261019T065938Z/) and [one-shot release launch receipt](setup/evidence/initial-submissions-20261019-a01/dispatch-launch.json) are retained; no terminal predecessor is resubmitted.
@@ -367,12 +370,12 @@ The forwarded alerts report two-hour SM 1.3% at 19:01 Singapore and GPU utilizat
 - The user authorized a dedicated allocation in place of the earlier CVLA loan, then parallel single-GPU evaluations without the earlier eight-GPU cap. All five full-smoke gates passed before formal training. The completed training allocation `10641b215e8a2777` (trial 303799660) and earlier allocations are historical, not active jobs. Every formal run used the exact approved source `b9cc0fa8649cf1719403fd80a2ed763f488cd7aa`, seed 42, eight-GPU world size and 22,667 steps. Each saw **1,280,324 samples and 783,707,089 input tokens**. [Original training verification and completion](setup/evidence/progress-20261020/training/) and [full-smoke gate](setup/evidence/recovery-20261020/training/all-smokes-passed.json) are retained.
 
 | Training arm | Worker completion (UTC) | Final training loss | Trainer total-FLOPs proxy |
-| --- | --- | ---: | ---: |
-| N-NONE | 2026-10-19T17:38:08 | 1.2962 | 9.734472e+18 |
-| N-DIST | 2026-10-19T20:26:02 | 1.2544 | 9.734472e+18 |
-| X-NONE | 2026-10-20T00:04:16 | 1.3099 | 1.172941e+19 |
-| X-DIST | 2026-10-20T03:41:45 | 1.2192 | 1.174245e+19 |
-| X-SIG | 2026-10-20T06:57:21 | 1.0803 | 1.009340e+19 |
+| ------------ | ----------------------- | ------------------: | ------------------------: |
+| N-NONE       | 2026-10-19T17:38:08     |              1.2962 |              9.734472e+18 |
+| N-DIST       | 2026-10-19T20:26:02     |              1.2544 |              9.734472e+18 |
+| X-NONE       | 2026-10-20T00:04:16     |              1.3099 |              1.172941e+19 |
+| X-DIST       | 2026-10-20T03:41:45     |              1.2192 |              1.174245e+19 |
+| X-SIG        | 2026-10-20T06:57:21     |              1.0803 |              1.009340e+19 |
 
 - Of the 30 original GPU evaluation jobs, **24 passed and six X-dist jobs failed** before producing usable scores/captions. The [original completion and output receipts](setup/evidence/progress-20261020/evidence/) and [submission ledger](setup/evidence/recovery-20261020/formal-eval-parallel-20261020-a01/submissions.jsonl) retain all attempts. The successful 24 were transferred, SHA-checked and collected once; they are not rerun. The original failures report `RuntimeError`/child exit 1 publicly; private logs were not read.
 - Diagnosis: X-dist's saved config refers to the training worker's local Stage-1 path. Fresh evaluation workers lacked its `vision_distill_config.json`, which the approved structural model reload requires even with `load_weights=False`. An actual **CPU/meta reproduction** failed with the metadata absent and built all 28 layers with the original 2,994-byte manifest present, loading no weights and doing no GPU computation. [Reproduction receipt](setup/evidence/recovery-20261020/recovery-20261020-a02/meta-fixture.json). This demonstrates the missing dependency independently; it does not claim an original private traceback was inspected.
@@ -381,7 +384,6 @@ The forwarded alerts report two-hour SM 1.3% at 19:01 Singapore and GPU utilizat
 - The original finite [judge dependency controller](setup/evidence/recovery-20261020/judge-20261020-a01/dispatch_judges.py) submitted those four judges and initially waited for X-dist's new caption completion, exact output hashes and 300-image decoding metadata before submitting the fifth once. A failed dependency stops that release; there is no blind retry. It has an 11-hour bound. Recurring chat automation remains paused per the direct user preference.
 - At 10:36 UTC all six recovery workers had started: five were copying checkpoints and one was preparing its runtime. Four judges were native-running, with no completed judge receipt yet. Native running is not scientific completion. No new failure receipt was present. Current native IDs are listed above in `jobs:`; terminal jobs are removed from active monitoring.
 - Local validation details: centroid class identity is the original descriptive schema (not an integer `classes` field), and milestone geometry has 256 pairs while final geometry has 1,000. Correcting those read-only schema assertions did not rerun an experiment. The source archive likewise accepts pinned JSON metadata as well as Python source; the first interrupted archive transfer was resumed only after byte equality checks. All final transfer/collect checks passed.
-
 
 ### 2026-10-20 10:51 UTC — judge dependency repair and bounded recovery
 

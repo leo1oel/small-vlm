@@ -346,8 +346,9 @@ ignore-words-list = "afile,ans,arange,disjointness,ist,mot,nce,nd,oce,strat,te"
 # docs/architecture.md lists.
 # `thw` is the temporal/height/width grid of Qwen-style M-RoPE (`get_thw_indexes`), and
 # `BA` is the LoRA low-rank update product (B @ A) in the arm-lora config comments.
-# `dbe`, `ded` and `ede` are fragments typos splits out of hexadecimal job ids in
-# experiment specs (e.g. `1dbe9c329de5b36f`); "correcting" them would corrupt the ids.
+# `dbe`, `ded`, `ede`, `aded` and `eacf` are fragments typos splits out of hexadecimal
+# job ids in experiment specs (e.g. `1dbe9c329de5b36f`, `aded2e55fa790750`);
+# "correcting" them would corrupt the ids.
 oce = "oce"
 Nd = "Nd"
 pn = "pn"
@@ -364,6 +365,8 @@ BA = "BA"
 dbe = "dbe"
 ded = "ded"
 ede = "ede"
+aded = "aded"
+eacf = "eacf"
 
 [tool.pytest.ini_options]
 python_files = ["*.py"]
