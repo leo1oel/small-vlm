@@ -7,7 +7,7 @@ owner: firstmate (svlm-reader-selfdistill-stack)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: On the 0.6B campaign recipe, does S-own's self-distillation stacked with the R-SEP or R-TKV reader lower COCO-1000 single-pass caption NLL below both of its parents by a counting amount, and does either stack reach half of the native-to-tower gap?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/97
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-63
 # Becomes exp/sma-12-2026-11-05-selfdistill-reader-stack when linked, so Linear's GitHub integration links the PR.
