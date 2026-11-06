@@ -2,7 +2,7 @@
 id: 2026-11-06-twopass-benchmarks
 title: Benchmark the self-distilled native two-pass path (S, S-own) against X-dist at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-twopass-bench)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -22,7 +22,33 @@ cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/svlm-twopass-bench/run
 gpu_budget: no training; about 14 H200 MIG-slice hours (1g.18gb, about 2 full-H200 hours at 1/7 the rate each) for two two-pass and four single-path tier-A evaluations, the anchor and the cost job, plus 18 CAPEval judge passes as CPU jobs
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 425268, arm: anchor, kind: eval}
+  - {id: 425269, arm: n-selfdistill-s42-twopass, kind: formal, part: eval-scores}
+  - {id: 425270, arm: n-selfdistill-s42-twopass, kind: formal, part: eval-captions}
+  - {id: 425271, arm: n-selfdistill-s42-twopass, kind: judge, part: judge}
+  - {id: 425272, arm: n-selfdistill-s42-twopass, kind: eval, part: eval-summary}
+  - {id: 425273, arm: n-selfdistill-own-s42-twopass, kind: formal, part: eval-scores}
+  - {id: 425274, arm: n-selfdistill-own-s42-twopass, kind: formal, part: eval-captions}
+  - {id: 425275, arm: n-selfdistill-own-s42-twopass, kind: judge, part: judge}
+  - {id: 425276, arm: n-selfdistill-own-s42-twopass, kind: eval, part: eval-summary}
+  - {id: 425277, arm: n-dist-s42, kind: formal, part: eval-scores}
+  - {id: 425278, arm: n-dist-s42, kind: formal, part: eval-captions}
+  - {id: 425279, arm: n-dist-s42, kind: judge, part: judge}
+  - {id: 425280, arm: n-dist-s42, kind: eval, part: eval-summary}
+  - {id: 425281, arm: x-dist-s42, kind: formal, part: eval-scores}
+  - {id: 425282, arm: x-dist-s42, kind: formal, part: eval-captions}
+  - {id: 425283, arm: x-dist-s42, kind: judge, part: judge}
+  - {id: 425284, arm: x-dist-s42, kind: eval, part: eval-summary}
+  - {id: 425285, arm: n-selfdistill-s42, kind: formal, part: eval-scores}
+  - {id: 425286, arm: n-selfdistill-s42, kind: formal, part: eval-captions}
+  - {id: 425287, arm: n-selfdistill-s42, kind: judge, part: judge}
+  - {id: 425288, arm: n-selfdistill-s42, kind: eval, part: eval-summary}
+  - {id: 425289, arm: n-selfdistill-own-s42, kind: formal, part: eval-scores}
+  - {id: 425290, arm: n-selfdistill-own-s42, kind: formal, part: eval-captions}
+  - {id: 425291, arm: n-selfdistill-own-s42, kind: judge, part: judge}
+  - {id: 425292, arm: n-selfdistill-own-s42, kind: eval, part: eval-summary}
+  - {id: 425293, arm: cost, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -315,3 +341,5 @@ Not yet run.
     One seed, evaluation only.
 - 2026-11-06: the owner moved the run to Tillicum ("这个评估你自己提交 tillicum 就可以吧, 这个感觉不用 seed 去做"): runner `tillicum` (the `runner:seed` label removed from SMA-64), MIG slices, checkpoints staged on the login node, and the four comparators re-evaluated here so no contrast crosses clusters.
     No formal GPU job is submitted before the issue is Approved.
+- 2026-11-06: approved. SMA-64 moved to Approved in Linear (owner: "可以, 那我们测一下这个吧"); `sync` recorded the PR head a2b62c359a1b39b255307bf923b2731c4efc783b (the pre-commit bot's table formatting of this README on top of ef1ad390) as `commit:`.
+    Launched from the worktree at that code (`git diff --name-only a2b62c35 HEAD -- . ':!experiments'` empty) with the Run section's commands: the anchor job, the two two-pass and four single-path tier-A evaluations (scores and captions on MIG slices, judges and summaries as CPU jobs) and the cost job, 26 jobs in all; the four checkpoints' sha256 matched the Arms table.
