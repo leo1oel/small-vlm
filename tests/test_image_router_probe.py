@@ -19,6 +19,7 @@ from image_router_probe import (
     spearman,
     static_at,
     static_curve,
+    static_excess_at,
     static_image,
     summarize,
 )
@@ -219,3 +220,56 @@ def test_compare_reads_an_arm_against_the_ceiling(tmp_path):
     assert written["arms"]["Q"]["costly_kept"] == 1
     assert written["anchor"]["images"] == 10
     assert written["ceiling"]["static_curve"] == curve
+
+
+def test_compare_pairs_delta_minus_static_image_by_image(tmp_path):
+    """With per-image static sums, Delta - S(k) gets a paired interval whose point is the
+    unpaired contrast's, and each image's static excess averages to the curve's S(k)."""
+    rng = np.random.default_rng(0)
+    images = [
+        {"key": f"k{index}", "tokens": 10, "base": 10 * (2.0 + 0.01 * index)} for index in range(10)
+    ]
+    # Skipping 1..4 layers costs each image its own, growing excess.
+    static = [
+        {"key": image["key"], "static": list(image["base"] + np.cumsum(rng.uniform(0, 2, 4)))}
+        for image in images
+    ]
+    curve = static_curve(images, [entry["static"] for entry in static], [1, 3, 2, 0])
+    ceiling = {
+        "skip": [0.5, -0.1, 0.02, 0.005],
+        "per_image": images,
+        "static_curve": curve,
+        "static_per_image": static,
+    }
+    for keep in (1.0, 0.8, 0.5, 0.3, 0.0):
+        excess = static_excess_at(images, static, curve, keep)
+        mean = sum(value for value, _ in excess.values()) / sum(t for _, t in excess.values())
+        assert mean == pytest.approx(static_at(curve, keep))
+    router = {
+        "keep_fraction_per_layer": [1.0, 0.0, 0.2, 0.9],
+        "mean_keep_fraction": 0.525,
+        "image_kv_fraction": 0.525,
+        "image_prefill_passes": 1.525,
+    }
+    reference = coco1000_rows(coco_file(tmp_path / "x.json", 2.0))
+    arm_path = coco_file(tmp_path / "arm.json", 2.1, router)
+    result = compare_arm(
+        ceiling, reference, json.loads(arm_path.read_text()), coco1000_rows(arm_path)
+    )
+    paired = result["nll_minus_reference_minus_static_paired"]
+    assert paired["difference"] == pytest.approx(result["nll_minus_reference_minus_static"])
+    assert paired["n"] == 10 and paired["ci95"][0] <= paired["difference"] <= paired["ci95"][1]
+    # Without per-image sums the outputs are the unpaired ones only.
+    del ceiling["static_per_image"]
+    plain = compare_arm(
+        ceiling, reference, json.loads(arm_path.read_text()), coco1000_rows(arm_path)
+    )
+    assert "nll_minus_reference_minus_static_paired" not in plain
+    assert plain == {
+        k: v for k, v in result.items() if k != "nll_minus_reference_minus_static_paired"
+    }
+    # A ceiling whose token counts differ from the reference's cannot be paired.
+    ceiling["static_per_image"] = static
+    ceiling["per_image"] = [{**image, "tokens": 11} for image in images]
+    with pytest.raises(ValueError, match="count caption tokens differently"):
+        compare_arm(ceiling, reference, json.loads(arm_path.read_text()), coco1000_rows(arm_path))

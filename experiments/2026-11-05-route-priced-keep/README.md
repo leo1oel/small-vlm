@@ -170,7 +170,7 @@ The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#re
 - **Anchors, at no training cost.**
     1. Each arm's step-1 loss in its smoke must equal P's step-1 loss, 6.859247207641602 (SMA-61 `train-x-route-priced-step1.json`, itself equal to X-dist's), to within 1e-4 relative: the penalty is 0 until step 680, so the step-1 forward is P's in every arm.
     1. Every arm's smoke logs `route_penalty_weight` 0, `route_keep` 1 at all 28 layers and `route_gate` about 0.9526, and its composed config shows its `penalty_weight` and 28 `penalty_layer_weights`.
-    1. The X-dist ceiling probe is SMA-61's (`results/probe/x-dist-s42.json.gz`, which reproduced SMA-58's tier-A NLL 4.565601192 against 4.565601193); it is reused, not rerun.
+    1. The X-dist ceiling probe is SMA-61's full 1,000-image static probe from its PR #96 closeout (`results/probe/x-dist-static-pr96.json.gz`, written with `--static-curve` by the probe now on `main` from https://github.com/leo1oel/small-vlm/pull/96, with `static_per_image` for all 1,000 by 28 scores, and passing the original X-dist anchor that `results/probe/x-dist-s42.json.gz` set at SMA-58's tier-A NLL 4.565601192 against 4.565601193); it is reused, not rerun.
     If an anchor fails, the runner stops, records the values in the Log and asks firstmate.
 
 ### Cost
@@ -228,14 +228,14 @@ for ARM in $ARMS; do
     devtools/submit.sh eval --dependency=afterok:$TRAIN devtools/image_router_probe.slurm
 done
 # Once tier A is done (CPU only): paired contrasts against X-dist and P, and the allocation readouts
-# against SMA-61's ceiling probe (reused, not rerun).
+# against SMA-61's static ceiling probe (reused, not rerun), which also gives the paired Δ − S(k) interval.
 SMA58=experiments/2026-10-24-route-selfdistill/results
 SMA61=<checkout of SMA-61's branch>/experiments/2026-11-03-route-variants/results
 for ARM in $ARMS; do
   uv run --no-sync python devtools/eval_stats.py compare $SMA58/x-dist-s42 $ROOT/eval/$ARM-s42 --output $ROOT/eval/$ARM-s42-vs-x-dist.json
   uv run --no-sync python devtools/eval_stats.py compare $SMA61/x-route-priced-s42 $ROOT/eval/$ARM-s42 --output $ROOT/eval/$ARM-s42-vs-p.json
 done
-uv run --no-sync python devtools/image_router_probe.py compare --ceiling $SMA61/probe/x-dist-s42.json.gz \
+uv run --no-sync python devtools/image_router_probe.py compare --ceiling $SMA61/probe/x-dist-static-pr96.json.gz \
   --reference $SMA58/x-dist-s42/coco1000.json.gz \
   --arm P=$SMA61/x-route-priced-s42/coco1000.json.gz --arm Q=$SMA61/x-route-anneal-s42/coco1000.json.gz \
   --arm P3=$ROOT/eval/x-route-priced-l009-s42/coco1000.json --arm P5=$ROOT/eval/x-route-priced-l015-s42/coco1000.json \
@@ -277,15 +277,16 @@ A higher λ is expected to lower the training keep, but layers 1-3, whose effect
 | **Primary: ρ** (Spearman) between an arm's per-layer inference keep and X-dist's per-layer skip cost | `image_router_probe.py compare` |
 | **Primary: costly layers kept**: of the 13 layers whose X-dist skip cost exceeds 0.01 nats, how many the arm keeps (keep above 0.5) | `image_router_probe.py compare` |
 | Δ against P (what the stronger price costs), with its paired CI | `eval_stats.py compare` against P |
-| The static ceiling S(k) at the arm's keep and Δ − S(k), point estimates only (see below) | `image_router_probe.py compare` |
+| The static ceiling S(k) at the arm's keep, and Δ − S(k) with its paired image-level 95% CI (see below) | `image_router_probe.py compare`: `static_ceiling_at_keep`, `nll_minus_reference_minus_static_paired` |
 | Per-layer inference keep and training keep, and their gap | `coco1000.json`, trainer log |
 | Each arm's own per-layer skip cost and skip-all cost | `image_router_probe.py probe`, 200 images |
 | Milestone curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection) | tier A `--milestone` |
 | Shuffled and blank gaps | tier A, final checkpoint; secondary |
 | Grad norm, step time, peak memory, training GPU-h | trainer log |
 
-The learned-versus-static comparison (whether a learned router beats X-dist's own cheapest-layer subset at the same keep, Δ − S(k) with a paired interval) needs per-image static-curve scores, which SMA-61's probe export omits.
-That export is being fixed in a separate PR; this experiment does not duplicate the fix, reports Δ − S(k) as a point estimate only, and makes no claim about it until that fix lands and the comparison can be rerun from the committed per-arm scores.
+The learned-versus-static comparison asks whether a learned router beats X-dist's own cheapest-layer subset at the same keep.
+It uses the per-image static-curve scores that the probe on `main` exports since https://github.com/leo1oel/small-vlm/pull/96: `compare` pairs each image's static excess at the arm's mean keep (interpolated linearly, as S(k) is) with X-dist's NLL, so `nll_minus_reference_minus_static_paired` is the arm's NLL minus X-dist's with its cheapest layers skipped at that keep, with a paired image bootstrap.
+Δ − S(k) counts under the same rule as the COCO contrasts below, and it compares the arm with this measured static subset, not with every possible fixed subset.
 
 ### Decision rule
 
@@ -305,7 +306,7 @@ Among arms that pass, the one with the lowest k is the recipe; two arms whose k 
 
 | Outcome | What it changes next |
 | --- | --- |
-| An arm passes | P's price list at that strength is Arm R's recipe at 0.6B (image prefill at most 1.5 passes, image KV at most half of X-dist's); whether to scale it (routed X-dist at 1.7B, a kernel that gathers kept rows) is a captain decision, and whether a fixed layer subset would do as well waits for the learned-versus-static comparison above. |
+| An arm passes | P's price list at that strength is Arm R's recipe at 0.6B (image prefill at most 1.5 passes, image KV at most half of X-dist's); whether to scale it (routed X-dist at 1.7B, a kernel that gathers kept rows) is a captain decision, and whether a fixed layer subset would do as well is read from the paired Δ − S(k) interval above. |
 | Arms reach k ≤ 0.5 only by failing quality or CAPEval, and an arm with 0.5 < k ≤ 0.6 passes quality and CAPEval | The keep-quality frontier of this router crosses the gate between those arms; the result reports that frontier, and whether 0.5 is the right gate or a recipe between the two strengths is worth a run is a captain decision. |
 | No arm reaches k ≤ 0.5 | The router's keep responds less to price than SMA-61's ramp suggests (the robust layers and the priced layers hold); report the per-layer keeps, and stop raising the price of this recipe. |
 | Every arm with k ≤ 0.5 fails quality or CAPEval and no arm passes quality below k = 0.6 | P's quality depends on keeping layers that a keep of 0.5 cannot afford at 0.6B; the next step is a different allocation (for example prices from X-dist's own skip costs) or parking the compute gate, a captain decision. |
@@ -326,3 +327,5 @@ Filled at the results stage.
     Hydra composes all four configs; each differs from `exp-campaign-x-route-priced` only in `model.image_depth_router.penalty_weight` (and, for P5h, `penalty_layer_weights`) and `trainer.run_name`, with 28 layer weights each.
     `campaign.py submit <arm> --size 0.6b --seed 42 --no-eval --dry-run` resolves each new arm to `train_campaign.slurm` on a 4-GPU slice.
     The GPU smoke and the pytest load-time validation were not run: Tillicum's H200 queue gave a 4-CPU debug job an earliest start of 2026-11-08 and a MIG debug slice could not be allocated, and torch and pytest may not run on the login node; per the owner's instruction for a full queue, seed's smoke is the first GPU run of every arm.
+- 2026-11-06: merged `main` into this branch to clear the conflicts with https://github.com/leo1oel/small-vlm/pull/96 and https://github.com/leo1oel/small-vlm/pull/98, taking `main`'s `devtools/image_router_probe.py` and `tests/test_image_router_probe.py` over SMA-61's copies; configs, launcher arms and the experiment design are unchanged.
+    The readout now reads Δ − S(k) with its paired interval from SMA-61's 1,000-image static ceiling probe `x-dist-static-pr96.json.gz`, which the probe on `main` makes possible.

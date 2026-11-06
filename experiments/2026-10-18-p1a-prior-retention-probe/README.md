@@ -156,18 +156,18 @@ Absolute numbers are not comparable with the bf16 draft (an ImageNet-1K trained 
 
 ### Baseline and final checkpoint
 
-The two step-0 models use the same Stage-1 source. N-dist L* and X-dist T* baseline accuracies differ by at most **0.14 percentage points** over the 29 depths; their per-image hits are not identical. For example, L14/T14 are 37.66%/37.74%, and L28/T28 are 87.90%/87.94%. These differences are already present before caption training; each trained arm is compared only with its own approved step-0 baseline. X-dist's untrained language-model reader is a different curve: L00/L14/L28 = 84.90%/72.50%/51.48%.
+The two step-0 models use the same Stage-1 source. N-dist L\* and X-dist T\* baseline accuracies differ by at most **0.14 percentage points** over the 29 depths; their per-image hits are not identical. For example, L14/T14 are 37.66%/37.74%, and L28/T28 are 87.90%/87.94%. These differences are already present before caption training; each trained arm is compared only with its own approved step-0 baseline. X-dist's untrained language-model reader is a different curve: L00/L14/L28 = 84.90%/72.50%/51.48%.
 
 Final checkpoint values below are accuracy %, followed by the **paired final minus step-0 difference in percentage points [95% CI]**. Seeds remain separate.
 
 | Representation | Step 0 accuracy | Seed 42: final accuracy; difference [CI] | Seed 43: final accuracy; difference [CI] |
-| --- | ---: | --- | --- |
-| n-dist L14 | 37.66 | 36.06; -1.60 [-2.44, -0.74] | 35.72; -1.94 [-2.80, -1.10] |
-| n-dist L28 | 87.90 | 38.38; -49.52 [-50.86, -48.14] | 39.74; -48.16 [-49.56, -46.76] |
-| x-dist T14 | 37.74 | 35.80; -1.94 [-2.74, -1.16] | 35.96; -1.78 [-2.62, -0.96] |
-| x-dist T28 | 87.94 | 75.06; -12.88 [-13.88, -11.92] | 75.18; -12.76 [-13.70, -11.78] |
-| x-dist tower | 85.66 | 72.02; -13.64 [-14.68, -12.60] | 72.30; -13.36 [-14.40, -12.34] |
-| x-dist L28 | 51.48 | 59.14; +7.66 [+6.14, +9.20] | 60.90; +9.42 [+7.90, +10.88] |
+| -------------- | --------------: | ---------------------------------------- | ---------------------------------------- |
+| n-dist L14     |           37.66 | 36.06; -1.60 [-2.44, -0.74]              | 35.72; -1.94 [-2.80, -1.10]              |
+| n-dist L28     |           87.90 | 38.38; -49.52 [-50.86, -48.14]           | 39.74; -48.16 [-49.56, -46.76]           |
+| x-dist T14     |           37.74 | 35.80; -1.94 [-2.74, -1.16]              | 35.96; -1.78 [-2.62, -0.96]              |
+| x-dist T28     |           87.94 | 75.06; -12.88 [-13.88, -11.92]           | 75.18; -12.76 [-13.70, -11.78]           |
+| x-dist tower   |           85.66 | 72.02; -13.64 [-14.68, -12.60]           | 72.30; -13.36 [-14.40, -12.34]           |
+| x-dist L28     |           51.48 | 59.14; +7.66 [+6.14, +9.20]              | 60.90; +9.42 [+7.90, +10.88]             |
 
 N-dist's last layer already falls to 35.36%/37.56% at step 1,000, a −52.54 pp [−53.96, −51.18] / −50.34 pp [−51.80, −49.00] change. At the middle depth L14 the final losses are much smaller (−1.60/−1.94 pp), but both intervals still exclude zero; “middle layers stay” is therefore not satisfied literally. The external LM's final L28 improvement is distinct from retention in its tower and must not be substituted for T28 or `tower`.
 
@@ -183,13 +183,13 @@ The second figure fixes early/middle/last depth at 00/14/28; it does not select 
 
 Using the exact spec rule, each cell below counts **drop in both seeds / stays in both / seed-discordant** out of 29 layers. “Stays” follows the spec's operational rule (CI includes zero or lies above); it is not an equivalence test. `tower` is separate from these 29 T layers and drops at all five milestones.
 
-| Step | N-dist L00–L28 | X-dist T00–T28 |
-| --- | --- | --- |
-| 1,000 | 28 / 1 / 0 | 16 / 10 / 3 |
-| 2,500 | 24 / 3 / 2 | 18 / 7 / 4 |
-| 5,000 | 16 / 10 / 3 | 21 / 6 / 2 |
-| 10,000 | 18 / 10 / 1 | 20 / 7 / 2 |
-| 22,667 | 16 / 13 / 0 | 20 / 7 / 2 |
+| Step   | N-dist L00–L28 | X-dist T00–T28 |
+| ------ | -------------- | -------------- |
+| 1,000  | 28 / 1 / 0     | 16 / 10 / 3    |
+| 2,500  | 24 / 3 / 2     | 18 / 7 / 4     |
+| 5,000  | 16 / 10 / 3    | 21 / 6 / 2     |
+| 10,000 | 18 / 10 / 1    | 20 / 7 / 2     |
+| 22,667 | 16 / 13 / 0    | 20 / 7 / 2     |
 
 ### Interpretation and decision
 

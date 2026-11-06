@@ -85,4 +85,3 @@ Each entry of `dataset.stream_sources` names a repository, the commit it is pinn
 - **Multi-page images**: `max_frames` reads up to that many images per row: the frames of a multi-frame image (a document TIFF) or the items of a list-of-images column (the pages of a Docmatix document).
 
 `devtools/benchmark_stage1_stream.slurm` measures one rank of the stream on a CPU-only job: every source alone, then the mixture with a resume.
-
