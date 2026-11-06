@@ -31,10 +31,10 @@ jobs:
   - {"id": "269e66f426693cb0", "arm": "n-reader", "kind": "eval", "state": "COMPLETED"}
   - {"id": "deb36f4db1a54e79", "arm": "n-reader-sep", "kind": "train", "state": "COMPLETED"}
   - {"id": "e677fba279057a25", "arm": "n-reader-text-kv", "kind": "train", "state": "COMPLETED"}
-  - {"id": "616f4ff0a23eb9ae", "arm": "n-reader-avr", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
-  - {"id": "f20072fe8918cb94", "arm": "n-reader-gains", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
-  - {"id": "7a2218135ba19c34", "arm": "n-reader-kv-copy", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
-  - {"id": "69f4547aeb946473", "arm": "n-reader", "kind": "train", "state": "RUNNING", "attempt": "warmup-r03"}
+  - {"id": "616f4ff0a23eb9ae", "arm": "n-reader-avr", "kind": "train", "state": "COMPLETED", "attempt": "warmup-r03", "final_step": 22667}
+  - {"id": "f20072fe8918cb94", "arm": "n-reader-gains", "kind": "train", "state": "COMPLETED", "attempt": "warmup-r03", "final_step": 22667}
+  - {"id": "7a2218135ba19c34", "arm": "n-reader-kv-copy", "kind": "train", "state": "COMPLETED", "attempt": "warmup-r03", "final_step": 22667}
+  - {"id": "69f4547aeb946473", "arm": "n-reader", "kind": "train", "state": "COMPLETED", "attempt": "warmup-r03", "final_step": 22667}
   - {"id": "8557ceaf1886e137", "arm": "n-reader-sep", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
   - {"id": "8b0e4e2fd6ab6098", "arm": "n-reader-text-kv", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
   - {"id": "f74680a64e114b7d", "arm": "n-reader-sep", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
@@ -68,18 +68,77 @@ jobs:
   - {"id": "ec4b77c3c0c231c5", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 22667, "state": "COMPLETED", "attempt": "centroid-a04"}
   - {"id": "e385b67e7f9e457f", "arm": "n-reader-text-kv", "kind": "eval", "part": "centroid", "step": 22667, "state": "COMPLETED", "attempt": "centroid-a04"}
 
+  - {"id": "9ec715d45349035e", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "bcde2d106f73fa70", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "41c1c608e431b5d5", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "75e848df442f11bb", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "dba5d7fac36a255f", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "3ededdce525aa6fc", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "6244d414d8f9c2b9", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "a50c080ced3b046c", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "77f5d939785db65f", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "216f44734eac32f6", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "dd33f0e26bc19dee", "arm": "n-reader", "kind": "eval", "part": "geometry", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "a575b36f78c21c45", "arm": "n-reader", "kind": "eval", "part": "geometry", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "a6f216268cbd2f49", "arm": "n-reader", "kind": "eval", "part": "geometry", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "bcc00d54c5ff1cd4", "arm": "n-reader", "kind": "eval", "part": "geometry", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "8c6370995f481a42", "arm": "n-reader", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "681226182a07b43f", "arm": "n-reader", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "85c8d101bbe6cac6", "arm": "n-reader", "kind": "eval", "part": "nongeo-scores", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "14f1d23046f08470", "arm": "n-reader", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "9841d494122a11e2", "arm": "n-reader", "kind": "eval", "part": "nongeo-milestone", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "1dc834eca1666fca", "arm": "n-reader", "kind": "eval", "part": "nongeo-milestone", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "6844f1099e2873c4", "arm": "n-reader", "kind": "eval", "part": "nongeo-milestone", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "691be365e8341a7d", "arm": "n-reader", "kind": "eval", "part": "nongeo-milestone", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "7d61352cd8599fed", "arm": "n-reader-avr", "kind": "eval", "part": "geometry", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "d208d114ed8f5797", "arm": "n-reader-avr", "kind": "eval", "part": "geometry", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "07ce36d7670090a5", "arm": "n-reader-avr", "kind": "eval", "part": "geometry", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "990f85334121323d", "arm": "n-reader-avr", "kind": "eval", "part": "geometry", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "c9954c82713be9d0", "arm": "n-reader-avr", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "9184b092ac469acc", "arm": "n-reader-avr", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "28557e03b7a2cf9e", "arm": "n-reader-avr", "kind": "eval", "part": "nongeo-scores", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "ff69a305815e23a9", "arm": "n-reader-avr", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "8a867a441c239048", "arm": "n-reader-avr", "kind": "eval", "part": "nongeo-milestone", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "b78ad2133f9cc30c", "arm": "n-reader-avr", "kind": "eval", "part": "nongeo-milestone", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "bac01ed0d1e16b78", "arm": "n-reader-avr", "kind": "eval", "part": "nongeo-milestone", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "8be9b37f93574883", "arm": "n-reader-avr", "kind": "eval", "part": "nongeo-milestone", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "0ebf89aaadcb5fb6", "arm": "n-reader-gains", "kind": "eval", "part": "geometry", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "8a7f1cc14dd24bb6", "arm": "n-reader-gains", "kind": "eval", "part": "geometry", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "00565b91a96a4fc0", "arm": "n-reader-gains", "kind": "eval", "part": "geometry", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "42fe4dca768e4d19", "arm": "n-reader-gains", "kind": "eval", "part": "geometry", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "6c560ddda43b74be", "arm": "n-reader-gains", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "603d04f46576de25", "arm": "n-reader-gains", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "40d1d50d55249096", "arm": "n-reader-gains", "kind": "eval", "part": "nongeo-scores", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "0e82c170d63c7d4c", "arm": "n-reader-gains", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "3a8d80034aac71e9", "arm": "n-reader-gains", "kind": "eval", "part": "nongeo-milestone", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "53e2435a2bdeee60", "arm": "n-reader-gains", "kind": "eval", "part": "nongeo-milestone", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "0aa710521acff70b", "arm": "n-reader-gains", "kind": "eval", "part": "nongeo-milestone", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "c56f5c252ad618d8", "arm": "n-reader-gains", "kind": "eval", "part": "nongeo-milestone", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "29e7bdbc35d2e200", "arm": "n-reader-kv-copy", "kind": "eval", "part": "geometry", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "2d470023c4053d96", "arm": "n-reader-kv-copy", "kind": "eval", "part": "geometry", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "622a07b891a268e3", "arm": "n-reader-kv-copy", "kind": "eval", "part": "geometry", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "bdd5f6a38e4b9ecb", "arm": "n-reader-kv-copy", "kind": "eval", "part": "geometry", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "c55d165b21f622d6", "arm": "n-reader-kv-copy", "kind": "eval", "part": "geometry", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "fd49369469390a40", "arm": "n-reader-kv-copy", "kind": "return", "part": "return", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "0167fc21d99744a6", "arm": "n-reader-kv-copy", "kind": "eval", "part": "nongeo-scores", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "79312a6302127e60", "arm": "n-reader-kv-copy", "kind": "eval", "part": "captions", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "e5c516ec59e104ed", "arm": "n-reader-kv-copy", "kind": "eval", "part": "nongeo-milestone", "step": 1000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "04065fdacbd85736", "arm": "n-reader-kv-copy", "kind": "eval", "part": "nongeo-milestone", "step": 2500, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "e0e41ee242a54c56", "arm": "n-reader-kv-copy", "kind": "eval", "part": "nongeo-milestone", "step": 5000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "dba2b70734d39cdd", "arm": "n-reader-kv-copy", "kind": "eval", "part": "nongeo-milestone", "step": 10000, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+
 #  - {id: 123456, arm: baseline, kind: train}
-result: "Completed-arm results and checkpoint returns verified; four prescribed reruns continue and core geometry remains held."
+result: "All six arms finished training; PR96 geometry and the four reruns' first-time evaluations/checkpoint returns are submitted."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "SEP and TKV improve NLL over N-dist by 0.05219 and 0.04784, respectively, with significant shuffled-gap increases; these are secondary-lever readouts while four reruns continue."
-  meaning: "SEP and TKV are secondary-lever readouts under the fixed rule. Four retrainings and compatible geometry remain outstanding, so no final family selection or full-closeout claim."
-  needs_decision: "Approve a compatible core CKA/FOSCTTM capture for source-separated SEP/TKV; the approved ReaderCapture rejects those configurations. All independent completed-arm components are verified. Four fresh formal arms continue; no capture guard bypass or substitute measurement."
-  progress: "SEP/TKV likelihood, captions, three-pass CAPEval, all ten centroids, four-checkpoint COCO/ReCap curves and all ten checkpoint returns verified. Core geometry remains held; four fresh formal arms continue."
-  eta: "Four formal runs remain active; core geometry requires a captain decision."
+  answer: "SEP/TKV accepted NLL gains remain 0.05219/0.04784 versus N-dist. The other four arms completed 22,667 steps with finite public metrics and passed the approved post-warmup gradient gate; their held-out results are pending."
+  meaning: "Training is technically complete. Family selection and scientific acceptance await the full six-arm held-out and geometry comparison; accepted results remain unchanged."
+  needs_decision: ""
+  progress: "All six formal arms have finished. Submitted 30 PR96 geometry tasks, 24 first-time nongeometry evaluation tasks and four CPU checkpoint returns; first-time three-pass judges follow each caption gate."
+  eta: "Awaiting native evaluation completion and its validation; no training rerun or new scientific decision is pending."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -94,7 +153,7 @@ tldr:
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {"n-reader-sep": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/rqpj9gim", "n-reader-text-kv": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/4utb2tp8"}
+  runs: {"n-reader-sep": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/rqpj9gim", "n-reader-text-kv": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/4utb2tp8", "n-reader": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/qcauc0jv", "n-reader-avr": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/n87q1blf", "n-reader-gains": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2l0mkaag", "n-reader-kv-copy": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/n8vv9dtl"}
   report:
 ---
 
@@ -366,7 +425,7 @@ The reader carried forward is the candidate with the lowest NLL; when the next c
 
 ## Results
 
-SEP and TKV lower final COCO NLL by counting amounts and increase the shuffled image-use gap. Both satisfy the secondary-lever rule; four other arms are still training, so there is no across-family selection.
+SEP and TKV lower final COCO NLL by counting amounts and increase the shuffled image-use gap. Both satisfy the secondary-lever rule; the other four arms have now completed training and await their held-out evaluations, so there is no across-family selection.
 
 | Completed arm | COCO NLL | Contrast vs N-dist (paired 95% CI) | CAPEval C (%) | CAPEval P (%) |
 | --- | ---: | --- | ---: | ---: |
@@ -377,7 +436,7 @@ All comparisons use the final step 22,667, original seed 42 and the same Merlin 
 
 For each completed arm, all five prescribed checkpoints are delivered without optimizer state; the raw `checkpoints.json` records under [results](results/) are directly usable by `checkpoint_return.py fetch`. The immutable record hashes, full local SHA/cache evidence and Azure readback-bound verification are in the [closeout receipt](setup/evidence/independent-closeout-20261106/closeout.json). Original checkpoints/outputs remain until captain confirmation.
 
-SEP and TKV are secondary-lever readouts under the fixed rule. Four retrainings and compatible geometry remain outstanding, so no final family selection or full-closeout claim.
+SEP and TKV are secondary-lever readouts under the fixed rule. All retrainings are complete; their held-out evaluations and PR96 geometry remain outstanding, so no final family selection or full-closeout claim.
 
 <!-- seed-verified-wandb-and-readout-20261106 -->
 
@@ -676,3 +735,26 @@ The ten independent prescribed nearest-centroid tasks (5000 training and 5000 va
 <!-- seed-independent-closeout-20261106 -->
 
 SEP/TKV likelihood, captions, three-pass CAPEval, all ten centroids, four-checkpoint COCO/ReCap curves and all ten checkpoint returns verified. Core geometry remains held; four fresh formal arms continue. The prior failed wrappers, stop receipts and core holds remain unchanged. No training/core-code change, new arm, extra seed, tolerance relaxation, or replay of completed scoring. [Full accepted component, transfer and delivery bindings](setup/evidence/independent-closeout-20261106/closeout.json).
+
+### 2026-11-06: approved PR96 closeout jobs submitted
+
+<!-- seed-eval-fixes-launched-20261106 -->
+
+All six formal arms have finished. Submitted 30 PR96 geometry tasks, 24 first-time nongeometry evaluation tasks and four CPU checkpoint returns; first-time three-pass judges follow each caption gate.
+
+[Owner authorization](https://github.com/leo1oel/small-vlm/pull/93#issuecomment-6678339706) applies evaluation merge `e43555874fc57e25b12b074a8ce7b6cbd74dfad7` to exactly the listed missing measurements. The spec scientific `commit:` and every retained checkpoint, seed, setting and tolerance are unchanged. The old accepted components remain valid; original failure evidence is retained. [Fresh frozen adapter](setup/merlin-eval-fixes-a01/README.md), [code identity and approval](setup/evidence/eval-fixes-20261106/approval.json), [actual native submissions](setup/evidence/eval-fixes-20261106/submissions.json).
+
+The first checkout exceeded its SSH transport deadline while Git continued writing files. It was reconciled by the final exact HEAD, clean worktree and complete bundle SHA; no checkout or scheduler submission was replayed. This was a preparation/observation issue, not an experiment failure. The original runtime/model/checkpoint staging helpers and full verification rules remain unchanged.
+
+| Completed rerun | Final training loss | GPU-hours (training) | Post-warmup gradient gate |
+| --- | ---: | ---: | --- |
+| `n-reader` | 1.34552479 | 26.22 | passed |
+| `n-reader-avr` | 1.33995283 | 26.98 | passed |
+| `n-reader-gains` | 1.36469638 | 17.61 | passed |
+| `n-reader-kv-copy` | 1.34617591 | 21.09 | passed |
+
+Each has 22,667 consecutive finite public metric rows, its step-1 anchor, the approved steps 681-880 gradient check, and all five checkpoint completion markers. [Full numeric audit and public-source SHA bindings](setup/evidence/eval-fixes-20261106/training-readouts.json). Training losses are not held-out evaluation results. Full public streams stay preserved on the runner and in the local collection.
+
+Geometry is measured at PR96; other first-time evaluations retain `bd1aefa` so their likelihood scores remain on the same scorer side as accepted SEP/TKV. Geometry-only tasks do not repeat accepted centroids. CPU judges use the already verified complete official CAPEval input adapter, avoiding the earlier missing-module/ground-truth defect. The generic unsubmitted f01 judge configs are held; [fresh complete-input judge package](setup/merlin-eval-fixes-judge-a01/README.md) follows the caption gates.
+
+All four rerun W&B uploads are verified `finished` at step 22,667 with the original source SHA, code identity, experiment group and arm names ([receipts](setup/evidence/eval-fixes-20261106/wandb/transfer.json)). AVR had complete server history through 22,667 but its summary remained at 17,183 after sync. The observer repaired only that summary field from the already present history and verified readback; it did not reupload history, rerun training or alter checkpoints/metrics. [History audit](setup/evidence/eval-fixes-20261106/wandb/avr-history-audit.json), [summary repair](setup/evidence/eval-fixes-20261106/wandb/n-reader-avr.json).

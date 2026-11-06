@@ -1,0 +1,510 @@
+{
+  "n-reader": {
+    "completion": {
+      "at": "2026-11-06T01:18:00.759006+00:00",
+      "child_exit_code": 0,
+      "elapsed_seconds": 24423.512624732917,
+      "error_class": null,
+      "exit_code": 0,
+      "failed_arms": [],
+      "head": "bd1aefa3609435708d065dc467f148833095b523",
+      "passed_arms": [
+        "n-reader"
+      ],
+      "phase": "completed",
+      "status": "passed"
+    },
+    "post_warmup_gate": {
+      "at": "2026-11-05T18:59:56.047812+00:00",
+      "grad_norm": 8.77182674407959,
+      "median": 2.5155797004699707,
+      "median_window": [
+        700,
+        880
+      ],
+      "offending_step": 689,
+      "status": "passed",
+      "step": 880,
+      "threshold": 25.155797004699707,
+      "window": [
+        681,
+        880
+      ]
+    },
+    "step1": {
+      "anchor": {
+        "loss": {
+          "actual": 11.716082572937012,
+          "reference": 11.713272094726562,
+          "relative_error": 0.00023993963324001714,
+          "tolerance": 0.001
+        }
+      },
+      "row": {
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 228.6889190673828,
+        "learning_rate": 0.0,
+        "loss": 11.716082572937012,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 29.09415102005005,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 166937963266048.0,
+        "train_runtime": 60.3647,
+        "train_tokens_per_second": 583.155
+      }
+    },
+    "public_rows": 22667,
+    "all_public_numeric_metrics_finite": true,
+    "final_loss": 1.345524787902832,
+    "grad_norm_max_after_warmup": 12.558409690856934,
+    "peak_memory_gib": 36.28938436508179,
+    "train_runtime_s": 23595.1584,
+    "training_gpu_hours": 26.21684266666667,
+    "step_time_s_mean": 1.0383302986222092,
+    "final_metric": {
+      "at": "2026-11-06T01:17:11.604946+00:00",
+      "loss": 1.345524787902832,
+      "grad_norm": 1.7070573568344116,
+      "learning_rate": 1.0208861311866714e-13,
+      "step_time_s": 1.1033940559718758,
+      "peak_memory_allocated_gib": 35.768065452575684,
+      "total_flos": 3.7322029924310057e+18,
+      "samples_seen_session": 1279113.0,
+      "samples_seen": 1279113.0,
+      "tflops_per_gpu": 39.64381526210053,
+      "epoch": 0.02573461792601709,
+      "num_input_tokens_seen": 783757445,
+      "train_runtime": 23595.1584,
+      "train_tokens_per_second": 33216.876,
+      "step": 22667
+    },
+    "checkpoints": 5,
+    "files": [
+      {
+        "arm": "n-reader",
+        "name": "completion.json",
+        "bytes": 313,
+        "sha256": "24322afc20a420577ebe8ad4b405519fdb02d8df6cba6639f2c2a4865f4beea9",
+        "packed_sha256": "ce23ded6b387bf5900cb9a3a9fa55bf3e0fc7c7c44822d74361e302929e688ce"
+      },
+      {
+        "arm": "n-reader",
+        "name": "start.json",
+        "bytes": 265,
+        "sha256": "2e53c1fd2dfcd17baedcd1dc0cc58ff8a45b300e560943179e42b15d8407207c",
+        "packed_sha256": "967714bc44afa5811bd2bd8f77fb313687c457e6151e9519d19a22c85ce3e6f5"
+      },
+      {
+        "arm": "n-reader",
+        "name": "checkpoint-inventory.json",
+        "bytes": 1496,
+        "sha256": "5d9d1b2bf83a78221adaad6f3cf4a0fefce60a539ad291d3496c20232fa4988a",
+        "packed_sha256": "8d6ee2e60ab4f5e3cbf9656b7d5d2f37163b58872079b4690076aff9be0b561b"
+      },
+      {
+        "arm": "n-reader",
+        "name": "train-n-reader-metrics.jsonl",
+        "bytes": 11547881,
+        "sha256": "d87c8ebeea25c32fe4b45becbd8c9ce2210b1716e57387d198ab238326f2ef35",
+        "packed_sha256": "33524debed4c42705b109a474f87ee17543baf63720fb61ceac96d6e484e27e2"
+      },
+      {
+        "arm": "n-reader",
+        "name": "train-n-reader-post-warmup-gate.json",
+        "bytes": 288,
+        "sha256": "1c34acd3751a074175197bcde7a51c860ab1592e70c9cb323ee130096a8ce9e1",
+        "packed_sha256": "38b677b12f4a4d0ce838de374a36b002bca0e2fb8d45afbb09ca1fbe4984c985"
+      },
+      {
+        "arm": "n-reader",
+        "name": "train-n-reader-step1.json",
+        "bytes": 606,
+        "sha256": "004a6fbb3956c4e6673dee5a5dd7365fa40e67f240823099a513ea21390655a8",
+        "packed_sha256": "ce5497997e5ffe5aa7cd5daa7340b224eeac800a7653b1e43b91e967441b78d9"
+      }
+    ]
+  },
+  "n-reader-avr": {
+    "completion": {
+      "at": "2026-11-06T01:29:12.369248+00:00",
+      "child_exit_code": 0,
+      "elapsed_seconds": 25147.15213601291,
+      "error_class": null,
+      "exit_code": 0,
+      "failed_arms": [],
+      "head": "bd1aefa3609435708d065dc467f148833095b523",
+      "passed_arms": [
+        "n-reader-avr"
+      ],
+      "phase": "completed",
+      "status": "passed"
+    },
+    "post_warmup_gate": {
+      "at": "2026-11-05T19:00:01.061354+00:00",
+      "grad_norm": 13.816019058227539,
+      "median": 2.506862163543701,
+      "median_window": [
+        700,
+        880
+      ],
+      "offending_step": 689,
+      "status": "passed",
+      "step": 880,
+      "threshold": 25.06862163543701,
+      "window": [
+        681,
+        880
+      ]
+    },
+    "step1": {
+      "anchor": {
+        "loss": {
+          "actual": 11.716082572937012,
+          "reference": 11.713272094726562,
+          "relative_error": 0.00023993963324001714,
+          "tolerance": 0.001
+        }
+      },
+      "row": {
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 228.67430114746094,
+        "learning_rate": 0.0,
+        "loss": 11.716082572937012,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 29.907320499420166,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 167051343691776.0,
+        "train_runtime": 65.7029,
+        "train_tokens_per_second": 535.775
+      }
+    },
+    "public_rows": 22667,
+    "all_public_numeric_metrics_finite": true,
+    "final_loss": 1.339952826499939,
+    "grad_norm_max_after_warmup": 34.221290588378906,
+    "peak_memory_gib": 37.132060527801514,
+    "train_runtime_s": 24281.2699,
+    "training_gpu_hours": 26.97918877777778,
+    "step_time_s_mean": 1.0683652991007397,
+    "final_metric": {
+      "at": "2026-11-06T01:28:17.556977+00:00",
+      "loss": 1.339952826499939,
+      "grad_norm": 1.7583339214324951,
+      "learning_rate": 1.0208861311866714e-13,
+      "step_time_s": 1.1200578957796097,
+      "peak_memory_allocated_gib": 36.60532093048096,
+      "total_flos": 3.7347377288272937e+18,
+      "samples_seen_session": 1279113.0,
+      "samples_seen": 1279113.0,
+      "tflops_per_gpu": 38.55547425717044,
+      "epoch": 0.02573461792601709,
+      "num_input_tokens_seen": 783757445,
+      "train_runtime": 24281.2699,
+      "train_tokens_per_second": 32278.272,
+      "step": 22667
+    },
+    "checkpoints": 5,
+    "files": [
+      {
+        "arm": "n-reader-avr",
+        "name": "completion.json",
+        "bytes": 316,
+        "sha256": "eb03dc74cf1e5dffda15f24e8c73e9cb88b2aafc9768c42946d8fc17ba0ca5c5",
+        "packed_sha256": "4818468df24f8886c0375f6c77b09255869c4e939f97036d2ce01fb89bb9487a"
+      },
+      {
+        "arm": "n-reader-avr",
+        "name": "start.json",
+        "bytes": 265,
+        "sha256": "90cd5412b705d7050ac6166c27238e65d8e8ef96072e97046b13d942d1c48ccd",
+        "packed_sha256": "6230489ae9d48f562c52435362ba2416295ebe6926348c0a3cf05e70b39e7b29"
+      },
+      {
+        "arm": "n-reader-avr",
+        "name": "checkpoint-inventory.json",
+        "bytes": 1516,
+        "sha256": "7dd9e3081b59f1867d50954005645fb72d4b5b3170a2f8760c95e1530e179051",
+        "packed_sha256": "4d7c862453f92e75fcd657aedde4f9d8f0f40e8024870caba7687c48765c57d6"
+      },
+      {
+        "arm": "n-reader-avr",
+        "name": "train-n-reader-avr-metrics.jsonl",
+        "bytes": 11547895,
+        "sha256": "375c868fdbfbb770474ad995d30d8eb1572e0eb8fa65ff37172808ec60caf5e1",
+        "packed_sha256": "303a1e381bccda348b186ee7f5dfe9a0fa18698b8584ec40c6592675733b277c"
+      },
+      {
+        "arm": "n-reader-avr",
+        "name": "train-n-reader-avr-post-warmup-gate.json",
+        "bytes": 288,
+        "sha256": "5a744652dc29cc76944d5fb7cea8e6f41c6935740ee79f9c3bd74c3e834bf978",
+        "packed_sha256": "f77f3c53f8bf69209aa163ed46913847a015ca81d0b5db42a7b9a644376c2ac8"
+      },
+      {
+        "arm": "n-reader-avr",
+        "name": "train-n-reader-avr-step1.json",
+        "bytes": 608,
+        "sha256": "ab8315dd47f9abb882a83e922b4dfa8a43f07857d8e9ec5cf7c3f2f13ae771c5",
+        "packed_sha256": "cfa974cd073466e7667170f150208d34f6fa6f63e45bb8835f0d02998dd2ad20"
+      }
+    ]
+  },
+  "n-reader-gains": {
+    "completion": {
+      "at": "2026-11-05T23:08:43.189154+00:00",
+      "child_exit_code": 0,
+      "elapsed_seconds": 16698.060817799997,
+      "error_class": null,
+      "exit_code": 0,
+      "failed_arms": [],
+      "head": "bd1aefa3609435708d065dc467f148833095b523",
+      "passed_arms": [
+        "n-reader-gains"
+      ],
+      "phase": "completed",
+      "status": "passed"
+    },
+    "post_warmup_gate": {
+      "at": "2026-11-05T18:55:01.088148+00:00",
+      "grad_norm": 3.2159645557403564,
+      "median": 2.3788089752197266,
+      "median_window": [
+        700,
+        880
+      ],
+      "offending_step": 689,
+      "status": "passed",
+      "step": 880,
+      "threshold": 23.788089752197266,
+      "window": [
+        681,
+        880
+      ]
+    },
+    "step1": {
+      "anchor": {
+        "loss": {
+          "actual": 11.717031478881836,
+          "reference": 11.713272094726562,
+          "relative_error": 0.0003209508090370368,
+          "tolerance": 0.001
+        }
+      },
+      "row": {
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 220.79998779296875,
+        "learning_rate": 0.0,
+        "loss": 11.717031478881836,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 27.44037628173828,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 152440049500160.0,
+        "train_runtime": 83.9549,
+        "train_tokens_per_second": 419.297
+      }
+    },
+    "public_rows": 22667,
+    "all_public_numeric_metrics_finite": true,
+    "final_loss": 1.3646963834762573,
+    "grad_norm_max_after_warmup": 3.2159645557403564,
+    "peak_memory_gib": 34.1695032119751,
+    "train_runtime_s": 15852.6655,
+    "training_gpu_hours": 17.61407277777778,
+    "step_time_s_mean": 0.6956988585282798,
+    "final_metric": {
+      "at": "2026-11-05T23:07:50.587250+00:00",
+      "loss": 1.3646963834762573,
+      "grad_norm": 1.7140471935272217,
+      "learning_rate": 1.0208861311866714e-13,
+      "step_time_s": 0.6777830361388624,
+      "peak_memory_allocated_gib": 33.654146671295166,
+      "total_flos": 3.408075503184118e+18,
+      "samples_seen_session": 1279113.0,
+      "samples_seen": 1279113.0,
+      "tflops_per_gpu": 54.0298306020038,
+      "epoch": 0.02573461792601709,
+      "num_input_tokens_seen": 783757445,
+      "train_runtime": 15852.6655,
+      "train_tokens_per_second": 49440.105,
+      "step": 22667
+    },
+    "checkpoints": 5,
+    "files": [
+      {
+        "arm": "n-reader-gains",
+        "name": "completion.json",
+        "bytes": 319,
+        "sha256": "0fe490aa1be4ea254b790c669fe6fec19c0066701f62194a403e439c2503e40a",
+        "packed_sha256": "cf4e8e38bacee0b0444d87522b0364bcf2031500602801ddb5ba0c00788551c5"
+      },
+      {
+        "arm": "n-reader-gains",
+        "name": "start.json",
+        "bytes": 265,
+        "sha256": "d2f483825a5398a72e899b88277145bb70db1c35e021fc93e7c31cc7828d0d0d",
+        "packed_sha256": "5ceb975cf4158e01faf76c13e913d6bc7f4951ecdfa1881573b6af74c55ede35"
+      },
+      {
+        "arm": "n-reader-gains",
+        "name": "checkpoint-inventory.json",
+        "bytes": 1526,
+        "sha256": "25b998ff2d7340fb1c4f744178cd5323f08ebb3851fa1e32e6c96d7a21820ea6",
+        "packed_sha256": "ed2fd4d1fcd7303bebdd4eb9edc4173cef9b92353269959419e031a1f9ae393a"
+      },
+      {
+        "arm": "n-reader-gains",
+        "name": "train-n-reader-gains-metrics.jsonl",
+        "bytes": 11545722,
+        "sha256": "bb57e7fbcbaaf1a4c8be08985b6f12300220ee3deb880b03183c35253139d2e5",
+        "packed_sha256": "ecf2942aa48dfdcea8019c8d0643f2becc474e2a4b01de581eb1910ee6ac3a6c"
+      },
+      {
+        "arm": "n-reader-gains",
+        "name": "train-n-reader-gains-post-warmup-gate.json",
+        "bytes": 290,
+        "sha256": "c66e22c28500e967e9e304c432c3224cb9ce171e961aec479a8dba2d88237021",
+        "packed_sha256": "3cfcd05c94ff81a2a6ee4f47ec6182f7a941523503bfd6355c1bf629be3aa7d6"
+      },
+      {
+        "arm": "n-reader-gains",
+        "name": "train-n-reader-gains-step1.json",
+        "bytes": 606,
+        "sha256": "acdb1c3e4baa171afd7359356c23d7c0ae7fb270ac9df7c808275eab7078b1c5",
+        "packed_sha256": "ae27c205c83d888489ce7241a5e54d3ee039e11b81023d5c1e92c4ba6b2e29e4"
+      }
+    ]
+  },
+  "n-reader-kv-copy": {
+    "completion": {
+      "at": "2026-11-06T00:00:55.506522+00:00",
+      "child_exit_code": 0,
+      "elapsed_seconds": 19848.075762775028,
+      "error_class": null,
+      "exit_code": 0,
+      "failed_arms": [],
+      "head": "bd1aefa3609435708d065dc467f148833095b523",
+      "passed_arms": [
+        "n-reader-kv-copy"
+      ],
+      "phase": "completed",
+      "status": "passed"
+    },
+    "post_warmup_gate": {
+      "at": "2026-11-05T18:57:03.800440+00:00",
+      "grad_norm": 17.95789337158203,
+      "median": 2.4573159217834473,
+      "median_window": [
+        700,
+        880
+      ],
+      "offending_step": 689,
+      "status": "passed",
+      "step": 880,
+      "threshold": 24.573159217834473,
+      "window": [
+        681,
+        880
+      ]
+    },
+    "step1": {
+      "anchor": {
+        "loss": {
+          "actual": 11.713272094726562,
+          "reference": 11.713272094726562,
+          "relative_error": 0.0,
+          "tolerance": 0.0001
+        }
+      },
+      "row": {
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 349.544189453125,
+        "learning_rate": 0.0,
+        "loss": 11.713272094726562,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 31.375380039215088,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 181443963650048.0,
+        "train_runtime": 87.8528,
+        "train_tokens_per_second": 400.693
+      }
+    },
+    "public_rows": 22667,
+    "all_public_numeric_metrics_finite": true,
+    "final_loss": 1.3461759090423584,
+    "grad_norm_max_after_warmup": 17.95789337158203,
+    "peak_memory_gib": 39.057292461395264,
+    "train_runtime_s": 18985.1905,
+    "training_gpu_hours": 21.09465611111111,
+    "step_time_s_mean": 0.8337306377955932,
+    "final_metric": {
+      "at": "2026-11-06T00:00:03.722250+00:00",
+      "loss": 1.3461759090423584,
+      "grad_norm": 1.7481831312179565,
+      "learning_rate": 1.0208861311866714e-13,
+      "step_time_s": 0.8068730258382857,
+      "peak_memory_allocated_gib": 38.52579402923584,
+      "total_flos": 4.0565110050421473e+18,
+      "samples_seen_session": 1279113.0,
+      "samples_seen": 1279113.0,
+      "tflops_per_gpu": 53.662711817620504,
+      "epoch": 0.02573461792601709,
+      "num_input_tokens_seen": 783757445,
+      "train_runtime": 18985.1905,
+      "train_tokens_per_second": 41282.569,
+      "step": 22667
+    },
+    "checkpoints": 5,
+    "files": [
+      {
+        "arm": "n-reader-kv-copy",
+        "name": "completion.json",
+        "bytes": 321,
+        "sha256": "868a6118104763e84a8b4c827acd87f379135da1de998a2eb0e22f346b579388",
+        "packed_sha256": "a4d7bd9d1dce148472421f0fd610f3a89b4634f018c7bd0909c56a4f4004b548"
+      },
+      {
+        "arm": "n-reader-kv-copy",
+        "name": "start.json",
+        "bytes": 265,
+        "sha256": "48a67aa67d28a20641b4f8a930377ff5557b1d75edffecd53c80947ed4a1cb5d",
+        "packed_sha256": "a56b09ecc526eac174688ee34f2957f39e721d9f0f7d714b2f2f15a71f537ef6"
+      },
+      {
+        "arm": "n-reader-kv-copy",
+        "name": "checkpoint-inventory.json",
+        "bytes": 1536,
+        "sha256": "efc56bba4961e5ebc07dcb3f8e0f99b195a2b769bebc3889c7acb93adfa99c77",
+        "packed_sha256": "c35e71e40857273d9083a682b45a9541ab7d36d462a4d1944977113a5e8d0a3e"
+      },
+      {
+        "arm": "n-reader-kv-copy",
+        "name": "train-n-reader-kv-copy-metrics.jsonl",
+        "bytes": 11546406,
+        "sha256": "0141dacf0a17f3f3cf8aa301e785515871c7fc4118cafc2763ebf3f699239253",
+        "packed_sha256": "082c3eddc3b62f1cceac2c019ab030d22c58e3f515c2a555e0ead677ecaafad2"
+      },
+      {
+        "arm": "n-reader-kv-copy",
+        "name": "train-n-reader-kv-copy-post-warmup-gate.json",
+        "bytes": 289,
+        "sha256": "859f17499df5299fb8910a33e25df823fea72a3efcbf454dc42730f24a5a1654",
+        "packed_sha256": "d1cb31eb3a9b9955523560d7d8da13b2926b6554a3d255dc7a88c0457942174d"
+      },
+      {
+        "arm": "n-reader-kv-copy",
+        "name": "train-n-reader-kv-copy-step1.json",
+        "bytes": 588,
+        "sha256": "c0dccf5e8b2449f4a9a6fc13e2b86925bad37aeb6cba1c407f6ce52f24f915d0",
+        "packed_sha256": "1cc35da12a1fde67a29cc337ff3a14e5e4e80381a84fad683b050fd37edcef43"
+      }
+    ]
+  }
+}

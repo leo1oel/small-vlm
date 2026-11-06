@@ -204,7 +204,10 @@
       "transport_bytes": 2522915,
       "transport_sha256": "81cbcb1c6aa41e526739d3293a223768905d3a419fdddcb23022f09e1cd33026",
       "name": "worker/train-n-reader-sep-metrics.jsonl",
-      "stored": "worker/train-n-reader-sep-metrics.jsonl.gz"
+      "stored": "worker/train-n-reader-sep-metrics.jsonl.xz",
+      "stored_encoding": "xz",
+      "stored_bytes": 1792560,
+      "stored_sha256": "4af1bddcfce446020e775b72b2fcd29c80dc8ad6b7021bbe3808a93ca9d0caca"
     },
     {
       "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-1000/checkpoint_complete.json",

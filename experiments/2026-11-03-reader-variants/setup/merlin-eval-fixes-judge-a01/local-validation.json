@@ -1,0 +1,10 @@
+{
+  "api_calls": 0,
+  "native_calls": 0,
+  "rejected_bad_bytes": true,
+  "rejected_bad_identity": true,
+  "rejected_missing_file": true,
+  "secret_reads": 0,
+  "status": "passed",
+  "valid_manifest": true
+}

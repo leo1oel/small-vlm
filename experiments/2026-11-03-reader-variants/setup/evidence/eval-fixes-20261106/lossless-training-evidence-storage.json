@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-06T08:10:55.099901+00:00",
+  "records": [
+    {
+      "arm": "n-reader-sep",
+      "raw_sha256": "374f7f8492047ae8cb01e1de40dcc024e4f86ad9c1fd5c5b9361db9cb5bd5b2c",
+      "raw_bytes": 11546019,
+      "old_transport_bytes": 2522915,
+      "new_stored_bytes": 1792560,
+      "new_stored_sha256": "4af1bddcfce446020e775b72b2fcd29c80dc8ad6b7021bbe3808a93ca9d0caca",
+      "full_byte_equality": true
+    },
+    {
+      "arm": "n-reader-text-kv",
+      "raw_sha256": "a62c73bfa3dc79fe41bfa50d63f1e1e2498d67ff73444dd54d0cfaa697f031d9",
+      "raw_bytes": 11547393,
+      "old_transport_bytes": 2527189,
+      "new_stored_bytes": 1791280,
+      "new_stored_sha256": "834d7072e53e42c73ca13847613b33aa97643ded4d8ac5f051e1ffc17511542e",
+      "full_byte_equality": true
+    }
+  ],
+  "originals_preserved": true,
+  "accepted_values_changed": false
+}
