@@ -10,7 +10,9 @@
         skip_all  every layer skipped at once;
         static_m  with --static-curve, the m layers of lowest mean skip_l skipped
                   together, m = 1..L: the per-layer allocation chosen from the skip
-                  costs, without training, at keep fraction (L - m) / L.
+                  costs, without training, at keep fraction (L - m) / L; each image's
+                  NLL sums for m = 1..L are written as static_per_image, aligned with
+                  per_image, so compare can pair Delta - S(k) image by image.
       Each is reported in nats per caption token above base, token-weighted over the
       images. A checkpoint without an image router (X-dist) gets a pass-through hard
       router whose gates are exactly 1, so its base is X-dist's own forward, and its
@@ -22,7 +24,11 @@
       reference's (paired image bootstrap), its mean inference keep with the image KV
       and prefill it implies, Spearman rho between its per-layer keep and the ceiling's
       skip cost, the costly layers (skip cost above 0.01 nats) it keeps (keep above
-      0.5), and the ceiling's static curve at its keep fraction.
+      0.5), and the ceiling's static curve at its keep fraction, S(k). A ceiling with
+      static_per_image also gives Delta - S(k) a paired image bootstrap: each image's
+      static excess at k (its curve, interpolated as S is) is added to the reference's
+      NLL, so the interval is the arm's NLL minus X-dist's with its cheapest layers
+      skipped at the arm's keep.
 
 The probe needs a GPU (devtools/image_router_probe.slurm); compare is numpy only.
 """
@@ -233,6 +239,10 @@ def run_probe(args: argparse.Namespace) -> None:
                 print(f"static {index + 1}/{len(samples)} {time.time() - start:.0f}s", flush=True)
         out["static_order"] = [layer + 1 for layer in order]
         out["static_curve"] = static_curve(images, static, order)
+        out["static_per_image"] = [
+            {"key": image["key"], "static": sums}
+            for image, sums in zip(images, static, strict=True)
+        ]
     out["per_image"] = images
     out["seconds"] = time.time() - start
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -275,6 +285,29 @@ def static_at(curve: Sequence[dict[str, Any]], keep: float) -> float:
     keeps = np.asarray([p[0] for p in points])
     deltas = np.asarray([p[1] for p in points])
     return float(np.interp(keep, keeps, deltas))
+
+
+def static_excess_at(
+    images: Sequence[dict[str, Any]],
+    static: Sequence[dict[str, Any]],
+    curve: Sequence[dict[str, Any]],
+    keep: float,
+) -> dict[str, tuple[float, int]]:
+    """Each image's static-curve excess NLL sum at ``keep`` and its token count, by key,
+    interpolated between the curve's points as ``static_at`` does, so the token-weighted
+    mean over the images is ``static_at(curve, keep)``."""
+    if len(static) != len(images):
+        raise ValueError("static_per_image does not align with per_image")
+    keeps = [1.0] + [float(point["keep"]) for point in curve]
+    order = np.argsort(keeps, kind="stable")
+    out = {}
+    for image, entry in zip(images, static, strict=True):
+        if entry["key"] != image["key"] or len(entry["static"]) != len(curve):
+            raise ValueError(f"static_per_image does not align with per_image at {image['key']}")
+        excess = [0.0] + [float(value) - float(image["base"]) for value in entry["static"]]
+        value = np.interp(keep, np.asarray(keeps)[order], np.asarray(excess)[order])
+        out[image["key"]] = (float(value), int(image["tokens"]))
+    return out
 
 
 def anchor(ceiling: dict[str, Any], reference: dict[str, np.ndarray]) -> dict[str, Any]:
@@ -340,6 +373,25 @@ def compare_arm(
         static = static_at(ceiling["static_curve"], mean_keep)
         out["static_ceiling_at_keep"] = static
         out["nll_minus_reference_minus_static"] = difference["difference"] - static
+        if "static_per_image" in ceiling:
+            excess = static_excess_at(
+                ceiling["per_image"], ceiling["static_per_image"], ceiling["static_curve"], mean_keep
+            )
+            keys = reference["keys"][ia]
+            missing = [str(key) for key in keys if key not in excess]
+            if missing:
+                raise ValueError(f"the ceiling probe lacks {len(missing)} images, e.g. {missing[0]}")
+            tokens = reference["caption_tokens"][ia]
+            probe_tokens = np.asarray([excess[key][1] for key in keys], dtype=np.float64)
+            if not np.array_equal(probe_tokens, tokens):
+                raise ValueError("the ceiling probe and the reference count caption tokens differently")
+            # The reference with its cheapest layers skipped at the arm's keep, image by image.
+            static_reference = reference["caption_nll"][ia, 0] + np.asarray(
+                [excess[key][0] for key in keys]
+            )
+            out["nll_minus_reference_minus_static_paired"] = paired_ratio_difference(
+                static_reference, tokens, rows["caption_nll"][ib, 0], rows["caption_tokens"][ib]
+            )
     return out
 
 
