@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-x-route-priced
+  - _self_
+
+# SMA-62 arm P3: SMA-61's priced router P with the whole penalty 3 times as strong
+# (lambda 0.09 instead of 0.03), so every layer's price, priced or not, is 3 times P's.
+# P kept 0.716 of its image rows at inference; this arm is one point of the sweep that
+# pushes that keep to 0.5 or below with P's per-layer prices unchanged in ratio.
+model:
+  image_depth_router:
+    penalty_weight: 0.09
+
+trainer:
+  run_name: campaign-x-route-priced-l009

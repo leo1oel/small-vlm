@@ -1,0 +1,47 @@
+defaults:
+  - exp-campaign-x-route-anneal
+  - _self_
+
+# SMA-61 arm P: arm Q with each layer's penalty priced by how much
+# skipping it costs. The weight of layer l is min(1, 0.01 / skip_l) where skip_l
+# (nats per caption token) is the cost of skipping every image row at layer l, and
+# 1 where skip_l is at most 0.01. skip_l is the router probe of the lambda = 0
+# reference run (Tillicum svlm-route-collapse-diag B-lambda0, x-route at lambda 0,
+# 3,000 steps, 100 COCO-1000 images): layers 1-3, 11, 12 and 20-28 cost more than
+# 0.01 nats to skip and are priced at 0.006-0.299 of the others.
+model:
+  image_depth_router:
+    penalty_layer_weights:
+      [
+        0.018,
+        0.012,
+        0.006,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.299,
+        0.082,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.208,
+        0.042,
+        0.07,
+        0.062,
+        0.085,
+        0.068,
+        0.029,
+        0.043,
+        0.018,
+      ]
+
+trainer:
+  run_name: campaign-x-route-priced
