@@ -741,6 +741,28 @@ def _arms() -> list[Arm]:
             ),
             design_call="1D RoPE under the bidirectional image mask is not implemented",
         ),
+        # SMA-63: S-own whose single pass reads through SMA-60's separate-source reader;
+        # the two-pass teacher stays S-own's (the reader is off in the second pass).
+        Arm(
+            "n-selfdistill-own-sep",
+            "exp-campaign-n-selfdistill-own-sep",
+            "SMA-63",
+            "1b",
+            "n-selfdistill-own whose single pass reads the image through R-SEP's reader",
+            CONDITIONAL,
+            ("0.6b",),
+            stage1="transplant",
+        ),
+        Arm(
+            "n-selfdistill-own-text-kv",
+            "exp-campaign-n-selfdistill-own-text-kv",
+            "SMA-63",
+            "1b",
+            "n-selfdistill-own whose single pass reads the image through R-TKV's reader",
+            CONDITIONAL,
+            ("0.6b",),
+            stage1="transplant",
+        ),
     ]
     return arms
 

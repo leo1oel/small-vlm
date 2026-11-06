@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-n-selfdistill-own-sep
+  - _self_
+
+# S-own stacked with SMA-60's R-TKV reader: the single pass's image read takes the image
+# rows' keys and values from the text K/V projections, while the image rows are still
+# built on their visual K/V. The teacher is S-own's, as in n-selfdistill-own-sep; step 0
+# equals that arm's (text does not see the image until the reader W_O moves).
+model:
+  source_routed_attention:
+    conditional_text_kv_image_read: true
+
+trainer:
+  run_name: campaign-n-selfdistill-own-text-kv
