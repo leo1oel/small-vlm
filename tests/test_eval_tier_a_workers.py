@@ -235,3 +235,66 @@ def test_pope_and_sugarcrepe_rows_carry_every_reference(
             row["tail_negative"] - row["text_negative"]
         )
         assert row["correct_text_debiased"] == int(margin > 0)
+
+
+def test_likelihood_batches_never_pad_a_text(
+    checkpoint: Path, images: list[Path], require_deepspeed: None, monkeypatch: Any
+) -> None:
+    """Each batch holds texts of one token length and the scores come back in order.
+
+    The splice left-pads, which moves a padded row's RoPE positions and key set; in bf16
+    a routed checkpoint's near-step gates turned that into flipped keep decisions and
+    failed SMA-61's parity check, so no text may be scored padded."""
+    from likelihood_suite import CaptionScorer, open_rgb
+
+    scorer = CaptionScorer(checkpoint, bf16=False, max_batch_tokens=64)
+    texts = [
+        "A red ball.",
+        "Two dogs play in the snow.",
+        "A blue ball.",
+        "A photo of an apple.",
+        "Two cats sleep on the warm sofa.",
+        "A green ball.",
+    ]
+    image = open_rgb(images[0])
+    alone = [scorer.score(image, [text]) for text in texts]
+    batches: list[list[str]] = []
+    score_batch = scorer._score_batch
+
+    def spy(features: Any, positions: Any, batch: list[str]) -> Any:
+        batches.append(list(batch))
+        return score_batch(features, positions, batch)
+
+    monkeypatch.setattr(scorer, "_score_batch", spy)
+    logp, tokens, first = scorer.score(image, texts)
+    lengths = [{len(scorer.text_inputs(text)[0]) for text in batch} for batch in batches]
+    assert all(len(group) == 1 for group in lengths), lengths
+    assert sorted(text for batch in batches for text in batch) == sorted(texts)
+    assert any(len(batch) > 1 for batch in batches)
+    for i, (a_logp, a_tokens, a_first) in enumerate(alone):
+        assert tokens[i] == a_tokens[0]
+        assert logp[i] == pytest.approx(a_logp[0], abs=1e-5)
+        assert first[i] == pytest.approx(a_first[0], abs=1e-5)
+
+
+def test_parity_failure_writes_both_compared_losses(
+    checkpoint: Path, images: list[Path], tmp_path: Path, require_deepspeed: None
+) -> None:
+    from likelihood_suite import PARITY_FAILURE, CaptionScorer, open_rgb, parity_tolerance
+
+    scorer = CaptionScorer(checkpoint, bf16=False, failure_dir=tmp_path)
+    image, text = open_rgb(images[0]), "Two dogs play in the snow."
+    logp, tokens, _ = scorer.score(image, [text])
+    assert scorer.validation is not None and not (tmp_path / PARITY_FAILURE).exists()
+    model_loss = scorer.validation["model_loss"]
+    assert scorer.validation["scorer_mean_nll"] == pytest.approx(model_loss, abs=1e-4)
+    wrong = -(model_loss + 1.0) * int(tokens[0])
+    with pytest.raises(RuntimeError, match="batched scorer disagrees"):
+        scorer._validate(image, text, wrong, int(tokens[0]))
+    record = json.loads((tmp_path / PARITY_FAILURE).read_text())
+    assert record["text"] == text and record["scored_tokens"] == int(tokens[0])
+    assert record["model_loss"] == pytest.approx(model_loss)
+    assert record["scorer_mean_nll"] == pytest.approx(model_loss + 1.0)
+    assert record["abs_difference"] == pytest.approx(1.0)
+    assert record["tolerance"] == pytest.approx(parity_tolerance(model_loss))
+    assert record["dtype"] == "fp32" and logp.shape == (1,)
