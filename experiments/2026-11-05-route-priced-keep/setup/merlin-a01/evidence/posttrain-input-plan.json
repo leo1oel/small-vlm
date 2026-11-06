@@ -1,0 +1,21 @@
+{
+  "status": "prepared-not-deployed-not-submitted",
+  "manifest": "posttrain-extra-inputs.json",
+  "manifest_sha256": "d86ece04641b63532ced38adbac30f7ee4313d9c715e11a26d650df2afb83fef",
+  "files": 12066,
+  "bytes": 1600075272,
+  "model_eval_cache_reuse_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "worker_local_target": "/tmp/small-vlm-eval-extra/d86ece04641b63532ced38adbac30f7ee4313d9c715e11a26d650df2afb83fef",
+  "env_contract": {
+    "VLM_COCO1000": "existing local models/eval cache / benchmarks/paper-heldout-20261002-coco-val1000",
+    "RECAP256": "existing local models/eval cache / benchmarks/evalset-recap256",
+    "VLM_BENCHMARKS_scores": "supplemental local cache / benchmarks",
+    "VLM_BENCHMARKS_captions": "existing local models/eval cache / benchmarks",
+    "VLM_IMAGENET": "supplemental local cache / datasets/imagenet"
+  },
+  "read_streams": 8,
+  "full_sha_required": true,
+  "strict_reuse_required": true,
+  "atomic_publish_required": true,
+  "corpus_bytes_to_copy": 0
+}

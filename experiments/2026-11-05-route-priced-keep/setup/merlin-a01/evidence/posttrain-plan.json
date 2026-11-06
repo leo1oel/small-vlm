@@ -1,0 +1,104 @@
+{
+  "status": "planned-not-submitted",
+  "approved_head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "pr96_included": true,
+  "seed": 42,
+  "arms": [
+    "x-route-priced-l009",
+    "x-route-priced-l015",
+    "x-route-priced-l024",
+    "x-route-priced-l015-held"
+  ],
+  "training_dependency": "Own formal completion passed, final step 22667, no guard stop",
+  "per_arm": {
+    "final_tier_a": [
+      "coco1000",
+      "recap256",
+      "likelihood",
+      "geometry",
+      "centroid",
+      "capeval-captions"
+    ],
+    "milestone_steps": [
+      1000,
+      2500,
+      5000,
+      10000
+    ],
+    "milestone_tier_a": [
+      "coco1000",
+      "recap256",
+      "geometry-first256",
+      "centroid"
+    ],
+    "own_router_probe": {
+      "limit": 200,
+      "static_curve": false
+    },
+    "capeval": {
+      "images": 300,
+      "items_per_pass": 14965,
+      "passes": 3,
+      "api_workers": 8,
+      "requires_complete_official_inputs": true,
+      "caption_max_new_tokens": 2048
+    },
+    "checkpoint_return": {
+      "steps": [
+        1000,
+        2500,
+        5000,
+        10000,
+        22667
+      ],
+      "optimizer": false,
+      "retain_source": true
+    }
+  },
+  "fixed_protocol": {
+    "gpu_eval_workers": 8,
+    "caption_sdpa": "MATH",
+    "caption_decoding": "greedy",
+    "single_pass": true
+  },
+  "comparison": {
+    "reference": "SMA-58 X-dist",
+    "price_reference": "SMA-61 P",
+    "retained_static": "SMA-61 PR96 1000-image per-image static ceiling",
+    "static_rerun": false,
+    "paired_arms": [
+      "P",
+      "Q",
+      "P3",
+      "P5",
+      "P8",
+      "P5h"
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261014,
+    "require_identical_keys_and_caption_token_counts": true
+  },
+  "decision": {
+    "delta_nll_point_max": 0.03,
+    "inference_keep_max": 0.5,
+    "no_counting_capeval_C_or_P_loss": true,
+    "nll_counting_min_abs_delta": 0.012,
+    "nll_counting_ci_excludes_zero": true,
+    "prefer": "lowest keep among passing arms; ties within 0.05 resolved by delta NLL",
+    "scientific_acceptance": "captain confirmation"
+  },
+  "operational_notes": [
+    "Reuse fully verified shared corpus; no GPU corpus copies.",
+    "Complete official CAPEval Python modules and gt_caption.jsonl must be present before judge requests.",
+    "CPU checkpoint return with full readback verification, no source deletion.",
+    "No scientific change, extra arms or seeds, no automatic retry of consumed jobs."
+  ],
+  "judge_input_reference": {
+    "review_manifest": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-11-03-route-variants/setup/merlin-judge-input-a02/benchmark-manifest.json",
+    "manifest_sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+    "official_commit": "4097b9c8f246609b426f14791caf9f74e7e44657",
+    "files": 347,
+    "bytes": 125181180,
+    "reuse_requires_full_identity_verification": true
+  }
+}

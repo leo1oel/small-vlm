@@ -23,10 +23,10 @@ output_root: $VLM_RUNS_ROOT/2026-11-05-route-priced-keep
 gpu_budget: 4 jobs x 4 GPUs x about 6.3 h, about 102 GPU-h for training (one seed), plus the smoke (about 2 GPU-h), tier-A evaluation (about 8 GPU-h), own skip-cost probes (about 1 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "6ce4990324c63402", "arm": "x-route-priced-l009", "kind": "smoke", "state": "SUBMITTED", "attempt": "merlin-a01"}
-  - {"id": "ecd5e3297066cef7", "arm": "x-route-priced-l015", "kind": "smoke", "state": "SUBMITTED", "attempt": "merlin-a01"}
-  - {"id": "4a15d4e235182b57", "arm": "x-route-priced-l024", "kind": "smoke", "state": "SUBMITTED", "attempt": "merlin-a01"}
-  - {"id": "0e16ab18b364e612", "arm": "x-route-priced-l015-held", "kind": "smoke", "state": "SUBMITTED", "attempt": "merlin-a01"}
+  - {"id": "35abe040bba4c1a3", "arm": "x-route-priced-l009", "kind": "train", "state": "SUBMITTED", "attempt": "merlin-a01"}
+  - {"id": "4d1bb085bb5612f4", "arm": "x-route-priced-l015", "kind": "train", "state": "SUBMITTED", "attempt": "merlin-a01"}
+  - {"id": "a6621173c8b854ce", "arm": "x-route-priced-l024", "kind": "train", "state": "SUBMITTED", "attempt": "merlin-a01"}
+  - {"id": "e37996106f02e85e", "arm": "x-route-priced-l015-held", "kind": "train", "state": "SUBMITTED", "attempt": "merlin-a01"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the priced router, which kept quality but still used 72% of the image rows, get down to half of them by charging more for compute, without losing caption quality?
-  answer: "Not yet: the four prescribed smoke jobs are submitted; no formal training or scientific result is claimed."
-  meaning: "The approved stronger-price recipes are being checked against the unchanged P step-1 anchor before formal training."
+  answer: "Not yet: all four prescribed smoke and COCO20 gates passed; four formal runs are submitted, with no final result yet."
+  meaning: "Every stronger-price arm reproduces the original P step-1 anchor before the unchanged full training protocol."
   needs_decision:
-  progress: "Four independent four-H100 smokes submitted at the approved head, seed 42, default throughput. All four training, anchor and COCO20 gates must pass before any formal run."
-  eta: "Awaiting worker smoke completion; formal training has not started."
+  progress: "All four four-step smokes and COCO20 evaluations passed. Four independent formal runs submitted in parallel at the approved head, seed 42, 4 H100 each, default throughput, 22,667 steps."
+  eta: "The spec estimates about 6.3 hours of training per arm, after queue and preparation time; held-out evaluation, probes and checkpoint returns follow."
   setup:
     Arms: SMA-61's priced router at three, five and eight times its compute price, plus one arm at five times that raises the costly layers' prices only twice; compared with SMA-58's separate-tower model and SMA-61's anneal-only and priced routers, all on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -354,3 +354,20 @@ The original fully SHA-verified shared corpus is reused under its manifest and s
 Observation/deployment recovery only: broad NAS directory listing was replaced by exact-path checks. A 90-second local-bundle fetch timeout had already imported the approved objects; the later 180-second full checkout also timed out. Both the full checkout and its sparse replacement timed out while materializing files and were preserved. The runner then transferred a locally materialized sparse snapshot at the same approved head, containing every runtime-code directory plus this spec: 804 files, eight bounded IO workers, full SHA verification, and a refreshed Git index and clean-tree check before atomic publication. No scientific code, setting, arm, seed or native submission was changed or replayed.
 
 SMA-61's three stopped arms remain stopped. After all smoke gates pass, the four formal runs retain SMA-61's non-finite, post-warmup gradient and router-collapse rules. Final and milestone Tier A, own router probes, paired comparisons, 12 CAPEval judge passes and 20 optimizer-free checkpoint returns remain outstanding; technical completion will not be reported as scientific acceptance.
+
+### 2026-11-07: all four smoke gates pass; formal runs submitted in parallel
+
+The four prescribed four-step smoke jobs completed with exit 0, finite losses and gradient norms, world size 4, the original 22,667-step horizon and default throughput. All four step-1 losses match the P reference `6.859247207641602` within the prescribed relative tolerance `1e-4`; maximum observed relative error is 0. Peak allocated memory is at most 34.474136 GiB. All 28 per-layer keeps are 1, gate is about 0.952574, penalty is 0, and the checkpoint configs retain each approved penalty and price vector. Every COCO20 evaluation passed its exact checkpoint, single-pass, MATH, three-condition and all-28-keep checks.
+
+The [all-four release gate](setup/merlin-a01/evidence/all-four-smokes-gate.json) binds the full public evidence by SHA256; [smoke receipts](setup/merlin-a01/evidence/smokes-passed/) preserve the original complete public files. No smoke was rerun. Every formal config pins that gate's exact SHA256. All four formal jobs were submitted exactly once after the gate passed, from scientific code `419d042f66a2e0538ebfd07ad592edc47855dee6`, with unchanged settings and seed 42.
+
+| Arm                        | Passed native smoke | Native formal job  | Submitted (UTC)                  |
+| -------------------------- | ------------------- | ------------------ | -------------------------------- |
+| `x-route-priced-l009`      | `6ce4990324c63402`  | `35abe040bba4c1a3` | 2026-11-06T20:15:40.905023+00:00 |
+| `x-route-priced-l015`      | `ecd5e3297066cef7`  | `4d1bb085bb5612f4` | 2026-11-06T20:15:41.331959+00:00 |
+| `x-route-priced-l024`      | `4a15d4e235182b57`  | `a6621173c8b854ce` | 2026-11-06T20:15:40.978763+00:00 |
+| `x-route-priced-l015-held` | `0e16ab18b364e612`  | `e37996106f02e85e` | 2026-11-06T20:15:41.483712+00:00 |
+
+[Formal submission receipts](setup/merlin-a01/evidence/formal-submissions.json) and [fresh config deployment](setup/merlin-a01/evidence/formal-config-deployment.json). The training budget remains 22,667 steps, four H100 per arm, GA2 x 8,000 tokens/rank, LR 2e-5, fp32 master weights and bf16 autocast, with `TQDM_DISABLE=1` and the approved full-precision hook/reader. Worker timeout covers bounded preparation plus up to 12 hours of training. Runtime/models/evaluation inputs are cached locally; no GPU job copies the verified shared corpus.
+
+SMA-61's unchanged non-finite, post-step-680 gradient and post-step-2,267 keep-collapse guards remain active, with public snapshots at steps 3,500 and 5,000. A stopped arm is reported and held for firstmate while the others continue. The three stopped SMA-61 arms remain stopped. Final and milestone Tier A, each arm's router probe, the paired comparisons using the retained per-image static ceiling, 12 CAPEval judge passes and 20 optimizer-free checkpoint returns remain outstanding. Scientific acceptance awaits the completed results and captain confirmation.

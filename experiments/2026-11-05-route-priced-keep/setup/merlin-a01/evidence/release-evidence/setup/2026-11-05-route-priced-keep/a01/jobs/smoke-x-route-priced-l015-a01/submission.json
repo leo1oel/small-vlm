@@ -1,0 +1,13 @@
+{
+  "arm": "x-route-priced-l015",
+  "at": "2026-11-06T19:29:53.142689+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "f7d7187ca3c97a0db7bc1f1b3ea62b6165a1f90827b6d2a9b9266b9b55ea0f7d",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "job_id": "ecd5e3297066cef7",
+  "kind": "smoke",
+  "manifest_sha256": "064415458d59c40f08c8ab0cf69c0b13b9f13ce502a4301699d80e24a7704840",
+  "seed": 42
+}

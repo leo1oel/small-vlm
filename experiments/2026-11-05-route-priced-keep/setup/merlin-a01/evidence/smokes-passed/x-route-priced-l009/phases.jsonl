@@ -1,0 +1,16 @@
+{"at": "2026-11-06T19:34:45.276466+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-06T19:38:07.439162+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T19:38:07.642450+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-06T19:45:19.276052+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T19:45:19.451387+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-06T19:45:21.791966+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T19:45:21.996314+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-06T19:45:30.458875+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T19:49:36.337538+00:00", "phase": "public-protocol-fixture", "event": "start"}
+{"at": "2026-11-06T19:49:38.483319+00:00", "phase": "public-protocol-fixture", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T19:49:38.869255+00:00", "phase": "config-load-validation", "event": "start"}
+{"at": "2026-11-06T19:50:23.083646+00:00", "phase": "config-load-validation", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T19:50:23.344404+00:00", "phase": "train-x-route-priced-l009", "event": "start"}
+{"at": "2026-11-06T19:55:00.022543+00:00", "phase": "train-x-route-priced-l009", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T20:11:23.820729+00:00", "phase": "coco-x-route-priced-l009", "event": "start"}
+{"at": "2026-11-06T20:11:58.310115+00:00", "phase": "coco-x-route-priced-l009", "event": "exit", "exit_code": 0}

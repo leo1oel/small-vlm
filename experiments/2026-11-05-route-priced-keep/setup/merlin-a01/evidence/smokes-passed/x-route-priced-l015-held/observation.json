@@ -1,0 +1,230 @@
+{
+  "at": "2026-11-06T20:13:15.413565+00:00",
+  "arm": "x-route-priced-l015-held",
+  "job_id": "0e16ab18b364e612",
+  "native": null,
+  "start": {
+    "at": "2026-11-06T19:32:56.959902+00:00",
+    "config_sha256": "30ec56787006419527eb36e7285a8b40711846affbf954e48297b0efb238ba58",
+    "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+    "host": "n124-253-222",
+    "job_id": "0e16ab18b364e612",
+    "kind": "smoke"
+  },
+  "phase": {
+    "at": "2026-11-06T20:03:57.543889+00:00",
+    "phase": "coco-x-route-priced-l015-held",
+    "event": "exit",
+    "exit_code": 0
+  },
+  "last_metric": {
+    "at": "2026-11-06T19:42:03.560147+00:00",
+    "loss": 6.540996551513672,
+    "grad_norm": 498.0586853027344,
+    "learning_rate": 8.810572687224672e-08,
+    "step_time_s": 0.92687763646245,
+    "peak_memory_allocated_gib": 34.47413635253906,
+    "total_flos": 804290574680064.0,
+    "samples_seen_session": 216.0,
+    "samples_seen": 216.0,
+    "route_image_rows": 13315.0,
+    "route_gate": 0.9525739550590515,
+    "route_keep": 1.0,
+    "route_keep_l01": 1.0,
+    "route_keep_l02": 1.0,
+    "route_keep_l03": 1.0,
+    "route_keep_l04": 1.0,
+    "route_keep_l05": 1.0,
+    "route_keep_l06": 1.0,
+    "route_keep_l07": 1.0,
+    "route_keep_l08": 1.0,
+    "route_keep_l09": 1.0,
+    "route_keep_l10": 1.0,
+    "route_keep_l11": 1.0,
+    "route_keep_l12": 1.0,
+    "route_keep_l13": 1.0,
+    "route_keep_l14": 1.0,
+    "route_keep_l15": 1.0,
+    "route_keep_l16": 1.0,
+    "route_keep_l17": 1.0,
+    "route_keep_l18": 1.0,
+    "route_keep_l19": 1.0,
+    "route_keep_l20": 1.0,
+    "route_keep_l21": 1.0,
+    "route_keep_l22": 1.0,
+    "route_keep_l23": 1.0,
+    "route_keep_l24": 1.0,
+    "route_keep_l25": 1.0,
+    "route_keep_l26": 1.0,
+    "route_keep_l27": 1.0,
+    "route_keep_l28": 1.0,
+    "route_penalty_weight": 0.0,
+    "tflops_per_gpu": 49.591513912058666,
+    "epoch": 4.541336379056265e-06,
+    "num_input_tokens_seen": 143043,
+    "train_runtime": 97.0815,
+    "train_tokens_per_second": 1473.432,
+    "step": 4
+  },
+  "completion": {
+    "at": "2026-11-06T20:04:11.056489+00:00",
+    "child_exit_code": 0,
+    "elapsed_seconds": 1899.9862605929375,
+    "error_class": null,
+    "exit_code": 0,
+    "failed_arms": [],
+    "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+    "passed_arms": [
+      "x-route-priced-l015-held"
+    ],
+    "phase": "completed",
+    "status": "passed"
+  },
+  "error": null,
+  "evaluation": {
+    "caption_files": 0,
+    "checkpoint": "/tmp/small-vlm-checkpoints/06ac41a770a94602de05df1e5d1bb1cef87304695773220c9673bb75d10a8520",
+    "conditions": [
+      "correct",
+      "shuffled",
+      "blank"
+    ],
+    "nll": [
+      9.321359235664893
+    ],
+    "probe_files": 0,
+    "samples_per_score": 20,
+    "score_modes": [
+      "single"
+    ],
+    "score_sha256": "39f642b6504175ccef09a426b765d64b2501330f7cc938966612ffe0f29e2c64",
+    "source_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep-smoke/x-route-priced-l015-held/0.6b/s42/cosine-smoke/checkpoint-4",
+    "status": "passed"
+  },
+  "step1": {
+    "anchor": {
+      "loss": {
+        "actual": 6.859247207641602,
+        "reference": 6.859247207641602,
+        "relative_error": 0.0,
+        "tolerance": 0.0001
+      }
+    },
+    "row": {
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 549.5610961914062,
+      "learning_rate": 0.0,
+      "loss": 6.859247207641602,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 30.00630760192871,
+      "route_gate": 0.9525738954544067,
+      "route_image_rows": 15121.0,
+      "route_keep": 1.0,
+      "route_keep_l01": 1.0,
+      "route_keep_l02": 1.0,
+      "route_keep_l03": 1.0,
+      "route_keep_l04": 1.0,
+      "route_keep_l05": 1.0,
+      "route_keep_l06": 1.0,
+      "route_keep_l07": 1.0,
+      "route_keep_l08": 1.0,
+      "route_keep_l09": 1.0,
+      "route_keep_l10": 1.0,
+      "route_keep_l11": 1.0,
+      "route_keep_l12": 1.0,
+      "route_keep_l13": 1.0,
+      "route_keep_l14": 1.0,
+      "route_keep_l15": 1.0,
+      "route_keep_l16": 1.0,
+      "route_keep_l17": 1.0,
+      "route_keep_l18": 1.0,
+      "route_keep_l19": 1.0,
+      "route_keep_l20": 1.0,
+      "route_keep_l21": 1.0,
+      "route_keep_l22": 1.0,
+      "route_keep_l23": 1.0,
+      "route_keep_l24": 1.0,
+      "route_keep_l25": 1.0,
+      "route_keep_l26": 1.0,
+      "route_keep_l27": 1.0,
+      "route_keep_l28": 1.0,
+      "route_penalty_weight": 0.0,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 196799495143424.0,
+      "train_runtime": 94.019,
+      "train_tokens_per_second": 374.414
+    }
+  },
+  "files": {
+    "start.json": {
+      "bytes": 265,
+      "sha256": "6fd777358a3f1a767d843ed1f6babca957a81013ed34bfe1785da4f892d33130"
+    },
+    "phases.jsonl": {
+      "bytes": 1608,
+      "sha256": "0944b9fdabeda40c30fb934155d2bb136e52c17411a0e44c5c09e1f7ec90aa98"
+    },
+    "completion.json": {
+      "bytes": 329,
+      "sha256": "703cc38ec556e223e512da25d9be1b3d9bc09cc5edbae406ce7590eb53c7e722"
+    },
+    "worker-preflight.json": {
+      "bytes": 4083,
+      "sha256": "ffc3cd6e8c3c8ce698094a3287c37dcf08e2bb78d8cc7a0ebeb16c2db7f6a66b"
+    },
+    "hardware.json": {
+      "bytes": 744,
+      "sha256": "0aa9e71e723baa609bea22a8a3e7972f5bf3e289c2f33e23536e0d35ca839b6d"
+    },
+    "shared-input-verification.json": {
+      "bytes": 724,
+      "sha256": "abcafd099c2e7a08f104793e0119393b6c5f14f75f768c4766cd963fe7b4e94e"
+    },
+    "public-protocol-fixture.json": {
+      "bytes": 125,
+      "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+    },
+    "config-load-validation.json": {
+      "bytes": 165,
+      "sha256": "47470a6eafbdd6479e4a52715c1334b5059144bd10ae2469fc9c3fa18ea0ec9f"
+    },
+    "smoke-gate.json": {
+      "bytes": 2397,
+      "sha256": "8186eda32f804ffe519887eb9b417704a2e17d5079a3c6b5127c0a2b46a0df79"
+    },
+    "evaluation-validation.json": {
+      "bytes": 613,
+      "sha256": "4358969bcb6012776f3d1323f632adbdceaf3bcbb8d2a77db6f1a56d051375a9"
+    },
+    "checkpoint-inventory.json": {
+      "bytes": 373,
+      "sha256": "19fd16ba52df96ed52339c67d049283f3251fec56957ef44d778ecb1ff8a2389"
+    },
+    "checkpoint-local.json": {
+      "bytes": 4834,
+      "sha256": "da2bf8c2e1ecaf09d34b0051b44d946d3cfbe8ea5f2b97b08ada468c274d207b"
+    },
+    "checkpoint-progress.jsonl": {
+      "bytes": 2111,
+      "sha256": "20fdae7338fbed2473a222a8ba65eb401bc7f12933624a7fbd2ac8e518b28a69"
+    },
+    "models-cache.json": {
+      "bytes": 544,
+      "sha256": "0df6bd31f12f5794e44fb9c558689fa965aa5f8258d6305f6e4708426b44b1c6"
+    },
+    "train-x-route-priced-l015-held-step1.json": {
+      "bytes": 1467,
+      "sha256": "f47301767812880a96627c27765e9a059613925aaef5272a2252fb0f6ce52ce5"
+    },
+    "train-x-route-priced-l015-held-metrics.jsonl": {
+      "bytes": 4881,
+      "sha256": "4e61bc45efa5d22b45a64be84067dbe33a8e9d28d1da4824e20053a5524f3e08"
+    },
+    "x-route-priced-l015-held-training-verification.json": {
+      "bytes": 9971,
+      "sha256": "2d9ada261f11f894cba2df939af11b9716d8434f773fe7c8e50fed4fd0da1e2f"
+    }
+  }
+}

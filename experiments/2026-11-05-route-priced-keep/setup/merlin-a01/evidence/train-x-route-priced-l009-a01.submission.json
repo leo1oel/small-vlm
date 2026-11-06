@@ -1,0 +1,20 @@
+{
+  "arm": "x-route-priced-l009",
+  "ssh_exit": 0,
+  "stdout_sha256": "6fa2350e203aa7f9f831bbf51fa72239928c69d5e862aa90b9cc6ea3d8cbce75",
+  "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-06T20:15:40.905023+00:00",
+    "job_id": "35abe040bba4c1a3",
+    "cli_exit_code": 0,
+    "config_sha256": "c5bc3be92f18b32f03252733d74d17520a2bfbaee07752e57a94baf6ce2c314f",
+    "manifest_sha256": "e523c810d348ce717e0b050a32d558ff4e01ff119e2f63ef6004892e5de5d973",
+    "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+    "kind": "train",
+    "arm": "x-route-priced-l009",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  }
+}

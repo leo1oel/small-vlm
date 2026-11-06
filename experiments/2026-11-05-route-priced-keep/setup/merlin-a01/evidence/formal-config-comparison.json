@@ -1,0 +1,70 @@
+[
+  {
+    "arm": "x-route-priced-l009",
+    "changed_keys": [
+      "campaign_root",
+      "control",
+      "kind",
+      "smoke_arms",
+      "smoke_gate",
+      "smoke_gate_sha256",
+      "timeout_seconds"
+    ],
+    "source_pins_unchanged": true,
+    "seed": 42,
+    "gpus": 4,
+    "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+    "config_sha256": "c5bc3be92f18b32f03252733d74d17520a2bfbaee07752e57a94baf6ce2c314f"
+  },
+  {
+    "arm": "x-route-priced-l015",
+    "changed_keys": [
+      "campaign_root",
+      "control",
+      "kind",
+      "smoke_arms",
+      "smoke_gate",
+      "smoke_gate_sha256",
+      "timeout_seconds"
+    ],
+    "source_pins_unchanged": true,
+    "seed": 42,
+    "gpus": 4,
+    "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+    "config_sha256": "e8bf92c5c2e6df22702c1cb03cb127a7730f279456f73572c08279f094493c66"
+  },
+  {
+    "arm": "x-route-priced-l024",
+    "changed_keys": [
+      "campaign_root",
+      "control",
+      "kind",
+      "smoke_arms",
+      "smoke_gate",
+      "smoke_gate_sha256",
+      "timeout_seconds"
+    ],
+    "source_pins_unchanged": true,
+    "seed": 42,
+    "gpus": 4,
+    "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+    "config_sha256": "628f00adaf469e0bf5fc84a4b14c9fd066dae2b8555f9da267e7ab8a029f000e"
+  },
+  {
+    "arm": "x-route-priced-l015-held",
+    "changed_keys": [
+      "campaign_root",
+      "control",
+      "kind",
+      "smoke_arms",
+      "smoke_gate",
+      "smoke_gate_sha256",
+      "timeout_seconds"
+    ],
+    "source_pins_unchanged": true,
+    "seed": 42,
+    "gpus": 4,
+    "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+    "config_sha256": "ae242114395d8c69ac96d3a196809a0c9b001e81a715755da1f12b3c6a5a558d"
+  }
+]

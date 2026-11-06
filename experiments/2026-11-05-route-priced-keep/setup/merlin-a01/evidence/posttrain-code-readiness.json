@@ -1,0 +1,43 @@
+{
+  "pr96": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+  "approved_head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "pr96_is_ancestor": true,
+  "files": [
+    {
+      "file": "devtools/geometry_eval.py",
+      "approved_sha256": "0f1cc48b21a3042d8f08c0ba87588baec947869423d26bdc9703258f0331098c",
+      "pr96_available": true,
+      "pr96_sha256": "0f1cc48b21a3042d8f08c0ba87588baec947869423d26bdc9703258f0331098c",
+      "identical_to_pr96": true
+    },
+    {
+      "file": "devtools/likelihood_suite.py",
+      "approved_sha256": "971791d78faf50d1dbf53428c7c44283d6d5dd7a8fbb61f59790b902ce920158",
+      "pr96_available": true,
+      "pr96_sha256": "971791d78faf50d1dbf53428c7c44283d6d5dd7a8fbb61f59790b902ce920158",
+      "identical_to_pr96": true
+    },
+    {
+      "file": "devtools/image_router_probe.py",
+      "approved_sha256": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64",
+      "pr96_available": true,
+      "pr96_sha256": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64",
+      "identical_to_pr96": true
+    },
+    {
+      "file": "devtools/eval_tier_a.slurm",
+      "approved_sha256": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1",
+      "pr96_available": true,
+      "pr96_sha256": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1",
+      "identical_to_pr96": true
+    },
+    {
+      "file": "devtools/eval_capeval_judge.slurm",
+      "approved_sha256": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+      "pr96_available": true,
+      "pr96_sha256": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+      "identical_to_pr96": true
+    }
+  ],
+  "submitted": false
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-06T20:10:19.862598+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 2271.024375794921,
+  "error_class": null,
+  "exit_code": 0,
+  "failed_arms": [],
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "passed_arms": [
+    "x-route-priced-l015"
+  ],
+  "phase": "completed",
+  "status": "passed"
+}

@@ -1,0 +1,20 @@
+{
+  "arm": "x-route-priced-l015-held",
+  "ssh_exit": 0,
+  "stdout_sha256": "3901e9c69dba9ba4a7fb6bd0e92d328b6e0e6fbc572a6cf47995955f4fa68b4a",
+  "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-06T20:15:41.483712+00:00",
+    "job_id": "e37996106f02e85e",
+    "cli_exit_code": 0,
+    "config_sha256": "ae242114395d8c69ac96d3a196809a0c9b001e81a715755da1f12b3c6a5a558d",
+    "manifest_sha256": "129f48bc0196fc1ce91cb304a3fda6d69fe948eb5478c812175f7c2e4fe773c9",
+    "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+    "kind": "train",
+    "arm": "x-route-priced-l015-held",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  }
+}

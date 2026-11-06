@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "formal_allowed": true,
+  "eligible_arms": [
+    "x-route-priced-l009",
+    "x-route-priced-l015",
+    "x-route-priced-l024",
+    "x-route-priced-l015-held"
+  ],
+  "gate": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/all-four-smokes-gate.json",
+  "sha256": "b8c09f1374fc79fd9acd170467e60f67de009ad007c55a851fff6782dd0e2c9c"
+}

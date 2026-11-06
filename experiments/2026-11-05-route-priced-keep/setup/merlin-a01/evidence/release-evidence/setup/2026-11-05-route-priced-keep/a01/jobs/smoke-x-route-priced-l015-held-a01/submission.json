@@ -1,0 +1,13 @@
+{
+  "arm": "x-route-priced-l015-held",
+  "at": "2026-11-06T19:29:53.288886+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "30ec56787006419527eb36e7285a8b40711846affbf954e48297b0efb238ba58",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "job_id": "0e16ab18b364e612",
+  "kind": "smoke",
+  "manifest_sha256": "b9cd3b721b79d784b6fabaf9a15235c22f1428270c5f900f65aafd5bfd1e25ac",
+  "seed": 42
+}

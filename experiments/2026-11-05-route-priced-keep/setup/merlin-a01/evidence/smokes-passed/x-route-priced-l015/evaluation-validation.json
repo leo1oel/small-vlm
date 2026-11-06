@@ -1,0 +1,20 @@
+{
+  "caption_files": 0,
+  "checkpoint": "/tmp/small-vlm-checkpoints/044d99a1f6f1ad41f432773fb44d4bbd0daa49dc715c914e1d973967ed6fbe09",
+  "conditions": [
+    "correct",
+    "shuffled",
+    "blank"
+  ],
+  "nll": [
+    9.322609227279138
+  ],
+  "probe_files": 0,
+  "samples_per_score": 20,
+  "score_modes": [
+    "single"
+  ],
+  "score_sha256": "302adaabc757609d102ee70466468518bd4c9ec39f2d976db93e888a4e64b33e",
+  "source_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep-smoke/x-route-priced-l015/0.6b/s42/cosine-smoke/checkpoint-4",
+  "status": "passed"
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "arm": "x-route-priced-l009",
+    "ssh_exit": 0,
+    "stdout_sha256": "6fa2350e203aa7f9f831bbf51fa72239928c69d5e862aa90b9cc6ea3d8cbce75",
+    "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-06T20:15:40.905023+00:00",
+      "job_id": "35abe040bba4c1a3",
+      "cli_exit_code": 0,
+      "config_sha256": "c5bc3be92f18b32f03252733d74d17520a2bfbaee07752e57a94baf6ce2c314f",
+      "manifest_sha256": "e523c810d348ce717e0b050a32d558ff4e01ff119e2f63ef6004892e5de5d973",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "train",
+      "arm": "x-route-priced-l009",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  },
+  {
+    "arm": "x-route-priced-l015",
+    "ssh_exit": 0,
+    "stdout_sha256": "528d958841ac2ff37f63d1b709f0dfa37a89902abd3dce149b70360ffcce3a6c",
+    "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-06T20:15:41.331959+00:00",
+      "job_id": "4d1bb085bb5612f4",
+      "cli_exit_code": 0,
+      "config_sha256": "e8bf92c5c2e6df22702c1cb03cb127a7730f279456f73572c08279f094493c66",
+      "manifest_sha256": "62c451139b3a1b6518528cdad8b0ecc292222ba5b59cd8524ecdfd9bdbd90c0f",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "train",
+      "arm": "x-route-priced-l015",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  },
+  {
+    "arm": "x-route-priced-l024",
+    "ssh_exit": 0,
+    "stdout_sha256": "c8beac23ea6c2351dd3c901e137ac5828f7f466582cac5821b56243b49c40812",
+    "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-06T20:15:40.978763+00:00",
+      "job_id": "a6621173c8b854ce",
+      "cli_exit_code": 0,
+      "config_sha256": "628f00adaf469e0bf5fc84a4b14c9fd066dae2b8555f9da267e7ab8a029f000e",
+      "manifest_sha256": "bc83c45e7291b4d2c98614f9013491cb38e7489f710fad0e4637715f586b5451",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "train",
+      "arm": "x-route-priced-l024",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  },
+  {
+    "arm": "x-route-priced-l015-held",
+    "ssh_exit": 0,
+    "stdout_sha256": "3901e9c69dba9ba4a7fb6bd0e92d328b6e0e6fbc572a6cf47995955f4fa68b4a",
+    "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-06T20:15:41.483712+00:00",
+      "job_id": "e37996106f02e85e",
+      "cli_exit_code": 0,
+      "config_sha256": "ae242114395d8c69ac96d3a196809a0c9b001e81a715755da1f12b3c6a5a558d",
+      "manifest_sha256": "129f48bc0196fc1ce91cb304a3fda6d69fe948eb5478c812175f7c2e4fe773c9",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "train",
+      "arm": "x-route-priced-l015-held",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  }
+]
