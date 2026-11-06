@@ -1,0 +1,47 @@
+[
+  {
+    "config": "configs/likelihood-x-route-anneal-22667-f01.json",
+    "at": "2026-11-06T08:16:55.977135+00:00",
+    "job_id": "2449f5b062dd13fb",
+    "cli_exit_code": 0,
+    "config_sha256": "75142bd11a8538c8961194b1c1bd05c6ea44309a139f0c4cfd0e2dfcf7b81d5c",
+    "manifest_sha256": "e18dc0cf59e4d1707a123681152c6058ea29066244f74a1992f6d08b5c9a8ea9",
+    "head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+    "kind": "likelihood",
+    "arm": "x-route-anneal",
+    "step": 22667,
+    "gpus": 1,
+    "cpus": 8,
+    "caption_bindings": null
+  },
+  {
+    "config": "configs/likelihood-x-route-priced-22667-f01.json",
+    "at": "2026-11-06T08:17:20.066179+00:00",
+    "job_id": "b18f3bee602f22ba",
+    "cli_exit_code": 0,
+    "config_sha256": "ba6cc2afef3d11bb30edbf6c288b3b246ddff2d0bf865387de53256fd3eb3fa8",
+    "manifest_sha256": "72b9a4d91b8f54f339f078ff5aee5c57491ead42304a951eced6346f8b682411",
+    "head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+    "kind": "likelihood",
+    "arm": "x-route-priced",
+    "step": 22667,
+    "gpus": 1,
+    "cpus": 8,
+    "caption_bindings": null
+  },
+  {
+    "config": "configs/probe-x-dist-22667-f01.json",
+    "at": "2026-11-06T08:17:41.296257+00:00",
+    "job_id": "abce049712a2ca69",
+    "cli_exit_code": 0,
+    "config_sha256": "1df2806a451b2232447da90d643b16f6bb8c250db55f9815d24aa6402433c715",
+    "manifest_sha256": "8e7a27819f5c92f4abfa847329ab4cd9d887a1f3712602cc1bb1650507e63ba5",
+    "head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+    "kind": "probe",
+    "arm": "x-dist",
+    "step": 22667,
+    "gpus": 1,
+    "cpus": 8,
+    "caption_bindings": null
+  }
+]

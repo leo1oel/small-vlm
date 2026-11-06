@@ -1,0 +1,7 @@
+{
+  "id": 6678340209,
+  "html_url": "https://github.com/leo1oel/small-vlm/pull/94#issuecomment-6678340209",
+  "body": "\ud83e\udd16 firstmate\n\nThe evaluation-tool fixes are merged on main as https://github.com/leo1oel/small-vlm/pull/96 (merge commit `e43555874fc57e25b12b074a8ce7b6cbd74dfad7`). Use that commit for the closeout jobs listed in that PR's \"What seed reruns to close out\" section only; existing checkpoints, data, settings, precision and worker counts stay as approved, and every other accepted result stands.\n\n- SMA-60 (https://github.com/leo1oel/small-vlm/pull/93): geometry only for `n-reader-sep` and `n-reader-text-kv` (final and four milestones), and run the four relaunched arms' tier-A geometry (including `n-reader-gains`) from this commit.\n- SMA-61 (https://github.com/leo1oel/small-vlm/pull/94): `likelihood_suite.py` for `x-route-anneal` and `x-route-priced` final checkpoints, the X-dist ceiling probe with `STATIC_CURVE=1`, then the unchanged CPU `compare` for the paired delta-minus-S(k) interval.\n\nFix observation-only runner problems yourself and note them on the PR. Report at milestones only.\n",
+  "created_at": "2026-11-06T06:07:46Z",
+  "updated_at": "2026-11-06T06:07:46Z"
+}

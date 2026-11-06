@@ -60,18 +60,22 @@ jobs:
   - {"id": "b35e18e20a13a485", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
   - {"id": "28eace795c9f8977", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
 
+  - {"id": "2449f5b062dd13fb", "arm": "x-route-anneal", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "b18f3bee602f22ba", "arm": "x-route-priced", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "abce049712a2ca69", "arm": "x-dist", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+
 #  - {id: 123456, arm: baseline, kind: train}
-result: "Anneal passes the primary point gates but CAPEval C/P worsens; all checkpoint returns verified. Routed likelihood and static counting remain held."
+result: "Accepted results/checkpoint returns stand; missing routed likelihood and the per-image static ceiling are now submitted at PR96."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "Anneal NLL 4.59482 / keep 0.48767 meets the primary point gates; priced NLL 4.54901 / keep 0.71550 meets quality only. Anneal CAPEval C/P decreases versus X-dist; static counting and likelihood parity remain unresolved."
-  meaning: "The completed-arm quality/compute readout is available. Core likelihood parity and the absent per-image static scores prevent full closeout and the counting comparison of learned routing against a fixed subset."
-  needs_decision: "Approve a core routed likelihood scorer/parity correction at the existing tolerance, and decide how to obtain the missing per-image static scores required for the prescribed delta-minus-static counting comparison. Aggregate static scores support point contrasts only. No held training arm or follow-on experiment is relaunched."
-  progress: "Anneal/priced milestone and own/ceiling probes, geometry/centroid, captions, three-pass CAPEval and all ten checkpoint returns verified. Routed likelihood remains held at its failed parity gate; the three stopped arms stay held."
-  eta: "Independent results delivered; remaining core evaluation changes require a captain decision."
+  answer: "Accepted anneal NLL 4.59482 / keep 0.48767 and priced NLL 4.54901 / keep 0.71550 are unchanged. The two missing likelihood suites and the full static ceiling are submitted at the approved evaluation fix."
+  meaning: "The owner-approved evaluation fix resolves the code-approval hold. Technical closeout still requires the new likelihood/parity and ceiling/paired-comparison gates; three stopped training arms remain held."
+  needs_decision: ""
+  progress: "Submitted anneal/priced final likelihood and the full 1000-image X-dist STATIC_CURVE=1 probe at e435558; CPU compare follows the validated new per-image static output."
+  eta: "Awaiting native evaluation completion and its validation; no training rerun or new scientific decision is pending."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -368,7 +372,7 @@ Quality is the prespecified point threshold delta <= +0.03; the reported interva
 
 For each completed arm, all five prescribed checkpoints are delivered without optimizer state; the raw `checkpoints.json` records under [results](results/) are directly usable by `checkpoint_return.py fetch`. The immutable record hashes, full local SHA/cache evidence and Azure readback-bound verification are in the [closeout receipt](setup/evidence/independent-closeout-20261106/closeout.json). Original checkpoints/outputs remain until captain confirmation.
 
-The completed-arm quality/compute readout is available. Core likelihood parity and the absent per-image static scores prevent full closeout and the counting comparison of learned routing against a fixed subset.
+The completed-arm quality/compute readout is available. PR96 is approved to resolve the likelihood parity and per-image static-export omissions. Those fresh jobs and their paired comparison remain pending; earlier accepted readouts stand.
 
 <!-- seed-verified-wandb-and-readout-20261106 -->
 
@@ -669,3 +673,15 @@ Both independent final geometry/centroid jobs passed. Milestone COCO/ReCap/geome
 <!-- seed-independent-closeout-20261106 -->
 
 Anneal/priced milestone and own/ceiling probes, geometry/centroid, captions, three-pass CAPEval and all ten checkpoint returns verified. Routed likelihood remains held at its failed parity gate; the three stopped arms stay held. The prior failed wrappers, stop receipts and core holds remain unchanged. No training/core-code change, new arm, extra seed, tolerance relaxation, or replay of completed scoring. [Full accepted component, transfer and delivery bindings](setup/evidence/independent-closeout-20261106/closeout.json).
+
+### 2026-11-06: approved PR96 closeout jobs submitted
+
+<!-- seed-eval-fixes-launched-20261106 -->
+
+Submitted anneal/priced final likelihood and the full 1000-image X-dist STATIC_CURVE=1 probe at e435558; CPU compare follows the validated new per-image static output.
+
+[Owner authorization](https://github.com/leo1oel/small-vlm/pull/94#issuecomment-6678340209) applies evaluation merge `e43555874fc57e25b12b074a8ce7b6cbd74dfad7` to exactly the listed missing measurements. The spec scientific `commit:` and every retained checkpoint, seed, setting and tolerance are unchanged. The old accepted components remain valid; original failure evidence is retained. [Fresh frozen adapter](setup/merlin-eval-fixes-a01/README.md), [code identity and approval](setup/evidence/eval-fixes-20261106/approval.json), [actual native submissions](setup/evidence/eval-fixes-20261106/submissions.json).
+
+The first checkout exceeded its SSH transport deadline while Git continued writing files. It was reconciled by the final exact HEAD, clean worktree and complete bundle SHA; no checkout or scheduler submission was replayed. This was a preparation/observation issue, not an experiment failure. The original runtime/model/checkpoint staging helpers and full verification rules remain unchanged.
+
+The ceiling rerun uses all 1000 images, `STATIC_CURVE=1`, the original sequential probe and four-hour science budget plus staging. Its reference NLL anchor and 1000 aligned per-image rows of 28 static values are mandatory before the unchanged CPU compare. The existing two 200-image own-arm probes are not repeated. Likelihood keeps the original parity tolerance and full counts (POPE 9000, SugarCrepe 7511, ImageNet-100 1000); old-vs-new scorer values will not be mixed into a new paired likelihood claim.
