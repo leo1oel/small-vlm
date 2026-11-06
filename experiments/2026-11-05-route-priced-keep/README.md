@@ -2,7 +2,7 @@
 id: 2026-11-05-route-priced-keep
 title: Priced soft router P with a stronger penalty, aiming at keep at most 0.5, at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: running
 owner: firstmate (svlm-route-priced-next)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-62
 # Becomes exp/sma-12-2026-11-05-route-priced-keep when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-62-2026-11-05-route-priced-keep
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 419d042f66a2e0538ebfd07ad592edc47855dee6
 config: exp-campaign-x-route-priced-<l009|l015|l024|l015-held> (the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit x-route-priced-<suffix> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint and devtools/image_router_probe.slurm
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -22,7 +22,11 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-11-05-route-priced-keep
 gpu_budget: 4 jobs x 4 GPUs x about 6.3 h, about 102 GPU-h for training (one seed), plus the smoke (about 2 GPU-h), tier-A evaluation (about 8 GPU-h), own skip-cost probes (about 1 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {"id": "6ce4990324c63402", "arm": "x-route-priced-l009", "kind": "smoke", "state": "SUBMITTED", "attempt": "merlin-a01"}
+  - {"id": "ecd5e3297066cef7", "arm": "x-route-priced-l015", "kind": "smoke", "state": "SUBMITTED", "attempt": "merlin-a01"}
+  - {"id": "4a15d4e235182b57", "arm": "x-route-priced-l024", "kind": "smoke", "state": "SUBMITTED", "attempt": "merlin-a01"}
+  - {"id": "0e16ab18b364e612", "arm": "x-route-priced-l015-held", "kind": "smoke", "state": "SUBMITTED", "attempt": "merlin-a01"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -30,11 +34,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the priced router, which kept quality but still used 72% of the image rows, get down to half of them by charging more for compute, without losing caption quality?
-  answer:
-  meaning:
+  answer: "Not yet: the four prescribed smoke jobs are submitted; no formal training or scientific result is claimed."
+  meaning: "The approved stronger-price recipes are being checked against the unchanged P step-1 anchor before formal training."
   needs_decision:
-  progress:
-  eta:
+  progress: "Four independent four-H100 smokes submitted at the approved head, seed 42, default throughput. All four training, anchor and COCO20 gates must pass before any formal run."
+  eta: "Awaiting worker smoke completion; formal training has not started."
   setup:
     Arms: SMA-61's priced router at three, five and eight times its compute price, plus one arm at five times that raises the costly layers' prices only twice; compared with SMA-58's separate-tower model and SMA-61's anneal-only and priced routers, all on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -329,3 +333,24 @@ Filled at the results stage.
     The GPU smoke and the pytest load-time validation were not run: Tillicum's H200 queue gave a 4-CPU debug job an earliest start of 2026-11-08 and a MIG debug slice could not be allocated, and torch and pytest may not run on the login node; per the owner's instruction for a full queue, seed's smoke is the first GPU run of every arm.
 - 2026-11-06: merged `main` into this branch to clear the conflicts with <https://github.com/leo1oel/small-vlm/pull/96> and <https://github.com/leo1oel/small-vlm/pull/98>, taking `main`'s `devtools/image_router_probe.py` and `tests/test_image_router_probe.py` over SMA-61's copies; configs, launcher arms and the experiment design are unchanged.
     The readout now reads Δ − S(k) with its paired interval from SMA-61's 1,000-image static ceiling probe `x-dist-static-pr96.json.gz`, which the probe on `main` makes possible.
+
+### 2026-11-07: runner seed starts the approved SMA-62 smokes
+
+The owner approval is [firstmate comment 6692692084](https://github.com/leo1oel/small-vlm/pull/95#issuecomment-6692692084), mirrored by [6692744554](https://github.com/leo1oel/small-vlm/pull/95#issuecomment-6692744554). Fresh comments, reviews, review comments and the approved head were checked before submission. The PR was already merged; merging did not complete this experiment. Scientific code remains `419d042f66a2e0538ebfd07ad592edc47855dee6`.
+
+The first GPU runs of the four arms are their four-step smokes, submitted once each in parallel, with seed 42, 4 H100, 32 CPUs, the original 64k-token batch and 22,667-step horizon, and default throughput. Formal submissions: **0**. The public full-precision hook already in the approved head runs with `TQDM_DISABLE=1`; the original step-1 anchor, finite/gradient/memory checks, all-28 keep checks and COCO20 gates are enforced. All four smoke completions and evaluation gates are required before any formal run.
+
+| Arm                        | Native smoke job   | Submitted (UTC)                  |
+| -------------------------- | ------------------ | -------------------------------- |
+| `x-route-priced-l009`      | `6ce4990324c63402` | 2026-11-06T19:29:53.294376+00:00 |
+| `x-route-priced-l015`      | `ecd5e3297066cef7` | 2026-11-06T19:29:53.142689+00:00 |
+| `x-route-priced-l024`      | `4a15d4e235182b57` | 2026-11-06T19:29:53.066235+00:00 |
+| `x-route-priced-l015-held` | `0e16ab18b364e612` | 2026-11-06T19:29:53.288886+00:00 |
+
+[Frozen operational package](setup/merlin-a01/README.md), [submission receipts](setup/merlin-a01/evidence/smoke-submissions.json), [deployment receipt](setup/merlin-a01/evidence/deployment.json), [CPU fixtures](setup/merlin-a01/validation.json), and [composed configs](setup/merlin-a01/evidence/composed.json). Nineteen CPU integrity/guard/submission fixtures and all eight smoke/full config compositions passed before submission; scheduler calls were mocked in those fixtures. Every submitted config pins the deployed sources, approved launch sources, runtime and inputs.
+
+The original fully SHA-verified shared corpus is reused under its manifest and strict file-identity protocol; no GPU allocation copies the corpus. Runtime, models, evaluation inputs and smoke checkpoint copies use the existing worker-local lock, bounded copying and complete SHA verification. The retained X-dist, P, Q and 1,000-image static-probe inputs have identical image keys and token counts ([comparison readiness](setup/merlin-a01/evidence/comparator-readiness.json)); none is rerun.
+
+Observation/deployment recovery only: broad NAS directory listing was replaced by exact-path checks. A 90-second local-bundle fetch timeout had already imported the approved objects; the later 180-second full checkout also timed out. Both the full checkout and its sparse replacement timed out while materializing files and were preserved. The runner then transferred a locally materialized sparse snapshot at the same approved head, containing every runtime-code directory plus this spec: 804 files, eight bounded IO workers, full SHA verification, and a refreshed Git index and clean-tree check before atomic publication. No scientific code, setting, arm, seed or native submission was changed or replayed.
+
+SMA-61's three stopped arms remain stopped. After all smoke gates pass, the four formal runs retain SMA-61's non-finite, post-warmup gradient and router-collapse rules. Final and milestone Tier A, own router probes, paired comparisons, 12 CAPEval judge passes and 20 optimizer-free checkpoint returns remain outstanding; technical completion will not be reported as scientific acceptance.

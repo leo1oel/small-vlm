@@ -1,0 +1,8 @@
+{"path": ".git/HEAD", "exists": true, "bytes": 41, "sha256": "dd9239c8f4adf24299f7c3f2989ba47756bdf5f1f3139764a43617db60810023"}
+{"path": ".git/index", "exists": false}
+{"path": ".git/index.lock", "exists": true, "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"path": ".git/info/sparse-checkout", "exists": true, "bytes": 178, "sha256": "8e0f5ac09a928b1934d791282fd4be076f991295e27c065ef4e78be0a1ea21a0"}
+{"path": "devtools/train_campaign.py", "exists": true, "bytes": 4522, "sha256": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29"}
+{"path": "tests/test_route_selfdistill.py", "exists": false}
+{"path": "src/vlm/config/exp-campaign-x-route-priced-l009.yaml", "exists": true, "bytes": 498, "sha256": "5ae436e8e2b464664644382b743c03b19d4918c825b52320618e6db0cf85788f"}
+{"configured_filter_keys": []}

@@ -1,0 +1,214 @@
+{
+  "at": "2026-11-06T19:29:20.617431+00:00",
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2794,
+      "sha256": "ed3832bc3bd67030e3471dc575aafec4ef51c41c103ac984525542f9fa71d3eb"
+    },
+    {
+      "name": "all-inputs.json",
+      "bytes": 5609421,
+      "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+    },
+    {
+      "name": "approval.json",
+      "bytes": 268,
+      "sha256": "3b54b8898780a5158391b0320fa94e64db63ad1e3b3e57fea8d2ee66fb5f3adb"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "name": "compose_validate.py",
+      "bytes": 3099,
+      "sha256": "dcb6ebaa3fc92b9cdb4805bd3453ca8fa4b4b505308660c93c032859bc4a3f38"
+    },
+    {
+      "name": "configs/smoke-x-route-priced-l009-a01.json",
+      "bytes": 5462,
+      "sha256": "ccc6934b167640680444144de60ea6377b99e82b87cd3f753268fdecd1bba994"
+    },
+    {
+      "name": "configs/smoke-x-route-priced-l015-a01.json",
+      "bytes": 5462,
+      "sha256": "f7d7187ca3c97a0db7bc1f1b3ea62b6165a1f90827b6d2a9b9266b9b55ea0f7d"
+    },
+    {
+      "name": "configs/smoke-x-route-priced-l015-held-a01.json",
+      "bytes": 5477,
+      "sha256": "30ec56787006419527eb36e7285a8b40711846affbf954e48297b0efb238ba58"
+    },
+    {
+      "name": "configs/smoke-x-route-priced-l024-a01.json",
+      "bytes": 5462,
+      "sha256": "068bf5cee580882a7d1b57b6206a3d56657fb88870ab64e29f9586d31ca832f9"
+    },
+    {
+      "name": "contract.py",
+      "bytes": 4440,
+      "sha256": "d3d7d39437900784a39b534a8d8e3bbf23a6b76623c2b2c71d46888af5b228e7"
+    },
+    {
+      "name": "eval_gate.py",
+      "bytes": 3185,
+      "sha256": "8c1edec774597267c431f2c4f891285f0257631ebfac2d1b48e8db2230c056ef"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "manifests/smoke-x-route-priced-l009-a01.yaml",
+      "bytes": 2127,
+      "sha256": "5e6e997065be2d45babd6dfd3d2495b9984b9544f09432ac65c0d59bbd238ecd"
+    },
+    {
+      "name": "manifests/smoke-x-route-priced-l015-a01.yaml",
+      "bytes": 2127,
+      "sha256": "064415458d59c40f08c8ab0cf69c0b13b9f13ce502a4301699d80e24a7704840"
+    },
+    {
+      "name": "manifests/smoke-x-route-priced-l015-held-a01.yaml",
+      "bytes": 2142,
+      "sha256": "b9cd3b721b79d784b6fabaf9a15235c22f1428270c5f900f65aafd5bfd1e25ac"
+    },
+    {
+      "name": "manifests/smoke-x-route-priced-l024-a01.yaml",
+      "bytes": 2127,
+      "sha256": "b697e07cfd621e4e3f2c282e32f29f370c67baafdb6791545798411ab7ea5323"
+    },
+    {
+      "name": "metric_guard.py",
+      "bytes": 6369,
+      "sha256": "1fb179ea501aa0c1e687b14f4e0fbd91717a70beddcf6c67a0dd2967afaca314"
+    },
+    {
+      "name": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+    },
+    {
+      "name": "protocol_fixture.py",
+      "bytes": 1400,
+      "sha256": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "release_gate.py",
+      "bytes": 3591,
+      "sha256": "fd3cf3339a2d3870e93a9adc2f2d1a32eec0ef5dcfa7a0fee81cbd2673e1332d"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "shared_cache.py",
+      "bytes": 6262,
+      "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+    },
+    {
+      "name": "source-reuse.json",
+      "bytes": 1319,
+      "sha256": "7c639403431e65c12402bf699a8d9988fddcc492f51010d7695d626037a2e4c7"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 3217,
+      "sha256": "ff1d393f397bc832c8d804d4ffa7207baa4f7dcdfeb88659c7255d03509941b8"
+    },
+    {
+      "name": "test_contract.py",
+      "bytes": 5056,
+      "sha256": "baa0f039bc9e8c639caf661e05595bd91e4a1750b47b753b3629ad5ce97b6ad4"
+    },
+    {
+      "name": "test_guard.py",
+      "bytes": 3505,
+      "sha256": "2f85c4dbf8c8ab2657e4c5e2999d92474b5208bbda07340839bf588894ef561b"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 238,
+      "sha256": "ffe7041f063a1c1b9863dbf94fea3425ca754446a36ca8971c4a844b36acd529"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 16487,
+      "sha256": "ac59cfe7a7d8702110ef421fbb51995e313dc7c86ea73aea9f84aa27f986a61f"
+    },
+    {
+      "name": "approved-code.bundle",
+      "bytes": 17576351,
+      "sha256": "33ea7cd183fcbaf0e931eadce5c18c5f85202a53ca660c45e8d4cdf92a44c3b3"
+    }
+  ],
+  "configs": [
+    {
+      "arm": "x-route-priced-l009",
+      "config_sha256": "ccc6934b167640680444144de60ea6377b99e82b87cd3f753268fdecd1bba994",
+      "manifest_sha256": "5e6e997065be2d45babd6dfd3d2495b9984b9544f09432ac65c0d59bbd238ecd"
+    },
+    {
+      "arm": "x-route-priced-l015",
+      "config_sha256": "f7d7187ca3c97a0db7bc1f1b3ea62b6165a1f90827b6d2a9b9266b9b55ea0f7d",
+      "manifest_sha256": "064415458d59c40f08c8ab0cf69c0b13b9f13ce502a4301699d80e24a7704840"
+    },
+    {
+      "arm": "x-route-priced-l015-held",
+      "config_sha256": "30ec56787006419527eb36e7285a8b40711846affbf954e48297b0efb238ba58",
+      "manifest_sha256": "b9cd3b721b79d784b6fabaf9a15235c22f1428270c5f900f65aafd5bfd1e25ac"
+    },
+    {
+      "arm": "x-route-priced-l024",
+      "config_sha256": "068bf5cee580882a7d1b57b6206a3d56657fb88870ab64e29f9586d31ca832f9",
+      "manifest_sha256": "b697e07cfd621e4e3f2c282e32f29f370c67baafdb6791545798411ab7ea5323"
+    }
+  ],
+  "submitted": false,
+  "sparse_folders": [
+    ".agents",
+    ".claude",
+    ".github",
+    "assets",
+    "devtools",
+    "docs",
+    "neo_report",
+    "src",
+    "templates",
+    "tests",
+    "experiments/2026-11-05-route-priced-keep"
+  ],
+  "snapshot_sha256": "7c81f4c4b59e0fa98e85d1974e5ec39a648a63ecb7a957b85e02a0f12f8e7ce1",
+  "snapshot_files": 804,
+  "snapshot_full_sha_verified": true,
+  "preserved_partial_checkouts": [
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01-partial-full-20261107",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01-partial-sparse-20261107"
+  ],
+  "recovery": "After two checkout timeouts, neither checkout was replayed. A clean same-head sparse checkout was materialized locally, its 804 files were installed with eight bounded IO workers and full SHA verification, and the Git index and clean HEAD were verified before publication. No scientific source or setting changed; no native job submitted."
+}

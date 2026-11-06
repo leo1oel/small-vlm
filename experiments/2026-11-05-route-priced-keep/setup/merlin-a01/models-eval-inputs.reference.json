@@ -1,0 +1,9 @@
+{
+  "raw_name": "models-eval-inputs.json",
+  "raw_bytes": 561927,
+  "raw_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "stored_file": "models-eval-inputs.json.gz",
+  "stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0",
+  "encoding": "gzip",
+  "remote_bytes_unchanged": true
+}

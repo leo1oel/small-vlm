@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"phase\": \"python-start\"}\n{\"phase\": \"root-stat\", \"exists\": true}\n{\"phase\": \"sma62-setup\", \"exists\": false}\n{\"phase\": \"sma62-runs\", \"exists\": false}\n",
+  "elapsed_seconds": 6.0651705
+}

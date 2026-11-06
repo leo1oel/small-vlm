@@ -1,0 +1,74 @@
+[
+  {
+    "at": "2026-11-06T19:30:29.671535+00:00",
+    "arm": "x-route-priced-l009",
+    "job_id": "6ce4990324c63402",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304314960"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-06T19:30:32.115153+00:00",
+    "arm": "x-route-priced-l015",
+    "job_id": "ecd5e3297066cef7",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304314958"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-06T19:30:34.741491+00:00",
+    "arm": "x-route-priced-l024",
+    "job_id": "4a15d4e235182b57",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304314957"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-06T19:30:37.117487+00:00",
+    "arm": "x-route-priced-l015-held",
+    "job_id": "0e16ab18b364e612",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304314959"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  }
+]

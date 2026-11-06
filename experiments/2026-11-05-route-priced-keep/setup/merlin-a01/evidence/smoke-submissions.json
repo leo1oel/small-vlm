@@ -1,0 +1,82 @@
+[
+  {
+    "arm": "x-route-priced-l009",
+    "ssh_exit": 0,
+    "stdout_sha256": "c19074e60f6bc2c4e007b474bf950b858cb595225dbfefa01eed8aacbf1cc686",
+    "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-06T19:29:53.294376+00:00",
+      "job_id": "6ce4990324c63402",
+      "cli_exit_code": 0,
+      "config_sha256": "ccc6934b167640680444144de60ea6377b99e82b87cd3f753268fdecd1bba994",
+      "manifest_sha256": "5e6e997065be2d45babd6dfd3d2495b9984b9544f09432ac65c0d59bbd238ecd",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "smoke",
+      "arm": "x-route-priced-l009",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  },
+  {
+    "arm": "x-route-priced-l015",
+    "ssh_exit": 0,
+    "stdout_sha256": "6ccc6705e059f3cb4714c1f277c14db9c0bfd9130cf2be58983021a614fb6c79",
+    "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-06T19:29:53.142689+00:00",
+      "job_id": "ecd5e3297066cef7",
+      "cli_exit_code": 0,
+      "config_sha256": "f7d7187ca3c97a0db7bc1f1b3ea62b6165a1f90827b6d2a9b9266b9b55ea0f7d",
+      "manifest_sha256": "064415458d59c40f08c8ab0cf69c0b13b9f13ce502a4301699d80e24a7704840",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "smoke",
+      "arm": "x-route-priced-l015",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  },
+  {
+    "arm": "x-route-priced-l024",
+    "ssh_exit": 0,
+    "stdout_sha256": "dc04d80c4822cebfe551153119d5febfceeee8f4bc022ac64eb0983a142744a9",
+    "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-06T19:29:53.066235+00:00",
+      "job_id": "4a15d4e235182b57",
+      "cli_exit_code": 0,
+      "config_sha256": "068bf5cee580882a7d1b57b6206a3d56657fb88870ab64e29f9586d31ca832f9",
+      "manifest_sha256": "b697e07cfd621e4e3f2c282e32f29f370c67baafdb6791545798411ab7ea5323",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "smoke",
+      "arm": "x-route-priced-l024",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  },
+  {
+    "arm": "x-route-priced-l015-held",
+    "ssh_exit": 0,
+    "stdout_sha256": "49929a7174155e351ebf07fab274685b06502e2a2cbd24f258f3ca514acd08c3",
+    "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-06T19:29:53.288886+00:00",
+      "job_id": "0e16ab18b364e612",
+      "cli_exit_code": 0,
+      "config_sha256": "30ec56787006419527eb36e7285a8b40711846affbf954e48297b0efb238ba58",
+      "manifest_sha256": "b9cd3b721b79d784b6fabaf9a15235c22f1428270c5f900f65aafd5bfd1e25ac",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "smoke",
+      "arm": "x-route-priced-l015-held",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  }
+]

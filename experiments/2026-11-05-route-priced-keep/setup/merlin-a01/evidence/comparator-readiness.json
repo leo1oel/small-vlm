@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "comparator_head": "042c4328b4a1bb96f888888d8cce3b094085452f",
+  "inputs": {
+    "ceiling": {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-11-03-route-variants/results/probe/x-dist-static-pr96.json.gz",
+      "sha256": "619315fb0bd62346f459c71ec416ff94f97b9b338953bfe9605220a3d7cfa761"
+    },
+    "P": {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-11-03-route-variants/results/x-route-priced-s42/coco1000.json.gz",
+      "sha256": "38488b43dfd74aad6c72722a40d41c88d019c0bb83dbebd0acf435ca52854dfd"
+    },
+    "Q": {
+      "path": "/tmp/small-vlm-sma59-61-20261104/pr-94/experiments/2026-11-03-route-variants/results/x-route-anneal-s42/coco1000.json.gz",
+      "sha256": "be1ac036e5e58770fdb39054d9ed7c9b7aef7301fb36a283b483675ee921d89d"
+    },
+    "X-dist": {
+      "path": "/tmp/small-vlm-sma62-20261107/a01/approved/experiments/2026-10-24-route-selfdistill/results/x-dist-s42/coco1000.json.gz",
+      "sha256": "d61ff5def3a7e50a177e5068d31e39b68e9feec426ad05e1f89dfacfa06e848c"
+    }
+  },
+  "paired_images": 1000,
+  "static_scores_per_image": 28,
+  "rerun": false
+}

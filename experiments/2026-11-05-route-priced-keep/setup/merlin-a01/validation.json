@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "cpu_fixture_tests": 19,
+  "native_calls_in_tests": 0,
+  "composition_records": 8,
+  "composition_sha256": "433f1ac102fb87d74eea51f8a1d1004864bc05405fc9feb8b783ca5420eee905",
+  "first_gpu_smokes_pending": true
+}

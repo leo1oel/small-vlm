@@ -1,0 +1,14 @@
+{
+  "elapsed_seconds": 5.720486833,
+  "exit_code": 0,
+  "sentinel_received": true,
+  "error_flags": {
+    "timed out": false,
+    "refused": false,
+    "reset": false,
+    "closed": false,
+    "Permission denied": false,
+    "Host key verification failed": false,
+    "Broken pipe": false
+  }
+}

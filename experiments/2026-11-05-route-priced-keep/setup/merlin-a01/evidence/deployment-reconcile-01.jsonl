@@ -1,0 +1,8 @@
+{"path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01/.git/HEAD", "exists": true, "bytes": 41}
+{"path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01/.git/FETCH_HEAD", "exists": true, "bytes": 0}
+{"path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01/.git/index.lock", "exists": false, "bytes": null}
+{"path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/deployment.json", "exists": false, "bytes": null}
+{"begin": "head"}
+{"name": "head", "exit": 0, "stdout": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1", "stderr": ""}
+{"begin": "approved_present"}
+{"name": "approved_present", "exit": 0, "stdout": "", "stderr": ""}
