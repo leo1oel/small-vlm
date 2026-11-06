@@ -2,7 +2,7 @@
 id: 2026-11-06-twopass-benchmarks
 title: Benchmark the self-distilled native two-pass path (S, S-own) against X-dist at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-twopass-bench)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -13,7 +13,7 @@ linear: SMA-64
 # Becomes exp/sma-12-2026-11-06-twopass-benchmarks when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-64-2026-11-06-twopass-benchmarks
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: a2b62c359a1b39b255307bf923b2731c4efc783b
 config: none (evaluation only; the final checkpoints of SMA-58 n-selfdistill-s42 and SMA-59 n-selfdistill-own-s42)
 launcher: devtools/two_pass_harness_check.py (anchor), SELF_DISTILL_PATH=two_pass devtools/eval_tier_a.sh per two-pass arm, devtools/eval_tier_a.sh per comparator, devtools/inference_cost.py, then experiments/2026-11-06-twopass-benchmarks/compare.sh
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
