@@ -26,8 +26,11 @@
 
 The visual message is reader_handoff_audit.ReaderCapture's: the mixed attention's
 image-V part through the text output projection plus a reader's own output (a
-conditional reader's separate W_O), checked against the real attention output; its
-L2 norm over the residual entering the layer is the per-layer `write`.
+conditional reader's separate W_O, a gained-head reader's image-only read), checked
+against the real attention output; its L2 norm over the residual entering the layer is
+the per-layer `write`. With source-separated attention (R-SEP, R-TKV) text reads the
+image in a softmax of its own, so the native softmax's image mass is 0, its image-versus-
+text margin is omitted, and the message is the reader's image-only read alone.
 
 --save-features also writes geometry_features.npz (every image's pooled states, the
 sampled token rows, and the per-image attention and write values) and
