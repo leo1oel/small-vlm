@@ -1,0 +1,13 @@
+{
+  "arm": "n-reader-gains",
+  "at": "2026-11-06T09:53:40.197725+00:00",
+  "bytes": 15540578920,
+  "checkpoints": 5,
+  "elapsed_seconds": 5882.330105398782,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "optimizer": false,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/return-n-reader-gains-22667-f01/checkpoints.json",
+  "record_sha256": "d198801500e75068d2dedf11fd4bc5f3f40186d179070a864076ebe101bb7a74",
+  "status": "passed",
+  "verification": "approved upload_file: full SHA readback or metadata bound to an existing full verified readback"
+}

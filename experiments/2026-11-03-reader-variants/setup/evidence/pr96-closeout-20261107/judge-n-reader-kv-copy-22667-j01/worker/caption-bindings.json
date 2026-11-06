@@ -1,0 +1,5 @@
+{
+  "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/captions-n-reader-kv-copy-22667-f01/capeval-captions.json": "6fdb45912bf1b1f5a5dafc1d5f8e65136ab4fbf71b547d3f53f04406d79b0dd8",
+  "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/eval-fixes-a01/jobs/captions-n-reader-kv-copy-22667-f01/worker/completion.json": "db61ab7058a8cafd3a5802425d8f51d1f3d70fa0c67b28210b37bfbe566606b5",
+  "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/eval-fixes-a01/jobs/captions-n-reader-kv-copy-22667-f01/worker/evaluation-gate.json": "3f4504175aedbbbc3fe51345d51e1b0db64acd54024124749c3a3d40acec67a3"
+}

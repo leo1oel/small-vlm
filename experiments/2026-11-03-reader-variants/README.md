@@ -2,7 +2,7 @@
 id: 2026-11-03-reader-variants
 title: Conditional image reader and five reader variants on the CE-only N-dist recipe at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-reader-rce)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -35,26 +35,12 @@ jobs:
   - {"id": "f20072fe8918cb94", "arm": "n-reader-gains", "kind": "train", "state": "COMPLETED", "attempt": "warmup-r03", "final_step": 22667}
   - {"id": "7a2218135ba19c34", "arm": "n-reader-kv-copy", "kind": "train", "state": "COMPLETED", "attempt": "warmup-r03", "final_step": 22667}
   - {"id": "69f4547aeb946473", "arm": "n-reader", "kind": "train", "state": "COMPLETED", "attempt": "warmup-r03", "final_step": 22667}
-  - {"id": "8557ceaf1886e137", "arm": "n-reader-sep", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
-  - {"id": "8b0e4e2fd6ab6098", "arm": "n-reader-text-kv", "kind": "eval", "part": "scores", "step": 22667, "state": "FAILED", "result_gate": "PREFIX_PASSED_TAIL_PENDING"}
   - {"id": "f74680a64e114b7d", "arm": "n-reader-sep", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
   - {"id": "361f9eefedf20f59", "arm": "n-reader-text-kv", "kind": "eval", "part": "captions", "step": 22667, "state": "COMPLETED"}
   - {"id": "5d232aa8eeceb561", "arm": "n-reader-sep", "kind": "return", "part": "return", "step": 22667, "state": "COMPLETED"}
   - {"id": "c639d3aa76464083", "arm": "n-reader-text-kv", "kind": "return", "part": "return", "step": 22667, "state": "COMPLETED"}
-  - {"id": "567c7b60e9391215", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 1000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
-  - {"id": "8228b290d0f3827c", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 10000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
-  - {"id": "18d293cc2280a19d", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 2500, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
-  - {"id": "cebca490feac6ec5", "arm": "n-reader-sep", "kind": "eval", "part": "milestone", "step": 5000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
-  - {"id": "c43c91e3dd84682c", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 1000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
-  - {"id": "c908c03af3610edd", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 10000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
-  - {"id": "6eccd7d59d2d6af3", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 2500, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
-  - {"id": "30dc1c002718b1d4", "arm": "n-reader-text-kv", "kind": "eval", "part": "milestone", "step": 5000, "state": "FAILED", "failure": "unsupported-source-separated-geometry", "result_gate": "COCO_RECAP_PREFIX_ONLY"}
-  - {"id": "63c99352b981785e", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
-  - {"id": "d565195e61e7818c", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "FAILED", "attempt": "closeout-a01", "failure": "judge-input-omission-before-results"}
   - {"id": "9fa62e4d4d9c8715", "arm": "n-reader-sep", "kind": "eval", "part": "likelihood", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
-  - {"id": "574f6fe61c8d8ac4", "arm": "n-reader-sep", "kind": "eval", "part": "geometry", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "unsupported-source-separated-geometry", "result_gate": "NOT_PASSED"}
   - {"id": "5b6c383399022868", "arm": "n-reader-text-kv", "kind": "eval", "part": "likelihood", "step": 22667, "state": "COMPLETED", "attempt": "score-tail-a02"}
-  - {"id": "4ca65cffd7734081", "arm": "n-reader-text-kv", "kind": "eval", "part": "geometry", "step": 22667, "state": "FAILED", "attempt": "score-tail-a02", "failure": "unsupported-source-separated-geometry", "result_gate": "NOT_PASSED"}
   - {"id": "a19badb5e67bbbd4", "arm": "n-reader-sep", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
   - {"id": "ac09b3d2ba515067", "arm": "n-reader-text-kv", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
   - {"id": "d17cee8ccbc56033", "arm": "n-reader-sep", "kind": "eval", "part": "centroid", "step": 1000, "state": "COMPLETED", "attempt": "centroid-a04"}
@@ -128,22 +114,24 @@ jobs:
   - {"id": "dba2b70734d39cdd", "arm": "n-reader-kv-copy", "kind": "eval", "part": "nongeo-milestone", "step": 10000, "state": "COMPLETED", "attempt": "eval-fixes-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
 
 #  - {id: 123456, arm: baseline, kind: train}
-  - {"id": "1b9078efa0369a4a", "arm": "n-reader", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-judge-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
-  - {"id": "0070cd334509f764", "arm": "n-reader-avr", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-judge-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
-  - {"id": "36dcccfa20e238ea", "arm": "n-reader-gains", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-judge-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
-  - {"id": "7d8b9a86bc1d3bbf", "arm": "n-reader-kv-copy", "kind": "judge", "part": "judge", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-judge-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "1b9078efa0369a4a", "arm": "n-reader", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "eval-fixes-judge-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "0070cd334509f764", "arm": "n-reader-avr", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "eval-fixes-judge-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "36dcccfa20e238ea", "arm": "n-reader-gains", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "eval-fixes-judge-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
+  - {"id": "7d8b9a86bc1d3bbf", "arm": "n-reader-kv-copy", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "eval-fixes-judge-a01", "evaluation_commit": "bd1aefa3609435708d065dc467f148833095b523"}
 
-result: "All GPU readouts and checkpoint returns verified; four CPU CAPEval suites submitted before final six-arm closeout."
+
+
+result: "Separate text/image softmaxes lower COCO caption NLL: difference vs native -0.05219 [-0.07004, -0.03481] nats (paired 95% CI), closing 17.6% of the native-to-separate-tower gap; the text-K/V version gives -0.04784 [-0.06511, -0.03059] (16.1%). Both pass the image-use rule; the other four readers do not qualify. The fixed rule carries the separate-softmax reader."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a better way for text to read the image rows inside one native pass close part of the 0.297-nat caption gap between the native model and the separate-tower model, and which kind of reader does it?
-  answer: "All six final COCO readouts and the requested geometry are available; SEP/TKV accepted gains stand. Four new CAPEval suites remain in progress, so complete six-arm closeout is pending."
-  meaning: "GPU evaluation and checkpoint return are complete. Pending work is API judging and final statistics/reporting, with no further training or GPU evaluation currently required."
-  needs_decision: ""
-  progress: "All six trainings, all 30 geometry checkpoints, all COCO/ReCap/centroid/likelihood tasks, caption generation, all 30 checkpoint returns and all W&B histories are verified. Four first-time CPU CAPEval judge jobs are submitted; final six-arm reporting follows."
-  eta: "Four CPU/API judge jobs pending completion; prior two-arm judges took about 35 minutes after worker start, an estimate only."
+  answer: "Separate text/image softmaxes lower COCO caption NLL: difference vs native -0.05219 [-0.07004, -0.03481] nats (paired 95% CI), closing 17.6% of the native-to-separate-tower gap; the text-K/V version gives -0.04784 [-0.06511, -0.03059] (16.1%). Both pass the image-use rule; the other four readers do not qualify. The fixed rule carries the separate-softmax reader."
+  meaning: "Removing the mixed read is a secondary lever. Switching its image read to text K/V adds no counting gain, and neither candidate beats shared self-distillation by a counting amount. Most of the native gap remains. This is one training seed per arm; new scaling or stacking is not authorized."
+  needs_decision: "Captain: confirm the separate-softmax reader as the secondary lever carried by the fixed rule and the proposed SMA-31/SMA-36 disposition. Any stacked run needs a composition check and separate owner approval; no follow-on was launched."
+  progress: "All six formal arms, 30 checkpoint evaluations, 18 CAPEval judge passes, all 30 checkpoint returns and all six W&B histories are verified. No job remains for the authorized SMA-60 scope."
+  eta: "Technical closeout complete; awaiting captain review."
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: six native readers trained in parallel, each the native baseline with only how text reads the image rows changed (the conditional image reader, its query-gated form, separate text and image softmaxes, that read through the text keys and values, a second read with its own text-initialized keys and values, and per-head gains on the existing output); compared with SMA-58's native baseline, separate-tower baseline and self-distilled native from the same cluster
@@ -430,26 +418,38 @@ The reader carried forward is the candidate with the lowest NLL; when the next c
 
 ## Results
 
-All six arms completed training and their prescribed GPU evaluations. Thirty checkpoint geometry readouts pass the original closure tolerance, and all thirty checkpoints are returned without optimizer state. The four newly completed reader arms now have first-time CPU CAPEval judges submitted; the final six-arm comparison waits for those suites.
+Separate text/image softmaxes lower COCO caption NLL: difference vs native -0.05219 [-0.07004, -0.03481] nats (paired 95% CI), closing 17.6% of the native-to-separate-tower gap; the text-K/V version gives -0.04784 [-0.06511, -0.03059] (16.1%). Both pass the image-use rule; the other four readers do not qualify. The fixed rule carries the separate-softmax reader.
 
-| Arm                | Final COCO NLL | Difference vs N-dist (paired 95% CI) | CAPEval                         |
-| ------------------ | -------------: | ------------------------------------ | ------------------------------- |
-| `n-reader`         |        4.85771 | -0.00503 [-0.02106, +0.01109]        | pending first-time CPU judges   |
-| `n-reader-avr`     |        4.86880 | +0.00607 [-0.01005, +0.02248]        | pending first-time CPU judges   |
-| `n-reader-sep`     |        4.81054 | -0.05219 [-0.07004, -0.03481]        | three accepted passes unchanged |
-| `n-reader-text-kv` |        4.81490 | -0.04784 [-0.06511, -0.03059]        | three accepted passes unchanged |
-| `n-reader-kv-copy` |        4.88694 | +0.02421 [+0.01101, +0.03736]        | pending first-time CPU judges   |
-| `n-reader-gains`   |        4.86843 | +0.00570 [-0.00017, +0.01141]        | pending first-time CPU judges   |
+| Reader                                            | COCO NLL | Difference vs N-dist [paired 95% CI] | Gap closed | CAPEval C % | CAPEval P % |
+| ------------------------------------------------- | -------- | ------------------------------------ | ---------- | ----------- | ----------- |
+| [R-CE](results/n-reader-s42/tier_a.json)          | 4.85771  | -0.00503 [-0.02106, +0.01109]        | 1.7%       | 44.45       | 42.77       |
+| [R-AVR](results/n-reader-avr-s42/tier_a.json)     | 4.86880  | +0.00607 [-0.01005, +0.02248]        | -2.0%      | 44.59       | 43.64       |
+| [R-SEP](results/n-reader-sep-s42/tier_a.json)     | 4.81054  | -0.05219 [-0.07004, -0.03481]        | 17.6%      | 43.13       | 44.30       |
+| [R-TKV](results/n-reader-text-kv-s42/tier_a.json) | 4.81490  | -0.04784 [-0.06511, -0.03059]        | 16.1%      | 44.15       | 43.60       |
+| [R-KVC](results/n-reader-kv-copy-s42/tier_a.json) | 4.88694  | +0.02421 [+0.01101, +0.03736]        | -8.1%      | 42.89       | 43.33       |
+| [R-GAIN](results/n-reader-gains-s42/tier_a.json)  | 4.86843  | +0.00570 [-0.00017, +0.01141]        | -1.9%      | 41.42       | 39.50       |
 
-These are final-step 22,667, seed-42, Merlin COCO-1000 scores using identical keys/token counts and the existing bf16/MATH/EOS-excluded protocol. Intervals use 10,000 paired image bootstrap draws (seed 20261014), exclude training-seed variation, and do not select checkpoints. The original SEP/TKV CAPEval results and all other accepted results remain unchanged. [Six-arm COCO and all 30 geometry readouts](results/reader-gpu-closeout.json).
+All runs use seed 42 and final step 22,667 on Merlin, 4 H100 80 GB, fp32 master weights/bf16 autocast and the approved default throughput profile. N-dist, X-dist and shared S are the matched SMA-58 comparators. The baseline gap is 0.29714 nats. COCO is caption-token NLL with EOS excluded, using 10,000 paired image bootstrap draws, seed 20261014, identical 1,000 image keys and token counts. CAPEval uses three zero-error passes per arm on the same 300 images and 14,965 checklist items per pass, with the original 2,048-token generation cap. Its intervals resample images and judge passes. Intervals exclude training-seed variation and are not adjusted for multiple comparisons; the original 0.012-nat yardstick and decision rules are unchanged.
 
-Geometry uses PR96 `e43555874fc57e25b12b074a8ce7b6cbd74dfad7`; the four newly completed readers' other first-time scores retain the approved original executable. Every geometry checkpoint passes the 0.025 closure tolerance on all 28 layers. SEP/TKV native image attention is zero and the undefined modality margin is absent. Final geometry uses 1,000 pairs; each diagnostic milestone uses 256.
+The judge response model is `gpt-5.4-2026-03-05` on the same Azure deployment as all SMA-58 comparators. This is the project's CAPEval-style protocol: official prompts, parser and aggregation, with Azure GPT replacing the official Qwen judge. It is not an official-judge leaderboard score.
 
-The new four-arm checkpoint return audit covers 20 checkpoints / 200 files, each fully SHA verified and checked after Azure upload; together with accepted SEP/TKV returns, all six arms' five required checkpoints are delivered. Per-arm `checkpoints.json` files remain usable by `checkpoint_return.py fetch`. Outputs and checkpoints are preserved. [Component, return and judge-submission evidence](setup/evidence/gpu-closeout-judges-started-20261107/closeout.json).
+R-SEP minus R-CE is -0.04717 [-0.06072, -0.03391] nats, a counting gain. This contrast keeps the image message and its writer, and removes the native mixed read, supporting separate normalization on this recipe. R-TKV minus R-SEP is +0.00436 [-0.00463, +0.01359]; it does not count, so this experiment provides no counting evidence that text K/V improves that single-pass reader. Neither tests re-encoding the image rows in a second pass. Against N-dist, the shuffled-gap changes are +0.09437 [+0.07202, +0.11671] for R-SEP and +0.07705 [+0.05525, +0.09866] for R-TKV, both positive with intervals excluding zero. Both are secondary levers, and neither reaches the half-gap threshold. R-SEP has the lowest candidate NLL; R-TKV is not worse by a counting amount and has the same added-parameter count, so the specified ordering retains R-SEP. R-KVC is significantly worse than N-dist and is dropped by the rule. R-CE, R-AVR and R-GAIN show no counting gain. The other mechanism contrasts are recorded but not interpreted, because neither member is a candidate under the preregistered gate.
 
-![Training loss and gradient curves](figures/training-curves.png)
+CAPEval precision changes against N-dist are +3.738 [+0.935, +6.521] pp for R-SEP and +3.037 [+0.226, +5.850] pp for R-TKV. Other readers can improve individual CAPEval measures without passing the primary NLL rule. The candidates' blank-image gaps fall even though their shuffled-image gaps rise; the image-use designation follows the prespecified shuffled-gap criterion and is not a claim that every image intervention improves.
 
-The four pending judges each perform the original three passes on 300 images / 14,965 checklist items, using the complete verified official CAPEval inputs. No completed inference is repeated. Full six-arm technical closeout and scientific acceptance are not yet claimed.
+The paired differences against shared S are -0.01247 [-0.03172, +0.00681] for R-SEP and -0.00812 [-0.02688, +0.01068] for R-TKV; neither counts. The six readers differ in added parameters (448 to 117.5M), so raw performance is not an equal-capacity comparison.
+
+![Held-out trajectories and final paired contrasts](figures/heldout-closeout.png)
+
+All 30 geometry checkpoints pass the original 0.025 reader-closure tolerance at all 28 layers: final 1,000 pairs, milestone 256 pairs. R-SEP/R-TKV correctly report zero native image-attention mass and omit its undefined modality margin; this does not mean their separate reader ignores images. Geometry alone uses PR96 `e4355587`; accepted scores and all other first-time readouts retain the approved execution path `bd1aefa3`. Previously accepted raw results are unchanged.
+
+[Complete metrics, paired intervals, five mechanism contrasts and diagnostic milestones](report.md) · [Machine-readable analysis](results/analysis.json) · [SHA-bound components and checkpoint returns](setup/evidence/pr96-closeout-20261107/closeout.json).
+
+![Training loss and gradients](figures/training-curves.png)
+
+All 30 required checkpoints have been returned to Azure without optimizer state, with full SHA verification and readback-bound `checkpoints.json` records. Six complete W&B histories are linked in the spec and in the [experiment group](https://wandb.ai/leonardo666-tsinghua-university/small-vlm?groups=2026-11-03-reader-variants). Original outputs, checkpoints and judgment files remain preserved.
+
+Technical closeout is complete. Captain review is requested for the fixed-rule conclusion and the related SMA-31/SMA-36 disposition. Any stacking proposal needs a composition check and separate approval; no new experiment was launched.
 
 ## Log
 
@@ -743,3 +743,11 @@ All four rerun W&B uploads are verified `finished` at step 22,667 with the origi
 <!-- seed-gpu-closeout-judges-started-20261107 -->
 
 All six trainings, all 30 geometry checkpoints, all COCO/ReCap/centroid/likelihood tasks, caption generation, all 30 checkpoint returns and all W&B histories are verified. Four first-time CPU CAPEval judge jobs are submitted; final six-arm reporting follows. All 58 submitted evaluation/return components completed successfully; none is still running or queued. This update responds to firstmate comment 6689191352. The four judge configs were previously unconsumed and are submitted exactly once with fresh native IDs; each binds its own completed 300-caption gate and hashes. [Readouts and submission evidence](setup/evidence/gpu-closeout-judges-started-20261107/closeout.json).
+
+### 2026-11-07: PR96 closeout verified
+
+<!-- seed-pr96-closeout-20261107 -->
+
+All six formal arms, 30 checkpoint evaluations, six three-pass CAPEval suites, all 30 checkpoint returns and all six W&B histories are verified. PR96 geometry passed at every requested checkpoint. [Complete evidence and delivery audit](setup/evidence/pr96-closeout-20261107/closeout.json). Scientific training commits, original settings and accepted raw metrics remain unchanged. Repository review-storage deduplication is lossless and did not modify any remote deployment.
+
+The 14 unsuccessful superseded evaluation/judge attempts were moved out of the current `jobs:` list into [their full historical records](setup/evidence/pr96-closeout-20261107/superseded-jobs.json). Their accepted score prefixes remain in the component audit; the successful replacement tails complete the requested scope. No failed attempt was relabelled as successful.

@@ -1,0 +1,167 @@
+{
+  "a": "/private/tmp/small-vlm-eval-fixes-20261106/a01/approved/experiments/2026-10-24-route-selfdistill/results/n-selfdistill-s42",
+  "b": "/private/tmp/small-vlm-eval-fixes-20261106/a01/assembled/93/n-reader-gains-s42",
+  "coco1000": {
+    "caption_token": {
+      "nll_correct": {
+        "difference": 0.04541494191032047,
+        "ci95": [
+          0.03054126696204691,
+          0.0600554831941372
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_shuffled": {
+        "difference": -0.0668822134088719,
+        "ci95": [
+          -0.08378943204564912,
+          -0.05021587786156656
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_blank": {
+        "difference": 0.2311472014558127,
+        "ci95": [
+          0.19935978641795002,
+          0.26233067906965474
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      }
+    },
+    "with_eos": {
+      "nll_correct": {
+        "difference": 0.012699560407387622,
+        "ci95": [
+          -0.0012079147906976172,
+          0.026318033607490313
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_shuffled": {
+        "difference": -0.06293129993733404,
+        "ci95": [
+          -0.0787843227803655,
+          -0.047225878232579094
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_blank": {
+        "difference": 0.21873079275892704,
+        "ci95": [
+          0.18990468644660322,
+          0.24744896430422622
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      }
+    }
+  },
+  "recap256": {
+    "nll_image": {
+      "difference": -0.0018820314867409316,
+      "ci95": [
+        -0.003037502668360442,
+        -0.0007656440630002318
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_shuffled": {
+      "difference": 0.030074010883029578,
+      "ci95": [
+        0.027811485936555965,
+        0.03246051860729687
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_text_only": {
+      "difference": 0.014783157186773754,
+      "ci95": [
+        0.012979135322489685,
+        0.016623812339869662
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_gray": {
+      "difference": 0.10282244034667787,
+      "ci95": [
+        0.09864725858262609,
+        0.10716105083136954
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_text_blocked": {
+      "difference": 0.014783171572071874,
+      "ci95": [
+        0.01297912857144096,
+        0.0166238128642349
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    }
+  },
+  "capeval": {
+    "C": {
+      "difference": 0.43880164829045754,
+      "ci95": [
+        -2.0549923395725402,
+        2.9973075368761393
+      ],
+      "excludes_zero": false
+    },
+    "P": {
+      "difference": -1.8274824721199892,
+      "ci95": [
+        -4.638894311101615,
+        0.9859572936845872
+      ],
+      "excludes_zero": false
+    },
+    "yes_rate": {
+      "difference": -0.5724468203586142,
+      "ci95": [
+        -1.4109737982996826,
+        0.263091764730496
+      ],
+      "excludes_zero": false
+    },
+    "n_images": 300,
+    "passes": [
+      3,
+      3
+    ],
+    "draws": 10000
+  },
+  "coverage": {
+    "recap_images": 256,
+    "recap_token_counts_identical": true,
+    "capeval_images": 300,
+    "capeval_passes": [
+      3,
+      3
+    ],
+    "capeval_checklist_totals_identical": true,
+    "capeval_items_per_pass": 14965,
+    "judge_response_model": "gpt-5.4-2026-03-05",
+    "judge_protocol": "CAPEval official prompt/parser/aggregation, with Azure GPT replacing the official Qwen judge."
+  }
+}

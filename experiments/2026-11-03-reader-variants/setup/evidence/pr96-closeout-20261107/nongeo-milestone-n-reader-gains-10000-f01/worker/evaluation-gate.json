@@ -1,0 +1,63 @@
+{
+  "arm": "n-reader-gains",
+  "at": "2026-11-06T08:45:40.684676+00:00",
+  "centroid_val": 5000,
+  "coco1000": {
+    "images": 1000,
+    "nll": [
+      4.827250270514736,
+      5.500230487097278,
+      6.147632023651895
+    ],
+    "self_distill_path": "single"
+  },
+  "files": [
+    {
+      "bytes": 1079,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-milestone-n-reader-gains-10000-f01/centroid_probe.json",
+      "sha256": "1945e9793f4e850f499a51beff22e46f1966810d280570c1080c82cb3ee1ebbf"
+    },
+    {
+      "bytes": 1070,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-milestone-n-reader-gains-10000-f01/checkpoint-sha256.txt",
+      "sha256": "365a4c8bb8ad8953d12d06a1800efcb53b8ee836bbd803b46059559489378ff0"
+    },
+    {
+      "bytes": 387960,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-milestone-n-reader-gains-10000-f01/coco1000.json",
+      "sha256": "1be5e085d51f65cc128c97416a370b3eb1b9f52cd5297f333b8ce9d6eaaa6a10"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-milestone-n-reader-gains-10000-f01/env-freeze-c56f5c252ad618d8.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-milestone-n-reader-gains-10000-f01/env-torch-c56f5c252ad618d8.txt",
+      "sha256": "fd9b43327909ff81d7a3e6f90f1353d7064df923c0eeac2e1568bcf8ae5b969a"
+    },
+    {
+      "bytes": 436,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-milestone-n-reader-gains-10000-f01/recap256.header.json",
+      "sha256": "4672db4aa7d5f0af5d8de01021eaf91905622e619fb852c8ec994bb7b117220f"
+    },
+    {
+      "bytes": 101079,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-milestone-n-reader-gains-10000-f01/recap256.jsonl",
+      "sha256": "fc87b15192d9c76eb1aca43ece539d47a8d5044b015a4a888706bb99839b7542"
+    },
+    {
+      "bytes": 37,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/nongeo-milestone-n-reader-gains-10000-f01/timings-nongeo-milestone.tsv",
+      "sha256": "085a453d703201c704208cf4a3e61a0f1c57259a633268ffff4c4c6ca2ce0588"
+    }
+  ],
+  "geometry_separate": true,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "nongeo-milestone",
+  "recap256": 256,
+  "status": "passed",
+  "step": 10000,
+  "training_head": "bd1aefa3609435708d065dc467f148833095b523"
+}
