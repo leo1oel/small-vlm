@@ -377,12 +377,12 @@ The replacement smoke `9cf63e55cd3f04e8` passed at 13:50:06 UTC. Independent ver
 
 The owner instructed proceeding to formal GPU allocation after smoke without another prompt. At 14:03 UTC, submitted each approved formal run exactly once:
 
-| Arm           | Native job        | Trial     |
-| ------------- | ----------------- | --------- |
-| n-dist        | 93bfdcd175ee385a  | 303960660 |
+| Arm           | Native job       | Trial     |
+| ------------- | ---------------- | --------- |
+| n-dist        | 93bfdcd175ee385a | 303960660 |
 | x-dist        | aded2e55fa790750 | 303960667 |
-| x-route       | 7c0dda75acffe878  | 303960668 |
-| n-selfdistill | ab7a1385a8964581  | 303960672 |
+| x-route       | 7c0dda75acffe878 | 303960668 |
+| n-selfdistill | ab7a1385a8964581 | 303960672 |
 
 Each has 4 H100 / 32 CPUs / 512,000 MiB, 22,667 steps, seed 42, 4 x GA2 x 8,000 tokens, LR 2e-5, fp32 masters/bf16, at `0c06930c2717cca10d9494822fbb57f97b1bcb8c`. The full-run worker is byte-identical to the passed-smoke worker. It reads the retained shared copy directly and revalidates its identity. The 16-hour outer limit covers bounded staging plus up to 12 hours of training. Fresh controls are under `setup/2026-10-24-route-selfdistill/a04-formal/jobs/`; outputs use the original campaign root `runs/2026-10-24-route-selfdistill/<arm>/0.6b/s42/cosine`. [Package, six CPU gate/submission tests and evidence](setup/merlin-a04-formal/README.md); [initial queued states](setup/merlin-a04-formal/evidence/initial-observation.json). Smoke gate SHA is `5f3df7a89169ca958051a698887bd7abd84cb134c37e311dac40400e1e6fa0c6`, completion SHA `ad2c4c030621d573e1a675eb4cc7ca110e3d4a50841e84e7aff1c26fd487ab19`. Every invocation is now consumed; no replay or timer was installed.
 
@@ -400,11 +400,11 @@ The completed N-dist job moves from active `jobs` to this Log and receives no fu
 
 The three remaining formal runs completed successfully at the approved `0c06930c2717cca10d9494822fbb57f97b1bcb8c`:
 
-| Arm                   | Native job        | Completion (UTC)    | Final step | Training loss |
-| --------------------- | ----------------- | ------------------- | ---------- | ------------- |
+| Arm                   | Native job       | Completion (UTC)    | Final step | Training loss |
+| --------------------- | ---------------- | ------------------- | ---------- | ------------- |
 | X-dist                | aded2e55fa790750 | 2026-10-25 18:57:08 | 22,667     | 1.33635       |
-| Routed X-dist         | 7c0dda75acffe878  | 2026-10-25 21:00:55 | 22,667     | 1.43577       |
-| Self-distilled native | ab7a1385a8964581  | 2026-10-25 21:11:43 | 22,667     | 2.73796       |
+| Routed X-dist         | 7c0dda75acffe878 | 2026-10-25 21:00:55 | 22,667     | 1.43577       |
+| Self-distilled native | ab7a1385a8964581 | 2026-10-25 21:11:43 | 22,667     | 2.73796       |
 
 N-dist's earlier completion was already reported. All four wrapper/child exit codes are zero, final checkpoint markers record world 4 and step 22,667, and the full trainer histories have finite recorded loss and gradient values. Required milestone markers at 1,000/2,500/5,000/10,000 exist for every arm. Full public receipts and independently checked trainer-state SHA values are in [completion evidence](setup/evidence/formal-completions-20261026/index.json). Training losses use different objectives and are not held-out metrics or a scientific comparison. The routed arm's final training keep fraction is zero; the prescribed held-out NLL comparison is still required before applying its decision rule.
 
