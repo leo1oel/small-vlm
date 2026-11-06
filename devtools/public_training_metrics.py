@@ -1,4 +1,8 @@
-"""Proposed observation-only export; NOT installed or used by any submitted job."""
+"""Opt-in export of numeric training metrics, one JSON line per training log.
+
+`train_campaign.py` calls it on rank zero when `VLM_PUBLIC_TRAIN_METRICS=1`;
+SMA-60's formal runs used it.
+"""
 
 import json
 import math

@@ -1,0 +1,12 @@
+{
+  "arm": "n-reader-avr",
+  "run_id": "n87q1blf",
+  "offline_history_records": 22668,
+  "offline_step_rows": 0,
+  "offline_max_step": null,
+  "offline_last_steps": [],
+  "offline_summary_last_steps": [],
+  "api_summary_step": 17183,
+  "api_tail_rows": 668,
+  "api_tail_max_step": 22667
+}

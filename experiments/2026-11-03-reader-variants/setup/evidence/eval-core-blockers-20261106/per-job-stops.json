@@ -1,0 +1,144 @@
+[
+  {
+    "tag": "milestone-n-reader-sep-1000-a01",
+    "action": "per-job STOP written",
+    "stop_sha256": "7f1b742dc4330646f4e2768527413cd05325dc627ccc7092f6bbd6d5fb03fa28",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.504934+00:00",
+      "pr": 93,
+      "tag": "milestone-n-reader-sep-1000-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-sep-1000-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01",
+      "reason": "approved capture rejects verified SEP/TKV config; preserve completed COCO/ReCap; geometry support needs owner-approved core change",
+      "proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    }
+  },
+  {
+    "tag": "milestone-n-reader-sep-2500-a01",
+    "action": "per-job STOP written",
+    "stop_sha256": "5f63b289315a2cf213a294b4f99d627b2d9fe0645388eb4301bd02a783e66809",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.539700+00:00",
+      "pr": 93,
+      "tag": "milestone-n-reader-sep-2500-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-sep-2500-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-2500-a01",
+      "reason": "approved capture rejects verified SEP/TKV config; preserve completed COCO/ReCap; geometry support needs owner-approved core change",
+      "proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    }
+  },
+  {
+    "tag": "milestone-n-reader-sep-5000-a01",
+    "action": "per-job STOP written",
+    "stop_sha256": "87974245ba1c7e0dc32009b0276b710c3c659bab2545f9ac20338ed250ef1566",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.572924+00:00",
+      "pr": 93,
+      "tag": "milestone-n-reader-sep-5000-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-sep-5000-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-5000-a01",
+      "reason": "approved capture rejects verified SEP/TKV config; preserve completed COCO/ReCap; geometry support needs owner-approved core change",
+      "proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    }
+  },
+  {
+    "tag": "milestone-n-reader-sep-10000-a01",
+    "action": "per-job STOP written",
+    "stop_sha256": "a1e9d16de696f99c69d191fb69cdcb3ad7659cb1de48bd8bb0aa837a35fae0bd",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.608023+00:00",
+      "pr": 93,
+      "tag": "milestone-n-reader-sep-10000-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-sep-10000-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-10000-a01",
+      "reason": "approved capture rejects verified SEP/TKV config; preserve completed COCO/ReCap; geometry support needs owner-approved core change",
+      "proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    }
+  },
+  {
+    "tag": "milestone-n-reader-text-kv-1000-a01",
+    "action": "per-job STOP written",
+    "stop_sha256": "a3f10f28f8cd63fffbd2614d47f8dc3b03770d1941a420cea0930f0cb2b1d1ac",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.636645+00:00",
+      "pr": 93,
+      "tag": "milestone-n-reader-text-kv-1000-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-text-kv-1000-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-text-kv-1000-a01",
+      "reason": "approved capture rejects verified SEP/TKV config; preserve completed COCO/ReCap; geometry support needs owner-approved core change",
+      "proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    }
+  },
+  {
+    "tag": "milestone-n-reader-text-kv-2500-a01",
+    "action": "per-job STOP written",
+    "stop_sha256": "9b473a725c02a74739ffab16756d50a61c0ec2d3ebc0b6560f4e480ca5279c30",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.706361+00:00",
+      "pr": 93,
+      "tag": "milestone-n-reader-text-kv-2500-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-text-kv-2500-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-text-kv-2500-a01",
+      "reason": "approved capture rejects verified SEP/TKV config; preserve completed COCO/ReCap; geometry support needs owner-approved core change",
+      "proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    }
+  },
+  {
+    "tag": "milestone-n-reader-text-kv-5000-a01",
+    "action": "per-job STOP written",
+    "stop_sha256": "2f0b70a37f0050cdc6d0f2ff9865df30aaaabd4975277db154d3ce4ee61c92fa",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.734282+00:00",
+      "pr": 93,
+      "tag": "milestone-n-reader-text-kv-5000-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-text-kv-5000-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-text-kv-5000-a01",
+      "reason": "approved capture rejects verified SEP/TKV config; preserve completed COCO/ReCap; geometry support needs owner-approved core change",
+      "proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    }
+  },
+  {
+    "tag": "milestone-n-reader-text-kv-10000-a01",
+    "action": "per-job STOP written",
+    "stop_sha256": "6947a6d32a3cc6e20347fd977faddb962e53cb07566df2e6cff9731a075103a3",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.808688+00:00",
+      "pr": 93,
+      "tag": "milestone-n-reader-text-kv-10000-a01",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-text-kv-10000-a01",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-text-kv-10000-a01",
+      "reason": "approved capture rejects verified SEP/TKV config; preserve completed COCO/ReCap; geometry support needs owner-approved core change",
+      "proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    }
+  },
+  {
+    "tag": "geometry-n-reader-sep-22667-a02",
+    "action": "per-job STOP written",
+    "stop_sha256": "37bb16e789792848e4a48697e852d8807d164c927966934b13d9151368414582",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.892173+00:00",
+      "pr": 93,
+      "tag": "geometry-n-reader-sep-22667-a02",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/score-tail-a02/jobs/geometry-n-reader-sep-22667-a02",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/score-tail-a02/geometry-n-reader-sep-22667-a02",
+      "reason": "public scientific evaluator error; terminate observation/exit cleanup wait without retry or tolerance changes",
+      "error_file": "geometry-error-public.json",
+      "error_sha256": "802094075edb5c87263b6c2b9d2307bc9986b46972073c5ce42f1c88fe0edefb"
+    }
+  },
+  {
+    "tag": "geometry-n-reader-text-kv-22667-a02",
+    "action": "per-job STOP written",
+    "stop_sha256": "9eb2f6f4e945980415d3128b1907fd38520bf858f14ccb11e0a12bba3a9bf9d0",
+    "receipt": {
+      "at": "2026-11-05T20:12:32.938444+00:00",
+      "pr": 93,
+      "tag": "geometry-n-reader-text-kv-22667-a02",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/score-tail-a02/jobs/geometry-n-reader-text-kv-22667-a02",
+      "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/score-tail-a02/geometry-n-reader-text-kv-22667-a02",
+      "reason": "public scientific evaluator error; terminate observation/exit cleanup wait without retry or tolerance changes",
+      "error_file": "geometry-error-public.json",
+      "error_sha256": "7a6e852397956623d68c8358d5fe2fb0f707c777118378d7343226cb1ff84118"
+    }
+  }
+]

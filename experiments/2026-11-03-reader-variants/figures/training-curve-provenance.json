@@ -1,0 +1,48 @@
+{
+  "sources": [
+    {
+      "arm": "n-reader",
+      "raw_sha256": "d87c8ebeea25c32fe4b45becbd8c9ce2210b1716e57387d198ab238326f2ef35",
+      "raw_bytes": 11547881,
+      "source": "/private/tmp/small-vlm-eval-fixes-20261106/a01/training-public/n-reader/train-n-reader-metrics.jsonl.gz",
+      "stored_sha256": "33524debed4c42705b109a474f87ee17543baf63720fb61ceac96d6e484e27e2"
+    },
+    {
+      "arm": "n-reader-avr",
+      "raw_sha256": "375c868fdbfbb770474ad995d30d8eb1572e0eb8fa65ff37172808ec60caf5e1",
+      "raw_bytes": 11547895,
+      "source": "/private/tmp/small-vlm-eval-fixes-20261106/a01/training-public/n-reader-avr/train-n-reader-avr-metrics.jsonl.gz",
+      "stored_sha256": "303a1e381bccda348b186ee7f5dfe9a0fa18698b8584ec40c6592675733b277c"
+    },
+    {
+      "arm": "n-reader-sep",
+      "raw_sha256": "374f7f8492047ae8cb01e1de40dcc024e4f86ad9c1fd5c5b9361db9cb5bd5b2c",
+      "raw_bytes": 11546019,
+      "source": "/tmp/small-vlm-sma59-61-20261104/pr-93/experiments/2026-11-03-reader-variants/setup/evidence/formal-outcomes-20261105/n-reader-sep/worker/train-n-reader-sep-metrics.jsonl.xz",
+      "stored_sha256": "4af1bddcfce446020e775b72b2fcd29c80dc8ad6b7021bbe3808a93ca9d0caca"
+    },
+    {
+      "arm": "n-reader-text-kv",
+      "raw_sha256": "a62c73bfa3dc79fe41bfa50d63f1e1e2498d67ff73444dd54d0cfaa697f031d9",
+      "raw_bytes": 11547393,
+      "source": "/tmp/small-vlm-sma59-61-20261104/pr-93/experiments/2026-11-03-reader-variants/setup/evidence/formal-outcomes-20261105/n-reader-text-kv/worker/train-n-reader-text-kv-metrics.jsonl.xz",
+      "stored_sha256": "834d7072e53e42c73ca13847613b33aa97643ded4d8ac5f051e1ffc17511542e"
+    },
+    {
+      "arm": "n-reader-kv-copy",
+      "raw_sha256": "0141dacf0a17f3f3cf8aa301e785515871c7fc4118cafc2763ebf3f699239253",
+      "raw_bytes": 11546406,
+      "source": "/private/tmp/small-vlm-eval-fixes-20261106/a01/training-public/n-reader-kv-copy/train-n-reader-kv-copy-metrics.jsonl.gz",
+      "stored_sha256": "082c3eddc3b62f1cceac2c019ab030d22c58e3f515c2a555e0ead677ecaafad2"
+    },
+    {
+      "arm": "n-reader-gains",
+      "raw_sha256": "bb57e7fbcbaaf1a4c8be08985b6f12300220ee3deb880b03183c35253139d2e5",
+      "raw_bytes": 11545722,
+      "source": "/private/tmp/small-vlm-eval-fixes-20261106/a01/training-public/n-reader-gains/train-n-reader-gains-metrics.jsonl.gz",
+      "stored_sha256": "ecf2942aa48dfdcea8019c8d0643f2becc474e2a4b01de581eb1910ee6ac3a6c"
+    }
+  ],
+  "smoothing": "Every raw step is faint; 200-step trailing arithmetic mean is solid. Dotted line: warmup 680. Guard decisions use raw values.",
+  "scope": "Descriptive training curves, not held-out evidence."
+}

@@ -1,0 +1,23 @@
+{
+  "reproduction": "approved run_pope with missing manifest fails before using a scorer",
+  "error_class": "FileNotFoundError",
+  "science_source_sha256": "fb2967778f1b7e5bd4a507d824a2cb14de5f15620228727c541a5e10719fd6f3",
+  "models_manifest_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "all_inputs_manifest_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "verified_shared_manifest_entries": [
+    {
+      "relative": "benchmarks/pope-statements/manifest.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/benchmarks/pope-statements/manifest.json",
+      "bytes": 2475629,
+      "sha256": "93c84216ea9a38a5aa072c74ae7cbf2ca65fbef2d21ef268db2a63ea47576a7c"
+    },
+    {
+      "relative": "benchmarks/sugarcrepe/manifest.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/benchmarks/sugarcrepe/manifest.json",
+      "bytes": 2175114,
+      "sha256": "d3fd8c37ba409c2bb03be0ca1a40982241c48e861c214c3a41322bab665a521a"
+    }
+  ],
+  "real_gpu_calls": 0,
+  "private_logs_read": false
+}

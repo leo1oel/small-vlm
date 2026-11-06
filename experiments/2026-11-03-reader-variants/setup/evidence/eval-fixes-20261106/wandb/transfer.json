@@ -1,0 +1,30 @@
+[
+  {
+    "arm": "n-reader",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/wandb-return-r03/n-reader.json",
+    "bytes": 1568,
+    "sha256": "c0a1449adcde8537e811f3461eaffb1606f5da5e8b87adc22ca503b5733db88d",
+    "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/qcauc0jv"
+  },
+  {
+    "arm": "n-reader-avr",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/wandb-return-r03/n-reader-avr.json",
+    "bytes": 1698,
+    "sha256": "53d8fc04cc0b0cf9731eea03daa4b3fc61f2fc258d84029b18868644b386ea85",
+    "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/n87q1blf"
+  },
+  {
+    "arm": "n-reader-gains",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/wandb-return-r03/n-reader-gains.json",
+    "bytes": 1586,
+    "sha256": "b22046a8836fa5fee25917d4d9378daa590166721093695bf080cb8a3972c889",
+    "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2l0mkaag"
+  },
+  {
+    "arm": "n-reader-kv-copy",
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/wandb-return-r03/n-reader-kv-copy.json",
+    "bytes": 1592,
+    "sha256": "2239dfa00b80e7beb8c4b7c949c0177b10dc025366e77f835bca5cbef4513567",
+    "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/n8vv9dtl"
+  }
+]

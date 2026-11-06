@@ -1,0 +1,302 @@
+[
+  {
+    "remote_name": "README.md",
+    "stored": "README.md",
+    "bytes": 1627,
+    "sha256": "8542207bf37f23671f50169940765213aa463409bb37e40494256a5b8d95af2d"
+  },
+  {
+    "remote_name": "all-inputs.json",
+    "stored": "all-inputs.json.gz",
+    "bytes": 5609421,
+    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315"
+  },
+  {
+    "remote_name": "cache_stage.py",
+    "stored": "cache_stage.py",
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+  },
+  {
+    "remote_name": "centroid_eval.slurm",
+    "stored": "centroid_eval.slurm",
+    "bytes": 5038,
+    "sha256": "f2122f64a196a780343d37d5d1f5ba6960201bbc27e7b7887f857504505a204d"
+  },
+  {
+    "remote_name": "centroid_recovery_ops.py",
+    "stored": "centroid_recovery_ops.py",
+    "bytes": 2184,
+    "sha256": "eb204fa566b56c80f71347e912caa165766c10c1ce07953a4b90a5273b454b7a"
+  },
+  {
+    "remote_name": "centroid_recovery_submit.py",
+    "stored": "centroid_recovery_submit.py",
+    "bytes": 2227,
+    "sha256": "d5ac06b9522cd4b88f2149ee6b060f7263bb0465c843863e18457601c2c90a66"
+  },
+  {
+    "remote_name": "centroid_recovery_worker.py",
+    "stored": "centroid_recovery_worker.py",
+    "bytes": 7875,
+    "sha256": "1a4d5f1daef2c1f1176883168e2450352450c718d24763a38de445d72df660cb"
+  },
+  {
+    "remote_name": "checkpoint_stage.py",
+    "stored": "checkpoint_stage.py",
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-1000.json",
+    "stored": "checkpoints/n-reader-sep-1000.json",
+    "bytes": 2487,
+    "sha256": "f88485d8db1a2b66c744864e94d7592caaae74d9b135714c3508c7b24f5fa56c"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-10000.json",
+    "stored": "checkpoints/n-reader-sep-10000.json",
+    "bytes": 2491,
+    "sha256": "a39be4a5e019712c3d8e9a13aeb6bed2721ec204e7c482eff298368e31a95359"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-22667.json",
+    "stored": "checkpoints/n-reader-sep-22667.json",
+    "bytes": 2493,
+    "sha256": "692e3f1ad6e510a39b55df376beef8cb1b74c6838b650b3c4898aa4575688ea5"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-2500.json",
+    "stored": "checkpoints/n-reader-sep-2500.json",
+    "bytes": 2489,
+    "sha256": "a3e0d41346fa682ba566816b602d1f5656960f558127be20419bac621d0b3c4e"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-sep-5000.json",
+    "stored": "checkpoints/n-reader-sep-5000.json",
+    "bytes": 2489,
+    "sha256": "bd2444c83839582c474fba5ab4d6b7b28cab5224a8ff16536df5cdc3d81d823e"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-1000.json",
+    "stored": "checkpoints/n-reader-text-kv-1000.json",
+    "bytes": 2491,
+    "sha256": "07e3453396850810ac9fb8b071cdd46ed4376d10161a3de8e249920498015b3c"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-10000.json",
+    "stored": "checkpoints/n-reader-text-kv-10000.json",
+    "bytes": 2495,
+    "sha256": "9c7d5c5ed42652c9428ff97f010bc7b9b321ed660d114016417d632c6309fa7d"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-22667.json",
+    "stored": "checkpoints/n-reader-text-kv-22667.json",
+    "bytes": 2497,
+    "sha256": "1bc49d193496b2cd54a57ab6d2eaa7eb2f51281e8092b598c709cfbd0c861665"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-2500.json",
+    "stored": "checkpoints/n-reader-text-kv-2500.json",
+    "bytes": 2493,
+    "sha256": "443b20c8d7125c6b0e58e2526e8f3b0c717e6b7d58a72e8233b98c4e1916045e"
+  },
+  {
+    "remote_name": "checkpoints/n-reader-text-kv-5000.json",
+    "stored": "checkpoints/n-reader-text-kv-5000.json",
+    "bytes": 2493,
+    "sha256": "5e054c4f279620f012e38373bffcd7fb4bee7538da260afbe537c195fe5a5c21"
+  },
+  {
+    "remote_name": "closeout_ops.py",
+    "stored": "closeout_ops.py",
+    "bytes": 6954,
+    "sha256": "60ba576117a4512061ea376fbd7f31e8f2b8436d76ef791592c81f07b0638cd8"
+  },
+  {
+    "remote_name": "hardware.py",
+    "stored": "hardware.py",
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+  },
+  {
+    "remote_name": "input_cache.py",
+    "stored": "input_cache.py",
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+  },
+  {
+    "remote_name": "local-validation.json",
+    "stored": "local-validation.json",
+    "bytes": 264,
+    "sha256": "5b0ea24174c5d6ea6d9ec2a681bd723307d7b6e2559763fe8e762d32ff62b91c"
+  },
+  {
+    "remote_name": "models-eval-inputs.json",
+    "stored": "models-eval-inputs.json.gz",
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+  },
+  {
+    "remote_name": "public_eval_error.py",
+    "stored": "public_eval_error.py",
+    "bytes": 1637,
+    "sha256": "a8e4aca40d21c1a1e53141b17306c6a1b1639401336caee5d218b4188fcc9b16"
+  },
+  {
+    "remote_name": "ranged_copy.py",
+    "stored": "ranged_copy.py",
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  },
+  {
+    "remote_name": "reader-geometry-compatibility-diagnosis.json",
+    "stored": "reader-geometry-compatibility-diagnosis.json",
+    "bytes": 4069,
+    "sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+  },
+  {
+    "remote_name": "runtime_stage.py",
+    "stored": "runtime_stage.py",
+    "bytes": 11379,
+    "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+  },
+  {
+    "remote_name": "shared_cache.py",
+    "stored": "shared_cache.py",
+    "bytes": 6262,
+    "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+  },
+  {
+    "remote_name": "test_centroid_recovery.py",
+    "stored": "test_centroid_recovery.py",
+    "bytes": 3869,
+    "sha256": "a725172cd2825d53f578b2f852cd208b5d9a890812727cdb5d0e39ee82a47391"
+  },
+  {
+    "remote_name": "source-pins.json",
+    "stored": "source-pins.json",
+    "bytes": 2885,
+    "sha256": "6ebec935b267271a33db8425e0a454fa000f14e4796c468058120066e98c402f"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-sep-10000-a03.json",
+    "stored": "configs/centroid-n-reader-sep-10000-a03.json",
+    "bytes": 7297,
+    "sha256": "5f8b6b526b60723a7b81e025d83c68ee99742285b0fa0325af088636909369b6"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-text-kv-22667-a03.json",
+    "stored": "configs/centroid-n-reader-text-kv-22667-a03.json",
+    "bytes": 7325,
+    "sha256": "874ff374cfd12457872ee9288121f237fb78fa9a1b30447cf166f23a39c7a165"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-text-kv-5000-a03.json",
+    "stored": "configs/centroid-n-reader-text-kv-5000-a03.json",
+    "bytes": 7316,
+    "sha256": "a16e6991d58a9cacb259176de22cf6efaf47b005e735f27f28cf6ecc16abbe48"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-sep-2500-a03.json",
+    "stored": "configs/centroid-n-reader-sep-2500-a03.json",
+    "bytes": 7292,
+    "sha256": "cb92cb417ac97ed8fe42e880199899342ac5b43ff5b76a9eb222fc2268a22a5a"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-sep-1000-a03.json",
+    "stored": "configs/centroid-n-reader-sep-1000-a03.json",
+    "bytes": 7292,
+    "sha256": "e10a16bc29607150289075dcdbac9c10d1cffb75ee868bbfb0bb734f7520f330"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-sep-22667-a03.json",
+    "stored": "configs/centroid-n-reader-sep-22667-a03.json",
+    "bytes": 7301,
+    "sha256": "d861622e276b21bf5266992d2135278a39874cab823ae3d343237e733f529db5"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-text-kv-1000-a03.json",
+    "stored": "configs/centroid-n-reader-text-kv-1000-a03.json",
+    "bytes": 7316,
+    "sha256": "841dfd697a7195006d7c842f5afa9fa2cd937e3ec2c5f1a1b035edd4333e5c8c"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-text-kv-10000-a03.json",
+    "stored": "configs/centroid-n-reader-text-kv-10000-a03.json",
+    "bytes": 7321,
+    "sha256": "147370f6dfdea00ae6da5c4ef0993edd1108f21d34bf07f51a2d0e1df71917a0"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-text-kv-2500-a03.json",
+    "stored": "configs/centroid-n-reader-text-kv-2500-a03.json",
+    "bytes": 7316,
+    "sha256": "58401849c756bb825678c1e90e020496fa892110f03a7b227e093e184272afe7"
+  },
+  {
+    "remote_name": "configs/centroid-n-reader-sep-5000-a03.json",
+    "stored": "configs/centroid-n-reader-sep-5000-a03.json",
+    "bytes": 7292,
+    "sha256": "29575021f0611bdac6d18fc926e7ebefc972fcbdd65d453396f85b481682cbdf"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-text-kv-5000-a03.yaml",
+    "stored": "manifests/centroid-n-reader-text-kv-5000-a03.yaml",
+    "bytes": 2213,
+    "sha256": "c99ea6a602d04182cb4767bfe81a3a98267fb83304bc8351d59c4083b1fe6520"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-text-kv-22667-a03.yaml",
+    "stored": "manifests/centroid-n-reader-text-kv-22667-a03.yaml",
+    "bytes": 2216,
+    "sha256": "bb66b0f408ad9ddadeabc54231d3298ac49d40f0be8584910c965d9e29910936"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-sep-2500-a03.yaml",
+    "stored": "manifests/centroid-n-reader-sep-2500-a03.yaml",
+    "bytes": 2201,
+    "sha256": "34b0e9c73a0330df24bcc128e94cf1249c60b6bc5aae2a1cddf25162980d8946"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-sep-10000-a03.yaml",
+    "stored": "manifests/centroid-n-reader-sep-10000-a03.yaml",
+    "bytes": 2204,
+    "sha256": "b20e067a0d56cea123f76c872effd7f64c0092cc399ea08668053dfb7dbee517"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-sep-1000-a03.yaml",
+    "stored": "manifests/centroid-n-reader-sep-1000-a03.yaml",
+    "bytes": 2201,
+    "sha256": "fa2247af84c53c5fc73fa36625bdbe045fd013705f864252a71c6390fac819fb"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-text-kv-1000-a03.yaml",
+    "stored": "manifests/centroid-n-reader-text-kv-1000-a03.yaml",
+    "bytes": 2213,
+    "sha256": "2bbf4f69d61c75275a8b7018b13771d687163f3d4a98ad62f5774efb838c76f1"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-text-kv-10000-a03.yaml",
+    "stored": "manifests/centroid-n-reader-text-kv-10000-a03.yaml",
+    "bytes": 2216,
+    "sha256": "87c3867f35f8a3c9263a396c2df42e5b02a2134e6c97df02056fee81f0ff9d71"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-sep-22667-a03.yaml",
+    "stored": "manifests/centroid-n-reader-sep-22667-a03.yaml",
+    "bytes": 2204,
+    "sha256": "265619093f22eb881bb24a974fc986ccf209dcd103eea8a4eff4551d928e6817"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-text-kv-2500-a03.yaml",
+    "stored": "manifests/centroid-n-reader-text-kv-2500-a03.yaml",
+    "bytes": 2213,
+    "sha256": "0ac1cdc74421fcbe0173630d4386f93bac5c1cb966fc6dde794d058441d8ebff"
+  },
+  {
+    "remote_name": "manifests/centroid-n-reader-sep-5000-a03.yaml",
+    "stored": "manifests/centroid-n-reader-sep-5000-a03.yaml",
+    "bytes": 2201,
+    "sha256": "9d022069ef6f666591c17595e16a4b0627fccb0cb35c955b8b262a6b11361af4"
+  }
+]

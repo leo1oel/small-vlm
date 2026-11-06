@@ -49,13 +49,21 @@ def test_one_worker_runs_in_this_process_in_order():
 
 def test_workers_return_every_result_in_item_order():
     with ItemPool(make_state, (100,), 3) as pool:
+        workers = {process.pid for process in pool._processes}  # pyright: ignore[reportPrivateUsage]
         first = list(pool.map(add_offset, range(12), double))
         second = list(pool.map(add_offset, [7, 8]))
     assert [item for item, _ in first] == list(range(12))
     assert [value for _, (value, _, _) in first] == [2 * i + 100 for i in range(12)]
-    assert os.getpid() not in {pid for _, (_, pid, _) in first}
-    # The workers and their states persist across map calls.
-    assert {pid for _, (_, pid, _) in second} <= {pid for _, (_, pid, _) in first}
+    assert os.getpid() not in workers
+    assert {pid for _, (_, pid, _) in first} <= workers
+    # The workers and their states persist across map calls: no new process serves the
+    # second map, and each worker keeps counting from its first-map items. A worker that
+    # was still starting while another drained the first map may serve only the second.
+    assert {pid for _, (_, pid, _) in second} <= workers
+    last_seen: dict[int, int] = {}
+    for _, (_, pid, seen) in first:
+        last_seen[pid] = max(last_seen.get(pid, 0), seen)
+    assert all(seen > last_seen.get(pid, 0) for _, (_, pid, seen) in second)
     assert [value for _, (value, _, _) in second] == [107, 108]
 
 

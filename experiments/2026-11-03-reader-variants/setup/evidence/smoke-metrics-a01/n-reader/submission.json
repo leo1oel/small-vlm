@@ -1,0 +1,12 @@
+{
+  "arm": "n-reader",
+  "at": "2026-11-04T14:37:58.645570+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "e0937c87d3000c7ea2a4e7e179a29ca33e32cf3a8d3149f0bdb86b0daedb9277",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "job_id": "d4795885fa599d21",
+  "kind": "smoke",
+  "manifest_sha256": "f7877ebc66b06f4962701cfac2355989fcb4f72ac9609ba3b183d283a38499cd"
+}

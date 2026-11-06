@@ -1,0 +1,10 @@
+{
+  "arm": "n-reader-sep",
+  "at": "2026-11-05T19:43:02.228780+00:00",
+  "config_sha256": "ecc4b4d0f5f0c2432f08b5b7bb81cf34f4a8064cfe1800f249ce3f34e35fce0d",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "host": "n124-253-235",
+  "job_id": "63c99352b981785e",
+  "kind": "judge",
+  "step": 22667
+}

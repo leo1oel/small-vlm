@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "official_commit": "4097b9c8f246609b426f14791caf9f74e7e44657",
+  "python_files_verified": 45,
+  "manifest_files": 347,
+  "manifest_bytes": 125181180,
+  "scope": "code-source identity only; full image bytes verified while copying on the actual worker",
+  "api_calls": 0,
+  "secret_reads": 0
+}

@@ -1,0 +1,12 @@
+{
+  "arm": "n-reader",
+  "at": "2026-11-04T16:47:55.040254+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "dc3dde601c02fa22783f9954a78bb024bf72518b33e7597ef0e33017c994dbd3",
+  "cpus": 8,
+  "gpus": 1,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "job_id": "269e66f426693cb0",
+  "kind": "smoke-eval-recovery",
+  "manifest_sha256": "dac8defb5f3a1e235ea4d5ab376cef146819171cba32c6fff6d65c0f9823da68"
+}

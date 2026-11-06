@@ -1,0 +1,50 @@
+{
+  "pr": 93,
+  "arm": "n-reader",
+  "job_id": "d4795885fa599d21",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "worker_status": "failed",
+  "worker_finished_at": "2026-11-04T14:56:08.149778+00:00",
+  "child_exit_code": 0,
+  "wrapper_exit_code": 2,
+  "checkpoint_step": 4,
+  "world_size": 4,
+  "trainer_state_sha256": "54c8d25718e5414200313df0abad67b87b964a58137734ae5d3b8261c193a523",
+  "checkpoint_complete_sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93",
+  "worker_source_sha256": "158ca1b5e87293d2850c0fe036706d293190500c2f9f25bc599846d12bad25c7",
+  "reproduced_first_unmet_assertion": "public metric stream incomplete",
+  "live_public_metric_records": 0,
+  "checkpoint_rows": 4,
+  "all_checkpoint_metrics_finite": true,
+  "step1": {
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 228.68829345703125,
+    "learning_rate": 0.0,
+    "loss": 11.716082572937012,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 29.09415102005005,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 166937963266048.0,
+    "train_runtime": 72.0391,
+    "train_tokens_per_second": 488.651
+  },
+  "peak_memory_allocated_gib": 35.28643083572388,
+  "max_grad_norm": 236.6763458251953,
+  "posthoc_anchor": {
+    "loss": {
+      "actual": 11.716082572937012,
+      "reference": 11.713272094726562,
+      "relative_error": 0.00023993963324001714,
+      "tolerance": 0.001
+    }
+  },
+  "posthoc_guard_failures": [],
+  "posthoc_only": true,
+  "original_startup_config_checks_passed": true,
+  "live_guard_validated": false,
+  "smoke_evaluations_complete": false,
+  "formal_allowed": false,
+  "scientific_acceptance": false
+}

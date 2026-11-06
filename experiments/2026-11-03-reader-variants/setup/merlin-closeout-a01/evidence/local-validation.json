@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "cpu_fixture_tests": 12,
+  "syntax_all_sources": true,
+  "real_scheduler_calls_in_tests": 0,
+  "checkpoint_metadata_sha256": "b436c20e87099838182468a89fe3b417e836a4605607899651d3c0415a2dc23b",
+  "approved_checkpoints": 10,
+  "full_checkpoint_sha": "verified by actual worker during local preparation; metadata presence is not SHA validation"
+}

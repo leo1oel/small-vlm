@@ -1,0 +1,12 @@
+{
+  "arm": "n-reader-gains",
+  "at": "2026-11-04T17:13:14.557400+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "46c2fa55b74a1f8047d8b564924d3a75d18efeea6568367284c50720522d1b66",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "job_id": "bc5e93dda2692446",
+  "kind": "train",
+  "manifest_sha256": "71b28bca05dc92c2e29e9dc3987f859cb899010d689020f27a073e4b26905ae9"
+}

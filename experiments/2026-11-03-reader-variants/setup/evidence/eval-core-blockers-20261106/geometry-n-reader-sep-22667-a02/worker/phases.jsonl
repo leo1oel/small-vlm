@@ -1,0 +1,9 @@
+{"at": "2026-11-05T19:45:35.335649+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-05T19:46:05.089522+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-05T19:46:05.168965+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-05T19:46:44.704607+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-05T19:46:44.813583+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-05T19:46:46.921957+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-05T19:46:47.129193+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-05T19:46:53.442232+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-05T20:05:19.500354+00:00", "phase": "geometry", "event": "start"}

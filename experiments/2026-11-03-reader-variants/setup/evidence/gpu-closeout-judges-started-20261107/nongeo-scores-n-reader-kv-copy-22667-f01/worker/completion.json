@@ -1,0 +1,14 @@
+{
+  "arm": "n-reader-kv-copy",
+  "at": "2026-11-06T09:03:23.136276+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 3006.9187860153615,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "nongeo-scores",
+  "phase": "completed",
+  "status": "passed",
+  "step": 22667
+}

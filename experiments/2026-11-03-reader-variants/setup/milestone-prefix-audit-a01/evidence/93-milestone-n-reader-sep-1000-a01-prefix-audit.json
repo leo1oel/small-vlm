@@ -1,0 +1,68 @@
+{
+  "event": "audited",
+  "pr": 93,
+  "tag": "milestone-n-reader-sep-1000-a01",
+  "job_id": "567c7b60e9391215",
+  "result": {
+    "status": "passed",
+    "arm": "n-reader-sep",
+    "gate": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-sep-1000-a01/worker/score-prefix-gate.json",
+    "sha256": "1a02b2845ee4ce493a85238a94fbb6e650ef97ae9c6bc0acfac6ea2a1e1232b8",
+    "receipt": {
+      "at": "2026-11-05T20:14:50.596187+00:00",
+      "status": "passed",
+      "accepted_scope": "COCO-1000 and ReCap-256 only",
+      "head": "bd1aefa3609435708d065dc467f148833095b523",
+      "arm": "n-reader-sep",
+      "step": 1000,
+      "kind": "score-prefix",
+      "original_completion_sha256": "b8fbc4cabab46f26c07e82e05b0ca11f0747818fae7acda586adba37c4ecf8ef",
+      "original_config_sha256": "fef00e7d9462f2df695025a2421b2a99b1fd01dabf73ec1fb160f48da0d4a040",
+      "original_completion_preserved": true,
+      "audit_source_sha256": "cc9e8f74b6b0c73f790edb8861988b48cc9fbd90735e2b60ec6de656727915d5",
+      "coco1000": {
+        "images": 1000,
+        "self_distill_path": "single",
+        "nll": [
+          4.5865846330082825,
+          4.968703628568219,
+          5.0422153181380684
+        ]
+      },
+      "recap256": 256,
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01/coco1000.json",
+          "bytes": 355884,
+          "sha256": "793e9ee06c72cec483d1ec087b1e103b963fd7196b2d981c558a28db1064140e"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01/recap256.jsonl",
+          "bytes": 81369,
+          "sha256": "0ee3d45f30a09229f99f59cc6be10833c0e7df0b41cbd13885198da3dfcfc755"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01/recap256.header.json",
+          "bytes": 416,
+          "sha256": "fcbca6c52be587ee8e44997688b7aa64dbf310b2b2e1fbc5be4b5edb60ab38b0"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01/timings-milestone.tsv",
+          "bytes": 24,
+          "sha256": "8998734bfd9ecd4d2b0834a0d03a7ee59cc3367ef51c5c07ac782203b391325f"
+        }
+      ],
+      "diagnosis": {
+        "capture_rejects_source_separated_config": true,
+        "private_exception_unobserved": true,
+        "operator_stop_sha256": "7f1b742dc4330646f4e2768527413cd05325dc627ccc7092f6bbd6d5fb03fa28",
+        "compatibility_proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120",
+        "timings_completed": [
+          "coco1000",
+          "recap256"
+        ]
+      },
+      "new_gpu_work": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "tier_a_launcher_identical_between_heads": true,
+  "approved_new_head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+  "training_head": "bd1aefa3609435708d065dc467f148833095b523",
+  "old_and_new_launcher_sha256": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1"
+}

@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-06T17:39:05.664892+00:00",
+  "status": "passed",
+  "checks": {
+    "prek_selected_changed_documents": {
+      "exit_code": 0,
+      "files": [
+        "experiments/2026-11-03-reader-variants/README.md",
+        "experiments/2026-11-03-reader-variants/report.md",
+        "experiments/README.md"
+      ]
+    },
+    "experiments_registry_and_caps": {
+      "exit_code": 0,
+      "output": "experiments OK"
+    },
+    "git_diff_check": {
+      "exit_code": 0
+    },
+    "raw_result_bindings": 306,
+    "accepted_components": 90,
+    "returned_checkpoint_arms": 6,
+    "returned_checkpoints": 30,
+    "complete_judge_passes": 18,
+    "local_report_links": "passed",
+    "scientific_commit": "970547bc7aa9cfbf8fbd30ad11456fc47d336790",
+    "edit_scope": "own experiment plus experiments/README.md",
+    "required_new_results_not_ignored": 62
+  },
+  "document_sha256": {
+    "experiments/2026-11-03-reader-variants/README.md": "66dd1af12d4d715f72370b7d4126885009e2a0a931a9b5d0472042c6fb3a5292",
+    "experiments/2026-11-03-reader-variants/report.md": "30c3971a077b7b8441ed7d91ce69377fc4ea80cf48975ec04de3a97a192743db",
+    "experiments/2026-11-03-reader-variants/figures/heldout-closeout.png": "126ad6bdab9afa4d3e04ab87e970044847c4ba353e4e6f97097724bd9f9a6d97",
+    "experiments/README.md": "319e3a16410ecb801cee3d7cb998ab670efaa3830cc33d0db681fb1a3ef3c3bb"
+  },
+  "global_ci_note": "Selected changed documents pass prek. No claim of a new all-files GitHub Actions run; prior branch-wide unrelated documentation failure is recorded separately."
+}

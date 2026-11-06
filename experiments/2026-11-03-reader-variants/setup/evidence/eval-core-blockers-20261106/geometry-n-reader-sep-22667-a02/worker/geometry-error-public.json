@@ -1,0 +1,84 @@
+{
+  "at": "2026-11-05T20:06:15.416899+00:00",
+  "status": "failed",
+  "exceptions": [
+    {
+      "error_class": "RuntimeError",
+      "frames": [
+        {
+          "file": "public_eval_error.py",
+          "function": "<module>",
+          "line": 18
+        },
+        {
+          "file": "<frozen runpy>",
+          "function": "run_path",
+          "line": 294
+        },
+        {
+          "file": "<frozen runpy>",
+          "function": "_run_module_code",
+          "line": 98
+        },
+        {
+          "file": "<frozen runpy>",
+          "function": "_run_code",
+          "line": 88
+        },
+        {
+          "file": "geometry_eval.py",
+          "function": "<module>",
+          "line": 1029
+        },
+        {
+          "file": "geometry_eval.py",
+          "function": "main",
+          "line": 987
+        },
+        {
+          "file": "geometry_eval.py",
+          "function": "run_tasks",
+          "line": 994
+        },
+        {
+          "file": "_contextlib.py",
+          "function": "decorate_context",
+          "line": 124
+        },
+        {
+          "file": "geometry_eval.py",
+          "function": "run_geometry",
+          "line": 598
+        },
+        {
+          "file": "eval_workers.py",
+          "function": "map",
+          "line": 190
+        }
+      ],
+      "worker_frames": [
+        {
+          "file": "eval_workers.py",
+          "line": 122,
+          "function": "_worker_main"
+        },
+        {
+          "file": "_contextlib.py",
+          "line": 124,
+          "function": "decorate_context"
+        },
+        {
+          "file": "geometry_eval.py",
+          "line": 485,
+          "function": "geometry_pair"
+        },
+        {
+          "file": "reader_handoff_audit.py",
+          "line": 48,
+          "function": "__init__"
+        }
+      ],
+      "worker_error_class": "ValueError"
+    }
+  ]
+}

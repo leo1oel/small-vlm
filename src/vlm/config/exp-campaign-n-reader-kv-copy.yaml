@@ -1,0 +1,15 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# SMA-60 R-KVC: N-dist plus a second, image-only softmax in every layer whose RMSNorm
+# and K/V are the reader's own, copied from the text attention at build time, written
+# into text rows through a zero-initialized O. The native mixed read is unchanged, so
+# step 0 is N-dist (the D2.8 K/V-copy reader, CE only).
+model:
+  separate_image_reader:
+    enabled: true
+
+trainer:
+  separate_image_reader_only: false
+  run_name: campaign-n-reader-kv-copy

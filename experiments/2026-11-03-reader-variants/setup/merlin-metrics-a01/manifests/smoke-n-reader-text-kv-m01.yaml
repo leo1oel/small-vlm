@@ -1,0 +1,67 @@
+{
+  "caption": "svlm_p93_n_reader_text_kv_smkm1",
+  "namespace": "/user/choiszt.liu",
+  "jobType": "Evaluation",
+  "isContainTiktokData": "no",
+  "complianceUserFilledInData": {
+    "enforcementServiceUserFilledInData": {
+      "trainingFramework": "pytorch",
+      "isNotSupportedFileType": "NOT_SUPPORT"
+    }
+  },
+  "jobDefVersion": {
+    "name": "svlm_p93_n_reader_text_kv_smkm1",
+    "entrypointMode": "FULL_SCRIPT",
+    "lazyDownloadCode": true,
+    "imageMeta": {
+      "imageSource": "url",
+      "imageUrl": "aliyun-va-hub.byted.org/base/devbox.pytorch2:8697e2e48a19ad3a776df5b94fcf00a9",
+      "imageVid": "d8vk90s7ebmldi46dnm0"
+    },
+    "resource": {
+      "backend": "ARNOLD",
+      "arnoldConfig": {
+        "clusterId": 4,
+        "clusterName": "cloudnative-maliva",
+        "groupIds": [
+          430
+        ],
+        "keepMins": 0,
+        "preemptible": false,
+        "roles": [
+          {
+            "name": "worker",
+            "num": 1,
+            "gpu": 4,
+            "gpuv": "H100-SXM-80GB",
+            "cpu": 32,
+            "memory": 512000,
+            "ports": 10,
+            "queueName": "compute-590-aliyun.va-cloudnative-aiazure2-azure.test-guarantee",
+            "schedulingOptions": "{\"__PLATFORM_preemptible\":false}"
+          }
+        ],
+        "bytenasVolumes": [
+          {
+            "name": "tiktok-mm-5",
+            "accessMode": "RW",
+            "roles": [
+              "worker"
+            ],
+            "subPath": "/"
+          }
+        ]
+      }
+    }
+  },
+  "jobRunParams": {
+    "entrypointFullScript": "set -euo pipefail\numask 077\nexec timeout --signal=TERM --kill-after=30s 14400s /usr/bin/python3 /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/worker.py /mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/configs/smoke-n-reader-text-kv-m01.json\n",
+    "envsList": {
+      "MERLIN_JOB_INSTANCE_TYPE": "Evaluation",
+      "ML_FRAMEWORK": "pytorch",
+      "STORAGE_TYPE": "ByteNAS",
+      "NVIDIA_DRIVER_CAPABILITIES": "compute,utility",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  }
+}

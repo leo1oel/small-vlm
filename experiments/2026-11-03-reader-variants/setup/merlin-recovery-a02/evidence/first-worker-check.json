@@ -1,0 +1,13 @@
+{
+  "worker_exists": true,
+  "public": {
+    "start.json": {
+      "at": "2026-11-04T16:46:14.563732+00:00",
+      "config_sha256": "72c311ff30971e4b0f6ddad97e8e25a07795cd8c0e16d32e083f468ad1a35bbf",
+      "head": "e044761943e8bc92b081e09553004f950028c10f",
+      "host": "n124-174-053",
+      "job_id": "de130c2b8fffb2e8",
+      "kind": "smoke-eval-recovery"
+    }
+  }
+}
