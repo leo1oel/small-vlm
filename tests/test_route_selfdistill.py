@@ -78,15 +78,16 @@ def set_bias(model, values):
 
 def native(**overrides):
     """The N-dist recipe's structure: ARM-E visual attention and the image_encoder mask."""
-    return tiny_model(
+    settings = dict(
         source_routed_attention_mode="none",
         attn_implementation="sdpa_xmodal",
         num_hidden_layers=LAYERS,
         layer_types=["full_attention"] * LAYERS,
         vision_distill_transplant_num_layers=LAYERS,
         cross_modal_mask_window=[1, LAYERS],
-        **overrides,
     )
+    settings.update(overrides)
+    return tiny_model(**settings)
 
 
 def self_distilled(**overrides):
@@ -844,6 +845,8 @@ def test_scorer_backbone_matches_the_model_forward(arm):
         "exp-campaign-x-route-soft",
         "exp-campaign-n-selfdistill",
         "exp-campaign-n-selfdistill-own",
+        "exp-campaign-n-selfdistill-own-sep",
+        "exp-campaign-n-selfdistill-own-text-kv",
     ],
 )
 def test_arm_configs_pass_load_time_validation(config, monkeypatch):
@@ -872,6 +875,19 @@ def test_invalid_stacks_are_rejected(monkeypatch):
         teacher_alone = compose(
             config_name="exp-campaign-n-dist", overrides=["model.self_distill.teacher_norms=true"]
         )
+        # Self-distillation stacks only with the separate-source reader (R-SEP, R-TKV).
+        bad_readers = [
+            compose(config_name="exp-campaign-n-selfdistill-own-sep", overrides=overrides)
+            for overrides in (
+                ["model.source_routed_attention.conditional_separate_sources=false"],
+                ["model.source_routed_attention.conditional_content_only_image_read=true"],
+                ["model.source_routed_attention.conditional_cross_layer_source=2"],
+                [
+                    "model.source_routed_attention.mode=query_router",
+                    "model.source_routed_attention.conditional_separate_sources=false",
+                ],
+            )
+        ]
         bad_routers = [
             compose(config_name="exp-campaign-x-route", overrides=[override])
             for override in (
@@ -895,6 +911,9 @@ def test_invalid_stacks_are_rejected(monkeypatch):
         load_model(distilled_tower.model, distilled_tower.trainer)
     with pytest.raises(ValueError, match="teacher options require enabled=true"):
         load_model(teacher_alone.model, teacher_alone.trainer)
+    for cfg in bad_readers:
+        with pytest.raises(ValueError, match="stacks only with the separate-source"):
+            load_model(cfg.model, cfg.trainer)
 
 
 def run_in_clean_interpreter(function_name):

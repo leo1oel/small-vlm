@@ -208,7 +208,10 @@ Training masks rows rather than gathering them, so it saves no compute or memory
 Under the `image_encoder` mask the single pass's image rows never see the text, so its final-norm image rows are the image-only pass; `self_distill_two_pass_embeds` rescales them to their stem RMS and splices them in, and `plain_reader_pass` clears the per-layer cross-modal masks, the visual-expert routing mask and the mixed MRoPE positions, so the second pass is a plain causal pass on the text weights over the base mask.
 Both passes train on caption CE; the KL teacher is the second pass detached, so the KL reaches only the single pass, while the second pass's CE reaches the image stream through the spliced rows.
 Inference and generation run the single pass; `model.config.self_distill_eval_path = "two_pass"` (an eval-time attribute, never saved) makes `forward` and `run_prepared_backbone` score the two-pass path instead (`paper_heldout_score.py --self-distill-path two_pass`).
-Pinned by `tests/test_route_selfdistill.py`.
+The only reader load-time validation lets self-distillation stack with is the separate-source conditional reader (`source_routed_attention.conditional_separate_sources`, optionally `conditional_text_kv_image_read`, every other option at its default; SMA-63).
+`plain_reader_pass` also clears and restores that reader's image-row mask, so in the second pass it runs its plain native attention: the teacher is the reader-free Arm S teacher and the reader acts on the single pass alone.
+Without the clear, the reader would mask text-to-image edges out of the teacher's native softmax and route them through its zero-initialized W_O, so a fresh stacked teacher would be blind to the image.
+Pinned by `tests/test_route_selfdistill.py` and `tests/test_selfdistill_reader_stack.py`.
 
 ## Self-describing checkpoint fields
 

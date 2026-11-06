@@ -6006,6 +6006,11 @@ def plain_reader_pass(model: Any) -> Any:
     mask), the visual-expert routing mask, so image rows run on the text weights,
     and the mixed MRoPE positions, so every row gets 1D RoPE, then restores them.
     A ``SelfDistillTeacher`` with norms swaps its gains in for the LM's meanwhile.
+    A source-routed image reader (the separate-source reader, the only one
+    self-distillation stacks with) also loses its image-row mask, so it runs its
+    plain native attention: the teacher's text reads the spliced image rows by
+    ordinary causal attention, as Arm S's teacher does, and the reader acts on
+    the single pass alone.
     """
     names = (
         "_xmodal_mask",
@@ -6019,6 +6024,11 @@ def plain_reader_pass(model: Any) -> Any:
     ]
     modules = getattr(model.model, "_visual_routed_modules", None) or []
     saved_masks = [getattr(module, "_visual_mask", None) for module in modules]
+    reader_names = ("_cross_modal_value_image_mask", "_cross_modal_value_cached_key_mask")
+    readers = getattr(model.model, "_source_routed_attention_modules", None) or []
+    saved_readers = [
+        {name: getattr(reader, name, None) for name in reader_names} for reader in readers
+    ]
     rotary = getattr(model.model, "rotary_emb", None)
     saved_mrope = getattr(rotary, "_mrope_positions", None)
     teacher = getattr(model.model, "self_distill_teacher", None)
@@ -6028,6 +6038,9 @@ def plain_reader_pass(model: Any) -> Any:
         for layer in model.model.layers:
             for name in names:
                 setattr(layer.self_attn, name, None)
+        for reader in readers:
+            for name in reader_names:
+                setattr(reader, name, None)
         model._set_visual_mask(None)
         model._set_mrope_positions(None)
         for norm, gain in swaps:
@@ -6039,6 +6052,9 @@ def plain_reader_pass(model: Any) -> Any:
         for layer, state in zip(model.model.layers, saved_layers, strict=True):
             for name, value in state.items():
                 setattr(layer.self_attn, name, value)
+        for reader, state in zip(readers, saved_readers, strict=True):
+            for name, value in state.items():
+                setattr(reader, name, value)
         for module, mask in zip(modules, saved_masks, strict=True):
             module._visual_mask = mask
         model._set_mrope_positions(saved_mrope)

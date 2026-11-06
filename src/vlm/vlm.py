@@ -1,4 +1,5 @@
 import copy
+import dataclasses
 import functools
 import json
 import logging
@@ -13,7 +14,7 @@ import torch
 from omegaconf import OmegaConf
 from transformers import AutoConfig, AutoModel, AutoTokenizer, PreTrainedTokenizer, set_seed
 
-from vlm.config.config_schema import LanguageModelConfig
+from vlm.config.config_schema import LanguageModelConfig, SourceRoutedAttentionConfig
 
 from .config import (
     AppConfig,
@@ -957,6 +958,31 @@ def _separate_reader_layer_range(
     return start, end
 
 
+# The source-routing options self-distillation stacks with: the separate-source
+# conditional image reader (SMA-60's R-SEP) and its text-K/V read (R-TKV).
+SELF_DISTILL_READER_OPTIONS = frozenset(
+    {"mode", "conditional_separate_sources", "conditional_text_kv_image_read"}
+)
+
+
+def is_self_distill_reader(source_routing: Any) -> bool:
+    """Whether a source_routed_attention config is a reader Arm S's two-pass path supports.
+
+    Only the separate-source reader is verified with it: the second pass clears its
+    image-row mask (``plain_reader_pass``), so it reads like Arm S's teacher there and
+    acts on the single pass alone. Every other option must keep its default.
+    """
+    if str(source_routing.mode or "none") != "conditional_image_reader":
+        return False
+    if not bool(source_routing.conditional_separate_sources):
+        return False
+    return all(
+        getattr(source_routing, field.name) == field.default
+        for field in dataclasses.fields(SourceRoutedAttentionConfig)
+        if field.name not in SELF_DISTILL_READER_OPTIONS
+    )
+
+
 @functools.lru_cache(maxsize=8)
 def _qwen_depth(source: str) -> int:
     """Number of decoder layers of a Qwen3 checkpoint, read from its config."""
@@ -1166,16 +1192,20 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             self_distill_errors.append("does not support gradient checkpointing")
         if int(trainer_cfg.loss_chunk_size) <= 0:
             self_distill_errors.append("requires the chunked training loss (loss_chunk_size > 0)")
+        if source_routing_mode != "none" and not is_self_distill_reader(source_routing):
+            self_distill_errors.append(
+                "stacks only with the separate-source conditional image reader "
+                "(conditional_separate_sources, optionally conditional_text_kv_image_read, "
+                "every other source_routed_attention option at its default)"
+            )
         if (
-            source_routing_mode != "none"
-            or model_cfg.shared_image_preparation
+            model_cfg.shared_image_preparation
             or read_depth.enabled
             or image_router.enabled
             or model_cfg.deepstack_layers
         ):
             self_distill_errors.append(
-                "cannot stack with source routing, shared preparation, read depth, the image "
-                "router or DeepStack"
+                "cannot stack with shared preparation, read depth, the image router or DeepStack"
             )
         if self_distill.two_pass_ce_weight < 0 or self_distill.kl_weight < 0:
             self_distill_errors.append("weights must be non-negative")
