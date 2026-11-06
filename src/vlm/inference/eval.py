@@ -316,6 +316,28 @@ def load_model(
     return model, processor, config_dict
 
 
+SELF_DISTILL_PATHS = ("single", "two_pass")
+
+
+def set_self_distill_eval_path(model: Any, path: str) -> None:
+    """Choose the path a self-distilled (Arm S) checkpoint is evaluated on.
+
+    ``single`` is the native single pass every checkpoint runs at inference.
+    ``two_pass`` runs the single pass, splices its final image rows back in as
+    plain tokens and reads them with a second pass through the same LM
+    (``plain_reader_pass``, plus a ``SelfDistillTeacher``'s own parameters); scoring
+    forwards, the likelihood suite's batched backbone and ``generate`` all honor it.
+    Only a checkpoint trained with ``model.self_distill`` has a two-pass path.
+    """
+    if path not in SELF_DISTILL_PATHS:
+        raise ValueError(f"self-distill path must be one of {SELF_DISTILL_PATHS}, got {path!r}")
+    if path == "two_pass" and not bool(getattr(model.config, "self_distill", False)):
+        raise ValueError(
+            "only a self-distilled checkpoint (model.self_distill) has a two-pass path"
+        )
+    model.config.self_distill_eval_path = path
+
+
 def ensure_placeholders(query: str, n_images: int, n_audios: int, data_args: DataArguments) -> str:
     """Reconcile media placeholders in the query with the media actually
     passed — single-string mirror of the training-side

@@ -15,6 +15,13 @@ Conditions
   gray          constant 127/255 RGB image of the same size
   shuffled      another sample's image, resized to this image's size
 
+--self-distill-path two_pass scores a self-distilled (Arm S) checkpoint's two-pass
+path (vlm.inference.eval.set_self_distill_eval_path): the image conditions read the
+single pass's final image rows with a second pass, and text_only runs the second pass
+alone. text_blocked and the gates are dropped there: the image_encoder mask keeps the
+first pass's image rows off the text, and the second pass has no text-image gate, so
+they would equal the image condition by construction.
+
 Writes one JSON line per sample with per-condition NLL sums and the shared
 target-token count. --workers runs that many scorer processes on the GPU
 (eval_workers.ItemPool); each sample is still scored alone and written in order.
@@ -35,10 +42,12 @@ from PIL import Image
 
 from vlm.data.dataset import preprocess
 from vlm.inference.eval import (
+    SELF_DISTILL_PATHS,
     _data_args_from_config,
     load_model,
     prepare_media_inputs,
     resolve_conv_mode,
+    set_self_distill_eval_path,
 )
 from vlm.utils import conversation as conversation_lib
 
@@ -59,6 +68,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--max-caption-tokens", type=int, default=0)
     parser.add_argument("--bf16", action="store_true")
+    parser.add_argument(
+        "--self-distill-path",
+        choices=SELF_DISTILL_PATHS,
+        default="single",
+        help="score a self-distilled model's single pass (inference) or two-pass path",
+    )
     parser.add_argument(
         "--workers",
         type=int,
@@ -110,11 +125,17 @@ def score(model, ids: list[int], media: dict | None, image_token_index: int) -> 
 
 
 def setup_scorer(
-    checkpoint: Path, bf16: bool, conditions: list[str], gates: list[float], base: float | None
+    checkpoint: Path,
+    bf16: bool,
+    conditions: list[str],
+    gates: list[float],
+    base: float | None,
+    self_distill_path: str = "single",
 ) -> dict[str, Any]:
     """One process's model and the conditions and gates it can score."""
     model, processor, _ = load_model(str(checkpoint), bf16=bf16)
     model.eval()
+    set_self_distill_eval_path(model, self_distill_path)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
     if mode != "plain":
         raise ValueError(f"expected plain caption checkpoints, got {mode}")
@@ -122,7 +143,9 @@ def setup_scorer(
     data_args = _data_args_from_config(model.config)
     xmodal = str(getattr(model.config, "cross_modal_mask_mode", "none") or "none")
     source_routed = str(getattr(model.config, "source_routed_attention_mode", "none") or "none")
-    can_gate = xmodal == "image_encoder" and source_routed == "none"
+    can_gate = (
+        xmodal == "image_encoder" and source_routed == "none" and self_distill_path == "single"
+    )
     dropped: list[str] = []
     if not can_gate:
         dropped = [c for c in conditions if c == "text_blocked"] + [f"gate={g}" for g in gates]
@@ -141,11 +164,21 @@ def setup_scorer(
         "source_routed": source_routed,
         "saved_gate": saved_gate,
         "base_gate": saved_gate if base is None else base,
+        "self_distill_path": self_distill_path,
     }
 
 
 def scorer_plan(state: dict[str, Any], _item: None) -> dict[str, Any]:
-    keys = ("conditions", "gates", "dropped", "xmodal", "source_routed", "saved_gate", "base_gate")
+    keys = (
+        "conditions",
+        "gates",
+        "dropped",
+        "xmodal",
+        "source_routed",
+        "saved_gate",
+        "base_gate",
+        "self_distill_path",
+    )
     return {key: state[key] for key in keys}
 
 
@@ -256,13 +289,13 @@ def main() -> None:
                 "index": index,
             }
         )
-    setup = (args.checkpoint, args.bf16, conditions, gates, args.base_gate)
+    setup = (args.checkpoint, args.bf16, conditions, gates, args.base_gate, args.self_distill_path)
     with ItemPool(setup_scorer, setup, args.workers) as pool:
         ((_, plan),) = pool.map(scorer_plan, [None])
         if plan["dropped"]:
             print(
                 f"skipping {plan['dropped']}: mask mode {plan['xmodal']}, "
-                f"source routing {plan['source_routed']}"
+                f"source routing {plan['source_routed']}, path {plan['self_distill_path']}"
             )
         header = {
             "checkpoint": str(args.checkpoint.resolve()),
@@ -273,6 +306,8 @@ def main() -> None:
             "gates": plan["gates"],
             "max_caption_tokens": args.max_caption_tokens,
         }
+        if args.self_distill_path != "single":
+            header["self_distill_path"] = args.self_distill_path
         args.output.with_suffix(".header.json").write_text(json.dumps(header, indent=2) + "\n")
         start = time.time()
         with args.output.open("a") as sink:

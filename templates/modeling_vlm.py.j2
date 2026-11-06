@@ -12256,15 +12256,30 @@ class VLMForCausalLM({{ causal_parent_class }}):
                     image_position_ids if counterfactual_gradient_on else None
                 ),
             )
-        if (
+        two_pass_eval = (
             not self.training
             and str(getattr(self.config, "self_distill_eval_path", "single")) == "two_pass"
+        )
+        two_pass_prefill = False
+        if two_pass_eval:
+            # Two-pass generation (generate() stashes the prompt's image rows): the
+            # prefill forward is the one whose length matches the stash.
+            gen_rows = getattr(self, "_self_distill_gen_image_rows", None)
+            if gen_rows is not None:
+                if inputs_embeds is None or inputs_embeds.shape[1] != gen_rows.shape[1]:
+                    raise RuntimeError("two-pass generation prefill does not match its prompt")
+                image_block_ids = expand_generation_stash(gen_rows, inputs_embeds.shape[0], 0)
+                self._self_distill_gen_image_rows = None
+                two_pass_prefill = True
+        if (
+            two_pass_eval
             and inputs_embeds is not None
             and image_block_ids is not None
-            and past_key_values is None
+            and (past_key_values is None or two_pass_prefill)
         ):
             # Arm S readout: score the shared-weight two-pass path instead of the
-            # single pass the model runs at inference.
+            # single pass the model runs at inference. At a generation prefill the
+            # second pass fills the KV cache the decode steps read.
             single = self.model_forward_with_mrope(
                 mrope_positions,
                 inputs_embeds=inputs_embeds,
@@ -12282,8 +12297,27 @@ class VLMForCausalLM({{ causal_parent_class }}):
                     ),
                     attention_mask=attention_mask,
                     position_ids=position_ids,
+                    past_key_values=past_key_values if two_pass_prefill else None,
                     labels=labels,
-                    use_cache=False,
+                    use_cache=use_cache if two_pass_prefill else False,
+                    output_attentions=output_attentions,
+                    output_hidden_states=output_hidden_states,
+                    return_dict=return_dict,
+                    ignore_index=int(getattr(self.config, "ignore_index", -100)),
+                )
+        if two_pass_eval and image_block_ids is None and images is None:
+            # Rows with no image to encode (text-only inputs, two-pass decode steps)
+            # run the second pass alone, as the training loss's text-only rows do:
+            # the plain path plus any teacher norms.
+            with plain_reader_pass(self):
+                return super().forward(
+                    input_ids=input_ids,
+                    inputs_embeds=inputs_embeds,
+                    attention_mask=attention_mask,
+                    position_ids=position_ids,
+                    past_key_values=past_key_values,
+                    labels=labels,
+                    use_cache=use_cache,
                     output_attentions=output_attentions,
                     output_hidden_states=output_hidden_states,
                     return_dict=return_dict,
@@ -13732,6 +13766,16 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 self._visual_bridge_gen_mask = (
                     (image_block_ids >= 0).unsqueeze(-1).to(inputs_embeds.dtype)
                 )
+            if (
+                not self.training
+                and str(getattr(self.config, "self_distill_eval_path", "single")) == "two_pass"
+                and images is not None
+            ):
+                # Arm S's two-pass path: forward() runs the single pass and the second
+                # pass at the prefill, and the decode steps on the second pass alone.
+                if image_block_ids is None:
+                    raise ValueError("two-pass generation requires image block IDs")
+                self._self_distill_gen_image_rows = image_block_ids
         else:
             inputs_embeds = self.get_input_embeddings()(inputs)
 
@@ -13774,6 +13818,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
             self._vision_mrope_gen_positions = None
             self._set_mrope_positions(None)
             self._image_router_gen_rows = None
+            self._self_distill_gen_image_rows = None
             image_router = getattr(self.model, "image_depth_router", None)
             if image_router is not None:
                 image_router.begin(None)

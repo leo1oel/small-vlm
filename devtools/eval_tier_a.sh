@@ -15,6 +15,8 @@
 # shape (into <output dir>/imagenet-attentive-probe), and --after makes every job wait for
 # a job (for example the training run that writes the checkpoint).
 # Remaining options go to sbatch for the GPU jobs (e.g. --qos=debug --time=01:00:00);
+# SELF_DISTILL_PATH=two_pass evaluates a self-distilled checkpoint's two-pass path in every
+# benchmark (eval_tier_a.slurm; geometry and the centroid probe are skipped).
 # LIMIT=<n> smokes every measurement on n items. Prints one line per job for the spec's
 # `jobs:` list, then collect the results with
 #   uv run --no-sync python devtools/experiments.py collect <id> <arm> <output dir>
