@@ -7,7 +7,7 @@ owner: firstmate (svlm-twopass-bench)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: On the 0.6B campaign recipe, on which tier-A benchmarks does the two-pass path of the self-distilled native models (SMA-58 S, SMA-59 S-own) match or beat X-dist, and how much does it gain over the same checkpoints' single pass at X-dist's inference compute?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/99
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-64
 # Becomes exp/sma-12-2026-11-06-twopass-benchmarks when linked, so Linear's GitHub integration links the PR.
