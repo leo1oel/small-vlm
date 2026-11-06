@@ -62,14 +62,14 @@ SMA-58's Arm S trains a native model's single pass toward a two-pass path throug
 SMA-59's S-own gives that second pass its own norm gains and a 2.2M-parameter image-row connector.
 Both two-pass paths have only been scored on COCO-1000 caption NLL (seed 42, final checkpoints, EOS excluded):
 
-| Model          | COCO NLL | Fraction of G closed |
-| -------------- | -------: | -------------------: |
-| N-dist         |  4.86274 |                      |
-| X-dist         |  4.56560 | 1 (G = 0.29714)      |
-| S, single      |  4.82302 | 0.134                |
-| S, two-pass    |  4.65668 | 0.693                |
-| S-own, single  |  4.80887 | 0.181                |
-| S-own, two-pass|  4.65865 | 0.687                |
+| Model           | COCO NLL | Fraction of G closed |
+| --------------- | -------: | -------------------: |
+| N-dist          |  4.86274 |                      |
+| X-dist          |  4.56560 |      1 (G = 0.29714) |
+| S, single       |  4.82302 |                0.134 |
+| S, two-pass     |  4.65668 |                0.693 |
+| S-own, single   |  4.80887 |                0.181 |
+| S-own, two-pass |  4.65865 |                0.687 |
 
 On the benchmarks only the single passes have been measured, and there X-dist leads clearly on CAPEval and SugarCrepe but not on POPE:
 
@@ -90,16 +90,16 @@ Expected: the two-pass path closes a similar fraction of each benchmark's native
 The captain asked whether measuring the native model twice is any different from X-dist.
 Structurally it is close to X-dist, and that is what makes the comparison informative.
 
-| What                     | N-dist single pass                                                          | Two-pass path of S / S-own                                                                                                                                   | X-dist                                                                                                                                       |
-| ------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Encoding the image rows  | inside the LM, 28 layers: visual Q/K/V/O, the LM's FFN, image rows see only image rows | pass 1 is the model's own single pass, the same 28 layers and weights                                                                                        | a separate 28-layer ARM-E tower: its own visual Q/K/V/O, norms, stem and readout, the LM's FFN (shared, `model.arm_e_shared_ffn`)              |
-| Reading the image rows   | text rows attend to the image rows of the same pass, at every depth          | pass 2: the final image rows, rescaled to the stem's RMS, enter the LM as plain tokens on the text weights (1D RoPE, causal); S-own adds own norms and a residual MLP connector | the tower's readout passes an MLP connector and enters the LM as plain tokens on the text weights                                          |
-| Parameters stored        | 773.0M                                                                       | 773.0M (S), 775.2M (S-own)                                                                                                                                    | 952.6M, of which 176.2M are the tower's frozen text attention weights that no image row uses                                                  |
-| Parameters used          | 773.0M                                                                       | 773.0M (S), 775.2M (S-own)                                                                                                                                    | 776.5M                                                                                                                                       |
-| Image-row FLOPs, minimal | 231.9 GFLOPs per image (247 rows)                                            | 456.5 GFLOPs (S), 457.6 (S-own)                                                                                                                               | 458.2 GFLOPs                                                                                                                                   |
-| Prefill FLOPs as the code runs them | 319.0 GFLOPs                                                       | 550.5 GFLOPs (S), 551.6 (S-own)                                                                                                                               | 564.4 GFLOPs                                                                                                                                   |
-| Decode step              | one LM pass per token                                                         | the same                                                                                                                                                     | the same                                                                                                                                     |
-| Trained by               | caption CE of the single pass                                                | single-pass CE + two-pass CE + KL(two-pass ‖ single), so every shared weight also serves the single pass                                                      | caption CE through tower and LM only                                                                                                         |
+| What                                | N-dist single pass                                                                     | Two-pass path of S / S-own                                                                                                                                                      | X-dist                                                                                                                            |
+| ----------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Encoding the image rows             | inside the LM, 28 layers: visual Q/K/V/O, the LM's FFN, image rows see only image rows | pass 1 is the model's own single pass, the same 28 layers and weights                                                                                                           | a separate 28-layer ARM-E tower: its own visual Q/K/V/O, norms, stem and readout, the LM's FFN (shared, `model.arm_e_shared_ffn`) |
+| Reading the image rows              | text rows attend to the image rows of the same pass, at every depth                    | pass 2: the final image rows, rescaled to the stem's RMS, enter the LM as plain tokens on the text weights (1D RoPE, causal); S-own adds own norms and a residual MLP connector | the tower's readout passes an MLP connector and enters the LM as plain tokens on the text weights                                 |
+| Parameters stored                   | 773.0M                                                                                 | 773.0M (S), 775.2M (S-own)                                                                                                                                                      | 952.6M, of which 176.2M are the tower's frozen text attention weights that no image row uses                                      |
+| Parameters used                     | 773.0M                                                                                 | 773.0M (S), 775.2M (S-own)                                                                                                                                                      | 776.5M                                                                                                                            |
+| Image-row FLOPs, minimal            | 231.9 GFLOPs per image (247 rows)                                                      | 456.5 GFLOPs (S), 457.6 (S-own)                                                                                                                                                 | 458.2 GFLOPs                                                                                                                      |
+| Prefill FLOPs as the code runs them | 319.0 GFLOPs                                                                           | 550.5 GFLOPs (S), 551.6 (S-own)                                                                                                                                                 | 564.4 GFLOPs                                                                                                                      |
+| Decode step                         | one LM pass per token                                                                  | the same                                                                                                                                                                        | the same                                                                                                                          |
+| Trained by                          | caption CE of the single pass                                                          | single-pass CE + two-pass CE + KL(two-pass ‖ single), so every shared weight also serves the single pass                                                                        | caption CE through tower and LM only                                                                                              |
 
 The parameter and FLOP rows are this PR's Tillicum smoke of `devtools/inference_cost.py` (first COCO-1000 image, 247 image rows, LM head excluded; the formal run repeats it over 100 images).
 Minimal FLOPs run each row through only the weights it uses; the code as it runs today also evaluates each routed ARM-E projection's unused sibling, which the second row counts.
@@ -121,14 +121,14 @@ This gives the two contrasts a clean reading:
 
 ### Arms
 
-| Arm                             | Checkpoint (seed 42, step 22,667)                                                               | Path     | Source                                   |
-| ------------------------------- | ----------------------------------------------------------------------------------------------- | -------- | ---------------------------------------- |
-| `n-selfdistill-s42-twopass`     | SMA-58 `n-selfdistill`, `model.safetensors` sha256 `8725ac7878e1ab8d1d64303d9c0ae2469bff0d56c816962e347764d45b25a640`     | two-pass | evaluated here                           |
-| `n-selfdistill-own-s42-twopass` | SMA-59 `n-selfdistill-own`, sha256 `b07b2d169638e7ed4c5c2b6d49471c4d9594bdb096dab9bc729a4e7ed687b688` | two-pass | evaluated here                           |
-| `n-selfdistill-s42`             | the same SMA-58 checkpoint                                                                      | single   | re-evaluated here (single path)          |
-| `n-selfdistill-own-s42`         | the same SMA-59 checkpoint                                                                      | single   | re-evaluated here (single path)          |
-| `n-dist-s42`                    | SMA-58 `n-dist`, sha256 `c0367b7a0ba3b1aa3da02e2ad860a3f4db29045b28a26cc3af011ed368c84d5c`        | single   | re-evaluated here (single path)          |
-| `x-dist-s42`                    | SMA-58 `x-dist`, sha256 `bfae4cf9de5574ffa69bdbaaf266e31d7c0fe5e911db009e37cf0318851f3f48`        | single   | re-evaluated here (single path)          |
+| Arm                             | Checkpoint (seed 42, step 22,667)                                                                                     | Path     | Source                          |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------- |
+| `n-selfdistill-s42-twopass`     | SMA-58 `n-selfdistill`, `model.safetensors` sha256 `8725ac7878e1ab8d1d64303d9c0ae2469bff0d56c816962e347764d45b25a640` | two-pass | evaluated here                  |
+| `n-selfdistill-own-s42-twopass` | SMA-59 `n-selfdistill-own`, sha256 `b07b2d169638e7ed4c5c2b6d49471c4d9594bdb096dab9bc729a4e7ed687b688`                 | two-pass | evaluated here                  |
+| `n-selfdistill-s42`             | the same SMA-58 checkpoint                                                                                            | single   | re-evaluated here (single path) |
+| `n-selfdistill-own-s42`         | the same SMA-59 checkpoint                                                                                            | single   | re-evaluated here (single path) |
+| `n-dist-s42`                    | SMA-58 `n-dist`, sha256 `c0367b7a0ba3b1aa3da02e2ad860a3f4db29045b28a26cc3af011ed368c84d5c`                            | single   | re-evaluated here (single path) |
+| `x-dist-s42`                    | SMA-58 `x-dist`, sha256 `bfae4cf9de5574ffa69bdbaaf266e31d7c0fe5e911db009e37cf0318851f3f48`                            | single   | re-evaluated here (single path) |
 
 The checksums are the ones in the committed `checkpoints.json` records (`experiments/2026-10-24-route-selfdistill/results/<arm>/` and SMA-59's `results/n-selfdistill-own-s42/`); the run checks them before any job.
 One seed, no extra seeds, no milestones.
@@ -149,16 +149,16 @@ Where a score needs a text-only forward (ReCap-256 `text_only`, the likelihood s
 
 Before this PR only `paper_heldout_score.py` (COCO-1000) could score the two-pass path; the rest of tier A always ran the single pass.
 
-| Harness                                               | Two-pass support                                                                                                                                                    |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| model forward (`modeling_vlm.py`)                     | already scored two-pass when `config.self_distill_eval_path == "two_pass"`; now also runs text-only rows on the second pass alone                                   |
-| `model.generate` (`modeling_vlm.py`)                   | new: the prefill runs the single pass, then the second pass into the KV cache; decode steps run on the second pass                                                   |
-| `vlm.inference.eval.set_self_distill_eval_path`        | new: the one switch every harness uses; refuses `two_pass` on a checkpoint without `model.self_distill`                                                              |
-| `paper_heldout_score.py`                              | `--self-distill-path` (unchanged behavior, now through the switch)                                                                                                   |
-| `read_shock_score.py`, `likelihood_suite.py`, `eval_capeval_caption.py` | new `--self-distill-path {single,two_pass}`, default `single`                                                                         |
-| `eval_tier_a.slurm`, `eval_tier_a.sh`                 | new `SELF_DISTILL_PATH=two_pass` passes the flag to every benchmark and skips geometry and the centroid probe; unset leaves every command as it was                   |
-| `devtools/two_pass_harness_check.py`                  | new: scores the first COCO-1000 pairs through all four routes (COCO scorer, ReCap scorer, likelihood suite, forced decoding through `generate`) against a committed COCO file |
-| `devtools/inference_cost.py`                          | new: parameters by group, measured and minimal prefill FLOPs, and median prefill, decode-step and scoring times per image, for several arms in one GPU job            |
+| Harness                                                                 | Two-pass support                                                                                                                                                              |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| model forward (`modeling_vlm.py`)                                       | already scored two-pass when `config.self_distill_eval_path == "two_pass"`; now also runs text-only rows on the second pass alone                                             |
+| `model.generate` (`modeling_vlm.py`)                                    | new: the prefill runs the single pass, then the second pass into the KV cache; decode steps run on the second pass                                                            |
+| `vlm.inference.eval.set_self_distill_eval_path`                         | new: the one switch every harness uses; refuses `two_pass` on a checkpoint without `model.self_distill`                                                                       |
+| `paper_heldout_score.py`                                                | `--self-distill-path` (unchanged behavior, now through the switch)                                                                                                            |
+| `read_shock_score.py`, `likelihood_suite.py`, `eval_capeval_caption.py` | new `--self-distill-path {single,two_pass}`, default `single`                                                                                                                 |
+| `eval_tier_a.slurm`, `eval_tier_a.sh`                                   | new `SELF_DISTILL_PATH=two_pass` passes the flag to every benchmark and skips geometry and the centroid probe; unset leaves every command as it was                           |
+| `devtools/two_pass_harness_check.py`                                    | new: scores the first COCO-1000 pairs through all four routes (COCO scorer, ReCap scorer, likelihood suite, forced decoding through `generate`) against a committed COCO file |
+| `devtools/inference_cost.py`                                            | new: parameters by group, measured and minimal prefill FLOPs, and median prefill, decode-step and scoring times per image, for several arms in one GPU job                    |
 
 ### Fairness and anchors
 
@@ -179,13 +179,13 @@ Before this PR only `paper_heldout_score.py` (COCO-1000) could score the two-pas
 
 Everything runs on Tillicum's `gpu-h200-mig` partition (one 1g.18gb slice, 1 CPU, 30 GB per GPU job; the smoke peaked at 2.3 GB of GPU memory), account `video`, QoS `normal`; judge passes and the summaries run as CPU-only jobs (the profile's `api` shape), never inside a GPU allocation.
 
-| Item                                                                  | MIG-slice hours (estimate) | Basis                                                                                                    |
-| --------------------------------------------------------------------- | -------------------------: | -------------------------------------------------------------------------------------------------------- |
-| Anchor 1: four harness checks on 100 pairs, one job                   |                  about 0.3 | the smoke's 50-pair checks took about 1 minute each                                                      |
-| Two-pass tier A, two checkpoints (scores and captions)                |                    about 5 | single-pass scores take 63 MIG-min (docs/evaluation-harnesses.md), about 1.6x for two image passes less geometry; captions at the single pass's decode cost, 50-60 MIG-min |
-| Single-path tier A rerun, four comparators (scores and captions)      |                    about 8 | as above, single pass                                                                                    |
-| Inference cost, six arm-paths on 105 images, one job                  |                  about 0.3 | the smoke took 2 minutes for five arm-paths on 23 images                                                 |
-| Total                                                                 |                   about 14 | about 2 full-H200 hours at 1/7 of the rate each; plus 18 CAPEval judge passes (6 arms x 3) as CPU jobs   |
+| Item                                                             | MIG-slice hours (estimate) | Basis                                                                                                                                                                      |
+| ---------------------------------------------------------------- | -------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Anchor 1: four harness checks on 100 pairs, one job              |                  about 0.3 | the smoke's 50-pair checks took about 1 minute each                                                                                                                        |
+| Two-pass tier A, two checkpoints (scores and captions)           |                    about 5 | single-pass scores take 63 MIG-min (docs/evaluation-harnesses.md), about 1.6x for two image passes less geometry; captions at the single pass's decode cost, 50-60 MIG-min |
+| Single-path tier A rerun, four comparators (scores and captions) |                    about 8 | as above, single pass                                                                                                                                                      |
+| Inference cost, six arm-paths on 105 images, one job             |                  about 0.3 | the smoke took 2 minutes for five arm-paths on 23 images                                                                                                                   |
+| Total                                                            |                   about 14 | about 2 full-H200 hours at 1/7 of the rate each; plus 18 CAPEval judge passes (6 arms x 3) as CPU jobs                                                                     |
 
 ## Run
 
@@ -254,12 +254,12 @@ uv run --no-sync python devtools/experiments.py collect 2026-11-06-twopass-bench
 
 ### Readouts
 
-| Readout                                                                                                     | How                                                                                     |
-| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| **Primary:** per benchmark, two-pass minus X-dist and two-pass minus the same checkpoint's single pass        | `compare.sh`: `eval_stats.py compare` per pair, then `readout.py` applies the rule below |
-| Fraction of each benchmark's N-dist-to-X-dist difference the two-pass path closes, where that difference counts | `readout.py`, point estimate                                                            |
-| Per image: parameters stored and used, minimal and measured prefill FLOPs, median prefill, decode-step and scoring time | `inference_cost.py`, all six arm-paths in one MIG-slice job                          |
-| Captions at the 2,048-token cap and looping captions                                                        | `capeval-caption-stats.json`, against the single passes'                                 |
+| Readout                                                                                                                 | How                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Primary:** per benchmark, two-pass minus X-dist and two-pass minus the same checkpoint's single pass                  | `compare.sh`: `eval_stats.py compare` per pair, then `readout.py` applies the rule below |
+| Fraction of each benchmark's N-dist-to-X-dist difference the two-pass path closes, where that difference counts         | `readout.py`, point estimate                                                             |
+| Per image: parameters stored and used, minimal and measured prefill FLOPs, median prefill, decode-step and scoring time | `inference_cost.py`, all six arm-paths in one MIG-slice job                              |
+| Captions at the 2,048-token cap and looping captions                                                                    | `capeval-caption-stats.json`, against the single passes'                                 |
 
 The benchmarks and their intervals, as in the existing tier-A summaries: COCO-1000 caption NLL and its shuffled gap (paired image bootstrap, 10,000 draws, seed 20261014, identical 1,000 keys); ReCap-256 NLL and shuffled gap (paired image bootstrap); CAPEval C and P (two-level paired bootstrap over images and the three judge passes); POPE AUROC (gray-referenced, image-only and text-referenced; paired image-cluster bootstrap, 2,000 draws); SugarCrepe pooled accuracy (paired over the 7,511 pairs; the mean over subsets is reported beside it); ImageNet-100 zero-shot top-1 (paired over the 1,000 images).
 COCO's blank gap and ReCap's gray gap are reported as diagnostics without a better direction, since the gray image is not a neutral reference for tower arms (docs/evaluation-harnesses.md).
@@ -273,25 +273,25 @@ For each benchmark and each two-pass arm, the paired difference d (two-pass minu
 - **matches**: neither, and the CI's unfavourable end stays within the margin.
 - **unresolved**: neither, and the CI reaches past the margin on the unfavourable side; an unresolved benchmark is reported as such, not as a match.
 
-| Benchmark                     | Margin  | Why                                                                                                                       |
-| ----------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Benchmark                           | Margin     | Why                                                                                                                             |
+| ----------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | COCO-1000 caption NLL, shuffled gap | 0.012 nats | twice the E1.1 0.6B within-arm seed spread of the primary metric (0.0059, owner-confirmed in SMA-23), as SMA-58 and SMA-59 used |
-| ReCap-256 NLL, shuffled gap   | 0.003 nats | twice E1.1's largest N-dist or X-dist seed spread of ReCap-256 NLL (0.0014)                                                |
-| CAPEval C, P                  | 2.0 pp  | E1.1's seed spread reached 1.0 pp (C), and the same seed re-run in SMA-58 moved N-dist and X-dist by 1.5-2.3 pp           |
-| POPE AUROC (each reference)   | 0.01    | about the half-width of one arm's 95% CI (no seed yardstick exists for the likelihood suite)                              |
-| SugarCrepe pooled accuracy    | 0.01    | about the half-width of one arm's 95% CI over 7,511 pairs                                                                 |
-| ImageNet-100 zero-shot top-1  | 0.02    | about the half-width of one arm's 95% CI over 1,000 images                                                                |
+| ReCap-256 NLL, shuffled gap         | 0.003 nats | twice E1.1's largest N-dist or X-dist seed spread of ReCap-256 NLL (0.0014)                                                     |
+| CAPEval C, P                        | 2.0 pp     | E1.1's seed spread reached 1.0 pp (C), and the same seed re-run in SMA-58 moved N-dist and X-dist by 1.5-2.3 pp                 |
+| POPE AUROC (each reference)         | 0.01       | about the half-width of one arm's 95% CI (no seed yardstick exists for the likelihood suite)                                    |
+| SugarCrepe pooled accuracy          | 0.01       | about the half-width of one arm's 95% CI over 7,511 pairs                                                                       |
+| ImageNet-100 zero-shot top-1        | 0.02       | about the half-width of one arm's 95% CI over 1,000 images                                                                      |
 
 The intervals include image (and judge-pass) resampling, not training-seed variation: every arm is one seed, which this experiment does not change.
 
 What each outcome says, stated in the Results as "two-pass matches or beats X-dist on ..., trails it on ...":
 
-| Outcome                                                                                       | What it means for the paper and next steps                                                                                                                                                                                       |
-| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Two-pass matches or beats X-dist on most benchmarks, CAPEval C and P included                 | The native model holds a tower-quality encoder and reader in the same parameters and compute; its single-pass deficit is the schedule of encoding and reading in one pass. The paper can say the native model is not short of capacity, and the next work is a single-pass schedule (or two-pass inference) rather than more parameters. |
-| Two-pass is better than its single pass but worse than X-dist on most benchmarks, as on COCO    | Encode-then-read accounts for the larger part of the tower's advantage; the rest, at equal parameters and compute, comes from training one set of weights for both passes (and the encoder-side norms and connector). The paper states both parts with their fractions per benchmark. |
-| Two-pass is not better than its single pass on the benchmarks despite COCO                    | The COCO NLL gain does not carry over to the benchmarks; the two-pass result is a likelihood effect and the paper should not lean on it for "best on the benchmarks".                                                             |
-| S-own's two-pass differs from S's on a benchmark by a counting amount                          | Reported per benchmark; their COCO NLL did not differ (+0.002 [-0.003, +0.007]), so a benchmark difference would point at the teacher's norms and connector rather than likelihood.                                               |
+| Outcome                                                                                      | What it means for the paper and next steps                                                                                                                                                                                                                                                                                               |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Two-pass matches or beats X-dist on most benchmarks, CAPEval C and P included                | The native model holds a tower-quality encoder and reader in the same parameters and compute; its single-pass deficit is the schedule of encoding and reading in one pass. The paper can say the native model is not short of capacity, and the next work is a single-pass schedule (or two-pass inference) rather than more parameters. |
+| Two-pass is better than its single pass but worse than X-dist on most benchmarks, as on COCO | Encode-then-read accounts for the larger part of the tower's advantage; the rest, at equal parameters and compute, comes from training one set of weights for both passes (and the encoder-side norms and connector). The paper states both parts with their fractions per benchmark.                                                    |
+| Two-pass is not better than its single pass on the benchmarks despite COCO                   | The COCO NLL gain does not carry over to the benchmarks; the two-pass result is a likelihood effect and the paper should not lean on it for "best on the benchmarks".                                                                                                                                                                    |
+| S-own's two-pass differs from S's on a benchmark by a counting amount                        | Reported per benchmark; their COCO NLL did not differ (+0.002 [-0.003, +0.007]), so a benchmark difference would point at the teacher's norms and connector rather than likelihood.                                                                                                                                                      |
 
 ## Verification before approval
 
