@@ -56,11 +56,11 @@ wandb:
 # Priced soft router P with a stronger penalty, aiming at keep at most 0.5, at 0.6B
 
 Runs on the external cluster (runner `seed`, cluster `merlin`), as SMA-58 and SMA-61 do; the Linear issue carries `runner:seed`.
-This follows SMA-61 ([SMA-61](https://linear.app/leonardo6/issue/SMA-61), https://github.com/leo1oel/small-vlm/pull/94, `experiments/2026-11-03-route-variants` on its branch), on the captain's approval of the recommendation after its results: continue from P with a stronger penalty so that keep falls to 0.5 or below while quality holds, and do not rerun the three guard-stopped arms (F, T, H).
+This follows SMA-61 ([SMA-61](https://linear.app/leonardo6/issue/SMA-61), <https://github.com/leo1oel/small-vlm/pull/94>, `experiments/2026-11-03-route-variants` on its branch), on the captain's approval of the recommendation after its results: continue from P with a stronger penalty so that keep falls to 0.5 or below while quality holds, and do not rerun the three guard-stopped arms (F, T, H).
 
 The code on this branch is SMA-61's approved commit b40165213d4d29fd17d6196216a4e5ddcaff2192, plus SMA-61's approved metrics-export commit (1e20ab67, cherry-picked unchanged), plus four campaign configs, their launcher arms and their load-time validation tests.
 No model, trainer or evaluation code changes: each arm is P's config with a different `penalty_weight` and, in one arm, different `penalty_layer_weights`.
-Until https://github.com/leo1oel/small-vlm/pull/94 merges, this PR's diff against `main` also shows SMA-61's code; the review is only of the last commit's configs, arms, tests and this spec.
+Until <https://github.com/leo1oel/small-vlm/pull/94> merges, this PR's diff against `main` also shows SMA-61's code; the review is only of the last commit's configs, arms, tests and this spec.
 
 **No arm has trained on a GPU at this branch's code.**
 Tillicum's H200 and MIG queues were full when this was proposed (a 4-CPU debug job's earliest start was 2026-11-08, and a MIG debug slice could not be allocated), and the owner's standing instruction is to skip the GPU check in that case and say so.
@@ -71,10 +71,10 @@ The arms are P with two config numbers changed, so the first GPU run of each arm
 SMA-61 trained five soft-router recipes for routed X-dist at full length on seed; two completed, and three stopped on their guard rules (F, T and H, which are not rerun).
 Against SMA-58's X-dist (COCO-1000 caption NLL 4.56560), at the final checkpoint:
 
-| SMA-61 arm | Inference keep | Δ NLL vs X-dist (paired 95% CI) | CAPEval C / P vs X-dist (pp, paired 95% CI) | ρ | Costly layers kept |
-| --- | ---: | --- | --- | ---: | ---: |
-| Q, anneal only (λ = 0.03) | 0.488 | +0.029 [+0.009, +0.049] | −3.7 [−6.3, −1.0] / −3.9 [−6.7, −1.0] | 0.29 | 5 of 13 |
-| P, priced layers (λ = 0.03) | 0.716 | −0.017 [−0.028, −0.006] | −1.1 [−3.3, +1.1] / −1.6 [−4.0, +0.8] | 0.55 | 12 of 13 |
+| SMA-61 arm                  | Inference keep | Δ NLL vs X-dist (paired 95% CI) | CAPEval C / P vs X-dist (pp, paired 95% CI) |    ρ | Costly layers kept |
+| --------------------------- | -------------: | ------------------------------- | ------------------------------------------- | ---: | -----------------: |
+| Q, anneal only (λ = 0.03)   |          0.488 | +0.029 [+0.009, +0.049]         | −3.7 [−6.3, −1.0] / −3.9 [−6.7, −1.0]       | 0.29 |            5 of 13 |
+| P, priced layers (λ = 0.03) |          0.716 | −0.017 [−0.028, −0.006]         | −1.1 [−3.3, +1.1] / −1.6 [−4.0, +0.8]       | 0.55 |           12 of 13 |
 
 Q meets the compute gate but loses caption quality on CAPEval; P keeps quality and 12 of the 13 layers that X-dist cannot skip cheaply, but its keep of 0.716 fails the keep ≤ 0.5 gate.
 P's price list is `penalty_layer_weights` = min(1, 0.01 / skip_l), from the λ = 0 reference run's per-layer skip costs: layers 1-3, 11, 12 and 20-28 (the priced layers) cost 0.006-0.299 of the other 14 layers (the unpriced layers, weight 1).
@@ -105,12 +105,12 @@ The unpriced layers then sit at 3-8 times the price at which Q and P dropped the
 Among the priced layers, layer 20 (w 0.208) crosses its drop price already at k ≈ 1.2, the deep layers 21-27 (w 0.029-0.085) between k ≈ 1.6 (layer 24) and k ≈ 9 (layer 26), layer 12 (w 0.082) at about k ≈ 8, and layers 1-3 and 28 not below k ≈ 15; layer 11 (w 0.299) has a drop price above 0.03 that was never reached, so it holds at least to k ≈ 3.
 A priced layer that drops returns toward Q's per-layer state, and Q's dropped deep layers are what separates Q's quality from P's, so the arms with the most deep-layer drops carry the most quality risk.
 
-| Arm | λ | Priced layers' e_l | Expected inference keep | Why this value |
-| --- | ---: | --- | ---: | --- |
-| P3 | 0.09 | 3 × P's | 0.47-0.61 | The smallest step expected to cross 0.5 if the robust layers drop; priced layers 1-3, 11, 12, 26 and 28 stay below their drop price, 21 and 27 sit at its low edge and 22-25 at it, so the deep costly layers should mostly hold. |
-| P5 | 0.15 | 5 × P's | 0.39-0.53 | The middle of the range; the deep layers 21-25 and 27 pass their drop price, the cost P was meant to avoid, while 1-3, 12 and 28 hold and layer 11 is untested at its 0.045. |
-| P8 | 0.24 | 8 × P's | 0.33-0.48 | The low end: below 0.5 even if the robust layers hold, at the price of most deep layers and part of layer 12; it bounds how much quality a keep near 0.35 costs. |
-| P5h | 0.15 on unpriced layers | 2 × P's | 0.48-0.55 | The unpriced layers at P5's price, the priced layers at 0.4 of P's weights (twice P's price instead of five times); layer 20 drops and the deep layers hold, so it tests whether a keep at 0.5 is reachable without giving up the costly layers. |
+| Arm |                       λ | Priced layers' e_l | Expected inference keep | Why this value                                                                                                                                                                                                                                   |
+| --- | ----------------------: | ------------------ | ----------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| P3  |                    0.09 | 3 × P's            |               0.47-0.61 | The smallest step expected to cross 0.5 if the robust layers drop; priced layers 1-3, 11, 12, 26 and 28 stay below their drop price, 21 and 27 sit at its low edge and 22-25 at it, so the deep costly layers should mostly hold.                |
+| P5  |                    0.15 | 5 × P's            |               0.39-0.53 | The middle of the range; the deep layers 21-25 and 27 pass their drop price, the cost P was meant to avoid, while 1-3, 12 and 28 hold and layer 11 is untested at its 0.045.                                                                     |
+| P8  |                    0.24 | 8 × P's            |               0.33-0.48 | The low end: below 0.5 even if the robust layers hold, at the price of most deep layers and part of layer 12; it bounds how much quality a keep near 0.35 costs.                                                                                 |
+| P5h | 0.15 on unpriced layers | 2 × P's            |               0.48-0.55 | The unpriced layers at P5's price, the priced layers at 0.4 of P's weights (twice P's price instead of five times); layer 20 drops and the deep layers hold, so it tests whether a keep at 0.5 is reachable without giving up the costly layers. |
 
 The four arms span an expected keep of about 0.35-0.55.
 These ranges extrapolate one run per arm beyond the prices SMA-61 measured, which is why the sweep runs several values in parallel instead of picking one.
@@ -123,28 +123,28 @@ Expected: P3 and P5h end near keep 0.5 with P's quality, P5 crosses 0.5 with a q
 
 Everything is SMA-61's arm P ([its spec](https://github.com/leo1oel/small-vlm/blob/exp/sma-61-2026-11-03-route-variants/experiments/2026-11-03-route-variants/README.md#settings-shared-by-every-arm)), which is SMA-58's Arm R on the E1.1 0.6B recipe:
 
-| Setting | Value |
-| --- | --- |
-| Language model | Qwen3-0.6B, pretrained, fully trainable, DDP |
-| Steps and tokens | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples |
-| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the router, 3% warmup (680 steps), cosine to 0 |
-| Precision | fp32 master weights, bf16 autocast; default throughput profile (not `--throughput fast`), `compile_decoder_layers` off |
-| Data and order | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58 and SMA-61 arm |
-| Vision input | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image |
-| Visual prior | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, run as the separate tower sharing the LM's FFN, as in X-dist |
-| Router | a linear sigmoid router per LM-pass layer on each image row's RMS-normalized residual, init bias 3 (gate 0.95), penalty 0 until 3% (step 680), ramped to full at 10% (step 2,267); `blind_alarm_logs` 20 |
-| Soft gating | `gating: soft`; temperature 1 until step 680, log-linear to 0.05 at step 3,000 (`anneal_start` 0.03, `anneal_end` 0.132351), held at 0.05 to the end; inference keeps a row when its gate exceeds 0.5 |
-| Prompt contract | plain caption template, EOS terminal, no read token |
-| Checkpoints | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state |
-| Environment | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per run on one node |
+| Setting                | Value                                                                                                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model         | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                                                             |
+| Steps and tokens       | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples                                                                                            |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the router, 3% warmup (680 steps), cosine to 0                                                                      |
+| Precision              | fp32 master weights, bf16 autocast; default throughput profile (not `--throughput fast`), `compile_decoder_layers` off                                                                                   |
+| Data and order         | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58 and SMA-61 arm                                                                                                |
+| Vision input           | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image                                                                                                                               |
+| Visual prior           | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, run as the separate tower sharing the LM's FFN, as in X-dist                              |
+| Router                 | a linear sigmoid router per LM-pass layer on each image row's RMS-normalized residual, init bias 3 (gate 0.95), penalty 0 until 3% (step 680), ramped to full at 10% (step 2,267); `blind_alarm_logs` 20 |
+| Soft gating            | `gating: soft`; temperature 1 until step 680, log-linear to 0.05 at step 3,000 (`anneal_start` 0.03, `anneal_end` 0.132351), held at 0.05 to the end; inference keeps a row when its gate exceeds 0.5    |
+| Prompt contract        | plain caption template, EOS terminal, no read token                                                                                                                                                      |
+| Checkpoints            | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state                                                                                                          |
+| Environment            | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per run on one node                                                                          |
 
 ### Arms
 
-| Arm | What differs from P | Launcher arm / config |
-| --- | --- | --- |
-| P3 | `penalty_weight` 0.09 | `x-route-priced-l009` / `exp-campaign-x-route-priced-l009` |
-| P5 | `penalty_weight` 0.15 | `x-route-priced-l015` / `exp-campaign-x-route-priced-l015` |
-| P8 | `penalty_weight` 0.24 | `x-route-priced-l024` / `exp-campaign-x-route-priced-l024` |
+| Arm | What differs from P                                                                                                                                                                                                                | Launcher arm / config                                                |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| P3  | `penalty_weight` 0.09                                                                                                                                                                                                              | `x-route-priced-l009` / `exp-campaign-x-route-priced-l009`           |
+| P5  | `penalty_weight` 0.15                                                                                                                                                                                                              | `x-route-priced-l015` / `exp-campaign-x-route-priced-l015`           |
+| P8  | `penalty_weight` 0.24                                                                                                                                                                                                              | `x-route-priced-l024` / `exp-campaign-x-route-priced-l024`           |
 | P5h | `penalty_weight` 0.15 and P's priced-layer weights times 0.4 (layers 1-3, 11, 12, 20-28: 0.0072, 0.0048, 0.0024, 0.1196, 0.0328, 0.0832, 0.0168, 0.028, 0.0248, 0.034, 0.0272, 0.0116, 0.0172, 0.0072); the unpriced layers stay 1 | `x-route-priced-l015-held` / `exp-campaign-x-route-priced-l015-held` |
 
 One seed (42) per arm, four training runs in parallel; everything not in the table is held fixed, and the composed configs differ from P's only in those keys and `trainer.run_name` (Log).
@@ -157,11 +157,11 @@ Left out:
 
 ### Comparators and the anchor
 
-| Comparator | Role | Source |
-| --- | --- | --- |
-| X-dist | the reference for every contrast and the ceiling probe's checkpoint | SMA-58 `x-dist-s42`, step 22,667 (`experiments/2026-10-24-route-selfdistill/results/x-dist-s42`) |
-| P | the recipe each arm strengthens; the P_k − P contrasts | SMA-61 `x-route-priced-s42` (results on SMA-61's branch) |
-| Q | the uniform-price router at keep 0.49, for the quality cost of a low keep | SMA-61 `x-route-anneal-s42` |
+| Comparator | Role                                                                      | Source                                                                                           |
+| ---------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| X-dist     | the reference for every contrast and the ceiling probe's checkpoint       | SMA-58 `x-dist-s42`, step 22,667 (`experiments/2026-10-24-route-selfdistill/results/x-dist-s42`) |
+| P          | the recipe each arm strengthens; the P_k − P contrasts                    | SMA-61 `x-route-priced-s42` (results on SMA-61's branch)                                         |
+| Q          | the uniform-price router at keep 0.49, for the quality cost of a low keep | SMA-61 `x-route-anneal-s42`                                                                      |
 
 The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#results-and-figures)) allows these comparisons on the same cluster and hardware, or through a matched anchor run:
 
@@ -170,20 +170,20 @@ The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#re
 - **Anchors, at no training cost.**
     1. Each arm's step-1 loss in its smoke must equal P's step-1 loss, 6.859247207641602 (SMA-61 `train-x-route-priced-step1.json`, itself equal to X-dist's), to within 1e-4 relative: the penalty is 0 until step 680, so the step-1 forward is P's in every arm.
     1. Every arm's smoke logs `route_penalty_weight` 0, `route_keep` 1 at all 28 layers and `route_gate` about 0.9526, and its composed config shows its `penalty_weight` and 28 `penalty_layer_weights`.
-    1. The X-dist ceiling probe is SMA-61's full 1,000-image static probe from its PR #96 closeout (`results/probe/x-dist-static-pr96.json.gz`, written with `--static-curve` by the probe now on `main` from https://github.com/leo1oel/small-vlm/pull/96, with `static_per_image` for all 1,000 by 28 scores, and passing the original X-dist anchor that `results/probe/x-dist-s42.json.gz` set at SMA-58's tier-A NLL 4.565601192 against 4.565601193); it is reused, not rerun.
-    If an anchor fails, the runner stops, records the values in the Log and asks firstmate.
+    1. The X-dist ceiling probe is SMA-61's full 1,000-image static probe from its PR #96 closeout (`results/probe/x-dist-static-pr96.json.gz`, written with `--static-curve` by the probe now on `main` from <https://github.com/leo1oel/small-vlm/pull/96>, with `static_per_image` for all 1,000 by 28 scores, and passing the original X-dist anchor that `results/probe/x-dist-s42.json.gz` set at SMA-58's tier-A NLL 4.565601192 against 4.565601193); it is reused, not rerun.
+        If an anchor fails, the runner stops, records the values in the Log and asks firstmate.
 
 ### Cost
 
 From SMA-61's measured costs on merlin: P trained in 24.4 GPU-h (25.4 allocated) at 0.967 s per step, Q in 24.1 (24.7 allocated); the price changes no compute, since every image row is processed in training.
 
-| Item | GPU-h (estimate) | Basis |
-| --- | ---: | --- |
-| Smoke on merlin: four arms for 4 steps, four COCO-20 scores | about 2 | SMA-61's smoke of six jobs, about 3 |
-| Training, four arms | about 102 | 25.4 allocated per arm, P's measured cost |
-| Tier A: final and four milestones per arm | about 8 | SMA-61's estimate of about 10 for five arms |
-| Own skip-cost probes (200 images per arm's final checkpoint) | about 1 | SMA-61's arm probes |
-| Total | about 113 | plus 12 CPU/API judge passes (three per arm) |
+| Item                                                         | GPU-h (estimate) | Basis                                        |
+| ------------------------------------------------------------ | ---------------: | -------------------------------------------- |
+| Smoke on merlin: four arms for 4 steps, four COCO-20 scores  |          about 2 | SMA-61's smoke of six jobs, about 3          |
+| Training, four arms                                          |        about 102 | 25.4 allocated per arm, P's measured cost    |
+| Tier A: final and four milestones per arm                    |          about 8 | SMA-61's estimate of about 10 for five arms  |
+| Own skip-cost probes (200 images per arm's final checkpoint) |          about 1 | SMA-61's arm probes                          |
+| Total                                                        |        about 113 | plus 12 CPU/API judge passes (three per arm) |
 
 On four 4-GPU nodes in parallel, each arm trains in about 6.1-6.3 hours.
 
@@ -269,23 +269,23 @@ A higher λ is expected to lower the training keep, but layers 1-3, whose effect
 
 ### Readouts
 
-| Readout | How |
-| --- | --- |
-| **Primary: COCO-1000 caption NLL** (caption tokens, EOS excluded), final checkpoint, minus SMA-58 X-dist's 4.56560: Δ, paired 95% CI | tier A; `eval_stats.py compare` |
-| **Primary: inference keep** k (mean over the 28 layers and all COCO-1000 image rows), the image KV it implies (k of X-dist's) and the image prefill (1 + k passes of 28 layers; X-dist 2), so the saving against X-dist is 1 − k of the second pass's image KV and compute | `coco1000.json` → `image_depth_router` |
-| **Primary: CAPEval C and P** against X-dist, paired 95% CI (three judge passes) | tier A, final checkpoint |
-| **Primary: ρ** (Spearman) between an arm's per-layer inference keep and X-dist's per-layer skip cost | `image_router_probe.py compare` |
-| **Primary: costly layers kept**: of the 13 layers whose X-dist skip cost exceeds 0.01 nats, how many the arm keeps (keep above 0.5) | `image_router_probe.py compare` |
-| Δ against P (what the stronger price costs), with its paired CI | `eval_stats.py compare` against P |
-| The static ceiling S(k) at the arm's keep, and Δ − S(k) with its paired image-level 95% CI (see below) | `image_router_probe.py compare`: `static_ceiling_at_keep`, `nll_minus_reference_minus_static_paired` |
-| Per-layer inference keep and training keep, and their gap | `coco1000.json`, trainer log |
-| Each arm's own per-layer skip cost and skip-all cost | `image_router_probe.py probe`, 200 images |
-| Milestone curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection) | tier A `--milestone` |
-| Shuffled and blank gaps | tier A, final checkpoint; secondary |
-| Grad norm, step time, peak memory, training GPU-h | trainer log |
+| Readout                                                                                                                                                                                                                                                                    | How                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Primary: COCO-1000 caption NLL** (caption tokens, EOS excluded), final checkpoint, minus SMA-58 X-dist's 4.56560: Δ, paired 95% CI                                                                                                                                       | tier A; `eval_stats.py compare`                                                                      |
+| **Primary: inference keep** k (mean over the 28 layers and all COCO-1000 image rows), the image KV it implies (k of X-dist's) and the image prefill (1 + k passes of 28 layers; X-dist 2), so the saving against X-dist is 1 − k of the second pass's image KV and compute | `coco1000.json` → `image_depth_router`                                                               |
+| **Primary: CAPEval C and P** against X-dist, paired 95% CI (three judge passes)                                                                                                                                                                                            | tier A, final checkpoint                                                                             |
+| **Primary: ρ** (Spearman) between an arm's per-layer inference keep and X-dist's per-layer skip cost                                                                                                                                                                       | `image_router_probe.py compare`                                                                      |
+| **Primary: costly layers kept**: of the 13 layers whose X-dist skip cost exceeds 0.01 nats, how many the arm keeps (keep above 0.5)                                                                                                                                        | `image_router_probe.py compare`                                                                      |
+| Δ against P (what the stronger price costs), with its paired CI                                                                                                                                                                                                            | `eval_stats.py compare` against P                                                                    |
+| The static ceiling S(k) at the arm's keep, and Δ − S(k) with its paired image-level 95% CI (see below)                                                                                                                                                                     | `image_router_probe.py compare`: `static_ceiling_at_keep`, `nll_minus_reference_minus_static_paired` |
+| Per-layer inference keep and training keep, and their gap                                                                                                                                                                                                                  | `coco1000.json`, trainer log                                                                         |
+| Each arm's own per-layer skip cost and skip-all cost                                                                                                                                                                                                                       | `image_router_probe.py probe`, 200 images                                                            |
+| Milestone curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection)                                                                                                                                                                                                | tier A `--milestone`                                                                                 |
+| Shuffled and blank gaps                                                                                                                                                                                                                                                    | tier A, final checkpoint; secondary                                                                  |
+| Grad norm, step time, peak memory, training GPU-h                                                                                                                                                                                                                          | trainer log                                                                                          |
 
 The learned-versus-static comparison asks whether a learned router beats X-dist's own cheapest-layer subset at the same keep.
-It uses the per-image static-curve scores that the probe on `main` exports since https://github.com/leo1oel/small-vlm/pull/96: `compare` pairs each image's static excess at the arm's mean keep (interpolated linearly, as S(k) is) with X-dist's NLL, so `nll_minus_reference_minus_static_paired` is the arm's NLL minus X-dist's with its cheapest layers skipped at that keep, with a paired image bootstrap.
+It uses the per-image static-curve scores that the probe on `main` exports since <https://github.com/leo1oel/small-vlm/pull/96>: `compare` pairs each image's static excess at the arm's mean keep (interpolated linearly, as S(k) is) with X-dist's NLL, so `nll_minus_reference_minus_static_paired` is the arm's NLL minus X-dist's with its cheapest layers skipped at that keep, with a paired image bootstrap.
 Δ − S(k) counts under the same rule as the COCO contrasts below, and it compares the arm with this measured static subset, not with every possible fixed subset.
 
 ### Decision rule
@@ -304,12 +304,12 @@ An arm **passes** when all three hold:
 
 Among arms that pass, the one with the lowest k is the recipe; two arms whose k differ by less than 0.05 are split by Δ.
 
-| Outcome | What it changes next |
-| --- | --- |
-| An arm passes | P's price list at that strength is Arm R's recipe at 0.6B (image prefill at most 1.5 passes, image KV at most half of X-dist's); whether to scale it (routed X-dist at 1.7B, a kernel that gathers kept rows) is a captain decision, and whether a fixed layer subset would do as well is read from the paired Δ − S(k) interval above. |
-| Arms reach k ≤ 0.5 only by failing quality or CAPEval, and an arm with 0.5 < k ≤ 0.6 passes quality and CAPEval | The keep-quality frontier of this router crosses the gate between those arms; the result reports that frontier, and whether 0.5 is the right gate or a recipe between the two strengths is worth a run is a captain decision. |
-| No arm reaches k ≤ 0.5 | The router's keep responds less to price than SMA-61's ramp suggests (the robust layers and the priced layers hold); report the per-layer keeps, and stop raising the price of this recipe. |
-| Every arm with k ≤ 0.5 fails quality or CAPEval and no arm passes quality below k = 0.6 | P's quality depends on keeping layers that a keep of 0.5 cannot afford at 0.6B; the next step is a different allocation (for example prices from X-dist's own skip costs) or parking the compute gate, a captain decision. |
+| Outcome                                                                                                         | What it changes next                                                                                                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An arm passes                                                                                                   | P's price list at that strength is Arm R's recipe at 0.6B (image prefill at most 1.5 passes, image KV at most half of X-dist's); whether to scale it (routed X-dist at 1.7B, a kernel that gathers kept rows) is a captain decision, and whether a fixed layer subset would do as well is read from the paired Δ − S(k) interval above. |
+| Arms reach k ≤ 0.5 only by failing quality or CAPEval, and an arm with 0.5 < k ≤ 0.6 passes quality and CAPEval | The keep-quality frontier of this router crosses the gate between those arms; the result reports that frontier, and whether 0.5 is the right gate or a recipe between the two strengths is worth a run is a captain decision.                                                                                                           |
+| No arm reaches k ≤ 0.5                                                                                          | The router's keep responds less to price than SMA-61's ramp suggests (the robust layers and the priced layers hold); report the per-layer keeps, and stop raising the price of this recipe.                                                                                                                                             |
+| Every arm with k ≤ 0.5 fails quality or CAPEval and no arm passes quality below k = 0.6                         | P's quality depends on keeping layers that a keep of 0.5 cannot afford at 0.6B; the next step is a different allocation (for example prices from X-dist's own skip costs) or parking the compute gate, a captain decision.                                                                                                              |
 
 The contrasts say what the price did, read only where they count: P3, P5 and P8 against P (the cost of a stronger price) and P5h against P5 (holding the costly layers' prices).
 ρ, the costly layers kept, the per-layer keeps, the own skip costs and the training curves explain an outcome; they do not change it.
@@ -327,5 +327,5 @@ Filled at the results stage.
     Hydra composes all four configs; each differs from `exp-campaign-x-route-priced` only in `model.image_depth_router.penalty_weight` (and, for P5h, `penalty_layer_weights`) and `trainer.run_name`, with 28 layer weights each.
     `campaign.py submit <arm> --size 0.6b --seed 42 --no-eval --dry-run` resolves each new arm to `train_campaign.slurm` on a 4-GPU slice.
     The GPU smoke and the pytest load-time validation were not run: Tillicum's H200 queue gave a 4-CPU debug job an earliest start of 2026-11-08 and a MIG debug slice could not be allocated, and torch and pytest may not run on the login node; per the owner's instruction for a full queue, seed's smoke is the first GPU run of every arm.
-- 2026-11-06: merged `main` into this branch to clear the conflicts with https://github.com/leo1oel/small-vlm/pull/96 and https://github.com/leo1oel/small-vlm/pull/98, taking `main`'s `devtools/image_router_probe.py` and `tests/test_image_router_probe.py` over SMA-61's copies; configs, launcher arms and the experiment design are unchanged.
+- 2026-11-06: merged `main` into this branch to clear the conflicts with <https://github.com/leo1oel/small-vlm/pull/96> and <https://github.com/leo1oel/small-vlm/pull/98>, taking `main`'s `devtools/image_router_probe.py` and `tests/test_image_router_probe.py` over SMA-61's copies; configs, launcher arms and the experiment design are unchanged.
     The readout now reads Δ − S(k) with its paired interval from SMA-61's 1,000-image static ceiling probe `x-dist-static-pr96.json.gz`, which the probe on `main` makes possible.

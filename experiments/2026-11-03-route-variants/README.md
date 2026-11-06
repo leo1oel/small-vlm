@@ -56,7 +56,7 @@ wandb:
 # Routed X-dist with five soft-router variants at 0.6B
 
 Runs on the external cluster (runner `seed`, cluster `merlin`), as SMA-58 and SMA-59 do; the Linear issue carries `runner:seed`.
-The code is on this branch, on top of `main` f76f5c90, which holds the soft router (https://github.com/leo1oel/small-vlm/pull/87) and its value-aware options (https://github.com/leo1oel/small-vlm/pull/92).
+The code is on this branch, on top of `main` f76f5c90, which holds the soft router (<https://github.com/leo1oel/small-vlm/pull/87>) and its value-aware options (<https://github.com/leo1oel/small-vlm/pull/92>).
 This branch adds two router options behind default-off flags, five campaign configs and launcher arms, and the skip-cost probe; the default training path is unchanged.
 
 **No arm has trained on a GPU at this branch's code.**
@@ -71,9 +71,9 @@ The owner accepted that result as inconclusive about routing itself, since a col
 
 Three short checks on Tillicum since then (1 H200, the real init, data and 22,667-step schedule, 3,000-4,000 steps at a quarter of the per-step batch, single seed) built a router that trains:
 
-- **Soft gating** (https://github.com/leo1oel/small-vlm/pull/87): training processes every image row, scales its update by its gate and adds log(gate) to its key, so the caption loss sees what lowering a gate costs; inference keeps the 0.5 rule.
+- **Soft gating** (<https://github.com/leo1oel/small-vlm/pull/87>): training processes every image row, scales its update by its gate and adds log(gate) to its key, so the caption loss sees what lowering a gate costs; inference keeps the 0.5 rule.
 - **The anneal check** (`/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-route-anneal-check/report.md`): annealing the sigmoid temperature from the start of the penalty ramp (run Q) cut the train/inference keep gap from 0.70 to 0.09 and gave the best COCO CE of any router so far (5.06 at step 4,000) and the best skip-all cost (+1.66 nats).
-- **The value-gate check** (`/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-route-value-gate/report.md`, code in https://github.com/leo1oel/small-vlm/pull/92):
+- **The value-gate check** (`/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-route-value-gate/report.md`, code in <https://github.com/leo1oel/small-vlm/pull/92>):
     straight-through training with a grad floor (T) kept layer 3, the most costly layer to skip, but dropped layers 20-28 (inference keep 0.00-0.07) and kept layers 8 and 19, where skipping helps (ρ −0.47, COCO CE 5.54 at step 4,000);
     the grad floor alone (F) collapsed to three layers after grad-norm spikes up to 7.5e9, caused by an unbounded floor / g factor on the key-bias path, which is now capped and tested (eca667db) but has never trained.
 
@@ -88,6 +88,7 @@ The checks point instead at what the router's gradient can see:
 This experiment runs each training rule that the checks or the code point to as a plausible fix, at full length and in parallel on seed, and measures each against X-dist's own per-layer skip costs.
 
 Expected:
+
 - P (priced layers) keeps the costly layers by construction and comes closest to X-dist.
 - H (soft keys) keeps layer 3 like T and more of layers 20-28 than T.
 - Q and F stay diffuse.
@@ -100,20 +101,20 @@ Whether any arm meets SMA-58's bar (within 0.03 nats of X-dist at keep at most 0
 
 Everything is SMA-58's Arm R on the E1.1 0.6B recipe (full tables in `experiments/2026-10-24-route-selfdistill/README.md` and `experiments/2026-10-14-p1a-e11-factorial-0p6b/README.md`):
 
-| Setting | Value |
-| --- | --- |
-| Language model | Qwen3-0.6B, pretrained, fully trainable, DDP |
-| Steps and tokens | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples |
-| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the router, 3% warmup (680 steps), cosine to 0 |
-| Precision | fp32 master weights, bf16 autocast; default throughput profile (not `--throughput fast`), `compile_decoder_layers` off |
-| Data and order | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58 arm |
-| Vision input | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image |
-| Visual prior | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, run as the separate tower sharing the LM's FFN, as in X-dist |
-| Router | SMA-58's: a linear sigmoid router per LM-pass layer on each image row's RMS-normalized residual, init bias 3 (gate 0.95), penalty λ = 0.03 nats/token over the mean gate, 0 until 3% (step 680), ramped to full at 10% (step 2,267); `blind_alarm_logs` 20 |
-| Soft gating | `gating: soft`; temperature 1 until step 680, log-linear to 0.05 at step 3,000 (`anneal_start` 0.03, `anneal_end` 3000 / 22667 = 0.132351), held at 0.05 to the end; inference keeps a row when its gate exceeds 0.5 |
-| Prompt contract | plain caption template, EOS terminal, no read token |
-| Checkpoints | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state |
-| Environment | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per run on one node |
+| Setting                | Value                                                                                                                                                                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model         | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                                                                                                               |
+| Steps and tokens       | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples                                                                                                                                              |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the router, 3% warmup (680 steps), cosine to 0                                                                                                                        |
+| Precision              | fp32 master weights, bf16 autocast; default throughput profile (not `--throughput fast`), `compile_decoder_layers` off                                                                                                                                     |
+| Data and order         | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58 arm                                                                                                                                                             |
+| Vision input           | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image                                                                                                                                                                                 |
+| Visual prior           | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, run as the separate tower sharing the LM's FFN, as in X-dist                                                                                |
+| Router                 | SMA-58's: a linear sigmoid router per LM-pass layer on each image row's RMS-normalized residual, init bias 3 (gate 0.95), penalty λ = 0.03 nats/token over the mean gate, 0 until 3% (step 680), ramped to full at 10% (step 2,267); `blind_alarm_logs` 20 |
+| Soft gating            | `gating: soft`; temperature 1 until step 680, log-linear to 0.05 at step 3,000 (`anneal_start` 0.03, `anneal_end` 3000 / 22667 = 0.132351), held at 0.05 to the end; inference keeps a row when its gate exceeds 0.5                                       |
+| Prompt contract        | plain caption template, EOS terminal, no read token                                                                                                                                                                                                        |
+| Checkpoints            | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state                                                                                                                                                            |
+| Environment            | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per run on one node                                                                                                                            |
 
 The temperature schedule is the value-gate check's for T and F, and Q's check reached 0.05 at step 4,000.
 It keeps the first 3,000 steps of every arm on the schedule the checks trained, and the long hold at 0.05 lets the model adapt to near-inference routing while the LR decays, so the final checkpoint is not taken mid-anneal (the anneal check's caution 2).
@@ -121,13 +122,13 @@ An anneal over most of the run (for example to 80%) was considered and not chose
 
 ### Arms
 
-| Arm | Training rule (what differs from Q) | Launcher arm / config | Why it could fix the allocation |
-| --- | --- | --- | --- |
-| Q | soft gating with the anneal only | `x-route-anneal` / `exp-campaign-x-route-anneal` | The best recipe so far (anneal check run Q); the reference the other four change one thing against. |
-| F | + `grad_floor` 0.05, capped key-bias factor | `x-route-floor` / `exp-campaign-x-route-floor` | Saturated gates keep a gradient, so decisions the anneal froze (Q's layer 1) can still move; the cap removes the defect that made the check's F spike, and the capped floor has not trained before. |
-| T | + `straight_through` and `grad_floor` 0.05 | `x-route-straight` / `exp-campaign-x-route-straight` | Training on the inference forward removes the train/inference gap by construction and gave the only router that kept layer 3. |
-| H | T + `soft_keys` (new) | `x-route-straight-keys` / `exp-campaign-x-route-straight-keys` | T's skipped rows leave the keys, so the deep layers' value, read through their keys, never reaches their gates; soft keys keep every row visible to the text with its log(gate) bias in training, the soft forward's key path, while updates keep the inference rule. |
-| P | Q + `penalty_layer_weights` (new) | `x-route-priced` / `exp-campaign-x-route-priced` | The gradient does not see a layer's value, so the price carries it: layer l's penalty weight is min(1, 0.01 / skip_l), 1 where skip_l is at most 0.01, from the λ = 0 reference probe, so costly layers cost 0.006-0.3 of the others. |
+| Arm | Training rule (what differs from Q)         | Launcher arm / config                                          | Why it could fix the allocation                                                                                                                                                                                                                                       |
+| --- | ------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q   | soft gating with the anneal only            | `x-route-anneal` / `exp-campaign-x-route-anneal`               | The best recipe so far (anneal check run Q); the reference the other four change one thing against.                                                                                                                                                                   |
+| F   | + `grad_floor` 0.05, capped key-bias factor | `x-route-floor` / `exp-campaign-x-route-floor`                 | Saturated gates keep a gradient, so decisions the anneal froze (Q's layer 1) can still move; the cap removes the defect that made the check's F spike, and the capped floor has not trained before.                                                                   |
+| T   | + `straight_through` and `grad_floor` 0.05  | `x-route-straight` / `exp-campaign-x-route-straight`           | Training on the inference forward removes the train/inference gap by construction and gave the only router that kept layer 3.                                                                                                                                         |
+| H   | T + `soft_keys` (new)                       | `x-route-straight-keys` / `exp-campaign-x-route-straight-keys` | T's skipped rows leave the keys, so the deep layers' value, read through their keys, never reaches their gates; soft keys keep every row visible to the text with its log(gate) bias in training, the soft forward's key path, while updates keep the inference rule. |
+| P   | Q + `penalty_layer_weights` (new)           | `x-route-priced` / `exp-campaign-x-route-priced`               | The gradient does not see a layer's value, so the price carries it: layer l's penalty weight is min(1, 0.01 / skip_l), 1 where skip_l is at most 0.01, from the λ = 0 reference probe, so costly layers cost 0.006-0.3 of the others.                                 |
 
 One seed (42) per arm, five training runs in parallel; everything not in the table is held fixed.
 
@@ -142,11 +143,11 @@ Candidates considered and left out:
 
 ### Comparators and the anchor
 
-| Comparator | Role | Source |
-| --- | --- | --- |
-| X-dist | the reference for every contrast, and the ceiling probe's checkpoint | SMA-58 `x-dist-s42`, step 22,667 |
-| N-dist | context: the tower's gain over native, G = 0.29714 [0.26646, 0.32731] | SMA-58 `n-dist-s42` |
-| SMA-58 Arm R | the collapsed hard router, for reference only | SMA-58 `x-route-s42` |
+| Comparator   | Role                                                                  | Source                           |
+| ------------ | --------------------------------------------------------------------- | -------------------------------- |
+| X-dist       | the reference for every contrast, and the ceiling probe's checkpoint  | SMA-58 `x-dist-s42`, step 22,667 |
+| N-dist       | context: the tower's gain over native, G = 0.29714 [0.26646, 0.32731] | SMA-58 `n-dist-s42`              |
+| SMA-58 Arm R | the collapsed hard router, for reference only                         | SMA-58 `x-route-s42`             |
 
 The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#results-and-figures)) puts two runs into one comparison only on the same cluster and hardware, or through a matched anchor run; SMA-59 reuses SMA-58's comparators under the same argument as here:
 
@@ -158,7 +159,7 @@ The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#re
     1. X-dist's 4-step smoke at this branch's commit must reproduce SMA-58 X-dist's step-1 loss (W&B run `89kke5ym` and its trainer log on merlin) to within 1e-4 relative.
     1. The five arms' step-1 losses must agree with each other to within 1e-4 relative: at step 1 they run one forward (identical init, gates 0.95, temperature 1, penalty 0; F, T and H change only the backward, P only prices that are still 0).
     1. The ceiling probe's base NLL on X-dist must reproduce SMA-58's tier-A COCO-1000 scores of the same checkpoint, image by image (`image_router_probe.py compare` reports it as `anchor`): token-weighted to within 1e-3 nats/token.
-    If an anchor fails, the runner stops, records the values in the Log and asks firstmate; the comparators would then need reruns at this commit (X-dist about 17 GPU-h), which this proposal does not include.
+        If an anchor fails, the runner stops, records the values in the Log and asks firstmate; the comparators would then need reruns at this commit (X-dist about 17 GPU-h), which this proposal does not include.
 
 SMA-58's per-image COCO-1000 scores are committed in `experiments/2026-10-24-route-selfdistill/results/` (`x-dist-s42`, `n-dist-s42`, `x-route-s42` and their milestones), so every contrast is paired on the same 1,000 images without re-scoring old checkpoints.
 
@@ -181,13 +182,13 @@ SMA-58 measured X-dist at 17.035 GPU-h and the hard router at 25.288 GPU-h (1.48
 The soft router's mask is a float bias with a gradient, so the FlexAttention lever leaves its layers on SDPA (docs/model-invariants.md); on one H200 two soft runs sharing the GPU took 1.23-1.24 s per step each, against 0.613 s for the hard router alone in SMA-58's smoke, so the soft path costs about the same per step, and the estimate allows 30% more.
 Straight-through, soft keys and layer prices add no compute: every image row is processed in training under each rule.
 
-| Item | GPU-h (estimate) | Basis |
-| --- | ---: | --- |
-| Smoke on merlin: X-dist and five arms for 4 steps, five COCO-20 scores, two 5-image probes | about 3 | SMA-58's smoke |
-| Training, five arms | about 150 (126-165) | 25.3-33 per arm: SMA-58's measured hard router, up to 1.3x for the soft path |
-| Tier A: final and four milestones per arm | about 10 | SMA-58's about 8 GPU-h for four arms and S's two-pass scores |
-| Probes: the X-dist ceiling (1,000 images, static curve) and each arm's final (200 images) | about 2 | 58 and 30 forwards per image |
-| Total | about 165 | plus 15 CPU/API judge passes (three per arm) |
+| Item                                                                                       |    GPU-h (estimate) | Basis                                                                        |
+| ------------------------------------------------------------------------------------------ | ------------------: | ---------------------------------------------------------------------------- |
+| Smoke on merlin: X-dist and five arms for 4 steps, five COCO-20 scores, two 5-image probes |             about 3 | SMA-58's smoke                                                               |
+| Training, five arms                                                                        | about 150 (126-165) | 25.3-33 per arm: SMA-58's measured hard router, up to 1.3x for the soft path |
+| Tier A: final and four milestones per arm                                                  |            about 10 | SMA-58's about 8 GPU-h for four arms and S's two-pass scores                 |
+| Probes: the X-dist ceiling (1,000 images, static curve) and each arm's final (200 images)  |             about 2 | 58 and 30 forwards per image                                                 |
+| Total                                                                                      |           about 165 | plus 15 CPU/API judge passes (three per arm)                                 |
 
 On five 4-GPU nodes in parallel, each arm trains in about 6.3-8.3 hours.
 
@@ -278,17 +279,17 @@ The other arms keep running while one is stopped; firstmate decides whether the 
 
 ### Readouts
 
-| Readout | How |
-| --- | --- |
-| **Primary: COCO-1000 caption NLL** (caption tokens, EOS excluded), final checkpoint, minus SMA-58 X-dist's: Δ, paired 95% CI | tier A; `eval_stats.py compare` |
+| Readout                                                                                                                                                                                             | How                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Primary: COCO-1000 caption NLL** (caption tokens, EOS excluded), final checkpoint, minus SMA-58 X-dist's: Δ, paired 95% CI                                                                        | tier A; `eval_stats.py compare`                                   |
 | **Primary: inference keep** k (mean over the 28 layers and all COCO-1000 image rows), the image KV it implies (k of X-dist's) and the image prefill (1 + k passes of 28 layers; X-dist 2, N-dist 1) | `coco1000.json` → `image_depth_router` (`paper_heldout_score.py`) |
-| **Primary: ρ** (Spearman) between an arm's per-layer inference keep and X-dist's per-layer skip cost | `image_router_probe.py compare` |
-| **Primary: costly layers kept**: of the layers whose X-dist skip cost exceeds 0.01 nats, how many the arm keeps (keep above 0.5) | `image_router_probe.py compare` |
-| The static ceiling S(k): the X-dist static curve's NLL cost at the arm's keep k, and Δ − S(k) | `image_router_probe.py compare` |
-| Each arm's own per-layer skip cost and skip-all cost | `image_router_probe.py probe`, 200 images |
-| Milestone curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection) | tier A `--milestone` |
-| Shuffled and blank gaps, CAPEval C and P (three judge passes) | tier A, final checkpoint; secondary |
-| Grad norm, training keep, step time, peak memory, training GPU-h | trainer log |
+| **Primary: ρ** (Spearman) between an arm's per-layer inference keep and X-dist's per-layer skip cost                                                                                                | `image_router_probe.py compare`                                   |
+| **Primary: costly layers kept**: of the layers whose X-dist skip cost exceeds 0.01 nats, how many the arm keeps (keep above 0.5)                                                                    | `image_router_probe.py compare`                                   |
+| The static ceiling S(k): the X-dist static curve's NLL cost at the arm's keep k, and Δ − S(k)                                                                                                       | `image_router_probe.py compare`                                   |
+| Each arm's own per-layer skip cost and skip-all cost                                                                                                                                                | `image_router_probe.py probe`, 200 images                         |
+| Milestone curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection)                                                                                                                         | tier A `--milestone`                                              |
+| Shuffled and blank gaps, CAPEval C and P (three judge passes)                                                                                                                                       | tier A, final checkpoint; secondary                               |
+| Grad norm, training keep, step time, peak memory, training GPU-h                                                                                                                                    | trainer log                                                       |
 
 ### Decision rule
 
@@ -300,13 +301,13 @@ All contrasts use the final checkpoint; every arm is one seed against single-see
 An arm passes on quality when Δ ≤ +0.03 nats/token (SMA-58's tolerance for Arm R, the point estimate; its CI is reported) and on compute when k ≤ 0.5.
 Among arms that pass both, the one with the lowest k is the recipe; two arms whose k differ by less than 0.05 are split by Δ.
 
-| Outcome | What it changes next |
-| --- | --- |
-| An arm passes quality with k ≤ 0.5 | Adopt its rule as Arm R's recipe (image prefill at most 1.5 passes, image KV at most half of X-dist's); next, routed X-dist at 1.7B and an inference kernel that gathers the kept rows. If its Δ − S(k) does not count, X-dist's own cheapest-layer subset at that keep loses no more without training, so a fixed layer subset trained from the start, with no router, is the simpler recipe to scale instead. |
-| The best arm passing quality has 0.5 < k ≤ 0.75 | Routing saves a quarter to half of the LM pass's image compute; the same Δ − S(k) test decides learned router against fixed subset, and whether that saving is worth the next step is a captain decision. |
-| Arms pass quality only with k > 0.75 | Image rows need most of the LM pass at this price (SMA-58's second row): drop routing and make X-dist cheaper by engineering. |
-| No arm passes quality, and S(0.5) ≤ 0.03 | X-dist can skip half its layers at no more than the tolerance without training, so the routers misallocate; ρ and the costly layers kept show how. Next, a fixed layer subset chosen from the ceiling probe, trained from the start. |
-| No arm passes quality, and S(0.5) > 0.03 | X-dist's image rows need most of the LM pass; the full second pass is the price of the prior's gain. Park routing. |
+| Outcome                                         | What it changes next                                                                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An arm passes quality with k ≤ 0.5              | Adopt its rule as Arm R's recipe (image prefill at most 1.5 passes, image KV at most half of X-dist's); next, routed X-dist at 1.7B and an inference kernel that gathers the kept rows. If its Δ − S(k) does not count, X-dist's own cheapest-layer subset at that keep loses no more without training, so a fixed layer subset trained from the start, with no router, is the simpler recipe to scale instead. |
+| The best arm passing quality has 0.5 < k ≤ 0.75 | Routing saves a quarter to half of the LM pass's image compute; the same Δ − S(k) test decides learned router against fixed subset, and whether that saving is worth the next step is a captain decision.                                                                                                                                                                                                       |
+| Arms pass quality only with k > 0.75            | Image rows need most of the LM pass at this price (SMA-58's second row): drop routing and make X-dist cheaper by engineering.                                                                                                                                                                                                                                                                                   |
+| No arm passes quality, and S(0.5) ≤ 0.03        | X-dist can skip half its layers at no more than the tolerance without training, so the routers misallocate; ρ and the costly layers kept show how. Next, a fixed layer subset chosen from the ceiling probe, trained from the start.                                                                                                                                                                            |
+| No arm passes quality, and S(0.5) > 0.03        | X-dist's image rows need most of the LM pass; the full second pass is the price of the prior's gain. Park routing.                                                                                                                                                                                                                                                                                              |
 
 The arm contrasts say which rule moved the allocation, read only where they count: F − Q (the floor), T − F (training on the inference forward), H − T (the key path) and P − Q (layer prices).
 ρ, the costly layers kept, the own skip costs and the training curves explain an outcome; they do not change it.
