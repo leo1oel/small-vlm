@@ -2,12 +2,12 @@
 
 All values below are at step 22,667, training seed 42. This is a preliminary numerical report, not scientific closeout. Original frozen model source and checkpoint identities are unchanged.
 
-| Arm | COCO caption NLL | ReCap shuffled gap | POPE AUROC | SugarCrepe accuracy | Centroid last / best | IN100 zero-shot top-1 | CKA L28 | FOSCTTM L28 raw / aligned |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| n-dist | 4.86274 | 0.25118 | 0.6806 | 0.7561 | 0.3838 / 0.5116 | 0.1670 | 0.4098 | 0.4204 / 0.0369 |
-| x-dist | 4.57443 | 0.30335 | 0.6894 | 0.7934 | 0.6102 / 0.6850 | 0.2150 | 0.4606 | 0.4446 / 0.0279 |
-| n-dist-mix | 4.89846 | 0.24852 | 0.7019 | 0.7588 | 0.3566 / 0.5100 | 0.1590 | 0.3984 | 0.3505 / 0.0386 |
-| x-dist-mix | 4.57432 | 0.31392 | 0.5199 | 0.7976 | 0.5608 / 0.6334 | 0.1760 | 0.4591 | 0.5252 / 0.0267 |
+| Arm        | COCO caption NLL | ReCap shuffled gap | POPE AUROC | SugarCrepe accuracy | Centroid last / best | IN100 zero-shot top-1 | CKA L28 | FOSCTTM L28 raw / aligned |
+| ---------- | ---------------: | -----------------: | ---------: | ------------------: | -------------------: | --------------------: | ------: | ------------------------: |
+| n-dist     |          4.86274 |            0.25118 |     0.6806 |              0.7561 |      0.3838 / 0.5116 |                0.1670 |  0.4098 |           0.4204 / 0.0369 |
+| x-dist     |          4.57443 |            0.30335 |     0.6894 |              0.7934 |      0.6102 / 0.6850 |                0.2150 |  0.4606 |           0.4446 / 0.0279 |
+| n-dist-mix |          4.89846 |            0.24852 |     0.7019 |              0.7588 |      0.3566 / 0.5100 |                0.1590 |  0.3984 |           0.3505 / 0.0386 |
+| x-dist-mix |          4.57432 |            0.31392 |     0.5199 |              0.7976 |      0.5608 / 0.6334 |                0.1760 |  0.4591 |           0.5252 / 0.0267 |
 
 ReCap image use is shuffled-image minus correct-image NLL (nats/token); larger is more image dependence. POPE uses pooled LLR AUROC; SugarCrepe is pooled accuracy. Centroid uses 5,000 validation images; zero-shot ImageNet-100 uses 1,000. Geometry shows matched-layer CKA at L28 and raw / paired-Procrustes FOSCTTM at L28; the full layer summaries and all ReCap ablations are in the per-arm JSON.
 
@@ -26,9 +26,9 @@ Fraction of the historical 0.0999-nat teacher-fidelity gap closed: 0.001 [-0.109
 
 All four arms have three completed passes, 300 images and 14,965 checklist items per pass, with zero failed images. C is checklist coverage and P is precision, both in percent. Intervals resample images and then one judge pass per image (10,000 draws).
 
-| Arm | C, 95% CI | P, 95% CI |
-| --- | ---: | ---: |
-| n-dist | 42.50 [39.95, 45.19] | 38.97 [36.12, 41.89] |
-| x-dist | 46.02 [43.54, 48.46] | 47.37 [44.59, 50.20] |
+| Arm        |            C, 95% CI |            P, 95% CI |
+| ---------- | -------------------: | -------------------: |
+| n-dist     | 42.50 [39.95, 45.19] | 38.97 [36.12, 41.89] |
+| x-dist     | 46.02 [43.54, 48.46] | 47.37 [44.59, 50.20] |
 | n-dist-mix | 42.90 [40.35, 45.50] | 40.67 [37.76, 43.69] |
 | x-dist-mix | 44.99 [42.82, 47.27] | 49.63 [47.01, 52.26] |

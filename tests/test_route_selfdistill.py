@@ -633,7 +633,8 @@ def test_own_teacher_starts_exactly_at_the_shared_weight_path():
     data = batch()
     first, second = base.train()(**data), model.train()(**data)
     torch.testing.assert_close(second.loss, first.loss, atol=0, rtol=0)
-    base.eval(), model.eval()
+    base.eval()
+    model.eval()
     for path in ("single", "two_pass"):
         base.config.self_distill_eval_path = model.config.self_distill_eval_path = path
         with torch.no_grad():
@@ -648,7 +649,8 @@ def test_own_teacher_leaves_the_single_pass_and_restores_the_lm_norms():
     # The swap is undone: the LM's norm modules hold their own parameters again.
     after = {n: p for n, p in model.named_parameters() if n.endswith("norm.weight")}
     assert set(after) == set(norms) and all(after[n] is p for n, p in norms.items())
-    base.eval(), model.eval()
+    base.eval()
+    model.eval()
     with torch.no_grad():
         torch.testing.assert_close(model(**data).logits, base(**data).logits, atol=0, rtol=0)
         model.config.self_distill_eval_path = base.config.self_distill_eval_path = "two_pass"
