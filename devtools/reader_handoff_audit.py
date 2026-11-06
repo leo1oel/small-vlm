@@ -41,13 +41,26 @@ def parse_capture_layers(value: str) -> set[int]:
 
 
 class ReaderCapture(AttentionBridgeCapture):
-    """Base image message plus observed reader delta, not a proxy through text O."""
+    """Base image message plus observed reader delta, not a proxy through text O.
+
+    The base is the native attention's image-V part through text O, reconstructed in
+    fp32; the delta is what a reader adds to text rows on top of it:
+
+      conditional image reader (one mixed softmax, R-CE, R-AVR) and an independent
+          separate reader (R-KVC): the reader's own W_O output, observed;
+      source-separated attention (R-SEP, R-TKV): text reads text and image in two
+          softmaxes, so the native softmax has no image key (base 0, its image mass 0)
+          and the whole visual message is the image-only read through the reader W_O,
+          observed (times its output scale, when the reader has one);
+      a gained-head reader on the native Q/K/V and O (R-GAIN): the image-only
+          renormalization of the same softmax, times each head's gain, through text O,
+          reconstructed exactly from the native softmax;
+      a reader reusing only the native O: its second O call, observed.
+
+    Every layer checks base plus delta against the real attention output (closure).
+    """
 
     def __init__(self, model, query_mode="last_text", capture_layers=None):
-        if getattr(model.config, "source_conditional_separate_sources", False):
-            raise ValueError(
-                "mixed-base decomposition does not apply to source-separated text attention"
-            )
         self.residual = {}
         self.extra = {}
         self.o_calls = defaultdict(list)
@@ -66,7 +79,19 @@ class ReaderCapture(AttentionBridgeCapture):
             collect_features=query_mode == "last_text",
             feature_layers=self.capture_layers,
         )
+        self.shared_gain_layers = set()
         for index, layer in enumerate(model.model.layers):
+            attention = layer.self_attn
+            if getattr(attention, "_source_conditional_separate_sources", False):
+                for flag, label in (
+                    ("_source_conditional_reuse_text_o", "reuse_text_o"),
+                    ("_source_conditional_reuse_visual_o", "reuse_visual_o"),
+                ):
+                    if getattr(attention, flag, False):
+                        raise ValueError(f"source-separated {label} needs a different capture")
+                if getattr(attention, "_source_shared_reader_o", None) is not None:
+                    raise ValueError("source-separated shared_reader_o needs a different capture")
+                self.text_only_layers.add(index)
             self._handles.append(
                 layer.register_forward_pre_hook(self._residual_hook(index), with_kwargs=True)
             )
@@ -76,7 +101,10 @@ class ReaderCapture(AttentionBridgeCapture):
                     self._handles.append(module.register_forward_hook(self._extra_hook(index)))
             if getattr(layer.self_attn, "_separate_image_reader_reuse_native_o", False):
                 if getattr(layer.self_attn, "_separate_image_reader_reuse_native_kv", False):
-                    raise ValueError("fully shared gained-head reader needs a different capture")
+                    # One O call on native plus gained image-only heads: the delta is
+                    # reconstructed from the native softmax (_shared_gain_delta).
+                    self.shared_gain_layers.add(index)
+                    continue
                 self._handles.append(
                     layer.self_attn.o_proj.register_forward_hook(self._o_hook(index))
                 )
@@ -123,6 +151,22 @@ class ReaderCapture(AttentionBridgeCapture):
 
         return hook
 
+    def _shared_gain_delta(self, module, index, dtype):
+        """A gained-head reader's write at the selected queries: each head's image-only
+        message (its image-V part over its image mass, the softmax restricted to image
+        keys) times the head's gain, through text O."""
+        from vlm.models.modeling_vlm import _image_reader_gain
+
+        heads = self.image_head_outputs[index]
+        batch, queries, _ = heads.shape
+        heads = heads.view(batch, queries, module.config.num_attention_heads, -1)
+        mass = self.image_masses[index].transpose(1, 2)[..., None]
+        only_image = torch.where(mass > 0, heads / mass.clamp_min(1e-30), 0.0)
+        gain = _image_reader_gain(module).float().view(1, 1, -1, 1)
+        message = (gain * only_image).reshape(batch, queries, -1)
+        delta = text_route(module.o_proj, message.to(dtype)).float()
+        return delta[:, 0] if self.query_mode == "last_text" else delta
+
     def _attention_post_hook(self, index):
         def hook(module, args, output):
             if index not in self.image_outputs or index + 1 not in self.capture_layers:
@@ -134,6 +178,12 @@ class ReaderCapture(AttentionBridgeCapture):
             if self.query_mode == "last_text":
                 base_image, base_full = base_image[:, 0], base_full[:, 0]
             delta = self.extra.get(index, torch.zeros_like(selected))
+            if index in self.text_only_layers:
+                scale = getattr(module, "conditional_image_output_scale", None)
+                if scale is not None:
+                    delta = delta * scale.to(delta.dtype)
+            if index in self.shared_gain_layers:
+                delta = self._shared_gain_delta(module, index, selected.dtype)
             if self.o_calls[index]:
                 if len(self.o_calls[index]) != 2:
                     raise RuntimeError("shared-O reader must call native O then reader O")
