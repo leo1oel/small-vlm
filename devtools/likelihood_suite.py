@@ -493,9 +493,7 @@ class ScorerPool(ItemPool):
     """CaptionScorer processes, keeping the validation of the first scored item: the one
     a single process checks on its first `score` call."""
 
-    def __init__(
-        self, checkpoint: Path, bf16: bool, workers: int, failure_dir: Path | None = None
-    ):
+    def __init__(self, checkpoint: Path, bf16: bool, workers: int, failure_dir: Path | None = None):
         super().__init__(CaptionScorer, (checkpoint, bf16, MAX_BATCH_TOKENS, failure_dir), workers)
         self.validation: dict[str, Any] | None = None
 

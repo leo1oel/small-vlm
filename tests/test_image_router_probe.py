@@ -18,8 +18,8 @@ from image_router_probe import (
     skipped,
     spearman,
     static_at,
-    static_excess_at,
     static_curve,
+    static_excess_at,
     static_image,
     summarize,
 )
@@ -261,9 +261,13 @@ def test_compare_pairs_delta_minus_static_image_by_image(tmp_path):
     assert paired["n"] == 10 and paired["ci95"][0] <= paired["difference"] <= paired["ci95"][1]
     # Without per-image sums the outputs are the unpaired ones only.
     del ceiling["static_per_image"]
-    plain = compare_arm(ceiling, reference, json.loads(arm_path.read_text()), coco1000_rows(arm_path))
+    plain = compare_arm(
+        ceiling, reference, json.loads(arm_path.read_text()), coco1000_rows(arm_path)
+    )
     assert "nll_minus_reference_minus_static_paired" not in plain
-    assert plain == {k: v for k, v in result.items() if k != "nll_minus_reference_minus_static_paired"}
+    assert plain == {
+        k: v for k, v in result.items() if k != "nll_minus_reference_minus_static_paired"
+    }
     # A ceiling whose token counts differ from the reference's cannot be paired.
     ceiling["static_per_image"] = static
     ceiling["per_image"] = [{**image, "tokens": 11} for image in images]

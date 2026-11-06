@@ -375,16 +375,23 @@ def compare_arm(
         out["nll_minus_reference_minus_static"] = difference["difference"] - static
         if "static_per_image" in ceiling:
             excess = static_excess_at(
-                ceiling["per_image"], ceiling["static_per_image"], ceiling["static_curve"], mean_keep
+                ceiling["per_image"],
+                ceiling["static_per_image"],
+                ceiling["static_curve"],
+                mean_keep,
             )
             keys = reference["keys"][ia]
             missing = [str(key) for key in keys if key not in excess]
             if missing:
-                raise ValueError(f"the ceiling probe lacks {len(missing)} images, e.g. {missing[0]}")
+                raise ValueError(
+                    f"the ceiling probe lacks {len(missing)} images, e.g. {missing[0]}"
+                )
             tokens = reference["caption_tokens"][ia]
             probe_tokens = np.asarray([excess[key][1] for key in keys], dtype=np.float64)
             if not np.array_equal(probe_tokens, tokens):
-                raise ValueError("the ceiling probe and the reference count caption tokens differently")
+                raise ValueError(
+                    "the ceiling probe and the reference count caption tokens differently"
+                )
             # The reference with its cheapest layers skipped at the arm's keep, image by image.
             static_reference = reference["caption_nll"][ia, 0] + np.asarray(
                 [excess[key][0] for key in keys]
