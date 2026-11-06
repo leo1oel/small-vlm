@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-06T16:47:21.624102+00:00",
+  "head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+  "argv": [
+    "uv",
+    "run",
+    "--no-project",
+    "--with",
+    "numpy",
+    "python",
+    "/tmp/small-vlm-eval-fixes-20261106/a01/approved/devtools/image_router_probe.py",
+    "compare",
+    "--ceiling",
+    "/tmp/small-vlm-eval-fixes-20261106/a01/collected/94/probe-x-dist-22667-f01/outputs/probe.json",
+    "--reference",
+    "/tmp/small-vlm-eval-fixes-20261106/a01/approved/experiments/2026-10-24-route-selfdistill/results/x-dist-s42/coco1000.json.gz",
+    "--arm",
+    "Q=/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/94/x-route-anneal-s42/coco1000.json",
+    "--arm",
+    "P=/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/94/x-route-priced-s42/coco1000.json",
+    "--output",
+    "/tmp/small-vlm-eval-fixes-20261106/a01/cpu-compare/compare.json"
+  ],
+  "inputs": {
+    "/tmp/small-vlm-eval-fixes-20261106/a01/collected/94/probe-x-dist-22667-f01/outputs/probe.json": {
+      "bytes": 1472612,
+      "sha256": "b42c9960c9a480b82c8be95205eb5b400f03bc93d8f23e2bf5a601db9fa88010"
+    },
+    "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/94/probe/x-dist-s42.json": {
+      "bytes": 780874,
+      "sha256": "fa86dc36d53378bcbd7efb5efa393b1c12e8112add7646c60fb1c43e83b824d4"
+    },
+    "/tmp/small-vlm-eval-fixes-20261106/a01/approved/experiments/2026-10-24-route-selfdistill/results/x-dist-s42/coco1000.json.gz": {
+      "bytes": 71334,
+      "sha256": "d61ff5def3a7e50a177e5068d31e39b68e9feec426ad05e1f89dfacfa06e848c"
+    },
+    "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/94/x-route-anneal-s42/coco1000.json": {
+      "bytes": 356406,
+      "sha256": "8b3f0b4c29484c70531ed24da141de3e2dd58e39d03bbf25a607ec18e2fa3102"
+    },
+    "/tmp/small-vlm-sma59-61-closeout-20261106/a01/assembled/94/x-route-priced-s42/coco1000.json": {
+      "bytes": 356817,
+      "sha256": "d7519523cf16fd95f61f83028cf3b3bbf1b4c83ab808216d351a59ecc9efb5a9"
+    },
+    "/tmp/small-vlm-eval-fixes-20261106/a01/approved/devtools/image_router_probe.py": {
+      "bytes": 19561,
+      "sha256": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64"
+    },
+    "/tmp/small-vlm-eval-fixes-20261106/a01/approved/devtools/eval_stats.py": {
+      "bytes": 32807,
+      "sha256": "b68161047a59655103d0bde40e867263bb87342ac957988aede0cfa5e8fc1bae"
+    }
+  }
+}

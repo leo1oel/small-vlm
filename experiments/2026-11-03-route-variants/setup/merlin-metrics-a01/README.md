@@ -6,6 +6,12 @@ Each config binds its prior failed completion SHA, the new clean code, lock, inp
 
 This package submits only the prescribed smoke jobs, once each. Formal runs will use new per-arm configs after that arm's smoke, anchor and evaluation gates pass, under the owner's per-arm release decision. Cross-arm checks require the relevant immutable step-1 records, not other arms' complete evaluations. No new seed, formal comparator rerun, timing automation or retry loop. Preserve consumed attempts and outputs.
 
-The local tracked mirror stores `all-inputs.json.xz`; decompression must reproduce SHA 9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315. Deployed packages contain the raw manifest pinned by every config.
+The original tracked manifest bytes are preserved by the shared manifest references below; deployed manifests retain their exact pinned SHA256.
 
 Review storage only (2026-11-06): selected manifests and large public receipts are losslessly XZ-compressed. Decompress `.xz` to the original filename before reconstructing a deployment. [Raw-byte identities and storage map](../evidence/lossless-review-storage-20261106.json) verify exact original SHA256; frozen remote sources/configs and all running processes are unchanged.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.

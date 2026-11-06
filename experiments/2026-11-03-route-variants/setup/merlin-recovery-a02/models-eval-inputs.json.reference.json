@@ -1,0 +1,13 @@
+{
+  "package": "merlin-recovery-a02",
+  "raw_name": "models-eval-inputs.json",
+  "raw_bytes": 561927,
+  "raw_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "artifact": "../public-input-manifests/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f.json.xz",
+  "stored_bytes": 73836,
+  "stored_sha256": "94e389125d1b03f992b8b7a198f104b86cc24593c100a64a9fd800c14881527b",
+  "previous_review_path": "setup/merlin-recovery-a02/models-eval-inputs.json.gz",
+  "previous_stored_bytes": 87371,
+  "previous_stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0",
+  "previous_git_head": "506dcf1415c32914c348fcb07c632cd4afc8f406"
+}

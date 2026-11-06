@@ -1,0 +1,14 @@
+{
+  "arm": "x-dist",
+  "at": "2026-11-06T10:36:54.869767+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 8201.173306025565,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+  "kind": "probe",
+  "phase": "completed",
+  "status": "passed",
+  "step": 22667
+}

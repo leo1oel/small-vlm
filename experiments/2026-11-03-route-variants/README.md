@@ -2,7 +2,7 @@
 id: 2026-11-03-route-variants
 title: Routed X-dist with five soft-router variants at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-route-next2)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -60,22 +60,22 @@ jobs:
   - {"id": "b35e18e20a13a485", "arm": "x-route-anneal", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
   - {"id": "28eace795c9f8977", "arm": "x-route-priced", "kind": "judge", "part": "judge", "step": 22667, "state": "COMPLETED", "attempt": "judge-input-a02"}
 
-  - {"id": "2449f5b062dd13fb", "arm": "x-route-anneal", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
-  - {"id": "b18f3bee602f22ba", "arm": "x-route-priced", "kind": "eval", "part": "likelihood", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
-  - {"id": "abce049712a2ca69", "arm": "x-dist", "kind": "eval", "part": "probe", "step": 22667, "state": "SUBMITTED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "2449f5b062dd13fb", "arm": "x-route-anneal", "kind": "eval", "part": "likelihood", "step": 22667, "state": "COMPLETED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "b18f3bee602f22ba", "arm": "x-route-priced", "kind": "eval", "part": "likelihood", "step": 22667, "state": "COMPLETED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
+  - {"id": "abce049712a2ca69", "arm": "x-dist", "kind": "eval", "part": "probe", "step": 22667, "state": "COMPLETED", "attempt": "eval-fixes-a01", "evaluation_commit": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7"}
 
 #  - {id: 123456, arm: baseline, kind: train}
-result: "Accepted results/checkpoint returns stand; missing routed likelihood and the per-image static ceiling are now submitted at PR96."
+result: "Anneal meets the COCO point quality/compute gates (delta +0.02922, keep 0.48767); priced improves COCO NLL (delta -0.01659) while retaining 0.71550. The paired static comparison is complete."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can a learned router let the separate-tower model skip most of its second pass over the image without losing caption quality, once the router is trained in a way that lets it see which layers matter?
-  answer: "Accepted anneal NLL 4.59482 / keep 0.48767 and priced NLL 4.54901 / keep 0.71550 are unchanged. The two missing likelihood suites and the full static ceiling are submitted at the approved evaluation fix."
-  meaning: "The owner-approved evaluation fix resolves the code-approval hold. Technical closeout still requires the new likelihood/parity and ceiling/paired-comparison gates; three stopped training arms remain held."
-  needs_decision: ""
-  progress: "Submitted anneal/priced final likelihood and the full 1000-image X-dist STATIC_CURVE=1 probe at e435558; CPU compare follows the validated new per-image static output."
-  eta: "Awaiting native evaluation completion and its validation; no training rerun or new scientific decision is pending."
+  answer: "Anneal meets the COCO point quality/compute gates (delta +0.02922, keep 0.48767); priced improves COCO NLL (delta -0.01659) while retaining 0.71550. The paired static comparison is complete."
+  meaning: "Anneal preserves COCO NLL within the specified point threshold while halving image KV, but CAPEval C/P is lower. Priced misses the half-keep target. Completed-arm evidence does not settle the three held arms."
+  needs_decision: "Review the completed-arm quality/compute tradeoff and paired static contrasts; the three stopped arms and any follow-on training remain held pending an owner decision."
+  progress: "All authorized closeout work for anneal/priced passed: final likelihood at PR96, the full 1000-image static ceiling, and exact CPU paired comparison. Previously accepted results, ten checkpoint returns and two W&B histories stand. Three stopped arms remain held."
+  eta: "Technical closeout complete; awaiting captain review."
   setup:
     Arms: five routed separate-tower models that differ only in how the router trains (temperature anneal only; plus a gradient floor; trained on the inference rule; that rule with soft keys; per-layer prices from measured skip costs), compared with SMA-58's separate-tower and native baselines on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -129,6 +129,7 @@ The checks point instead at what the router's gradient can see:
 This experiment runs each training rule that the checks or the code point to as a plausible fix, at full length and in parallel on seed, and measures each against X-dist's own per-layer skip costs.
 
 Expected:
+
 - P (priced layers) keeps the costly layers by construction and comes closest to X-dist.
 - H (soft keys) keeps layer 3 like T and more of layers 20-28 than T.
 - Q and F stay diffuse.
@@ -141,20 +142,20 @@ Whether any arm meets SMA-58's bar (within 0.03 nats of X-dist at keep at most 0
 
 Everything is SMA-58's Arm R on the E1.1 0.6B recipe (full tables in `experiments/2026-10-24-route-selfdistill/README.md` and `experiments/2026-10-14-p1a-e11-factorial-0p6b/README.md`):
 
-| Setting | Value |
-| --- | --- |
-| Language model | Qwen3-0.6B, pretrained, fully trainable, DDP |
-| Steps and tokens | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples |
-| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the router, 3% warmup (680 steps), cosine to 0 |
-| Precision | fp32 master weights, bf16 autocast; default throughput profile (not `--throughput fast`), `compile_decoder_layers` off |
-| Data and order | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58 arm |
-| Vision input | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image |
-| Visual prior | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, run as the separate tower sharing the LM's FFN, as in X-dist |
-| Router | SMA-58's: a linear sigmoid router per LM-pass layer on each image row's RMS-normalized residual, init bias 3 (gate 0.95), penalty λ = 0.03 nats/token over the mean gate, 0 until 3% (step 680), ramped to full at 10% (step 2,267); `blind_alarm_logs` 20 |
-| Soft gating | `gating: soft`; temperature 1 until step 680, log-linear to 0.05 at step 3,000 (`anneal_start` 0.03, `anneal_end` 3000 / 22667 = 0.132351), held at 0.05 to the end; inference keeps a row when its gate exceeds 0.5 |
-| Prompt contract | plain caption template, EOS terminal, no read token |
-| Checkpoints | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state |
-| Environment | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per run on one node |
+| Setting                | Value                                                                                                                                                                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model         | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                                                                                                               |
+| Steps and tokens       | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples                                                                                                                                              |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the router, 3% warmup (680 steps), cosine to 0                                                                                                                        |
+| Precision              | fp32 master weights, bf16 autocast; default throughput profile (not `--throughput fast`), `compile_decoder_layers` off                                                                                                                                     |
+| Data and order         | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58 arm                                                                                                                                                             |
+| Vision input           | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image                                                                                                                                                                                 |
+| Visual prior           | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, run as the separate tower sharing the LM's FFN, as in X-dist                                                                                |
+| Router                 | SMA-58's: a linear sigmoid router per LM-pass layer on each image row's RMS-normalized residual, init bias 3 (gate 0.95), penalty λ = 0.03 nats/token over the mean gate, 0 until 3% (step 680), ramped to full at 10% (step 2,267); `blind_alarm_logs` 20 |
+| Soft gating            | `gating: soft`; temperature 1 until step 680, log-linear to 0.05 at step 3,000 (`anneal_start` 0.03, `anneal_end` 3000 / 22667 = 0.132351), held at 0.05 to the end; inference keeps a row when its gate exceeds 0.5                                       |
+| Prompt contract        | plain caption template, EOS terminal, no read token                                                                                                                                                                                                        |
+| Checkpoints            | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state                                                                                                                                                            |
+| Environment            | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per run on one node                                                                                                                            |
 
 The temperature schedule is the value-gate check's for T and F, and Q's check reached 0.05 at step 4,000.
 It keeps the first 3,000 steps of every arm on the schedule the checks trained, and the long hold at 0.05 lets the model adapt to near-inference routing while the LR decays, so the final checkpoint is not taken mid-anneal (the anneal check's caution 2).
@@ -162,13 +163,13 @@ An anneal over most of the run (for example to 80%) was considered and not chose
 
 ### Arms
 
-| Arm | Training rule (what differs from Q) | Launcher arm / config | Why it could fix the allocation |
-| --- | --- | --- | --- |
-| Q | soft gating with the anneal only | `x-route-anneal` / `exp-campaign-x-route-anneal` | The best recipe so far (anneal check run Q); the reference the other four change one thing against. |
-| F | + `grad_floor` 0.05, capped key-bias factor | `x-route-floor` / `exp-campaign-x-route-floor` | Saturated gates keep a gradient, so decisions the anneal froze (Q's layer 1) can still move; the cap removes the defect that made the check's F spike, and the capped floor has not trained before. |
-| T | + `straight_through` and `grad_floor` 0.05 | `x-route-straight` / `exp-campaign-x-route-straight` | Training on the inference forward removes the train/inference gap by construction and gave the only router that kept layer 3. |
-| H | T + `soft_keys` (new) | `x-route-straight-keys` / `exp-campaign-x-route-straight-keys` | T's skipped rows leave the keys, so the deep layers' value, read through their keys, never reaches their gates; soft keys keep every row visible to the text with its log(gate) bias in training, the soft forward's key path, while updates keep the inference rule. |
-| P | Q + `penalty_layer_weights` (new) | `x-route-priced` / `exp-campaign-x-route-priced` | The gradient does not see a layer's value, so the price carries it: layer l's penalty weight is min(1, 0.01 / skip_l), 1 where skip_l is at most 0.01, from the λ = 0 reference probe, so costly layers cost 0.006-0.3 of the others. |
+| Arm | Training rule (what differs from Q)         | Launcher arm / config                                          | Why it could fix the allocation                                                                                                                                                                                                                                       |
+| --- | ------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q   | soft gating with the anneal only            | `x-route-anneal` / `exp-campaign-x-route-anneal`               | The best recipe so far (anneal check run Q); the reference the other four change one thing against.                                                                                                                                                                   |
+| F   | + `grad_floor` 0.05, capped key-bias factor | `x-route-floor` / `exp-campaign-x-route-floor`                 | Saturated gates keep a gradient, so decisions the anneal froze (Q's layer 1) can still move; the cap removes the defect that made the check's F spike, and the capped floor has not trained before.                                                                   |
+| T   | + `straight_through` and `grad_floor` 0.05  | `x-route-straight` / `exp-campaign-x-route-straight`           | Training on the inference forward removes the train/inference gap by construction and gave the only router that kept layer 3.                                                                                                                                         |
+| H   | T + `soft_keys` (new)                       | `x-route-straight-keys` / `exp-campaign-x-route-straight-keys` | T's skipped rows leave the keys, so the deep layers' value, read through their keys, never reaches their gates; soft keys keep every row visible to the text with its log(gate) bias in training, the soft forward's key path, while updates keep the inference rule. |
+| P   | Q + `penalty_layer_weights` (new)           | `x-route-priced` / `exp-campaign-x-route-priced`               | The gradient does not see a layer's value, so the price carries it: layer l's penalty weight is min(1, 0.01 / skip_l), 1 where skip_l is at most 0.01, from the λ = 0 reference probe, so costly layers cost 0.006-0.3 of the others.                                 |
 
 One seed (42) per arm, five training runs in parallel; everything not in the table is held fixed.
 
@@ -183,11 +184,11 @@ Candidates considered and left out:
 
 ### Comparators and the anchor
 
-| Comparator | Role | Source |
-| --- | --- | --- |
-| X-dist | the reference for every contrast, and the ceiling probe's checkpoint | SMA-58 `x-dist-s42`, step 22,667 |
-| N-dist | context: the tower's gain over native, G = 0.29714 [0.26646, 0.32731] | SMA-58 `n-dist-s42` |
-| SMA-58 Arm R | the collapsed hard router, for reference only | SMA-58 `x-route-s42` |
+| Comparator   | Role                                                                  | Source                           |
+| ------------ | --------------------------------------------------------------------- | -------------------------------- |
+| X-dist       | the reference for every contrast, and the ceiling probe's checkpoint  | SMA-58 `x-dist-s42`, step 22,667 |
+| N-dist       | context: the tower's gain over native, G = 0.29714 [0.26646, 0.32731] | SMA-58 `n-dist-s42`              |
+| SMA-58 Arm R | the collapsed hard router, for reference only                         | SMA-58 `x-route-s42`             |
 
 The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#results-and-figures)) puts two runs into one comparison only on the same cluster and hardware, or through a matched anchor run; SMA-59 reuses SMA-58's comparators under the same argument as here:
 
@@ -199,7 +200,7 @@ The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#re
     1. X-dist's 4-step smoke at this branch's commit must reproduce SMA-58 X-dist's step-1 loss (W&B run `89kke5ym` and its trainer log on merlin) to within 1e-4 relative.
     1. The five arms' step-1 losses must agree with each other to within 1e-4 relative: at step 1 they run one forward (identical init, gates 0.95, temperature 1, penalty 0; F, T and H change only the backward, P only prices that are still 0).
     1. The ceiling probe's base NLL on X-dist must reproduce SMA-58's tier-A COCO-1000 scores of the same checkpoint, image by image (`image_router_probe.py compare` reports it as `anchor`): token-weighted to within 1e-3 nats/token.
-    If an anchor fails, the runner stops, records the values in the Log and asks firstmate; the comparators would then need reruns at this commit (X-dist about 17 GPU-h), which this proposal does not include.
+        If an anchor fails, the runner stops, records the values in the Log and asks firstmate; the comparators would then need reruns at this commit (X-dist about 17 GPU-h), which this proposal does not include.
 
 SMA-58's per-image COCO-1000 scores are committed in `experiments/2026-10-24-route-selfdistill/results/` (`x-dist-s42`, `n-dist-s42`, `x-route-s42` and their milestones), so every contrast is paired on the same 1,000 images without re-scoring old checkpoints.
 
@@ -222,13 +223,13 @@ SMA-58 measured X-dist at 17.035 GPU-h and the hard router at 25.288 GPU-h (1.48
 The soft router's mask is a float bias with a gradient, so the FlexAttention lever leaves its layers on SDPA (docs/model-invariants.md); on one H200 two soft runs sharing the GPU took 1.23-1.24 s per step each, against 0.613 s for the hard router alone in SMA-58's smoke, so the soft path costs about the same per step, and the estimate allows 30% more.
 Straight-through, soft keys and layer prices add no compute: every image row is processed in training under each rule.
 
-| Item | GPU-h (estimate) | Basis |
-| --- | ---: | --- |
-| Smoke on merlin: X-dist and five arms for 4 steps, five COCO-20 scores, two 5-image probes | about 3 | SMA-58's smoke |
-| Training, five arms | about 150 (126-165) | 25.3-33 per arm: SMA-58's measured hard router, up to 1.3x for the soft path |
-| Tier A: final and four milestones per arm | about 10 | SMA-58's about 8 GPU-h for four arms and S's two-pass scores |
-| Probes: the X-dist ceiling (1,000 images, static curve) and each arm's final (200 images) | about 2 | 58 and 30 forwards per image |
-| Total | about 165 | plus 15 CPU/API judge passes (three per arm) |
+| Item                                                                                       |    GPU-h (estimate) | Basis                                                                        |
+| ------------------------------------------------------------------------------------------ | ------------------: | ---------------------------------------------------------------------------- |
+| Smoke on merlin: X-dist and five arms for 4 steps, five COCO-20 scores, two 5-image probes |             about 3 | SMA-58's smoke                                                               |
+| Training, five arms                                                                        | about 150 (126-165) | 25.3-33 per arm: SMA-58's measured hard router, up to 1.3x for the soft path |
+| Tier A: final and four milestones per arm                                                  |            about 10 | SMA-58's about 8 GPU-h for four arms and S's two-pass scores                 |
+| Probes: the X-dist ceiling (1,000 images, static curve) and each arm's final (200 images)  |             about 2 | 58 and 30 forwards per image                                                 |
+| Total                                                                                      |           about 165 | plus 15 CPU/API judge passes (three per arm)                                 |
 
 On five 4-GPU nodes in parallel, each arm trains in about 6.3-8.3 hours.
 
@@ -319,17 +320,17 @@ The other arms keep running while one is stopped; firstmate decides whether the 
 
 ### Readouts
 
-| Readout | How |
-| --- | --- |
-| **Primary: COCO-1000 caption NLL** (caption tokens, EOS excluded), final checkpoint, minus SMA-58 X-dist's: Δ, paired 95% CI | tier A; `eval_stats.py compare` |
+| Readout                                                                                                                                                                                             | How                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Primary: COCO-1000 caption NLL** (caption tokens, EOS excluded), final checkpoint, minus SMA-58 X-dist's: Δ, paired 95% CI                                                                        | tier A; `eval_stats.py compare`                                   |
 | **Primary: inference keep** k (mean over the 28 layers and all COCO-1000 image rows), the image KV it implies (k of X-dist's) and the image prefill (1 + k passes of 28 layers; X-dist 2, N-dist 1) | `coco1000.json` → `image_depth_router` (`paper_heldout_score.py`) |
-| **Primary: ρ** (Spearman) between an arm's per-layer inference keep and X-dist's per-layer skip cost | `image_router_probe.py compare` |
-| **Primary: costly layers kept**: of the layers whose X-dist skip cost exceeds 0.01 nats, how many the arm keeps (keep above 0.5) | `image_router_probe.py compare` |
-| The static ceiling S(k): the X-dist static curve's NLL cost at the arm's keep k, and Δ − S(k) | `image_router_probe.py compare` |
-| Each arm's own per-layer skip cost and skip-all cost | `image_router_probe.py probe`, 200 images |
-| Milestone curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection) | tier A `--milestone` |
-| Shuffled and blank gaps, CAPEval C and P (three judge passes) | tier A, final checkpoint; secondary |
-| Grad norm, training keep, step time, peak memory, training GPU-h | trainer log |
+| **Primary: ρ** (Spearman) between an arm's per-layer inference keep and X-dist's per-layer skip cost                                                                                                | `image_router_probe.py compare`                                   |
+| **Primary: costly layers kept**: of the layers whose X-dist skip cost exceeds 0.01 nats, how many the arm keeps (keep above 0.5)                                                                    | `image_router_probe.py compare`                                   |
+| The static ceiling S(k): the X-dist static curve's NLL cost at the arm's keep k, and Δ − S(k)                                                                                                       | `image_router_probe.py compare`                                   |
+| Each arm's own per-layer skip cost and skip-all cost                                                                                                                                                | `image_router_probe.py probe`, 200 images                         |
+| Milestone curves at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection)                                                                                                                         | tier A `--milestone`                                              |
+| Shuffled and blank gaps, CAPEval C and P (three judge passes)                                                                                                                                       | tier A, final checkpoint; secondary                               |
+| Grad norm, training keep, step time, peak memory, training GPU-h                                                                                                                                    | trainer log                                                       |
 
 ### Decision rule
 
@@ -341,88 +342,51 @@ All contrasts use the final checkpoint; every arm is one seed against single-see
 An arm passes on quality when Δ ≤ +0.03 nats/token (SMA-58's tolerance for Arm R, the point estimate; its CI is reported) and on compute when k ≤ 0.5.
 Among arms that pass both, the one with the lowest k is the recipe; two arms whose k differ by less than 0.05 are split by Δ.
 
-| Outcome | What it changes next |
-| --- | --- |
-| An arm passes quality with k ≤ 0.5 | Adopt its rule as Arm R's recipe (image prefill at most 1.5 passes, image KV at most half of X-dist's); next, routed X-dist at 1.7B and an inference kernel that gathers the kept rows. If its Δ − S(k) does not count, X-dist's own cheapest-layer subset at that keep loses no more without training, so a fixed layer subset trained from the start, with no router, is the simpler recipe to scale instead. |
-| The best arm passing quality has 0.5 < k ≤ 0.75 | Routing saves a quarter to half of the LM pass's image compute; the same Δ − S(k) test decides learned router against fixed subset, and whether that saving is worth the next step is a captain decision. |
-| Arms pass quality only with k > 0.75 | Image rows need most of the LM pass at this price (SMA-58's second row): drop routing and make X-dist cheaper by engineering. |
-| No arm passes quality, and S(0.5) ≤ 0.03 | X-dist can skip half its layers at no more than the tolerance without training, so the routers misallocate; ρ and the costly layers kept show how. Next, a fixed layer subset chosen from the ceiling probe, trained from the start. |
-| No arm passes quality, and S(0.5) > 0.03 | X-dist's image rows need most of the LM pass; the full second pass is the price of the prior's gain. Park routing. |
+| Outcome                                         | What it changes next                                                                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An arm passes quality with k ≤ 0.5              | Adopt its rule as Arm R's recipe (image prefill at most 1.5 passes, image KV at most half of X-dist's); next, routed X-dist at 1.7B and an inference kernel that gathers the kept rows. If its Δ − S(k) does not count, X-dist's own cheapest-layer subset at that keep loses no more without training, so a fixed layer subset trained from the start, with no router, is the simpler recipe to scale instead. |
+| The best arm passing quality has 0.5 < k ≤ 0.75 | Routing saves a quarter to half of the LM pass's image compute; the same Δ − S(k) test decides learned router against fixed subset, and whether that saving is worth the next step is a captain decision.                                                                                                                                                                                                       |
+| Arms pass quality only with k > 0.75            | Image rows need most of the LM pass at this price (SMA-58's second row): drop routing and make X-dist cheaper by engineering.                                                                                                                                                                                                                                                                                   |
+| No arm passes quality, and S(0.5) ≤ 0.03        | X-dist can skip half its layers at no more than the tolerance without training, so the routers misallocate; ρ and the costly layers kept show how. Next, a fixed layer subset chosen from the ceiling probe, trained from the start.                                                                                                                                                                            |
+| No arm passes quality, and S(0.5) > 0.03        | X-dist's image rows need most of the LM pass; the full second pass is the price of the prior's gain. Park routing.                                                                                                                                                                                                                                                                                              |
 
 The arm contrasts say which rule moved the allocation, read only where they count: F − Q (the floor), T − F (training on the inference forward), H − T (the key path) and P − Q (layer prices).
 ρ, the costly layers kept, the own skip costs and the training curves explain an outcome; they do not change it.
 
 ## Results
 
-Among completed arms, x-route-anneal passes quality and keep<=0.5. Scaling or a kernel is a separate owner decision; learned-router versus static-subset counting is unresolved by the exported static data.
+Anneal meets the COCO point quality/compute gates (delta +0.02922, keep 0.48767); priced improves COCO NLL (delta -0.01659) while retaining 0.71550. The paired static comparison is complete.
 
-| Completed arm | COCO NLL | Contrast vs X-dist (paired 95% CI) | CAPEval C (%) | CAPEval P (%) |
-| --- | ---: | --- | ---: | ---: |
-| `x-route-anneal` | 4.59482 | +0.02922 [+0.00945, +0.04937] | 41.1894 | 43.6028 |
-| `x-route-priced` | 4.54901 | -0.01659 [-0.02753, -0.00560] | 43.8022 | 45.8510 |
+| Arm              | COCO caption NLL | Contrast vs X-dist (paired 95% CI) | CAPEval C (%) | CAPEval P (%) |
+| ---------------- | ---------------: | ---------------------------------- | ------------: | ------------: |
+| `x-route-anneal` |          4.59482 | +0.02922 [+0.00945, +0.04937]      |       41.1894 |       43.6028 |
+| `x-route-priced` |          4.54901 | -0.01659 [-0.02753, -0.00560]      |       43.8022 |       45.8510 |
 
-All comparisons use the final step 22,667, original seed 42 and the same Merlin baseline. COCO intervals use 10,000 paired image bootstrap draws (seed 20261014), identical 1,000 keys/token counts and EOS-excluded bf16/MATH scores; they exclude training-seed variation. CAPEval has three independent, zero-error passes per arm on all 300 images / 14,965 checklist items. Its two-level intervals and paired contrasts are in the [statistics and learning curves](results/analysis.json) and per-arm `tier_a.json` / comparison files. No checkpoint selection.
+All arms use the approved seed 42 and final step 22,667. COCO intervals use 10,000 paired image bootstrap draws (seed 20261014), identical 1,000 image keys and token counts, and EOS-excluded bf16/MATH scores. They exclude training-seed variation. CAPEval has three zero-error passes on 300 images / 14,965 checklist items per arm; its intervals resample images and judge passes. Milestones are diagnostic, with no checkpoint selection. [Full readouts and learning curves](results/analysis.json).
 
-| Arm | Mean keep / image KV fraction | Image prefill passes | Quality point gate | Compute gate |
-| --- | ---: | ---: | --- | --- |
-| `x-route-anneal` | 0.48767 | 1.48767 | pass | pass |
-| `x-route-priced` | 0.71550 | 1.71550 | pass | fail |
+| Arm              | Mean keep | Quality point gate (delta \<= +0.03) | Compute gate (keep \<= 0.5) | Delta minus S(k), paired 95% CI |
+| ---------------- | --------: | ------------------------------------ | --------------------------- | ------------------------------- |
+| `x-route-anneal` |   0.48767 | pass                                 | pass                        | -1.63503 [-1.68902, -1.58033]   |
+| `x-route-priced` |   0.71550 | pass                                 | fail                        | -0.14692 [-0.19793, -0.09520]   |
 
-Quality is the prespecified point threshold delta <= +0.03; the reported interval can extend above it. Mean keep must be <=0.5. [Full 1000-image ceiling anchor, per-layer skip/keep, costly layers kept and static point contrasts](results/probe/compare.json). The approved probe retains aggregate static curves but not per-image static scores, so no paired CI or counting claim is possible for delta minus S(k); this is an explicit analysis limitation, not evidence that the contrast is zero. Conclusions cover only anneal/priced, not the three owner-held arms.
+The quality gate is a point threshold; anneal's COCO interval extends above +0.03 and its CAPEval C/P is lower, so the readout is not a general quality-parity claim. The full static probe exports all 1,000 by 28 per-image scores, passes the original X-dist anchor, and feeds the exact PR96 CPU compare. Delta minus S(k) is paired over images at each arm's mean keep using the prescribed linear interpolation. [Comparison and intervals](results/probe/compare-pr96.json); [identity and reconstruction checks](results/probe/compare-pr96-validation.json). It compares to this measured static subset, not every possible fixed subset.
 
-For each completed arm, all five prescribed checkpoints are delivered without optimizer state; the raw `checkpoints.json` records under [results](results/) are directly usable by `checkpoint_return.py fetch`. The immutable record hashes, full local SHA/cache evidence and Azure readback-bound verification are in the [closeout receipt](setup/evidence/independent-closeout-20261106/closeout.json). Original checkpoints/outputs remain until captain confirmation.
+| Arm              | POPE LLR AUROC (all 9,000) | SugarCrepe accuracy (7,511) | ImageNet-100 top-1 (1,000) |
+| ---------------- | -------------------------: | --------------------------: | -------------------------: |
+| `x-route-anneal` |                    0.68043 |                     0.78591 |                    0.12600 |
+| `x-route-priced` |                    0.62607 |                     0.78977 |                    0.21200 |
 
-The completed-arm quality/compute readout is available. PR96 is approved to resolve the likelihood parity and per-image static-export omissions. Those fresh jobs and their paired comparison remain pending; earlier accepted readouts stand.
+Both scorer/model-loss parity errors are 1.59e-7, below the unchanged absolute tolerances 0.07482 (anneal) and 0.06810 (priced). Full benchmark intervals, debiased scores and public parity values are in each arm's `likelihood/` results and `analysis.json`.
 
-<!-- seed-verified-wandb-and-readout-20261106 -->
+The new likelihood suites pass the original scorer/model-loss tolerance without padding. They are descriptive PR96 outputs; no paired contrast is claimed against scores from the legacy likelihood scorer. All other accepted scores, captions, judgments and probes are unchanged. The floor, straight-through and straight-through-key arms remain stopped; this closeout does not compare their nonexistent final checkpoints.
 
-[W&B group](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-11-03-route-variants/workspace) · [x-route-anneal](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/b4no2hjt) · [x-route-priced](https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/niz60i2g). The original offline runs were uploaded and their final step, code identity, canonical name and group read back. [Upload and source-SHA receipts](setup/evidence/independent-closeout-20261106/wandb/). The uploader used an isolated transfer-node environment matching W&B 0.28.1; the training environment and outputs were unchanged.
+Every completed arm's five checkpoints are returned to Azure without optimizer state, with full SHA verification and readback-bound receipts. The per-arm raw `checkpoints.json` records are usable by `checkpoint_return.py fetch`. Original outputs and checkpoints remain preserved. [Component identities and checkpoint deliveries](setup/evidence/pr96-closeout-20261107/closeout.json). Training histories and the [W&B group](https://wandb.ai/leonardo666-tsinghua-university/small-vlm?groups=2026-11-03-route-variants) are recorded in the spec.
 
-![Completed arms: full public training record](figures/training-curves.png)
-
-The figure shows all 22,667 public metric rows with a trailing 200-step mean. Training keep is descriptive and is distinct from the inference keep used by the decision rule. [Figure bindings](setup/evidence/independent-closeout-20261106/figures/).
-
-| Arm | Step time, mean (s) | Peak memory (GiB) | Training / allocated GPU-h | Final centroid L28 accuracy |
-| --- | ---: | ---: | ---: | ---: |
-| `x-route-anneal` | 0.9576 | 37.800 | 24.146 / 24.688 | 0.3776 |
-| `x-route-priced` | 0.9665 | 37.800 | 24.388 / 25.403 | 0.5912 |
-
-Centroid uses the prescribed 5,000 fit / 5,000 validation images; the full 29-layer profiles remain in the per-checkpoint records.
-
-| Step | x-route-anneal COCO NLL / centroid L28 | x-route-priced COCO NLL / centroid L28 |
-| ---: | ---: | ---: |
-| 1000 | 4.50342 / 0.3942 | 4.47161 / 0.4514 |
-| 2500 | 4.48364 / 0.4250 | 4.42546 / 0.5298 |
-| 5000 | 4.46671 / 0.4024 | 4.46633 / 0.5586 |
-| 10000 | 4.50398 / 0.3716 | 4.49478 / 0.5822 |
-| 22667 | 4.59482 / 0.3776 | 4.54901 / 0.5912 |
-
-These curves are diagnostic; the decision uses the final checkpoint only.
-
-| Arm | CAPEval C contrast vs x-dist (pp, paired 95% CI) | CAPEval P contrast (pp, paired 95% CI) |
-| --- | --- | --- |
-| `x-route-anneal` | -3.7042 [-6.2589, -1.0491] | -3.8708 [-6.7335, -1.0436] |
-| `x-route-priced` | -1.0914 [-3.2715, +1.0767] | -1.6225 [-4.0429, +0.8279] |
-
-CAPEval contrasts use the prescribed paired two-level image/pass bootstrap; point estimates and intervals are percentages / percentage points, not fractions. They are secondary readouts, not the COCO NLL decision criterion.
-
-Anneal meets the primary point gates, but its CAPEval C and P both decrease relative to X-dist with intervals excluding zero. This is evidence against an overall quality-improvement claim. Priced has no counting CAPEval C/P difference.
-
-| Arm | Spearman keep/skip rho | Costly layers kept | Static cost S(k) | Delta minus S(k), point only |
-| --- | ---: | ---: | ---: | ---: |
-| `x-route-anneal` | 0.2857 | 5/13 | 1.66425 | -1.63503 |
-| `x-route-priced` | 0.5533 | 12/13 | 0.13032 | -0.14692 |
-
-The full 1,000-image X-dist probe reproduces NLL 4.565601192 versus reference 4.565601193; maximum per-image discrepancy is 9.54e-07. S(0.5) = 1.54357. Priced minus anneal NLL is -0.04581 [-0.06534, -0.02656], a counting contrast. The reported static point contrasts have no paired intervals because the approved exporter omitted per-image static scores; they do not settle the required learned-versus-static decision.
-
-| Arm | Final paired Procrustes FOSCTTM L28 | Final matched CKA L28 |
-| --- | ---: | ---: |
-| `x-route-anneal` | 0.0503 | 0.2209 |
-| `x-route-priced` | 0.0294 | 0.4522 |
-
-Geometry is descriptive, from the prescribed 1,000 paired examples. Full layer profiles and the smaller milestone diagnostics remain in the accepted result records.
+Technical closeout is complete for the authorized scope. Scientific acceptance and any follow-on launch remain with the captain.
 
 ## Log
+
+- 2026-11-06: Deduplicated identical public input manifests in Git review storage only; each package now has SHA-bound references to one shared compressed copy. All original raw filenames/bytes/SHA256 and prior stored-file identities remain recorded, and restoration into a new local directory passed for every package. Frozen remote packages, submitted jobs, data identities and results are unchanged. See [storage evidence](setup/evidence/review-manifest-dedup-20261106.json) and [restoration instructions](setup/public-input-manifests/README.md).
 
 - 2026-11-03: proposed by firstmate (svlm-route-next2) as SMA-61, after the value-gate check, on the captain's instruction to run several routing variants in parallel on seed as long as they have no bugs.
     Code on this branch: `soft_keys` and `penalty_layer_weights` for the image router (default off; the default path's ops are unchanged when they are off), the five campaign configs and launcher arms, and `devtools/image_router_probe.py` with its launcher.
@@ -439,6 +403,7 @@ Geometry is descriptive, from the prescribed 1,000 paired examples. Full layer p
     The first GPU run of every arm is seed's smoke.
 
 - 2026-11-04 (runner seed): owner requested all approved arms in parallel without an additional GPU concurrency cap. Launched the prescribed four-step smoke jobs from the unchanged approved scientific commit `b40165213d4d29fd17d6196216a4e5ddcaff2192`, default throughput, seed 42, 4 H100 per job, 4 GPU x GA2 x 8000 tokens and the full 22,667-step schedule. SMA-61 X-dist is its prescribed smoke anchor, not an additional formal arm. The unsubmitted sequential a01 package was superseded before any native submission.
+
     - `x-dist`: native job `6fbc5e10d2081765`, submitted 2026-11-04T05:12:44.843047+00:00.
     - `x-route-anneal`: native job `0babd86ea52feed8`, submitted 2026-11-04T05:12:50.131872+00:00.
     - `x-route-floor`: native job `791863cea7226b86`, submitted 2026-11-04T05:12:55.268709+00:00.
@@ -454,13 +419,13 @@ Geometry is descriptive, from the prescribed 1,000 paired examples. Full layer p
 
 All 6 submitted smoke jobs reached their training phase after input and hardware validation, then exited with public `nonnumeric-training-record` receipts (wrapper exit 2). The full public files were copied with byte-count and SHA256 verification; [the summary](setup/evidence/smoke-observer-failure-20261104/summary.json) links their identities. No checkpoint-4 completion marker or trainer state is present, no full-precision step-1 values were captured, and no smoke evaluation/anchor is accepted. Formal submissions: **0**. These terminal jobs are excluded from further native polling; a platform allocation-release time is not inferred from the worker receipts.
 
-| Arm | Native smoke job | Worker terminal time (UTC) |
-| --- | --- | --- |
-| x-dist | `6fbc5e10d2081765` | 2026-11-04T05:28:58.094259+00:00 |
-| x-route-anneal | `0babd86ea52feed8` | 2026-11-04T05:26:54.896670+00:00 |
-| x-route-floor | `791863cea7226b86` | 2026-11-04T05:28:47.181002+00:00 |
-| x-route-priced | `a30f3a51eeddf4f2` | 2026-11-04T05:28:38.371178+00:00 |
-| x-route-straight | `30753c519f96a305` | 2026-11-04T05:26:54.905487+00:00 |
+| Arm                   | Native smoke job   | Worker terminal time (UTC)       |
+| --------------------- | ------------------ | -------------------------------- |
+| x-dist                | `6fbc5e10d2081765` | 2026-11-04T05:28:58.094259+00:00 |
+| x-route-anneal        | `0babd86ea52feed8` | 2026-11-04T05:26:54.896670+00:00 |
+| x-route-floor         | `791863cea7226b86` | 2026-11-04T05:28:47.181002+00:00 |
+| x-route-priced        | `a30f3a51eeddf4f2` | 2026-11-04T05:28:38.371178+00:00 |
+| x-route-straight      | `30753c519f96a305` | 2026-11-04T05:26:54.905487+00:00 |
 | x-route-straight-keys | `855b235c724dc12e` | 2026-11-04T05:28:45.951471+00:00 |
 
 The runner adapter is responsible for this technical failure. Its numeric-only parser rejected the pinned Transformers callbacks' four-significant-digit strings; the CPU fixtures missed that real callback representation. The [diagnosis](setup/evidence/smoke-observer-failure-20261104/numeric-log-format-diagnosis.json) binds the runtime source SHA and shows why converting the strings back to floats cannot establish the 1e-4 relative anchors. Historical baseline rounding examples are explicitly not measurements of these new arms. No model divergence, grad spike, router collapse, or anchor disagreement has been demonstrated.
@@ -477,14 +442,14 @@ The owner explicitly replaces the experiment-wide completion barrier with per-ar
 
 Fresh one-shot smoke submissions (all seed 42 / 4 H100; previous failed job IDs are retained in the earlier Log):
 
-| Arm | Native job | Submitted UTC |
-| --- | --- | --- |
-| x-dist | `0e965b4464ff2082` | 2026-11-04T14:38:15.182545+00:00 |
-| x-route-anneal | `67ae6e9b5fabe7eb` | 2026-11-04T14:38:20.439683+00:00 |
-| x-route-floor | `c96e88185e938ada` | 2026-11-04T14:38:25.671297+00:00 |
-| x-route-priced | `27e6dcf72fcc2761` | 2026-11-04T14:38:30.861336+00:00 |
+| Arm                   | Native job         | Submitted UTC                    |
+| --------------------- | ------------------ | -------------------------------- |
+| x-dist                | `0e965b4464ff2082` | 2026-11-04T14:38:15.182545+00:00 |
+| x-route-anneal        | `67ae6e9b5fabe7eb` | 2026-11-04T14:38:20.439683+00:00 |
+| x-route-floor         | `c96e88185e938ada` | 2026-11-04T14:38:25.671297+00:00 |
+| x-route-priced        | `27e6dcf72fcc2761` | 2026-11-04T14:38:30.861336+00:00 |
 | x-route-straight-keys | `047a5fdb8d0d579e` | 2026-11-04T14:38:35.913791+00:00 |
-| x-route-straight | `a09d5337d30df298` | 2026-11-04T14:38:41.460522+00:00 |
+| x-route-straight      | `a09d5337d30df298` | 2026-11-04T14:38:41.460522+00:00 |
 
 No formal run was submitted by this smoke launch. The [native submission receipts](setup/merlin-metrics-a01/evidence/submissions.json) bind each config, manifest and code SHA.
 
@@ -492,14 +457,14 @@ No formal run was submitted by this smoke launch. The [native submission receipt
 
 The fresh metrics-a01 smoke workers are all terminal with wrapper exit 2 after their training children exited 0. Each saved a complete step-4/world-4 checkpoint, but the runner captured **zero** public full-precision metric rows and failed its `public metric stream incomplete` assertion. The prescribed smoke scores/captions/probes did not start. Formal submissions: **0**. [Full public evidence and post-hoc audit](setup/evidence/smoke-metrics-a01/summary.json). Terminal jobs are excluded from further native polling; allocation-release time is not inferred.
 
-| Arm | Native smoke | Step-1 loss (checkpoint) | Peak GiB | Worker terminal UTC |
-| --- | --- | ---: | ---: | --- |
-| x-dist | `0e965b4464ff2082` | 6.887552261353 | 32.597284 | 2026-11-04T14:56:32.384962+00:00 |
-| x-route-anneal | `67ae6e9b5fabe7eb` | 6.859247207642 | 34.474136 | 2026-11-04T14:54:09.803965+00:00 |
-| x-route-floor | `c96e88185e938ada` | 6.859247207642 | 34.474149 | 2026-11-04T14:54:09.699630+00:00 |
-| x-route-priced | `27e6dcf72fcc2761` | 6.859247207642 | 34.474136 | 2026-11-04T14:53:58.160203+00:00 |
-| x-route-straight | `a09d5337d30df298` | 6.859247207642 | 34.474149 | 2026-11-04T14:54:11.366002+00:00 |
-| x-route-straight-keys | `047a5fdb8d0d579e` | 6.859247207642 | 34.474149 | 2026-11-04T14:54:03.246925+00:00 |
+| Arm                   | Native smoke       | Step-1 loss (checkpoint) |  Peak GiB | Worker terminal UTC              |
+| --------------------- | ------------------ | -----------------------: | --------: | -------------------------------- |
+| x-dist                | `0e965b4464ff2082` |           6.887552261353 | 32.597284 | 2026-11-04T14:56:32.384962+00:00 |
+| x-route-anneal        | `67ae6e9b5fabe7eb` |           6.859247207642 | 34.474136 | 2026-11-04T14:54:09.803965+00:00 |
+| x-route-floor         | `c96e88185e938ada` |           6.859247207642 | 34.474149 | 2026-11-04T14:54:09.699630+00:00 |
+| x-route-priced        | `27e6dcf72fcc2761` |           6.859247207642 | 34.474136 | 2026-11-04T14:53:58.160203+00:00 |
+| x-route-straight      | `a09d5337d30df298` |           6.859247207642 | 34.474149 | 2026-11-04T14:54:11.366002+00:00 |
+| x-route-straight-keys | `047a5fdb8d0d579e` |           6.859247207642 | 34.474149 | 2026-11-04T14:54:03.246925+00:00 |
 
 All checkpoint metrics are finite, all peak-memory checks are under 80 GiB, and the original startup/config/precision checks pass in the separately labelled post-hoc audit. X-dist exactly matches 6.887552261352539; all five routed losses equal 6.859247207641602 (relative span 0). All 28 keep fractions remain 1, gate is about 0.952574, and penalty weight is 0. These saved values do not establish a working live guard or completed smoke evaluation, so no smoke/formal gate is accepted.
 
@@ -513,14 +478,14 @@ Following the owner's explicit failed-gate stop instruction, all affected arms a
 
 The [fresh recovery package](setup/merlin-recovery-a01/README.md) sets `TQDM_DISABLE=1` before Python starts and preserves the approved hook/reader. Checkpoint weights, tokenizer/chat template and configuration stage once to actual worker-local disk with source-stream and local SHA checks; optimizer state and the corpus are not copied. 33 CPU integrity, gate and one-shot fixtures passed. Each evaluation uses 1 H100 / 16 CPUs; each eligible formal arm uses its unchanged 4-H100 recipe. Runtime/input manifests and the global staging lock retain their original identity.
 
-| Arm | Native evaluation job | Submitted UTC |
-| --- | --- | --- |
-| x-dist | `775b415862eb1203` | 2026-11-04T16:27:48.369538+00:00 |
-| x-route-anneal | `033ec5b0b5e17ef0` | 2026-11-04T16:27:53.756072+00:00 |
-| x-route-floor | `740d24356c7d0c45` | 2026-11-04T16:27:59.028520+00:00 |
-| x-route-priced | `a9186e518f607caa` | 2026-11-04T16:28:04.391220+00:00 |
-| x-route-straight-keys | `cf8d729d5b5c8073` | 2026-11-04T16:28:09.755723+00:00 |
-| x-route-straight | `7f0db4ce057a15d8` | 2026-11-04T16:28:15.019420+00:00 |
+| Arm                   | Native evaluation job | Submitted UTC                    |
+| --------------------- | --------------------- | -------------------------------- |
+| x-dist                | `775b415862eb1203`    | 2026-11-04T16:27:48.369538+00:00 |
+| x-route-anneal        | `033ec5b0b5e17ef0`    | 2026-11-04T16:27:53.756072+00:00 |
+| x-route-floor         | `740d24356c7d0c45`    | 2026-11-04T16:27:59.028520+00:00 |
+| x-route-priced        | `a9186e518f607caa`    | 2026-11-04T16:28:04.391220+00:00 |
+| x-route-straight-keys | `cf8d729d5b5c8073`    | 2026-11-04T16:28:09.755723+00:00 |
+| x-route-straight      | `7f0db4ce057a15d8`    | 2026-11-04T16:28:15.019420+00:00 |
 
 [Submission and source evidence](setup/merlin-recovery-a01/evidence/evaluation-submissions.json). All listed recovery-a01 jobs subsequently reached native terminal failure before any worker receipt or evaluation output; the resource correction is documented below. The original failed smoke job IDs remain in the preceding Log. Observation-only runner fixes may proceed under the owner’s direct instruction, with scientific settings and tolerances unchanged.
 
@@ -532,14 +497,14 @@ The fresh [recovery-a02 package](setup/merlin-recovery-a02/README.md) uses the p
 
 Replacement native jobs (one-shot submissions, seed/settings unchanged):
 
-| Arm | Native evaluation/probe ID | Submitted UTC |
-| --- | --- | --- |
-| x-dist | `710b1a3964b0964e` | 2026-11-04T16:48:30.426554+00:00 |
-| x-route-anneal | `a18d82409676c3b0` | 2026-11-04T16:48:42.006038+00:00 |
-| x-route-floor | `331c5b3ff2d0951a` | 2026-11-04T16:48:54.826881+00:00 |
-| x-route-priced | `9ef7faa2a5f33dc0` | 2026-11-04T16:49:07.155901+00:00 |
-| x-route-straight-keys | `287e17d9177cf19d` | 2026-11-04T16:49:18.850717+00:00 |
-| x-route-straight | `9dc52a87106cab43` | 2026-11-04T16:49:30.539615+00:00 |
+| Arm                   | Native evaluation/probe ID | Submitted UTC                    |
+| --------------------- | -------------------------- | -------------------------------- |
+| x-dist                | `710b1a3964b0964e`         | 2026-11-04T16:48:30.426554+00:00 |
+| x-route-anneal        | `a18d82409676c3b0`         | 2026-11-04T16:48:42.006038+00:00 |
+| x-route-floor         | `331c5b3ff2d0951a`         | 2026-11-04T16:48:54.826881+00:00 |
+| x-route-priced        | `9ef7faa2a5f33dc0`         | 2026-11-04T16:49:07.155901+00:00 |
+| x-route-straight-keys | `287e17d9177cf19d`         | 2026-11-04T16:49:18.850717+00:00 |
+| x-route-straight      | `9dc52a87106cab43`         | 2026-11-04T16:49:30.539615+00:00 |
 
 [Replacement receipts](setup/merlin-recovery-a02/evidence/evaluation-submissions.json). The first corrected allocation, SMA-59, produced its worker start receipt at 16:46:14 UTC, establishing that the corrected shape reaches the worker. Every formal release still requires its own completed prescribed evaluations and original anchor/probe gates.
 
@@ -549,13 +514,13 @@ Replacement native jobs (one-shot submissions, seed/settings unchanged):
 
 The owner-approved labelled checkpoint-4 audit is accepted together with the completed missing-only evaluation receipts. The executable head remains `1e20ab67c581d1ef1b8d8abe9deef7ed971559e1`; original arms, seed 42, default throughput, 22,667-step horizon, 4 GPU x GA2 x 8,000-token batch, LR and tolerances are unchanged. `TQDM_DISABLE=1` and the approved hook/reader are enabled before the training child starts. The actual-worker synthetic callback/reader fixture must pass before any optimizer step; the original failed smoke receipts are preserved.
 
-| Arm | Native formal job | Submitted UTC | Gate / public evaluation evidence |
-| --- | --- | --- | --- |
-| x-route-anneal | `9897d4785e043999` | 2026-11-04T17:16:18.528581+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-anneal-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-anneal/worker/completion.json) |
-| x-route-floor | `7ea0d50738d48936` | 2026-11-04T17:13:38.389781+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-floor-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-floor/worker/completion.json) |
-| x-route-priced | `8fb3a65cf01e1625` | 2026-11-04T17:15:42.077473+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-priced-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-priced/worker/completion.json) |
+| Arm                   | Native formal job  | Submitted UTC                    | Gate / public evaluation evidence                                                                                                                                                 |
+| --------------------- | ------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| x-route-anneal        | `9897d4785e043999` | 2026-11-04T17:16:18.528581+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-anneal-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-anneal/worker/completion.json)               |
+| x-route-floor         | `7ea0d50738d48936` | 2026-11-04T17:13:38.389781+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-floor-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-floor/worker/completion.json)                 |
+| x-route-priced        | `8fb3a65cf01e1625` | 2026-11-04T17:15:42.077473+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-priced-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-priced/worker/completion.json)               |
 | x-route-straight-keys | `913ce00d6032e68b` | 2026-11-04T17:14:24.323369+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-straight-keys-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-straight-keys/worker/completion.json) |
-| x-route-straight | `799142d179d5bbe2` | 2026-11-04T17:14:01.574030+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-straight-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-straight/worker/completion.json) |
+| x-route-straight      | `799142d179d5bbe2` | 2026-11-04T17:14:01.574030+00:00 | [Release gate](setup/merlin-recovery-a02/gates/x-route-straight-r02.json), [evaluation completion](setup/evidence/recovery-a02/x-route-straight/worker/completion.json)           |
 
 [Formal native/config receipts](setup/merlin-recovery-a02/evidence/formal-submissions.json). Each arm was submitted only after its own gate passed, without waiting for unrelated arms. Submission does not establish training progress or scientific acceptance. The worker preserves the finite/gradient/router guards and stops the affected arm on a violation; no extra arm, seed or smoke-training replay is included.
 
@@ -565,23 +530,23 @@ The owner-approved labelled checkpoint-4 audit is accepted together with the com
 
 All 5 formal workers are terminal. Their executable head remains `1e20ab67c581d1ef1b8d8abe9deef7ed971559e1`; arms, seed 42, settings and thresholds were not changed. [Full public receipts, metric streams and independent audits](setup/evidence/formal-outcomes-20261105/summary.json) were transferred with complete byte and SHA256 checks. Private logs were not opened; terminal jobs were removed from native polling. Worker completion does not independently prove the platform allocation-release time.
 
-| Arm | Native job | Outcome / gate step | Worker terminal UTC |
-| --- | --- | --- | --- |
-| x-route-anneal | `9897d4785e043999` | Completed 22,667 | 2026-11-04T23:29:09.562258+00:00 |
-| x-route-floor | `7ea0d50738d48936` | Stopped at 5007 (router-grad-spike) | 2026-11-04T18:51:27.485759+00:00 |
-| x-route-priced | `8fb3a65cf01e1625` | Completed 22,667 | 2026-11-04T23:38:57.602516+00:00 |
-| x-route-straight | `799142d179d5bbe2` | Stopped at 4839 (router-grad-spike) | 2026-11-04T18:48:46.064067+00:00 |
+| Arm                   | Native job         | Outcome / gate step                 | Worker terminal UTC              |
+| --------------------- | ------------------ | ----------------------------------- | -------------------------------- |
+| x-route-anneal        | `9897d4785e043999` | Completed 22,667                    | 2026-11-04T23:29:09.562258+00:00 |
+| x-route-floor         | `7ea0d50738d48936` | Stopped at 5007 (router-grad-spike) | 2026-11-04T18:51:27.485759+00:00 |
+| x-route-priced        | `8fb3a65cf01e1625` | Completed 22,667                    | 2026-11-04T23:38:57.602516+00:00 |
+| x-route-straight      | `799142d179d5bbe2` | Stopped at 4839 (router-grad-spike) | 2026-11-04T18:48:46.064067+00:00 |
 | x-route-straight-keys | `913ce00d6032e68b` | Stopped at 5573 (router-grad-spike) | 2026-11-04T19:02:54.160002+00:00 |
 
 Each of the 2 completed arms has 22,667 sequential finite public metric rows, a passed training-verification receipt, final trainer-state SHA agreement, and verified checkpoint-completion markers at 1k, 2.5k, 5k, 10k and 22,667 (world 4). Final weights and all outputs are retained. These checks establish technical training completion, not the held-out result.
 
 The three stops match the original post-step-680 thresholds:
 
-| Arm | Gate step | Grad norm | Steps with grad >10 in the last 500 | Trigger |
-| --- | ---: | ---: | ---: | --- |
-| x-route-floor | 5007 | 19.5209083557 | 31 | 31 > 30 high-grad steps |
-| x-route-straight | 4839 | 1900.765625 | 4 | single grad >1000 |
-| x-route-straight-keys | 5573 | 13.7813196182 | 31 | 31 > 30 high-grad steps |
+| Arm                   | Gate step |     Grad norm | Steps with grad >10 in the last 500 | Trigger                 |
+| --------------------- | --------: | ------------: | ----------------------------------: | ----------------------- |
+| x-route-floor         |      5007 | 19.5209083557 |                                  31 | 31 > 30 high-grad steps |
+| x-route-straight      |      4839 |   1900.765625 |                                   4 | single grad >1000       |
+| x-route-straight-keys |      5573 | 13.7813196182 |                                  31 | 31 > 30 high-grad steps |
 
 The independent audit recomputes each rolling window from the public stream plus the triggering value in its stop receipt. The stopping row is intentionally absent from the accepted metric stream; its previous row is not the gate step. Recorded stop reasons are gradient violations, with finite published losses; no timeout or keep-collapse stop is claimed. Keep these three arms held for firstmate’s decision. Other arms completed independently; no relaunch, threshold relaxation or added run was performed.
 
@@ -595,28 +560,27 @@ The owner directly requested completion of all prescribed held-out evaluations, 
 
 The owner explicitly kept `x-route-floor`, `x-route-straight` and `x-route-straight-keys` held; none is relaunched. This resolves the previous recovery question without changing their failed receipts. The completed arms and the prescribed SMA-58 X-dist ceiling proceed independently.
 
-
 Final Tier A is split into the original `scores` and `captions` parts; each milestone uses the original full COCO-1000/ReCap-256/centroid measurements and 256-pair geometry. Tier-A item parallelism uses the approved implementation with eight workers on one H100. All caption decoding remains greedy/MATH with a 2048-token cap. CPU return jobs verify every required 1k/2.5k/5k/10k/final checkpoint without optimizer, including full SHA readback from Azure. CPU judge configs remain unsubmitted until their own 300-caption gate passes, then run the original three independent judge passes.
 
-| Part | Arm | Step | Native job |
-| --- | --- | ---: | --- |
-| scores | x-route-anneal | 22667 | `eb0511fe6b0fb773` |
-| scores | x-route-priced | 22667 | `52973db88ee37059` |
-| captions | x-route-anneal | 22667 | `4a70d2bdb0cb42d0` |
-| captions | x-route-priced | 22667 | `f1f830704ff11643` |
-| return | x-route-anneal | 22667 | `9d629a07dacc507a` |
-| return | x-route-priced | 22667 | `ff13cb4419c086f6` |
-| probe | x-dist | 22667 | `f63ecfab295df2b7` |
-| probe | x-route-anneal | 22667 | `65aea8204b4ff537` |
-| probe | x-route-priced | 22667 | `ecb6430e361d9569` |
-| milestone | x-route-anneal | 1000 | `d7738fe780b12538` |
+| Part      | Arm            |  Step | Native job         |
+| --------- | -------------- | ----: | ------------------ |
+| scores    | x-route-anneal | 22667 | `eb0511fe6b0fb773` |
+| scores    | x-route-priced | 22667 | `52973db88ee37059` |
+| captions  | x-route-anneal | 22667 | `4a70d2bdb0cb42d0` |
+| captions  | x-route-priced | 22667 | `f1f830704ff11643` |
+| return    | x-route-anneal | 22667 | `9d629a07dacc507a` |
+| return    | x-route-priced | 22667 | `ff13cb4419c086f6` |
+| probe     | x-dist         | 22667 | `f63ecfab295df2b7` |
+| probe     | x-route-anneal | 22667 | `65aea8204b4ff537` |
+| probe     | x-route-priced | 22667 | `ecb6430e361d9569` |
+| milestone | x-route-anneal |  1000 | `d7738fe780b12538` |
 | milestone | x-route-anneal | 10000 | `15f34fabd178d4a0` |
-| milestone | x-route-anneal | 2500 | `eaf47c20e25b9419` |
-| milestone | x-route-anneal | 5000 | `e2be98f7174e3f70` |
-| milestone | x-route-priced | 1000 | `1f3ef0da2c155fec` |
+| milestone | x-route-anneal |  2500 | `eaf47c20e25b9419` |
+| milestone | x-route-anneal |  5000 | `e2be98f7174e3f70` |
+| milestone | x-route-priced |  1000 | `1f3ef0da2c155fec` |
 | milestone | x-route-priced | 10000 | `53136d8bf4ca17b8` |
-| milestone | x-route-priced | 2500 | `5a805ecbfad59cfc` |
-| milestone | x-route-priced | 5000 | `060cf7eb60905f1c` |
+| milestone | x-route-priced |  2500 | `5a805ecbfad59cfc` |
+| milestone | x-route-priced |  5000 | `060cf7eb60905f1c` |
 
 Checkpoints were inventoried read-only; their complete byte/SHA verification occurs on each actual worker before use. Runtime/model caches retain the existing lock, bounded readers, atomic publication and strict identity reuse. No GPU job copies the training corpus. Private logs remain unread; no old terminal job is polled or relaunched and no recurring monitor was installed. All results and original checkpoints remain retained pending captain confirmation.
 
@@ -630,14 +594,14 @@ The fresh [missing-only package](setup/merlin-score-tail-a02/README.md) points l
 
 Every completed arm's 300-caption/2048-token gate passed before its three-pass CPU judge submission. Checkpoint-return jobs retain the originals and still require full Azure SHA readback. New native jobs:
 
-| Part | Arm | Native job ID |
-| --- | --- | --- |
-| judge | x-route-anneal | `f27bb6eb58e0504b` |
-| judge | x-route-priced | `3bc234a568513b01` |
+| Part       | Arm            | Native job ID      |
+| ---------- | -------------- | ------------------ |
+| judge      | x-route-anneal | `f27bb6eb58e0504b` |
+| judge      | x-route-priced | `3bc234a568513b01` |
 | likelihood | x-route-anneal | `58d514f7714d132c` |
-| geometry | x-route-anneal | `b46623622a395038` |
+| geometry   | x-route-anneal | `b46623622a395038` |
 | likelihood | x-route-priced | `3f0270100b90ec6a` |
-| geometry | x-route-priced | `a30710e36bddb45b` |
+| geometry   | x-route-priced | `a30710e36bddb45b` |
 
 The anneal/priced milestone and own-arm 200-image probe gates passed. Floor, straight and straight-keys remain held as the owner instructed.
 
@@ -649,10 +613,10 @@ The original judge children exited 1 without writing any result files. Public ma
 
 The [fresh CPU-only package](setup/merlin-judge-input-a02/README.md) stages all 347 files / 125,181,180 bytes with full SHA verification and strict local-cache reuse. The 45 Python files also match official commit `4097b9c8f246609b426f14791caf9f74e7e44657`. It checks the official imports/GT before loading credentials in memory or making API requests. Only value-free public stage/error receipts were added. The scientific executable commit, completed captions, three judge passes, eight API workers, 300 images / 14,965 items, token limits, retries and zero-error acceptance remain unchanged. No GPU/caption rerun and no original-output mutation. Twelve CPU fixtures passed without real API, credential or scheduler calls. [Source verification](setup/merlin-judge-input-a02/judge-source-validation.json), [deployment](setup/merlin-judge-input-a02/deployment.json), [submissions](setup/merlin-judge-input-a02/evidence/submissions.json).
 
-| Arm | New CPU judge ID | Original terminal ID |
-| --- | --- | --- |
-| `x-route-anneal` | `b35e18e20a13a485` | `f27bb6eb58e0504b` |
-| `x-route-priced` | `28eace795c9f8977` | `3bc234a568513b01` |
+| Arm              | New CPU judge ID   | Original terminal ID |
+| ---------------- | ------------------ | -------------------- |
+| `x-route-anneal` | `b35e18e20a13a485` | `f27bb6eb58e0504b`   |
+| `x-route-priced` | `28eace795c9f8977` | `3bc234a568513b01`   |
 
 All completion, error-free verdict coverage and Azure readback gates remain required before closeout. The published primary results and outstanding scientific decisions are unchanged.
 
@@ -685,3 +649,9 @@ Submitted anneal/priced final likelihood and the full 1000-image X-dist STATIC_C
 The first checkout exceeded its SSH transport deadline while Git continued writing files. It was reconciled by the final exact HEAD, clean worktree and complete bundle SHA; no checkout or scheduler submission was replayed. This was a preparation/observation issue, not an experiment failure. The original runtime/model/checkpoint staging helpers and full verification rules remain unchanged.
 
 The ceiling rerun uses all 1000 images, `STATIC_CURVE=1`, the original sequential probe and four-hour science budget plus staging. Its reference NLL anchor and 1000 aligned per-image rows of 28 static values are mandatory before the unchanged CPU compare. The existing two 200-image own-arm probes are not repeated. Likelihood keeps the original parity tolerance and full counts (POPE 9000, SugarCrepe 7511, ImageNet-100 1000); old-vs-new scorer values will not be mixed into a new paired likelihood claim.
+
+### 2026-11-07: PR96 closeout verified
+
+<!-- seed-pr96-closeout-20261107 -->
+
+All authorized closeout work for anneal/priced passed: final likelihood at PR96, the full 1000-image static ceiling, and exact CPU paired comparison. Previously accepted results, ten checkpoint returns and two W&B histories stand. Three stopped arms remain held. [Complete evidence and delivery audit](setup/evidence/pr96-closeout-20261107/closeout.json). Scientific training commits, original settings and accepted raw metrics remain unchanged. Repository review-storage deduplication is lossless and did not modify any remote deployment.

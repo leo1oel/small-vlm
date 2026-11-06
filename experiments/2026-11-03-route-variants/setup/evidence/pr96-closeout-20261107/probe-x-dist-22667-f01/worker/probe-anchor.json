@@ -1,0 +1,9 @@
+{
+  "images": 1000,
+  "probe_nll": 4.565601192428046,
+  "reference_nll": 4.565601192994889,
+  "max_abs_image_difference": 9.5367431640625e-07,
+  "absolute_weighted_difference": 5.668434610583972e-10,
+  "tolerance": 0.001,
+  "status": "passed"
+}

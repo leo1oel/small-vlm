@@ -7,3 +7,9 @@ Every new Python child starts with TQDM_DISABLE=1 and VLM_PUBLIC_TRAIN_METRICS=1
 All configs are one-shot. Old failed receipts, held packages and outputs remain unchanged. No recurring automation or old controller replay. Status: prepared, not submitted until a native receipt exists.
 
 Review storage only (2026-11-06): selected manifests and large public receipts are losslessly XZ-compressed. Decompress `.xz` to the original filename before reconstructing a deployment. [Raw-byte identities and storage map](../evidence/lossless-review-storage-20261106.json) verify exact original SHA256; frozen remote sources/configs and all running processes are unchanged.
+
+Input-manifest review storage (2026-11-06): identical manifests are stored once in
+[public-input-manifests](../public-input-manifests/README.md). The adjacent
+`*.reference.json` files bind each original filename, byte count and SHA256. Use the
+read-only restoration instructions there to reconstruct a new local review copy.
+The original deployment and consumed controllers remain unchanged.

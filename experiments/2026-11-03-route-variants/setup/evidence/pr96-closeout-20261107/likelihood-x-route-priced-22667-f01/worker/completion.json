@@ -1,0 +1,14 @@
+{
+  "arm": "x-route-priced",
+  "at": "2026-11-06T09:02:38.729253+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 2455.9449502020143,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+  "kind": "likelihood",
+  "phase": "completed",
+  "status": "passed",
+  "step": 22667
+}
