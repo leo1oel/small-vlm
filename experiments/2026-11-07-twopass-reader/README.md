@@ -7,7 +7,7 @@ owner: firstmate (svlm-twopass-rsep)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: At 0.6B, does R-SEP's separate image softmax in the second pass of a native two-pass model trained on its two-pass CE alone raise its benchmark scores over the same model without it, and does the model with it match or beat X-dist on CAPEval, SugarCrepe, POPE and ImageNet-100?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/101
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-65
 # Becomes exp/sma-12-2026-11-07-twopass-reader when linked, so Linear's GitHub integration links the PR.
