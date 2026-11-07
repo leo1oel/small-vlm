@@ -1,0 +1,537 @@
+---
+id: 2026-11-07-thesis-controls
+title: 'Controls for the two-pass and separate-softmax thesis at 0.6B: R-SEP proper in the second pass, R-SEP with the joint softmax mass, and N-none run twice'
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-thesis-arms)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: At 0.6B, does a native model with both of the tower's properties, two passes and a separate image softmax without the mixed read, gain from each additively, does R-SEP's gain come from its separate normalization rather than its new output map, and does the second pass need the visual prior?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-66
+# Becomes exp/sma-12-2026-11-07-thesis-controls when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-66-2026-11-07-thesis-controls
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-n-twopass-rsep, exp-campaign-n-reader-joint, exp-campaign-n-none-twopass (the model file follows --size)
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint (SELF_DISTILL_PATH=two_pass for the two-pass arms), devtools/eval_tier_a.slurm scores for the rescored comparators, and devtools/inference_cost.py
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster: merlin
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-11-07-thesis-controls
+gpu_budget: 3 jobs x 4 GPUs x about 4.9-6.6 h, about 69 GPU-h for training (one seed per arm), plus smoke (about 3.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
+# question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
+# progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
+tldr:
+  question: The paper's thesis is that the tower beats the same distilled layers inside the native model through two properties that need no encoder parameters, running the image through the stack before text reads it (two passes) and a read of the image that does not compete with text in one softmax (R-SEP); do the two add up when combined properly, is R-SEP's gain the separate normalization or its new output map, and does the second pass help without the visual prior?
+  answer:
+  meaning:
+  needs_decision:
+  progress:
+  eta:
+  # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
+  setup:
+    Arms: three native controls, one run each; the two-pass model whose second-pass text reads text and image in separate softmaxes (no mixed read), the one-pass separate-softmax reader with the shared softmax's weighting kept, and the two-pass model started without the visual prior; compared with the native, tower, separate-softmax, two-pass and no-prior models already trained on the same cluster
+    Model: Qwen3-0.6B, fully trainable; the ImageNet-distilled ARM-E Stage-1 prior for the first two, N-none's init (no prior) for the third; the two readers add 58.7M parameters each
+    Data: encoder-recap-clean-v1, the sample order of every comparator
+    Steps x batch: 22,667 steps x 64k tokens (about 1.28M captions)
+    LR schedule: 2e-5 for every group, 3% warmup, cosine to 0
+    Precision: fp32 master weights, bf16 autocast
+    Seeds: 42 (one run per arm)
+    Compute: seed cluster (merlin), 4 H100 per run, about 69 GPU-h training plus about 11 GPU-h smoke and evaluation
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# Controls for the two-pass and separate-softmax thesis at 0.6B: R-SEP proper in the second pass, R-SEP with the joint softmax mass, and N-none run twice
+
+Runs on the external cluster (runner `seed`, cluster `merlin`, 4 H100 80 GB per run), where E1.1, SMA-58, SMA-59 and SMA-60 trained every comparator and SMA-65 (<https://github.com/leo1oel/small-vlm/pull/101>, approved) trains P and P+R.
+It is designed to run alongside SMA-65 and to share its comparators and evaluation outputs.
+The captain's standing instruction for this line (2026-11-07): "如果比较小的实验可以直接安排, 比较大的安排给 seed"; these are three full training runs, so they go to seed.
+This PR adds two options behind default-off flags (`model.self_distill.second_pass_separate_sources` and `model.source_routed_attention.conditional_joint_mass`), three arm configs and launcher entries, an `interaction` command in `devtools/eval_stats.py`, their tests, and this spec.
+
+## Question and hypothesis
+
+The paper's working thesis is that the separate tower's advantage over the same distilled layers inside a native backbone comes from two properties that need no separate encoder parameters:
+
+1. **Serial composition.**
+    The image is encoded before it enters the layers that read it, as in the native two-pass path, where the single pass's final image rows re-enter the bottom of the same stack (SMA-64, SMA-65).
+1. **A read whose normalization does not compete with text keys.**
+    R-SEP (SMA-60) gives text a softmax over text keys and a separate softmax over image keys, the image message through a zero-initialized W_O, with the image keys removed from the text softmax.
+
+The literature check (`/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-thesis-litcheck/report.md`, Section 5.2) lists the training controls a reviewer will ask for, and this experiment runs the three of them:
+
+1. **The true R-SEP cell in the second pass (P+SEP).**
+    The intended 2x2 is {one pass, two passes} x {shared softmax, separate image softmax}.
+    SMA-65's P+R is not its fourth cell: it keeps the second pass's mixed read and adds an image-only softmax on top, which is the R-CE form that did nothing in the single pass (R-CE − N-dist −0.005 [−0.021, +0.011] nats caption-token, SMA-60).
+1. **The joint-mass control for R-SEP (R-JOINT).**
+    It keeps R-SEP's two paths and parameters, the text part through the native O and the image part through the zero-initialized W_O, but under the joint softmax, so it separates "the normalization" from "a new output map".
+1. **The two-pass model without the visual prior (P-none).**
+    N-none trained and evaluated two-pass, the native counterpart of X-none: serial composition should matter only when there is an encoding worth finishing.
+
+The comparators, all seed 42 at step 22,667, trained and scored on merlin; S-own's two-pass row, the content-token column and the period-free ImageNet-100 column were scored on Tillicum from the returned checkpoints, and "n/a" means the record predates the field:
+
+| Model (path)             | COCO content NLL ↓ | COCO caption NLL ↓ | ReCap NLL ↓ | CAPEval C | CAPEval P | POPE AUROC (image only) | SugarCrepe | ImageNet-100 (committed, period-free) |
+| ------------------------ | -----------------: | -----------------: | ----------: | --------: | --------: | ----------------------: | ---------: | ------------------------------------: |
+| N-none (E1.1)            |                n/a |             4.9771 |      1.4286 |      35.4 |      26.9 |                     n/a |        n/a |                                   n/a |
+| X-none (E1.1)            |                n/a |             5.0051 |      1.4346 |      32.7 |      26.1 |                     n/a |        n/a |                                   n/a |
+| N-dist (SMA-58)          |             4.6743 |             4.8627 |      1.3944 |      41.1 |      40.6 |                   0.665 |      0.756 |                          0.167, 0.179 |
+| X-dist (SMA-58)          |             4.3339 |             4.5656 |      1.3642 |      44.9 |      47.5 |                   0.665 |      0.790 |                          0.209, 0.294 |
+| R-CE (SMA-60)            |                n/a |             4.8577 |      1.3746 |      44.5 |      42.8 |                     n/a |      0.765 |                            0.242, n/a |
+| R-SEP (SMA-60)           |             4.5941 |             4.8105 |      1.3727 |      43.1 |      44.3 |                   0.678 |      0.779 |                          0.235, 0.270 |
+| S-own two-pass (SMA-64)  |             4.4223 |             4.6587 |      1.3768 |      44.4 |      42.1 |                   0.670 |      0.790 |                          0.176, 0.211 |
+
+On content-token NLL the gap G = N-dist − X-dist is 0.340 nats; the two-pass path closes 74% of it and R-SEP 24%, while R-SEP closes 72% of the ReCap-256 gap and 79% of the period-free ImageNet-100 gap (content-token rescore, `svlm-content-token-rescore`; period-free metric, `svlm-twopass-imagenet`).
+The two properties look complementary, and the experiment asks three things:
+
+1. **Do they add?**
+    Expected: P+SEP − P is better on ImageNet-100 and CAPEval P, where R-SEP's single-pass gains were largest, and the interaction (P+SEP − P) − (R-SEP − N-dist) is near zero there.
+    The uncertain part is that in the second pass every key is in the text format, so the competition R-SEP removes may be smaller there, which would make the interaction sub-additive.
+1. **Is R-SEP's gain the normalization?**
+    Expected: R-SEP − R-JOINT carries most of R-SEP − N-dist, since R-CE (the same W_O on a separately normalized message, with the mixed read kept) did nothing.
+    The alternative is that the gain is moving the image part of the read onto its own output map, which R-JOINT − N-dist would show.
+1. **Does the second pass need the prior?**
+    Expected: P-none − N-none is small and P − P-none large, as the tower's X-none − N-none (+0.028 nats caption-token at seed 42, E1.1) shows that depth without a prior does not help.
+
+## Design
+
+### The three arms and what each changes
+
+Each arm changes one thing in an arm that already ran or is approved, and `tests/test_campaign.py` checks the composed configs:
+
+| Arm    | What runs                                                                                                                                                                   | Differs from its comparator by (composed config)                                  | Parameters used        | Launcher arm / config                            |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------------ |
+| P+SEP  | SMA-65's two passes on the two-pass CE alone; second-pass text reads text keys alone in the plain softmax and the image rows alone in a separate softmax through a zero-initialized W_O | P+R: `self_distill.second_pass_separate_sources: true` (so P by that and the reader) | 833.9M (+58.7M reader) | `n-twopass-rsep` / `exp-campaign-n-twopass-rsep` |
+| R-JOINT | N-dist's single pass; text reads one joint softmax over text and image keys, its text part through the native O and its image part through a zero-initialized W_O         | R-SEP: `source_routed_attention.conditional_joint_mass: true`                     | 831.7M (+58.7M reader) | `n-reader-joint` / `exp-campaign-n-reader-joint` |
+| P-none | SMA-65's P on N-none's init: language-copied visual Q/K/V/O, a fresh patch stem, no Stage-1                                                                                | N-none: exactly the five keys P differs from N-dist by; P: exactly as N-none differs from N-dist | about P's 775.2M       | `n-none-twopass` / `exp-campaign-n-none-twopass` |
+
+One seed (42) per arm, three new training runs, no reruns and no extra seeds.
+P+SEP and P-none are evaluated on their two-pass path, the path they train and are meant to run; R-JOINT on its single pass.
+
+### The 2x2 and the normalization ladder
+
+The factorial, every cell trained for the path it runs:
+
+|            | shared softmax                    | separate image softmax |
+| ---------- | --------------------------------- | ---------------------- |
+| one pass   | N-dist (SMA-58)                   | R-SEP (SMA-60)         |
+| two passes | P (SMA-65)                        | **P+SEP** (this)       |
+
+SMA-65's P+R is the R-CE form in two passes (mixed read kept, image-only softmax added), so P+SEP − P+R is the mixed read's removal in the second pass, as R-SEP − R-CE is in the first.
+
+With t and i the text-only and image-only softmax messages of a text query and alpha_T, alpha_I = 1 − alpha_T the joint softmax mass on text and image keys (per query and head), the single-pass readers are, through the native O and the reader W_O:
+
+| Reader  | Text query's attention output              | Step 0 (W_O = 0)                  |
+| ------- | ------------------------------------------ | --------------------------------- |
+| N-dist  | O(alpha_T t + alpha_I i)                   | itself                            |
+| R-CE    | O(alpha_T t + alpha_I i) + W_O(i)          | N-dist                            |
+| R-JOINT | O(alpha_T t) + W_O(alpha_I i)              | O(alpha_T t): N-dist with the image values dropped |
+| R-SEP   | O(t) + W_O(i)                              | O(t): text blind to the image     |
+
+So R-JOINT − N-dist moves the image part of the same joint read from the native O to its own output map, and R-SEP − R-JOINT changes only the weights alpha_T, alpha_I to one: the normalization, on the same Q, K, V, O and W_O.
+`tests/test_thesis_controls.py` checks the algebra by hand at one layer (both forwards, and alpha_T t and alpha_I i against the joint softmax's parts).
+
+### The two new options
+
+```diff
+ second pass of P (self_distill.second_pass_image_reader, SMA-65)
+   each layer, text queries:
+-    out = O · softmax(q·K over all causal keys) V            # P+R: the mixed read stays
++    out = O · softmax(q·K over causal text keys) V           # P+SEP: second_pass_separate_sources
+       + W_O · softmax(q·K over the image keys only) V        # W_O = 0 at step 0
+   image-row queries and text before the first image row: the plain read, unchanged
+
+ single pass of R-SEP (source_routed_attention.conditional_separate_sources, SMA-60)
+   each layer, text queries:
+-    out = O · softmax_T(q·K_T) V_T + W_O · softmax_I(q·K_I) V_I
++    p = softmax(q·K over text and image keys)                # conditional_joint_mass: N-dist's mixed softmax
++    out = O · (sum_T p V_T) + W_O · (sum_I p V_I)            # two ordinary-width SDPAs over the same mask
+   image rows: N-dist's read
+```
+
+- **P+SEP's step 0 is P with the second pass's text blind to the image.**
+    The caption rows read only the caption at their two-pass positions, through the second pass's norms, so they do not depend on the image at all (tested at `atol=0` with other images), and they compute the same function as R-SEP's text-blind caption rows (tested: equal losses once the first caption target is ignored).
+    The image rows run P's second pass, and on the campaign's image-first caption template the last image row predicts the first caption token, so the image reaches the step-0 loss through that one target and the image path trains from step 0 through it alone; once the W_O moves, every caption row reads the image through it (tested).
+    P+SEP therefore starts without P's read shock (P's step-1 two-pass CE is 12.36, the text-blind start's is near R-SEP's 3.47).
+- **R-JOINT's step 0 is N-dist with the image keys' values dropped from text rows.**
+    The image keys keep their softmax mass but write nothing until the W_O moves: text rows are O(alpha_T t), image rows are N-dist's (tested by hand at one layer and on the whole model), and with the text O as its writer R-JOINT is exactly N-dist's mixed read (tested).
+    It is neither N-dist's start nor R-SEP's text-blind start: text sees the image only through how much attention mass it takes.
+- **P-none's step 0 is P's function at N-none's init.**
+    Its composed config is N-none's plus the five keys P adds to N-dist, and it differs from P exactly as N-none differs from N-dist (tested); the single pass trains through the image rows it hands to the second pass from every caption target at step 0 (tested on a text-initialized tiny model).
+- **Where the options act.**
+    `second_pass_separate_sources` changes only the mask of the text queries' plain read inside `plain_reader_pass`, so the single pass never sees it; cached two-pass decoding reads the prompt's image keys from SMA-65's per-layer record, now only through the W_O.
+    `conditional_joint_mass` changes only the separate-sources branch of the source-routed forward; cached decoding runs the same joint softmax over the cached keys (tested in `tests/test_source_routed_attention.py`).
+    Both are structural and serialized in `config.json`, and checked against the run config on load.
+- **R-JOINT's kernels.**
+    A first version ran one SDPA with the values widened to two head widths, as R-CE's augmented values do, and measured 1.48x R-SEP's step on the slice (job 430127); it now runs two ordinary-width SDPAs over the same joint mask, the same function at R-SEP's kernel cost (Cost).
+
+### Settings shared by all arms
+
+Everything is the E1.1 0.6B campaign recipe, CE only, as for every comparator:
+
+| Setting                | Value                                                                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model         | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                               |
+| Steps and tokens       | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples                                              |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the readers' W_O and the second pass's norms and connector, 3% warmup (680 steps), cosine to 0 |
+| Precision              | fp32 master weights, bf16 autocast; default throughput profile, `compile_decoder_layers` off                                                              |
+| Data and order         | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every E1.1, SMA-58, SMA-59, SMA-60 and SMA-65 arm                           |
+| Vision input           | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image                                                                                 |
+| Visual prior           | P+SEP and R-JOINT: the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, transplanted; P-none: none (N-none's init) |
+| Loss                   | P+SEP and P-none: the two-pass caption CE alone (`single_pass_ce: false`, `kl_weight: 0`), as SMA-65's P; R-JOINT: the single pass's caption CE, as R-SEP  |
+| Second pass            | P+SEP and P-none: S-own's own RMSNorm gains and residual GELU connector (output layer zero), as P                                                         |
+| Prompt contract        | plain caption template, EOS terminal, no read token                                                                                                        |
+| Checkpoints            | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state                                                           |
+| Environment            | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node per run                            |
+
+### What each comparison isolates
+
+All contrasts are paired on the same images of each benchmark; the interactions are paired four-arm contrasts on the same images (`eval_stats.py interaction`).
+
+| Contrast                                          | What differs                                                 | Question                                                                            | Role      |
+| ------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------- | --------- |
+| P+SEP − P                                         | the separate image softmax, in two passes                    | does the separate softmax add to serial composition                                 | primary   |
+| (P+SEP − P) − (R-SEP − N-dist)                    | the separate softmax's effect in two passes against one      | do the two properties add                                                           | primary   |
+| P+SEP − X-dist                                    | placement and interface, with both properties (+58.7M)       | is the native model with both properties a tower                                    | primary   |
+| R-SEP − R-JOINT                                   | the normalization alone (same paths, Q, K, V, O and W_O)     | is R-SEP's gain removing the competition                                            | primary   |
+| R-JOINT − N-dist                                  | the image part's own output map, joint mass kept             | is R-SEP's gain the new output map                                                  | primary   |
+| P-none − N-none                                   | the second pass, without the prior                           | does serial composition help without an encoding to finish                          | primary   |
+| (P − N-dist) − (P-none − N-none)                  | the second pass's effect with the prior against without      | does the second pass's gain depend on the prior                                     | primary   |
+| P-none − X-none                                   | placement and interface, without the prior                   | is P-none the native counterpart of X-none                                          | primary   |
+| P+SEP − P+R                                       | the second pass's mixed read removed                         | does R-SEP proper beat the R-CE form in two passes                                  | secondary |
+| R-JOINT − R-CE                                    | O(alpha_T t) + W_O(alpha_I i) against O(t-and-i mixed) + W_O(i) | the image message's weight and the mixed read's image part, together           | secondary |
+| P − P-none, X-dist − X-none, (P − P-none) − (X-dist − X-none) | the prior in each architecture                   | does the native two-pass model use the prior as the tower does                      | secondary |
+| R-SEP − N-dist, P − N-dist, P+SEP − R-SEP         | the 2x2's row and column effects                             | reported beside the interaction, without a verdict                                  | reported  |
+
+### Variants considered and not run
+
+- **The split arm** (text undiluted, image keeping its joint weight: O(t) + W_O(alpha_I i)), the literature check's optional second α arm: it asks which side of the competition matters once R-JOINT has said whether the normalization matters at all; if R-SEP − R-JOINT counts, it is the follow-up.
+- **R-JOINT in the second pass**: the normalization question is asked where R-SEP's gain was measured, the single pass; the two-pass version waits for P+SEP − P.
+- **A learned image-logit bias inside the shared softmax** (the literature check's item 7, RAVE style): a near-zero-parameter in-softmax control, worth running if R-SEP − R-JOINT counts.
+- **P-none with S-own's objective, or an N-none single pass trained beside it**: P-none's comparators are N-none (E1.1) and P (SMA-65), which already isolate the second pass and the prior.
+- **Extra seeds**: one seed per arm, as every comparator.
+
+### Reusing the comparators
+
+The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#results-and-figures)) puts runs into one comparison only on the same cluster and hardware, or through a matched anchor run.
+Every arm and every comparator trains on merlin on 4 H100 80 GB under the same lock and launcher profile.
+
+- **Same code on the compared paths.**
+    The comparators ran at 0b42da38 (E1.1), 0c06930c (SMA-58), 970547bc (SMA-60) and SMA-65's approved head.
+    Since the oldest, `uv.lock` is unchanged and the only modified file under `src/vlm/config/` is `config_schema.py`, with default-off fields; every model change since sits behind a flag that defaults off.
+    A before/after run of this PR on the tiny models of the test suite (Verification) reproduces N-dist (N-none's code path), R-CE, R-SEP, S, S with a zero KL weight, S-own, P and P+R bit for bit: 637 tensors (training losses and logged components, every gradient, single and two-pass logits and greedy generations), all equal.
+    `eval_stats.py summarize` and `compare` on committed SMA-60 and E1.1 records give byte-identical JSON before and after.
+- **Step-1 anchors.**
+    Step 1's logged values are computed before any update, on the same init, data order and slice as the comparators, and a smoke's step 1 is its formal run's step 1.
+    None of the three arms has a measured step-0 counterpart (each starts at a new function, pinned by its tests), so the launch adds two anchor smokes of approved arms at this commit, which check the cluster, data order, transplant and both forwards the arms extend before any formal GPU-hour:
+
+| Run                                              | Step-1 value                     | Must equal                                                                                         | Relative tolerance | Why                                                                                                  |
+| ------------------------------------------------ | -------------------------------- | -------------------------------------------------------------------------------------------------- | -----------------: | ---------------------------------------------------------------------------------------------------- |
+| anchor smoke `n-twopass` (P) at this commit      | `loss` (= `caption_two_pass_ce`) | S-own's step-1 `caption_two_pass_ce`, 12.357720375061035 (SMA-59), which SMA-65's P smoke also checks | 1e-4           | the two-pass path P+SEP and P-none extend, on the same kernels                                        |
+| anchor smoke `n-reader-sep` (R-SEP) at this commit | `loss`                         | SMA-60 R-SEP's step-1 `loss`, 3.469667911529541                                                    |               1e-4 | the separate-sources path R-JOINT extends, on the same kernels (SMA-60's R-TKV matched it exactly)  |
+| each arm's formal run                            | `loss`                           | that arm's smoke step 1 in this launch                                                             |               1e-4 | the same function on the same slice                                                                   |
+
+`grad_norm` is not compared: each arm's writers or second pass get gradient at step 1 by design.
+If an anchor smoke misses, the environment changed: launch no formal run, record the values in the Log and ask firstmate.
+If an arm's formal step 1 misses its smoke's, stop that arm and report.
+
+- **Evaluation on the same cluster.**
+    P, P+R and the rescored N-dist, X-dist and R-SEP come from SMA-65's evaluation on merlin, which anchors its harnesses against the committed records (SMA-65, "Reusing the comparators"); this experiment links those directories rather than rescoring them.
+    R-CE, N-none and X-none were scored before the content-token rows (PR #100), and E1.1's before the likelihood suite, so their final checkpoints are rescored here (COCO-1000, ReCap-256 and the likelihood suite) at the approved commit and their committed merlin CAPEval judge passes are reused (three passes each, 2,048-token captions, the plain template).
+    Their caption-token COCO-1000 rows must equal the committed files to 1e-4 nats per image and their ReCap-256 NLL must land within 0.001 of the committed `tier_a.json`; a miss is reported, and the within-merlin rescored values are the ones compared.
+- **The order of the readout.**
+    The readout needs SMA-65's evaluation outputs; if this experiment finishes first, its own evaluation proceeds and the comparisons wait for SMA-65's.
+
+### Confounds
+
+- **Parameters.**
+    P+SEP and R-JOINT each add the 58.7M reader W_O (P+SEP 833.9M, 7.4% over X-dist's 776.5M; R-JOINT 831.7M), as P+R and R-SEP do, so the 2x2's separate-softmax column and the normalization ladder are parameter-matched within themselves; P-none uses about P's 775.2M.
+- **Start.**
+    P+SEP starts text-blind in the second pass (no read shock), P starts with the read shock (step-1 two-pass CE 12.36), and R-SEP and N-dist differ the same way in one pass (3.47 against N-dist's mixed start), so the 2x2's columns differ in their start in both rows alike.
+    R-JOINT starts between them: text sees the image keys' mass but not their values.
+    The post-warmup gradient guard below watches each start.
+- **Key format in the second pass.**
+    P+SEP's image softmax reads the re-encoded rows on their own K/V, which in the second pass are the text projections, while R-SEP's reads the visual K/V; SMA-60's R-TKV, R-SEP on the text K/V, was level with R-SEP (+0.004 [−0.005, +0.014] nats), so the 2x2's separate column is not split by the key format at the single-pass end.
+- **Kernels.**
+    P+SEP's second pass runs its plain read on SDPA with an explicit mask (P's may run causal SDPA); R-JOINT runs two SDPAs as R-SEP does, and the throughput levers keep FlexAttention off for source-routed readers as for R-SEP; P-none runs P's kernels.
+- **The prior's comparators are older.**
+    N-none and X-none trained at E1.1's 0b42da38 and the others later; the code paths are bit-identical (above), and the rescoring anchor checks their evaluation.
+- **One seed per arm** against single-seed comparators: the intervals include image and judge-pass resampling, not training-seed variation, and the interactions combine four single-seed arms.
+
+### Cost
+
+The measured merlin anchors: N-dist trained at a mean 0.505 s per step (12.84 GPU-h; SMA-58), R-SEP at 0.733 s (16,624 s of logged steps, 18.47 GPU-h; SMA-60's formal run), S-own at 1.0262 s (25.96 GPU-h; SMA-59).
+The arms' step times relative to those were measured on Tillicum in one job on one H200 MIG slice ([setup/step-time-tillicum-mig.json](setup/step-time-tillicum-mig.json), script [setup/bench_step.py](setup/bench_step.py), adapted from SMA-65's): forward and backward at the 0.6B shape with the default throughput levers, random weights, 3 samples of 256 image rows and 86 text tokens each, no optimizer step.
+
+| Arm            | Median step on the slice | Ratio to R-SEP | Ratio to S-own | Peak on the slice |
+| -------------- | -----------------------: | -------------: | -------------: | ----------------: |
+| N-dist         |                  0.175 s |          0.790 |          0.524 |           7.1 GiB |
+| R-SEP          |                  0.221 s |          1.000 |          0.664 |           7.7 GiB |
+| R-JOINT        |                  0.234 s |          1.058 |          0.702 |           7.9 GiB |
+| S-own          |                  0.333 s |          1.507 |          1.000 |           9.1 GiB |
+| P (and P-none) |                  0.272 s |          1.231 |          0.817 |           8.5 GiB |
+| P+R            |                  0.315 s |          1.425 |          0.946 |           9.3 GiB |
+| P+SEP          |                  0.317 s |          1.431 |          0.950 |           9.3 GiB |
+
+The slice reproduces SMA-65's measurement of N-dist, S-own, P and P+R (job 429594) to within 1%.
+
+The slice's ratios carry over roughly: its N-dist-to-S-own ratio (0.526) is close to merlin's (0.492), but its R-SEP-to-N-dist ratio (1.27) is below merlin's (1.45), so for each arm the estimate below takes the higher of the scalings from the merlin anchors.
+P+SEP costs what P+R costs (the text-only mask replaces the plain read's), and P-none has P's architecture and step.
+
+| Item                                                                         | GPU-h (estimate) | Basis                                                                                                           |
+| ---------------------------------------------------------------------------- | ---------------: | --------------------------------------------------------------------------------------------------------------- |
+| P+SEP training                                                               |       about 26.4 | 22,667 steps x 1.05 s x 4 GPUs: R-SEP's merlin step x 1.431, the highest scaling (S-own's gives 0.98 s, N-dist's 0.92 s) |
+| P-none training                                                              |       about 22.7 | 22,667 x 0.90 s x 4: R-SEP's x 1.231 (S-own's gives 0.84 s, SMA-65's estimate for P)                            |
+| R-JOINT training                                                             |       about 19.5 | 22,667 x 0.78 s x 4: R-SEP's measured 0.733 s x 1.058                                                            |
+| Smoke (five 4-step runs on 4 GPUs, three 20-item tier-A smokes)              |        about 3.5 | SMA-60's and SMA-65's smokes                                                                                    |
+| Tier A of the three arms (two on the two-pass path, one single-pass)         |          about 4 | about 1.5 GPU-h per two-pass tier A and 1 per single-pass one (SMA-65)                                          |
+| Milestones: COCO-1000 and ReCap-256 at four steps per arm                    |        about 1.8 | twelve milestone jobs                                                                                           |
+| Comparator rescoring (R-CE, N-none, X-none)                                  |        about 1.5 | three single-path scores jobs                                                                                   |
+| Single-path COCO-1000 of the two two-pass arms, and the inference-cost job   |        about 0.4 | SMA-64's cost job took 9 minutes on a slice                                                                     |
+| **Total**                                                                    |     **about 80** | plus 9 CAPEval judge passes (three per arm) on CPU and the API                                                  |
+
+The seed smoke and the first formal steps measure the real step times; a run more than 1.5x its estimate is reported on the PR.
+
+Peak memory should stay well under 80 GB: S-own peaked at 41.5 GiB and R-CE, a reader of the same width, at 36.3 GiB on merlin, and each reader adds 58.7M fp32 parameters with gradients and Adam state (about 0.9 GB).
+
+## Verification before approval
+
+Done on Tillicum in Slurm jobs only (CPU-only jobs and H200 MIG slices); the seed smoke is the first training run, as for SMA-59, SMA-60 and SMA-65.
+
+- **Default paths are bit-identical** (CPU jobs 430126, 430142 and 430148): one script ran N-dist (N-none's code path), R-CE, R-SEP, S, S with a zero KL weight, S-own, P and P+R on the test suite's tiny models with fixed seeds, once on this PR's base (a238283e, main with SMA-65 merged) and once on this branch, and compared 637 tensors (training losses and logged components, every parameter's gradient, single and two-pass logits and greedy generations): all equal ([setup/bitident.py](setup/bitident.py), [setup/bitident_compare.py](setup/bitident_compare.py), [setup/bitident-430148.txt](setup/bitident-430148.txt)).
+- **The reused statistics are unchanged**: `eval_stats.py summarize` of SMA-60's R-SEP record and `compare` of SMA-60's R-CE against R-SEP and of E1.1's N-none against X-none give byte-identical JSON on the base and on this branch ([setup/bitident_stats.py](setup/bitident_stats.py)).
+- **`tests/test_thesis_controls.py`** builds each arm on the test suite's tiny models and checks:
+    - P+SEP needs the reader, and P+R's attentions do not carry the option;
+    - **P+SEP's step 0**: the second pass's caption rows are bitwise the same with other images, the image rows and text before the image are P's, and the loss with the first caption target ignored is bitwise independent of the image while the full loss is not; the caption rows equal the second pass run on the caption alone at its two-pass positions; and they compute R-SEP's text-blind caption rows (equal losses once the first caption target is ignored, with the image first and with text before it);
+    - at one layer, with the W_O moved, P+SEP's output equals a hand-computed text-over-text softmax through O plus an image-only softmax through W_O for text after the image, and P's plain read for the image rows and the text before them;
+    - at step 0 the image path gets gradient only through the first caption target, the writers from every caption row, and once the W_O moves every caption row trains the image path;
+    - exact reload of P+SEP (every tensor, both paths' logits at `atol=0`, generation) and cached two-pass decoding equal to the teacher-forced logits, the decode steps reading the image only through the reader;
+    - **R-JOINT's step 0**: a fresh W_O is zero, the text rows equal a hand-computed joint softmax's text part through O, the image rows N-dist's, and on the whole model the text rows are neither N-dist's nor text-blind N-dist's;
+    - **R-JOINT against R-SEP**: at one layer, with the same W_O, R-JOINT's output is O(alpha_T t) + W_O(alpha_I i) and R-SEP's is O(t) + W_O(i), from hand-computed softmaxes, with alpha_T t and alpha_I i equal to the joint softmax's parts; image rows equal;
+    - R-JOINT with the text O as its writer reproduces N-dist; its writers get gradient at step 0 and train at the LM's 2e-5; every incompatible reader option is refused; the option is part of the reload-structure check;
+    - P on N-none's init: the visual Q/K/V/O equal the text ones, the loss is the two-pass CE alone, and every caption target trains the visual weights and the stem from step 0;
+    - the three arm configs pass load-time validation, and the invalid combinations are rejected.
+- **`tests/test_campaign.py`**: P+SEP's composed config differs from P+R's by `self_distill.second_pass_separate_sources` alone, R-JOINT's from R-SEP's by `source_routed_attention.conditional_joint_mass` alone, and P-none's from N-none's by exactly the five keys P's differs from N-dist's by, while P-none's differs from P's exactly as N-none's from N-dist's.
+- **`tests/test_source_routed_attention.py`**: R-JOINT's state round-trips and its cached decoding equals the full forward.
+- **`tests/test_reader_capture_modes.py`**: geometry's attention capture (tier A runs it on single-pass checkpoints) runs and closes on R-JOINT, reports the joint softmax's image mass, and at the start gives a zero visual message; without this the capture would have read R-JOINT as R-SEP and stopped its tier-A job on the closure check.
+- **`tests/test_eval_stats.py`**: `contrast` with weights (−1, +1) reproduces `compare`'s point values and intervals exactly on every measurement; `interaction` equals the difference of the two rows' paired differences, and is exactly zero with no interval for the same pair in both rows (CAPEval keeps its judge-pass resampling); the period-free ImageNet-100 field is paired only where both directories hold it.
+- **`tests/test_experiments_linear.py`**: `experiments.py new` now quotes a title that plain YAML would misread; this spec's title broke the first `new`, before any Linear issue was created.
+- **MIG slice job 430143** (1g.18gb): the CUDA tests of `test_thesis_controls` (P+SEP under the default levers matches stock attention; a fresh P+SEP's caption rows read no image under the levers, bitwise; R-JOINT's two SDPAs on CUDA match its CPU forward in fp32 and under bf16 autocast) and SMA-65's two CUDA tests, 5 passed; then the step-time benchmark (Cost). The first MIG job (430127) found a test-fixture bug, since fixed, and measured the first R-JOINT implementation.
+- **Readout smoke** (CPU job 430148): synthetic tier-A directories for all eleven arm-paths through [compare.sh](compare.sh) and [readout.py](readout.py), every comparison, interaction and outcome.
+- **Full suite and lint** (CPU job 430148, then 430172 after one type annotation in a test helper): the full suite gave 1851 passed, 16 skipped (the CUDA-only tests, which the MIG job runs); `devtools/lint.py` passed (codespell, ruff, basedpyright 0 errors); `experiments.py check` passes.
+
+## Run
+
+Environment: cluster profile `merlin` ([docs/clusters/merlin.md](../../docs/clusters/merlin.md)), the verified runtime bundle built from `uv.lock` (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node per run; launch from a checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md)).
+The inputs are the comparators' (the 0.6B Stage-1 checkpoint, encoder-recap-clean-v1, COCO-1000, ReCap-256, CAPEval and the likelihood-suite sets), already on merlin, plus the final checkpoints of SMA-60's R-CE and E1.1's N-none and X-none, which the runner holds; nothing is downloaded inside a GPU job.
+Merlin has no `sbatch`: submit each command through the native scheduler with the same arguments, as for SMA-58 to SMA-65, and record the native ids in `jobs:`.
+
+### Smoke (before any formal run)
+
+```bash
+ARMS="n-twopass-rsep n-reader-joint n-none-twopass"
+SMOKE=$VLM_RUNS_ROOT/2026-11-07-thesis-controls-smoke; export VLM_EXPERIMENT=2026-11-07-thesis-controls-smoke
+# The two anchor smokes at this commit, then the three arms.
+for ARM in n-twopass n-reader-sep $ARMS; do
+  VLM_ARM=$ARM-smoke uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --mode smoke --root $SMOKE
+done
+# pass, anchor smokes: exit 0 and step 1 meets its anchor (Design, "Reusing the comparators").
+# pass, per arm: exit 0; finite losses over the 4 steps; peak memory under 80 GB; n-twopass-rsep and n-none-twopass log
+#   loss equal to caption_two_pass_ce and no caption_single_ce or caption_self_distill_kl; the "Training throughput levers
+#   applied" line applies flex_attention for the two two-pass arms and skips it for n-reader-joint ("source-routed attention
+#   readers keep SDPA"); the parameter overview counts model.self_distill_teacher as trainable (60.9M for n-twopass-rsep,
+#   2.2M for n-none-twopass) and the conditional_image_o_proj writers as trainable for n-reader-joint; record each arm's
+#   step-1 loss for its formal run's anchor.
+# Tier A on 20 items per smoke checkpoint: the reload, every harness and cached decoding through each reader.
+for ARM in n-twopass-rsep n-none-twopass; do
+  SELF_DISTILL_PATH=two_pass LIMIT=20 PASSES=1 devtools/eval_tier_a.sh \
+    $SMOKE/$ARM/0.6b/s42/cosine-smoke/checkpoint-4 $SMOKE/eval/$ARM --name 2026-11-07-thesis-controls-smoke-$ARM
+done
+LIMIT=20 PASSES=1 devtools/eval_tier_a.sh $SMOKE/n-reader-joint/0.6b/s42/cosine-smoke/checkpoint-4 \
+  $SMOKE/eval/n-reader-joint --name 2026-11-07-thesis-controls-smoke-n-reader-joint
+# pass: every job exits 0 with finite scores and 20 non-empty captions per arm.
+```
+
+If any smoke fails, record it in the Log and on the PR and launch no formal run until firstmate answers.
+
+### Formal runs
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-11-07-thesis-controls; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-11-07-thesis-controls
+for ARM in n-twopass-rsep n-reader-joint n-none-twopass; do
+  RUN=$ARM-s42; OUT=$ROOT/$ARM/0.6b/s42/cosine
+  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --no-eval --sbatch=--parsable)
+  # The two-pass arms are evaluated on their two-pass path, R-JOINT on its single pass.
+  if [[ $ARM == n-reader-joint ]]; then PATHS=(); SUFFIX=; else PATHS=(SELF_DISTILL_PATH=two_pass); SUFFIX=-twopass; fi
+  env "${PATHS[@]}" devtools/eval_tier_a.sh $OUT/checkpoint-22667 $ROOT/eval/$RUN$SUFFIX \
+    --name 2026-11-07-thesis-controls-$RUN$SUFFIX --after $TRAIN
+  for STEP in 1000 2500 5000 10000; do
+    env "${PATHS[@]}" devtools/eval_tier_a.sh $OUT/checkpoint-$STEP $ROOT/eval/$RUN$SUFFIX-$STEP --milestone --after $TRAIN
+  done
+  if [[ -n $SUFFIX ]]; then
+    # The single pass of a two-pass model, a diagnostic: COCO-1000 only.
+    CHECKPOINT=$OUT/checkpoint-22667 EVAL_DIR=$VLM_COCO1000 OUTPUT=$ROOT/eval/$RUN-single/coco1000.json \
+      devtools/submit.sh eval --dependency=afterok:$TRAIN devtools/paper_heldout_eval.slurm
+  fi
+done
+# Guards on each formal run, SMA-60's post-warmup rule: non-finite values and the step-1 anchors stop the arm from
+#   step 1; the maximum grad_norm over steps 681-880 against 10 times its median over 700-880, checked at step 880.
+```
+
+### Comparators rescored at the approved commit (no training; may run while the arms train)
+
+```bash
+RUNS=$VLM_RUNS_ROOT  # the runner's run root, which holds the comparators' original run directories
+RCE=$RUNS/2026-11-03-reader-variants/n-reader/0.6b/s42/cosine/checkpoint-22667
+NNONE=$RUNS/2026-10-14-p1a-e11-factorial-0p6b/n-none/0.6b/s42/cosine/checkpoint-22667
+XNONE=$RUNS/2026-10-14-p1a-e11-factorial-0p6b/x-none/0.6b/s42/cosine/checkpoint-22667
+for ARM in n-reader-s42:$RCE n-none-s42:$NNONE x-none-s42:$XNONE; do
+  devtools/submit.sh eval devtools/eval_tier_a.slurm ${ARM#*:} $ROOT/eval/${ARM%%:*} scores
+done
+cp -r experiments/2026-11-03-reader-variants/results/n-reader-s42/judge $ROOT/eval/n-reader-s42/
+cp -r experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s42/judge $ROOT/eval/n-none-s42/
+cp -r experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42/judge $ROOT/eval/x-none-s42/
+```
+
+The rescored caption-token COCO-1000 rows must equal the committed files (`results/<arm>/coco1000.json.gz` of SMA-60 and E1.1) to 1e-4 nats per image, and the rescored ReCap-256 NLL must land within 0.001 of the committed `tier_a.json`; a miss is reported, and the within-merlin rescored values are the ones compared.
+
+### After the final checkpoints (one GPU job, then CPU)
+
+```bash
+# Inference cost per image: the new arm-paths beside their comparators in one job on one H100.
+E65=$VLM_RUNS_ROOT/2026-11-07-twopass-reader  # SMA-65's output root
+PSEP=$ROOT/n-twopass-rsep/0.6b/s42/cosine/checkpoint-22667
+RJOINT=$ROOT/n-reader-joint/0.6b/s42/cosine/checkpoint-22667
+PNONE=$ROOT/n-none-twopass/0.6b/s42/cosine/checkpoint-22667
+XDIST=$RUNS/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-22667
+RSEP=$RUNS/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-22667
+PR=$E65/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667
+devtools/submit.sh eval --wrap "cd $REPO && python -u devtools/inference_cost.py --images 100 \
+  --output $ROOT/cost/inference-cost.json --arm x-dist=$XDIST --arm p+r-two-pass=$PR@two_pass \
+  --arm p+sep-two-pass=$PSEP@two_pass --arm p-none-two-pass=$PNONE@two_pass --arm r-sep=$RSEP --arm r-joint=$RJOINT"
+# Every paired comparison and interaction of the Design and the pre-registered readout (CPU), then collect.
+experiments/2026-11-07-thesis-controls/compare.sh $ROOT/eval $E65/eval $ROOT/comparisons
+for ARM in n-twopass-rsep-s42-twopass n-reader-joint-s42 n-none-twopass-s42-twopass n-reader-s42 n-none-s42 x-none-s42; do
+  uv run --no-sync python devtools/experiments.py collect 2026-11-07-thesis-controls $ARM $ROOT/eval/$ARM
+done
+for PART in comparisons cost; do
+  uv run --no-sync python devtools/experiments.py collect 2026-11-07-thesis-controls $PART $ROOT/$PART
+done
+```
+
+[compare.sh](compare.sh) runs `eval_stats.py compare` for each contrast and `eval_stats.py interaction` for each interaction, and [readout.py](readout.py) applies the decision rules below to them.
+
+## Expected outputs
+
+- Three training runs under `$ROOT/<arm>/0.6b/s42/cosine/`, checkpoints at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state.
+- Tier A per arm under `$ROOT/eval/<arm>-s42[-twopass]/` (COCO-1000 with caption-token and content-token NLL and their gaps, ReCap-256, CAPEval captions and three judge passes, POPE, SugarCrepe and ImageNet-100 by caption likelihood, `tier_a.json`; the two-pass arms on their two-pass path), the milestones' COCO-1000 and ReCap-256, and the two-pass arms' single-pass COCO-1000.
+- R-CE's, N-none's and X-none's rescored scores at the approved commit; the paired comparisons, the interactions and `readout.md`; the inference-cost report; all collected into `results/`.
+- Trainer logs with `loss`, `caption_two_pass_ce` (two-pass arms), `grad_norm`, `step_time_s` and `peak_memory_allocated_gib`.
+
+## Evaluation plan
+
+### Readouts
+
+Fixed before launch.
+
+| Readout                                                                                                                         | How                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| **Primary:** the benchmark set B on every primary contrast and interaction of the Design                                        | `eval_stats.py compare` and `interaction`, verdicts by the rules below |
+| COCO-1000 caption-token NLL, both shuffled gaps, ReCap-256 NLL and its shuffled gap, the other POPE references, the committed ImageNet-100 top-1 | the same comparisons, secondary                    |
+| The secondary and reported contrasts of the Design                                                                              | the same comparisons                                         |
+| Per image: parameters used, prefill FLOPs, median prefill, decode-step and scoring time                                         | `inference_cost.py`, every arm-path in one job               |
+| Learning curves: COCO-1000 and ReCap-256 at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection)                             | tier-A milestone subset                                      |
+| The single pass of the two-pass arms (diagnostic): single-path COCO-1000 against P's and S-own's                                | `paper_heldout_score.py`                                     |
+| Step time, peak memory, training GPU-h                                                                                          | trainer log                                                  |
+| Captions at the 2,048-token cap and looping captions                                                                            | `capeval-caption-stats.json`                                 |
+
+The benchmarks and intervals are SMA-64's and SMA-65's: COCO-1000 caption-token and content-token NLL and the shuffled gap (paired image bootstrap, 10,000 draws, seed 20261014, identical 1,000 keys); ReCap-256 NLL and shuffled gap (paired image bootstrap); CAPEval C and P (two-level paired bootstrap over images and three judge passes); POPE AUROC, gray-referenced, image-only and text-referenced (paired image-cluster bootstrap, 2,000 draws); SugarCrepe pooled accuracy over 7,511 pairs; ImageNet-100 zero-shot top-1 over 1,000 images.
+The interactions use the same resampling with all four arms on the same images (CAPEval: each arm its own judge pass per sampled image).
+
+**The period-free ImageNet-100 top-1** (the summed class-name log-probability without the sentence-ending period, `svlm-twopass-imagenet`) is the primary ImageNet form, because the committed metric's period term reverses R-SEP against X-dist (+0.025 committed, −0.024 period-free).
+Main's scorer does not write it yet: `eval_stats.py compare` and `interaction` pair it (as `imagenet100_zeroshot_no_period`) whenever every directory's per-item rows carry a `correct_no_period` field, and the readout uses it in B when present.
+Without it, the committed top-1 stands in, the readout says so, and the period-free form is added by rescoring once the scorer lands; the committed form is reported either way.
+
+### Decision rules
+
+Fixed before launch, SMA-64's and SMA-65's verdicts, with the margins of SMA-65 (`readout.py`).
+For each benchmark and contrast, the paired difference d with its 95% CI, signed so that positive favours the first-named arm, is:
+
+- **better** or **worse**: the CI excludes zero and |d| is at least the margin;
+- **matches**: neither, and the CI's unfavourable end stays within the margin;
+- **unresolved**: neither, and the CI reaches past the margin on the unfavourable side (reported as such, never as a match).
+
+For each interaction, signed so that positive means the first-named factor's effect is larger in the second row (better there):
+
+- **super-additive** or **sub-additive**: the CI excludes zero and |interaction| is at least the margin;
+- **additive**: the whole CI lies within plus or minus the margin;
+- **unresolved**: neither.
+
+| Benchmark                                       | Margin     | Why                                                                                                            |
+| ----------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
+| COCO-1000 content-token NLL, caption-token NLL, shuffled gaps | 0.012 nats | twice the E1.1 0.6B within-arm seed spread of caption-token NLL (0.0059, owner-confirmed in SMA-23); no content-token spread is measured yet |
+| ReCap-256 NLL, shuffled gap                     | 0.003 nats | twice E1.1's largest N-dist or X-dist seed spread of ReCap-256 NLL (0.0014)                                    |
+| CAPEval C, P                                    | 2.0 pp     | E1.1's seed spread reached 1.0 pp (C), and the same seed rerun in SMA-58 moved N-dist and X-dist by 1.5-2.3 pp |
+| POPE AUROC (each reference)                     | 0.01       | about the half-width of one arm's 95% CI                                                                       |
+| SugarCrepe pooled accuracy                      | 0.01       | about the half-width of one arm's 95% CI over 7,511 pairs                                                      |
+| ImageNet-100 top-1 (period-free and committed)  | 0.02       | about the half-width of one arm's 95% CI over 1,000 images                                                     |
+
+The **benchmark set** B is COCO-1000 content-token NLL, ImageNet-100 period-free top-1, CAPEval C, CAPEval P, SugarCrepe pooled accuracy and POPE AUROC image-only; the other measurements are secondary and reported beside them.
+
+**1. The 2x2: do serial composition and the separate softmax add?**
+
+| Outcome                                                                                  | What it means and what follows                                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P+SEP − P is better on at least one benchmark of B and worse on none                     | the separate softmax adds to serial composition; P+SEP is the native model the thesis describes, carried into the two-pass line with its parameter and per-token cost stated               |
+| The interaction is additive on every benchmark of B where R-SEP − N-dist is better        | the two properties are independent levers: the paper states the decomposition as a sum                                                                                                     |
+| The interaction is sub-additive on a benchmark where R-SEP − N-dist is better             | the second pass already supplies part of what the separate softmax supplies there; the paper states the overlap and attributes that benchmark's gain to the two properties jointly          |
+| The interaction is super-additive on a benchmark of B                                    | the separate softmax does more in two passes than in one (the re-encoded rows are worth reading undiluted); the paper reports it as a composition effect                                    |
+| P+SEP − P is better on none of B (matches or unresolved throughout)                       | in two passes the text-format mixed read already serves; the thesis's second property is a single-pass property, and the two-pass line goes on without the reader                         |
+| P+SEP − P is worse on any benchmark of B                                                 | removing the mixed read hurts in two passes; the two properties do not compose in this form, and the next experiment is the split arm in the second pass                                    |
+| P+SEP − X-dist matches or is better on every benchmark of B                              | the native model with both properties is a tower-quality VLM without separate encoder parameters (7.4% more parameters for the reader); next, its 1.7B repeat and the paper's cost comparison |
+
+P+SEP − P+R is reported with its verdict: whether removing the mixed read matters in two passes as it did in one (R-SEP − R-CE −0.047 [−0.061, −0.034] nats caption-token).
+
+**2. Normalization against the output map.**
+
+| Outcome                                                                                              | What it means and what follows                                                                                                                                         |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R-SEP − R-JOINT is better on at least one benchmark of B and worse on none, and R-JOINT − N-dist is not | R-SEP's gain is the normalization, removing the competition, as the thesis states; the split arm (which side of the competition) is the follow-up                     |
+| R-JOINT − N-dist is better on at least one benchmark of B and worse on none, and R-SEP − R-JOINT is not | R-SEP's gain is the image read's own output map; the thesis's second property is restated as "a separate output map for the image read", and R-CE's null is the puzzle |
+| Both are better on some benchmark of B and worse on none                                             | both carry part of it; the paper reports the split per benchmark                                                                                                        |
+| R-JOINT − N-dist is worse on a benchmark of B                                                        | a fresh output map under the joint mass costs (text loses the image's values at the start); the normalization is what makes the new map usable                          |
+| Neither counts on B                                                                                  | R-SEP's benchmark gains are not resolved into either part at this seed count; the paper reports both contrasts without attribution                                       |
+
+**3. The visual prior.**
+
+| Outcome                                                                                  | What it means and what follows                                                                                                                                           |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| P − N-dist is better on at least one benchmark of B and P-none − N-none is better on none | serial composition needs an encoding worth finishing, as X-none − N-none says for the tower; the paper scopes the first property to a pretrained visual prior            |
+| P-none − N-none is better on at least one benchmark of B and worse on none               | the second pass helps without a prior too: serial composition is a reading advantage of its own                                                                           |
+| The prior interaction (P − N-dist) − (P-none − N-none) is super-additive on content-token NLL | the second pass's gain grows with the prior; reported with the rule above                                                                                          |
+| P-none − X-none matches or is better on every benchmark of B                             | P-none is the native counterpart of X-none: without a prior the native two-pass model and the tower are the same                                                         |
+
+P − P-none against X-dist − X-none, and their interaction, are reported with verdicts: whether the native two-pass model uses the prior as the tower does.
+
+## Results
+
+Filled at the results stage.
+
+## Log
+
+- 2026-11-07: proposed by firstmate (svlm-thesis-arms) as SMA-66, from the literature check's training controls (`svlm-thesis-litcheck`, Section 5.2, items 2, 3 and 6), to run alongside SMA-65 on seed.
+    One seed per arm, runner `seed`; no GPU job beyond the Tillicum verification jobs before the issue is Approved.
+- 2026-11-07: design corrections before the PR.
+    P+SEP was first written to anchor its step 1 on R-SEP's 3.4697: on the image-first caption template the last image row predicts the first caption token from each model's own image path, so the two step-0 losses differ in that target, and the launch anchors on two smokes of approved arms instead; the tests pin the exact equality of the caption rows.
+    R-JOINT's first implementation (one SDPA on values widened to two head widths) measured 1.48x R-SEP's step on the slice and now runs two ordinary-width SDPAs over the joint mask.
+    Geometry's attention capture, which tier A runs on single-pass checkpoints, treated every separate-sources layer as R-SEP's text-only softmax and would have stopped R-JOINT's tier-A job on its closure check; it now reads R-JOINT's joint mass.
