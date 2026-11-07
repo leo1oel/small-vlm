@@ -7,7 +7,7 @@ owner: firstmate (svlm-thesis-arms)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: At 0.6B, does a native model with both of the tower's properties, two passes and a separate image softmax without the mixed read, gain from each additively, does R-SEP's gain come from its separate normalization rather than its new output map, and does the second pass need the visual prior?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/102
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-66
 # Becomes exp/sma-12-2026-11-07-thesis-controls when linked, so Linear's GitHub integration links the PR.
