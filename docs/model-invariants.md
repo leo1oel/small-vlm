@@ -212,6 +212,13 @@ Both passes train on caption CE; the KL teacher is the second pass detached, so 
 Inference and generation run the single pass; `model.config.self_distill_eval_path = "two_pass"` (an eval-time attribute, never saved) makes `forward` and `run_prepared_backbone` score the two-pass path instead (`paper_heldout_score.py --self-distill-path two_pass`).
 Pinned by `tests/test_route_selfdistill.py`.
 
+Two options serve a model meant to run its two-pass path at inference (SMA-65).
+`self_distill.single_pass_ce: false` (which requires `kl_weight: 0`) drops the single pass's caption CE before any vocabulary projection, so the loss is the two-pass CE alone and the single pass trains only through the image rows it hands to the second pass; the logged components then carry no `caption_single_ce` or KL.
+`self_distill.second_pass_image_reader` adds a per-layer W_O to `SelfDistillTeacher` (`reader_o`, zero at a fresh build) and wraps each attention forward: unarmed it is the class forward, and `plain_reader_pass(model, image_block_ids)` arms it, so the single pass never runs it.
+Armed, the forward recomputes the class forward's plain read with the same operations (the rotary resolved as a module global, so the fused-rotary lever applies) and adds, on text queries only, a softmax over the call's image keys alone with the same Q, K and V, through the layer's W_O; a zero W_O is exactly the plain two-pass path.
+Every second-pass call site passes the pass's image rows; text-only calls pass none, and cached decode steps read the prompt's image keys from a per-layer boolean record kept from the prefill, which `generate` clears.
+Pinned by `tests/test_twopass_reader.py`.
+
 ## Self-describing checkpoint fields
 
 Inference rebuilds prompts and masks from the saved `config.json`, so any field that records how the model was trained must be correct on both the fresh-build and reload paths of `load_model`.

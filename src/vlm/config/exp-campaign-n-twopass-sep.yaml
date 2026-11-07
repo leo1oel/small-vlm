@@ -1,0 +1,15 @@
+defaults:
+  - exp-campaign-n-twopass
+  - _self_
+
+# SMA-65 P+R: P with SMA-60 R-SEP's separate image softmax in the second pass. Each
+# layer's text queries also read the second pass's image rows alone (the re-encoded
+# rows on their own K/V there, the text projections), in a softmax over image keys
+# only, written through a per-layer W_O that starts at zero, on top of the plain
+# causal read. Step 0 is exactly P; the single pass never runs the reader.
+model:
+  self_distill:
+    second_pass_image_reader: true
+
+trainer:
+  run_name: campaign-n-twopass-sep

@@ -1186,10 +1186,21 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             )
         if self_distill.two_pass_ce_weight < 0 or self_distill.kl_weight < 0:
             self_distill_errors.append("weights must be non-negative")
+        if not self_distill.single_pass_ce:
+            # The KL trains only the single pass; aux exits read the single pass too.
+            if self_distill.kl_weight != 0:
+                self_distill_errors.append("single_pass_ce=false requires kl_weight=0")
+            if trainer_cfg.aux_exit_layers:
+                self_distill_errors.append("single_pass_ce=false cannot stack with aux exits")
         if self_distill_errors:
             raise ValueError("invalid self_distill config: " + "; ".join(self_distill_errors))
     elif self_distill.teacher_norms or self_distill.teacher_connector:
         raise ValueError("invalid self_distill config: teacher options require enabled=true")
+    elif self_distill.second_pass_image_reader or not self_distill.single_pass_ce:
+        raise ValueError(
+            "invalid self_distill config: second_pass_image_reader and single_pass_ce=false "
+            "require enabled=true"
+        )
     if reverse_native.enabled:
         reverse_errors = []
         # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.
@@ -2363,6 +2374,9 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         # The self-distillation teacher's own parameters: structural, serialized.
         config.self_distill_teacher_norms = bool(model_cfg.self_distill.teacher_norms)
         config.self_distill_teacher_connector = bool(model_cfg.self_distill.teacher_connector)
+        config.self_distill_second_pass_image_reader = bool(
+            model_cfg.self_distill.second_pass_image_reader
+        )
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
         config.global_lora = bool(model_cfg.global_lora.enabled)
@@ -2799,9 +2813,12 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
 
             init_image_depth_router(model.model)
         # Fresh-build only: the teacher norms start as the (transplanted) LM's gains
-        # and the connector as zero; reloads carry the trained values.
-        if getattr(config, "self_distill_teacher_norms", False) or getattr(
-            config, "self_distill_teacher_connector", False
+        # and the connector and the second-pass reader's W_O as zero; reloads carry
+        # the trained values.
+        if (
+            getattr(config, "self_distill_teacher_norms", False)
+            or getattr(config, "self_distill_teacher_connector", False)
+            or getattr(config, "self_distill_second_pass_image_reader", False)
         ):
             from .models.modeling_vlm import init_self_distill_teacher
 
@@ -3123,7 +3140,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         )
     model.config.image_depth_router_penalty_layer_weights = layer_weights
     model.config.image_depth_router_blind_alarm_logs = int(image_router.blind_alarm_logs)
-    for option in ("teacher_norms", "teacher_connector"):
+    for option in ("teacher_norms", "teacher_connector", "second_pass_image_reader"):
         if bool(getattr(model.config, f"self_distill_{option}", False)) != bool(
             getattr(self_distill, option)
         ):
@@ -3133,6 +3150,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     model.config.self_distill = bool(self_distill.enabled)
     model.config.self_distill_two_pass_ce_weight = float(self_distill.two_pass_ce_weight)
     model.config.self_distill_kl_weight = float(self_distill.kl_weight)
+    model.config.self_distill_single_pass_ce = bool(self_distill.single_pass_ce)
     log.info(model.config)
 
     total_params = sum(p.numel() for p in model.parameters())

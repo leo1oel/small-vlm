@@ -459,3 +459,26 @@ def test_sma60_readers_differ_from_n_dist_by_the_reader_alone(arm, size):
     changed = {key: value for key, value in reader.items() if value != base[key]}
     assert changed == {f"model.{key}": value for key, value in SMA60_READERS[arm].items()}
     assert not reader["model.vision_distill_transplant.continue_distillation"]
+
+
+# SMA-65's two arms and the only Hydra keys each changes from the arm it is compared with.
+SMA65_ARMS = {
+    "n-twopass": (
+        "n-selfdistill-own",
+        {"self_distill.single_pass_ce": False, "self_distill.kl_weight": 0.0},
+    ),
+    "n-twopass-sep": ("n-twopass", {"self_distill.second_pass_image_reader": True}),
+}
+
+
+@pytest.mark.parametrize("arm", SMA65_ARMS)
+def test_sma65_arms_differ_by_the_objective_and_the_reader_alone(arm):
+    # P is S-own's recipe (data order, slice, init, teacher norms and connector) with the
+    # objective changed to the two-pass CE alone; P+R is P with the second-pass reader.
+    assert campaign.ARMS[arm].experiment == "SMA-65"
+    reference, keys = SMA65_ARMS[arm]
+    base, recipe = _recipe(reference, "0.6b"), _recipe(arm, "0.6b")
+    assert set(recipe) == set(base)
+    changed = {key: value for key, value in recipe.items() if value != base[key]}
+    assert changed == {f"model.{key}": value for key, value in keys.items()}
+    assert recipe["model.self_distill.enabled"] and recipe["model.self_distill.teacher_norms"]
