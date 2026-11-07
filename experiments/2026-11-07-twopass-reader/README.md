@@ -23,8 +23,6 @@ output_root: $VLM_RUNS_ROOT/2026-11-07-twopass-reader
 gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one seed per arm), plus smoke (about 1.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 08a93c2483279571, arm: n-twopass, kind: smoke}
-  - {id: 6bce826764881a43, arm: n-twopass-sep, kind: smoke}
   - {id: 2aecfb6aedae763e, arm: n-dist-s42, kind: eval}
   - {id: 6d68103ddbed4555, arm: x-dist-s42, kind: eval}
   - {id: fcca6c0f224d301a, arm: n-reader-sep-s42, kind: eval}
@@ -36,10 +34,10 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
-  answer: No scientific result yet; no formal training has started.
-  meaning: The recovery changes only outer observation checks; the approved scientific code, settings and anchors are unchanged.
-  needs_decision:
-  progress: Two fresh four-step smokes and four prescribed comparator evaluations submitted on merlin. The first smoke attempts stopped at step 1 on a diagnosed observation-only check; full smoke and judge gates remain pending. Formal runs 0/2.
+  answer: No scientific result; both four-step training phases passed, but both complete smokes failed during scoring. Formal runs remain 0/2.
+  meaning: Training anchors passed but do not validate the two-pass evaluation path. The approved scientific code and settings are unchanged.
+  needs_decision: Firstmate decision on evaluation-only diagnosis/recovery from retained checkpoint-4 after both smoke scoring children exited 1; no underlying child exception is available in public receipts.
+  progress: Four prescribed comparator evaluations are submitted. Both recovery smokes passed training and checkpoint SHA checks but failed scoring; judges and formal runs have not started. Waiting for the smoke-failure decision.
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -466,3 +464,11 @@ Filled at the results stage.
 - 2026-11-07 (runner seed): the four prescribed retained-checkpoint comparator evaluations were submitted once at 18:15:23–24 UTC, one H100 each: `n-dist-s42` native `2aecfb6aedae763e`; `x-dist-s42` native `6d68103ddbed4555`; `n-reader-sep-s42` native `fcca6c0f224d301a`; `n-selfdistill-own-s42-twopass` native `55632b888406b5d7`. [Comparator package and submission evidence](setup/merlin-a02-comparator/README.md). These are evaluations only, with existing checkpoints at the approved commit, per-item likelihood and content-token COCO NLL. The three single-pass comparators reuse their committed judge passes; S-own's two-pass path requires three new CPU judge passes after caption generation. The outer unlimited-limit validator was corrected to the approved scorer's native `limit=0` before launch; no evaluation setting changed. The earlier a01 comparator package was never submitted and is superseded. The prepared CPU smoke-judge package is [CPU smoke-judge package](setup/merlin-a01-judge/README.md); no judge job has yet been submitted.
 
 - 2026-11-07 (runner seed): prepared and SHA-readback-verified the remaining operational packages before their dependencies complete: [joint smoke release gate](setup/merlin-gates-a02/), [three-pass final CPU judge](setup/merlin-a03-final-judge/README.md), [prescribed final/milestone/single-path evaluations](setup/merlin-a03-eval/README.md), [one-job five-path inference cost](setup/merlin-a03-cost/README.md), [five-checkpoint CPU return](setup/merlin-a03-return/README.md), and [seven paired contrasts and readout](setup/merlin-a03-compare/README.md). These deployments submitted no jobs. The return and comparison adapters passed seven and four CPU fixtures respectively, including strict cache/SHA reuse, missing-checkpoint and wrong-destination rejection, incomplete content-token metrics and mismatched paired keys. Formal configuration preparation now reads the existing a02 smoke manifests; the stale a01 filename was caught before executing the preparer. No scientific source or setting changed. Status remains approved/preparing until an actual formal job is submitted; current jobs are two smokes and four comparator evaluations.
+
+### 2026-11-07 19:05 UTC — four-step training passed; smoke scoring failed
+
+- P `08a93c2483279571` / trial 304337588 and P+R `6bce826764881a43` / trial 304337587 are terminal by worker completion at 19:00:57Z and 19:03:00Z. They are removed from native polling and from active `jobs:`; all outputs and checkpoint-4s remain preserved. No allocation-release claim is made.
+- Both completed four finite training steps at world size 4, with the approved objective, fp32 master weights, bf16 compute and default throughput. P step 1 loss 12.35725212097168, two-pass CE 12.357720375061035; P+R equals both exactly. P's relative anchor difference 3.789e-5 passes 1e-4. Peak memory 39.4521 / 44.2563 GiB. Both local checkpoint copies passed full SHA verification (3,112,164,085 / 3,347,048,539 bytes).
+- The subsequent unchanged two-pass `scores` child exited 1 on both arms (wrapper 2), without publishing a COCO result. Public receipts expose only the outer child-exit rule; the underlying exception is unknown. No private log was read. This does not establish a model, CUDA, data or storage cause.
+- Formal runs remain 0/2. The spec's smoke-failure hold applies until firstmate answers. Proposed recovery scope is evaluation-only diagnosis at these exact retained checkpoint-4s, unchanged head/settings/items/tolerances, adding public exception class/frame locations at production; no training replay or scientific patch. No recovery or judge job was submitted. The four already submitted comparator evaluations continue independently.
+- [Public training, checkpoint and failure evidence](setup/evidence/a02-smoke-score-failure/README.md); [structured summary](setup/evidence/a02-smoke-score-failure/summary.json). Scientific commit remains `16c9545e2cf2d8aaddb06c108df1efe47bf97608`.

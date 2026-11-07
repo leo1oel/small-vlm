@@ -1,0 +1,403 @@
+[
+  {
+    "at": "2026-11-07T19:04:42.666165+00:00",
+    "arm": "n-twopass",
+    "job_id": "08a93c2483279571",
+    "native": null,
+    "start": {
+      "at": "2026-11-07T18:18:14.457460+00:00",
+      "config_sha256": "80efff45bec6f7fc11c03301c35bbe35f742097bd606e8c5fa6bc3df8648b6c3",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "host": "n124-173-238",
+      "job_id": "08a93c2483279571",
+      "kind": "smoke"
+    },
+    "phase": {
+      "at": "2026-11-07T19:00:57.073473+00:00",
+      "phase": "tier-a-scores-n-twopass",
+      "event": "exit",
+      "exit_code": 1
+    },
+    "last_metric": {
+      "at": "2026-11-07T18:45:41.789693+00:00",
+      "loss": 11.90584659576416,
+      "grad_norm": 385.05029296875,
+      "learning_rate": 8.810572687224672e-08,
+      "step_time_s": 0.7816436470020562,
+      "peak_memory_allocated_gib": 39.15292024612427,
+      "total_flos": 625183895322624.0,
+      "samples_seen_session": 216.0,
+      "samples_seen": 216.0,
+      "caption_valid_tokens": 35844.0,
+      "caption_two_pass_ce": 11.903677940368652,
+      "tflops_per_gpu": 20.71282159734616,
+      "epoch": 4.541336379056265e-06,
+      "num_input_tokens_seen": 143043,
+      "train_runtime": 103.7581,
+      "train_tokens_per_second": 1378.62,
+      "step": 4
+    },
+    "completion": {
+      "at": "2026-11-07T19:00:57.613935+00:00",
+      "child_exit_code": 1,
+      "elapsed_seconds": 2590.3931183121167,
+      "error_class": "GateFailure",
+      "exit_code": 2,
+      "failed_arms": [],
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "passed_arms": [
+        "n-twopass"
+      ],
+      "phase": "tier-a-scores-n-twopass",
+      "status": "failed"
+    },
+    "error": {
+      "at": "2026-11-07T19:00:57.379610+00:00",
+      "error_class": "GateFailure",
+      "frames": [
+        {
+          "file": "worker.py",
+          "function": "<module>",
+          "line": 216
+        },
+        {
+          "file": "worker.py",
+          "function": "eval_smoke",
+          "line": 152
+        },
+        {
+          "file": "worker.py",
+          "function": "run",
+          "line": 90
+        }
+      ],
+      "phase": "tier-a-scores-n-twopass",
+      "rule": "child-exit",
+      "values": {
+        "exit_code": 1,
+        "phase": "tier-a-scores-n-twopass"
+      }
+    },
+    "evaluation": null,
+    "step1": {
+      "anchor": {
+        "caption_two_pass_ce": {
+          "actual": 12.357720375061035,
+          "reference": 12.357720375061035,
+          "relative_error": 0.0,
+          "tolerance": 0.0001
+        },
+        "loss": {
+          "actual": 12.35725212097168,
+          "reference": 12.357720375061035,
+          "relative_error": 3.789162362829043e-05,
+          "tolerance": 0.0001
+        }
+      },
+      "row": {
+        "caption_two_pass_ce": 12.357720375061035,
+        "caption_valid_tokens": 35142.0,
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 393.1749267578125,
+        "learning_rate": 0.0,
+        "loss": 12.35725212097168,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 33.91776371002197,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 152974403829760.0,
+        "train_runtime": 98.0586,
+        "train_tokens_per_second": 358.989
+      }
+    },
+    "files": {
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "0f3efd9dc9b424c99fca54325fcb0dfde8350c7989fbf596365cf1862baf0167"
+      },
+      "runtime.log": {
+        "bytes": 5936,
+        "sha256": "3ed94771990050b811a557eaa897fb49a196c6daa3bbb49b1b0bcd6771b6694a"
+      },
+      "models-eval-cache.log": {
+        "bytes": 3998,
+        "sha256": "28e55f0829f031c8a43e5712afcb9e3bb613a5dbde53f447431e8493222dede5"
+      },
+      "scores-cache.log": {
+        "bytes": 3093,
+        "sha256": "aba8c7466989cf2be562f149d5a43181849cca426309691c781495cd96d0ea24"
+      },
+      "start.json": {
+        "bytes": 265,
+        "sha256": "031c0867c510b12d994dc3bea8baca54311ca95d0ffb51e95bfb29d8dff7a87d"
+      },
+      "phases.jsonl": {
+        "bytes": 1753,
+        "sha256": "1526e8a91383fae35315f2ad4f89575fd23d3c31317727b54e0b0675b076a282"
+      },
+      "completion.json": {
+        "bytes": 337,
+        "sha256": "f938ef08538099b88f78b962ff419bc4ccc9f9ae59cd9b015fa26dae876b8607"
+      },
+      "error-public.json": {
+        "bytes": 497,
+        "sha256": "749b70e9e00e2966bb7b377364ef306c6dd3ee89ba12111832bd1ec3513a5bd6"
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "6448d5bb75cb0e23e69e2b7585ebfe663907c16c346364529ac56913f0d66fba"
+      },
+      "hardware.json": {
+        "bytes": 744,
+        "sha256": "eb0fcfc964a2d0a42e37a83eeeb06f36bc7e96964265d3c954c923ff0892d616"
+      },
+      "shared-input-verification.json": {
+        "bytes": 719,
+        "sha256": "eb624d478443cdc6de935d08177609f04ecb65d5fdf0b590fb75a8dd9c8a3093"
+      },
+      "public-protocol-fixture.json": {
+        "bytes": 125,
+        "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+      },
+      "config-load-validation.json": {
+        "bytes": 150,
+        "sha256": "3d4505206c50d6495452db1c80b36141add025df1a8bd4b201a1e7b6a85a54e0"
+      },
+      "checkpoint-inventory.json": {
+        "bytes": 359,
+        "sha256": "fc70efdd94de91f7d68322040653f2d8a29f9d58dac6aa20114036f21d770ae1"
+      },
+      "checkpoint-local.json": {
+        "bytes": 4747,
+        "sha256": "51d161f957e0a89b077ab2126dde2a4bd81f610217200f96ad0f47ebca36321b"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2100,
+        "sha256": "8fc4133ca42b0c03a048c56fb450dc1bcb53f750df466e72a21cceed3f62abf4"
+      },
+      "models-cache.json": {
+        "bytes": 544,
+        "sha256": "7eed7f3512b083befc07ea5425118acd3d99969ab3e87e618c252795e2778df9"
+      },
+      "scores-cache.json": {
+        "bytes": 545,
+        "sha256": "8de003193db2b17c448882fa21e7531993c78b7e08b0f7d2d3656c6031885ab5"
+      },
+      "train-n-twopass-startup.jsonl": {
+        "bytes": 455,
+        "sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f"
+      },
+      "train-n-twopass-step1.json": {
+        "bytes": 854,
+        "sha256": "b62253ca604dad63f882e8b61903e24d785520864143c4fbb4e6080db5622c47"
+      },
+      "train-n-twopass-observed-metrics.jsonl": {
+        "bytes": 2314,
+        "sha256": "a07d27194370c828ac7e71954375e2eebb4ae2d81931795aff628f96d6cccd3e"
+      },
+      "train-n-twopass-metrics.jsonl": {
+        "bytes": 2166,
+        "sha256": "fe4dbb12c8a761407b40c5c456cb000fd9fdc8f44b4424a9f9f825e7a224bc71"
+      },
+      "n-twopass-training-verification.json": {
+        "bytes": 6070,
+        "sha256": "be463403c9a61c7326703cc22c277cc035fc1c812134a6ffa3e9c4ddfa89382c"
+      }
+    }
+  },
+  {
+    "at": "2026-11-07T19:04:43.094505+00:00",
+    "arm": "n-twopass-sep",
+    "job_id": "6bce826764881a43",
+    "native": null,
+    "start": {
+      "at": "2026-11-07T18:19:31.425640+00:00",
+      "config_sha256": "f5f9f43f5c379d23679e7113649c2f3f2b0f396c515d17901f3b1b980c2d0e5c",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "host": "n124-254-074",
+      "job_id": "6bce826764881a43",
+      "kind": "smoke"
+    },
+    "phase": {
+      "at": "2026-11-07T19:03:00.467379+00:00",
+      "phase": "tier-a-scores-n-twopass-sep",
+      "event": "exit",
+      "exit_code": 1
+    },
+    "last_metric": {
+      "at": "2026-11-07T18:46:17.569145+00:00",
+      "loss": 11.921424865722656,
+      "grad_norm": 399.6351318359375,
+      "learning_rate": 8.810572687224672e-08,
+      "step_time_s": 0.948455992154777,
+      "peak_memory_allocated_gib": 43.77359342575073,
+      "total_flos": 684435217317888.0,
+      "samples_seen_session": 216.0,
+      "samples_seen": 216.0,
+      "caption_valid_tokens": 35844.0,
+      "caption_two_pass_ce": 11.91937255859375,
+      "tflops_per_gpu": 23.21245862613125,
+      "epoch": 4.541336379056265e-06,
+      "num_input_tokens_seen": 143043,
+      "train_runtime": 96.1917,
+      "train_tokens_per_second": 1487.062,
+      "step": 4
+    },
+    "completion": {
+      "at": "2026-11-07T19:03:00.641877+00:00",
+      "child_exit_code": 1,
+      "elapsed_seconds": 2637.0292404771317,
+      "error_class": "GateFailure",
+      "exit_code": 2,
+      "failed_arms": [],
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "passed_arms": [
+        "n-twopass-sep"
+      ],
+      "phase": "tier-a-scores-n-twopass-sep",
+      "status": "failed"
+    },
+    "error": {
+      "at": "2026-11-07T19:03:00.549985+00:00",
+      "error_class": "GateFailure",
+      "frames": [
+        {
+          "file": "worker.py",
+          "function": "<module>",
+          "line": 216
+        },
+        {
+          "file": "worker.py",
+          "function": "eval_smoke",
+          "line": 152
+        },
+        {
+          "file": "worker.py",
+          "function": "run",
+          "line": 90
+        }
+      ],
+      "phase": "tier-a-scores-n-twopass-sep",
+      "rule": "child-exit",
+      "values": {
+        "exit_code": 1,
+        "phase": "tier-a-scores-n-twopass-sep"
+      }
+    },
+    "evaluation": null,
+    "step1": {
+      "anchor": null,
+      "row": {
+        "caption_two_pass_ce": 12.357720375061035,
+        "caption_valid_tokens": 35142.0,
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 410.88958740234375,
+        "learning_rate": 0.0,
+        "loss": 12.35725212097168,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 38.16384935379028,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 167472435036160.0,
+        "train_runtime": 90.6239,
+        "train_tokens_per_second": 388.44
+      }
+    },
+    "files": {
+      "runtime.json": {
+        "bytes": 2306,
+        "sha256": "595c97fb0476a3e3802fa2cfaba51903d8b1f7856cd488ed710ac248bb183180"
+      },
+      "runtime.log": {
+        "bytes": 5629,
+        "sha256": "daa0f7fe49c4a04fe0737ff30d491884b2b449a523f27c74309a8dddd279874f"
+      },
+      "models-eval-cache.log": {
+        "bytes": 3998,
+        "sha256": "904eb3756b7ba5e5f45ccffcf7b0c1cf366e672299afb54706ee752a80a7fa05"
+      },
+      "scores-cache.log": {
+        "bytes": 3096,
+        "sha256": "60240bce3cbf1dd4d66e04a6d4be4aa2da76e1047b416e57a5fe3ae567eac07d"
+      },
+      "start.json": {
+        "bytes": 265,
+        "sha256": "67b4486882024f5bbfc016318f330276cfe20787bcfe408bcb43d069724f16df"
+      },
+      "phases.jsonl": {
+        "bytes": 1769,
+        "sha256": "2efd028eee972c53e308a6a32bb82458dcc069809070eed49dfc9a5e08984513"
+      },
+      "completion.json": {
+        "bytes": 345,
+        "sha256": "38ac38e72ef84b1bda9918e60389be0e18aa510da4d49bcd9f442552090dc2d3"
+      },
+      "error-public.json": {
+        "bytes": 505,
+        "sha256": "8c6c20a863dd0c2b8baedb566c459d8321666ad4e5580d016aebf788d8b5a2c6"
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "82c7cd1bb0ff6e7d39fd707024932986b6ad2b569c878fabb34f3cbf48b57581"
+      },
+      "hardware.json": {
+        "bytes": 744,
+        "sha256": "22b3e967c66b4bf71e0b938d175ae6dc664041bfe3987d45397b58202196bbff"
+      },
+      "shared-input-verification.json": {
+        "bytes": 720,
+        "sha256": "df772e511af841fb4e31b927abc962f465956185047796ac7bc9b855c5d70f27"
+      },
+      "public-protocol-fixture.json": {
+        "bytes": 125,
+        "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+      },
+      "config-load-validation.json": {
+        "bytes": 154,
+        "sha256": "f649fe459c781613795d714c7d5f62a430c38e35a019ecd973220b9fcb8e4708"
+      },
+      "checkpoint-inventory.json": {
+        "bytes": 363,
+        "sha256": "b4941dd6d7d90a84f78540bbbaa3ac540fa4b774661e65bd8225b36ef79e8778"
+      },
+      "checkpoint-local.json": {
+        "bytes": 4796,
+        "sha256": "c5e4c0daab8eea19aed7bd46ff0abb2fb7e439bf73d586360d8125f0f0408e7a"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2106,
+        "sha256": "df08677b461db25be16ca92f60cfc1384dcc1f5ae5e2a815a76451028aa3eb4e"
+      },
+      "models-cache.json": {
+        "bytes": 545,
+        "sha256": "048d679c375aa7bb137d6c3c794b8f6e67b72b9c430d63fc4287e2c5fbcab060"
+      },
+      "scores-cache.json": {
+        "bytes": 544,
+        "sha256": "94ae41d2a4107d38277e6dc167e4a047cde8d8e6997610565acb12e7f9af02f2"
+      },
+      "train-n-twopass-sep-startup.jsonl": {
+        "bytes": 457,
+        "sha256": "15fc2cf144676d2d94671b607d6217bec10c9165e040c1247e534df1e7ca40b6"
+      },
+      "train-n-twopass-sep-step1.json": {
+        "bytes": 520,
+        "sha256": "874dc68660d34460b6fe34635dcaed5c49800d40ac884520bf3badc620f78b97"
+      },
+      "train-n-twopass-sep-observed-metrics.jsonl": {
+        "bytes": 2313,
+        "sha256": "6aad9eb254bc99b1165f25cbbe0d3e878644fd959847fa2428e8b67c1b45ac19"
+      },
+      "train-n-twopass-sep-metrics.jsonl": {
+        "bytes": 2165,
+        "sha256": "3dc856af820d310f347bc7159dc73e7422c5f24c8d47802b0d29723ecc048b59"
+      },
+      "n-twopass-sep-training-verification.json": {
+        "bytes": 5772,
+        "sha256": "0bfcb344debbe4727cacb7daf1baf67e3979f9028e02d12977fc99f897483342"
+      }
+    }
+  }
+]

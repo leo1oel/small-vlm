@@ -1,0 +1,75 @@
+{
+  "at": "2026-11-07T19:06:28.046827+00:00",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "status": "smoke-evaluation-failed",
+  "formal_allowed": false,
+  "formal_jobs_submitted": 0,
+  "private_logs_read": false,
+  "native_after_terminal_polled": false,
+  "root_cause": "unknown from public receipts",
+  "first_step_anchor_relative_error": 3.789162362829043e-05,
+  "original_anchor_tolerance": 0.0001,
+  "arms": [
+    {
+      "arm": "n-twopass",
+      "native_job_id": "08a93c2483279571",
+      "completion": {
+        "at": "2026-11-07T19:00:57.613935+00:00",
+        "child_exit_code": 1,
+        "elapsed_seconds": 2590.3931183121167,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+        "passed_arms": [
+          "n-twopass"
+        ],
+        "phase": "tier-a-scores-n-twopass",
+        "status": "failed"
+      },
+      "training_status": "passed",
+      "training_steps": 4,
+      "step1": {
+        "loss": 12.35725212097168,
+        "caption_two_pass_ce": 12.357720375061035
+      },
+      "peak_memory_gib": 39.45206832885742,
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a02/n-twopass/0.6b/s42/cosine-smoke/checkpoint-4",
+      "checkpoint_bytes": 3112164085,
+      "checkpoint_full_sha_verified": true,
+      "score_child_exit": 1,
+      "coco_file_published": false
+    },
+    {
+      "arm": "n-twopass-sep",
+      "native_job_id": "6bce826764881a43",
+      "completion": {
+        "at": "2026-11-07T19:03:00.641877+00:00",
+        "child_exit_code": 1,
+        "elapsed_seconds": 2637.0292404771317,
+        "error_class": "GateFailure",
+        "exit_code": 2,
+        "failed_arms": [],
+        "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+        "passed_arms": [
+          "n-twopass-sep"
+        ],
+        "phase": "tier-a-scores-n-twopass-sep",
+        "status": "failed"
+      },
+      "training_status": "passed",
+      "training_steps": 4,
+      "step1": {
+        "loss": 12.35725212097168,
+        "caption_two_pass_ce": 12.357720375061035
+      },
+      "peak_memory_gib": 44.25625705718994,
+      "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a02/n-twopass-sep/0.6b/s42/cosine-smoke/checkpoint-4",
+      "checkpoint_bytes": 3347048539,
+      "checkpoint_full_sha_verified": true,
+      "score_child_exit": 1,
+      "coco_file_published": false
+    }
+  ],
+  "next_decision": "Firstmate decision on evaluation-only diagnosis/recovery at the retained checkpoint-4; no training replay, changed tolerance or scientific-code change."
+}

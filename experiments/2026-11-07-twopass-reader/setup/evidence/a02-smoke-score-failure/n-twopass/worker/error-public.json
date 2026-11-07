@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-07T19:00:57.379610+00:00",
+  "error_class": "GateFailure",
+  "frames": [
+    {
+      "file": "worker.py",
+      "function": "<module>",
+      "line": 216
+    },
+    {
+      "file": "worker.py",
+      "function": "eval_smoke",
+      "line": 152
+    },
+    {
+      "file": "worker.py",
+      "function": "run",
+      "line": 90
+    }
+  ],
+  "phase": "tier-a-scores-n-twopass",
+  "rule": "child-exit",
+  "values": {
+    "exit_code": 1,
+    "phase": "tier-a-scores-n-twopass"
+  }
+}

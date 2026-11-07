@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-07T19:03:00.641877+00:00",
+  "child_exit_code": 1,
+  "elapsed_seconds": 2637.0292404771317,
+  "error_class": "GateFailure",
+  "exit_code": 2,
+  "failed_arms": [],
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "passed_arms": [
+    "n-twopass-sep"
+  ],
+  "phase": "tier-a-scores-n-twopass-sep",
+  "status": "failed"
+}

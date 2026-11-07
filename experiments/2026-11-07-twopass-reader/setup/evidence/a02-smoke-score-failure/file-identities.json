@@ -1,0 +1,272 @@
+[
+  {
+    "path": "n-twopass/worker/start.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/start.json",
+    "bytes": 265,
+    "sha256": "031c0867c510b12d994dc3bea8baca54311ca95d0ffb51e95bfb29d8dff7a87d"
+  },
+  {
+    "path": "n-twopass/worker/phases.jsonl",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/phases.jsonl",
+    "bytes": 1753,
+    "sha256": "1526e8a91383fae35315f2ad4f89575fd23d3c31317727b54e0b0675b076a282"
+  },
+  {
+    "path": "n-twopass/worker/completion.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/completion.json",
+    "bytes": 337,
+    "sha256": "f938ef08538099b88f78b962ff419bc4ccc9f9ae59cd9b015fa26dae876b8607"
+  },
+  {
+    "path": "n-twopass/worker/error-public.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/error-public.json",
+    "bytes": 497,
+    "sha256": "749b70e9e00e2966bb7b377364ef306c6dd3ee89ba12111832bd1ec3513a5bd6"
+  },
+  {
+    "path": "n-twopass/worker/hardware.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/hardware.json",
+    "bytes": 744,
+    "sha256": "eb0fcfc964a2d0a42e37a83eeeb06f36bc7e96964265d3c954c923ff0892d616"
+  },
+  {
+    "path": "n-twopass/worker/worker-preflight.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/worker-preflight.json",
+    "bytes": 4083,
+    "sha256": "6448d5bb75cb0e23e69e2b7585ebfe663907c16c346364529ac56913f0d66fba"
+  },
+  {
+    "path": "n-twopass/worker/public-protocol-fixture.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/public-protocol-fixture.json",
+    "bytes": 125,
+    "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+  },
+  {
+    "path": "n-twopass/worker/config-load-validation.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/config-load-validation.json",
+    "bytes": 150,
+    "sha256": "3d4505206c50d6495452db1c80b36141add025df1a8bd4b201a1e7b6a85a54e0"
+  },
+  {
+    "path": "n-twopass/worker/checkpoint-inventory.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/checkpoint-inventory.json",
+    "bytes": 359,
+    "sha256": "fc70efdd94de91f7d68322040653f2d8a29f9d58dac6aa20114036f21d770ae1"
+  },
+  {
+    "path": "n-twopass/worker/checkpoint-local.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/checkpoint-local.json",
+    "bytes": 4747,
+    "sha256": "51d161f957e0a89b077ab2126dde2a4bd81f610217200f96ad0f47ebca36321b"
+  },
+  {
+    "path": "n-twopass/worker/checkpoint-progress.jsonl",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/checkpoint-progress.jsonl",
+    "bytes": 2100,
+    "sha256": "8fc4133ca42b0c03a048c56fb450dc1bcb53f750df466e72a21cceed3f62abf4"
+  },
+  {
+    "path": "n-twopass/worker/n-twopass-training-verification.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/n-twopass-training-verification.json",
+    "bytes": 6070,
+    "sha256": "be463403c9a61c7326703cc22c277cc035fc1c812134a6ffa3e9c4ddfa89382c"
+  },
+  {
+    "path": "n-twopass/worker/train-n-twopass-step1.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/train-n-twopass-step1.json",
+    "bytes": 854,
+    "sha256": "b62253ca604dad63f882e8b61903e24d785520864143c4fbb4e6080db5622c47"
+  },
+  {
+    "path": "n-twopass/worker/train-n-twopass-metrics.jsonl",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/train-n-twopass-metrics.jsonl",
+    "bytes": 2166,
+    "sha256": "fe4dbb12c8a761407b40c5c456cb000fd9fdc8f44b4424a9f9f825e7a224bc71"
+  },
+  {
+    "path": "n-twopass/worker/train-n-twopass-startup.jsonl",
+    "source": "recovery-observations/20261107T190433Z/n-twopass/train-n-twopass-startup.jsonl",
+    "bytes": 455,
+    "sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f"
+  },
+  {
+    "path": "n-twopass/worker/checkpoint-input.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass/worker/checkpoint-input.json",
+    "bytes": 2087,
+    "sha256": "1c5ad3b55c9d19006e29f9cee739ad6a2d4d36caaad9d8d3a3506cfc9ab2c067"
+  },
+  {
+    "path": "n-twopass/checkpoint/config.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass/checkpoint/config.json",
+    "bytes": 17537,
+    "sha256": "11c631e25e447f8c6b8c0552931252a2830881341aa8c7fdb34c9f93db04ba67"
+  },
+  {
+    "path": "n-twopass/checkpoint/checkpoint_complete.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass/checkpoint/checkpoint_complete.json",
+    "bytes": 35,
+    "sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93"
+  },
+  {
+    "path": "n-twopass/checkpoint/generation_config.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass/checkpoint/generation_config.json",
+    "bytes": 214,
+    "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+  },
+  {
+    "path": "n-twopass/checkpoint/processor_config.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass/checkpoint/processor_config.json",
+    "bytes": 437,
+    "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+  },
+  {
+    "path": "n-twopass/evaluation/checkpoint-sha256.txt",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass/eval/checkpoint-sha256.txt",
+    "bytes": 887,
+    "sha256": "b674ad6a674a208956de25c58fb367c0e4d059f65dd8bc2ffd03ab105b0a9432"
+  },
+  {
+    "path": "n-twopass-sep/worker/start.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/start.json",
+    "bytes": 265,
+    "sha256": "67b4486882024f5bbfc016318f330276cfe20787bcfe408bcb43d069724f16df"
+  },
+  {
+    "path": "n-twopass-sep/worker/phases.jsonl",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/phases.jsonl",
+    "bytes": 1769,
+    "sha256": "2efd028eee972c53e308a6a32bb82458dcc069809070eed49dfc9a5e08984513"
+  },
+  {
+    "path": "n-twopass-sep/worker/completion.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/completion.json",
+    "bytes": 345,
+    "sha256": "38ac38e72ef84b1bda9918e60389be0e18aa510da4d49bcd9f442552090dc2d3"
+  },
+  {
+    "path": "n-twopass-sep/worker/error-public.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/error-public.json",
+    "bytes": 505,
+    "sha256": "8c6c20a863dd0c2b8baedb566c459d8321666ad4e5580d016aebf788d8b5a2c6"
+  },
+  {
+    "path": "n-twopass-sep/worker/hardware.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/hardware.json",
+    "bytes": 744,
+    "sha256": "22b3e967c66b4bf71e0b938d175ae6dc664041bfe3987d45397b58202196bbff"
+  },
+  {
+    "path": "n-twopass-sep/worker/worker-preflight.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/worker-preflight.json",
+    "bytes": 4083,
+    "sha256": "82c7cd1bb0ff6e7d39fd707024932986b6ad2b569c878fabb34f3cbf48b57581"
+  },
+  {
+    "path": "n-twopass-sep/worker/public-protocol-fixture.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/public-protocol-fixture.json",
+    "bytes": 125,
+    "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+  },
+  {
+    "path": "n-twopass-sep/worker/config-load-validation.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/config-load-validation.json",
+    "bytes": 154,
+    "sha256": "f649fe459c781613795d714c7d5f62a430c38e35a019ecd973220b9fcb8e4708"
+  },
+  {
+    "path": "n-twopass-sep/worker/checkpoint-inventory.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/checkpoint-inventory.json",
+    "bytes": 363,
+    "sha256": "b4941dd6d7d90a84f78540bbbaa3ac540fa4b774661e65bd8225b36ef79e8778"
+  },
+  {
+    "path": "n-twopass-sep/worker/checkpoint-local.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/checkpoint-local.json",
+    "bytes": 4796,
+    "sha256": "c5e4c0daab8eea19aed7bd46ff0abb2fb7e439bf73d586360d8125f0f0408e7a"
+  },
+  {
+    "path": "n-twopass-sep/worker/checkpoint-progress.jsonl",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/checkpoint-progress.jsonl",
+    "bytes": 2106,
+    "sha256": "df08677b461db25be16ca92f60cfc1384dcc1f5ae5e2a815a76451028aa3eb4e"
+  },
+  {
+    "path": "n-twopass-sep/worker/n-twopass-sep-training-verification.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/n-twopass-sep-training-verification.json",
+    "bytes": 5772,
+    "sha256": "0bfcb344debbe4727cacb7daf1baf67e3979f9028e02d12977fc99f897483342"
+  },
+  {
+    "path": "n-twopass-sep/worker/train-n-twopass-sep-step1.json",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/train-n-twopass-sep-step1.json",
+    "bytes": 520,
+    "sha256": "874dc68660d34460b6fe34635dcaed5c49800d40ac884520bf3badc620f78b97"
+  },
+  {
+    "path": "n-twopass-sep/worker/train-n-twopass-sep-metrics.jsonl",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/train-n-twopass-sep-metrics.jsonl",
+    "bytes": 2165,
+    "sha256": "3dc856af820d310f347bc7159dc73e7422c5f24c8d47802b0d29723ecc048b59"
+  },
+  {
+    "path": "n-twopass-sep/worker/train-n-twopass-sep-startup.jsonl",
+    "source": "recovery-observations/20261107T190433Z/n-twopass-sep/train-n-twopass-sep-startup.jsonl",
+    "bytes": 457,
+    "sha256": "15fc2cf144676d2d94671b607d6217bec10c9165e040c1247e534df1e7ca40b6"
+  },
+  {
+    "path": "n-twopass-sep/worker/checkpoint-input.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass-sep/worker/checkpoint-input.json",
+    "bytes": 2091,
+    "sha256": "cb6e6d4582229e0396dc952a98aa2b6a7806efccece959a7c92ac6956fb6830b"
+  },
+  {
+    "path": "n-twopass-sep/checkpoint/config.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass-sep/checkpoint/config.json",
+    "bytes": 17536,
+    "sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082"
+  },
+  {
+    "path": "n-twopass-sep/checkpoint/checkpoint_complete.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass-sep/checkpoint/checkpoint_complete.json",
+    "bytes": 35,
+    "sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93"
+  },
+  {
+    "path": "n-twopass-sep/checkpoint/generation_config.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass-sep/checkpoint/generation_config.json",
+    "bytes": 214,
+    "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+  },
+  {
+    "path": "n-twopass-sep/checkpoint/processor_config.json",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass-sep/checkpoint/processor_config.json",
+    "bytes": 437,
+    "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+  },
+  {
+    "path": "n-twopass-sep/evaluation/checkpoint-sha256.txt",
+    "source": "score-failure-diagnosis/20261107T190306Z/n-twopass-sep/eval/checkpoint-sha256.txt",
+    "bytes": 887,
+    "sha256": "d80838b4954b70ba2fd0cdf514807ccae61d2b86bea396b36d4855f7870ec425"
+  },
+  {
+    "path": "feedback-pr101.json",
+    "source": "feedback-pr101-smoke-eval-failure.json",
+    "bytes": 42294,
+    "sha256": "e47628adea498f4f2b65335d5a534d58312e36de9de0a9350f5da08d17418092"
+  },
+  {
+    "path": "observation-summary.json",
+    "source": "recovery-observations/20261107T190433Z/summary.json",
+    "bytes": 13254,
+    "sha256": "6ab851687b63c7e48217c0444d940406ec28326a169ab89e389740a47630c023"
+  },
+  {
+    "path": "terminal-jobs.json",
+    "source": "terminal-recovery-smokes.json",
+    "bytes": 783,
+    "sha256": "5573efc485e38df5818eeda866a913043ec6ff4de5487e624fce398e086a418d"
+  }
+]
