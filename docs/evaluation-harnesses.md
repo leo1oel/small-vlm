@@ -87,6 +87,7 @@ uv run --no-sync python devtools/eval_stats.py decide --a <A seed 42> <A seed 43
 ```
 
 `compare` reports B minus A with its interval on every measurement both directories hold.
+For COCO-1000 that is caption-token, content-token (no EOS and no last word, see [the EOS note](#caption-evaluation-precision-control-era)) and with-EOS NLL and gaps.
 `decide` applies the campaign's rule to the headline metrics of two arms with matched seeds: a difference counts when every seed pair's interval excludes zero on the same side and the mean difference exceeds twice the seed spread (the larger within-arm range over seeds); between one and two seed spreads, add a third seed.
 
 ### Tier B
@@ -116,6 +117,12 @@ Failed images are listed in `pass-<k>/judge_errors.json` with a category (`http_
 Both write provenance next to the outputs (checkpoint hashes, the environment freeze, the torch and CUDA versions, and the commit).
 The COCO-1000 `token_weighted_nll` and its gaps score the reference plus its final EOS target, which alone is 18-23% of the NLL because training puts EOS only after long captions (audit 3, section 3.2).
 `coco1000.json` therefore also reports `caption_token_weighted_nll`, its gaps and bootstrap interval, and `mean_eos_nll` per condition, computed without that EOS target; the captain chose the caption-token NLL as the primary metric on 2026-10-14, with the with-EOS numbers in an appendix.
+The caption-token NLL still counts the last target before EOS, a period in 72% of the references, and a recap-trained model that reads the image more strongly keeps predicting more description there instead of ending the sentence.
+On the SMA-60 checkpoints R-SEP's image message costs 1.46 nats per caption on that one target, 0.124 nats per scored token or about 42% of the N-dist-to-X-dist gap G (0.297 nats, SMA-58), and X-dist pays a similar penalty, so on caption-token NLL a weaker image reader can look better on the period alone (the R-SEP diagnosis, 2026-11-07).
+Each row of `coco1000.json` therefore also keeps `<condition>_last_nll`, the last non-EOS target's NLL, and `<condition>_content_nll_sum` over `content_tokens` targets, every non-EOS target before it, so that `nll_sum = content_nll_sum + last_nll + eos_nll`; the aggregate adds `content_token_weighted_nll`, its gaps and paired-image bootstrap interval on the same draws, and `mean_last_nll`.
+`tier_a.json` reports them as `coco1000.content_token`, next to `caption_token` (still the primary metric) and `with_eos`, and `eval_stats.py compare` and `decide` include `coco1000.content_token.*` and `recap256.nll_image` among the headline metrics.
+Report content-token NLL and ReCap-256 NLL beside caption-token NLL for any change to how strongly the model reads the image.
+The two-pass path (`SELF_DISTILL_PATH=two_pass`) scores through the same `scored_row` and gets the same fields; files scored before the split have none, and their existing numbers come out unchanged.
 A single judge pass moves coverage and precision by about one to two points on identical captions, which is why the judge now runs three passes by default.
 
 ## S2 benchmark harness (lmms-eval)

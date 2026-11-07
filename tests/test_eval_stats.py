@@ -1,6 +1,7 @@
 """The campaign evaluation statistics (devtools/eval_stats.py), on synthetic data."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -93,7 +94,7 @@ def test_caption_stats_counts_caps_and_loops():
     assert is_looping(looping) and not is_looping("the cat sat on the mat and " * 4)
 
 
-def _coco(path, shift: float):
+def _coco(path, shift: float, last: tuple[float, float, float] | None = None):
     rows = [
         {
             "key": f"{i:03d}",
@@ -107,6 +108,12 @@ def _coco(path, shift: float):
         }
         for i in range(30)
     ]
+    if last is not None:  # the content split: the last non-EOS target's NLL per condition
+        for row in rows:
+            row["content_tokens"] = 9
+            for c, value in zip(("correct", "shuffled", "blank"), last, strict=True):
+                row[f"{c}_last_nll"] = value
+                row[f"{c}_content_nll_sum"] = row[f"{c}_nll_sum"] - 2.0 - value
     path.write_text(json.dumps({"rows": rows}))
 
 
@@ -122,6 +129,58 @@ def test_summarize_and_compare_read_the_tier_a_layout(tmp_path):
     diff = compare(a, b, draws=200)
     assert diff["coco1000"]["caption_token"]["gap_shuffled"]["difference"] == pytest.approx(0.1)
     assert diff["coco1000"]["caption_token"]["nll_correct"]["difference"] == pytest.approx(0.0)
+
+
+def test_content_token_summary_and_compare(tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    for directory, shift in ((a, 0.0), (b, 1.0)):
+        directory.mkdir()
+        _coco(directory / "coco1000.json", shift, last=(1.0, 2.0 + shift, 1.5))
+    summary = summarize(a)["coco1000"]
+    assert summary["primary"] == "caption_token"
+    # Content tokens: 11 targets minus EOS minus the last word, 9 per caption.
+    assert summary["content_token"]["nll_correct"] == pytest.approx(18.0 / 9)
+    assert summary["content_token"]["gap_shuffled"] == pytest.approx(4.0 / 9)
+    assert summary["content_token"]["gap_blank"] == pytest.approx(3.5 / 9)
+    assert summary["caption_token"]["gap_shuffled"] == pytest.approx(5.0 / 10)
+    diff = compare(a, b, draws=200)["coco1000"]["content_token"]
+    assert diff["gap_shuffled"]["difference"] == pytest.approx(0.0)
+    assert diff["nll_correct"]["difference"] == pytest.approx(0.0)
+    from eval_stats import HEADLINE, HEADLINE_COMPARE
+
+    names = [name for name, _ in HEADLINE]
+    assert names.index("coco1000.content_token.nll_correct") < names.index("recap256.nll_image")
+    assert "coco1000.content_token.gap_shuffled" in HEADLINE_COMPARE
+
+
+def test_summary_of_the_committed_tier_a_is_unchanged(tmp_path):
+    """The committed tier_a.json's COCO-1000 section, from rows scored before the
+    content split, comes out bit-for-bit; with the split added to those rows, every
+    existing number is still identical and only content_token is new."""
+    import gzip
+    import shutil
+
+    committed = (
+        Path(__file__).resolve().parents[1]
+        / "experiments/2026-10-14-p0-capeval-rejudge-2048/results/control-fp32-2048"
+    )
+    expected = json.loads((committed / "tier_a.json").read_text())["coco1000"]
+    shutil.copy(committed / "coco1000.json.gz", tmp_path / "coco1000.json.gz")
+    assert summarize(tmp_path)["coco1000"] == expected
+    with gzip.open(committed / "coco1000.json.gz", "rt") as handle:
+        data = json.load(handle)
+    for row in data["rows"]:
+        row["content_tokens"] = row["target_tokens"] - 2
+        for c in ("correct", "shuffled", "blank"):
+            rest = row[f"{c}_nll_sum"] - row[f"{c}_eos_nll"]
+            row[f"{c}_last_nll"] = 0.25 * rest
+            row[f"{c}_content_nll_sum"] = rest - 0.25 * rest
+    split = tmp_path / "split"
+    split.mkdir()
+    (split / "coco1000.json").write_text(json.dumps(data))
+    out = summarize(split)["coco1000"]
+    assert {k: out[k] for k in expected} == expected
+    assert set(out) - set(expected) == {"content_token"}
 
 
 def test_decide_applies_the_seed_spread_rule(tmp_path):

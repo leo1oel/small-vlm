@@ -67,13 +67,27 @@ def scored_row(
     token-weighted NLL and shifts the gaps unevenly across arms (audit 3,
     section 3.2). The primary metric keeps it; the caption-token fields drop it.
     A checkpoint trained without a terminal EOS gets no EOS fields.
+
+    The content-token fields split the remaining targets once more: the last
+    non-EOS target (a period in 72% of COCO-1000 references) is kept apart in
+    `<condition>_last_nll`, because a recap-trained model that reads the image
+    more strongly keeps predicting more description there instead of ending the
+    sentence, and `<condition>_content_nll_sum` sums every target before it over
+    `content_tokens` targets. So nll_sum = content_nll_sum + last_nll (+ eos_nll).
     """
     targets = scored[0][0]
+    has_eos = targets[-1] == eos_token_id
+    content_tokens = len(targets) - int(has_eos) - 1
     row = {"key": key, "donor_key": donor_key, "target_tokens": len(targets)}
+    if content_tokens >= 0:
+        row["content_tokens"] = content_tokens
     for name, (_, losses) in zip(CONDITIONS, scored, strict=True):
         row[f"{name}_nll_sum"] = float(np.sum(losses))
-        if targets[-1] == eos_token_id:
+        if has_eos:
             row[f"{name}_eos_nll"] = float(losses[-1])
+        if content_tokens >= 0:
+            row[f"{name}_last_nll"] = float(losses[content_tokens])
+            row[f"{name}_content_nll_sum"] = float(np.sum(losses[:content_tokens]))
     return row
 
 
@@ -135,6 +149,34 @@ def aggregate(rows: list[dict], draws: int, seed: int) -> dict:
                     sampled_caption[:, 1:] - sampled_caption[:, :1], [0.025, 0.975], axis=0
                 ).T.tolist(),
                 "mean_eos_nll": eos.mean(axis=0).tolist(),
+            }
+        )
+    if all(
+        f"{condition}_content_nll_sum" in row and f"{condition}_last_nll" in row
+        for row in rows
+        for condition in CONDITIONS
+    ):
+        # Additional fields on the same bootstrap draws; older rows carry no split.
+        content_values = np.asarray(
+            [[row[f"{c}_content_nll_sum"] for c in CONDITIONS] for row in rows]
+        )
+        content_counts = np.asarray([row["content_tokens"] for row in rows], dtype=np.float64)
+        last = np.asarray([[row[f"{c}_last_nll"] for c in CONDITIONS] for row in rows])
+        content_nll = content_values.sum(axis=0) / content_counts.sum()
+        sampled_content = (
+            content_values[indices].sum(axis=1) / content_counts[indices].sum(axis=1)[:, None]
+        )
+        result.update(
+            {
+                "n_content_tokens": int(content_counts.sum()),
+                "content_token_weighted_nll": content_nll.tolist(),
+                "content_token_weighted_gaps_shuffle_blank": (
+                    content_nll[1:] - content_nll[0]
+                ).tolist(),
+                "paired_image_bootstrap_content_token_gap_95ci": np.quantile(
+                    sampled_content[:, 1:] - sampled_content[:, :1], [0.025, 0.975], axis=0
+                ).T.tolist(),
+                "mean_last_nll": last.mean(axis=0).tolist(),
             }
         )
     return result
