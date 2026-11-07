@@ -1,0 +1,1 @@
+SMA-65 joint release gate for both a02 smokes and both a02 CPU judges. No scheduler calls. Bind every public dependency by full SHA before creating formal_allowed=true. Never execute before both complete.

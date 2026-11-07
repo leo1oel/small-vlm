@@ -1,0 +1,70 @@
+{
+  "at": "2026-11-07T18:25:25.500237+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-final-judge",
+  "jobs_submitted": 0,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 818,
+      "sha256": "f7621d74dd0ffb510581e66a0debf7eb2863d694eb1ec2bf16aca72561ae892c"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "judge-inputs.json",
+      "bytes": 128319,
+      "sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 3210,
+      "sha256": "08774915149ff99132db00fff6172de4fe225960909eb5ccedb1ae83531d846b"
+    },
+    {
+      "name": "test_submit.py",
+      "bytes": 2921,
+      "sha256": "08d394295f9f3c3e061a1af2c0181d7b7d1e5ba4c55f9f4a040323e0f95694c5"
+    },
+    {
+      "name": "test_validation.py",
+      "bytes": 1818,
+      "sha256": "426d8f0f1de42ff497a2c1e0855960e1e2a6845af908264c943cb06278c7fb95"
+    },
+    {
+      "name": "validate_judges.py",
+      "bytes": 1657,
+      "sha256": "338f0fa50a79df192bfb6597a1efc00ccf5565105f0c0255f8b2df800d3f8a92"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 120,
+      "sha256": "747807728928336ef1de74e8a66daffa796fda1d9d72706fdadc65b21411649a"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 5691,
+      "sha256": "c0ebe002e7eaa245580002a2e79e170057ff664faee7a23fd030c37d43670ff5"
+    }
+  ]
+}

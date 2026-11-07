@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-07T18:39:20.303254+00:00",
+  "status": "passed",
+  "cpu_fixtures": 7,
+  "scheduler_calls": 0,
+  "secret_reads": 0,
+  "coverage": [
+    "five checkpoints without optimizer",
+    "missing step rejection",
+    "SHA mismatch rejection",
+    "wrong arm blob rejection",
+    "complete local cache SHA and strict identity reuse",
+    "partial cache rejection"
+  ]
+}

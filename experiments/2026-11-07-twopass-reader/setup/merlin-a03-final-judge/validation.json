@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "synthetic_cpu_tests": 12,
+  "real_scheduler_calls": 0,
+  "scientific_code_unchanged": true
+}

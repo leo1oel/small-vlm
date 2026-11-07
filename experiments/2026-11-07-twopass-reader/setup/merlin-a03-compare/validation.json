@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-07T18:43:48.984440+00:00",
+  "status": "passed",
+  "cpu_fixtures": 4,
+  "scheduler_calls": 0,
+  "secret_reads": 0,
+  "coverage": [
+    "all fourteen metrics across seven contrasts",
+    "missing content-token metric rejected",
+    "nonfinite difference rejected",
+    "mismatched paired keys rejected"
+  ]
+}

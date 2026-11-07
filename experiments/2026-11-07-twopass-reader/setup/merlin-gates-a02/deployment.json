@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-07T18:25:14.228364+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/gates-a02",
+  "jobs_submitted": 0,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 205,
+      "sha256": "447e2a3964927b7a062c8d07685b8515fd81a2d2de201fddd5ac74bc47e508a9"
+    },
+    {
+      "name": "release_gate.py",
+      "bytes": 4436,
+      "sha256": "f5cc41d74d79f4b4dceaf607a210238139308968464363f8435195401107e07e"
+    }
+  ]
+}
