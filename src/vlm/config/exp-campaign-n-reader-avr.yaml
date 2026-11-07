@@ -1,0 +1,13 @@
+defaults:
+  - exp-campaign-n-reader
+  - _self_
+
+# SMA-60 R-AVR: R-CE plus a dense per-query, per-head gate 2*sigmoid(W h + b) on the
+# normalized image message (the draft's AVR). W and b start at zero, so the gate is
+# exactly one and step 0 is R-CE, hence N-dist.
+model:
+  source_routed_attention:
+    conditional_query_gate: true
+
+trainer:
+  run_name: campaign-n-reader-avr

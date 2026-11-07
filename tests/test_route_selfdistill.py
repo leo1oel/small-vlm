@@ -430,6 +430,83 @@ def test_straight_through_trains_on_the_inference_forward_and_prices_skipped_row
     assert not torch.allclose(soft_in, eval_rows[3][0])
 
 
+def test_soft_keys_price_a_skipped_rows_key_and_keep_the_inference_updates():
+    data = batch()
+    # No caption token is predicted from an image row's final state (the last image row
+    # would predict the first caption token), so a last-layer image update reaches no loss.
+    data["labels"][:, 1] = -100
+    models = {
+        soft_keys: gated_soft(
+            image_depth_router_straight_through=True, image_depth_router_soft_keys=soft_keys
+        )
+        for soft_keys in (False, True)
+    }
+    models[True].load_state_dict(models[False].state_dict())
+    runs = {}
+    for soft_keys, model in models.items():
+        # Layer 4 keeps no row. Its image rows' updates reach no caption token, so the
+        # only value they hold is what the text reads from their keys (T's layers 20-28).
+        set_bias(model, [3.0, -3.0, 0.0, -3.0])
+        model.train()
+        _, train_in, train_out = layer_rows(model, data, 3)
+        model.zero_grad(set_to_none=True)
+        model(**data).loss.backward()
+        router = model.model.image_depth_router
+        assert router.soft_keys == soft_keys and int(router._kept[3]) == 0
+        runs[soft_keys] = (train_in, train_out, router.bias.grad.clone(), router.weight.grad)
+    for train_in, train_out, *_ in runs.values():
+        # Either way a skipped row takes no update in training, as at inference.
+        torch.testing.assert_close(train_out[:, :4], train_in[:, :4], atol=0, rtol=0)
+    off, on = runs[False], runs[True]
+    # Plain straight-through hides the skipped keys, so layer 4's router gets nothing;
+    # soft keys show them to the text with their log(gate) bias and price them.
+    assert off[2][3] == 0 and off[3][3].abs().sum() == 0
+    assert on[2][3] != 0 and on[3][3].abs().sum() > 0
+    assert all(torch.isfinite(g).all() for g in on[2:])
+    assert not torch.allclose(on[1][:, 4:], off[1][:, 4:])
+    # Inference never reads the option.
+    eval_rows = [layer_rows(model.eval(), data, 3)[1:] for model in models.values()]
+    for expected, actual in zip(eval_rows[0], eval_rows[1], strict=True):
+        torch.testing.assert_close(actual, expected, atol=0, rtol=0)
+
+
+def test_penalty_layer_weights_price_each_layer_and_default_to_one():
+    model = routed(loss_chunk_size=4, image_depth_router_penalty_weight=0.03).train()
+    with torch.no_grad():
+        model.model.image_depth_router.weight.normal_(std=0.5)
+    model.config.image_depth_router_schedule_steps = 0  # no schedule: the full weight
+    router = model.model.image_depth_router
+    data = batch()
+    plain_loss = model(**data).loss.detach()
+    gates = [gate.detach() for gate in router._gates]
+    unweighted, logs = router.penalty()
+    for empty in (None, [], [1.0] * LAYERS):
+        same, _ = router.penalty(empty)
+        torch.testing.assert_close(same, unweighted, atol=0, rtol=0)
+    weights = [1.0, 2.0, 0.5, 0.0]
+    priced, priced_logs = router.penalty(weights)
+    expected = torch.cat([gate * w for gate, w in zip(gates, weights, strict=True)]).mean()
+    torch.testing.assert_close(priced, expected)
+    assert not torch.allclose(priced, unweighted)
+    # The logged gate and keep values stay unweighted.
+    assert priced_logs.keys() == logs.keys()
+    for key, value in logs.items():
+        torch.testing.assert_close(priced_logs[key], value, atol=0, rtol=0)
+    # The training loss carries the priced penalty in place of the plain one.
+    model.config.image_depth_router_penalty_layer_weights = weights
+    loss = model(**data).loss.detach()
+    torch.testing.assert_close(loss - 0.03 * priced, plain_loss - 0.03 * unweighted)
+    # With caption CE removed, the last layer priced 0 keeps its rows for free (an earlier
+    # layer's gates also move the inputs of the gates after it, so only the last is free).
+    model.zero_grad()
+    model(**data)
+    penalty, _ = router.penalty(weights)
+    penalty.backward()
+    assert router.bias.grad[3] == 0 and router.bias.grad[1] > 0
+    with pytest.raises(ValueError, match="penalty layer weights"):
+        router.penalty([1.0] * (LAYERS - 1))
+
+
 def test_grad_floor_moves_saturated_gates_without_changing_the_forward():
     data = batch()
     runs = {}
@@ -844,6 +921,15 @@ def test_scorer_backbone_matches_the_model_forward(arm):
     [
         "exp-campaign-x-route",
         "exp-campaign-x-route-soft",
+        "exp-campaign-x-route-anneal",
+        "exp-campaign-x-route-floor",
+        "exp-campaign-x-route-straight",
+        "exp-campaign-x-route-straight-keys",
+        "exp-campaign-x-route-priced",
+        "exp-campaign-x-route-priced-l009",
+        "exp-campaign-x-route-priced-l015",
+        "exp-campaign-x-route-priced-l024",
+        "exp-campaign-x-route-priced-l015-held",
         "exp-campaign-n-selfdistill",
         "exp-campaign-n-selfdistill-own",
     ],
@@ -886,6 +972,8 @@ def test_invalid_stacks_are_rejected(monkeypatch):
                 ["model.image_depth_router.anneal_end=0.5"],
                 ["model.image_depth_router.anneal_end=1.5"],
                 ["model.image_depth_router.grad_floor=-0.1"],
+                ["model.image_depth_router.soft_keys=true"],
+                ["model.image_depth_router.penalty_layer_weights=[1.0,-0.5]"],
             )
         ]
     with pytest.raises(ValueError, match="invalid image_depth_router config"):

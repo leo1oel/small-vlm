@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-x-route-anneal
+  - _self_
+
+# SMA-61 arm F: arm Q plus the grad floor, d gate / d logit at least 0.05, so saturated
+# gates keep moving with the caption loss and the penalty. The floor's key-bias factor
+# is capped at 1, the value-gate check's fix for the grad-norm spikes of its uncapped
+# run; this is the capped floor's first training run.
+model:
+  image_depth_router:
+    grad_floor: 0.05
+
+trainer:
+  run_name: campaign-x-route-floor

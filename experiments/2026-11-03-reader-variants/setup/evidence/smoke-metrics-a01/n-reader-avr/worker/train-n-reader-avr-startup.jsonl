@@ -1,0 +1,4 @@
+{"kind": "parameters", "component": "visual_expert", "count": "235.3M (100.0% of 235.3M)", "state": "trainable"}
+{"kind": "throughput", "flex_applied": false, "source_reader_sdpa": true}
+{"kind": "optimizer", "group": "model", "lr": 2e-05, "weight_decay": 0.0}
+{"kind": "optimizer", "group": "connector", "lr": 2e-05, "weight_decay": 0.0}

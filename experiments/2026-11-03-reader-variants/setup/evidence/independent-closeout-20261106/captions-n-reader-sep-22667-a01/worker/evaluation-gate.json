@@ -1,0 +1,52 @@
+{
+  "arm": "n-reader-sep",
+  "at": "2026-11-05T19:31:50.737289+00:00",
+  "caption_count": 300,
+  "files": [
+    {
+      "bytes": 268,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/capeval-caption-stats.json",
+      "sha256": "8b07b80ce17dd6f4a1e035ecd2e3342926931d2d7643fb821d14f85c40633be8"
+    },
+    {
+      "bytes": 1171529,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/capeval-captions.json",
+      "sha256": "14c17f5c06b64d5c02c6e69359f08c20e2cc8513289af77efb6231a9a0f84c19"
+    },
+    {
+      "bytes": 1299,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/capeval-captions.metadata.json",
+      "sha256": "9a5790c4233fab68d69c9d5c10252f0552587a752376ff6a8d87e15f1eed7662"
+    },
+    {
+      "bytes": 963,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/capeval-captions.provenance.json",
+      "sha256": "1414019fb88006990198f770468748c83df264e48254c6d5ee3df1893b6bb16d"
+    },
+    {
+      "bytes": 1070,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/checkpoint-sha256.txt",
+      "sha256": "2fb6aceecf097b8caf1805f64ab04a17a8236e58f43800821f4ebb032aa3cf2f"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/env-freeze-f74680a64e114b7d.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/env-torch-f74680a64e114b7d.txt",
+      "sha256": "86ccd39753674b3843472562c096e7fa0e2694992f2d8685f0af0c801980bd35"
+    },
+    {
+      "bytes": 39,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/captions-n-reader-sep-22667-a01/timings-captions.tsv",
+      "sha256": "7b839a37c572751b08131b3a3e6a08208a758fd504c3bf946806f29a44390920"
+    }
+  ],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "captions",
+  "max_new_tokens": 2048,
+  "status": "passed",
+  "step": 22667
+}

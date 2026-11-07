@@ -1,0 +1,67 @@
+{
+  "138ac35121178e8d": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253362"
+  },
+  "fda58a45def17928": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253365"
+  },
+  "367a7a6a4f576680": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253369"
+  },
+  "c91525563ca35eaa": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253373"
+  },
+  "746b290b2b4e4987": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253375"
+  },
+  "e0fa9868e905698f": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253378"
+  },
+  "5bae89f266d362fd": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253381"
+  },
+  "775b415862eb1203": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253387"
+  },
+  "033ec5b0b5e17ef0": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253388"
+  },
+  "740d24356c7d0c45": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253391"
+  },
+  "a9186e518f607caa": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253393"
+  },
+  "cf8d729d5b5c8073": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253395"
+  },
+  "7f0db4ce057a15d8": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304253397"
+  }
+}

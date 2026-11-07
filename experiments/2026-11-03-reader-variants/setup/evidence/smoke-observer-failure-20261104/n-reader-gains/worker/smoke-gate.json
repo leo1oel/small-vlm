@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-04T05:20:00.465920+00:00",
+  "failures": {
+    "n-reader-gains": {
+      "error_class": "GateFailure",
+      "phase": "train-n-reader-gains",
+      "rule": "nonnumeric-training-record",
+      "values": {}
+    }
+  },
+  "formal_allowed": false,
+  "head": "970547bc7aa9cfbf8fbd30ad11456fc47d336790",
+  "passed": {},
+  "probes": [],
+  "requires_cross_job_gate": true,
+  "status": "failed",
+  "train_gpus": 4,
+  "train_steps": 4
+}

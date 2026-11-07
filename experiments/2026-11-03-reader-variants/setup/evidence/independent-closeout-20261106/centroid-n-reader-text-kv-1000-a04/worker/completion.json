@@ -1,0 +1,14 @@
+{
+  "arm": "n-reader-text-kv",
+  "at": "2026-11-05T20:55:14.716410+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 1606.5213154919911,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "centroid",
+  "phase": "completed",
+  "status": "passed",
+  "step": 1000
+}

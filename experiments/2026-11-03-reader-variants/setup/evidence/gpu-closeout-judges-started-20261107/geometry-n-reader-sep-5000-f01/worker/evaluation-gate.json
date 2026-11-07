@@ -1,0 +1,38 @@
+{
+  "arm": "n-reader-sep",
+  "at": "2026-11-06T08:52:01.797987+00:00",
+  "centroid_repeated": false,
+  "files": [
+    {
+      "bytes": 1070,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/geometry-n-reader-sep-5000-f01/checkpoint-sha256.txt",
+      "sha256": "b4228ed8633001c2fd7edda40b2982d8ce4f89d1af594b8e5704ae2a7f537e5a"
+    },
+    {
+      "bytes": 3787,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/geometry-n-reader-sep-5000-f01/env-freeze-41c1c608e431b5d5.txt",
+      "sha256": "f7a7895f718d96b1dc2a06724208273132808f945b8c1f130db5067ee636d7be"
+    },
+    {
+      "bytes": 206,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/geometry-n-reader-sep-5000-f01/env-torch-41c1c608e431b5d5.txt",
+      "sha256": "6502beeaca38a2a92a05ff3a7047b3ccbdf60c4549ac3e194cc50b30991fc5ac"
+    },
+    {
+      "bytes": 57822,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/geometry-n-reader-sep-5000-f01/geometry.json",
+      "sha256": "7879c06b55f38e91214e02fb548c46f950d04d9fb7e2a71780be1b936dedeff4"
+    },
+    {
+      "bytes": 12,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/eval-fixes-a01/geometry-n-reader-sep-5000-f01/timings-geometry.tsv",
+      "sha256": "1d3103b0f5dd5021e3ddd7ee8a8eebd4ec9737487bc73b2ce6921a1b4abd5f1c"
+    }
+  ],
+  "geometry_pairs": 256,
+  "head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+  "kind": "geometry",
+  "status": "passed",
+  "step": 5000,
+  "training_head": "bd1aefa3609435708d065dc467f148833095b523"
+}

@@ -1,0 +1,42 @@
+{
+  "pr": 93,
+  "experiment": "2026-11-03-reader-variants",
+  "arm": "n-reader-avr",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-warmup-r03/n-reader-avr/0.6b/s42/cosine/wandb/offline-run-20261105_184336-n87q1blf/run-n87q1blf.wandb",
+  "run_id": "n87q1blf",
+  "name": "2026-11-03-reader-variants/n-reader-avr",
+  "job_id": "616f4ff0a23eb9ae",
+  "active": false,
+  "bytes": 60542973,
+  "identity": [
+    10485933,
+    5348026365332998,
+    60542973,
+    1793928534753178000,
+    1793928534753178000,
+    33152
+  ],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "scientific_base": "970547bc7aa9cfbf8fbd30ad11456fc47d336790",
+  "source_pins": {
+    "devtools/wandb_runs.py": "e3310f1ced4df4e9edaa672f8b0153b8a8b9121cc4d48785286287112670c097",
+    "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+    "devtools/runner-secrets.env": "8e3347ba6c5530c5a91b059f8ada126b7883434b5ac8f66b10342b5bb6e0b56f"
+  },
+  "group": "2026-11-03-reader-variants",
+  "state": "finished",
+  "final_step": 22667,
+  "config_matches": true,
+  "at": "2026-11-06T08:22:01.406168+00:00",
+  "status": "passed",
+  "read_only_reconciliation": false,
+  "no_repeat_sync": true,
+  "summary_only_fix": true,
+  "previous_summary_step": 17183,
+  "api_history_final_step": 22667,
+  "source_sha256": "84148e76d816b5c237dc79a79c16eb4a71a871e49deddc5a7e1b81a1d6a4d3fb",
+  "source_bytes": 60542973,
+  "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/n87q1blf",
+  "group_url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-11-03-reader-variants/workspace",
+  "wandb_version": "0.28.1"
+}

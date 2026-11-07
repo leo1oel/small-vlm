@@ -1,0 +1,9 @@
+{
+  "api_requests_before_gate": 0,
+  "benchmark_manifest_sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+  "bytes": 125181180,
+  "files": 347,
+  "imports_passed": true,
+  "official_commit": "4097b9c8f246609b426f14791caf9f74e7e44657",
+  "status": "passed"
+}

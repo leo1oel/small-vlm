@@ -1,0 +1,33 @@
+{
+  "runtime_archive_sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+  "source": "venvs/small-vlm/lib/python3.13/site-packages/transformers/trainer_callback.py",
+  "source_sha256": "a9703b60f3d585627054ed976eca3dbea69fddcfd4eb01b1cc19bff67bccf00a",
+  "source_bytes": 34363,
+  "verified_source_lines": {
+    "684-690": "elif isinstance(v, float): shallow_logs[k] = f\"{v:.4g}\"; self.training_bar.write(str(shallow_logs))",
+    "703-708": "logs = {k: (f\"{v:.4g}\" if isinstance(v, float) else v) for k, v in logs.items()}; print(logs)"
+  },
+  "finding": "Both built-in callbacks stringify floats to four significant digits. The runner numeric-only parser rejects that representation. Parsing strings alone would not supply the required 1e-4 relative anchor precision.",
+  "private_logs_read": false,
+  "actual_step1_values_available": false,
+  "baseline_rounding_examples": [
+    {
+      "baseline": "n-dist",
+      "field": "loss",
+      "existing_baseline_full_precision": 11.713272094726562,
+      "callback_display_example": "11.71",
+      "rounding_relative_error": 0.0002793493312628483,
+      "tolerance": 0.0001,
+      "not_a_new_smoke_measurement": true
+    },
+    {
+      "baseline": "n-selfdistill",
+      "field": "caption_two_pass_ce",
+      "existing_baseline_full_precision": 12.357720375061035,
+      "callback_display_example": "12.36",
+      "rounding_relative_error": 0.00018446969746659412,
+      "tolerance": 0.0001,
+      "not_a_new_smoke_measurement": true
+    }
+  ]
+}

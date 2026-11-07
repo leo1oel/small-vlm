@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-04T16:28:38.504665+00:00",
+  "status": "passed",
+  "cpu_tests": 33,
+  "coverage": {
+    "checkpoint_copy_integrity_and_reuse": 6,
+    "accepted_audit_and_per_arm_release": 9,
+    "formal_and_eval_one_shot_submission": 18
+  },
+  "real_scheduler_calls_in_tests": 0,
+  "checkpoint_bytes_exclude_optimizer": true,
+  "chat_template_preserved": true,
+  "smoke_training_rerun": false,
+  "scientific_code_changes": false
+}

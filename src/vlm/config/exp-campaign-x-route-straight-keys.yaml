@@ -1,0 +1,14 @@
+defaults:
+  - exp-campaign-x-route-straight
+  - _self_
+
+# SMA-61 arm H: arm T whose skipped rows stay visible as keys in
+# training with their log(gate) bias (the soft forward's key path), while every
+# row's update keeps the inference rule. Under plain straight-through a skipped
+# row's key gets no gradient, which is how T dropped layers 20-28.
+model:
+  image_depth_router:
+    soft_keys: true
+
+trainer:
+  run_name: campaign-x-route-straight-keys

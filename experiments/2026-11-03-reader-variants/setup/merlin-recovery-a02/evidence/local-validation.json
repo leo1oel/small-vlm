@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-04T16:41:34.020068+00:00",
+  "status": "passed",
+  "mocked_submission_tests": 9,
+  "native_calls_in_tests": 0,
+  "package_comparison": [
+    {
+      "pr": 89,
+      "changed_existing_sources": [
+        "source-pins.json",
+        "README.md",
+        "eval_submit.py"
+      ],
+      "worker_and_scientific_code_unchanged": true
+    },
+    {
+      "pr": 93,
+      "changed_existing_sources": [
+        "source-pins.json",
+        "README.md",
+        "eval_submit.py"
+      ],
+      "worker_and_scientific_code_unchanged": true
+    },
+    {
+      "pr": 94,
+      "changed_existing_sources": [
+        "source-pins.json",
+        "README.md",
+        "eval_submit.py"
+      ],
+      "worker_and_scientific_code_unchanged": true
+    }
+  ]
+}

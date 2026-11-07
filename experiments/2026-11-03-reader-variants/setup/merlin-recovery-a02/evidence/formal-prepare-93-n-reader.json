@@ -1,0 +1,24 @@
+{
+  "status": "prepared-not-submitted",
+  "pr": 93,
+  "arm": "n-reader",
+  "config": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a02/configs/train-n-reader-r02.json",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a02/configs/train-n-reader-r02.json",
+      "sha256": "7989951810ef373730d5e5d8607fcb9f226007b47f24361888e7884fcd02a718",
+      "bytes": 6950
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a02/manifests/train-n-reader-r02.yaml",
+      "sha256": "29aa43f2ad4088934dfe0e3dd406aba2a4a337852d33988585dcedad7759a443",
+      "bytes": 2146
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/recovery-a02/gates/n-reader-r02.json",
+      "sha256": "9b1f1cd054c9433362bcb67e23f2e103d19fd1cc071926f12cfb30088f4722bd",
+      "bytes": 9633
+    }
+  ]
+}

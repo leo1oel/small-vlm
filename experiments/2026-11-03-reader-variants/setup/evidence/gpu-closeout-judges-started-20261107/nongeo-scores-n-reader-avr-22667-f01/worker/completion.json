@@ -1,0 +1,14 @@
+{
+  "arm": "n-reader-avr",
+  "at": "2026-11-06T08:51:58.692653+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 2487.303601015359,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "nongeo-scores",
+  "phase": "completed",
+  "status": "passed",
+  "step": 22667
+}

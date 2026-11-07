@@ -1,0 +1,19 @@
+{
+  "event": "deployed",
+  "pr": 93,
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/milestone-prefix-audit-a01",
+  "manifest": {
+    "reader-geometry-compatibility-diagnosis.json": {
+      "bytes": 4069,
+      "sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120"
+    },
+    "audit_milestone_prefix.py": {
+      "bytes": 4107,
+      "sha256": "cc9e8f74b6b0c73f790edb8861988b48cc9fbd90735e2b60ec6de656727915d5"
+    },
+    "README.md": {
+      "bytes": 800,
+      "sha256": "5f94c4f1f8e1f3cd4b130c7f14d011c7ddba1b307120d02c645ded0fab9b7126"
+    }
+  }
+}

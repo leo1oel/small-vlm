@@ -5490,8 +5490,11 @@ class ImageDepthRouter(nn.Module):
     gate-scaled update, ``dL/dscale``, which the layer computes for every row.
     ``grad_floor`` floors ``d gate / d logit`` (the logit before the temperature)
     at that value, so a saturated gate, whose sigmoid derivative ``g(1 - g) / T``
-    is about 0, still moves with the caption loss and the penalty. The trainer
-    sets both on every training forward from the run config.
+    is about 0, still moves with the caption loss and the penalty. ``soft_keys``
+    (with ``straight_through``) keeps every image row visible as a key in training
+    with its ``log(gate)`` bias, as the soft forward does, so a skipped row's key
+    still gets the caption gradient; updates keep the inference rule. The trainer
+    sets all three on every training forward from the run config.
     """
 
     def __init__(
@@ -5507,6 +5510,9 @@ class ImageDepthRouter(nn.Module):
             self.register_buffer("temperature", torch.ones(()))
         self.straight_through = False
         self.grad_floor = 0.0
+        self.soft_keys = False
+        self._price: Tensor | None = None
+        self._price_key: tuple[float, ...] = ()
         self._rows: Tensor | None = None
         self._remember_keys = False
         self._key_keep: list[Tensor | None] = [None] * self.num_layers
@@ -5582,14 +5588,32 @@ class ImageDepthRouter(nn.Module):
     def start_recording(self) -> None:
         self.record = {"kept": [0] * self.num_layers, "rows": [0] * self.num_layers}
 
-    def penalty(self) -> tuple[Tensor, dict[str, Tensor]]:
-        """DDP-global mean gate over this forward's image rows and layers, and its logs."""
+    def penalty(self, layer_weights: list[float] | None = None) -> tuple[Tensor, dict[str, Tensor]]:
+        """DDP-global mean gate over this forward's image rows and layers, and its logs.
+
+        ``layer_weights`` (one per layer) prices each layer's gates; empty or None
+        prices every layer 1. The logged gate and keep values stay unweighted."""
         anchor = (self.weight.sum() + self.bias.sum()).float() * 0.0
         rows = int(self._gates[0].numel()) if self._gates else 0
         if self._gates and len(self._gates) != self.num_layers:
             raise RuntimeError("image router saw a forward that skipped some layers")
         gates = torch.cat(self._gates) if self._gates else anchor.reshape(1)[:0]
-        mean, _ = distributed_counted_mean(anchor + gates.sum(), int(gates.numel()))
+        priced = gates
+        if layer_weights:
+            key = tuple(float(weight) for weight in layer_weights)
+            if len(key) != self.num_layers:
+                raise ValueError(
+                    f"image router got {len(key)} penalty layer weights for {self.num_layers} layers"
+                )
+            if self._price is None or self._price_key != key or self._price.device != anchor.device:
+                # Built once, so the step needs no host-to-device copy.
+                self._price = torch.tensor(key, dtype=torch.float32, device=anchor.device)
+                self._price_key = key
+            if self._gates:
+                priced = torch.cat(
+                    [gate * self._price[index] for index, gate in enumerate(self._gates)]
+                )
+        mean, _ = distributed_counted_mean(anchor + priced.sum(), int(gates.numel()))
         device = anchor.device
         components = {
             "route_image_rows": torch.tensor(float(rows), device=device),
@@ -5745,14 +5769,19 @@ def _image_router_pre_hook(layer: Any, args: Any, kwargs: dict[str, Any]) -> Any
         # only kept rows; soft training processes every row.
         soft_train = router.soft and router.training and not router.straight_through
         active = torch.ones_like(kept) if soft_train else kept
+        # Rows visible as keys: the processed rows, or with straight-through soft keys
+        # in training, every row (its log(gate) bias then prices a skipped row's key).
+        visible = active
+        if router.soft and router.training and router.straight_through and router.soft_keys:
+            visible = torch.ones_like(kept)
         skipped = rows.clone()
-        skipped[rows] = ~active
+        skipped[rows] = ~visible
         key_keep = ~skipped
         key_bias = None
         if router.soft:
-            # log(gate) on each processed image row's key; text keys and dropped
+            # log(gate) on each visible image row's key; text keys and dropped
             # rows (hidden by key_keep) take 0.
-            log_gate = torch.where(active, log_gate, torch.zeros_like(logits))
+            log_gate = torch.where(visible, log_gate, torch.zeros_like(logits))
             key_bias = torch.zeros(rows.shape, dtype=gate.dtype, device=gate.device)
             key_bias = key_bias.masked_scatter(rows, log_gate)
         layer._image_router_state = (hidden, rows, gate, active)
@@ -12117,6 +12146,9 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 image_router.grad_floor = float(
                     getattr(self.config, "image_depth_router_grad_floor", 0.0) or 0.0
                 )
+                image_router.soft_keys = bool(
+                    getattr(self.config, "image_depth_router_soft_keys", False)
+                )
             router_gen = getattr(self, "_image_router_gen_rows", None)
             if (
                 router_gen is not None
@@ -13323,7 +13355,9 @@ class VLMForCausalLM({{ causal_parent_class }}):
 
         image_router = getattr(self.model, "image_depth_router", None)
         if image_router is not None:
-            route_mean, route_components = image_router.penalty()
+            route_mean, route_components = image_router.penalty(
+                getattr(self.config, "image_depth_router_penalty_layer_weights", None)
+            )
             route_weight = image_router_penalty_weight(self.config, int(self._caption_dropout_step))
             loss = loss + route_weight * route_mean
             components.update(route_components)

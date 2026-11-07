@@ -1,0 +1,45 @@
+{
+  "pr": 93,
+  "experiment": "2026-11-03-reader-variants",
+  "head": "970547bc7aa9cfbf8fbd30ad11456fc47d336790",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr93-approved-a01",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/a02-parallel/jobs/smoke-n-reader-a02",
+  "kind": "smoke",
+  "gpus": 4,
+  "cpus": 32,
+  "timeout_seconds": 14300,
+  "sources": {
+    "worker.py": "27d61dcd41bf0383ae4cd4569ac12c74555e0819895561313f82538943ef7869",
+    "submit.py": "d291397196f579d7b0d4bad1816811fa46f0824d4c142da3f786de1b30aea72a",
+    "anchors.json": "8f3a7164da84ed5934e0d53ba45ef59f388fc3658685f9ed5d0191cde6a7e2df",
+    "test_guard.py": "a8a13fce3a6d757a1f38f3d2872717912f796783ad9eee5dd373747855fa45c9",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "metric_guard.py": "182625b518c1094d1ba7dc1a70a2e62d4ac15484376fe20ab06717cc550c53f9",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "probe_anchor.py": "143ad4e9ad15ea7dd00fb3d65a7533410a3eacb2bf80532cf4ffaf63ed6ff041",
+    "all-inputs.json": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "test_ranged_copy.py": "9e4d3870b9283c520ccf3381115224a355d7b1077fa6b57da879d0dc224cbe77",
+    "test_submit.py": "f573a398b85dcf299c8c10e8ea96542ba638222dfb499dea72a019a438cf64dc",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "compose_validate.py": "f01e4ac1323fdda77a333718eaf0967d69b17a5c0785bfc66e069cfd3f537751",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  },
+  "campaign_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-a02",
+  "shared_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "shared_mount": {
+    "target": "/mnt/bn/tiktok-mm-5",
+    "fstype": "virtio_pfs_010309"
+  },
+  "stage_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a02-shared/jobs/prepare-shared-a02/worker/completion.json",
+  "stage_completion_sha256": "2d5167c2f7345fc57c0c2be93a69d9f991f2f6ce1e8f5a5a6459a04d087d9421",
+  "shared_receipt_sha256": "e618f02dac7efb32d089cc8084e21e520b004ec86590d539b039b49f324e5e45",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+  "stage_head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "smoke_arms": [
+    "n-reader"
+  ],
+  "arm": "n-reader"
+}

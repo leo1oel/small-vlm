@@ -1,0 +1,14 @@
+{
+  "arm": "n-reader-gains",
+  "at": "2026-11-06T17:27:40.689246+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 2150.2887444347143,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "judge",
+  "phase": "completed",
+  "status": "passed",
+  "step": 22667
+}

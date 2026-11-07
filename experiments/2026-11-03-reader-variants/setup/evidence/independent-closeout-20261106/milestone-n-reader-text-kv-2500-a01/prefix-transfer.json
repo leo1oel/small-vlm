@@ -1,0 +1,70 @@
+{
+  "at": "2026-11-05T20:15:41.353256+00:00",
+  "pr": 93,
+  "tag": "milestone-n-reader-text-kv-2500-a01",
+  "accepted": true,
+  "kind": "score-prefix",
+  "accepted_scope": "COCO-1000 and ReCap-256 only",
+  "original_failed_transfer_sha256": "a15d2b6fd14bf9db785cbc2182c65b6cdfcb37a6a8a09ab0399f017ee918b98a",
+  "original_completion_preserved": true,
+  "gate": {
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/closeout-a01/jobs/milestone-n-reader-text-kv-2500-a01/worker/score-prefix-gate.json",
+    "stored": "worker/score-prefix-gate.json",
+    "bytes": 2342,
+    "sha256": "fc0ce6a35cc3752bf352bfc37252e202c243d511d6be739a5e1ab7d8768b4b70"
+  },
+  "files": [
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "milestone-n-reader-text-kv-2500-a01",
+      "name": "outputs/coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-text-kv-2500-a01/coco1000.json",
+      "bytes": 355980,
+      "sha256": "f54d3c891b1c2595aa9b1afa865c34683d842c2f5687d1aab7b50d8e9065fefd",
+      "stored_bytes": 70557,
+      "stored_sha256": "797886fbf6973902c4613d2aa518a18dd89fbe5bfaae77e2b42d30618a954d69",
+      "stored": "outputs/coco1000.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "milestone-n-reader-text-kv-2500-a01",
+      "name": "outputs/recap256.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-text-kv-2500-a01/recap256.jsonl",
+      "bytes": 81661,
+      "sha256": "1f4e85e3e672e8b818274c5bd5833af87e13fc4a9c52a6674c8bf1a97c7e177a",
+      "stored_bytes": 19237,
+      "stored_sha256": "9c41d71ba7fa512965c807abc5dcf2eee3a73070e685efa9e77c6ac50897f4dd",
+      "stored": "outputs/recap256.jsonl",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "milestone-n-reader-text-kv-2500-a01",
+      "name": "outputs/recap256.header.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-text-kv-2500-a01/recap256.header.json",
+      "bytes": 417,
+      "sha256": "e2aefeb031910b0c38a33f2fd48c9577f89d23d5bc339f82f2077d99690ec4b1",
+      "stored_bytes": 274,
+      "stored_sha256": "1829b6a92937a8318c0403723be569ef9efa5a03463e43d4b54055bb038e14fc",
+      "stored": "outputs/recap256.header.json",
+      "encoding": "raw"
+    },
+    {
+      "event": "file",
+      "pr": 93,
+      "tag": "milestone-n-reader-text-kv-2500-a01",
+      "name": "outputs/timings-milestone.tsv",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-text-kv-2500-a01/timings-milestone.tsv",
+      "bytes": 24,
+      "sha256": "5d6cfdb7fe1aa90d0f9dec66dca4eb4d98a2e23d4bf52b49687161689365a332",
+      "stored_bytes": 44,
+      "stored_sha256": "6eafbb98318aec30b1c06a51822e6fb8d31b971cacc447ef8543181b775b47b9",
+      "stored": "outputs/timings-milestone.tsv",
+      "encoding": "raw"
+    }
+  ]
+}

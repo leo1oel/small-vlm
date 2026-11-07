@@ -1,0 +1,18 @@
+defaults:
+  - exp-campaign-x-route-soft
+  - _self_
+
+# SMA-61 arm Q: the soft router with the anneal-only recipe that did best in the
+# 4,000-step Tillicum checks. The temperature falls log-linearly from 1 at the start
+# of the penalty ramp (3%, step 680) to 0.05 at step 3,000 (3000 / 22667 of the
+# schedule) and is held there to the end, the schedule of the value-gate check's T and
+# F runs, so the run trains near the inference rule from step 3,000 on and its final
+# checkpoint is not taken mid-anneal. Every other SMA-61 arm builds on this one.
+model:
+  image_depth_router:
+    anneal_start: 0.03
+    anneal_end: 0.132351
+    temperature_end: 0.05
+
+trainer:
+  run_name: campaign-x-route-anneal

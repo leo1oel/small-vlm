@@ -1,0 +1,125 @@
+{
+  "anchor": {
+    "loss": {
+      "actual": 3.469667911529541,
+      "reference": 3.469667911529541,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    }
+  },
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine/checkpoint-22667",
+  "metrics_rows": 22667,
+  "plan": {
+    "argv": [
+      "n-reader-text-kv",
+      "--size",
+      "0.6b",
+      "--seed",
+      "42",
+      "--mode",
+      "full",
+      "--root",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants"
+    ],
+    "arm": "n-reader-text-kv",
+    "config": "exp-campaign-n-reader-text-kv",
+    "deepspeed": null,
+    "grad_accum": 2,
+    "hub_online": false,
+    "max_steps": 22667,
+    "mode": "full",
+    "nproc": 4,
+    "out": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine",
+    "overrides": [
+      "model=qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader",
+      "model.vision_distill_transplant.checkpoint=/tmp/small-vlm-inputs/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f/checkpoints/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520",
+      "trainer.milestone_save_steps=[0,1000,2500,5000,10000,22667]",
+      "dataset.batch_token_budget=8000",
+      "trainer.gradient_accumulation_steps=2",
+      "trainer.deepspeed=null",
+      "trainer.max_steps=22667",
+      "trainer.seed=42",
+      "dataset.stream_seed_offset=0",
+      "trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine",
+      "trainer.run_name=n-reader-text-kv-0p6b-s42-cosine",
+      "hydra.run.dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/n-reader-text-kv/0.6b/s42/cosine/hydra"
+    ],
+    "pass_steps": null,
+    "passes": 1,
+    "run": "n-reader-text-kv-0p6b-s42-cosine",
+    "schedule": "cosine",
+    "seed": 42,
+    "segment_steps": null,
+    "size": "0.6b",
+    "throughput": "default",
+    "token_budget": 8000,
+    "world": 4
+  },
+  "precision": {
+    "compute": "bf16 autocast",
+    "master_weights": "fp32 parameters",
+    "promoted_elements": 155583488,
+    "trainable_elements_by_dtype": {
+      "torch.float32": 831718400
+    }
+  },
+  "rows": [
+    {
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 20.57940673828125,
+      "learning_rate": 0.0,
+      "loss": 3.469667911529541,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 28.7664532661438,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 166937963266048.0,
+      "train_runtime": 32.0733,
+      "train_tokens_per_second": 1097.549
+    },
+    {
+      "epoch": 0.02573461792601709,
+      "grad_norm": 1.7553356885910034,
+      "learning_rate": 1.0208861311866714e-13,
+      "loss": 1.3457854986190796,
+      "num_input_tokens_seen": 783757445,
+      "peak_memory_allocated_gib": 35.435587882995605,
+      "samples_seen": 1279113.0,
+      "samples_seen_session": 1279113.0,
+      "step": 22667,
+      "step_time_s": 0.8760380861349404,
+      "tflops_per_gpu": 46.44585901802659,
+      "total_flos": 3.7322029924310057e+18,
+      "train_runtime": 20120.1723,
+      "train_tokens_per_second": 38953.814
+    }
+  ],
+  "startup": [
+    {
+      "component": "visual_expert",
+      "count": "234.9M (100.0% of 234.9M)",
+      "kind": "parameters",
+      "state": "trainable"
+    },
+    {
+      "flex_applied": false,
+      "kind": "throughput",
+      "source_reader_sdpa": true
+    },
+    {
+      "group": "model",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    },
+    {
+      "group": "connector",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    }
+  ],
+  "status": "passed",
+  "trainer_state_sha256": "1d5f053a443665ffaa3beed7a12ddc6b8ed77df7a0cba744d43703bd1fd7f6f5"
+}

@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-06T08:13:14.982460+00:00",
+  "status": "passed",
+  "pr": 93,
+  "arm": "n-reader-gains",
+  "experiment": "2026-11-03-reader-variants",
+  "run_id": "2l0mkaag",
+  "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/2l0mkaag",
+  "group_url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/groups/2026-11-03-reader-variants/workspace",
+  "name": "2026-11-03-reader-variants/n-reader-gains",
+  "state": "finished",
+  "final_step": 22667,
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-warmup-r03/n-reader-gains/0.6b/s42/cosine/wandb/offline-run-20261105_184338-2l0mkaag/run-2l0mkaag.wandb",
+  "source_bytes": 58372447,
+  "source_sha256": "0cd50fe4eee758a98046945e7f98fe9843b31dc6a2d9701ac2981a8ba78431cb",
+  "source_identity": [
+    10485933,
+    5348026365333290,
+    58372447,
+    1793920105653383000,
+    1793920105653383000,
+    33152
+  ],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "scientific_base": "970547bc7aa9cfbf8fbd30ad11456fc47d336790",
+  "native_job_id": "f20072fe8918cb94",
+  "training_completion_sha256": "0fe490aa1be4ea254b790c669fe6fec19c0066701f62194a403e439c2503e40a",
+  "existing_before_sync": false,
+  "source_pins": {
+    "devtools/wandb_runs.py": "e3310f1ced4df4e9edaa672f8b0153b8a8b9121cc4d48785286287112670c097",
+    "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+    "devtools/runner-secrets.env": "8e3347ba6c5530c5a91b059f8ada126b7883434b5ac8f66b10342b5bb6e0b56f"
+  },
+  "wandb_version": "0.28.1"
+}

@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-04T17:29:31.859705+00:00",
+  "rule": "reader-grad-spike",
+  "status": "failed",
+  "values": {
+    "grad_norm": 228.7516326904297,
+    "median_20_200": 3.766272783279419,
+    "offending_step": 6,
+    "step": 200
+  }
+}

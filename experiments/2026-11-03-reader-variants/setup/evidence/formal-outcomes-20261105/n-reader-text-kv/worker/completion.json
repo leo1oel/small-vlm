@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-04T23:07:23.419640+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 20841.86438738834,
+  "error_class": null,
+  "exit_code": 0,
+  "failed_arms": [],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "passed_arms": [
+    "n-reader-text-kv"
+  ],
+  "phase": "completed",
+  "status": "passed"
+}

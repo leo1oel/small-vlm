@@ -1,0 +1,14 @@
+{
+  "arm": "n-reader-gains",
+  "at": "2026-11-06T08:47:32.680241+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 1275.1421719240025,
+  "error_class": null,
+  "exit_code": 0,
+  "frames": [],
+  "head": "e43555874fc57e25b12b074a8ce7b6cbd74dfad7",
+  "kind": "geometry",
+  "phase": "completed",
+  "status": "passed",
+  "step": 1000
+}

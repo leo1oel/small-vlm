@@ -1,0 +1,56 @@
+{
+  "accepted_scope": "COCO-1000 and ReCap-256 only",
+  "arm": "n-reader-sep",
+  "at": "2026-11-05T20:14:50.596187+00:00",
+  "audit_source_sha256": "cc9e8f74b6b0c73f790edb8861988b48cc9fbd90735e2b60ec6de656727915d5",
+  "coco1000": {
+    "images": 1000,
+    "nll": [
+      4.5865846330082825,
+      4.968703628568219,
+      5.0422153181380684
+    ],
+    "self_distill_path": "single"
+  },
+  "diagnosis": {
+    "capture_rejects_source_separated_config": true,
+    "compatibility_proof_sha256": "3e7c3621f16992b8ee59e68a94c4fb767792076b2c630e90898a37794c8a5120",
+    "operator_stop_sha256": "7f1b742dc4330646f4e2768527413cd05325dc627ccc7092f6bbd6d5fb03fa28",
+    "private_exception_unobserved": true,
+    "timings_completed": [
+      "coco1000",
+      "recap256"
+    ]
+  },
+  "files": [
+    {
+      "bytes": 355884,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01/coco1000.json",
+      "sha256": "793e9ee06c72cec483d1ec087b1e103b963fd7196b2d981c558a28db1064140e"
+    },
+    {
+      "bytes": 81369,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01/recap256.jsonl",
+      "sha256": "0ee3d45f30a09229f99f59cc6be10833c0e7df0b41cbd13885198da3dfcfc755"
+    },
+    {
+      "bytes": 416,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01/recap256.header.json",
+      "sha256": "fcbca6c52be587ee8e44997688b7aa64dbf310b2b2e1fbc5be4b5edb60ab38b0"
+    },
+    {
+      "bytes": 24,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants/closeout-a01/milestone-n-reader-sep-1000-a01/timings-milestone.tsv",
+      "sha256": "8998734bfd9ecd4d2b0834a0d03a7ee59cc3367ef51c5c07ac782203b391325f"
+    }
+  ],
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "kind": "score-prefix",
+  "new_gpu_work": false,
+  "original_completion_preserved": true,
+  "original_completion_sha256": "b8fbc4cabab46f26c07e82e05b0ca11f0747818fae7acda586adba37c4ecf8ef",
+  "original_config_sha256": "fef00e7d9462f2df695025a2421b2a99b1fd01dabf73ec1fb160f48da0d4a040",
+  "recap256": 256,
+  "status": "passed",
+  "step": 1000
+}

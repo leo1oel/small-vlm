@@ -1,0 +1,12 @@
+{
+  "arm": "n-reader-kv-copy",
+  "at": "2026-11-04T17:10:46.771393+00:00",
+  "cli_exit_code": 0,
+  "config_sha256": "ed143415fc26940a800cbd0b8cc71f743ca223f2d4f4d7e2ac50352efe051245",
+  "cpus": 32,
+  "gpus": 4,
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "job_id": "da487f0a63c37587",
+  "kind": "train",
+  "manifest_sha256": "d0a9809d3f42b8520107ed5581479575cacef2c0e550ee8e189c84b7779ab77c"
+}

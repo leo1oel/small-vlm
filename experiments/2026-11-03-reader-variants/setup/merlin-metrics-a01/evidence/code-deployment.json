@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-04T14:30:00.911316+00:00",
+  "status": "passed",
+  "payload_sha256": "96ac82523f92c6da4b0bfba9f34d1594a990f7b258cf9011cc932c84fb8f0d09",
+  "packages": [
+    {
+      "pr": 89,
+      "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr89-metrics-a01",
+      "head": "e044761943e8bc92b081e09553004f950028c10f",
+      "scientific_base": "8eed62e5a59cff2981d6d1a2125961521b8ce322",
+      "clean": true,
+      "source_sha_verified": true
+    },
+    {
+      "pr": 93,
+      "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr93-metrics-a01",
+      "head": "bd1aefa3609435708d065dc467f148833095b523",
+      "scientific_base": "970547bc7aa9cfbf8fbd30ad11456fc47d336790",
+      "clean": true,
+      "source_sha_verified": true
+    },
+    {
+      "pr": 94,
+      "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr94-metrics-a01",
+      "head": "1e20ab67c581d1ef1b8d8abe9deef7ed971559e1",
+      "scientific_base": "b40165213d4d29fd17d6196216a4e5ddcaff2192",
+      "clean": true,
+      "source_sha_verified": true
+    }
+  ],
+  "no_job_submitted": true
+}

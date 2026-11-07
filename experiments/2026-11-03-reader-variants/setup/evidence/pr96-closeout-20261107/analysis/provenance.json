@@ -1,0 +1,13 @@
+{
+  "analysis_sha256": "b0abc25b01f9f868ac7a156e0e9eb5f00824542ad1f8e8a6014f03ce5721ba51",
+  "approved_stats_sha256": "b68161047a59655103d0bde40e867263bb87342ac957988aede0cfa5e8fc1bae",
+  "figure_sha256": "126ad6bdab9afa4d3e04ab87e970044847c4ba353e4e6f97097724bd9f9a6d97",
+  "scripts": {
+    "assemble_results.py": "40131bf8e9d69ff1de819210579fad9a923ce0cd21f6768f9a61b3c36cdf5156",
+    "analyze_sma60.py": "6589c97eca4ea4380286e54423b35e1ed0e6cc0ad882ad3db2f1bb9d126f6f51",
+    "verify_reader_judges.py": "252aea573b37f51a6e9e4c9525e61f0a388a7cfc02dc785709277f5aa0a122ae",
+    "finish_reader_report.py": "f38c7ce1b0c8a6e359317d630e31038d696e8d84791b63b3379a555eb75f129e"
+  },
+  "report": "report.md",
+  "no_new_experiments_or_resubmissions": true
+}

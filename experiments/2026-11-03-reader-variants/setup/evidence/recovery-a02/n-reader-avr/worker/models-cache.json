@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-04T16:54:09.869054+00:00",
+  "status": "passed",
+  "host": "n124-254-037",
+  "manifest_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "files_sha256": "30fb25516aa02460e98aad3b775775066a1c1513af3a02917dc836ccea84769b",
+  "file_count": 1583,
+  "bytes": 8878502225,
+  "seconds": 186.542970806011,
+  "filesystem": {
+    "target": "/",
+    "source": "overlay",
+    "fstype": "overlay"
+  },
+  "local_root": "/tmp/small-vlm-inputs/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+}

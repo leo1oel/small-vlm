@@ -1,0 +1,120 @@
+{
+  "at": "2026-11-04T14:59:50.242403+00:00",
+  "pr": 93,
+  "arm": "n-reader-text-kv",
+  "head": "bd1aefa3609435708d065dc467f148833095b523",
+  "completion": {
+    "at": "2026-11-04T14:56:06.491372+00:00",
+    "child_exit_code": 0,
+    "elapsed_seconds": 797.8830976699828,
+    "error_class": null,
+    "exit_code": 2,
+    "failed_arms": [
+      "n-reader-text-kv"
+    ],
+    "head": "bd1aefa3609435708d065dc467f148833095b523",
+    "passed_arms": [],
+    "phase": "completed",
+    "status": "failed"
+  },
+  "files": [
+    {
+      "name": "submission.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/submission.json",
+      "bytes": 406,
+      "sha256": "0d83b60ced1a51b534a5d88db181b83503d24b80c3b8141b5ae067bd1d21acdf"
+    },
+    {
+      "name": "training/campaign-plan-86c784c908ed3078.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-metrics-a01/n-reader-text-kv/0.6b/s42/cosine-smoke/campaign-plan-86c784c908ed3078.json",
+      "bytes": 1817,
+      "sha256": "cadabcdcd4f2476cf5cda7b3a148ed96459edd3ce7939e1803aeeaca7ac19ed4"
+    },
+    {
+      "name": "training/checkpoint-4/checkpoint_complete.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-metrics-a01/n-reader-text-kv/0.6b/s42/cosine-smoke/checkpoint-4/checkpoint_complete.json",
+      "bytes": 35,
+      "sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93"
+    },
+    {
+      "name": "training/checkpoint-4/config.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-metrics-a01/n-reader-text-kv/0.6b/s42/cosine-smoke/checkpoint-4/config.json",
+      "bytes": 17419,
+      "sha256": "3c4adb24bc54215f7322ca18b45fe0c25c932ac360501cc42615dc889add400d"
+    },
+    {
+      "name": "training/checkpoint-4/trainer_state.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-metrics-a01/n-reader-text-kv/0.6b/s42/cosine-smoke/checkpoint-4/trainer_state.json",
+      "bytes": 2859,
+      "sha256": "a0763d8c140292fe950deda51f031568da31ca379af0ec425862019818ee6a1e"
+    },
+    {
+      "name": "training/precision-contract.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-03-reader-variants-smoke-metrics-a01/n-reader-text-kv/0.6b/s42/cosine-smoke/precision-contract.json",
+      "bytes": 177,
+      "sha256": "d484444c76d15b86f4f157dff23f2693406189a727dafd42ea37a8c13ad2912b"
+    },
+    {
+      "name": "worker/completion.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/completion.json",
+      "bytes": 320,
+      "sha256": "02add141fa39921e500759a2e2d0107296994d669fc0f5276c0a53ad3b867880"
+    },
+    {
+      "name": "worker/hardware.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/hardware.json",
+      "bytes": 744,
+      "sha256": "7ebe4e7a0fa1baf3f5a93c40d2b9caeaf0ae6c8794fa9aff39eb4a656223cbc0"
+    },
+    {
+      "name": "worker/models-cache.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/models-cache.json",
+      "bytes": 545,
+      "sha256": "11727b8513249ef562d86b3d4515ae77f23fdf1c3830b6110dbde2f05574621f"
+    },
+    {
+      "name": "worker/n-reader-text-kv-failure.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/n-reader-text-kv-failure.json",
+      "bytes": 159,
+      "sha256": "2921cf53b498b6d7f5da52c210773a3a15cf35da4302f2a82cc73f7577af8a68"
+    },
+    {
+      "name": "worker/phases.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/phases.jsonl",
+      "bytes": 955,
+      "sha256": "4216e70b79defbd42b03d153309242d33e997541f28bfff14842d0360fa69b00"
+    },
+    {
+      "name": "worker/shared-input-verification.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/shared-input-verification.json",
+      "bytes": 720,
+      "sha256": "f2652e2ee65517eb3b2a83c19d9dbc8712d2e268f60ddac8e59d23d6834c31a4"
+    },
+    {
+      "name": "worker/smoke-gate.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/smoke-gate.json",
+      "bytes": 436,
+      "sha256": "be0eeb024826eac045a207c2efb4e349790db75f485d75c4983c1d3ce1af7c12"
+    },
+    {
+      "name": "worker/start.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/start.json",
+      "bytes": 265,
+      "sha256": "2ada51593a058c74ad136b37e84eee034688be314db73c01a00758ea07d5fc4b"
+    },
+    {
+      "name": "worker/train-n-reader-text-kv-startup.jsonl",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/train-n-reader-text-kv-startup.jsonl",
+      "bytes": 339,
+      "sha256": "7b2b432a177937b859aa6d79439b9f64699a3f78429f663a8f4198b19ca01f9e"
+    },
+    {
+      "name": "worker/worker-preflight.json",
+      "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-03-reader-variants/metrics-a01/jobs/smoke-n-reader-text-kv-m01/worker/worker-preflight.json",
+      "bytes": 4083,
+      "sha256": "432e151b7aeb440f8b926c7f0ee0b069d9386d48f491723b1dbeb4f1977609d7"
+    }
+  ],
+  "transport_sha256": "7a8da3b834e3e16168255220372dd80b17ba50554418f5aad27f57f0c7e96b6c",
+  "status": "full-bytes-and-sha-verified"
+}
