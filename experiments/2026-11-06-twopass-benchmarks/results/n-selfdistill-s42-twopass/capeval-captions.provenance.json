@@ -1,0 +1,46 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-24-route-selfdistill/n-selfdistill-s42/checkpoint-22667",
+  "files": {
+    "checkpoint_complete.json": [
+      39,
+      1793982943513561800
+    ],
+    "config.json": [
+      17030,
+      1793982943539946000
+    ],
+    "generation_config.json": [
+      214,
+      1793982943554281149
+    ],
+    "model.safetensors": [
+      3092042848,
+      1793983003757714944
+    ],
+    "preprocessor_config.json": [
+      341,
+      1793983003785377612
+    ],
+    "processor_config.json": [
+      437,
+      1793983003848567840
+    ],
+    "tokenizer.json": [
+      11422650,
+      1793983003985355937
+    ],
+    "tokenizer_config.json": [
+      754,
+      1793983004000078808
+    ],
+    "trainer_state.json": [
+      17024058,
+      1793983004169019798
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048,
+    "self_distill_path": "two_pass"
+  }
+}

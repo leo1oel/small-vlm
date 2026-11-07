@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-24-route-selfdistill/n-selfdistill-s42/checkpoint-22667",
+  "saved_gate": 1.0,
+  "base_gate": 1.0,
+  "dtype": "fp32",
+  "conditions": [
+    "image",
+    "text_blocked",
+    "text_only",
+    "gray",
+    "shuffled"
+  ],
+  "gates": [],
+  "max_caption_tokens": 0,
+  "validation": {
+    "key": "000003369564",
+    "model_loss": 1.651625394821167,
+    "scorer": 1.6516253692640674
+  }
+}

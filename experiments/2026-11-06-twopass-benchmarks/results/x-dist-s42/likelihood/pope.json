@@ -1,0 +1,144 @@
+{
+  "task": "pope",
+  "template": "The image shows {article} {object}.",
+  "primary": "auroc_llr per split (adversarial is the hardest)",
+  "co_primary": "auroc_logp_image and auroc_llr_text (no gray reference) per split",
+  "set": {
+    "dir": "/gpfs/scrubbed/jiawei/benchmarks/pope-statements",
+    "manifest_sha256": "93c84216ea9a38a5aa072c74ae7cbf2ca65fbef2d21ef268db2a63ea47576a7c"
+  },
+  "n_items": 9000,
+  "summary": {
+    "adversarial": {
+      "auroc_llr": {
+        "value": 0.6131555555555556,
+        "ci95": [
+          0.5988776444444444,
+          0.6275465555555556
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.5992048888888889,
+        "ci95": [
+          0.5864396777777778,
+          0.6132653888888888
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.660856,
+        "ci95": [
+          0.6464213333333333,
+          0.6754038666666666
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "popular": {
+      "auroc_llr": {
+        "value": 0.7157671111111111,
+        "ci95": [
+          0.6997278555555555,
+          0.731487611111111
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6645866666666667,
+        "ci95": [
+          0.6482787666666667,
+          0.6822330333333333
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.7865013333333334,
+        "ci95": [
+          0.7698462666666667,
+          0.8029148555555555
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "random": {
+      "auroc_llr": {
+        "value": 0.6918033333333333,
+        "ci95": [
+          0.6760572777777778,
+          0.7070803888888889
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.7306804444444445,
+        "ci95": [
+          0.7165865,
+          0.7446097555555555
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.7546728888888888,
+        "ci95": [
+          0.7403635000000001,
+          0.7688828444444444
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "all": {
+      "auroc_llr": {
+        "value": 0.6735753333333333,
+        "ci95": [
+          0.6613019166666667,
+          0.6862236
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.664824,
+        "ci95": [
+          0.6528720222222222,
+          0.6774711592592593
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.734010074074074,
+        "ci95": [
+          0.7204004037037037,
+          0.7468946074074073
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      }
+    }
+  },
+  "scorer": {
+    "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/xdist-tillicum/checkpoint-22667",
+    "config_sha256": "a77089e2ee2debda56beb5c5279ea8ec7a6cefd1a802f4d92ef5a8a186f2fe8b",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "self_distill_path": "single",
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.7315545082092285,
+      "scorer_mean_nll": 4.73155403137207
+    }
+  },
+  "limit": 0,
+  "seconds": 245.1
+}

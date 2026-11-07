@@ -2,7 +2,7 @@
 id: 2026-11-06-twopass-benchmarks
 title: Benchmark the self-distilled native two-pass path (S, S-own) against X-dist at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-twopass-bench)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -50,16 +50,16 @@ jobs:
   - {id: 425292, arm: n-selfdistill-own-s42, kind: eval, part: eval-summary}
   - {id: 425293, arm: cost, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "At matched parameters and compute, two-pass matches X-dist on SugarCrepe and image-only POPE, beats it on referenced POPE, trails it on COCO (+0.09 nats, 69% of G closed), ReCap and ImageNet-100, and sits 2.2-3.5 pp behind on CAPEval; it beats its own single pass on COCO, ReCap, SugarCrepe and CAPEval P."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The self-distilled native models' two-pass path (encode the image with the model's own single pass, then read those image rows again as plain tokens with the same weights) closes 69% of the native-to-tower caption gap; does it also match the separate-tower model on the benchmarks, at the same inference compute and parameter count?
-  answer:
-  meaning:
-  needs_decision:
-  progress:
+  answer: "Partly. At the same parameters and compute as the tower, the two-pass path ties it on compositional matching (SugarCrepe -0.002 [-0.007, +0.004]) and on POPE, closes 69% of the caption-NLL gap and about half of the CAPEval gap (C -2.4 pp, CI touching zero), and stays behind on zero-shot ImageNet-100 (-0.05)."
+  meaning: "Most of what the tower adds is the schedule (encode first, read after), not extra parameters: the same weights get most of the way when run twice. The rest, mainly CAPEval precision and ImageNet zero-shot, comes from training one set of weights for both passes."
+  needs_decision: "Accept the results despite the reproduction check? The rerun reproduces every merlin caption-likelihood number exactly and CAPEval within 2 pp, but four ImageNet-100 top-1 values (by 2-4 of 1,000 images) and two X-dist likelihood scores miss the pre-set 0.001 tolerance, from bf16 GPU numerics; no contrast uses a merlin number. Recommendation: accept."
+  progress: "all 26 jobs done (anchor, six tier-A evaluations, 18 judge passes, cost)"
   eta:
   setup:
     Checkpoints: final checkpoints (22,667 steps, seed 42) of the two self-distilled native models, shared-weight teacher (SMA-58) and own-norm and connector teacher (SMA-59), each evaluated on its two-pass path; no training
@@ -333,7 +333,64 @@ On Tillicum at this PR's head (smoke and tests only; no formal job before approv
 
 ## Results
 
-Not yet run.
+At the same parameters and the same image-row compute as X-dist, the two-pass path matches X-dist on SugarCrepe and on POPE scored by the image alone, beats it on POPE with the gray and text-only references, and trails it on COCO-1000 and ReCap-256 caption NLL and on zero-shot ImageNet-100; on CAPEval it is about 2.4 pp behind on C (unresolved for both teachers) and behind on P (unresolved for S, a counting -3.5 pp for S-own).
+Against its own single pass it is better on COCO, ReCap, SugarCrepe and CAPEval P (both teachers) and on CAPEval C for S, so most of the native-to-tower difference on caption likelihood and compositional matching comes from encoding first and reading after, while ImageNet-100 zero-shot does not move (or gets worse) and stays behind the tower.
+
+All six arms were scored on Tillicum (H200 MIG slices) at the approved commit a2b62c35, one seed, final checkpoints; every contrast below is within this one run.
+Readout and every paired comparison: [readout.md](results/comparisons/readout.md), [readout.json](results/comparisons/readout.json); per-arm tier A in `results/<arm>/tier_a.json`.
+
+### Benchmarks
+
+| Arm                  | COCO NLL ↓ | COCO shuffled gap | ReCap NLL ↓ | CAPEval C | CAPEval P | POPE AUROC (gray-ref., image only) | SugarCrepe (pooled, mean of subsets) | ImageNet-100 top-1 |
+| -------------------- | ---------: | ----------------: | ----------: | --------: | --------: | ---------------------------------: | -----------------------------------: | -----------------: |
+| N-dist               |     4.8627 |            0.7626 |      1.3944 |      41.5 |      41.0 |                       0.680, 0.664 |                         0.757, 0.751 |              0.170 |
+| X-dist               |     4.5656 |            1.1017 |      1.3642 |      46.8 |      45.6 |                       0.674, 0.665 |                         0.793, 0.789 |              0.211 |
+| S, single            |     4.8230 |            0.8275 |      1.3949 |      40.9 |      40.5 |                       0.712, 0.676 |                         0.757, 0.749 |              0.187 |
+| **S, two-pass**      |     4.6567 |            1.0359 |      1.3775 |      44.4 |      43.3 |                       0.715, 0.667 |                         0.791, 0.790 |              0.158 |
+| S-own, single        |     4.8089 |            0.8322 |      1.3944 |      43.3 |      37.6 |                       0.650, 0.679 |                         0.758, 0.750 |              0.186 |
+| **S-own, two-pass**  |     4.6587 |            1.0434 |      1.3768 |      44.4 |      42.1 |                       0.685, 0.670 |                         0.790, 0.789 |              0.176 |
+
+### Decision readout (paired 95% CI, verdict by the pre-registered rule)
+
+| Benchmark                     | S two-pass − X-dist              | S two-pass − S single            | S-own two-pass − X-dist          | S-own two-pass − S-own single    | Fraction of N-to-X closed (S, S-own) |
+| ----------------------------- | -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- | -----------------------------------: |
+| COCO-1000 caption NLL         | +0.091 [+0.077, +0.106] worse    | −0.166 [−0.192, −0.140] better   | +0.093 [+0.079, +0.108] worse    | −0.150 [−0.175, −0.126] better   |                           0.69, 0.69 |
+| COCO-1000 shuffled gap        | −0.066 [−0.085, −0.047] worse    | +0.208 [+0.183, +0.233] better   | −0.058 [−0.078, −0.039] worse    | +0.211 [+0.186, +0.236] better   |                           0.81, 0.83 |
+| ReCap-256 NLL                 | +0.013 [+0.012, +0.015] worse    | −0.017 [−0.019, −0.016] better   | +0.013 [+0.011, +0.014] worse    | −0.018 [−0.019, −0.016] better   |                           0.56, 0.58 |
+| ReCap-256 shuffled gap        | −0.043 [−0.046, −0.040] worse    | +0.033 [+0.030, +0.036] better   | −0.041 [−0.045, −0.038] worse    | +0.033 [+0.030, +0.036] better   |                           0.17, 0.21 |
+| CAPEval C (pp)                | −2.4 [−4.8, +0.0] unresolved     | +3.5 [+1.0, +5.9] better         | −2.4 [−4.8, +0.2] unresolved     | +1.1 [−1.5, +3.8] matches        |                           0.54, 0.55 |
+| CAPEval P (pp)                | −2.2 [−5.0, +0.5] unresolved     | +2.8 [+0.0, +5.4] better         | −3.5 [−6.2, −0.8] worse          | +4.5 [+1.6, +7.4] better         |                           0.51, 0.23 |
+| POPE AUROC, gray-referenced   | +0.041 [+0.031, +0.051] better   | +0.003 [−0.004, +0.011] matches  | +0.011 [+0.003, +0.019] better   | +0.034 [+0.023, +0.046] better   |      X-dist does not lead N-dist |
+| POPE AUROC, image only        | +0.003 [−0.002, +0.007] matches  | −0.009 [−0.014, −0.004] unresolved | +0.006 [+0.001, +0.010] matches | −0.009 [−0.014, −0.004] unresolved |   X-dist does not lead N-dist |
+| POPE AUROC, text-referenced   | +0.026 [+0.019, +0.033] better   | −0.008 [−0.013, −0.003] unresolved | +0.026 [+0.020, +0.033] better | −0.007 [−0.013, −0.002] unresolved |   X-dist does not lead N-dist |
+| SugarCrepe accuracy (pooled)  | −0.002 [−0.007, +0.004] matches  | +0.034 [+0.027, +0.041] better   | −0.003 [−0.008, +0.003] matches  | +0.032 [+0.025, +0.039] better   |                           0.95, 0.92 |
+| ImageNet-100 zero-shot top-1  | −0.053 [−0.070, −0.037] worse    | −0.029 [−0.047, −0.012] worse    | −0.035 [−0.052, −0.018] worse    | −0.010 [−0.027, +0.007] unresolved |                         −0.29, 0.15 |
+
+Between the two teachers' two-pass paths (S-own − S) nothing differs by a counting amount except POPE's gray-referenced AUROC (−0.030 [−0.039, −0.022]); their caption NLLs agree (+0.002 [−0.003, +0.007]), as on merlin.
+The two-pass captions hit the 2,048-token cap and loop about as often as the single passes' (S 25 and 39 of 300 against 33 and 47 single; S-own 37 and 45 against 21 and 37 single; X-dist 21 and 42).
+
+### Inference cost per image
+
+One MIG slice, one job, the first 100 COCO-1000 images after 5 warm-up images (about 250 image rows each), bf16, SDPA math; [inference-cost.json](results/cost/inference-cost.json).
+
+| Arm-path        | Parameters used | Image-row FLOPs, minimal (first image) | Prefill FLOPs as run | Prefill (ms) | Decode step (ms) | Scoring forward (ms) |
+| --------------- | --------------: | -------------------------------------: | -------------------: | -----------: | ---------------: | -------------------: |
+| N-dist          |          773.0M |                                  231.9 G |              319.0 G |         36.0 |             17.9 |                 36.7 |
+| S single        |          773.0M |                                  231.9 G |              319.0 G |         36.1 |             17.8 |                 36.7 |
+| S two-pass      |          773.0M |                                  456.5 G |              550.5 G |         62.0 |             18.3 |                 66.2 |
+| S-own two-pass  |          775.2M |                                  457.6 G |              551.6 G |         61.8 |             18.4 |                 66.2 |
+| X-dist          |          776.5M |                                  458.2 G |              564.4 G |         60.0 |             16.9 |                 61.0 |
+
+The two-pass path costs X-dist's compute and parameters: 1.7x the single pass's prefill time and FLOPs, the same decode step (X-dist's is 1 ms faster, since its LM has no routed visual experts), and 0.3% fewer parameters in use than X-dist (whose 952.6M stored include 176.2M of tower text attention no image row uses).
+Wall times are a 1/7 H200 slice's; ratios are what carries over.
+
+### Anchors
+
+- **Harnesses (anchor 1):** on 100 COCO-1000 pairs, both checkpoints and both paths, the COCO, ReCap and likelihood routes reproduced the committed per-image NLLs within 1e-6 nats (COCO exactly) and forced decoding through `generate` within 0.0011-0.0022 nats; [results/anchor/](results/anchor/).
+- **Reproduction of the merlin records (anchor 2):** the rerun comparators reproduce every committed COCO-1000, ReCap-256 and centroid number exactly, and CAPEval C and P within the 2.0 pp margin (largest: X-dist P −1.91, S-own P −2.00).
+    Six likelihood headlines miss the pre-registered 0.001 tolerance: ImageNet-100 top-1 by +0.003, +0.002, +0.004 and −0.004 (3, 2, 4 and 4 of 1,000 images), X-dist's SugarCrepe pooled accuracy by +0.0023 and its gray-referenced POPE AUROC by −0.0010.
+    The likelihood suite scores in batched bf16, and its own parity validation on the same text already differs between the clusters (X-dist 4.73405 on merlin, 4.73155 here), so these are rank flips of borderline items from GPU numerics; the tolerance assumed the determinism only the math-SDPA COCO scorer and fp32 ReCap scorer have.
+    Every deviation is at most a quarter of that benchmark's margin, and no contrast above uses a merlin number, but the rule sends a missed tolerance to firstmate, so acceptance is the open decision in the TL;DR.
 
 ## Log
 
@@ -344,3 +401,5 @@ Not yet run.
 - 2026-11-06: approved. SMA-64 moved to Approved in Linear (owner: "可以, 那我们测一下这个吧"); `sync` recorded the PR head a2b62c359a1b39b255307bf923b2731c4efc783b (the pre-commit bot's table formatting of this README on top of ef1ad390) as `commit:`.
     Launched from the worktree at that code (`git diff --name-only a2b62c35 HEAD -- . ':!experiments'` empty) with the Run section's commands: the anchor job, the two two-pass and four single-path tier-A evaluations (scores and captions on MIG slices, judges and summaries as CPU jobs) and the cost job, 26 jobs in all; the four checkpoints' sha256 matched the Arms table.
 - 2026-11-06: anchor job 425268 failed after its first check (S, two-pass, 100 pairs: COCO exact, ReCap and likelihood within 1e-6 nats per image, forced decoding within 0.0011): the Run section's `gpu()` set `PYTHONPATH` for the first command of its `&&` chain only, so the second check imported the main checkout's `vlm`. The wrapper now exports it; the other three checks were resubmitted as 425294. The tier-A jobs export `PYTHONPATH` themselves and the cost job is a single command, so neither was affected.
+- 2026-11-07: all 26 jobs completed (scores 61-94 min and captions 75-89 min per arm on one MIG slice, judges 33-36 min each on CPU, cost 9 min, anchor 4 min); `compare.sh` ran as a CPU job and the results were collected into `results/`.
+    The merlin-reproduction anchor missed its 0.001 tolerance on six likelihood headlines (bf16 GPU numerics, at most a quarter of any margin; see Results, Anchors); per the rule, acceptance went to firstmate as the TL;DR's `needs_decision`.

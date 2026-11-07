@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-11-06-twopass-benchmarks-n-selfdistill-s42-twopass,Scene & Object,48.0892,46.2334,148,1565,1820,7039
+2026-11-06-twopass-benchmarks-n-selfdistill-s42-twopass,People & Activity,42.4463,43.7081,60,587,756,3164
+2026-11-06-twopass-benchmarks-n-selfdistill-s42-twopass,Text & Interface,41.0531,35.9818,40,317,564,2146
+2026-11-06-twopass-benchmarks-n-selfdistill-s42-twopass,Design & Knowledge,43.6544,34.5884,52,395,747,2616

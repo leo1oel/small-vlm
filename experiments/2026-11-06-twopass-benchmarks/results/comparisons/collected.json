@@ -1,0 +1,47 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/run/comparisons",
+  "host": "tillicum-login01",
+  "collected": "2026-11-07T02:49:05+00:00",
+  "files": {
+    "n-selfdistill-own-s42-twopass-vs-n-dist-s42.json": {
+      "sha256": "8d8dc1d2dcecc10e1e490c41e1e919302509b977c84ed449fe33eca6c1ec2cff",
+      "bytes": 4213
+    },
+    "n-selfdistill-own-s42-twopass-vs-n-selfdistill-own-s42.json": {
+      "sha256": "97844792877a08046852821afeef05975dea7fd64003c5ac39eb2fbe3731d528",
+      "bytes": 4222
+    },
+    "n-selfdistill-own-s42-twopass-vs-n-selfdistill-s42-twopass.json": {
+      "sha256": "c94f3a26ba753caf56214ad8bad5fc3de38d5b7ea74f2ade85f2580f851e3ba8",
+      "bytes": 4270
+    },
+    "n-selfdistill-own-s42-twopass-vs-x-dist-s42.json": {
+      "sha256": "cdd6d8b38cf09532bf9ae2690ef153985598c2b85bd7c65de6ec57e95397a91a",
+      "bytes": 4224
+    },
+    "n-selfdistill-s42-twopass-vs-n-dist-s42.json": {
+      "sha256": "ee91cfe883d0c8bd33d5c56e4a47f9e6ad1cb56a48aa27f188eda75d40e4e1a3",
+      "bytes": 4206
+    },
+    "n-selfdistill-s42-twopass-vs-n-selfdistill-s42.json": {
+      "sha256": "3e3b5335ba956fde09ac7d5124393000d386a54ba7ed5bb00a7e41df4d00f704",
+      "bytes": 4224
+    },
+    "n-selfdistill-s42-twopass-vs-x-dist-s42.json": {
+      "sha256": "5ce5294cf2aa13cfd4129b7ebb881b60daede8725dcb8f01f93898911acf35b6",
+      "bytes": 4224
+    },
+    "readout.json": {
+      "sha256": "b57e2c7875efaf7637fe196e1472fc8f71b8da4c6958d2736e5e2df37dc27c1d",
+      "bytes": 45774
+    },
+    "readout.md": {
+      "sha256": "4023e19ba7a8d8ce8b4a45382fe9de65d3ce739a3e3c999f97bc34744e8ba10f",
+      "bytes": 8801
+    },
+    "x-dist-s42-vs-n-dist-s42.json": {
+      "sha256": "47f36e0d790251a2aff8b8dee259a61da7d2f638205c04e2e83f8502f3e0f908",
+      "bytes": 4178
+    }
+  }
+}

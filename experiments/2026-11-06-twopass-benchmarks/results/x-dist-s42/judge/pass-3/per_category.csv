@@ -1,0 +1,5 @@
+model,category,C,P,n_images,yes1,no1,total1
+2026-11-06-twopass-benchmarks-x-dist-s42,Scene & Object,48.828,50.6546,148,1741,1696,7039
+2026-11-06-twopass-benchmarks-x-dist-s42,People & Activity,46.9027,42.7224,60,634,850,3164
+2026-11-06-twopass-benchmarks-x-dist-s42,Text & Interface,50.3262,36.2963,40,392,688,2146
+2026-11-06-twopass-benchmarks-x-dist-s42,Design & Knowledge,41.4755,40.6452,52,441,644,2616

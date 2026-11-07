@@ -1,0 +1,51 @@
+{
+  "task": "imagenet100_zeroshot",
+  "template": "A photo of {article} {name}.",
+  "primary": "top-1 accuracy of the total caption log-likelihood over 100 class prompts",
+  "classes": "every tenth of the sorted 1000 ImageNet-1k synsets",
+  "selection_sha256": "e993563efd25c8c3b3c80e1a9b07cdcbccf88cf93c27d85d747a82d8a4d70e1f",
+  "n_items": 1000,
+  "summary": {
+    "top1": {
+      "value": 0.186,
+      "ci95": [
+        0.162,
+        0.21
+      ],
+      "n": 1000
+    },
+    "top1_debiased": {
+      "value": 0.072,
+      "ci95": [
+        0.056,
+        0.089
+      ],
+      "n": 1000
+    },
+    "top1_text_debiased": {
+      "value": 0.198,
+      "ci95": [
+        0.173,
+        0.223
+      ],
+      "n": 1000
+    },
+    "top5": 0.41,
+    "chance": 0.01
+  },
+  "scorer": {
+    "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667",
+    "config_sha256": "bc7f6abbff14f90a4820f20f39ec7e8360708c8ae843f81255353f3de4a5a0fd",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "self_distill_path": "single",
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.784961700439453,
+      "scorer_mean_nll": 4.784961700439453
+    }
+  },
+  "limit": 0,
+  "seconds": 1647.9
+}
