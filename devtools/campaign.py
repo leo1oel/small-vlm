@@ -754,6 +754,28 @@ def _arms() -> list[Arm]:
             ("0.6b",),
             stage1="transplant",
         ),
+        # SMA-65: the native two-pass model trained on its two-pass CE alone (P), and
+        # P with R-SEP's separate image softmax in the second pass (P+R).
+        Arm(
+            "n-twopass",
+            "exp-campaign-n-twopass",
+            "SMA-65",
+            "1b",
+            "n-selfdistill-own trained on the two-pass CE alone, no single-pass CE or KL",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
+        Arm(
+            "n-twopass-sep",
+            "exp-campaign-n-twopass-sep",
+            "SMA-65",
+            "1b",
+            "n-twopass whose second-pass text also reads the image in R-SEP's separate softmax",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
         # SMA-60: the reader family on N-dist's CE-only recipe; each arm differs from
         # n-dist by how text reads the image rows alone.
         *(

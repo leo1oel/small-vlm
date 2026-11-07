@@ -160,7 +160,7 @@ def run_prepared_backbone(
         )
         if str(getattr(model.config, "self_distill_eval_path", "single")) == "two_pass":
             # Self-distilled native model: read its weight-shared two-pass path.
-            with plain_reader_pass(model):
+            with plain_reader_pass(model, batch.image_block_ids):
                 outputs = model.model(
                     inputs_embeds=self_distill_two_pass_embeds(
                         batch.inputs_embeds,

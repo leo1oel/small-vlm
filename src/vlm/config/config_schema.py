@@ -1362,6 +1362,16 @@ class SelfDistillConfig:
     norm), copied from the LM's at a fresh build. ``teacher_connector``: a residual
     two-layer GELU MLP on the spliced image rows, its output layer zero-initialized,
     the analog of X-dist's connector. Both start the teacher at the shared-weight path.
+
+    Two options serve a model meant to run its two-pass path at inference.
+    ``single_pass_ce: false`` drops the single pass's own caption CE (and requires
+    ``kl_weight: 0``, since the KL trains only the single pass), so the loss is the
+    two-pass CE alone, X-dist's objective; the single pass then trains only through
+    the image rows it hands to the second pass. ``second_pass_image_reader``: in the
+    second pass, each layer's text queries also read the image rows alone, SMA-60
+    R-SEP's separate image softmax over the same Q, K and V, written through a
+    per-layer W_O that starts at zero, so a fresh reader leaves the two-pass path
+    exactly as it was; the single pass never runs it. Both default off.
     """
 
     enabled: bool = False
@@ -1369,6 +1379,8 @@ class SelfDistillConfig:
     kl_weight: float = 1.0
     teacher_norms: bool = False
     teacher_connector: bool = False
+    single_pass_ce: bool = True
+    second_pass_image_reader: bool = False
 
 
 @dataclass

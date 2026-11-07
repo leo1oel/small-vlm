@@ -1,0 +1,17 @@
+defaults:
+  - exp-campaign-n-selfdistill-own
+  - _self_
+
+# SMA-65 P, the native two-pass model trained for its two-pass path: S-own's two
+# passes (the single pass's final image rows, through the residual connector, read
+# by a second pass on its own norm gains), but the loss is the two-pass caption CE
+# alone, X-dist's objective. No single-pass CE and no KL, so no weight also has to
+# serve the single pass, which becomes the encoder: it trains only through the image
+# rows the second pass reads. Inference runs both passes.
+model:
+  self_distill:
+    single_pass_ce: false
+    kl_weight: 0.0
+
+trainer:
+  run_name: campaign-n-twopass

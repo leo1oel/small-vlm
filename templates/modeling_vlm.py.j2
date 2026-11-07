@@ -16,6 +16,7 @@ import copy
 import logging
 import math
 import os
+import sys
 from typing import Any
 
 import torch
@@ -5910,6 +5911,15 @@ class SelfDistillTeacher(nn.Module):
     build the gains copy the LM's and the connector's output layer is zero, so the
     teacher starts exactly at the shared-weight path; the KL teacher is detached,
     so these parameters train only through the two-pass CE.
+
+    ``reader``: the second pass's image reader, SMA-60 R-SEP's separate image
+    softmax moved into the second pass. Each layer's text queries also read the
+    second pass's image rows (the re-encoded rows, on their own K/V there, the text
+    projections) in a softmax over image keys alone, written through a per-layer
+    W_O (``reader_o``) that starts at zero, on top of the plain causal read; see
+    ``_self_distill_reader_attention_forward``. ``plain_reader_pass`` arms it, so
+    the single pass never runs it, and a fresh reader leaves the two-pass path
+    exactly as it was.
     """
 
     # The norms of one decoder layer that the teacher owns: attribute, module path.
@@ -5928,6 +5938,7 @@ class SelfDistillTeacher(nn.Module):
         *,
         norms: bool,
         connector: bool,
+        reader_width: int = 0,
     ) -> None:
         super().__init__()
         self.norms = bool(norms)
@@ -5952,9 +5963,20 @@ class SelfDistillTeacher(nn.Module):
             if connector
             else None
         )
+        # The second-pass image reader's W_O, one per layer: attention width (all
+        # query heads) to the hidden size, bias-free like the LM's O.
+        self.reader_o = (
+            nn.ModuleList(
+                nn.Linear(int(reader_width), hidden_size, bias=False)
+                for _ in range(int(num_layers))
+            )
+            if reader_width
+            else None
+        )
 
     def reset_parameters(self, backbone: Any) -> None:
-        """Gains from the backbone's current norms; a fresh, zero-output connector."""
+        """Gains from the backbone's current norms; a fresh, zero-output connector
+        and zero reader W_O."""
         if self.norms:
             for name, path in self.LAYER_NORMS:
                 gains = nn.ParameterList(
@@ -5967,6 +5989,9 @@ class SelfDistillTeacher(nn.Module):
             self.connector[0].reset_parameters()
             nn.init.zeros_(self.connector[2].weight)
             nn.init.zeros_(self.connector[2].bias)
+        if self.reader_o is not None:
+            for writer in self.reader_o:
+                nn.init.zeros_(writer.weight)
 
     def norm_swaps(self, backbone: Any) -> list[tuple[Any, nn.Parameter]]:
         """(norm module, teacher gain) pairs of the second pass; none without norms."""
@@ -5981,23 +6006,219 @@ class SelfDistillTeacher(nn.Module):
 
 
 def install_self_distill_teacher(model: Any, config: Any) -> None:
-    """Build the two-pass teacher's own parameters (Arm S follow-up), when configured."""
+    """Build the two-pass path's own parameters (Arm S follow-ups), when configured."""
     norms = bool(getattr(config, "self_distill_teacher_norms", False))
     connector = bool(getattr(config, "self_distill_teacher_connector", False))
-    if not (norms or connector):
+    reader = bool(getattr(config, "self_distill_second_pass_image_reader", False))
+    if not (norms or connector or reader):
         return
     hidden = int(config.hidden_size)
     head_dim = int(getattr(config, "head_dim", None) or hidden // config.num_attention_heads)
-    model.self_distill_teacher = SelfDistillTeacher(
-        len(model.layers), hidden, head_dim, norms=norms, connector=connector
+    teacher = SelfDistillTeacher(
+        len(model.layers),
+        hidden,
+        head_dim,
+        norms=norms,
+        connector=connector,
+        reader_width=int(config.num_attention_heads) * head_dim if reader else 0,
     )
+    model.self_distill_teacher = teacher
+    if teacher.reader_o is None:
+        return
+    for layer, writer in zip(model.layers, teacher.reader_o, strict=True):
+        attention = layer.self_attn
+        if "forward" in vars(attention):
+            raise ValueError(
+                "the second-pass image reader wraps the attention class forward, which "
+                "another option already replaced"
+            )
+        # A nonregistered reference: the teacher owns the writer.
+        attention._self_distill_reader_o = [writer]
+        attention._self_distill_reader_armed = False
+        attention._self_distill_reader_rows = None
+        attention._self_distill_reader_cached_keys = None
+        attention.forward = _self_distill_reader_attention_forward.__get__(
+            attention, type(attention)
+        )
 
 
 def init_self_distill_teacher(model: Any) -> None:
-    """Fresh builds: copy the LM's norm gains and zero the connector's output."""
+    """Fresh builds: copy the LM's norm gains and zero the connector's output and the
+    reader's W_O."""
     teacher = getattr(model, "self_distill_teacher", None)
     if teacher is not None:
         teacher.reset_parameters(model)
+
+
+def self_distill_reader_attentions(model: Any) -> list[nn.Module]:
+    """The attention modules carrying the second-pass image reader (empty without it)."""
+    layers = getattr(getattr(model, "model", model), "layers", None) or []
+    return [
+        layer.self_attn
+        for layer in layers
+        if getattr(layer.self_attn, "_self_distill_reader_o", None) is not None
+    ]
+
+
+def _self_distill_reader_keys(
+    attention: Any,
+    *,
+    batch_size: int,
+    query_length: int,
+    key_length: int,
+    device: torch.device,
+) -> tuple[Tensor, Tensor]:
+    """Image keys and image queries of one second-pass attention call.
+
+    ``_self_distill_reader_rows`` holds the call's image rows (``plain_reader_pass``
+    sets them; None means all rows are text). The keys of a cached call are the
+    prefix's, kept from the call that filled it, followed by the new rows, so the
+    decode steps of two-pass generation still find the prompt's image rows; a call
+    with no prefix starts the record afresh.
+    """
+    rows = attention._self_distill_reader_rows
+    current = (
+        torch.zeros(batch_size, query_length, dtype=torch.bool, device=device)
+        if rows is None
+        else rows.to(device=device, dtype=torch.bool)
+    )
+    if current.shape[0] != batch_size and batch_size % current.shape[0] == 0:
+        current = current.repeat_interleave(batch_size // current.shape[0], dim=0)
+    if tuple(current.shape) != (batch_size, query_length):
+        raise ValueError(
+            f"second-pass reader rows {tuple(current.shape)} do not match the attention "
+            f"call {(batch_size, query_length)}"
+        )
+    past_length = key_length - query_length
+    if past_length < 0:
+        raise ValueError("second-pass reader saw fewer keys than queries")
+    if past_length == 0:
+        keys = current
+    else:
+        prefix = attention._self_distill_reader_cached_keys
+        if prefix is None:
+            prefix = torch.zeros(batch_size, past_length, dtype=torch.bool, device=device)
+        prefix = prefix.to(device=device)
+        if prefix.shape[0] != batch_size and batch_size % prefix.shape[0] == 0:
+            prefix = prefix.repeat_interleave(batch_size // prefix.shape[0], dim=0)
+        if tuple(prefix.shape) != (batch_size, past_length):
+            raise ValueError(
+                "second-pass reader key record does not match the KV-cache prefix: "
+                f"{tuple(prefix.shape)} != {(batch_size, past_length)}"
+            )
+        keys = torch.cat((prefix, current), dim=1)
+    attention._self_distill_reader_cached_keys = keys.detach()
+    return keys, current
+
+
+def _self_distill_reader_allowed(
+    attention_mask: Tensor | None, *, query_length: int, key_length: int, device: torch.device
+) -> Tensor:
+    """The plain read's allowed (query, key) edges as a boolean [B or 1, 1, Lq, Lk] mask."""
+    if attention_mask is None:
+        # The class forward's SDPA runs is_causal: key j is visible to query i up to
+        # the query's own position after the cached prefix.
+        query_positions = torch.arange(query_length, device=device) + (key_length - query_length)
+        key_positions = torch.arange(key_length, device=device)
+        return (key_positions[None, :] <= query_positions[:, None])[None, None]
+    mask = attention_mask[..., :key_length].to(device=device)
+    if mask.dtype == torch.bool:
+        return mask
+    return mask > torch.finfo(mask.dtype).min / 2
+
+
+def _self_distill_reader_attention_forward(
+    self: Any,
+    hidden_states: Tensor,
+    position_embeddings: tuple[Tensor, Tensor],
+    attention_mask: Tensor | None,
+    past_key_values: Any | None = None,
+    **kwargs: Any,
+) -> tuple[Tensor, Tensor | None]:
+    """Qwen3 attention, plus the second-pass image reader of the text queries.
+
+    Unarmed (the single pass, and any call outside ``plain_reader_pass``) this is
+    the class forward. Armed, it computes the class forward's plain causal read
+    with the same operations, and every text query also reads the image keys
+    alone: a second softmax over the same Q, K and V restricted to the call's
+    image rows (in the second pass these are the re-encoded image rows on their
+    own K/V, the text projections), whose message enters the residual stream
+    through the layer's reader W_O. Image-row queries keep the plain read, and a
+    text query with no image key before it gets no message. A zero W_O leaves the
+    output exactly the plain read.
+    """
+    if not self._self_distill_reader_armed:
+        return type(self).forward(
+            self,
+            hidden_states,
+            position_embeddings,
+            attention_mask,
+            past_key_values=past_key_values,
+            **kwargs,
+        )
+    input_shape = hidden_states.shape[:-1]
+    hidden_shape = (*input_shape, -1, self.head_dim)
+    query_states = self.q_norm(self.q_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
+    key_states = self.k_norm(self.k_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
+    value_states = self.v_proj(hidden_states).view(hidden_shape).transpose(1, 2)
+    cos, sin = position_embeddings
+    # Resolved as the class forward resolves it, a module global at call time, so the
+    # fused-rotary throughput lever applies here too.
+    rotary = sys.modules[type(self).__module__].apply_rotary_pos_emb
+    query_states, key_states = rotary(query_states, key_states, cos, sin)
+    if past_key_values is not None:
+        key_states, value_states = past_key_values.update(key_states, value_states, self.layer_idx)
+    attention_interface = ALL_ATTENTION_FUNCTIONS.get_interface(
+        self.config._attn_implementation, eager_attention_forward
+    )
+    dropout = 0.0 if not self.training else self.attention_dropout
+    attn_output, attn_weights = attention_interface(
+        self,
+        query_states,
+        key_states,
+        value_states,
+        attention_mask,
+        dropout=dropout,
+        scaling=self.scaling,
+        sliding_window=self.sliding_window,
+        **kwargs,
+    )
+    native = self.o_proj(attn_output.reshape(*input_shape, -1).contiguous())
+    key_length = int(key_states.shape[-2])
+    image_keys, image_queries = _self_distill_reader_keys(
+        self,
+        batch_size=int(hidden_states.shape[0]),
+        query_length=int(hidden_states.shape[1]),
+        key_length=key_length,
+        device=hidden_states.device,
+    )
+    allowed = (
+        _self_distill_reader_allowed(
+            attention_mask,
+            query_length=int(hidden_states.shape[1]),
+            key_length=key_length,
+            device=hidden_states.device,
+        )
+        & image_keys[:, None, None, :]
+    )
+    reads = allowed.any(dim=-1, keepdim=True)
+    # A query with no image key before it reads every key instead, so its softmax
+    # stays finite in both directions; its message is zeroed right after.
+    message = nn.functional.scaled_dot_product_attention(
+        query_states,
+        repeat_kv(key_states, self.num_key_value_groups),
+        repeat_kv(value_states, self.num_key_value_groups),
+        attn_mask=allowed | ~reads,
+        dropout_p=dropout,
+        scale=self.scaling,
+    ).masked_fill(~reads, 0.0)
+    image_delta = self._self_distill_reader_o[0](
+        message.transpose(1, 2).reshape(*input_shape, -1).contiguous()
+    )
+    return (
+        torch.where(image_queries.unsqueeze(-1), native, native + image_delta),
+        attn_weights,
+    )
 
 
 def self_distill_two_pass_embeds(
@@ -6028,13 +6249,16 @@ def self_distill_two_pass_embeds(
     return inputs_embeds.masked_scatter(rows.unsqueeze(-1), spliced.to(inputs_embeds.dtype))
 
 
-def plain_reader_pass(model: Any) -> Any:
+def plain_reader_pass(model: Any, image_block_ids: Tensor | None = None) -> Any:
     """Scope a backbone pass to the plain causal text path (Arm S's second pass).
 
     Clears the per-layer cross-modal masks (the caller passes the base causal
     mask), the visual-expert routing mask, so image rows run on the text weights,
     and the mixed MRoPE positions, so every row gets 1D RoPE, then restores them.
-    A ``SelfDistillTeacher`` with norms swaps its gains in for the LM's meanwhile.
+    A ``SelfDistillTeacher`` with norms swaps its gains in for the LM's meanwhile,
+    and one with the second-pass image reader arms it, its image rows the pass's
+    ``image_block_ids >= 0`` (None: every row of the pass is text, as in text-only
+    rows and two-pass decode steps, which read the image rows their cache holds).
     """
     names = (
         "_xmodal_mask",
@@ -6053,6 +6277,10 @@ def plain_reader_pass(model: Any) -> Any:
     teacher = getattr(model.model, "self_distill_teacher", None)
     swaps = [] if teacher is None else teacher.norm_swaps(model.model)
     saved_gains = [norm._parameters["weight"] for norm, _ in swaps]
+    readers = self_distill_reader_attentions(model)
+    reader_names = ("_self_distill_reader_armed", "_self_distill_reader_rows")
+    saved_readers = [{name: getattr(reader, name) for name in reader_names} for reader in readers]
+    reader_rows = None if image_block_ids is None else image_block_ids.ge(0)
     try:
         for layer in model.model.layers:
             for name in names:
@@ -6061,8 +6289,14 @@ def plain_reader_pass(model: Any) -> Any:
         model._set_mrope_positions(None)
         for norm, gain in swaps:
             norm._parameters["weight"] = gain
+        for reader in readers:
+            reader._self_distill_reader_armed = True
+            reader._self_distill_reader_rows = reader_rows
         yield
     finally:
+        for reader, state in zip(readers, saved_readers, strict=True):
+            for name, value in state.items():
+                setattr(reader, name, value)
         for (norm, _), gain in zip(swaps, saved_gains, strict=True):
             norm._parameters["weight"] = gain
         for layer, state in zip(model.model.layers, saved_layers, strict=True):
@@ -6116,6 +6350,11 @@ def compute_self_distill_loss(
     stream through the single pass's final image rows; the KL teacher is
     detached, so the KL trains only the single pass. Each KL chunk is
     checkpointed, so no full-vocabulary state outlives its chunk.
+
+    Without the single pass's own CE (``self_distill_single_pass_ce`` false, which
+    requires a zero KL weight) the loss is the two-pass CE alone: the KL is not
+    computed, and the single pass trains only through the image rows it hands to
+    the second pass.
     """
     if inputs_embeds is None:
         raise ValueError("self-distillation needs the spliced input embeddings")
@@ -6129,7 +6368,7 @@ def compute_self_distill_loss(
             getattr(model.model, "self_distill_teacher", None),
         )
     )
-    with plain_reader_pass(model):
+    with plain_reader_pass(model, image_block_ids):
         two_pass = model.model(
             inputs_embeds=embeds,
             attention_mask=attention_mask,
@@ -6139,6 +6378,18 @@ def compute_self_distill_loss(
     flat_single = single_hidden.reshape(-1, single_hidden.shape[-1])
     flat_two = two_pass.reshape(-1, two_pass.shape[-1])
     n_valid = int(valid.sum())
+    if not bool(getattr(model.config, "self_distill_single_pass_ce", True)):
+        # The two-pass objective: the KL trains only the single pass, so it is off.
+        two_ce_sum = (
+            caption_ce_sum(model, flat_two[valid], targets, chunk_size)
+            if n_valid
+            else model.lm_head(flat_two[:1]).float().sum() * 0.0
+        )
+        two_ce, _ = distributed_counted_mean(two_ce_sum, n_valid)
+        return float(getattr(model.config, "self_distill_two_pass_ce_weight", 1.0)) * two_ce, {
+            "caption_valid_tokens": torch.tensor(float(n_valid), device=flat_two.device),
+            "caption_two_pass_ce_sum": two_ce_sum.detach(),
+        }
     if n_valid:
         two_valid = flat_two[valid]
         single_valid = flat_single[valid]
@@ -12319,7 +12570,7 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 position_ids=position_ids,
                 use_cache=False,
             ).last_hidden_state
-            with plain_reader_pass(self):
+            with plain_reader_pass(self, image_block_ids):
                 return super().forward(
                     inputs_embeds=self_distill_two_pass_embeds(
                         inputs_embeds,
@@ -12340,7 +12591,8 @@ class VLMForCausalLM({{ causal_parent_class }}):
         if two_pass_eval and image_block_ids is None and images is None:
             # Rows with no image to encode (text-only inputs, two-pass decode steps)
             # run the second pass alone, as the training loss's text-only rows do:
-            # the plain path plus any teacher norms.
+            # the plain path plus any teacher norms, and any second-pass image reader,
+            # which in decode steps reads the prompt's image rows the cache holds.
             with plain_reader_pass(self):
                 return super().forward(
                     input_ids=input_ids,
@@ -12758,6 +13010,13 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 teacher_image_positions=visual_credit_teacher_image_positions,
             )
             components.update(credit_components)
+        elif self_distill_active and not bool(
+            getattr(self.config, "self_distill_single_pass_ce", True)
+        ):
+            # The two-pass objective: the single pass has no caption CE of its own
+            # and trains only through the image rows its second pass reads, so no
+            # vocabulary projection runs here (compute_self_distill_loss adds the loss).
+            loss = zero
         elif n_valid == 0:
             # Degenerate batch with every target ignored (the reference path
             # would produce NaN): emit an exact-zero loss that still touches
@@ -13853,6 +14112,8 @@ class VLMForCausalLM({{ causal_parent_class }}):
             self._set_mrope_positions(None)
             self._image_router_gen_rows = None
             self._self_distill_gen_image_rows = None
+            for reader in self_distill_reader_attentions(self):
+                reader._self_distill_reader_cached_keys = None
             image_router = getattr(self.model, "image_depth_router", None)
             if image_router is not None:
                 image_router.begin(None)
