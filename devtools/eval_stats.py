@@ -363,6 +363,12 @@ def coco1000_rows(path: Path) -> dict[str, np.ndarray]:
         eos = np.asarray([[r[f"{c}_eos_nll"] for c in conds] for r in rows], dtype=np.float64)
         out["caption_nll"] = out["nll"] - eos
         out["caption_tokens"] = out["tokens"] - 1
+    # Content tokens: every non-EOS target except the last (paper_heldout_eval.scored_row).
+    if all(f"{c}_content_nll_sum" in r for r in rows for c in conds):
+        out["content_nll"] = np.asarray(
+            [[r[f"{c}_content_nll_sum"] for c in conds] for r in rows], dtype=np.float64
+        )
+        out["content_tokens"] = np.asarray([r["content_tokens"] for r in rows], dtype=np.float64)
     return out
 
 
@@ -371,6 +377,7 @@ def coco1000_summary(path: Path) -> dict[str, Any]:
     out: dict[str, Any] = {"n_images": len(rows["keys"])}
     for prefix, nll, tokens in (
         ("caption_token", rows.get("caption_nll"), rows.get("caption_tokens")),
+        ("content_token", rows.get("content_nll"), rows.get("content_tokens")),
         ("with_eos", rows["nll"], rows["tokens"]),
     ):
         if nll is None or tokens is None:
@@ -494,6 +501,7 @@ def compare(dir_a: Path, dir_b: Path, draws: int = DRAWS) -> dict[str, Any]:
         result: dict[str, Any] = {}
         for prefix, nll_key, tok_key in (
             ("caption_token", "caption_nll", "caption_tokens"),
+            ("content_token", "content_nll", "content_tokens"),
             ("with_eos", "nll", "tokens"),
         ):
             if nll_key not in ra or nll_key not in rb:
@@ -609,6 +617,12 @@ HEADLINE = (
     ("coco1000.caption_token.gap_shuffled", ("coco1000", "caption_token", "gap_shuffled")),
     ("coco1000.caption_token.gap_blank", ("coco1000", "caption_token", "gap_blank")),
     ("coco1000.caption_token.nll_correct", ("coco1000", "caption_token", "nll_correct")),
+    # COCO-1000 without the sentence-ending target either, which a stronger image reader
+    # pays for by predicting more description; read it beside ReCap-256 NLL.
+    ("coco1000.content_token.gap_shuffled", ("coco1000", "content_token", "gap_shuffled")),
+    ("coco1000.content_token.gap_blank", ("coco1000", "content_token", "gap_blank")),
+    ("coco1000.content_token.nll_correct", ("coco1000", "content_token", "nll_correct")),
+    ("recap256.nll_image", ("recap256", "nll_image", "value")),
     ("recap256.gap_shuffled", ("recap256", "gap_shuffled", "value")),
     ("recap256.gap_text_only", ("recap256", "gap_text_only", "value")),
     ("capeval.C", ("capeval", "C", "mean_over_passes")),
@@ -629,6 +643,10 @@ HEADLINE_COMPARE = {
     "coco1000.caption_token.gap_shuffled": ("coco1000", "caption_token", "gap_shuffled"),
     "coco1000.caption_token.gap_blank": ("coco1000", "caption_token", "gap_blank"),
     "coco1000.caption_token.nll_correct": ("coco1000", "caption_token", "nll_correct"),
+    "coco1000.content_token.gap_shuffled": ("coco1000", "content_token", "gap_shuffled"),
+    "coco1000.content_token.gap_blank": ("coco1000", "content_token", "gap_blank"),
+    "coco1000.content_token.nll_correct": ("coco1000", "content_token", "nll_correct"),
+    "recap256.nll_image": ("recap256", "nll_image"),
     "recap256.gap_shuffled": ("recap256", "gap_shuffled"),
     "recap256.gap_text_only": ("recap256", "gap_text_only"),
     "capeval.C": ("capeval", "C"),
