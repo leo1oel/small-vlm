@@ -2,7 +2,7 @@
 id: 2026-11-07-twopass-reader
 title: Two-pass native model with the R-SEP reader in its second pass, trained on the two-pass CE alone, at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-twopass-rsep)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-65
 # Becomes exp/sma-12-2026-11-07-twopass-reader when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-65-2026-11-07-twopass-reader
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 16c9545e2cf2d8aaddb06c108df1efe47bf97608
 config: exp-campaign-n-twopass, exp-campaign-n-twopass-sep (the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then SELF_DISTILL_PATH=two_pass devtools/eval_tier_a.sh per checkpoint, devtools/paper_heldout_eval.slurm for the comparators' content-token rows, and devtools/inference_cost.py
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -22,7 +22,9 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-11-07-twopass-reader
 gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one seed per arm), plus smoke (about 1.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: e5a10c2d4032eecb, arm: n-twopass, kind: smoke}
+  - {id: 493346e7e993cb1d, arm: n-twopass-sep, kind: smoke}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -33,7 +35,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress:
+  progress: Both four-step smokes submitted on merlin, four H100 each; the two-pass scoring, caption, judge and step-1 anchor gates are pending. No formal training submitted.
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -446,6 +448,9 @@ Filled at the results stage.
 - 2026-11-07: proposed by firstmate (svlm-twopass-rsep) as SMA-65, replacing the withdrawn SMA-63 (<https://github.com/leo1oel/small-vlm/pull/97>) after the captain approved a two-pass design with the R-SEP reader in the second pass ("好的, 继续").
     The owner wants the result to show on benchmarks, not only COCO NLL; one seed per arm, runner `seed`.
     No GPU job beyond the smoke runs before the issue is Approved.
+
 - 2026-11-07: verification fixes before the PR.
     A test's hand-computed reader reference ran after `plain_reader_pass` had restored the single pass's masks and norms, and now runs inside it; the reload test now passes `attn_implementation=sdpa_xmodal`, which `_attn_implementation` never serializes and the evaluation loader passes; the load-time message for teacher options keeps its old wording, which an existing test matches.
     The first step-time benchmark (6 samples) ran out of the slice's memory on S-own; the reported one uses 3 samples.
+
+- 2026-11-07 (runner seed): accepted [firstmate approval](https://github.com/leo1oel/small-vlm/pull/101#issuecomment-6709766084) at scientific commit `16c9545e2cf2d8aaddb06c108df1efe47bf97608`. Both fresh smokes were submitted once at 17:34 UTC, seed 42 and four H100 per arm, after 13 synthetic CPU guard tests and both smoke/full Hydra compositions passed. `n-twopass`: native `e5a10c2d4032eecb`, trial `304336926`; `n-twopass-sep`: native `493346e7e993cb1d`, trial `304336927`. Initial native state was queued; no worker start or optimizer step was claimed. [Frozen adapter, manifests and evidence](setup/merlin-a01/README.md) bind the approved code, unchanged runtime, inputs and source hashes. Before submission, the snapshot's omitted empty `.git/refs` metadata directory was restored after every transferred file was reverified; the launch checkout is exact and clean. No scientific file or setting changed. The public metrics hook already in the approved commit runs with `TQDM_DISABLE=1`; the formal gradient guard checks max(681–880) against 10×median(700–880) at step 880. Both complete smoke gates, including separate CPU judge passes, must pass before either formal arm. The original verified shared corpus is read in place; no GPU copies it.

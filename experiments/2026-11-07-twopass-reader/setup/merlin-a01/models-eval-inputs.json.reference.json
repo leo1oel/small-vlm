@@ -1,0 +1,7 @@
+{
+  "artifact": "models-eval-inputs.json.gz",
+  "raw_bytes": 561927,
+  "raw_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "encoding": "gzip",
+  "remote_filename": "models-eval-inputs.json"
+}

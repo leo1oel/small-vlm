@@ -1,0 +1,36 @@
+[
+  {
+    "arm": "n-twopass",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-07T17:34:41.653584+00:00",
+      "job_id": "e5a10c2d4032eecb",
+      "cli_exit_code": 0,
+      "config_sha256": "af7aa9568e9bdbfb346e7480549729914caef2a85ecfef5b4f4461a927cf6e75",
+      "manifest_sha256": "d5bc9291d3cd9160b9ab38568fd9e44ff3a74a5fe99c5e5d9d391033475752b1",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "kind": "smoke",
+      "arm": "n-twopass",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  },
+  {
+    "arm": "n-twopass-sep",
+    "status": "submitted",
+    "receipt": {
+      "at": "2026-11-07T17:34:42.151246+00:00",
+      "job_id": "493346e7e993cb1d",
+      "cli_exit_code": 0,
+      "config_sha256": "38ef9f63ec3ef31987af188533c422575c131f0f7db60d8af20a965ba8e6f586",
+      "manifest_sha256": "871c8de9299d7b3dba1b241c3fd412c3980cf8b2b7349b36d23e0bd83156fb04",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "kind": "smoke",
+      "arm": "n-twopass-sep",
+      "seed": 42,
+      "gpus": 4,
+      "cpus": 32
+    }
+  }
+]

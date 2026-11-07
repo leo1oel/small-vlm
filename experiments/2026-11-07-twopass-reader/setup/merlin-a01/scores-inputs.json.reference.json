@@ -1,0 +1,7 @@
+{
+  "artifact": "scores-inputs.json.gz",
+  "raw_bytes": 3036367,
+  "raw_sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+  "encoding": "gzip",
+  "remote_filename": "scores-inputs.json"
+}

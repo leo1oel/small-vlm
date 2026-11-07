@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "synthetic_cpu_tests": 13,
+  "real_scheduler_calls": 0,
+  "scientific_code_unchanged": true,
+  "postwarmup_window": [
+    681,
+    880
+  ],
+  "median_window": [
+    700,
+    880
+  ],
+  "hydra_composition": "both arms smoke and full, hydra-core 1.3.2"
+}
