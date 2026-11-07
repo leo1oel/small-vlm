@@ -341,30 +341,30 @@ Readout and every paired comparison: [readout.md](results/comparisons/readout.md
 
 ### Benchmarks
 
-| Arm                  | COCO NLL ↓ | COCO shuffled gap | ReCap NLL ↓ | CAPEval C | CAPEval P | POPE AUROC (gray-ref., image only) | SugarCrepe (pooled, mean of subsets) | ImageNet-100 top-1 |
-| -------------------- | ---------: | ----------------: | ----------: | --------: | --------: | ---------------------------------: | -----------------------------------: | -----------------: |
-| N-dist               |     4.8627 |            0.7626 |      1.3944 |      41.5 |      41.0 |                       0.680, 0.664 |                         0.757, 0.751 |              0.170 |
-| X-dist               |     4.5656 |            1.1017 |      1.3642 |      46.8 |      45.6 |                       0.674, 0.665 |                         0.793, 0.789 |              0.211 |
-| S, single            |     4.8230 |            0.8275 |      1.3949 |      40.9 |      40.5 |                       0.712, 0.676 |                         0.757, 0.749 |              0.187 |
-| **S, two-pass**      |     4.6567 |            1.0359 |      1.3775 |      44.4 |      43.3 |                       0.715, 0.667 |                         0.791, 0.790 |              0.158 |
-| S-own, single        |     4.8089 |            0.8322 |      1.3944 |      43.3 |      37.6 |                       0.650, 0.679 |                         0.758, 0.750 |              0.186 |
-| **S-own, two-pass**  |     4.6587 |            1.0434 |      1.3768 |      44.4 |      42.1 |                       0.685, 0.670 |                         0.790, 0.789 |              0.176 |
+| Arm                 | COCO NLL ↓ | COCO shuffled gap | ReCap NLL ↓ | CAPEval C | CAPEval P | POPE AUROC (gray-ref., image only) | SugarCrepe (pooled, mean of subsets) | ImageNet-100 top-1 |
+| ------------------- | ---------: | ----------------: | ----------: | --------: | --------: | ---------------------------------: | -----------------------------------: | -----------------: |
+| N-dist              |     4.8627 |            0.7626 |      1.3944 |      41.5 |      41.0 |                       0.680, 0.664 |                         0.757, 0.751 |              0.170 |
+| X-dist              |     4.5656 |            1.1017 |      1.3642 |      46.8 |      45.6 |                       0.674, 0.665 |                         0.793, 0.789 |              0.211 |
+| S, single           |     4.8230 |            0.8275 |      1.3949 |      40.9 |      40.5 |                       0.712, 0.676 |                         0.757, 0.749 |              0.187 |
+| **S, two-pass**     |     4.6567 |            1.0359 |      1.3775 |      44.4 |      43.3 |                       0.715, 0.667 |                         0.791, 0.790 |              0.158 |
+| S-own, single       |     4.8089 |            0.8322 |      1.3944 |      43.3 |      37.6 |                       0.650, 0.679 |                         0.758, 0.750 |              0.186 |
+| **S-own, two-pass** |     4.6587 |            1.0434 |      1.3768 |      44.4 |      42.1 |                       0.685, 0.670 |                         0.790, 0.789 |              0.176 |
 
 ### Decision readout (paired 95% CI, verdict by the pre-registered rule)
 
-| Benchmark                     | S two-pass − X-dist              | S two-pass − S single            | S-own two-pass − X-dist          | S-own two-pass − S-own single    | Fraction of N-to-X closed (S, S-own) |
-| ----------------------------- | -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- | -----------------------------------: |
-| COCO-1000 caption NLL         | +0.091 [+0.077, +0.106] worse    | −0.166 [−0.192, −0.140] better   | +0.093 [+0.079, +0.108] worse    | −0.150 [−0.175, −0.126] better   |                           0.69, 0.69 |
-| COCO-1000 shuffled gap        | −0.066 [−0.085, −0.047] worse    | +0.208 [+0.183, +0.233] better   | −0.058 [−0.078, −0.039] worse    | +0.211 [+0.186, +0.236] better   |                           0.81, 0.83 |
-| ReCap-256 NLL                 | +0.013 [+0.012, +0.015] worse    | −0.017 [−0.019, −0.016] better   | +0.013 [+0.011, +0.014] worse    | −0.018 [−0.019, −0.016] better   |                           0.56, 0.58 |
-| ReCap-256 shuffled gap        | −0.043 [−0.046, −0.040] worse    | +0.033 [+0.030, +0.036] better   | −0.041 [−0.045, −0.038] worse    | +0.033 [+0.030, +0.036] better   |                           0.17, 0.21 |
-| CAPEval C (pp)                | −2.4 [−4.8, +0.0] unresolved     | +3.5 [+1.0, +5.9] better         | −2.4 [−4.8, +0.2] unresolved     | +1.1 [−1.5, +3.8] matches        |                           0.54, 0.55 |
-| CAPEval P (pp)                | −2.2 [−5.0, +0.5] unresolved     | +2.8 [+0.0, +5.4] better         | −3.5 [−6.2, −0.8] worse          | +4.5 [+1.6, +7.4] better         |                           0.51, 0.23 |
-| POPE AUROC, gray-referenced   | +0.041 [+0.031, +0.051] better   | +0.003 [−0.004, +0.011] matches  | +0.011 [+0.003, +0.019] better   | +0.034 [+0.023, +0.046] better   |      X-dist does not lead N-dist |
-| POPE AUROC, image only        | +0.003 [−0.002, +0.007] matches  | −0.009 [−0.014, −0.004] unresolved | +0.006 [+0.001, +0.010] matches | −0.009 [−0.014, −0.004] unresolved |   X-dist does not lead N-dist |
-| POPE AUROC, text-referenced   | +0.026 [+0.019, +0.033] better   | −0.008 [−0.013, −0.003] unresolved | +0.026 [+0.020, +0.033] better | −0.007 [−0.013, −0.002] unresolved |   X-dist does not lead N-dist |
-| SugarCrepe accuracy (pooled)  | −0.002 [−0.007, +0.004] matches  | +0.034 [+0.027, +0.041] better   | −0.003 [−0.008, +0.003] matches  | +0.032 [+0.025, +0.039] better   |                           0.95, 0.92 |
-| ImageNet-100 zero-shot top-1  | −0.053 [−0.070, −0.037] worse    | −0.029 [−0.047, −0.012] worse    | −0.035 [−0.052, −0.018] worse    | −0.010 [−0.027, +0.007] unresolved |                         −0.29, 0.15 |
+| Benchmark                    | S two-pass − X-dist             | S two-pass − S single              | S-own two-pass − X-dist         | S-own two-pass − S-own single      | Fraction of N-to-X closed (S, S-own) |
+| ---------------------------- | ------------------------------- | ---------------------------------- | ------------------------------- | ---------------------------------- | -----------------------------------: |
+| COCO-1000 caption NLL        | +0.091 [+0.077, +0.106] worse   | −0.166 [−0.192, −0.140] better     | +0.093 [+0.079, +0.108] worse   | −0.150 [−0.175, −0.126] better     |                           0.69, 0.69 |
+| COCO-1000 shuffled gap       | −0.066 [−0.085, −0.047] worse   | +0.208 [+0.183, +0.233] better     | −0.058 [−0.078, −0.039] worse   | +0.211 [+0.186, +0.236] better     |                           0.81, 0.83 |
+| ReCap-256 NLL                | +0.013 [+0.012, +0.015] worse   | −0.017 [−0.019, −0.016] better     | +0.013 [+0.011, +0.014] worse   | −0.018 [−0.019, −0.016] better     |                           0.56, 0.58 |
+| ReCap-256 shuffled gap       | −0.043 [−0.046, −0.040] worse   | +0.033 [+0.030, +0.036] better     | −0.041 [−0.045, −0.038] worse   | +0.033 [+0.030, +0.036] better     |                           0.17, 0.21 |
+| CAPEval C (pp)               | −2.4 [−4.8, +0.0] unresolved    | +3.5 [+1.0, +5.9] better           | −2.4 [−4.8, +0.2] unresolved    | +1.1 [−1.5, +3.8] matches          |                           0.54, 0.55 |
+| CAPEval P (pp)               | −2.2 [−5.0, +0.5] unresolved    | +2.8 [+0.0, +5.4] better           | −3.5 [−6.2, −0.8] worse         | +4.5 [+1.6, +7.4] better           |                           0.51, 0.23 |
+| POPE AUROC, gray-referenced  | +0.041 [+0.031, +0.051] better  | +0.003 [−0.004, +0.011] matches    | +0.011 [+0.003, +0.019] better  | +0.034 [+0.023, +0.046] better     |          X-dist does not lead N-dist |
+| POPE AUROC, image only       | +0.003 [−0.002, +0.007] matches | −0.009 [−0.014, −0.004] unresolved | +0.006 [+0.001, +0.010] matches | −0.009 [−0.014, −0.004] unresolved |          X-dist does not lead N-dist |
+| POPE AUROC, text-referenced  | +0.026 [+0.019, +0.033] better  | −0.008 [−0.013, −0.003] unresolved | +0.026 [+0.020, +0.033] better  | −0.007 [−0.013, −0.002] unresolved |          X-dist does not lead N-dist |
+| SugarCrepe accuracy (pooled) | −0.002 [−0.007, +0.004] matches | +0.034 [+0.027, +0.041] better     | −0.003 [−0.008, +0.003] matches | +0.032 [+0.025, +0.039] better     |                           0.95, 0.92 |
+| ImageNet-100 zero-shot top-1 | −0.053 [−0.070, −0.037] worse   | −0.029 [−0.047, −0.012] worse      | −0.035 [−0.052, −0.018] worse   | −0.010 [−0.027, +0.007] unresolved |                          −0.29, 0.15 |
 
 Between the two teachers' two-pass paths (S-own − S) nothing differs by a counting amount except POPE's gray-referenced AUROC (−0.030 [−0.039, −0.022]); their caption NLLs agree (+0.002 [−0.003, +0.007]), as on merlin.
 The two-pass captions hit the 2,048-token cap and loop about as often as the single passes' (S 25 and 39 of 300 against 33 and 47 single; S-own 37 and 45 against 21 and 37 single; X-dist 21 and 42).
@@ -373,13 +373,13 @@ The two-pass captions hit the 2,048-token cap and loop about as often as the sin
 
 One MIG slice, one job, the first 100 COCO-1000 images after 5 warm-up images (about 250 image rows each), bf16, SDPA math; [inference-cost.json](results/cost/inference-cost.json).
 
-| Arm-path        | Parameters used | Image-row FLOPs, minimal (first image) | Prefill FLOPs as run | Prefill (ms) | Decode step (ms) | Scoring forward (ms) |
-| --------------- | --------------: | -------------------------------------: | -------------------: | -----------: | ---------------: | -------------------: |
-| N-dist          |          773.0M |                                  231.9 G |              319.0 G |         36.0 |             17.9 |                 36.7 |
-| S single        |          773.0M |                                  231.9 G |              319.0 G |         36.1 |             17.8 |                 36.7 |
-| S two-pass      |          773.0M |                                  456.5 G |              550.5 G |         62.0 |             18.3 |                 66.2 |
-| S-own two-pass  |          775.2M |                                  457.6 G |              551.6 G |         61.8 |             18.4 |                 66.2 |
-| X-dist          |          776.5M |                                  458.2 G |              564.4 G |         60.0 |             16.9 |                 61.0 |
+| Arm-path       | Parameters used | Image-row FLOPs, minimal (first image) | Prefill FLOPs as run | Prefill (ms) | Decode step (ms) | Scoring forward (ms) |
+| -------------- | --------------: | -------------------------------------: | -------------------: | -----------: | ---------------: | -------------------: |
+| N-dist         |          773.0M |                                231.9 G |              319.0 G |         36.0 |             17.9 |                 36.7 |
+| S single       |          773.0M |                                231.9 G |              319.0 G |         36.1 |             17.8 |                 36.7 |
+| S two-pass     |          773.0M |                                456.5 G |              550.5 G |         62.0 |             18.3 |                 66.2 |
+| S-own two-pass |          775.2M |                                457.6 G |              551.6 G |         61.8 |             18.4 |                 66.2 |
+| X-dist         |          776.5M |                                458.2 G |              564.4 G |         60.0 |             16.9 |                 61.0 |
 
 The two-pass path costs X-dist's compute and parameters: 1.7x the single pass's prefill time and FLOPs, the same decode step (X-dist's is 1 ms faster, since its LM has no routed visual experts), and 0.3% fewer parameters in use than X-dist (whose 952.6M stored include 176.2M of tower text attention no image row uses).
 Wall times are a 1/7 H200 slice's; ratios are what carries over.
