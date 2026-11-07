@@ -36,8 +36,20 @@ from typing import Any
 BENCHMARKS = (
     ("COCO-1000 content-token NLL", ("coco1000", "content_token", "nll_correct"), -1, 0.012, True),
     ("COCO-1000 caption-token NLL", ("coco1000", "caption_token", "nll_correct"), -1, 0.012, False),
-    ("COCO-1000 shuffled gap (content)", ("coco1000", "content_token", "gap_shuffled"), +1, 0.012, False),
-    ("COCO-1000 shuffled gap (caption)", ("coco1000", "caption_token", "gap_shuffled"), +1, 0.012, False),
+    (
+        "COCO-1000 shuffled gap (content)",
+        ("coco1000", "content_token", "gap_shuffled"),
+        +1,
+        0.012,
+        False,
+    ),
+    (
+        "COCO-1000 shuffled gap (caption)",
+        ("coco1000", "caption_token", "gap_shuffled"),
+        +1,
+        0.012,
+        False,
+    ),
     ("COCO-1000 blank gap (caption)", ("coco1000", "caption_token", "gap_blank"), 0, 0.012, False),
     ("ReCap-256 NLL", ("recap256", "nll_image"), -1, 0.003, False),
     ("ReCap-256 shuffled gap", ("recap256", "gap_shuffled"), +1, 0.003, False),
@@ -173,11 +185,17 @@ def outcomes(contrasts: dict[str, Any], interactions: dict[str, Any]) -> list[st
     # 1. The factorial.
     sep = benchmark_set(contrasts["P+SEP - P"]).values()
     if "worse" in sep:
-        found.append("P+SEP - P is worse on a benchmark of B: in two passes the separate softmax hurts")
+        found.append(
+            "P+SEP - P is worse on a benchmark of B: in two passes the separate softmax hurts"
+        )
     elif "better" in sep:
-        found.append("P+SEP - P is better on a benchmark of B and worse on none: the separate softmax adds to two passes")
+        found.append(
+            "P+SEP - P is better on a benchmark of B and worse on none: the separate softmax adds to two passes"
+        )
     else:
-        found.append("P+SEP - P is better on none of B: two passes already supply what the separate softmax adds")
+        found.append(
+            "P+SEP - P is better on none of B: two passes already supply what the separate softmax adds"
+        )
     mix = interactions["separate softmax x two passes"]
     one_pass = benchmark_set(contrasts["R-SEP - N-dist"])
     counted = [name for name, v in one_pass.items() if v == "better"]
@@ -186,12 +204,14 @@ def outcomes(contrasts: dict[str, Any], interactions: dict[str, Any]) -> list[st
         found.append("Additive: where R-SEP counts in one pass, it adds the same in two passes")
     elif any(v == "sub-additive" for v in shapes.values()):
         found.append(
-            "Sub-additive on " + ", ".join(n for n, v in shapes.items() if v == "sub-additive")
+            "Sub-additive on "
+            + ", ".join(n for n, v in shapes.items() if v == "sub-additive")
             + ": the second pass supplies part of what the separate softmax supplies"
         )
     elif any(v == "super-additive" for v in shapes.values()):
         found.append(
-            "Super-additive on " + ", ".join(n for n, v in shapes.items() if v == "super-additive")
+            "Super-additive on "
+            + ", ".join(n for n, v in shapes.items() if v == "super-additive")
             + ": the separate softmax does more in two passes than in one"
         )
     else:
@@ -207,15 +227,25 @@ def outcomes(contrasts: dict[str, Any], interactions: dict[str, Any]) -> list[st
     norm_counts = "better" in norm.values() and "worse" not in norm.values()
     map_counts = "better" in output_map.values() and "worse" not in output_map.values()
     if "worse" in output_map.values():
-        found.append("R-JOINT - N-dist is worse on a benchmark of B: the fresh output map costs without R-SEP's normalization")
+        found.append(
+            "R-JOINT - N-dist is worse on a benchmark of B: the fresh output map costs without R-SEP's normalization"
+        )
     if norm_counts and map_counts:
-        found.append("Both count: the separate normalization and the new output map each carry part of R-SEP's gain")
+        found.append(
+            "Both count: the separate normalization and the new output map each carry part of R-SEP's gain"
+        )
     elif norm_counts:
-        found.append("Normalization: R-SEP - R-JOINT counts and R-JOINT - N-dist does not; the gain is removing the competition")
+        found.append(
+            "Normalization: R-SEP - R-JOINT counts and R-JOINT - N-dist does not; the gain is removing the competition"
+        )
     elif map_counts:
-        found.append("Output map: R-JOINT - N-dist counts and R-SEP - R-JOINT does not; the gain is the image read's own output map")
+        found.append(
+            "Output map: R-JOINT - N-dist counts and R-SEP - R-JOINT does not; the gain is the image read's own output map"
+        )
     elif "worse" in norm.values():
-        found.append("R-SEP - R-JOINT is worse on a benchmark of B: the joint mass reads better than separate normalization")
+        found.append(
+            "R-SEP - R-JOINT is worse on a benchmark of B: the joint mass reads better than separate normalization"
+        )
     else:
         found.append("Neither R-SEP - R-JOINT nor R-JOINT - N-dist counts on B")
     # 3. The visual prior.
@@ -224,14 +254,18 @@ def outcomes(contrasts: dict[str, Any], interactions: dict[str, Any]) -> list[st
     if "better" in no_prior.values() and "worse" not in no_prior.values():
         found.append("P-none - N-none counts: the second pass helps without a visual prior too")
     elif "better" in with_prior.values():
-        found.append("Serial composition needs the prior: P - N-dist counts and P-none - N-none does not")
+        found.append(
+            "Serial composition needs the prior: P - N-dist counts and P-none - N-none does not"
+        )
     else:
         found.append("Neither P - N-dist nor P-none - N-none counts on B")
     prior = interactions["two passes x visual prior"].get(CONTENT, {}).get("verdict")
     found.append(f"Two passes x visual prior on content-token NLL: {prior}")
     tower_none = benchmark_set(contrasts["P-none - X-none"]).values()
     if all(v in ("matches", "better") for v in tower_none):
-        found.append("P-none - X-none matches or is better on every benchmark of B: the native counterpart of X-none")
+        found.append(
+            "P-none - X-none matches or is better on every benchmark of B: the native counterpart of X-none"
+        )
     else:
         found.append("P-none trails or is unresolved against X-none on some benchmark of B")
     return found
