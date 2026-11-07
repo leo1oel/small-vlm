@@ -58,7 +58,7 @@ tldr:
   question: The self-distilled native models' two-pass path (encode the image with the model's own single pass, then read those image rows again as plain tokens with the same weights) closes 69% of the native-to-tower caption gap; does it also match the separate-tower model on the benchmarks, at the same inference compute and parameter count?
   answer: "Partly. At the same parameters and compute as the tower, the two-pass path ties it on compositional matching (SugarCrepe -0.002 [-0.007, +0.004]) and on POPE, closes 69% of the caption-NLL gap and about half of the CAPEval gap (C -2.4 pp, CI touching zero), and stays behind on zero-shot ImageNet-100 (-0.05)."
   meaning: "Most of what the tower adds is the schedule (encode first, read after), not extra parameters: the same weights get most of the way when run twice. The rest, mainly CAPEval precision and ImageNet zero-shot, comes from training one set of weights for both passes."
-  needs_decision: "Accept the results despite the reproduction check? The rerun reproduces every merlin caption-likelihood number exactly and CAPEval within 2 pp, but four ImageNet-100 top-1 values (by 2-4 of 1,000 images) and two X-dist likelihood scores miss the pre-set 0.001 tolerance, from bf16 GPU numerics; no contrast uses a merlin number. Recommendation: accept."
+  needs_decision:
   progress: "all 26 jobs done (anchor, six tier-A evaluations, 18 judge passes, cost)"
   eta:
   setup:
@@ -390,7 +390,7 @@ Wall times are a 1/7 H200 slice's; ratios are what carries over.
 - **Reproduction of the merlin records (anchor 2):** the rerun comparators reproduce every committed COCO-1000, ReCap-256 and centroid number exactly, and CAPEval C and P within the 2.0 pp margin (largest: X-dist P −1.91, S-own P −2.00).
     Six likelihood headlines miss the pre-registered 0.001 tolerance: ImageNet-100 top-1 by +0.003, +0.002, +0.004 and −0.004 (3, 2, 4 and 4 of 1,000 images), X-dist's SugarCrepe pooled accuracy by +0.0023 and its gray-referenced POPE AUROC by −0.0010.
     The likelihood suite scores in batched bf16, and its own parity validation on the same text already differs between the clusters (X-dist 4.73405 on merlin, 4.73155 here), so these are rank flips of borderline items from GPU numerics; the tolerance assumed the determinism only the math-SDPA COCO scorer and fp32 ReCap scorer have.
-    Every deviation is at most a quarter of that benchmark's margin, and no contrast above uses a merlin number, but the rule sends a missed tolerance to firstmate, so acceptance is the open decision in the TL;DR.
+    Every deviation is at most a quarter of that benchmark's margin, and no contrast above uses a merlin number, but the rule sends a missed tolerance to firstmate, so firstmate accepted the results as they stand on 2026-11-07 (Log).
 
 ## Log
 
@@ -403,3 +403,4 @@ Wall times are a 1/7 H200 slice's; ratios are what carries over.
 - 2026-11-06: anchor job 425268 failed after its first check (S, two-pass, 100 pairs: COCO exact, ReCap and likelihood within 1e-6 nats per image, forced decoding within 0.0011): the Run section's `gpu()` set `PYTHONPATH` for the first command of its `&&` chain only, so the second check imported the main checkout's `vlm`. The wrapper now exports it; the other three checks were resubmitted as 425294. The tier-A jobs export `PYTHONPATH` themselves and the cost job is a single command, so neither was affected.
 - 2026-11-07: all 26 jobs completed (scores 61-94 min and captions 75-89 min per arm on one MIG slice, judges 33-36 min each on CPU, cost 9 min, anchor 4 min); `compare.sh` ran as a CPU job and the results were collected into `results/`.
     The merlin-reproduction anchor missed its 0.001 tolerance on six likelihood headlines (bf16 GPU numerics, at most a quarter of any margin; see Results, Anchors); per the rule, acceptance went to firstmate as the TL;DR's `needs_decision`.
+- 2026-11-07: firstmate accepted the results as they stand (option a): the six likelihood deviations are bf16 batched-scorer rank flips of borderline items, at most a quarter of any margin, every contrast is within this one Tillicum run, and COCO-1000, ReCap-256 and the centroid probe reproduce the merlin records exactly. `needs_decision` cleared.
