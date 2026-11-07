@@ -1,0 +1,77 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/returned/seed/2026-10-24-route-selfdistill/n-selfdistill-s42/checkpoint-22667",
+  "committed": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/ref/s-single-coco1000.json.gz",
+  "self_distill_path": "single",
+  "limit": 50,
+  "parity_validation": {
+    "text": "A woman stands in the dining area at the table.",
+    "model_loss": 4.115586757659912,
+    "scorer_mean_nll": 4.115586714311079
+  },
+  "harnesses": {
+    "coco1000/blank": {
+      "nll": 6.325647213520148,
+      "committed_nll": 6.325647213520148,
+      "difference": 0.0,
+      "max_abs_per_image": 0.0,
+      "mean_abs_per_image": 0.0,
+      "n": 50
+    },
+    "coco1000/correct": {
+      "nll": 5.600050290425618,
+      "committed_nll": 5.600050290425618,
+      "difference": 0.0,
+      "max_abs_per_image": 0.0,
+      "mean_abs_per_image": 0.0,
+      "n": 50
+    },
+    "coco1000/shuffled": {
+      "nll": 6.179273629799868,
+      "committed_nll": 6.179273629799868,
+      "difference": 0.0,
+      "max_abs_per_image": 0.0,
+      "mean_abs_per_image": 0.0,
+      "n": 50
+    },
+    "generation/correct": {
+      "nll": 5.601059051660391,
+      "committed_nll": 5.600050290425618,
+      "difference": 0.001008761234772511,
+      "max_abs_per_image": 0.06768264770507848,
+      "mean_abs_per_image": 0.010605124846198013,
+      "n": 50
+    },
+    "likelihood/blank_caption": {
+      "nll": 5.955248603422052,
+      "committed_nll": 5.955248716400891,
+      "difference": -1.1297883887739547e-07,
+      "max_abs_per_image": 1.049041748579782e-06,
+      "mean_abs_per_image": 3.364772110714398e-07,
+      "n": 50
+    },
+    "likelihood/correct_caption": {
+      "nll": 4.974370969712527,
+      "committed_nll": 4.974370947282904,
+      "difference": 2.2429622424188808e-08,
+      "max_abs_per_image": 1.2137673115475422e-06,
+      "mean_abs_per_image": 2.2238419520093089e-07,
+      "n": 50
+    },
+    "recap256/blank": {
+      "nll": 6.325647176840366,
+      "committed_nll": 6.325647213520148,
+      "difference": -3.6679781400240387e-08,
+      "max_abs_per_image": 9.5367431640625e-07,
+      "mean_abs_per_image": 3.230796056286067e-07,
+      "n": 50
+    },
+    "recap256/correct": {
+      "nll": 5.600050320753303,
+      "committed_nll": 5.600050290425618,
+      "difference": 3.0327683840042504e-08,
+      "max_abs_per_image": 1.0403719823415258e-06,
+      "mean_abs_per_image": 2.2297768595080925e-07,
+      "n": 50
+    }
+  }
+}

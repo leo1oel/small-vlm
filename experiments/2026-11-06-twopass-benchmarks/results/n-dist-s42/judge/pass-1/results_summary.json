@@ -1,0 +1,51 @@
+{
+  "model_id": "2026-11-06-twopass-benchmarks-n-dist-s42",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 40.9222,
+  "P": 41.7211,
+  "per_category": {
+    "Scene & Object": {
+      "C": 43.1595,
+      "P": 44.6346,
+      "yes1": 1356,
+      "no1": 1682,
+      "not_mentioned1": 4001,
+      "total1": 7039,
+      "n_images": 148
+    },
+    "People & Activity": {
+      "C": 38.5272,
+      "P": 43.0681,
+      "yes1": 525,
+      "no1": 694,
+      "not_mentioned1": 1945,
+      "total1": 3164,
+      "n_images": 60
+    },
+    "Text & Interface": {
+      "C": 41.1463,
+      "P": 33.5221,
+      "yes1": 296,
+      "no1": 587,
+      "not_mentioned1": 1263,
+      "total1": 2146,
+      "n_images": 40
+    },
+    "Design & Knowledge": {
+      "C": 37.6147,
+      "P": 38.4146,
+      "yes1": 378,
+      "no1": 606,
+      "not_mentioned1": 1632,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 2555,
+  "no": 3569,
+  "not_mentioned": 8841,
+  "total": 14965,
+  "n_images": 300,
+  "n_error": 0
+}

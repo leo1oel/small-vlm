@@ -1,0 +1,86 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/returned/seed/2026-10-24-route-selfdistill/n-selfdistill-s42/checkpoint-22667",
+  "self_distill_path": "two_pass",
+  "checkpoint_config_sha256": "e137a5a84c90de681ee98ff6d2e0a1958d2899513d6b60aa41db2d96c2d96aaa",
+  "weight_files_sha256": {
+    "model.safetensors": "8725ac7878e1ab8d1d64303d9c0ae2469bff0d56c816962e347764d45b25a640"
+  },
+  "first_image_full_forward_validation": {
+    "key": "139",
+    "full_vlm_ce": 4.546177387237549,
+    "scorer_ce": 4.546177387237549
+  },
+  "aggregate": {
+    "n_pairs": 1000,
+    "n_tokens": 12777,
+    "conditions": [
+      "correct",
+      "shuffled",
+      "blank"
+    ],
+    "token_weighted_nll": [
+      5.3168185484038935,
+      6.178339714939404,
+      5.817768256056147
+    ],
+    "token_weighted_gaps_shuffle_blank": [
+      0.8615211665355105,
+      0.5009497076522536
+    ],
+    "paired_image_bootstrap_token_weighted_gap_95ci": [
+      [
+        0.8267438394488019,
+        0.8970229391863738
+      ],
+      [
+        0.4602235112694859,
+        0.5399420393267174
+      ]
+    ],
+    "image_weighted_nll": [
+      5.397892446856621,
+      6.271382962153754,
+      5.901305678959445
+    ],
+    "image_weighted_gaps_shuffle_blank": [
+      0.8734905152971386,
+      0.5034132321028295
+    ],
+    "paired_image_bootstrap_gap_95ci": [
+      [
+        0.8373113636549578,
+        0.9095830311984561
+      ],
+      [
+        0.46183509202403283,
+        0.5430133752315165
+      ]
+    ],
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261002,
+    "caption_token_weighted_nll": [
+      4.656679522174318,
+      5.692575150802624,
+      5.315768798644467
+    ],
+    "caption_token_weighted_gaps_shuffle_blank": [
+      1.0358956286283068,
+      0.6590892764701497
+    ],
+    "paired_image_bootstrap_caption_token_gap_95ci": [
+      [
+        0.9964129891421722,
+        1.0760612855974963
+      ],
+      [
+        0.616066978578498,
+        0.701202402163609
+      ]
+    ],
+    "mean_eos_nll": [
+      13.0912758603096,
+      11.89918898677826,
+      11.7298158659935
+    ]
+  }
+}

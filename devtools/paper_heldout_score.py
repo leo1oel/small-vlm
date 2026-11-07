@@ -20,7 +20,13 @@ from eval_workers import ItemPool, default_workers
 from paper_heldout_eval import aggregate, checkpoint_reader_scalars, scored_row
 from PIL import Image
 
-from vlm.inference.eval import load_model, prepare_media_inputs, resolve_conv_mode
+from vlm.inference.eval import (
+    SELF_DISTILL_PATHS,
+    load_model,
+    prepare_media_inputs,
+    resolve_conv_mode,
+    set_self_distill_eval_path,
+)
 from vlm.utils import conversation as conversation_lib
 
 
@@ -44,7 +50,7 @@ def setup_scorer(checkpoint: Path, self_distill_path: str) -> dict[str, Any]:
         raise ValueError(f"expected original plain caption layout, got {mode}")
     conversation_lib.default_conversation = conversation_lib.conv_templates[mode]
     model.eval()
-    model.config.self_distill_eval_path = self_distill_path
+    set_self_distill_eval_path(model, self_distill_path)
     # Image-row router (routed X-dist): record its keep decisions on the correct images.
     router = getattr(model.model, "image_depth_router", None)
     return {"model": model, "processor": processor, "info": info, "router": router}
@@ -128,7 +134,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--self-distill-path",
-        choices=("single", "two_pass"),
+        choices=SELF_DISTILL_PATHS,
         default="single",
         help="score a self-distilled model's single pass (inference) or two-pass path",
     )

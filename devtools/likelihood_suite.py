@@ -36,7 +36,13 @@ POPE and SugarCrepe read sets built by devtools/materialize_eval_sets.py under
 $VLM_BENCHMARKS; ImageNet-100 is selected from $VLM_IMAGENET at run time.
 
   python devtools/likelihood_suite.py --checkpoint <ckpt> --output-dir <eval>/likelihood \
-      --tasks pope,sugarcrepe,imagenet100_zeroshot [--limit N] [--workers N]
+      --tasks pope,sugarcrepe,imagenet100_zeroshot [--limit N] [--workers N] \
+      [--self-distill-path two_pass]
+
+--self-distill-path two_pass scores a self-distilled (Arm S) checkpoint's two-pass path
+(vlm.inference.eval.set_self_distill_eval_path): every image score, the gray reference
+included, reads the single pass's final image rows with a second pass, and the
+text-only twin runs the second pass alone.
 
 --workers runs that many scorer processes on the GPU (eval_workers.ItemPool); each item is
 still scored alone, with the same batches of texts as a single process uses.
@@ -111,13 +117,21 @@ class CaptionScorer:
         bf16: bool = True,
         max_batch_tokens: int = MAX_BATCH_TOKENS,
         failure_dir: Path | None = None,
+        self_distill_path: str = "single",
     ):
-        from vlm.inference.eval import _data_args_from_config, load_model, resolve_conv_mode
+        from vlm.inference.eval import (
+            _data_args_from_config,
+            load_model,
+            resolve_conv_mode,
+            set_self_distill_eval_path,
+        )
         from vlm.utils import conversation as conversation_lib
 
         self.checkpoint = checkpoint
         self.model, self.processor, self.info = load_model(str(checkpoint), bf16=bf16)
         self.model.eval()
+        set_self_distill_eval_path(self.model, self_distill_path)
+        self.self_distill_path = self_distill_path
         mode = resolve_conv_mode(self.model.config, pretrained=str(checkpoint))
         if mode != "plain":
             raise ValueError(f"likelihood scoring expects a plain caption checkpoint, got {mode}")
@@ -385,6 +399,7 @@ class CaptionScorer:
             "dtype": self.dtype,
             "plain_caption_terminal": str(self.data_args.plain_caption_terminal),
             "plain_caption_read_token": bool(self.data_args.plain_caption_read_token),
+            "self_distill_path": self.self_distill_path,
             "validation": self.validation,
         }
 
@@ -493,8 +508,19 @@ class ScorerPool(ItemPool):
     """CaptionScorer processes, keeping the validation of the first scored item: the one
     a single process checks on its first `score` call."""
 
-    def __init__(self, checkpoint: Path, bf16: bool, workers: int, failure_dir: Path | None = None):
-        super().__init__(CaptionScorer, (checkpoint, bf16, MAX_BATCH_TOKENS, failure_dir), workers)
+    def __init__(
+        self,
+        checkpoint: Path,
+        bf16: bool,
+        workers: int,
+        failure_dir: Path | None = None,
+        self_distill_path: str = "single",
+    ):
+        super().__init__(
+            CaptionScorer,
+            (checkpoint, bf16, MAX_BATCH_TOKENS, failure_dir, self_distill_path),
+            workers,
+        )
         self.validation: dict[str, Any] | None = None
 
     def scored(self, results: Any) -> Any:
@@ -843,6 +869,12 @@ def main(argv: Iterable[str] | None = None) -> None:
     )
     parser.add_argument("--fp32", action="store_true", help="score in fp32 instead of bf16")
     parser.add_argument(
+        "--self-distill-path",
+        choices=("single", "two_pass"),
+        default="single",
+        help="score a self-distilled model's single pass (inference) or two-pass path",
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         default=default_workers(),
@@ -851,7 +883,9 @@ def main(argv: Iterable[str] | None = None) -> None:
     args = parser.parse_args(argv)
     tasks = parse_tasks(args.tasks)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    with ScorerPool(args.checkpoint, not args.fp32, args.workers, args.output_dir) as scorer:
+    with ScorerPool(
+        args.checkpoint, not args.fp32, args.workers, args.output_dir, args.self_distill_path
+    ) as scorer:
         run_tasks(scorer, tasks, args)
 
 

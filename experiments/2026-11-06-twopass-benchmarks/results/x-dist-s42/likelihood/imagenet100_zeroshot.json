@@ -1,0 +1,51 @@
+{
+  "task": "imagenet100_zeroshot",
+  "template": "A photo of {article} {name}.",
+  "primary": "top-1 accuracy of the total caption log-likelihood over 100 class prompts",
+  "classes": "every tenth of the sorted 1000 ImageNet-1k synsets",
+  "selection_sha256": "e993563efd25c8c3b3c80e1a9b07cdcbccf88cf93c27d85d747a82d8a4d70e1f",
+  "n_items": 1000,
+  "summary": {
+    "top1": {
+      "value": 0.211,
+      "ci95": [
+        0.186,
+        0.237
+      ],
+      "n": 1000
+    },
+    "top1_debiased": {
+      "value": 0.051,
+      "ci95": [
+        0.038,
+        0.065
+      ],
+      "n": 1000
+    },
+    "top1_text_debiased": {
+      "value": 0.206,
+      "ci95": [
+        0.181,
+        0.231
+      ],
+      "n": 1000
+    },
+    "top5": 0.467,
+    "chance": 0.01
+  },
+  "scorer": {
+    "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/xdist-tillicum/checkpoint-22667",
+    "config_sha256": "a77089e2ee2debda56beb5c5279ea8ec7a6cefd1a802f4d92ef5a8a186f2fe8b",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "self_distill_path": "single",
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.7315545082092285,
+      "scorer_mean_nll": 4.73155403137207
+    }
+  },
+  "limit": 0,
+  "seconds": 1163.7
+}

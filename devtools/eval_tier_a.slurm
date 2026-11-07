@@ -23,6 +23,10 @@
 #              own layers (the prior-retention probe, experiments/*-prior-retention-probe)
 # LIMIT=<n> runs every measurement on n items, for a smoke run. RECAP256 overrides where
 # the ReCap-256 set lives ($VLM_BENCHMARKS/evalset-recap256, docs/clusters/data.md).
+# SELF_DISTILL_PATH=two_pass evaluates a self-distilled (Arm S) checkpoint's two-pass path
+# in every benchmark (COCO-1000, ReCap-256, the likelihood suite, CAPEval captions) and
+# skips geometry and the centroid probe, which read the first pass's image rows the
+# single-pass run already measured; unset (or single) leaves every command unchanged.
 # Every measurement runs VLM_EVAL_WORKERS model processes on the GPU (devtools/
 # eval_workers.py), each item still alone, so the outputs do not depend on the count: by
 # default one per CPU of the job, as many as the GPU and host memory hold. A one-CPU MIG
@@ -45,6 +49,13 @@ RECAP256=${RECAP256:-$VLM_BENCHMARKS/evalset-recap256}
 MAX_NEW_TOKENS=${MAX_NEW_TOKENS:-2048}
 LIMIT_ARGS=()
 [[ -z "${LIMIT:-}" ]] || LIMIT_ARGS=(--limit "$LIMIT")
+PATH_ARGS=()
+TWO_PASS=""
+case "${SELF_DISTILL_PATH:-single}" in
+  single) ;;
+  two_pass) PATH_ARGS=(--self-distill-path two_pass); TWO_PASS=1 ;;
+  *) echo "SELF_DISTILL_PATH must be single or two_pass, got $SELF_DISTILL_PATH" >&2; exit 2 ;;
+esac
 if [[ -z "${VLM_EVAL_WORKERS:-}" ]]; then
   # A worker holds the weights (at most the fp32 files' size, for ReCap-256) plus about
   # 2 GB of CUDA context and activations on the GPU, and about 3 GB more on the host.
@@ -89,7 +100,7 @@ timed() {
 
 coco1000() {
   timed coco1000 python -u devtools/paper_heldout_score.py "$CHECKPOINT" "$VLM_COCO1000" \
-    "$OUTPUT_DIR/coco1000.json" --allow-unverified-overlap "${LIMIT_ARGS[@]}"
+    "$OUTPUT_DIR/coco1000.json" --allow-unverified-overlap "${LIMIT_ARGS[@]}" "${PATH_ARGS[@]}"
 }
 
 recap256() {
@@ -97,7 +108,7 @@ recap256() {
   # already in the file.
   timed recap256 env VLM_DISABLE_CUDNN_SDPA=1 python -u devtools/read_shock_score.py \
     --checkpoint "$CHECKPOINT" --eval-dir "$RECAP256" --output "$OUTPUT_DIR/recap256.jsonl" \
-    "${LIMIT_ARGS[@]}"
+    "${LIMIT_ARGS[@]}" "${PATH_ARGS[@]}"
 }
 
 case "$PART" in
@@ -105,9 +116,13 @@ case "$PART" in
     coco1000
     recap256
     timed likelihood python -u devtools/likelihood_suite.py --checkpoint "$CHECKPOINT" \
-      --output-dir "$OUTPUT_DIR/likelihood" "${LIMIT_ARGS[@]}"
-    timed geometry python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
-      --output-dir "$OUTPUT_DIR" --tasks geometry,centroid "${LIMIT_ARGS[@]}"
+      --output-dir "$OUTPUT_DIR/likelihood" "${LIMIT_ARGS[@]}" "${PATH_ARGS[@]}"
+    if [[ -n "$TWO_PASS" ]]; then
+      echo "[tier-a] two-pass path: geometry and the centroid probe skipped"
+    else
+      timed geometry python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
+        --output-dir "$OUTPUT_DIR" --tasks geometry,centroid "${LIMIT_ARGS[@]}"
+    fi
     ;;
   captions)
     # All captions use the MATH backend and the original full-caption protocol.
@@ -118,7 +133,7 @@ with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
       --images-dir "$VLM_BENCHMARKS/CAPEval/data/image" \
       --checklist-jsonl "$VLM_BENCHMARKS/CAPEval/data/checklist.jsonl" \
       --output "$OUTPUT_DIR/capeval-captions.json" --max-new-tokens "$MAX_NEW_TOKENS" \
-      "${LIMIT_ARGS[@]}"
+      "${LIMIT_ARGS[@]}" "${PATH_ARGS[@]}"
     timed caption-stats python -u devtools/eval_stats.py caption-stats \
       "$OUTPUT_DIR/capeval-captions.json" --checkpoint "$CHECKPOINT" \
       --max-new-tokens "$MAX_NEW_TOKENS" --output "$OUTPUT_DIR/capeval-caption-stats.json"
@@ -126,6 +141,11 @@ with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
   milestone)
     coco1000
     recap256
+    if [[ -n "$TWO_PASS" ]]; then
+      echo "[tier-a] two-pass path: geometry and the centroid probe skipped"
+      echo "[tier-a] $PART finished $(date --iso-8601=seconds)"
+      exit 0
+    fi
     MILESTONE_LIMIT=${LIMIT:-256}
     timed geometry python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
       --output-dir "$OUTPUT_DIR" --tasks geometry --limit "$MILESTONE_LIMIT"
@@ -133,6 +153,10 @@ with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
       --output-dir "$OUTPUT_DIR" --tasks centroid "${LIMIT_ARGS[@]}"
     ;;
   centroid)
+    if [[ -n "$TWO_PASS" ]]; then
+      echo "the centroid probe has no two-pass path" >&2
+      exit 2
+    fi
     timed centroid python -u devtools/geometry_eval.py --checkpoint "$CHECKPOINT" \
       --output-dir "$OUTPUT_DIR" --tasks centroid --save-features "${LIMIT_ARGS[@]}"
     ;;

@@ -1,4 +1,10 @@
-"""Generate CAPEval captions for one local checkpoint."""
+"""Generate CAPEval captions for one local checkpoint.
+
+--self-distill-path two_pass captions with a self-distilled (Arm S) checkpoint's two-pass
+path (vlm.inference.eval.set_self_distill_eval_path): the prefill runs the single pass,
+then the second pass over its final image rows, and every decode step reads that
+second pass's cache.
+"""
 
 from __future__ import annotations
 
@@ -13,7 +19,13 @@ from caption_output_provenance import bind_caption_output
 from eval_workers import ItemPool, default_workers
 from PIL import Image
 
-from vlm.inference.eval import generate_response, load_model, resolve_conv_mode
+from vlm.inference.eval import (
+    SELF_DISTILL_PATHS,
+    generate_response,
+    load_model,
+    resolve_conv_mode,
+    set_self_distill_eval_path,
+)
 
 DEFAULT_QUERY = "Analyze the image in a comprehensive and detailed manner."
 
@@ -32,6 +44,12 @@ def parse_args() -> argparse.Namespace:
         default=default_workers(),
         help="processes sharing the GPU, one model each (default $VLM_EVAL_WORKERS or 1); "
         "every caption is still generated alone, so the text does not depend on it",
+    )
+    parser.add_argument(
+        "--self-distill-path",
+        choices=SELF_DISTILL_PATHS,
+        default="single",
+        help="caption with a self-distilled model's single pass (inference) or two-pass path",
     )
     parser.add_argument(
         "--disable-reader-layers",
@@ -63,9 +81,12 @@ def load_filenames(path: Path) -> list[str]:
     return filenames
 
 
-def setup_captioner(checkpoint: Path, disabled: tuple[int, ...]) -> dict[str, Any]:
+def setup_captioner(
+    checkpoint: Path, disabled: tuple[int, ...], self_distill_path: str = "single"
+) -> dict[str, Any]:
     """One process's model, with the diagnostic reader-layer ablation hooks installed."""
     model, processor, model_info = load_model(str(checkpoint), bf16=True)
+    set_self_distill_eval_path(model, self_distill_path)
     conv_mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
     plain_caption_terminal = str(getattr(model.config, "plain_caption_terminal", "newline"))
     if conv_mode == "plain" and plain_caption_terminal not in ("eos", "newline"):
@@ -162,11 +183,13 @@ def main() -> None:
         )
     if disabled:
         write_json(intervention_path, intervention)
-    bind_caption_output(
-        args.output,
-        args.checkpoint,
-        {"max_new_tokens": args.max_new_tokens, "disabled_reader_layers": disabled},
-    )
+    binding: dict[str, Any] = {
+        "max_new_tokens": args.max_new_tokens,
+        "disabled_reader_layers": disabled,
+    }
+    if args.self_distill_path != "single":
+        binding["self_distill_path"] = args.self_distill_path
+    bind_caption_output(args.output, args.checkpoint, binding)
     captions: dict[str, str] = {}
     if args.output.is_file():
         captions = json.loads(args.output.read_text())
@@ -177,7 +200,8 @@ def main() -> None:
             raise ValueError("existing output contains an empty or non-string caption")
 
     pending = [name for name in filenames if name not in captions]
-    with ItemPool(setup_captioner, (args.checkpoint, tuple(disabled)), args.workers) as pool:
+    setup = (args.checkpoint, tuple(disabled), args.self_distill_path)
+    with ItemPool(setup_captioner, setup, args.workers) as pool:
         ((_, info),) = pool.map(captioner_info, [None])
         conv_mode, plain_caption_terminal, query, model_info = info
         legacy_plain_terminal = conv_mode == "plain" and plain_caption_terminal == "newline"
@@ -201,6 +225,7 @@ def main() -> None:
         "images_dir": str(args.images_dir.resolve()),
         "num_images": len(captions),
         "disabled_reader_layers": disabled,
+        "self_distill_path": args.self_distill_path,
         "conversation_mode": conv_mode,
         "plain_caption_terminal": plain_caption_terminal if conv_mode == "plain" else None,
         "requested_query": DEFAULT_QUERY,

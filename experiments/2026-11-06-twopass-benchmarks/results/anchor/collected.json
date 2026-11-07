@@ -1,0 +1,23 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/run/anchor",
+  "host": "tillicum-login01",
+  "collected": "2026-11-07T02:49:06+00:00",
+  "files": {
+    "own-single.json": {
+      "sha256": "0929ace59f7100cbd054c6b1a1b535cd00fc471ffb89b1cbf46f611803bbb3ae",
+      "bytes": 2465
+    },
+    "own-two_pass.json": {
+      "sha256": "2ef9ff9a6bd7a626f05462863698bd9a20e9335b26a144e0a3edcb43c117cf48",
+      "bytes": 2464
+    },
+    "s-single.json": {
+      "sha256": "55b937affbc22edb34d9f0474ddf0be251f1ed5639fe27a3f5e37391b105fb13",
+      "bytes": 2551
+    },
+    "s-two_pass.json": {
+      "sha256": "6fc50dd787b988e4da93e4e9e804cb66ab9637798a8e8b2cb41847a137fec706",
+      "bytes": 2570
+    }
+  }
+}

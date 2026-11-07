@@ -1,0 +1,489 @@
+{
+  "eval_dir": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/smoke/own-twopass",
+  "measurements": [
+    "coco1000",
+    "recap256",
+    "capeval",
+    "pope",
+    "sugarcrepe",
+    "imagenet100_zeroshot"
+  ],
+  "coco1000": {
+    "n_images": 3,
+    "caption_token": {
+      "nll_correct": 4.0144813537597654,
+      "nll_shuffled": 5.053743028640747,
+      "nll_blank": 4.939679670333862,
+      "nll_correct_ci95": [
+        2.754059042249407,
+        5.198907152811686
+      ],
+      "gap_shuffled": 1.0392616748809815,
+      "gap_shuffled_ci95": [
+        0.13804305683482776,
+        1.9250339099339075
+      ],
+      "gap_blank": 0.9251983165740967,
+      "gap_blank_ci95": [
+        0.04035351493141868,
+        1.7709811755589075
+      ]
+    },
+    "with_eos": {
+      "nll_correct": 4.7102441122365555,
+      "nll_shuffled": 5.484891580980878,
+      "nll_blank": 5.250159152718478,
+      "nll_correct_ci95": [
+        3.6050994873046873,
+        5.839861869812012
+      ],
+      "gap_shuffled": 0.7746474687443223,
+      "gap_shuffled_ci95": [
+        -0.03141244252522787,
+        1.6504470825195312
+      ],
+      "gap_blank": 0.5399150404819223,
+      "gap_blank_ci95": [
+        -0.055928548177083336,
+        1.225476582845052
+      ]
+    },
+    "primary": "caption_token"
+  },
+  "recap256": {
+    "n_images": 3,
+    "nll_image": {
+      "value": 1.5331159520488649,
+      "ci95": [
+        1.3771476048644946,
+        1.6331765138476422
+      ]
+    },
+    "gap_shuffled": {
+      "value": 0.21458324096256973,
+      "ci95": [
+        0.13161517391108712,
+        0.4671058164464171
+      ]
+    },
+    "gap_text_only": {
+      "value": 0.1443675189075125,
+      "ci95": [
+        0.08349134803590713,
+        0.2255890755543059
+      ]
+    },
+    "gap_gray": {
+      "value": 0.5829144867166458,
+      "ci95": [
+        0.4237286407712383,
+        0.7664093129091809
+      ]
+    }
+  },
+  "capeval": {
+    "n_images": 3,
+    "n_passes": 1,
+    "draws": 10000,
+    "C": {
+      "mean_over_passes": 35.96491228070175,
+      "per_pass": [
+        35.9649
+      ],
+      "pass_spread": 0.0,
+      "ci95_two_level": [
+        11.11111111111111,
+        50.0
+      ]
+    },
+    "P": {
+      "mean_over_passes": 39.02439024390244,
+      "per_pass": [
+        39.0244
+      ],
+      "pass_spread": 0.0,
+      "ci95_two_level": [
+        20.0,
+        48.148148148148145
+      ]
+    },
+    "yes_rate": {
+      "mean_over_passes": 14.035087719298245,
+      "per_pass": [
+        14.0351
+      ],
+      "pass_spread": 0.0,
+      "ci95_two_level": [
+        2.7777777777777777,
+        24.074074074074073
+      ]
+    },
+    "captions": {
+      "n_captions": 3,
+      "max_new_tokens": 2048,
+      "looping": 1,
+      "looping_rule": "a word 12-gram occurs >= 5 times",
+      "mean_words": 966.6666666666666,
+      "at_cap": 1,
+      "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+      "mean_tokens": 1530.6666666666667
+    }
+  },
+  "pope": {
+    "adversarial": {
+      "auroc_llr": {
+        "value": 0.7160493827160493,
+        "ci95": [
+          0.654320987654321,
+          0.8888888888888888
+        ],
+        "n_items": 18,
+        "n_images": 3
+      },
+      "auroc_logp_image": {
+        "value": 0.654320987654321,
+        "ci95": [
+          0.6419753086419753,
+          0.691358024691358
+        ],
+        "n_items": 18,
+        "n_images": 3
+      },
+      "auroc_llr_text": {
+        "value": 0.7654320987654321,
+        "ci95": [
+          0.5555555555555556,
+          1.0
+        ],
+        "n_items": 18,
+        "n_images": 3
+      }
+    },
+    "popular": {
+      "auroc_llr": {
+        "value": 0.8395061728395061,
+        "ci95": [
+          0.7777777777777778,
+          1.0
+        ],
+        "n_items": 18,
+        "n_images": 3
+      },
+      "auroc_logp_image": {
+        "value": 0.7283950617283951,
+        "ci95": [
+          0.6666666666666666,
+          0.8888888888888888
+        ],
+        "n_items": 18,
+        "n_images": 3
+      },
+      "auroc_llr_text": {
+        "value": 0.8641975308641975,
+        "ci95": [
+          0.7777777777777778,
+          1.0
+        ],
+        "n_items": 18,
+        "n_images": 3
+      }
+    },
+    "random": {
+      "auroc_llr": {
+        "value": 0.6666666666666666,
+        "ci95": [
+          0.6419753086419753,
+          1.0
+        ],
+        "n_items": 18,
+        "n_images": 3
+      },
+      "auroc_logp_image": {
+        "value": 0.7037037037037037,
+        "ci95": [
+          0.5555555555555556,
+          1.0
+        ],
+        "n_items": 18,
+        "n_images": 3
+      },
+      "auroc_llr_text": {
+        "value": 0.8024691358024691,
+        "ci95": [
+          0.7530864197530864,
+          1.0
+        ],
+        "n_items": 18,
+        "n_images": 3
+      }
+    },
+    "all": {
+      "auroc_llr": {
+        "value": 0.7407407407407407,
+        "ci95": [
+          0.7037037037037037,
+          0.8518518518518519
+        ],
+        "n_items": 54,
+        "n_images": 3
+      },
+      "auroc_logp_image": {
+        "value": 0.6954732510288066,
+        "ci95": [
+          0.6296296296296297,
+          0.8148148148148148
+        ],
+        "n_items": 54,
+        "n_images": 3
+      },
+      "auroc_llr_text": {
+        "value": 0.8106995884773662,
+        "ci95": [
+          0.7489711934156379,
+          0.9259259259259259
+        ],
+        "n_items": 54,
+        "n_images": 3
+      }
+    }
+  },
+  "sugarcrepe": {
+    "add_att": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_text_debiased": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 1
+      }
+    },
+    "add_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_debiased": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 1
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      }
+    },
+    "replace_att": {
+      "accuracy": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 1
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_text_debiased": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 1
+      }
+    },
+    "replace_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      }
+    },
+    "replace_rel": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      }
+    },
+    "swap_att": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      }
+    },
+    "swap_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      }
+    },
+    "all": {
+      "accuracy": {
+        "value": 0.8571428571428571,
+        "ci95": [
+          0.5714285714285714,
+          1.0
+        ],
+        "n": 7
+      },
+      "accuracy_debiased": {
+        "value": 0.8571428571428571,
+        "ci95": [
+          0.5714285714285714,
+          1.0
+        ],
+        "n": 7
+      },
+      "accuracy_text_debiased": {
+        "value": 0.7142857142857143,
+        "ci95": [
+          0.42857142857142855,
+          1.0
+        ],
+        "n": 7
+      }
+    },
+    "mean_of_subsets": 0.8571428571428571
+  },
+  "imagenet100_zeroshot": {
+    "top1": {
+      "value": 0.3333333333333333,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "n": 3
+    },
+    "top1_debiased": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 3
+    },
+    "top1_text_debiased": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 3
+    },
+    "top5": 0.3333333333333333,
+    "chance": 0.01
+  }
+}

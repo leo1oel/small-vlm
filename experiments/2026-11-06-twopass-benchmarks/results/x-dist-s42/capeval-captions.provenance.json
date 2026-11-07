@@ -1,0 +1,41 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/xdist-tillicum/checkpoint-22667",
+  "files": {
+    "checkpoint_complete.json": [
+      39,
+      1793983071451167717
+    ],
+    "config.json": [
+      16268,
+      1793983595652740378
+    ],
+    "generation_config.json": [
+      214,
+      1793983071476750247
+    ],
+    "model.safetensors": [
+      3810627992,
+      1793983177643432311
+    ],
+    "processor_config.json": [
+      422,
+      1793983177661419662
+    ],
+    "tokenizer.json": [
+      11422650,
+      1793983177869885847
+    ],
+    "tokenizer_config.json": [
+      754,
+      1793983177902667129
+    ],
+    "trainer_state.json": [
+      12739350,
+      1793983178120747325
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048
+  }
+}

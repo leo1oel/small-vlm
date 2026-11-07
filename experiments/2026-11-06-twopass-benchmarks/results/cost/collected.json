@@ -1,0 +1,11 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/run/cost",
+  "host": "tillicum-login01",
+  "collected": "2026-11-07T02:49:06+00:00",
+  "files": {
+    "inference-cost.json": {
+      "sha256": "f6f19247e72814d47b2c09194203bcb45ed25bc3a912386ab8bcfdb4cd830eef",
+      "bytes": 7927
+    }
+  }
+}
