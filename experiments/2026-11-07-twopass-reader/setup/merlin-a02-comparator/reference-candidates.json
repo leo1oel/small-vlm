@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass/tier_a.json",
+    "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42-twopass/tier_a.json",
+    "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/tier_a.json",
+    "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42/tier_a.json",
+    "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/tier_a.json",
+    "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42/tier_a.json"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "anchor_tolerance": 0.0001,
+  "caption_two_pass_ce": 12.357720375061035,
+  "invented_observer_equality_tolerance": 1e-06,
+  "loss": 12.35725212097168,
+  "model_source_sha256": "5cb86efbfaf352e158380d9e0fc3a6cb720921343dbf8835f95357f925c6bebd",
+  "owner_authorization": "Fix observation-only runner problems yourself and note them on the PR.",
+  "prior_attempts": [
+    {
+      "arm": "n-twopass",
+      "completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01/jobs/smoke-n-twopass-a01/worker/completion.json",
+      "completion_sha256": "76aa6756a0ba9d4c0720cd814d2af6b31d45cf0c07e81d0ae0665c9d3fe003ae",
+      "error": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01/jobs/smoke-n-twopass-a01/worker/error-public.json",
+      "error_sha256": "c3c98905c96c7e828e5d320d738e6fe8bbe22f712669258484a675d9a3fcacde"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01/jobs/smoke-n-twopass-sep-a01/worker/completion.json",
+      "completion_sha256": "8ce4521a86e23f888a8e435bc839a99cfe16cb2f16e0cdcc943e25e2c0de0b35",
+      "error": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01/jobs/smoke-n-twopass-sep-a01/worker/error-public.json",
+      "error_sha256": "21adb111d0de926def3104acf1bc517346e932feb5826bfab493884813ffbc5b"
+    }
+  ],
+  "recovery": "Fresh four-step smoke from scratch, same arms/seed/settings; preserve original stopped attempts; no formal before both full gates.",
+  "relative_difference": 3.789162362829043e-05,
+  "rule": "two-pass-objective",
+  "scientific_change": false,
+  "scientific_head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "source_explanation": "VLMTrainer.log pools component token sums/counts, while differentiable loss is the equal mean of independently global-normalized microbatch means; see lines 791-795. self_distill_caption_loss returns two_ce alone with single_pass_ce=false and kl_weight=0, lines 6628-6639.",
+  "status": "diagnosed-observation-only",
+  "trainer_source_sha256": "f9509b0d8b5131073ed571a43ad182687d93c2cb6754f79a1b547e8ce41356d7"
+}

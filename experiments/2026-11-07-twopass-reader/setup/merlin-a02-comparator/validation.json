@@ -1,0 +1,8 @@
+{
+  "anchor_fixtures_passed": 6,
+  "at": "2026-11-07T17:53:16.207996+00:00",
+  "real_scheduler_calls": 0,
+  "real_secret_reads": 0,
+  "status": "passed",
+  "syntax": "passed"
+}

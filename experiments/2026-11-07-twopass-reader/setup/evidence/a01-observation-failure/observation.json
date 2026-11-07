@@ -1,0 +1,278 @@
+[
+  {
+    "at": "2026-11-07T18:05:51.868155+00:00",
+    "arm": "n-twopass",
+    "job_id": "e5a10c2d4032eecb",
+    "native": null,
+    "start": {
+      "at": "2026-11-07T17:37:32.312154+00:00",
+      "config_sha256": "af7aa9568e9bdbfb346e7480549729914caef2a85ecfef5b4f4461a927cf6e75",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "host": "n124-173-229",
+      "job_id": "e5a10c2d4032eecb",
+      "kind": "smoke"
+    },
+    "phase": {
+      "at": "2026-11-07T18:01:06.873775+00:00",
+      "phase": "train-n-twopass",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-07T18:04:06.296066+00:00",
+      "child_exit_code": null,
+      "elapsed_seconds": 1620.2332247041631,
+      "error_class": "GateFailure",
+      "exit_code": 2,
+      "failed_arms": [],
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "passed_arms": [],
+      "phase": "train-n-twopass",
+      "status": "failed"
+    },
+    "error": {
+      "at": "2026-11-07T18:04:06.118126+00:00",
+      "error_class": "GateFailure",
+      "frames": [
+        {
+          "file": "worker.py",
+          "function": "<module>",
+          "line": 211
+        },
+        {
+          "file": "worker.py",
+          "function": "run",
+          "line": 84
+        },
+        {
+          "file": "worker.py",
+          "function": "consume",
+          "line": 60
+        },
+        {
+          "file": "metric_guard.py",
+          "function": "update",
+          "line": 82
+        }
+      ],
+      "phase": "train-n-twopass",
+      "rule": "two-pass-objective",
+      "values": {
+        "caption_two_pass_ce": 12.357720375061035,
+        "forbidden": [],
+        "loss": 12.35725212097168,
+        "step": 1
+      }
+    },
+    "evaluation": null,
+    "step1": null,
+    "files": {
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "62e437d4684b4c01e80df14f62d2a17f07da445cff3678769f9e6ec8cc064e0c"
+      },
+      "runtime.log": {
+        "bytes": 5632,
+        "sha256": "c66841a6963a2ff9704d6d9c8678fc7248ed7f6148d53d619b2a791556df434b"
+      },
+      "models-eval-cache.log": {
+        "bytes": 4008,
+        "sha256": "07358c51db921fe36eb7e9e33bc2a0b51ca33c7d7257267286a174dd058bb469"
+      },
+      "scores-cache.log": {
+        "bytes": 3321,
+        "sha256": "d4b7f1a967e9ea86b730eb1271ba309d7c2784c0fb2aa0672b4a03e35e323f0d"
+      },
+      "start.json": {
+        "bytes": 265,
+        "sha256": "1764b888aa36584bf06d75b9f956db478b5e350db9d6b6719301cb8e2f41d3ec"
+      },
+      "phases.jsonl": {
+        "bytes": 1440,
+        "sha256": "32199e65734fe5cbd896a3a9b99a82609630343ac29ae5a82e05ffc443fe5563"
+      },
+      "completion.json": {
+        "bytes": 313,
+        "sha256": "76aa6756a0ba9d4c0720cd814d2af6b31d45cf0c07e81d0ae0665c9d3fe003ae"
+      },
+      "error-public.json": {
+        "bytes": 638,
+        "sha256": "c3c98905c96c7e828e5d320d738e6fe8bbe22f712669258484a675d9a3fcacde"
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "7c045253568cff82b25c6fa833016377828ac697af1aba468e20182b59708601"
+      },
+      "hardware.json": {
+        "bytes": 744,
+        "sha256": "605be0003e106e0c7d089dae70bb8df628e0b0ee4f4d956bea640f60b2b32030"
+      },
+      "shared-input-verification.json": {
+        "bytes": 720,
+        "sha256": "d6b3e24a39a6fa9e505fe1d4a29e8a629b58d95db58f9daac94cd529398fb45e"
+      },
+      "public-protocol-fixture.json": {
+        "bytes": 125,
+        "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+      },
+      "config-load-validation.json": {
+        "bytes": 150,
+        "sha256": "3d4505206c50d6495452db1c80b36141add025df1a8bd4b201a1e7b6a85a54e0"
+      },
+      "models-cache.json": {
+        "bytes": 544,
+        "sha256": "d59e787fbcf42703c8be36c1c2eec22d47883fa776934b33aeb7ad281d5c69a2"
+      },
+      "scores-cache.json": {
+        "bytes": 544,
+        "sha256": "7d6b157021094d038fd3982ef07cad278675aed791d10c3191f4ad4c8d02f50e"
+      },
+      "train-n-twopass-startup.jsonl": {
+        "bytes": 455,
+        "sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f"
+      },
+      "train-n-twopass-stop.json": {
+        "bytes": 233,
+        "sha256": "ece171c085c298cda9ba253fb607e1abd1ceb39b51d4331177476126029673d2"
+      }
+    }
+  },
+  {
+    "at": "2026-11-07T18:05:52.117775+00:00",
+    "arm": "n-twopass-sep",
+    "job_id": "493346e7e993cb1d",
+    "native": null,
+    "start": {
+      "at": "2026-11-07T17:37:27.383780+00:00",
+      "config_sha256": "38ef9f63ec3ef31987af188533c422575c131f0f7db60d8af20a965ba8e6f586",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "host": "n124-253-168",
+      "job_id": "493346e7e993cb1d",
+      "kind": "smoke"
+    },
+    "phase": {
+      "at": "2026-11-07T18:01:13.841911+00:00",
+      "phase": "train-n-twopass-sep",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-07T18:04:07.312700+00:00",
+      "child_exit_code": null,
+      "elapsed_seconds": 1629.3117074319161,
+      "error_class": "GateFailure",
+      "exit_code": 2,
+      "failed_arms": [],
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "passed_arms": [],
+      "phase": "train-n-twopass-sep",
+      "status": "failed"
+    },
+    "error": {
+      "at": "2026-11-07T18:04:07.090896+00:00",
+      "error_class": "GateFailure",
+      "frames": [
+        {
+          "file": "worker.py",
+          "function": "<module>",
+          "line": 211
+        },
+        {
+          "file": "worker.py",
+          "function": "run",
+          "line": 84
+        },
+        {
+          "file": "worker.py",
+          "function": "consume",
+          "line": 60
+        },
+        {
+          "file": "metric_guard.py",
+          "function": "update",
+          "line": 82
+        }
+      ],
+      "phase": "train-n-twopass-sep",
+      "rule": "two-pass-objective",
+      "values": {
+        "caption_two_pass_ce": 12.357720375061035,
+        "forbidden": [],
+        "loss": 12.35725212097168,
+        "step": 1
+      }
+    },
+    "evaluation": null,
+    "step1": null,
+    "files": {
+      "runtime.json": {
+        "bytes": 2306,
+        "sha256": "7f488810535f6ac12be7b9d9ba3c6e183a6c4e4feff876e64861fa285ab877bd"
+      },
+      "runtime.log": {
+        "bytes": 5626,
+        "sha256": "4bdd88984ea9ce04f467838fbc00d2afb71a1674a3aa051e6850521859f7d180"
+      },
+      "models-eval-cache.log": {
+        "bytes": 4008,
+        "sha256": "c95e3f88b1483423d190d05c71ccc074c426858920ad764ed5d9fb20b22291ee"
+      },
+      "scores-cache.log": {
+        "bytes": 3321,
+        "sha256": "c81a750c6fbecf7c76dc02baa7c5a7b291335965fd6d19a0f21729c8b42d9f9f"
+      },
+      "start.json": {
+        "bytes": 265,
+        "sha256": "4cc37d3bc53db497d00841d7e4ab8187301c7944efe02ebb36ffbd669e061da3"
+      },
+      "phases.jsonl": {
+        "bytes": 1444,
+        "sha256": "4f29eb8d4d42eea1ba4feb92dfe7a042abc7ffddea4152dcf4e26c2e1eebdffa"
+      },
+      "completion.json": {
+        "bytes": 317,
+        "sha256": "8ce4521a86e23f888a8e435bc839a99cfe16cb2f16e0cdcc943e25e2c0de0b35"
+      },
+      "error-public.json": {
+        "bytes": 642,
+        "sha256": "21adb111d0de926def3104acf1bc517346e932feb5826bfab493884813ffbc5b"
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "a30d2f08a63f5c4011283004fbebcd4a887873ad7fa7f18a5e17c5b9bd887063"
+      },
+      "hardware.json": {
+        "bytes": 744,
+        "sha256": "188978091dce29d2eeb5391412c2f658e6ae3155a8ebd6e9c701923099b4fcd9"
+      },
+      "shared-input-verification.json": {
+        "bytes": 720,
+        "sha256": "e262d6003bb08a414025a8f353d4383094779e956823c23ea91d2b4c310b2115"
+      },
+      "public-protocol-fixture.json": {
+        "bytes": 125,
+        "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+      },
+      "config-load-validation.json": {
+        "bytes": 154,
+        "sha256": "f649fe459c781613795d714c7d5f62a430c38e35a019ecd973220b9fcb8e4708"
+      },
+      "models-cache.json": {
+        "bytes": 545,
+        "sha256": "ae8b5e49ba685c5642d60182ff4bf60bf77d78d6d41b29e345724df34c962ea7"
+      },
+      "scores-cache.json": {
+        "bytes": 544,
+        "sha256": "a657952176b2311903808f4f9b3f1a4afb985ef324cad205f85e17b04d6d1c79"
+      },
+      "train-n-twopass-sep-startup.jsonl": {
+        "bytes": 457,
+        "sha256": "15fc2cf144676d2d94671b607d6217bec10c9165e040c1247e534df1e7ca40b6"
+      },
+      "train-n-twopass-sep-stop.json": {
+        "bytes": 233,
+        "sha256": "a9c01753d1787d0a00ba7588d6817b39d18348f2bc39a174b3ef5b05aaef375b"
+      }
+    }
+  }
+]

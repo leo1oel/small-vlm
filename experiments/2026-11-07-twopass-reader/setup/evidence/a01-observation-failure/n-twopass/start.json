@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-07T17:37:32.312154+00:00",
+  "config_sha256": "af7aa9568e9bdbfb346e7480549729914caef2a85ecfef5b4f4461a927cf6e75",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "host": "n124-173-229",
+  "job_id": "e5a10c2d4032eecb",
+  "kind": "smoke"
+}

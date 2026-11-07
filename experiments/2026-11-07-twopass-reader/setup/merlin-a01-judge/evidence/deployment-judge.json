@@ -1,0 +1,60 @@
+{
+  "at": "2026-11-07T17:52:48.295727+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge",
+  "jobs_submitted": 0,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 791,
+      "sha256": "c1d72a88f5e874ce3f15596f5affaa069ff1d2273c70db01d96db906c18a5567"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "judge-inputs.json",
+      "bytes": 128319,
+      "sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 3120,
+      "sha256": "9ea1e68908617a0fe1ff8770f8edcb1528dbb196a176f94e59d13066521332b5"
+    },
+    {
+      "name": "test_submit.py",
+      "bytes": 2913,
+      "sha256": "0845b801df54058b9bdc9ecf23ad708d1c6a0ff9144b9d6d7bfc4f93aee2ac1a"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 283,
+      "sha256": "4da84e0ea0c29e00ce112c5c948b2b7e3a4501a62270da953ecb011d0608cf03"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 6316,
+      "sha256": "8287e3957636971f9382bdd31253b3a5d254f3966a197ddc04bb23756266b56d"
+    }
+  ]
+}

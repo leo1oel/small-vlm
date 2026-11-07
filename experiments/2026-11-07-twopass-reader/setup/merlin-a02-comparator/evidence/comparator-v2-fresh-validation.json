@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "n-dist-s42",
+    "status": "fresh-validated-not-submitted",
+    "config_sha256": "167c044d22d7419032c6cc3b545f66f4a1ee257447288cc6527f2bcb4937e058",
+    "manifest_sha256": "22eea122fc168d83467e62049be3f507a58ae5a83fc54c788e1f93ff56018e55"
+  },
+  {
+    "arm": "n-reader-sep-s42",
+    "status": "fresh-validated-not-submitted",
+    "config_sha256": "6e2a2a2d4ad982db7c0fa1bf69e9c94e452da31db494208f9b1f4cec3e82c7dc",
+    "manifest_sha256": "7294bd9c1da4700ab64d8b76b25e14d7a447cd1f42e4b4e4931c237edfb4f500"
+  },
+  {
+    "arm": "n-selfdistill-own-s42-twopass",
+    "status": "fresh-validated-not-submitted",
+    "config_sha256": "f3a6dc3fb6d1c025a5978426c2f14470e0da2c268cc5dc72b16d1337900f0c7d",
+    "manifest_sha256": "fa02016d6405b9042e4f2d635c569b0705083267e150b0aaef5733452ff8f501"
+  },
+  {
+    "arm": "x-dist-s42",
+    "status": "fresh-validated-not-submitted",
+    "config_sha256": "99709e1d38f10228970b48817e878a71d300db3cc49a7ad7ac8c5ea139a2f89c",
+    "manifest_sha256": "8b0ff25fea8c13cfdaaa651d9f073dae504c9853f609e3c63ad611292930cfea"
+  }
+]

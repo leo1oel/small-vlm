@@ -2,7 +2,7 @@
 id: 2026-11-07-twopass-reader
 title: Two-pass native model with the R-SEP reader in its second pass, trained on the two-pass CE alone, at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-twopass-rsep)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -23,8 +23,12 @@ output_root: $VLM_RUNS_ROOT/2026-11-07-twopass-reader
 gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one seed per arm), plus smoke (about 1.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: e5a10c2d4032eecb, arm: n-twopass, kind: smoke}
-  - {id: 493346e7e993cb1d, arm: n-twopass-sep, kind: smoke}
+  - {id: 08a93c2483279571, arm: n-twopass, kind: smoke}
+  - {id: 6bce826764881a43, arm: n-twopass-sep, kind: smoke}
+  - {id: 2aecfb6aedae763e, arm: n-dist-s42, kind: eval}
+  - {id: 6d68103ddbed4555, arm: x-dist-s42, kind: eval}
+  - {id: fcca6c0f224d301a, arm: n-reader-sep-s42, kind: eval}
+  - {id: 55632b888406b5d7, arm: n-selfdistill-own-s42-twopass, kind: eval}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -32,10 +36,10 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
-  answer:
-  meaning:
+  answer: No scientific result yet; no formal training has started.
+  meaning: The recovery changes only outer observation checks; the approved scientific code, settings and anchors are unchanged.
   needs_decision:
-  progress: Both four-step smokes submitted on merlin, four H100 each; the two-pass scoring, caption, judge and step-1 anchor gates are pending. No formal training submitted.
+  progress: Two fresh four-step smokes and four prescribed comparator evaluations submitted on merlin. The first smoke attempts stopped at step 1 on a diagnosed observation-only check; full smoke and judge gates remain pending. Formal runs 0/2.
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -454,3 +458,9 @@ Filled at the results stage.
     The first step-time benchmark (6 samples) ran out of the slice's memory on S-own; the reported one uses 3 samples.
 
 - 2026-11-07 (runner seed): accepted [firstmate approval](https://github.com/leo1oel/small-vlm/pull/101#issuecomment-6709766084) at scientific commit `16c9545e2cf2d8aaddb06c108df1efe47bf97608`. Both fresh smokes were submitted once at 17:34 UTC, seed 42 and four H100 per arm, after 13 synthetic CPU guard tests and both smoke/full Hydra compositions passed. `n-twopass`: native `e5a10c2d4032eecb`, trial `304336926`; `n-twopass-sep`: native `493346e7e993cb1d`, trial `304336927`. Initial native state was queued; no worker start or optimizer step was claimed. [Frozen adapter, manifests and evidence](setup/merlin-a01/README.md) bind the approved code, unchanged runtime, inputs and source hashes. Before submission, the snapshot's omitted empty `.git/refs` metadata directory was restored after every transferred file was reverified; the launch checkout is exact and clean. No scientific file or setting changed. The public metrics hook already in the approved commit runs with `TQDM_DISABLE=1`; the formal gradient guard checks max(681–880) against 10×median(700–880) at step 880. Both complete smoke gates, including separate CPU judge passes, must pass before either formal arm. The original verified shared corpus is read in place; no GPU copies it.
+
+- 2026-11-07 (runner seed): both a01 smokes terminated at step 1, before checkpoint 4 or evaluation, on the outer adapter's `two-pass-objective` check (native `e5a10c2d4032eecb` and `493346e7e993cb1d`; terminal at 18:04:06 and 18:04:07 UTC). Both reported `loss=12.35725212097168`, `caption_two_pass_ce=12.357720375061035`, and no single-pass CE or KL component. Their relative difference is `3.789162362829043e-05`, within the approved `1e-4` step-1 anchor. The extra outer `1e-6` equality check was invalid: the approved trainer averages independently normalized microbatch losses while pooling token counts for the CE diagnostic (`src/vlm/train/vlm_trainer.py`, lines 791–795); the approved model returns only the two-pass CE. [Terminal evidence and source-bound diagnosis](setup/evidence/a01-observation-failure/diagnosis.json). Original attempts are preserved and removed from native polling; no native allocation-release claim is made.
+
+- 2026-11-07 (runner seed): under the owner's explicit authorization to fix observation-only runner problems, [a02](setup/merlin-a02/README.md) removes that cross-aggregation equality check, retaining the exact approved objective flags/source, both `1e-4` anchors, finite checks, four steps, world 4, default throughput, fp32/bf16, peak memory below 80 GiB and the post-warmup formal guard. Public numeric rows are now recorded before guard evaluation. Sixteen CPU guard fixtures passed. A second prelaunch observer correction matches the approved `LIMIT=20` SugarCrepe selector's native 14 rows (two in each of seven subsets), proven by the source AST fixture; the selector and limit are unchanged. Both fresh smokes were submitted once at 18:14:53 UTC in new control and output directories: `n-twopass` native `08a93c2483279571`; `n-twopass-sep` native `6bce826764881a43`. Initial native state was queued. This is a complete four-step retry because the originals stopped at step 1; it is not a passed smoke or formal run. Both complete GPU evaluations and CPU judge passes remain required before formal training. The scientific commit remains `16c9545e2cf2d8aaddb06c108df1efe47bf97608`.
+
+- 2026-11-07 (runner seed): the four prescribed retained-checkpoint comparator evaluations were submitted once at 18:15:23–24 UTC, one H100 each: `n-dist-s42` native `2aecfb6aedae763e`; `x-dist-s42` native `6d68103ddbed4555`; `n-reader-sep-s42` native `fcca6c0f224d301a`; `n-selfdistill-own-s42-twopass` native `55632b888406b5d7`. [Comparator package and submission evidence](setup/merlin-a02-comparator/README.md). These are evaluations only, with existing checkpoints at the approved commit, per-item likelihood and content-token COCO NLL. The three single-pass comparators reuse their committed judge passes; S-own's two-pass path requires three new CPU judge passes after caption generation. The outer unlimited-limit validator was corrected to the approved scorer's native `limit=0` before launch; no evaluation setting changed. The earlier a01 comparator package was never submitted and is superseded. The prepared CPU smoke-judge package is [CPU smoke-judge package](setup/merlin-a01-judge/README.md); no judge job has yet been submitted.

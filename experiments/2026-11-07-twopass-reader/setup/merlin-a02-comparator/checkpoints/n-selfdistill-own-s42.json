@@ -1,0 +1,126 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-31-selfdistill-own-teacher/n-selfdistill-own/0.6b/s42/cosine/checkpoint-22667",
+  "files": [
+    {
+      "bytes": 4168,
+      "identity": [
+        5348026363778083,
+        4168,
+        1793836118457923000,
+        1793836118457923000,
+        33152
+      ],
+      "name": "chat_template.jinja",
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "bytes": 39,
+      "identity": [
+        5348026363778402,
+        39,
+        1793836129478583000,
+        1793836129498599194,
+        33152
+      ],
+      "name": "checkpoint_complete.json",
+      "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+    },
+    {
+      "bytes": 17228,
+      "identity": [
+        5348026363777860,
+        17228,
+        1793836110783215000,
+        1793836110783215000,
+        33152
+      ],
+      "name": "config.json",
+      "sha256": "bc7f6abbff14f90a4820f20f39ec7e8360708c8ae843f81255353f3de4a5a0fd"
+    },
+    {
+      "bytes": 214,
+      "identity": [
+        5348026363777865,
+        214,
+        1793836110845301000,
+        1793836110845301000,
+        33152
+      ],
+      "name": "generation_config.json",
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+    },
+    {
+      "bytes": 3100715080,
+      "identity": [
+        5348026363777920,
+        3100715080,
+        1793836118256365000,
+        1793836118256365000,
+        33152
+      ],
+      "name": "model.safetensors",
+      "sha256": "b07b2d169638e7ed4c5c2b6d49471c4d9594bdb096dab9bc729a4e7ed687b688"
+    },
+    {
+      "bytes": 341,
+      "identity": [
+        5348026363778095,
+        341,
+        1793836118814720000,
+        1793836118814720000,
+        33152
+      ],
+      "name": "preprocessor_config.json",
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+    },
+    {
+      "bytes": 437,
+      "identity": [
+        5348026363778093,
+        437,
+        1793836118779143000,
+        1793836118779143000,
+        33152
+      ],
+      "name": "processor_config.json",
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+    },
+    {
+      "bytes": 11422650,
+      "identity": [
+        5348026363778090,
+        11422650,
+        1793836118696525000,
+        1793836118696525000,
+        33152
+      ],
+      "name": "tokenizer.json",
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "bytes": 754,
+      "identity": [
+        5348026363778085,
+        754,
+        1793836118483036000,
+        1793836118483036000,
+        33152
+      ],
+      "name": "tokenizer_config.json",
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+    },
+    {
+      "bytes": 17025732,
+      "identity": [
+        5348026363778384,
+        17025732,
+        1793836128999603000,
+        1793836128999603000,
+        33152
+      ],
+      "name": "trainer_state.json",
+      "sha256": "68991533b5d4811adcac80ca5c5b5524cf71e49294b6ced291e8517ba310b06e"
+    }
+  ],
+  "policy": "Expected full hashes are the accepted returned checkpoint manifest. Stage once on actual worker."
+}

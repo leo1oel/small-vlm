@@ -1,0 +1,7 @@
+{
+  "artifact": "centroid-train-inputs.json.gz",
+  "raw_bytes": 2245673,
+  "raw_sha256": "3164cdf133ebace599d4134fed8c1501fa0ebfb89b6efeb1d58a82d6e1a91cbb",
+  "encoding": "gzip",
+  "remote_filename": "centroid-train-inputs.json"
+}

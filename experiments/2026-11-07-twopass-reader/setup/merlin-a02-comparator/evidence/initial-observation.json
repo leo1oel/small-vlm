@@ -1,0 +1,74 @@
+[
+  {
+    "at": "2026-11-07T18:16:09.320356+00:00",
+    "arm": "n-dist-s42",
+    "job_id": "2aecfb6aedae763e",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304337596"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-07T18:16:11.942699+00:00",
+    "arm": "x-dist-s42",
+    "job_id": "6d68103ddbed4555",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304337595"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-07T18:16:14.476330+00:00",
+    "arm": "n-reader-sep-s42",
+    "job_id": "fcca6c0f224d301a",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304337594"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-07T18:16:17.376544+00:00",
+    "arm": "n-selfdistill-own-s42-twopass",
+    "job_id": "55632b888406b5d7",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304337597"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  }
+]

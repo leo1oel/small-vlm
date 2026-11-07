@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-07T18:04:05.825179+00:00",
+  "rule": "two-pass-objective",
+  "status": "failed",
+  "values": {
+    "caption_two_pass_ce": 12.357720375061035,
+    "forbidden": [],
+    "loss": 12.35725212097168,
+    "step": 1
+  }
+}
