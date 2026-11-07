@@ -1,0 +1,451 @@
+---
+id: 2026-11-07-twopass-reader
+title: Two-pass native model with the R-SEP reader in its second pass, trained on the two-pass CE alone, at 0.6B
+# proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
+status: proposed
+owner: firstmate (svlm-twopass-rsep)
+# The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
+runner: seed
+question: At 0.6B, does R-SEP's separate image softmax in the second pass of a native two-pass model trained on its two-pass CE alone raise its benchmark scores over the same model without it, and does the model with it match or beat X-dist on CAPEval, SugarCrepe, POPE and ImageNet-100?
+pr: # full https:// URL once the PR is open
+# Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
+linear: SMA-65
+# Becomes exp/sma-12-2026-11-07-twopass-reader when linked, so Linear's GitHub integration links the PR.
+branch: exp/sma-65-2026-11-07-twopass-reader
+# Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
+commit:
+config: exp-campaign-n-twopass, exp-campaign-n-twopass-sep (the model file follows --size)
+launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then SELF_DISTILL_PATH=two_pass devtools/eval_tier_a.sh per checkpoint, devtools/paper_heldout_eval.slurm for the comparators' content-token rows, and devtools/inference_cost.py
+# The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
+cluster: merlin
+# Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
+output_root: $VLM_RUNS_ROOT/2026-11-07-twopass-reader
+gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one seed per arm), plus smoke (about 1.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
+# The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
+jobs: []
+#  - {id: 123456, arm: baseline, kind: train}
+result: # one line, filled at the results stage
+# The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
+# question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
+# progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
+tldr:
+  question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
+  answer:
+  meaning:
+  needs_decision:
+  progress:
+  eta:
+  # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
+  setup:
+    Arms: two native two-pass models trained on the two-pass caption CE alone (no single-pass CE, no distillation term), one plain and one whose second-pass text also reads the image rows in a separate softmax through a zero-initialized output projection; compared with the separate-tower model, the self-distilled two-pass model, the separate-softmax single-pass reader and the native baseline
+    Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior; the second pass has its own norms and a 2.2M-parameter image connector, and the reader adds 58.7M parameters
+    Data: encoder-recap-clean-v1, the same sample order as SMA-58, SMA-59 and SMA-60
+    Steps x batch: 22,667 steps x 64k tokens (about 1.28M captions)
+    LR schedule: 2e-5 for every group, 3% warmup, cosine to 0
+    Precision: fp32 master weights, bf16 autocast
+    Seeds: 42 (one run per arm)
+    Compute: seed cluster (merlin), 4 H100 per run, about 46 GPU-h training plus about 10 GPU-h smoke and evaluation
+# Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
+# W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
+wandb:
+  runs: {}
+  report:
+---
+
+# Two-pass native model with the R-SEP reader in its second pass, trained on the two-pass CE alone, at 0.6B
+
+Runs on the external cluster (runner `seed`, cluster `merlin`, 4 H100 80 GB per run), where SMA-58, SMA-59 and SMA-60 trained every comparator.
+It replaces the withdrawn SMA-63 (<https://github.com/leo1oel/small-vlm/pull/97>, closed), which stacked the reader on S-own's single pass; the captain approved the replacement on 2026-11-07 ("好的, 继续").
+This PR adds the two options behind default-off flags (`model.self_distill.single_pass_ce` and `model.self_distill.second_pass_image_reader`), two arm configs and launcher entries, their tests, and this spec.
+
+## Question and hypothesis
+
+SMA-64 (<https://github.com/leo1oel/small-vlm/pull/99>, merged) benchmarked the two-pass path of SMA-58's S and SMA-59's S-own: the single pass's final image rows are spliced back and read by a second pass through the same LM weights, as plain causal tokens on the text weights.
+At X-dist's parameters and image-row compute, that path matches X-dist on SugarCrepe and POPE, closes about 69% of the COCO-1000 caption NLL gap G and about half of the CAPEval gap, but stays behind on zero-shot ImageNet-100.
+SMA-60 (<https://github.com/leo1oel/small-vlm/pull/93>, merged) found R-SEP the best single-pass reader: text reads text and image in separate softmaxes, the image message through a zero-initialized W_O, and it reaches ImageNet-100 0.235, above X-dist's 0.209, with CAPEval P 3.7 pp above N-dist.
+All numbers are seed 42 at step 22,667; SMA-64's rows were measured on Tillicum and the others on merlin.
+
+| Model (path)             | COCO NLL ↓ | ReCap NLL ↓ | CAPEval C | CAPEval P | POPE AUROC (gray-ref., image only) | SugarCrepe (pooled) | ImageNet-100 top-1 |
+| ------------------------ | ---------: | ----------: | --------: | --------: | ---------------------------------: | ------------------: | -----------------: |
+| N-dist (single)          |     4.8627 |      1.3944 |      41.1 |      40.6 |                       0.681, 0.665 |               0.756 |              0.167 |
+| X-dist                   |     4.5656 |      1.3642 |      44.9 |      47.5 |                       0.675, 0.665 |               0.790 |              0.209 |
+| R-SEP (single)           |     4.8105 |      1.3727 |      43.1 |      44.3 |                       0.697, 0.678 |               0.779 |              0.235 |
+| S-own (two-pass, SMA-64) |     4.6587 |      1.3768 |      44.4 |      42.1 |                       0.685, 0.670 |               0.790 |              0.176 |
+
+The two strengths look complementary: the second pass gives text the image in its own key format, and R-SEP's separate image softmax gives text an image read that does not compete with text keys for softmax mass.
+SMA-63 could not combine them, because its reader acted in the single pass, and under the `image_encoder` mask image rows never read text, so nothing the reader did reached the second pass.
+Here the reader acts in the second pass, where text reads the re-encoded image rows.
+
+Two changes are made together, each with its own control, because the model is meant to run two passes at inference:
+
+1. **The objective is the two-pass caption CE alone** (arm P), not S-own's CE(single) + CE(two-pass) + KL(two-pass ‖ single).
+1. **The second pass gets R-SEP's separate image softmax** (arm P+R), with P as its control.
+
+Expected: P comes closer to X-dist than S-own's two-pass path on COCO NLL and CAPEval P, since the single-pass terms no longer pull shared weights toward a path nobody runs.
+P+R beats P on ImageNet-100 and CAPEval P, where R-SEP's single-pass gains were largest, and stays level on SugarCrepe and POPE.
+The second expectation is uncertain: in SMA-60 the same separately normalized image message added on top of a mixed read (R-CE) gave nothing (−0.005 [−0.021, +0.011] nats), and R-SEP's gain came with removing the mixed read; in the second pass the mixed read is X-dist's same-format read and stays (see [the reader](#the-second-pass-reader)).
+
+## Design
+
+### The objective: the two-pass CE alone
+
+S and S-own were trained so that their single pass, the inference path then, improves; the two-pass path was the teacher.
+A model used two-pass at inference has no use for the single-pass terms, and the evidence says they cost the two-pass path:
+
+1. **At equal parameters and compute, only the objective is left.**
+    SMA-64 put the two-pass path at X-dist's parameters (773.0M or 775.2M used against 776.5M) and image-row compute (456.5-457.6 against 458.2 GFLOPs per image), and it still trails X-dist by +0.09 nats on COCO, 2.2-3.5 pp on CAPEval and 0.04-0.05 on ImageNet-100.
+    SMA-59 then showed the interface is not what is missing: the second pass's own norms and connector left the two-pass COCO NLL where the shared-weight path had it (4.65865 against 4.65668, +0.002 [−0.003, +0.007]).
+    What remains is that every shared weight also serves the single pass, through its own CE and through the KL that pulls it toward the two-pass output.
+1. **The single-pass terms buy nothing a two-pass model uses.**
+    They bought the single pass 13-18% of G on COCO (SMA-58, SMA-59) and no benchmark ground: S and S-own's single passes are within 2 pp of N-dist on CAPEval and at its SugarCrepe (SMA-64).
+1. **Serving both paths shows up where the two-pass path is weakest.**
+    S's two-pass ImageNet-100 is below its own single pass (−0.029 [−0.047, −0.012]), and S-own's is not above it (−0.010 [−0.027, +0.007]), while X-dist, trained only to be read, is at 0.211.
+1. **It is X-dist's objective.**
+    X-dist trains the tower and the LM on caption CE through the read; with the two-pass CE alone, the native model is trained the same way, with its visual attention inside the LM's layers instead of a tower's, so P against X-dist asks whether that placement still matters once the objectives match.
+1. **It is cheaper.**
+    No single-pass vocabulary projection and no KL head (measured below).
+
+S-own's second-pass norms and connector are kept.
+With the two-pass objective the single pass is the encoder and the second pass the reader, and these give each its own norms and a connector between them, as X-dist has.
+SMA-64 found S-own's and S's two-pass paths level on every benchmark but POPE's gray-referenced AUROC, so the choice costs nothing measured, and it makes SMA-59's S-own two-pass the exact objective control (same architecture, init, data and order).
+With `single_pass_ce: false` the forward skips the single pass's CE before any vocabulary projection, the KL is not computed (`kl_weight: 0` is required), and the single pass trains only through the image rows it hands to the second pass.
+
+Because the objective differs from S-own's, P is a new arm, the matched control for P+R.
+
+### The second-pass reader
+
+In the second pass every row runs on the text weights with the base causal mask and 1D RoPE, so the re-encoded image rows have text-projected keys and values.
+P+R adds, at every layer and for text queries only, R-SEP's separate image softmax: the same queries read the image keys alone, with the same keys and values, and the message enters the residual stream through a per-layer W_O (2048 to 1024, bias-free, 58.7M parameters over 28 layers) that starts at zero.
+
+```diff
+ forward (training, model.self_distill)
+   single pass                            # N-dist forward; the reader is never armed here
+-  CE(single)                             # single_pass_ce: false skips it, and the KL
+   self_distill_two_pass_embeds           # final image rows, rescaled, through S-own's connector
+   plain_reader_pass(model, image rows)   # masks, visual routing, MRoPE off; S-own's norms on
++    arms the reader with the pass's image rows
+     each layer, text queries:
+       out = O · softmax(q·K over all causal keys) V                  # the plain read, as P
++          + W_O · softmax(q·K over the image keys only) V            # R-SEP's image softmax, W_O = 0 at step 0
+   CE(two-pass)
+```
+
+- **Step 0 is exactly P.**
+    The armed forward recomputes the class forward's plain read with the same operations, and a zero W_O adds exact zeros; tests check the training loss, both paths' logits and two-pass generation at `atol=0`, and the CUDA test checks the step-0 loss under the default throughput levers.
+- **Where it acts.**
+    Only inside `plain_reader_pass`, so the single pass never runs it; only on text queries, so the second pass's image rows are unchanged; and only on image keys, so a text token before the image gets no message and text-only rows run P's second pass exactly.
+    In two-pass generation the decode steps read the prompt's image keys from a per-layer boolean record the prefill keeps.
+- **Why the plain read stays.**
+    R-SEP removed the single pass's mixed read, where text keys and visual keys of a different format compete in one softmax.
+    In the second pass every key is in the text format, the read X-dist's LM uses, so removing it would start the model blind to the image and throw away the read SMA-64 measured as tower-quality on SugarCrepe and POPE.
+    The reader adds what R-SEP's image softmax provides there: an image read whose mass does not compete with the text keys.
+- **Why the text K/V.**
+    R-SEP's image softmax reads the image rows on their own keys and values, which in the second pass are the text projections; SMA-60's R-TKV, which read through the text K/V in the single pass, was level with R-SEP (+0.004 [−0.005, +0.014]).
+
+### Settings shared by both arms
+
+Everything is SMA-59's S-own on the E1.1 0.6B recipe (`experiments/2026-10-31-selfdistill-own-teacher/README.md`) except the loss:
+
+| Setting                | Value                                                                                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language model         | Qwen3-0.6B, pretrained, fully trainable, DDP                                                                                                                               |
+| Steps and tokens       | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples                                                              |
+| Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the second pass's norms, connector and reader W_O, 3% warmup (680 steps), cosine to 0 |
+| Precision              | fp32 master weights, bf16 autocast; default throughput profile, `compile_decoder_layers` off                                                                               |
+| Data and order         | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), the sample order of every SMA-58, SMA-59 and SMA-60 arm                                                          |
+| Vision input           | SigLIP2 NaFlex preprocessing, 16-px patches, at most 256 patches per image                                                                                                 |
+| Visual prior           | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, transplanted into the LM                                    |
+| Second pass            | S-own's: its own RMSNorm gains (copied from the LM at the build) and a residual GELU connector on the spliced rows (output layer zero), 2.2M parameters                    |
+| Loss                   | the two-pass caption CE alone (`single_pass_ce: false`, `kl_weight: 0`)                                                                                                    |
+| Prompt contract        | plain caption template, EOS terminal, no read token                                                                                                                        |
+| Checkpoints            | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state                                                                            |
+| Environment            | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node per run                                            |
+
+### Arms
+
+| Arm | What runs                                                                                  | Step 0           | Parameters used        | Launcher arm / config                          |
+| --- | ------------------------------------------------------------------------------------------ | ---------------- | ---------------------- | ---------------------------------------------- |
+| P   | S-own's two passes, trained on the two-pass CE alone                                       | S-own's two-pass | 775.2M                 | `n-twopass` / `exp-campaign-n-twopass`         |
+| P+R | P, plus R-SEP's separate image softmax for second-pass text through a zero-initialized W_O | exactly P        | 833.9M (+58.7M reader) | `n-twopass-sep` / `exp-campaign-n-twopass-sep` |
+
+One seed (42) per arm, two new training runs, no reruns and no extra seeds.
+`tests/test_campaign.py::test_sma65_arms_differ_by_the_objective_and_the_reader_alone` checks that P's composed config differs from S-own's by `self_distill.single_pass_ce` and `self_distill.kl_weight` alone, and P+R's from P's by `self_distill.second_pass_image_reader` alone.
+Both arms are evaluated on their two-pass path, the path they are trained and meant to run.
+
+### What each comparison isolates
+
+All contrasts are paired on the same images of each benchmark.
+
+| Contrast                | What differs                                                                    | Question                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| P+R − P                 | the second-pass reader                                                          | does R-SEP's image softmax in the second pass move the benchmarks (primary)               |
+| P+R − X-dist            | weight placement, interface details, the reader (+58.7M parameters)             | does the two-pass native model with the reader match or beat the tower (primary)          |
+| P − X-dist              | weight placement and interface details, at equal objective, parameters, compute | is the native two-pass model a tower once trained like one                                |
+| P − S-own two-pass      | the objective alone (same architecture, init, data and order)                   | do the single-pass CE and KL cost the two-pass path                                       |
+| P+R − R-SEP, P − N-dist | two passes against one                                                          | how far the second pass moves each reader (reported, at about 1.7x the image-row compute) |
+
+### Variants considered and not run
+
+- **R-SEP proper in the second pass** (text's plain softmax over text keys only, the image through the W_O alone): it starts the two-pass model blind to the image instead of at P, so it has no step-0 anchor and gives up the read SMA-64 measured as tower-quality on SugarCrepe and POPE.
+- **The reader with S-own's objective** (single-pass CE and KL kept): the weights the reader reads through would still have to serve a single pass that never runs it; if P loses to S-own's two-pass path, this is the follow-up.
+- **R-TKV's or R-CE's variants of the image read**: in the second pass the image rows' own keys and values are already the text projections, so R-SEP and R-TKV coincide there, and R-CE's single-softmax form is what this reader computes on top of the plain read.
+- **S's shared-weight second pass** (no own norms or connector): level with S-own's on SMA-64's benchmarks, and it would leave the objective contrast without its exact control.
+- **Extra seeds**: one seed per arm, as every comparator.
+
+### Reusing the comparators
+
+The fairness rule ([experiment-workflow.md](../../docs/experiment-workflow.md#results-and-figures)) puts runs into one comparison only on the same cluster and hardware, or through a matched anchor run.
+P and P+R train on merlin on 4 H100 80 GB, as SMA-58's N-dist and X-dist, SMA-59's S-own and SMA-60's R-SEP did, under the same lock and launcher profile.
+
+- **Same code on the compared paths.**
+    The comparators ran at 0c06930c (SMA-58), 8eed62e5 (SMA-59) and 970547bc (SMA-60).
+    Since then `uv.lock` is unchanged, the YAML files those arms compose are unchanged (new arms' configs and `config_schema.py`'s default-off fields only), and `train_campaign.py` only gained an opt-in metrics hook; every model change sits behind a flag that defaults off.
+    A before/after run of this PR on the tiny models of the test suite (Verification) reproduces N-dist, R-CE, R-SEP, S, S with a zero KL weight and S-own bit for bit: 433 tensors (training losses and components, every gradient, single and two-pass logits and generations), all equal.
+- **Free anchors inside each run.**
+    Step 1's logged values are computed before any update, on the same init, data order and slice as SMA-59's S-own, so the smoke's step 1 (which is the formal run's step 1) checks the cluster, data, transplant and forward before any formal GPU-hour.
+
+| Arm | Step-1 value                     | Must equal                                                                                                                        | Relative tolerance | Why                                                                                                                  |
+| --- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -----------------: | -------------------------------------------------------------------------------------------------------------------- |
+| P   | `loss` (= `caption_two_pass_ce`) | S-own's step-1 `caption_two_pass_ce`, 12.357720375061035 (SMA-59, `setup/evidence/formal-start/n-selfdistill-own/` on its branch) |               1e-4 | the same two-pass function on the same kernels (FlexAttention in the single pass); only the terms beside it are gone |
+| P+R | `loss` and `caption_two_pass_ce` | P's step 1 in this launch                                                                                                         |               1e-4 | exactly P's function at a zero W_O, on the same kernels                                                              |
+
+`grad_norm` is not compared: P's gradient is the two-pass CE's alone, and P+R's writers get gradient at step 1.
+If P misses its anchor, the environment changed: stop both arms, record the values in the Log and ask firstmate.
+If only P+R misses, stop it and report; its forward differs from P's by more than the reader.
+
+- **Evaluation on the same cluster.**
+    The comparators' committed tier-A records are merlin's (SMA-58 N-dist and X-dist, SMA-60 R-SEP), except S-own's two-pass benchmarks, which only SMA-64 measured, on Tillicum.
+    The runner therefore re-evaluates S-own's final checkpoint on its two-pass path on merlin at the approved commit, which also anchors the two-pass harnesses on merlin: its COCO-1000 rows must equal SMA-59's committed merlin two-pass file (caption NLL 4.65865) to 1e-4 nats per image, and its other headlines must land within SMA-64's anchor tolerances of SMA-64's Tillicum record (0.001 on the scoring benchmarks, 2.0 pp on CAPEval); a miss is reported, and the within-merlin contrasts stand.
+    The committed single-pass records hold no per-item likelihood files and, scored before PR #100, no COCO-1000 content-token rows, so N-dist, X-dist and R-SEP's final checkpoints are rescored (COCO-1000, ReCap-256 and the likelihood suite) at the approved commit, and their committed merlin CAPEval judge passes are reused.
+    Their caption-token COCO-1000 rows must equal the committed files to 1e-4 nats per image and their other scoring headlines must land within 0.001 of the committed `tier_a.json`.
+
+### Confounds
+
+- **Parameters.**
+    P uses 775.2M parameters, 0.2% fewer than X-dist's 776.5M; P+R uses 833.9M, 7.4% more.
+    A P+R win over X-dist is therefore not parameter-matched; P+R against P is the reader's contrast at a known parameter cost, and R-SEP's single-pass record says what the same 58.7M bought in one pass.
+- **Inference compute.**
+    Both arms run two passes, about X-dist's prefill compute (SMA-64: 550-552 against 564 GFLOPs per image).
+    The reader adds no image-row compute and, per text token, about 176 MFLOPs (the W_O, 117 MFLOPs, and a softmax over at most 256 image keys, 59 MFLOPs), about 14% of a 0.6B decode step's 1.27 GFLOPs; the cost job measures it.
+- **Start.**
+    Both arms start with the two-pass read shock (step-1 two-pass CE 12.36 against R-SEP's text-blind 3.47 and X-dist's 6.86), and without the single-pass CE nothing anchors the LM's text ability during warmup; S-own healed the same start with the single-pass CE beside it.
+    The post-warmup gradient guard below watches for it.
+- **Kernels.**
+    Both arms keep FlexAttention in the single pass and run the second pass on SDPA, as S-own did; the reader's image softmax runs SDPA with a boolean mask.
+- **One seed per arm** against single-seed comparators: the intervals include image and judge-pass resampling, not training-seed variation.
+
+### Cost
+
+The measured anchors are merlin's: S-own trained at a mean 1.0262 s per step (25.96 GPU-h, peak 41.5 GiB; SMA-59) and N-dist at 0.505 s (12.84 GPU-h; SMA-58).
+P and P+R's step times relative to S-own were measured on Tillicum in one job on one H200 MIG slice (job 429594, [setup/step-time-tillicum-mig.json](setup/step-time-tillicum-mig.json), script [setup/bench_step.py](setup/bench_step.py)): forward and backward at the 0.6B shape with the default throughput levers, random weights, 3 samples of 256 image rows and 86 text tokens each (the slice's 16 GB holds no more of S-own), no optimizer step.
+
+| Arm    | Median step on the slice | Ratio to S-own | Peak on the slice |
+| ------ | -----------------------: | -------------: | ----------------: |
+| N-dist |                  0.174 s |          0.524 |           7.1 GiB |
+| S-own  |                  0.333 s |          1.000 |           9.1 GiB |
+| P      |                  0.273 s |          0.821 |           8.5 GiB |
+| P+R    |                  0.315 s |          0.947 |           9.3 GiB |
+
+The slice's N-dist-to-S-own ratio (0.524) is close to merlin's (0.492), so the ratios transfer; scaled from S-own's merlin step they give P about 0.84 s and P+R about 0.97 s per step, and from N-dist's about 0.79 s and 0.91 s.
+P is cheaper than S-own because it runs no single-pass vocabulary projection and no KL head; the reader costs P+R a second masked softmax and its W_O at every second-pass layer.
+The optimizer step, which the slice did not time, grows by the reader's 58.7M parameters (7.6%).
+The seed smoke and the first formal steps measure the real step times; a run more than 1.5x its estimate is reported on the PR.
+
+| Item                                                                                   | GPU-h (estimate) | Basis                                                                                     |
+| -------------------------------------------------------------------------------------- | ---------------: | ----------------------------------------------------------------------------------------- |
+| P training                                                                             |       about 21.2 | 22,667 steps x 0.84 s x 4 GPUs (the higher of the two scalings)                           |
+| P+R training                                                                           |       about 24.5 | 22,667 steps x 0.97 s x 4 GPUs                                                            |
+| Smoke (two 4-step runs on 4 GPUs, two 20-item two-pass tier-A smokes)                  |        about 1.5 | SMA-60's smokes                                                                           |
+| Two-pass tier A of P, P+R and S-own's checkpoint (scores and captions)                 |        about 4.5 | about 1.5 GPU-h each; SMA-64 measured 2.3-3 slice-hours each on a seventh of an H200      |
+| Milestones: two-pass COCO-1000 and ReCap-256 at four steps per arm                     |        about 1.2 | eight milestone jobs                                                                      |
+| Comparator rescoring (COCO-1000, ReCap-256, likelihood suite of N-dist, X-dist, R-SEP) |        about 1.5 | three single-path scores jobs                                                             |
+| Single-path COCO-1000 of P and P+R, and the inference-cost job                         |        about 0.6 | SMA-64's cost job took 9 minutes on a slice                                               |
+| **Total**                                                                              |     **about 55** | plus 9 CAPEval judge passes (three per two-pass arm, S-own's included) on CPU and the API |
+
+Peak memory should stay well under 80 GB: S-own peaked at 41.5 GiB, and P+R adds the reader's fp32 parameters, gradients and Adam state (about 0.9 GB) and its masked softmax.
+
+## Verification before approval
+
+Done on Tillicum in Slurm jobs only (CPU-only jobs and one H200 MIG slice); the seed smoke is the first training run, as for SMA-59, SMA-60 and SMA-63.
+
+- **Default paths are bit-identical** (CPU job 429572): one script ran N-dist, R-CE, R-SEP, S, S with a zero KL weight and S-own, on the test suite's tiny models with fixed seeds, once on this PR's base (20053373; main's later 7c2c25f8 changes evaluation code only) and once on this branch, and compared 433 tensors (training losses and logged components, every parameter's gradient, single and two-pass logits and greedy generations): all equal ([setup/bitident.py](setup/bitident.py), [setup/bitident_compare.py](setup/bitident_compare.py), [setup/bitident-429572.txt](setup/bitident-429572.txt)).
+- **`tests/test_twopass_reader.py`** builds P and P+R on the same perturbed S-own weights (teacher norms and connector moved off their start) and checks:
+    - options off install nothing (no reader, the class attention forward), and the objective option at its default leaves Arm S's loss unchanged;
+    - a fresh build starts every reader W_O at zero, unarmed, owned by `model.self_distill_teacher`, and `plain_reader_pass` arms it for its scope only;
+    - **step-0 equivalence**: a fresh P+R equals P at `atol=0` in the training loss and components, both paths' logits and two-pass generation, with the image first and with a text token before it;
+    - **the reader acts only where intended**: with W_O moved, the single pass is bitwise P's, the second pass's image rows and the text before the first image row are bitwise P's, every text row after an image changes, and text-only inputs are P's; at one layer the reader's output equals a hand-computed softmax over the image keys alone through W_O, and a text token before the image gets no message;
+    - **gradients reach the writers**: every fresh W_O gets a nonzero gradient at step 0 while every other gradient equals P's exactly, the writers are force-trained and land in the LM's 2e-5 optimizer group;
+    - **the objective**: P's and P+R's loss is the two-pass CE alone (no single-pass CE or KL component), and its gradients equal those of the evaluation route's two-pass CE;
+    - **exact reload**: `save_pretrained` and `from_pretrained` rebuild the reader from `config.json` and reproduce every tensor, both paths' logits at `atol=0` and two-pass generation;
+    - cached two-pass generation reproduces the teacher-forced two-pass logits step by step, its decode steps read the prompt's image rows through the reader, and no reader state outlives the call; the scorer backbone (`run_prepared_backbone`) reads through the reader; the two configs pass load-time validation and the invalid combinations are rejected;
+    - on CUDA, P+R under the default levers matches stock attention, and a fresh P+R's loss equals P's exactly under the levers.
+- **Targeted CPU tests** (CPU jobs 429572 and 429586): `test_twopass_reader`, `test_route_selfdistill`, `test_self_distill_two_pass_eval`, `test_campaign` and `test_inference`; the two failures they found are in the Log, and the full suite below is after the fixes.
+- **MIG slice, job 429589** (1g.18gb): the CUDA tests of `test_twopass_reader`, `test_route_selfdistill` and `test_self_distill_two_pass_eval`, 82 passed.
+- **Full suite and lint** (CPU job 429595, rebased on main at 7c2c25f8): `devtools/lint.py` passed (codespell, ruff, basedpyright 0 errors), and the full suite gave 1812 passed, 13 skipped (the CUDA-only tests, which the MIG job runs); `experiments.py check` passes.
+
+## Run
+
+Environment: cluster profile `merlin` ([docs/clusters/merlin.md](../../docs/clusters/merlin.md)), the verified runtime bundle built from `uv.lock` (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node per run; launch from a checkout at `commit` ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md)).
+The inputs are SMA-58's (the 0.6B Stage-1 checkpoint, encoder-recap-clean-v1, COCO-1000, ReCap-256, CAPEval and the likelihood-suite sets), already on merlin, plus the comparators' final checkpoints (SMA-58 N-dist and X-dist, SMA-59 S-own, SMA-60 R-SEP), which the runner already holds; nothing is downloaded inside a GPU job.
+Merlin has no `sbatch`: submit each command through the native scheduler with the same arguments, as for SMA-58 to SMA-60, and record the native ids in `jobs:`.
+
+### Smoke (before any formal run)
+
+```bash
+ARMS="n-twopass n-twopass-sep"
+SMOKE=$VLM_RUNS_ROOT/2026-11-07-twopass-reader-smoke; export VLM_EXPERIMENT=2026-11-07-twopass-reader-smoke
+for ARM in $ARMS; do
+  VLM_ARM=$ARM-smoke uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --mode smoke --root $SMOKE
+done
+# pass, per arm: exit 0; finite losses over the 4 steps; peak memory under 80 GB; the logged loss equals
+#   caption_two_pass_ce and no caption_single_ce or caption_self_distill_kl is logged; the "Training throughput
+#   levers applied" line applies flex_attention; the parameter overview counts model.self_distill_teacher as
+#   trainable (2.2M for n-twopass, 60.9M for n-twopass-sep); and step 1 meets its anchor (Design).
+# Two-pass tier A on 20 items per smoke checkpoint: the reload, every two-pass harness and cached two-pass decoding
+#   through the reader.
+for ARM in $ARMS; do
+  SELF_DISTILL_PATH=two_pass LIMIT=20 PASSES=1 devtools/eval_tier_a.sh \
+    $SMOKE/$ARM/0.6b/s42/cosine-smoke/checkpoint-4 $SMOKE/eval/$ARM --name 2026-11-07-twopass-reader-smoke-$ARM
+done
+# pass: every job exits 0 with finite scores and 20 non-empty captions per arm.
+```
+
+If any arm fails, record it in the Log and on the PR and launch no formal run until firstmate answers.
+
+### Formal runs
+
+```bash
+ROOT=$VLM_RUNS_ROOT/2026-11-07-twopass-reader; export VLM_LOG_DIR=$ROOT/logs VLM_EXPERIMENT=2026-11-07-twopass-reader
+for ARM in n-twopass n-twopass-sep; do
+  RUN=$ARM-s42; OUT=$ROOT/$ARM/0.6b/s42/cosine
+  TRAIN=$(VLM_ARM=$RUN uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --no-eval --sbatch=--parsable)
+  SELF_DISTILL_PATH=two_pass devtools/eval_tier_a.sh $OUT/checkpoint-22667 $ROOT/eval/$RUN-twopass \
+    --name 2026-11-07-twopass-reader-$RUN-twopass --after $TRAIN
+  for STEP in 1000 2500 5000 10000; do
+    SELF_DISTILL_PATH=two_pass devtools/eval_tier_a.sh $OUT/checkpoint-$STEP $ROOT/eval/$RUN-twopass-$STEP --milestone --after $TRAIN
+  done
+  # The single pass of a two-pass model, a diagnostic: COCO-1000 only.
+  CHECKPOINT=$OUT/checkpoint-22667 EVAL_DIR=$VLM_COCO1000 OUTPUT=$ROOT/eval/$RUN-single/coco1000.json \
+    devtools/submit.sh eval --dependency=afterok:$TRAIN devtools/paper_heldout_eval.slurm
+done
+# Guards on each formal run, SMA-60's post-warmup rule: non-finite values and the step-1 anchors stop the arm from
+#   step 1; the maximum grad_norm over steps 681-880 against 10 times its median over 700-880, checked at step 880.
+```
+
+### Comparators at the approved commit (no training; may run while the arms train)
+
+```bash
+CK=<the runner's returned-checkpoint root>
+OWN=$CK/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667
+NDIST=$CK/2026-10-24-route-selfdistill/n-dist-s42/checkpoint-22667
+XDIST=$CK/2026-10-24-route-selfdistill/x-dist-s42/checkpoint-22667
+RSEP=$CK/2026-11-03-reader-variants/n-reader-sep-s42/checkpoint-22667
+# S-own's two-pass tier A on merlin: the objective comparator and the two-pass anchor.
+SELF_DISTILL_PATH=two_pass devtools/eval_tier_a.sh $OWN $ROOT/eval/n-selfdistill-own-s42-twopass \
+  --name 2026-11-07-twopass-reader-n-selfdistill-own-s42-twopass
+# The single-pass comparators' scores at this commit: per-item likelihood files for the paired comparisons, and
+#   COCO-1000 content-token rows; their committed merlin CAPEval judge passes are reused.
+for ARM in n-dist-s42:$NDIST x-dist-s42:$XDIST n-reader-sep-s42:$RSEP; do
+  devtools/submit.sh eval devtools/eval_tier_a.slurm ${ARM#*:} $ROOT/eval/${ARM%%:*} scores
+done
+cp -r experiments/2026-10-24-route-selfdistill/results/n-dist-s42/judge $ROOT/eval/n-dist-s42/
+cp -r experiments/2026-10-24-route-selfdistill/results/x-dist-s42/judge $ROOT/eval/x-dist-s42/
+cp -r experiments/2026-11-03-reader-variants/results/n-reader-sep-s42/judge $ROOT/eval/n-reader-sep-s42/
+```
+
+The rescored COCO-1000 caption-token rows must equal the committed files (`results/<arm>/coco1000.json.gz` of SMA-58 and SMA-60) to 1e-4 nats per image, and the other scoring headlines must land within 0.001 of the committed `tier_a.json`; a miss is reported, and the within-run contrasts stand.
+
+### After the final checkpoints (one GPU job, then CPU)
+
+```bash
+# Inference cost per image: every arm-path in one job on one H100.
+P=$ROOT/n-twopass/0.6b/s42/cosine/checkpoint-22667; PR=$ROOT/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667
+devtools/submit.sh eval --wrap "cd $REPO && python -u devtools/inference_cost.py --images 100 \
+  --output $ROOT/cost/inference-cost.json --arm x-dist=$XDIST --arm s-own-two-pass=$OWN@two_pass \
+  --arm p-two-pass=$P@two_pass --arm p+r-two-pass=$PR@two_pass --arm r-sep=$RSEP"
+# Every paired comparison of the Design and the pre-registered readout (CPU), then collect.
+experiments/2026-11-07-twopass-reader/compare.sh $ROOT/eval $ROOT/comparisons
+for ARM in n-twopass-s42-twopass n-twopass-sep-s42-twopass n-selfdistill-own-s42-twopass \
+           n-dist-s42 x-dist-s42 n-reader-sep-s42; do
+  uv run --no-sync python devtools/experiments.py collect 2026-11-07-twopass-reader $ARM $ROOT/eval/$ARM
+done
+for PART in comparisons cost; do
+  uv run --no-sync python devtools/experiments.py collect 2026-11-07-twopass-reader $PART $ROOT/$PART
+done
+```
+
+[compare.sh](compare.sh) runs `eval_stats.py compare` for each contrast and [readout.py](readout.py) applies the decision rule below to them.
+
+## Expected outputs
+
+- Two training runs under `$ROOT/<arm>/0.6b/s42/cosine/`, checkpoints at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state.
+- Two-pass tier A per arm under `$ROOT/eval/<arm>-s42-twopass/` (COCO-1000 with caption-token and content-token NLL and their gaps, ReCap-256, CAPEval captions and three judge passes, POPE, SugarCrepe and ImageNet-100 by caption likelihood, `tier_a.json`), the milestones' two-pass COCO-1000 and ReCap-256, and each arm's single-pass COCO-1000.
+- S-own's two-pass tier A and the three single-pass comparators' rescored scores (COCO-1000, ReCap-256, likelihood suite) at the approved commit; the paired comparisons and `readout.md`; the inference-cost report; all collected into `results/`.
+- Trainer logs with `loss`, `caption_two_pass_ce`, `grad_norm`, `step_time_s` and `peak_memory_allocated_gib`.
+
+## Evaluation plan
+
+### Readouts
+
+Fixed before launch.
+
+| Readout                                                                                                            | How                                                                 |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| **Primary:** CAPEval C and P, SugarCrepe, POPE and ImageNet-100 on the two-pass path, P+R − P and P+R − X-dist     | `eval_stats.py compare` per pair, verdicts by the rule below        |
+| COCO-1000 caption-token and content-token NLL and the shuffled gap, ReCap-256 NLL and its shuffled gap, same pairs | the same comparisons                                                |
+| P − X-dist and P − S-own two-pass on every benchmark and NLL                                                       | the same comparisons                                                |
+| P+R − R-SEP and P − N-dist (the second pass's effect per reader)                                                   | the same comparisons, reported without a verdict                    |
+| Per image: parameters used, prefill FLOPs, median prefill, decode-step and scoring time, against X-dist            | `inference_cost.py`, every arm-path in one job                      |
+| Learning curves: two-pass COCO-1000 and ReCap-256 at 1k, 2.5k, 5k, 10k (diagnostic, no checkpoint selection)       | tier-A milestone subset                                             |
+| The single pass of a two-pass model (diagnostic): single-path COCO-1000 of P and P+R against S-own's single pass   | `paper_heldout_score.py`                                            |
+| Step time, peak memory, training GPU-h                                                                             | trainer log                                                         |
+| Captions at the 2,048-token cap and looping captions                                                               | `capeval-caption-stats.json`, against S-own's two-pass and X-dist's |
+
+The benchmarks and intervals are SMA-64's: COCO-1000 caption-token and content-token NLL and the shuffled gap (paired image bootstrap, 10,000 draws, seed 20261014, identical 1,000 keys); ReCap-256 NLL and shuffled gap (paired image bootstrap); CAPEval C and P (two-level paired bootstrap over images and three judge passes); POPE AUROC, gray-referenced, image-only and text-referenced (paired image-cluster bootstrap, 2,000 draws); SugarCrepe pooled accuracy over 7,511 pairs (mean over subsets beside it); ImageNet-100 zero-shot top-1 over 1,000 images.
+
+### Decision rule
+
+Fixed before launch, SMA-64's rule (`experiments/2026-11-06-twopass-benchmarks/readout.py`).
+For each benchmark and contrast, the paired difference d with its 95% CI, signed so that positive favours the first-named arm, is:
+
+- **better** or **worse**: the CI excludes zero and |d| is at least the margin;
+- **matches**: neither, and the CI's unfavourable end stays within the margin;
+- **unresolved**: neither, and the CI reaches past the margin on the unfavourable side (reported as such, never as a match).
+
+| Benchmark                                 | Margin     | Why                                                                                                            |
+| ----------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
+| COCO-1000 caption-token NLL, shuffled gap | 0.012 nats | twice the E1.1 0.6B within-arm seed spread of the primary metric (0.0059, owner-confirmed in SMA-23)           |
+| COCO-1000 content-token NLL               | 0.012 nats | no seed spread is measured for it yet; the caption-token yardstick, the closest one                            |
+| ReCap-256 NLL, shuffled gap               | 0.003 nats | twice E1.1's largest N-dist or X-dist seed spread of ReCap-256 NLL (0.0014)                                    |
+| CAPEval C, P                              | 2.0 pp     | E1.1's seed spread reached 1.0 pp (C), and the same seed rerun in SMA-58 moved N-dist and X-dist by 1.5-2.3 pp |
+| POPE AUROC (each reference)               | 0.01       | about the half-width of one arm's 95% CI                                                                       |
+| SugarCrepe pooled accuracy                | 0.01       | about the half-width of one arm's 95% CI over 7,511 pairs                                                      |
+| ImageNet-100 zero-shot top-1              | 0.02       | about the half-width of one arm's 95% CI over 1,000 images                                                     |
+
+The **benchmark set** B is CAPEval C, CAPEval P, SugarCrepe pooled accuracy, POPE AUROC image-only (the co-primary that needs no reference image) and ImageNet-100 top-1; the NLLs and the other POPE references are secondary and reported beside them.
+
+| Outcome                                                                               | What it means and what follows                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P+R − P is better on at least one benchmark of B and worse on none                    | the reader is a second-pass lever; it is carried into the two-pass line, with its parameter and per-token cost stated                                                                                 |
+| P+R − X-dist matches or is better on every benchmark of B                             | the native two-pass model with the reader is a tower-quality VLM at X-dist's image compute (7.4% more parameters, about 14% more decode FLOPs); next, its 1.7B repeat and the paper's cost comparison |
+| The reader counts but P+R trails X-dist on some benchmark of B                        | the paper reports which benchmarks the reader closes and which remain; the next experiment targets the remaining one                                                                                  |
+| P+R − P is better on none of B (matches or unresolved throughout)                     | R-SEP's gain was tied to removing the single pass's mixed read, as R-CE's null result suggested; the second pass's plain read already serves, and the two-pass line goes on without the reader        |
+| P+R − P is worse on any benchmark of B                                                | drop the reader                                                                                                                                                                                       |
+| P − S-own two-pass is better on COCO caption-token NLL and worse on no benchmark of B | the single-pass terms cost the two-pass path; two-pass models train on the two-pass CE alone                                                                                                          |
+| P − S-own two-pass is worse on COCO caption-token NLL or on any benchmark of B        | the single-pass terms helped the two-pass path (an anchor for the LM while the second pass adapts); the follow-up is the reader with S-own's objective, which this experiment does not run            |
+
+P − X-dist is reported per benchmark with its verdict; it says how much of SMA-64's two-pass deficit was the objective, at equal parameters and compute.
+
+## Results
+
+Filled at the results stage.
+
+## Log
+
+- 2026-11-07: proposed by firstmate (svlm-twopass-rsep) as SMA-65, replacing the withdrawn SMA-63 (<https://github.com/leo1oel/small-vlm/pull/97>) after the captain approved a two-pass design with the R-SEP reader in the second pass ("好的, 继续").
+    The owner wants the result to show on benchmarks, not only COCO NLL; one seed per arm, runner `seed`.
+    No GPU job beyond the smoke runs before the issue is Approved.
+- 2026-11-07: verification fixes before the PR.
+    A test's hand-computed reader reference ran after `plain_reader_pass` had restored the single pass's masks and norms, and now runs inside it; the reload test now passes `attn_implementation=sdpa_xmodal`, which `_attn_implementation` never serializes and the evaluation loader passes; the load-time message for teacher options keeps its old wording, which an existing test matches.
+    The first step-time benchmark (6 samples) ran out of the slice's memory on S-own; the reported one uses 3 samples.
