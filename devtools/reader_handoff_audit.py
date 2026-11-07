@@ -80,6 +80,9 @@ class ReaderCapture(AttentionBridgeCapture):
             feature_layers=self.capture_layers,
         )
         self.shared_gain_layers = set()
+        # R-JOINT's layers (SMA-66): the native softmax keeps every key, but only its
+        # text part goes through the native O; the image part is the reader's own write.
+        self.joint_mass_layers = set()
         for index, layer in enumerate(model.model.layers):
             attention = layer.self_attn
             if getattr(attention, "_source_conditional_separate_sources", False):
@@ -91,7 +94,10 @@ class ReaderCapture(AttentionBridgeCapture):
                         raise ValueError(f"source-separated {label} needs a different capture")
                 if getattr(attention, "_source_shared_reader_o", None) is not None:
                     raise ValueError("source-separated shared_reader_o needs a different capture")
-                self.text_only_layers.add(index)
+                if getattr(attention, "_source_conditional_joint_mass", False):
+                    self.joint_mass_layers.add(index)
+                else:
+                    self.text_only_layers.add(index)
             self._handles.append(
                 layer.register_forward_pre_hook(self._residual_hook(index), with_kwargs=True)
             )
@@ -177,6 +183,11 @@ class ReaderCapture(AttentionBridgeCapture):
             base_full = self._pending_full_output[index][0]
             if self.query_mode == "last_text":
                 base_image, base_full = base_image[:, 0], base_full[:, 0]
+            if index in self.joint_mass_layers:
+                # The native O writes the joint softmax's text part alone, so the visual
+                # message is the reader's write (the image mass is still the joint one).
+                base_full = base_full - base_image
+                base_image = torch.zeros_like(base_image)
             delta = self.extra.get(index, torch.zeros_like(selected))
             if index in self.text_only_layers:
                 scale = getattr(module, "conditional_image_output_scale", None)

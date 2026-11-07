@@ -798,6 +798,20 @@ def test_new_without_linear_records_this_agents_runner(tmp_path, monkeypatch):
     assert spec.meta["runner"] == "delta" and experiments.validate(spec) == []
 
 
+def test_new_quotes_a_title_that_plain_yaml_would_misread(tmp_path, monkeypatch):
+    root = _tree(tmp_path, {})
+    template = Path(experiments.REPO, "experiments", "TEMPLATE.md").read_text()
+    (root / "experiments" / "TEMPLATE.md").write_text(template)
+    monkeypatch.setattr(experiments, "REPO", root)
+    title = "Controls at 0.6B: R-SEP proper, 'joint' mass and N-none run twice"
+    args = ["new", "idea", "--date", "2026-10-11", "--title", title, "--runner", "delta"]
+    assert experiments.main(args) == 0
+    spec = experiments.worktree_specs(root)[0]
+    assert spec.meta["title"] == title and experiments.validate(spec) == []
+    # A plain title stays unquoted, as the template writes it.
+    assert experiments.yaml_scalar("Bigger batch at 0.6B") == "Bigger batch at 0.6B"
+
+
 def test_link_labels_the_issue_for_a_non_default_runner(tmp_path, client, server):
     exp_id = "2026-10-11-a"
     root = _tree(tmp_path, {exp_id: _spec_text(exp_id, runner="delta")})

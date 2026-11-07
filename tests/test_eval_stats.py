@@ -1,6 +1,7 @@
 """The campaign evaluation statistics (devtools/eval_stats.py), on synthetic data."""
 
 import json
+from collections.abc import Iterator
 from pathlib import Path
 
 import numpy as np
@@ -239,3 +240,122 @@ def test_compare_pairs_every_pope_score_both_dirs_hold(tmp_path):
     diff = compare(a, old, draws=200)
     assert "pope_llr_text" not in diff
     assert diff["pope"]["difference"] > 0 and "pope_logp_image" in diff
+
+
+def _tier_a(directory, *, nll=0.0, gap=0.0, yes=6, flips=0, no_period=None, pope=0.0):
+    """A synthetic tier-A dir: COCO-1000, ReCap-256, three judge passes, the likelihood
+    suite (ImageNet-100 with an optional period-free field) and POPE."""
+    directory.mkdir()
+    _coco(directory / "coco1000.json", gap, last=(1.0, 2.0, 1.5))
+    rows = json.loads((directory / "coco1000.json").read_text())["rows"]
+    for i, row in enumerate(rows):
+        for c in ("correct", "shuffled", "blank"):
+            row[f"{c}_nll_sum"] += nll * (1 + i % 2)
+            row[f"{c}_content_nll_sum"] += nll * (1 + i % 2)
+    (directory / "coco1000.json").write_text(json.dumps({"rows": rows}))
+    recap = [
+        {"key": f"r{i}", "target_tokens": 20, "image": 30.0 + nll * i % 5, "shuffled": 35.0 + gap}
+        for i in range(25)
+    ]
+    (directory / "recap256.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recap))
+    rng = np.random.default_rng(1)
+    for k in (1, 2, 3):
+        (directory / "judge" / f"pass-{k}").mkdir(parents=True)
+        verdicts = [
+            {
+                "image_id": f"img{i}",
+                "status": "ok",
+                "yes1": int(yes + rng.integers(0, 2)),
+                "no1": 2,
+                "total1": 12,
+            }
+            for i in range(40)
+        ]
+        (directory / "judge" / f"pass-{k}" / "verdicts.jsonl").write_text(
+            "".join(json.dumps(v) + "\n" for v in verdicts)
+        )
+    likelihood = directory / "likelihood"
+    likelihood.mkdir()
+    crepe = [{"key": f"s{i}", "correct": int(i % 3 != 0 or i < flips)} for i in range(90)]
+    (likelihood / "sugarcrepe.jsonl").write_text("".join(json.dumps(r) + "\n" for r in crepe))
+    imagenet = []
+    for i in range(50):
+        row = {"key": f"n{i}", "correct": int(i % 4 == 0 or i < flips)}
+        if no_period is not None:
+            row["correct_no_period"] = int(i % 3 == 0 or i < no_period)
+        imagenet.append(row)
+    (likelihood / "imagenet100_zeroshot.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in imagenet)
+    )
+    pope_rows = [
+        {
+            "key": f"q{i}",
+            "image_key": f"img{i // 6}",
+            "label": i % 2,
+            "llr": float((i % 2) * pope + np.sin(i)),
+            "logp_image": float(np.cos(i) + (i % 2)),
+            "llr_text": float(np.sin(2 * i) + (i % 2) * 2 * pope),
+        }
+        for i in range(60)
+    ]
+    (likelihood / "pope.jsonl").write_text("".join(json.dumps(r) + "\n" for r in pope_rows))
+    return directory
+
+
+def _entries(value, path: tuple[str, ...] = ()) -> Iterator[tuple[tuple[str, ...], dict]]:
+    """Every {difference, ci95} entry of a compare-shaped output, by its key path."""
+    if isinstance(value, dict):
+        if "difference" in value and "ci95" in value:
+            yield path, value
+        for key, child in value.items():
+            yield from _entries(child, (*path, key))
+
+
+def test_contrast_with_weights_minus_one_plus_one_is_compare(tmp_path):
+    from eval_stats import contrast
+
+    a = _tier_a(tmp_path / "a", no_period=10)
+    b = _tier_a(tmp_path / "b", nll=0.3, gap=1.0, yes=7, flips=8, no_period=20, pope=1.0)
+    expected = dict(_entries(compare(a, b, draws=300)))
+    actual = dict(_entries(contrast([a, b], [-1.0, 1.0], draws=300)))
+    assert set(actual) == set(expected)
+    assert ("imagenet100_zeroshot_no_period",) in actual
+    for path, entry in expected.items():
+        assert actual[path]["difference"] == entry["difference"], path
+        assert actual[path]["ci95"] == entry["ci95"], path
+
+
+def test_compare_skips_the_period_free_field_unless_both_dirs_hold_it(tmp_path):
+    a = _tier_a(tmp_path / "a", no_period=10)
+    b = _tier_a(tmp_path / "b", flips=8)
+    diff = compare(a, b, draws=200)
+    assert "imagenet100_zeroshot" in diff and "imagenet100_zeroshot_no_period" not in diff
+
+
+def test_interaction_is_the_difference_of_the_two_rows_paired_differences(tmp_path):
+    from eval_stats import interaction
+
+    a = _tier_a(tmp_path / "a", no_period=5)
+    b = _tier_a(tmp_path / "b", nll=0.2, gap=0.5, yes=7, flips=6, no_period=15, pope=0.5)
+    c = _tier_a(tmp_path / "c", nll=0.1, gap=1.0, yes=6, flips=3, no_period=10, pope=1.0)
+    d = _tier_a(tmp_path / "d", nll=0.6, gap=2.0, yes=8, flips=20, no_period=30, pope=2.0)
+    out = interaction(a, b, c, d, draws=300)
+    assert out["contrast"] == "(D - C) - (B - A)"
+    first, second = (
+        dict(_entries(compare(a, b, draws=300))),
+        dict(_entries(compare(c, d, draws=300))),
+    )
+    entries = dict(_entries(out))
+    assert set(entries) == set(first)
+    for path, entry in entries.items():
+        expected = second[path]["difference"] - first[path]["difference"]
+        assert entry["difference"] == pytest.approx(expected, abs=1e-9), path
+        low, high = entry["ci95"]
+        assert low <= high, path
+    # The same pair in both rows: the factors add exactly. Only CAPEval keeps an
+    # interval, since each arm draws its own judge pass per sampled image.
+    same = dict(_entries(interaction(a, b, a, b, draws=300)))
+    for path, entry in same.items():
+        assert entry["difference"] == pytest.approx(0.0, abs=1e-12), path
+        if path[0] != "capeval":
+            assert entry["ci95"] == pytest.approx([0.0, 0.0], abs=1e-12), path

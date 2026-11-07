@@ -881,6 +881,7 @@ _SOURCE_ROUTING_STRUCTURE: tuple[tuple[str, str, Any], ...] = (
     ("conditional_query_gate", "source_conditional_query_gate", False),
     ("conditional_preserve_image_mass", "source_conditional_preserve_image_mass", False),
     ("conditional_separate_sources", "source_conditional_separate_sources", False),
+    ("conditional_joint_mass", "source_conditional_joint_mass", False),
     ("conditional_text_kv_image_read", "source_conditional_text_kv_image_read", False),
     ("conditional_cross_layer_source", "source_conditional_cross_layer_source", 0),
     ("conditional_precomputed_source", "source_conditional_precomputed_source", "none"),
@@ -1001,6 +1002,8 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         or source_routing.conditional_query_gate
     ):
         raise ValueError("separate sources requires ungated normalized conditional reader")
+    if source_routing.conditional_joint_mass and not source_routing.conditional_separate_sources:
+        raise ValueError("joint-mass separate sources requires conditional_separate_sources")
     if source_routing_mode not in {
         "none",
         "balanced",
@@ -1192,14 +1195,22 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 self_distill_errors.append("single_pass_ce=false requires kl_weight=0")
             if trainer_cfg.aux_exit_layers:
                 self_distill_errors.append("single_pass_ce=false cannot stack with aux exits")
+        if self_distill.second_pass_separate_sources and not self_distill.second_pass_image_reader:
+            self_distill_errors.append(
+                "second_pass_separate_sources requires second_pass_image_reader=true"
+            )
         if self_distill_errors:
             raise ValueError("invalid self_distill config: " + "; ".join(self_distill_errors))
     elif self_distill.teacher_norms or self_distill.teacher_connector:
         raise ValueError("invalid self_distill config: teacher options require enabled=true")
-    elif self_distill.second_pass_image_reader or not self_distill.single_pass_ce:
+    elif (
+        self_distill.second_pass_image_reader
+        or self_distill.second_pass_separate_sources
+        or not self_distill.single_pass_ce
+    ):
         raise ValueError(
-            "invalid self_distill config: second_pass_image_reader and single_pass_ce=false "
-            "require enabled=true"
+            "invalid self_distill config: second_pass_image_reader, "
+            "second_pass_separate_sources and single_pass_ce=false require enabled=true"
         )
     if reverse_native.enabled:
         reverse_errors = []
@@ -2331,6 +2342,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.source_conditional_separate_sources = bool(
             source_routing.conditional_separate_sources
         )
+        config.source_conditional_joint_mass = bool(source_routing.conditional_joint_mass)
         config.source_conditional_text_kv_image_read = bool(
             source_routing.conditional_text_kv_image_read
         )
@@ -2376,6 +2388,9 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.self_distill_teacher_connector = bool(model_cfg.self_distill.teacher_connector)
         config.self_distill_second_pass_image_reader = bool(
             model_cfg.self_distill.second_pass_image_reader
+        )
+        config.self_distill_second_pass_separate_sources = bool(
+            model_cfg.self_distill.second_pass_separate_sources
         )
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
@@ -3140,7 +3155,12 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         )
     model.config.image_depth_router_penalty_layer_weights = layer_weights
     model.config.image_depth_router_blind_alarm_logs = int(image_router.blind_alarm_logs)
-    for option in ("teacher_norms", "teacher_connector", "second_pass_image_reader"):
+    for option in (
+        "teacher_norms",
+        "teacher_connector",
+        "second_pass_image_reader",
+        "second_pass_separate_sources",
+    ):
         if bool(getattr(model.config, f"self_distill_{option}", False)) != bool(
             getattr(self_distill, option)
         ):
