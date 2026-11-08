@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "arm": "x-route-priced-l015-held",
+      "step": 1000,
+      "caption_token_nll": 4.404188655638842,
+      "inference_keep": 0.8046079462494917,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l015-held",
+      "step": 2500,
+      "caption_token_nll": 4.3959284193337425,
+      "inference_keep": 0.46035654092053696,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l015-held",
+      "step": 5000,
+      "caption_token_nll": 4.442468302414091,
+      "inference_keep": 0.4606231945476268,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l015-held",
+      "step": 10000,
+      "caption_token_nll": 4.491232160782181,
+      "inference_keep": 0.468861004402001,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    }
+  ],
+  "source_collection_sha256": "5958581493fc134ac1fcef70b2945ab29ff468c5e75c8a31928f8b3baed87ef4"
+}

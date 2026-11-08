@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015-held",
+  "profile": "milestones",
+  "step": 1000,
+  "checkpoint": "/tmp/small-vlm-checkpoints/48042ee48924313c8d7f25be483f0da42135525b875655af06f9e8ae07ad8035",
+  "self_distill_path": "single",
+  "coco_images": 1000,
+  "recap_images": 256,
+  "geometry_pairs": 256,
+  "centroid_train": 5000,
+  "centroid_val": 5000,
+  "likelihood_items": {},
+  "caption_count": 0,
+  "pending_judge_passes": 0,
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-held-s42-1000/coco1000.json",
+      "bytes": 356879,
+      "sha256": "72f2887b6f05f314d4f43edfc45c39ff1daa82a9dedaaa9301c9d4bd2a32c0ab"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-held-s42-1000/recap256.jsonl",
+      "bytes": 81223,
+      "sha256": "13c7cc4553651201092add571145f530f734426caa1116e857cbf20096659e8d"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-held-s42-1000/recap256.header.json",
+      "bytes": 417,
+      "sha256": "60b477e5bb94c38520817e07cd33db87b9d1b06b6aa22ff63e2643dc1794c911"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-held-s42-1000/geometry.json",
+      "bytes": 62248,
+      "sha256": "c65057ea31a07c8a606f1dc16b2dd63f30bd15a23fe41e11a6c26283c0de2d7a"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-held-s42-1000/centroid_probe.json",
+      "bytes": 1757,
+      "sha256": "9627e25b3d46e4dfcea6ecec4f9838177b25de1e41d4d1c42128dc77ed6bb0d1"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-held-s42-1000/tier_a.json",
+      "bytes": 7031,
+      "sha256": "712478dc106ac7a12c6c506376c82ed74e0cf0a96dc05311496e410c243588aa"
+    }
+  ],
+  "scientific_acceptance": false,
+  "caption_token_nll": 4.404188655638842,
+  "inference_keep": 0.8046079462494917
+}

@@ -2,7 +2,7 @@
 id: 2026-11-05-route-priced-keep
 title: Priced soft router P with a stronger penalty, aiming at keep at most 0.5, at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-route-priced-next)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -23,9 +23,24 @@ output_root: $VLM_RUNS_ROOT/2026-11-05-route-priced-keep
 gpu_budget: 4 jobs x 4 GPUs x about 6.3 h, about 102 GPU-h for training (one seed), plus the smoke (about 2 GPU-h), tier-A evaluation (about 8 GPU-h), own skip-cost probes (about 1 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "9085650b3dc37be3", "arm": "x-route-priced-l015-held", "kind": "eval-milestones", "state": "RUNNING", "attempt": "merlin-a02"}
+  - {"id": "14faa60721252a4f", "arm": "x-route-priced-l009", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "dd9f1c3b698e7dce", "arm": "x-route-priced-l015", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "5fa9f054d177b033", "arm": "x-route-priced-l015-held", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "84170d9aad05ebc1", "arm": "x-route-priced-l024", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "4a5fa35bf4fa9b7c", "arm": "x-route-priced-l009", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "c5061acdd163ed67", "arm": "x-route-priced-l015", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "9085650b3dc37be3", "arm": "x-route-priced-l015-held", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "5c70262f05f5c4a5", "arm": "x-route-priced-l024", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "ecb767b1b3d048f7", "arm": "x-route-priced-l009", "kind": "checkpoint-return", "state": "COMPLETED"}
+  - {"id": "a381545f126a442d", "arm": "x-route-priced-l015", "kind": "checkpoint-return", "state": "COMPLETED"}
+  - {"id": "253681d083ac5ccf", "arm": "x-route-priced-l015-held", "kind": "checkpoint-return", "state": "COMPLETED"}
+  - {"id": "8280a93f25014ecd", "arm": "x-route-priced-l024", "kind": "checkpoint-return", "state": "COMPLETED"}
+  - {"id": "3d2ff04563440de3", "arm": "x-route-priced-l009", "kind": "tier-a-judge", "state": "COMPLETED"}
+  - {"id": "61e483980a32e151", "arm": "x-route-priced-l015", "kind": "tier-a-judge", "state": "COMPLETED"}
+  - {"id": "d5bc18efa996d1cd", "arm": "x-route-priced-l024", "kind": "tier-a-judge", "state": "COMPLETED"}
+  - {"id": "74572bd0fbd5b58f", "arm": "x-route-priced-l015-held", "kind": "tier-a-judge", "state": "COMPLETED"}
 #  - {id: 123456, arm: baseline, kind: train}
-result: # one line, filled at the results stage
+result: "All four reach keep <= 0.5 but lose CAPEval C/P; no arm passes the registered primary conjunction."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
@@ -33,9 +48,9 @@ tldr:
   question: Can the priced router, which kept quality but still used 72% of the image rows, get down to half of them by charging more for compute, without losing caption quality?
   answer: "No arm passes all three final primary gates. Every arm keeps at most half of image rows, but all four lose CAPEval coverage and precision versus X-dist. Holding costly-layer prices passes NLL and keep yet loses 4.98 pp coverage and 8.55 pp precision."
   meaning: "Raising the price, including holding the costly-layer prices, does not preserve caption quality at keep <= 0.5 in this one-seed experiment. Negative delta-minus-static intervals only establish an advantage over the measured static subset."
-  needs_decision: "The registered outcome calls for a captain decision on a different allocation or parking the compute gate. No follow-on arm, seed or price increase is authorized; the existing held-price milestone job still needs technical closeout."
-  progress: "All four final tier-A results, own probes and twelve CAPEval passes are audited; nine paired contrasts and the fixed primary rule are recorded. All twenty checkpoints and four W&B runs were returned. The held-price milestone job remains."
-  eta: "Final primary metrics are complete; the existing P5h milestone job and final technical report remain."
+  needs_decision: "The registered outcome calls for a captain decision on a different allocation or parking the compute gate. No follow-on arm, seed or price increase is authorized. Existing outputs are retained pending captain confirmation."
+  progress: "All four final tier-A results, own probes and twelve CAPEval passes are audited; nine paired contrasts and the fixed primary rule are recorded. All twenty checkpoints and four W&B runs were returned. All sixteen milestone evaluations are audited; no native job remains active."
+  eta: "Training, prescribed evaluations, comparisons and checkpoint returns are complete; archive delivery verification is in progress."
   setup:
     Arms: SMA-61's priced router at three, five and eight times its compute price, plus one arm at five times that raises the costly layers' prices only twice; compared with SMA-58's separate-tower model and SMA-61's anneal-only and priced routers, all on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -323,7 +338,7 @@ The contrasts say what the price did, read only where they count: P3, P5 and P8 
 
 Final primary readout, 2026-11-08: **none of the four arms passes the pre-registered conjunction**. All keep at most half of X-dist's image rows, but all four lose CAPEval coverage and precision against X-dist with paired 95% intervals wholly below zero. P3/P5/P8 also exceed the +0.03 caption-NLL tolerance. P5h passes NLL and keep but fails both CAPEval criteria. No recipe is selected.
 
-The final metrics are audited. Technical closeout remains incomplete: the existing P5h milestone job and its collection are pending; P3/P5/P8 milestones, the four own probes, all 20 checkpoint returns and all four W&B runs are complete. Scientific acceptance is a separate captain decision.
+All prescribed training and evaluations are audited: four final Tier-A records, sixteen milestone records, twelve CAPEval passes, four own probes and nine quality contrasts. All twenty required checkpoints and four W&B runs were returned. No native job remains active. The public artifact archive is being returned separately; scientific acceptance remains a captain decision.
 
 | Arm | COCO caption NLL |   Keep | Delta NLL vs X-dist (95% CI)  | CAPEval C delta (pp, 95% CI)   | CAPEval P delta (pp, 95% CI)   | All gates |
 | --- | ---------------: | -----: | ----------------------------- | ------------------------------ | ------------------------------ | --------- |
@@ -337,6 +352,26 @@ The original rule maps this outcome to a captain decision on a different allocat
 All four delta-minus-measured-S(k) intervals remain below zero. This shows an advantage over the measured static subset at matched keep, not over every possible fixed subset, and does not rescue the failed CAPEval criteria. [Router/static comparison](results/compare-primary/router-compare.json).
 
 [Full-precision primary audit and decision](results/compare-primary/validation.json), [paired comparisons](results/compare-primary/), [judge collection and public receipts](setup/evidence/final-primary-20261108/), and per-arm Tier-A and all three judge-pass files under `results/`. The earlier pre-judge partial analysis remains under `results/compare-prejudge/` for provenance.
+
+### Milestones and diagnostics
+
+The intermediate checkpoints are diagnostic only; all primary decisions use step 22,667. Each milestone row reports caption-token NLL / inference keep.
+
+| Arm |            1,000 |            2,500 |            5,000 |           10,000 |           22,667 |
+| --- | ---------------: | ---------------: | ---------------: | ---------------: | ---------------: |
+| P3  | 4.48088 / 0.9513 | 4.44247 / 0.4703 | 4.50138 / 0.4182 | 4.55317 / 0.4360 | 4.61372 / 0.4637 |
+| P5  | 4.46400 / 0.8080 | 4.43624 / 0.3996 | 4.54670 / 0.3284 | 4.55171 / 0.3780 | 4.64342 / 0.4088 |
+| P8  | 4.42034 / 0.6503 | 4.45123 / 0.3630 | 4.56744 / 0.3217 | 4.56404 / 0.3583 | 4.66771 / 0.3900 |
+| P5h | 4.40419 / 0.8046 | 4.39593 / 0.4604 | 4.44247 / 0.4606 | 4.49123 / 0.4689 | 4.56029 / 0.4786 |
+
+| Arm | Image KV fraction | Image prefill passes | Keep/skip rho | Costly layers kept / 13 | Last-50 training keep | Training GPU-h |
+| --- | ----------------: | -------------------: | ------------: | ----------------------: | --------------------: | -------------: |
+| P3  |            0.4637 |               1.4637 |        0.7565 |                      10 |                0.2714 |          25.91 |
+| P5  |            0.4088 |               1.4088 |        0.7328 |                       9 |                0.1778 |          26.43 |
+| P8  |            0.3900 |               1.3900 |        0.7414 |                       9 |                0.1581 |          26.39 |
+| P5h |            0.4786 |               1.4786 |        0.7356 |                      11 |                0.3881 |          25.73 |
+
+Training GPU-hours are four times trainer runtime, excluding worker staging; allocation-time estimates, step-time summaries, peak memory, full-stream guard checks, per-layer training/inference keeps, own skip-all and per-layer costs, shuffled/blank gaps, and all full-precision curves are in [the closeout record](results/final-closeout.json). The [training audit](results/training/validation.json) binds every one of the 22,667 logged steps to raw and compressed SHA receipts. The four full public streams exceed the repository result-file caps and are included in the separately returned artifact archive, rather than in Git. These compute ratios describe image rows; no gathered-row kernel speedup is claimed.
 
 ## Log
 
@@ -419,3 +454,9 @@ The approved `eval_stats.py` at `419d042f` produced all nine requested contrasts
 Scientific code, arms, seed, scores, judge items/passes and tolerances are unchanged. P8/P5h's existing milestone jobs remain in `jobs:` and will be technically closed out; this is not a claim of complete milestone evaluation or scientific acceptance. [Audit](results/compare-primary/validation.json) and [public receipt binding](setup/evidence/final-primary-20261108/collection/collection.json).
 
 - 2026-11-08 10:15 UTC: P8 milestone job `5c70262f05f5c4a5` completed at 10:14:29 UTC and was removed from native polling. All four checkpoint evaluations were transferred (32 public files) with full SHA and independently rerun through the original validation predicates: 1,000 COCO images, 256 ReCap images and geometry pairs per checkpoint. [Audit and receipt](setup/evidence/final-primary-20261108/milestone-p8/). Only P5h milestone job `9085650b3dc37be3` remains active, most recently running the step-5,000 evaluation; final-primary failure does not cancel this required technical closeout.
+
+### 2026-11-08: prescribed evaluations and final analysis complete
+
+P5h milestone job `9085650b3dc37be3` completed at 10:23:01 UTC. All four checkpoints passed the original count/path/geometry validators and independent CPU revalidation; 32 public files were collected with complete SHA verification. All sixteen closeout jobs now have passed terminal receipts and are removed from native polling; their completed ids remain in `jobs:` for provenance, as required by the spec validator. [P5h audit](setup/evidence/final-primary-20261108/milestone-p5h/).
+
+The final closeout record binds all twenty evaluation checkpoints, twelve judge passes, nine paired contrasts, four own probes and all twenty accepted Azure checkpoint returns. The four complete public training streams were additionally collected and independently checked for finite metrics and the unchanged SMA-61 guard rules over all 22,667 steps. Scientific code, seeds, arms, settings and decision thresholds are unchanged. Scientific acceptance is pending; the primary outcome is failure of all four arms. The additional public archive and newly authorized private HF mirror have separate delivery receipts and are not implied by this results-ready state.

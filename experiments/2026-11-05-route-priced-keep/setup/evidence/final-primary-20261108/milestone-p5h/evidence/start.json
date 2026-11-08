@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-08T08:49:40.030466+00:00",
+  "job_id": "9085650b3dc37be3",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015-held",
+  "host": "n124-173-218",
+  "kind": "posttrain-eval",
+  "gpus": 1
+}
