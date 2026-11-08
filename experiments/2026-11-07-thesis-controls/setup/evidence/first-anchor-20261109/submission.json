@@ -1,0 +1,23 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-08T18:05:05.658749+00:00",
+    "job_id": "2ecf91352bf318e4",
+    "cli_exit_code": 0,
+    "config_sha256": "33b7da3e4467bcc327935174e963fb3617ba2c00007aba5ec3eac13f8e4e38e6",
+    "manifest_sha256": "22414399344bb7ce1dd98b25c3616618260ebd4919499c3dff455791ae73c09c",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "smoke",
+    "arm": "n-twopass",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304359643"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a01-anchors/jobs/anchor-n-twopass-a01",
+  "completion": null
+}

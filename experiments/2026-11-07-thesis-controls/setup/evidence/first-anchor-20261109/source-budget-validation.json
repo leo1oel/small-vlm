@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-08T18:04:39.136141+00:00",
+  "status": "passed",
+  "tests": 18,
+  "command": "python3 -B -m unittest test_preparation_budget",
+  "errors": 0,
+  "failures": 0,
+  "max_source_streams": 16,
+  "max_bulk_pools": 2,
+  "scheduler_calls": 0,
+  "worker_mutations": 0,
+  "files": {
+    "/tmp/small-vlm-hf-delivery-20261108/preparation_budget.py": "a708cc526aafdbc83101d0320dc6c14f41885ba9c342702863d8c2ac2df42533",
+    "/tmp/small-vlm-hf-delivery-20261108/test_preparation_budget.py": "b28ae0c16360331c3b7c7d8a93b8620780a3a960fa795dd6200a023e072f76b5",
+    "/tmp/small-vlm-sma66-20261109/a01/submit_anchor_budget16_once.py": "59377a65fb26caf5856ce315f43a0fe31beea1865273a70512a08f43599cbe7f"
+  }
+}

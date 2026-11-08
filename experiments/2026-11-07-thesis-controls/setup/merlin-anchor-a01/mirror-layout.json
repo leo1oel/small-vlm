@@ -1,0 +1,14 @@
+{
+  "status": "verbatim-compressed-record",
+  "deployed_package_unchanged": true,
+  "files": [
+    {
+      "deployed_name": "all-inputs.json",
+      "record_name": "all-inputs.json.gz",
+      "original_bytes": 5609421,
+      "original_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "gzip_bytes": 833118,
+      "gzip_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691"
+    }
+  ]
+}

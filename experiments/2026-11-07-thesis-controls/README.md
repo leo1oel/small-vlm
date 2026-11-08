@@ -2,7 +2,7 @@
 id: 2026-11-07-thesis-controls
 title: 'Controls for the two-pass and separate-softmax thesis at 0.6B: R-SEP proper in the second pass, R-SEP with the joint softmax mass, and N-none run twice'
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-thesis-arms)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -13,7 +13,7 @@ linear: SMA-66
 # Becomes exp/sma-12-2026-11-07-thesis-controls when linked, so Linear's GitHub integration links the PR.
 branch: exp/sma-66-2026-11-07-thesis-controls
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 9acf895ea5568ef2976b2d59b98e28cb93f0d538
 config: exp-campaign-n-twopass-rsep, exp-campaign-n-reader-joint, exp-campaign-n-none-twopass (the model file follows --size)
 launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b --seed 42 --no-eval [--mode smoke|full], then devtools/eval_tier_a.sh per checkpoint (SELF_DISTILL_PATH=two_pass for the two-pass arms), devtools/eval_tier_a.slurm scores for the rescored comparators, and devtools/inference_cost.py
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -22,7 +22,8 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-11-07-thesis-controls
 gpu_budget: 3 jobs x 4 GPUs x about 4.9-6.6 h, about 69 GPU-h for training (one seed per arm), plus smoke (about 3.5 GPU-h), evaluation (about 9 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 2ecf91352bf318e4, arm: n-twopass, kind: smoke}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -30,11 +31,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The paper's thesis is that the tower beats the same distilled layers inside the native model through two properties that need no encoder parameters, running the image through the stack before text reads it (two passes) and a read of the image that does not compete with text in one softmax (R-SEP); do the two add up when combined properly, is R-SEP's gain the separate normalization or its new output map, and does the second pass help without the visual prior?
-  answer:
-  meaning:
+  answer: Not yet; no new control has completed training or held-out evaluation.
+  meaning: The prescribed launch checks are in progress; scientific conclusions require the completed comparisons.
   needs_decision:
-  progress:
-  eta:
+  progress: First of two required anchor smokes submitted; zero of three formal arms submitted.
+  eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: three native controls, one run each; the two-pass model whose second-pass text reads text and image in separate softmaxes (no mixed read), the one-pass separate-softmax reader with the shared softmax's weighting kept, and the two-pass model started without the visual prior; compared with the native, tower, separate-softmax, two-pass and no-prior models already trained on the same cluster
@@ -563,11 +564,20 @@ Filled at the results stage.
 
 - 2026-11-07: proposed by firstmate (svlm-thesis-arms) as SMA-66, from the literature check's training controls (`svlm-thesis-litcheck`, Section 5.2, items 2, 3 and 6), to run alongside SMA-65 on seed.
     One seed per arm, runner `seed`; no GPU job beyond the Tillicum verification jobs before the issue is Approved.
+
 - 2026-11-07: design corrections before the PR.
     P+SEP was first written to anchor its step 1 on R-SEP's 3.4697: on the image-first caption template the last image row predicts the first caption token from each model's own image path, so the two step-0 losses differ in that target, and the launch anchors on two smokes of approved arms instead; the tests pin the exact equality of the caption rows.
     R-JOINT's first implementation (one SDPA on values widened to two head widths) measured 1.48x R-SEP's step on the slice and now runs two ordinary-width SDPAs over the joint mask.
     Geometry's attention capture, which tier A runs on single-pass checkpoints, treated every separate-sources layer as R-SEP's text-only softmax and would have stopped R-JOINT's tier-A job on its closure check; it now reads R-JOINT's joint mass.
+
 - 2026-11-08: merged main's period-free ImageNet-100 scorer (<https://github.com/leo1oel/small-vlm/pull/103>, f12c761c) so the approved commit writes `correct_no_period`.
     The readout needs the field in every directory of a contrast, and SMA-65's five directories are scored at 16c9545e without it, which would have left the committed top-1 standing in on ten of the thirteen contrasts and all three interactions; they are now rescored into copies (Run, about 1 GPU-h more).
     An in-place rerun would not work: `RowSink` appends full rows beside the old ones, and `eval_stats.py` skips a file in which any row lacks the field.
     `readout.py` now names each contrast the committed top-1 stands in for, rather than checking only the first contrast.
+
+- 2026-11-08 18:05 UTC (seed, merlin): recorded [firstmate approval](https://github.com/leo1oel/small-vlm/pull/102#issuecomment-6718977979) and submitted the first prescribed anchor, P (`n-twopass`), exactly once as **2ecf91352bf318e4**, trial **304359643**.
+    Its initial native state is queued; no worker start, anchor pass or formal training is claimed. The frozen checkout remains clean at **9acf895ea5568ef2976b2d59b98e28cb93f0d538**, with the original lock, seed 42, four H100, four optimizer steps and full 22,667-step schedule.
+    The two anchor smokes and all three new-arm complete smokes remain required before any formal run. The original step-1 tolerances, non-finite guards and post-warmup gradient rule are unchanged.
+    [Native receipt](setup/evidence/first-anchor-20261109/submission.json), [deployed operational package](setup/merlin-anchor-a01/README.md), [20 CPU checks and ten config compositions](setup/merlin-anchor-a01/validation.json), and [deployment identity](setup/evidence/first-anchor-20261109/deployment.json).
+    Input preparation uses the existing verified shared training corpus without copying it into GPU allocations. After the delivery worker finished its fully SHA-verified local staging, the coordinator released up to two eight-reader preparation pools (sixteen source readers total); queued jobs reserve their pool and no third bulk preparation is allowed. An eight-reader GPU preparation with a four-reader CPU preparation totals twelve. All already-submitted workers remain frozen.
+    [Release evidence](setup/evidence/first-anchor-20261109/nas-budget-release.json) and [18 CPU budget fixtures](setup/evidence/first-anchor-20261109/source-budget-validation.json). New required checkpoints return to the dedicated small-vlm Azure paths without optimizer state; no FreeMorph repository is a target.
