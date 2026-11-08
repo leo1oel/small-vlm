@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-08T09:21:51.128959+00:00",
+  "status": "failed",
+  "phase": "tier-a-scores",
+  "exit_code": 2,
+  "child_exit_code": 1,
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-twopass-sep",
+  "kind": "smoke-eval-recovery",
+  "elapsed_seconds": 1859.4642542991787,
+  "scientific_acceptance": false
+}

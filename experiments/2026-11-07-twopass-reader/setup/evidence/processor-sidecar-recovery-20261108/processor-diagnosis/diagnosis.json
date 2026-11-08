@@ -1,0 +1,13 @@
+{
+  "both_source_sidecars_exist": true,
+  "failure": "runner checkpoint manifests omitted preprocessor_config.json",
+  "next_action": "fresh evaluation-only cache contains all original files; formal hold remains",
+  "old_cache_untouched": true,
+  "original_manifests_retained": true,
+  "raw_parameters_equal": true,
+  "scientific_code_change": false,
+  "source_bytes": 341,
+  "source_sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+  "status": "diagnosed",
+  "training_replay": false
+}

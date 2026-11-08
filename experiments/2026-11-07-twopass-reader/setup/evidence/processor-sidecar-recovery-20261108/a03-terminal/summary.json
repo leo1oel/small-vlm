@@ -1,0 +1,238 @@
+[
+  {
+    "at": "2026-11-08T09:26:17.570876+00:00",
+    "arm": "n-twopass",
+    "kind": "smoke-eval-recovery",
+    "job_id": "51d13410f3d15eca",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T09:13:35.180400+00:00",
+      "phase": "tier-a-scores",
+      "event": "exit",
+      "exit_code": 1
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T09:13:35.696843+00:00",
+      "status": "failed",
+      "phase": "tier-a-scores",
+      "exit_code": 2,
+      "child_exit_code": 1,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-twopass",
+      "kind": "smoke-eval-recovery",
+      "elapsed_seconds": 1477.9055122649297,
+      "scientific_acceptance": false
+    },
+    "error": {
+      "at": "2026-11-08T09:13:35.240074+00:00",
+      "phase": "tier-a-scores",
+      "error_class": "AssertionError",
+      "frames": [
+        {
+          "file": "worker.py",
+          "line": 90,
+          "function": "<module>"
+        },
+        {
+          "file": "worker.py",
+          "line": 44,
+          "function": "run"
+        }
+      ]
+    },
+    "files": {
+      "start.json": {
+        "bytes": 227,
+        "sha256": "f309a01056f07b68b98dc0503de4f0b2aed01b75a60630569ea3b9cda8e6b6a5"
+      },
+      "phases.jsonl": {
+        "bytes": 1323,
+        "sha256": "f83747cc92c0f408a3cfe89e7ff5ca1ae5774e7052b701dc4ee57496eda34f20"
+      },
+      "completion.json": {
+        "bytes": 323,
+        "sha256": "22d9a4a66cf8da542fee132edd452023714e7dbbf06fe96af137d804dc389b26"
+      },
+      "error-public.json": {
+        "bytes": 297,
+        "sha256": "bb60f08ad9880860a262da8a581d917c972685c34a194e1e195db04de20e498f"
+      },
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "4f51ebbccdce65be8948c724f10b3ff2d9d0a92118fdd044c20373149002a89a"
+      },
+      "runtime.log": {
+        "bytes": 4419,
+        "sha256": "38e812df37fc57524eba3174a8520d158f0d357ac9ffcc9c480800362b5caaf9"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2104,
+        "sha256": "6e7b512ffe2c824d8a9c4c93866daf2ede197037cca7e2418ce4749c697b194a"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 2421,
+        "sha256": "0259edda4707d4a9630c9ced92d9ab47ee238268764dfe85a10fbcb8fb984fd4"
+      },
+      "scores-inputs.log": {
+        "bytes": 3768,
+        "sha256": "e90a563d8ad54e76622d07bedc2c94b8ee7313b4091d1ecd44ba654be58c930f"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "b942ec7a7d8d1c64f0d21fd50d3f0fb53f2a3160e6a1377115299b9967c8e3e9"
+      },
+      "scoring-exceptions.jsonl": {
+        "bytes": 1135,
+        "sha256": "36d7acb77658ca15823b412bc0e47b4b378635ab4f1e16f674770fd0718fac56"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:26:17.811344+00:00",
+    "arm": "n-twopass-sep",
+    "kind": "smoke-eval-recovery",
+    "job_id": "e29bb90b66d454aa",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T09:21:51.031226+00:00",
+      "phase": "tier-a-scores",
+      "event": "exit",
+      "exit_code": 1
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T09:21:51.128959+00:00",
+      "status": "failed",
+      "phase": "tier-a-scores",
+      "exit_code": 2,
+      "child_exit_code": 1,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-twopass-sep",
+      "kind": "smoke-eval-recovery",
+      "elapsed_seconds": 1859.4642542991787,
+      "scientific_acceptance": false
+    },
+    "error": {
+      "at": "2026-11-08T09:21:51.087237+00:00",
+      "phase": "tier-a-scores",
+      "error_class": "AssertionError",
+      "frames": [
+        {
+          "file": "worker.py",
+          "line": 90,
+          "function": "<module>"
+        },
+        {
+          "file": "worker.py",
+          "line": 44,
+          "function": "run"
+        }
+      ]
+    },
+    "files": {
+      "start.json": {
+        "bytes": 231,
+        "sha256": "3a6610cad46c3bfc02475acfb1f4180f92a215f8e77371ce252ee16881383099"
+      },
+      "phases.jsonl": {
+        "bytes": 1323,
+        "sha256": "03ca1a75b06419889092e4bb9d23114daca12bbecc2a131bef3dd8af077a0ab6"
+      },
+      "completion.json": {
+        "bytes": 327,
+        "sha256": "46fb084f5c4300c6b6af563220291af02f0718d58f87f73a28c158bed01df9ab"
+      },
+      "error-public.json": {
+        "bytes": 297,
+        "sha256": "6fa4b96a9189383256856d06cb55cf0fbb57208fb65e99c515fafcc47eb98c8c"
+      },
+      "runtime.json": {
+        "bytes": 2306,
+        "sha256": "299bce33c7cfcb21da5d2b28ffb9a9ada5458058b7dcf8c283c824104d266979"
+      },
+      "runtime.log": {
+        "bytes": 4416,
+        "sha256": "bf149fa721000e6edf6557d76de3e9e3bbebf88ed80e27a33932cbb63e6f06e0"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2099,
+        "sha256": "4fac704e6b0f5a89ba8af71471d623a45af6fd16c1980049cd3f34f1cbdc70b3"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 4008,
+        "sha256": "c58c66c35b6e2c62c9186cb115d54f27af94b23ca55abdfade35ea3c46636ed9"
+      },
+      "scores-inputs.log": {
+        "bytes": 3096,
+        "sha256": "d8dea131741539895d276f0287c0fe5c9173e71b91a7f42986e4fcbbbce5da4b"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "49be55bf5afbdb33c3edf1aea70b4559b31cbe59511298a324330188bc801677"
+      },
+      "scoring-exceptions.jsonl": {
+        "bytes": 1135,
+        "sha256": "268c147ce0521feaa65eccd6293c17b75639a8dbc75e2524a6c8be3e15b9edb4"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:26:17.946403+00:00",
+    "arm": "n-selfdistill-own-s42-twopass",
+    "kind": "tier-a-judge",
+    "job_id": "7199fd3d6a9d1db8",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T06:22:31.895352+00:00",
+      "phase": "summary",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T06:22:32.793853+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "elapsed_seconds": 1962.0257478607818
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 227,
+        "sha256": "8844f6d958492425a8b4a24bbf24d1fa6ca2f177f6f5e5a6179b36cb8160b474"
+      },
+      "phases.jsonl": {
+        "bytes": 714,
+        "sha256": "0e9dfd02e5393c72b57fcf7b05fb95e3a3edef1931dc98b04c29eeb6a4d1cb93"
+      },
+      "completion.json": {
+        "bytes": 230,
+        "sha256": "c63a41e0babbe0b526297fcdc016bd2f7380235bb762db6463d0752ab0622910"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "b7cc508710dce0fe1b4fe221b6b2b80e78bf2c194e0ccf95628549f283977f89"
+      },
+      "runtime.log": {
+        "bytes": 4115,
+        "sha256": "0562c14311c666e413817ce35b08427c5a5ae4c6d345c64cf350267a07ba57d3"
+      },
+      "judge-inputs.log": {
+        "bytes": 822,
+        "sha256": "b22da1683c2f31f456db78afce17c5c901607cf27dd222f700eeae2393c3d43d"
+      },
+      "judge-cache.json": {
+        "bytes": 542,
+        "sha256": "0185d91621fee1dbc216e7b94da76b23518b205c2f765b215a1cd3f50c0dec5a"
+      },
+      "judge-validation.json": {
+        "bytes": 4504,
+        "sha256": "17ae248e0181f53591a49c003ac23dd72bfe8fe80376a5f3eb0a8475062796b4"
+      }
+    }
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1070,
+      "sha256": "8b45d672523fc2e4e5c56e2fa19384c5860f72388b608e96a1b245f5bd8e60b1"
+    },
+    {
+      "path": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "path": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "path": "checkpoints/n-twopass-4.json",
+      "bytes": 3141,
+      "sha256": "3441c18306d35436788d61d8b0cd4935b7b8699a27e93e24b747675c6dc8b5e1"
+    },
+    {
+      "path": "checkpoints/n-twopass-sep-4.json",
+      "bytes": 3145,
+      "sha256": "4b6f73e37ea10efd71d07cd65222cc323d65da0af660fe0d27e63e4bd6e64057"
+    },
+    {
+      "path": "configs/smoke-eval-n-twopass-a04.json",
+      "bytes": 8250,
+      "sha256": "b698da9c0a2d75602dcf8dcdb6d6aeae93ce302e926ad3baea1bce767b593eb5"
+    },
+    {
+      "path": "configs/smoke-eval-n-twopass-sep-a04.json",
+      "bytes": 8322,
+      "sha256": "4c077e3e84fe0db10871495a177759ebc2e90b1606d36bb317da58acdbebbade"
+    },
+    {
+      "path": "contract_eval.py",
+      "bytes": 2580,
+      "sha256": "e4e1c49e2718c3e02059b1c0cf4677a3c5f674249b24ca18a286d4df6811c62c"
+    },
+    {
+      "path": "eval_gate.py",
+      "bytes": 3294,
+      "sha256": "63c11906051984a93ab5c554dc35d157231ec5431e191f2ae7e689de539e3e18"
+    },
+    {
+      "path": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "path": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "path": "manifests/smoke-eval-n-twopass-a04.yaml",
+      "bytes": 2145,
+      "sha256": "49ab8fcc85111dab007a31b5639777e6071c727c567aca73559b7e6107cb088d"
+    },
+    {
+      "path": "manifests/smoke-eval-n-twopass-sep-a04.yaml",
+      "bytes": 2151,
+      "sha256": "2f5f3f33b8e0528d9a10cffadc6eddb6f3135d311c9f72f21e4661774427e446"
+    },
+    {
+      "path": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+    },
+    {
+      "path": "observe_python.sh",
+      "bytes": 180,
+      "sha256": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e"
+    },
+    {
+      "path": "processor_contract.py",
+      "bytes": 1150,
+      "sha256": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83"
+    },
+    {
+      "path": "public_python_observer.py",
+      "bytes": 1834,
+      "sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786"
+    },
+    {
+      "path": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "path": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "path": "scores-inputs.json",
+      "bytes": 3036367,
+      "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee"
+    },
+    {
+      "path": "submit.py",
+      "bytes": 2218,
+      "sha256": "ec617d600952656e9b7bc69126c05b2ab20aad3381bfa51b231d558e43d96030"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 462,
+      "sha256": "9bd2567e627c4e5283508d2704a006602d4681fb41ca1208ec271eb15da34f5f"
+    },
+    {
+      "path": "worker.py",
+      "bytes": 8251,
+      "sha256": "46478b4f2253e0bcf8642b0dbd7ed6e63c073ffa79d65abcf9a2b3f75d9f0282"
+    }
+  ],
+  "config_preflights": 2,
+  "scheduler_calls": 0
+}

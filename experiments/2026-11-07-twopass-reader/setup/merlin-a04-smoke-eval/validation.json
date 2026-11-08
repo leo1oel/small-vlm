@@ -1,0 +1,17 @@
+{
+  "cpu_fixtures": [
+    "n-twopass:original-sidecar-passes",
+    "n-twopass:omission-rejected",
+    "n-twopass:corruption-rejected",
+    "n-twopass:duplicate-rejected",
+    "n-twopass-sep:original-sidecar-passes",
+    "n-twopass-sep:omission-rejected",
+    "n-twopass-sep:corruption-rejected",
+    "n-twopass-sep:duplicate-rejected"
+  ],
+  "fixture_count": 8,
+  "model_imports": 0,
+  "scheduler_calls": 0,
+  "scientific_changes": false,
+  "status": "passed"
+}

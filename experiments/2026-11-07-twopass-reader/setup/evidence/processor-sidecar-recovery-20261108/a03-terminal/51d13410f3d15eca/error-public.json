@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-08T09:13:35.240074+00:00",
+  "phase": "tier-a-scores",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "worker.py",
+      "line": 90,
+      "function": "<module>"
+    },
+    {
+      "file": "worker.py",
+      "line": 44,
+      "function": "run"
+    }
+  ]
+}

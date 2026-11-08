@@ -1,0 +1,92 @@
+[
+  {
+    "at": "2026-11-08T09:33:12.644594+00:00",
+    "arm": "n-twopass",
+    "kind": "smoke-eval-recovery",
+    "job_id": "45479766c99c2644",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304351487"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T09:33:15.374363+00:00",
+    "arm": "n-twopass-sep",
+    "kind": "smoke-eval-recovery",
+    "job_id": "b5a44767e61f1d3e",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304351500"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T09:33:15.507577+00:00",
+    "arm": "n-selfdistill-own-s42-twopass",
+    "kind": "tier-a-judge",
+    "job_id": "7199fd3d6a9d1db8",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T06:22:31.895352+00:00",
+      "phase": "summary",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T06:22:32.793853+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "elapsed_seconds": 1962.0257478607818
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 227,
+        "sha256": "8844f6d958492425a8b4a24bbf24d1fa6ca2f177f6f5e5a6179b36cb8160b474"
+      },
+      "phases.jsonl": {
+        "bytes": 714,
+        "sha256": "0e9dfd02e5393c72b57fcf7b05fb95e3a3edef1931dc98b04c29eeb6a4d1cb93"
+      },
+      "completion.json": {
+        "bytes": 230,
+        "sha256": "c63a41e0babbe0b526297fcdc016bd2f7380235bb762db6463d0752ab0622910"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "b7cc508710dce0fe1b4fe221b6b2b80e78bf2c194e0ccf95628549f283977f89"
+      },
+      "runtime.log": {
+        "bytes": 4115,
+        "sha256": "0562c14311c666e413817ce35b08427c5a5ae4c6d345c64cf350267a07ba57d3"
+      },
+      "judge-inputs.log": {
+        "bytes": 822,
+        "sha256": "b22da1683c2f31f456db78afce17c5c901607cf27dd222f700eeae2393c3d43d"
+      },
+      "judge-cache.json": {
+        "bytes": 542,
+        "sha256": "0185d91621fee1dbc216e7b94da76b23518b205c2f765b215a1cd3f50c0dec5a"
+      },
+      "judge-validation.json": {
+        "bytes": 4504,
+        "sha256": "17ae248e0181f53591a49c003ac23dd72bfe8fe80376a5f3eb0a8475062796b4"
+      }
+    }
+  }
+]
