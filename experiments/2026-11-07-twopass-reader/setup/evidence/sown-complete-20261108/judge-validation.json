@@ -1,0 +1,105 @@
+{
+  "at": "2026-11-08T06:22:32.701155+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-selfdistill-own-s42-twopass",
+  "samples": 300,
+  "passes": 3,
+  "captions_sha256": "02ff2aae03cb4b1e78543b91ba25f345a0bf74712565fd57a26a82eb18da2020",
+  "summaries": [
+    {
+      "C": 45.3525,
+      "P": 42.5519,
+      "yes1": 2888,
+      "no1": 3899,
+      "not_mentioned1": 8178,
+      "total1": 14965,
+      "n_images": 300
+    },
+    {
+      "C": 44.858,
+      "P": 42.9614,
+      "yes1": 2884,
+      "no1": 3829,
+      "not_mentioned1": 8252,
+      "total1": 14965,
+      "n_images": 300
+    },
+    {
+      "C": 44.6241,
+      "P": 42.5726,
+      "yes1": 2843,
+      "no1": 3835,
+      "not_mentioned1": 8287,
+      "total1": 14965,
+      "n_images": 300
+    }
+  ],
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-1/judge_metadata.json",
+      "bytes": 685,
+      "sha256": "4606838e7f6422fdfdf1bdcb1cb8a0f3f74722426721aa1e148e48dceff828ed"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-1/verdicts.jsonl",
+      "bytes": 54644,
+      "sha256": "f18ba6c01759c068738269b60dccf4feefc57aac888bd18a784f43bc605aab0c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-1/judge_errors.json",
+      "bytes": 188,
+      "sha256": "b915262992813a1a00c1ba08a4d3a70bed8d11775ffe05352796fa09932c6f17"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-1/metrics.json",
+      "bytes": 7658,
+      "sha256": "ce9b917ab1ddcc25da0152ffd3266904f29fed14ed880bc7f8c8ea2fcaf03473"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-2/judge_metadata.json",
+      "bytes": 685,
+      "sha256": "4606838e7f6422fdfdf1bdcb1cb8a0f3f74722426721aa1e148e48dceff828ed"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-2/verdicts.jsonl",
+      "bytes": 54625,
+      "sha256": "d374d416ed5b33c24cef9bfbae410fa3ac887548b45be81bf6e6c8ea0baaf562"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-2/judge_errors.json",
+      "bytes": 188,
+      "sha256": "b915262992813a1a00c1ba08a4d3a70bed8d11775ffe05352796fa09932c6f17"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-2/metrics.json",
+      "bytes": 7657,
+      "sha256": "f7a664eacc712d69a6436d85a0ac01f5ac324e81428f34bc6f4962bcaac6e479"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-3/judge_metadata.json",
+      "bytes": 685,
+      "sha256": "4606838e7f6422fdfdf1bdcb1cb8a0f3f74722426721aa1e148e48dceff828ed"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-3/verdicts.jsonl",
+      "bytes": 54631,
+      "sha256": "b445bf8ed99ea9fe9b12e99a5a2b9242c84beb2b474b4a74f558a157c0004dce"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-3/judge_errors.json",
+      "bytes": 188,
+      "sha256": "b915262992813a1a00c1ba08a4d3a70bed8d11775ffe05352796fa09932c6f17"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/judge/pass-3/metrics.json",
+      "bytes": 7658,
+      "sha256": "a6e8dd4658f10fb6787e7819016e1a68ed5779f3cb98971f6409b8db26ce4d8e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/tier_a.json",
+      "bytes": 11223,
+      "sha256": "6488fee78452fa8d59a45f8e3cab838a8ec10e579de78393d21e935d8c3499ee"
+    }
+  ]
+}

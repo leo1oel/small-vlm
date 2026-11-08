@@ -1,0 +1,21 @@
+{
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "files": {
+    "/private/tmp/small-vlm-sma65-20261108/a01/approved/devtools/eval_stats.py": {
+      "bytes": 34164,
+      "sha256": "65126085b237e31f9c1477c82752413174ec0a643457334cbc5cc62535029e95"
+    },
+    "/private/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/validate_eval_v2.py": {
+      "bytes": 5017,
+      "sha256": "4979a67e18256f27d2529006eeddb1ac4d24fbc11807769c5624c5527f3f59af"
+    },
+    "/private/tmp/small-vlm-sma65-20261108/a01/compare-package/accepted-s-own-tier-a.json": {
+      "bytes": 10695,
+      "sha256": "efd5a7ea7bc73f10b619e4f10f152dd7ea8b865609071c0407c2be3c81e76ea3"
+    },
+    "/private/tmp/small-vlm-sma65-20261108/a01/validate_sown_complete.py": {
+      "bytes": 4112,
+      "sha256": "f806cfc6c83303adde532ffa64832eeff0b1a35829b78468e9d01460e3da1ebe"
+    }
+  }
+}

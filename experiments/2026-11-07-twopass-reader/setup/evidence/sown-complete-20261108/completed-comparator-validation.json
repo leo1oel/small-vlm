@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-selfdistill-own-s42-twopass",
+  "checkpoint": "/tmp/small-vlm-checkpoints/b180fb1c1ea2d687bf5401a6c5659226d14265d4ba80adad7c0760a87d5f3e89",
+  "source_eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass",
+  "gpu_job": "55632b888406b5d7",
+  "judge_job": "7199fd3d6a9d1db8",
+  "images": 300,
+  "judge_passes": 3,
+  "items_per_pass": 14965,
+  "failed_images": 0,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261014,
+  "capeval": {
+    "n_images": 300,
+    "n_passes": 3,
+    "draws": 10000,
+    "C": {
+      "mean_over_passes": 44.94487136652188,
+      "per_pass": [
+        45.3525,
+        44.858,
+        44.6241
+      ],
+      "pass_spread": 0.7283661877714636,
+      "ci95_two_level": [
+        42.40088785005211,
+        47.4549047064118
+      ]
+    },
+    "P": {
+      "mean_over_passes": 42.69532740213898,
+      "per_pass": [
+        42.5519,
+        42.9614,
+        42.5726
+      ],
+      "pass_spread": 0.40948061627355514,
+      "ci95_two_level": [
+        39.87077632471428,
+        45.67394673968689
+      ]
+    },
+    "yes_rate": {
+      "mean_over_passes": 19.189219289453167,
+      "per_pass": [
+        19.2984,
+        19.2716,
+        18.9977
+      ],
+      "pass_spread": 0.30070163715335596,
+      "ci95_two_level": [
+        17.84068387699658,
+        20.589241334466113
+      ]
+    }
+  },
+  "capeval_anchor": {
+    "status": "passed",
+    "tolerance_pp": 2.0,
+    "differences_pp": {
+      "C": 0.5256710101347508,
+      "P": 0.6361616166237667
+    },
+    "reference": "SMA-64 Tillicum S-own two-pass",
+    "miss_policy": "Report; within-Merlin contrasts stand"
+  },
+  "caption_anchor": {
+    "status": "passed",
+    "tolerance_nats_per_image": 0.0001,
+    "max_abs": {
+      "correct": 0.0,
+      "shuffled": 0.0,
+      "blank": 0.0
+    }
+  },
+  "scoring_anchor": {
+    "status": "miss",
+    "tolerance": 0.001,
+    "abs_differences": {
+      "recap256.nll_image.value": 4.256873920027715e-08,
+      "recap256.gap_shuffled.value": 5.58775865577843e-08,
+      "recap256.gap_text_only.value": 1.2330255511061594e-08,
+      "recap256.gap_gray.value": 3.3761413886779224e-08,
+      "pope.adversarial.auroc_llr.value": 0.0,
+      "pope.adversarial.auroc_logp_image.value": 0.0,
+      "pope.adversarial.auroc_llr_text.value": 0.0003164444444444525,
+      "pope.popular.auroc_llr.value": 0.0,
+      "pope.popular.auroc_logp_image.value": 0.0,
+      "pope.popular.auroc_llr_text.value": 0.00016399999999994197,
+      "pope.random.auroc_llr.value": 0.0,
+      "pope.random.auroc_logp_image.value": 0.0,
+      "pope.random.auroc_llr_text.value": 0.0003244444444443495,
+      "pope.all.auroc_llr.value": 0.0,
+      "pope.all.auroc_logp_image.value": 0.0,
+      "pope.all.auroc_llr_text.value": 0.000268296296296322,
+      "sugarcrepe.add_att.accuracy.value": 0.0,
+      "sugarcrepe.add_att.accuracy_debiased.value": 0.0,
+      "sugarcrepe.add_att.accuracy_text_debiased.value": 0.005780346820809246,
+      "sugarcrepe.add_obj.accuracy.value": 0.0,
+      "sugarcrepe.add_obj.accuracy_debiased.value": 0.0,
+      "sugarcrepe.add_obj.accuracy_text_debiased.value": 0.0019398642095053154,
+      "sugarcrepe.replace_att.accuracy.value": 0.0,
+      "sugarcrepe.replace_att.accuracy_debiased.value": 0.0,
+      "sugarcrepe.replace_att.accuracy_text_debiased.value": 0.0012690355329948444,
+      "sugarcrepe.replace_obj.accuracy.value": 0.0,
+      "sugarcrepe.replace_obj.accuracy_debiased.value": 0.0,
+      "sugarcrepe.replace_obj.accuracy_text_debiased.value": 0.001210653753026536,
+      "sugarcrepe.replace_rel.accuracy.value": 0.0,
+      "sugarcrepe.replace_rel.accuracy_debiased.value": 0.0,
+      "sugarcrepe.replace_rel.accuracy_text_debiased.value": 0.002133712660028486,
+      "sugarcrepe.swap_att.accuracy.value": 0.0,
+      "sugarcrepe.swap_att.accuracy_debiased.value": 0.0,
+      "sugarcrepe.swap_att.accuracy_text_debiased.value": 0.0015015015015015232,
+      "sugarcrepe.swap_obj.accuracy.value": 0.0,
+      "sugarcrepe.swap_obj.accuracy_debiased.value": 0.0,
+      "sugarcrepe.swap_obj.accuracy_text_debiased.value": 0.008163265306122436,
+      "sugarcrepe.all.accuracy.value": 0.0,
+      "sugarcrepe.all.accuracy_debiased.value": 0.0,
+      "sugarcrepe.all.accuracy_text_debiased.value": 0.0003994141925176553,
+      "imagenet100_zeroshot.top1.value": 0.0,
+      "imagenet100_zeroshot.top1_debiased.value": 0.0,
+      "imagenet100_zeroshot.top1_text_debiased.value": 0.0
+    }
+  },
+  "scientific_acceptance": false,
+  "meaning": "Completed comparator row only; new arms and final paired scientific comparison remain pending"
+}

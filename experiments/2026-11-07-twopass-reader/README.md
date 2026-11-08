@@ -25,7 +25,6 @@ gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one 
 jobs:
   - {"id": "51d13410f3d15eca", "arm": "n-twopass", "kind": "smoke-eval-recovery", "state": "SUBMITTED", "attempt": "merlin-a03"}
   - {"id": "e29bb90b66d454aa", "arm": "n-twopass-sep", "kind": "smoke-eval-recovery", "state": "SUBMITTED", "attempt": "merlin-a03"}
-  - {"id": "7199fd3d6a9d1db8", "arm": "n-selfdistill-own-s42-twopass", "kind": "judge", "state": "RUNNING", "attempt": "merlin-a03-final-judge"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -33,10 +32,10 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
-  answer: "No new-arm scientific result; both four-step training anchors passed. The missing smoke evaluations are resubmitted from retained checkpoint-4; formal runs remain 0/2."
-  meaning: "The comparator validator failures were observation-only schema mismatches. Labelled CPU audits validate existing per-item scores; some old-score anchors differ and will be reported with the within-Merlin contrasts."
+  answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
+  meaning: "The completed comparator provides the within-Merlin objective control. New-arm evaluations, formal training and final paired conclusions remain pending."
   needs_decision: "Firstmate release of formal training after the original smoke scoring failures, once the prescribed remaining evaluation and judge gates pass. Diagnosis and evaluation-only recovery continue under owner authorization."
-  progress: "Two evaluation-only smoke recovery jobs submitted, with no training replay. All four comparator GPU scoring jobs ended; three single-pass rows passed labelled CPU audits, and the two-pass self-distilled comparator is in its prescribed three-pass CPU judge."
+  progress: "S-own completed all three 300-image judge passes with no failed images; its per-item results and CPU revalidation are collected. The two score-only smoke recoveries remain queued in the latest public snapshot; formal runs remain 0/2."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -442,7 +441,15 @@ P − X-dist is reported per benchmark with its verdict; it says how much of SMA
 
 ## Results
 
-Filled at the results stage.
+The S-own two-pass comparator is complete on Merlin at the approved code. The new-arm scientific comparison remains pending; no new-arm verdict is made.
+
+| Comparator      |         CAPEval C (95% CI) |         CAPEval P (95% CI) | Images x judge passes | Failed images |
+| --------------- | -------------------------: | -------------------------: | --------------------: | ------------: |
+| S-own, two-pass | 44.9449 [42.4009, 47.4549] | 42.6953 [39.8708, 45.6739] |               300 x 3 |             0 |
+
+The intervals use the prescribed two-level image/pass bootstrap (10,000 draws, seed 20261014); they do not include training-seed variation. Against SMA-64's Tillicum S-own two-pass row, C is +0.525671 pp and P is +0.636162 pp: both are inside the original 2.0 pp anchor tolerance. COCO per-image caption-token NLL matches the retained Merlin row exactly (tolerance 1e-4). Previously reported scoring-headline misses remain recorded, and the spec's within-Merlin contrasts stand.
+
+[Complete comparator results and per-item files](results/n-selfdistill-own-s42-twopass/tier_a.json) · [original-file SHA manifest](results/n-selfdistill-own-s42-twopass/collected.json) · [completion and independent CPU revalidation](setup/evidence/sown-complete-20261108/completed-comparator-validation.json).
 
 ## Log
 
@@ -467,11 +474,19 @@ Filled at the results stage.
 ### 2026-11-07 19:05 UTC — four-step training passed; smoke scoring failed
 
 - P `08a93c2483279571` / trial 304337588 and P+R `6bce826764881a43` / trial 304337587 are terminal by worker completion at 19:00:57Z and 19:03:00Z. They are removed from native polling and from active `jobs:`; all outputs and checkpoint-4s remain preserved. No allocation-release claim is made.
+
 - Both completed four finite training steps at world size 4, with the approved objective, fp32 master weights, bf16 compute and default throughput. P step 1 loss 12.35725212097168, two-pass CE 12.357720375061035; P+R equals both exactly. P's relative anchor difference 3.789e-5 passes 1e-4. Peak memory 39.4521 / 44.2563 GiB. Both local checkpoint copies passed full SHA verification (3,112,164,085 / 3,347,048,539 bytes).
+
 - The subsequent unchanged two-pass `scores` child exited 1 on both arms (wrapper 2), without publishing a COCO result. Public receipts expose only the outer child-exit rule; the underlying exception is unknown. No private log was read. This does not establish a model, CUDA, data or storage cause.
+
 - Formal runs remain 0/2. The spec's smoke-failure hold applies until firstmate answers. Proposed recovery scope is evaluation-only diagnosis at these exact retained checkpoint-4s, unchanged head/settings/items/tolerances, adding public exception class/frame locations at production; no training replay or scientific patch. No recovery or judge job was submitted. The four already submitted comparator evaluations continue independently.
+
 - [Public training, checkpoint and failure evidence](setup/evidence/a02-smoke-score-failure/README.md); [structured summary](setup/evidence/a02-smoke-score-failure/summary.json). Scientific commit remains `16c9545e2cf2d8aaddb06c108df1efe47bf97608`.
 
 - 2026-11-08: continued the owner-authorized diagnosis and evaluation-only recovery. The Run-section instruction to launch no formal run until firstmate answers holds formal training, not observation-only validation or recovery of missing prescribed evaluations. The old a02 smoke completions remain failed and immutable; their four-step training/step-1 anchors passed and checkpoint-4 is retained. Fresh one-H100 score-only jobs `51d13410f3d15eca` (P) and `e29bb90b66d454aa` (P+R) use those checkpoints, the exact approved `16c9545e2cf2d8aaddb06c108df1efe47bf97608`, seed 42, the original LIMIT=20 two-pass MATH scoring and greedy-caption settings. No optimizer steps are replayed. [Package](setup/merlin-a03-smoke-eval/README.md), [receipts](setup/evidence/evaluation-recovery-20261108/smoke-eval-a03-submissions.json). An observation wrapper records only unhandled exception classes and basename/line/function frames at production; four synthetic tests passed. Private logs remain unread. A scoring failure is not automatically retried. Formal release still requires all prescribed gates and firstmate's answer.
+
 - 2026-11-08: all four prescribed comparator GPU scoring jobs terminated. N-dist `2aecfb6aedae763e`, X-dist `6d68103ddbed4555`, and R-SEP `fcca6c0f224d301a` completed their scoring children but failed the wrapper validator: the single-pass ReCap header omits `self_distill_path`. Its documented default is single; the validator also incorrectly treated `load_judge_passes` as a per-image mapping instead of its `images`/`counts` arrays. A labelled post-hoc CPU audit fixes only these schema reads, preserves the original failed receipts, verifies every full-SHA transferred public output, recomputes caption/content-token NLL and checks all per-item counts and the original tolerances. All three audits passed; nine exact-predicate CPU fixtures reject wrong paths and judge dimensions. [Audits and anchor differences](setup/evidence/evaluation-recovery-20261108/comparator-cpu-audit/audit-summary.json), [remote audit readback](setup/evidence/evaluation-recovery-20261108/comparator-audit-a04-deployment.json). No comparator inference was rerun.
+
 - 2026-11-08: S-own two-pass comparator `55632b888406b5d7` completed its GPU evaluations and generated 300 greedy captions; its three-pass CPU judge `7199fd3d6a9d1db8` was submitted once and was worker-confirmed in the judge phase at 06:04 UTC. [Submission](setup/evidence/evaluation-recovery-20261108/s-own-final-judge-submission.json). All four comparator COCO per-image caption anchors have maximum absolute difference 0 against the retained rows (tolerance 1e-4); some other benchmark headlines exceed the original 0.001 tolerance. These misses are retained and reported, not rounded away; the spec's within-Merlin comparison policy stands. Original comparator worker terminations and full anchor values are in [public evidence](setup/evidence/evaluation-recovery-20261108/comparator-outcomes/summary.json).
+
+- 2026-11-08: S-own three-pass CPU judge `7199fd3d6a9d1db8` completed at 06:22:32 UTC, exit 0; the summary child also exited 0. Each pass covers the same 300 caption/image keys and 14,965 judgment items, with zero failed images. The final CAPEval C/P means and two-level intervals were independently recomputed using the approved `eval_stats.py` and match the worker summary. Both original CAPEval anchors passed. All 29 public score/judge/terminal files transferred with complete SHA and byte verification; the repository-collected compressed files were reopened and matched to their original identities. [Evidence](setup/evidence/sown-complete-20261108/collection.json). The original GPU and CPU receipts are unchanged; no judge or inference was rerun, and this terminal job is excluded from native polling. Two new-arm smoke evaluation jobs and formal-release requirements are unchanged.
