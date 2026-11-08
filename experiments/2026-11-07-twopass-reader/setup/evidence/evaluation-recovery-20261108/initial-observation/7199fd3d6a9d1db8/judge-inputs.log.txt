@@ -1,0 +1,4 @@
+{"at": "2026-11-08T05:52:08.593780+00:00", "phase": "model-cache-copy", "state": "copying", "copied_bytes": 0, "total_bytes": 125181180, "elapsed_s": 0.0, "mib_s": 0.0, "read_workers": 8, "chunk_bytes": 134217728}
+{"at": "2026-11-08T05:52:31.716042+00:00", "phase": "model-cache-copy", "state": "verifying", "copied_bytes": 125181180, "total_bytes": 125181180, "elapsed_s": 23.1, "mib_s": 5.2, "read_workers": 8, "chunk_bytes": 134217728}
+{"at": "2026-11-08T05:52:31.840508+00:00", "phase": "model-cache-copy", "state": "verified", "copied_bytes": 125181180, "total_bytes": 125181180, "elapsed_s": 23.2, "mib_s": 5.1, "read_workers": 8, "chunk_bytes": 134217728}
+{"status": "passed", "local_root": "/tmp/small-vlm-inputs/7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7", "files": 347, "bytes": 125181180}

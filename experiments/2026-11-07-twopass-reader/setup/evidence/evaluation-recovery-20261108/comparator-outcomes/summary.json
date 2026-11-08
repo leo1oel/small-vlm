@@ -1,0 +1,598 @@
+[
+  {
+    "at": "2026-11-08T05:42:02.593325+00:00",
+    "arm": "n-dist-s42",
+    "job_id": "2aecfb6aedae763e",
+    "native": null,
+    "start": {
+      "at": "2026-11-07T18:18:10.492039+00:00",
+      "job_id": "2aecfb6aedae763e",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-dist-s42",
+      "host": "n124-173-200",
+      "kind": "comparator",
+      "gpus": 1
+    },
+    "phase": {
+      "at": "2026-11-07T19:15:07.963191+00:00",
+      "phase": "validate",
+      "event": "exit",
+      "exit_code": 1
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-07T19:15:08.127025+00:00",
+      "status": "failed",
+      "phase": "validate",
+      "exit_code": 2,
+      "child_exit_code": 1,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-dist-s42",
+      "kind": "comparator",
+      "elapsed_seconds": 3449.3472046197858,
+      "scientific_acceptance": false
+    },
+    "error": {
+      "at": "2026-11-07T19:15:08.027156+00:00",
+      "phase": "validate",
+      "error_class": "AssertionError",
+      "frames": [
+        {
+          "file": "worker.py",
+          "line": 95,
+          "function": "<module>"
+        },
+        {
+          "file": "worker.py",
+          "line": 44,
+          "function": "run"
+        }
+      ]
+    },
+    "evaluation": null,
+    "step1": null,
+    "files": {
+      "runtime.json": {
+        "bytes": 2309,
+        "sha256": "53dd548945ab3736bc806e221a904c8c5d29962250b6999f05608500c9385354"
+      },
+      "runtime.log": {
+        "bytes": 6238,
+        "sha256": "a1ffcb0711b4ef0521ff238f8a81ce4869b7199894be25e6f5a115dbe4d620a5"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 4225,
+        "sha256": "7c53334141899440803f274de886f5cd9a09ec0ba9a9b6f0807e24ce7fe2031f"
+      },
+      "scores-inputs.log": {
+        "bytes": 3096,
+        "sha256": "7f2b97b78755f6f18cbc1b8d762379438c4eefbd1542fec2036adaf617163691"
+      },
+      "centroid-train-inputs.log": {
+        "bytes": 2397,
+        "sha256": "a2940a78a27ccf8cce408204989ffbeb05348bc8806a0362cfe5b9849e8b6e14"
+      },
+      "models-eval-inputs-cache.json": {
+        "bytes": 543,
+        "sha256": "f24a6f546f0eba5f4f1458f6e4e56b48aa42267dc3f7da114134c6551e0ca5ee"
+      },
+      "scores-inputs-cache.json": {
+        "bytes": 544,
+        "sha256": "55333e5098b57fc359f7431c35b2e33a5f7b11301839ff0b9c774c887d83ff7e"
+      },
+      "centroid-train-inputs-cache.json": {
+        "bytes": 543,
+        "sha256": "c334e8e1654bae6e5acaa9bd696279f6df8098bf38b4b38f12c52734d81d5f25"
+      },
+      "start.json": {
+        "bytes": 219,
+        "sha256": "e47c976d5badcb25c025e9caec531bce0b8653d9f9940ecf259a47da08c575b7"
+      },
+      "phases.jsonl": {
+        "bytes": 1884,
+        "sha256": "64d14207d93c7c61ebb4b85972a39b1caa06a19adc51a0599938b30e6fc2268c"
+      },
+      "completion.json": {
+        "bytes": 310,
+        "sha256": "343af0ac9f6744e2c64a3701b539a019d85c2ebc2a76976ba9db544048496c77"
+      },
+      "error-public.json": {
+        "bytes": 292,
+        "sha256": "745c5511f39e6049b892845949817b6dd23978e9cde0749299e78ae84bd2f22c"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "58b1a5b10c3080958ecba15a6beb38b3597058da6e817358458f8f0c89e9bf7b"
+      },
+      "hardware.json": {
+        "bytes": 270,
+        "sha256": "f564ab3217d4d17bb0669f555193fbe1ddfcb0f1cc03d13b12cc402ceb1fc229"
+      },
+      "checkpoint-local.json": {
+        "bytes": 5288,
+        "sha256": "dcc59adf3ca3851e8a6c861f21f967b938e5418fb023cb7cae19236583fb68cc"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2337,
+        "sha256": "8a68afd3fc9cada0d63acad93360be8e8678e2df3ce6859cceadfeab2a2f57a4"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T05:42:02.748354+00:00",
+    "arm": "x-dist-s42",
+    "job_id": "6d68103ddbed4555",
+    "native": null,
+    "start": {
+      "at": "2026-11-07T18:18:20.463807+00:00",
+      "job_id": "6d68103ddbed4555",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "x-dist-s42",
+      "host": "n124-253-191",
+      "kind": "comparator",
+      "gpus": 1
+    },
+    "phase": {
+      "at": "2026-11-07T19:18:36.749389+00:00",
+      "phase": "validate",
+      "event": "exit",
+      "exit_code": 1
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-07T19:18:37.095694+00:00",
+      "status": "failed",
+      "phase": "validate",
+      "exit_code": 2,
+      "child_exit_code": 1,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "x-dist-s42",
+      "kind": "comparator",
+      "elapsed_seconds": 3645.8659442190547,
+      "scientific_acceptance": false
+    },
+    "error": {
+      "at": "2026-11-07T19:18:36.996996+00:00",
+      "phase": "validate",
+      "error_class": "AssertionError",
+      "frames": [
+        {
+          "file": "worker.py",
+          "line": 95,
+          "function": "<module>"
+        },
+        {
+          "file": "worker.py",
+          "line": 44,
+          "function": "run"
+        }
+      ]
+    },
+    "evaluation": null,
+    "step1": null,
+    "files": {
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "a2c397b67cf2fd48c9e859f2771db95c84f57fb588ec8da67402f08ad826a684"
+      },
+      "runtime.log": {
+        "bytes": 5933,
+        "sha256": "db3769250576bc9e24e14d09e72547ff9cdf21b4d8d7a16c42861c9143f562b3"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 3998,
+        "sha256": "23722338e79d70a8da955cd51cba3aae35d0f859ba9738c713e8ee4d66466c77"
+      },
+      "scores-inputs.log": {
+        "bytes": 3093,
+        "sha256": "eb777663edc40fb06c7edc3f7452a1e278fc05e7cea77103a59f6161c9cacd1c"
+      },
+      "centroid-train-inputs.log": {
+        "bytes": 2171,
+        "sha256": "1383eef77b8ef964746d8fb2da7d7c92d081b4f14559fea760f33c2a563d49b8"
+      },
+      "models-eval-inputs-cache.json": {
+        "bytes": 545,
+        "sha256": "6222f32d72e981f9344098999d7187e9af09edf6cbb05ac806f3c353b97a1e9a"
+      },
+      "scores-inputs-cache.json": {
+        "bytes": 544,
+        "sha256": "ce597808573277f2cfddbc89678e6de3caae785cc95d1e5909adcabc19d9a52f"
+      },
+      "centroid-train-inputs-cache.json": {
+        "bytes": 544,
+        "sha256": "fcce18191498f3541ad60d2d60e43c174b6a9c00988e06669f3eb0a975041bb3"
+      },
+      "start.json": {
+        "bytes": 219,
+        "sha256": "c191cfa8f9988a3971073ad22461415c1cf9876a4505110d9cb9bc497cdcbddb"
+      },
+      "phases.jsonl": {
+        "bytes": 1884,
+        "sha256": "d58308c10d611fe4ccb2070c5327c92500d9f4f396197752454b9b3c97ee6002"
+      },
+      "completion.json": {
+        "bytes": 310,
+        "sha256": "4d4246afb27fab4bbab31deb2edeeb02f0fc6484b05312f7ad2a9f3fe6cc627e"
+      },
+      "error-public.json": {
+        "bytes": 292,
+        "sha256": "f7e2a5fe138894730c628b629e0853de804a1974e1e2331ebbda4c90e6dc904e"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "d9bc46c983a380f96e2f097b64759ab54f25879fc4c2d80623234d7e84104bba"
+      },
+      "hardware.json": {
+        "bytes": 270,
+        "sha256": "95e0a848f1f01946cc8426012d65015cdd1d62b13d8af288bc7caadbf557fb3b"
+      },
+      "checkpoint-local.json": {
+        "bytes": 4829,
+        "sha256": "e6ef8fdc7beb710119ff1163c6f4a43348c9d0ba0f30231a2b4a87aa61005422"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2107,
+        "sha256": "15b78ecd80efc4412d9ccc49964e7a5f97ca05607b3af39a1868699df5f48825"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T05:42:02.899386+00:00",
+    "arm": "n-reader-sep-s42",
+    "job_id": "fcca6c0f224d301a",
+    "native": null,
+    "start": {
+      "at": "2026-11-07T18:18:10.574860+00:00",
+      "job_id": "fcca6c0f224d301a",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-reader-sep-s42",
+      "host": "n124-173-218",
+      "kind": "comparator",
+      "gpus": 1
+    },
+    "phase": {
+      "at": "2026-11-07T19:16:44.577395+00:00",
+      "phase": "validate",
+      "event": "exit",
+      "exit_code": 1
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-07T19:16:45.109411+00:00",
+      "status": "failed",
+      "phase": "validate",
+      "exit_code": 2,
+      "child_exit_code": 1,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-reader-sep-s42",
+      "kind": "comparator",
+      "elapsed_seconds": 3544.886157138273,
+      "scientific_acceptance": false
+    },
+    "error": {
+      "at": "2026-11-07T19:16:44.867885+00:00",
+      "phase": "validate",
+      "error_class": "AssertionError",
+      "frames": [
+        {
+          "file": "worker.py",
+          "line": 95,
+          "function": "<module>"
+        },
+        {
+          "file": "worker.py",
+          "line": 44,
+          "function": "run"
+        }
+      ]
+    },
+    "evaluation": null,
+    "step1": null,
+    "files": {
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "a06a57e2aecc1b39fe94093161c419641f6a0eda8f11a4594dc4d33ed3730ad4"
+      },
+      "runtime.log": {
+        "bytes": 5934,
+        "sha256": "147f9e1dec46f655b47ffec5fc3eef347fd03fc39af8e43a3551f5db9b66aa6d"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 3998,
+        "sha256": "01886a41a05d5517dab1cd869bf7168585e7c53e8b0fbaf732d904a0080ef4f2"
+      },
+      "scores-inputs.log": {
+        "bytes": 3094,
+        "sha256": "e231897be0019c5049b8445091931876164324b3fd0ec9818aa702f569b1a942"
+      },
+      "centroid-train-inputs.log": {
+        "bytes": 2173,
+        "sha256": "32117d04c24d7dc2f130d3bd7c01f2decde8c64ad698c7fcd16cade475b5373d"
+      },
+      "models-eval-inputs-cache.json": {
+        "bytes": 544,
+        "sha256": "25aeaae8392733126caeb68010b6cf2134e54bf8ba03f1b18186059f121427e3"
+      },
+      "scores-inputs-cache.json": {
+        "bytes": 544,
+        "sha256": "bafe44ab4841cd47b39137e5e388d51bba3f2d96b356fd9961356eac5899de58"
+      },
+      "centroid-train-inputs-cache.json": {
+        "bytes": 543,
+        "sha256": "696bd99400749bc0f62c55732125ac3c584042d53577285453701b3623d98411"
+      },
+      "start.json": {
+        "bytes": 225,
+        "sha256": "ac09db87799ed1d8dc58a310882f74f4ce71a88d02d49faa4e7ed8bed2e3e26a"
+      },
+      "phases.jsonl": {
+        "bytes": 1884,
+        "sha256": "9e95cb14b64565687b6084799a1eadc7c4eb0c278fe212106de9be3f550f86e0"
+      },
+      "completion.json": {
+        "bytes": 315,
+        "sha256": "56897a55110bdbab01e42ac00661aceb7e770149c830f84917a8c1e2d02ef4c1"
+      },
+      "error-public.json": {
+        "bytes": 292,
+        "sha256": "1d560b1ff648c39853754040b12f69b7d31260d71e15b65d81e7a20c5572572b"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "ce301c4eb7f35ae7172991f470546cbeb193dd2fbaee010208ddfc9593c3c7db"
+      },
+      "hardware.json": {
+        "bytes": 270,
+        "sha256": "b492d36f7545610ad0941f2b79122ad6e359b3d04fb2dbc8b8e0fd60be13e8ca"
+      },
+      "checkpoint-local.json": {
+        "bytes": 5293,
+        "sha256": "2163778a48a55f4f46cae540a1dda3980987aa2e113f43bddf79f29a6802bac1"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2344,
+        "sha256": "508eff57f97e265f93360ac587d5a585e05c6ba3d6b61484828497223abe8128"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T05:42:03.040034+00:00",
+    "arm": "n-selfdistill-own-s42-twopass",
+    "job_id": "55632b888406b5d7",
+    "native": null,
+    "start": {
+      "at": "2026-11-07T18:18:19.315091+00:00",
+      "job_id": "55632b888406b5d7",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-selfdistill-own-s42-twopass",
+      "host": "n124-254-131",
+      "kind": "comparator",
+      "gpus": 1
+    },
+    "phase": {
+      "at": "2026-11-07T19:16:50.043364+00:00",
+      "phase": "validate",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-07T19:17:02.480191+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-selfdistill-own-s42-twopass",
+      "kind": "comparator",
+      "elapsed_seconds": 3553.547868238995,
+      "scientific_acceptance": false
+    },
+    "error": null,
+    "evaluation": {
+      "status": "passed",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-selfdistill-own-s42-twopass",
+      "checkpoint": "/tmp/small-vlm-checkpoints/b180fb1c1ea2d687bf5401a6c5659226d14265d4ba80adad7c0760a87d5f3e89",
+      "self_distill_path": "two_pass",
+      "coco_images": 1000,
+      "recap_images": 256,
+      "likelihood_items": {
+        "pope": 9000,
+        "sugarcrepe": 7511,
+        "imagenet100_zeroshot": 1000
+      },
+      "captions": 300,
+      "reused_judge_passes": 0,
+      "pending_judge_passes": 3,
+      "caption_anchor": {
+        "status": "passed",
+        "tolerance_nats_per_image": 0.0001,
+        "max_abs": {
+          "correct": 0.0,
+          "shuffled": 0.0,
+          "blank": 0.0
+        }
+      },
+      "scoring_anchor": {
+        "status": "miss",
+        "tolerance": 0.001,
+        "abs_differences": {
+          "recap256.nll_image.value": 4.256873920027715e-08,
+          "recap256.gap_shuffled.value": 5.58775865577843e-08,
+          "recap256.gap_text_only.value": 1.2330255511061594e-08,
+          "recap256.gap_gray.value": 3.3761413886779224e-08,
+          "pope.adversarial.auroc_llr.value": 0.0,
+          "pope.adversarial.auroc_logp_image.value": 0.0,
+          "pope.adversarial.auroc_llr_text.value": 0.0003164444444444525,
+          "pope.popular.auroc_llr.value": 0.0,
+          "pope.popular.auroc_logp_image.value": 0.0,
+          "pope.popular.auroc_llr_text.value": 0.00016399999999994197,
+          "pope.random.auroc_llr.value": 0.0,
+          "pope.random.auroc_logp_image.value": 0.0,
+          "pope.random.auroc_llr_text.value": 0.0003244444444443495,
+          "pope.all.auroc_llr.value": 0.0,
+          "pope.all.auroc_logp_image.value": 0.0,
+          "pope.all.auroc_llr_text.value": 0.000268296296296322,
+          "sugarcrepe.add_att.accuracy.value": 0.0,
+          "sugarcrepe.add_att.accuracy_debiased.value": 0.0,
+          "sugarcrepe.add_att.accuracy_text_debiased.value": 0.005780346820809246,
+          "sugarcrepe.add_obj.accuracy.value": 0.0,
+          "sugarcrepe.add_obj.accuracy_debiased.value": 0.0,
+          "sugarcrepe.add_obj.accuracy_text_debiased.value": 0.0019398642095053154,
+          "sugarcrepe.replace_att.accuracy.value": 0.0,
+          "sugarcrepe.replace_att.accuracy_debiased.value": 0.0,
+          "sugarcrepe.replace_att.accuracy_text_debiased.value": 0.0012690355329948444,
+          "sugarcrepe.replace_obj.accuracy.value": 0.0,
+          "sugarcrepe.replace_obj.accuracy_debiased.value": 0.0,
+          "sugarcrepe.replace_obj.accuracy_text_debiased.value": 0.001210653753026536,
+          "sugarcrepe.replace_rel.accuracy.value": 0.0,
+          "sugarcrepe.replace_rel.accuracy_debiased.value": 0.0,
+          "sugarcrepe.replace_rel.accuracy_text_debiased.value": 0.002133712660028486,
+          "sugarcrepe.swap_att.accuracy.value": 0.0,
+          "sugarcrepe.swap_att.accuracy_debiased.value": 0.0,
+          "sugarcrepe.swap_att.accuracy_text_debiased.value": 0.0015015015015015232,
+          "sugarcrepe.swap_obj.accuracy.value": 0.0,
+          "sugarcrepe.swap_obj.accuracy_debiased.value": 0.0,
+          "sugarcrepe.swap_obj.accuracy_text_debiased.value": 0.008163265306122436,
+          "sugarcrepe.all.accuracy.value": 0.0,
+          "sugarcrepe.all.accuracy_debiased.value": 0.0,
+          "sugarcrepe.all.accuracy_text_debiased.value": 0.0003994141925176553,
+          "imagenet100_zeroshot.top1.value": 0.0,
+          "imagenet100_zeroshot.top1_debiased.value": 0.0,
+          "imagenet100_zeroshot.top1_text_debiased.value": 0.0
+        }
+      },
+      "needs_anchor_report": true,
+      "anchor_miss_policy": "Report miss; within-merlin contrasts stand",
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/coco1000.json",
+          "bytes": 673449,
+          "sha256": "d8fcceefc6a8f1ca1b8aff8238f1267013e3871345c0d196a42af313b6fcbda1"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/recap256.jsonl",
+          "bytes": 81336,
+          "sha256": "922b8248de695e2ea0b80d890b35fcdec8476bf6c62cb65f5465817c4808e377"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/recap256.header.json",
+          "bytes": 451,
+          "sha256": "3b977539c5f3c03fd4c9bcf2310b5baead438bfaebd4bb7f99ff9280a46cfc1c"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/likelihood/pope.json",
+          "bytes": 3586,
+          "sha256": "a89aa4fefef6cd0e162d159e0bec6b82513009d3397c3deba004b36b30111707"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/likelihood/pope.jsonl",
+          "bytes": 3141311,
+          "sha256": "a6be2ec8b8ba7adfddc1c06d3658197c2aa11297f543ae57ff95e40bfd4b0c67"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/likelihood/sugarcrepe.json",
+          "bytes": 5453,
+          "sha256": "b8a9c4b3ccc4ed0b0ee805fb49d5d16d250f37eff22999085c3677ff1f146160"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/likelihood/sugarcrepe.jsonl",
+          "bytes": 3428767,
+          "sha256": "bc3db9b67d23605d5b439a30bd16c8c8f3c841260419be30f26bab3efe0fce0b"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/likelihood/imagenet100_zeroshot.json",
+          "bytes": 1304,
+          "sha256": "79550194d856733b6ee64ea0d9510cd3050ca0680b05c8625065116970f70b2e"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/likelihood/imagenet100_zeroshot.jsonl",
+          "bytes": 208923,
+          "sha256": "fe73dfb16b60f5dd369c528e3f644dc553981aab8bd63209a3acd4d0847ecdf9"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/capeval-captions.json",
+          "bytes": 1189755,
+          "sha256": "02ff2aae03cb4b1e78543b91ba25f345a0bf74712565fd57a26a82eb18da2020"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/capeval-captions.metadata.json",
+          "bytes": 1333,
+          "sha256": "88734403f95f1e7a02ad82c87ebf3cb246e1f818a57c6f751e76f0d83fc83236"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/capeval-caption-stats.json",
+          "bytes": 268,
+          "sha256": "c571a64781cb7e08f11cb914d2f4eb0521269497fe912c3412f3b0b33032a511"
+        },
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-selfdistill-own-s42-twopass/tier_a.json",
+          "bytes": 10329,
+          "sha256": "7dc457eb00d5251f5ce17f9f30c1fd9a688944ca9fa2fca197800f50817bf6c9"
+        }
+      ],
+      "scientific_acceptance": false
+    },
+    "step1": null,
+    "files": {
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "cd811f373f044c9efe8096224a92c641ea1f025e7a3a527fe73ad99af9c387d7"
+      },
+      "runtime.log": {
+        "bytes": 3510,
+        "sha256": "15b9590d1cabf9973f40ccb36f3bfc610a302f9bee51e65009a40ec8b9aa9dae"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 833,
+        "sha256": "7659f4d3fd9888195eb877f7a53ee677340fdd166bb57074e04a8ef77b6bec80"
+      },
+      "scores-inputs.log": {
+        "bytes": 2870,
+        "sha256": "b050df99b7d3b150b7c539c37e8773a70e611cdd882ee6ebe3944ede7f77c5e6"
+      },
+      "models-eval-inputs-cache.json": {
+        "bytes": 544,
+        "sha256": "722015e6a6d18dc10ba6895ae44ed5e6e63436f8d575291b85fbd6823135de05"
+      },
+      "scores-inputs-cache.json": {
+        "bytes": 544,
+        "sha256": "92f4377be7caee0279914f6e34c7537b9be6613cbe67814f1fb2355ea20aa66d"
+      },
+      "start.json": {
+        "bytes": 238,
+        "sha256": "6963cf49c0bd3f92d69d7d32ace1aca3639cdfa47523379ca24309d15d8effe8"
+      },
+      "phases.jsonl": {
+        "bytes": 1872,
+        "sha256": "4bcf744d745e8eedfc1fd9eeaebde9e4ceb84ecec74931fe5b26d3e0a0ba1615"
+      },
+      "completion.json": {
+        "bytes": 329,
+        "sha256": "0a4b53a09b3759c897a07e4177437a7c06a4aab8c84fcdb6ff138505d95df19b"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "0cd8ac0806989ff299a34f05ba78e7421e73fe6127a2232515057fb29c6915d1"
+      },
+      "hardware.json": {
+        "bytes": 270,
+        "sha256": "1f62df59513bee07bcd0a580f9b45856e5b4c95780510b26e1f583d790ce8113"
+      },
+      "evaluation-validation.json": {
+        "bytes": 7104,
+        "sha256": "5d2ead9c85d5b9fd7e74c67e12526ac90e18399475143c2ecf2555e3fa7c2e0f"
+      },
+      "checkpoint-local.json": {
+        "bytes": 5265,
+        "sha256": "b2c70f819e924978d0b17ce65a51926364f707d6cbb8f2c7beef0e143333c09b"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2334,
+        "sha256": "a46c015a0b0dc0e92320ae9d106b7d4ed6719eec4eaf92c57d0c3a31da5d9d35"
+      }
+    }
+  }
+]

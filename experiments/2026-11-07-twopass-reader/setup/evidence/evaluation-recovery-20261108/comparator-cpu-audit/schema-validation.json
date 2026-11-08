@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "fixture_checks": 9,
+  "scope": "exact validator schema predicates; no model or scientific changes"
+}

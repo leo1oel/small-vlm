@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-07T19:16:45.109411+00:00",
+  "status": "failed",
+  "phase": "validate",
+  "exit_code": 2,
+  "child_exit_code": 1,
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-reader-sep-s42",
+  "kind": "comparator",
+  "elapsed_seconds": 3544.886157138273,
+  "scientific_acceptance": false
+}

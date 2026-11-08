@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/validate_eval.py", line 71, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/validate_eval.py", line 47, in main
+    assert header['checkpoint']==str(cp) and header['self_distill_path']==path and header['dtype']=='fp32'
+                                             ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'self_distill_path'

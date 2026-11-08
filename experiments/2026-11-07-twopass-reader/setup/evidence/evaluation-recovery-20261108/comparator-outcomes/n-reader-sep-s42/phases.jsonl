@@ -1,0 +1,20 @@
+{"at": "2026-11-07T18:18:10.734470+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-07T18:22:58.753624+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T18:22:58.996832+00:00", "phase": "models-eval-inputs", "event": "start"}
+{"at": "2026-11-07T18:30:47.304874+00:00", "phase": "models-eval-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T18:30:47.609351+00:00", "phase": "scores-inputs", "event": "start"}
+{"at": "2026-11-07T18:37:43.527293+00:00", "phase": "scores-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T18:37:43.742619+00:00", "phase": "centroid-train-inputs", "event": "start"}
+{"at": "2026-11-07T18:42:23.448604+00:00", "phase": "centroid-train-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T18:42:23.765178+00:00", "phase": "checkpoint-cache", "event": "start"}
+{"at": "2026-11-07T18:59:22.999627+00:00", "phase": "checkpoint-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T18:59:23.139248+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-07T18:59:25.650441+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T18:59:25.877950+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-07T18:59:32.331955+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T18:59:32.712317+00:00", "phase": "tier-a-scores", "event": "start"}
+{"at": "2026-11-07T19:16:31.822873+00:00", "phase": "tier-a-scores", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T19:16:38.750307+00:00", "phase": "summary", "event": "start"}
+{"at": "2026-11-07T19:16:43.569063+00:00", "phase": "summary", "event": "exit", "exit_code": 0}
+{"at": "2026-11-07T19:16:43.941145+00:00", "phase": "validate", "event": "start"}
+{"at": "2026-11-07T19:16:44.577395+00:00", "phase": "validate", "event": "exit", "exit_code": 1}

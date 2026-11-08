@@ -1,0 +1,79 @@
+[
+  {
+    "at": "2026-11-08T06:04:09.416900+00:00",
+    "arm": "n-twopass",
+    "kind": "smoke-eval-recovery",
+    "job_id": "51d13410f3d15eca",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347902"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:11.928258+00:00",
+    "arm": "n-twopass-sep",
+    "kind": "smoke-eval-recovery",
+    "job_id": "e29bb90b66d454aa",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347903"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:15.083950+00:00",
+    "arm": "n-selfdistill-own-s42-twopass",
+    "kind": "tier-a-judge",
+    "job_id": "7199fd3d6a9d1db8",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304347527"
+    },
+    "phase": {
+      "at": "2026-11-08T05:52:33.295312+00:00",
+      "phase": "judge",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 227,
+        "sha256": "8844f6d958492425a8b4a24bbf24d1fa6ca2f177f6f5e5a6179b36cb8160b474"
+      },
+      "phases.jsonl": {
+        "bytes": 443,
+        "sha256": "ba7c5a2cc2bd6f7139fbd470fba38d1571bd58199e5584d10836e15150c12d8e"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "b7cc508710dce0fe1b4fe221b6b2b80e78bf2c194e0ccf95628549f283977f89"
+      },
+      "runtime.log": {
+        "bytes": 4115,
+        "sha256": "0562c14311c666e413817ce35b08427c5a5ae4c6d345c64cf350267a07ba57d3"
+      },
+      "judge-inputs.log": {
+        "bytes": 822,
+        "sha256": "b22da1683c2f31f456db78afce17c5c901607cf27dd222f700eeae2393c3d43d"
+      },
+      "judge-cache.json": {
+        "bytes": 542,
+        "sha256": "0185d91621fee1dbc216e7b94da76b23518b205c2f765b215a1cd3f50c0dec5a"
+      }
+    }
+  }
+]

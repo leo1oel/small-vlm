@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-07T18:18:19.315091+00:00",
+  "job_id": "55632b888406b5d7",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-selfdistill-own-s42-twopass",
+  "host": "n124-254-131",
+  "kind": "comparator",
+  "gpus": 1
+}

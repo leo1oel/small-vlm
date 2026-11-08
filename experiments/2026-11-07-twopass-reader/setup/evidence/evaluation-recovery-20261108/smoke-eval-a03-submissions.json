@@ -1,0 +1,36 @@
+[
+  {
+    "status": "submitted",
+    "stem": "smoke-eval-n-twopass-a03",
+    "arm": "n-twopass",
+    "receipt": {
+      "at": "2026-11-08T06:02:26.126177+00:00",
+      "job_id": "51d13410f3d15eca",
+      "cli_exit_code": 0,
+      "config_sha256": "f59c20c587e7840f6ddccfae7ee59e9f5e248dd957ac6cbe401323027b5eebd1",
+      "manifest_sha256": "c9272f92ffec8d833348b241c84f010c43616f99a34850710aeaeaa7d9411c63",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-twopass",
+      "kind": "smoke-eval-recovery",
+      "gpus": 1,
+      "cpus": 4
+    }
+  },
+  {
+    "status": "submitted",
+    "stem": "smoke-eval-n-twopass-sep-a03",
+    "arm": "n-twopass-sep",
+    "receipt": {
+      "at": "2026-11-08T06:02:31.064675+00:00",
+      "job_id": "e29bb90b66d454aa",
+      "cli_exit_code": 0,
+      "config_sha256": "f14d43850fbd04bd9e18a1afb5381212f3f091f1c2fc00f517e357e7b852eb0b",
+      "manifest_sha256": "a1998464de5a757f0d5ded99f9221b4733cc3aeb4ec4ee4d6ce01bbcc0582d6f",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "n-twopass-sep",
+      "kind": "smoke-eval-recovery",
+      "gpus": 1,
+      "cpus": 4
+    }
+  }
+]

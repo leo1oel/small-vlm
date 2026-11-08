@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T06:04:46.530541+00:00",
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-comparator-acceptance",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "kind": "labelled post-hoc CPU audit",
+  "originals_unchanged": [
+    {
+      "arm": "n-dist-s42",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-dist-s42-a02/worker/completion.json",
+      "sha256": "343af0ac9f6744e2c64a3701b539a019d85c2ebc2a76976ba9db544048496c77"
+    },
+    {
+      "arm": "x-dist-s42",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-x-dist-s42-a02/worker/completion.json",
+      "sha256": "4d4246afb27fab4bbab31deb2edeeb02f0fc6484b05312f7ad2a9f3fe6cc627e"
+    },
+    {
+      "arm": "n-reader-sep-s42",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-reader-sep-s42-a02/worker/completion.json",
+      "sha256": "56897a55110bdbab01e42ac00661aceb7e770149c830f84917a8c1e2d02ef4c1"
+    }
+  ],
+  "files": [
+    {
+      "name": "validate_eval_v2.py",
+      "bytes": 5017,
+      "sha256": "4979a67e18256f27d2529006eeddb1ac4d24fbc11807769c5624c5527f3f59af"
+    },
+    {
+      "name": "test_observation_schema.py",
+      "bytes": 1475,
+      "sha256": "eaaa3b95562212f937b5516c87da7293f56dacaed5467430ae9ebad16eecc47d"
+    },
+    {
+      "name": "schema-validation.json",
+      "bytes": 128,
+      "sha256": "94bbd3ace6216eb116235306bf218a6eea629b29f927ed2638466aeca782ed58"
+    },
+    {
+      "name": "collection.json",
+      "bytes": 23649,
+      "sha256": "448b85d04518ff5aad772d9e6ba2b4fedb96512cb0bff0d3689923057001fd04"
+    },
+    {
+      "name": "audit-summary.json",
+      "bytes": 279,
+      "sha256": "f1688a8c15b2813dfd37006b03065b40a5115a298cfc720a461e6f0fa23103ac"
+    },
+    {
+      "name": "n-dist-s42-posthoc-audit.json",
+      "bytes": 8658,
+      "sha256": "d210bbd238eeea6400348f2c591acc2e0a0ada9f7917f82abe3d66526edeacea"
+    },
+    {
+      "name": "n-reader-sep-s42-posthoc-audit.json",
+      "bytes": 11362,
+      "sha256": "5216e7b59b0a0744c01e1fa57dcba27188c22be351cf2f8cad4e0e72dfaa3066"
+    },
+    {
+      "name": "x-dist-s42-posthoc-audit.json",
+      "bytes": 8608,
+      "sha256": "22788367ebea37f5301b449c227250e1af82d734a7ac153369f2aa76c595c67e"
+    }
+  ]
+}

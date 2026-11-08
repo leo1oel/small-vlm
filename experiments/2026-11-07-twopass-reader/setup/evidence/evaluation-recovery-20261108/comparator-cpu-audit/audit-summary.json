@@ -1,0 +1,17 @@
+[
+  {
+    "arm": "n-dist-s42",
+    "status": "passed",
+    "needs_anchor_report": true
+  },
+  {
+    "arm": "n-reader-sep-s42",
+    "status": "passed",
+    "needs_anchor_report": true
+  },
+  {
+    "arm": "x-dist-s42",
+    "status": "passed",
+    "needs_anchor_report": true
+  }
+]

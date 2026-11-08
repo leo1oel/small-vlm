@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-07T18:18:20.463807+00:00",
+  "job_id": "6d68103ddbed4555",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "x-dist-s42",
+  "host": "n124-253-191",
+  "kind": "comparator",
+  "gpus": 1
+}

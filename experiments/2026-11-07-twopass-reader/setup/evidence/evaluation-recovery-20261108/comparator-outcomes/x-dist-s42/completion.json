@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-07T19:18:37.095694+00:00",
+  "status": "failed",
+  "phase": "validate",
+  "exit_code": 2,
+  "child_exit_code": 1,
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "x-dist-s42",
+  "kind": "comparator",
+  "elapsed_seconds": 3645.8659442190547,
+  "scientific_acceptance": false
+}
