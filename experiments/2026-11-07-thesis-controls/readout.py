@@ -17,9 +17,9 @@ and every interaction, with the same margins:
   unresolved                      neither
 
 The outcome tables are then applied to the benchmark set B: COCO-1000 content-token NLL,
-the period-free ImageNet-100 top-1 (the committed top-1 when the scorer has not written
-the period-free field, said so in the output), CAPEval C and P, SugarCrepe pooled
-accuracy and POPE AUROC image-only.
+the period-free ImageNet-100 top-1 (the committed top-1 only in a contrast with a
+directory whose rows lack the period-free field, each such contrast named in the output),
+CAPEval C and P, SugarCrepe pooled accuracy and POPE AUROC image-only.
 
   python experiments/2026-11-07-thesis-controls/readout.py <comparisons dir> [--output f.json]
 """
@@ -165,7 +165,7 @@ def classify(directory: Path) -> tuple[dict[str, Any], dict[str, Any]]:
 
 def benchmark_set(rows: dict[str, Any]) -> dict[str, str]:
     """The verdicts on B, the committed ImageNet-100 top-1 standing in for the
-    period-free one when the scorer did not write it."""
+    period-free one where a directory of the contrast has no period-free rows."""
     names = [name for name, *_, in_set in BENCHMARKS if in_set]
     if PERIOD_FREE not in rows and COMMITTED_IMAGENET in rows:
         names[names.index(PERIOD_FREE)] = COMMITTED_IMAGENET
@@ -178,9 +178,12 @@ def benchmark_set(rows: dict[str, Any]) -> dict[str, str]:
 def outcomes(contrasts: dict[str, Any], interactions: dict[str, Any]) -> list[str]:
     """The README's three outcome tables applied to the benchmark set B."""
     found = []
-    if PERIOD_FREE not in contrasts["P+SEP - P"]:
+    stand_ins = [label for label, rows in contrasts.items() if PERIOD_FREE not in rows]
+    if stand_ins:
         found.append(
-            "The scorer wrote no period-free ImageNet-100 field: the committed top-1 stands in"
+            "No period-free ImageNet-100 rows in every directory of "
+            + ", ".join(stand_ins)
+            + ": the committed top-1 stands in there"
         )
     # 1. The factorial.
     sep = benchmark_set(contrasts["P+SEP - P"]).values()

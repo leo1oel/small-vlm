@@ -7,7 +7,9 @@
 # comparators rescored here (n-reader-s42, n-none-s42, x-none-s42, each with its committed
 # judge/ added). <SMA-65 eval root> holds SMA-65's: n-twopass-s42-twopass,
 # n-twopass-sep-s42-twopass and the single-pass comparators it rescored (n-dist-s42,
-# x-dist-s42, n-reader-sep-s42). Writes <out dir>/<b>-vs-<a>.json (paired B - A),
+# x-dist-s42, n-reader-sep-s42), normally $ROOT/eval65, SMA-65's directories copied with
+# their ImageNet-100 rows rescored for the period-free field (README, Run). Writes
+# <out dir>/<b>-vs-<a>.json (paired B - A),
 # <out dir>/interaction-<name>.json ((D - C) - (B - A)), readout.json and readout.md.
 set -euo pipefail
 E=${1:?eval root}

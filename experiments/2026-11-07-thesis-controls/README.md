@@ -20,7 +20,7 @@ launcher: uv run --no-sync python devtools/campaign.py submit <arm> --size 0.6b 
 cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-11-07-thesis-controls
-gpu_budget: 3 jobs x 4 GPUs x about 4.9-6.6 h, about 69 GPU-h for training (one seed per arm), plus smoke (about 3.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
+gpu_budget: 3 jobs x 4 GPUs x about 4.9-6.6 h, about 69 GPU-h for training (one seed per arm), plus smoke (about 3.5 GPU-h), evaluation (about 9 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
@@ -44,7 +44,7 @@ tldr:
     LR schedule: 2e-5 for every group, 3% warmup, cosine to 0
     Precision: fp32 master weights, bf16 autocast
     Seeds: 42 (one run per arm)
-    Compute: seed cluster (merlin), 4 H100 per run, about 69 GPU-h training plus about 11 GPU-h smoke and evaluation
+    Compute: seed cluster (merlin), 4 H100 per run, about 69 GPU-h training plus about 12 GPU-h smoke and evaluation
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -246,7 +246,9 @@ If an anchor smoke misses, the environment changed: launch no formal run, record
 If an arm's formal step 1 misses its smoke's, stop that arm and report.
 
 - **Evaluation on the same cluster.**
-    P, P+R and the rescored N-dist, X-dist and R-SEP come from SMA-65's evaluation on merlin, which anchors its harnesses against the committed records (SMA-65, "Reusing the comparators"); this experiment links those directories rather than rescoring them.
+    P, P+R and the rescored N-dist, X-dist and R-SEP come from SMA-65's evaluation on merlin, which anchors its harnesses against the committed records (SMA-65, "Reusing the comparators"); this experiment links those directories rather than rescoring them, except for their ImageNet-100 rows.
+    SMA-65 runs at 16c9545e, before the period-free ImageNet-100 field (<https://github.com/leo1oel/small-vlm/pull/103>), so its five directories' ImageNet-100 rows are rescored at the approved commit into copies under `$ROOT/eval65` (Run), with every other measurement unchanged and SMA-65's own outputs untouched.
+    The rescored committed top-1 must land within 0.002 of SMA-65's (two images in 1,000); a miss is reported, and the rescored rows are the ones compared.
     R-CE, N-none and X-none were scored before the content-token rows (PR #100), and E1.1's before the likelihood suite, so their final checkpoints are rescored here (COCO-1000, ReCap-256 and the likelihood suite) at the approved commit and their committed merlin CAPEval judge passes are reused (three passes each, 2,048-token captions, the plain template).
     Their caption-token COCO-1000 rows must equal the committed files to 1e-4 nats per image and their ReCap-256 NLL must land within 0.001 of the committed `tier_a.json`; a miss is reported, and the within-merlin rescored values are the ones compared.
 - **The order of the readout.**
@@ -297,8 +299,9 @@ P+SEP costs what P+R costs (the text-only mask replaces the plain read's), and P
 | Tier A of the three arms (two on the two-pass path, one single-pass)       |          about 4 | about 1.5 GPU-h per two-pass tier A and 1 per single-pass one (SMA-65)                                                   |
 | Milestones: COCO-1000 and ReCap-256 at four steps per arm                  |        about 1.8 | twelve milestone jobs                                                                                                    |
 | Comparator rescoring (R-CE, N-none, X-none)                                |        about 1.5 | three single-path scores jobs                                                                                            |
+| Period-free ImageNet-100 rows of SMA-65's five directories                 |          about 1 | five ImageNet-100 scorings at 222-369 s each on merlin's H100 (SMA-60, SMA-65), plus model loads                         |
 | Single-path COCO-1000 of the two two-pass arms, and the inference-cost job |        about 0.4 | SMA-64's cost job took 9 minutes on a slice                                                                              |
-| **Total**                                                                  |     **about 80** | plus 9 CAPEval judge passes (three per arm) on CPU and the API                                                           |
+| **Total**                                                                  |     **about 81** | plus 9 CAPEval judge passes (three per arm) on CPU and the API                                                           |
 
 The seed smoke and the first formal steps measure the real step times; a run more than 1.5x its estimate is reported on the PR.
 
@@ -405,6 +408,31 @@ cp -r experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42/judge $RO
 
 The rescored caption-token COCO-1000 rows must equal the committed files (`results/<arm>/coco1000.json.gz` of SMA-60 and E1.1) to 1e-4 nats per image, and the rescored ReCap-256 NLL must land within 0.001 of the committed `tier_a.json`; a miss is reported, and the within-merlin rescored values are the ones compared.
 
+### Period-free ImageNet-100 rows of SMA-65's directories (one GPU job, after SMA-65's evaluation)
+
+SMA-65 scores at 16c9545e, whose rows have no `correct_no_period`.
+A rerun over old rows appends to them, and `compare` skips a file in which any row lacks the field, so the rows are rescored from empty files in copies; SMA-65's outputs stay as they are.
+
+```bash
+E65=$VLM_RUNS_ROOT/2026-11-07-twopass-reader  # SMA-65's output root
+RUNS=$VLM_RUNS_ROOT
+mkdir -p $ROOT/eval65
+CMD="cd $REPO && export VLM_EVAL_WORKERS=8"  # as SMA-65's evaluation jobs
+score65() {  # <SMA-65 eval dir> <checkpoint> <path>
+  cp -r $E65/eval/$1 $ROOT/eval65/
+  rm -f $ROOT/eval65/$1/likelihood/imagenet100_zeroshot.json{,l}{,.gz}
+  CMD+=" && python -u devtools/likelihood_suite.py --checkpoint $2 --output-dir $ROOT/eval65/$1/likelihood --tasks imagenet100_zeroshot --self-distill-path $3"
+}
+score65 n-twopass-s42-twopass $E65/n-twopass/0.6b/s42/cosine/checkpoint-22667 two_pass
+score65 n-twopass-sep-s42-twopass $E65/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667 two_pass
+score65 n-dist-s42 $RUNS/2026-10-24-route-selfdistill/n-dist/0.6b/s42/cosine/checkpoint-22667 single
+score65 x-dist-s42 $RUNS/2026-10-24-route-selfdistill/x-dist/0.6b/s42/cosine/checkpoint-22667 single
+score65 n-reader-sep-s42 $RUNS/2026-11-03-reader-variants/n-reader-sep/0.6b/s42/cosine/checkpoint-22667 single
+devtools/submit.sh eval --wrap "$CMD"
+```
+
+`summary.top1.value` in each copy's `likelihood/imagenet100_zeroshot.json` must land within 0.002 of SMA-65's own; a miss is reported, and the rescored rows are the ones compared.
+
 ### After the final checkpoints (one GPU job, then CPU)
 
 ```bash
@@ -420,9 +448,12 @@ devtools/submit.sh eval --wrap "cd $REPO && python -u devtools/inference_cost.py
   --output $ROOT/cost/inference-cost.json --arm x-dist=$XDIST --arm p+r-two-pass=$PR@two_pass \
   --arm p+sep-two-pass=$PSEP@two_pass --arm p-none-two-pass=$PNONE@two_pass --arm r-sep=$RSEP --arm r-joint=$RJOINT"
 # Every paired comparison and interaction of the Design and the pre-registered readout (CPU), then collect.
-experiments/2026-11-07-thesis-controls/compare.sh $ROOT/eval $E65/eval $ROOT/comparisons
+experiments/2026-11-07-thesis-controls/compare.sh $ROOT/eval $ROOT/eval65 $ROOT/comparisons
 for ARM in n-twopass-rsep-s42-twopass n-reader-joint-s42 n-none-twopass-s42-twopass n-reader-s42 n-none-s42 x-none-s42; do
   uv run --no-sync python devtools/experiments.py collect 2026-11-07-thesis-controls $ARM $ROOT/eval/$ARM
+done
+for ARM in n-twopass-s42-twopass n-twopass-sep-s42-twopass n-dist-s42 x-dist-s42 n-reader-sep-s42; do
+  uv run --no-sync python devtools/experiments.py collect 2026-11-07-thesis-controls $ARM $ROOT/eval65/$ARM
 done
 for PART in comparisons cost; do
   uv run --no-sync python devtools/experiments.py collect 2026-11-07-thesis-controls $PART $ROOT/$PART
@@ -435,7 +466,7 @@ done
 
 - Three training runs under `$ROOT/<arm>/0.6b/s42/cosine/`, checkpoints at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state.
 - Tier A per arm under `$ROOT/eval/<arm>-s42[-twopass]/` (COCO-1000 with caption-token and content-token NLL and their gaps, ReCap-256, CAPEval captions and three judge passes, POPE, SugarCrepe and ImageNet-100 by caption likelihood, `tier_a.json`; the two-pass arms on their two-pass path), the milestones' COCO-1000 and ReCap-256, and the two-pass arms' single-pass COCO-1000.
-- R-CE's, N-none's and X-none's rescored scores at the approved commit; the paired comparisons, the interactions and `readout.md`; the inference-cost report; all collected into `results/`.
+- R-CE's, N-none's and X-none's rescored scores at the approved commit; SMA-65's five directories with their ImageNet-100 rows rescored at this commit (`$ROOT/eval65`); the paired comparisons, the interactions and `readout.md`; the inference-cost report; all collected into `results/`.
 - Trainer logs with `loss`, `caption_two_pass_ce` (two-pass arms), `grad_norm`, `step_time_s` and `peak_memory_allocated_gib`.
 
 ## Evaluation plan
@@ -459,8 +490,9 @@ The benchmarks and intervals are SMA-64's and SMA-65's: COCO-1000 caption-token 
 The interactions use the same resampling with all four arms on the same images (CAPEval: each arm its own judge pass per sampled image).
 
 **The period-free ImageNet-100 top-1** (the summed class-name log-probability without the sentence-ending period, `svlm-twopass-imagenet`) is the primary ImageNet form, because the committed metric's period term reverses R-SEP against X-dist (+0.025 committed, −0.024 period-free).
-Main's scorer does not write it yet: `eval_stats.py compare` and `interaction` pair it (as `imagenet100_zeroshot_no_period`) whenever every directory's per-item rows carry a `correct_no_period` field, and the readout uses it in B when present.
-Without it, the committed top-1 stands in, the readout says so, and the period-free form is added by rescoring once the scorer lands; the committed form is reported either way.
+Main's scorer writes it since <https://github.com/leo1oel/small-vlm/pull/103> (`correct_no_period` per row, `top1_no_period` in the summary), so this experiment's tier A and its rescored comparators carry it from the approved commit, and SMA-65's five directories get it from the rescoring above.
+`eval_stats.py compare` and `interaction` pair it (as `imagenet100_zeroshot_no_period`) only when every row of every directory's file carries the field, and the readout uses it in B.
+A contrast whose directories lack it falls back to the committed top-1, and the readout names each such contrast; the committed form is reported either way.
 
 ### Decision rules
 
@@ -535,3 +567,7 @@ Filled at the results stage.
     P+SEP was first written to anchor its step 1 on R-SEP's 3.4697: on the image-first caption template the last image row predicts the first caption token from each model's own image path, so the two step-0 losses differ in that target, and the launch anchors on two smokes of approved arms instead; the tests pin the exact equality of the caption rows.
     R-JOINT's first implementation (one SDPA on values widened to two head widths) measured 1.48x R-SEP's step on the slice and now runs two ordinary-width SDPAs over the joint mask.
     Geometry's attention capture, which tier A runs on single-pass checkpoints, treated every separate-sources layer as R-SEP's text-only softmax and would have stopped R-JOINT's tier-A job on its closure check; it now reads R-JOINT's joint mass.
+- 2026-11-08: merged main's period-free ImageNet-100 scorer (<https://github.com/leo1oel/small-vlm/pull/103>, f12c761c) so the approved commit writes `correct_no_period`.
+    The readout needs the field in every directory of a contrast, and SMA-65's five directories are scored at 16c9545e without it, which would have left the committed top-1 standing in on ten of the thirteen contrasts and all three interactions; they are now rescored into copies (Run, about 1 GPU-h more).
+    An in-place rerun would not work: `RowSink` appends full rows beside the old ones, and `eval_stats.py` skips a file in which any row lacks the field.
+    `readout.py` now names each contrast the committed top-1 stands in for, rather than checking only the first contrast.
