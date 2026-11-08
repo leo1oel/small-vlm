@@ -1,0 +1,318 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T19:23:41.689668+00:00",
+  "scope": "65 accepted model checkpoints, not the additional resume state",
+  "model_checkpoints": 65,
+  "model_files": 620,
+  "model_bytes": 231014301023,
+  "payload_files": 685,
+  "frozen_full_plan_sha256": "32ce7520e6ec2646485f7b79bb14e3a717f6114c2570fe34e8eb6103402a9f5c",
+  "payload_bytes": 231014461779,
+  "private": true,
+  "full_fixed_revision_byte_sha_readback": true,
+  "completion": "/tmp/small-vlm-hf-delivery-20261108/observations-a06/20261108T192317Z/completion.json",
+  "remote_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/a06/jobs/upload-models-a06/completion.json",
+  "completion_sha256": "a3f34c96990b9afd6f80d6ee5e64c75447331335bb02f8e112549cd4e3c2788d",
+  "config_sha256": "926a3ba40d6f46411122668b85de36057b1f4488772ab2e2a25517d0b77fdbe9",
+  "prior_config_sha256": "ddda20c52e33f5e746c8f729e8e44137db06ed0d728fe141b1e00775f3e9f526",
+  "experiments": {
+    "SMA-59": {
+      "checkpoints": 5,
+      "model_files": 50,
+      "model_bytes": 15591678331,
+      "payload_files": 55,
+      "payload_bytes": 15591691293,
+      "revisions": [
+        {
+          "checkpoint": "SMA-59-n-selfdistill-own-checkpoint-1000",
+          "revision": "a473c1226c802e976b8a7a1f8908a9d27c22a1bc"
+        },
+        {
+          "checkpoint": "SMA-59-n-selfdistill-own-checkpoint-10000",
+          "revision": "501b965233d4807a7f09e59b62bf6d31fd46a3ab"
+        },
+        {
+          "checkpoint": "SMA-59-n-selfdistill-own-checkpoint-22667",
+          "revision": "d0149b5c044a8d825e402e4ef63423906b813c8e"
+        },
+        {
+          "checkpoint": "SMA-59-n-selfdistill-own-checkpoint-2500",
+          "revision": "fce4c2abc5ba2c181e3302d817f6cfa32d205f8e"
+        },
+        {
+          "checkpoint": "SMA-59-n-selfdistill-own-checkpoint-5000",
+          "revision": "fdf70c376ee8e16ed16c3496b5c219211e996865"
+        }
+      ]
+    },
+    "SMA-60": {
+      "checkpoints": 30,
+      "model_files": 300,
+      "model_bytes": 100299812608,
+      "payload_files": 330,
+      "payload_bytes": 100299888820,
+      "revisions": [
+        {
+          "checkpoint": "SMA-60-n-reader-checkpoint-1000",
+          "revision": "59080febffc4ba3a7548b3cfac98f23893722fe9"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-checkpoint-10000",
+          "revision": "f023ad1e66f00aa8ac86988e45d090d7dde9436d"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-checkpoint-22667",
+          "revision": "1e50d9a6f08598b9443546b1343a2ea323d94eb5"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-checkpoint-2500",
+          "revision": "d6d25f6853b70c5aa38fc3b5f538b02bdb145c56"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-checkpoint-5000",
+          "revision": "a67e08faf44fc649a3068cb17fa05003cff93645"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-avr-checkpoint-1000",
+          "revision": "cf5d5bf4adfa03afc703260b36949b3bb87be852"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-avr-checkpoint-10000",
+          "revision": "8a353a474758280f3e391d197b979848f20263f4"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-avr-checkpoint-22667",
+          "revision": "c000f06cd122a1574a8ba94b65871966985f8a4d"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-avr-checkpoint-2500",
+          "revision": "8bfd6b53beb9c794493d3c71b3658e84d382f50d"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-avr-checkpoint-5000",
+          "revision": "fb72354131d9a72cb59f39306d89a62611ff29b3"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-gains-checkpoint-1000",
+          "revision": "b9e04e507d8100b28c308ad3a5c1ffde5323e32a"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-gains-checkpoint-10000",
+          "revision": "3abe65f3cf6dc5ef9bf5d6761745212fdab58116"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-gains-checkpoint-22667",
+          "revision": "e51b515d888f677f1db31cfbec67923ce12c23cf"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-gains-checkpoint-2500",
+          "revision": "406c391c0c218c558872c740c93fb1da43841e62"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-gains-checkpoint-5000",
+          "revision": "6f87c8013e93fae7ce6483427faea2ea239ee2fa"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-kv-copy-checkpoint-1000",
+          "revision": "13f7979d71486f971ea2877b2a2c55454c9ef8e1"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-kv-copy-checkpoint-10000",
+          "revision": "3de6a5cfd28b6c4c217e3456765c469c403c41c6"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-kv-copy-checkpoint-22667",
+          "revision": "a5c8e733d3bcc7f1bc7524549737409e15c8ce47"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-kv-copy-checkpoint-2500",
+          "revision": "f6f23f0845f45b9a577e5abdc9447bb81ede5ae4"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-kv-copy-checkpoint-5000",
+          "revision": "da2cf01a7b16039ac959402b0afc97fe7cc768e4"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-sep-checkpoint-1000",
+          "revision": "3fb7e5fc87502369a02253fbc60e660cebdf0438"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-sep-checkpoint-10000",
+          "revision": "363feb2f9731c65033367f468dbeaf06a53eed81"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-sep-checkpoint-22667",
+          "revision": "aa844843aa166ac4935522f2e2a249dbb7bf0f45"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-sep-checkpoint-2500",
+          "revision": "007c35490ea142b0cf4168b96674db4ce576283b"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-sep-checkpoint-5000",
+          "revision": "d61f5b4b18bff78b67a3761a56b869cb0dc438a5"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-text-kv-checkpoint-1000",
+          "revision": "ad4546c8b6b42bd2a86454eccbd870d5cb2b3985"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-text-kv-checkpoint-10000",
+          "revision": "382be803f4775a3bfa91060fceabaa410233f997"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-text-kv-checkpoint-22667",
+          "revision": "63c9f8494d132961e6c0703e2917724bb69e0d0d"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-text-kv-checkpoint-2500",
+          "revision": "d807c34dabff5929f5b1be7ad9ba8aebbc15f31d"
+        },
+        {
+          "checkpoint": "SMA-60-n-reader-text-kv-checkpoint-5000",
+          "revision": "13f41ee9c2d833cd3b5754773a025cfe24bb2448"
+        }
+      ]
+    },
+    "SMA-61": {
+      "checkpoints": 10,
+      "model_files": 90,
+      "model_bytes": 38368416101,
+      "payload_files": 100,
+      "payload_bytes": 38368439525,
+      "revisions": [
+        {
+          "checkpoint": "SMA-61-x-route-anneal-checkpoint-1000",
+          "revision": "ef3945563e2cbc1e1d22aadffea0936c8c7799fe"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-anneal-checkpoint-10000",
+          "revision": "7208fe4246d4d2b52ebd92942c85dc237c0c0c6c"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-anneal-checkpoint-22667",
+          "revision": "0ac75507a9a0e7f7bd65eb326ab54f0ce4ea15a8"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-anneal-checkpoint-2500",
+          "revision": "a7f7456ecf12354fb7bb2247e7dcc6c2dbcb04ac"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-anneal-checkpoint-5000",
+          "revision": "4fdb9178a56887e586cf4605ec80c373d71fb10e"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-priced-checkpoint-1000",
+          "revision": "40e1d2221a7b5a4e928a1019b371b6e5560a60a1"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-priced-checkpoint-10000",
+          "revision": "4de0ef6a42541a089872e1fe0020431ab013abd9"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-priced-checkpoint-22667",
+          "revision": "07d31a8eddfe9e70410f6f9c84dcfd4e18a1e4a7"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-priced-checkpoint-2500",
+          "revision": "95c76590a420b9a14618105e4469d3a383050b46"
+        },
+        {
+          "checkpoint": "SMA-61-x-route-priced-checkpoint-5000",
+          "revision": "9372400ab001d5b1a0060465b9e58e9e1b7c61bf"
+        }
+      ]
+    },
+    "SMA-62": {
+      "checkpoints": 20,
+      "model_files": 180,
+      "model_bytes": 76754393983,
+      "payload_files": 200,
+      "payload_bytes": 76754442141,
+      "revisions": [
+        {
+          "checkpoint": "SMA-62-x-route-priced-l009-checkpoint-1000",
+          "revision": "a8c428a39474b26d54cdb65aa3513442c24ac027"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l009-checkpoint-10000",
+          "revision": "0c6affa884ead300a4df9805526bbb5d923d36ad"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l009-checkpoint-22667",
+          "revision": "94cfd0e31b94937770f56db7401f2e1484f62e3f"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l009-checkpoint-2500",
+          "revision": "48fff89de20f42ade629cff330102feafe670e13"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l009-checkpoint-5000",
+          "revision": "0b0810844be76da249051d944c857381ff1182a0"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-checkpoint-1000",
+          "revision": "a414904a7c56878c151cf58c656e59af03a6bd34"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-checkpoint-10000",
+          "revision": "053d5779241672d9e2cafe5c932fd9936ff1516a"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-checkpoint-22667",
+          "revision": "961a587514bde6b0bba98127ecc245ef50f5072c"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-checkpoint-2500",
+          "revision": "91a847a9e0ce09f27f214ba3fb5a10b2712db55c"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-checkpoint-5000",
+          "revision": "7d3227fbbb104425c27fa777ebbe0d6626fa5c1e"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-held-checkpoint-1000",
+          "revision": "cfdc53e9d60ac8dd3d899ac8e924f8486de062dd"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-held-checkpoint-10000",
+          "revision": "f26d2ae1d8b57d84edd0eba82dc0802c66260003"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-held-checkpoint-22667",
+          "revision": "6f2590c14540557e9c977bb3eaa9d9978c483733"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-held-checkpoint-2500",
+          "revision": "74e473b62daec17dbf561101cbddb347f2226a96"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l015-held-checkpoint-5000",
+          "revision": "8b7493e23ad722f676232726f37c4b4f99686725"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l024-checkpoint-1000",
+          "revision": "80e1f5c3e0c273e0bc574298ac4dc639259a51b2"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l024-checkpoint-10000",
+          "revision": "67d6189334d1e90355688d88d82b0c6f0f82bf59"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l024-checkpoint-22667",
+          "revision": "7e87b464eadaafa5a3c243c2e1e7afc1ce1594b6"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l024-checkpoint-2500",
+          "revision": "66997d15dde09793eaed7bba8f1d76b1e133df9f"
+        },
+        {
+          "checkpoint": "SMA-62-x-route-priced-l024-checkpoint-5000",
+          "revision": "4bf258469f93f451898b9aef9c36682800960bcd"
+        }
+      ]
+    }
+  },
+  "remaining_resume_files": 715,
+  "remaining_raw_resume_bytes": 417236919014
+}

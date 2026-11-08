@@ -1,0 +1,52 @@
+{
+  "completion.json": {
+    "bytes": 328381,
+    "sha256": "a3f34c96990b9afd6f80d6ee5e64c75447331335bb02f8e112549cd4e3c2788d",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-a06/20261108T192317Z/completion.json"
+  },
+  "start.json": {
+    "bytes": 185,
+    "sha256": "dee92dfb9af6930cf560bf4e70ec9b4c3e5e0970b9da5a13f25d6e97c60d7a7a",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-a06/20261108T192317Z/start.json"
+  },
+  "worker-disk.json": {
+    "bytes": 176,
+    "sha256": "890d6d186bf5adadaeb3ef5870bfbd8aa80243d469ccd114666a26a1d4d6e84a",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-a06/20261108T192317Z/worker-disk.json"
+  },
+  "nas-staging-complete.json": {
+    "bytes": 5772,
+    "sha256": "3cfd431661ab4d89eb6da4577775bd83bfdc4f2e0b1b4b40679f22183fc13191",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-a06/20261108T192317Z/nas-staging-complete.json"
+  },
+  "targets-private.json": {
+    "bytes": 319,
+    "sha256": "04191bdb401eea62cfc2e67e35043abda673da57e34f3fd635e3010d26351aac",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-a06/20261108T192317Z/targets-private.json"
+  },
+  "progress.json": {
+    "bytes": 327595,
+    "sha256": "5671b7a1d0821f9f760741d61f3df979603507ccc9ff776b1825222e80d6a3f5",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-a06/20261108T192317Z/progress.json"
+  },
+  "audit.json": {
+    "bytes": 11826,
+    "sha256": "39b5dae8c6707ef8de0f37ae7950ab3e9341c4cd1797a5f54715abf0dc793e14",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/models-completion-audit.json"
+  },
+  "audit_models_completion.py": {
+    "bytes": 4497,
+    "sha256": "5b2ca7ce80cfd2106e9e72d707328366c89a9f6b4504010619184e01d6ea2705",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/audit_models_completion.py"
+  },
+  "FULL_PLAN.json": {
+    "bytes": 410808,
+    "sha256": "32ce7520e6ec2646485f7b79bb14e3a717f6114c2570fe34e8eb6103402a9f5c",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-a02/PLAN.json"
+  },
+  "independent-final-revision-audit.json": {
+    "bytes": 328177,
+    "sha256": "93bf02051e327059a7aebbf11d9e11ee4a6fc29c36049a1ed2ed26484b224c01",
+    "source": "/Users/bytedance/Documents/Codex/2026-11-08/new-chat/outputs/small-vlm-sma59-sma60-sma61-sma62-hf-verified-2026-11-08.json"
+  }
+}

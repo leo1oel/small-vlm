@@ -1,0 +1,14 @@
+[
+  {
+    "repo": "funnyhappy2/small-vlm-checkpoints",
+    "kind": "model",
+    "private": true,
+    "revision": "48fff89de20f42ade629cff330102feafe670e13"
+  },
+  {
+    "repo": "funnyhappy2/small-vlm-results",
+    "kind": "dataset",
+    "private": true,
+    "revision": "4897d7c99e3ac05f10ece1335a46376e48edfda4"
+  }
+]

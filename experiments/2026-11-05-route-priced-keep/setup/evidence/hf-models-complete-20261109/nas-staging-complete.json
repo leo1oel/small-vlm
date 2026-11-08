@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T17:52:51.293269+00:00",
+  "worker": "n124-173-213",
+  "plan_sha256": "74319200e97b740d742ecb98ed37222950c13c9416d24e561bfd46298cf224ad",
+  "batches": [
+    {
+      "batch": "SMA-62-x-route-priced-l009-checkpoint-5000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/4f0419b81814c836b125cac1ee4e356d357d4ab04649815a583bde413a65a6a2",
+      "files": 10,
+      "bytes": 3831361149,
+      "complete_sha256": "c58648e81e4027069380e90307bb693466f6ee0a97fa2076b25a90a6d99ae479"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-checkpoint-1000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/3d444d3233ec97fe71902112d0a961dad91d575c4f3295871332d3d2811b2229",
+      "files": 10,
+      "bytes": 3823718799,
+      "complete_sha256": "52306f7ce27c51f11daa4b0166d4a9a82e78bc245f851e423ad26a76883c7cbd"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-checkpoint-10000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/fe3562016da167bfb05eb4eea87e1fe8adab32dfa277cbd5376a6d5d5f6032a5",
+      "files": 10,
+      "bytes": 3841396100,
+      "complete_sha256": "3076b3dac0762806613953f9e3569e3953a8de4ec284c3c0e08f8595d0451a46"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-checkpoint-22667",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/8d61c280b94266962e74c554d3d33b9e2ee363e03146095242298c0225207cda",
+      "files": 10,
+      "bytes": 3866392428,
+      "complete_sha256": "6b0cff7307706930f742a1dbc2bd6fc07669b878dd4d8ed2d66fdbbd9d077c09"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-checkpoint-2500",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/5115d48873a40f7147ad78db4a53cc49a81a7b9d52db69cbdf98983d0197b515",
+      "files": 10,
+      "bytes": 3826625687,
+      "complete_sha256": "241589023c6e78dbb95c330489f72fefcdf0f966d27b827313d42cf559a1a286"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-checkpoint-5000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/da98aff79115b7225e009c446061e648f0ea97d4e121b338b6f0de0323c61c53",
+      "files": 10,
+      "bytes": 3831543013,
+      "complete_sha256": "f2dca434455b469504b30c53f1739f0baf79d7eae90504a49d62a135fb914f14"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-held-checkpoint-1000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/4e73b70a90a4dc98e88483ff01473ef65e4e83e4499ea38be209dc8fea4a660a",
+      "files": 10,
+      "bytes": 3823719351,
+      "complete_sha256": "516e7dbbcabe2e382da303bee9ab64dfb1b4a0ce6ecc93d408d8da10873b991b"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-held-checkpoint-10000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/116d57e831474004bab502a6bb3de9880c90af93d9001ecc5c410412f1b23ea7",
+      "files": 10,
+      "bytes": 3840631119,
+      "complete_sha256": "a35e64f4c07c89510dded4233806a775274c255d75aae3396c34684449828f5e"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-held-checkpoint-22667",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/14e53b1864c11a638ad0884ac594e1d2abc72a9741a2f501bb0d7f91dbeacae5",
+      "files": 10,
+      "bytes": 3864524843,
+      "complete_sha256": "2f581f8bf729f2647e4387e3bc1b3073e62532a66197568bb23959a909c98575"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-held-checkpoint-2500",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/61924088ddd957bf763374fc71593827c553c5afc83d30e7c76613da9efb199c",
+      "files": 10,
+      "bytes": 3826503060,
+      "complete_sha256": "b11eb3ba80ad2516690928c50cbcedb653676af871122b2f1a85b23a95522d8f"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l015-held-checkpoint-5000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/043f73ebc24f3bde1a990b1b52b723c123fbe6b1bf7a55349d9c040e449353ea",
+      "files": 10,
+      "bytes": 3831209868,
+      "complete_sha256": "fc6fdc9de0c2451edf0f02241b20d7d3ec584cff6299d2ec970c0d659da54123"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l024-checkpoint-1000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/4981b353605f37284490793686c38add6bae1f359421550246c36889ac283e99",
+      "files": 10,
+      "bytes": 3823731784,
+      "complete_sha256": "af90163c632e69938ce8399a257444b9eadd2beed47914707308cb55e131443a"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l024-checkpoint-10000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/1e5f31cf1c379a13eea5d535de2db2df1a47c0f14c7a1fbd44900f0af99eea16",
+      "files": 10,
+      "bytes": 3841458433,
+      "complete_sha256": "9503f0cd9c1590788f853855721286e2129b286bded2cbdbe8b95366eaaabd9c"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l024-checkpoint-22667",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/d3413cb3d56a0613bb38c3414322619a928251c4aaa72309a190ec3154c4d2b8",
+      "files": 10,
+      "bytes": 3866490663,
+      "complete_sha256": "d367f695407ceb0606f3c52d12be326e29c538f6ee5f925706be73d27bc0831c"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l024-checkpoint-2500",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/41d98c5f77a34ead5347a9d31b5d4ef8683bef3481b0e05c7d6d57f19c69ecb0",
+      "files": 10,
+      "bytes": 3826667398,
+      "complete_sha256": "02d67e2487effd9adf4548197c61be8e401688f4e89ed59f59247ebe6a861a38"
+    },
+    {
+      "batch": "SMA-62-x-route-priced-l024-checkpoint-5000",
+      "path": "/tmp/small-vlm-hf-delivery-a06/cache/468e883b45150534f90f1ca3809a7f5ec579d825758c824ba36a6fb788066315",
+      "files": 10,
+      "bytes": 3831592872,
+      "complete_sha256": "3825d81c94e0c0c6db06220c2e1533657fa2006990b720de507c70cca5c926ef"
+    }
+  ],
+  "files": 160,
+  "bytes": 61397566567,
+  "full_sha256_verified": true,
+  "strict_identity_reuse": true,
+  "nas_source_payload_reads_finished": true,
+  "subsequent_source_access": "stat only",
+  "free_bytes": 2490650624000,
+  "nas_streams": 4
+}

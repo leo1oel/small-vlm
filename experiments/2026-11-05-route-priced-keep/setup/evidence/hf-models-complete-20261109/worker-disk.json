@@ -1,0 +1,7 @@
+{
+  "path": "/tmp/small-vlm-hf-delivery-a06",
+  "filesystem": "overlay",
+  "total_bytes": 3779301580800,
+  "free_bytes": 2552614989824,
+  "required_free_bytes": 161397566567
+}
