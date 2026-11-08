@@ -1,0 +1,24 @@
+{
+  "status": "submitted",
+  "arm": "n-twopass",
+  "kind": "smoke-judge",
+  "receipt": {
+    "at": "2026-11-08T12:35:52.904808+00:00",
+    "job_id": "88f619aa0c153ef5",
+    "cli_exit_code": 0,
+    "config_sha256": "64431c89ac36e08eaa4775288d4fd42225a8f5d0f14aa53b0e6a155c05a4935b",
+    "manifest_sha256": "6ae1d822af8ea20f78da27f28d274538fbb80a55d026818e00f122435ea94973",
+    "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "kind": "smoke-judge",
+    "arm": "n-twopass",
+    "gpus": 0,
+    "cpus": 4
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304354657"
+  },
+  "completion": null,
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/jobs/judge-n-twopass-a04"
+}

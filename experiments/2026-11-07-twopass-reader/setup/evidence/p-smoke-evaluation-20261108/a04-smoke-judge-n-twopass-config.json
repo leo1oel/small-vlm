@@ -1,0 +1,16 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "n-twopass",
+  "files": [
+    {
+      "name": "configs/judge-n-twopass-a04.json",
+      "sha256": "64431c89ac36e08eaa4775288d4fd42225a8f5d0f14aa53b0e6a155c05a4935b",
+      "bytes": 6577
+    },
+    {
+      "name": "manifests/judge-n-twopass-a04.yaml",
+      "sha256": "6ae1d822af8ea20f78da27f28d274538fbb80a55d026818e00f122435ea94973",
+      "bytes": 2086
+    }
+  ]
+}

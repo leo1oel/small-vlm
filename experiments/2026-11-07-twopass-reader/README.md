@@ -23,8 +23,8 @@ output_root: $VLM_RUNS_ROOT/2026-11-07-twopass-reader
 gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one seed per arm), plus smoke (about 1.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "45479766c99c2644", "arm": "n-twopass", "kind": "smoke-eval-recovery", "state": "SUBMITTED", "attempt": "merlin-a04"}
-  - {"id": "b5a44767e61f1d3e", "arm": "n-twopass-sep", "kind": "smoke-eval-recovery", "state": "SUBMITTED", "attempt": "merlin-a04"}
+  - {"id": "b5a44767e61f1d3e", "arm": "n-twopass-sep", "kind": "smoke-eval-recovery", "state": "RUNNING", "attempt": "merlin-a04"}
+  - {"id": "88f619aa0c153ef5", "arm": "n-twopass", "kind": "smoke-judge", "state": "SUBMITTED", "attempt": "merlin-a04"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -35,7 +35,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm evaluations, formal training and final paired conclusions remain pending."
   needs_decision: "Firstmate release of formal training after the original smoke scoring failures, once the prescribed remaining evaluation and judge gates pass. Diagnosis and evaluation-only recovery continue under owner authorization."
-  progress: "Both a03 smoke evaluations failed while loading the image processor. The runner manifest omitted an original checkpoint sidecar; a04 restores the verified original file and was submitted once per arm for missing evaluations only. Comparator work remains accepted; formal runs remain 0/2."
+  progress: "P passed the missing 20-item two-pass score/caption evaluation; its prescribed one-pass CPU smoke judge was submitted once. P+R evaluation has started. Both full smoke gates and firstmate release remain required; formal runs stay 0/2."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -505,3 +505,13 @@ A fresh a04 package adds only this original file to each manifest. It verifies t
 | `n-twopass-sep` | `b5a44767e61f1d3e`           | 2026-11-08T09:31:29.013519+00:00 |
 
 [One-shot submissions](setup/evidence/processor-sidecar-recovery-20261108/smoke-eval-a04-submissions.json), [deployment/preflight](setup/evidence/processor-sidecar-recovery-20261108/smoke-eval-a04-deployment.json), and [frozen package](setup/merlin-a04-smoke-eval/README.md). Each job uses one H100 only for the still-missing two-pass scores and 20 greedy captions at the original MATH path, LIMIT=20, seed, input set and tolerances. The prescribed CPU smoke judge follows a passed evaluation. The approved source remains `16c9545e2cf2d8aaddb06c108df1efe47bf97608`; PR103's later metric change is not adopted. Formal training remains **0/2**, pending all remaining smoke/judge gates and firstmate's answer under the original smoke-failure rule.
+
+### 2026-11-08 12:36 UTC: P smoke evaluation passed; prescribed CPU judge submitted
+
+The retained P checkpoint-4 passed the missing two-pass scoring and greedy-caption job `45479766c99c2644` at 12:27:30 UTC, with both children exiting zero. The exact original processor sidecars and embedded parameters match. COCO/ReCap each contain 20 unique items, POPE 360 rows from 20 images, SugarCrepe its prescribed 14 rows across seven subsets, and ImageNet-100 20 rows. All 20 captions use the approved two-pass path and greedy `max_new_tokens=2048`. These are smoke functionality checks, not trained-model quality results.
+
+All twelve public output files were collected with byte/SHA verification and the approved CPU validator was rerun locally. Its caption/content-token aggregation checks, path/backend checks and item counts pass; COCO smoke caption NLL is 15.085560958960961. [Outputs and independent validation](setup/evidence/p-smoke-evaluation-20261108/evaluation/collection.json) and [worker completion](setup/evidence/p-smoke-evaluation-20261108/completion.json).
+
+The prescribed CPU smoke judge was submitted once at 12:35:52 UTC: `88f619aa0c153ef5`, trial `304354657`, zero GPUs/four CPUs, `LIMIT=20`, `PASSES=1`. The new config binds the successful evaluation, original four-step training proof, original processor proof and all output SHAs. [Native submission](setup/evidence/p-smoke-evaluation-20261108/judge-submission.json). This judge is not a formal training run. P+R's original a04 evaluation has started; neither GPU evaluation is replayed. P's terminal GPU job is removed from native polling, with no allocation-release claim.
+
+Scientific commit `16c9545e2cf2d8aaddb06c108df1efe47bf97608`, arms, seed, settings and tolerances are unchanged. The earlier smoke-failure rule still requires firstmate's answer and both complete smoke/judge gates before formal training. No formal job was submitted.

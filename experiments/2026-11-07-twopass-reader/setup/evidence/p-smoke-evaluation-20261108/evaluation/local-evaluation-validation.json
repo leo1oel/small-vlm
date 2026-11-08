@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "checkpoint": "/tmp/small-vlm-checkpoints/3441c18306d35436788d61d8b0cd4935b7b8699a27e93e24b747675c6dc8b5e1",
+  "source_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a02/n-twopass/0.6b/s42/cosine-smoke/checkpoint-4",
+  "output_dir": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection",
+  "samples": 20,
+  "self_distill_path": "two_pass",
+  "caption_count": 20,
+  "max_new_tokens": 2048,
+  "likelihood_items": {
+    "pope": 360,
+    "sugarcrepe": 14,
+    "imagenet100_zeroshot": 20
+  },
+  "coco_nll": 15.085560958960961,
+  "files": [
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/coco1000.json",
+      "sha256": "3e99f48b1403ebf4077ba9554f36100658b5bd3e06a8fb49c2e339db958aafb2"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/recap256.jsonl",
+      "sha256": "1fd4e09d865c424948f0034003108bfd79963cd7639aaeea9dfc7d7355862164"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/recap256.header.json",
+      "sha256": "d150498601e37dc389621a0430355ad671e2b5f1ebf608d5f9f47c0e4b4dceda"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/likelihood/pope.json",
+      "sha256": "b6294ebcbfdc12de53b9500b27a53bbfeae8edeb7bf5425e1ece4e2dcb429b18"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/likelihood/pope.jsonl",
+      "sha256": "94a858e18aecca0902480e366de97016299e0efc7fa91f9c94b2ab32dba493f6"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/likelihood/sugarcrepe.json",
+      "sha256": "74755fa70cb592ae5116ee5c228b34f95a4b3049daca1a9f5b677a31a25b1525"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/likelihood/sugarcrepe.jsonl",
+      "sha256": "4616ae9aca694dc4055c4c323b951662d964fea64cc048689d9092a2ae041d22"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/likelihood/imagenet100_zeroshot.json",
+      "sha256": "88597cc6782072e0d0a71632acf4539ea2ca3904e58513281dcf48e9bd267ea9"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/likelihood/imagenet100_zeroshot.jsonl",
+      "sha256": "430288dd17da3c14cd6fc53c8d6c76a33f14519c81355577f3c71477a91f0fee"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/capeval-captions.json",
+      "sha256": "8ed78bcfc4bd61747d3881ca58fd4c342c8d053d04dd19e9dfb0ee7556d2fae4"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/capeval-captions.metadata.json",
+      "sha256": "aac2535ef58cb79cc29a92fcaa58e7e05854dbdcc690c32027fd34387fb60267"
+    },
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/a04-smoke-p-evaluation-collection/capeval-caption-stats.json",
+      "sha256": "ef2e8b09a48b8d1ab82ca0076de3a720cd065a779bff0a6b2f7974c450a11eb2"
+    }
+  ],
+  "judge_required": true,
+  "formal_allowed": false
+}

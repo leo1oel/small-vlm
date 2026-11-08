@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T12:37:31.655940+00:00",
+  "files": [
+    {
+      "relative": "coco1000.json",
+      "bytes": 16987,
+      "sha256": "3e99f48b1403ebf4077ba9554f36100658b5bd3e06a8fb49c2e339db958aafb2"
+    },
+    {
+      "relative": "recap256.jsonl",
+      "bytes": 6216,
+      "sha256": "1fd4e09d865c424948f0034003108bfd79963cd7639aaeea9dfc7d7355862164"
+    },
+    {
+      "relative": "recap256.header.json",
+      "bytes": 452,
+      "sha256": "d150498601e37dc389621a0430355ad671e2b5f1ebf608d5f9f47c0e4b4dceda"
+    },
+    {
+      "relative": "likelihood/pope.json",
+      "bytes": 3551,
+      "sha256": "b6294ebcbfdc12de53b9500b27a53bbfeae8edeb7bf5425e1ece4e2dcb429b18"
+    },
+    {
+      "relative": "likelihood/pope.jsonl",
+      "bytes": 125677,
+      "sha256": "94a858e18aecca0902480e366de97016299e0efc7fa91f9c94b2ab32dba493f6"
+    },
+    {
+      "relative": "likelihood/sugarcrepe.json",
+      "bytes": 4408,
+      "sha256": "74755fa70cb592ae5116ee5c228b34f95a4b3049daca1a9f5b677a31a25b1525"
+    },
+    {
+      "relative": "likelihood/sugarcrepe.jsonl",
+      "bytes": 6402,
+      "sha256": "4616ae9aca694dc4055c4c323b951662d964fea64cc048689d9092a2ae041d22"
+    },
+    {
+      "relative": "likelihood/imagenet100_zeroshot.json",
+      "bytes": 1285,
+      "sha256": "88597cc6782072e0d0a71632acf4539ea2ca3904e58513281dcf48e9bd267ea9"
+    },
+    {
+      "relative": "likelihood/imagenet100_zeroshot.jsonl",
+      "bytes": 4194,
+      "sha256": "430288dd17da3c14cd6fc53c8d6c76a33f14519c81355577f3c71477a91f0fee"
+    },
+    {
+      "relative": "capeval-captions.json",
+      "bytes": 119140,
+      "sha256": "8ed78bcfc4bd61747d3881ca58fd4c342c8d053d04dd19e9dfb0ee7556d2fae4"
+    },
+    {
+      "relative": "capeval-captions.metadata.json",
+      "bytes": 1319,
+      "sha256": "aac2535ef58cb79cc29a92fcaa58e7e05854dbdcc690c32027fd34387fb60267"
+    },
+    {
+      "relative": "capeval-caption-stats.json",
+      "bytes": 242,
+      "sha256": "ef2e8b09a48b8d1ab82ca0076de3a720cd065a779bff0a6b2f7974c450a11eb2"
+    }
+  ],
+  "cpu_recalculation_passed": true,
+  "source_worker_validation_sha256": "ee3271888fb9ae694d13213282b2825b36d5f6580cac25db76f5c8a3a1d16f28"
+}
