@@ -1,0 +1,46 @@
+{
+  "status": "deployed-validated-not-submitted",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/resume-a02",
+  "files": [
+    {
+      "name": "PLAN.json",
+      "bytes": 354606,
+      "sha256": "b57c2c92c745787e8933de8335ba1c84fbbbdec8176fec383660737878df6f36"
+    },
+    {
+      "name": "README.md",
+      "bytes": 1127,
+      "sha256": "3b4de6553c9af1663316e4de81e43de23334508d6997f8a14d455327054abf73"
+    },
+    {
+      "name": "configs/package-resume-a02.json",
+      "bytes": 879,
+      "sha256": "24af16e950f493cbc4998328888358d67a4a74e7db031a2ac5dd1273ac256378"
+    },
+    {
+      "name": "manifests/package-resume-a02.yaml",
+      "bytes": 2149,
+      "sha256": "3dcacd45e4b62e9ce9c27e07c66beb6c272e51072213806b83fbb1cd64847e56"
+    },
+    {
+      "name": "resume_worker.py",
+      "bytes": 11122,
+      "sha256": "5bd1e64384622e8adc5211751a6e4e56502bf560b38afa4ac2f6796bc2e5f307"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 3310,
+      "sha256": "0a7dddf57c7463607743af0840773f757fe6e5c59788468d91159ec1aefbf59f"
+    },
+    {
+      "name": "test_resume_worker.py",
+      "bytes": 5466,
+      "sha256": "752ce09e5e2775736e9f190ab1a869a418a6e4c0b8fac80dd9484148723464df"
+    },
+    {
+      "name": "test_submit.py",
+      "bytes": 3466,
+      "sha256": "54585fcf6e067f96786e537071a4b09fdcdff4e20c49f5a4936fdaba8f841af5"
+    }
+  ]
+}

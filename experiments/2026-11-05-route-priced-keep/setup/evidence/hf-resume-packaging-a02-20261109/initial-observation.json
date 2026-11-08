@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-08T22:00:49.907822+00:00",
+  "job_id": "f8a233b720e4afa9",
+  "files": {
+    "submission.json": {
+      "bytes": 396,
+      "sha256": "1e1df819addcf7ac785e91d014698d33db0d63d66028e981c635ae68e1dcda0d"
+    }
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304362685"
+  },
+  "completion": null,
+  "progress": {},
+  "phase": [],
+  "worker": null
+}

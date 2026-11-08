@@ -1,0 +1,16 @@
+{
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/resume-a02/jobs/package-resume-a02",
+  "hf_writes": false,
+  "kind": "resume-lossless-packaging",
+  "local": "/tmp/small-vlm-resume-a02",
+  "nas_read_streams": 4,
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/artifact-returns/hf-resume-20261108/a02",
+  "package": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/resume-a02",
+  "source_bytes": 417236919014,
+  "sources": {
+    "PLAN.json": "b57c2c92c745787e8933de8335ba1c84fbbbdec8176fec383660737878df6f36",
+    "README.md": "3b4de6553c9af1663316e4de81e43de23334508d6997f8a14d455327054abf73",
+    "resume_worker.py": "5bd1e64384622e8adc5211751a6e4e56502bf560b38afa4ac2f6796bc2e5f307",
+    "submit.py": "0a7dddf57c7463607743af0840773f757fe6e5c59788468d91159ec1aefbf59f"
+  }
+}

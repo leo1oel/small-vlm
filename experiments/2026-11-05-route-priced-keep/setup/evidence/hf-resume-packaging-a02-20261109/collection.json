@@ -1,0 +1,72 @@
+{
+  "submission.json": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/submission-resume-a02.json",
+    "bytes": 396,
+    "sha256": "1e1df819addcf7ac785e91d014698d33db0d63d66028e981c635ae68e1dcda0d"
+  },
+  "preparation.json": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/preparation-resume-a02.json",
+    "bytes": 922,
+    "sha256": "3780d13bf5b3496fd786a8fd033f7bd2b2e45c54f75c5e1804e30728a11f670f"
+  },
+  "deployment.json": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/deployment-resume-a02.json",
+    "bytes": 1398,
+    "sha256": "56e0550b8e965ae4cff96518b42755a3b631b48ea105059952b3f0772b8a31f2"
+  },
+  "model-prerequisite-audit.json": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/models-completion-audit.json",
+    "bytes": 11826,
+    "sha256": "39b5dae8c6707ef8de0f37ae7950ab3e9341c4cd1797a5f54715abf0dc793e14"
+  },
+  "nas-budget-release.json": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/nas-budget-resume-latest.json",
+    "bytes": 9313,
+    "sha256": "26cca0af6d850922dea3fa0f3e1dc51ddd5cab7468db3f6319c58f35361b12b7"
+  },
+  "initial-observation.json": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/observations-resume-a02/20261108T220047Z/summary.json",
+    "bytes": 412,
+    "sha256": "9647b504cf241a5f62332f4759d884b3671a11e9d4ab871b26f0392dadc55827"
+  },
+  "package/PLAN.json": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-resume-a02/PLAN.json",
+    "bytes": 354606,
+    "sha256": "b57c2c92c745787e8933de8335ba1c84fbbbdec8176fec383660737878df6f36"
+  },
+  "package/README.md": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-resume-a02/README.md",
+    "bytes": 1127,
+    "sha256": "3b4de6553c9af1663316e4de81e43de23334508d6997f8a14d455327054abf73"
+  },
+  "package/configs/package-resume-a02.json": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-resume-a02/configs/package-resume-a02.json",
+    "bytes": 879,
+    "sha256": "24af16e950f493cbc4998328888358d67a4a74e7db031a2ac5dd1273ac256378"
+  },
+  "package/manifests/package-resume-a02.yaml": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-resume-a02/manifests/package-resume-a02.yaml",
+    "bytes": 2149,
+    "sha256": "3dcacd45e4b62e9ce9c27e07c66beb6c272e51072213806b83fbb1cd64847e56"
+  },
+  "package/resume_worker.py": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-resume-a02/resume_worker.py",
+    "bytes": 11122,
+    "sha256": "5bd1e64384622e8adc5211751a6e4e56502bf560b38afa4ac2f6796bc2e5f307"
+  },
+  "package/submit.py": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-resume-a02/submit.py",
+    "bytes": 3310,
+    "sha256": "0a7dddf57c7463607743af0840773f757fe6e5c59788468d91159ec1aefbf59f"
+  },
+  "package/test_resume_worker.py": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-resume-a02/test_resume_worker.py",
+    "bytes": 5466,
+    "sha256": "752ce09e5e2775736e9f190ab1a869a418a6e4c0b8fac80dd9484148723464df"
+  },
+  "package/test_submit.py": {
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/package-resume-a02/test_submit.py",
+    "bytes": 3466,
+    "sha256": "54585fcf6e067f96786e537071a4b09fdcdff4e20c49f5a4936fdaba8f841af5"
+  }
+}

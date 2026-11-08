@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-08T22:00:09.071648+00:00",
+  "job_id": "f8a233b720e4afa9",
+  "cli_exit_code": 0,
+  "config_sha256": "24af16e950f493cbc4998328888358d67a4a74e7db031a2ac5dd1273ac256378",
+  "manifest_sha256": "3dcacd45e4b62e9ce9c27e07c66beb6c272e51072213806b83fbb1cd64847e56",
+  "kind": "resume-lossless-packaging",
+  "gpus": 0,
+  "cpus": 8,
+  "source_bytes": 417236919014,
+  "hf_writes": false
+}
