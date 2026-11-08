@@ -1,0 +1,16 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "n-twopass-sep",
+  "files": [
+    {
+      "name": "configs/judge-n-twopass-sep-a04.json",
+      "sha256": "a6a8e312b5a93fa3f206c1fb813396f0d4c57f10ff1f7beabc9814d42a1537a9",
+      "bytes": 6629
+    },
+    {
+      "name": "manifests/judge-n-twopass-sep-a04.yaml",
+      "sha256": "3e6fb60e506837fe01d977a6396e8d59565b85bb6cfafc5562283024d0d0ad73",
+      "bytes": 2092
+    }
+  ]
+}

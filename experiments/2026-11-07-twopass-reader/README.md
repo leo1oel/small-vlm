@@ -23,7 +23,7 @@ output_root: $VLM_RUNS_ROOT/2026-11-07-twopass-reader
 gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one seed per arm), plus smoke (about 1.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "b5a44767e61f1d3e", "arm": "n-twopass-sep", "kind": "smoke-eval-recovery", "state": "RUNNING", "attempt": "merlin-a04"}
+  - {"id": "2f34c567ea3eb30f", "arm": "n-twopass-sep", "kind": "smoke-judge", "state": "QUEUED", "attempt": "merlin-a04"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,7 +34,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm evaluations, formal training and final paired conclusions remain pending."
   needs_decision: "Firstmate release of formal training after the original smoke scoring failures, once the prescribed remaining evaluation and judge gates pass. Diagnosis and evaluation-only recovery continue under owner authorization."
-  progress: "P's complete prescribed smoke is verified: retained four-step training and anchor, all two-pass scores/captions, and one CPU judge pass with zero failed images. P+R evaluation continues. Formal runs stay 0/2 pending P+R's remaining gates and firstmate release."
+  progress: "P's complete smoke is verified. P+R's GPU scores and captions passed; its one prescribed CPU judge pass is submitted. Formal runs stay 0/2 pending that final smoke gate and firstmate release."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -522,3 +522,11 @@ P's CPU smoke judge `88f619aa0c153ef5` completed at 12:41:10 UTC with exit 0: on
 The [complete arm audit](setup/evidence/p-full-smoke-20261108/audit.json) binds the retained four-step training (`08a93c2483279571`), a04 scores/captions (`45479766c99c2644`), and this judge. All four losses/gradients are finite, peak allocated memory is 39.4521 GiB, the teacher parameter and FlexAttention checks pass, and the step-1 loss/CE anchors pass at the original relative tolerance of 1e-4 (loss relative error 3.78916e-5; two-pass CE error 0). It independently rechecks all evaluation counts, paths, decoding, and caption/content-token NLL aggregation. [Full public evidence and byte/SHA collection](setup/evidence/p-full-smoke-20261108/collection.json).
 
 The original failed scoring receipts remain preserved; training was not replayed. P's completed GPU evaluation and CPU judge are removed from native polling. P+R's already-submitted a04 evaluation continues. Formal runs remain **0/2** until the other complete smoke gate and firstmate's answer under the original failure rule; this audit does not release training or change the approved scientific commit.
+
+### 2026-11-08 13:12 UTC: P+R smoke evaluation passed; final CPU judge submitted
+
+P+R's retained checkpoint-4 completed the a04 scoring/caption job `b5a44767e61f1d3e` at 13:06:41 UTC, with both children exiting zero. The original processor sidecar check and the worker's prescribed 20-item two-pass evaluation checks pass. This terminal GPU job is removed from polling, with no allocation-release claim. [Completion and validation](setup/evidence/pr-smoke-evaluation-20261108/completion.json).
+
+The prescribed one-pass, 20-image CPU judge was submitted once at 13:11:39 UTC: `2f34c567ea3eb30f`, trial `304355231`, zero GPUs/four CPUs. The new config binds the completed GPU evaluation, original retained four-step training and all required source identities. [Submission and source-bound config](setup/evidence/pr-smoke-evaluation-20261108/judge-submission.json). Initial native state was queued; no completed judge or formal training is claimed.
+
+P's complete smoke remains accepted. P+R's independent complete-smoke audit follows this judge. Scientific commit `16c9545e2cf2d8aaddb06c108df1efe47bf97608`, seed, settings and tolerances are unchanged; no training was replayed. Formal runs remain **0/2**, pending all smoke gates and firstmate's answer under the original smoke-failure rule.
