@@ -1,0 +1,262 @@
+{
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "formulas": {
+    "C": "100 * (yes + no) / total",
+    "P": "100 * yes / (yes + no)"
+  },
+  "models": {
+    "2026-11-07-twopass-reader-smoke-n-twopass": {
+      "summary": {
+        "C": 0.1017,
+        "P": 100.0,
+        "yes1": 1,
+        "no1": 0,
+        "not_mentioned1": 982,
+        "total1": 983,
+        "n_images": 20
+      },
+      "per_category": {
+        "Design & Knowledge": {
+          "C": 0.1017,
+          "P": 100.0,
+          "yes1": 1,
+          "no1": 0,
+          "not_mentioned1": 982,
+          "total1": 983,
+          "n_images": 20
+        }
+      },
+      "per_tag": {
+        "animal": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "arrangement": {
+          "yes1": 0,
+          "total1": 13
+        },
+        "art_style": {
+          "yes1": 0,
+          "total1": 7
+        },
+        "border_information": {
+          "yes1": 0,
+          "total1": 7
+        },
+        "brand_name": {
+          "yes1": 0,
+          "total1": 6
+        },
+        "building": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "characters": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "characters_name": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "chart": {
+          "yes1": 0,
+          "total1": 19
+        },
+        "color": {
+          "yes1": 0,
+          "total1": 96
+        },
+        "combining_images": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "composition": {
+          "yes1": 0,
+          "total1": 20
+        },
+        "emotions_and_atmosphere": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "event_name": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "hue_temperature": {
+          "yes1": 0,
+          "total1": 4
+        },
+        "human_action_position": {
+          "yes1": 0,
+          "total1": 9
+        },
+        "human_limbs": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "human_role": {
+          "yes1": 0,
+          "total1": 4
+        },
+        "image_noise": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "image_quality": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "interaction": {
+          "yes1": 0,
+          "total1": 15
+        },
+        "lens_information": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "light_effect": {
+          "yes1": 0,
+          "total1": 7
+        },
+        "logos_name": {
+          "yes1": 0,
+          "total1": 6
+        },
+        "material": {
+          "yes1": 0,
+          "total1": 13
+        },
+        "object": {
+          "yes1": 0,
+          "total1": 162
+        },
+        "occlusion": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "orientation": {
+          "yes1": 0,
+          "total1": 16
+        },
+        "photography_style": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "picture_composition": {
+          "yes1": 0,
+          "total1": 14
+        },
+        "plant": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "possible_ways_of_image_create": {
+          "yes1": 0,
+          "total1": 6
+        },
+        "posture": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "product_name": {
+          "yes1": 0,
+          "total1": 19
+        },
+        "quantity": {
+          "yes1": 0,
+          "total1": 28
+        },
+        "relative_size": {
+          "yes1": 0,
+          "total1": 5
+        },
+        "scene_information": {
+          "yes1": 0,
+          "total1": 10
+        },
+        "shape": {
+          "yes1": 0,
+          "total1": 42
+        },
+        "shooting_angle": {
+          "yes1": 0,
+          "total1": 2
+        },
+        "shot_size": {
+          "yes1": 0,
+          "total1": 3
+        },
+        "spatial": {
+          "yes1": 0,
+          "total1": 122
+        },
+        "synthesizing_images": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "text_characteristics": {
+          "yes1": 0,
+          "total1": 15
+        },
+        "text_color": {
+          "yes1": 0,
+          "total1": 17
+        },
+        "text_content": {
+          "yes1": 0,
+          "total1": 126
+        },
+        "text_language": {
+          "yes1": 1,
+          "total1": 15
+        },
+        "text_layout": {
+          "yes1": 0,
+          "total1": 14
+        },
+        "text_position": {
+          "yes1": 0,
+          "total1": 21
+        },
+        "text_size": {
+          "yes1": 0,
+          "total1": 1
+        },
+        "texture": {
+          "yes1": 0,
+          "total1": 11
+        },
+        "titles": {
+          "yes1": 0,
+          "total1": 16
+        },
+        "ui_content": {
+          "yes1": 0,
+          "total1": 15
+        },
+        "ui_elements_color": {
+          "yes1": 0,
+          "total1": 6
+        },
+        "ui_elements_shape": {
+          "yes1": 0,
+          "total1": 10
+        },
+        "ui_layout": {
+          "yes1": 0,
+          "total1": 11
+        },
+        "vector_diagram_logo_diagram": {
+          "yes1": 0,
+          "total1": 13
+        },
+        "watermark_information": {
+          "yes1": 0,
+          "total1": 2
+        }
+      }
+    }
+  }
+}
