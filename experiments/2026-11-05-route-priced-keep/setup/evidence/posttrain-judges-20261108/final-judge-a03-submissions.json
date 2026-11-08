@@ -1,0 +1,70 @@
+[
+  {
+    "status": "submitted",
+    "stem": "judge-x-route-priced-l009-a03",
+    "arm": "x-route-priced-l009",
+    "receipt": {
+      "at": "2026-11-08T09:15:26.551159+00:00",
+      "job_id": "3d2ff04563440de3",
+      "cli_exit_code": 0,
+      "config_sha256": "433b992de5a3e4e0e84220a6f3adf4a830d572efd2a3c88abd33f979614f9f02",
+      "manifest_sha256": "19ed7eacc4eae4e58c197b1997b0f57ba4aafa7a4da24761953fc0cf12133d5f",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "tier-a-judge",
+      "arm": "x-route-priced-l009-s42",
+      "gpus": 0,
+      "cpus": 4
+    }
+  },
+  {
+    "status": "submitted",
+    "stem": "judge-x-route-priced-l015-a03",
+    "arm": "x-route-priced-l015",
+    "receipt": {
+      "at": "2026-11-08T09:15:54.816681+00:00",
+      "job_id": "61e483980a32e151",
+      "cli_exit_code": 0,
+      "config_sha256": "08de10366edeea6e0b9d814b6621db66e60ccff228f4818caf29e5dc3db68457",
+      "manifest_sha256": "307ecb8de7e921dbbf061d5d1e09f79e3c086d7124c95d59a13608ec61fedc4c",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "tier-a-judge",
+      "arm": "x-route-priced-l015-s42",
+      "gpus": 0,
+      "cpus": 4
+    }
+  },
+  {
+    "status": "submitted",
+    "stem": "judge-x-route-priced-l024-a03",
+    "arm": "x-route-priced-l024",
+    "receipt": {
+      "at": "2026-11-08T09:16:16.941581+00:00",
+      "job_id": "d5bc18efa996d1cd",
+      "cli_exit_code": 0,
+      "config_sha256": "b4d654a23f1dd8c6e508c91fb1a192ccd506cb6e3bcd4945afbc0e1bc5f58ddd",
+      "manifest_sha256": "fb7e61bc7b4019b825b3f6a20b4d97274dc5d5c80f1050ec4d33288f744df136",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "tier-a-judge",
+      "arm": "x-route-priced-l024-s42",
+      "gpus": 0,
+      "cpus": 4
+    }
+  },
+  {
+    "status": "submitted",
+    "stem": "judge-x-route-priced-l015-held-a03",
+    "arm": "x-route-priced-l015-held",
+    "receipt": {
+      "at": "2026-11-08T09:16:37.835700+00:00",
+      "job_id": "74572bd0fbd5b58f",
+      "cli_exit_code": 0,
+      "config_sha256": "3ce573e7ac74086b5ac2eacd0436bcf46d17f181299e5871e4a1ff6c01705d9c",
+      "manifest_sha256": "d431d4077c138d80ffd8944a5534ab07e094c3bf6b6d644f8d997bf18d21090a",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "tier-a-judge",
+      "arm": "x-route-priced-l015-held-s42",
+      "gpus": 0,
+      "cpus": 4
+    }
+  }
+]

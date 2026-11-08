@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-08T08:11:52.231928+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "phase": "completed",
+  "child_exit_code": 0,
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015",
+  "kind": "checkpoint-return",
+  "elapsed_seconds": 7475.9924840815365
+}

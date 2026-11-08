@@ -1,0 +1,334 @@
+{
+  "status": "passed",
+  "stage": "prejudge partial comparison",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261014,
+  "identical_keys_and_caption_token_counts": 1000,
+  "arms": {
+    "P3": {
+      "arm": "x-route-priced-l009",
+      "caption_nll": 4.613721160114525,
+      "inference_keep": 0.46367133860978665,
+      "nll_vs_x": {
+        "difference": 0.04811996711963573,
+        "ci95": [
+          0.030006035876075223,
+          0.06629243115529919
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "nll_vs_p": {
+        "difference": 0.06471417856568706,
+        "ci95": [
+          0.047847502868047884,
+          0.08159773732033535
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "static_ceiling_at_keep": 1.8925954364487867,
+      "delta_minus_static": {
+        "difference": -1.8444754693291507,
+        "ci95": [
+          -1.901728261466442,
+          -1.7885872682768744
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "rho_keep_skip": 0.7565053911615787,
+      "costly_kept": 10,
+      "quality_gate": false,
+      "compute_gate": true,
+      "nll_difference_counts": true,
+      "delta_minus_static_counts": true,
+      "capeval_gate": "pending three prescribed judge passes",
+      "final_verdict": "pending CAPEval"
+    },
+    "P5": {
+      "arm": "x-route-priced-l015",
+      "caption_nll": 4.643417000396047,
+      "inference_keep": 0.4087814401068788,
+      "nll_vs_x": {
+        "difference": 0.07781580740115768,
+        "ci95": [
+          0.05665498409863081,
+          0.09901341279901647
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "nll_vs_p": {
+        "difference": 0.09441001884720901,
+        "ci95": [
+          0.07438751294066825,
+          0.11436733016364209
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "static_ceiling_at_keep": 1.8374504423606295,
+      "delta_minus_static": {
+        "difference": -1.7596346349594718,
+        "ci95": [
+          -1.815391030505451,
+          -1.7037320858636977
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "rho_keep_skip": 0.7328041957501614,
+      "costly_kept": 9,
+      "quality_gate": false,
+      "compute_gate": true,
+      "nll_difference_counts": true,
+      "delta_minus_static_counts": true,
+      "capeval_gate": "pending three prescribed judge passes",
+      "final_verdict": "pending CAPEval"
+    },
+    "P8": {
+      "arm": "x-route-priced-l024",
+      "caption_nll": 4.667712451140909,
+      "inference_keep": 0.38997227946100793,
+      "nll_vs_x": {
+        "difference": 0.10211125814601996,
+        "ci95": [
+          0.07922943637036348,
+          0.12476773404880814
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "nll_vs_p": {
+        "difference": 0.11870546959207129,
+        "ci95": [
+          0.09634887074636003,
+          0.14116081542239217
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "static_ceiling_at_keep": 1.8366180807399974,
+      "delta_minus_static": {
+        "difference": -1.7345068225939775,
+        "ci95": [
+          -1.7899240487672914,
+          -1.6783690938023863
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "rho_keep_skip": 0.7414014179828515,
+      "costly_kept": 9,
+      "quality_gate": false,
+      "compute_gate": true,
+      "nll_difference_counts": true,
+      "delta_minus_static_counts": true,
+      "capeval_gate": "pending three prescribed judge passes",
+      "final_verdict": "pending CAPEval"
+    },
+    "P5h": {
+      "arm": "x-route-priced-l015-held",
+      "caption_nll": 4.560292479035769,
+      "inference_keep": 0.47862667519958274,
+      "nll_vs_x": {
+        "difference": -0.005308713959120581,
+        "ci95": [
+          -0.024222287278718425,
+          0.01307269064641766
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000
+      },
+      "nll_vs_p": {
+        "difference": 0.011285497486930751,
+        "ci95": [
+          -0.006737062227741419,
+          0.028787086635785775
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000
+      },
+      "static_ceiling_at_keep": 1.75279021056766,
+      "delta_minus_static": {
+        "difference": -1.7580989245267817,
+        "ci95": [
+          -1.8128956932544913,
+          -1.7031673866404518
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "rho_keep_skip": 0.7355989030062108,
+      "costly_kept": 11,
+      "quality_gate": true,
+      "compute_gate": true,
+      "nll_difference_counts": false,
+      "delta_minus_static_counts": true,
+      "capeval_gate": "pending three prescribed judge passes",
+      "final_verdict": "pending CAPEval"
+    }
+  },
+  "static_anchor": {
+    "images": 1000,
+    "probe_nll": 4.565601192428046,
+    "reference_nll": 4.565601192994889,
+    "max_abs_image_difference": 9.5367431640625e-07
+  },
+  "code_sources": {
+    "devtools/image_router_probe.py": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64",
+    "devtools/eval_stats.py": "b68161047a59655103d0bde40e867263bb87342ac957988aede0cfa5e8fc1bae"
+  },
+  "calls": [
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/image_router_probe.py",
+        "compare",
+        "--ceiling",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/x-dist-static-pr96.json.gz",
+        "--reference",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/X/coco1000.json.gz",
+        "--arm",
+        "P=/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/P/coco1000.json.gz",
+        "--arm",
+        "Q=/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/Q/coco1000.json.gz",
+        "--arm",
+        "P3=/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l009-s42/coco1000.json",
+        "--arm",
+        "P5=/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-s42/coco1000.json",
+        "--arm",
+        "P8=/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l024-s42/coco1000.json",
+        "--arm",
+        "P5h=/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-held-s42/coco1000.json",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/router-compare.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b9f40d2623c3ad1773326e0979fea479d4c956ab0353f0eec17187d9dc82f33e"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/X",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l009-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P3-vs-X.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c7dd7135807ff8174322587c24736c0cf04d8b7779281818095fc5e9c9f5db85"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/P",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l009-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P3-vs-P.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "408f472a9ed533d5575c2fe1242ebada35bd20ce31047015466a9351aca9c5d5"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/X",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P5-vs-X.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "75669dd6ee9822a25936f468313f96adad9e7932fd68a8916aa3a9f2fbde6b23"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/P",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P5-vs-P.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "da5faaaa9ba387950103e2d5eab994bd33bb29689759df404c799d98835d404a"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/X",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l024-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P8-vs-X.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9c8e3bf56a7ba4fa9916e245cde4c7b0cd74009f13d7d712732ac0b172b6f3b5"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/P",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l024-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P8-vs-P.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "99b280b18de81e503d5ea05e81fc301a0c95d6348b675f0196e28bc257ab443c"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/X",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-held-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P5h-vs-X.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "504a58e0e35ad05645f7348edfd71a227f72328acd050bab05df3d76e4b40a96"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/P",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-held-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P5h-vs-P.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a5e885fa2267c3c9353b86203178b54427e6bcb0ec085bbb0e2268bde5a5ef7a"
+    },
+    {
+      "argv": [
+        "/private/tmp/small-vlm-sma62-20261107/a01/approved/devtools/eval_stats.py",
+        "compare",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-s42",
+        "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-held-s42",
+        "--output",
+        "/private/tmp/small-vlm-sma62-20261107/a01/compare-prejudge-a03/P5h-vs-P5.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9be33c901e0bbf6d54a4f0f91e79557fedcd2ed3f37e6980dae59877f03069d5"
+    }
+  ],
+  "scientific_acceptance": false,
+  "caveat": "Intervals are paired over images and do not include training-seed variation. CAPEval and remaining milestone evaluations are not yet included."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "phase": "identity",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "sync_wandb_a03.py",
+      "line": 24,
+      "function": "<module>"
+    }
+  ],
+  "completed_run_ids": []
+}

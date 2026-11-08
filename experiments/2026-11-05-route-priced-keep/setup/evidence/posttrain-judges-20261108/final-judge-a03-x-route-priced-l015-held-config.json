@@ -1,0 +1,16 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "x-route-priced-l015-held-s42",
+  "files": [
+    {
+      "name": "configs/judge-x-route-priced-l015-held-a03.json",
+      "sha256": "3ce573e7ac74086b5ac2eacd0436bcf46d17f181299e5871e4a1ff6c01705d9c",
+      "bytes": 6710
+    },
+    {
+      "name": "manifests/judge-x-route-priced-l015-held-a03.yaml",
+      "sha256": "d431d4077c138d80ffd8944a5534ab07e094c3bf6b6d644f8d997bf18d21090a",
+      "bytes": 2125
+    }
+  ]
+}

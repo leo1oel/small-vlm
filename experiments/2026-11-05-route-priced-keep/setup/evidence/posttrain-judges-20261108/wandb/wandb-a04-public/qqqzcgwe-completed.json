@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "arm": "x-route-priced-l024-s42",
+  "run_id": "qqqzcgwe",
+  "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/qqqzcgwe",
+  "native_training_job": "a6621173c8b854ce",
+  "source_sha256": "89f3524e8920a87722f32cd5eaaa888bb86ae52ca7800cd6452c720a241a3400",
+  "source_bytes": 170773002,
+  "already_existed": false,
+  "summary": {
+    "train/global_step": 22667,
+    "global_step": null,
+    "_step": 22667,
+    "train/loss": 1.3444771766662598,
+    "train/grad_norm": 2.169855833053589,
+    "train/epoch": 0.02573461792601709
+  },
+  "readback_verified": true
+}

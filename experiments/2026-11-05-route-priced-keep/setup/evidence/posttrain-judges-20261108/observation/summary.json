@@ -1,0 +1,982 @@
+[
+  {
+    "at": "2026-11-08T09:30:51.406842+00:00",
+    "arm": "x-route-priced-l009",
+    "kind": "posttrain-eval",
+    "job_id": "14faa60721252a4f",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T08:45:22.770420+00:00",
+      "phase": "router-probe",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T08:45:37.184385+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l009",
+      "kind": "posttrain-eval",
+      "elapsed_seconds": 6147.904760463163,
+      "scientific_acceptance": false
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 232,
+        "sha256": "3f5359bf8e5113c94329cbf0fb3dc31ea3a34cc40438b48c5a4370c7f4b0c7ad"
+      },
+      "phases.jsonl": {
+        "bytes": 2119,
+        "sha256": "3010f6201689b7e2355fcf1a4f397537910e659e06195a8d45190978e717f81e"
+      },
+      "completion.json": {
+        "bytes": 323,
+        "sha256": "c8f9db4b3106724f232f40bbc40da35af950f88a771c3688aab06640ab8a41ac"
+      },
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "88298d22afa21fd03339176632ae1d31879fce5dd99de78f57aede2a3014780d"
+      },
+      "runtime.log": {
+        "bytes": 4724,
+        "sha256": "1d51f07febe9d7e418ee3582d762c1d6d47fb42acfdbb2870565bd4df1fcee31"
+      },
+      "evaluation-validation.json": {
+        "bytes": 565,
+        "sha256": "9176236c1050c29862e57816457b348a947011cb3639574f9c859c6d5c55e6c6"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2102,
+        "sha256": "cb340a32a28f6795e3558e148c096ed2e352e9fcb708a7ee02d45c0d33430930"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 5359,
+        "sha256": "5acd7098392a7fcdb7299f33a4cac3967b69b2d8a94c8c50b4840ada4016a04a"
+      },
+      "scores-inputs.log": {
+        "bytes": 5140,
+        "sha256": "93112774a8120b1b2ea7cf672878b3fb762e8a7742ae8a8398f65216f0161214"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "2fce30362242a14697358d19a3ebf251b1a2bcc5bfd76e7575d368f239997a43"
+      },
+      "probe-validation.json": {
+        "bytes": 294,
+        "sha256": "245b7d8d7f2b46a5c6456d40dd053684c09ec1489f5fe10305eb8fc807e5ac41"
+      },
+      "evaluation-22667-validation.json": {
+        "bytes": 4850,
+        "sha256": "2d35c6f5a32307705a3a4c3a63c17212b5eac67e48a9548e9e5214fa9b2b2378"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:51.560972+00:00",
+    "arm": "x-route-priced-l015",
+    "kind": "posttrain-eval",
+    "job_id": "dd9f1c3b698e7dce",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T08:46:42.841960+00:00",
+      "phase": "router-probe",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T08:46:56.611355+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l015",
+      "kind": "posttrain-eval",
+      "elapsed_seconds": 6227.961063432973,
+      "scientific_acceptance": false
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 232,
+        "sha256": "e56722136368c1f3edc44da84ec5b9dbbadea7d07a7db00a13c6c697ce0098f5"
+      },
+      "phases.jsonl": {
+        "bytes": 2119,
+        "sha256": "990ccf2ce1a7183e28a92f8d373260993e5a024e5b9f5723d5358b7630844a88"
+      },
+      "completion.json": {
+        "bytes": 323,
+        "sha256": "e7397fa6de54fe2729b4defa9117729afe926babc408c89abc4b49795e3dc72a"
+      },
+      "runtime.json": {
+        "bytes": 2306,
+        "sha256": "2a31ec42ae37930fe7f7280d4eeecb24a809b95b7692f0cd183f85b5e4bfcc90"
+      },
+      "runtime.log": {
+        "bytes": 4722,
+        "sha256": "9ffd350168dfe34aca5e5f1416269e3ccd3bc91e65fd9e18cf95d88c82dc1dd8"
+      },
+      "evaluation-validation.json": {
+        "bytes": 565,
+        "sha256": "e25deca746d9f6188cbef04778d613ef85011f74e1d1894907046e86924a7c35"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2102,
+        "sha256": "0aebd5a7244535d20ac882ba20c1f8f334d0b8a1065a170b3635b93db591a984"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 5359,
+        "sha256": "48bc3d8778d22362d02c8c9302b86999a6caf6ed725ea3760cbf2e0fbf4c66db"
+      },
+      "scores-inputs.log": {
+        "bytes": 5137,
+        "sha256": "4b87769f55ca532171ca91a4f53edb786d84760e4e13627e879dfefe0deb3822"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "1fdc24980b100a1307719a8e0e089e24f6cfb5681881c397fdfe1d07b3d8c263"
+      },
+      "probe-validation.json": {
+        "bytes": 294,
+        "sha256": "1949a7a1dbf4e47bce5ee12588d54253f7fc9f10a3b7a0de93560d002bed02fc"
+      },
+      "evaluation-22667-validation.json": {
+        "bytes": 4849,
+        "sha256": "4699f1c2b55510266cd4f203900c88abdb29ae7b4e0e4333fab566afa1e714c7"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:51.712176+00:00",
+    "arm": "x-route-priced-l015-held",
+    "kind": "posttrain-eval",
+    "job_id": "5fa9f054d177b033",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T08:45:09.085275+00:00",
+      "phase": "router-probe",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T08:45:24.168500+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l015-held",
+      "kind": "posttrain-eval",
+      "elapsed_seconds": 6012.248267476447,
+      "scientific_acceptance": false
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 237,
+        "sha256": "152f71db252a5374c73e406597d5ea05b99ad099ecce961bfa4ec83afffbb63c"
+      },
+      "phases.jsonl": {
+        "bytes": 2119,
+        "sha256": "1dd310fccbe661b290ccdd31b7e336bc226722b605805cdd19f8071728e99b9d"
+      },
+      "completion.json": {
+        "bytes": 328,
+        "sha256": "0fd3cedad9322e9485dc21ed730bcfef2821ab602556c67b2e6e7b64b132ab7e"
+      },
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "ac8ffd97877f1fa702765b7f0febc154252027effa58495e63acc6f1590a8b82"
+      },
+      "runtime.log": {
+        "bytes": 5027,
+        "sha256": "446f856097796be12ba0e5b77fae42b55b5e5cadb2c414dba99556598a33dbc4"
+      },
+      "evaluation-validation.json": {
+        "bytes": 575,
+        "sha256": "6401b1c8d89a5c96ceb83a354b18563fcf4b0051bbda6649ccc3f9b19c32698f"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2104,
+        "sha256": "2624374e78f42bc5ea134441dc17c25699d5031da3ef507632228b0ab37a5333"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 4440,
+        "sha256": "aab1214267d49f38be190927b29181e025119a66cba2d407eef51df84c1e4af5"
+      },
+      "scores-inputs.log": {
+        "bytes": 5137,
+        "sha256": "7496589ac9e2516d9a3fe21497563a6be412e8b981a4a174235cbe24fb03469c"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "bf11818ce13ca706c94abeca5d2ae022bd5b6c543cc157716b2cc36050ea04f2"
+      },
+      "probe-validation.json": {
+        "bytes": 299,
+        "sha256": "39c45d01946f735c90bed1c9269282d05d7e305688627cc27c0204934824eed9"
+      },
+      "evaluation-22667-validation.json": {
+        "bytes": 4930,
+        "sha256": "8f38debb5c93a843805e0f23aa128c8255e8c994b6acdd1736a1a815e106e3cf"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:51.867536+00:00",
+    "arm": "x-route-priced-l024",
+    "kind": "posttrain-eval",
+    "job_id": "84170d9aad05ebc1",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T08:45:15.971475+00:00",
+      "phase": "router-probe",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T08:45:29.919370+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l024",
+      "kind": "posttrain-eval",
+      "elapsed_seconds": 6140.27673545666,
+      "scientific_acceptance": false
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 232,
+        "sha256": "f154c49eab115e852d997258ed911cbad1538fc60f344f22c57becb20d82e9ed"
+      },
+      "phases.jsonl": {
+        "bytes": 2119,
+        "sha256": "c55d6154437ec57b27723604d88b805b0082532ae5a7d5f71a11accc703ac76b"
+      },
+      "completion.json": {
+        "bytes": 322,
+        "sha256": "6b982bc6af8a099df910b7cd3b4208e70d0e16c62ea84e7bf2998f672c343308"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "c7facde32feaf4eea9ac2b726258a2a341216ab056463b1176c4314b50b105ab"
+      },
+      "runtime.log": {
+        "bytes": 4723,
+        "sha256": "62c9146787c7e90e08ad5a246b64e97131553f15e2c81b74c9142837cc593b11"
+      },
+      "evaluation-validation.json": {
+        "bytes": 565,
+        "sha256": "6008d98f5d73f47103f6152687600fbc277637ecdd6ebb82817b59b596c6672e"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 2104,
+        "sha256": "e6c14169d4e173590414fc11b9b16dbd13dbcc87ce64c523fcbf0f027ca68bee"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 5359,
+        "sha256": "24f3dccc35e2a30e7559a9820b1dd89636a26861ad38a5326be52d9d21d271fb"
+      },
+      "scores-inputs.log": {
+        "bytes": 5138,
+        "sha256": "1ce4512c23568cccd7a3a3208ed5988a00a1234aa3c1e4322cd70ad4661114f2"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "d59968c1ae285ac3944feb2651b680901fe1b5bfe18d903353aef242d2ca913e"
+      },
+      "probe-validation.json": {
+        "bytes": 294,
+        "sha256": "dc96fc3b90f1cd467df517fcf17fef8334c5f4efa1762314e2e7703260f06a53"
+      },
+      "evaluation-22667-validation.json": {
+        "bytes": 4850,
+        "sha256": "585c3b54d94c9619ab134add8e2157b1f84782b160e70a797d703648704341a7"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:52.040752+00:00",
+    "arm": "x-route-priced-l009",
+    "kind": "posttrain-eval",
+    "job_id": "4a5fa35bf4fa9b7c",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T09:04:20.327901+00:00",
+      "phase": "validate-10000",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T09:04:31.968337+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l009",
+      "kind": "posttrain-eval",
+      "elapsed_seconds": 7283.256306271069,
+      "scientific_acceptance": false
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 232,
+        "sha256": "52f4b04779a476e6ec62ee7295a45d1e3257ec36836db0b2b2cb847e5964ff1a"
+      },
+      "phases.jsonl": {
+        "bytes": 4091,
+        "sha256": "9bba6783f81853e21bb32455a53c4083e6780c7135e4148873d39a93cc6a200e"
+      },
+      "completion.json": {
+        "bytes": 323,
+        "sha256": "adfe8ce9f01616e3aed554eca4392627c6725b13c4ab58075fcdf882a2597820"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "803e5c9f0451244ef470560648ff8ee35d938edc0cc208b65a25edf2477e1a9e"
+      },
+      "runtime.log": {
+        "bytes": 4723,
+        "sha256": "893e2482a8797a53fccb72b78a0670e0f9378c62429adf04989aac8ffd02f62a"
+      },
+      "evaluation-validation.json": {
+        "bytes": 1536,
+        "sha256": "495080547dadd0dd4ab0d23bc5ab053602428ef3258d1a220075c081fcbb368a"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 8419,
+        "sha256": "9d501c108d152a7e94738976b212fc343855b0632c60fdf4fb926e3060ccccc3"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 5359,
+        "sha256": "d151eaa385b03c99b6df6e2dd1117b25a19f53fdd674128f2137028c125ebd3a"
+      },
+      "scores-inputs.log": {
+        "bytes": 5138,
+        "sha256": "08b0ef8230172be4c1ee70d76216f0e3ac07652f3f8b8f28fc9fd9d1781ab191"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "87f901a5af60f6eb80748059b62f5927d0f65cd0921bdfed435e848e4d1a3e48"
+      },
+      "evaluation-1000-validation.json": {
+        "bytes": 2270,
+        "sha256": "fb865b822b278744635daf2e63459c0cc9ac0ad2b5040f09a5e1d8b34c729882"
+      },
+      "evaluation-2500-validation.json": {
+        "bytes": 2271,
+        "sha256": "97c616e4ee40940ca0ba0ea3ff81ef3858f149d82cab483488a1eba174e8eb04"
+      },
+      "evaluation-5000-validation.json": {
+        "bytes": 2271,
+        "sha256": "d016a7eb855a892634db89ac67b975cf94233bb8a4a81de9b6d19a468eb54d6c"
+      },
+      "evaluation-10000-validation.json": {
+        "bytes": 2277,
+        "sha256": "dad97b8cecfd1f142c3a9e02c9bff054356f3db77fa64a5970affa6da96a0801"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:52.213230+00:00",
+    "arm": "x-route-priced-l015",
+    "kind": "posttrain-eval",
+    "job_id": "c5061acdd163ed67",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T09:04:08.066536+00:00",
+      "phase": "validate-10000",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T09:04:19.412326+00:00",
+      "status": "passed",
+      "phase": "completed",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l015",
+      "kind": "posttrain-eval",
+      "elapsed_seconds": 7269.75041559618,
+      "scientific_acceptance": false
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 232,
+        "sha256": "d135921e745574e8dd6707494828171fb09391e98f3005a4676207e9d5d2f8a9"
+      },
+      "phases.jsonl": {
+        "bytes": 4091,
+        "sha256": "8574931375de8089e1b768919b649f56dc3f359162174ca9fc376d52e654d8bb"
+      },
+      "completion.json": {
+        "bytes": 322,
+        "sha256": "81f227700359edee0f8911bec859c638868736e976818b2d1231e684de0811ca"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "9e41b86166aef65afa0fa823a949372575aa394cacbd96d97a0eb35b3997301c"
+      },
+      "runtime.log": {
+        "bytes": 4721,
+        "sha256": "867bd2dab28b71537c60988c1e6a63c00c537a291a3b72979e6e9fe1a1c815de"
+      },
+      "evaluation-validation.json": {
+        "bytes": 1536,
+        "sha256": "87c488a3078317c239436d74ea90aa54825f0efb527486cfb2eb3df4df222fa7"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 8414,
+        "sha256": "b86e68134a708699391c5c2a51a506e2cee06ba5df5fd8719f934affe53c9516"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 5359,
+        "sha256": "b1462678d578abe112ccb235fc6510c3978ed6eca2f0ad1540fc87362950f43e"
+      },
+      "scores-inputs.log": {
+        "bytes": 5137,
+        "sha256": "787bc41b09a47b29eab0ac8a72d45ff4f936063beeff4ef9aa8ae52820b502fa"
+      },
+      "worker-preflight.json": {
+        "bytes": 4118,
+        "sha256": "e8538c9ad19af30ed0892c8fd2d4b553225be94ec44a65fa6c71afabc56379fe"
+      },
+      "evaluation-1000-validation.json": {
+        "bytes": 2268,
+        "sha256": "e4c8f990803f9b3c7e780ac7dd0e87a36959e1594a86732b3aed32c7b5b8e7f1"
+      },
+      "evaluation-2500-validation.json": {
+        "bytes": 2271,
+        "sha256": "7964879614a3341e062363ab4fc10d0c6ab3c6877cb1b1d0d4ddd00176268901"
+      },
+      "evaluation-5000-validation.json": {
+        "bytes": 2270,
+        "sha256": "13dd6a14bef8efe1652eb5fb1b9352a879562ffeb4962bd4728995bbc5f73930"
+      },
+      "evaluation-10000-validation.json": {
+        "bytes": 2277,
+        "sha256": "45a53db795a461d9be58adb15b6e1f23fa67ca93f403325ae4d1f105c21d4568"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:54.861788+00:00",
+    "arm": "x-route-priced-l015-held",
+    "kind": "posttrain-eval",
+    "job_id": "9085650b3dc37be3",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304347699"
+    },
+    "phase": {
+      "at": "2026-11-08T09:22:11.658511+00:00",
+      "phase": "checkpoint-cache-2500",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 237,
+        "sha256": "5ffad9202989befe45aeced766e83d320ec8dbb767454b98ed45d36062942ed2"
+      },
+      "phases.jsonl": {
+        "bytes": 865,
+        "sha256": "364c25b673782f57d8f171f566dad315b20366b0cf189ebf3e7d6c0bb70edac9"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "6115857f0678f084135e0facc6fa68831c08f530c79beac51d37c5cfdc4006df"
+      },
+      "runtime.log": {
+        "bytes": 4419,
+        "sha256": "458b802df1880ce0b351c9befe89bddd1a46abae6e999a3625b80049ee95eab9"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 3026,
+        "sha256": "cb899f504dbeb19563417d2f42d9833aeca0b321db34dae0bb79f2882da9a951"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 2192,
+        "sha256": "dd8859673dd598dbe4e9f5d084a9b48db2ca364a915e752162d649ece05f7cc8"
+      },
+      "scores-inputs.log": {
+        "bytes": 5135,
+        "sha256": "f5fa0bf46358690b7542c6961cfa497ac7503c6075b4b7c9c59a97cc0b64f6f8"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:57.441274+00:00",
+    "arm": "x-route-priced-l024",
+    "kind": "posttrain-eval",
+    "job_id": "5c70262f05f5c4a5",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304347701"
+    },
+    "phase": {
+      "at": "2026-11-08T09:25:15.558905+00:00",
+      "phase": "checkpoint-cache-5000",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 232,
+        "sha256": "dcf01e2be0b8de2489d3156d84260b10f5097daa5cab80230d909175276d123b"
+      },
+      "phases.jsonl": {
+        "bytes": 1070,
+        "sha256": "8d6015b721840bca1900f06ad2b56b90930df6b690a9c418c55b0cc9fd9e4d47"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "b8a3f2245dfe150375d953b8aa33751ba4f8f2df9a726e6325da0ce7d3f8f236"
+      },
+      "runtime.log": {
+        "bytes": 3509,
+        "sha256": "0c1e33b1edeed7973417f37b5a995473f7fa16f70aae39e7531ce6b6a9218916"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 5130,
+        "sha256": "2301f3d938be0698983cfc92efe3d6daa13dacfdb59b15a703d2b86039c1f2e3"
+      },
+      "models-eval-inputs.log": {
+        "bytes": 833,
+        "sha256": "e8a50d1f2bf837d0b3ffdbd611ef2f50adeba4fb15a7ffc0ab634a447a974036"
+      },
+      "scores-inputs.log": {
+        "bytes": 3112,
+        "sha256": "96ba7463d324984428bbaa5f0faa3f36121cd7928ef5cb8c62d4d4cc52b79981"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:57.572939+00:00",
+    "arm": "x-route-priced-l009",
+    "kind": "checkpoint-return",
+    "job_id": "ecb767b1b3d048f7",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T08:16:55.201863+00:00",
+      "phase": "azure-return",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T08:17:10.010440+00:00",
+      "status": "passed",
+      "exit_code": 0,
+      "phase": "completed",
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l009",
+      "kind": "checkpoint-return",
+      "elapsed_seconds": 7703.036212653853
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 235,
+        "sha256": "eb36f47d5d6a8f72856faf1787754bb997697b38e669a9bf1d19d5b5f7d2b31b"
+      },
+      "phases.jsonl": {
+        "bytes": 1333,
+        "sha256": "0cdacf708f1cb69bd1c6711e3c89f73d10be2caeb65b6600a2de1f8acb8d2bd4"
+      },
+      "completion.json": {
+        "bytes": 292,
+        "sha256": "4e73f2ef587e0460e1ae4c5a1116fa80e41b5219a30eb854cb71c9ac26c2c433"
+      },
+      "runtime.json": {
+        "bytes": 2306,
+        "sha256": "1dd2ca8c7b244b40125ef55a5a64904ced8ab01d1ca92d82f5f12705cf324085"
+      },
+      "runtime.log": {
+        "bytes": 4418,
+        "sha256": "2f483a87eb5825e674f99c54ca3bf3cb6afb9ae87b88abbf3649fdfac9fe879d"
+      },
+      "return-validation.json": {
+        "bytes": 1668,
+        "sha256": "5c4bde2fc927500d4f0b94febcd19ecb5af5a610deb80475ca32976c4f2ff4fb"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 11161,
+        "sha256": "4f818e7afc86aa21fd20f59c9bcbd63cf8ddde3ef5c660e1fb1d5a5fa756186d"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:57.695832+00:00",
+    "arm": "x-route-priced-l015",
+    "kind": "checkpoint-return",
+    "job_id": "a381545f126a442d",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T08:11:37.984203+00:00",
+      "phase": "azure-return",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T08:11:52.231928+00:00",
+      "status": "passed",
+      "exit_code": 0,
+      "phase": "completed",
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l015",
+      "kind": "checkpoint-return",
+      "elapsed_seconds": 7475.9924840815365
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 235,
+        "sha256": "38dd8f3fb21c491c0754b413b9cef6dbd07779e49fd86754366f0dbca6d49f16"
+      },
+      "phases.jsonl": {
+        "bytes": 1333,
+        "sha256": "48f1fd8f55a7f3947525cd7387643a66c0bbf10873cea0d320d7b67ab8ed394b"
+      },
+      "completion.json": {
+        "bytes": 293,
+        "sha256": "7b34c8d1f188813ef4d6073c908dd07f70bb977da4534a155e795e327f7ebadf"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "cedd9287aa0e36f8f483a58a2d2343ea72d5c9aa5a7c3e668268c0290eac7a4c"
+      },
+      "runtime.log": {
+        "bytes": 4420,
+        "sha256": "743f7e54aca7ad87a926107ea893b21c4afc8f06fe1464bc10dca8b057db06b9"
+      },
+      "return-validation.json": {
+        "bytes": 1668,
+        "sha256": "71b4c5d8a3c09d6961ecd4e860415a79e78bc04f2156b60068fc68356b4eb80d"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 11172,
+        "sha256": "b3ad7f895fa1d04a14111d531b605938036226e5dbac81224262485514545521"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:57.814374+00:00",
+    "arm": "x-route-priced-l015-held",
+    "kind": "checkpoint-return",
+    "job_id": "253681d083ac5ccf",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T08:17:34.848393+00:00",
+      "phase": "azure-return",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T08:17:48.096648+00:00",
+      "status": "passed",
+      "exit_code": 0,
+      "phase": "completed",
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l015-held",
+      "kind": "checkpoint-return",
+      "elapsed_seconds": 7745.257477662992
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 240,
+        "sha256": "61ef00247ad102d01c4727011672b40c3226bd353d6113046bc580472e9e3c1d"
+      },
+      "phases.jsonl": {
+        "bytes": 1333,
+        "sha256": "592556460a8b49eab6b2e94a90eb92cd9179cd9b3ab665609d76e338e3423198"
+      },
+      "completion.json": {
+        "bytes": 297,
+        "sha256": "d99d7194bbb16f824ae93543f9306d0a2fcf6d498e8e73404dc4ea1a6a75efa4"
+      },
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "b293520bf1dcc99ce1d07f7caad207eb54fd7f9b22acb0132d50231fc502c00f"
+      },
+      "runtime.log": {
+        "bytes": 4417,
+        "sha256": "df8289dafaca28e06db4e431b41303efd4d9df55eeb3700157a9390751d6f7bc"
+      },
+      "return-validation.json": {
+        "bytes": 1708,
+        "sha256": "fdc9acc0af55d21a9f6c808440ba92f9a8172f409f771270ae827b907b64b189"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 11171,
+        "sha256": "0c05a7a1717bc7a865d3bccb07dfc55c55663853bb704e8fe53e89f53dfce012"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:30:57.942389+00:00",
+    "arm": "x-route-priced-l024",
+    "kind": "checkpoint-return",
+    "job_id": "8280a93f25014ecd",
+    "native": null,
+    "phase": {
+      "at": "2026-11-08T08:05:20.703144+00:00",
+      "phase": "azure-return",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": {
+      "at": "2026-11-08T08:05:35.707135+00:00",
+      "status": "passed",
+      "exit_code": 0,
+      "phase": "completed",
+      "child_exit_code": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l024",
+      "kind": "checkpoint-return",
+      "elapsed_seconds": 7014.152114398079
+    },
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 235,
+        "sha256": "ef605f8812315b0852285537ced4d2942d1a3c52fa1edf308ae81bde5eef9ddd"
+      },
+      "phases.jsonl": {
+        "bytes": 1333,
+        "sha256": "66e84abfbf6bba4c40d5e93e995b8881dc31febc49f1e947e98cfc7e2104d3cb"
+      },
+      "completion.json": {
+        "bytes": 292,
+        "sha256": "4801294e92f6bc11888264ced13cad5ef11e0741eee55d41842026cc1e494290"
+      },
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "047ebccfa32d444633df902f47fa757cc98ac6dbd4110c1cd994d39903d3d81d"
+      },
+      "runtime.log": {
+        "bytes": 4421,
+        "sha256": "1e7cc88704862b981c928eb9e78882f9565bd69fcfe8e1261e3f2e01cbc9f704"
+      },
+      "return-validation.json": {
+        "bytes": 1668,
+        "sha256": "6c7e8e9a04db8e67c77dd9426516d9948bc17de1ba3b7fc72a9f83c406266a51"
+      },
+      "checkpoint-progress.jsonl": {
+        "bytes": 11172,
+        "sha256": "d721ee1ca73b0272cd8474308bcf2eb10bc2a1ced4719d74e73cb324d1aabf74"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:31:01.537903+00:00",
+    "arm": "x-route-priced-l009",
+    "kind": "tier-a-judge",
+    "job_id": "3d2ff04563440de3",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304351105"
+    },
+    "phase": {
+      "at": "2026-11-08T09:22:51.404401+00:00",
+      "phase": "judge",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 221,
+        "sha256": "39cfd24787fe337c6914604fae5e13cf3ecfad60077c487a16c568fcb4ed5074"
+      },
+      "phases.jsonl": {
+        "bytes": 443,
+        "sha256": "aa739ce85fdefa98ed0600694e4ef598938677710047616f822ff0f97c1906de"
+      },
+      "runtime.json": {
+        "bytes": 2309,
+        "sha256": "4883c040fef7a2ef31f641b4ea3d67a3d0ea51727d4fa52eda750399d85e55f3"
+      },
+      "runtime.log": {
+        "bytes": 4422,
+        "sha256": "c95e33c0eff0ceec97ce64a11fc2ad68106511c6b2ba33af564b03d4d8580dd9"
+      },
+      "judge-inputs.log": {
+        "bytes": 823,
+        "sha256": "374ed8210aa1efc64cb9512739d9504bbbbec9648f352efc37127a767a54ee57"
+      },
+      "judge-cache.json": {
+        "bytes": 543,
+        "sha256": "f698db71c45b62b896a0c6dd6c0b21fce5f6472c94884d709720c9f72f387dbe"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:31:04.612475+00:00",
+    "arm": "x-route-priced-l015",
+    "kind": "tier-a-judge",
+    "job_id": "61e483980a32e151",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304351110"
+    },
+    "phase": {
+      "at": "2026-11-08T09:23:38.494545+00:00",
+      "phase": "judge",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 221,
+        "sha256": "7c8511bb150e7c2082f56cce38ffbd1c2795fac073ec9e3384715284c8b052d7"
+      },
+      "phases.jsonl": {
+        "bytes": 443,
+        "sha256": "431c70a49ccb5ef883e24117b338660fba165f4818956d7b5216539c23dbc0e5"
+      },
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "56eec07529ce4c078aa8bef782dce7d40c06ac1b509a1998ceeaf6f3b3b90e13"
+      },
+      "runtime.log": {
+        "bytes": 4116,
+        "sha256": "9e441883fc023d2e698edaed6549a1d603dd56b7ff7d5e78012fc179c57f41b6"
+      },
+      "judge-inputs.log": {
+        "bytes": 822,
+        "sha256": "d25dbb8fabf1d31182cd5ca1fb214f89959c9fdd02bfc7a9f5512a485830d918"
+      },
+      "judge-cache.json": {
+        "bytes": 543,
+        "sha256": "1f744877e62a66863fd8a31d4a1ce33c4b880d4bb290db54f2f8d52d24d3dade"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:31:07.500638+00:00",
+    "arm": "x-route-priced-l024",
+    "kind": "tier-a-judge",
+    "job_id": "d5bc18efa996d1cd",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304351118"
+    },
+    "phase": {
+      "at": "2026-11-08T09:22:51.321894+00:00",
+      "phase": "judge",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 221,
+        "sha256": "c3651d0cb1e131975b4f38a97bc086460dab491c804d903d7146f8d5ec7b7e6b"
+      },
+      "phases.jsonl": {
+        "bytes": 443,
+        "sha256": "1c3afa48322bdd1f2cd9aef02194444eb1fa07b82568dae413477e12ef5cb90f"
+      },
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "dbbe94be3c756bc2405651fe749b49bc320ce61da80f9d9ed60c8c5cff648f33"
+      },
+      "runtime.log": {
+        "bytes": 4420,
+        "sha256": "48c56d5b46745d8e442725d70967070882b6bc4bd8ac6cb9374b431c79e72c31"
+      },
+      "judge-inputs.log": {
+        "bytes": 823,
+        "sha256": "6adaca950e983f62e3be5f5b6d02971385bb4ff726fd83341e631c9519834a5c"
+      },
+      "judge-cache.json": {
+        "bytes": 543,
+        "sha256": "36397aae371c2c0e242180798c682e97b8677a89f2ea681b9813f14b48db60cd"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T09:31:11.231100+00:00",
+    "arm": "x-route-priced-l015-held",
+    "kind": "tier-a-judge",
+    "job_id": "74572bd0fbd5b58f",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304351132"
+    },
+    "phase": {
+      "at": "2026-11-08T09:23:38.453392+00:00",
+      "phase": "judge",
+      "event": "start"
+    },
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {
+      "start.json": {
+        "bytes": 226,
+        "sha256": "f5d7a79c6b4a5b99471a52636ab576f3f46efbd72fd21808e1a3beb3d11bce84"
+      },
+      "phases.jsonl": {
+        "bytes": 443,
+        "sha256": "1cdc04d3bec7c8d661de0b95faefc8b550d5b9ae48eff32dca0ce5e7493bfc54"
+      },
+      "runtime.json": {
+        "bytes": 2305,
+        "sha256": "d37eafe9d081f9a05864431077db3b4281c4455a0b4fb0f33f76ce14e2a3e66f"
+      },
+      "runtime.log": {
+        "bytes": 4111,
+        "sha256": "00644ecfad276fa21de01b3d5cd7384767341affba422d5b1d059dfc3dc21136"
+      },
+      "judge-inputs.log": {
+        "bytes": 822,
+        "sha256": "37e490203d1e1db90fd87322fc3ce3cbe27781d14cb449203b70664c113d24ed"
+      },
+      "judge-cache.json": {
+        "bytes": 542,
+        "sha256": "f0eb6752e2bad9dd69d91aab99a80abb5ae9e08bedf89a9e1cc0c4182d322e86"
+      }
+    }
+  }
+]

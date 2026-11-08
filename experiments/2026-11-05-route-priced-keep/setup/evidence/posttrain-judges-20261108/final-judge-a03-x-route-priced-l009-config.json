@@ -1,0 +1,16 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "x-route-priced-l009-s42",
+  "files": [
+    {
+      "name": "configs/judge-x-route-priced-l009-a03.json",
+      "sha256": "433b992de5a3e4e0e84220a6f3adf4a830d572efd2a3c88abd33f979614f9f02",
+      "bytes": 6655
+    },
+    {
+      "name": "manifests/judge-x-route-priced-l009-a03.yaml",
+      "sha256": "19ed7eacc4eae4e58c197b1997b0f57ba4aafa7a4da24761953fc0cf12133d5f",
+      "bytes": 2110
+    }
+  ]
+}

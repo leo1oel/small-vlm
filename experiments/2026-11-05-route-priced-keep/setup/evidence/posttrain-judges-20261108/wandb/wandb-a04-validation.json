@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "diagnosis": "Approved training run_name uses arm-0p6b-s42-cosine; first identity check stopped before auth or upload.",
+  "original_unchanged": "4978b148833783a44155085261eb788254facfe7ecb4d4295eb8aaa5c76bf589",
+  "recovery_sha256": "6a52d2eb8c5275d87a3dff16348357218f290c46dec1b27b1983d8c10f81518a",
+  "checked_runs": 4,
+  "prior_phase": "identity",
+  "prior_run_invocations": 0
+}

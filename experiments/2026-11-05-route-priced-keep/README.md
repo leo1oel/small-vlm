@@ -23,18 +23,12 @@ output_root: $VLM_RUNS_ROOT/2026-11-05-route-priced-keep
 gpu_budget: 4 jobs x 4 GPUs x about 6.3 h, about 102 GPU-h for training (one seed), plus the smoke (about 2 GPU-h), tier-A evaluation (about 8 GPU-h), own skip-cost probes (about 1 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "14faa60721252a4f", "arm": "x-route-priced-l009", "kind": "eval-final", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "dd9f1c3b698e7dce", "arm": "x-route-priced-l015", "kind": "eval-final", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "5fa9f054d177b033", "arm": "x-route-priced-l015-held", "kind": "eval-final", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "84170d9aad05ebc1", "arm": "x-route-priced-l024", "kind": "eval-final", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "4a5fa35bf4fa9b7c", "arm": "x-route-priced-l009", "kind": "eval-milestones", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "c5061acdd163ed67", "arm": "x-route-priced-l015", "kind": "eval-milestones", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "9085650b3dc37be3", "arm": "x-route-priced-l015-held", "kind": "eval-milestones", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "5c70262f05f5c4a5", "arm": "x-route-priced-l024", "kind": "eval-milestones", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "ecb767b1b3d048f7", "arm": "x-route-priced-l009", "kind": "checkpoint-return", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "a381545f126a442d", "arm": "x-route-priced-l015", "kind": "checkpoint-return", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "253681d083ac5ccf", "arm": "x-route-priced-l015-held", "kind": "checkpoint-return", "state": "SUBMITTED", "attempt": "merlin-a02"}
-  - {"id": "8280a93f25014ecd", "arm": "x-route-priced-l024", "kind": "checkpoint-return", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "9085650b3dc37be3", "arm": "x-route-priced-l015-held", "kind": "eval-milestones", "state": "RUNNING", "attempt": "merlin-a02"}
+  - {"id": "5c70262f05f5c4a5", "arm": "x-route-priced-l024", "kind": "eval-milestones", "state": "RUNNING", "attempt": "merlin-a02"}
+  - {"id": "3d2ff04563440de3", "arm": "x-route-priced-l009", "kind": "tier-a-judge", "state": "RUNNING", "attempt": "merlin-a03"}
+  - {"id": "61e483980a32e151", "arm": "x-route-priced-l015", "kind": "tier-a-judge", "state": "RUNNING", "attempt": "merlin-a03"}
+  - {"id": "d5bc18efa996d1cd", "arm": "x-route-priced-l024", "kind": "tier-a-judge", "state": "RUNNING", "attempt": "merlin-a03"}
+  - {"id": "74572bd0fbd5b58f", "arm": "x-route-priced-l015-held", "kind": "tier-a-judge", "state": "RUNNING", "attempt": "merlin-a03"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -42,11 +36,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the priced router, which kept quality but still used 72% of the image rows, get down to half of them by charging more for compute, without losing caption quality?
-  answer: "No held-out result yet; all four formal runs completed 22,667 steps and passed the training guards."
-  meaning: "Technical training completion is verified. Inference keep, quality, paired intervals and the fixed decision rule still require the prescribed evaluation."
+  answer: "Partial: all four keep at most half of image rows. Holding the costly-layer prices keeps 47.86% with COCO NLL difference -0.00531 [-0.02422, 0.01307] versus X-dist; the other three exceed the +0.03 tolerance. CAPEval is pending."
+  meaning: "The held-price arm passes the compute and caption-NLL criteria so far. No final recipe or scientific acceptance until the paired CAPEval criteria and remaining milestones are complete."
   needs_decision:
-  progress: "Four final tier-A plus router-probe jobs, four milestone-evaluation jobs, and four CPU checkpoint-return jobs submitted once. Three judge passes per arm and paired comparisons follow validated evaluation."
-  eta: "Evaluation and return jobs are submitted; no completion-time claim before worker progress is available."
+  progress: "All four final GPU evaluations and own probes passed; all 20 checkpoints returned with full SHA verification and no optimizer. Four CPU jobs are running the three prescribed CAPEval passes each; two milestone jobs remain. Paired NLL and delta-minus-static comparisons are recorded."
+  eta: "CAPEval and two milestone jobs remain; no fixed completion-time claim."
   setup:
     Arms: SMA-61's priced router at three, five and eight times its compute price, plus one arm at five times that raises the costly layers' prices only twice; compared with SMA-58's separate-tower model and SMA-61's anneal-only and priced routers, all on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -61,7 +55,11 @@ tldr:
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
-  runs: {}
+  runs:
+    x-route-priced-l009-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/p63l8rka
+    x-route-priced-l015-held-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/m4m5th5q
+    x-route-priced-l015-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/dl2a7ccg
+    x-route-priced-l024-s42: https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/qqqzcgwe
   report:
 ---
 
@@ -328,7 +326,20 @@ The contrasts say what the price did, read only where they count: P3, P5 and P8 
 
 ## Results
 
-Filled at the results stage.
+Partial closeout, 2026-11-08: final GPU scoring and all own router probes passed. All 20 requested checkpoints (180 files) were returned to Azure without optimizer state, with byte counts and full SHA readback matched to the original source-cache receipts. Four CPU jobs now run the three prescribed CAPEval passes per arm. P3/P5 milestone jobs are complete; P8/P5h milestone jobs remain in progress. Scientific acceptance is pending.
+
+The following paired contrasts use the retained X-dist reference and the approved scorer at `419d042f`; no evaluation from PR103 is mixed in. There are 1,000 matching image keys and caption-token counts, 10,000 paired bootstrap draws, and one training seed per arm.
+
+| Arm | Caption-token NLL | Inference keep | NLL difference vs X-dist (95% CI) | Delta minus measured S(k) (95% CI) | Compute / NLL criteria |
+| --- | ----------------: | -------------: | --------------------------------- | ---------------------------------- | ---------------------- |
+| P3  |          4.613721 |         0.4637 | +0.04812 [+0.03001, +0.06629]     | -1.84448 [-1.90173, -1.78859]      | pass / fail            |
+| P5  |          4.643417 |         0.4088 | +0.07782 [+0.05665, +0.09901]     | -1.75963 [-1.81539, -1.70373]      | pass / fail            |
+| P8  |          4.667712 |         0.3900 | +0.10211 [+0.07923, +0.12477]     | -1.73451 [-1.78992, -1.67837]      | pass / fail            |
+| P5h |          4.560292 |         0.4786 | -0.00531 [-0.02422, +0.01307]     | -1.75810 [-1.81290, -1.70317]      | pass / pass            |
+
+P3/P5/P8 fail the prespecified +0.03 caption-NLL tolerance. P5h passes both compute and NLL criteria; its CAPEval coverage/precision criteria are still pending. All four have a negative paired delta-minus-static interval relative to the measured static comparator, which does not cover every possible fixed subset. The intervals quantify image-sampling uncertainty and exclude training-seed variation. No final recipe is selected yet.
+
+[Full precision paired outputs and provenance](results/compare-prejudge/validation.json), [router comparison](results/compare-prejudge/router-compare.json), [validated evaluation and return counts](setup/evidence/posttrain-judges-20261108/collection/cpu-audit/summary.json), and per-arm Tier-A files under `results/`. These are partial results; CAPEval will complete the fixed decision rule.
 
 ## Log
 
@@ -382,3 +393,22 @@ SMA-61's unchanged non-finite, post-step-680 gradient and post-step-2,267 keep-c
 
 - 2026-11-08: verified all four formal training completions at the unchanged approved code `419d042f66a2e0538ebfd07ad592edc47855dee6`. Each has 22,667 metric rows, exit 0, step-3,500/5,000 guard passes, and the five required checkpoints (1k/2.5k/5k/10k/final). Original training ids: P3 `35abe040bba4c1a3`, P5 `4d1bb085bb5612f4`, P8 `a6621173c8b854ce`, P5h `e37996106f02e85e`; all completed on 2026-11-07 and were removed from native polling. [Full public receipts](setup/evidence/closeout-started-20261108/formal-outcomes/summary.json). Training keep is not inference keep or scientific acceptance.
 - 2026-11-08: submitted eight independent one-H100 closeout jobs (one final tier-A plus own 200-image router probe and one four-checkpoint milestone job per arm), plus four CPU-only jobs returning all 20 required checkpoints without optimizer state. Native ids are in `jobs:`; [evaluation receipts](setup/evidence/closeout-started-20261108/posttrain-submissions.json), [return receipts](setup/evidence/closeout-started-20261108/return-a02-submissions.json). Both finite packages validate source/manifest identities, completed training and full checkpoint SHA; they retain bounded worker-local staging and strict reuse. Their 22 evaluation and seven return CPU fixture checks passed. No training or retained X-dist static probe is rerun. Three CAPEval passes per final arm and the paired comparisons remain pending; original outputs are preserved.
+
+### 2026-11-08: final evaluations, probes and returns passed; CAPEval released
+
+All four final GPU evaluation/probe jobs passed with the prescribed per-item counts, exact checkpoints and MATH path. P3/P5 milestone jobs passed all four checkpoints. The public receipts were transferred with full SHA verification and the original validation predicates were independently rerun. All four return jobs passed: 20 checkpoints, 180 files, no optimizer; source-cache manifests and Azure readback match on full SHA and bytes. Completed native IDs remain in the earlier Log and [observation](setup/evidence/posttrain-judges-20261108/observation/summary.json); they are no longer queried natively.
+
+The four final CAPEval CPU jobs were submitted once at 09:15-09:17 UTC and worker-confirmed judging by 09:31 UTC. Each uses three passes on the original 300 greedy captions; no GPU inference is repeated.
+
+| Arm                        | CPU judge job      |
+| -------------------------- | ------------------ |
+| `x-route-priced-l009`      | `3d2ff04563440de3` |
+| `x-route-priced-l015`      | `61e483980a32e151` |
+| `x-route-priced-l024`      | `d5bc18efa996d1cd` |
+| `x-route-priced-l015-held` | `74572bd0fbd5b58f` |
+
+[Submission receipts](setup/evidence/posttrain-judges-20261108/final-judge-a03-submissions.json), [frozen judge package](setup/merlin-a03-final-judge/), and [partial paired comparisons](results/compare-prejudge/validation.json). Scientific code, metric definitions, arms and seed remain unchanged. The X-dist static probe is reused, not rerun.
+
+Observation-only corrections: the local collector initially required 1,000 geometry pairs at milestones, while the approved milestone protocol requires 256. It stopped without changing remote outputs; the corrected collector only filled missing local files. The return audit initially looked for full SHA in source identity manifests; it now joins the original staged-checkpoint full-SHA receipts. Both original failed local audit records are preserved; all accepted evaluation/return artifacts independently pass the corrected audit. No training, inference or checkpoint upload was replayed.
+
+All four offline training runs have now been uploaded once and grouped/named according to the runbook. W&B API readback verified the approved commit and final `train/global_step=22667` for every run; links are in the frontmatter. [Sync and readback receipts](setup/evidence/posttrain-judges-20261108/wandb/wandb-a04-public/completion.json). The system W&B installation had a protobuf import failure; an isolated CPU sync environment uses the pinned W&B/protobuf versions. An initial identity preflight stopped before authentication/upload because the native trainer display name is `<arm>-0p6b-s42-cosine`; the corrected check binds that exact name and native job ID before the standard post-upload annotation. No training, model runtime or metrics were changed, and no secret or private log is included.

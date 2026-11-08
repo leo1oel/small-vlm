@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/probe/x-route-priced-l015-held-s42.json",
+  "sha256": "53b6e3b51242ef4d30cbdfd881ae2de651e3267bfb5e97b7ff368b40795ca2df",
+  "bytes": 156313,
+  "images": 200,
+  "layers": 28
+}

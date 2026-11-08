@@ -1,0 +1,23 @@
+{
+  "source": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/probe",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-11-08T09:20:33+00:00",
+  "files": {
+    "x-route-priced-l009-s42.json": {
+      "sha256": "b1bf71c836a473da6f5082c010bfc363064215feecb5548c6753ed9091b38818",
+      "bytes": 156273
+    },
+    "x-route-priced-l015-held-s42.json": {
+      "sha256": "53b6e3b51242ef4d30cbdfd881ae2de651e3267bfb5e97b7ff368b40795ca2df",
+      "bytes": 156313
+    },
+    "x-route-priced-l015-s42.json": {
+      "sha256": "3077b566938c3180cb432e56f6345674646adcbb451db0984dd355d6c0e7a5cc",
+      "bytes": 156376
+    },
+    "x-route-priced-l024-s42.json": {
+      "sha256": "bebdb70a69f346cf8333c6fcdc7bf02f9ec85007287ecc0bfebbcdc64b4acf0d",
+      "bytes": 156405
+    }
+  }
+}

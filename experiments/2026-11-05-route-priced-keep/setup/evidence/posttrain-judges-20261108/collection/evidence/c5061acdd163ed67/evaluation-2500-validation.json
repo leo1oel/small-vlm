@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015",
+  "profile": "milestones",
+  "step": 2500,
+  "checkpoint": "/tmp/small-vlm-checkpoints/cc1470b43aec4f80adc0a85b011983a3434b3a696bae6534b5c6af6ed8d94e2b",
+  "self_distill_path": "single",
+  "coco_images": 1000,
+  "recap_images": 256,
+  "geometry_pairs": 256,
+  "centroid_train": 5000,
+  "centroid_val": 5000,
+  "likelihood_items": {},
+  "caption_count": 0,
+  "pending_judge_passes": 0,
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-2500/coco1000.json",
+      "bytes": 356179,
+      "sha256": "3a45c904d154f135515d2985c46f700affff215e4ba2f4fbe95bad764a3d3b68"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-2500/recap256.jsonl",
+      "bytes": 81328,
+      "sha256": "ef436056085a0d6b6040d3c837e44c2ed6f6449c4e1dd10c87dd89bb3bc1bc8c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-2500/recap256.header.json",
+      "bytes": 417,
+      "sha256": "027ce23dc782188b75afc27fca0024e679e4e4434369dfefe5448b37a172b31a"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-2500/geometry.json",
+      "bytes": 62303,
+      "sha256": "874151c5f55ce89fd2dfc07c03be1211f713e1fd6b002e40c8203df3e10f2398"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-2500/centroid_probe.json",
+      "bytes": 1755,
+      "sha256": "d0b492be49a7dfd2e0683c7c2e8b0fb0556511b572bf877cba3d17a09fb7a06e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-2500/tier_a.json",
+      "bytes": 7044,
+      "sha256": "c5968650fd3c8a26224a09c11caf4e39e552e38078efb46ccef040ac9e6ea1d7"
+    }
+  ],
+  "scientific_acceptance": false,
+  "caption_token_nll": 4.436236360881449,
+  "inference_keep": 0.39955036336382194
+}

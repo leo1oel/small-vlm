@@ -1,0 +1,112 @@
+{
+  "a": "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/X",
+  "b": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l024-s42",
+  "coco1000": {
+    "caption_token": {
+      "nll_correct": {
+        "difference": 0.10211125814601996,
+        "ci95": [
+          0.07922943637036348,
+          0.12476773404880814
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_shuffled": {
+        "difference": -0.2894593682831269,
+        "ci95": [
+          -0.32148354068048723,
+          -0.25762031003951597
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_blank": {
+        "difference": 1.4132363007308935,
+        "ci95": [
+          1.354296024804375,
+          1.4714692010426849
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      }
+    },
+    "with_eos": {
+      "nll_correct": {
+        "difference": 0.024558302661459308,
+        "ci95": [
+          0.0019445551396370276,
+          0.046941736629641115
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_shuffled": {
+        "difference": -0.19963442093424555,
+        "ci95": [
+          -0.22960868913177304,
+          -0.16975554393354783
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_blank": {
+        "difference": 1.5403327986678486,
+        "ci95": [
+          1.4856359204463252,
+          1.5951060133747668
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      }
+    }
+  },
+  "recap256": {
+    "nll_image": {
+      "difference": 0.13926314510064963,
+      "ci95": [
+        0.13307935114446276,
+        0.14554838733656714
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_shuffled": {
+      "difference": -0.11629822993537522,
+      "ci95": [
+        -0.12374744237222628,
+        -0.10907590054776814
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_text_only": {
+      "difference": -0.14226873980651905,
+      "ci95": [
+        -0.14873938769433373,
+        -0.13593350675008986
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_gray": {
+      "difference": 0.8434908725365731,
+      "ci95": [
+        0.8251963912103444,
+        0.8624460136095031
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    }
+  }
+}

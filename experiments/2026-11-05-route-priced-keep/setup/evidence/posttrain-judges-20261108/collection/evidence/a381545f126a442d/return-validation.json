@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015",
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "optimizer": false,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-return/jobs/return-x-route-priced-l015-a02/worker/return-record/experiments/2026-11-05-route-priced-keep/results/x-route-priced-l015-s42/checkpoints.json",
+  "record_sha256": "fb604d4d312bc30c08eabe4d60097d64d1686a6bca1a6d91fb52cea24cfece4d",
+  "source_manifests": [
+    {
+      "manifest": "inputs/x-route-priced-l015-1000.json",
+      "manifest_sha256": "53edeb1888c4928d110e07482bad8abf1575e25eb35390dced2d962963ecf27f",
+      "step": 1000
+    },
+    {
+      "manifest": "inputs/x-route-priced-l015-2500.json",
+      "manifest_sha256": "cc1470b43aec4f80adc0a85b011983a3434b3a696bae6534b5c6af6ed8d94e2b",
+      "step": 2500
+    },
+    {
+      "manifest": "inputs/x-route-priced-l015-5000.json",
+      "manifest_sha256": "0ec6830c06abe82ff07e78e6dd8a38021f519fd1e043fb3da4ec983e33a725b8",
+      "step": 5000
+    },
+    {
+      "manifest": "inputs/x-route-priced-l015-10000.json",
+      "manifest_sha256": "66fcafd0eb8c131322f1c4d6659a8bbb3a44dcc850e026c894bcfeee8068209d",
+      "step": 10000
+    },
+    {
+      "manifest": "inputs/x-route-priced-l015-22667.json",
+      "manifest_sha256": "3fbacf6090019fc6799461b6fce642a70a13d529054bff241576a30c0f106fd4",
+      "step": 22667
+    }
+  ],
+  "azure_verification": "approved uploader verifies byte counts and full downloaded SHA; verified existing blobs follow its recorded SHA reuse protocol",
+  "files": 45
+}

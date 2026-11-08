@@ -1,0 +1,260 @@
+{
+  "checkpoints": {
+    "checkpoint-1000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/config.json",
+          "bytes": 17067,
+          "sha256": "c19d74fbeb3cda816bfb1a1a03af8e8ae63eaeda1117edf6ce97fd5dff68a665"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "53372829e33754849b3c21c21101a009dc92063d6bea1c4f3d689049f0bcba43"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-1000/trainer_state.json",
+          "bytes": 1521786,
+          "sha256": "c6a071e85ceac932a0ce19dfbdcbc65691a9613e1007a094435e59b7b58b68df"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-10000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/config.json",
+          "bytes": 17067,
+          "sha256": "c19d74fbeb3cda816bfb1a1a03af8e8ae63eaeda1117edf6ce97fd5dff68a665"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "50fe10dfd1c9f5f1eb5d71c3ae2644676ce1b71698e2d95e64a11a4f75fea8ea"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-10000/trainer_state.json",
+          "bytes": 18846236,
+          "sha256": "4f45dff8f9cb1b7f3d65344e81d9c4522ee90ee39d9b9a01e32604e8bc8c57f9"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-22667": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/config.json",
+          "bytes": 17067,
+          "sha256": "c19d74fbeb3cda816bfb1a1a03af8e8ae63eaeda1117edf6ce97fd5dff68a665"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "591068fd927e01977cb3fb15f24e9b6c3b901644b77b96817554cf66d9c57835"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 43402560,
+          "sha256": "b2d45cea7ad788b95b39d2074f460477c3c14d0f8a7222f479f04ea519af4cab"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-2500": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/config.json",
+          "bytes": 17067,
+          "sha256": "c19d74fbeb3cda816bfb1a1a03af8e8ae63eaeda1117edf6ce97fd5dff68a665"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "984ec5bfa88e62b781250d0024ff1556a2fac1d08322ff6bcc2fe5b4c733ce81"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-2500/trainer_state.json",
+          "bytes": 4341720,
+          "sha256": "3af04a11a85f5d1cf4fee7cc1091ddb32b70501d3d24a7d684d82816b66c4e61"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-5000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/config.json",
+          "bytes": 17067,
+          "sha256": "c19d74fbeb3cda816bfb1a1a03af8e8ae63eaeda1117edf6ce97fd5dff68a665"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/model.safetensors",
+          "bytes": 3810743108,
+          "sha256": "867d1ec1c9ee4fb48799dabc6969c480129ebf55cd2434945b33bcc602afcbf5"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/processor_config.json",
+          "bytes": 422,
+          "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42/checkpoint-5000/trainer_state.json",
+          "bytes": 9170337,
+          "sha256": "7f903a5a90783508897347020cffedfc0c1f3d26a07e9f68e632753b97f14c02"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-11-05-route-priced-keep",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/x-route-priced-l009-s42",
+  "run": "x-route-priced-l009-s42",
+  "runner": "seed",
+  "source": "/tmp/small-vlm-jobs/return-ecb767b1b3d048f7"
+}

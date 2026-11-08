@@ -1,0 +1,70 @@
+[
+  {
+    "python": "3.11.2",
+    "wandb": "0.29.0"
+  },
+  {
+    "offline_dirs": [
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l009/0.6b/s42/cosine/wandb/offline-run-20261106_203556-p63l8rka",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015-held/0.6b/s42/cosine/wandb/offline-run-20261106_203601-m4m5th5q",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015/0.6b/s42/cosine/wandb/offline-run-20261106_203719-dl2a7ccg",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l024/0.6b/s42/cosine/wandb/offline-run-20261106_203719-qqqzcgwe"
+    ]
+  },
+  {
+    "error_class": "ImportError",
+    "error_name": "wandb.proto.wandb_telemetry_pb2",
+    "frames": [
+      {
+        "file": "<string>",
+        "line": 9,
+        "function": "<module>"
+      },
+      {
+        "file": "wandb_runs.py",
+        "line": 110,
+        "function": "read_offline_run"
+      },
+      {
+        "file": "__init__.py",
+        "line": 22,
+        "function": "<module>"
+      },
+      {
+        "file": "__init__.py",
+        "line": 24,
+        "function": "<module>"
+      },
+      {
+        "file": "wandb_helper.py",
+        "line": 6,
+        "function": "<module>"
+      },
+      {
+        "file": "config_util.py",
+        "line": 12,
+        "function": "<module>"
+      },
+      {
+        "file": "filesystem.py",
+        "line": 19,
+        "function": "<module>"
+      },
+      {
+        "file": "wandb_settings.py",
+        "line": 33,
+        "function": "<module>"
+      },
+      {
+        "file": "deprecation.py",
+        "line": 6,
+        "function": "<module>"
+      },
+      {
+        "file": "telemetry.py",
+        "line": 10,
+        "function": "<module>"
+      }
+    ]
+  }
+]

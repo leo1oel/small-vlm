@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-08T06:09:06.099042+00:00",
+  "job_id": "ecb767b1b3d048f7",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l009",
+  "kind": "checkpoint-return",
+  "host": "n124-173-198",
+  "gpus": 0
+}

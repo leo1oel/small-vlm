@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "at": "2026-11-08T09:32:26.413763+00:00",
+  "runs": [
+    {
+      "status": "passed",
+      "arm": "x-route-priced-l009-s42",
+      "run_id": "p63l8rka",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/p63l8rka",
+      "native_training_job": "35abe040bba4c1a3",
+      "source_sha256": "5fb1639d9eb00407ec2bac0fa63e946a587e95c80f662521f18a0626e2cec15b",
+      "source_bytes": 167092145,
+      "already_existed": false,
+      "summary": {
+        "train/global_step": 22667,
+        "global_step": null,
+        "_step": 22667,
+        "train/loss": 1.3427402973175049,
+        "train/grad_norm": 2.117159128189087,
+        "train/epoch": 0.02573461792601709
+      },
+      "readback_verified": true
+    },
+    {
+      "status": "passed",
+      "arm": "x-route-priced-l015-held-s42",
+      "run_id": "m4m5th5q",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/m4m5th5q",
+      "native_training_job": "e37996106f02e85e",
+      "source_sha256": "41db9a11e931a2497c78a161faf0b57df34ad9f54c7c0fbb8840b17f8668e4c9",
+      "source_bytes": 163948838,
+      "already_existed": false,
+      "summary": {
+        "train/global_step": 22667,
+        "global_step": null,
+        "_step": 22667,
+        "train/loss": 1.3444498777389526,
+        "train/grad_norm": 2.0297975540161133,
+        "train/epoch": 0.02573461792601709
+      },
+      "readback_verified": true
+    },
+    {
+      "status": "passed",
+      "arm": "x-route-priced-l015-s42",
+      "run_id": "dl2a7ccg",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/dl2a7ccg",
+      "native_training_job": "4d1bb085bb5612f4",
+      "source_sha256": "e1a02829da0b94d8501016485b809760856275696c315d1dd020ece39e68c84c",
+      "source_bytes": 170494897,
+      "already_existed": false,
+      "summary": {
+        "train/global_step": 22667,
+        "global_step": null,
+        "_step": 22667,
+        "train/loss": 1.3439544439315796,
+        "train/grad_norm": 2.1715357303619385,
+        "train/epoch": 0.02573461792601709
+      },
+      "readback_verified": true
+    },
+    {
+      "status": "passed",
+      "arm": "x-route-priced-l024-s42",
+      "run_id": "qqqzcgwe",
+      "url": "https://wandb.ai/leonardo666-tsinghua-university/small-vlm/runs/qqqzcgwe",
+      "native_training_job": "a6621173c8b854ce",
+      "source_sha256": "89f3524e8920a87722f32cd5eaaa888bb86ae52ca7800cd6452c720a241a3400",
+      "source_bytes": 170773002,
+      "already_existed": false,
+      "summary": {
+        "train/global_step": 22667,
+        "global_step": null,
+        "_step": 22667,
+        "train/loss": 1.3444771766662598,
+        "train/grad_norm": 2.169855833053589,
+        "train/epoch": 0.02573461792601709
+      },
+      "readback_verified": true
+    }
+  ],
+  "packages": {
+    "wandb": "0.28.1",
+    "protobuf": "6.33.6",
+    "pyyaml": "6.0.2"
+  },
+  "code_sources": {
+    "wandb_runs.py": "e3310f1ced4df4e9edaa672f8b0153b8a8b9121cc4d48785286287112670c097",
+    "op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a"
+  }
+}

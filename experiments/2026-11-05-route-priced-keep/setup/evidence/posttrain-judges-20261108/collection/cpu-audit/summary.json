@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "evals": [
+    {
+      "arm": "x-route-priced-l009",
+      "step": 22667,
+      "caption_token_nll": 4.613721160114525,
+      "inference_keep": 0.46367133860978665,
+      "coco_images": 1000,
+      "geometry_pairs": 1000
+    },
+    {
+      "arm": "x-route-priced-l009",
+      "step": 1000,
+      "caption_token_nll": 4.480877451654949,
+      "inference_keep": 0.9513252041866193,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l009",
+      "step": 10000,
+      "caption_token_nll": 4.55317364198967,
+      "inference_keep": 0.43602514808212417,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l009",
+      "step": 2500,
+      "caption_token_nll": 4.442470276670544,
+      "inference_keep": 0.47027534095919815,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l009",
+      "step": 5000,
+      "caption_token_nll": 4.501381117469378,
+      "inference_keep": 0.41815406488790824,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l015",
+      "step": 22667,
+      "caption_token_nll": 4.643417000396047,
+      "inference_keep": 0.4087814401068788,
+      "coco_images": 1000,
+      "geometry_pairs": 1000
+    },
+    {
+      "arm": "x-route-priced-l015-held",
+      "step": 22667,
+      "caption_token_nll": 4.560292479035769,
+      "inference_keep": 0.47862667519958274,
+      "coco_images": 1000,
+      "geometry_pairs": 1000
+    },
+    {
+      "arm": "x-route-priced-l015",
+      "step": 1000,
+      "caption_token_nll": 4.46399832634263,
+      "inference_keep": 0.808039699792339,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l015",
+      "step": 10000,
+      "caption_token_nll": 4.551712070872243,
+      "inference_keep": 0.3780080387847343,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l015",
+      "step": 2500,
+      "caption_token_nll": 4.436236360881449,
+      "inference_keep": 0.39955036336382194,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l015",
+      "step": 5000,
+      "caption_token_nll": 4.546700868621143,
+      "inference_keep": 0.3283511283523294,
+      "coco_images": 1000,
+      "geometry_pairs": 256
+    },
+    {
+      "arm": "x-route-priced-l024",
+      "step": 22667,
+      "caption_token_nll": 4.667712451140909,
+      "inference_keep": 0.38997227946100793,
+      "coco_images": 1000,
+      "geometry_pairs": 1000
+    }
+  ],
+  "returns": [
+    {
+      "arm": "x-route-priced-l009",
+      "checkpoints": 5,
+      "files": 45,
+      "bytes": 19188224746,
+      "optimizer": false
+    },
+    {
+      "arm": "x-route-priced-l015",
+      "checkpoints": 5,
+      "files": 45,
+      "bytes": 19189664050,
+      "optimizer": false
+    },
+    {
+      "arm": "x-route-priced-l015-held",
+      "checkpoints": 5,
+      "files": 45,
+      "bytes": 19186576014,
+      "optimizer": false
+    },
+    {
+      "arm": "x-route-priced-l024",
+      "checkpoints": 5,
+      "files": 45,
+      "bytes": 19189929173,
+      "optimizer": false
+    }
+  ],
+  "source_collection_sha256": "d75ea83e3797f3d28caa818867c0ca82d04c83c477b6647368a10b4d1f82daca",
+  "cache_receipts_sha256": "cf02fabe146e2cbf85951d0476d88f9e3389fa3761014065bd162e5295fd2caa",
+  "validation": "Original pinned evaluation predicates re-executed on SHA-verified public outputs. Return file byte counts, full SHA, blob paths and no-optimizer identity match source staging receipts bound to original manifests. No Azure upload repeated.",
+  "observation_correction": "Milestone geometry is 256 pairs. Return source manifests contain file identity, while the staged-checkpoints receipts contain the required full SHA; the audit now reads both.",
+  "scientific_acceptance": false
+}

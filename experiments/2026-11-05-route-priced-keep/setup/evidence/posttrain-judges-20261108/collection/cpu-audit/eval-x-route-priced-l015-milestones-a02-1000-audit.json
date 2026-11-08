@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015",
+  "profile": "milestones",
+  "step": 1000,
+  "checkpoint": "/tmp/small-vlm-checkpoints/53edeb1888c4928d110e07482bad8abf1575e25eb35390dced2d962963ecf27f",
+  "self_distill_path": "single",
+  "coco_images": 1000,
+  "recap_images": 256,
+  "geometry_pairs": 256,
+  "centroid_train": 5000,
+  "centroid_val": 5000,
+  "likelihood_items": {},
+  "caption_count": 0,
+  "pending_judge_passes": 0,
+  "files": [
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-1000/coco1000.json",
+      "bytes": 356328,
+      "sha256": "e3e5551903fea95af0ad87303659efb8bd0246e0b53da6187a4a98fea7a4bac6"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-1000/recap256.jsonl",
+      "bytes": 81368,
+      "sha256": "8c7e1dd3405d3f0718e82d746155a039d73558382aa21332e5d5c4b626ea1204"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-1000/recap256.header.json",
+      "bytes": 417,
+      "sha256": "7dcb394559032c89c2817eda631ec4bb205ebaa8657f4091cac486ab3371c33c"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-1000/geometry.json",
+      "bytes": 62249,
+      "sha256": "1ea6a1454f9992576b5c558d6585d07292f91008f9ffc760d97968858f428715"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-1000/centroid_probe.json",
+      "bytes": 1758,
+      "sha256": "44540590870f9a7dd985b1a40c6a68b94be3594471a39e16b912a6dfe8e6be8f"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-1000/tier_a.json",
+      "bytes": 7040,
+      "sha256": "f9d4ddae268ad1f48a12df0e4890a1384d6b836697043ecafac7ceeacb69b494"
+    }
+  ],
+  "scientific_acceptance": false,
+  "caption_token_nll": 4.46399832634263,
+  "inference_keep": 0.808039699792339
+}

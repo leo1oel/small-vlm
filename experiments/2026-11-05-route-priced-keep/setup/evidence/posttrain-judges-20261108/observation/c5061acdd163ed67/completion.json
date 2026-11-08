@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-08T09:04:19.412326+00:00",
+  "status": "passed",
+  "phase": "completed",
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015",
+  "kind": "posttrain-eval",
+  "elapsed_seconds": 7269.75041559618,
+  "scientific_acceptance": false
+}

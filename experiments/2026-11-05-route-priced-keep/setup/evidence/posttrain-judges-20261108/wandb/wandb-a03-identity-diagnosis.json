@@ -1,0 +1,34 @@
+[
+  {
+    "run_id": "p63l8rka",
+    "name": "x-route-priced-l009-0p6b-s42-cosine",
+    "job_id": "35abe040bba4c1a3",
+    "active": false,
+    "synced": false,
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l009/0.6b/s42/cosine/wandb/offline-run-20261106_203556-p63l8rka"
+  },
+  {
+    "run_id": "m4m5th5q",
+    "name": "x-route-priced-l015-held-0p6b-s42-cosine",
+    "job_id": "e37996106f02e85e",
+    "active": false,
+    "synced": false,
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015-held/0.6b/s42/cosine/wandb/offline-run-20261106_203601-m4m5th5q"
+  },
+  {
+    "run_id": "dl2a7ccg",
+    "name": "x-route-priced-l015-0p6b-s42-cosine",
+    "job_id": "4d1bb085bb5612f4",
+    "active": false,
+    "synced": false,
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015/0.6b/s42/cosine/wandb/offline-run-20261106_203719-dl2a7ccg"
+  },
+  {
+    "run_id": "qqqzcgwe",
+    "name": "x-route-priced-l024-0p6b-s42-cosine",
+    "job_id": "a6621173c8b854ce",
+    "active": false,
+    "synced": false,
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l024/0.6b/s42/cosine/wandb/offline-run-20261106_203719-qqqzcgwe"
+  }
+]

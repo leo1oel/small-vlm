@@ -1,0 +1,14 @@
+{"at": "2026-11-08T06:09:06.256303+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-08T06:11:15.095012+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T06:11:15.266175+00:00", "phase": "checkpoint-1000", "event": "start"}
+{"at": "2026-11-08T06:31:00.216942+00:00", "phase": "checkpoint-1000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T06:31:00.596285+00:00", "phase": "checkpoint-2500", "event": "start"}
+{"at": "2026-11-08T06:49:38.175537+00:00", "phase": "checkpoint-2500", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T06:49:38.323511+00:00", "phase": "checkpoint-5000", "event": "start"}
+{"at": "2026-11-08T07:01:31.251576+00:00", "phase": "checkpoint-5000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:01:31.365429+00:00", "phase": "checkpoint-10000", "event": "start"}
+{"at": "2026-11-08T07:20:47.429951+00:00", "phase": "checkpoint-10000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:20:47.641999+00:00", "phase": "checkpoint-22667", "event": "start"}
+{"at": "2026-11-08T07:38:00.758083+00:00", "phase": "checkpoint-22667", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:38:01.373344+00:00", "phase": "azure-return", "event": "start"}
+{"at": "2026-11-08T08:16:55.201863+00:00", "phase": "azure-return", "event": "exit", "exit_code": 0}

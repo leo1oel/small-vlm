@@ -1,0 +1,22 @@
+{"at": "2026-11-08T07:03:32.388303+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-08T07:06:15.472201+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:06:15.573137+00:00", "phase": "models-eval-inputs", "event": "start"}
+{"at": "2026-11-08T07:16:49.763725+00:00", "phase": "models-eval-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:16:49.997480+00:00", "phase": "scores-inputs", "event": "start"}
+{"at": "2026-11-08T07:29:29.819742+00:00", "phase": "scores-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:29:30.049661+00:00", "phase": "checkpoint-cache-22667", "event": "start"}
+{"at": "2026-11-08T07:49:38.517281+00:00", "phase": "checkpoint-cache-22667", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:49:38.993111+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-08T07:49:43.685008+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:49:45.066682+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-08T07:49:51.278625+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:49:51.495594+00:00", "phase": "tier-a-22667-scores", "event": "start"}
+{"at": "2026-11-08T08:08:55.201174+00:00", "phase": "tier-a-22667-scores", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:08:55.313041+00:00", "phase": "tier-a-22667-captions", "event": "start"}
+{"at": "2026-11-08T08:33:13.907561+00:00", "phase": "tier-a-22667-captions", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:33:14.103188+00:00", "phase": "summary-22667", "event": "start"}
+{"at": "2026-11-08T08:33:17.104049+00:00", "phase": "summary-22667", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:33:17.186350+00:00", "phase": "validate-22667", "event": "start"}
+{"at": "2026-11-08T08:33:19.610009+00:00", "phase": "validate-22667", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:33:19.708122+00:00", "phase": "router-probe", "event": "start"}
+{"at": "2026-11-08T08:45:15.971475+00:00", "phase": "router-probe", "event": "exit", "exit_code": 0}

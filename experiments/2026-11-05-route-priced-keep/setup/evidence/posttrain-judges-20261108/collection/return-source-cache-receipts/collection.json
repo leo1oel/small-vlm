@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "files": [
+    {
+      "arm": "x-route-priced-l009",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-return/jobs/return-x-route-priced-l009-a02/worker/staged-checkpoints.json",
+      "bytes": 26260,
+      "sha256": "621214ec8a318416d665209ad0ede398d41941f02b4579b3c221b35f3f21ce2b"
+    },
+    {
+      "arm": "x-route-priced-l015",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-return/jobs/return-x-route-priced-l015-a02/worker/staged-checkpoints.json",
+      "bytes": 26307,
+      "sha256": "cd053240ae40a29fecf1611a38ccebd8741ca8a87a56f307453ed4659e39ead3"
+    },
+    {
+      "arm": "x-route-priced-l015-held",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-return/jobs/return-x-route-priced-l015-held-a02/worker/staged-checkpoints.json",
+      "bytes": 26286,
+      "sha256": "e69d3f7dd7c9d979bfd925600cefeac68071110ecc56db320a8a50ca47ae1388"
+    },
+    {
+      "arm": "x-route-priced-l024",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-return/jobs/return-x-route-priced-l024-a02/worker/staged-checkpoints.json",
+      "bytes": 26082,
+      "sha256": "bbce2afbb76d6d2a2a2fa23dd11c253828c021ed1b0564a9c7de26e433c36966"
+    }
+  ]
+}

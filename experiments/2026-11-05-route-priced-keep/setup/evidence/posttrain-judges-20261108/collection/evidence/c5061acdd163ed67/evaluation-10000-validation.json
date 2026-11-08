@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015",
+  "profile": "milestones",
+  "step": 10000,
+  "checkpoint": "/tmp/small-vlm-checkpoints/66fcafd0eb8c131322f1c4d6659a8bbb3a44dcc850e026c894bcfeee8068209d",
+  "self_distill_path": "single",
+  "coco_images": 1000,
+  "recap_images": 256,
+  "geometry_pairs": 256,
+  "centroid_train": 5000,
+  "centroid_val": 5000,
+  "likelihood_items": {},
+  "caption_count": 0,
+  "pending_judge_passes": 0,
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-10000/coco1000.json",
+      "bytes": 356220,
+      "sha256": "3c2b18bca4f31ec8c8e08ddfdf75a9a84925f5902725fc7416579365feaf44ff"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-10000/recap256.jsonl",
+      "bytes": 81469,
+      "sha256": "0b92fab255d307b33ae8211e43f1ca7c2596c81f5ec082cf314b2c9219286eff"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-10000/recap256.header.json",
+      "bytes": 417,
+      "sha256": "f1298f8f341fb4b2ea10b8cad175e8869faa15003b9606dcd30e8d1450e35ec6"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-10000/geometry.json",
+      "bytes": 62242,
+      "sha256": "96961e955b9e74bff613f70e988cf8155121100610e493f869ca2bd9effc6741"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-10000/centroid_probe.json",
+      "bytes": 1756,
+      "sha256": "cdbe2150b829b0c8841044e905a99b3b9695539da4c0820fb76a3d88cf2e451a"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42-10000/tier_a.json",
+      "bytes": 7044,
+      "sha256": "625b1114439144ae3add76ba20e4b7ac28235a6206fc588e44c10175462e8b92"
+    }
+  ],
+  "scientific_acceptance": false,
+  "caption_token_nll": 4.551712070872243,
+  "inference_keep": 0.3780080387847343
+}

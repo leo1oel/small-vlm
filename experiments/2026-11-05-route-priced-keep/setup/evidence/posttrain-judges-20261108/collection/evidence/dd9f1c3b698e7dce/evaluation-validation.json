@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l015",
+  "profile": "final",
+  "self_distill_path": "single",
+  "caption_count": 300,
+  "checkpoints": [
+    {
+      "step": 22667,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-final-a02/worker/evaluation-22667-validation.json",
+      "sha256": "4699f1c2b55510266cd4f203900c88abdb29ae7b4e0e4333fab566afa1e714c7"
+    }
+  ],
+  "scientific_acceptance": false
+}

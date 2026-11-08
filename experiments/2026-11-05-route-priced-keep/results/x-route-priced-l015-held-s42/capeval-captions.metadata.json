@@ -1,0 +1,37 @@
+{
+  "benchmark": "CAPEval",
+  "checkpoint": "/tmp/small-vlm-checkpoints/36530fb6b555670f3a0de1134d8975a4b50c1128d29d049d697924a9de354cde",
+  "checklist_jsonl": "/tmp/small-vlm-inputs/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f/benchmarks/CAPEval/data/checklist.jsonl",
+  "images_dir": "/tmp/small-vlm-inputs/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f/benchmarks/CAPEval/data/image",
+  "num_images": 300,
+  "disabled_reader_layers": [],
+  "conversation_mode": "plain",
+  "plain_caption_terminal": "eos",
+  "requested_query": "Analyze the image in a comprehensive and detailed manner.",
+  "effective_query": "",
+  "plain_template_drops_query_text": true,
+  "decoding": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_new_tokens": 2048,
+    "stop_strings": null,
+    "plain_terminal_separator_postprocess": false
+  },
+  "caption_words": {
+    "mean": 619.7666666666667,
+    "min": 187,
+    "max": 1811
+  },
+  "model_info": {
+    "image_token_index": -200,
+    "image_start_token": "<im_start>",
+    "image_end_token": "<im_end>",
+    "image_token": "<image>",
+    "use_start_end_tokens": false,
+    "audio_token": "<audio>",
+    "audio_token_index": -201,
+    "conversation_version": "plain",
+    "encoder_free": false,
+    "has_audio": false
+  }
+}

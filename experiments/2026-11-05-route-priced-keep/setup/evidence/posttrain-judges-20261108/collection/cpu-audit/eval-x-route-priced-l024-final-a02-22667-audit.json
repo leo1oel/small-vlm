@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l024",
+  "profile": "final",
+  "step": 22667,
+  "checkpoint": "/tmp/small-vlm-checkpoints/7f47b247809d6592df7c6d36d78d3f87b1d821c7a3b644886531cd75e7ccdfb9",
+  "self_distill_path": "single",
+  "coco_images": 1000,
+  "recap_images": 256,
+  "geometry_pairs": 1000,
+  "centroid_train": 5000,
+  "centroid_val": 5000,
+  "likelihood_items": {
+    "pope": 9000,
+    "sugarcrepe": 7511,
+    "imagenet100_zeroshot": 1000
+  },
+  "caption_count": 300,
+  "pending_judge_passes": 3,
+  "files": [
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/coco1000.json",
+      "bytes": 356654,
+      "sha256": "623adcfc54a36390617ab004d64d4707a891da3a4e38e4a87c6401130cdddc84"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/recap256.jsonl",
+      "bytes": 81524,
+      "sha256": "b80b18f53ba6d8ab41f09c66b64351be5911b36e721687f9499d29e258c03f9f"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/recap256.header.json",
+      "bytes": 417,
+      "sha256": "d8bce29ff709b62e282e5e74727e340bc46e9078ed6bfb2183775194bf7287a7"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/geometry.json",
+      "bytes": 62174,
+      "sha256": "20d8b48e48b7d5aede597977ac7beeb7455d4ad24af5184e37d909746ad24c2f"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/centroid_probe.json",
+      "bytes": 1755,
+      "sha256": "2e2f2d3ff87154358c36433bcfe0603efda629cf46f577947dfc1f8c9efbd8bf"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/likelihood/pope.json",
+      "bytes": 3562,
+      "sha256": "c267f8083997b0783b1b332fba9facbe3e3aac5a2c7d509da82970095f1e8e7f"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/likelihood/pope.jsonl",
+      "bytes": 3142535,
+      "sha256": "2184c6e6ee48e22d1a111f743b557eb8b42ab8e9b2e6f4b16f9ef75da0df3889"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/likelihood/sugarcrepe.json",
+      "bytes": 5418,
+      "sha256": "2b909427c9fc16d843243ef97a92e7178a0d8062d25899324384a657c4edea4f"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/likelihood/sugarcrepe.jsonl",
+      "bytes": 3429819,
+      "sha256": "19533781b99aed385d2864e4cb0057392a4fc92e52d9784531adc844a74bf029"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1270,
+      "sha256": "d31d8bbc6605c2a9451d9a1a64f430c6f35d1d6f727b075337ad94d9c94fdb64"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/likelihood/imagenet100_zeroshot.jsonl",
+      "bytes": 209131,
+      "sha256": "7cd809bb091be4b02fb3b05381bdf58632a47748e4636bbfe490f4144720f700"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/capeval-captions.json",
+      "bytes": 1396283,
+      "sha256": "8e091abf46fab0add7e1675f53a81a8fb7d832bd0abb7868ff224aebfac1337d"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/capeval-captions.metadata.json",
+      "bytes": 1288,
+      "sha256": "d953f2dff2f71732f1e12e9352034fa224130e3aaabdca46f4c5cc6dc9964155"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/capeval-caption-stats.json",
+      "bytes": 257,
+      "sha256": "bedc4133622b8b2360fb3684d61bad43d154a17f57797c1b9a168bd315d13027"
+    },
+    {
+      "path": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/cpu-audit/view/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/tier_a.json",
+      "bytes": 15009,
+      "sha256": "8b5b7fe79f7a86dc123202e9938f5785460925148d67b5c81ad8c542bddea301"
+    }
+  ],
+  "scientific_acceptance": false,
+  "caption_token_nll": 4.667712451140909,
+  "inference_keep": 0.38997227946100793
+}

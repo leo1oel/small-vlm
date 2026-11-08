@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-08T09:32:17.527819+00:00",
+  "arm": "x-route-priced-l024-s42",
+  "run_id": "qqqzcgwe",
+  "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l024/0.6b/s42/cosine/wandb/offline-run-20261106_203719-qqqzcgwe/run-qqqzcgwe.wandb",
+  "source_sha256": "89f3524e8920a87722f32cd5eaaa888bb86ae52ca7800cd6452c720a241a3400",
+  "source_bytes": 170773002,
+  "already_exists": false
+}

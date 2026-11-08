@@ -1,0 +1,31 @@
+{
+  "source": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-s42-10000",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-11-08T09:20:32+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "cdbe2150b829b0c8841044e905a99b3b9695539da4c0820fb76a3d88cf2e451a",
+      "bytes": 1756
+    },
+    "coco1000.json.gz": {
+      "sha256": "3c2b18bca4f31ec8c8e08ddfdf75a9a84925f5902725fc7416579365feaf44ff",
+      "bytes": 356220
+    },
+    "geometry.json": {
+      "sha256": "96961e955b9e74bff613f70e988cf8155121100610e493f869ca2bd9effc6741",
+      "bytes": 62242
+    },
+    "recap256.header.json": {
+      "sha256": "f1298f8f341fb4b2ea10b8cad175e8869faa15003b9606dcd30e8d1450e35ec6",
+      "bytes": 417
+    },
+    "recap256.jsonl": {
+      "sha256": "0b92fab255d307b33ae8211e43f1ca7c2596c81f5ec082cf314b2c9219286eff",
+      "bytes": 81469
+    },
+    "tier_a.json": {
+      "sha256": "625b1114439144ae3add76ba20e4b7ac28235a6206fc588e44c10175462e8b92",
+      "bytes": 7044
+    }
+  }
+}

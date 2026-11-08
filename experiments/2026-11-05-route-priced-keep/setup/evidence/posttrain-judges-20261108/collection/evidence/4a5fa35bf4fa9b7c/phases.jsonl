@@ -1,0 +1,42 @@
+{"at": "2026-11-08T07:03:33.518580+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-08T07:06:15.458080+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:06:15.562724+00:00", "phase": "models-eval-inputs", "event": "start"}
+{"at": "2026-11-08T07:16:47.893021+00:00", "phase": "models-eval-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:16:48.060049+00:00", "phase": "scores-inputs", "event": "start"}
+{"at": "2026-11-08T07:29:25.083868+00:00", "phase": "scores-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:29:25.290538+00:00", "phase": "checkpoint-cache-1000", "event": "start"}
+{"at": "2026-11-08T07:50:04.098255+00:00", "phase": "checkpoint-cache-1000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T07:50:04.217976+00:00", "phase": "checkpoint-cache-2500", "event": "start"}
+{"at": "2026-11-08T08:07:54.370061+00:00", "phase": "checkpoint-cache-2500", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:07:54.473422+00:00", "phase": "checkpoint-cache-5000", "event": "start"}
+{"at": "2026-11-08T08:20:38.918834+00:00", "phase": "checkpoint-cache-5000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:20:39.023217+00:00", "phase": "checkpoint-cache-10000", "event": "start"}
+{"at": "2026-11-08T08:38:26.989609+00:00", "phase": "checkpoint-cache-10000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:38:27.146135+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-08T08:38:28.532044+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:38:28.643199+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-08T08:38:34.336568+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:38:34.747156+00:00", "phase": "tier-a-1000-milestone", "event": "start"}
+{"at": "2026-11-08T08:45:01.096404+00:00", "phase": "tier-a-1000-milestone", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:45:01.174812+00:00", "phase": "summary-1000", "event": "start"}
+{"at": "2026-11-08T08:45:03.767189+00:00", "phase": "summary-1000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:45:03.823855+00:00", "phase": "validate-1000", "event": "start"}
+{"at": "2026-11-08T08:45:04.432868+00:00", "phase": "validate-1000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:45:05.119366+00:00", "phase": "tier-a-2500-milestone", "event": "start"}
+{"at": "2026-11-08T08:51:22.788710+00:00", "phase": "tier-a-2500-milestone", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:51:22.957787+00:00", "phase": "summary-2500", "event": "start"}
+{"at": "2026-11-08T08:51:25.557696+00:00", "phase": "summary-2500", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:51:25.678410+00:00", "phase": "validate-2500", "event": "start"}
+{"at": "2026-11-08T08:51:26.314838+00:00", "phase": "validate-2500", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:51:26.446273+00:00", "phase": "tier-a-5000-milestone", "event": "start"}
+{"at": "2026-11-08T08:57:46.573320+00:00", "phase": "tier-a-5000-milestone", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:57:46.696832+00:00", "phase": "summary-5000", "event": "start"}
+{"at": "2026-11-08T08:57:50.710184+00:00", "phase": "summary-5000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:57:50.882525+00:00", "phase": "validate-5000", "event": "start"}
+{"at": "2026-11-08T08:57:51.621192+00:00", "phase": "validate-5000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T08:57:51.709943+00:00", "phase": "tier-a-10000-milestone", "event": "start"}
+{"at": "2026-11-08T09:04:16.799526+00:00", "phase": "tier-a-10000-milestone", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T09:04:17.126962+00:00", "phase": "summary-10000", "event": "start"}
+{"at": "2026-11-08T09:04:19.629207+00:00", "phase": "summary-10000", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T09:04:19.689298+00:00", "phase": "validate-10000", "event": "start"}
+{"at": "2026-11-08T09:04:20.327901+00:00", "phase": "validate-10000", "event": "exit", "exit_code": 0}

@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "verified_files": 123,
+  "corrected_local_reopen": "collected.json files is a mapping, not a list; no remote action or collection replay"
+}
