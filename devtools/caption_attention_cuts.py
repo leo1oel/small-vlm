@@ -115,7 +115,17 @@ def main() -> None:
     parser.add_argument("--conditions", default="correct,shuffled")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--validate-first", type=int, default=4)
+    parser.add_argument(
+        "--cut-mask",
+        choices=("legacy", "edges"),
+        default="legacy",
+        help="legacy: the causal mask minus text -> image edges, which also makes an "
+        "image_encoder checkpoint's image rows causal in the cut layers; edges: remove "
+        "only the text-query -> image-key edges (image rows unchanged, checked on the "
+        "--validate-first samples)",
+    )
     args = parser.parse_args()
+    edges_only = args.cut_mask == "edges"
     torch.backends.cuda.enable_flash_sdp(False)
     torch.backends.cuda.enable_mem_efficient_sdp(False)
     torch.backends.cuda.enable_cudnn_sdp(False)
@@ -147,6 +157,8 @@ def main() -> None:
         header = lines[0] if lines and "header" in lines[0] else None
         if header is None or header["header"]["cuts"] != {k: list(v) for k, v in cuts.items()}:
             raise ValueError(f"{args.output} was written with other cuts; use a new file")
+        if ("cut_mask" in header["header"]) != edges_only:
+            raise ValueError(f"{args.output} was written with another --cut-mask; use a new file")
         done = {row["key"] for row in lines[1:]}
     else:
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -165,6 +177,9 @@ def main() -> None:
                 "validated_first": args.validate_first,
             }
         }
+        # Legacy files keep their header byte for byte; the edges cut names itself.
+        if edges_only:
+            header["header"]["cut_mask"] = "edges: text-query -> image-key edges only"
         args.output.write_text(json.dumps(header) + "\n")
     start = time.time()
     with args.output.open("a") as sink:
@@ -187,8 +202,11 @@ def main() -> None:
                 assert batch.labels is not None
                 scores = {}
                 eos = last_target_is_eos(model, batch, int(processor.tokenizer.eos_token_id))
+                rows: list[torch.Tensor] | None = [] if index < args.validate_first else None
                 for name, layers in cuts.items():
-                    losses = token_losses_with_cut(model, batch, set(layers))
+                    losses = token_losses_with_cut(
+                        model, batch, set(layers), edges_only, rows if edges_only else None
+                    )
                     scores[name] = caption_and_eos(losses, eos)
                     row["caption_tokens"] = int(losses.numel()) - int(eos) - 1
                     row["targets"] = int(losses.numel())
@@ -196,13 +214,17 @@ def main() -> None:
                     normal, normal_count = score_normal_forward(
                         model, input_ids, torch.ones_like(input_ids), labels, media, batch.labels
                     )
-                    repeat = token_losses_with_cut(model, batch, set())
+                    repeat = token_losses_with_cut(model, batch, set(), edges_only)
                     no_cut = sum(scores["none"]) / row["targets"]
                     if normal_count != row["targets"] or abs(no_cut - normal) > 2e-5:
                         raise RuntimeError(f"no-cut {no_cut} differs from the forward {normal}")
                     if abs(float(repeat.sum()) - sum(scores["none"])) > 1e-4:
                         raise RuntimeError("repeated no-cut score differs")
-                    validate_full_cut_image_invariance(model, batch)
+                    validate_full_cut_image_invariance(model, batch, edges_only)
+                    if edges_only and rows:
+                        drift = max(float((r - rows[0]).abs().max()) for r in rows)
+                        if drift != 0.0:
+                            raise RuntimeError(f"a cut changed the image rows (max {drift})")
                 row[condition] = {name: list(value) for name, value in scores.items()}
             sink.write(json.dumps(row) + "\n")
             sink.flush()

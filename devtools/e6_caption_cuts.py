@@ -46,13 +46,18 @@ def install_text_image_cut(
 
 
 def install_text_image_cut_layers(
-    model: Any, batch: PreparedBackboneBatch, selected: set[int]
+    model: Any, batch: PreparedBackboneBatch, selected: set[int], edges_only: bool = False
 ) -> torch.Tensor:
     """Intersect original per-layer masks with the edge cut at the zero-based layers
     in `selected`.
 
     Starting from the checkpoint's installed mask is essential: ARM-E image
     rows may use non-causal visual construction, which E6 must leave intact.
+    The legacy cut (`edges_only=False`) intersects with the stock causal mask minus
+    text-query -> image-key edges, which also drops the bidirectional image -> image
+    edges of an `image_encoder` checkpoint, so its cut layers make image rows causal
+    as well; `edges_only=True` removes exactly the text-query -> image-key edges and
+    leaves every image row's attention as the checkpoint has it.
     """
     layers = model.model.layers
     if not layers:
@@ -71,6 +76,9 @@ def install_text_image_cut_layers(
         )
     cut = build_delayed_vision_mask(batch.attention_mask, batch.image_block_ids)
     causal = build_base_mask(batch.attention_mask)
+    if edges_only:
+        image = batch.image_block_ids.ge(0)
+        cut = ~((~image)[:, None, :, None] & image[:, None, None, :])
     # An all-ones 2D mask may be optimized to attention_mask=None by HF. The
     # xmodal attention hook intentionally requires a real mask before replacing
     # it, so an external checkpoint (native mode "none") needs this explicit
@@ -112,20 +120,31 @@ def validate_installed_cut_layers(
 
 
 def score_prepared(
-    model: Any, batch: PreparedBackboneBatch, direction: str, boundary: int
+    model: Any,
+    batch: PreparedBackboneBatch,
+    direction: str,
+    boundary: int,
+    edges_only: bool = False,
 ) -> tuple[float, int]:
     selected = set(cut_layer_indices(direction, boundary, len(model.model.layers)))
-    losses = token_losses_with_cut(model, batch, selected)
+    losses = token_losses_with_cut(model, batch, selected, edges_only)
     return float(losses.mean()), int(losses.numel())
 
 
 def token_losses_with_cut(
-    model: Any, batch: PreparedBackboneBatch, selected: set[int]
+    model: Any,
+    batch: PreparedBackboneBatch,
+    selected: set[int],
+    edges_only: bool = False,
+    image_rows: list[torch.Tensor] | None = None,
 ) -> torch.Tensor:
-    """Per-target NLL (fp32, target order) with text-to-image attention cut at `selected`."""
+    """Per-target NLL (fp32, target order) with text-to-image attention cut at `selected`.
+
+    When `image_rows` is a list, the final hidden states of the image rows are appended
+    to it (fp32), so a caller can check that a cut leaves the image rows unchanged."""
     if batch.labels is None:
         raise RuntimeError("teacher-forced splice dropped labels")
-    attention_mask = install_text_image_cut_layers(model, batch, selected)
+    attention_mask = install_text_image_cut_layers(model, batch, selected, edges_only)
     validate_installed_cut_layers(model, batch, selected)
     scalar = batch.attention_mask.long().cumsum(-1).sub(1).clamp_min(0)
     positions = None
@@ -154,6 +173,8 @@ def token_losses_with_cut(
             valid = targets.ne(int(getattr(model.config, "ignore_index", -100)))
             logits = model.lm_head(output.last_hidden_state[:, :-1][valid]).float()
             losses = F.cross_entropy(logits, targets[valid], reduction="none")
+            if image_rows is not None:
+                image_rows.append(output.last_hidden_state[batch.image_mask].float())
     finally:
         model._set_visual_mask(None)
         model._set_cross_modal_value_image_mask(None, clear_cache=True)
@@ -188,7 +209,9 @@ def score_normal_forward(
     return float(losses.mean()), int(losses.numel())
 
 
-def validate_full_cut_image_invariance(model: Any, batch: PreparedBackboneBatch) -> None:
+def validate_full_cut_image_invariance(
+    model: Any, batch: PreparedBackboneBatch, edges_only: bool = False
+) -> None:
     """Runtime proof that the full cut is consumed by attention.
 
     The counterfactual preserves sequence/layout and changes only image-row
@@ -220,10 +243,9 @@ def validate_full_cut_image_invariance(model: Any, batch: PreparedBackboneBatch)
         image_block_ids=batch.image_block_ids,
         image_position_ids=batch.image_position_ids,
     )
-    reference, count = score_prepared(model, reference_batch, "prefix", len(model.model.layers))
-    counterfactual, changed_count = score_prepared(
-        model, changed, "prefix", len(model.model.layers)
-    )
+    depth = len(model.model.layers)
+    reference, count = score_prepared(model, reference_batch, "prefix", depth, edges_only)
+    counterfactual, changed_count = score_prepared(model, changed, "prefix", depth, edges_only)
     if changed_count != count or abs(reference - counterfactual) > 2e-5:
         raise RuntimeError(
             "full cut did not remove dependence on same-layout image embedding values: "
