@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-08T17:10:58.179855+00:00",
+  "source": "coordinator instruction in current conversation",
+  "new_hf_nas_streams": 4,
+  "one_gpu_preparation_streams": 8,
+  "total_source_streams_max": 12,
+  "third_bulk_preparation_allowed": false,
+  "a05": "preserved deployed, never submitted",
+  "a06": "fresh unsubmitted",
+  "all_16_prestage_before_upload": true,
+  "required_disk_reserve_bytes": 100000000000,
+  "scientific_changes": false
+}

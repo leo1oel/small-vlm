@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T17:12:49.493580+00:00",
+  "hf_source_streams": 4,
+  "other_reserved_streams": 8,
+  "max_total_source_streams": 12,
+  "third_bulk_preparation_allowed": false,
+  "a05_control_absent": true,
+  "a06_control_absent": true,
+  "sma66_not_submitted": true,
+  "p_models_sha256": "f71e771d9518c3160da495979c1fa3fca02a12d5a75d2062471650148e7898a7",
+  "p_models_end": {
+    "at": "2026-11-08T16:36:22.880616+00:00",
+    "phase": "models-eval-cache",
+    "event": "exit",
+    "exit_code": 0
+  },
+  "pr_worker_started": false,
+  "pr_latest_phase": []
+}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-08T17:13:08.162745+00:00",
+  "job_id": "fdf26499289b0787",
+  "cli_exit_code": 0,
+  "config_sha256": "926a3ba40d6f46411122668b85de36057b1f4488772ab2e2a25517d0b77fdbe9",
+  "manifest_sha256": "3fac056856f10577e2c6b5943c57e062d32c4591dd8cb91a3169e933c53ab88d",
+  "kind": "hf-delivery",
+  "gpus": 0,
+  "cpus": 8,
+  "targets": {
+    "dataset": "funnyhappy2/small-vlm-results",
+    "model": "funnyhappy2/small-vlm-checkpoints"
+  },
+  "payload_bytes": 61397566567
+}

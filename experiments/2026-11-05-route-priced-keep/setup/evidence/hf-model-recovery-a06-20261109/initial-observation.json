@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-08T17:13:29.055052+00:00",
+  "job_id": "fdf26499289b0787",
+  "files": {
+    "submission.json": {
+      "bytes": 477,
+      "sha256": "cfb6daee01c5ba765109fe320d769e512d44e903ae3517eef2af73c98d54b615"
+    }
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304358892"
+  },
+  "phase": null,
+  "completion": null,
+  "nas_staging_complete": null,
+  "worker": null,
+  "progress": {},
+  "targets": null
+}

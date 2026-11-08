@@ -1,0 +1,156 @@
+{
+  "status": "deployed-validated-not-submitted",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/a06",
+  "files": [
+    {
+      "name": "FULL_PLAN.json",
+      "bytes": 410808,
+      "sha256": "32ce7520e6ec2646485f7b79bb14e3a717f6114c2570fe34e8eb6103402a9f5c"
+    },
+    {
+      "name": "PLAN.json",
+      "bytes": 97535,
+      "sha256": "1d016ab9073d259765c9247fab23d27da6327f814e63b1c1580a372003c20c6c"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2007,
+      "sha256": "d3099d4e1ef043724da72c251691d8c5e2b47e483b4fe3e259eb554e80bba66a"
+    },
+    {
+      "name": "bounded-lfs-validation.json",
+      "bytes": 446587,
+      "sha256": "0ea48f7689c7dd83983228b0b5d4950729a61c22c7be92b41fed0ea65eeb01f5"
+    },
+    {
+      "name": "bounded_lfs.py",
+      "bytes": 18841,
+      "sha256": "e0b8785fccc1680f438b5a3614c0abbfc8031523c96df901d79600d98865cb2a"
+    },
+    {
+      "name": "configs/upload-models-a06.json",
+      "bytes": 3496,
+      "sha256": "926a3ba40d6f46411122668b85de36057b1f4488772ab2e2a25517d0b77fdbe9"
+    },
+    {
+      "name": "hf-reconciliation.json",
+      "bytes": 868,
+      "sha256": "2f2698311a89d7812871c0484e19dbcb494396cba973862380bea141fa9fcdee"
+    },
+    {
+      "name": "hf_auth.py",
+      "bytes": 2394,
+      "sha256": "d4a30c6ffcc10fc3b265549b7501df4c0c10d663acb614297e16f0e92727cf17"
+    },
+    {
+      "name": "hf_worker.py",
+      "bytes": 17564,
+      "sha256": "8f9d66d5923de98c181dc1e431fb0d485fe61f0be251bba4501a4e21d3f6e09a"
+    },
+    {
+      "name": "lfs-layout-a04.json",
+      "bytes": 9325,
+      "sha256": "a729424749bc08c7859d69169b7e3257da4aa1dc5def70b55217ca8897e48bf1"
+    },
+    {
+      "name": "manifests/upload-models-a06.yaml",
+      "bytes": 2128,
+      "sha256": "3fac056856f10577e2c6b5943c57e062d32c4591dd8cb91a3169e933c53ab88d"
+    },
+    {
+      "name": "model-integration-validation.json",
+      "bytes": 3021,
+      "sha256": "20029bea3b49edb510d97d0fa3d510a9b80f79c20e3e91f1e3a822ffa7a92194"
+    },
+    {
+      "name": "model_recovery.py",
+      "bytes": 7914,
+      "sha256": "9b4ad230e390f5a371d73bbc6902fbeb2068dd86d944a43372996b359ccfa0df"
+    },
+    {
+      "name": "nas-budget-policy.json",
+      "bytes": 447,
+      "sha256": "7666579bb467a2dfb319f11414bcbb4cda7b61ec5bf46368d3c13e4af657737e"
+    },
+    {
+      "name": "previous-accepted-models.json",
+      "bytes": 248320,
+      "sha256": "c3afc6e7d9ab0eb11b6ad79ebe8c9341604aaa3597b0efd790d258e3c94d353f"
+    },
+    {
+      "name": "previous-completion.json",
+      "bytes": 3547,
+      "sha256": "6ac052d6f7890112f232980400e9c105dc1cf066fc8e4efd4603e259bec9c821"
+    },
+    {
+      "name": "previous-dataset-delivery.json",
+      "bytes": 6500,
+      "sha256": "a965d97540b81322971c330acfad15a35001c0c143188b3af56b71b5393d3fb4"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "remote_readback.py",
+      "bytes": 3484,
+      "sha256": "e3f68ffb1652ea2994afe75f743b2c6873a572a8c33d997e10f9f039c41fabf1"
+    },
+    {
+      "name": "requirements.txt",
+      "bytes": 240,
+      "sha256": "3b5cf0770735ed6adda651775329099840d710ea40de465c8bfcf5724753210f"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2510,
+      "sha256": "fff239d4eff4de6efa4e4d5cdb2cea2d2e2d281932c3dbbcf8d5912ee9424af7"
+    },
+    {
+      "name": "test_bounded_lfs.py",
+      "bytes": 20634,
+      "sha256": "2295ae3f7ad0374af10e887ba56b2a45b20a06b43a322cd995a882cb273ea656"
+    },
+    {
+      "name": "test_hf_commit.py",
+      "bytes": 4603,
+      "sha256": "6070c7acc92a9f4a3f6b43eb7532224f629bbb0124c592e075bd4c1495dc694c"
+    },
+    {
+      "name": "test_hf_worker.py",
+      "bytes": 4927,
+      "sha256": "4e269f3abaf7c56938d8b23a24b471afc092d83103553153af59be57738f9f8d"
+    },
+    {
+      "name": "test_model_recovery.py",
+      "bytes": 8013,
+      "sha256": "d9c53173dec822695b250b8c03696a0520594d301519dbba9ee2b1b73a450089"
+    },
+    {
+      "name": "test_model_transport.py",
+      "bytes": 4442,
+      "sha256": "86b760aafe4a01ab36a37201f99db28ae4bd57fb7fec8b15af0a62ef01dd1078"
+    },
+    {
+      "name": "test_prestage.py",
+      "bytes": 3331,
+      "sha256": "86d248ea24f93de10602e2552ef0b30590d313ad3d3da5f961c9016659999d2d"
+    },
+    {
+      "name": "test_remote_readback.py",
+      "bytes": 4886,
+      "sha256": "3c29549a22df9d646a6e3a84e34b4b0f723a7dc1f562bcfc4f145c83085cd155"
+    },
+    {
+      "name": "test_source_budget.py",
+      "bytes": 2472,
+      "sha256": "bb5a9b555af4a663e1b4646bc5bf14f3805e25f3ac7a411b688cc9bd1b9c663a"
+    },
+    {
+      "name": "uv",
+      "bytes": 39437000,
+      "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085"
+    }
+  ]
+}
