@@ -1,0 +1,14 @@
+{
+  "arms": [
+    "n-twopass",
+    "n-twopass-sep"
+  ],
+  "at": "2026-11-08T16:24:36.785259+00:00",
+  "authorization": "Owner explicitly released both SMA-65 formal arms after the complete recovered smoke audits. The earlier wait for firstmate is superseded.",
+  "formal_release": true,
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "relay_thread": "01a1b98e-bd38-7bb1-b938-1046ba302047",
+  "scope": "Two original arms, seed42,4H100 each,default profile,22667steps; prescribed evaluation and Azure checkpoint returns without optimizer; no HF archive scope expansion.",
+  "seed": 42,
+  "source": "explicit-owner-relay-in-current-conversation"
+}

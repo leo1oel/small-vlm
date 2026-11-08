@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-07T17:57:59.659375+00:00",
+  "status": "passed",
+  "approved_likelihood_source_sha256": "c1508e1def3578ad80b6f1f9db770fd51db2a6608ecc966914007e8de14a1de0",
+  "native_limit": 20,
+  "native_selected": 14,
+  "subsets": 7,
+  "each": 2,
+  "model_steps": 0,
+  "secret_reads": 0,
+  "scheduler_calls": 0,
+  "statement": "Executed approved input-selection AST only, before RowSink/scorer work."
+}

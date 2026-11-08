@@ -1,0 +1,155 @@
+[
+  {
+    "at": "2026-11-08T16:44:15.928339+00:00",
+    "arm": "n-twopass",
+    "job_id": "954b22233fd0d32b",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304358044"
+    },
+    "start": {
+      "at": "2026-11-08T16:31:34.876619+00:00",
+      "config_sha256": "4188d8d39c9ca0c54d84c30f0b51476f9968ed50b8889f84cc041530a65d0c66",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "host": "n124-174-120",
+      "job_id": "954b22233fd0d32b",
+      "kind": "train"
+    },
+    "phase": {
+      "at": "2026-11-08T16:40:32.398629+00:00",
+      "phase": "train-n-twopass",
+      "event": "start"
+    },
+    "last_metric": {
+      "at": "2026-11-08T16:44:13.316512+00:00",
+      "loss": 7.630427837371826,
+      "grad_norm": 97.2547836303711,
+      "learning_rate": 1.3509544787077827e-06,
+      "step_time_s": 0.7574903033673763,
+      "peak_memory_allocated_gib": 39.02547216415405,
+      "total_flos": 7149339671527424.0,
+      "samples_seen_session": 2641.0,
+      "samples_seen": 2641.0,
+      "caption_valid_tokens": 35742.0,
+      "caption_two_pass_ce": 7.632935523986816,
+      "tflops_per_gpu": 35.38604949545837,
+      "epoch": 5.336070245391111e-05,
+      "num_input_tokens_seen": 1637658,
+      "train_runtime": 129.8879,
+      "train_tokens_per_second": 12608.239,
+      "step": 47
+    },
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": {
+      "anchor": {
+        "caption_two_pass_ce": {
+          "actual": 12.357720375061035,
+          "reference": 12.357720375061035,
+          "relative_error": 0.0,
+          "tolerance": 0.0001
+        },
+        "loss": {
+          "actual": 12.35725212097168,
+          "reference": 12.357720375061035,
+          "relative_error": 3.789162362829043e-05,
+          "tolerance": 0.0001
+        }
+      },
+      "row": {
+        "caption_two_pass_ce": 12.357720375061035,
+        "caption_valid_tokens": 35142.0,
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 393.17449951171875,
+        "learning_rate": 0.0,
+        "loss": 12.35725212097168,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 33.91776371002197,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 152974403829760.0,
+        "train_runtime": 80.4591,
+        "train_tokens_per_second": 437.514
+      }
+    },
+    "files": {
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "1a58cd2ccac264a125d82583ca9f0b3f99a8d40947943be4a17eb8ac755e10a0"
+      },
+      "runtime.log": {
+        "bytes": 4115,
+        "sha256": "60b40bcfacb65f6e3e51de23b641f9960295f21bac7be8f07d5b6f42ccf79f4d"
+      },
+      "models-eval-cache.log": {
+        "bytes": 1965,
+        "sha256": "74bf215b98fea458ea13871d2ca0c73afaa54b0f3bcfa934e7380952bd495768"
+      },
+      "start.json": {
+        "bytes": 265,
+        "sha256": "bacb9a227eeedc77964809489ea0428c5a957b2443fee25f7d893960e623a5a3"
+      },
+      "phases.jsonl": {
+        "bytes": 1046,
+        "sha256": "2e3615732689dad292a677561871023b5ef489dec531818d458d4a3f4146831d"
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "6fb0450a8e39b0e99267b95dfd095ce2fb91bf28df522ac324be75c058ae6d0e"
+      },
+      "hardware.json": {
+        "bytes": 744,
+        "sha256": "111639efa70cd2fdd6bf9671f5d71d6547bb168a5aad0e21ef757b6781744c30"
+      },
+      "shared-input-verification.json": {
+        "bytes": 719,
+        "sha256": "fc40511d70365e6fcbc12d99ff7f03219a565476631139b3657667552d7a0744"
+      },
+      "public-protocol-fixture.json": {
+        "bytes": 125,
+        "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+      },
+      "models-cache.json": {
+        "bytes": 543,
+        "sha256": "f71e771d9518c3160da495979c1fa3fca02a12d5a75d2062471650148e7898a7"
+      },
+      "train-n-twopass-startup.jsonl": {
+        "bytes": 455,
+        "sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f"
+      },
+      "train-n-twopass-step1.json": {
+        "bytes": 855,
+        "sha256": "41582d2fa8003b1fb326ff5bea46ebaa40690d9971a98895d0c934948f3fdb5f"
+      },
+      "train-n-twopass-observed-metrics.jsonl": {
+        "bytes": 28401,
+        "sha256": "b60db18a829305730dba23ce7501dc0fa73976b67479d1dee9d60779e7158495"
+      },
+      "train-n-twopass-metrics.jsonl": {
+        "bytes": 26662,
+        "sha256": "e675dc72944dfd0791892f30258099fed4bc43fb81c73fb0222b2ad996c953f2"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T16:44:18.611029+00:00",
+    "arm": "n-twopass-sep",
+    "job_id": "986e54cf8bd6a664",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304358321"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  }
+]

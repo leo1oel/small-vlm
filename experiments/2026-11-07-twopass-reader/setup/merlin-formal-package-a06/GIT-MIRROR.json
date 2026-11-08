@@ -1,0 +1,37 @@
+{
+  "note": "Input manifests are losslessly gzip-encoded only in this Git mirror to satisfy repository artifact limits. Frozen deployment bytes and original source identities are unchanged. Decompress and verify original bytes/SHA before reuse.",
+  "files": [
+    {
+      "original_name": "all-inputs.json",
+      "bytes": 5609421,
+      "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "gzip_file": "all-inputs.json.gz",
+      "gzip_bytes": 833118,
+      "gzip_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691"
+    },
+    {
+      "original_name": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "gzip_file": "models-eval-inputs.json.gz",
+      "gzip_bytes": 87371,
+      "gzip_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0"
+    },
+    {
+      "original_name": "scores-inputs.json",
+      "bytes": 3036367,
+      "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+      "gzip_file": "scores-inputs.json.gz",
+      "gzip_bytes": 378470,
+      "gzip_sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d"
+    },
+    {
+      "original_name": "judge-inputs.json",
+      "bytes": 128319,
+      "sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+      "gzip_file": "judge-inputs.json.gz",
+      "gzip_bytes": 19161,
+      "gzip_sha256": "ca12e01a327a211d6f5229e7cb0d733aec9b8ff8ae2e94499b7a4004717dd1db"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 id: 2026-11-07-twopass-reader
 title: Two-pass native model with the R-SEP reader in its second pass, trained on the two-pass CE alone, at 0.6B
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-twopass-rsep)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -22,7 +22,9 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-11-07-twopass-reader
 gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one seed per arm), plus smoke (about 1.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {"id": "954b22233fd0d32b", "arm": "n-twopass", "kind": "train", "state": "RUNNING"}
+  - {"id": "986e54cf8bd6a664", "arm": "n-twopass-sep", "kind": "train", "state": "QUEUED"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -32,8 +34,8 @@ tldr:
   question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm evaluations, formal training and final paired conclusions remain pending."
-  needs_decision: "Firstmate release of the two approved formal arms after the original observation-only smoke failures; both complete prescribed smoke gates now pass with unchanged code, settings and tolerances."
-  progress: "Both complete prescribed smokes pass: four-step training, step-1 anchors, two-pass scores/captions and zero-failure CPU judge passes. All smoke jobs are terminal. Formal runs remain 0/2 pending firstmate release after the original observation-only scoring failures."
+  needs_decision: 
+  progress: "Both complete smoke audits passed and the owner released both formal arms. Each four-H100 formal was submitted once; P has started training and passed both step-1 anchors; P+R is queued. No completed formal training or trained-model result is claimed."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -537,3 +539,18 @@ P+R's CPU smoke judge `2f34c567ea3eb30f` finished at 13:16:31 UTC with exit 0: o
 Together with [P's complete audit](setup/evidence/p-full-smoke-20261108/audit.json), this satisfies both prescribed smoke gates. These checkpoint-4 values establish functionality only. No training or completed evaluation was replayed; original failed receipts remain preserved. All smoke/comparator jobs are terminal and excluded from native polling, with no native allocation-release claim.
 
 Formal runs remain **0/2**. The original Run-section instruction says, "If any arm fails, record it in the Log and on the PR and launch no formal run until firstmate answers." Both recovered complete smoke gates now pass; firstmate's answer releasing the approved two seed-42, four-H100 formal arms is the remaining requirement. Scientific commit `16c9545e2cf2d8aaddb06c108df1efe47bf97608`, objective, settings, tolerances and post-warmup gradient guard stay unchanged.
+
+### 2026-11-08 16:39 UTC: owner release and two formal submissions
+
+The owner explicitly released both original formal arms in the current conversation, superseding the earlier wait for firstmate after the recovered smoke failures. Both complete audits and 89 source/evidence bindings were reverified remotely before submission; no smoke was repeated. Historical audits retain their original hold labels, while the new release gate records the owner decision explicitly. [Owner release](setup/merlin-formal-package-a06/owner-release.json) · [release gate](setup/merlin-formal-package-a06/release-gate.json).
+
+| Arm | Native job | Trial | Submitted UTC | Last verified state |
+| --- | --- | --- | --- | --- |
+| `n-twopass` | `954b22233fd0d32b` | `304358044` | 16:26:19 | training at step 47 with both original step-1 anchors passed |
+| `n-twopass-sep` | `986e54cf8bd6a664` | `304358321` | 16:39:08 | queued; no worker start yet |
+
+[Submissions and initial observation](setup/evidence/formal-release-20261108/initial-observation.json). Each uses the unchanged approved `16c9545e2cf2d8aaddb06c108df1efe47bf97608`, seed 42, four H100, 22,667 steps, 4 GPU x GA2 x 8,000 tokens, LR 2e-5, fp32 master weights/bf16 compute and the default throughput profile. Full-precision non-finite/step-1 guards and the registered steps 681–880 versus median 700–880 gradient guard remain active. Sixteen-hour outer limits include bounded preparation and up to twelve hours of training. New model checkpoints return to Azure without optimizer; the older additional HF archive does not expand.
+
+The current preparation audit found that the inherited runtime-copy helper used 16 source streams despite the intended total 8 bound. P's public receipt confirms that its 8.32GB runtime copy used 16 for 80.124 seconds and is already complete; the frozen in-flight package was not edited. Before P+R submission, a fresh a07 package changed only that helper's default and maximum to 8. Five CPU fixtures verify the real read-concurrency bound, byte/SHA identity, short-read rejection and preservation of partial files. Other helpers and scientific code are unchanged. The unused P+R a06 config is superseded and must never be submitted. [Measured P runtime](setup/evidence/formal-release-20261108/p-runtime.json) · [a07 bound validation](setup/merlin-formal-package-a07/runtime-cap-validation.json). P's model preparation ended before P+R was submitted; subsequent bulk preparation remains serialized.
+
+At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error is 3.789162362829043e-5 and two-pass CE error 0, both within 1e-4. This verifies formal training has started, not completion. [Step-1 receipt](setup/evidence/formal-release-20261108/p-step1.json). Large input manifests in the Git mirrors are losslessly gzip-encoded; their GIT-MIRROR.json files bind both compressed and original bytes/SHA. Deployed packages are unchanged.

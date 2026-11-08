@@ -1,0 +1,17 @@
+{
+  "status": "prepared-not-deployed-not-submitted",
+  "at": "2026-11-08T16:38:15.585015+00:00",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a07-formal",
+  "gate_sha256": "e7fe10f4aae92a268d415a173a87a511ae3fa018a79fad9072ff88bcdbc3cbbe",
+  "bindings": 89,
+  "runtime_cap_tests": 5,
+  "configs": [
+    {
+      "arm": "n-twopass-sep",
+      "stem": "train-n-twopass-sep-a07",
+      "config_sha256": "132b67c50184ab888ea2e6b249274a6f2288f2f9c64821da1ca165b76dc122dd",
+      "manifest_sha256": "1f0a869b98cae8fe647cc6f3499f92a878562322568436dac86e3d134271e00a"
+    }
+  ]
+}

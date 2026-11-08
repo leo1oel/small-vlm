@@ -1,0 +1,322 @@
+{
+  "all_prescribed_arm_checks_passed": true,
+  "anchor": {
+    "caption_two_pass_ce": {
+      "actual": 12.357720375061035,
+      "reference": 12.357720375061035,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "loss": {
+      "actual": 12.35725212097168,
+      "reference": 12.35725212097168,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    }
+  },
+  "arm": "n-twopass-sep",
+  "at": "2026-11-08T13:17:44.706766+00:00",
+  "bindings": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a02/n-twopass-sep/0.6b/s42/cosine-smoke/checkpoint-4/checkpoint_complete.json",
+      "sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a02/n-twopass-sep/0.6b/s42/cosine-smoke/checkpoint-4/config.json",
+      "sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a02/n-twopass-sep/0.6b/s42/cosine-smoke/checkpoint-4/trainer_state.json",
+      "sha256": "e5ea07f0297ba34c7f2be42b9100370367e5c348915d31dd59c4469336030330"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/capeval-caption-stats.json",
+      "sha256": "21c55ae0354ae65572d2d66373007e37a728c7cdb9b8eaa56c3a32f81f404e7c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/capeval-captions.json",
+      "sha256": "12b9b7e77cf74f863d9031fcfc65172b6bb28ca9b025b8b89080c9dbc4cb126b"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/capeval-captions.metadata.json",
+      "sha256": "cb2b6a0c2bc3a388262760992aae448569b80e65e9adf7326b84bb07e33c25b1"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/coco1000.json",
+      "sha256": "0fa3374c05999985b7c2ce11010ec6c4f690f2931c17b91a8ad13d811f628257"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/judge/pass-1/judge_errors.json",
+      "sha256": "e953fe5534007e7dd284342243496a1e71a1eaa2a31b87abd7cad531ad0b980c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/judge/pass-1/judge_metadata.json",
+      "sha256": "fcf0a5c8b3b38f48dade7a2c29fa3950724b071b880fbd5746e1e3a46aaf01c5"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/judge/pass-1/metrics.json",
+      "sha256": "7b795a9b9366fb6e8c79ee91fba21906cb6c7c99f18e4992c72ebda233c0b231"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/judge/pass-1/verdicts.jsonl",
+      "sha256": "b786ab74956fc246b7675bfbb24cadfad404fca6b62007a348ee74495c709859"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/imagenet100_zeroshot.json",
+      "sha256": "3adc9cc4d9dc5fac5f41d07b09eba082570f8a2b8dd7ed49f68a5ee32dac9ef9"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/imagenet100_zeroshot.jsonl",
+      "sha256": "c7cf06dabcc84e0307306df752922e08578b506504705d4d9405e3a37574ccdb"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/pope.json",
+      "sha256": "2070e99980e2e9128a0ea024b14190f80dec667b22ddaf848c6c03c6afb4a937"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/pope.jsonl",
+      "sha256": "72e4a16371c9b2f76a67d063c38af32e1ebb59f9e2c390e7b1be429973366833"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/sugarcrepe.json",
+      "sha256": "4ceab0cf9587329a4c7597bb9140e01e9c4dec9f5b27cde3b33d3f20290de7a8"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/sugarcrepe.jsonl",
+      "sha256": "62187c2fea0576607465fbf26a7c01477d6d8a7b6b2db4f01090e75e11ffc093"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/recap256.header.json",
+      "sha256": "dd8347d2284cf88908464645c9b6c62fee68e4550934d5a23c35763c5ca0a297"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/recap256.jsonl",
+      "sha256": "d152e86dc9fbc519c62a52867cbabde4bf981dcdbf34eb8d2647b712cd5e86bc"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/tier_a.json",
+      "sha256": "d8feda6358f1d4b42cfc11614d10847d6c41c1fb27577f818f5c954eb48f2115"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/configs/judge-n-twopass-sep-a04.json",
+      "sha256": "a6a8e312b5a93fa3f206c1fb813396f0d4c57f10ff1f7beabc9814d42a1537a9"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/jobs/judge-n-twopass-sep-a04/submission.json",
+      "sha256": "17eab02fcc8fcd23af521376986af4c483cbd8f692777349fc60e0f45f77f7a5"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/jobs/judge-n-twopass-sep-a04/worker/completion.json",
+      "sha256": "ae10c8091d48d74f49d7d689343e1340c811246e6b13890034d2de35e304f59c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/jobs/judge-n-twopass-sep-a04/worker/judge-validation.json",
+      "sha256": "1e39a726d60cd53a1e61c648e9300050d81003e72734915864aa2c3fc960bf7b"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/manifests/judge-n-twopass-sep-a04.yaml",
+      "sha256": "3e6fb60e506837fe01d977a6396e8d59565b85bb6cfafc5562283024d0d0ad73"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/configs/smoke-n-twopass-sep-a02.json",
+      "sha256": "f5f9f43f5c379d23679e7113649c2f3f2b0f396c515d17901f3b1b980c2d0e5c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-a02/worker/n-twopass-training-verification.json",
+      "sha256": "be463403c9a61c7326703cc22c277cc035fc1c812134a6ffa3e9c4ddfa89382c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/submission.json",
+      "sha256": "49f3b1d69bc95b34465765f1494cf5ebd932dd7f1fdd1f9a357fd03c91d0e47f"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/worker/checkpoint-input.json",
+      "sha256": "cb6e6d4582229e0396dc952a98aa2b6a7806efccece959a7c92ac6956fb6830b"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/worker/checkpoint-local.json",
+      "sha256": "c5e4c0daab8eea19aed7bd46ff0abb2fb7e439bf73d586360d8125f0f0408e7a"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/worker/completion.json",
+      "sha256": "38ac38e72ef84b1bda9918e60389be0e18aa510da4d49bcd9f442552090dc2d3"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/worker/config-load-validation.json",
+      "sha256": "f649fe459c781613795d714c7d5f62a430c38e35a019ecd973220b9fcb8e4708"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/worker/n-twopass-sep-training-verification.json",
+      "sha256": "0bfcb344debbe4727cacb7daf1baf67e3979f9028e02d12977fc99f897483342"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/worker/public-protocol-fixture.json",
+      "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/worker/shared-input-verification.json",
+      "sha256": "df772e511af841fb4e31b927abc962f465956185047796ac7bc9b855c5d70f27"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/manifests/smoke-n-twopass-sep-a02.yaml",
+      "sha256": "1649f275e3bbde2cdb284913eded7d6735efbacfc67f4a308cdf160bbf9ce051"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-smoke-eval/jobs/smoke-eval-n-twopass-sep-a03/worker/completion.json",
+      "sha256": "46fb084f5c4300c6b6af563220291af02f0718d58f87f73a28c158bed01df9ab"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-smoke-eval/jobs/smoke-eval-n-twopass-sep-a03/worker/scoring-exceptions.jsonl",
+      "sha256": "268c147ce0521feaa65eccd6293c17b75639a8dbc75e2524a6c8be3e15b9edb4"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/configs/smoke-eval-n-twopass-sep-a04.json",
+      "sha256": "4c077e3e84fe0db10871495a177759ebc2e90b1606d36bb317da58acdbebbade"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/jobs/smoke-eval-n-twopass-sep-a04/submission.json",
+      "sha256": "345f21649005e5e43a5678bd62340022051859cf130e1d773f153f5fa9a8123c"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/jobs/smoke-eval-n-twopass-sep-a04/worker/completion.json",
+      "sha256": "fa4e316f22fb9ffce9e5b6fc80dd558fe014f961ddfabee2bb7ddd53cb9ef0e4"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/jobs/smoke-eval-n-twopass-sep-a04/worker/evaluation-validation.json",
+      "sha256": "b86baa5b54760c5b6f3fe0119c8b86103319c9a5b9c45925ac1784c3937bdd94"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/jobs/smoke-eval-n-twopass-sep-a04/worker/processor-validation.json",
+      "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/manifests/smoke-eval-n-twopass-sep-a04.yaml",
+      "sha256": "2f5f3f33b8e0528d9a10cffadc6eddb6f3135d311c9f72f21e4661774427e446"
+    }
+  ],
+  "evaluation": {
+    "caption_count": 20,
+    "checkpoint": "/tmp/small-vlm-checkpoints/4b6f73e37ea10efd71d07cd65222cc323d65da0af660fe0d27e63e4bd6e64057",
+    "coco_nll": 15.139519095420837,
+    "files": [
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/coco1000.json",
+        "sha256": "0fa3374c05999985b7c2ce11010ec6c4f690f2931c17b91a8ad13d811f628257"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/recap256.jsonl",
+        "sha256": "d152e86dc9fbc519c62a52867cbabde4bf981dcdbf34eb8d2647b712cd5e86bc"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/recap256.header.json",
+        "sha256": "dd8347d2284cf88908464645c9b6c62fee68e4550934d5a23c35763c5ca0a297"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/pope.json",
+        "sha256": "2070e99980e2e9128a0ea024b14190f80dec667b22ddaf848c6c03c6afb4a937"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/pope.jsonl",
+        "sha256": "72e4a16371c9b2f76a67d063c38af32e1ebb59f9e2c390e7b1be429973366833"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/sugarcrepe.json",
+        "sha256": "4ceab0cf9587329a4c7597bb9140e01e9c4dec9f5b27cde3b33d3f20290de7a8"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/sugarcrepe.jsonl",
+        "sha256": "62187c2fea0576607465fbf26a7c01477d6d8a7b6b2db4f01090e75e11ffc093"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/imagenet100_zeroshot.json",
+        "sha256": "3adc9cc4d9dc5fac5f41d07b09eba082570f8a2b8dd7ed49f68a5ee32dac9ef9"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/likelihood/imagenet100_zeroshot.jsonl",
+        "sha256": "c7cf06dabcc84e0307306df752922e08578b506504705d4d9405e3a37574ccdb"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/capeval-captions.json",
+        "sha256": "12b9b7e77cf74f863d9031fcfc65172b6bb28ca9b025b8b89080c9dbc4cb126b"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/capeval-captions.metadata.json",
+        "sha256": "cb2b6a0c2bc3a388262760992aae448569b80e65e9adf7326b84bb07e33c25b1"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/capeval-caption-stats.json",
+        "sha256": "21c55ae0354ae65572d2d66373007e37a728c7cdb9b8eaa56c3a32f81f404e7c"
+      }
+    ],
+    "formal_allowed": false,
+    "judge_required": true,
+    "likelihood_items": {
+      "imagenet100_zeroshot": 20,
+      "pope": 360,
+      "sugarcrepe": 14
+    },
+    "max_new_tokens": 2048,
+    "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep",
+    "samples": 20,
+    "self_distill_path": "two_pass",
+    "source_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a02/n-twopass-sep/0.6b/s42/cosine-smoke/checkpoint-4",
+    "status": "passed"
+  },
+  "evaluation_job_id": "b5a44767e61f1d3e",
+  "formal_allowed": false,
+  "formal_hold": "Both complete smoke gates and firstmate answer after smoke failure are required",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "judge": {
+    "arm": "n-twopass-sep",
+    "at": "2026-11-08T13:16:31.478667+00:00",
+    "captions_sha256": "12b9b7e77cf74f863d9031fcfc65172b6bb28ca9b025b8b89080c9dbc4cb126b",
+    "files": [
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/judge/pass-1/judge_metadata.json",
+        "sha256": "fcf0a5c8b3b38f48dade7a2c29fa3950724b071b880fbd5746e1e3a46aaf01c5"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/judge/pass-1/verdicts.jsonl",
+        "sha256": "b786ab74956fc246b7675bfbb24cadfad404fca6b62007a348ee74495c709859"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/judge/pass-1/judge_errors.json",
+        "sha256": "e953fe5534007e7dd284342243496a1e71a1eaa2a31b87abd7cad531ad0b980c"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/judge/pass-1/metrics.json",
+        "sha256": "7b795a9b9366fb6e8c79ee91fba21906cb6c7c99f18e4992c72ebda233c0b231"
+      },
+      {
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep/tier_a.json",
+        "sha256": "d8feda6358f1d4b42cfc11614d10847d6c41c1fb27577f818f5c954eb48f2115"
+      }
+    ],
+    "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "passes": 1,
+    "samples": 20,
+    "status": "passed",
+    "summary": {
+      "C": 0.1017,
+      "P": 100.0,
+      "n_images": 20,
+      "no1": 0,
+      "not_mentioned1": 982,
+      "total1": 983,
+      "yes1": 1
+    }
+  },
+  "judge_job_id": "2f34c567ea3eb30f",
+  "original_training_wrapper_status": "failed-during-later-scoring",
+  "peak_memory_gib": 44.25625705718994,
+  "scientific_acceptance": false,
+  "status": "passed",
+  "step1": {
+    "caption_two_pass_ce": 12.357720375061035,
+    "loss": 12.35725212097168
+  },
+  "training_gpus": 4,
+  "training_job_id": "6bce826764881a43",
+  "training_replayed": false,
+  "training_steps": 4
+}

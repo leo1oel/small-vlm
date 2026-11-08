@@ -1,0 +1,7 @@
+{
+  "arm": "n-twopass-sep",
+  "old_package": "a06-formal",
+  "superseded_by": "a07-formal",
+  "must_not_submit_old_config": true,
+  "reason": "Pre-submit runtime source-reader cap corrected from16 to8; scientific code/settings unchanged."
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "at": "2026-11-08T16:39:52.450519+00:00",
+    "arm": "n-twopass",
+    "job_id": "954b22233fd0d32b",
+    "native": {
+      "status": 8,
+      "arnold_trial_status": "running",
+      "arnold_trial_id": "304358044"
+    },
+    "start": {
+      "at": "2026-11-08T16:31:34.876619+00:00",
+      "config_sha256": "4188d8d39c9ca0c54d84c30f0b51476f9968ed50b8889f84cc041530a65d0c66",
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "host": "n124-174-120",
+      "job_id": "954b22233fd0d32b",
+      "kind": "train"
+    },
+    "phase": {
+      "at": "2026-11-08T16:36:31.474755+00:00",
+      "phase": "hardware",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "1a58cd2ccac264a125d82583ca9f0b3f99a8d40947943be4a17eb8ac755e10a0"
+      },
+      "runtime.log": {
+        "bytes": 4115,
+        "sha256": "60b40bcfacb65f6e3e51de23b641f9960295f21bac7be8f07d5b6f42ccf79f4d"
+      },
+      "models-eval-cache.log": {
+        "bytes": 1965,
+        "sha256": "74bf215b98fea458ea13871d2ca0c73afaa54b0f3bcfa934e7380952bd495768"
+      },
+      "start.json": {
+        "bytes": 265,
+        "sha256": "bacb9a227eeedc77964809489ea0428c5a957b2443fee25f7d893960e623a5a3"
+      },
+      "phases.jsonl": {
+        "bytes": 748,
+        "sha256": "667839c1dff170d09061e73940fdea00194cefc16e4a2408f76f38923f5779a3"
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "6fb0450a8e39b0e99267b95dfd095ce2fb91bf28df522ac324be75c058ae6d0e"
+      },
+      "hardware.json": {
+        "bytes": 744,
+        "sha256": "111639efa70cd2fdd6bf9671f5d71d6547bb168a5aad0e21ef757b6781744c30"
+      },
+      "models-cache.json": {
+        "bytes": 543,
+        "sha256": "f71e771d9518c3160da495979c1fa3fca02a12d5a75d2062471650148e7898a7"
+      }
+    }
+  },
+  {
+    "at": "2026-11-08T16:39:55.133113+00:00",
+    "arm": "n-twopass-sep",
+    "job_id": "986e54cf8bd6a664",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304358321"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "files": {}
+  }
+]
