@@ -1,0 +1,11 @@
+{
+  "repo": "funnyhappy2/small-vlm-checkpoints",
+  "private": true,
+  "revision": "48fff89de20f42ade629cff330102feafe670e13",
+  "accepted_batches": 49,
+  "accepted_files": 525,
+  "missing_batches": 16,
+  "missing_files": 160,
+  "accepted_sources_reopened": 0,
+  "accepted_files_reuploaded": 0
+}

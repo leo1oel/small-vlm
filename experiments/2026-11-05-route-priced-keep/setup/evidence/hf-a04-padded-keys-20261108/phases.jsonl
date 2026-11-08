@@ -1,0 +1,12 @@
+{"at": "2026-11-08T16:11:16.246510+00:00", "phase": "runtime-start"}
+{"at": "2026-11-08T16:11:16.878820+00:00", "phase": "runtime-passed"}
+{"at": "2026-11-08T16:11:22.176124+00:00", "phase": "source-identity-preflight-passed", "files": 144, "device_differences": 144, "other_differences": 0}
+{"at": "2026-11-08T16:11:26.619847+00:00", "phase": "batch-start", "batch": "SMA-62-x-route-priced-l009-checkpoint-5000", "new_payload_bytes_remaining": 61397566567, "free_bytes": 2553255088128}
+{"at": "2026-11-08T16:11:26.728630+00:00", "phase": "copy", "state": "copying", "copied_bytes": 0, "total_bytes": 3831361149, "elapsed_s": 0.0, "mib_s": 0.0, "read_workers": 8, "chunk_bytes": 134217728, "free_bytes": 2553255067648}
+{"at": "2026-11-08T16:11:56.728865+00:00", "phase": "copy", "state": "copying", "copied_bytes": 1342177280, "total_bytes": 3831361149, "elapsed_s": 30.0, "mib_s": 42.7, "read_workers": 8, "chunk_bytes": 134217728, "free_bytes": 2551250493440}
+{"at": "2026-11-08T16:12:26.811697+00:00", "phase": "copy", "state": "copying", "copied_bytes": 3697143421, "total_bytes": 3831361149, "elapsed_s": 60.1, "mib_s": 58.7, "read_workers": 8, "chunk_bytes": 134217728, "free_bytes": 2549393174528}
+{"at": "2026-11-08T16:12:28.809116+00:00", "phase": "copy", "state": "verifying", "copied_bytes": 3831361149, "total_bytes": 3831361149, "elapsed_s": 62.1, "mib_s": 58.9, "read_workers": 8, "chunk_bytes": 134217728, "free_bytes": 2549375680512}
+{"at": "2026-11-08T16:12:32.270499+00:00", "phase": "copy", "state": "verified", "copied_bytes": 3831361149, "total_bytes": 3831361149, "elapsed_s": 65.5, "mib_s": 55.7, "read_workers": 8, "chunk_bytes": 134217728, "free_bytes": 2549374439424}
+{"at": "2026-11-08T16:12:40.858242+00:00", "phase": "lfs-bounded-context-start", "accepted_bytes": 0, "elapsed_s": 3.4157, "accepted_mib_s": 0.0, "active_puts": 0, "max_active_puts": 0, "put_limit": 8, "files": 10, "sdk": "1.30.0", "max_attempts": 3}
+{"at": "2026-11-08T16:12:40.892250+00:00", "phase": "lfs-upload-progress", "accepted_bytes": 0, "elapsed_s": 3.4497, "accepted_mib_s": 0.0, "active_puts": 0, "max_active_puts": 0, "put_limit": 8}
+{"at": "2026-11-08T16:12:47.017272+00:00", "phase": "lfs-bounded-context-end", "accepted_bytes": 0, "elapsed_s": 9.5747, "accepted_mib_s": 0.0, "active_puts": 0, "max_active_puts": 0, "put_limit": 8, "status": "failed", "error_class": "RuntimeError"}

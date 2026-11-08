@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T16:28:28.034022+00:00",
+  "tests": 26,
+  "failures": 0,
+  "errors": 0,
+  "max_actual_http_puts": 8,
+  "real_hf_writes": 0,
+  "scheduler_calls": 0,
+  "credential_reads": 0,
+  "files": {
+    "bounded_lfs.py": "e0b8785fccc1680f438b5a3614c0abbfc8031523c96df901d79600d98865cb2a",
+    "test_bounded_lfs.py": "fba20ce922b187446f2fd1b2fa2e4e3fe60f8cf7bc28eb6c06d67fdedf87ca97"
+  },
+  "observed_structure_sha256": "a729424749bc08c7859d69169b7e3257da4aa1dc5def70b55217ca8897e48bf1",
+  "proof_file_sha256": "443b5d966a83ca94b843691df934793edf7bc525d27fe7c6929f1a3bcc96c268"
+}
