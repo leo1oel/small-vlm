@@ -1,0 +1,508 @@
+{
+  "eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader-smoke-a04/eval/n-twopass-sep",
+  "measurements": [
+    "coco1000",
+    "recap256",
+    "capeval",
+    "pope",
+    "sugarcrepe",
+    "imagenet100_zeroshot"
+  ],
+  "coco1000": {
+    "n_images": 20,
+    "caption_token": {
+      "nll_correct": 15.139519095420837,
+      "nll_shuffled": 14.948370452584891,
+      "nll_blank": 11.858219607123013,
+      "nll_correct_ci95": [
+        13.872564126805024,
+        16.443000346587365
+      ],
+      "gap_shuffled": -0.19114864283594593,
+      "gap_shuffled_ci95": [
+        -2.0209158912944205,
+        1.4984950069078984
+      ],
+      "gap_blank": -3.281299488297824,
+      "gap_blank_ci95": [
+        -4.5867571462860655,
+        -2.016415629740566
+      ]
+    },
+    "content_token": {
+      "nll_correct": 15.790008616897294,
+      "nll_shuffled": 15.697520202060915,
+      "nll_blank": 12.212665413910488,
+      "nll_correct_ci95": [
+        14.498081183355561,
+        17.13067517762887
+      ],
+      "gap_shuffled": -0.09248841483637972,
+      "gap_shuffled_ci95": [
+        -1.955060598666125,
+        1.6250228292212268
+      ],
+      "gap_blank": -3.5773432029868073,
+      "gap_blank_ci95": [
+        -4.886422173289832,
+        -2.3167681064022148
+      ]
+    },
+    "with_eos": {
+      "nll_correct": 15.156431167844742,
+      "nll_shuffled": 14.980275138976081,
+      "nll_blank": 12.011448178972516,
+      "nll_correct_ci95": [
+        13.941985958904905,
+        16.40303854204597
+      ],
+      "gap_shuffled": -0.17615602886866008,
+      "gap_shuffled_ci95": [
+        -1.9147957414569468,
+        1.4570021684623597
+      ],
+      "gap_blank": -3.144982988872225,
+      "gap_blank_ci95": [
+        -4.382899253322934,
+        -1.9342625685305384
+      ]
+    },
+    "primary": "caption_token"
+  },
+  "recap256": {
+    "n_images": 20,
+    "nll_image": {
+      "value": 11.290439362300344,
+      "ci95": [
+        10.787370062338022,
+        11.892170391011396
+      ]
+    },
+    "gap_shuffled": {
+      "value": 0.16293662966285888,
+      "ci95": [
+        -0.8747313096041134,
+        1.1147797564585271
+      ]
+    },
+    "gap_text_only": {
+      "value": -7.943048927439787,
+      "ci95": [
+        -8.503864644651472,
+        -7.4268372356657855
+      ]
+    },
+    "gap_gray": {
+      "value": -0.6082194339491508,
+      "ci95": [
+        -1.1723754000336584,
+        -0.10202423580459248
+      ]
+    }
+  },
+  "capeval": {
+    "n_images": 20,
+    "n_passes": 1,
+    "draws": 10000,
+    "C": {
+      "mean_over_passes": 0.1017293997965412,
+      "per_pass": [
+        0.1017
+      ],
+      "pass_spread": 0.0,
+      "ci95_two_level": [
+        0.0,
+        0.322234156820623
+      ]
+    },
+    "P": {
+      "mean_over_passes": 100.0,
+      "per_pass": [
+        100.0
+      ],
+      "pass_spread": 0.0,
+      "ci95_two_level": [
+        NaN,
+        NaN
+      ]
+    },
+    "yes_rate": {
+      "mean_over_passes": 0.1017293997965412,
+      "per_pass": [
+        0.1017
+      ],
+      "pass_spread": 0.0,
+      "ci95_two_level": [
+        0.0,
+        0.322234156820623
+      ]
+    },
+    "captions": {
+      "n_captions": 20,
+      "max_new_tokens": 2048,
+      "looping": 6,
+      "looping_rule": "a word 12-gram occurs >= 5 times",
+      "mean_words": 454.9,
+      "at_cap": 10,
+      "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+      "mean_tokens": 1613.1
+    }
+  },
+  "pope": {
+    "adversarial": {
+      "auroc_llr": {
+        "value": 0.5294444444444445,
+        "ci95": [
+          0.49722222222222223,
+          0.5772291666666666
+        ],
+        "n_items": 120,
+        "n_images": 20
+      },
+      "auroc_logp_image": {
+        "value": 0.5525,
+        "ci95": [
+          0.5058263888888889,
+          0.615
+        ],
+        "n_items": 120,
+        "n_images": 20
+      },
+      "auroc_llr_text": {
+        "value": 0.5675,
+        "ci95": [
+          0.5133263888888888,
+          0.6455763888888888
+        ],
+        "n_items": 120,
+        "n_images": 20
+      }
+    },
+    "popular": {
+      "auroc_llr": {
+        "value": 0.5219444444444444,
+        "ci95": [
+          0.48888194444444444,
+          0.5658402777777777
+        ],
+        "n_items": 120,
+        "n_images": 20
+      },
+      "auroc_logp_image": {
+        "value": 0.5458333333333333,
+        "ci95": [
+          0.5027777777777778,
+          0.595
+        ],
+        "n_items": 120,
+        "n_images": 20
+      },
+      "auroc_llr_text": {
+        "value": 0.5730555555555555,
+        "ci95": [
+          0.5244444444444445,
+          0.6383472222222221
+        ],
+        "n_items": 120,
+        "n_images": 20
+      }
+    },
+    "random": {
+      "auroc_llr": {
+        "value": 0.5180555555555556,
+        "ci95": [
+          0.4827708333333333,
+          0.5608333333333333
+        ],
+        "n_items": 120,
+        "n_images": 20
+      },
+      "auroc_logp_image": {
+        "value": 0.5427777777777778,
+        "ci95": [
+          0.49777083333333333,
+          0.5925138888888888
+        ],
+        "n_items": 120,
+        "n_images": 20
+      },
+      "auroc_llr_text": {
+        "value": 0.5594444444444444,
+        "ci95": [
+          0.5122222222222222,
+          0.6147291666666665
+        ],
+        "n_items": 120,
+        "n_images": 20
+      }
+    },
+    "all": {
+      "auroc_llr": {
+        "value": 0.5231481481481481,
+        "ci95": [
+          0.49407407407407405,
+          0.5634305555555554
+        ],
+        "n_items": 360,
+        "n_images": 20
+      },
+      "auroc_logp_image": {
+        "value": 0.547037037037037,
+        "ci95": [
+          0.5102731481481482,
+          0.5937986111111111
+        ],
+        "n_items": 360,
+        "n_images": 20
+      },
+      "auroc_llr_text": {
+        "value": 0.5666666666666667,
+        "ci95": [
+          0.523886574074074,
+          0.6270486111111111
+        ],
+        "n_items": 360,
+        "n_images": 20
+      }
+    }
+  },
+  "sugarcrepe": {
+    "add_att": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "add_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "replace_att": {
+      "accuracy": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "replace_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "replace_rel": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "swap_att": {
+      "accuracy": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 2
+      }
+    },
+    "swap_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "all": {
+      "accuracy": {
+        "value": 0.8571428571428571,
+        "ci95": [
+          0.6428571428571429,
+          1.0
+        ],
+        "n": 14
+      },
+      "accuracy_debiased": {
+        "value": 0.7142857142857143,
+        "ci95": [
+          0.5,
+          0.9285714285714286
+        ],
+        "n": 14
+      },
+      "accuracy_text_debiased": {
+        "value": 0.7857142857142857,
+        "ci95": [
+          0.5714285714285714,
+          1.0
+        ],
+        "n": 14
+      }
+    },
+    "mean_of_subsets": 0.8571428571428571
+  },
+  "imagenet100_zeroshot": {
+    "top1": {
+      "value": 0.05,
+      "ci95": [
+        0.0,
+        0.15
+      ],
+      "n": 20
+    },
+    "top1_debiased": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 20
+    },
+    "top1_text_debiased": {
+      "value": 0.05,
+      "ci95": [
+        0.0,
+        0.15
+      ],
+      "n": 20
+    },
+    "top5": 0.1,
+    "chance": 0.01
+  }
+}

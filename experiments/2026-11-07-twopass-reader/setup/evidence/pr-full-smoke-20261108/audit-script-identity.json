@@ -1,0 +1,5 @@
+{
+  "script": "audit_complete_smoke_a04.py",
+  "sha256": "e0e1d91b4d0e9a99136c53be96f63a4ebe995f72698a82178c24c3f90d681c17",
+  "operation": "read-only public proof validation; no scheduler, training or evaluation calls"
+}

@@ -1,0 +1,235 @@
+{
+  "task": "sugarcrepe",
+  "primary": "accuracy (positive caption has the higher log-likelihood), per subset",
+  "set": {
+    "dir": "/tmp/small-vlm-inputs/82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee/benchmarks/sugarcrepe",
+    "manifest_sha256": "d3fd8c37ba409c2bb03be0ca1a40982241c48e861c214c3a41322bab665a521a"
+  },
+  "n_items": 14,
+  "summary": {
+    "add_att": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "add_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "replace_att": {
+      "accuracy": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "replace_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "replace_rel": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "swap_att": {
+      "accuracy": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 2
+      }
+    },
+    "swap_obj": {
+      "accuracy": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_debiased": {
+        "value": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "accuracy_text_debiased": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      }
+    },
+    "all": {
+      "accuracy": {
+        "value": 0.8571428571428571,
+        "ci95": [
+          0.6428571428571429,
+          1.0
+        ],
+        "n": 14
+      },
+      "accuracy_debiased": {
+        "value": 0.7142857142857143,
+        "ci95": [
+          0.5,
+          0.9285714285714286
+        ],
+        "n": 14
+      },
+      "accuracy_text_debiased": {
+        "value": 0.7857142857142857,
+        "ci95": [
+          0.5714285714285714,
+          1.0
+        ],
+        "n": 14
+      }
+    },
+    "mean_of_subsets": 0.8571428571428571
+  },
+  "scorer": {
+    "checkpoint": "/tmp/small-vlm-checkpoints/4b6f73e37ea10efd71d07cd65222cc323d65da0af660fe0d27e63e4bd6e64057",
+    "config_sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "self_distill_path": "two_pass",
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 12.365809440612793,
+      "scorer_mean_nll": 12.3658078511556
+    }
+  },
+  "limit": 20,
+  "seconds": 2.4
+}

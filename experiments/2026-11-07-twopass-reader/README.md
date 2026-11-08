@@ -22,8 +22,7 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-11-07-twopass-reader
 gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one seed per arm), plus smoke (about 1.5 GPU-h), evaluation (about 8 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs:
-  - {"id": "2f34c567ea3eb30f", "arm": "n-twopass-sep", "kind": "smoke-judge", "state": "QUEUED", "attempt": "merlin-a04"}
+jobs: []
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -33,8 +32,8 @@ tldr:
   question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm evaluations, formal training and final paired conclusions remain pending."
-  needs_decision: "Firstmate release of formal training after the original smoke scoring failures, once the prescribed remaining evaluation and judge gates pass. Diagnosis and evaluation-only recovery continue under owner authorization."
-  progress: "P's complete smoke is verified. P+R's GPU scores and captions passed; its one prescribed CPU judge pass is submitted. Formal runs stay 0/2 pending that final smoke gate and firstmate release."
+  needs_decision: "Firstmate release of the two approved formal arms after the original observation-only smoke failures; both complete prescribed smoke gates now pass with unchanged code, settings and tolerances."
+  progress: "Both complete prescribed smokes pass: four-step training, step-1 anchors, two-pass scores/captions and zero-failure CPU judge passes. All smoke jobs are terminal. Formal runs remain 0/2 pending firstmate release after the original observation-only scoring failures."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -530,3 +529,11 @@ P+R's retained checkpoint-4 completed the a04 scoring/caption job `b5a44767e61f1
 The prescribed one-pass, 20-image CPU judge was submitted once at 13:11:39 UTC: `2f34c567ea3eb30f`, trial `304355231`, zero GPUs/four CPUs. The new config binds the completed GPU evaluation, original retained four-step training and all required source identities. [Submission and source-bound config](setup/evidence/pr-smoke-evaluation-20261108/judge-submission.json). Initial native state was queued; no completed judge or formal training is claimed.
 
 P's complete smoke remains accepted. P+R's independent complete-smoke audit follows this judge. Scientific commit `16c9545e2cf2d8aaddb06c108df1efe47bf97608`, seed, settings and tolerances are unchanged; no training was replayed. Formal runs remain **0/2**, pending all smoke gates and firstmate's answer under the original smoke-failure rule.
+
+### 2026-11-08 13:18 UTC: both complete smokes verified; formal release pending
+
+P+R's CPU smoke judge `2f34c567ea3eb30f` finished at 13:16:31 UTC with exit 0: one pass over 20 images and 983 checklist items, zero failed images. Independent aggregation of its saved verdicts reproduces the reported scores. The [complete P+R audit](setup/evidence/pr-full-smoke-20261108/audit.json) binds retained four-step training `6bce826764881a43`, a04 GPU evaluation `b5a44767e61f1d3e`, and this CPU judge; all original checks pass. Its step-1 loss and two-pass CE match P exactly (both relative differences 0, tolerance 1e-4); all four losses and gradients are finite, peak memory is 44.2563 GiB, and the 60.9M teacher/FlexAttention checks pass. All score/caption path, item-count and caption/content-token NLL aggregation checks also pass. [Complete public output SHA collection](setup/evidence/pr-full-smoke-20261108/collection.json).
+
+Together with [P's complete audit](setup/evidence/p-full-smoke-20261108/audit.json), this satisfies both prescribed smoke gates. These checkpoint-4 values establish functionality only. No training or completed evaluation was replayed; original failed receipts remain preserved. All smoke/comparator jobs are terminal and excluded from native polling, with no native allocation-release claim.
+
+Formal runs remain **0/2**. The original Run-section instruction says, "If any arm fails, record it in the Log and on the PR and launch no formal run until firstmate answers." Both recovered complete smoke gates now pass; firstmate's answer releasing the approved two seed-42, four-H100 formal arms is the remaining requirement. Scientific commit `16c9545e2cf2d8aaddb06c108df1efe47bf97608`, objective, settings, tolerances and post-warmup gradient guard stay unchanged.

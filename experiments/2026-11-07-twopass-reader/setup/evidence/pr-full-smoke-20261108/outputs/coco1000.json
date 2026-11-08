@@ -1,0 +1,500 @@
+{
+  "checkpoint": "/tmp/small-vlm-checkpoints/4b6f73e37ea10efd71d07cd65222cc323d65da0af660fe0d27e63e4bd6e64057",
+  "checkpoint_config_sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082",
+  "weight_files_sha256": {
+    "model.safetensors": "9c75ad4e6d7c27a06f410e298bd91198d2d25f59e92bf7292e24fb885f66be66"
+  },
+  "manifest_sha256": "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67",
+  "prompt_layout": "plain <image>; original reference target and EOS contract",
+  "caption_train_exclusion_proven": false,
+  "overlap_audit": {
+    "status": "UNPROVEN",
+    "reason": "No caption-training membership/hash manifest supplied; COCO split disjointness does not exclude ReCap/web-data overlap."
+  },
+  "sdpa_backend": "math",
+  "blank_rgb": [
+    128,
+    128,
+    128
+  ],
+  "first_image_full_forward_validation": {
+    "key": "139",
+    "full_vlm_ce": 19.14496612548828,
+    "scorer_ce": 19.14496421813965
+  },
+  "final_saved_reader_scalars": [],
+  "self_distill_path": "two_pass",
+  "image_depth_router": null,
+  "aggregate": {
+    "n_pairs": 20,
+    "n_tokens": 252,
+    "conditions": [
+      "correct",
+      "shuffled",
+      "blank"
+    ],
+    "token_weighted_nll": [
+      15.156431167844742,
+      14.980275138976081,
+      12.011448178972516
+    ],
+    "token_weighted_gaps_shuffle_blank": [
+      -0.176156028868661,
+      -3.1449829888722256
+    ],
+    "paired_image_bootstrap_token_weighted_gap_95ci": [
+      [
+        -1.879787868750654,
+        1.4883935651000126
+      ],
+      [
+        -4.404274097688279,
+        -1.9744301830144495
+      ]
+    ],
+    "image_weighted_nll": [
+      15.342700149919427,
+      14.837021766206112,
+      12.035916730772353
+    ],
+    "image_weighted_gaps_shuffle_blank": [
+      -0.505678383713315,
+      -3.3067834191470737
+    ],
+    "paired_image_bootstrap_gap_95ci": [
+      [
+        -2.1092347555888553,
+        1.1758806775845116
+      ],
+      [
+        -4.580830775069318,
+        -2.068651216089128
+      ]
+    ],
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261002,
+    "caption_token_weighted_nll": [
+      15.139519095420837,
+      14.948370452584891,
+      11.858219607123013
+    ],
+    "caption_token_weighted_gaps_shuffle_blank": [
+      -0.19114864283594635,
+      -3.281299488297824
+    ],
+    "paired_image_bootstrap_caption_token_gap_95ci": [
+      [
+        -1.9822590051186455,
+        1.5342398988309747
+      ],
+      [
+        -4.600254740729335,
+        -2.0529016194859113
+      ]
+    ],
+    "mean_eos_nll": [
+      15.352611207962036,
+      15.350369501113892,
+      13.788899612426757
+    ],
+    "n_content_tokens": 212,
+    "content_token_weighted_nll": [
+      15.790008616897294,
+      15.697520202060915,
+      12.212665413910488
+    ],
+    "content_token_weighted_gaps_shuffle_blank": [
+      -0.09248841483637982,
+      -3.577343202986807
+    ],
+    "paired_image_bootstrap_content_token_gap_95ci": [
+      [
+        -1.9101941123213941,
+        1.6466983838137892
+      ],
+      [
+        -4.923564037098914,
+        -2.353859909569489
+      ]
+    ],
+    "mean_last_nll": [
+      8.244331610202789,
+      7.007380253076553,
+      8.101091456413268
+    ]
+  },
+  "model_info": {
+    "image_token_index": -200,
+    "image_start_token": "<im_start>",
+    "image_end_token": "<im_end>",
+    "image_token": "<image>",
+    "use_start_end_tokens": false,
+    "audio_token": "<audio>",
+    "audio_token_index": -201,
+    "conversation_version": "plain",
+    "encoder_free": true,
+    "has_audio": false
+  },
+  "rows": [
+    {
+      "key": "139",
+      "donor_key": "99026",
+      "target_tokens": 12,
+      "content_tokens": 10,
+      "correct_nll_sum": 229.7395782470703,
+      "correct_eos_nll": 16.674280166625977,
+      "correct_last_nll": 9.784399032592773,
+      "correct_content_nll_sum": 203.28089904785156,
+      "shuffled_nll_sum": 150.53497314453125,
+      "shuffled_eos_nll": 14.314395904541016,
+      "shuffled_last_nll": 4.753767013549805,
+      "shuffled_content_nll_sum": 131.46681213378906,
+      "blank_nll_sum": 130.4416046142578,
+      "blank_eos_nll": 13.743267059326172,
+      "blank_last_nll": 8.44595718383789,
+      "blank_content_nll_sum": 108.25237274169922
+    },
+    {
+      "key": "285",
+      "donor_key": "87144",
+      "target_tokens": 16,
+      "content_tokens": 14,
+      "correct_nll_sum": 243.1507110595703,
+      "correct_eos_nll": 15.401602745056152,
+      "correct_last_nll": 10.466109275817871,
+      "correct_content_nll_sum": 217.2830047607422,
+      "shuffled_nll_sum": 307.1236572265625,
+      "shuffled_eos_nll": 17.416234970092773,
+      "shuffled_last_nll": 8.76563549041748,
+      "shuffled_content_nll_sum": 280.9417724609375,
+      "blank_nll_sum": 187.62176513671875,
+      "blank_eos_nll": 13.965034484863281,
+      "blank_last_nll": 7.078132629394531,
+      "blank_content_nll_sum": 166.57858276367188
+    },
+    {
+      "key": "474",
+      "donor_key": "97337",
+      "target_tokens": 15,
+      "content_tokens": 13,
+      "correct_nll_sum": 189.97610473632812,
+      "correct_eos_nll": 15.419319152832031,
+      "correct_last_nll": 3.7771100997924805,
+      "correct_content_nll_sum": 170.77967834472656,
+      "shuffled_nll_sum": 246.17120361328125,
+      "shuffled_eos_nll": 17.61498260498047,
+      "shuffled_last_nll": 5.4709625244140625,
+      "shuffled_content_nll_sum": 223.08526611328125,
+      "blank_nll_sum": 165.4251251220703,
+      "blank_eos_nll": 13.865718841552734,
+      "blank_last_nll": 6.851175785064697,
+      "blank_content_nll_sum": 144.70822143554688
+    },
+    {
+      "key": "661",
+      "donor_key": "16046",
+      "target_tokens": 12,
+      "content_tokens": 10,
+      "correct_nll_sum": 158.44937133789062,
+      "correct_eos_nll": 14.493179321289062,
+      "correct_last_nll": 5.43898868560791,
+      "correct_content_nll_sum": 138.51719665527344,
+      "shuffled_nll_sum": 126.77261352539062,
+      "shuffled_eos_nll": 12.163642883300781,
+      "shuffled_last_nll": 5.674509525299072,
+      "shuffled_content_nll_sum": 108.93446350097656,
+      "blank_nll_sum": 142.86782836914062,
+      "blank_eos_nll": 12.742044448852539,
+      "blank_last_nll": 9.56807804107666,
+      "blank_content_nll_sum": 120.55769348144531
+    },
+    {
+      "key": "939",
+      "donor_key": "6701",
+      "target_tokens": 15,
+      "content_tokens": 13,
+      "correct_nll_sum": 205.46470642089844,
+      "correct_eos_nll": 12.10881233215332,
+      "correct_last_nll": 18.175251007080078,
+      "correct_content_nll_sum": 175.18064880371094,
+      "shuffled_nll_sum": 266.7463073730469,
+      "shuffled_eos_nll": 17.996726989746094,
+      "shuffled_last_nll": 21.155319213867188,
+      "shuffled_content_nll_sum": 227.59425354003906,
+      "blank_nll_sum": 183.56695556640625,
+      "blank_eos_nll": 13.045498847961426,
+      "blank_last_nll": 17.81098747253418,
+      "blank_content_nll_sum": 152.71046447753906
+    },
+    {
+      "key": "985",
+      "donor_key": "52624",
+      "target_tokens": 10,
+      "content_tokens": 8,
+      "correct_nll_sum": 143.8327178955078,
+      "correct_eos_nll": 13.013376235961914,
+      "correct_last_nll": 7.108099937438965,
+      "correct_content_nll_sum": 123.71124267578125,
+      "shuffled_nll_sum": 149.74899291992188,
+      "shuffled_eos_nll": 14.427764892578125,
+      "shuffled_last_nll": 7.354616641998291,
+      "shuffled_content_nll_sum": 127.96661376953125,
+      "blank_nll_sum": 126.7400131225586,
+      "blank_eos_nll": 14.147269248962402,
+      "blank_last_nll": 10.696824073791504,
+      "blank_content_nll_sum": 101.89591979980469
+    },
+    {
+      "key": "1153",
+      "donor_key": "5754",
+      "target_tokens": 13,
+      "content_tokens": 11,
+      "correct_nll_sum": 141.82420349121094,
+      "correct_eos_nll": 13.259278297424316,
+      "correct_last_nll": 4.316293239593506,
+      "correct_content_nll_sum": 124.24862670898438,
+      "shuffled_nll_sum": 133.64295959472656,
+      "shuffled_eos_nll": 13.769804000854492,
+      "shuffled_last_nll": 4.6300249099731445,
+      "shuffled_content_nll_sum": 115.24312591552734,
+      "blank_nll_sum": 151.75262451171875,
+      "blank_eos_nll": 13.892520904541016,
+      "blank_last_nll": 7.455011367797852,
+      "blank_content_nll_sum": 130.40509033203125
+    },
+    {
+      "key": "1340",
+      "donor_key": "68525",
+      "target_tokens": 11,
+      "content_tokens": 9,
+      "correct_nll_sum": 208.52859497070312,
+      "correct_eos_nll": 15.468812942504883,
+      "correct_last_nll": 11.692349433898926,
+      "correct_content_nll_sum": 181.367431640625,
+      "shuffled_nll_sum": 152.67947387695312,
+      "shuffled_eos_nll": 16.49143409729004,
+      "shuffled_last_nll": 3.1098508834838867,
+      "shuffled_content_nll_sum": 133.07818603515625,
+      "blank_nll_sum": 131.4747772216797,
+      "blank_eos_nll": 13.997640609741211,
+      "blank_last_nll": 6.690016269683838,
+      "blank_content_nll_sum": 110.78712463378906
+    },
+    {
+      "key": "1347",
+      "donor_key": "57495",
+      "target_tokens": 11,
+      "content_tokens": 9,
+      "correct_nll_sum": 213.32864379882812,
+      "correct_eos_nll": 18.901283264160156,
+      "correct_last_nll": 12.346067428588867,
+      "correct_content_nll_sum": 182.081298828125,
+      "shuffled_nll_sum": 195.80589294433594,
+      "shuffled_eos_nll": 15.788331031799316,
+      "shuffled_last_nll": 7.3830766677856445,
+      "shuffled_content_nll_sum": 172.63449096679688,
+      "blank_nll_sum": 143.92874145507812,
+      "blank_eos_nll": 13.632177352905273,
+      "blank_last_nll": 7.019830703735352,
+      "blank_content_nll_sum": 123.27674102783203
+    },
+    {
+      "key": "1369",
+      "donor_key": "38963",
+      "target_tokens": 17,
+      "content_tokens": 15,
+      "correct_nll_sum": 282.2554016113281,
+      "correct_eos_nll": 16.74275779724121,
+      "correct_last_nll": 4.954532623291016,
+      "correct_content_nll_sum": 260.55810546875,
+      "shuffled_nll_sum": 268.71087646484375,
+      "shuffled_eos_nll": 15.106559753417969,
+      "shuffled_last_nll": 3.5240654945373535,
+      "shuffled_content_nll_sum": 250.08023071289062,
+      "blank_nll_sum": 204.23265075683594,
+      "blank_eos_nll": 13.745585441589355,
+      "blank_last_nll": 7.957442283630371,
+      "blank_content_nll_sum": 182.52960205078125
+    },
+    {
+      "key": "1464",
+      "donor_key": "77050",
+      "target_tokens": 12,
+      "content_tokens": 10,
+      "correct_nll_sum": 187.98880004882812,
+      "correct_eos_nll": 16.255739212036133,
+      "correct_last_nll": 4.774181365966797,
+      "correct_content_nll_sum": 166.95887756347656,
+      "shuffled_nll_sum": 159.41981506347656,
+      "shuffled_eos_nll": 13.676610946655273,
+      "shuffled_last_nll": 4.322707176208496,
+      "shuffled_content_nll_sum": 141.42050170898438,
+      "blank_nll_sum": 140.27442932128906,
+      "blank_eos_nll": 13.781968116760254,
+      "blank_last_nll": 6.692471504211426,
+      "blank_content_nll_sum": 119.79998016357422
+    },
+    {
+      "key": "1503",
+      "donor_key": "57542",
+      "target_tokens": 11,
+      "content_tokens": 9,
+      "correct_nll_sum": 212.34591674804688,
+      "correct_eos_nll": 17.644933700561523,
+      "correct_last_nll": 9.633720397949219,
+      "correct_content_nll_sum": 185.0672607421875,
+      "shuffled_nll_sum": 148.4337615966797,
+      "shuffled_eos_nll": 15.43106460571289,
+      "shuffled_last_nll": 3.629180669784546,
+      "shuffled_content_nll_sum": 129.37351989746094,
+      "blank_nll_sum": 127.04067993164062,
+      "blank_eos_nll": 13.712382316589355,
+      "blank_last_nll": 6.0474724769592285,
+      "blank_content_nll_sum": 107.28083038330078
+    },
+    {
+      "key": "1532",
+      "donor_key": "103499",
+      "target_tokens": 15,
+      "content_tokens": 13,
+      "correct_nll_sum": 176.90240478515625,
+      "correct_eos_nll": 15.003424644470215,
+      "correct_last_nll": 2.4994378089904785,
+      "correct_content_nll_sum": 159.39955139160156,
+      "shuffled_nll_sum": 230.7842254638672,
+      "shuffled_eos_nll": 14.058594703674316,
+      "shuffled_last_nll": 7.354963302612305,
+      "shuffled_content_nll_sum": 209.37066650390625,
+      "blank_nll_sum": 182.162353515625,
+      "blank_eos_nll": 13.495516777038574,
+      "blank_last_nll": 5.750143051147461,
+      "blank_content_nll_sum": 162.9167022705078
+    },
+    {
+      "key": "1554",
+      "donor_key": "2255",
+      "target_tokens": 13,
+      "content_tokens": 11,
+      "correct_nll_sum": 144.96263122558594,
+      "correct_eos_nll": 13.699569702148438,
+      "correct_last_nll": 4.245916366577148,
+      "correct_content_nll_sum": 127.01715087890625,
+      "shuffled_nll_sum": 231.78042602539062,
+      "shuffled_eos_nll": 17.952430725097656,
+      "shuffled_last_nll": 13.352425575256348,
+      "shuffled_content_nll_sum": 200.47555541992188,
+      "blank_nll_sum": 155.13560485839844,
+      "blank_eos_nll": 13.709213256835938,
+      "blank_last_nll": 7.900918483734131,
+      "blank_content_nll_sum": 133.5254669189453
+    },
+    {
+      "key": "1647",
+      "donor_key": "42834",
+      "target_tokens": 12,
+      "content_tokens": 10,
+      "correct_nll_sum": 142.94790649414062,
+      "correct_eos_nll": 13.406521797180176,
+      "correct_last_nll": 3.3311941623687744,
+      "correct_content_nll_sum": 126.21018981933594,
+      "shuffled_nll_sum": 123.9445571899414,
+      "shuffled_eos_nll": 15.536100387573242,
+      "shuffled_last_nll": 1.6715720891952515,
+      "shuffled_content_nll_sum": 106.73688507080078,
+      "blank_nll_sum": 139.8544921875,
+      "blank_eos_nll": 13.872151374816895,
+      "blank_last_nll": 10.256302833557129,
+      "blank_content_nll_sum": 115.72604370117188
+    },
+    {
+      "key": "1668",
+      "donor_key": "51174",
+      "target_tokens": 14,
+      "content_tokens": 12,
+      "correct_nll_sum": 205.2449493408203,
+      "correct_eos_nll": 15.58055305480957,
+      "correct_last_nll": 4.592535018920898,
+      "correct_content_nll_sum": 185.07186889648438,
+      "shuffled_nll_sum": 255.432373046875,
+      "shuffled_eos_nll": 16.110111236572266,
+      "shuffled_last_nll": 6.367805480957031,
+      "shuffled_content_nll_sum": 232.95445251464844,
+      "blank_nll_sum": 179.640625,
+      "blank_eos_nll": 13.794279098510742,
+      "blank_last_nll": 7.812274932861328,
+      "blank_content_nll_sum": 158.03407287597656
+    },
+    {
+      "key": "1799",
+      "donor_key": "113173",
+      "target_tokens": 10,
+      "content_tokens": 8,
+      "correct_nll_sum": 165.61709594726562,
+      "correct_eos_nll": 14.527850151062012,
+      "correct_last_nll": 7.849233627319336,
+      "correct_content_nll_sum": 143.24002075195312,
+      "shuffled_nll_sum": 132.9313507080078,
+      "shuffled_eos_nll": 14.040995597839355,
+      "shuffled_last_nll": 2.987971305847168,
+      "shuffled_content_nll_sum": 115.90238189697266,
+      "blank_nll_sum": 118.79948425292969,
+      "blank_eos_nll": 12.798833847045898,
+      "blank_last_nll": 5.775829792022705,
+      "blank_content_nll_sum": 100.22481536865234
+    },
+    {
+      "key": "2006",
+      "donor_key": "16238",
+      "target_tokens": 10,
+      "content_tokens": 8,
+      "correct_nll_sum": 193.9706573486328,
+      "correct_eos_nll": 16.859758377075195,
+      "correct_last_nll": 19.883790969848633,
+      "correct_content_nll_sum": 157.22711181640625,
+      "shuffled_nll_sum": 201.85536193847656,
+      "shuffled_eos_nll": 17.4919376373291,
+      "shuffled_last_nll": 16.538314819335938,
+      "shuffled_content_nll_sum": 167.82510375976562,
+      "blank_nll_sum": 128.02005004882812,
+      "blank_eos_nll": 14.023918151855469,
+      "blank_last_nll": 12.428485870361328,
+      "blank_content_nll_sum": 101.56765747070312
+    },
+    {
+      "key": "2212",
+      "donor_key": "112349",
+      "target_tokens": 11,
+      "content_tokens": 9,
+      "correct_nll_sum": 155.56533813476562,
+      "correct_eos_nll": 13.574758529663086,
+      "correct_last_nll": 5.943597793579102,
+      "correct_content_nll_sum": 136.04698181152344,
+      "shuffled_nll_sum": 142.20782470703125,
+      "shuffled_eos_nll": 13.64100456237793,
+      "shuffled_last_nll": 6.976006984710693,
+      "shuffled_content_nll_sum": 121.59081268310547,
+      "blank_nll_sum": 142.0299835205078,
+      "blank_eos_nll": 14.272924423217773,
+      "blank_last_nll": 5.226726531982422,
+      "blank_content_nll_sum": 122.53033447265625
+    },
+    {
+      "key": "2255",
+      "donor_key": "41247",
+      "target_tokens": 12,
+      "content_tokens": 10,
+      "correct_nll_sum": 217.32492065429688,
+      "correct_eos_nll": 19.01641273498535,
+      "correct_last_nll": 14.073823928833008,
+      "correct_content_nll_sum": 184.23468017578125,
+      "shuffled_nll_sum": 150.3026885986328,
+      "shuffled_eos_nll": 13.978662490844727,
+      "shuffled_last_nll": 5.124829292297363,
+      "shuffled_content_nll_sum": 131.19918823242188,
+      "blank_nll_sum": 145.87515258789062,
+      "blank_eos_nll": 15.540047645568848,
+      "blank_last_nll": 4.557747840881348,
+      "blank_content_nll_sum": 125.77735137939453
+    }
+  ]
+}
