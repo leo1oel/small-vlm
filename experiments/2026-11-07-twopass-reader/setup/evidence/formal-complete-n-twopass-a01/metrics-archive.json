@@ -1,0 +1,14 @@
+{
+  "original_bytes": 13263076,
+  "original_sha256": "977274e887028523d8ee2314b30dfc752ec8c15c930f65adee586aa528ce98f5",
+  "rows": 22667,
+  "gzip_bytes": 2864535,
+  "gzip_sha256": "fe4e8108b129cd76ade89fb8e3a3c115154dc5a6e8b017123dd291dcd5738222",
+  "public_nas_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a06-formal/jobs/train-n-twopass-a06/worker/train-n-twopass-metrics.jsonl",
+  "final_trainer_state": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/trainer_state.json",
+  "trainer_state_sha256": "e4a6abcbad84738045188fa05d11d7faa7c621222456a7144d84b0cbef94109a",
+  "trainer_state_corroborates_every_public_numeric_record": true,
+  "local_lossless_archive": "/private/tmp/small-vlm-sma65-20261108/a01/formal-completion-reports/n-twopass/training-metrics.jsonl.gz",
+  "git_payload": "identity and verification summary; full curve preserved on NAS and in final trainer state",
+  "original_public_metrics_preserved": true
+}

@@ -1,0 +1,57 @@
+{
+  "start.json": {
+    "bytes": 265,
+    "sha256": "bacb9a227eeedc77964809489ea0428c5a957b2443fee25f7d893960e623a5a3",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261108T214237Z/n-twopass/start.json"
+  },
+  "completion.json": {
+    "bytes": 313,
+    "sha256": "01a272796dac6da53b90ea23026190ba9bf667caa1852db3da1695d16b618f03",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261108T214237Z/n-twopass/completion.json"
+  },
+  "training-complete.json": {
+    "bytes": 467,
+    "sha256": "4822c2d13699a23253ab844bc32b780c70a748affce74cb0aeb731a75ac0fe33",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261108T214237Z/n-twopass/training-complete.json"
+  },
+  "checkpoint-inventory.json": {
+    "bytes": 1441,
+    "sha256": "1eb573c0f5cc3b3258aaa33b558eeac44c42d6fb5827d3f9b978624647e75893",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261108T214237Z/n-twopass/checkpoint-inventory.json"
+  },
+  "n-twopass-training-verification.json": {
+    "bytes": 4749,
+    "sha256": "f552858bb67a5e4fb329d953701217d5198a0d9f15605b1f9524b37cfb87f812",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261108T214237Z/n-twopass/n-twopass-training-verification.json"
+  },
+  "train-n-twopass-step1.json": {
+    "bytes": 855,
+    "sha256": "41582d2fa8003b1fb326ff5bea46ebaa40690d9971a98895d0c934948f3fdb5f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261108T214237Z/n-twopass/train-n-twopass-step1.json"
+  },
+  "train-n-twopass-post-warmup-gate.json": {
+    "bytes": 290,
+    "sha256": "4ea150e585ebc2e3c25470a825b7dd1b87b9541ed3c85bd0e0e97afa0686464e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261108T214237Z/n-twopass/train-n-twopass-post-warmup-gate.json"
+  },
+  "audit.json": {
+    "bytes": 1397,
+    "sha256": "ec69a4b41fef34918967d43a68abeb08ea75dd727470b967f633502bc5a92ce9"
+  },
+  "submission.json": {
+    "bytes": 750,
+    "sha256": "c1a6b2b9a9af57993b0108dd5eeb09195422bd49c3e1f50e21890b3f80034aad"
+  },
+  "config.json": {
+    "bytes": 9687,
+    "sha256": "4188d8d39c9ca0c54d84c30f0b51476f9968ed50b8889f84cc041530a65d0c66"
+  },
+  "observation.json": {
+    "bytes": 5294,
+    "sha256": "5882b49b2e74e3ea2afd4c636a4d4cf86d654ff0746223cb4d5382bb665cc035"
+  },
+  "metrics-archive.json": {
+    "bytes": 1061,
+    "sha256": "5658cc599c0aaae9be6897acdf2a6e5f04862df8513942f3ec3e12274cbf5d7e"
+  }
+}

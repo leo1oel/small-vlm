@@ -1,0 +1,11 @@
+{
+  "arm": "n-twopass",
+  "at": "2026-11-08T21:42:17.750752+00:00",
+  "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667",
+  "global_step": 22667,
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "scientific_acceptance": false,
+  "smoke_gate_sha256": "e7fe10f4aae92a268d415a173a87a511ae3fa018a79fad9072ff88bcdbc3cbbe",
+  "status": "passed",
+  "train_gpus": 4
+}

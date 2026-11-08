@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "job_id": "954b22233fd0d32b",
+  "arm": "n-twopass",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "completion_sha256": "01a272796dac6da53b90ea23026190ba9bf667caa1852db3da1695d16b618f03",
+  "config_sha256": "4188d8d39c9ca0c54d84c30f0b51476f9968ed50b8889f84cc041530a65d0c66",
+  "total_steps": 22667,
+  "full_public_metrics_contiguous": true,
+  "all_exported_metrics_finite": true,
+  "step1_anchor": {
+    "caption_two_pass_ce": {
+      "actual": 12.357720375061035,
+      "reference": 12.357720375061035,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "loss": {
+      "actual": 12.35725212097168,
+      "reference": 12.357720375061035,
+      "relative_error": 3.789162362829043e-05,
+      "tolerance": 0.0001
+    }
+  },
+  "post_warmup_guard": {
+    "at": "2026-11-08T16:55:03.971866+00:00",
+    "grad_norm": 3.6906049251556396,
+    "median": 2.4210665225982666,
+    "median_window": [
+      700,
+      880
+    ],
+    "offending_step": 768,
+    "status": "passed",
+    "step": 880,
+    "threshold": 24.210665225982666,
+    "window": [
+      681,
+      880
+    ]
+  },
+  "checkpoint_steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "peak_memory_gib": 40.848432540893555,
+  "final_loss": 1.3353056907653809,
+  "trained_model_evaluation_complete": false,
+  "azure_model_return_complete": false,
+  "scientific_acceptance": false
+}
