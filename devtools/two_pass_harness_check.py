@@ -166,7 +166,7 @@ def main() -> None:
                 add(f"recap256/{condition}", nll + first)
             # The likelihood suite: text tokens, no terminal.
             for condition, picture in (("correct", image), ("blank", blank)):
-                logp, count, _ = scorer.score(picture, [sample["reference"]])
+                logp, count, _, _ = scorer.score(picture, [sample["reference"]])
                 if int(count[0]) != len(targets) - 1:
                     raise RuntimeError(f"{sample['key']}: likelihood scored {count[0]} tokens")
                 add(f"likelihood/{condition}_caption", -logp[0])

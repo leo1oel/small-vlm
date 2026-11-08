@@ -132,7 +132,7 @@ def test_likelihood_scores_do_not_depend_on_the_worker_count(
     assert provenance_2 == provenance_1
 
 
-def test_text_only_and_first_token_scores_match_unbatched_forwards(
+def test_text_only_first_and_last_token_scores_match_unbatched_forwards(
     checkpoint: Path, images: list[Path], require_deepspeed: None
 ) -> None:
     import torch.nn.functional as F
@@ -143,7 +143,7 @@ def test_text_only_and_first_token_scores_match_unbatched_forwards(
     scorer = CaptionScorer(checkpoint, bf16=False)
     texts = ["A red ball.", "Two dogs play in the snow.", "A photo of an apple."]
     image = open_rgb(images[0])
-    logp, tokens, first = scorer.score(image, texts)
+    logp, tokens, first, last = scorer.score(image, texts)
     text, text_tokens = scorer.score_text(texts)
     media = prepare_media_inputs(scorer.model, scorer.processor, [image], [], scorer.data_args)
     device = scorer.device
@@ -166,6 +166,7 @@ def test_text_only_and_first_token_scores_match_unbatched_forwards(
         assert tokens[i] == len(scored)
         assert logp[i] == pytest.approx(sum(steps), abs=1e-3)
         assert first[i] == pytest.approx(steps[0], abs=1e-4)
+        assert last[i] == pytest.approx(steps[-1], abs=1e-4)
         # No image: the same tokens after the first, from the image-free sequence.
         rest = [F.log_softmax(alone[j - 2].float(), -1)[ids[j]].item() for j in scored[1:]]
         assert text_tokens[i] == len(scored) - 1
@@ -266,15 +267,16 @@ def test_likelihood_batches_never_pad_a_text(
         return score_batch(features, positions, batch)
 
     monkeypatch.setattr(scorer, "_score_batch", spy)
-    logp, tokens, first = scorer.score(image, texts)
+    logp, tokens, first, last = scorer.score(image, texts)
     lengths = [{len(scorer.text_inputs(text)[0]) for text in batch} for batch in batches]
     assert all(len(group) == 1 for group in lengths), lengths
     assert sorted(text for batch in batches for text in batch) == sorted(texts)
     assert any(len(batch) > 1 for batch in batches)
-    for i, (a_logp, a_tokens, a_first) in enumerate(alone):
+    for i, (a_logp, a_tokens, a_first, a_last) in enumerate(alone):
         assert tokens[i] == a_tokens[0]
         assert logp[i] == pytest.approx(a_logp[0], abs=1e-5)
         assert first[i] == pytest.approx(a_first[0], abs=1e-5)
+        assert last[i] == pytest.approx(a_last[0], abs=1e-5)
 
 
 def test_parity_failure_writes_both_compared_losses(
@@ -284,7 +286,7 @@ def test_parity_failure_writes_both_compared_losses(
 
     scorer = CaptionScorer(checkpoint, bf16=False, failure_dir=tmp_path)
     image, text = open_rgb(images[0]), "Two dogs play in the snow."
-    logp, tokens, _ = scorer.score(image, [text])
+    logp, tokens, _, _ = scorer.score(image, [text])
     assert scorer.validation is not None and not (tmp_path / PARITY_FAILURE).exists()
     model_loss = scorer.validation["model_loss"]
     assert scorer.validation["scorer_mean_nll"] == pytest.approx(model_loss, abs=1e-4)
@@ -298,3 +300,99 @@ def test_parity_failure_writes_both_compared_losses(
     assert record["abs_difference"] == pytest.approx(1.0)
     assert record["tolerance"] == pytest.approx(parity_tolerance(model_loss))
     assert record["dtype"] == "fp32" and logp.shape == (1,)
+
+
+def test_imagenet_zeroshot_keeps_its_scores_and_adds_the_period_free_top1(
+    checkpoint: Path, images: list[Path], tmp_path: Path, require_deepspeed: None
+) -> None:
+    """The committed fields come out as the formulas over the scorer's own scores give
+    them, and the period-free prediction is the argmax over the prompts scored without
+    their closing period."""
+    from likelihood_suite import (
+        ScorerPool,
+        article,
+        imagenet100_classes,
+        imagenet100_val,
+        load_image,
+        period_tails,
+        run_imagenet_zeroshot,
+        score_image,
+        score_text_only,
+    )
+
+    # 100 distinct class names (every tenth synset is a class), so no two prompts tie.
+    adjectives = [
+        "red",
+        "blue",
+        "green",
+        "small",
+        "big",
+        "old",
+        "wooden",
+        "striped",
+        "white",
+        "dark",
+    ]
+    nouns = ["dog", "ball", "cat", "truck", "sofa", "apple", "hose", "bird", "chair", "boat"]
+    names = [f"{adjective} {noun}" for adjective in adjectives for noun in nouns]
+    root = tmp_path / "imagenet"
+    (root / "ILSVRC/Data/CLS-LOC/val").mkdir(parents=True)
+    synsets = [f"n{index:08d}" for index in range(1000)]
+    (root / "LOC_synset_mapping.txt").write_text(
+        "".join(f"{wnid} {names[i // 10]}, other name\n" for i, wnid in enumerate(synsets))
+    )
+    solution = ["ImageId,PredictionString"]
+    for index, wnid in enumerate(synsets[::10]):
+        image_id = f"ILSVRC2012_val_{index:08d}"
+        solution.append(f"{image_id},{wnid} 1 2 3 4")
+        (root / f"ILSVRC/Data/CLS-LOC/val/{image_id}.JPEG").symlink_to(images[index % len(images)])
+    (root / "LOC_val_solution.csv").write_text("\n".join(solution) + "\n")
+    classes = imagenet100_classes(root)
+    texts = [f"A photo of {article(c['name'])} {c['name']}." for c in classes]
+    samples = imagenet100_val(root, classes, 1)[::25][:4]
+    out = tmp_path / "out"
+    with ScorerPool(checkpoint, False, 1) as pool:
+        result = run_imagenet_zeroshot(pool, root, out, 1, 4)
+        work = [(root / s["image"], texts) for s in samples]
+        scored = [r for _, r in pool.scored(pool.map(score_image, work, load_image))]
+        bare = [(root / s["image"], [t[:-1] for t in texts]) for s in samples]
+        unpunctuated = [r for _, r in pool.scored(pool.map(score_image, bare, load_image))]
+        ((_, (prior, _, _, _)),) = pool.scored(pool.map(score_image, [(None, texts)], load_image))
+        ((_, (text_prior, _)),) = pool.scored(
+            pool.map(score_text_only, [(None, texts)], load_image)
+        )
+        ((_, (tails,)),) = pool.scored(
+            pool.map(period_tails, [(None, ["A red ball.", "A red ball"])], load_image)
+        )
+    assert tails == [True, False]
+    rows = [
+        json.loads(line) for line in (out / "imagenet100_zeroshot.jsonl").read_text().splitlines()
+    ]
+    assert [r["key"] for r in rows] == [s["key"] for s in samples]
+    for row, sample, (logp, _, first, last), (bare_logp, *_) in zip(
+        rows, samples, scored, unpunctuated, strict=True
+    ):
+        label = sample["label"]
+        assert row["label"] == label
+        assert row["prediction"] == int(np.argmax(logp))
+        assert row["correct"] == int(np.argmax(logp) == label)
+        assert row["prediction_debiased"] == int(np.argmax(logp - prior))
+        assert row["rank_of_true"] == int((logp > logp[label]).sum())
+        assert row["prediction_text_debiased"] == int(np.argmax(logp - first - text_prior))
+        # Without the period is the score of the prompt that has none.
+        np.testing.assert_allclose(logp - last, bare_logp, atol=1e-4)
+        assert row["prediction_no_period"] == int(np.argmax(bare_logp))
+        assert row["correct_no_period"] == int(np.argmax(bare_logp) == label)
+    summary = result["summary"]
+    assert set(summary) == {
+        "top1",
+        "top1_debiased",
+        "top1_text_debiased",
+        "top1_no_period",
+        "top5",
+        "chance",
+    }
+    assert summary["top1"]["value"] == pytest.approx(np.mean([r["correct"] for r in rows]))
+    assert summary["top1_no_period"]["value"] == pytest.approx(
+        np.mean([r["correct_no_period"] for r in rows])
+    )

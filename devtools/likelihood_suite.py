@@ -21,7 +21,10 @@ whole one:
   imagenet100_zeroshot 100 ImageNet classes (every tenth synset) by caption
                        likelihood: "A photo of a <class>." for all 100 classes, top-1
                        of the total log-likelihood and of the gray-prior-corrected and
-                       text-prior-corrected ones
+                       text-prior-corrected ones; also top-1 without the closing
+                       period (`top1_no_period`), whose likelihood works against the
+                       true class in a model that reads the image strongly, since it
+                       goes on describing the object instead of ending the sentence
 
 The gray reference is not neutral for every checkpoint (a tower arm can assign ordinary
 captions a very low likelihood given a flat gray image), so each gray-referenced score
@@ -254,7 +257,7 @@ class CaptionScorer:
     @torch.inference_mode()
     def _score_batch(
         self, features: torch.Tensor, positions: torch.Tensor | None, texts: Sequence[str]
-    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         from attention_bridge_common import run_prepared_backbone
 
         batch = self._batch(features, positions, texts)
@@ -275,19 +278,23 @@ class CaptionScorer:
         counts = torch.zeros(len(texts), device=self.device).index_add_(
             0, rows, torch.ones_like(logprobs)
         )
-        # nonzero() is row-major, so each row's first target is its first scored token.
-        first = logprobs[torch.searchsorted(rows, torch.arange(len(texts), device=self.device))]
+        # nonzero() is row-major, so each row's first target is its first scored token
+        # and the one just before the next row's first target is its last.
+        index = torch.arange(len(texts), device=self.device)
+        first = logprobs[torch.searchsorted(rows, index)]
+        last = logprobs[torch.searchsorted(rows, index, right=True) - 1]
         return (
             sums.cpu().numpy().astype(np.float64),
             counts.cpu().numpy().astype(np.int64),
             first.cpu().numpy().astype(np.float64),
+            last.cpu().numpy().astype(np.float64),
         )
 
     def score(
         self, image: Image.Image, texts: Sequence[str]
-    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """(sum log-prob, scored token count, log-prob of the first scored token) of every
-        text given the image.
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        """(sum log-prob, scored token count, log-prob of the first scored token, log-prob
+        of the last scored token) of every text given the image.
 
         A batch holds only texts of one token length, so no row is padded and each text
         scores exactly as it does alone. The splice left-pads, which moves a padded
@@ -302,13 +309,14 @@ class CaptionScorer:
         sums = np.zeros(len(texts), dtype=np.float64)
         counts = np.zeros(len(texts), dtype=np.int64)
         firsts = np.zeros(len(texts), dtype=np.float64)
+        lasts = np.zeros(len(texts), dtype=np.float64)
         for length, indices in by_length.items():
             chunk = max(1, self.max_batch_tokens // (int(features.shape[0]) + length))
             for start in range(0, len(indices), chunk):
                 rows = indices[start : start + chunk]
-                s, c, f = self._score_batch(features, positions, [texts[i] for i in rows])
-                sums[rows], counts[rows], firsts[rows] = s, c, f
-        result = sums, counts, firsts
+                s, c, f, z = self._score_batch(features, positions, [texts[i] for i in rows])
+                sums[rows], counts[rows], firsts[rows], lasts[rows] = s, c, f, z
+        result = sums, counts, firsts, lasts
         if self.validation is None:
             self._validate(image, texts[-1], result[0][-1], int(result[1][-1]))
         return result
@@ -457,15 +465,15 @@ def load_image(item: tuple[Path | None, Sequence[str]]) -> tuple[Image.Image | N
 
 def score_image(
     scorer: CaptionScorer, item: tuple[Image.Image | None, Sequence[str]]
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, Any] | None]:
-    """(log-probs, token counts, first-token log-probs, the scorer's validation) of the
-    texts given the image, or given the 224-pixel gray image (the class prior) when
-    there is none."""
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict[str, Any] | None]:
+    """(log-probs, token counts, first-token log-probs, last-token log-probs, the
+    scorer's validation) of the texts given the image, or given the 224-pixel gray image
+    (the class prior) when there is none."""
     image, texts = item
     if image is None:
         image = Image.new("RGB", (224, 224), GRAY)
-    logp, tokens, first = scorer.score(image, texts)
-    return logp, tokens, first, scorer.validation
+    logp, tokens, first, last = scorer.score(image, texts)
+    return logp, tokens, first, last, scorer.validation
 
 
 def score_text_only(
@@ -478,6 +486,21 @@ def score_text_only(
     return logp, tokens, scorer.validation
 
 
+def period_tails(
+    scorer: CaptionScorer, item: tuple[None, Sequence[str]]
+) -> tuple[list[bool], dict[str, Any] | None]:
+    """Whether each text ends in a period that is its own last scored token, i.e. the
+    text without it tokenizes to the same ids minus that token (and the scorer's
+    validation)."""
+    _, texts = item
+    tails = []
+    for text in texts:
+        ids, labels = scorer.text_inputs(text)
+        cut = scorer.text_inputs(text[:-1])[0] if text.endswith(".") else None
+        tails.append(cut == ids[:-1] and labels[-1] != scorer.ignore_index)
+    return tails, scorer.validation
+
+
 def score_conditions(
     scorer: CaptionScorer, item: tuple[Image.Image | None, Sequence[str]]
 ) -> tuple[dict[str, np.ndarray], dict[str, Any] | None]:
@@ -486,8 +509,8 @@ def score_conditions(
     after the first token (`text`, `text_tokens`); and the scorer's validation."""
     image, texts = item
     assert image is not None
-    with_image, tokens, first = scorer.score(image, texts)
-    with_gray, _, _ = scorer.score(gray_like(image), texts)
+    with_image, tokens, first, _ = scorer.score(image, texts)
+    with_gray, _, _, _ = scorer.score(gray_like(image), texts)
     with_text, text_tokens = scorer.score_text(texts)
     scores = {
         "image": with_image,
@@ -787,21 +810,27 @@ def run_imagenet_zeroshot(
     samples = imagenet100_val(root, classes, per_class)
     if limit:
         samples = samples[:: max(1, len(samples) // limit)][:limit]
+    # Without the period means the total minus the last scored token's log-prob.
+    ((_, (tails,)),) = scorer.scored(scorer.map(period_tails, [(None, texts)], load_image))
+    if not all(tails):
+        bad = [text for text, tail in zip(texts, tails, strict=True) if not tail]
+        raise ValueError(f"prompts whose closing period is not a token of its own: {bad}")
     # The class prior: every prompt given one gray image (224 px, the probe size).
-    ((_, (prior, _, _)),) = scorer.scored(scorer.map(score_image, [(None, texts)], load_image))
+    ((_, (prior, _, _, _)),) = scorer.scored(scorer.map(score_image, [(None, texts)], load_image))
     # And every prompt after its first token given no image.
     ((_, (text_prior, _)),) = scorer.scored(
         scorer.map(score_text_only, [(None, texts)], load_image)
     )
-    sink = RowSink(output_dir / "imagenet100_zeroshot.jsonl", required="correct_text_debiased")
+    sink = RowSink(output_dir / "imagenet100_zeroshot.jsonl", required="correct_no_period")
     start = time.time()
     work = [(root / s["image"], texts) for s in samples if s["key"] not in sink.done]
     results = iter(scorer.scored(scorer.map(score_image, work, load_image)))
     for count, sample in enumerate(samples, 1):
         if sample["key"] not in sink.done:
-            _, (logp, _, first) = next(results)
+            _, (logp, _, first, last) = next(results)
             debiased = logp - prior
             text_debiased = logp - first - text_prior
+            no_period = logp - last
             sink.write(
                 {
                     "key": sample["key"],
@@ -813,6 +842,8 @@ def run_imagenet_zeroshot(
                     "rank_of_true": int((logp > logp[sample["label"]]).sum()),
                     "prediction_text_debiased": int(np.argmax(text_debiased)),
                     "correct_text_debiased": int(np.argmax(text_debiased) == sample["label"]),
+                    "prediction_no_period": int(np.argmax(no_period)),
+                    "correct_no_period": int(np.argmax(no_period) == sample["label"]),
                 }
             )
         _progress("imagenet100_zeroshot", count, len(samples), start)
@@ -832,6 +863,7 @@ def run_imagenet_zeroshot(
             "top1_text_debiased": mean_bootstrap(
                 np.asarray([r["correct_text_debiased"] for r in rows])
             ),
+            "top1_no_period": mean_bootstrap(np.asarray([r["correct_no_period"] for r in rows])),
             "top5": float(np.mean([r["rank_of_true"] < 5 for r in rows])),
             "chance": 0.01,
         },
