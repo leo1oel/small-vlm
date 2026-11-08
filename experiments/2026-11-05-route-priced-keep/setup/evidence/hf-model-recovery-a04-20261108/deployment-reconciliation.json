@@ -1,0 +1,181 @@
+{
+  "files": [
+    {
+      "name": "test_model_transport.py",
+      "exists": true,
+      "bytes": 4063,
+      "sha256": "ec9c53d7ced19ac7a92ec723f36ae360a4822a194db039fbd4101066d6423e69"
+    },
+    {
+      "name": "bounded_lfs.py",
+      "exists": true,
+      "bytes": 18795,
+      "sha256": "79f7cb424533e53e003913e0ea6c6bbb453451b56a45bf5f4c48ff10f7d1a2c1"
+    },
+    {
+      "name": "submit.py",
+      "exists": true,
+      "bytes": 2510,
+      "sha256": "fff239d4eff4de6efa4e4d5cdb2cea2d2e2d281932c3dbbcf8d5912ee9424af7"
+    },
+    {
+      "name": "model-integration-validation.json",
+      "exists": true,
+      "bytes": 2458,
+      "sha256": "e6e862ec48f87dba821f8041f27522434b7a89d77f912394fcd7f51602eb125a"
+    },
+    {
+      "name": "FULL_PLAN.json",
+      "exists": true,
+      "bytes": 410808,
+      "sha256": "32ce7520e6ec2646485f7b79bb14e3a717f6114c2570fe34e8eb6103402a9f5c"
+    },
+    {
+      "name": "PLAN.json",
+      "exists": true,
+      "bytes": 97535,
+      "sha256": "1d016ab9073d259765c9247fab23d27da6327f814e63b1c1580a372003c20c6c"
+    },
+    {
+      "name": "requirements.txt",
+      "exists": true,
+      "bytes": 240,
+      "sha256": "3b5cf0770735ed6adda651775329099840d710ea40de465c8bfcf5724753210f"
+    },
+    {
+      "name": "test_hf_worker.py",
+      "exists": true,
+      "bytes": 4927,
+      "sha256": "4e269f3abaf7c56938d8b23a24b471afc092d83103553153af59be57738f9f8d"
+    },
+    {
+      "name": "test_bounded_lfs.py",
+      "exists": true,
+      "bytes": 18615,
+      "sha256": "833a4482f0d76a6d2df95e9417cb561537f130559c776e728434ff22d704fedf"
+    },
+    {
+      "name": "remote_readback.py",
+      "exists": true,
+      "bytes": 3484,
+      "sha256": "e3f68ffb1652ea2994afe75f743b2c6873a572a8c33d997e10f9f039c41fabf1"
+    },
+    {
+      "name": "test_hf_commit.py",
+      "exists": true,
+      "bytes": 4603,
+      "sha256": "6070c7acc92a9f4a3f6b43eb7532224f629bbb0124c592e075bd4c1495dc694c"
+    },
+    {
+      "name": "test_model_recovery.py",
+      "exists": true,
+      "bytes": 7334,
+      "sha256": "300cd23c269a619453c2f62d59c9794d8cd69d6642aadf4b38d289e0f5c2dec7"
+    },
+    {
+      "name": "previous-completion.json",
+      "exists": true,
+      "bytes": 1281,
+      "sha256": "801bd63888d5a21169376d3dcab837237fc20eb54875f8b497a7203136b68cac"
+    },
+    {
+      "name": "bounded-lfs-validation.json",
+      "exists": true,
+      "bytes": 412530,
+      "sha256": "a67f8ca1c620b17a2c69690d3922e4140558ce3bd20b8dd235f7108fc044e325"
+    },
+    {
+      "name": "README.md",
+      "exists": true,
+      "bytes": 3077,
+      "sha256": "980d26c3bb55d579fc63520f22af343e65a4f02a533df39035a4581309d17f02"
+    },
+    {
+      "name": "model_recovery.py",
+      "exists": true,
+      "bytes": 6718,
+      "sha256": "3f623337b26a2adf493fe868448aa4476a8bffa8bf17753baf42ad2cfdff2f92"
+    },
+    {
+      "name": "hf_worker.py",
+      "exists": true,
+      "bytes": 15983,
+      "sha256": "7e5945dd9184c790a79d430fa9600ee3cc6db7d402984c4d9a77d45524e892dc"
+    },
+    {
+      "name": "previous-dataset-delivery.json",
+      "exists": true,
+      "bytes": 6500,
+      "sha256": "a965d97540b81322971c330acfad15a35001c0c143188b3af56b71b5393d3fb4"
+    },
+    {
+      "name": "hf-reconciliation.json",
+      "exists": true,
+      "bytes": 1017,
+      "sha256": "e5791289ea10e2f53072a794354ef277db965fa053edb7ddb79793f4c728bdad"
+    },
+    {
+      "name": "previous-accepted-models.json",
+      "exists": true,
+      "bytes": 248331,
+      "sha256": "724ff2d940ff02c61897ede359212c4da7e17b8fe4ccae840ce4b0b05bf6a43d"
+    },
+    {
+      "name": "hf_auth.py",
+      "exists": true,
+      "bytes": 2394,
+      "sha256": "d4a30c6ffcc10fc3b265549b7501df4c0c10d663acb614297e16f0e92727cf17"
+    },
+    {
+      "name": "ranged_copy.py",
+      "exists": true,
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "test_remote_readback.py",
+      "exists": true,
+      "bytes": 4886,
+      "sha256": "3c29549a22df9d646a6e3a84e34b4b0f723a7dc1f562bcfc4f145c83085cd155"
+    },
+    {
+      "name": "configs/upload-models-a04.json",
+      "exists": true,
+      "bytes": 3114,
+      "sha256": "1d07b673b4a5a58c16bc9b6f0c2eb1266f79fc9ed3eec77cf2bd1bc63c30d3d3"
+    },
+    {
+      "name": "manifests/upload-models-a04.yaml",
+      "exists": true,
+      "bytes": 2128,
+      "sha256": "ecd8cfd37dbb447e95b79567b1cf011893c7dab536fade872318d71c0e019605"
+    },
+    {
+      "name": "uv",
+      "exists": true,
+      "bytes": 39437000,
+      "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085"
+    }
+  ],
+  "prior": [
+    {
+      "name": "completion.json",
+      "remote_sha256": "801bd63888d5a21169376d3dcab837237fc20eb54875f8b497a7203136b68cac",
+      "pinned_sha256": "801bd63888d5a21169376d3dcab837237fc20eb54875f8b497a7203136b68cac",
+      "json_equal": true
+    },
+    {
+      "name": "progress.json",
+      "remote_sha256": "724ff2d940ff02c61897ede359212c4da7e17b8fe4ccae840ce4b0b05bf6a43d",
+      "pinned_sha256": "724ff2d940ff02c61897ede359212c4da7e17b8fe4ccae840ce4b0b05bf6a43d",
+      "json_equal": true
+    }
+  ],
+  "control_exists": false,
+  "validation": {
+    "status": "passed"
+  },
+  "at": "2026-11-08T16:05:37.163949+00:00",
+  "expected_files_match": true,
+  "differences": []
+}

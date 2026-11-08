@@ -1,0 +1,71 @@
+{
+  "at": "2026-11-08T16:08:22.459184+00:00",
+  "scope": "Public artifact-delivery receipts only; no private logs or credential values",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 3077,
+      "sha256": "980d26c3bb55d579fc63520f22af343e65a4f02a533df39035a4581309d17f02"
+    },
+    {
+      "name": "bounded-lfs-validation-summary.json",
+      "bytes": 839,
+      "sha256": "b007abb75ef34e68c8e847f743bd8fd3eb6407518fa395c6946814dfcdcb8421"
+    },
+    {
+      "name": "config.json",
+      "bytes": 3114,
+      "sha256": "1d07b673b4a5a58c16bc9b6f0c2eb1266f79fc9ed3eec77cf2bd1bc63c30d3d3"
+    },
+    {
+      "name": "deployment-reconciliation.json",
+      "bytes": 5298,
+      "sha256": "6af740f2c0ab4c30e0f4e8ae26589951307c93550df0c87a0ecaf7f13b70486f"
+    },
+    {
+      "name": "deployment.json",
+      "bytes": 4440,
+      "sha256": "7066bb8e96a83d737d5804c44f7e1afbe3010b6254b9b3effb7daaba9ca71b22"
+    },
+    {
+      "name": "initial-observation.json",
+      "bytes": 433,
+      "sha256": "5081031fc375159e442d61393bc9f80456313536a5640b05abe73e116e50f4b6"
+    },
+    {
+      "name": "model-integration-validation.json",
+      "bytes": 2458,
+      "sha256": "e6e862ec48f87dba821f8041f27522434b7a89d77f912394fcd7f51602eb125a"
+    },
+    {
+      "name": "native-manifest.json",
+      "bytes": 2128,
+      "sha256": "ecd8cfd37dbb447e95b79567b1cf011893c7dab536fade872318d71c0e019605"
+    },
+    {
+      "name": "preparation.json",
+      "bytes": 2972,
+      "sha256": "63840e03e56e48a6d1f285bb294b82bb998890fc08df64b63d4cdc62d143e99a"
+    },
+    {
+      "name": "prior-completion.json",
+      "bytes": 1281,
+      "sha256": "801bd63888d5a21169376d3dcab837237fc20eb54875f8b497a7203136b68cac"
+    },
+    {
+      "name": "prior-progress.json",
+      "bytes": 248331,
+      "sha256": "724ff2d940ff02c61897ede359212c4da7e17b8fe4ccae840ce4b0b05bf6a43d"
+    },
+    {
+      "name": "reconciliation.json",
+      "bytes": 1017,
+      "sha256": "e5791289ea10e2f53072a794354ef277db965fa053edb7ddb79793f4c728bdad"
+    },
+    {
+      "name": "submission.json",
+      "bytes": 477,
+      "sha256": "46239ac3cc41603dcbcae9b999590ecb821a5d0d807563bee83f722db877c9c8"
+    }
+  ]
+}

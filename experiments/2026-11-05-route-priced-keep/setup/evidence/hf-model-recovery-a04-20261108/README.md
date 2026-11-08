@@ -1,0 +1,15 @@
+# Missing-only model delivery a04
+
+This finite CPU-only recovery follows terminal a03's LFS preupload failure. The public wrapper recorded RuntimeError without its nested cause; the original root cause is unknown. Remote reconciliation found exactly the 49 fully accepted checkpoint batches and no committed file from the remaining 16 batches. The first uncommitted batch is SMA-62 x-route-priced-l009 checkpoint-5000.
+
+The unchanged original delivery inventory partitions into 49 accepted batches (525 payload files, 169616895212 bytes) and 16 missing batches (160 payload files, 61397566567 bytes). Accepted fixed-revision full byte/SHA receipts are carried forward, never reuploaded or recopied. Prior completion and progress are pinned, and the worker rechecks the private repository HEAD and complete accepted tree before copying any remaining input. No a03 controller or partial is reused or modified.
+
+Only dedicated private small-vlm repositories are allowed: funnyhappy2/small-vlm-checkpoints and funnyhappy2/small-vlm-results. No FreeMorph repository is a target. The original conservative 70 GB other-work reserve plus 20 GB safety floor is retained for this model recovery. Credentials remain in memory; no token, signed URL, response body or private log is published.
+
+The pinned huggingface-hub 1.30.0 LFS protocol is unchanged. BoundedLFS shares eight actual PUT streams across two file upload threads, uses independent file descriptors, verifies complete local SHA and original worker/source identities, preserves original part order and ETags, and rejects missing/corrupt intervals before the one Git commit. Only bounded same-interval transport retries (at most three attempts) are allowed. Every committed file still requires whole fixed-revision remote byte/SHA readback. Unknown Git commits or scheduler submissions are never retried automatically. Public error receipts expose only exception types, HTTP statuses and function positions in the cause chain.
+
+The source copier remains the original tested ranged_copy implementation: eight total NAS read streams, full bytes/SHA, atomic publication and strict cache reuse. No other large NAS delivery/packaging job may overlap. Each new batch stages on verified worker-local disk; all original NAS/Azure files and prior worker partials remain preserved. A read-only metadata preflight does not claim source byte verification; staging and full readback do that.
+
+Validation: 44 CPU integration/integrity/submission/readback tests passed, including actual SDK model-entrypoint calls through localhost HTTP. The unchanged bounded transport has 23 additional actual-SDK localhost HTTP fixtures. Zero real HF writes, credential reads or native submissions occurred in those tests.
+
+Resources: one CPU worker, 0 GPU / 8 CPU / 64000 MiB, bounded 24-hour wall time. Fresh package/control/cache paths identify a04. This is artifact delivery only; no scientific code, checkpoint, seed, arm, training, evaluation or acceptance decision changes. Resume packaging remains gated on a 65-checkpoint model completion audit.

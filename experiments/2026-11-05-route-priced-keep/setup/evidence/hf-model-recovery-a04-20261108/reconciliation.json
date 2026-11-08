@@ -1,0 +1,30 @@
+{
+  "status": "reconciled",
+  "at": "2026-11-08T15:52:19.726588+00:00",
+  "repo": "funnyhappy2/small-vlm-checkpoints",
+  "private": true,
+  "revision": "48fff89de20f42ade629cff330102feafe670e13",
+  "head_matches_last_accepted": true,
+  "accepted_batches": 49,
+  "accepted_files": 525,
+  "accepted_bytes": 169616895212,
+  "unaccepted_committed_files": 0,
+  "remaining_batches": 16,
+  "remaining_files": 160,
+  "remaining_bytes": 61397566567,
+  "failed_batch": "SMA-62-x-route-priced-l009-checkpoint-5000",
+  "failed_batch_committed": false,
+  "tree_matches_accepted_paths_sizes_and_lfs_shas": true,
+  "credential_account": "funnyhappy2",
+  "token_role": "write",
+  "quota": {
+    "private_limit_bytes": 1000000000000,
+    "conservative_used_private_bytes": 630946341400,
+    "conservative_free_private_bytes": 369053658600
+  },
+  "mutations": false,
+  "large_source_bytes_read": 0,
+  "native_query": false,
+  "transport_exit": 0,
+  "stderr_sha256": "991ccba4b0e5510f19b635258ed145c03b1d2c05eb2d37b6351b87c4563f09f4"
+}

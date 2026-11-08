@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T15:12:23.533411+00:00",
+  "tests": 23,
+  "real_hf_writes": 0,
+  "scheduler_calls": 0,
+  "credential_reads": 0,
+  "source_large_bytes_read": 0,
+  "actual_sdk": "huggingface-hub==1.30.0",
+  "files": {
+    "bounded_lfs.py": "79f7cb424533e53e003913e0ea6c6bbb453451b56a45bf5f4c48ff10f7d1a2c1",
+    "test_bounded_lfs.py": "833a4482f0d76a6d2df95e9417cb561537f130559c776e728434ff22d704fedf"
+  },
+  "sdk_source_sha256": {
+    "lfs.py": "f3299834745782f81450cf70d040270bebe448e3aaff510524424da1ebe8784f",
+    "_commit_api.py": "250ed0e5a5a39383974cab5baae08a964e60f3f40c394c0d13a52e119e1f5f39",
+    "hf_api.py": "1e729584fb1ecfc1889e881e0a4e3cf3d8088b81cc7558ff53d2101cae0f1b11"
+  },
+  "max_actual_http_puts": 8,
+  "full_proof_sha256": "a67f8ca1c620b17a2c69690d3922e4140558ce3bd20b8dd235f7108fc044e325"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "failed",
+  "at": "2026-11-08T15:46:04.679700+00:00",
+  "error_class": "RuntimeError",
+  "http_status": null,
+  "frames": [
+    {
+      "file": "hf_worker.py",
+      "line": 237,
+      "function": "<module>"
+    },
+    {
+      "file": "hf_worker.py",
+      "line": 228,
+      "function": "main"
+    },
+    {
+      "file": "hf_worker.py",
+      "line": 145,
+      "function": "deliver_batch"
+    },
+    {
+      "file": "_validators.py",
+      "line": 88,
+      "function": "_inner_fn"
+    },
+    {
+      "file": "hf_api.py",
+      "line": 2153,
+      "function": "_inner"
+    },
+    {
+      "file": "hf_api.py",
+      "line": 5266,
+      "function": "create_commit"
+    },
+    {
+      "file": "hf_api.py",
+      "line": 5525,
+      "function": "preupload_lfs_files"
+    },
+    {
+      "file": "_validators.py",
+      "line": 88,
+      "function": "_inner_fn"
+    },
+    {
+      "file": "_commit_api.py",
+      "line": 441,
+      "function": "_upload_files"
+    },
+    {
+      "file": "_validators.py",
+      "line": 88,
+      "function": "_inner_fn"
+    },
+    {
+      "file": "_commit_api.py",
+      "line": 533,
+      "function": "_upload_lfs_files"
+    },
+    {
+      "file": "_commit_api.py",
+      "line": 529,
+      "function": "_wrapped_lfs_upload"
+    }
+  ]
+}
