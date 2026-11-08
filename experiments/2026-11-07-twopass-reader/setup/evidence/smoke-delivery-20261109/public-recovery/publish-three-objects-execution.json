@@ -1,0 +1,6 @@
+{
+  "phase": "publish-three-objects",
+  "exit_code": 0,
+  "stdout_sha256": "aa6b8e02077b7f8b6b6f6b359b9beb3be9fae30e78f9e5ef360a5ffc997509db",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

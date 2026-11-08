@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "experiment": "2026-11-07-twopass-reader",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "source_commit": "a4795416454f1c8c9624570ac36f066751803f23",
+  "scope": {
+    "experiment": "SMA-65",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "a4795416454f1c8c9624570ac36f066751803f23",
+    "scope": "Both complete four-step smoke evidence sets, including later a04 scores, captions, CPU judges and acceptance receipts",
+    "arms": [
+      "n-twopass",
+      "n-twopass-sep"
+    ],
+    "seed": 42,
+    "formal_runs_submitted": 0,
+    "formal_hold": "firstmate release after original observation-only smoke failures",
+    "all_prescribed_smokes_passed": true,
+    "new_training_or_evaluation_runs": 0,
+    "prior_hf_snapshot": {
+      "repo": "funnyhappy2/small-vlm-results",
+      "revision": "4897d7c99e3ac05f10ece1335a46376e48edfda4",
+      "objects": 14,
+      "contains_these_later_smokes": false,
+      "preserved": true
+    },
+    "azure": {
+      "status": "no-valid-receipt-in-checked-scope",
+      "checked_prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader",
+      "observed_at": "2026-11-08T13:32:45.696133+00:00",
+      "objects": 0,
+      "full_payload_delivery_verified": false
+    }
+  },
+  "smoke_evidence_delivery_complete": true,
+  "formal_runs_submitted_at_snapshot": 0,
+  "scientific_acceptance": false,
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/smoke-a04-20261108T1318Z",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/smoke-a04-20261108T1318Z/smoke-evidence.tar.gz",
+      "bytes": 122171,
+      "sha256": "fe06a37e70ad33ccc1f0b3689d202f1018b8a26ffbad0e1f8917acb54bd03090",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/smoke-a04-20261108T1318Z/smoke-evidence.tar.gz",
+      "full_remote_sha_readback": true
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/smoke-a04-20261108T1318Z/MANIFEST.json",
+      "bytes": 30568,
+      "sha256": "1f830ac2b87a0782c43763658b2e7526a223f598001314762c3da68aa8e5d7aa",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/smoke-a04-20261108T1318Z/MANIFEST.json",
+      "full_remote_sha_readback": true
+    }
+  ],
+  "archive_reopen": {
+    "files": 64,
+    "bytes": 830507,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "at": "2026-11-08T19:25:04.955507+00:00",
+  "execution_transport": {
+    "exit_code": 0,
+    "source_large_bytes_read": 0,
+    "gpus": 0,
+    "native_job_submitted": false
+  }
+}

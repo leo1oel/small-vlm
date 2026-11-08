@@ -1,0 +1,95 @@
+{
+  "revision": "c4d60f63cbf05677cc5ec5a953e2bc29fc68f05f",
+  "files": {
+    ".gitattributes": {
+      "bytes": 2504,
+      "git_blob_id": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/DELIVERY-INVENTORY.json": {
+      "bytes": 371577,
+      "git_blob_id": "995b62098cc5cce81cc0a5dc0edfbf4ab310d55c",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/README.md": {
+      "bytes": 1000,
+      "git_blob_id": "00caf9c7ef0ba8e7a2baed6b6ceb411eca783494",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/SMA-59/records/6985122ae4c0049ae80762f3f2a73879fa33d093/MANIFEST.json": {
+      "bytes": 139623,
+      "git_blob_id": "86a901a01dd4f3f9ef745bf521cd7ddb8b65d92f",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/SMA-59/records/6985122ae4c0049ae80762f3f2a73879fa33d093/experiment-records.tar.gz": {
+      "bytes": 12755508,
+      "git_blob_id": "0c34de4f3ddbb92ebc1bbd06dd2523119085bc23",
+      "lfs_sha256": "130a507bb684effe856f535fa0aa15b03b5bf51e64b735f81538b4a09aeb221c"
+    },
+    "delivery-20261108-a01/SMA-60/records/09a73b5de5092a3ff7bf5f6b4f8d0e7306712350/MANIFEST.json": {
+      "bytes": 540739,
+      "git_blob_id": "ab37e7751b139ca6aa0f111e4fc76566b0483f95",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/SMA-60/records/09a73b5de5092a3ff7bf5f6b4f8d0e7306712350/experiment-records.tar.gz": {
+      "bytes": 17920518,
+      "git_blob_id": "248a0e7079163b7351ee7c841a4afae3f6ef40d2",
+      "lfs_sha256": "336b604ea4c262b15657b9bafe1534b2eaf2b1bfb15361b80b7b9fd2dbf27cac"
+    },
+    "delivery-20261108-a01/SMA-61/records/042c4328b4a1bb96f888888d8cce3b094085452f/MANIFEST.json": {
+      "bytes": 267668,
+      "git_blob_id": "b98b3090f256d312b0e950eb6b71dc030d34e9d4",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/SMA-61/records/042c4328b4a1bb96f888888d8cce3b094085452f/experiment-records.tar.gz": {
+      "bytes": 20167037,
+      "git_blob_id": "cd52159eec294e698e380f20c015cb6bea6bbcbd",
+      "lfs_sha256": "d293e5b4e08ccc4ef2292214e5ebc068decac6ccbfde68dd04380d97f3e1e97f"
+    },
+    "delivery-20261108-a01/SMA-62/records/0b54ea917a607a470b859095276b23f7ea5a399b/MANIFEST.json": {
+      "bytes": 271736,
+      "git_blob_id": "12a8cecdfcb622fcc6843db2fa8bf261ccaf0738",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/SMA-62/records/0b54ea917a607a470b859095276b23f7ea5a399b/azure-collection.json": {
+      "bytes": 1021,
+      "git_blob_id": "1373a1bc16c5744a68038ba26fb5712e0d7ba2e4",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/SMA-62/records/0b54ea917a607a470b859095276b23f7ea5a399b/azure-return-validation.json": {
+      "bytes": 2264,
+      "git_blob_id": "194e33de13ed9f2fce5f068ebd7c25c67c217dc3",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/SMA-62/records/0b54ea917a607a470b859095276b23f7ea5a399b/experiment-records.tar.gz": {
+      "bytes": 38963440,
+      "git_blob_id": "5acbeaf50cde1be08bc63693b2a7b84b55192a28",
+      "lfs_sha256": "a13d2a336a4fba8a58fe8bfcb83fb82e6c28d16647f3e562e6531bf2bd2da7f9"
+    },
+    "delivery-20261108-a01/SMA-65/records/4a5dadbc50d375fdc643e03c9d69d623354d917a/MANIFEST.json": {
+      "bytes": 122008,
+      "git_blob_id": "89f4e83c4af43802701d9db98bde65667170f7df",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/SMA-65/records/4a5dadbc50d375fdc643e03c9d69d623354d917a/experiment-records.tar.gz": {
+      "bytes": 7252601,
+      "git_blob_id": "6850a17cd816324a88c31429af30bac27941396c",
+      "lfs_sha256": "a3451e8252e5efb16b2dee5ad21398b0287da0ccd12ffc57384a6df5cdfba941"
+    },
+    "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/AZURE_RETURN.json": {
+      "bytes": 2941,
+      "git_blob_id": "5304f62e518f4480bd0bee5fbdc54a912e216d9f",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/MANIFEST.json": {
+      "bytes": 30568,
+      "git_blob_id": "723227909582e2cfcb1ca5f35c0a1d8135694053",
+      "lfs_sha256": null
+    },
+    "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/smoke-evidence.tar.gz": {
+      "bytes": 122171,
+      "git_blob_id": "5e7311df2175569eab6a39e7ce836c2fc4464eea",
+      "lfs_sha256": "fe06a37e70ad33ccc1f0b3689d202f1018b8a26ffbad0e1f8917acb54bd03090"
+    }
+  }
+}

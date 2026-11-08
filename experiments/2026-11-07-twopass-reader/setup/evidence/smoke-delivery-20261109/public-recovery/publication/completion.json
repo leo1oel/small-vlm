@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "repo": "funnyhappy2/small-vlm-results",
+  "private": true,
+  "revision": "c4d60f63cbf05677cc5ec5a953e2bc29fc68f05f",
+  "files": [
+    {
+      "path": "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/AZURE_RETURN.json",
+      "bytes": 2941,
+      "sha256": "0e0c219216ddc6fc474ebce142ac8a722f27cd88de7e5950b83435c2825dfeb4",
+      "revision": "c4d60f63cbf05677cc5ec5a953e2bc29fc68f05f",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/MANIFEST.json",
+      "bytes": 30568,
+      "sha256": "1f830ac2b87a0782c43763658b2e7526a223f598001314762c3da68aa8e5d7aa",
+      "revision": "c4d60f63cbf05677cc5ec5a953e2bc29fc68f05f",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/smoke-evidence.tar.gz",
+      "bytes": 122171,
+      "sha256": "fe06a37e70ad33ccc1f0b3689d202f1018b8a26ffbad0e1f8917acb54bd03090",
+      "revision": "c4d60f63cbf05677cc5ec5a953e2bc29fc68f05f",
+      "full_remote_readback": true
+    }
+  ],
+  "full_fixed_revision_byte_sha_readback": true,
+  "source_large_bytes_read": 0
+}

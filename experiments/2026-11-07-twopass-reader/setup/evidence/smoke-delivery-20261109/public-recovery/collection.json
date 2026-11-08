@@ -1,0 +1,42 @@
+{
+  "execution-invoked.json": {
+    "bytes": 42,
+    "sha256": "f3e51aa5fcb39107ef3505f77d0edf9359c1cc8b3cca0067fbb197da39bf64d7"
+  },
+  "runtime-create-execution.json": {
+    "bytes": 223,
+    "sha256": "e64ab31c8a00efc4727988efac2ee9113f4a05d9f4bf4b279f0f7e90dc758e49"
+  },
+  "runtime-install-execution.json": {
+    "bytes": 224,
+    "sha256": "4e6997a54a717ef5d5702a216fbb98f0502018d107cef19f61c3fccf5338ca66"
+  },
+  "publish-three-objects-execution.json": {
+    "bytes": 230,
+    "sha256": "09af8b3b820a98dcb8242f16e559a54e650f01a70af24126655590f75f925ef2"
+  },
+  "prior-identities.json": {
+    "bytes": 3604,
+    "sha256": "73466cf035c1e981a49e3b6ecad494620f39bf6fba858440a01d89e85b758661"
+  },
+  "final-identities.json": {
+    "bytes": 4299,
+    "sha256": "f49c02127dff5660c8f2105ce8ea961759445b14703051c669416a6fa7d19124"
+  },
+  "completion.json": {
+    "bytes": 3123,
+    "sha256": "93db4b731e13bc483ea5319b64337a3ba617132c570600ab1b8252743361c155"
+  },
+  "publication/commit-attempt.json": {
+    "bytes": 873,
+    "sha256": "fe928408d8b7dfd342107bbc5a74b4449e3255da202e0ee46e92fed8010c1c96"
+  },
+  "publication/commit-response.json": {
+    "bytes": 97,
+    "sha256": "f39e927b27538e6913d913ef9308a45e1bc703e0648f93daa01d9c81ee59ea6a"
+  },
+  "publication/completion.json": {
+    "bytes": 1191,
+    "sha256": "3388230dd2c2f4d89c73bd5e116b4fad87b2e2784d35044e42ed2491c6706e7f"
+  }
+}

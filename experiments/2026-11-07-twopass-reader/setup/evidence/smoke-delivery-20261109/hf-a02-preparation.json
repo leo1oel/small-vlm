@@ -1,0 +1,65 @@
+{
+  "status": "prepared-not-deployed",
+  "directory": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/sma65-smoke-increment-a02",
+  "tests": 5,
+  "source_large_bytes_read": 0,
+  "scheduler_jobs": 0,
+  "files": [
+    {
+      "name": "AZURE_RETURN.json",
+      "bytes": 2941,
+      "sha256": "0e0c219216ddc6fc474ebce142ac8a722f27cd88de7e5950b83435c2825dfeb4"
+    },
+    {
+      "name": "MANIFEST.json",
+      "bytes": 30568,
+      "sha256": "1f830ac2b87a0782c43763658b2e7526a223f598001314762c3da68aa8e5d7aa"
+    },
+    {
+      "name": "config.json",
+      "bytes": 3278,
+      "sha256": "5641a5bdba7fa766021dbf59fb5d2df31cfb9c101c3b415ab9a22f6a63ee0b9d"
+    },
+    {
+      "name": "metadata_sdk_commit.py",
+      "bytes": 1751,
+      "sha256": "da9a47491a7ed447b7441d082f33f99ae19ebfaf69267071f544bbb4d65b60c2"
+    },
+    {
+      "name": "prior-reconciliation.json",
+      "bytes": 2111,
+      "sha256": "7e2854871f257da52f84fd421fb4d6023a3c60abf538191a44281f0e16cbeb37"
+    },
+    {
+      "name": "publish_metadata.py",
+      "bytes": 4066,
+      "sha256": "818ec24a5b05a00771290652b8a128526031f286fcc91c9d27c147d89d6c46f2"
+    },
+    {
+      "name": "requirements.txt",
+      "bytes": 240,
+      "sha256": "3b5cf0770735ed6adda651775329099840d710ea40de465c8bfcf5724753210f"
+    },
+    {
+      "name": "smoke-evidence.tar.gz",
+      "bytes": 122171,
+      "sha256": "fe06a37e70ad33ccc1f0b3689d202f1018b8a26ffbad0e1f8917acb54bd03090"
+    },
+    {
+      "name": "test_metadata_sdk_commit.py",
+      "bytes": 7186,
+      "sha256": "4f64a92064bbfd57b3583d50d30c568d76fc4ebedf82d053f516f9ba100f9cb4"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 763,
+      "sha256": "647273f28d5aab69f7d41876a9a7346082ede4d4046fda6ff0a40d220082657d"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 6464,
+      "sha256": "e53509aadf37527e42142f8d320b985c51d43fca9f44a832ea03d9e7f6df093a"
+    }
+  ]
+}

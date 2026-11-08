@@ -1,0 +1,67 @@
+{
+  "azure-return.json": {
+    "bytes": 2941,
+    "sha256": "0e0c219216ddc6fc474ebce142ac8a722f27cd88de7e5950b83435c2825dfeb4",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-azure-return.json"
+  },
+  "hf-a01-failure.json": {
+    "bytes": 985,
+    "sha256": "050664bfc24b2a25f60c41ef3c48c21a189971dccbeca9de496533dc8633a477",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-hf-delivery.json"
+  },
+  "hf-a01-reconciliation.json": {
+    "bytes": 2111,
+    "sha256": "7e2854871f257da52f84fd421fb4d6023a3c60abf538191a44281f0e16cbeb37",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-a01-reconciliation/reconciliation.json"
+  },
+  "hf-a02-return.json": {
+    "bytes": 3123,
+    "sha256": "93db4b731e13bc483ea5319b64337a3ba617132c570600ab1b8252743361c155",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-hf-delivery-a02.json"
+  },
+  "hf-a02-preparation.json": {
+    "bytes": 2021,
+    "sha256": "46a49e4f6be475d9e054b4a623bd4fa40517c0ea5b3d8a5417a5b2a674ed9a11",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02-preparation.json"
+  },
+  "MANIFEST.json": {
+    "bytes": 30568,
+    "sha256": "1f830ac2b87a0782c43763658b2e7526a223f598001314762c3da68aa8e5d7aa",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-smoke-increment-a01/MANIFEST.json"
+  },
+  "recovery-adapter/metadata_sdk_commit.py": {
+    "bytes": 1751,
+    "sha256": "da9a47491a7ed447b7441d082f33f99ae19ebfaf69267071f544bbb4d65b60c2",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02/metadata_sdk_commit.py"
+  },
+  "recovery-adapter/test_metadata_sdk_commit.py": {
+    "bytes": 7186,
+    "sha256": "4f64a92064bbfd57b3583d50d30c568d76fc4ebedf82d053f516f9ba100f9cb4",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02/test_metadata_sdk_commit.py"
+  },
+  "recovery-adapter/publish_metadata.py": {
+    "bytes": 4066,
+    "sha256": "818ec24a5b05a00771290652b8a128526031f286fcc91c9d27c147d89d6c46f2",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02/publish_metadata.py"
+  },
+  "recovery-adapter/worker.py": {
+    "bytes": 6464,
+    "sha256": "e53509aadf37527e42142f8d320b985c51d43fca9f44a832ea03d9e7f6df093a",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02/worker.py"
+  },
+  "recovery-adapter/requirements.txt": {
+    "bytes": 240,
+    "sha256": "3b5cf0770735ed6adda651775329099840d710ea40de465c8bfcf5724753210f",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02/requirements.txt"
+  },
+  "recovery-adapter/config.json": {
+    "bytes": 3278,
+    "sha256": "5641a5bdba7fa766021dbf59fb5d2df31cfb9c101c3b415ab9a22f6a63ee0b9d",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02/config.json"
+  },
+  "recovery-adapter/validation.json": {
+    "bytes": 763,
+    "sha256": "647273f28d5aab69f7d41876a9a7346082ede4d4046fda6ff0a40d220082657d",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/sma65-increment-recovery-a02/validation.json"
+  }
+}

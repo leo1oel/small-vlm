@@ -1,0 +1,65 @@
+{
+  "parent": "4897d7c99e3ac05f10ece1335a46376e48edfda4",
+  "files": [
+    {
+      "path": "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/AZURE_RETURN.json",
+      "bytes": 2941,
+      "sha256": "0e0c219216ddc6fc474ebce142ac8a722f27cd88de7e5950b83435c2825dfeb4"
+    },
+    {
+      "path": "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/MANIFEST.json",
+      "bytes": 30568,
+      "sha256": "1f830ac2b87a0782c43763658b2e7526a223f598001314762c3da68aa8e5d7aa"
+    },
+    {
+      "path": "delivery-20261108-a01/increments/SMA-65-smoke-a04-20261108T1318Z/smoke-evidence.tar.gz",
+      "bytes": 122171,
+      "sha256": "fe06a37e70ad33ccc1f0b3689d202f1018b8a26ffbad0e1f8917acb54bd03090"
+    }
+  ],
+  "prior_control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/sma65-smoke-increment-a01",
+  "prior_remote_completion_sha256": "050664bfc24b2a25f60c41ef3c48c21a189971dccbeca9de496533dc8633a477",
+  "model_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/a06/jobs/upload-models-a06/completion.json",
+  "model_completion_sha256": "a3f34c96990b9afd6f80d6ee5e64c75447331335bb02f8e112549cd4e3c2788d",
+  "scope": {
+    "experiment": "SMA-65",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "a4795416454f1c8c9624570ac36f066751803f23",
+    "scope": "Both complete four-step smoke evidence sets, including later a04 scores, captions, CPU judges and acceptance receipts",
+    "arms": [
+      "n-twopass",
+      "n-twopass-sep"
+    ],
+    "seed": 42,
+    "formal_runs_submitted": 0,
+    "formal_hold": "firstmate release after original observation-only smoke failures",
+    "all_prescribed_smokes_passed": true,
+    "new_training_or_evaluation_runs": 0,
+    "prior_hf_snapshot": {
+      "repo": "funnyhappy2/small-vlm-results",
+      "revision": "4897d7c99e3ac05f10ece1335a46376e48edfda4",
+      "objects": 14,
+      "contains_these_later_smokes": false,
+      "preserved": true
+    },
+    "azure": {
+      "status": "no-valid-receipt-in-checked-scope",
+      "checked_prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader",
+      "observed_at": "2026-11-08T13:32:45.696133+00:00",
+      "objects": 0,
+      "full_payload_delivery_verified": false
+    }
+  },
+  "sources": {
+    "worker.py": "e53509aadf37527e42142f8d320b985c51d43fca9f44a832ea03d9e7f6df093a",
+    "requirements.txt": "3b5cf0770735ed6adda651775329099840d710ea40de465c8bfcf5724753210f",
+    "AZURE_RETURN.json": "0e0c219216ddc6fc474ebce142ac8a722f27cd88de7e5950b83435c2825dfeb4",
+    "publish_metadata.py": "818ec24a5b05a00771290652b8a128526031f286fcc91c9d27c147d89d6c46f2",
+    "smoke-evidence.tar.gz": "fe06a37e70ad33ccc1f0b3689d202f1018b8a26ffbad0e1f8917acb54bd03090",
+    "validation.json": "647273f28d5aab69f7d41876a9a7346082ede4d4046fda6ff0a40d220082657d",
+    "MANIFEST.json": "1f830ac2b87a0782c43763658b2e7526a223f598001314762c3da68aa8e5d7aa",
+    "metadata_sdk_commit.py": "da9a47491a7ed447b7441d082f33f99ae19ebfaf69267071f544bbb4d65b60c2",
+    "prior-reconciliation.json": "7e2854871f257da52f84fd421fb4d6023a3c60abf538191a44281f0e16cbeb37",
+    "test_metadata_sdk_commit.py": "4f64a92064bbfd57b3583d50d30c568d76fc4ebedf82d053f516f9ba100f9cb4"
+  }
+}

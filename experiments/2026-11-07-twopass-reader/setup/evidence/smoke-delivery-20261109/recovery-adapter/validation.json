@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T19:34:07.305863+00:00",
+  "tests": 5,
+  "command": "../multipart-fixture-runtime/bin/python -m unittest -v test_metadata_sdk_commit.py",
+  "runtime": "huggingface-hub==1.30.0; httpx==0.28.1",
+  "elapsed_s": 2.692,
+  "scope": "actual SDK create_commit against localhost HTTP, mixed regular JSON and small LFS gzip, complete SHA readback, corrupted readback rejection, uncertain commit no retry, existing files reuse and consumed-control rejection",
+  "real_hf_writes": 0,
+  "real_scheduler_calls": 0,
+  "files": {
+    "metadata_sdk_commit.py": "da9a47491a7ed447b7441d082f33f99ae19ebfaf69267071f544bbb4d65b60c2",
+    "test_metadata_sdk_commit.py": "4f64a92064bbfd57b3583d50d30c568d76fc4ebedf82d053f516f9ba100f9cb4"
+  }
+}
