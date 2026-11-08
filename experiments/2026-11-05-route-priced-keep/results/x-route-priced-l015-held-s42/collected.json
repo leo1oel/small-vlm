@@ -1,7 +1,7 @@
 {
-  "source": "/private/tmp/small-vlm-sma62-20261107/a01/collected-posttrain-a03/outputs/eval/x-route-priced-l015-held-s42",
+  "source": "/private/tmp/small-vlm-sma62-20261107/a01/compare-final-judges-a04/arms/x-route-priced-l015-held-s42",
   "host": "LY6NJ9QP04",
-  "collected": "2026-11-08T09:20:32+00:00",
+  "collected": "2026-11-08T10:14:26+00:00",
   "files": {
     "capeval-caption-stats.json": {
       "sha256": "e22b7de4e1a39f9f6e92eac88a8d6447c2019d70e36dcaaf0ffdbe8a9357893f",
@@ -36,8 +36,56 @@
       "bytes": 81345
     },
     "tier_a.json": {
-      "sha256": "a3be3b58aed98436f608b7f61df691de75c92cdf6f9d4a16f0ea8ea35ef6e154",
-      "bytes": 15008
+      "sha256": "a7dffcc39e2af298acb29ac120f6fae08d49b988e00b5e4472dbc9dc5a65b0a9",
+      "bytes": 15902
+    },
+    "judge/pass-1/judge_errors.json": {
+      "sha256": "7fede03c3edef321965d13b993a4beae9e7ffa557755d097807d164080c5fece",
+      "bytes": 190
+    },
+    "judge/pass-1/judge_metadata.json": {
+      "sha256": "79cba617eab0f2483e12c565299ed20c269b1b1dcf2a2cd43f4d5d4a7c2749a1",
+      "bytes": 687
+    },
+    "judge/pass-1/metrics.json": {
+      "sha256": "028281905abbd900c08bb2da2520967a0684fda7339a5342568186a325ea077a",
+      "bytes": 7657
+    },
+    "judge/pass-1/verdicts.jsonl": {
+      "sha256": "3db2b6ee4f1470ee86f6bfd235e0536aa2c15c9c6560eceddd9e3b110df1fef5",
+      "bytes": 54587
+    },
+    "judge/pass-2/judge_errors.json": {
+      "sha256": "7fede03c3edef321965d13b993a4beae9e7ffa557755d097807d164080c5fece",
+      "bytes": 190
+    },
+    "judge/pass-2/judge_metadata.json": {
+      "sha256": "79cba617eab0f2483e12c565299ed20c269b1b1dcf2a2cd43f4d5d4a7c2749a1",
+      "bytes": 687
+    },
+    "judge/pass-2/metrics.json": {
+      "sha256": "7b2c10dcb2abcd240868f305973f9119b591b89b9bc9986e4ed7acf8105ee00d",
+      "bytes": 7657
+    },
+    "judge/pass-2/verdicts.jsonl": {
+      "sha256": "871ce752588f8c69ecaf6657fb6e94edbf60ddc56a719102821c4ec3d2efa02c",
+      "bytes": 54590
+    },
+    "judge/pass-3/judge_errors.json": {
+      "sha256": "7fede03c3edef321965d13b993a4beae9e7ffa557755d097807d164080c5fece",
+      "bytes": 190
+    },
+    "judge/pass-3/judge_metadata.json": {
+      "sha256": "79cba617eab0f2483e12c565299ed20c269b1b1dcf2a2cd43f4d5d4a7c2749a1",
+      "bytes": 687
+    },
+    "judge/pass-3/metrics.json": {
+      "sha256": "0cb9fc56b7eb702e52eeec4a260d0966528dbf4f7050b7bac4c8c5522690e2bc",
+      "bytes": 7658
+    },
+    "judge/pass-3/verdicts.jsonl": {
+      "sha256": "5fd918f6c43b038095fbd5182ab2d9ef39eca00a62f471c3821715e84fa0c9b2",
+      "bytes": 54599
     },
     "likelihood/imagenet100_zeroshot.json": {
       "sha256": "cc8f5ba5cdef8a433e03af3f3dd8f8458ba3c14501b9665f6aaaf97696db6f2d",

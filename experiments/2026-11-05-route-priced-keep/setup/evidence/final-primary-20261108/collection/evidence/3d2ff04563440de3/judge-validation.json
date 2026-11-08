@@ -1,0 +1,105 @@
+{
+  "at": "2026-11-08T09:54:55.631786+00:00",
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l009-s42",
+  "samples": 300,
+  "passes": 3,
+  "captions_sha256": "a9fa2d7a9eabe674f12c94d3abf0ca6c07354d05218206b41eda38b57a02e11e",
+  "summaries": [
+    {
+      "C": 38.3762,
+      "P": 42.6258,
+      "yes1": 2448,
+      "no1": 3295,
+      "not_mentioned1": 9222,
+      "total1": 14965,
+      "n_images": 300
+    },
+    {
+      "C": 38.6034,
+      "P": 42.7558,
+      "yes1": 2470,
+      "no1": 3307,
+      "not_mentioned1": 9188,
+      "total1": 14965,
+      "n_images": 300
+    },
+    {
+      "C": 39.138,
+      "P": 41.9157,
+      "yes1": 2455,
+      "no1": 3402,
+      "not_mentioned1": 9108,
+      "total1": 14965,
+      "n_images": 300
+    }
+  ],
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-1/judge_metadata.json",
+      "bytes": 682,
+      "sha256": "cb4184e28bb88ea934dca53b26a012bff636f43b8bd7bb6f4f4f4ec1f1faf6a2"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-1/verdicts.jsonl",
+      "bytes": 54599,
+      "sha256": "efa64e03e26de51a6fc8d56bef67de46edca27d06dc924376cac5eb99f8f3e77"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-1/judge_errors.json",
+      "bytes": 185,
+      "sha256": "63133a6179a769eb2f4f9f2298da358aa0372ee12e80bbeb73334042220c090e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-1/metrics.json",
+      "bytes": 7654,
+      "sha256": "22c56be7ac8b86e6c17f09f7a4c40ab6b7b44762a65505536b9a53fc9dfba343"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-2/judge_metadata.json",
+      "bytes": 682,
+      "sha256": "cb4184e28bb88ea934dca53b26a012bff636f43b8bd7bb6f4f4f4ec1f1faf6a2"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-2/verdicts.jsonl",
+      "bytes": 54593,
+      "sha256": "f26ae509049dca55b9a3d1d1cf824ad6406ed7c0a4ba5606f5f7d51184699460"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-2/judge_errors.json",
+      "bytes": 185,
+      "sha256": "63133a6179a769eb2f4f9f2298da358aa0372ee12e80bbeb73334042220c090e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-2/metrics.json",
+      "bytes": 7654,
+      "sha256": "906da7873a0ea0cb9b7c84ddd30da279412f0aabff359fd28cde5fb6ed867dd3"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-3/judge_metadata.json",
+      "bytes": 682,
+      "sha256": "cb4184e28bb88ea934dca53b26a012bff636f43b8bd7bb6f4f4f4ec1f1faf6a2"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-3/verdicts.jsonl",
+      "bytes": 54598,
+      "sha256": "4b4224d6eaba8c0bb6a1f66b91815f24b7523425046befefe6a9386798ebdf2b"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-3/judge_errors.json",
+      "bytes": 185,
+      "sha256": "63133a6179a769eb2f4f9f2298da358aa0372ee12e80bbeb73334042220c090e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/judge/pass-3/metrics.json",
+      "bytes": 7650,
+      "sha256": "f27e8ca98c567977d20720c390e86524cabfb2bf15a86a88997b36a2ec0709b3"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/tier_a.json",
+      "bytes": 15872,
+      "sha256": "426071a0cf8d075076195adb8e61ea6f588bea501fb40bb11c4330adc4c91563"
+    }
+  ]
+}

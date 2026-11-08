@@ -1,0 +1,8 @@
+{"at": "2026-11-08T09:21:47.730692+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-08T09:23:24.956032+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T09:23:25.058289+00:00", "phase": "judge-inputs", "event": "start"}
+{"at": "2026-11-08T09:23:38.450762+00:00", "phase": "judge-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T09:23:38.494545+00:00", "phase": "judge", "event": "start"}
+{"at": "2026-11-08T09:54:23.590102+00:00", "phase": "judge", "event": "exit", "exit_code": 0}
+{"at": "2026-11-08T09:54:23.712597+00:00", "phase": "summary", "event": "start"}
+{"at": "2026-11-08T09:54:27.000354+00:00", "phase": "summary", "event": "exit", "exit_code": 0}

@@ -1,0 +1,31 @@
+{
+  "source": "/private/tmp/small-vlm-sma62-20261107/a01/collected-milestone-p8-a04/outputs/x-route-priced-l024-s42-5000",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-11-08T10:21:00+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "d9ec5b3e6b2105210473d0a0741abf3fd249f6acd9481b30f4fcedc0cbad84dd",
+      "bytes": 1757
+    },
+    "coco1000.json.gz": {
+      "sha256": "bdf4ca160b45af1547c345c356b6505c6a0cb601e4862b98c61b813658fb29e5",
+      "bytes": 356544
+    },
+    "geometry.json": {
+      "sha256": "f8dc55f170ec7fa0b1ef3afb4bfe0f666a70335c323de10e3a208f33cc9dbece",
+      "bytes": 62349
+    },
+    "recap256.header.json": {
+      "sha256": "5fc92fca65ee6f581c50538343b9516cc7dad2e5df00da8641eb808dd87ad28b",
+      "bytes": 417
+    },
+    "recap256.jsonl": {
+      "sha256": "4b6e62f85bf0fa8f8cc5969398fabccdb056439749f65a6a0ca1d335b31011e4",
+      "bytes": 81266
+    },
+    "tier_a.json": {
+      "sha256": "e54412f17daae4c2452231adcc16bec31e9014273be4cf0ec85e299698a18507",
+      "bytes": 7041
+    }
+  }
+}

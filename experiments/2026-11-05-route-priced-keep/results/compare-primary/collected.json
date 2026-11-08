@@ -1,0 +1,51 @@
+{
+  "source": "/private/tmp/small-vlm-sma62-20261107/a01/compare-final-judges-a04/publish",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-11-08T10:14:26+00:00",
+  "files": {
+    "P3-vs-P.json": {
+      "sha256": "f4fca5c09720bf5e8772a312e4f25da59eea5d815d5626624713c1c0654b1584",
+      "bytes": 4249
+    },
+    "P3-vs-X.json": {
+      "sha256": "227e8b45d55f3dabc359babb884f17dab366f6a5ac5268c42008244bc1362cb3",
+      "bytes": 3189
+    },
+    "P5-vs-P.json": {
+      "sha256": "3373958543d56c99807f50cbd4488a53969acf4c2551cfe0259fd6bbf06c6ccb",
+      "bytes": 4235
+    },
+    "P5-vs-X.json": {
+      "sha256": "f8a9fc5d5c8e18022a8fddd036f762890ca3c29eddc770ae043283db8ac8e49f",
+      "bytes": 3196
+    },
+    "P5h-vs-P.json": {
+      "sha256": "608b3380a85032d287813fbef4fe093e5bfc4b4131e84463d4ec8bbc6726ab0c",
+      "bytes": 4253
+    },
+    "P5h-vs-P5.json": {
+      "sha256": "2adfcd9f71f2d3d1e242002c683dc5debc24a7a34a73ad064c98ec814bb8ba20",
+      "bytes": 4284
+    },
+    "P5h-vs-X.json": {
+      "sha256": "d46d5365cdb93f5539a4ea7d51893fd2ee56cb0cf0c6d6b44426e4d4f12e63ad",
+      "bytes": 3193
+    },
+    "P8-vs-P.json": {
+      "sha256": "a9dd90f6d7dbfbd018ca5416b4b0ec21798ff0cd3054038611639c8080c0e175",
+      "bytes": 4240
+    },
+    "P8-vs-X.json": {
+      "sha256": "179f0816c475ebad17951533808488dae25cd4ac6622c36bae8b729c52682fba",
+      "bytes": 3182
+    },
+    "router-compare.json": {
+      "sha256": "60c5efcc3717adbe5057d16e3d533f5ce1dc2fa9034c52203046278b6bce0700",
+      "bytes": 17691
+    },
+    "validation.json": {
+      "sha256": "109eee0e2a6845e59278d5aec6e1d0bf2dfce74c8ea8a18c675cc73c554dd730",
+      "bytes": 15601
+    }
+  }
+}

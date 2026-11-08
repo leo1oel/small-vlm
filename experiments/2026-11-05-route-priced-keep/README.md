@@ -24,11 +24,6 @@ gpu_budget: 4 jobs x 4 GPUs x about 6.3 h, about 102 GPU-h for training (one see
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
   - {"id": "9085650b3dc37be3", "arm": "x-route-priced-l015-held", "kind": "eval-milestones", "state": "RUNNING", "attempt": "merlin-a02"}
-  - {"id": "5c70262f05f5c4a5", "arm": "x-route-priced-l024", "kind": "eval-milestones", "state": "RUNNING", "attempt": "merlin-a02"}
-  - {"id": "3d2ff04563440de3", "arm": "x-route-priced-l009", "kind": "tier-a-judge", "state": "RUNNING", "attempt": "merlin-a03"}
-  - {"id": "61e483980a32e151", "arm": "x-route-priced-l015", "kind": "tier-a-judge", "state": "RUNNING", "attempt": "merlin-a03"}
-  - {"id": "d5bc18efa996d1cd", "arm": "x-route-priced-l024", "kind": "tier-a-judge", "state": "RUNNING", "attempt": "merlin-a03"}
-  - {"id": "74572bd0fbd5b58f", "arm": "x-route-priced-l015-held", "kind": "tier-a-judge", "state": "RUNNING", "attempt": "merlin-a03"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,11 +31,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the priced router, which kept quality but still used 72% of the image rows, get down to half of them by charging more for compute, without losing caption quality?
-  answer: "Partial: all four keep at most half of image rows. Holding the costly-layer prices keeps 47.86% with COCO NLL difference -0.00531 [-0.02422, 0.01307] versus X-dist; the other three exceed the +0.03 tolerance. CAPEval is pending."
-  meaning: "The held-price arm passes the compute and caption-NLL criteria so far. No final recipe or scientific acceptance until the paired CAPEval criteria and remaining milestones are complete."
-  needs_decision:
-  progress: "All four final GPU evaluations and own probes passed; all 20 checkpoints returned with full SHA verification and no optimizer. Four CPU jobs are running the three prescribed CAPEval passes each; two milestone jobs remain. Paired NLL and delta-minus-static comparisons are recorded."
-  eta: "CAPEval and two milestone jobs remain; no fixed completion-time claim."
+  answer: "No arm passes all three final primary gates. Every arm keeps at most half of image rows, but all four lose CAPEval coverage and precision versus X-dist. Holding costly-layer prices passes NLL and keep yet loses 4.98 pp coverage and 8.55 pp precision."
+  meaning: "Raising the price, including holding the costly-layer prices, does not preserve caption quality at keep <= 0.5 in this one-seed experiment. Negative delta-minus-static intervals only establish an advantage over the measured static subset."
+  needs_decision: "The registered outcome calls for a captain decision on a different allocation or parking the compute gate. No follow-on arm, seed or price increase is authorized; the existing held-price milestone job still needs technical closeout."
+  progress: "All four final tier-A results, own probes and twelve CAPEval passes are audited; nine paired contrasts and the fixed primary rule are recorded. All twenty checkpoints and four W&B runs were returned. The held-price milestone job remains."
+  eta: "Final primary metrics are complete; the existing P5h milestone job and final technical report remain."
   setup:
     Arms: SMA-61's priced router at three, five and eight times its compute price, plus one arm at five times that raises the costly layers' prices only twice; compared with SMA-58's separate-tower model and SMA-61's anneal-only and priced routers, all on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -326,20 +321,22 @@ The contrasts say what the price did, read only where they count: P3, P5 and P8 
 
 ## Results
 
-Partial closeout, 2026-11-08: final GPU scoring and all own router probes passed. All 20 requested checkpoints (180 files) were returned to Azure without optimizer state, with byte counts and full SHA readback matched to the original source-cache receipts. Four CPU jobs now run the three prescribed CAPEval passes per arm. P3/P5 milestone jobs are complete; P8/P5h milestone jobs remain in progress. Scientific acceptance is pending.
+Final primary readout, 2026-11-08: **none of the four arms passes the pre-registered conjunction**. All keep at most half of X-dist's image rows, but all four lose CAPEval coverage and precision against X-dist with paired 95% intervals wholly below zero. P3/P5/P8 also exceed the +0.03 caption-NLL tolerance. P5h passes NLL and keep but fails both CAPEval criteria. No recipe is selected.
 
-The following paired contrasts use the retained X-dist reference and the approved scorer at `419d042f`; no evaluation from PR103 is mixed in. There are 1,000 matching image keys and caption-token counts, 10,000 paired bootstrap draws, and one training seed per arm.
+The final metrics are audited. Technical closeout remains incomplete: the existing P5h milestone job and its collection are pending; P3/P5/P8 milestones, the four own probes, all 20 checkpoint returns and all four W&B runs are complete. Scientific acceptance is a separate captain decision.
 
-| Arm | Caption-token NLL | Inference keep | NLL difference vs X-dist (95% CI) | Delta minus measured S(k) (95% CI) | Compute / NLL criteria |
-| --- | ----------------: | -------------: | --------------------------------- | ---------------------------------- | ---------------------- |
-| P3  |          4.613721 |         0.4637 | +0.04812 [+0.03001, +0.06629]     | -1.84448 [-1.90173, -1.78859]      | pass / fail            |
-| P5  |          4.643417 |         0.4088 | +0.07782 [+0.05665, +0.09901]     | -1.75963 [-1.81539, -1.70373]      | pass / fail            |
-| P8  |          4.667712 |         0.3900 | +0.10211 [+0.07923, +0.12477]     | -1.73451 [-1.78992, -1.67837]      | pass / fail            |
-| P5h |          4.560292 |         0.4786 | -0.00531 [-0.02422, +0.01307]     | -1.75810 [-1.81290, -1.70317]      | pass / pass            |
+| Arm | COCO caption NLL |   Keep | Delta NLL vs X-dist (95% CI)  | CAPEval C delta (pp, 95% CI)   | CAPEval P delta (pp, 95% CI)   | All gates |
+| --- | ---------------: | -----: | ----------------------------- | ------------------------------ | ------------------------------ | --------- |
+| P3  |         4.613721 | 0.4637 | +0.04812 [+0.03001, +0.06629] | -6.18777 [-8.57112, -3.82537]  | -5.04113 [-7.94804, -2.19570]  | fail      |
+| P5  |         4.643417 | 0.4088 | +0.07782 [+0.05665, +0.09901] | -7.72024 [-10.19571, -5.35807] | -4.01673 [-6.89532, -1.02960]  | fail      |
+| P8  |         4.667712 | 0.3900 | +0.10211 [+0.07923, +0.12477] | -9.19702 [-11.83407, -6.56699] | -8.60479 [-11.72966, -5.47243] | fail      |
+| P5h |         4.560292 | 0.4786 | -0.00531 [-0.02422, +0.01307] | -4.97606 [-7.61730, -2.32725]  | -8.55069 [-11.56064, -5.56723] | fail      |
 
-P3/P5/P8 fail the prespecified +0.03 caption-NLL tolerance. P5h passes both compute and NLL criteria; its CAPEval coverage/precision criteria are still pending. All four have a negative paired delta-minus-static interval relative to the measured static comparator, which does not cover every possible fixed subset. The intervals quantify image-sampling uncertainty and exclude training-seed variation. No final recipe is selected yet.
+The original rule maps this outcome to a captain decision on a different allocation or parking the compute gate. This report does not authorize another arm, seed or sweep. Each arm has one training seed; paired intervals resample images and judge passes and exclude training-seed variation.
 
-[Full precision paired outputs and provenance](results/compare-prejudge/validation.json), [router comparison](results/compare-prejudge/router-compare.json), [validated evaluation and return counts](setup/evidence/posttrain-judges-20261108/collection/cpu-audit/summary.json), and per-arm Tier-A files under `results/`. These are partial results; CAPEval will complete the fixed decision rule.
+All four delta-minus-measured-S(k) intervals remain below zero. This shows an advantage over the measured static subset at matched keep, not over every possible fixed subset, and does not rescue the failed CAPEval criteria. [Router/static comparison](results/compare-primary/router-compare.json).
+
+[Full-precision primary audit and decision](results/compare-primary/validation.json), [paired comparisons](results/compare-primary/), [judge collection and public receipts](setup/evidence/final-primary-20261108/), and per-arm Tier-A and all three judge-pass files under `results/`. The earlier pre-judge partial analysis remains under `results/compare-prejudge/` for provenance.
 
 ## Log
 
@@ -412,3 +409,13 @@ The four final CAPEval CPU jobs were submitted once at 09:15-09:17 UTC and worke
 Observation-only corrections: the local collector initially required 1,000 geometry pairs at milestones, while the approved milestone protocol requires 256. It stopped without changing remote outputs; the corrected collector only filled missing local files. The return audit initially looked for full SHA in source identity manifests; it now joins the original staged-checkpoint full-SHA receipts. Both original failed local audit records are preserved; all accepted evaluation/return artifacts independently pass the corrected audit. No training, inference or checkpoint upload was replayed.
 
 All four offline training runs have now been uploaded once and grouped/named according to the runbook. W&B API readback verified the approved commit and final `train/global_step=22667` for every run; links are in the frontmatter. [Sync and readback receipts](setup/evidence/posttrain-judges-20261108/wandb/wandb-a04-public/completion.json). The system W&B installation had a protobuf import failure; an isolated CPU sync environment uses the pinned W&B/protobuf versions. An initial identity preflight stopped before authentication/upload because the native trainer display name is `<arm>-0p6b-s42-cosine`; the corrected check binds that exact name and native job ID before the standard post-upload annotation. No training, model runtime or metrics were changed, and no secret or private log is included.
+
+### 2026-11-08: all twelve judge passes audited; final primary gate fails for all arms
+
+All four CPU judge jobs completed with exit 0 at 09:54-09:56 UTC: P3 `3d2ff04563440de3`, P5 `61e483980a32e151`, P8 `d5bc18efa996d1cd`, P5h `74572bd0fbd5b58f`. They are terminal and removed from native polling. The read-only collector transferred 76 public files with complete byte/SHA verification. Independent CPU validation confirmed every pass has exactly the same 300 image IDs, zero failures, finite metrics, the original caption-file identity and the original three passes. CAPEval means and intervals were recomputed from verdict counts and matched the worker summary.
+
+The approved `eval_stats.py` at `419d042f` produced all nine requested contrasts with 10,000 paired bootstrap draws and seed 20261014. COCO contrasts exactly reproduce the accepted pre-judge analysis; the final CAPEval contrasts complete the fixed primary rule. Every arm fails because coverage and precision lose against X-dist. P5h's COCO/compute pass is insufficient. `tldr.needs_decision` records the registered captain decision; no new experiment or retry was launched.
+
+Scientific code, arms, seed, scores, judge items/passes and tolerances are unchanged. P8/P5h's existing milestone jobs remain in `jobs:` and will be technically closed out; this is not a claim of complete milestone evaluation or scientific acceptance. [Audit](results/compare-primary/validation.json) and [public receipt binding](setup/evidence/final-primary-20261108/collection/collection.json).
+
+- 2026-11-08 10:15 UTC: P8 milestone job `5c70262f05f5c4a5` completed at 10:14:29 UTC and was removed from native polling. All four checkpoint evaluations were transferred (32 public files) with full SHA and independently rerun through the original validation predicates: 1,000 COCO images, 256 ReCap images and geometry pairs per checkpoint. [Audit and receipt](setup/evidence/final-primary-20261108/milestone-p8/). Only P5h milestone job `9085650b3dc37be3` remains active, most recently running the step-5,000 evaluation; final-primary failure does not cancel this required technical closeout.

@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "files": [
+    {
+      "path": "results/x-route-priced-l024-s42-1000/centroid_probe.json",
+      "sha256": "5ff5844173736ee94a13b9387a4d6cb6cf63409e275ad3491eb19fe17f7abe8c",
+      "bytes": 1760
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-1000/coco1000.json.gz",
+      "sha256": "57858aeb47b74967c964a12627e4ee6975b93bdcb2e2ac6613f33a93de662297",
+      "bytes": 356319
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-1000/geometry.json",
+      "sha256": "29e90848fbc95b389645ac85f6f9e42b4cc8a64fe35ac27878bb7048777feccc",
+      "bytes": 62283
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-1000/recap256.header.json",
+      "sha256": "96cb75e64c315448a067e5a97a11f863b5c069339b1589d58948bd2a6797d5a2",
+      "bytes": 416
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-1000/recap256.jsonl",
+      "sha256": "aae4596a8a38c6ac73e6f696a184ebd94ff7dd2944fa7a321782f4ab155fad69",
+      "bytes": 81271
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-1000/tier_a.json",
+      "sha256": "214b5544c4b7a42f46821cc52274053d0018089ee4939e098bb3e21f490119df",
+      "bytes": 7035
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-5000/centroid_probe.json",
+      "sha256": "d9ec5b3e6b2105210473d0a0741abf3fd249f6acd9481b30f4fcedc0cbad84dd",
+      "bytes": 1757
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-5000/coco1000.json.gz",
+      "sha256": "bdf4ca160b45af1547c345c356b6505c6a0cb601e4862b98c61b813658fb29e5",
+      "bytes": 356544
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-5000/geometry.json",
+      "sha256": "f8dc55f170ec7fa0b1ef3afb4bfe0f666a70335c323de10e3a208f33cc9dbece",
+      "bytes": 62349
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-5000/recap256.header.json",
+      "sha256": "5fc92fca65ee6f581c50538343b9516cc7dad2e5df00da8641eb808dd87ad28b",
+      "bytes": 417
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-5000/recap256.jsonl",
+      "sha256": "4b6e62f85bf0fa8f8cc5969398fabccdb056439749f65a6a0ca1d335b31011e4",
+      "bytes": 81266
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-5000/tier_a.json",
+      "sha256": "e54412f17daae4c2452231adcc16bec31e9014273be4cf0ec85e299698a18507",
+      "bytes": 7041
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-2500/centroid_probe.json",
+      "sha256": "b0e4272909c49029e5998b7ecb991cfe26dd322dd007b1fa8c9a5bff07ab8f8d",
+      "bytes": 1753
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-2500/coco1000.json.gz",
+      "sha256": "974bb4bf91e22927b82f1ba688109e2b15b78532092e9282b41c1644f92c03a0",
+      "bytes": 356288
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-2500/geometry.json",
+      "sha256": "ca1c4932292f38804aab7fed1fb35bf4df615572fec35f54202e104f049759ac",
+      "bytes": 62247
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-2500/recap256.header.json",
+      "sha256": "e8b72c425b1e4da3a2edaea62f271d2a7323041ee3767eaf5fa39ea7cb754f70",
+      "bytes": 416
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-2500/recap256.jsonl",
+      "sha256": "9dd44b0214ea59985b1c2605b9f46017e531686ee715b6e79e8968f25d253c75",
+      "bytes": 81378
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-2500/tier_a.json",
+      "sha256": "c373a87937ccdb1023d4ef3716b6830a2955f49f47d8dbf99654a51ef0203d44",
+      "bytes": 7028
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-10000/centroid_probe.json",
+      "sha256": "0107a88652f379affc3f99e75d636794f43518d1eb985b710ceb0005c69ebc02",
+      "bytes": 1753
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-10000/coco1000.json.gz",
+      "sha256": "a403a6a22a534f955a3859de43efcfcc00722b7ac60d92de8a6b17801790fb20",
+      "bytes": 357312
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-10000/geometry.json",
+      "sha256": "e828dc5420c2ccf4bdf4d3c57e79f2c600d266ae022f0f411d0f6757d0004844",
+      "bytes": 62240
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-10000/recap256.header.json",
+      "sha256": "6904feea3b6c2a754a05700961c5e759d10d0c8f31727431f8530a7a039c38de",
+      "bytes": 416
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-10000/recap256.jsonl",
+      "sha256": "2ad2491adbda5b6f36ce780ad287b7be85075905028ce1eef4df630431b08045",
+      "bytes": 81253
+    },
+    {
+      "path": "results/x-route-priced-l024-s42-10000/tier_a.json",
+      "sha256": "5b97ae321a7d71407552af4fabf98c1c1a28fedcb6a7aaa95855630a948a0366",
+      "bytes": 7030
+    }
+  ]
+}

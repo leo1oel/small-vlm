@@ -3,6 +3,7 @@
   "measurements": [
     "coco1000",
     "recap256",
+    "capeval",
     "pope",
     "sugarcrepe",
     "imagenet100_zeroshot",
@@ -83,6 +84,48 @@
     }
   },
   "capeval": {
+    "n_images": 300,
+    "n_passes": 3,
+    "draws": 10000,
+    "C": {
+      "mean_over_passes": 39.917585477224634,
+      "per_pass": [
+        39.2984,
+        39.3451,
+        41.1093
+      ],
+      "pass_spread": 1.810892081523555,
+      "ci95_two_level": [
+        37.45420369860151,
+        42.45298141041717
+      ]
+    },
+    "P": {
+      "mean_over_passes": 38.92284372802137,
+      "per_pass": [
+        39.4321,
+        39.6739,
+        37.6625
+      ],
+      "pass_spread": 2.011364278848866,
+      "ci95_two_level": [
+        35.99071821609061,
+        41.92078368522519
+      ]
+    },
+    "yes_rate": {
+      "mean_over_passes": 15.52956899432008,
+      "per_pass": [
+        15.4962,
+        15.6098,
+        15.4828
+      ],
+      "pass_spread": 0.12696291346474986,
+      "ci95_two_level": [
+        14.409916604726744,
+        16.657654573070705
+      ]
+    },
     "captions": {
       "n_captions": 300,
       "max_new_tokens": 2048,

@@ -1,0 +1,197 @@
+{
+  "a": "/private/tmp/small-vlm-sma62-20261107/a01/compare-references-a03/P",
+  "b": "/private/tmp/small-vlm-sma62-20261107/a01/compare-final-judges-a04/arms/x-route-priced-l015-s42",
+  "coco1000": {
+    "caption_token": {
+      "nll_correct": {
+        "difference": 0.09441001884720901,
+        "ci95": [
+          0.07438751294066825,
+          0.11436733016364209
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_shuffled": {
+        "difference": -0.21568810078388578,
+        "ci95": [
+          -0.24254230803561824,
+          -0.18899117764177284
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_blank": {
+        "difference": -1.4134290891075474,
+        "ci95": [
+          -1.468710552479962,
+          -1.3581169706541718
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      }
+    },
+    "with_eos": {
+      "nll_correct": {
+        "difference": 0.014906021073977982,
+        "ci95": [
+          -0.004460783944510837,
+          0.034451115402542774
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_shuffled": {
+        "difference": -0.14938465616107222,
+        "ci95": [
+          -0.1743618056584967,
+          -0.12372221266486534
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      },
+      "gap_blank": {
+        "difference": -1.6027364271799422,
+        "ci95": [
+          -1.6535315637101191,
+          -1.552815028943594
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000
+      }
+    }
+  },
+  "recap256": {
+    "nll_image": {
+      "difference": 0.08630825160302402,
+      "ci95": [
+        0.08188191059668631,
+        0.09081189666901487
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_shuffled": {
+      "difference": -0.07570784618829354,
+      "ci95": [
+        -0.08116711984375725,
+        -0.07044114117192349
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_text_only": {
+      "difference": -0.08671992888985852,
+      "ci95": [
+        -0.09131870686009333,
+        -0.08213721600234562
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    },
+    "gap_gray": {
+      "difference": -1.0892399542190687,
+      "ci95": [
+        -1.1144360276030247,
+        -1.0649303060636466
+      ],
+      "excludes_zero": true,
+      "n": 256,
+      "draws": 10000
+    }
+  },
+  "capeval": {
+    "C": {
+      "difference": -6.628800534580691,
+      "ci95": [
+        -9.081696408716292,
+        -4.25433072771535
+      ],
+      "excludes_zero": true
+    },
+    "P": {
+      "difference": -2.394211578968104,
+      "ci95": [
+        -5.294640973100803,
+        0.5075379944921816
+      ],
+      "excludes_zero": false
+    },
+    "yes_rate": {
+      "difference": -3.931395478338345,
+      "ci95": [
+        -4.8403535611503035,
+        -3.020954590182775
+      ],
+      "excludes_zero": true
+    },
+    "n_images": 300,
+    "passes": [
+      3,
+      3
+    ],
+    "draws": 10000
+  },
+  "sugarcrepe": {
+    "difference": -0.02343229929436826,
+    "ci95": [
+      -0.02995606443882306,
+      -0.017041672214086007
+    ],
+    "excludes_zero": true,
+    "n": 7511,
+    "draws": 10000
+  },
+  "imagenet100_zeroshot": {
+    "difference": -0.019,
+    "ci95": [
+      -0.039,
+      0.001
+    ],
+    "excludes_zero": false,
+    "n": 1000,
+    "draws": 10000
+  },
+  "pope": {
+    "difference": 0.07493659259259255,
+    "ci95": [
+      0.06088694444444446,
+      0.08882893703703708
+    ],
+    "excludes_zero": true,
+    "n_items": 9000,
+    "n_images": 500,
+    "draws": 2000
+  },
+  "pope_logp_image": {
+    "difference": 0.020364962962962974,
+    "ci95": [
+      0.013047288888888928,
+      0.028195096296296237
+    ],
+    "excludes_zero": true,
+    "n_items": 9000,
+    "n_images": 500,
+    "draws": 2000
+  },
+  "pope_llr_text": {
+    "difference": 0.02828474074074072,
+    "ci95": [
+      0.02002481851851844,
+      0.037120725925925836
+    ],
+    "excludes_zero": true,
+    "n_items": 9000,
+    "n_images": 500,
+    "draws": 2000
+  }
+}

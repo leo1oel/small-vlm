@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "arm": "x-route-priced-l024",
+  "profile": "milestones",
+  "self_distill_path": "single",
+  "caption_count": 0,
+  "checkpoints": [
+    {
+      "step": 1000,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-milestones-a02/worker/evaluation-1000-validation.json",
+      "sha256": "e26f080c4069e0e12e57b4737a295c1e0fb9e0c8303a663be5307cbb6210ca30"
+    },
+    {
+      "step": 2500,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-milestones-a02/worker/evaluation-2500-validation.json",
+      "sha256": "9388cc658db943c76192fa1e3aef4c62107bfa5dbdef0780c709194c313bf32e"
+    },
+    {
+      "step": 5000,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-milestones-a02/worker/evaluation-5000-validation.json",
+      "sha256": "bd96139f7c4eececdf1d3e06aed57c874f02a1ec90ab238a2b7578855e8934a0"
+    },
+    {
+      "step": 10000,
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-milestones-a02/worker/evaluation-10000-validation.json",
+      "sha256": "e90a58278d6bfa2a6be352767b668af934c1c71991918f2d42541868fd4ac2aa"
+    }
+  ],
+  "scientific_acceptance": false
+}

@@ -1,0 +1,386 @@
+[
+  {
+    "job_id": "3d2ff04563440de3",
+    "config": {
+      "arm": "x-route-priced-l009-s42",
+      "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42/capeval-captions.json",
+      "code_sources": {
+        "devtools/campaign.py": "60efbe855875696cfb12a71376d19376e459730d87947208b2d5cd03bc9dab5e",
+        "devtools/cluster_env.sh": "6438b4222983c8bdb1cadb62d53f7f30b9d9869b5e56cd6103adc96a1d3b852b",
+        "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+        "devtools/eval_capeval_caption.py": "4c30a9c3d4eac13120f92bf057c2beaa9bf6cbe88f02604a7d4b7ed2a35a1376",
+        "devtools/eval_capeval_judge.py": "8b3747dadd1c5fc339b7bd6b8763711649ac69f6ed75f4342f88dd7cdc201f2f",
+        "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+        "devtools/eval_stats.py": "b68161047a59655103d0bde40e867263bb87342ac957988aede0cfa5e8fc1bae",
+        "devtools/eval_tier_a.slurm": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1",
+        "devtools/eval_workers.py": "4e9576d8246faa8579a594dc62e1ea3d77c79980fbf20d7fa9763928b60557bd",
+        "devtools/geometry_eval.py": "0f1cc48b21a3042d8f08c0ba87588baec947869423d26bdc9703258f0331098c",
+        "devtools/image_router_probe.py": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64",
+        "devtools/image_router_probe.slurm": "40b5d3223ec80e10c237d5db07120fe129ce9c21392f9404b79ebc8210284483",
+        "devtools/launcher_provenance.sh": "4aca48505adb0ea9801f238fed45fefeb4daba4f927c6b24da0ad70f2859a958",
+        "devtools/likelihood_suite.py": "971791d78faf50d1dbf53428c7c44283d6d5dd7a8fbb61f59790b902ce920158",
+        "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+        "devtools/paper_heldout_eval.slurm": "a52a8487d374d89c4ca2ee99dbe9b617b3077e9bd623c677faa31975bd24c45b",
+        "devtools/paper_heldout_score.py": "fa8dff4e4edc62e2ee7575013ce66fe48baddd9d731958f137f2112bd10e0526",
+        "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+        "devtools/read_shock_score.py": "20ea865aa316f4967a5af170ac0675751cb04a7ac8b2dbb66a360a3bf27cb274",
+        "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+        "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+        "devtools/worker_preflight.py": "969e971fd5e82edb5d8deba76f686653eb3e3ba15c7ee94b037f366953c99699",
+        "devtools/worker_preflight.slurm": "ee12c88a89df4e62764c1a0528bb3ef7d62034e5aefa908ef939bfc7f98e13db",
+        "src/vlm/config/exp-campaign-x-route-priced-l009.yaml": "5ae436e8e2b464664644382b743c03b19d4918c825b52320618e6db0cf85788f",
+        "src/vlm/config/exp-campaign-x-route-priced-l015-held.yaml": "377cb0e4b97e97f385ead00170463d4897366d773d22376fdfc590f78eb764fa",
+        "src/vlm/config/exp-campaign-x-route-priced-l015.yaml": "7b57478a364180c3f3e125d55052785b7519b0c4861bfbb735e7e8d8637c47e1",
+        "src/vlm/config/exp-campaign-x-route-priced-l024.yaml": "8f1fad9f689157a030e1202286990b545f24844c807adbe5cc928c4f8923afa7",
+        "tests/test_route_selfdistill.py": "5103f2b2dc175ec8e988ef3f1019625687330693b2e2a5c1e1045f3623531d27",
+        "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+      },
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a03-final-judge/jobs/judge-x-route-priced-l009-a03",
+      "dependencies": {
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l009-final-a02/submission.json": "277922c672aa107367276bd36266ee34621a4cd0ebfffc198999b72fbbfc535d",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l009-final-a02/worker/completion.json": "c8f9db4b3106724f232f40bbc40da35af950f88a771c3688aab06640ab8a41ac",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l009-final-a02/worker/evaluation-22667-validation.json": "2d35c6f5a32307705a3a4c3a63c17212b5eac67e48a9548e9e5214fa9b2b2378",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l009-final-a02/worker/evaluation-validation.json": "9176236c1050c29862e57816457b348a947011cb3639574f9c859c6d5c55e6c6",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l009-final-a02/worker/probe-validation.json": "245b7d8d7f2b46a5c6456d40dd053684c09ec1489f5fe10305eb8fc807e5ac41"
+      },
+      "eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l009-s42",
+      "evaluation_validation": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l009-final-a02/worker/evaluation-22667-validation.json",
+      "gpu_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l009-final-a02/worker/completion.json",
+      "gpus": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "tier-a-judge",
+      "limit": 0,
+      "passes": 3,
+      "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01",
+      "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+      "sources": {
+        "README.md": "bd833ecf840d54e934938eda6a255c3e63fdf90a3e640f8838039f9cfe03dc02",
+        "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+        "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+        "judge-inputs.json": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+        "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+        "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+        "submit.py": "61adf54bd8c2a9852df654a0e848c52ed729159459d36e6e34269906d8972ff1",
+        "test_submit.py": "ff292a07747b660e6aeb2cb1ca5530a6a7b6adcf7e1c0a050d899b3e9cfb767a",
+        "test_validation.py": "426d8f0f1de42ff497a2c1e0855960e1e2a6845af908264c943cb06278c7fb95",
+        "validate_judges.py": "338f0fa50a79df192bfb6597a1efc00ccf5565105f0c0255f8b2df800d3f8a92",
+        "validation.json": "7dad964adaf3228389d9b24ddc3b9ef82d8bea808bf6f87f9ed7f2fd7e5315b2",
+        "worker.py": "e7465519f1ad5102c0a685e1d3277f8acb5976c39efc86ed90558243e0b17ac7"
+      }
+    },
+    "expected": {
+      "start.json": {
+        "bytes": 221,
+        "sha256": "39cfd24787fe337c6914604fae5e13cf3ecfad60077c487a16c568fcb4ed5074"
+      },
+      "phases.jsonl": {
+        "bytes": 714,
+        "sha256": "4199920d7f3b05d8743237afff2ddb578b329466e0b28f53eaafe98061b07257"
+      },
+      "completion.json": {
+        "bytes": 230,
+        "sha256": "4dbc3a8fa27427ccabbd63d59b6b8639192c37320112afaf3fe3f75356e1b93c"
+      },
+      "judge-validation.json": {
+        "bytes": 4459,
+        "sha256": "9fb4be12dfe2a2f5ddb4ee448963158c4b9735e99e2ed1fd211947e1a0222add"
+      },
+      "runtime.json": {
+        "bytes": 2309,
+        "sha256": "4883c040fef7a2ef31f641b4ea3d67a3d0ea51727d4fa52eda750399d85e55f3"
+      },
+      "judge-cache.json": {
+        "bytes": 543,
+        "sha256": "f698db71c45b62b896a0c6dd6c0b21fce5f6472c94884d709720c9f72f387dbe"
+      }
+    }
+  },
+  {
+    "job_id": "61e483980a32e151",
+    "config": {
+      "arm": "x-route-priced-l015-s42",
+      "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42/capeval-captions.json",
+      "code_sources": {
+        "devtools/campaign.py": "60efbe855875696cfb12a71376d19376e459730d87947208b2d5cd03bc9dab5e",
+        "devtools/cluster_env.sh": "6438b4222983c8bdb1cadb62d53f7f30b9d9869b5e56cd6103adc96a1d3b852b",
+        "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+        "devtools/eval_capeval_caption.py": "4c30a9c3d4eac13120f92bf057c2beaa9bf6cbe88f02604a7d4b7ed2a35a1376",
+        "devtools/eval_capeval_judge.py": "8b3747dadd1c5fc339b7bd6b8763711649ac69f6ed75f4342f88dd7cdc201f2f",
+        "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+        "devtools/eval_stats.py": "b68161047a59655103d0bde40e867263bb87342ac957988aede0cfa5e8fc1bae",
+        "devtools/eval_tier_a.slurm": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1",
+        "devtools/eval_workers.py": "4e9576d8246faa8579a594dc62e1ea3d77c79980fbf20d7fa9763928b60557bd",
+        "devtools/geometry_eval.py": "0f1cc48b21a3042d8f08c0ba87588baec947869423d26bdc9703258f0331098c",
+        "devtools/image_router_probe.py": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64",
+        "devtools/image_router_probe.slurm": "40b5d3223ec80e10c237d5db07120fe129ce9c21392f9404b79ebc8210284483",
+        "devtools/launcher_provenance.sh": "4aca48505adb0ea9801f238fed45fefeb4daba4f927c6b24da0ad70f2859a958",
+        "devtools/likelihood_suite.py": "971791d78faf50d1dbf53428c7c44283d6d5dd7a8fbb61f59790b902ce920158",
+        "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+        "devtools/paper_heldout_eval.slurm": "a52a8487d374d89c4ca2ee99dbe9b617b3077e9bd623c677faa31975bd24c45b",
+        "devtools/paper_heldout_score.py": "fa8dff4e4edc62e2ee7575013ce66fe48baddd9d731958f137f2112bd10e0526",
+        "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+        "devtools/read_shock_score.py": "20ea865aa316f4967a5af170ac0675751cb04a7ac8b2dbb66a360a3bf27cb274",
+        "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+        "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+        "devtools/worker_preflight.py": "969e971fd5e82edb5d8deba76f686653eb3e3ba15c7ee94b037f366953c99699",
+        "devtools/worker_preflight.slurm": "ee12c88a89df4e62764c1a0528bb3ef7d62034e5aefa908ef939bfc7f98e13db",
+        "src/vlm/config/exp-campaign-x-route-priced-l009.yaml": "5ae436e8e2b464664644382b743c03b19d4918c825b52320618e6db0cf85788f",
+        "src/vlm/config/exp-campaign-x-route-priced-l015-held.yaml": "377cb0e4b97e97f385ead00170463d4897366d773d22376fdfc590f78eb764fa",
+        "src/vlm/config/exp-campaign-x-route-priced-l015.yaml": "7b57478a364180c3f3e125d55052785b7519b0c4861bfbb735e7e8d8637c47e1",
+        "src/vlm/config/exp-campaign-x-route-priced-l024.yaml": "8f1fad9f689157a030e1202286990b545f24844c807adbe5cc928c4f8923afa7",
+        "tests/test_route_selfdistill.py": "5103f2b2dc175ec8e988ef3f1019625687330693b2e2a5c1e1045f3623531d27",
+        "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+      },
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a03-final-judge/jobs/judge-x-route-priced-l015-a03",
+      "dependencies": {
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-final-a02/submission.json": "30a5fece19817cf8964973ac47d1ee3099beb00adda8d406159304f82aea886b",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-final-a02/worker/completion.json": "e7397fa6de54fe2729b4defa9117729afe926babc408c89abc4b49795e3dc72a",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-final-a02/worker/evaluation-22667-validation.json": "4699f1c2b55510266cd4f203900c88abdb29ae7b4e0e4333fab566afa1e714c7",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-final-a02/worker/evaluation-validation.json": "e25deca746d9f6188cbef04778d613ef85011f74e1d1894907046e86924a7c35",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-final-a02/worker/probe-validation.json": "1949a7a1dbf4e47bce5ee12588d54253f7fc9f10a3b7a0de93560d002bed02fc"
+      },
+      "eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-s42",
+      "evaluation_validation": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-final-a02/worker/evaluation-22667-validation.json",
+      "gpu_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-final-a02/worker/completion.json",
+      "gpus": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "tier-a-judge",
+      "limit": 0,
+      "passes": 3,
+      "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01",
+      "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+      "sources": {
+        "README.md": "bd833ecf840d54e934938eda6a255c3e63fdf90a3e640f8838039f9cfe03dc02",
+        "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+        "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+        "judge-inputs.json": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+        "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+        "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+        "submit.py": "61adf54bd8c2a9852df654a0e848c52ed729159459d36e6e34269906d8972ff1",
+        "test_submit.py": "ff292a07747b660e6aeb2cb1ca5530a6a7b6adcf7e1c0a050d899b3e9cfb767a",
+        "test_validation.py": "426d8f0f1de42ff497a2c1e0855960e1e2a6845af908264c943cb06278c7fb95",
+        "validate_judges.py": "338f0fa50a79df192bfb6597a1efc00ccf5565105f0c0255f8b2df800d3f8a92",
+        "validation.json": "7dad964adaf3228389d9b24ddc3b9ef82d8bea808bf6f87f9ed7f2fd7e5315b2",
+        "worker.py": "e7465519f1ad5102c0a685e1d3277f8acb5976c39efc86ed90558243e0b17ac7"
+      }
+    },
+    "expected": {
+      "start.json": {
+        "bytes": 221,
+        "sha256": "7c8511bb150e7c2082f56cce38ffbd1c2795fac073ec9e3384715284c8b052d7"
+      },
+      "phases.jsonl": {
+        "bytes": 714,
+        "sha256": "8e14c62c85c19fc6ca778aa8a8528526e50a1459e2e1089f5df30a23dc831e22"
+      },
+      "completion.json": {
+        "bytes": 230,
+        "sha256": "6eee7fa06f2e3c0c95d030223cb0f0ebf2bbeedac9ff9e9b545b138992b65c25"
+      },
+      "judge-validation.json": {
+        "bytes": 4460,
+        "sha256": "e18a264e6600aa67b288a8f019a96d397667974e46f322743db59da30aff5938"
+      },
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "56eec07529ce4c078aa8bef782dce7d40c06ac1b509a1998ceeaf6f3b3b90e13"
+      },
+      "judge-cache.json": {
+        "bytes": 543,
+        "sha256": "1f744877e62a66863fd8a31d4a1ce33c4b880d4bb290db54f2f8d52d24d3dade"
+      }
+    }
+  },
+  {
+    "job_id": "d5bc18efa996d1cd",
+    "config": {
+      "arm": "x-route-priced-l024-s42",
+      "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42/capeval-captions.json",
+      "code_sources": {
+        "devtools/campaign.py": "60efbe855875696cfb12a71376d19376e459730d87947208b2d5cd03bc9dab5e",
+        "devtools/cluster_env.sh": "6438b4222983c8bdb1cadb62d53f7f30b9d9869b5e56cd6103adc96a1d3b852b",
+        "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+        "devtools/eval_capeval_caption.py": "4c30a9c3d4eac13120f92bf057c2beaa9bf6cbe88f02604a7d4b7ed2a35a1376",
+        "devtools/eval_capeval_judge.py": "8b3747dadd1c5fc339b7bd6b8763711649ac69f6ed75f4342f88dd7cdc201f2f",
+        "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+        "devtools/eval_stats.py": "b68161047a59655103d0bde40e867263bb87342ac957988aede0cfa5e8fc1bae",
+        "devtools/eval_tier_a.slurm": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1",
+        "devtools/eval_workers.py": "4e9576d8246faa8579a594dc62e1ea3d77c79980fbf20d7fa9763928b60557bd",
+        "devtools/geometry_eval.py": "0f1cc48b21a3042d8f08c0ba87588baec947869423d26bdc9703258f0331098c",
+        "devtools/image_router_probe.py": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64",
+        "devtools/image_router_probe.slurm": "40b5d3223ec80e10c237d5db07120fe129ce9c21392f9404b79ebc8210284483",
+        "devtools/launcher_provenance.sh": "4aca48505adb0ea9801f238fed45fefeb4daba4f927c6b24da0ad70f2859a958",
+        "devtools/likelihood_suite.py": "971791d78faf50d1dbf53428c7c44283d6d5dd7a8fbb61f59790b902ce920158",
+        "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+        "devtools/paper_heldout_eval.slurm": "a52a8487d374d89c4ca2ee99dbe9b617b3077e9bd623c677faa31975bd24c45b",
+        "devtools/paper_heldout_score.py": "fa8dff4e4edc62e2ee7575013ce66fe48baddd9d731958f137f2112bd10e0526",
+        "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+        "devtools/read_shock_score.py": "20ea865aa316f4967a5af170ac0675751cb04a7ac8b2dbb66a360a3bf27cb274",
+        "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+        "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+        "devtools/worker_preflight.py": "969e971fd5e82edb5d8deba76f686653eb3e3ba15c7ee94b037f366953c99699",
+        "devtools/worker_preflight.slurm": "ee12c88a89df4e62764c1a0528bb3ef7d62034e5aefa908ef939bfc7f98e13db",
+        "src/vlm/config/exp-campaign-x-route-priced-l009.yaml": "5ae436e8e2b464664644382b743c03b19d4918c825b52320618e6db0cf85788f",
+        "src/vlm/config/exp-campaign-x-route-priced-l015-held.yaml": "377cb0e4b97e97f385ead00170463d4897366d773d22376fdfc590f78eb764fa",
+        "src/vlm/config/exp-campaign-x-route-priced-l015.yaml": "7b57478a364180c3f3e125d55052785b7519b0c4861bfbb735e7e8d8637c47e1",
+        "src/vlm/config/exp-campaign-x-route-priced-l024.yaml": "8f1fad9f689157a030e1202286990b545f24844c807adbe5cc928c4f8923afa7",
+        "tests/test_route_selfdistill.py": "5103f2b2dc175ec8e988ef3f1019625687330693b2e2a5c1e1045f3623531d27",
+        "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+      },
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a03-final-judge/jobs/judge-x-route-priced-l024-a03",
+      "dependencies": {
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-final-a02/submission.json": "b8df2b66a8b5f36bd4402f1fe2efe9b84658dcbe69d7beac20385fd36d753d0b",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-final-a02/worker/completion.json": "6b982bc6af8a099df910b7cd3b4208e70d0e16c62ea84e7bf2998f672c343308",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-final-a02/worker/evaluation-22667-validation.json": "585c3b54d94c9619ab134add8e2157b1f84782b160e70a797d703648704341a7",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-final-a02/worker/evaluation-validation.json": "6008d98f5d73f47103f6152687600fbc277637ecdd6ebb82817b59b596c6672e",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-final-a02/worker/probe-validation.json": "dc96fc3b90f1cd467df517fcf17fef8334c5f4efa1762314e2e7703260f06a53"
+      },
+      "eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l024-s42",
+      "evaluation_validation": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-final-a02/worker/evaluation-22667-validation.json",
+      "gpu_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l024-final-a02/worker/completion.json",
+      "gpus": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "tier-a-judge",
+      "limit": 0,
+      "passes": 3,
+      "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01",
+      "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+      "sources": {
+        "README.md": "bd833ecf840d54e934938eda6a255c3e63fdf90a3e640f8838039f9cfe03dc02",
+        "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+        "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+        "judge-inputs.json": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+        "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+        "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+        "submit.py": "61adf54bd8c2a9852df654a0e848c52ed729159459d36e6e34269906d8972ff1",
+        "test_submit.py": "ff292a07747b660e6aeb2cb1ca5530a6a7b6adcf7e1c0a050d899b3e9cfb767a",
+        "test_validation.py": "426d8f0f1de42ff497a2c1e0855960e1e2a6845af908264c943cb06278c7fb95",
+        "validate_judges.py": "338f0fa50a79df192bfb6597a1efc00ccf5565105f0c0255f8b2df800d3f8a92",
+        "validation.json": "7dad964adaf3228389d9b24ddc3b9ef82d8bea808bf6f87f9ed7f2fd7e5315b2",
+        "worker.py": "e7465519f1ad5102c0a685e1d3277f8acb5976c39efc86ed90558243e0b17ac7"
+      }
+    },
+    "expected": {
+      "start.json": {
+        "bytes": 221,
+        "sha256": "c3651d0cb1e131975b4f38a97bc086460dab491c804d903d7146f8d5ec7b7e6b"
+      },
+      "phases.jsonl": {
+        "bytes": 714,
+        "sha256": "0cd8daf7fd53c0a1bd084fd1c0abfe3ad9576e413105856af30e6142ff04f8f8"
+      },
+      "completion.json": {
+        "bytes": 229,
+        "sha256": "8aeb1d34afb1977944532ec650ec36162538bcce83c48ed12c31ecc52c77748d"
+      },
+      "judge-validation.json": {
+        "bytes": 4459,
+        "sha256": "9e0afff74c4897153cbec8b8f33eed4fc34fefcf3f507c670fcb0f6fc8d00223"
+      },
+      "runtime.json": {
+        "bytes": 2308,
+        "sha256": "dbbe94be3c756bc2405651fe749b49bc320ce61da80f9d9ed60c8c5cff648f33"
+      },
+      "judge-cache.json": {
+        "bytes": 543,
+        "sha256": "36397aae371c2c0e242180798c682e97b8677a89f2ea681b9813f14b48db60cd"
+      }
+    }
+  },
+  {
+    "job_id": "74572bd0fbd5b58f",
+    "config": {
+      "arm": "x-route-priced-l015-held-s42",
+      "captions": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-held-s42/capeval-captions.json",
+      "code_sources": {
+        "devtools/campaign.py": "60efbe855875696cfb12a71376d19376e459730d87947208b2d5cd03bc9dab5e",
+        "devtools/cluster_env.sh": "6438b4222983c8bdb1cadb62d53f7f30b9d9869b5e56cd6103adc96a1d3b852b",
+        "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+        "devtools/eval_capeval_caption.py": "4c30a9c3d4eac13120f92bf057c2beaa9bf6cbe88f02604a7d4b7ed2a35a1376",
+        "devtools/eval_capeval_judge.py": "8b3747dadd1c5fc339b7bd6b8763711649ac69f6ed75f4342f88dd7cdc201f2f",
+        "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+        "devtools/eval_stats.py": "b68161047a59655103d0bde40e867263bb87342ac957988aede0cfa5e8fc1bae",
+        "devtools/eval_tier_a.slurm": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1",
+        "devtools/eval_workers.py": "4e9576d8246faa8579a594dc62e1ea3d77c79980fbf20d7fa9763928b60557bd",
+        "devtools/geometry_eval.py": "0f1cc48b21a3042d8f08c0ba87588baec947869423d26bdc9703258f0331098c",
+        "devtools/image_router_probe.py": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64",
+        "devtools/image_router_probe.slurm": "40b5d3223ec80e10c237d5db07120fe129ce9c21392f9404b79ebc8210284483",
+        "devtools/launcher_provenance.sh": "4aca48505adb0ea9801f238fed45fefeb4daba4f927c6b24da0ad70f2859a958",
+        "devtools/likelihood_suite.py": "971791d78faf50d1dbf53428c7c44283d6d5dd7a8fbb61f59790b902ce920158",
+        "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+        "devtools/paper_heldout_eval.slurm": "a52a8487d374d89c4ca2ee99dbe9b617b3077e9bd623c677faa31975bd24c45b",
+        "devtools/paper_heldout_score.py": "fa8dff4e4edc62e2ee7575013ce66fe48baddd9d731958f137f2112bd10e0526",
+        "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+        "devtools/read_shock_score.py": "20ea865aa316f4967a5af170ac0675751cb04a7ac8b2dbb66a360a3bf27cb274",
+        "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+        "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+        "devtools/worker_preflight.py": "969e971fd5e82edb5d8deba76f686653eb3e3ba15c7ee94b037f366953c99699",
+        "devtools/worker_preflight.slurm": "ee12c88a89df4e62764c1a0528bb3ef7d62034e5aefa908ef939bfc7f98e13db",
+        "src/vlm/config/exp-campaign-x-route-priced-l009.yaml": "5ae436e8e2b464664644382b743c03b19d4918c825b52320618e6db0cf85788f",
+        "src/vlm/config/exp-campaign-x-route-priced-l015-held.yaml": "377cb0e4b97e97f385ead00170463d4897366d773d22376fdfc590f78eb764fa",
+        "src/vlm/config/exp-campaign-x-route-priced-l015.yaml": "7b57478a364180c3f3e125d55052785b7519b0c4861bfbb735e7e8d8637c47e1",
+        "src/vlm/config/exp-campaign-x-route-priced-l024.yaml": "8f1fad9f689157a030e1202286990b545f24844c807adbe5cc928c4f8923afa7",
+        "tests/test_route_selfdistill.py": "5103f2b2dc175ec8e988ef3f1019625687330693b2e2a5c1e1045f3623531d27",
+        "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+      },
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a03-final-judge/jobs/judge-x-route-priced-l015-held-a03",
+      "dependencies": {
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-held-final-a02/submission.json": "862e3f899f62acf00db4116984522fe2a99b95c1d3577e2884ea431210958362",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-held-final-a02/worker/completion.json": "0fd3cedad9322e9485dc21ed730bcfef2821ab602556c67b2e6e7b64b132ab7e",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-held-final-a02/worker/evaluation-22667-validation.json": "8f38debb5c93a843805e0f23aa128c8255e8c994b6acdd1736a1a815e106e3cf",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-held-final-a02/worker/evaluation-validation.json": "6401b1c8d89a5c96ceb83a354b18563fcf4b0051bbda6649ccc3f9b19c32698f",
+        "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-held-final-a02/worker/probe-validation.json": "39c45d01946f735c90bed1c9269282d05d7e305688627cc27c0204934824eed9"
+      },
+      "eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/eval/x-route-priced-l015-held-s42",
+      "evaluation_validation": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-held-final-a02/worker/evaluation-22667-validation.json",
+      "gpu_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain/jobs/eval-x-route-priced-l015-held-final-a02/worker/completion.json",
+      "gpus": 0,
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "kind": "tier-a-judge",
+      "limit": 0,
+      "passes": 3,
+      "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01",
+      "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+      "sources": {
+        "README.md": "bd833ecf840d54e934938eda6a255c3e63fdf90a3e640f8838039f9cfe03dc02",
+        "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+        "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+        "judge-inputs.json": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+        "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+        "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+        "submit.py": "61adf54bd8c2a9852df654a0e848c52ed729159459d36e6e34269906d8972ff1",
+        "test_submit.py": "ff292a07747b660e6aeb2cb1ca5530a6a7b6adcf7e1c0a050d899b3e9cfb767a",
+        "test_validation.py": "426d8f0f1de42ff497a2c1e0855960e1e2a6845af908264c943cb06278c7fb95",
+        "validate_judges.py": "338f0fa50a79df192bfb6597a1efc00ccf5565105f0c0255f8b2df800d3f8a92",
+        "validation.json": "7dad964adaf3228389d9b24ddc3b9ef82d8bea808bf6f87f9ed7f2fd7e5315b2",
+        "worker.py": "e7465519f1ad5102c0a685e1d3277f8acb5976c39efc86ed90558243e0b17ac7"
+      }
+    },
+    "expected": {
+      "start.json": {
+        "bytes": 226,
+        "sha256": "f5d7a79c6b4a5b99471a52636ab576f3f46efbd72fd21808e1a3beb3d11bce84"
+      },
+      "phases.jsonl": {
+        "bytes": 714,
+        "sha256": "d6b6a516f8cb5f01d08a70db212275b8feb6505276c1945323304b78d36338f8"
+      },
+      "completion.json": {
+        "bytes": 230,
+        "sha256": "b0e606f0e226fa90562d0616dfe3cad6c7a1cdb4e5f9ce2d93a56bc8485b19e8"
+      },
+      "judge-validation.json": {
+        "bytes": 4530,
+        "sha256": "c7eb314496c0b957e7cd1a0d6b1ed8da4735176c6352b2e5a8e3dc963d4ccf64"
+      },
+      "runtime.json": {
+        "bytes": 2305,
+        "sha256": "d37eafe9d081f9a05864431077db3b4281c4455a0b4fb0f33f76ce14e2a3e66f"
+      },
+      "judge-cache.json": {
+        "bytes": 542,
+        "sha256": "f0eb6752e2bad9dd69d91aab99a80abb5ae9e08bedf89a9e1cc0c4182d322e86"
+      }
+    }
+  }
+]
