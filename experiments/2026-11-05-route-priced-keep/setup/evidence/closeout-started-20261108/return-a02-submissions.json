@@ -1,0 +1,70 @@
+[
+  {
+    "status": "submitted",
+    "stem": "return-x-route-priced-l009-a02",
+    "arm": "x-route-priced-l009",
+    "receipt": {
+      "at": "2026-11-08T06:03:02.003134+00:00",
+      "job_id": "ecb767b1b3d048f7",
+      "cli_exit_code": 0,
+      "config_sha256": "af4c78a244d71d12bd3ad5bac95df7abab930836074adaaed5d585cce5e748d5",
+      "manifest_sha256": "bd946557227b7c9abf4469fdd31ff43480e2674abf00554ec4e7bc1421b72892",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l009",
+      "kind": "checkpoint-return",
+      "gpus": 0,
+      "cpus": 4
+    }
+  },
+  {
+    "status": "submitted",
+    "stem": "return-x-route-priced-l015-a02",
+    "arm": "x-route-priced-l015",
+    "receipt": {
+      "at": "2026-11-08T06:03:07.067551+00:00",
+      "job_id": "a381545f126a442d",
+      "cli_exit_code": 0,
+      "config_sha256": "55880d5b6ee29a0e174a94f7327374f838940cf61bb4954b9bd9ed246f025cb0",
+      "manifest_sha256": "fce557823fce9a4e4fb327039df960c5a24737b028f3c09160ae4a129176afa0",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l015",
+      "kind": "checkpoint-return",
+      "gpus": 0,
+      "cpus": 4
+    }
+  },
+  {
+    "status": "submitted",
+    "stem": "return-x-route-priced-l015-held-a02",
+    "arm": "x-route-priced-l015-held",
+    "receipt": {
+      "at": "2026-11-08T06:03:12.193278+00:00",
+      "job_id": "253681d083ac5ccf",
+      "cli_exit_code": 0,
+      "config_sha256": "a8b56df621295dcf8271a26ff503feeee0453b6b10c4afba3bb8a09eeb66a463",
+      "manifest_sha256": "9eb64c493a508b48787134a35640ab0b80aea41d28a4d3ece5bafedb082f84bc",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l015-held",
+      "kind": "checkpoint-return",
+      "gpus": 0,
+      "cpus": 4
+    }
+  },
+  {
+    "status": "submitted",
+    "stem": "return-x-route-priced-l024-a02",
+    "arm": "x-route-priced-l024",
+    "receipt": {
+      "at": "2026-11-08T06:03:17.311968+00:00",
+      "job_id": "8280a93f25014ecd",
+      "cli_exit_code": 0,
+      "config_sha256": "44346c0bdd1ef24c6af1195e7f2ff4730b20fd3028a88bdd4bd724cd90358990",
+      "manifest_sha256": "9105c5916f3c3e1ef80083dd500eaf36b63c566f4fdb40f0dcd70563986cd50e",
+      "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+      "arm": "x-route-priced-l024",
+      "kind": "checkpoint-return",
+      "gpus": 0,
+      "cpus": 4
+    }
+  }
+]

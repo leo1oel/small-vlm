@@ -1,0 +1,31 @@
+{
+  "checkpoints": [
+    {
+      "completion_sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015/0.6b/s42/cosine/checkpoint-1000",
+      "step": 1000
+    },
+    {
+      "completion_sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015/0.6b/s42/cosine/checkpoint-2500",
+      "step": 2500
+    },
+    {
+      "completion_sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015/0.6b/s42/cosine/checkpoint-5000",
+      "step": 5000
+    },
+    {
+      "completion_sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015/0.6b/s42/cosine/checkpoint-10000",
+      "step": 10000
+    },
+    {
+      "completion_sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l015/0.6b/s42/cosine/checkpoint-22667",
+      "step": 22667
+    }
+  ],
+  "optimizer_return": false,
+  "status": "passed"
+}

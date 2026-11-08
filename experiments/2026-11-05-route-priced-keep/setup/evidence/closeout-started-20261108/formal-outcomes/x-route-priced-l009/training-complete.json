@@ -1,0 +1,11 @@
+{
+  "arm": "x-route-priced-l009",
+  "at": "2026-11-07T03:06:14.654017+00:00",
+  "final_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-05-route-priced-keep/x-route-priced-l009/0.6b/s42/cosine/checkpoint-22667",
+  "global_step": 22667,
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "scientific_acceptance": false,
+  "smoke_gate_sha256": "b8c09f1374fc79fd9acd170467e60f67de009ad007c55a851fff6782dd0e2c9c",
+  "status": "passed",
+  "train_gpus": 4
+}

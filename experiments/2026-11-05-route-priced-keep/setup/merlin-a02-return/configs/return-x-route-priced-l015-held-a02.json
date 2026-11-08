@@ -1,0 +1,108 @@
+{
+  "approval_id": 6692692084,
+  "arm": "x-route-priced-l015-held",
+  "checkpoints": [
+    {
+      "manifest": "inputs/x-route-priced-l015-held-1000.json",
+      "manifest_sha256": "48042ee48924313c8d7f25be483f0da42135525b875655af06f9e8ae07ad8035",
+      "step": 1000
+    },
+    {
+      "manifest": "inputs/x-route-priced-l015-held-2500.json",
+      "manifest_sha256": "a7c99286bef235d88c910d8d52e8ca5147175a00e59e75d31960c575a56ee896",
+      "step": 2500
+    },
+    {
+      "manifest": "inputs/x-route-priced-l015-held-5000.json",
+      "manifest_sha256": "cb8d7848740cd63795120d4eceadfe9c8e5d65b3068f745b3bd20923bee71fef",
+      "step": 5000
+    },
+    {
+      "manifest": "inputs/x-route-priced-l015-held-10000.json",
+      "manifest_sha256": "1b38bf8ea7fbd07f58fd8c54b423213b10bf65cbea2a1d6b952e9769eac35247",
+      "step": 10000
+    },
+    {
+      "manifest": "inputs/x-route-priced-l015-held-22667.json",
+      "manifest_sha256": "36530fb6b555670f3a0de1134d8975a4b50c1128d29d049d697924a9de354cde",
+      "step": 22667
+    }
+  ],
+  "code_sources": {
+    "devtools/campaign.py": "60efbe855875696cfb12a71376d19376e459730d87947208b2d5cd03bc9dab5e",
+    "devtools/checkpoint_return.py": "8357c5433585cc4379c6b01325f86acf674be94b0ef3d15a612a9d5150ab0b0c",
+    "devtools/cluster_env.sh": "6438b4222983c8bdb1cadb62d53f7f30b9d9869b5e56cd6103adc96a1d3b852b",
+    "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+    "devtools/eval_capeval_caption.py": "4c30a9c3d4eac13120f92bf057c2beaa9bf6cbe88f02604a7d4b7ed2a35a1376",
+    "devtools/eval_stats.py": "b68161047a59655103d0bde40e867263bb87342ac957988aede0cfa5e8fc1bae",
+    "devtools/eval_tier_a.slurm": "7d7da1382df264c52b073c4dcc7957cf53dfa1ba06e1cf75866a5b5ac44d0ca1",
+    "devtools/eval_workers.py": "4e9576d8246faa8579a594dc62e1ea3d77c79980fbf20d7fa9763928b60557bd",
+    "devtools/fetch_azure_assets.py": "4c4bb9ce2a1d2fedb2df804d7d3695db0ff252a3ef3256493f6bd90acefa220d",
+    "devtools/geometry_eval.py": "0f1cc48b21a3042d8f08c0ba87588baec947869423d26bdc9703258f0331098c",
+    "devtools/image_router_probe.py": "9890fd6dcf91b038442049b3063063333e8ae952d04292c5fa87d943eff78a64",
+    "devtools/image_router_probe.slurm": "40b5d3223ec80e10c237d5db07120fe129ce9c21392f9404b79ebc8210284483",
+    "devtools/launcher_provenance.sh": "4aca48505adb0ea9801f238fed45fefeb4daba4f927c6b24da0ad70f2859a958",
+    "devtools/likelihood_suite.py": "971791d78faf50d1dbf53428c7c44283d6d5dd7a8fbb61f59790b902ce920158",
+    "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+    "devtools/paper_heldout_eval.slurm": "a52a8487d374d89c4ca2ee99dbe9b617b3077e9bd623c677faa31975bd24c45b",
+    "devtools/paper_heldout_score.py": "fa8dff4e4edc62e2ee7575013ce66fe48baddd9d731958f137f2112bd10e0526",
+    "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+    "devtools/read_shock_score.py": "20ea865aa316f4967a5af170ac0675751cb04a7ac8b2dbb66a360a3bf27cb274",
+    "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+    "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+    "devtools/worker_preflight.py": "969e971fd5e82edb5d8deba76f686653eb3e3ba15c7ee94b037f366953c99699",
+    "devtools/worker_preflight.slurm": "ee12c88a89df4e62764c1a0528bb3ef7d62034e5aefa908ef939bfc7f98e13db",
+    "experiments/2026-11-05-route-priced-keep/README.md": "eefe98719f7e059e48224509efe9c1d04883c0f04eee2c7965046183a9e4a816",
+    "src/vlm/config/exp-campaign-x-route-priced-l009.yaml": "5ae436e8e2b464664644382b743c03b19d4918c825b52320618e6db0cf85788f",
+    "src/vlm/config/exp-campaign-x-route-priced-l015-held.yaml": "377cb0e4b97e97f385ead00170463d4897366d773d22376fdfc590f78eb764fa",
+    "src/vlm/config/exp-campaign-x-route-priced-l015.yaml": "7b57478a364180c3f3e125d55052785b7519b0c4861bfbb735e7e8d8637c47e1",
+    "src/vlm/config/exp-campaign-x-route-priced-l024.yaml": "8f1fad9f689157a030e1202286990b545f24844c807adbe5cc928c4f8923afa7",
+    "tests/test_route_selfdistill.py": "5103f2b2dc175ec8e988ef3f1019625687330693b2e2a5c1e1045f3623531d27",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-return/jobs/return-x-route-priced-l015-held-a02",
+  "cpus": 4,
+  "dependencies": {
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/submission.json": "e7fc9afe7acf38673c83725df3275509d339369adbad56287b05000fa32fd5c7",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/worker/checkpoint-inventory.json": "7456e52e4e26e3cffbb3a298cce691222670b58875b73c77eca8eb96ac651727",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/worker/completion.json": "576c931604f46857ba4ca2fc083c152b58af8b3845978ecd68f0806d5c5d86e8",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/worker/train-x-route-priced-l015-held-guard-3500.json": "8decb5e4a7b3d3344f11e09a174e6de67b2eeea505f920de71c2e667b76450f7",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/worker/train-x-route-priced-l015-held-guard-5000.json": "d2799f6c2957c4cf6fe4cf4491f72fca1cee121dfd3c5893ff4a9c12d4ee34db",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/worker/training-complete.json": "61f2e584bcb16f653c1e094b795b647a25522f3c8d49757d7b9504ed0160e4cd",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/worker/x-route-priced-l015-held-training-verification.json": "6c6e295cb90acb7a55fd7e12041cc432599f5249faee7078e1aa34df78765089"
+  },
+  "experiment": "2026-11-05-route-priced-keep",
+  "formal_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/worker/completion.json",
+  "gpus": 0,
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "kind": "checkpoint-return",
+  "memory_mib": 64000,
+  "optimizer": false,
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+  "run_name": "x-route-priced-l015-held-s42",
+  "runner": "seed",
+  "sources": {
+    "README.md": "db5a69f5ad14360770c8c8e00979ecb3920530d31fea9aab7cbb6d53f4819379",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "contract.py": "f2b08923742c537007d005cb633cf18f4a6be3f2449ed1212e4afca4f5665ce6",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "runtime_stage.py": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2",
+    "submit.py": "44ec9a4104a9e175a8744daf762d7e1577761303b1926f3dfe969b9986c8dda9",
+    "test_return.py": "34c7c01bf8c76f7391a25777f4143ccb8c913ccca4441d6f25c2420c5cb7dd4e",
+    "upload_from_cache.py": "33f09a5f5bbf3916ea54011808d0fefd2826320dc8c6a39dd65a8addb7c765ed",
+    "validation.json": "3c479e8ae6d60213901174c4bb128b775d7cac5f18408a4e6d2567e455bae6ca",
+    "worker.py": "bd877c87960d1c91ed745908a9932e334a8837a328aa49d05e6c99821a4c1f4a"
+  },
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "timeout_seconds": 43200,
+  "training_complete": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a01/jobs/train-x-route-priced-l015-held-a01/worker/training-complete.json"
+}

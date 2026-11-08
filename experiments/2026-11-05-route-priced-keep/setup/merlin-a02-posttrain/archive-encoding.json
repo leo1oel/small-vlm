@@ -1,0 +1,10 @@
+{
+  "original_name": "scores-inputs.json",
+  "original_bytes": 5281669,
+  "original_sha256": "d86ece04641b63532ced38adbac30f7ee4313d9c715e11a26d650df2afb83fef",
+  "stored_name": "scores-inputs.json.gz",
+  "stored_bytes": 644076,
+  "stored_sha256": "d07c3c2749b2a1a8bfa7f820ff2ecb4f708f413fd521c3def4f46be09bf51cd3",
+  "encoding": "gzip; decompression restores exact deployed bytes",
+  "submitted_controls_consumed": true
+}

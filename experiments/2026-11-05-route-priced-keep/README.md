@@ -23,10 +23,18 @@ output_root: $VLM_RUNS_ROOT/2026-11-05-route-priced-keep
 gpu_budget: 4 jobs x 4 GPUs x about 6.3 h, about 102 GPU-h for training (one seed), plus the smoke (about 2 GPU-h), tier-A evaluation (about 8 GPU-h), own skip-cost probes (about 1 GPU-h) and 12 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {"id": "35abe040bba4c1a3", "arm": "x-route-priced-l009", "kind": "train", "state": "SUBMITTED", "attempt": "merlin-a01"}
-  - {"id": "4d1bb085bb5612f4", "arm": "x-route-priced-l015", "kind": "train", "state": "SUBMITTED", "attempt": "merlin-a01"}
-  - {"id": "a6621173c8b854ce", "arm": "x-route-priced-l024", "kind": "train", "state": "SUBMITTED", "attempt": "merlin-a01"}
-  - {"id": "e37996106f02e85e", "arm": "x-route-priced-l015-held", "kind": "train", "state": "SUBMITTED", "attempt": "merlin-a01"}
+  - {"id": "14faa60721252a4f", "arm": "x-route-priced-l009", "kind": "eval-final", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "dd9f1c3b698e7dce", "arm": "x-route-priced-l015", "kind": "eval-final", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "5fa9f054d177b033", "arm": "x-route-priced-l015-held", "kind": "eval-final", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "84170d9aad05ebc1", "arm": "x-route-priced-l024", "kind": "eval-final", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "4a5fa35bf4fa9b7c", "arm": "x-route-priced-l009", "kind": "eval-milestones", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "c5061acdd163ed67", "arm": "x-route-priced-l015", "kind": "eval-milestones", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "9085650b3dc37be3", "arm": "x-route-priced-l015-held", "kind": "eval-milestones", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "5c70262f05f5c4a5", "arm": "x-route-priced-l024", "kind": "eval-milestones", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "ecb767b1b3d048f7", "arm": "x-route-priced-l009", "kind": "checkpoint-return", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "a381545f126a442d", "arm": "x-route-priced-l015", "kind": "checkpoint-return", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "253681d083ac5ccf", "arm": "x-route-priced-l015-held", "kind": "checkpoint-return", "state": "SUBMITTED", "attempt": "merlin-a02"}
+  - {"id": "8280a93f25014ecd", "arm": "x-route-priced-l024", "kind": "checkpoint-return", "state": "SUBMITTED", "attempt": "merlin-a02"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,11 +42,11 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: Can the priced router, which kept quality but still used 72% of the image rows, get down to half of them by charging more for compute, without losing caption quality?
-  answer: "Not yet: all four prescribed smoke and COCO20 gates passed; four formal runs are submitted, with no final result yet."
-  meaning: "Every stronger-price arm reproduces the original P step-1 anchor before the unchanged full training protocol."
+  answer: "No held-out result yet; all four formal runs completed 22,667 steps and passed the training guards."
+  meaning: "Technical training completion is verified. Inference keep, quality, paired intervals and the fixed decision rule still require the prescribed evaluation."
   needs_decision:
-  progress: "All four four-step smokes and COCO20 evaluations passed. Four independent formal runs submitted in parallel at the approved head, seed 42, 4 H100 each, default throughput, 22,667 steps."
-  eta: "The spec estimates about 6.3 hours of training per arm, after queue and preparation time; held-out evaluation, probes and checkpoint returns follow."
+  progress: "Four final tier-A plus router-probe jobs, four milestone-evaluation jobs, and four CPU checkpoint-return jobs submitted once. Three judge passes per arm and paired comparisons follow validated evaluation."
+  eta: "Evaluation and return jobs are submitted; no completion-time claim before worker progress is available."
   setup:
     Arms: SMA-61's priced router at three, five and eight times its compute price, plus one arm at five times that raises the costly layers' prices only twice; compared with SMA-58's separate-tower model and SMA-61's anneal-only and priced routers, all on the same cluster
     Model: Qwen3-0.6B, fully trainable, ImageNet-distilled ARM-E Stage-1 prior as the tower
@@ -371,3 +379,6 @@ The [all-four release gate](setup/merlin-a01/evidence/all-four-smokes-gate.json)
 [Formal submission receipts](setup/merlin-a01/evidence/formal-submissions.json) and [fresh config deployment](setup/merlin-a01/evidence/formal-config-deployment.json). The training budget remains 22,667 steps, four H100 per arm, GA2 x 8,000 tokens/rank, LR 2e-5, fp32 master weights and bf16 autocast, with `TQDM_DISABLE=1` and the approved full-precision hook/reader. Worker timeout covers bounded preparation plus up to 12 hours of training. Runtime/models/evaluation inputs are cached locally; no GPU job copies the verified shared corpus.
 
 SMA-61's unchanged non-finite, post-step-680 gradient and post-step-2,267 keep-collapse guards remain active, with public snapshots at steps 3,500 and 5,000. A stopped arm is reported and held for firstmate while the others continue. The three stopped SMA-61 arms remain stopped. Final and milestone Tier A, each arm's router probe, the paired comparisons using the retained per-image static ceiling, 12 CAPEval judge passes and 20 optimizer-free checkpoint returns remain outstanding. Scientific acceptance awaits the completed results and captain confirmation.
+
+- 2026-11-08: verified all four formal training completions at the unchanged approved code `419d042f66a2e0538ebfd07ad592edc47855dee6`. Each has 22,667 metric rows, exit 0, step-3,500/5,000 guard passes, and the five required checkpoints (1k/2.5k/5k/10k/final). Original training ids: P3 `35abe040bba4c1a3`, P5 `4d1bb085bb5612f4`, P8 `a6621173c8b854ce`, P5h `e37996106f02e85e`; all completed on 2026-11-07 and were removed from native polling. [Full public receipts](setup/evidence/closeout-started-20261108/formal-outcomes/summary.json). Training keep is not inference keep or scientific acceptance.
+- 2026-11-08: submitted eight independent one-H100 closeout jobs (one final tier-A plus own 200-image router probe and one four-checkpoint milestone job per arm), plus four CPU-only jobs returning all 20 required checkpoints without optimizer state. Native ids are in `jobs:`; [evaluation receipts](setup/evidence/closeout-started-20261108/posttrain-submissions.json), [return receipts](setup/evidence/closeout-started-20261108/return-a02-submissions.json). Both finite packages validate source/manifest identities, completed training and full checkpoint SHA; they retain bounded worker-local staging and strict reuse. Their 22 evaluation and seven return CPU fixture checks passed. No training or retained X-dist static probe is rerun. Three CAPEval passes per final arm and the paired comparisons remain pending; original outputs are preserved.

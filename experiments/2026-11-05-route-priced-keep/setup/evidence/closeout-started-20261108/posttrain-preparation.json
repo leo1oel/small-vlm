@@ -1,0 +1,267 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T05:52:00.053126+00:00",
+  "head": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a02-posttrain",
+  "jobs_submitted": 0,
+  "configs": 8,
+  "source_files": [
+    {
+      "name": "README.md",
+      "bytes": 1014,
+      "sha256": "d20060a37dc36bb746393dc721e51bc66437c2347b11b0af0e334928017b627e"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "name": "contract_eval.py",
+      "bytes": 3582,
+      "sha256": "64ac4b00502767b41d9880a940aeb7604249e7979cc04b20c55b8c27662be6d8"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    {
+      "name": "scores-inputs.json",
+      "bytes": 5281669,
+      "sha256": "d86ece04641b63532ced38adbac30f7ee4313d9c715e11a26d650df2afb83fef"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2243,
+      "sha256": "2c035fc4a0acf4168f8e4893533b9517239859c2e92a8c0fe92ffa299f4fa8d5"
+    },
+    {
+      "name": "validate_eval.py",
+      "bytes": 4321,
+      "sha256": "d59fc8de7e02d8895164ffb635214c42d9f0afd489c07f84bc35aab5ab80c90c"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 118,
+      "sha256": "8abef0dc7b5388483f7461c4ff1f745c7634ccc7861d0f6cd965a76271f29388"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 8429,
+      "sha256": "f95004d55bca80ccb2c73f01d61dafe41ce25fdf6ac2d16bdb6fa396b2fb41d7"
+    }
+  ],
+  "files": [
+    {
+      "name": "inputs/x-route-priced-l009-1000.json",
+      "bytes": 2093,
+      "sha256": "bef3124262541fd9f8da79f881b5495ca528fcce41fe687713cfbbf3f38f64a2"
+    },
+    {
+      "name": "inputs/x-route-priced-l009-2500.json",
+      "bytes": 2093,
+      "sha256": "fa406351ef0120c490d2e18d833f01a31bbfb7f9e236d2ea7b15cc6455f3216a"
+    },
+    {
+      "name": "inputs/x-route-priced-l009-5000.json",
+      "bytes": 2093,
+      "sha256": "94d745440a82383d59f720eea88893ea724661f855510150c927f6009d085957"
+    },
+    {
+      "name": "inputs/x-route-priced-l009-10000.json",
+      "bytes": 2096,
+      "sha256": "155718370d98a0e8e4fd0b6ef4a5aac891291ded603e7bd89856b5993ecbcebd"
+    },
+    {
+      "name": "inputs/x-route-priced-l009-22667.json",
+      "bytes": 2096,
+      "sha256": "d46b4f2984eac0f9dcf59d09d5c67fbd08cae087dcc6b123257e57ccd0a7c019"
+    },
+    {
+      "name": "configs/eval-x-route-priced-l009-final-a02.json",
+      "bytes": 7508,
+      "sha256": "446f5c245233677b9cb48c2875836709af6c8c685aa8cced140dfa020efce258"
+    },
+    {
+      "name": "manifests/eval-x-route-priced-l009-final-a02.yaml",
+      "bytes": 2149,
+      "sha256": "fd26e86cef4f3221478644d60fe484c125f7008b99f2319d0fdc6bf2087a7257"
+    },
+    {
+      "name": "configs/eval-x-route-priced-l009-milestones-a02.json",
+      "bytes": 8360,
+      "sha256": "14faa90d85eb314ac7a4290def07fe925c628f40b57423bca32147c71d8bae97"
+    },
+    {
+      "name": "manifests/eval-x-route-priced-l009-milestones-a02.yaml",
+      "bytes": 2164,
+      "sha256": "5315390c0d78b08bf68cfdc8509a77e7080763d76cbbd1d70ed617da592e7b56"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-1000.json",
+      "bytes": 2093,
+      "sha256": "53edeb1888c4928d110e07482bad8abf1575e25eb35390dced2d962963ecf27f"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-2500.json",
+      "bytes": 2093,
+      "sha256": "cc1470b43aec4f80adc0a85b011983a3434b3a696bae6534b5c6af6ed8d94e2b"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-5000.json",
+      "bytes": 2093,
+      "sha256": "0ec6830c06abe82ff07e78e6dd8a38021f519fd1e043fb3da4ec983e33a725b8"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-10000.json",
+      "bytes": 2096,
+      "sha256": "66fcafd0eb8c131322f1c4d6659a8bbb3a44dcc850e026c894bcfeee8068209d"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-22667.json",
+      "bytes": 2096,
+      "sha256": "3fbacf6090019fc6799461b6fce642a70a13d529054bff241576a30c0f106fd4"
+    },
+    {
+      "name": "configs/eval-x-route-priced-l015-final-a02.json",
+      "bytes": 7508,
+      "sha256": "016ff5db607a45f5deb123a513f96538a836f89b1388e71ed859eca6e1098c29"
+    },
+    {
+      "name": "manifests/eval-x-route-priced-l015-final-a02.yaml",
+      "bytes": 2149,
+      "sha256": "fb3b91f6e61abe655077b4e0dcdd3b8914f07e3948db09a789de3395375304a5"
+    },
+    {
+      "name": "configs/eval-x-route-priced-l015-milestones-a02.json",
+      "bytes": 8360,
+      "sha256": "75189956a0ca9ce0c7fab3527ef38deae40542ba1677f4a5a83f3cef8342bf83"
+    },
+    {
+      "name": "manifests/eval-x-route-priced-l015-milestones-a02.yaml",
+      "bytes": 2164,
+      "sha256": "1f2e9845fc4c75bb4c25830e64e1111816da0ab3ad4f0f2af54fc19a8d104399"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-held-1000.json",
+      "bytes": 2098,
+      "sha256": "48042ee48924313c8d7f25be483f0da42135525b875655af06f9e8ae07ad8035"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-held-2500.json",
+      "bytes": 2098,
+      "sha256": "a7c99286bef235d88c910d8d52e8ca5147175a00e59e75d31960c575a56ee896"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-held-5000.json",
+      "bytes": 2098,
+      "sha256": "cb8d7848740cd63795120d4eceadfe9c8e5d65b3068f745b3bd20923bee71fef"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-held-10000.json",
+      "bytes": 2101,
+      "sha256": "1b38bf8ea7fbd07f58fd8c54b423213b10bf65cbea2a1d6b952e9769eac35247"
+    },
+    {
+      "name": "inputs/x-route-priced-l015-held-22667.json",
+      "bytes": 2101,
+      "sha256": "36530fb6b555670f3a0de1134d8975a4b50c1128d29d049d697924a9de354cde"
+    },
+    {
+      "name": "configs/eval-x-route-priced-l015-held-final-a02.json",
+      "bytes": 7598,
+      "sha256": "f6e9421f29fa68ade13d2da150a0c4d63e9491b72c4855b267a0f721ab2b6dff"
+    },
+    {
+      "name": "manifests/eval-x-route-priced-l015-held-final-a02.yaml",
+      "bytes": 2164,
+      "sha256": "07c425c05d785eeb2aab5c7c426a7d1835796160e5cc06e4ae31689c809fa2be"
+    },
+    {
+      "name": "configs/eval-x-route-priced-l015-held-milestones-a02.json",
+      "bytes": 8475,
+      "sha256": "678da74631028ddcfc4f7ed15d0ae6251bfc60d928c5c63ea28e6d2efc876564"
+    },
+    {
+      "name": "manifests/eval-x-route-priced-l015-held-milestones-a02.yaml",
+      "bytes": 2179,
+      "sha256": "b677153eab7ff4d0ab5f62b2b51bee7e2d56d84675ce921386f557f4dc451796"
+    },
+    {
+      "name": "inputs/x-route-priced-l024-1000.json",
+      "bytes": 2093,
+      "sha256": "dcaaffccfb36d8e45bb5d37dc9adc3766757e7df0e8a7177263dde6639e8e29b"
+    },
+    {
+      "name": "inputs/x-route-priced-l024-2500.json",
+      "bytes": 2093,
+      "sha256": "3538e5c1d79601b79396c37822f0538aefee3f523733d6050ec1a773d2cc905e"
+    },
+    {
+      "name": "inputs/x-route-priced-l024-5000.json",
+      "bytes": 2093,
+      "sha256": "7fc41e4aafca8db87c847cd19d2f9c6f8c7c1077a66d10196a606dcd3627f9d7"
+    },
+    {
+      "name": "inputs/x-route-priced-l024-10000.json",
+      "bytes": 2096,
+      "sha256": "fb58767c52b8345d85492117258162fe099cdf93fc3632a4cb7c59f15e9f3b32"
+    },
+    {
+      "name": "inputs/x-route-priced-l024-22667.json",
+      "bytes": 2096,
+      "sha256": "7f47b247809d6592df7c6d36d78d3f87b1d821c7a3b644886531cd75e7ccdfb9"
+    },
+    {
+      "name": "configs/eval-x-route-priced-l024-final-a02.json",
+      "bytes": 7508,
+      "sha256": "0f7b8d88c9eb3d0a8939876ce24ff375ad8d44ecbf97c7518f43f6dd0bb4be0a"
+    },
+    {
+      "name": "manifests/eval-x-route-priced-l024-final-a02.yaml",
+      "bytes": 2149,
+      "sha256": "80f7a8d92df49274bc4377fc8c249a6135a851c0c18273bae3a69e6fd0370007"
+    },
+    {
+      "name": "configs/eval-x-route-priced-l024-milestones-a02.json",
+      "bytes": 8360,
+      "sha256": "0144490b451fcb6abbfb1667e5c520493af8e80c3a73618ada92d38791e50153"
+    },
+    {
+      "name": "manifests/eval-x-route-priced-l024-milestones-a02.yaml",
+      "bytes": 2164,
+      "sha256": "02bfd20c5152dcb438919014925057d1c09bdb17afe26e514d3f6543b987247e"
+    },
+    {
+      "name": "deployment.json",
+      "bytes": 2400,
+      "sha256": "5ede3004830f9435c131a7293fc5570c058c4190d3116a35326e6192c37979e4"
+    }
+  ]
+}

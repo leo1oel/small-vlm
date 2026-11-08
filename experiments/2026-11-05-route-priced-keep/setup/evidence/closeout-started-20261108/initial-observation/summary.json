@@ -1,0 +1,194 @@
+[
+  {
+    "at": "2026-11-08T06:04:09.181458+00:00",
+    "arm": "x-route-priced-l009",
+    "kind": "posttrain-eval",
+    "job_id": "14faa60721252a4f",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347683"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:11.923452+00:00",
+    "arm": "x-route-priced-l015",
+    "kind": "posttrain-eval",
+    "job_id": "dd9f1c3b698e7dce",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347685"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:14.323060+00:00",
+    "arm": "x-route-priced-l015-held",
+    "kind": "posttrain-eval",
+    "job_id": "5fa9f054d177b033",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347689"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:16.942445+00:00",
+    "arm": "x-route-priced-l024",
+    "kind": "posttrain-eval",
+    "job_id": "84170d9aad05ebc1",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347693"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:19.325798+00:00",
+    "arm": "x-route-priced-l009",
+    "kind": "posttrain-eval",
+    "job_id": "4a5fa35bf4fa9b7c",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347694"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:21.922147+00:00",
+    "arm": "x-route-priced-l015",
+    "kind": "posttrain-eval",
+    "job_id": "c5061acdd163ed67",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347698"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:24.732263+00:00",
+    "arm": "x-route-priced-l015-held",
+    "kind": "posttrain-eval",
+    "job_id": "9085650b3dc37be3",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347699"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:27.223480+00:00",
+    "arm": "x-route-priced-l024",
+    "kind": "posttrain-eval",
+    "job_id": "5c70262f05f5c4a5",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347701"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:29.682961+00:00",
+    "arm": "x-route-priced-l009",
+    "kind": "checkpoint-return",
+    "job_id": "ecb767b1b3d048f7",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347915"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:32.278119+00:00",
+    "arm": "x-route-priced-l015",
+    "kind": "checkpoint-return",
+    "job_id": "a381545f126a442d",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347917"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:34.871268+00:00",
+    "arm": "x-route-priced-l015-held",
+    "kind": "checkpoint-return",
+    "job_id": "253681d083ac5ccf",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347920"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-08T06:04:37.553745+00:00",
+    "arm": "x-route-priced-l024",
+    "kind": "checkpoint-return",
+    "job_id": "8280a93f25014ecd",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304347923"
+    },
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "files": {}
+  }
+]

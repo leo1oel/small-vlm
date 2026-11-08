@@ -1,0 +1,12 @@
+{"at": "2026-11-06T20:20:32.552472+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-06T20:24:08.286749+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T20:24:08.449338+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-06T20:30:54.812026+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T20:30:54.883974+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-06T20:30:56.803780+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T20:30:57.002694+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-06T20:31:05.041040+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T20:34:58.555907+00:00", "phase": "public-protocol-fixture", "event": "start"}
+{"at": "2026-11-06T20:35:00.031890+00:00", "phase": "public-protocol-fixture", "event": "exit", "exit_code": 0}
+{"at": "2026-11-06T20:35:00.229639+00:00", "phase": "train-x-route-priced-l024", "event": "start"}
+{"at": "2026-11-07T03:14:59.809009+00:00", "phase": "train-x-route-priced-l024", "event": "exit", "exit_code": 0}

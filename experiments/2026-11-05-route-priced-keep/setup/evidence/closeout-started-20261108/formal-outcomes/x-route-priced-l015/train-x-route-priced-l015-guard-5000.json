@@ -1,0 +1,13 @@
+{
+  "above10_last500": 0,
+  "finite": true,
+  "max_grad_after680": 17.178913116455078,
+  "mean_keep_last50": 0.19449372500181197,
+  "rules": {
+    "above10_per500_max": 30,
+    "grad_max_after680": 1000,
+    "mean_keep50_min_after2267": 0.03
+  },
+  "status": "passed",
+  "step": 5000
+}
