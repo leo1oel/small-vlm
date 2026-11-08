@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "experiment": "2026-11-05-route-priced-keep",
+  "scientific_commit": "419d042f66a2e0538ebfd07ad592edc47855dee6",
+  "source_commit": "0b54ea917a607a470b859095276b23f7ea5a399b",
+  "scope": {
+    "checkpoint_returns": "all20 checkpoints previously returned; manifests and receipts included, weight payloads not reuploaded",
+    "final_tier_a": "all four audited, all12CAPEval passes and raw per-item records",
+    "milestones": "all16 prescribed milestone evaluations complete",
+    "paired_statistics": "nine full-precision quality contrasts and paired delta-minus-S(k)",
+    "scientific_result": "all four fail primary conjunction; captain decision pending",
+    "technical_closeout_complete": true,
+    "training": "four completed prescribed arms; seed42; complete22667-step public metric streams"
+  },
+  "technical_closeout_complete": true,
+  "scientific_primary_gates_passed": false,
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05/experiment-records.tar.gz",
+      "bytes": 38963440,
+      "sha256": "a13d2a336a4fba8a58fe8bfcb83fb82e6c28d16647f3e562e6531bf2bd2da7f9",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05/experiment-records.tar.gz",
+      "full_remote_sha_readback": true
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05/MANIFEST.json",
+      "bytes": 271736,
+      "sha256": "d12985f05a00ae9829b38cfa01493095689d4fc29e3652a4d00bbb555356a47f",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05/MANIFEST.json",
+      "full_remote_sha_readback": true
+    }
+  ],
+  "archive_reopen": {
+    "files": 863,
+    "bytes": 46845444,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "at": "2026-11-08T10:49:03.577707+00:00"
+}

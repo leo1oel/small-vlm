@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "a13d2a336a4fba8a58fe8bfcb83fb82e6c28d16647f3e562e6531bf2bd2da7f9",
+  "azure_prefix": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05",
+  "code_sources": {
+    "devtools/api_errors.py": "1db7b7f5c66b32a04939e39854f73c13970f8a345e398fc234420b3e92d54c56",
+    "devtools/checkpoint_return.py": "8357c5433585cc4379c6b01325f86acf674be94b0ef3d15a612a9d5150ab0b0c",
+    "devtools/fetch_azure_assets.py": "4c4bb9ce2a1d2fedb2df804d7d3695db0ff252a3ef3256493f6bd90acefa220d",
+    "devtools/op_secrets.py": "8a008337070a5e02d10ca2ae98ac2c5f5a7aad1ee520f430e20f265b0a9a9b4a",
+    "devtools/runner-secrets.env": "8e3347ba6c5530c5a91b059f8ada126b7883434b5ac8f66b10342b5bb6e0b56f",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "manifest_sha256": "d12985f05a00ae9829b38cfa01493095689d4fc29e3652a4d00bbb555356a47f",
+  "op_binary": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/op-2.41.0",
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr95-approved-a01",
+  "source_commit": "0b54ea917a607a470b859095276b23f7ea5a399b",
+  "token_file": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/private/runners-token",
+  "uploader_sha256": "b1d44cfcbf97aebbf44f3a33fa48986b73ec7fa5e5c11dadd7fc581841226ee7"
+}

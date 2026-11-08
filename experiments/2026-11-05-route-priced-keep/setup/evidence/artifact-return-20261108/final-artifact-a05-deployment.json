@@ -1,0 +1,31 @@
+{
+  "status": "deployed",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-05-route-priced-keep/a05-artifact-return",
+  "files": [
+    {
+      "name": "archive_return.py",
+      "bytes": 6675,
+      "sha256": "b1d44cfcbf97aebbf44f3a33fa48986b73ec7fa5e5c11dadd7fc581841226ee7"
+    },
+    {
+      "name": "MANIFEST.json",
+      "bytes": 271736,
+      "sha256": "d12985f05a00ae9829b38cfa01493095689d4fc29e3652a4d00bbb555356a47f"
+    },
+    {
+      "name": "experiment-records.tar.gz",
+      "bytes": 38963440,
+      "sha256": "a13d2a336a4fba8a58fe8bfcb83fb82e6c28d16647f3e562e6531bf2bd2da7f9"
+    },
+    {
+      "name": "config.json",
+      "bytes": 1331,
+      "sha256": "93a8bb86a0fc0ccd1f0295e7e48d756c55878fb0a9b22b5a66c692981571af4a"
+    },
+    {
+      "name": "requirements.txt",
+      "bytes": 239,
+      "sha256": "6e6356134e93637afdc9fcd430cea2e4fcaf6a06e52624aa51682d3483f26f18"
+    }
+  ]
+}

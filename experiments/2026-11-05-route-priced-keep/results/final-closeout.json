@@ -1072,6 +1072,33 @@
       }
     }
   },
-  "artifact_snapshot_return": "pending separate Azure archive receipt",
+  "artifact_snapshot_return": {
+    "status": "passed",
+    "record": "setup/evidence/artifact-return-20261108/return-validation.json",
+    "source_commit": "0b54ea917a607a470b859095276b23f7ea5a399b",
+    "objects": [
+      {
+        "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05/experiment-records.tar.gz",
+        "bytes": 38963440,
+        "sha256": "a13d2a336a4fba8a58fe8bfcb83fb82e6c28d16647f3e562e6531bf2bd2da7f9",
+        "reused": false,
+        "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05/experiment-records.tar.gz",
+        "full_remote_sha_readback": true
+      },
+      {
+        "blob": "yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05/MANIFEST.json",
+        "bytes": 271736,
+        "sha256": "d12985f05a00ae9829b38cfa01493095689d4fc29e3652a4d00bbb555356a47f",
+        "reused": false,
+        "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-05-route-priced-keep/artifact-returns/closeout-a05/MANIFEST.json",
+        "full_remote_sha_readback": true
+      }
+    ],
+    "archive_reopen": {
+      "files": 863,
+      "bytes": 46845444,
+      "per_member_sha256_verified": true
+    }
+  },
   "additional_hf_mirror": "newly authorized; separate private small-vlm targets, capacity preflight in progress"
 }

@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-08T10:52:03.651517+00:00",
+  "files": [
+    {
+      "name": "return-validation.json",
+      "bytes": 2264,
+      "sha256": "f283bd80b218585aeaeb7979cb68519feff02d2372feda78d120795787d16ec9"
+    },
+    {
+      "name": "started.json",
+      "bytes": 197,
+      "sha256": "ea05f203578ce9a9c55f7a6249734cafa2667ba92b608589d8385540e3797460"
+    },
+    {
+      "name": "execution-invoked.json",
+      "bytes": 42,
+      "sha256": "e7ca2ff6e735d6a6b575f8db09b64d24726299cca24a4178ae51684ddbce5cba"
+    },
+    {
+      "name": "upload-progress.jsonl",
+      "bytes": 896,
+      "sha256": "3e92be637679ca036c561fb7c9b8c16e3d2d5982081dbe2db835273594bb9611"
+    },
+    {
+      "name": "MANIFEST.json",
+      "bytes": 271736,
+      "sha256": "d12985f05a00ae9829b38cfa01493095689d4fc29e3652a4d00bbb555356a47f"
+    },
+    {
+      "name": "config.json",
+      "bytes": 1331,
+      "sha256": "93a8bb86a0fc0ccd1f0295e7e48d756c55878fb0a9b22b5a66c692981571af4a"
+    }
+  ],
+  "complete_sha_readback": true,
+  "tests": 13
+}

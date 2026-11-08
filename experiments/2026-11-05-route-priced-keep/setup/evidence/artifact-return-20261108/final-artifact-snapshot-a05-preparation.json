@@ -1,0 +1,31 @@
+{
+  "status": "prepared-not-deployed",
+  "source_commit": "0b54ea917a607a470b859095276b23f7ea5a399b",
+  "archive_bytes": 38963440,
+  "archive_sha256": "a13d2a336a4fba8a58fe8bfcb83fb82e6c28d16647f3e562e6531bf2bd2da7f9",
+  "manifest_bytes": 271736,
+  "manifest_sha256": "d12985f05a00ae9829b38cfa01493095689d4fc29e3652a4d00bbb555356a47f",
+  "archive_validation": {
+    "files": 863,
+    "bytes": 46845444,
+    "per_member_sha256_verified": true
+  },
+  "dependencies": {
+    "azure-storage-blob": "12.29.0",
+    "azure-core": "1.41.0",
+    "pyyaml": "6.0.2",
+    "cryptography": "46.0.0",
+    "cffi": "1.17.1",
+    "pycparser": "2.22",
+    "isodate": "0.7.2",
+    "requests": "2.32.5",
+    "typing-extensions": "4.15.0",
+    "certifi": "2025.8.3",
+    "charset-normalizer": "3.4.3",
+    "idna": "3.10",
+    "urllib3": "2.5.0"
+  },
+  "tests": 13,
+  "credentials_read": false,
+  "scheduler_calls": 0
+}
