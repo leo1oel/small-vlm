@@ -24,7 +24,6 @@ gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one 
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
   - {"id": "b5a44767e61f1d3e", "arm": "n-twopass-sep", "kind": "smoke-eval-recovery", "state": "RUNNING", "attempt": "merlin-a04"}
-  - {"id": "88f619aa0c153ef5", "arm": "n-twopass", "kind": "smoke-judge", "state": "SUBMITTED", "attempt": "merlin-a04"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -35,7 +34,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm evaluations, formal training and final paired conclusions remain pending."
   needs_decision: "Firstmate release of formal training after the original smoke scoring failures, once the prescribed remaining evaluation and judge gates pass. Diagnosis and evaluation-only recovery continue under owner authorization."
-  progress: "P passed the missing 20-item two-pass score/caption evaluation; its prescribed one-pass CPU smoke judge was submitted once. P+R evaluation has started. Both full smoke gates and firstmate release remain required; formal runs stay 0/2."
+  progress: "P's complete prescribed smoke is verified: retained four-step training and anchor, all two-pass scores/captions, and one CPU judge pass with zero failed images. P+R evaluation continues. Formal runs stay 0/2 pending P+R's remaining gates and firstmate release."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -515,3 +514,11 @@ All twelve public output files were collected with byte/SHA verification and the
 The prescribed CPU smoke judge was submitted once at 12:35:52 UTC: `88f619aa0c153ef5`, trial `304354657`, zero GPUs/four CPUs, `LIMIT=20`, `PASSES=1`. The new config binds the successful evaluation, original four-step training proof, original processor proof and all output SHAs. [Native submission](setup/evidence/p-smoke-evaluation-20261108/judge-submission.json). This judge is not a formal training run. P+R's original a04 evaluation has started; neither GPU evaluation is replayed. P's terminal GPU job is removed from native polling, with no allocation-release claim.
 
 Scientific commit `16c9545e2cf2d8aaddb06c108df1efe47bf97608`, arms, seed, settings and tolerances are unchanged. The earlier smoke-failure rule still requires firstmate's answer and both complete smoke/judge gates before formal training. No formal job was submitted.
+
+### 2026-11-08 12:49 UTC: P complete smoke verified
+
+P's CPU smoke judge `88f619aa0c153ef5` completed at 12:41:10 UTC with exit 0: one pass over 20 images and 983 checklist items, with zero failed images. Independent aggregation from the saved verdicts reproduces the finite smoke C/P scores. These four-step checkpoint outputs test the harness; they are not trained-model quality results.
+
+The [complete arm audit](setup/evidence/p-full-smoke-20261108/audit.json) binds the retained four-step training (`08a93c2483279571`), a04 scores/captions (`45479766c99c2644`), and this judge. All four losses/gradients are finite, peak allocated memory is 39.4521 GiB, the teacher parameter and FlexAttention checks pass, and the step-1 loss/CE anchors pass at the original relative tolerance of 1e-4 (loss relative error 3.78916e-5; two-pass CE error 0). It independently rechecks all evaluation counts, paths, decoding, and caption/content-token NLL aggregation. [Full public evidence and byte/SHA collection](setup/evidence/p-full-smoke-20261108/collection.json).
+
+The original failed scoring receipts remain preserved; training was not replayed. P's completed GPU evaluation and CPU judge are removed from native polling. P+R's already-submitted a04 evaluation continues. Formal runs remain **0/2** until the other complete smoke gate and firstmate's answer under the original failure rule; this audit does not release training or change the approved scientific commit.
