@@ -20,7 +20,9 @@ path (vlm.inference.eval.set_self_distill_eval_path): the image conditions read 
 single pass's final image rows with a second pass, and text_only runs the second pass
 alone. text_blocked and the gates are dropped there: the image_encoder mask keeps the
 first pass's image rows off the text, and the second pass has no text-image gate, so
-they would equal the image condition by construction.
+they would equal the image condition by construction. --two-pass-split NAME scores one
+of C1's second-pass conditions instead (devtools/two_pass_split.py); text_only is the
+second pass alone and is the same under every condition.
 
 Writes one JSON line per sample with per-condition NLL sums and the shared
 target-token count. --workers runs that many scorer processes on the GPU
@@ -39,6 +41,8 @@ import torch
 import torch.nn.functional as F
 from eval_workers import ItemPool, default_workers
 from PIL import Image
+from two_pass_split import add_arguments as add_split_arguments
+from two_pass_split import install_from_args as install_split
 
 from vlm.data.dataset import preprocess
 from vlm.inference.eval import (
@@ -74,6 +78,7 @@ def parse_args() -> argparse.Namespace:
         default="single",
         help="score a self-distilled model's single pass (inference) or two-pass path",
     )
+    add_split_arguments(parser)
     parser.add_argument(
         "--workers",
         type=int,
@@ -131,11 +136,13 @@ def setup_scorer(
     gates: list[float],
     base: float | None,
     self_distill_path: str = "single",
+    split: tuple[str, int, Path | None] | None = None,
 ) -> dict[str, Any]:
     """One process's model and the conditions and gates it can score."""
     model, processor, _ = load_model(str(checkpoint), bf16=bf16)
     model.eval()
     set_self_distill_eval_path(model, self_distill_path)
+    probe = None if split is None else install_split(model, *split)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
     if mode != "plain":
         raise ValueError(f"expected plain caption checkpoints, got {mode}")
@@ -165,6 +172,7 @@ def setup_scorer(
         "saved_gate": saved_gate,
         "base_gate": saved_gate if base is None else base,
         "self_distill_path": self_distill_path,
+        "two_pass_split": None if probe is None else probe.describe(),
     }
 
 
@@ -178,6 +186,7 @@ def scorer_plan(state: dict[str, Any], _item: None) -> dict[str, Any]:
         "saved_gate",
         "base_gate",
         "self_distill_path",
+        "two_pass_split",
     )
     return {key: state[key] for key in keys}
 
@@ -289,7 +298,18 @@ def main() -> None:
                 "index": index,
             }
         )
-    setup = (args.checkpoint, args.bf16, conditions, gates, args.base_gate, args.self_distill_path)
+    split = None
+    if args.two_pass_split is not None:
+        split = (args.two_pass_split, args.two_pass_split_boundary, args.two_pass_split_maps)
+    setup = (
+        args.checkpoint,
+        args.bf16,
+        conditions,
+        gates,
+        args.base_gate,
+        args.self_distill_path,
+        split,
+    )
     with ItemPool(setup_scorer, setup, args.workers) as pool:
         ((_, plan),) = pool.map(scorer_plan, [None])
         if plan["dropped"]:
@@ -308,6 +328,10 @@ def main() -> None:
         }
         if args.self_distill_path != "single":
             header["self_distill_path"] = args.self_distill_path
+        if plan["two_pass_split"] is not None:
+            header["two_pass_split"] = plan["two_pass_split"]
+            if args.two_pass_split_maps is not None:
+                header["two_pass_split"]["maps"] = str(args.two_pass_split_maps.resolve())
         args.output.with_suffix(".header.json").write_text(json.dumps(header, indent=2) + "\n")
         start = time.time()
         with args.output.open("a") as sink:
