@@ -76,7 +76,7 @@ Item 4 is the only one with a code change, the `--period-free` option of `devtoo
 
 `likelihood_suite.py --period-free` (commit `51545a2a`) also scores POPE and SugarCrepe without the sentence end.
 Every score of a text that ends in a period drops its last scored token, which carries the period.
-This is on its own in most texts and merged as `..`, `.` or `".` in 28 of the 13,594 period-ending SugarCrepe texts, where the merged token is dropped whole.
+This is on its own in most texts and merged into one token with what precedes it (`..`, `".`, or a space and the period) in 28 of the 13,594 period-ending SugarCrepe texts, where the merged token is dropped whole.
 It mirrors PR #103's ImageNet-100 option.
 The scorer's `score()` already returned the last token's log-prob, and `score_text()` now returns it too.
 POPE rows gain `logp_image_no_period`, `llr_no_period` and `llr_text_no_period`, and SugarCrepe rows gain `logp_{positive,negative}_no_period` and `correct{,_debiased,_text_debiased}_no_period`; the summaries gain the matching `*_no_period` metrics.
