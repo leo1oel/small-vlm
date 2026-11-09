@@ -16,8 +16,10 @@ Metrics (token-weighted, ratio of sums over images):
 G on a metric is its N-dist minus X-dist value (for the dependences X-dist minus N-dist,
 so that a larger dependence closes more). "share" is the share of G a condition closes,
 (N-dist - condition) / G; a contrast X - Y is reported in nats and as share(Y) - share(X)
-(the share of G it loses). 95% intervals: 10,000 paired image bootstrap draws, seed
-20261002, the same draws for every condition and both references.
+(the share of G it loses). "kept" puts B0, B0.5 and B1 on A's scale: the share of A's
+late reading (cut-all - A) an insertion keeps, (cut-all - X) / (cut-all - A).
+95% intervals: 10,000 paired image bootstrap draws, seed 20261002, the same draws for
+every condition and both references.
 """
 
 from __future__ import annotations
@@ -26,6 +28,7 @@ import gzip
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -57,6 +60,9 @@ CONTRASTS = [
     ("cut-all", "a", "no reading at all, sink kept (cut-all - A)"),
     ("cut-all-sink-cut", "cut-all", "sink cut in every layer"),
 ]
+# A's late reading kept by each insertion: (cut-all - X) / (cut-all - A), 1 = all of what
+# text gains from reading the image in layers 15-28 with layers 1-14 intact, 0 = none.
+KEPT = ["b0", "b0.5", "b1"]
 DRAWS, SEED = 10000, 20261002
 LOWER_IS_BETTER = {"content": True, "caption": True, "recap": True}
 
@@ -67,7 +73,7 @@ def load_json(path: Path) -> dict:
         return json.load(handle)
 
 
-def coco_arrays(path: Path) -> dict[str, dict[str, np.ndarray]]:
+def coco_arrays(path: Path) -> dict[str, Any]:
     rows = {r["key"]: r for r in load_json(path)["rows"]}
     keys = sorted(rows)
     get = lambda f: np.asarray([rows[k][f] for k in keys], dtype=np.float64)  # noqa: E731
@@ -84,7 +90,7 @@ def coco_arrays(path: Path) -> dict[str, dict[str, np.ndarray]]:
     }
 
 
-def recap_arrays(path: Path) -> dict[str, dict[str, np.ndarray]]:
+def recap_arrays(path: Path) -> dict[str, Any]:
     rows = {}
     for line in path.read_text().splitlines():
         if line:
@@ -113,7 +119,7 @@ def interval(values: np.ndarray) -> list[float]:
 
 def summarize(tables: dict[str, dict], metrics: list[str], n_items: int) -> dict:
     draws = np.random.default_rng(SEED).integers(0, n_items, size=(DRAWS, n_items))
-    out: dict = {"metrics": {}, "contrasts": {}}
+    out: dict = {"metrics": {}, "contrasts": {}, "late_reading_kept": {}}
     for metric in metrics:
         point = {name: ratio(t[metric]) for name, t in tables.items()}
         boot = {name: ratio(t[metric], draws) for name, t in tables.items()}
@@ -138,6 +144,16 @@ def summarize(tables: dict[str, dict], metrics: list[str], n_items: int) -> dict
                 "delta_ci": interval(boot[x] - boot[y]),
                 "share_lost": share[y] - share[x],
                 "share_lost_ci": interval(share_boot[y] - share_boot[x]),
+            }
+        if "a" in point and "cut-all" in point:
+            span, span_boot = point["cut-all"] - point["a"], boot["cut-all"] - boot["a"]
+            out["late_reading_kept"][metric] = {
+                n: {
+                    "kept": (point["cut-all"] - point[n]) / span,
+                    "kept_ci": interval((boot["cut-all"] - boot[n]) / span_boot),
+                }
+                for n in KEPT
+                if n in point
             }
     return out
 
@@ -190,7 +206,9 @@ def main() -> None:
             print(f"\n{task} {metric}: G {m['G']:.4f} {m['G_ci']}")
             for name, value in m["value"].items():
                 lo, hi = m["share_of_G_ci"][name]
-                print(f"  {name:18s} {value:.4f}  share {m['share_of_G'][name]:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+                print(
+                    f"  {name:18s} {value:.4f}  share {m['share_of_G'][name]:+.3f} [{lo:+.3f}, {hi:+.3f}]"
+                )
         for name, c in analysis[task]["contrasts"].items():
             for metric, v in c.items():
                 if metric == "label":
@@ -201,6 +219,10 @@ def main() -> None:
                     f"  {name:24s} {metric:16s} {d:+.4f} [{lo:+.4f}, {hi:+.4f}]  "
                     f"share lost {s:+.3f} [{slo:+.3f}, {shi:+.3f}]"
                 )
+        for metric, kept in analysis[task]["late_reading_kept"].items():
+            for name, v in kept.items():
+                lo, hi = v["kept_ci"]
+                print(f"  kept {metric:16s} {name:5s} {v['kept']:+.3f} [{lo:+.3f}, {hi:+.3f}]")
 
 
 if __name__ == "__main__":
