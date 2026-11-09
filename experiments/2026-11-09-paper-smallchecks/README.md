@@ -76,7 +76,7 @@ Item 4 is the only one with a code change, the `--period-free` option of `devtoo
 
 `likelihood_suite.py --period-free` (commit `51545a2a`) also scores POPE and SugarCrepe without the sentence end.
 Every score of a text that ends in a period drops its last scored token, which carries the period.
-This is on its own in most texts and merged as `..`, ` .` or `".` in 28 of the 13,594 period-ending SugarCrepe texts, where the merged token is dropped whole.
+This is on its own in most texts and merged as `..`, `.` or `".` in 28 of the 13,594 period-ending SugarCrepe texts, where the merged token is dropped whole.
 It mirrors PR #103's ImageNet-100 option.
 The scorer's `score()` already returned the last token's log-prob, and `score_text()` now returns it too.
 POPE rows gain `logp_image_no_period`, `llr_no_period` and `llr_text_no_period`, and SugarCrepe rows gain `logp_{positive,negative}_no_period` and `correct{,_debiased,_text_debiased}_no_period`; the summaries gain the matching `*_no_period` metrics.
@@ -85,13 +85,13 @@ The option is off by default, and then rows and summaries are unchanged; `tests/
 
 ### Item 4: arms
 
-| Arm                             | Checkpoint (`checkpoint-22667/model.safetensors`, sha256)                                                       | Path     | Committed rows the anchor compares against                                          |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| `n-dist-s42` (N-dist)           | SMA-58 `n-dist`, `c0367b7a0ba3b1aa3da02e2ad860a3f4db29045b28a26cc3af011ed368c84d5c`                             | single   | `experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42`                      |
-| `n-selfdistill-s42-twopass` (S) | SMA-58 `n-selfdistill`, `8725ac7878e1ab8d1d64303d9c0ae2469bff0d56c816962e347764d45b25a640`                      | two_pass | `experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42-twopass`       |
-| `n-selfdistill-own-s42-twopass` (S-own) | SMA-59 `n-selfdistill-own`, `b07b2d169638e7ed4c5c2b6d49471c4d9594bdb096dab9bc729a4e7ed687b688`         | two_pass | `experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass`   |
-| `n-reader-sep-s42` (R-SEP)      | SMA-60 `n-reader-sep`, `9d9644eb136475cf9e328bb52fc75831b40abb073e26dc97d8fc9898cce7e958`                       | single   | `experiments/2026-11-03-reader-variants/results/n-reader-sep-s42` (merlin, H100)    |
-| `x-dist-s42` (X-dist)           | SMA-58 `x-dist` through SMA-64's `xdist-tillicum` copy, `bfae4cf9de5574ffa69bdbaaf266e31d7c0fe5e911db009e37cf0318851f3f48` | single   | `experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42`                      |
+| Arm                                     | Checkpoint (`checkpoint-22667/model.safetensors`, sha256)                                                                  | Path     | Committed rows the anchor compares against                                        |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------- |
+| `n-dist-s42` (N-dist)                   | SMA-58 `n-dist`, `c0367b7a0ba3b1aa3da02e2ad860a3f4db29045b28a26cc3af011ed368c84d5c`                                        | single   | `experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42`                    |
+| `n-selfdistill-s42-twopass` (S)         | SMA-58 `n-selfdistill`, `8725ac7878e1ab8d1d64303d9c0ae2469bff0d56c816962e347764d45b25a640`                                 | two_pass | `experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42-twopass`     |
+| `n-selfdistill-own-s42-twopass` (S-own) | SMA-59 `n-selfdistill-own`, `b07b2d169638e7ed4c5c2b6d49471c4d9594bdb096dab9bc729a4e7ed687b688`                             | two_pass | `experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass` |
+| `n-reader-sep-s42` (R-SEP)              | SMA-60 `n-reader-sep`, `9d9644eb136475cf9e328bb52fc75831b40abb073e26dc97d8fc9898cce7e958`                                  | single   | `experiments/2026-11-03-reader-variants/results/n-reader-sep-s42` (merlin, H100)  |
+| `x-dist-s42` (X-dist)                   | SMA-58 `x-dist` through SMA-64's `xdist-tillicum` copy, `bfae4cf9de5574ffa69bdbaaf266e31d7c0fe5e911db009e37cf0318851f3f48` | single   | `experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42`                    |
 
 Each job checked the sha256 before scoring and recorded it in `results/<arm>/checkpoint.txt`.
 P and P+SEP are out of scope until the SMA-65 and SMA-66 checkpoints return.
@@ -138,28 +138,28 @@ All numbers below are from `results/period-free/readout.md` (`readout.json` hold
 
 **Scores** (pooled over subsets or splits; with the period, then without it):
 
-| Arm             | SugarCrepe        | POPE gray-referenced | POPE image only   | POPE text-referenced |
-| --------------- | ----------------- | -------------------- | ----------------- | -------------------- |
-| N-dist          | 0.7568 -> 0.7211  | 0.6804 -> 0.7032     | 0.6644 -> 0.7030  | 0.7389 -> 0.7418     |
-| S, two-pass     | 0.7910 -> 0.7472  | 0.7148 -> 0.7497     | 0.6674 -> 0.7196  | 0.7601 -> 0.7670     |
-| S-own, two-pass | 0.7898 -> 0.7473  | 0.6846 -> 0.7307     | 0.6703 -> 0.7220  | 0.7604 -> 0.7681     |
-| R-SEP           | 0.7786 -> 0.7363  | 0.6952 -> 0.7237     | 0.6773 -> 0.7140  | 0.7533 -> 0.7609     |
-| X-dist          | 0.7924 -> 0.7524  | 0.6737 -> 0.7322     | 0.6650 -> 0.7217  | 0.7341 -> 0.7613     |
+| Arm             | SugarCrepe       | POPE gray-referenced | POPE image only  | POPE text-referenced |
+| --------------- | ---------------- | -------------------- | ---------------- | -------------------- |
+| N-dist          | 0.7568 -> 0.7211 | 0.6804 -> 0.7032     | 0.6644 -> 0.7030 | 0.7389 -> 0.7418     |
+| S, two-pass     | 0.7910 -> 0.7472 | 0.7148 -> 0.7497     | 0.6674 -> 0.7196 | 0.7601 -> 0.7670     |
+| S-own, two-pass | 0.7898 -> 0.7473 | 0.6846 -> 0.7307     | 0.6703 -> 0.7220 | 0.7604 -> 0.7681     |
+| R-SEP           | 0.7786 -> 0.7363 | 0.6952 -> 0.7237     | 0.6773 -> 0.7140 | 0.7533 -> 0.7609     |
+| X-dist          | 0.7924 -> 0.7524 | 0.6737 -> 0.7322     | 0.6650 -> 0.7217 | 0.7341 -> 0.7613     |
 
 SugarCrepe's mean over its seven subsets moves the same way: N-dist 0.7514 -> 0.7200, S 0.7895 -> 0.7491, S-own 0.7890 -> 0.7483, R-SEP 0.7681 -> 0.7291, X-dist 0.7883 -> 0.7526 (`readout.json`, `mean_of_subsets{,_no_period}`).
 
 **Minus X-dist** (paired 95% CI, verdict at margin 0.01; with the period, then without it):
 
-| Arm             | SugarCrepe                                   | POPE gray-referenced                         | POPE image only                                  | POPE text-referenced                         |
-| --------------- | -------------------------------------------- | -------------------------------------------- | ------------------------------------------------ | -------------------------------------------- |
-| N-dist          | -0.0357 [-0.0435, -0.0278] worse             | +0.0067 [-0.0039, +0.0175] matches           | -0.0005 [-0.0080, +0.0066] matches               | +0.0048 [-0.0042, +0.0141] matches           |
-|                 | -0.0313 [-0.0387, -0.0238] worse             | **-0.0290 [-0.0385, -0.0193] worse**         | **-0.0187 [-0.0260, -0.0114] worse**             | **-0.0195 [-0.0280, -0.0109] worse**         |
-| S, two-pass     | -0.0015 [-0.0069, +0.0040] matches           | +0.0411 [+0.0311, +0.0509] better            | +0.0024 [-0.0025, +0.0069] matches               | +0.0260 [+0.0192, +0.0328] better            |
-|                 | **-0.0052 [-0.0105, +0.0003] unresolved**    | +0.0175 [+0.0090, +0.0251] better            | -0.0021 [-0.0063, +0.0021] matches               | **+0.0057 [+0.0003, +0.0112] matches**       |
-| S-own, two-pass | -0.0027 [-0.0083, +0.0028] matches           | +0.0109 [+0.0031, +0.0184] better            | +0.0053 [+0.0005, +0.0099] matches               | +0.0263 [+0.0198, +0.0331] better            |
-|                 | **-0.0051 [-0.0103, +0.0004] unresolved**    | **-0.0015 [-0.0097, +0.0059] matches**       | +0.0003 [-0.0038, +0.0045] matches               | **+0.0067 [+0.0013, +0.0121] matches**       |
-| R-SEP           | -0.0138 [-0.0216, -0.0063] worse             | +0.0215 [+0.0101, +0.0332] better            | +0.0124 [+0.0050, +0.0191] better                | +0.0192 [+0.0101, +0.0286] better            |
-|                 | -0.0161 [-0.0234, -0.0087] worse             | **-0.0085 [-0.0185, +0.0008] unresolved**    | **-0.0076 [-0.0140, -0.0016] unresolved**        | **-0.0004 [-0.0086, +0.0079] matches**       |
+| Arm             | SugarCrepe                                | POPE gray-referenced                      | POPE image only                           | POPE text-referenced                   |
+| --------------- | ----------------------------------------- | ----------------------------------------- | ----------------------------------------- | -------------------------------------- |
+| N-dist          | -0.0357 [-0.0435, -0.0278] worse          | +0.0067 [-0.0039, +0.0175] matches        | -0.0005 [-0.0080, +0.0066] matches        | +0.0048 [-0.0042, +0.0141] matches     |
+|                 | -0.0313 [-0.0387, -0.0238] worse          | **-0.0290 [-0.0385, -0.0193] worse**      | **-0.0187 [-0.0260, -0.0114] worse**      | **-0.0195 [-0.0280, -0.0109] worse**   |
+| S, two-pass     | -0.0015 [-0.0069, +0.0040] matches        | +0.0411 [+0.0311, +0.0509] better         | +0.0024 [-0.0025, +0.0069] matches        | +0.0260 [+0.0192, +0.0328] better      |
+|                 | **-0.0052 [-0.0105, +0.0003] unresolved** | +0.0175 [+0.0090, +0.0251] better         | -0.0021 [-0.0063, +0.0021] matches        | **+0.0057 [+0.0003, +0.0112] matches** |
+| S-own, two-pass | -0.0027 [-0.0083, +0.0028] matches        | +0.0109 [+0.0031, +0.0184] better         | +0.0053 [+0.0005, +0.0099] matches        | +0.0263 [+0.0198, +0.0331] better      |
+|                 | **-0.0051 [-0.0103, +0.0004] unresolved** | **-0.0015 [-0.0097, +0.0059] matches**    | +0.0003 [-0.0038, +0.0045] matches        | **+0.0067 [+0.0013, +0.0121] matches** |
+| R-SEP           | -0.0138 [-0.0216, -0.0063] worse          | +0.0215 [+0.0101, +0.0332] better         | +0.0124 [+0.0050, +0.0191] better         | +0.0192 [+0.0101, +0.0286] better      |
+|                 | -0.0161 [-0.0234, -0.0087] worse          | **-0.0085 [-0.0185, +0.0008] unresolved** | **-0.0076 [-0.0140, -0.0016] unresolved** | **-0.0004 [-0.0086, +0.0079] matches** |
 
 Bold marks a verdict that changes when the period is dropped.
 
@@ -175,12 +175,12 @@ Bold marks a verdict that changes when the period is dropped.
 
 **Minus X-dist on the 6,105 pairs whose captions both end in a period** (`readout.json`, `symmetric_minus_x_dist`):
 
-| Arm             | With the period                        | Without it                             |
-| --------------- | -------------------------------------- | -------------------------------------- |
-| N-dist          | -0.0410 [-0.0496, -0.0324] worse       | -0.0341 [-0.0423, -0.0260] worse       |
-| S, two-pass     | -0.0080 [-0.0139, -0.0021] unresolved  | -0.0041 [-0.0100, +0.0016] matches     |
-| S-own, two-pass | -0.0057 [-0.0116, +0.0003] unresolved  | -0.0025 [-0.0084, +0.0033] matches     |
-| R-SEP           | -0.0288 [-0.0375, -0.0203] worse       | -0.0257 [-0.0339, -0.0175] worse       |
+| Arm             | With the period                       | Without it                         |
+| --------------- | ------------------------------------- | ---------------------------------- |
+| N-dist          | -0.0410 [-0.0496, -0.0324] worse      | -0.0341 [-0.0423, -0.0260] worse   |
+| S, two-pass     | -0.0080 [-0.0139, -0.0021] unresolved | -0.0041 [-0.0100, +0.0016] matches |
+| S-own, two-pass | -0.0057 [-0.0116, +0.0003] unresolved | -0.0025 [-0.0084, +0.0033] matches |
+| R-SEP           | -0.0288 [-0.0375, -0.0203] worse      | -0.0257 [-0.0339, -0.0175] worse   |
 
 **Anchor.**
 The with-period scores reproduce SMA-64's committed Tillicum rows from the same checkpoint files.
@@ -219,27 +219,27 @@ Every arm and pass has all 300 images scored and 14,965 checklist items, the num
 C is (yes + no) / items and P is yes / (yes + no), and the recomputed C and P reproduce the paper plan's Table 2 (for example N-dist 42.9 / 38.5, X-dist 47.2 / 46.2).
 Per-pass counts and their source files are in `results/fact-counts.json`; the table gives the mean over the three passes.
 
-| Experiment / arm                  |    Yes |     No | Not mentioned |     C |     P |
-| --------------------------------- | -----: | -----: | ------------: | ----: | ----: |
-| E1.1 N-none, seeds 42 / 43        | 1422.7 / 1414.0 | 3875.7 / 3644.0 | 9666.7 / 9907.0 | 35.40 / 33.80 | 26.86 / 27.96 |
-| E1.1 N-dist, seeds 42 / 43        | 2503.0 / 2446.0 | 3993.3 / 3903.3 | 8468.7 / 8615.7 | 43.41 / 42.43 | 38.56 / 38.53 |
-| E1.1 X-none, seeds 42 / 43        | 1278.3 / 1038.7 | 3614.7 / 3799.0 | 10072.0 / 10127.3 | 32.70 / 32.33 | 26.13 / 21.48 |
-| E1.1 X-dist, seeds 42 / 43        | 3220.3 / 3303.0 | 3791.3 / 3804.3 | 7953.3 / 7857.7 | 46.85 / 47.49 | 45.94 / 46.47 |
-| E1.1 X-sig, seeds 42 / 43         | 6433.0 / 6369.0 | 2758.3 / 2879.7 | 5773.7 / 5716.3 | 61.42 / 61.80 | 69.99 / 68.86 |
-| SMA-58 N-dist                     | 2494.3 | 3655.3 |        8815.3 | 41.09 | 40.56 |
-| SMA-58 X-dist                     | 3189.3 | 3529.0 |        8246.7 | 44.89 | 47.47 |
-| SMA-60 R-CE (`n-reader`)          | 2845.0 | 3807.0 |        8313.0 | 44.45 | 42.77 |
-| SMA-60 R-GAIN                     | 2448.3 | 3750.7 |        8766.0 | 41.42 | 39.50 |
-| SMA-60 R-AVR                      | 2910.0 | 3762.3 |        8292.7 | 44.59 | 43.64 |
-| SMA-60 R-KVC (`kv-copy`)          | 2780.7 | 3637.3 |        8547.0 | 42.89 | 43.33 |
-| SMA-60 R-SEP                      | 2859.3 | 3595.7 |        8510.0 | 43.13 | 44.30 |
-| SMA-60 R-TKV                      | 2880.7 | 3726.7 |        8357.7 | 44.15 | 43.60 |
-| SMA-64 N-dist                     | 2545.7 | 3662.3 |        8757.0 | 41.48 | 41.01 |
-| SMA-64 S, single pass             | 2481.0 | 3640.3 |        8843.7 | 40.90 | 40.54 |
-| SMA-64 S, two-pass                | 2875.3 | 3762.7 |        8327.0 | 44.36 | 43.32 |
-| SMA-64 S-own, single pass         | 2436.7 | 4045.3 |        8483.0 | 43.31 | 37.60 |
-| SMA-64 S-own, two-pass            | 2795.7 | 3851.7 |        8317.7 | 44.42 | 42.06 |
-| SMA-64 X-dist                     | 3190.0 | 3811.7 |        7963.3 | 46.79 | 45.56 |
+| Experiment / arm           |             Yes |              No |     Not mentioned |             C |             P |
+| -------------------------- | --------------: | --------------: | ----------------: | ------------: | ------------: |
+| E1.1 N-none, seeds 42 / 43 | 1422.7 / 1414.0 | 3875.7 / 3644.0 |   9666.7 / 9907.0 | 35.40 / 33.80 | 26.86 / 27.96 |
+| E1.1 N-dist, seeds 42 / 43 | 2503.0 / 2446.0 | 3993.3 / 3903.3 |   8468.7 / 8615.7 | 43.41 / 42.43 | 38.56 / 38.53 |
+| E1.1 X-none, seeds 42 / 43 | 1278.3 / 1038.7 | 3614.7 / 3799.0 | 10072.0 / 10127.3 | 32.70 / 32.33 | 26.13 / 21.48 |
+| E1.1 X-dist, seeds 42 / 43 | 3220.3 / 3303.0 | 3791.3 / 3804.3 |   7953.3 / 7857.7 | 46.85 / 47.49 | 45.94 / 46.47 |
+| E1.1 X-sig, seeds 42 / 43  | 6433.0 / 6369.0 | 2758.3 / 2879.7 |   5773.7 / 5716.3 | 61.42 / 61.80 | 69.99 / 68.86 |
+| SMA-58 N-dist              |          2494.3 |          3655.3 |            8815.3 |         41.09 |         40.56 |
+| SMA-58 X-dist              |          3189.3 |          3529.0 |            8246.7 |         44.89 |         47.47 |
+| SMA-60 R-CE (`n-reader`)   |          2845.0 |          3807.0 |            8313.0 |         44.45 |         42.77 |
+| SMA-60 R-GAIN              |          2448.3 |          3750.7 |            8766.0 |         41.42 |         39.50 |
+| SMA-60 R-AVR               |          2910.0 |          3762.3 |            8292.7 |         44.59 |         43.64 |
+| SMA-60 R-KVC (`kv-copy`)   |          2780.7 |          3637.3 |            8547.0 |         42.89 |         43.33 |
+| SMA-60 R-SEP               |          2859.3 |          3595.7 |            8510.0 |         43.13 |         44.30 |
+| SMA-60 R-TKV               |          2880.7 |          3726.7 |            8357.7 |         44.15 |         43.60 |
+| SMA-64 N-dist              |          2545.7 |          3662.3 |            8757.0 |         41.48 |         41.01 |
+| SMA-64 S, single pass      |          2481.0 |          3640.3 |            8843.7 |         40.90 |         40.54 |
+| SMA-64 S, two-pass         |          2875.3 |          3762.7 |            8327.0 |         44.36 |         43.32 |
+| SMA-64 S-own, single pass  |          2436.7 |          4045.3 |            8483.0 |         43.31 |         37.60 |
+| SMA-64 S-own, two-pass     |          2795.7 |          3851.7 |            8317.7 |         44.42 |         42.06 |
+| SMA-64 X-dist              |          3190.0 |          3811.7 |            7963.3 |         46.79 |         45.56 |
 
 The experiments are `2026-10-14-p1a-e11-factorial-0p6b` (E1.1), `2026-10-24-route-selfdistill` (SMA-58), `2026-11-03-reader-variants` (SMA-60) and `2026-11-06-twopass-benchmarks` (SMA-64).
 For App. G's "Fact counts" paragraph, with Table 2's arms (E1.1, mean of two seeds and three passes):
@@ -265,7 +265,7 @@ App. K's 80.29% ImageNet checkpoint (paper line "Its image tokens reach 80.29% I
 App. G's pool of 7,046,382 pairs is `/gpfs/scrubbed/jiawei/datasets/encoder-recap-clean-v1`: its `manifests/pipeline-state.json` records `published_sample_count` 7,046,382, from 794 source tars in 705 shards.
 Every shard manifest (`manifests/shards/*.manifest.json`) names its samples' source as `yiming/encoder-recap/<n>.tar`.
 The sample records carry `uid` (32 hex characters), `url`, `caption` (the alt text), `sha256`, `original_width` and `original_height` together with img2dataset's `key`, `status`, `error_message`, `exif`, `width` and `height`, plus the recaptions (`dense_caption`, `gpt_caption`, `region_caption`, `regions`, `points`).
-That uid / url / text / original size / sha256 set is DataComp CommonPool's metadata schema (https://huggingface.co/datasets/mlfoundations/datacomp_pools/blob/main/README.md).
+That uid / url / text / original size / sha256 set is DataComp CommonPool's metadata schema (<https://huggingface.co/datasets/mlfoundations/datacomp_pools/blob/main/README.md>).
 No file in this repository's history, its docs, firstmate's reports or the dataset itself mentions MetaCLIP, and the revision report already flagged the claim as unverified.
 So the pool is most likely DataComp-derived, and the paper should not name MetaCLIP (App. G, line "drawn from MetaCLIP (Xu et al., 2024)", and the Ethics statement's dataset list) until the dataset's builder confirms the source.
 
