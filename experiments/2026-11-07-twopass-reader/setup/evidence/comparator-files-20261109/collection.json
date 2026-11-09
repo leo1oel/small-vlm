@@ -1,0 +1,64 @@
+{
+  "original-transfer.json": {
+    "bytes": 23649,
+    "sha256": "448b85d04518ff5aad772d9e6ba2b4fedb96512cb0bff0d3689923057001fd04",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/collection.json",
+    "stored_name": "original-transfer.json",
+    "stored_bytes": 23649,
+    "stored_sha256": "448b85d04518ff5aad772d9e6ba2b4fedb96512cb0bff0d3689923057001fd04",
+    "compression": null
+  },
+  "audit-summary.json": {
+    "bytes": 279,
+    "sha256": "f1688a8c15b2813dfd37006b03065b40a5115a298cfc720a461e6f0fa23103ac",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/audit-summary.json",
+    "stored_name": "audit-summary.json",
+    "stored_bytes": 279,
+    "stored_sha256": "f1688a8c15b2813dfd37006b03065b40a5115a298cfc720a461e6f0fa23103ac",
+    "compression": null
+  },
+  "schema-validation.json": {
+    "bytes": 128,
+    "sha256": "94bbd3ace6216eb116235306bf218a6eea629b29f927ed2638466aeca782ed58",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/schema-validation.json",
+    "stored_name": "schema-validation.json",
+    "stored_bytes": 128,
+    "stored_sha256": "94bbd3ace6216eb116235306bf218a6eea629b29f927ed2638466aeca782ed58",
+    "compression": null
+  },
+  "n-dist-s42-posthoc-audit.json": {
+    "bytes": 8658,
+    "sha256": "d210bbd238eeea6400348f2c591acc2e0a0ada9f7917f82abe3d66526edeacea",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/n-dist-s42-posthoc-audit.json",
+    "stored_name": "n-dist-s42-posthoc-audit.json",
+    "stored_bytes": 8658,
+    "stored_sha256": "d210bbd238eeea6400348f2c591acc2e0a0ada9f7917f82abe3d66526edeacea",
+    "compression": null
+  },
+  "x-dist-s42-posthoc-audit.json": {
+    "bytes": 8608,
+    "sha256": "22788367ebea37f5301b449c227250e1af82d734a7ac153369f2aa76c595c67e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/x-dist-s42-posthoc-audit.json",
+    "stored_name": "x-dist-s42-posthoc-audit.json",
+    "stored_bytes": 8608,
+    "stored_sha256": "22788367ebea37f5301b449c227250e1af82d734a7ac153369f2aa76c595c67e",
+    "compression": null
+  },
+  "n-reader-sep-s42-posthoc-audit.json": {
+    "bytes": 11362,
+    "sha256": "5216e7b59b0a0744c01e1fa57dcba27188c22be351cf2f8cad4e0e72dfaa3066",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/n-reader-sep-s42-posthoc-audit.json",
+    "stored_name": "n-reader-sep-s42-posthoc-audit.json",
+    "stored_bytes": 11362,
+    "stored_sha256": "5216e7b59b0a0744c01e1fa57dcba27188c22be351cf2f8cad4e0e72dfaa3066",
+    "compression": null
+  },
+  "result-readback.json": {
+    "bytes": 954,
+    "sha256": "d4e6b760ae64fcc2e2079c9d595bc38bbd90a68db81c608c3e5097793f14558d"
+  },
+  "rsep-judge-lossless-collection.json": {
+    "bytes": 6732,
+    "sha256": "00897805750cbd8d30704c90a4284a15f22352751fd989e3500b145f1f2c3267"
+  }
+}

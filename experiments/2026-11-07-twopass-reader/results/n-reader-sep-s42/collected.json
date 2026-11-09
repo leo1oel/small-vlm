@@ -1,0 +1,55 @@
+{
+  "source": "/private/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-11-09T11:27:09+00:00",
+  "files": {
+    "centroid_probe.json": {
+      "sha256": "487b19af0625c24fe356168f7536cacbee18fdf60e4467e783c0410a5631ef01",
+      "bytes": 1075
+    },
+    "coco1000.json.gz": {
+      "sha256": "eac5cce628644b8549b97ff0f9f59f132cbdd75688027b214e044cd479ffdbcb",
+      "bytes": 674412
+    },
+    "geometry.json": {
+      "sha256": "f0bec0e7a2f906e51eb66d87d033c09404b72a168c6050dc14913313ccc781b0",
+      "bytes": 57750
+    },
+    "recap256.header.json": {
+      "sha256": "2cac181e5f8ca4893e707a79cfe560479f7c28b7b1984dd9e16ad6ea59dc7a3c",
+      "bytes": 417
+    },
+    "recap256.jsonl": {
+      "sha256": "800594e14840c6af714a64c4c0ea4e00afbd8cc159ed2cfbbd096dcf0352588c",
+      "bytes": 81493
+    },
+    "tier_a.json": {
+      "sha256": "a565c7ae700af4c16922095c22663342effecd87aa870d30934c2c2686cb21d5",
+      "bytes": 15699
+    },
+    "likelihood/imagenet100_zeroshot.json": {
+      "sha256": "b1c42553217130d1fdaba18e9a7a44e5087ce3e647f4bdc236dc0106f68c7e9c",
+      "bytes": 1319
+    },
+    "likelihood/imagenet100_zeroshot.jsonl": {
+      "sha256": "7707fae57b788ef4d6dacd8e69ba8a7ff9dc1e6977cceba251682405b7a0a73e",
+      "bytes": 209052
+    },
+    "likelihood/pope.json": {
+      "sha256": "6b8f295232a306d685800dc935e8dbb0473f81f8d690e42687210febe74ccfcc",
+      "bytes": 3578
+    },
+    "likelihood/pope.jsonl.gz": {
+      "sha256": "8b5064d3e9e22d0c4b76be7b31f86d776bd4450808fb6dae2c31e16eb6e584a9",
+      "bytes": 3155734
+    },
+    "likelihood/sugarcrepe.json": {
+      "sha256": "de9ddd129d42d122a0ae60c0f1fb4e2ece6defdf851c4c67a635266da097e649",
+      "bytes": 5458
+    },
+    "likelihood/sugarcrepe.jsonl.gz": {
+      "sha256": "c60b875dc1a253705473215e874028358942608bf1c852ccc9168718fd11d258",
+      "bytes": 3428516
+    }
+  }
+}

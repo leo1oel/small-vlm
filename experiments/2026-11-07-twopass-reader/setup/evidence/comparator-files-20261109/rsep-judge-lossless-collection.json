@@ -1,0 +1,129 @@
+{
+  "at": "2026-11-09T11:28:42.676613+00:00",
+  "status": "passed",
+  "reason": "The approved collector ignores already-gzipped input files. Their original compressed bytes remain unchanged; lossless copies were expanded into an isolated local directory and collected with the approved --into judge option.",
+  "original_gzip_files": [
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-1/judge_errors.json.gz",
+      "compressed_bytes": 142,
+      "compressed_sha256": "f8fc9ec66f062c29f3e21fe934dc73915aff7ceacde7f1292654d15d5d93f0e6",
+      "name": "pass-1/judge_errors.json",
+      "bytes": 176,
+      "sha256": "ba0d28832836f41d6f8e18d2e51a1c017418e4fd4f14f51a78aeab47dd367a66"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-1/judge_metadata.json.gz",
+      "compressed_bytes": 444,
+      "compressed_sha256": "c284de92c91248c76d1265409fdfb97862adc87232f8cff65b57ebb68142c9e1",
+      "name": "pass-1/judge_metadata.json",
+      "bytes": 685,
+      "sha256": "08284a3bf7f72a13c84204f83ad724cd69f6acfc312328fcb165ce075ec69f89"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-1/metrics.json.gz",
+      "compressed_bytes": 1408,
+      "compressed_sha256": "ae387607887be1ec5dfbf2705896a35a352198c44bef1bf82271bdb9459e2739",
+      "name": "pass-1/metrics.json",
+      "bytes": 7638,
+      "sha256": "4661c7e076a0de97e36f1be3b04fdeeea22351a16ca33b121a572b3fe490de3b"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-1/results_summary.json.gz",
+      "compressed_bytes": 436,
+      "compressed_sha256": "1116c1ee0785af9906ddfe2f3e472bac4e3b0937f1256a017a061f911461cbd5",
+      "name": "pass-1/results_summary.json",
+      "bytes": 1040,
+      "sha256": "a036c2604e365e788f0b34c51a83c73146f0c92bce662d144af50a087175419b"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-1/verdicts.jsonl.gz",
+      "compressed_bytes": 7567,
+      "compressed_sha256": "1b581cc28da8fd155e20d3515c51e06b2c825ecf863de4862dee3456bf418770",
+      "name": "pass-1/verdicts.jsonl",
+      "bytes": 54646,
+      "sha256": "4b3308cb5aa571ec2753d01548e243980c6b4ac367e8f7c8989882598d2f11a4"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-2/judge_errors.json.gz",
+      "compressed_bytes": 142,
+      "compressed_sha256": "f8fc9ec66f062c29f3e21fe934dc73915aff7ceacde7f1292654d15d5d93f0e6",
+      "name": "pass-2/judge_errors.json",
+      "bytes": 176,
+      "sha256": "ba0d28832836f41d6f8e18d2e51a1c017418e4fd4f14f51a78aeab47dd367a66"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-2/judge_metadata.json.gz",
+      "compressed_bytes": 444,
+      "compressed_sha256": "c284de92c91248c76d1265409fdfb97862adc87232f8cff65b57ebb68142c9e1",
+      "name": "pass-2/judge_metadata.json",
+      "bytes": 685,
+      "sha256": "08284a3bf7f72a13c84204f83ad724cd69f6acfc312328fcb165ce075ec69f89"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-2/metrics.json.gz",
+      "compressed_bytes": 1415,
+      "compressed_sha256": "12fe041e1a4a61bc4347569dbd52fcd95ec02d9f1a38d749bdfac17f6443aa9a",
+      "name": "pass-2/metrics.json",
+      "bytes": 7636,
+      "sha256": "23cd63a879a3e2904c5f45191dbfb63336afc8f0a27cca38f9c1c33c25a753aa"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-2/results_summary.json.gz",
+      "compressed_bytes": 438,
+      "compressed_sha256": "26c8965b14fc2d87a23958bcfbd531cf56b3c3e49e2efe59a3290f145734de6c",
+      "name": "pass-2/results_summary.json",
+      "bytes": 1037,
+      "sha256": "93a57fa05bb1cc1dada75f02a2bc49f88115caf692462abf2260b4d0d9b1cbee"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-2/verdicts.jsonl.gz",
+      "compressed_bytes": 7615,
+      "compressed_sha256": "fb320dcca6f9ffe7e26b6b6b50bfaff5fcdf09f6553994e20274c24476cc72e1",
+      "name": "pass-2/verdicts.jsonl",
+      "bytes": 54641,
+      "sha256": "0454a98d012ff060b796200826c654df93f61ce7fca47e68069ecc73859cc70e"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-3/judge_errors.json.gz",
+      "compressed_bytes": 142,
+      "compressed_sha256": "f8fc9ec66f062c29f3e21fe934dc73915aff7ceacde7f1292654d15d5d93f0e6",
+      "name": "pass-3/judge_errors.json",
+      "bytes": 176,
+      "sha256": "ba0d28832836f41d6f8e18d2e51a1c017418e4fd4f14f51a78aeab47dd367a66"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-3/judge_metadata.json.gz",
+      "compressed_bytes": 444,
+      "compressed_sha256": "c284de92c91248c76d1265409fdfb97862adc87232f8cff65b57ebb68142c9e1",
+      "name": "pass-3/judge_metadata.json",
+      "bytes": 685,
+      "sha256": "08284a3bf7f72a13c84204f83ad724cd69f6acfc312328fcb165ce075ec69f89"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-3/metrics.json.gz",
+      "compressed_bytes": 1411,
+      "compressed_sha256": "ff7388a1b7898b8387d96b9adbcd44d590bba4bb2f3394b52c7cf5da5d06a320",
+      "name": "pass-3/metrics.json",
+      "bytes": 7636,
+      "sha256": "84a0e1b4e611863a0f1a936940356c60dacd478a1b1686621762bc25f899da6f"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-3/results_summary.json.gz",
+      "compressed_bytes": 438,
+      "compressed_sha256": "73ab114ef6e3a08a8276b223ab95745c616408d8ff7a8841253817e219dee395",
+      "name": "pass-3/results_summary.json",
+      "bytes": 1039,
+      "sha256": "be39dfb8b0593473c8aa2a10282e73b0376f187c58d169eed25e18a5bec321fe"
+    },
+    {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/n-reader-sep-s42/judge/pass-3/verdicts.jsonl.gz",
+      "compressed_bytes": 7559,
+      "compressed_sha256": "f3a6a76dd25edec2c79433bac46e72b5b3543cbd41696a6683b7fabfc6e7c65f",
+      "name": "pass-3/verdicts.jsonl",
+      "bytes": 54637,
+      "sha256": "5a8bf7da824a5e58abc83a7ed88b7f75ca6242cd129cb26c45fabe1cfacbd9ae"
+    }
+  ],
+  "collected_manifest_sha256": "678945ce8f30438834a31ca55e03da37c89b6ad7991000a62473c22e5e11d469",
+  "new_inference_or_judging": false
+}

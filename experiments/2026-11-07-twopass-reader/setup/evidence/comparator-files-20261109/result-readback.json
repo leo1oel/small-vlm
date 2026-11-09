@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "original_transfer_files": 69,
+  "original_worker_failures_preserved": true,
+  "source_scoring_rerun": false,
+  "exact_stored_result_readback": {
+    "n-dist-s42": {
+      "files": 21,
+      "manifest_sha256": "3d32200356ed8a1ce3edc666718fbdd328b3ba00719e65f10f40ffcd02bae1a9",
+      "stored_bytes": 1748604
+    },
+    "x-dist-s42": {
+      "files": 21,
+      "manifest_sha256": "6d6f90fec935cbfce399f3cbeb0a923c583241def853240c4696c0ceee12eff0",
+      "stored_bytes": 1733933
+    },
+    "n-reader-sep-s42": {
+      "files": 27,
+      "manifest_sha256": "f179b33a92768c5f987b517b96fdfb77f2c05c398c7f045ead729fec56e2450d",
+      "stored_bytes": 1750280,
+      "judge_manifest_sha256": "678945ce8f30438834a31ca55e03da37c89b6ad7991000a62473c22e5e11d469"
+    }
+  },
+  "total_result_files": 69,
+  "lossless_judge_collection": "rsep-judge-lossless-collection.json"
+}

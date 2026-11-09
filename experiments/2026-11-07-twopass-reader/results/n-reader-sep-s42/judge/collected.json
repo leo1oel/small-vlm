@@ -1,0 +1,67 @@
+{
+  "source": "/private/tmp/small-vlm-sma65-20261108/a01/comparator-records-unpacked-a01",
+  "host": "LY6NJ9QP04",
+  "collected": "2026-11-09T11:28:42+00:00",
+  "files": {
+    "pass-1/judge_errors.json": {
+      "sha256": "ba0d28832836f41d6f8e18d2e51a1c017418e4fd4f14f51a78aeab47dd367a66",
+      "bytes": 176
+    },
+    "pass-1/judge_metadata.json": {
+      "sha256": "08284a3bf7f72a13c84204f83ad724cd69f6acfc312328fcb165ce075ec69f89",
+      "bytes": 685
+    },
+    "pass-1/metrics.json": {
+      "sha256": "4661c7e076a0de97e36f1be3b04fdeeea22351a16ca33b121a572b3fe490de3b",
+      "bytes": 7638
+    },
+    "pass-1/results_summary.json": {
+      "sha256": "a036c2604e365e788f0b34c51a83c73146f0c92bce662d144af50a087175419b",
+      "bytes": 1040
+    },
+    "pass-1/verdicts.jsonl": {
+      "sha256": "4b3308cb5aa571ec2753d01548e243980c6b4ac367e8f7c8989882598d2f11a4",
+      "bytes": 54646
+    },
+    "pass-2/judge_errors.json": {
+      "sha256": "ba0d28832836f41d6f8e18d2e51a1c017418e4fd4f14f51a78aeab47dd367a66",
+      "bytes": 176
+    },
+    "pass-2/judge_metadata.json": {
+      "sha256": "08284a3bf7f72a13c84204f83ad724cd69f6acfc312328fcb165ce075ec69f89",
+      "bytes": 685
+    },
+    "pass-2/metrics.json": {
+      "sha256": "23cd63a879a3e2904c5f45191dbfb63336afc8f0a27cca38f9c1c33c25a753aa",
+      "bytes": 7636
+    },
+    "pass-2/results_summary.json": {
+      "sha256": "93a57fa05bb1cc1dada75f02a2bc49f88115caf692462abf2260b4d0d9b1cbee",
+      "bytes": 1037
+    },
+    "pass-2/verdicts.jsonl": {
+      "sha256": "0454a98d012ff060b796200826c654df93f61ce7fca47e68069ecc73859cc70e",
+      "bytes": 54641
+    },
+    "pass-3/judge_errors.json": {
+      "sha256": "ba0d28832836f41d6f8e18d2e51a1c017418e4fd4f14f51a78aeab47dd367a66",
+      "bytes": 176
+    },
+    "pass-3/judge_metadata.json": {
+      "sha256": "08284a3bf7f72a13c84204f83ad724cd69f6acfc312328fcb165ce075ec69f89",
+      "bytes": 685
+    },
+    "pass-3/metrics.json": {
+      "sha256": "84a0e1b4e611863a0f1a936940356c60dacd478a1b1686621762bc25f899da6f",
+      "bytes": 7636
+    },
+    "pass-3/results_summary.json": {
+      "sha256": "be39dfb8b0593473c8aa2a10282e73b0376f187c58d169eed25e18a5bec321fe",
+      "bytes": 1039
+    },
+    "pass-3/verdicts.jsonl": {
+      "sha256": "5a8bf7da824a5e58abc83a7ed88b7f75ca6242cd129cb26c45fabe1cfacbd9ae",
+      "bytes": 54637
+    }
+  }
+}

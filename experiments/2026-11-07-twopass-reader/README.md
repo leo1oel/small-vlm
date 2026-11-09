@@ -473,6 +473,18 @@ The guard evaluated max gradient norm over steps 681-880 against ten times the m
 
 [Full-precision source identities and guard values](setup/evidence/training-diagnostics-20261109/preparation.json), [plotting source](setup/evidence/training-diagnostics-20261109/render-source.py) and [rendering environment](setup/evidence/training-diagnostics-20261109/plot-requirements.txt) make the figures traceable to the accepted public records. The original metrics and checkpoints remain retained. W&B synchronization is still pending; no unverified run link is presented. New-arm held-out scores, learning curves, paired comparisons and inference-cost results remain pending.
 
+### Single-pass comparator records
+
+The three single-pass comparators below retain the labelled post-hoc CPU audits described in the Log. Their original GPU scoring outputs and reused three-pass judges are now collected here; no inference or judging was repeated. The original wrapper failures remain recorded. These are comparator measurements, with no verdict about P or P+R.
+
+| Comparator                                    | COCO caption NLL | COCO content NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image-only AUROC | SugarCrepe pooled | ImageNet-100 top-1 |
+| --------------------------------------------- | ---------------: | ---------------: | --------: | --------: | --------: | --------------------: | ----------------: | -----------------: |
+| [N-dist](results/n-dist-s42/tier_a.json)      |         4.862737 |         4.674315 |  1.394423 | 41.093663 | 40.560885 |              0.664441 |          0.756757 |           0.170000 |
+| [X-dist](results/x-dist-s42/tier_a.json)      |         4.565601 |         4.333904 |  1.364243 | 44.893641 | 47.473532 |              0.665171 |          0.792038 |           0.211000 |
+| [R-SEP](results/n-reader-sep-s42/tier_a.json) |         4.810542 |         4.594065 |  1.372682 | 43.133979 | 44.298981 |              0.677336 |          0.778591 |           0.237000 |
+
+CAPEval is in percentage points; the other accuracies and AUROC are fractions. ImageNet here is the approved SMA-65 scorer's period-inclusive form. Each linked result includes its confidence intervals and full-precision per-item files, with original SHA values in `collected.json`. Caption-token COCO anchors match exactly. The already reported benchmark-anchor misses remain in the [unchanged audits](setup/evidence/comparator-files-20261109/audit-summary.json); the spec keeps the rescored within-Merlin contrasts.
+
 ## Log
 
 - 2026-11-07: proposed by firstmate (svlm-twopass-rsep) as SMA-65, replacing the withdrawn SMA-63 (<https://github.com/leo1oel/small-vlm/pull/97>) after the captain approved a two-pass design with the R-SEP reader in the second pass ("好的, 继续").
@@ -590,3 +602,7 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-09 (2026-11-09T10:15:26.314213+00:00): published three training diagnostic figures from the two accepted complete formal records, with original compressed/decompressed SHA256 identities and the exact original post-warmup guard values. [Figure and source identities](setup/evidence/training-diagnostics-20261109/collection.json). No training, evaluation, upload or new submission was performed by this documentation update; the scientific commit and all settings remain unchanged. The already-reported formal-completion milestone is not reposted.
 
 - 2026-11-09: losslessly gzip-archived six duplicated large public input manifests in the Git documentation copy, preserving their original Git blobs, local backups and complete byte/SHA256 identities. [Storage validation and reconstruction map](setup/evidence/record-storage-20261109/README.md). This creates room under the existing 25 MiB experiment-record cap for the remaining prescribed result files. Eight CPU fixtures and complete decompression/hash checks passed; no deployed package or scientific input changed.
+
+- 2026-11-09: collected the three already audited single-pass comparator result sets with `experiments.py collect`; all 69 captured public files were checked against their original transfer SHA, and every stored result was reopened and checked against its original bytes and SHA. [Collection readback](setup/evidence/comparator-files-20261109/result-readback.json). Original failed wrapper receipts and benchmark-anchor misses stand; no scoring, judging or training was repeated. New-arm held-out results and the paired readout remain pending.
+
+    R-SEP's 15 existing gzip judge files were losslessly expanded into an isolated local directory for the collector, which accepts plain text inputs, then collected under `results/n-reader-sep-s42/judge/`; the original compressed files are preserved. [Compressed and expanded SHA identities](setup/evidence/comparator-files-20261109/rsep-judge-lossless-collection.json).
