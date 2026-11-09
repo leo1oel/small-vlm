@@ -1,0 +1,45 @@
+{
+  "posteval-package-a02-identity.json": {
+    "bytes": 24454,
+    "sha256": "a9527cbed16371c80cd4870f2eb602c8f1551513a023999429f05309ff3dc2c7"
+  },
+  "eval-n-twopass-sep-final-22667-a02-submission.json": {
+    "bytes": 757,
+    "sha256": "e704f0ac4aa6d9fc4ad04757084228663d489f6545c72b55413583d7dbf081a8",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-sep-final-22667-a02/submission.json",
+    "stored_name": "eval-n-twopass-sep-final-22667-a02-submission.json",
+    "stored_bytes": 757,
+    "stored_sha256": "e704f0ac4aa6d9fc4ad04757084228663d489f6545c72b55413583d7dbf081a8",
+    "compression": null
+  },
+  "eval-n-twopass-sep-final-22667-a02-nas-budget-release.json": {
+    "bytes": 10660,
+    "sha256": "279c6f8b9a7127d54a9be4dedfae576accf396f708220d0e54e24599923bb31c",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-sep-final-22667-a02/nas-budget-release.json",
+    "stored_name": "eval-n-twopass-sep-final-22667-a02-nas-budget-release.json",
+    "stored_bytes": 10660,
+    "stored_sha256": "279c6f8b9a7127d54a9be4dedfae576accf396f708220d0e54e24599923bb31c",
+    "compression": null
+  },
+  "posteval-a02-deployment.json": {
+    "bytes": 3320,
+    "sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/deployment-posteval-a02.json",
+    "stored_name": "posteval-a02-deployment.json",
+    "stored_bytes": 3320,
+    "stored_sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "compression": null
+  },
+  "observer-staging-names-validation.json": {
+    "bytes": 747,
+    "sha256": "78b313610b8f5c61a3a3df7d83729831f7239405c5c34bab7dc147336553b34c"
+  },
+  "observer-public-source.py": {
+    "bytes": 12440,
+    "sha256": "c5622f1fc5d40d95159d4cefe249bef465ed40cd6d6cf18bf6006de4deaeb1ad"
+  },
+  "observer-fixtures.py": {
+    "bytes": 10812,
+    "sha256": "7378c50aeff5adddbb8a22cbcb572aac9141f9b7f42d92f0cf481d1da8880760"
+  }
+}

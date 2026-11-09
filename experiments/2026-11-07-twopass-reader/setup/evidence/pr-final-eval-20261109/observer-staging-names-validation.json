@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-09T11:10:23.314513+00:00",
+  "status": "passed",
+  "tests_passed": 17,
+  "new_regression_fixture": "posteval worker public staging names collected with exact bytes and SHA; private log excluded; terminal skips native query",
+  "files": {
+    "observe_closeout_current.py": {
+      "bytes": 12440,
+      "sha256": "c5622f1fc5d40d95159d4cefe249bef465ed40cd6d6cf18bf6006de4deaeb1ad"
+    },
+    "test_observe_closeout_current.py": {
+      "bytes": 10812,
+      "sha256": "7378c50aeff5adddbb8a22cbcb572aac9141f9b7f42d92f0cf481d1da8880760"
+    }
+  },
+  "worker_mutations": 0,
+  "scheduler_mutations": 0,
+  "scientific_changes": 0,
+  "private_logs_read": 0,
+  "reporting": "note with next actual PR101 milestone; no routine comment"
+}

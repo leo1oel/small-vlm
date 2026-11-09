@@ -26,6 +26,7 @@ jobs:
   - {"id": "954b22233fd0d32b", "arm": "n-twopass", "kind": "train", "state": "COMPLETED"}
   - {"id": "986e54cf8bd6a664", "arm": "n-twopass-sep", "kind": "train", "state": "COMPLETED"}
   - {"id": "7618453e069f587c", "arm": "n-twopass", "kind": "eval"}
+  - {"id": "6f3f2fbc6d59e610", "arm": "n-twopass-sep", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,7 +37,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm held-out evaluation and final paired conclusions remain pending."
   needs_decision:
-  progress: "Both formal arms completed 22,667 steps and passed their anchors and gradient checks; their training curves are now recorded. Prescribed held-out evaluation submissions have started within the preparation budget. Model-only Azure returns, remaining evaluations, W&B synchronization, inference cost, paired comparison and scientific conclusions remain pending."
+  progress: "Both formal arms completed 22,667 steps and passed their anchors and gradient checks. Latest receipt-backed closeout submissions: eval. Submission alone does not establish completed held-out metrics, model returns, W&B synchronization or comparisons; scientific conclusions require the complete prescribed result set."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -606,3 +607,7 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-09: collected the three already audited single-pass comparator result sets with `experiments.py collect`; all 69 captured public files were checked against their original transfer SHA, and every stored result was reopened and checked against its original bytes and SHA. [Collection readback](setup/evidence/comparator-files-20261109/result-readback.json). Original failed wrapper receipts and benchmark-anchor misses stand; no scoring, judging or training was repeated. New-arm held-out results and the paired readout remain pending.
 
     R-SEP's 15 existing gzip judge files were losslessly expanded into an isolated local directory for the collector, which accepts plain text inputs, then collected under `results/n-reader-sep-s42/judge/`; the original compressed files are preserved. [Compressed and expanded SHA identities](setup/evidence/comparator-files-20261109/rsep-judge-lossless-collection.json).
+
+- 2026-11-09 (2026-11-09T11:34:26.290532+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-sep-final-22667-a02 / 6f3f2fbc6d59e610`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/pr-final-eval-20261109/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-09: corrected the read-only observer to recognize the worker's public `models-eval-inputs-cache.json`, `scores-inputs-cache.json` and matching progress filenames. The previous aliases omitted staging detail without changing any job. [Seventeen CPU fixtures](setup/evidence/pr-final-eval-20261109/observer-staging-names-validation.json) passed, including complete transfer hashes, private-log exclusion and terminal native-query suppression. No deployed worker, input, checkpoint or scientific setting changed.
