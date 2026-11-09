@@ -1,0 +1,37 @@
+{
+  "completion.json": {
+    "bytes": 531,
+    "sha256": "6b59fb5157ac3cd8c23b1f891113d6a38b6651bb1f3ab40f081f2284ee75f63e",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-resume-a02/20261109T053719Z/completion.json"
+  },
+  "start.json": {
+    "bytes": 210,
+    "sha256": "dbccf63525b783d74ff5c0b767a943f400cce49213010f60513b6dae54b47e36",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-resume-a02/20261109T053719Z/start.json"
+  },
+  "worker-disk.json": {
+    "bytes": 280,
+    "sha256": "513f742c18db5584f6ba40cb147393187f3a8324a211fef3a105023f419332a1",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-resume-a02/20261109T053719Z/worker-disk.json"
+  },
+  "source-preflight.json": {
+    "bytes": 390562,
+    "sha256": "4bf280492c5494a4699d4d7cd180527393a9bde68682037b69bea43097aed341",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-resume-a02/20261109T053719Z/source-preflight.json"
+  },
+  "MANIFEST.json": {
+    "bytes": 952860,
+    "sha256": "1dba1e15ff7578f83e1515a277ad66b970c3c258ad506919167597959e0d41c3",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/observations-resume-a02/20261109T053719Z/MANIFEST.json"
+  },
+  "audit.json": {
+    "bytes": 826,
+    "sha256": "b25d15e42f3503df5696d756e74d8ca6a143fbfda9dee529c746a777a738ce21",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/resume-packaging-audit.json"
+  },
+  "audit_resume_packaging.py": {
+    "bytes": 4470,
+    "sha256": "10c88aa62b29322df7841002412ca0e27622dd0d422a5ceb52c91b37b20d1960",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/audit_resume_packaging.py"
+  }
+}

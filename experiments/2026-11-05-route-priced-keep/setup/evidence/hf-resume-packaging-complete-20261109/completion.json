@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "at": "2026-11-09T05:37:17.068296+00:00",
+  "manifest": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/artifact-returns/hf-resume-20261108/a02/MANIFEST.json",
+  "manifest_sha256": "1dba1e15ff7578f83e1515a277ad66b970c3c258ad506919167597959e0d41c3",
+  "source_files": 715,
+  "source_bytes": 417236919014,
+  "archive_bytes": 383664229950,
+  "compression": "gzip-6",
+  "full_restoration_verified": true,
+  "persistent_full_sha_verified": true,
+  "hf_uploaded": false,
+  "originals_preserved": true
+}

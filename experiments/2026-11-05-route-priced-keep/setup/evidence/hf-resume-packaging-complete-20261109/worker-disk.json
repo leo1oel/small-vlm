@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-08T22:02:39.590952+00:00",
+  "local": "/tmp/small-vlm-resume-a02",
+  "filesystem": "overlay",
+  "local_free_bytes": 2628053442560,
+  "persistent_free_bytes": 10239138191687680,
+  "required_free_bytes": 525581657394,
+  "mount_capacity_not_account_quota": true
+}

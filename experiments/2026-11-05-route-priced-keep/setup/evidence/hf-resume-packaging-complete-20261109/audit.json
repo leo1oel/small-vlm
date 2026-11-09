@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "source_files": 715,
+  "checkpoints": 65,
+  "source_bytes": 417236919014,
+  "archive_bytes": 383664229950,
+  "full_restoration_verified": true,
+  "persistent_full_sha_verified": true,
+  "originals_preserved": true,
+  "hf_uploaded": false,
+  "training_changed": false,
+  "at": "2026-11-09T05:37:50.109725+00:00",
+  "completion": "/tmp/small-vlm-hf-delivery-20261108/observations-resume-a02/20261109T053719Z/completion.json",
+  "completion_sha256": "6b59fb5157ac3cd8c23b1f891113d6a38b6651bb1f3ab40f081f2284ee75f63e",
+  "manifest": "/tmp/small-vlm-hf-delivery-20261108/observations-resume-a02/20261109T053719Z/MANIFEST.json",
+  "manifest_sha256": "1dba1e15ff7578f83e1515a277ad66b970c3c258ad506919167597959e0d41c3",
+  "config_sha256": "24af16e950f493cbc4998328888358d67a4a74e7db031a2ac5dd1273ac256378"
+}
