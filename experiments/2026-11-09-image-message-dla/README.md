@@ -65,12 +65,12 @@ Hypothesis: per unit written, the native single pass's image message carries les
 
 **Checkpoints** (sha256 of `model.safetensors` checked by `score.sh` before each run; the same files the committed COCO-1000 rows in `/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-content-token-rescore/evidence/` were scored on):
 
-| Arm | Checkpoint | Pass scored |
-| --- | --- | --- |
-| N-dist | `.../2026-10-24-route-selfdistill/n-dist-s42/checkpoint-22667` | single |
+| Arm            | Checkpoint                                                                      | Pass scored                      |
+| -------------- | ------------------------------------------------------------------------------- | -------------------------------- |
+| N-dist         | `.../2026-10-24-route-selfdistill/n-dist-s42/checkpoint-22667`                  | single                           |
 | S-own two-pass | `.../2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667` | second pass of the two-pass path |
-| X-dist | `/gpfs/scrubbed/jiawei/svlm-twopass-bench/xdist-tillicum/checkpoint-22667` | the LM |
-| R-SEP | `/gpfs/scrubbed/jiawei/svlm-rsep-diag/ckpt/n-reader-sep-s42/checkpoint-22667` | single |
+| X-dist         | `/gpfs/scrubbed/jiawei/svlm-twopass-bench/xdist-tillicum/checkpoint-22667`      | the LM                           |
+| R-SEP          | `/gpfs/scrubbed/jiawei/svlm-rsep-diag/ckpt/n-reader-sep-s42/checkpoint-22667`   | single                           |
 
 (`...` is `/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed`.)
 
@@ -155,22 +155,22 @@ R-SEP's separate softmax makes the native message 74% larger (0.41 vs 0.24), clo
 
 **All layers, content tokens** (nats per token; `token_sets.content.models.<model>.windows.all`):
 
-| Model | DLA, correct image | DLA, shuffled image | Image-specific | Message size (Σ ‖m‖/‖x‖) | Per unit, image-specific | Image-specific, d log p | Per unit, d log p | Sink, image-specific |
-| --- | ---: | ---: | --- | --- | --- | ---: | ---: | ---: |
-| N-dist | 0.848 | 0.466 | 0.382 [0.360, 0.404] | 0.236 [0.233, 0.239] | **1.62** [1.54, 1.71] | 0.292 | 1.24 | 0.001 |
-| S-own two-pass | 1.733 | 0.868 | 0.866 [0.829, 0.903] | 0.309 [0.306, 0.313] | **2.80** [2.70, 2.90] | 0.549 | 1.77 | 0.035 |
-| X-dist | 2.801 | 1.535 | 1.267 [1.219, 1.315] | 0.460 [0.455, 0.466] | **2.75** [2.66, 2.84] | 0.696 | 1.51 | 0.052 |
-| R-SEP | 1.177 | 0.402 | 0.775 [0.740, 0.811] | 0.411 [0.407, 0.416] | **1.88** [1.81, 1.96] | 0.534 | 1.30 | 0.031 |
+| Model          | DLA, correct image | DLA, shuffled image | Image-specific       | Message size (Σ ‖m‖/‖x‖) | Per unit, image-specific | Image-specific, d log p | Per unit, d log p | Sink, image-specific |
+| -------------- | -----------------: | ------------------: | -------------------- | ------------------------ | ------------------------ | ----------------------: | ----------------: | -------------------: |
+| N-dist         |              0.848 |               0.466 | 0.382 [0.360, 0.404] | 0.236 [0.233, 0.239]     | **1.62** [1.54, 1.71]    |                   0.292 |              1.24 |                0.001 |
+| S-own two-pass |              1.733 |               0.868 | 0.866 [0.829, 0.903] | 0.309 [0.306, 0.313]     | **2.80** [2.70, 2.90]    |                   0.549 |              1.77 |                0.035 |
+| X-dist         |              2.801 |               1.535 | 1.267 [1.219, 1.315] | 0.460 [0.455, 0.466]     | **2.75** [2.66, 2.84]    |                   0.696 |              1.51 |                0.052 |
+| R-SEP          |              1.177 |               0.402 | 0.775 [0.740, 0.811] | 0.411 [0.407, 0.416]     | **1.88** [1.81, 1.96]    |                   0.534 |              1.30 |                0.031 |
 
 **Paired differences, all layers** (`token_sets.content.differences.<pair>.all`; `mean:` keys are the vocabulary-mean readout, `logp:` the d log p readout):
 
-| Difference | Image-specific DLA | Per unit, image-specific | Per unit, d log p | Message size |
-| --- | --- | --- | --- | --- |
-| S-own two-pass - N-dist | +0.484 [+0.456, +0.513] | +1.18 [+1.10, +1.26] | +0.54 [+0.43, +0.64] | +0.074 [+0.071, +0.076] |
-| X-dist - N-dist | +0.885 [+0.847, +0.923] | +1.13 [+1.06, +1.21] | +0.27 [+0.18, +0.37] | +0.225 [+0.221, +0.229] |
-| R-SEP - N-dist | +0.393 [+0.365, +0.420] | +0.26 [+0.19, +0.33] | +0.06 [-0.03, +0.14] | +0.176 [+0.173, +0.179] |
-| X-dist - S-own two-pass | +0.401 [+0.382, +0.420] | -0.05 [-0.09, -0.01] | -0.26 [-0.31, -0.22] | +0.151 [+0.149, +0.153] |
-| R-SEP - S-own two-pass | -0.091 [-0.115, -0.067] | -0.92 [-0.99, -0.85] | -0.48 [-0.55, -0.41] | +0.102 [+0.099, +0.105] |
+| Difference              | Image-specific DLA      | Per unit, image-specific | Per unit, d log p    | Message size            |
+| ----------------------- | ----------------------- | ------------------------ | -------------------- | ----------------------- |
+| S-own two-pass - N-dist | +0.484 [+0.456, +0.513] | +1.18 [+1.10, +1.26]     | +0.54 [+0.43, +0.64] | +0.074 [+0.071, +0.076] |
+| X-dist - N-dist         | +0.885 [+0.847, +0.923] | +1.13 [+1.06, +1.21]     | +0.27 [+0.18, +0.37] | +0.225 [+0.221, +0.229] |
+| R-SEP - N-dist          | +0.393 [+0.365, +0.420] | +0.26 [+0.19, +0.33]     | +0.06 [-0.03, +0.14] | +0.176 [+0.173, +0.179] |
+| X-dist - S-own two-pass | +0.401 [+0.382, +0.420] | -0.05 [-0.09, -0.01]     | -0.26 [-0.31, -0.22] | +0.151 [+0.149, +0.153] |
+| R-SEP - S-own two-pass  | -0.091 [-0.115, -0.067] | -0.92 [-0.99, -0.85]     | -0.48 [-0.55, -0.41] | +0.102 [+0.099, +0.105] |
 
 What follows from these:
 
