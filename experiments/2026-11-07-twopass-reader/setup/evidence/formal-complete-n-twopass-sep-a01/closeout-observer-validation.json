@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-08T23:30:56.459210+00:00",
+  "status": "passed",
+  "change": "Read-only observer resolves both exact closeout stems and SMA66 stage receipts keyed by arm; only prescribed groups and arms are accepted. Existing anchor and SMA65 formal observers remain separate.",
+  "tests": 14,
+  "real_scheduler_calls": 0,
+  "credential_reads": 0,
+  "worker_mutations": 0,
+  "no_submission_live_checks": {
+    "SMA65": {
+      "actual_unretired_submissions": 0,
+      "native_queries": 0,
+      "ssh_calls": 0
+    },
+    "SMA66": {
+      "actual_unretired_submissions": 0,
+      "native_queries": 0,
+      "ssh_calls": 0
+    }
+  },
+  "files": {
+    "observe_closeout_current.py": "b5a78148c4bcde4be9c1dff572597490d34d6c60988ac5b1dc636db11f901f43",
+    "test_observe_closeout_current.py": "8476c566b1e2f7d74e60d1e0918aa1e1a0939fba23f5fb33dd507be5a081cadd"
+  }
+}

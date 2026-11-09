@@ -1,0 +1,32 @@
+{
+  "anchor": {
+    "caption_two_pass_ce": {
+      "actual": 12.357720375061035,
+      "reference": 12.357720375061035,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "loss": {
+      "actual": 12.35725212097168,
+      "reference": 12.35725212097168,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    }
+  },
+  "row": {
+    "caption_two_pass_ce": 12.357720375061035,
+    "caption_valid_tokens": 35142.0,
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 410.8898010253906,
+    "learning_rate": 0.0,
+    "loss": 12.35725212097168,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 38.16384935379028,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 167472435036160.0,
+    "train_runtime": 70.8074,
+    "train_tokens_per_second": 497.152
+  }
+}
