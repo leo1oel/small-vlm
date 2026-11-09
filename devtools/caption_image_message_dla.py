@@ -21,7 +21,9 @@ which is additive over writes and sums to the actual logit gap for ``c = x``. Th
 ``p . W_U``, the first-order change of log p(t). The message size is ``||c|| / ||x||``,
 so ``dla / size`` is the usable signal per unit written, comparable across models whose
 messages differ in size. Scoring the same caption under a mismatched (donor) image gives
-the control: correct-minus-shuffled DLA is the image-specific part.
+the control: correct-minus-shuffled DLA is the image-specific part. --two-pass-split NAME
+scores one of C1's second-pass conditions of the two-pass path (devtools/two_pass_split.py);
+the capture reads the cut mask and the inserted rows the attention itself runs on.
 
   score      one checkpoint on COCO-1000 (correct and donor image), per-query arrays (.npz)
   summarize  per-layer and windowed means, paired image bootstrap CIs, model differences
@@ -29,7 +31,8 @@ the control: correct-minus-shuffled DLA is the image-specific part.
 Run on a GPU (score) or CPU (summarize) Slurm job, from the repository root:
 
   PYTHONPATH=$PWD/src:$PWD/devtools python devtools/caption_image_message_dla.py score \\
-      <checkpoint> <out.npz> [--self-distill-path two_pass] [--limit N]
+      <checkpoint> <out.npz> [--self-distill-path two_pass] [--limit N] \\
+      [--two-pass-split NAME [--two-pass-split-maps maps.pt]]
   PYTHONPATH=$PWD/src:$PWD/devtools python devtools/caption_image_message_dla.py summarize \\
       <out_dir> --run n-dist=<npz> --run x-dist=<npz> ... [--anchor n-dist=<coco1000.json.gz>]
 """
@@ -477,6 +480,7 @@ def score(args: argparse.Namespace) -> None:
     from caption_gradient_geometry import reference_inputs
     from caption_visual_credit_map import sha256
     from paper_heldout_score import load_sample
+    from two_pass_split import install_from_args as install_split
 
     from vlm.inference.eval import load_model, resolve_conv_mode, set_self_distill_eval_path
     from vlm.utils import conversation as conversation_lib
@@ -490,6 +494,9 @@ def score(args: argparse.Namespace) -> None:
     model.eval()
     set_self_distill_eval_path(model, args.self_distill_path)
     capture = ImageMessageCapture(model)
+    probe = install_split(
+        model, args.two_pass_split, args.two_pass_split_boundary, args.two_pass_split_maps
+    )
     items = coco_items(args.eval_dir)[: args.limit]
     per: dict[str, list[Any]] = {}
     with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
@@ -509,6 +516,8 @@ def score(args: argparse.Namespace) -> None:
             if (row + 1) % 50 == 0 or row + 1 == len(items):
                 print(f"[dla] {row + 1}/{len(items)} ({time.time() - start:.0f}s)", flush=True)
     capture.close()
+    if probe is not None:
+        probe.remove()
 
     def flat(name: str) -> tuple[np.ndarray, np.ndarray]:
         values = per[name]
@@ -537,6 +546,11 @@ def score(args: argparse.Namespace) -> None:
         "seconds": round(time.time() - start, 1),
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
     }
+    if probe is not None:
+        meta["two_pass_split"] = probe.describe()
+        if args.two_pass_split_maps is not None:
+            meta["two_pass_split"]["maps"] = str(args.two_pass_split_maps.resolve())
+            meta["two_pass_split"]["maps_sha256"] = sha256(args.two_pass_split_maps)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         args.output,
@@ -877,6 +891,8 @@ def markdown(out: dict[str, Any]) -> str:
 
 
 def main() -> None:
+    from two_pass_split import add_arguments as add_split_arguments
+
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -896,6 +912,7 @@ def main() -> None:
     )
     s.add_argument("--self-distill-path", choices=("single", "two_pass"), default="single")
     s.add_argument("--limit", type=int)
+    add_split_arguments(s)
     s.set_defaults(func=score)
     m = sub.add_parser("summarize", help="per-layer, windowed and paired-bootstrap summary")
     m.add_argument("output_dir", type=Path)

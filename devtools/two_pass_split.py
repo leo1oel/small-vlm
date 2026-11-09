@@ -35,7 +35,9 @@ and decode steps (no image rows) are left plain. The first pass's final-norm row
 its MRoPE positions, for c) are captured by a forward hook on the backbone's final norm
 outside the second pass. Masks are replaced per attention call by a forward pre-hook, so
 the cut holds whether the caller passes a 4D mask (run_prepared_backbone) or lets SDPA
-run causal (the model forward); the B insertion is a forward pre-hook on layer b.
+run causal (the model forward); the mask hook runs first among the attention's pre-hooks,
+so a probe hooked there earlier (the image-message DLA's capture) reads the cut mask. The
+B insertion is a forward pre-hook on layer b.
 """
 
 from __future__ import annotations
@@ -281,7 +283,7 @@ class SecondPassSplit:
                 )
             return args, kwargs
 
-        return layer.self_attn.register_forward_pre_hook(hook, with_kwargs=True)
+        return layer.self_attn.register_forward_pre_hook(hook, with_kwargs=True, prepend=True)
 
     def _insert_hook(self, pass1: Tensor, replace: Tensor) -> Any:
         def hook(_module: Any, args: tuple, kwargs: dict) -> tuple[tuple, dict]:

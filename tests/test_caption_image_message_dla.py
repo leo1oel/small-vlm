@@ -28,6 +28,7 @@ from caption_image_message_dla import (
 )
 from test_caption_structure import inputs, tiny_model
 from test_route_selfdistill import LAYERS, native, own_teacher, reader
+from two_pass_split import SecondPassSplit
 
 from vlm.inference.eval import set_self_distill_eval_path
 
@@ -166,3 +167,35 @@ def test_ratio_statistics_are_ratios_of_image_sums_on_shared_draws():
     assert point == pytest.approx(13.0 / 4.0) and low <= point <= high
     same = difference_interval((numerator, denominator), (numerator, denominator), weights)
     assert same == [0.0, 0.0, 0.0]
+
+
+def test_two_pass_split_conditions_are_decomposed_as_the_attention_runs_them():
+    """Under C1's splits the capture reads the cut mask and inserted rows the second pass
+    actually runs: parts still reconstruct every layer, no image message (only the kept
+    sink) reaches text below the boundary, and "full" records the committed path exactly."""
+    boundary = 2
+    _, model = own_teacher()
+
+    def scored():
+        torch.manual_seed(0)  # inputs() draws the image
+        return measure(model, "two_pass")[0]
+
+    committed = scored()["records"]
+    for name in ("full", "a", "b0"):
+        probe = SecondPassSplit(model, name, boundary=boundary).install()
+        try:
+            out = scored()
+        finally:
+            probe.remove()
+        assert out["reconstruction_error"].max() < 1e-4
+        assert out["norm_error"] < 1e-5 and out["identity_error"] < 1e-4
+        records = out["records"]
+        if name == "full":
+            np.testing.assert_array_equal(records, committed)
+            continue
+        below, above = records[:, :boundary], records[:, boundary:]
+        for field in ("dla_img", "dla_img_lp", "size_img", "mass_img"):
+            assert np.abs(below[:, :, F[field]]).max() == 0
+            assert np.abs(above[:, :, F[field]]).max() > 0
+        assert below[:, :, F["mass_sink"]].min() > 0
+        assert not np.array_equal(records, committed)
