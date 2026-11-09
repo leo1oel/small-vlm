@@ -1,0 +1,143 @@
+{
+  "status": "passed",
+  "at": "2026-11-09T04:33:13.978495+00:00",
+  "hf_local_stage_receipt": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/a06/jobs/upload-models-a06/nas-staging-complete.json",
+  "hf_local_stage_sha256": "3cfd431661ab4d89eb6da4577775bd83bfdc4f2e0b1b4b40679f22183fc13191",
+  "new_job_source_streams": 8,
+  "budget": {
+    "at": "2026-11-09T04:33:13.970198+00:00",
+    "status": "passed",
+    "new_source_streams": 8,
+    "existing_reserved_source_streams": 4,
+    "total_source_streams": 12,
+    "limit": 16,
+    "source_pools_after_submission": 2,
+    "third_bulk_preparation_allowed": false,
+    "controllers": [
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01/jobs/smoke-n-twopass-a01",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01/jobs/smoke-n-twopass-sep-a01",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/jobs/judge-n-twopass-a04",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/jobs/judge-n-twopass-sep-a04",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-a02",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-dist-s42-a02",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-reader-sep-s42-a02",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-selfdistill-own-s42-twopass-a02",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-x-dist-s42-a02",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-final-judge/jobs/judge-n-selfdistill-own-s42-twopass-a01",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-smoke-eval/jobs/smoke-eval-n-twopass-a03",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-smoke-eval/jobs/smoke-eval-n-twopass-sep-a03",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/jobs/smoke-eval-n-twopass-a04",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/jobs/smoke-eval-n-twopass-sep-a04",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a06-formal/jobs/train-n-twopass-a06",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a07-formal/jobs/train-n-twopass-sep-a07",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a01-anchors/jobs/anchor-n-twopass-a01",
+        "reserved_source_streams": 0,
+        "reason": "training-started-after-preparation"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/a06/jobs/upload-models-a06",
+        "reserved_source_streams": 0,
+        "reason": "worker-terminal"
+      },
+      {
+        "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/resume-a02/jobs/package-resume-a02",
+        "reserved_source_streams": 4,
+        "reason": "resume-packaging-reserved"
+      }
+    ],
+    "public_receipt_sha256": {
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01/jobs/smoke-n-twopass-a01/worker/completion.json": "76aa6756a0ba9d4c0720cd814d2af6b31d45cf0c07e81d0ae0665c9d3fe003ae",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01/jobs/smoke-n-twopass-sep-a01/worker/completion.json": "8ce4521a86e23f888a8e435bc839a99cfe16cb2f16e0cdcc943e25e2c0de0b35",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/jobs/judge-n-twopass-a04/worker/completion.json": "f2be7cc4b1b39d47f9388e6fbb6d2410495b44d5703fe943975441cacb5b543c",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a01-judge/jobs/judge-n-twopass-sep-a04/worker/completion.json": "ae10c8091d48d74f49d7d689343e1340c811246e6b13890034d2de35e304f59c",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-a02/worker/completion.json": "f938ef08538099b88f78b962ff419bc4ccc9f9ae59cd9b015fa26dae876b8607",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02/jobs/smoke-n-twopass-sep-a02/worker/completion.json": "38ac38e72ef84b1bda9918e60389be0e18aa510da4d49bcd9f442552090dc2d3",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-dist-s42-a02/worker/completion.json": "343af0ac9f6744e2c64a3701b539a019d85c2ebc2a76976ba9db544048496c77",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-reader-sep-s42-a02/worker/completion.json": "56897a55110bdbab01e42ac00661aceb7e770149c830f84917a8c1e2d02ef4c1",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-selfdistill-own-s42-twopass-a02/worker/completion.json": "0a4b53a09b3759c897a07e4177437a7c06a4aab8c84fcdb6ff138505d95df19b",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-x-dist-s42-a02/worker/completion.json": "4d4246afb27fab4bbab31deb2edeeb02f0fc6484b05312f7ad2a9f3fe6cc627e",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-final-judge/jobs/judge-n-selfdistill-own-s42-twopass-a01/worker/completion.json": "c63a41e0babbe0b526297fcdc016bd2f7380235bb762db6463d0752ab0622910",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-smoke-eval/jobs/smoke-eval-n-twopass-a03/worker/completion.json": "22d9a4a66cf8da542fee132edd452023714e7dbbf06fe96af137d804dc389b26",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a03-smoke-eval/jobs/smoke-eval-n-twopass-sep-a03/worker/completion.json": "46fb084f5c4300c6b6af563220291af02f0718d58f87f73a28c158bed01df9ab",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/jobs/smoke-eval-n-twopass-a04/worker/completion.json": "b9490f69b2c958f86d637f7c71693078f8732b265260d4b3d3f81999e0195809",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a04-smoke-eval/jobs/smoke-eval-n-twopass-sep-a04/worker/completion.json": "fa4e316f22fb9ffce9e5b6fc80dd558fe014f961ddfabee2bb7ddd53cb9ef0e4",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a06-formal/jobs/train-n-twopass-a06/worker/completion.json": "01a272796dac6da53b90ea23026190ba9bf667caa1852db3da1695d16b618f03",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a07-formal/jobs/train-n-twopass-sep-a07/worker/completion.json": "a6e56bdf8c81ab256800d56ca635d64df6719ff561909e4b3f631ab5f2c5c107",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a01-anchors/jobs/anchor-n-twopass-a01/submission.json": "b1833bc0c53e13747eb399c716f03711380aa14659abfa96c520223d1c261981",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a01-anchors/jobs/anchor-n-twopass-a01/worker/phases.jsonl": "f1a9617dc163568638ed0ee3864b3603e6b3715f6e907a12797a8b29db259321",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/a06/jobs/upload-models-a06/completion.json": "a3f34c96990b9afd6f80d6ee5e64c75447331335bb02f8e112549cd4e3c2788d"
+    },
+    "native_queries": 0,
+    "worker_mutations": 0
+  }
+}

@@ -23,7 +23,8 @@ output_root: $VLM_RUNS_ROOT/2026-11-07-thesis-controls
 gpu_budget: 3 jobs x 4 GPUs x about 4.9-6.6 h, about 69 GPU-h for training (one seed per arm), plus smoke (about 3.5 GPU-h), evaluation (about 9 GPU-h) and 9 judge passes
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 2ecf91352bf318e4, arm: n-twopass, kind: smoke}
+  - {"id": "2ecf91352bf318e4", "arm": "n-twopass", "kind": "smoke", "state": "COMPLETED"}
+  - {"id": "b7521a129ec47aa1", "arm": "n-reader-sep", "kind": "smoke", "state": "QUEUED"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -34,7 +35,7 @@ tldr:
   answer: Not yet; no new control has completed training or held-out evaluation.
   meaning: The prescribed launch checks are in progress; scientific conclusions require the completed comparisons.
   needs_decision:
-  progress: First of two required anchor smokes submitted; zero of three formal arms submitted.
+  progress: "P anchor passed four steps with the original step-1 tolerance; the R-SEP anchor has been submitted. The second anchor and all three complete new-arm smokes and judges remain required. Zero of three formal arms submitted."
   eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -581,3 +582,5 @@ Filled at the results stage.
     [Native receipt](setup/evidence/first-anchor-20261109/submission.json), [deployed operational package](setup/merlin-anchor-a01/README.md), [20 CPU checks and ten config compositions](setup/merlin-anchor-a01/validation.json), and [deployment identity](setup/evidence/first-anchor-20261109/deployment.json).
     Input preparation uses the existing verified shared training corpus without copying it into GPU allocations. After the delivery worker finished its fully SHA-verified local staging, the coordinator released up to two eight-reader preparation pools (sixteen source readers total); queued jobs reserve their pool and no third bulk preparation is allowed. An eight-reader GPU preparation with a four-reader CPU preparation totals twelve. All already-submitted workers remain frozen.
     [Release evidence](setup/evidence/first-anchor-20261109/nas-budget-release.json) and [18 CPU budget fixtures](setup/evidence/first-anchor-20261109/source-budget-validation.json). New required checkpoints return to the dedicated small-vlm Azure paths without optimizer state; no FreeMorph repository is a target.
+
+- 2026-11-09: submitted the second prescribed four-step anchor, R-SEP (`n-reader-sep`), `b7521a129ec47aa1` / trial `304371537`, once at 04:33:29 UTC, at approved `9acf895e`, seed 42, four H100 and the full 22,667-step horizon. Its initial native state is queued; no worker start or anchor pass is claimed for R-SEP. The first P anchor completed successfully at 04:35:24 UTC: four finite steps, step-1 loss 12.35725212097168 versus 12.357720375061035 (relative error 3.789162362829043e-5, below 1e-4), peak allocated memory 39.45206832885742 GiB, and the approved full horizon, precision and batch verified. It entered training after verified preparation at 04:32:10 UTC. Its preparation pool is released; the queued R-SEP anchor reserves eight source readers alongside the CPU recovery packaging job's four, twelve total across two pools. No third bulk pool, scope change, training replay or formal release occurred. Both measured anchors and all three complete new-arm smokes/judges remain required. [Submission](setup/evidence/second-anchor-20261109/submission.json), [budget proof](setup/evidence/second-anchor-20261109/nas-budget-release.json), [P anchor audit](setup/evidence/second-anchor-20261109/p-anchor-audit.json), [public observation](setup/evidence/second-anchor-20261109/observation.json).
