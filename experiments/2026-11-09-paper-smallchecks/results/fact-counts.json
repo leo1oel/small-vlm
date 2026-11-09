@@ -1,0 +1,1196 @@
+{
+  "2026-10-14-p1a-e11-factorial-0p6b/n-dist-s42": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "n-dist-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2504,
+        "no": 3766,
+        "not_mentioned": 8695,
+        "total": 14965,
+        "C": 41.897761443367855,
+        "P": 39.93620414673046,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2492,
+        "no": 4003,
+        "not_mentioned": 8470,
+        "total": 14965,
+        "C": 43.401269629134646,
+        "P": 38.3679753656659,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2513,
+        "no": 4211,
+        "not_mentioned": 8241,
+        "total": 14965,
+        "C": 44.93150684931507,
+        "P": 37.37358715050565,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2503.0,
+      "no": 3993.3333333333335,
+      "not_mentioned": 8468.666666666666,
+      "total": 14965.0,
+      "C": 43.41017930727253,
+      "P": 38.55925555430067
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/n-dist-s43": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "n-dist-s43",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2456,
+        "no": 3980,
+        "not_mentioned": 8529,
+        "total": 14965,
+        "C": 43.00701637153358,
+        "P": 38.16034804226228,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2437,
+        "no": 3882,
+        "not_mentioned": 8646,
+        "total": 14965,
+        "C": 42.22519211493485,
+        "P": 38.56622883367621,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2445,
+        "no": 3848,
+        "not_mentioned": 8672,
+        "total": 14965,
+        "C": 42.05145339124624,
+        "P": 38.85269346893374,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s43/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2446.0,
+      "no": 3903.3333333333335,
+      "not_mentioned": 8615.666666666666,
+      "total": 14965.0,
+      "C": 42.42788729257156,
+      "P": 38.52642344829074
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/n-none-s42": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "n-none-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1416,
+        "no": 3850,
+        "not_mentioned": 9699,
+        "total": 14965,
+        "C": 35.188773805546276,
+        "P": 26.889479680972276,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1419,
+        "no": 3772,
+        "not_mentioned": 9774,
+        "total": 14965,
+        "C": 34.68760441029068,
+        "P": 27.335773454055094,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1433,
+        "no": 4005,
+        "not_mentioned": 9527,
+        "total": 14965,
+        "C": 36.33812228533244,
+        "P": 26.35159985288709,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 1422.6666666666667,
+      "no": 3875.6666666666665,
+      "not_mentioned": 9666.666666666666,
+      "total": 14965.0,
+      "C": 35.4048335003898,
+      "P": 26.858950995971487
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/n-none-s43": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "n-none-s43",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1425,
+        "no": 3592,
+        "not_mentioned": 9948,
+        "total": 14965,
+        "C": 33.524891413297695,
+        "P": 28.403428343631653,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s43/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1399,
+        "no": 3678,
+        "not_mentioned": 9888,
+        "total": 14965,
+        "C": 33.92582692950217,
+        "P": 27.55564309631672,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s43/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1418,
+        "no": 3662,
+        "not_mentioned": 9885,
+        "total": 14965,
+        "C": 33.945873705312394,
+        "P": 27.913385826771652,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-none-s43/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 1414.0,
+      "no": 3644.0,
+      "not_mentioned": 9907.0,
+      "total": 14965.0,
+      "C": 33.79886401603742,
+      "P": 27.957485755573344
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/x-dist-s42": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "x-dist-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3227,
+        "no": 3736,
+        "not_mentioned": 8002,
+        "total": 14965,
+        "C": 46.528566655529566,
+        "P": 46.34496625017952,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3216,
+        "no": 3946,
+        "not_mentioned": 7803,
+        "total": 14965,
+        "C": 47.85833611760775,
+        "P": 44.90365819603463,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3218,
+        "no": 3692,
+        "not_mentioned": 8055,
+        "total": 14965,
+        "C": 46.174406949548946,
+        "P": 46.57018813314038,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 3220.3333333333335,
+      "no": 3791.3333333333335,
+      "not_mentioned": 7953.333333333333,
+      "total": 14965.0,
+      "C": 46.85376990756208,
+      "P": 45.93960419311818
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/x-dist-s43": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "x-dist-s43",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3280,
+        "no": 3756,
+        "not_mentioned": 7929,
+        "total": 14965,
+        "C": 47.01637153357835,
+        "P": 46.61739624786811,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3301,
+        "no": 3818,
+        "not_mentioned": 7846,
+        "total": 14965,
+        "C": 47.570998997661206,
+        "P": 46.36887203258885,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3328,
+        "no": 3839,
+        "not_mentioned": 7798,
+        "total": 14965,
+        "C": 47.89174741062479,
+        "P": 46.43504953257988,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s43/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 3303.0,
+      "no": 3804.3333333333335,
+      "not_mentioned": 7857.666666666667,
+      "total": 14965.0,
+      "C": 47.493039313954775,
+      "P": 46.47377260434561
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/x-none-s42": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "x-none-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1277,
+        "no": 3521,
+        "not_mentioned": 10167,
+        "total": 14965,
+        "C": 32.061476779151356,
+        "P": 26.61525635681534,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1271,
+        "no": 3673,
+        "not_mentioned": 10021,
+        "total": 14965,
+        "C": 33.03708653524892,
+        "P": 25.707928802588995,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1287,
+        "no": 3650,
+        "not_mentioned": 10028,
+        "total": 14965,
+        "C": 32.99031072502506,
+        "P": 26.068462629127,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 1278.3333333333333,
+      "no": 3614.6666666666665,
+      "not_mentioned": 10072.0,
+      "total": 14965.0,
+      "C": 32.696291346475114,
+      "P": 26.130549262843783
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/x-none-s43": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "x-none-s43",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1046,
+        "no": 3888,
+        "not_mentioned": 10031,
+        "total": 14965,
+        "C": 32.97026394921483,
+        "P": 21.199837859748683,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1031,
+        "no": 3667,
+        "not_mentioned": 10267,
+        "total": 14965,
+        "C": 31.39325091881056,
+        "P": 21.94550872711792,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 1039,
+        "no": 3842,
+        "not_mentioned": 10084,
+        "total": 14965,
+        "C": 32.61610424323421,
+        "P": 21.28662159393567,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-none-s43/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 1038.6666666666667,
+      "no": 3799.0,
+      "not_mentioned": 10127.333333333334,
+      "total": 14965.0,
+      "C": 32.326539703753205,
+      "P": 21.47732272693409
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/x-sig-s42": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "x-sig-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 6439,
+        "no": 2727,
+        "not_mentioned": 5799,
+        "total": 14965,
+        "C": 61.24958235883729,
+        "P": 70.24874536329915,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 6445,
+        "no": 2749,
+        "not_mentioned": 5771,
+        "total": 14965,
+        "C": 61.43668559973271,
+        "P": 70.10006525995215,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 6415,
+        "no": 2799,
+        "not_mentioned": 5751,
+        "total": 14965,
+        "C": 61.57033077180087,
+        "P": 69.62231387019753,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 6433.0,
+      "no": 2758.3333333333335,
+      "not_mentioned": 5773.666666666667,
+      "total": 14965.0,
+      "C": 61.418866243456954,
+      "P": 69.99037483114961
+    }
+  },
+  "2026-10-14-p1a-e11-factorial-0p6b/x-sig-s43": {
+    "experiment": "2026-10-14-p1a-e11-factorial-0p6b",
+    "arm": "x-sig-s43",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 6378,
+        "no": 2857,
+        "not_mentioned": 5730,
+        "total": 14965,
+        "C": 61.71065820247244,
+        "P": 69.06334596643205,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 6357,
+        "no": 2878,
+        "not_mentioned": 5730,
+        "total": 14965,
+        "C": 61.71065820247244,
+        "P": 68.83595018949649,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 6372,
+        "no": 2904,
+        "not_mentioned": 5689,
+        "total": 14965,
+        "C": 61.98463080521216,
+        "P": 68.69340232858991,
+        "source": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-sig-s43/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 6369.0,
+      "no": 2879.6666666666665,
+      "not_mentioned": 5716.333333333333,
+      "total": 14965.0,
+      "C": 61.80198240338567,
+      "P": 68.86423282817282
+    }
+  },
+  "2026-10-24-route-selfdistill/n-dist-s42": {
+    "experiment": "2026-10-24-route-selfdistill",
+    "arm": "n-dist-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2481,
+        "no": 3680,
+        "not_mentioned": 8804,
+        "total": 14965,
+        "C": 41.16939525559639,
+        "P": 40.26943677974355,
+        "source": "experiments/2026-10-24-route-selfdistill/results/n-dist-s42/judge/pass-1/verdicts.jsonl"
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2513,
+        "no": 3625,
+        "not_mentioned": 8827,
+        "total": 14965,
+        "C": 41.015703307718006,
+        "P": 40.94167481264255,
+        "source": "experiments/2026-10-24-route-selfdistill/results/n-dist-s42/judge/pass-2/verdicts.jsonl"
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2489,
+        "no": 3661,
+        "not_mentioned": 8815,
+        "total": 14965,
+        "C": 41.0958904109589,
+        "P": 40.47154471544715,
+        "source": "experiments/2026-10-24-route-selfdistill/results/n-dist-s42/judge/pass-3/verdicts.jsonl"
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2494.3333333333335,
+      "no": 3655.3333333333335,
+      "not_mentioned": 8815.333333333334,
+      "total": 14965.0,
+      "C": 41.09366299142443,
+      "P": 40.56088543594442
+    }
+  },
+  "2026-10-24-route-selfdistill/x-dist-s42": {
+    "experiment": "2026-10-24-route-selfdistill",
+    "arm": "x-dist-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3194,
+        "no": 3573,
+        "not_mentioned": 8198,
+        "total": 14965,
+        "C": 45.21884396926161,
+        "P": 47.199645337668095,
+        "source": "experiments/2026-10-24-route-selfdistill/results/x-dist-s42/judge/pass-1/verdicts.jsonl"
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3182,
+        "no": 3481,
+        "not_mentioned": 8302,
+        "total": 14965,
+        "C": 44.52388907450718,
+        "P": 47.756265946270446,
+        "source": "experiments/2026-10-24-route-selfdistill/results/x-dist-s42/judge/pass-2/verdicts.jsonl"
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3192,
+        "no": 3533,
+        "not_mentioned": 8240,
+        "total": 14965,
+        "C": 44.938189107918475,
+        "P": 47.46468401486989,
+        "source": "experiments/2026-10-24-route-selfdistill/results/x-dist-s42/judge/pass-3/verdicts.jsonl"
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 3189.3333333333335,
+      "no": 3529.0,
+      "not_mentioned": 8246.666666666666,
+      "total": 14965.0,
+      "C": 44.89364071722909,
+      "P": 47.473531766269474
+    }
+  },
+  "2026-11-03-reader-variants/n-reader-avr-s42": {
+    "experiment": "2026-11-03-reader-variants",
+    "arm": "n-reader-avr-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2927,
+        "no": 3701,
+        "not_mentioned": 8337,
+        "total": 14965,
+        "C": 44.29001002338791,
+        "P": 44.16113458056729,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-avr-s42/judge/pass-1/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2902,
+        "no": 3981,
+        "not_mentioned": 8082,
+        "total": 14965,
+        "C": 45.99398596725693,
+        "P": 42.161848031381666,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-avr-s42/judge/pass-2/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2901,
+        "no": 3605,
+        "not_mentioned": 8459,
+        "total": 14965,
+        "C": 43.474774473772136,
+        "P": 44.58960959114663,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-avr-s42/judge/pass-3/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2910.0,
+      "no": 3762.3333333333335,
+      "not_mentioned": 8292.666666666666,
+      "total": 14965.0,
+      "C": 44.586256821472325,
+      "P": 43.63753073436519
+    }
+  },
+  "2026-11-03-reader-variants/n-reader-gains-s42": {
+    "experiment": "2026-11-03-reader-variants",
+    "arm": "n-reader-gains-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2450,
+        "no": 3688,
+        "not_mentioned": 8827,
+        "total": 14965,
+        "C": 41.015703307718006,
+        "P": 39.91528185076572,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-gains-s42/judge/pass-1/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2452,
+        "no": 3756,
+        "not_mentioned": 8757,
+        "total": 14965,
+        "C": 41.48346140995657,
+        "P": 39.49742268041237,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-gains-s42/judge/pass-2/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2443,
+        "no": 3808,
+        "not_mentioned": 8714,
+        "total": 14965,
+        "C": 41.770798529903104,
+        "P": 39.08174692049272,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-gains-s42/judge/pass-3/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2448.3333333333335,
+      "no": 3750.6666666666665,
+      "not_mentioned": 8766.0,
+      "total": 14965.0,
+      "C": 41.423321082525895,
+      "P": 39.49815048389027
+    }
+  },
+  "2026-11-03-reader-variants/n-reader-kv-copy-s42": {
+    "experiment": "2026-11-03-reader-variants",
+    "arm": "n-reader-kv-copy-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2777,
+        "no": 3664,
+        "not_mentioned": 8524,
+        "total": 14965,
+        "C": 43.04042766455062,
+        "P": 43.11442322620711,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-kv-copy-s42/judge/pass-1/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2776,
+        "no": 3669,
+        "not_mentioned": 8520,
+        "total": 14965,
+        "C": 43.06715669896425,
+        "P": 43.07214895267649,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-kv-copy-s42/judge/pass-2/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2789,
+        "no": 3579,
+        "not_mentioned": 8597,
+        "total": 14965,
+        "C": 42.552622786501836,
+        "P": 43.79711055276382,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-kv-copy-s42/judge/pass-3/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2780.6666666666665,
+      "no": 3637.3333333333335,
+      "not_mentioned": 8547.0,
+      "total": 14965.0,
+      "C": 42.886735716672234,
+      "P": 43.327894243882476
+    }
+  },
+  "2026-11-03-reader-variants/n-reader-s42": {
+    "experiment": "2026-11-03-reader-variants",
+    "arm": "n-reader-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2848,
+        "no": 3830,
+        "not_mentioned": 8287,
+        "total": 14965,
+        "C": 44.624122953558306,
+        "P": 42.64749925127283,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-s42/judge/pass-1/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2843,
+        "no": 3781,
+        "not_mentioned": 8341,
+        "total": 14965,
+        "C": 44.26328098897427,
+        "P": 42.91968599033817,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-s42/judge/pass-2/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2844,
+        "no": 3810,
+        "not_mentioned": 8311,
+        "total": 14965,
+        "C": 44.463748747076515,
+        "P": 42.74120829576195,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-s42/judge/pass-3/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2845.0,
+      "no": 3807.0,
+      "not_mentioned": 8313.0,
+      "total": 14965.0,
+      "C": 44.45038422986969,
+      "P": 42.76946451245765
+    }
+  },
+  "2026-11-03-reader-variants/n-reader-sep-s42": {
+    "experiment": "2026-11-03-reader-variants",
+    "arm": "n-reader-sep-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2864,
+        "no": 3548,
+        "not_mentioned": 8553,
+        "total": 14965,
+        "C": 42.84664216505179,
+        "P": 44.666250779787894,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-sep-s42/judge/pass-1/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2873,
+        "no": 3669,
+        "not_mentioned": 8423,
+        "total": 14965,
+        "C": 43.71533578349482,
+        "P": 43.9162335677163,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-sep-s42/judge/pass-2/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2841,
+        "no": 3570,
+        "not_mentioned": 8554,
+        "total": 14965,
+        "C": 42.83995990644838,
+        "P": 44.314459522695365,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-sep-s42/judge/pass-3/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2859.3333333333335,
+      "no": 3595.6666666666665,
+      "not_mentioned": 8510.0,
+      "total": 14965.0,
+      "C": 43.13397928499833,
+      "P": 44.298981290066514
+    }
+  },
+  "2026-11-03-reader-variants/n-reader-text-kv-s42": {
+    "experiment": "2026-11-03-reader-variants",
+    "arm": "n-reader-text-kv-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2901,
+        "no": 3736,
+        "not_mentioned": 8328,
+        "total": 14965,
+        "C": 44.35015035081857,
+        "P": 43.70950730751846,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-text-kv-s42/judge/pass-1/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2853,
+        "no": 3691,
+        "not_mentioned": 8421,
+        "total": 14965,
+        "C": 43.72870030070164,
+        "P": 43.59718826405868,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-text-kv-s42/judge/pass-2/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2888,
+        "no": 3753,
+        "not_mentioned": 8324,
+        "total": 14965,
+        "C": 44.37687938523221,
+        "P": 43.487426592380665,
+        "source": "experiments/2026-11-03-reader-variants/results/n-reader-text-kv-s42/judge/pass-3/verdicts.jsonl.gz",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2880.6666666666665,
+      "no": 3726.6666666666665,
+      "not_mentioned": 8357.666666666666,
+      "total": 14965.0,
+      "C": 44.1519100122508,
+      "P": 43.59804072131927
+    }
+  },
+  "2026-11-06-twopass-benchmarks/n-dist-s42": {
+    "experiment": "2026-11-06-twopass-benchmarks",
+    "arm": "n-dist-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2555,
+        "no": 3569,
+        "not_mentioned": 8841,
+        "total": 14965,
+        "C": 40.9221516872703,
+        "P": 41.72109732201176,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2536,
+        "no": 3770,
+        "not_mentioned": 8659,
+        "total": 14965,
+        "C": 42.13832275309054,
+        "P": 40.21566761814145,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2546,
+        "no": 3648,
+        "not_mentioned": 8771,
+        "total": 14965,
+        "C": 41.389909789508856,
+        "P": 41.104294478527606,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2545.6666666666665,
+      "no": 3662.3333333333335,
+      "not_mentioned": 8757.0,
+      "total": 14965.0,
+      "C": 41.48346140995657,
+      "P": 41.0136864728936
+    }
+  },
+  "2026-11-06-twopass-benchmarks/n-selfdistill-own-s42": {
+    "experiment": "2026-11-06-twopass-benchmarks",
+    "arm": "n-selfdistill-own-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2444,
+        "no": 4124,
+        "not_mentioned": 8397,
+        "total": 14965,
+        "C": 43.88907450718343,
+        "P": 37.21071863580999,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2432,
+        "no": 4050,
+        "not_mentioned": 8483,
+        "total": 14965,
+        "C": 43.314400267290345,
+        "P": 37.51928417155199,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2434,
+        "no": 3962,
+        "not_mentioned": 8569,
+        "total": 14965,
+        "C": 42.73972602739726,
+        "P": 38.05503439649781,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2436.6666666666665,
+      "no": 4045.3333333333335,
+      "not_mentioned": 8483.0,
+      "total": 14965.0,
+      "C": 43.314400267290345,
+      "P": 37.595012401286596
+    }
+  },
+  "2026-11-06-twopass-benchmarks/n-selfdistill-own-s42-twopass": {
+    "experiment": "2026-11-06-twopass-benchmarks",
+    "arm": "n-selfdistill-own-s42-twopass",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2795,
+        "no": 3891,
+        "not_mentioned": 8279,
+        "total": 14965,
+        "C": 44.67758102238557,
+        "P": 41.80376906969788,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2778,
+        "no": 3881,
+        "not_mentioned": 8306,
+        "total": 14965,
+        "C": 44.497160040093554,
+        "P": 41.717975672022824,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2814,
+        "no": 3783,
+        "not_mentioned": 8368,
+        "total": 14965,
+        "C": 44.08286000668226,
+        "P": 42.65575261482492,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2795.6666666666665,
+      "no": 3851.6666666666665,
+      "not_mentioned": 8317.666666666666,
+      "total": 14965.0,
+      "C": 44.41920035638713,
+      "P": 42.059165785515205
+    }
+  },
+  "2026-11-06-twopass-benchmarks/n-selfdistill-s42": {
+    "experiment": "2026-11-06-twopass-benchmarks",
+    "arm": "n-selfdistill-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2465,
+        "no": 3562,
+        "not_mentioned": 8938,
+        "total": 14965,
+        "C": 40.273972602739725,
+        "P": 40.89928654388585,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2479,
+        "no": 3742,
+        "not_mentioned": 8744,
+        "total": 14965,
+        "C": 41.57033077180087,
+        "P": 39.84889889085356,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2499,
+        "no": 3617,
+        "not_mentioned": 8849,
+        "total": 14965,
+        "C": 40.86869361844303,
+        "P": 40.860039241334206,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2481.0,
+      "no": 3640.3333333333335,
+      "not_mentioned": 8843.666666666666,
+      "total": 14965.0,
+      "C": 40.90433233099454,
+      "P": 40.53607489202454
+    }
+  },
+  "2026-11-06-twopass-benchmarks/n-selfdistill-s42-twopass": {
+    "experiment": "2026-11-06-twopass-benchmarks",
+    "arm": "n-selfdistill-s42-twopass",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2878,
+        "no": 3729,
+        "not_mentioned": 8358,
+        "total": 14965,
+        "C": 44.14968259271634,
+        "P": 43.55986075374603,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42-twopass/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2864,
+        "no": 3887,
+        "not_mentioned": 8214,
+        "total": 14965,
+        "C": 45.11192783160708,
+        "P": 42.4233446896756,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42-twopass/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 2884,
+        "no": 3672,
+        "not_mentioned": 8409,
+        "total": 14965,
+        "C": 43.808887403942535,
+        "P": 43.99023794996949,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42-twopass/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 2875.3333333333335,
+      "no": 3762.6666666666665,
+      "not_mentioned": 8327.0,
+      "total": 14965.0,
+      "C": 44.356832609421986,
+      "P": 43.32448113113037
+    }
+  },
+  "2026-11-06-twopass-benchmarks/x-dist-s42": {
+    "experiment": "2026-11-06-twopass-benchmarks",
+    "arm": "x-dist-s42",
+    "passes": [
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3192,
+        "no": 3785,
+        "not_mentioned": 7988,
+        "total": 14965,
+        "C": 46.62211827597728,
+        "P": 45.750322488175435,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/judge/pass-1/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3170,
+        "no": 3772,
+        "not_mentioned": 8023,
+        "total": 14965,
+        "C": 46.388239224858005,
+        "P": 45.6640737539614,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/judge/pass-2/verdicts.jsonl",
+        "matches_metrics_json": true
+      },
+      {
+        "images_ok": 300,
+        "images_failed": 0,
+        "yes": 3208,
+        "no": 3878,
+        "not_mentioned": 7879,
+        "total": 14965,
+        "C": 47.35048446374875,
+        "P": 45.272368049675414,
+        "source": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/judge/pass-3/verdicts.jsonl",
+        "matches_metrics_json": true
+      }
+    ],
+    "mean_over_passes": {
+      "yes": 3190.0,
+      "no": 3811.6666666666665,
+      "not_mentioned": 7963.333333333333,
+      "total": 14965.0,
+      "C": 46.78694732152801,
+      "P": 45.56225476393741
+    }
+  }
+}

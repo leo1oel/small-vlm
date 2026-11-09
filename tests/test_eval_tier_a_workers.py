@@ -118,7 +118,21 @@ def test_likelihood_scores_do_not_depend_on_the_worker_count(
         results[2],
     )
     for (a,), (b,) in zip(scored_1, scored_2, strict=True):
-        assert set(a) == set(b) == {"image", "tokens", "image_first", "gray", "text", "text_tokens"}
+        assert (
+            set(a)
+            == set(b)
+            == {
+                "image",
+                "tokens",
+                "image_first",
+                "image_last",
+                "gray",
+                "gray_last",
+                "text",
+                "text_tokens",
+                "text_last",
+            }
+        )
         for name in a:
             np.testing.assert_array_equal(a[name], b[name])
     for x, y in zip(prior_1 + text_prior_1, prior_2 + text_prior_2, strict=True):
@@ -144,7 +158,7 @@ def test_text_only_first_and_last_token_scores_match_unbatched_forwards(
     texts = ["A red ball.", "Two dogs play in the snow.", "A photo of an apple."]
     image = open_rgb(images[0])
     logp, tokens, first, last = scorer.score(image, texts)
-    text, text_tokens = scorer.score_text(texts)
+    text, text_tokens, text_last = scorer.score_text(texts)
     media = prepare_media_inputs(scorer.model, scorer.processor, [image], [], scorer.data_args)
     device = scorer.device
     for i, caption in enumerate(texts):
@@ -171,6 +185,7 @@ def test_text_only_first_and_last_token_scores_match_unbatched_forwards(
         rest = [F.log_softmax(alone[j - 2].float(), -1)[ids[j]].item() for j in scored[1:]]
         assert text_tokens[i] == len(scored) - 1
         assert text[i] == pytest.approx(sum(rest), abs=1e-3)
+        assert text_last[i] == pytest.approx(rest[-1], abs=1e-4)
 
 
 def test_pope_and_sugarcrepe_rows_carry_every_reference(
@@ -396,3 +411,176 @@ def test_imagenet_zeroshot_keeps_its_scores_and_adds_the_period_free_top1(
     assert summary["top1_no_period"]["value"] == pytest.approx(
         np.mean([r["correct_no_period"] for r in rows])
     )
+
+
+def test_period_free_pope_and_sugarcrepe_score_the_texts_without_their_period(
+    checkpoint: Path, images: list[Path], tmp_path: Path, require_deepspeed: None
+) -> None:
+    """Off, the rows and summaries keep exactly their fields; on, every no-period score
+    is the score of the text with its closing period cut off, under each reference, and
+    a text without a closing period keeps its score."""
+    from likelihood_suite import (
+        POPE_TEMPLATE,
+        ScorerPool,
+        article,
+        load_image,
+        run_pope,
+        run_sugarcrepe,
+        score_conditions,
+    )
+
+    pope_dir, crepe_dir = tmp_path / "pope", tmp_path / "crepe"
+    for directory in (pope_dir, crepe_dir):
+        directory.mkdir()
+        for path in images:
+            (directory / path.name).symlink_to(path)
+    objects = ("dog", "apple")
+    samples = [
+        {
+            "key": f"{split}-{p.stem}-{o}",
+            "image_key": p.stem,
+            "image": p.name,
+            "split": split,
+            "object": o,
+            "label": int(o == "dog") ^ (i % 2),
+        }
+        for i, p in enumerate(images)
+        for split in ("adversarial", "random")
+        for o in objects
+    ]
+    (pope_dir / "manifest.json").write_text(json.dumps({"samples": samples}))
+    # As in SugarCrepe, some positives (COCO captions) lack the period their negative has.
+    pair_texts = [("A red ball", "Two dogs play."), ("A red ball.", "Two dogs play in the snow.")]
+    pairs = [
+        {
+            "key": f"pair{i}",
+            "subset": ("replace_obj", "add_att")[i % 2],
+            "image": p.name,
+            "positive": pair_texts[i % 2][0],
+            "negative": pair_texts[i % 2][1],
+        }
+        for i, p in enumerate(images)
+    ]
+    (crepe_dir / "manifest.json").write_text(json.dumps({"samples": pairs}))
+    off, on = tmp_path / "off", tmp_path / "on"
+    statements = [POPE_TEMPLATE.format(article=article(o), object=o) for o in objects]
+    with ScorerPool(checkpoint, False, 1) as pool:
+        pope_off = run_pope(pool, pope_dir, off, 0)
+        crepe_off = run_sugarcrepe(pool, crepe_dir, off, 0)
+        pope_on = run_pope(pool, pope_dir, on, 0, period_free=True)
+        crepe_on = run_sugarcrepe(pool, crepe_dir, on, 0, period_free=True)
+        # The texts with their closing period cut off, scored as texts of their own.
+        work = [(p, [t.removesuffix(".") for t in statements]) for p in images]
+        bare_pope = dict(
+            zip(
+                [p.stem for p in images],
+                [r for _, (r,) in pool.scored(pool.map(score_conditions, work, load_image))],
+                strict=True,
+            )
+        )
+        work = [
+            (
+                crepe_dir / pair["image"],
+                [pair[k].removesuffix(".") for k in ("positive", "negative")],
+            )
+            for pair in pairs
+        ]
+        bare_crepe = [r for _, (r,) in pool.scored(pool.map(score_conditions, work, load_image))]
+
+    def rows(directory: Path, task: str) -> list[dict]:
+        return [json.loads(line) for line in (directory / f"{task}.jsonl").read_text().splitlines()]
+
+    pope_fields = [
+        "key",
+        "image_key",
+        "split",
+        "object",
+        "label",
+        "logp_image",
+        "logp_gray",
+        "llr",
+        "tokens",
+        "logp_image_tail",
+        "logp_text",
+        "llr_text",
+        "tokens_text",
+    ]
+    crepe_fields = [
+        "key",
+        "subset",
+        "logp_positive",
+        "logp_negative",
+        "prior_positive",
+        "prior_negative",
+        "tokens",
+        "correct",
+        "correct_debiased",
+        "tail_positive",
+        "tail_negative",
+        "text_positive",
+        "text_negative",
+        "tokens_text",
+        "correct_text_debiased",
+    ]
+    # Off: exactly the fields, in the order, the suite wrote before the option existed.
+    assert all(list(r) == pope_fields for r in rows(off, "pope"))
+    assert all(list(r) == crepe_fields for r in rows(off, "sugarcrepe"))
+    assert set(pope_off["summary"]["all"]) == {"auroc_llr", "auroc_logp_image", "auroc_llr_text"}
+    assert set(crepe_off["summary"]) == {"replace_obj", "add_att", "all", "mean_of_subsets"}
+    assert set(crepe_off["summary"]["all"]) == {
+        "accuracy",
+        "accuracy_debiased",
+        "accuracy_text_debiased",
+    }
+    # On: the same rows and summary, plus the no-period fields after them.
+    for row_off, row_on in zip(rows(off, "pope"), rows(on, "pope"), strict=True):
+        assert list(row_on)[: len(pope_fields)] == pope_fields
+        for field in pope_fields:
+            assert row_on[field] == pytest.approx(row_off[field], abs=1e-6)
+        bare = bare_pope[row_on["image_key"]]
+        i = objects.index(row_on["object"])
+        tail = bare["image"][i] - bare["image_first"][i]
+        assert row_on["logp_image_no_period"] == pytest.approx(bare["image"][i], abs=1e-4)
+        assert row_on["llr_no_period"] == pytest.approx(
+            bare["image"][i] - bare["gray"][i], abs=1e-4
+        )
+        assert row_on["llr_text_no_period"] == pytest.approx(tail - bare["text"][i], abs=1e-4)
+    for split in ("adversarial", "random", "all"):
+        assert set(pope_on["summary"][split]) == {
+            "auroc_llr",
+            "auroc_logp_image",
+            "auroc_llr_text",
+            "auroc_llr_no_period",
+            "auroc_logp_image_no_period",
+            "auroc_llr_text_no_period",
+        }
+    for row_off, row_on, bare in zip(
+        rows(off, "sugarcrepe"), rows(on, "sugarcrepe"), bare_crepe, strict=True
+    ):
+        assert list(row_on)[: len(crepe_fields)] == crepe_fields
+        for field in crepe_fields:
+            assert row_on[field] == pytest.approx(row_off[field], abs=1e-6)
+        logp, prior, text = bare["image"], bare["gray"], bare["text"]
+        tail = logp - bare["image_first"]
+        assert row_on["logp_positive_no_period"] == pytest.approx(logp[0], abs=1e-4)
+        assert row_on["logp_negative_no_period"] == pytest.approx(logp[1], abs=1e-4)
+        assert row_on["correct_no_period"] == int(logp[0] > logp[1])
+        assert row_on["correct_debiased_no_period"] == int(logp[0] - prior[0] > logp[1] - prior[1])
+        assert row_on["correct_text_debiased_no_period"] == int(
+            tail[0] - text[0] > tail[1] - text[1]
+        )
+    # A positive without a closing period keeps its score.
+    first = rows(on, "sugarcrepe")[0]
+    assert first["logp_positive_no_period"] == first["logp_positive"]
+    assert set(crepe_on["summary"]["all"]) == {
+        "accuracy",
+        "accuracy_debiased",
+        "accuracy_text_debiased",
+        "accuracy_no_period",
+        "accuracy_debiased_no_period",
+        "accuracy_text_debiased_no_period",
+    }
+    assert crepe_on["summary"]["all"]["accuracy_no_period"]["value"] == pytest.approx(
+        np.mean([r["correct_no_period"] for r in rows(on, "sugarcrepe")])
+    )
+    assert "mean_of_subsets_no_period" in crepe_on["summary"]

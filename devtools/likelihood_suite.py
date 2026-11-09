@@ -26,6 +26,11 @@ whole one:
                        true class in a model that reads the image strongly, since it
                        goes on describing the object instead of ending the sentence
 
+--period-free also scores POPE and SugarCrepe without the sentence end, for the same
+reason: every score of a text that ends in a period drops its last scored token, the one
+that carries the period (`*_no_period` row fields, `*_no_period` summary metrics). It is
+off by default, which leaves both tasks' rows and summaries as they were.
+
 The gray reference is not neutral for every checkpoint (a tower arm can assign ordinary
 captions a very low likelihood given a flat gray image), so each gray-referenced score
 has a text-only twin: log p(s | image) - log p(s | no image), the text-only input being
@@ -40,7 +45,7 @@ $VLM_BENCHMARKS; ImageNet-100 is selected from $VLM_IMAGENET at run time.
 
   python devtools/likelihood_suite.py --checkpoint <ckpt> --output-dir <eval>/likelihood \
       --tasks pope,sugarcrepe,imagenet100_zeroshot [--limit N] [--workers N] \
-      [--self-distill-path two_pass]
+      [--self-distill-path two_pass] [--period-free]
 
 --self-distill-path two_pass scores a self-distilled (Arm S) checkpoint's two-pass path
 (vlm.inference.eval.set_self_distill_eval_path): every image score, the gray reference
@@ -322,13 +327,15 @@ class CaptionScorer:
         return result
 
     @torch.inference_mode()
-    def score_text(self, texts: Sequence[str]) -> tuple[np.ndarray, np.ndarray]:
-        """(sum log-prob, scored token count) of every text after its first token, given
-        no image, through the model's own text-only forward."""
+    def score_text(self, texts: Sequence[str]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """(sum log-prob, scored token count, log-prob of the last scored token) of every
+        text after its first token, given no image, through the model's own text-only
+        forward."""
         rows = [self.text_only_inputs(text) for text in texts]
         chunk = max(1, self.max_text_batch_tokens // max(len(ids) for ids, _ in rows))
         sums = np.zeros(len(rows), dtype=np.float64)
         counts = np.zeros(len(rows), dtype=np.int64)
+        lasts = np.zeros(len(rows), dtype=np.float64)
         for start in range(0, len(rows), chunk):
             batch = rows[start : start + chunk]
             length = max(len(ids) for ids, _ in batch)
@@ -362,7 +369,11 @@ class CaptionScorer:
                 .numpy()
             )
             counts[start : start + len(batch)] = valid.sum(-1).cpu().numpy()
-        return sums, counts
+            # nonzero() is row-major: each row's last target sits just before the next row's.
+            index = torch.arange(len(batch), device=self.device)
+            last = logprobs[torch.searchsorted(picked, index, right=True) - 1]
+            lasts[start : start + len(batch)] = last.cpu().numpy()
+        return sums, counts, lasts
 
     @torch.inference_mode()
     def _validate(self, image: Image.Image, text: str, batched: float, count: int) -> None:
@@ -482,7 +493,7 @@ def score_text_only(
     """(log-probs after the first token, their token counts, the scorer's validation)
     of the texts given no image."""
     _, texts = item
-    logp, tokens = scorer.score_text(texts)
+    logp, tokens, _ = scorer.score_text(texts)
     return logp, tokens, scorer.validation
 
 
@@ -504,23 +515,35 @@ def period_tails(
 def score_conditions(
     scorer: CaptionScorer, item: tuple[Image.Image | None, Sequence[str]]
 ) -> tuple[dict[str, np.ndarray], dict[str, Any] | None]:
-    """The texts' log-probs given the image (`image`, with `tokens` and the first
-    token's `image_first`), given a gray image of its size (`gray`), and given no image
-    after the first token (`text`, `text_tokens`); and the scorer's validation."""
+    """The texts' log-probs given the image (`image`, with `tokens`, the first token's
+    `image_first` and the last token's `image_last`), given a gray image of its size
+    (`gray`, `gray_last`), and given no image after the first token (`text`,
+    `text_tokens`, `text_last`); and the scorer's validation."""
     image, texts = item
     assert image is not None
-    with_image, tokens, first, _ = scorer.score(image, texts)
-    with_gray, _, _, _ = scorer.score(gray_like(image), texts)
-    with_text, text_tokens = scorer.score_text(texts)
+    with_image, tokens, first, last = scorer.score(image, texts)
+    with_gray, _, _, gray_last = scorer.score(gray_like(image), texts)
+    with_text, text_tokens, text_last = scorer.score_text(texts)
     scores = {
         "image": with_image,
         "tokens": tokens,
         "image_first": first,
+        "image_last": last,
         "gray": with_gray,
+        "gray_last": gray_last,
         "text": with_text,
         "text_tokens": text_tokens,
+        "text_last": text_last,
     }
     return scores, scorer.validation
+
+
+def without_period(logp: np.ndarray, last: np.ndarray, texts: Sequence[str]) -> np.ndarray:
+    """The log-probs of `texts` without their sentence end: a text that ends in a period
+    loses its last scored token, which carries the period (on its own in most texts,
+    merged as `..`, ` .` or `".` in a few), and any other text keeps its score."""
+    ends = np.asarray([text.endswith(".") for text in texts])
+    return np.asarray(logp) - np.where(ends, np.asarray(last), 0.0)
 
 
 def scorer_provenance(scorer: CaptionScorer, _item: None) -> dict[str, Any]:
@@ -567,7 +590,13 @@ def _progress(task: str, done: int, total: int, start: float) -> None:
 # ---------------------------------------------------------------------------
 
 
-def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) -> dict:
+# Each image-, gray- and text-referenced score again without the sentence end (--period-free).
+POPE_NO_PERIOD = ("llr_no_period", "logp_image_no_period", "llr_text_no_period")
+
+
+def run_pope(
+    scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int, period_free: bool = False
+) -> dict:
     from eval_stats import clustered_auroc
 
     manifest = json.loads((set_dir / "manifest.json").read_text())
@@ -576,7 +605,9 @@ def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) ->
     for sample in samples:
         by_image.setdefault(sample["image_key"], []).append(sample)
     images = sorted(by_image)[: limit or None]
-    sink = RowSink(output_dir / "pope.jsonl", required="llr_text")
+    sink = RowSink(
+        output_dir / "pope.jsonl", required="llr_text_no_period" if period_free else "llr_text"
+    )
     start = time.time()
     pending = {key: [s for s in by_image[key] if s["key"] not in sink.done] for key in images}
     statements = {key: sorted({s["object"] for s in pending[key]}) for key in images}
@@ -593,29 +624,42 @@ def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) ->
         items = pending[image_key]
         if items:
             _, (scores,) = next(results)
+            texts = [
+                POPE_TEMPLATE.format(article=article(o), object=o) for o in statements[image_key]
+            ]
+            bare = {
+                name: without_period(scores[name], scores[f"{name}_last"], texts)
+                for name in ("image", "gray", "text")
+            }
             for item in items:
                 i = statements[image_key].index(item["object"])
                 a, b = float(scores["image"][i]), float(scores["gray"][i])
                 # The image term over the tokens the text-only term covers.
                 tail = a - float(scores["image_first"][i])
                 text = float(scores["text"][i])
-                sink.write(
-                    {
-                        "key": item["key"],
-                        "image_key": image_key,
-                        "split": item["split"],
-                        "object": item["object"],
-                        "label": int(item["label"]),
-                        "logp_image": a,
-                        "logp_gray": b,
-                        "llr": a - b,
-                        "tokens": int(scores["tokens"][i]),
-                        "logp_image_tail": tail,
-                        "logp_text": text,
-                        "llr_text": tail - text,
-                        "tokens_text": int(scores["text_tokens"][i]),
-                    }
-                )
+                row = {
+                    "key": item["key"],
+                    "image_key": image_key,
+                    "split": item["split"],
+                    "object": item["object"],
+                    "label": int(item["label"]),
+                    "logp_image": a,
+                    "logp_gray": b,
+                    "llr": a - b,
+                    "tokens": int(scores["tokens"][i]),
+                    "logp_image_tail": tail,
+                    "logp_text": text,
+                    "llr_text": tail - text,
+                    "tokens_text": int(scores["text_tokens"][i]),
+                }
+                if period_free:
+                    bare_image = float(bare["image"][i])
+                    row["logp_image_no_period"] = bare_image
+                    row["llr_no_period"] = bare_image - float(bare["gray"][i])
+                    row["llr_text_no_period"] = (
+                        bare_image - float(scores["image_first"][i]) - float(bare["text"][i])
+                    )
+                sink.write(row)
         _progress("pope", count, len(images), start)
     sink.close()
     rows = [sink.done[s["key"]] for s in samples if s["key"] in sink.done]
@@ -633,6 +677,11 @@ def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) ->
                 np.asarray([r["llr_text"] for r in chosen]), labels, clusters
             ),
         }
+        if period_free:
+            for field in POPE_NO_PERIOD:
+                summary[split][f"auroc_{field}"] = clustered_auroc(
+                    np.asarray([r[field] for r in chosen]), labels, clusters
+                )
     return {
         "task": "pope",
         "template": POPE_TEMPLATE,
@@ -652,7 +701,9 @@ def run_pope(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) ->
 # ---------------------------------------------------------------------------
 
 
-def run_sugarcrepe(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int) -> dict:
+def run_sugarcrepe(
+    scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: int, period_free: bool = False
+) -> dict:
     from eval_stats import mean_bootstrap
 
     manifest = json.loads((set_dir / "manifest.json").read_text())
@@ -667,7 +718,10 @@ def run_sugarcrepe(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: i
                 seen[sample["subset"]] = seen.get(sample["subset"], 0) + 1
                 chosen.append(sample)
         samples = chosen
-    sink = RowSink(output_dir / "sugarcrepe.jsonl", required="correct_text_debiased")
+    sink = RowSink(
+        output_dir / "sugarcrepe.jsonl",
+        required="correct_no_period" if period_free else "correct_text_debiased",
+    )
     start = time.time()
     work = [
         (set_dir / s["image"], [s["positive"], s["negative"]])
@@ -685,25 +739,40 @@ def run_sugarcrepe(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: i
                 scores["text"],
             )
             tail = logp - scores["image_first"]
-            sink.write(
-                {
-                    "key": sample["key"],
-                    "subset": sample["subset"],
-                    "logp_positive": float(logp[0]),
-                    "logp_negative": float(logp[1]),
-                    "prior_positive": float(prior[0]),
-                    "prior_negative": float(prior[1]),
-                    "tokens": tokens.tolist(),
-                    "correct": int(logp[0] > logp[1]),
-                    "correct_debiased": int(logp[0] - prior[0] > logp[1] - prior[1]),
-                    "tail_positive": float(tail[0]),
-                    "tail_negative": float(tail[1]),
-                    "text_positive": float(text[0]),
-                    "text_negative": float(text[1]),
-                    "tokens_text": scores["text_tokens"].tolist(),
-                    "correct_text_debiased": int(tail[0] - text[0] > tail[1] - text[1]),
-                }
-            )
+            row = {
+                "key": sample["key"],
+                "subset": sample["subset"],
+                "logp_positive": float(logp[0]),
+                "logp_negative": float(logp[1]),
+                "prior_positive": float(prior[0]),
+                "prior_negative": float(prior[1]),
+                "tokens": tokens.tolist(),
+                "correct": int(logp[0] > logp[1]),
+                "correct_debiased": int(logp[0] - prior[0] > logp[1] - prior[1]),
+                "tail_positive": float(tail[0]),
+                "tail_negative": float(tail[1]),
+                "text_positive": float(text[0]),
+                "text_negative": float(text[1]),
+                "tokens_text": scores["text_tokens"].tolist(),
+                "correct_text_debiased": int(tail[0] - text[0] > tail[1] - text[1]),
+            }
+            if period_free:
+                pair = [sample["positive"], sample["negative"]]
+                bare, bare_prior, bare_text = (
+                    without_period(scores[name], scores[f"{name}_last"], pair)
+                    for name in ("image", "gray", "text")
+                )
+                bare_tail = bare - scores["image_first"]
+                row["logp_positive_no_period"] = float(bare[0])
+                row["logp_negative_no_period"] = float(bare[1])
+                row["correct_no_period"] = int(bare[0] > bare[1])
+                row["correct_debiased_no_period"] = int(
+                    bare[0] - bare_prior[0] > bare[1] - bare_prior[1]
+                )
+                row["correct_text_debiased_no_period"] = int(
+                    bare_tail[0] - bare_text[0] > bare_tail[1] - bare_text[1]
+                )
+            sink.write(row)
         _progress("sugarcrepe", count, len(samples), start)
     sink.close()
     rows = [sink.done[s["key"]] for s in samples]
@@ -719,9 +788,18 @@ def run_sugarcrepe(scorer: ScorerPool, set_dir: Path, output_dir: Path, limit: i
                 np.asarray([r["correct_text_debiased"] for r in chosen])
             ),
         }
+        if period_free:
+            for name in ("", "_debiased", "_text_debiased"):
+                summary[subset][f"accuracy{name}_no_period"] = mean_bootstrap(
+                    np.asarray([r[f"correct{name}_no_period"] for r in chosen])
+                )
     # SugarCrepe reports the mean of its seven subsets as well as the pooled accuracy.
     subsets = [k for k in summary if k != "all"]
     summary["mean_of_subsets"] = float(np.mean([summary[k]["accuracy"]["value"] for k in subsets]))
+    if period_free:
+        summary["mean_of_subsets_no_period"] = float(
+            np.mean([summary[k]["accuracy_no_period"]["value"] for k in subsets])
+        )
     return {
         "task": "sugarcrepe",
         "primary": "accuracy (positive caption has the higher log-likelihood), per subset",
@@ -907,6 +985,12 @@ def main(argv: Iterable[str] | None = None) -> None:
         help="score a self-distilled model's single pass (inference) or two-pass path",
     )
     parser.add_argument(
+        "--period-free",
+        action="store_true",
+        help="also score POPE and SugarCrepe without each text's closing period "
+        "(the *_no_period fields; ImageNet-100 always has them)",
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         default=default_workers(),
@@ -926,11 +1010,19 @@ def run_tasks(scorer: ScorerPool, tasks: list[str], args: argparse.Namespace) ->
         start = time.time()
         if task == "pope":
             result = run_pope(
-                scorer, args.benchmarks / "pope-statements", args.output_dir, args.limit
+                scorer,
+                args.benchmarks / "pope-statements",
+                args.output_dir,
+                args.limit,
+                args.period_free,
             )
         elif task == "sugarcrepe":
             result = run_sugarcrepe(
-                scorer, args.benchmarks / "sugarcrepe", args.output_dir, args.limit
+                scorer,
+                args.benchmarks / "sugarcrepe",
+                args.output_dir,
+                args.limit,
+                args.period_free,
             )
         else:
             result = run_imagenet_zeroshot(
