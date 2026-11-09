@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-09T05:38:34.153778+00:00",
+    "job_id": "7618453e069f587c",
+    "cli_exit_code": 0,
+    "config_sha256": "2acd26651c6a931d994214865b1f3d480f4c6029eda3ac682e8d2d3348c09455",
+    "manifest_sha256": "f21b551cd97fcb74566124f86391f3dc89cb472990dfde958473cfcb4e5bb36d",
+    "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "arm": "n-twopass",
+    "kind": "posttrain-eval",
+    "gpus": 1,
+    "cpus": 8
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304372761"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a08-eval/jobs/eval-n-twopass-final-22667-a02",
+  "completion": null
+}

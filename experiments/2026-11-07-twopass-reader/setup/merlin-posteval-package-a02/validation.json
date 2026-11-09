@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-08T17:15:28.676074+00:00",
+  "status": "passed",
+  "jobs_submitted": 0,
+  "scientific_head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "tests": 18,
+  "test_groups": {
+    "profiles_and_NLL": 9,
+    "runtime_read_cap": 5,
+    "original_processor_sidecars": 4
+  },
+  "source_sha256": {
+    "worker.py": "2c30a268f3d4d3c469aa6defc1019f2c00190b2f32f7ec5cc719f5d5a049f85b",
+    "submit.py": "8a7762a2620e03e635c4889776afa639f886296961920eafea8cb6ca86fcbcdb",
+    "public_python_observer.py": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "observe_python.sh": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+    "test_processor_contract.py": "ad96ed5c4152dd5712a612e3c8a55ebdc86bbbe32e2623c529176423f42dce53",
+    "contract_eval.py": "93836da0d153c3232ed3f4c30b29f3e1e57c7630505aaeced0120f56ce6dc0d3",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "README.md": "d7f4bf892386154abfeb03eb82d62b846a2f1d6308f9ca875c712f2dddce1c0e",
+    "scores-inputs.json": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "test_contract.py": "849a1225c0dce3d89702c7b573882491f2a857c72a69545f247e121d3e018853",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "test_runtime_cap.py": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "validate_eval.py": "c5ed7203a7cbe198a12514edcfda7ca3304e360621394ca6bf38a9a8e08e52b5",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "processor_contract.py": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83"
+  },
+  "source_payload_reads": 0,
+  "credential_reads": 0
+}

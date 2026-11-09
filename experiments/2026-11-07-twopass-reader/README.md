@@ -25,6 +25,7 @@ gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one 
 jobs:
   - {"id": "954b22233fd0d32b", "arm": "n-twopass", "kind": "train", "state": "COMPLETED"}
   - {"id": "986e54cf8bd6a664", "arm": "n-twopass-sep", "kind": "train", "state": "COMPLETED"}
+  - {"id": "7618453e069f587c", "arm": "n-twopass", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -35,7 +36,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm held-out evaluation and final paired conclusions remain pending."
   needs_decision:
-  progress: "Training completed for P, P+R: 22,667 steps with the prescribed anchors and post-warmup guard passed. Remaining work is the prescribed held-out evaluations, cost/paired comparison and Azure model-only returns. Scientific conclusions remain pending."
+  progress: "Both formal arms completed 22,667 steps and passed their anchors and gradient checks. Prescribed held-out evaluation submissions have started within the preparation budget. Model-only Azure returns, remaining evaluations, cost, paired comparison and scientific conclusions remain pending."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -562,3 +563,5 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-09 (terminal 2026-11-09T04:16:50.157472+00:00): formal `n-twopass-sep` / `986e54cf8bd6a664` passed at approved `16c9545e`, seed 42, four H100, default throughput and 22,667 steps. All 22,667 public metric records are contiguous and finite and were corroborated by the worker against the final trainer state. Both step-1 metrics satisfy the original relative tolerance 1e-4; the 681-880 gradient check passed against ten times the 700-880 median. All five prescribed checkpoint completion markers passed. The terminal worker and plan receipts retain the original precision, batch, schedule and smoke gate. Held-out metrics, paired conclusions and model-only Azure return remain separate gates; this is technical training completion, not scientific acceptance. [Audit](setup/evidence/formal-complete-n-twopass-sep-a01/audit.json), [completion](setup/evidence/formal-complete-n-twopass-sep-a01/completion.json), [full public-curve identity](setup/evidence/formal-complete-n-twopass-sep-a01/metrics-archive.json). The complete curve remains on NAS and in the final trainer state; Git carries the verification and content identities to respect its result-size cap.
 
 - 2026-11-09: corrected observation-only bookkeeping for the upcoming closeout: the reader now resolves exact nested submission receipts, filters unsubmitted and terminal jobs, and validates public byte/SHA identities. Fourteen CPU fixtures and both zero-submission checks passed. No training, worker, settings, seed, checkpoint or submission was changed or replayed. [Validation](setup/evidence/formal-complete-n-twopass-sep-a01/closeout-observer-validation.json).
+
+- 2026-11-09 (2026-11-09T05:39:12.417461+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-final-22667-a02 / 7618453e069f587c`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/closeout-started-20261109/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.

@@ -1,0 +1,272 @@
+{
+  "README.md": {
+    "bytes": 1708,
+    "sha256": "d7f4bf892386154abfeb03eb82d62b846a2f1d6308f9ca875c712f2dddce1c0e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/README.md"
+  },
+  "cache_stage.py": {
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/cache_stage.py"
+  },
+  "checkpoint_stage.py": {
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/checkpoint_stage.py"
+  },
+  "configs/eval-n-twopass-final-22667-a02.json": {
+    "bytes": 7227,
+    "sha256": "2acd26651c6a931d994214865b1f3d480f4c6029eda3ac682e8d2d3348c09455",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-final-22667-a02.json"
+  },
+  "configs/eval-n-twopass-milestone-1000-a02.json": {
+    "bytes": 7224,
+    "sha256": "8860d3e5a4c3adfce04742378bc42ce9bff634f043d9bb5aee528e1c0e23ec9e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-milestone-1000-a02.json"
+  },
+  "configs/eval-n-twopass-milestone-10000-a02.json": {
+    "bytes": 7228,
+    "sha256": "887abdf5727e29f98ce467ad3e7eb2e9543b66995084553d4b7c64b2d48958a2",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-milestone-10000-a02.json"
+  },
+  "configs/eval-n-twopass-milestone-2500-a02.json": {
+    "bytes": 7224,
+    "sha256": "5671f8ffc3f6683807866ca5a585ab6e3cec0890cdfca04670d2c089c82bd5da",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-milestone-2500-a02.json"
+  },
+  "configs/eval-n-twopass-milestone-5000-a02.json": {
+    "bytes": 7224,
+    "sha256": "aadf1052aafd9e5c64a5c7a05340cc65bebd5a65c1e02968ffbcda0d317bceec",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-milestone-5000-a02.json"
+  },
+  "configs/eval-n-twopass-sep-final-22667-a02.json": {
+    "bytes": 7287,
+    "sha256": "dd385171ff3f6b012a92425872712dcaddb5abe6c2a8557d5fd6eb5ca98e7535",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-sep-final-22667-a02.json"
+  },
+  "configs/eval-n-twopass-sep-milestone-1000-a02.json": {
+    "bytes": 7284,
+    "sha256": "1ab84596db7fb876a9a50e7c3e244943d47dafebd1c972cebddc706737c5bb37",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-sep-milestone-1000-a02.json"
+  },
+  "configs/eval-n-twopass-sep-milestone-10000-a02.json": {
+    "bytes": 7288,
+    "sha256": "9f623405e011de2fc2bdeb0426925dc90c9fad6015d0c351416e9efc37cc15cc",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-sep-milestone-10000-a02.json"
+  },
+  "configs/eval-n-twopass-sep-milestone-2500-a02.json": {
+    "bytes": 7284,
+    "sha256": "62a863b7c8c7657559c8f6835c2594f1f02fd62c959d4c085ded36e83181995f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-sep-milestone-2500-a02.json"
+  },
+  "configs/eval-n-twopass-sep-milestone-5000-a02.json": {
+    "bytes": 7284,
+    "sha256": "7567c114b1f3a1abde36c0fe3928fa139e76d5db0c018753c53e995c3f90ed48",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-sep-milestone-5000-a02.json"
+  },
+  "configs/eval-n-twopass-sep-single-diagnostic-22667-a02.json": {
+    "bytes": 7276,
+    "sha256": "6474efd792b752ac1bb772f5a7b7cd347dc00e4260a337cc87b23645cfa36627",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-sep-single-diagnostic-22667-a02.json"
+  },
+  "configs/eval-n-twopass-single-diagnostic-22667-a02.json": {
+    "bytes": 7216,
+    "sha256": "a9ff8cdbda60877dc6e8b1749df3686302940f4aae95e964299ced2921f709e6",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-single-diagnostic-22667-a02.json"
+  },
+  "contract_eval.py": {
+    "bytes": 3650,
+    "sha256": "93836da0d153c3232ed3f4c30b29f3e1e57c7630505aaeced0120f56ce6dc0d3",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/contract_eval.py"
+  },
+  "hardware.py": {
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/hardware.py"
+  },
+  "input_cache.py": {
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/input_cache.py"
+  },
+  "inputs/n-twopass-1000.json": {
+    "bytes": 2460,
+    "sha256": "1ee46b734541a8d3e8411a9ba0d11e9b519e5a8e6bb1a3f72d3404a4cc7f75e9",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-1000.json"
+  },
+  "inputs/n-twopass-10000.json": {
+    "bytes": 2463,
+    "sha256": "69517618396d786116b9c9eda186edcf426c5dd7d0e3a157aee41861ea562674",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-10000.json"
+  },
+  "inputs/n-twopass-22667.json": {
+    "bytes": 2465,
+    "sha256": "234917470c49a6f3bc9fcdeef4f3c492296c4ec57ddabda590cfa9dcd07f5e8c",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-22667.json"
+  },
+  "inputs/n-twopass-2500.json": {
+    "bytes": 2462,
+    "sha256": "44849276d7b3ce3f5f1de9de4302597f9c0d064809f95bccd051b8a3a317f24e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-2500.json"
+  },
+  "inputs/n-twopass-5000.json": {
+    "bytes": 2462,
+    "sha256": "8f1ffb9493470020f3e5661fa391926590c9a0dd5f1f3c4ab6e705e8c08fcb84",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-5000.json"
+  },
+  "inputs/n-twopass-sep-1000.json": {
+    "bytes": 2464,
+    "sha256": "aa759b4245b817d84ced37c21f746d307d807fb3793d7b3205ccd92904b0a408",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-sep-1000.json"
+  },
+  "inputs/n-twopass-sep-10000.json": {
+    "bytes": 2467,
+    "sha256": "327ffe57f555722301cce38ff870be374a2872cf6d84fdf406abdea9bf1276e4",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-sep-10000.json"
+  },
+  "inputs/n-twopass-sep-22667.json": {
+    "bytes": 2469,
+    "sha256": "95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-sep-22667.json"
+  },
+  "inputs/n-twopass-sep-2500.json": {
+    "bytes": 2466,
+    "sha256": "e9b58c63ef25bf613785f882bea8ddd280ea8be1d1821256f94b0ba25248c297",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-sep-2500.json"
+  },
+  "inputs/n-twopass-sep-5000.json": {
+    "bytes": 2466,
+    "sha256": "f2643d399a01f88d6dc6597c08212014cf190358dc1507e1b7299fa1804e0f32",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/inputs/n-twopass-sep-5000.json"
+  },
+  "manifests/eval-n-twopass-final-22667-a02.yaml": {
+    "bytes": 2137,
+    "sha256": "f21b551cd97fcb74566124f86391f3dc89cb472990dfde958473cfcb4e5bb36d",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-final-22667-a02.yaml"
+  },
+  "manifests/eval-n-twopass-milestone-1000-a02.yaml": {
+    "bytes": 2138,
+    "sha256": "9a1d1cc2ccd598c7f91cdca4dc24315ce3381dc1440adf55bf1b7c30cf7091d6",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-milestone-1000-a02.yaml"
+  },
+  "manifests/eval-n-twopass-milestone-10000-a02.yaml": {
+    "bytes": 2141,
+    "sha256": "57a5872107ce0a7239c1f28f1a4ee40743d8b867366902448ca6a0231b7ec847",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-milestone-10000-a02.yaml"
+  },
+  "manifests/eval-n-twopass-milestone-2500-a02.yaml": {
+    "bytes": 2138,
+    "sha256": "137e7fe4afa2f86af126cd5154b613f1ed21fb96127583411b203f632b3d31b5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-milestone-2500-a02.yaml"
+  },
+  "manifests/eval-n-twopass-milestone-5000-a02.yaml": {
+    "bytes": 2138,
+    "sha256": "01c0bbd3243b798a8db045b41cb1b7b5108dec2ff6d445ef24acb3233374b14a",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-milestone-5000-a02.yaml"
+  },
+  "manifests/eval-n-twopass-sep-final-22667-a02.yaml": {
+    "bytes": 2143,
+    "sha256": "6ebbfa04f30f4a6ccf97fc88e41cdd80e0f4b48603b96ead4e91ebeaf13c1cea",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-sep-final-22667-a02.yaml"
+  },
+  "manifests/eval-n-twopass-sep-milestone-1000-a02.yaml": {
+    "bytes": 2144,
+    "sha256": "47aab24c638f0a17335e812f95dcfb5a51f37720cfe0d87ab42f21cc1678d69b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-sep-milestone-1000-a02.yaml"
+  },
+  "manifests/eval-n-twopass-sep-milestone-10000-a02.yaml": {
+    "bytes": 2147,
+    "sha256": "9500f582d26ce9b1540fd269a67218de63958a3359264bf46a63fa5e8812684b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-sep-milestone-10000-a02.yaml"
+  },
+  "manifests/eval-n-twopass-sep-milestone-2500-a02.yaml": {
+    "bytes": 2144,
+    "sha256": "0eb5584accf482052d06b0fb450d6055cbf08d04898f07fd53934798d71b3ac7",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-sep-milestone-2500-a02.yaml"
+  },
+  "manifests/eval-n-twopass-sep-milestone-5000-a02.yaml": {
+    "bytes": 2144,
+    "sha256": "e4ba99cb208ef4b831c5e429989ffa64935ecf13924b95f597fe6600daec38d8",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-sep-milestone-5000-a02.yaml"
+  },
+  "manifests/eval-n-twopass-sep-single-diagnostic-22667-a02.yaml": {
+    "bytes": 2155,
+    "sha256": "faa63b96500a5e130c6bc38db461844ea4fedc26e11dcf06a1d8e287a4491c36",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-sep-single-diagnostic-22667-a02.yaml"
+  },
+  "manifests/eval-n-twopass-single-diagnostic-22667-a02.yaml": {
+    "bytes": 2149,
+    "sha256": "cd66de1b7b98dcc69f4d41043b5090a3d49b0ce08806cc9adb616803b75398dc",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-single-diagnostic-22667-a02.yaml"
+  },
+  "models-eval-inputs.json": {
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/models-eval-inputs.json"
+  },
+  "observe_python.sh": {
+    "bytes": 180,
+    "sha256": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/observe_python.sh"
+  },
+  "processor_contract.py": {
+    "bytes": 1150,
+    "sha256": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/processor_contract.py"
+  },
+  "public_python_observer.py": {
+    "bytes": 1834,
+    "sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/public_python_observer.py"
+  },
+  "ranged_copy.py": {
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/ranged_copy.py"
+  },
+  "runtime_stage.py": {
+    "bytes": 11377,
+    "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/runtime_stage.py"
+  },
+  "scores-inputs.json": {
+    "bytes": 3036367,
+    "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/scores-inputs.json"
+  },
+  "submit.py": {
+    "bytes": 2212,
+    "sha256": "8a7762a2620e03e635c4889776afa639f886296961920eafea8cb6ca86fcbcdb",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/submit.py"
+  },
+  "test_contract.py": {
+    "bytes": 2599,
+    "sha256": "849a1225c0dce3d89702c7b573882491f2a857c72a69545f247e121d3e018853",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/test_contract.py"
+  },
+  "test_processor_contract.py": {
+    "bytes": 2144,
+    "sha256": "ad96ed5c4152dd5712a612e3c8a55ebdc86bbbe32e2623c529176423f42dce53",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/test_processor_contract.py"
+  },
+  "test_runtime_cap.py": {
+    "bytes": 1721,
+    "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/test_runtime_cap.py"
+  },
+  "validate_eval.py": {
+    "bytes": 3527,
+    "sha256": "c5ed7203a7cbe198a12514edcfda7ca3304e360621394ca6bf38a9a8e08e52b5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/validate_eval.py"
+  },
+  "validation.json": {
+    "bytes": 2122,
+    "sha256": "a29321511e7f4960978e7fa800c6fcc78b86d25b4970916d4662049e1534a797",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/validation.json"
+  },
+  "worker.py": {
+    "bytes": 7971,
+    "sha256": "2c30a268f3d4d3c469aa6defc1019f2c00190b2f32f7ec5cc719f5d5a049f85b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/worker.py"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "posteval-package-a02-identity.json": {
+    "bytes": 13680,
+    "sha256": "0f3daa52a5b2980deacf4d8fc51e09e5815da340442793e324416d4ecfd80975"
+  },
+  "eval-n-twopass-final-22667-a02-submission.json": {
+    "bytes": 749,
+    "sha256": "e4c6d9cea75fb2c4ccbac3e34f03d8d1243e21b0d0276d2bc27635be32b8cf9b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-final-22667-a02/submission.json"
+  },
+  "eval-n-twopass-final-22667-a02-nas-budget-release.json": {
+    "bytes": 9966,
+    "sha256": "ea17a3aa81c823e68c7ecd829bb1e97a555e54130b4a02215c058b8c0d5f8195",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-final-22667-a02/nas-budget-release.json"
+  },
+  "posteval-a02-deployment.json": {
+    "bytes": 3320,
+    "sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-posteval-a02.json"
+  }
+}
