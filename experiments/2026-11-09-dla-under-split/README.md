@@ -7,7 +7,7 @@ owner: firstmate (svlm-dla-under-split)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: When C1's condition A blocks text from reading the image in layers 1-14 of S-own's two-pass path, does the image message text reads in layers 15-28 become as unusable per unit written as the native single pass's (about 1.8 nats per unit), or does it stay near the full two-pass path's (about 3.2)?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/108
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-dla-under-split
