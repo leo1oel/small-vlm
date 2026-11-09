@@ -7,7 +7,7 @@ owner: firstmate (svlm-image-message-dla)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Per unit of message written into the text residual stream, does the native single pass's image message carry less image-specific evidence for the correct next caption token than the two-pass path's and the tower's, and does R-SEP's separate softmax change that?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/106
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-image-message-dla
