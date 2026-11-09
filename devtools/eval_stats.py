@@ -551,24 +551,44 @@ def compare(dir_a: Path, dir_b: Path, draws: int = DRAWS) -> dict[str, Any]:
         pa = _find(dir_a / "likelihood", f"{name}.jsonl")
         pb = _find(dir_b / "likelihood", f"{name}.jsonl")
         if pa and pb:
-            va = {r["key"]: float(r[field]) for r in read_jsonl(pa)}
-            vb = {r["key"]: float(r[field]) for r in read_jsonl(pb)}
-            keys = sorted(set(va) & set(vb))
-            out[name] = paired_mean_difference(
-                np.asarray([va[k] for k in keys]), np.asarray([vb[k] for k in keys]), draws
-            )
+            rows_a, rows_b = read_jsonl(pa), read_jsonl(pb)
+            out[name] = _paired_rows(rows_a, rows_b, field, draws)
+            # Without the closing period (likelihood_suite.py --period-free).
+            if name == "sugarcrepe" and all("correct_no_period" in r for r in rows_a + rows_b):
+                out["sugarcrepe_no_period"] = _paired_rows(
+                    rows_a, rows_b, "correct_no_period", draws
+                )
     pa = _find(dir_a / "likelihood", "pope.jsonl")
     pb = _find(dir_b / "likelihood", "pope.jsonl")
     if pa and pb:
         rows_a, rows_b = read_jsonl(pa), read_jsonl(pb)
         out["pope"] = pope_paired_auroc(rows_a, rows_b, min(draws, 2000))
-        # The scores without the gray reference (llr_text only in newer pope.jsonl).
-        for field in ("logp_image", "llr_text"):
+        # The scores without the gray reference (llr_text only in newer pope.jsonl), and
+        # every score without the closing period (likelihood_suite.py --period-free).
+        for field in (
+            "logp_image",
+            "llr_text",
+            "llr_no_period",
+            "logp_image_no_period",
+            "llr_text_no_period",
+        ):
             if all(field in r for r in rows_a + rows_b):
                 out[f"pope_{field}"] = pope_paired_auroc(
                     rows_a, rows_b, min(draws, 2000), score=field
                 )
     return out
+
+
+def _paired_rows(
+    rows_a: list[dict[str, Any]], rows_b: list[dict[str, Any]], field: str, draws: int
+) -> dict[str, Any]:
+    """Paired bootstrap of mean(B) - mean(A) of one per-item field over the shared keys."""
+    va = {r["key"]: float(r[field]) for r in rows_a}
+    vb = {r["key"]: float(r[field]) for r in rows_b}
+    keys = sorted(set(va) & set(vb))
+    return paired_mean_difference(
+        np.asarray([va[k] for k in keys]), np.asarray([vb[k] for k in keys]), draws
+    )
 
 
 def pope_paired_auroc(
