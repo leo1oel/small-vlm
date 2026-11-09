@@ -7,7 +7,7 @@ owner: firstmate (svlm-c1-twopass-split)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Of the three things the two-pass path changes at once (the image is encoded before text reads it, the image rows pass through the first half of the language layers, the image rows run on the text weights), which ones carry its gain on S-own, and does the image need the first half's processing or only to be encoded first?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/107
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-c1-twopass-split
