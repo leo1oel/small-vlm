@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-09T10:22:20.856428+00:00",
+  "status": "passed",
+  "fixtures": 8,
+  "scope": "Only local Git documentation copies; no launch inputs, worker, metrics, settings or scheduler changes",
+  "files": {
+    "record_storage.py": {
+      "bytes": 2174,
+      "sha256": "4dce5ac9ae420488a62f3a672f5b8d44d4486931bee7dd8a842d057b080a4ca9"
+    },
+    "test_record_storage.py": {
+      "bytes": 3386,
+      "sha256": "c34f9e1db0284573e9e4f51c231dacabbe05095c712608a0dfdfe79114eb8125"
+    }
+  }
+}

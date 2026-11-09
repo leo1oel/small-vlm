@@ -1,0 +1,68 @@
+{
+  "setup/merlin-a03-smoke-eval/scores-inputs.json": {
+    "bytes": 3036367,
+    "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "source_commit": "00e9a6e5d84aa57501b6031299d57151eb5b303a",
+    "source_blob_path": "experiments/2026-11-07-twopass-reader/setup/merlin-a03-smoke-eval/scores-inputs.json",
+    "stored_name": "scores-inputs.json.gz",
+    "stored_path": "setup/merlin-a03-smoke-eval/scores-inputs.json.gz",
+    "stored_bytes": 378470,
+    "stored_sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d",
+    "compression": "gzip"
+  },
+  "setup/merlin-a03-smoke-eval/models-eval-inputs.json": {
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "source_commit": "00e9a6e5d84aa57501b6031299d57151eb5b303a",
+    "source_blob_path": "experiments/2026-11-07-twopass-reader/setup/merlin-a03-smoke-eval/models-eval-inputs.json",
+    "stored_name": "models-eval-inputs.json.gz",
+    "stored_path": "setup/merlin-a03-smoke-eval/models-eval-inputs.json.gz",
+    "stored_bytes": 87371,
+    "stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0",
+    "compression": "gzip"
+  },
+  "setup/merlin-a04-smoke-eval/scores-inputs.json": {
+    "bytes": 3036367,
+    "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "source_commit": "00e9a6e5d84aa57501b6031299d57151eb5b303a",
+    "source_blob_path": "experiments/2026-11-07-twopass-reader/setup/merlin-a04-smoke-eval/scores-inputs.json",
+    "stored_name": "scores-inputs.json.gz",
+    "stored_path": "setup/merlin-a04-smoke-eval/scores-inputs.json.gz",
+    "stored_bytes": 378470,
+    "stored_sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d",
+    "compression": "gzip"
+  },
+  "setup/merlin-a04-smoke-eval/models-eval-inputs.json": {
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "source_commit": "00e9a6e5d84aa57501b6031299d57151eb5b303a",
+    "source_blob_path": "experiments/2026-11-07-twopass-reader/setup/merlin-a04-smoke-eval/models-eval-inputs.json",
+    "stored_name": "models-eval-inputs.json.gz",
+    "stored_path": "setup/merlin-a04-smoke-eval/models-eval-inputs.json.gz",
+    "stored_bytes": 87371,
+    "stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0",
+    "compression": "gzip"
+  },
+  "setup/merlin-posteval-package-a02/scores-inputs.json": {
+    "bytes": 3036367,
+    "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "source_commit": "00e9a6e5d84aa57501b6031299d57151eb5b303a",
+    "source_blob_path": "experiments/2026-11-07-twopass-reader/setup/merlin-posteval-package-a02/scores-inputs.json",
+    "stored_name": "scores-inputs.json.gz",
+    "stored_path": "setup/merlin-posteval-package-a02/scores-inputs.json.gz",
+    "stored_bytes": 378470,
+    "stored_sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d",
+    "compression": "gzip"
+  },
+  "setup/merlin-posteval-package-a02/models-eval-inputs.json": {
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "source_commit": "00e9a6e5d84aa57501b6031299d57151eb5b303a",
+    "source_blob_path": "experiments/2026-11-07-twopass-reader/setup/merlin-posteval-package-a02/models-eval-inputs.json",
+    "stored_name": "models-eval-inputs.json.gz",
+    "stored_path": "setup/merlin-posteval-package-a02/models-eval-inputs.json.gz",
+    "stored_bytes": 87371,
+    "stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0",
+    "compression": "gzip"
+  }
+}
