@@ -6506,6 +6506,11 @@ def plain_reader_pass(model: Any, image_block_ids: Tensor | None = None) -> Any:
     and one with the second-pass image reader arms it, its image rows the pass's
     ``image_block_ids >= 0`` (None: every row of the pass is text, as in text-only
     rows and two-pass decode steps, which read the image rows their cache holds).
+
+    Evaluation probes can set ``model._second_pass_intervention``, a context-manager
+    factory called with ``(model, image_block_ids)`` and entered once this scope is
+    set up, to act on the second pass alone (devtools/two_pass_split.py); unset, as
+    in training and every committed scorer, the pass is exactly the plain one.
     """
     names = (
         "_xmodal_mask",
@@ -6539,7 +6544,12 @@ def plain_reader_pass(model: Any, image_block_ids: Tensor | None = None) -> Any:
         for reader in readers:
             reader._self_distill_reader_armed = True
             reader._self_distill_reader_rows = reader_rows
-        yield
+        intervention = getattr(model, "_second_pass_intervention", None)
+        if intervention is None:
+            yield
+        else:
+            with intervention(model, image_block_ids):
+                yield
     finally:
         for reader, state in zip(readers, saved_readers, strict=True):
             for name, value in state.items():

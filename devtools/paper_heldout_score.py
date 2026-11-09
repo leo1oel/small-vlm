@@ -1,7 +1,8 @@
 """GPU scorer for an immutable paper-heldout manifest (correct/shuffle/blank NLL).
 
 --workers runs that many scorer processes on the GPU (eval_workers.ItemPool); each sample
-is still scored alone, so its numbers do not depend on it.
+is still scored alone, so its numbers do not depend on it. --two-pass-split NAME scores one
+of C1's second-pass conditions of the two-pass path (devtools/two_pass_split.py).
 """
 
 from __future__ import annotations
@@ -19,6 +20,8 @@ from caption_visual_credit_map import score_condition, sha256
 from eval_workers import ItemPool, default_workers
 from paper_heldout_eval import aggregate, checkpoint_reader_scalars, scored_row
 from PIL import Image
+from two_pass_split import add_arguments as add_split_arguments
+from two_pass_split import install_from_args as install_split
 
 from vlm.inference.eval import (
     SELF_DISTILL_PATHS,
@@ -43,7 +46,11 @@ def paused(router):
             router.record = record
 
 
-def setup_scorer(checkpoint: Path, self_distill_path: str) -> dict[str, Any]:
+def setup_scorer(
+    checkpoint: Path,
+    self_distill_path: str,
+    split: tuple[str, int, Path | None] | None = None,
+) -> dict[str, Any]:
     model, processor, info = load_model(str(checkpoint), bf16=True)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
     if mode != "plain":
@@ -51,6 +58,9 @@ def setup_scorer(checkpoint: Path, self_distill_path: str) -> dict[str, Any]:
     conversation_lib.default_conversation = conversation_lib.conv_templates[mode]
     model.eval()
     set_self_distill_eval_path(model, self_distill_path)
+    probe = None if split is None else install_split(model, *split)
+    if probe is not None:
+        info = {**info, "two_pass_split": probe.describe()}
     # Image-row router (routed X-dist): record its keep decisions on the correct images.
     router = getattr(model.model, "image_depth_router", None)
     return {"model": model, "processor": processor, "info": info, "router": router}
@@ -121,6 +131,14 @@ def router_summary(state: dict[str, Any], record: dict[str, list[int]]) -> dict[
     return router.summary()
 
 
+def split_header(info: dict[str, Any], maps: Path | None) -> dict[str, Any]:
+    header = dict(info["two_pass_split"])
+    if maps is not None:
+        header["maps"] = str(maps.resolve())
+        header["maps_sha256"] = sha256(maps)
+    return header
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
@@ -138,6 +156,7 @@ def main() -> None:
         default="single",
         help="score a self-distilled model's single pass (inference) or two-pass path",
     )
+    add_split_arguments(parser)
     parser.add_argument(
         "--workers",
         type=int,
@@ -165,7 +184,11 @@ def main() -> None:
     rows = []
     forward_validation = None
     router_record: dict[str, list[int]] | None = None
-    with ItemPool(setup_scorer, (args.checkpoint, args.self_distill_path), args.workers) as pool:
+    setup: tuple[Any, ...] = (args.checkpoint, args.self_distill_path)
+    if args.two_pass_split is not None:
+        split = (args.two_pass_split, args.two_pass_split_boundary, args.two_pass_split_maps)
+        setup = (*setup, split)
+    with ItemPool(setup_scorer, setup, args.workers) as pool:
         ((_, (info, eos_token_id)),) = pool.map(scorer_info, [None])
         results = pool.map(score_sample, work, load_sample)
         for sample, (_, result) in zip(samples, results, strict=True):
@@ -203,6 +226,11 @@ def main() -> None:
                 "first_image_full_forward_validation": forward_validation,
                 "final_saved_reader_scalars": checkpoint_reader_scalars(args.checkpoint),
                 "self_distill_path": args.self_distill_path,
+                **(
+                    {}
+                    if args.two_pass_split is None
+                    else {"two_pass_split": split_header(info, args.two_pass_split_maps)}
+                ),
                 "image_depth_router": router,
                 "aggregate": aggregate(rows, 10000, 20261002),
                 "model_info": info,
