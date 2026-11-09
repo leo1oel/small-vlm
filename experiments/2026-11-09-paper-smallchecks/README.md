@@ -7,7 +7,7 @@ owner: firstmate (svlm-paper-smallchecks)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Do the paper's SugarCrepe and POPE contrasts against X-dist survive scoring without the closing period, what are the CAPEval fact counts of the campaign arms, which Stage-1 checkpoint is Table 1(a)'s first row, and where do the caption pool's images come from?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/105
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-paper-smallchecks
