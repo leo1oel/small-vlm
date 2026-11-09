@@ -36,7 +36,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm held-out evaluation and final paired conclusions remain pending."
   needs_decision:
-  progress: "Both formal arms completed 22,667 steps and passed their anchors and gradient checks. Prescribed held-out evaluation submissions have started within the preparation budget. Model-only Azure returns, remaining evaluations, cost, paired comparison and scientific conclusions remain pending."
+  progress: "Both formal arms completed 22,667 steps and passed their anchors and gradient checks; their training curves are now recorded. Prescribed held-out evaluation submissions have started within the preparation budget. Model-only Azure returns, remaining evaluations, W&B synchronization, inference cost, paired comparison and scientific conclusions remain pending."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -452,6 +452,27 @@ The intervals use the prescribed two-level image/pass bootstrap (10,000 draws, s
 
 [Complete comparator results and per-item files](results/n-selfdistill-own-s42-twopass/tier_a.json) · [original-file SHA manifest](results/n-selfdistill-own-s42-twopass/collected.json) · [completion and independent CPU revalidation](setup/evidence/sown-complete-20261108/completed-comparator-validation.json).
 
+### Training completion and diagnostics
+
+Both seed-42 formal arms completed all 22,667 optimizer steps on four H100s and passed their step-1 anchors, finite-metric checks and prescribed post-warmup gradient guard. The complete exported curves contain 22,667 ordered rows per arm and agree with their final trainer states.
+
+| Arm | Final reported Trainer loss | Final pooled two-pass CE | Peak CUDA allocation (GiB) | Reported training runtime (h) | Training GPU-h (4 x runtime) |
+| --- | --------------------------: | -----------------------: | -------------------------: | ----------------------------: | ---------------------------: |
+| P   |                 1.335305691 |              1.335251927 |                    40.8484 |                        4.9932 |                      19.9729 |
+| P+R |                 1.325998545 |              1.325944543 |                    45.9611 |                        6.2554 |                      25.0217 |
+
+The Trainer loss and pooled `caption_two_pass_ce` use different aggregation rules and are reported separately. Runtime and its GPU-hour calculation describe the trainer counters; they exclude platform queueing and preparation. These training losses do not establish a held-out improvement or a scientific verdict.
+
+The guard evaluated max gradient norm over steps 681-880 against ten times the median over steps 700-880. P reached 3.690605 against a threshold of 24.210665; P+R reached 13.031313 against 24.240248. Both passed. Warmup steps 1-680 remain exempt, as approved.
+
+![Reported training loss at every optimizer step, with a labelled trailing 100-step mean](figures/training-loss.png)
+
+![Original post-warmup gradient guard, including its unchanged window and thresholds](figures/post-warmup-gradient-check.png)
+
+![Reported cumulative training runtime and cumulative peak CUDA allocation](figures/training-resources.png)
+
+[Full-precision source identities and guard values](setup/evidence/training-diagnostics-20261109/preparation.json), [plotting source](setup/evidence/training-diagnostics-20261109/render-source.py) and [rendering environment](setup/evidence/training-diagnostics-20261109/plot-requirements.txt) make the figures traceable to the accepted public records. The original metrics and checkpoints remain retained. W&B synchronization is still pending; no unverified run link is presented. New-arm held-out scores, learning curves, paired comparisons and inference-cost results remain pending.
+
 ## Log
 
 - 2026-11-07: proposed by firstmate (svlm-twopass-rsep) as SMA-65, replacing the withdrawn SMA-63 (<https://github.com/leo1oel/small-vlm/pull/97>) after the captain approved a two-pass design with the R-SEP reader in the second pass ("好的, 继续").
@@ -565,3 +586,5 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-09: corrected observation-only bookkeeping for the upcoming closeout: the reader now resolves exact nested submission receipts, filters unsubmitted and terminal jobs, and validates public byte/SHA identities. Fourteen CPU fixtures and both zero-submission checks passed. No training, worker, settings, seed, checkpoint or submission was changed or replayed. [Validation](setup/evidence/formal-complete-n-twopass-sep-a01/closeout-observer-validation.json).
 
 - 2026-11-09 (2026-11-09T05:39:12.417461+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-final-22667-a02 / 7618453e069f587c`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/closeout-started-20261109/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-09 (2026-11-09T10:15:26.314213+00:00): published three training diagnostic figures from the two accepted complete formal records, with original compressed/decompressed SHA256 identities and the exact original post-warmup guard values. [Figure and source identities](setup/evidence/training-diagnostics-20261109/collection.json). No training, evaluation, upload or new submission was performed by this documentation update; the scientific commit and all settings remain unchanged. The already-reported formal-completion milestone is not reposted.

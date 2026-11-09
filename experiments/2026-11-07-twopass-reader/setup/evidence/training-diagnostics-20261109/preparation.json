@@ -1,0 +1,109 @@
+{
+  "status": "prepared-for-final-report",
+  "at": "2026-11-09T06:50:34.934021+00:00",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arms": [
+    {
+      "arm": "n-twopass",
+      "label": "P",
+      "job_id": "954b22233fd0d32b",
+      "rows": 22667,
+      "audit_sha256": "ec69a4b41fef34918967d43a68abeb08ea75dd727470b967f633502bc5a92ce9",
+      "original_metrics_sha256": "977274e887028523d8ee2314b30dfc752ec8c15c930f65adee586aa528ce98f5",
+      "gzip_sha256": "fe4e8108b129cd76ade89fb8e3a3c115154dc5a6e8b017123dd291dcd5738222",
+      "source_metadata": "setup/evidence/formal-complete-n-twopass-a01/metrics-archive.json",
+      "final_reported_training_loss": 1.3353056907653809,
+      "final_reported_two_pass_ce": 1.3352519273757935,
+      "peak_memory_gib": 40.848432540893555,
+      "last_reported_train_runtime_seconds": 17975.6091,
+      "post_warmup_guard": {
+        "at": "2026-11-08T16:55:03.971866+00:00",
+        "grad_norm": 3.6906049251556396,
+        "median": 2.4210665225982666,
+        "median_window": [
+          700,
+          880
+        ],
+        "offending_step": 768,
+        "status": "passed",
+        "step": 880,
+        "threshold": 24.210665225982666,
+        "window": [
+          681,
+          880
+        ]
+      }
+    },
+    {
+      "arm": "n-twopass-sep",
+      "label": "P+R",
+      "job_id": "986e54cf8bd6a664",
+      "rows": 22667,
+      "audit_sha256": "1dac79be53d58d4dd7b907618e79e7dfe1262de7e6eb73cfde1d9ce43f4b6133",
+      "original_metrics_sha256": "c4877e763a0330b24257879f9a61ed2bc901b6b0305c427a0b97dfbc3b6f28d7",
+      "gzip_sha256": "7970a09c042fcc854df193f83b33ec0b35eae8076f297bf285645e302051e21a",
+      "source_metadata": "setup/evidence/formal-complete-n-twopass-sep-a01/metrics-archive.json",
+      "final_reported_training_loss": 1.3259985446929932,
+      "final_reported_two_pass_ce": 1.3259445428848267,
+      "peak_memory_gib": 45.96110677719116,
+      "last_reported_train_runtime_seconds": 22519.5555,
+      "post_warmup_guard": {
+        "at": "2026-11-08T22:15:40.077995+00:00",
+        "grad_norm": 13.031312942504883,
+        "median": 2.424024820327759,
+        "median_window": [
+          700,
+          880
+        ],
+        "offending_step": 709,
+        "status": "passed",
+        "step": 880,
+        "threshold": 24.240248203277588,
+        "window": [
+          681,
+          880
+        ]
+      }
+    }
+  ],
+  "script_sha256": "7d0a5eaf9dc4018edd151bc4c0b24b2665ee074bd4d97589896c1728a39cb317",
+  "python": "3.14.8",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.4",
+  "training_changed": false,
+  "original_metrics_preserved": true,
+  "scientific_acceptance": false,
+  "public_report_posted": false,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1137,
+      "sha256": "8959acdf75b96eff5e62b46d14267e90f1822f9b7259610d4d0388d9d2a006d3"
+    },
+    {
+      "name": "plot-requirements.txt",
+      "bytes": 186,
+      "sha256": "0c008fa401973b3947d0dcd208832189d9c3903cbc38fad524f507507c69065f"
+    },
+    {
+      "name": "post-warmup-gradient-check.png",
+      "bytes": 154439,
+      "sha256": "a4d74d8480498f05b56e0e7eaceafab531e268da01c514d7be52a6d6f5a29860"
+    },
+    {
+      "name": "render-source.py",
+      "bytes": 9867,
+      "sha256": "7d0a5eaf9dc4018edd151bc4c0b24b2665ee074bd4d97589896c1728a39cb317"
+    },
+    {
+      "name": "training-loss.png",
+      "bytes": 139408,
+      "sha256": "788f290dbb2281bf01057d0a9d4e90640215f9c368df4f1c51e97ce8fd2ee0f5"
+    },
+    {
+      "name": "training-resources.png",
+      "bytes": 93214,
+      "sha256": "179af6e57a109bfd94bc39f1bf5050a93f8fa90ac534f1345e92a56710557b4e"
+    }
+  ]
+}

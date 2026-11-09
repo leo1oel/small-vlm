@@ -1,0 +1,26 @@
+{
+  "README.md": {
+    "bytes": 1137,
+    "sha256": "8959acdf75b96eff5e62b46d14267e90f1822f9b7259610d4d0388d9d2a006d3",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/training-figures-a02/README.md"
+  },
+  "plot-requirements.txt": {
+    "bytes": 186,
+    "sha256": "0c008fa401973b3947d0dcd208832189d9c3903cbc38fad524f507507c69065f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/training-figures-a02/plot-requirements.txt"
+  },
+  "preparation.json": {
+    "bytes": 3652,
+    "sha256": "18bfaaebaebf7733258859af82f25af7daa1bcb8ae211c7e6f5c8cbe81b0c6fc",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/training-figures-a02/preparation.json"
+  },
+  "render-source.py": {
+    "bytes": 9867,
+    "sha256": "7d0a5eaf9dc4018edd151bc4c0b24b2665ee074bd4d97589896c1728a39cb317",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/training-figures-a02/render-source.py"
+  },
+  "figures.json": {
+    "bytes": 728,
+    "sha256": "483f175d6b95f848ece32f81d0d19b97ba0ec67e9529c1b7aaa141f71768c5ca"
+  }
+}

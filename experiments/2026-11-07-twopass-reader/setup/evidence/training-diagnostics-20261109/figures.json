@@ -1,0 +1,17 @@
+{
+  "figures/post-warmup-gradient-check.png": {
+    "bytes": 154439,
+    "sha256": "a4d74d8480498f05b56e0e7eaceafab531e268da01c514d7be52a6d6f5a29860",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/training-figures-a02/post-warmup-gradient-check.png"
+  },
+  "figures/training-loss.png": {
+    "bytes": 139408,
+    "sha256": "788f290dbb2281bf01057d0a9d4e90640215f9c368df4f1c51e97ce8fd2ee0f5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/training-figures-a02/training-loss.png"
+  },
+  "figures/training-resources.png": {
+    "bytes": 93214,
+    "sha256": "179af6e57a109bfd94bc39f1bf5050a93f8fa90ac534f1345e92a56710557b4e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/training-figures-a02/training-resources.png"
+  }
+}
