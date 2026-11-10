@@ -1,0 +1,23 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T04:19:27.908113+00:00",
+    "job_id": "c0703ecf1734baa1",
+    "cli_exit_code": 0,
+    "config_sha256": "dc8b1b764dde20b826c8aae285893a4140f49583fd16ced67115d7abf623c3e1",
+    "manifest_sha256": "af3b2e59f9d73a5116607a88f8b5ffa3d54f0783c6ebd0b5eac02a00050607fd",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "smoke",
+    "arm": "n-reader-joint",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304402855"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a02-training/jobs/smoke-n-reader-joint-a02",
+  "completion": null
+}
