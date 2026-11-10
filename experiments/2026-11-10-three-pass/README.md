@@ -7,7 +7,7 @@ owner: firstmate (svlm-three-pass)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Does a third pass over the image rows before the reading pass (re-encoding on the image weights, or an image-only pass on the text weights) improve the two-pass models S-own and S at inference, and what does each extra pass cost?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/109
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-three-pass
