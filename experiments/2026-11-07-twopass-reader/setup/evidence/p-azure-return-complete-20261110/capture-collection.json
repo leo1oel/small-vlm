@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-twopass",
+  "job_id": "f6f1c02b2c02221d",
+  "checkpoints": 5,
+  "files": 50,
+  "optimizer": false,
+  "payload_bytes": 15587526551,
+  "record_bytes": 14763,
+  "record_sha256": "40f32bd18e02ff41c642d8e54288fe230f6d8b255b134716b691859e243aeb03",
+  "evidence_sha256": {
+    "completion.json": "f0e5c15434231d1abce001bba051e5bee656114de0ce7d87fc2e41164300a72d",
+    "return-validation.json": "8dadc019897c16d414defa31686166effc1322134819e61454610a797b5d07f5",
+    "staged-checkpoints.json": "682954abe70eb147f766608a99e85665defe6951a97b119aec969373e7bc9f7b"
+  },
+  "verification": "approved uploader verifies byte counts and full downloaded SHA; verified existing blobs follow its recorded SHA reuse protocol",
+  "native_queries": 0,
+  "uploads": 0,
+  "worker_mutations": 0
+}

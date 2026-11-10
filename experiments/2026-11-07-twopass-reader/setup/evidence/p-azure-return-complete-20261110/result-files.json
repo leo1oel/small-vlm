@@ -1,0 +1,14 @@
+{
+  "result_dir": "results/n-twopass-s42",
+  "files": {
+    "checkpoints.json": {
+      "bytes": 14763,
+      "sha256": "40f32bd18e02ff41c642d8e54288fe230f6d8b255b134716b691859e243aeb03",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-returns/return-n-twopass-a02/checkpoints.json",
+      "stored_name": "checkpoints.json",
+      "stored_bytes": 14763,
+      "stored_sha256": "40f32bd18e02ff41c642d8e54288fe230f6d8b255b134716b691859e243aeb03",
+      "compression": null
+    }
+  }
+}

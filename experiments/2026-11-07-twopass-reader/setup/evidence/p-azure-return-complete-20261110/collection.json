@@ -1,0 +1,42 @@
+{
+  "result-files.json": {
+    "bytes": 496,
+    "sha256": "5e0ef5aa0c9b11beaaf4ad4c57e9387b7618ecafbf43dcbd85a210835d2ba6af"
+  },
+  "capture-collection.json": {
+    "bytes": 861,
+    "sha256": "8ff2640e0892096c79c553da567b383f84dafeb05e52f552b04b9a06a2d1e2a1",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-returns/return-n-twopass-a02/collection.json",
+    "stored_name": "capture-collection.json",
+    "stored_bytes": 861,
+    "stored_sha256": "8ff2640e0892096c79c553da567b383f84dafeb05e52f552b04b9a06a2d1e2a1",
+    "compression": null
+  },
+  "capture-completion.json": {
+    "bytes": 282,
+    "sha256": "f0e5c15434231d1abce001bba051e5bee656114de0ce7d87fc2e41164300a72d",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-returns/return-n-twopass-a02/completion.json",
+    "stored_name": "capture-completion.json",
+    "stored_bytes": 282,
+    "stored_sha256": "f0e5c15434231d1abce001bba051e5bee656114de0ce7d87fc2e41164300a72d",
+    "compression": null
+  },
+  "capture-return-validation.json": {
+    "bytes": 1582,
+    "sha256": "8dadc019897c16d414defa31686166effc1322134819e61454610a797b5d07f5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-returns/return-n-twopass-a02/return-validation.json",
+    "stored_name": "capture-return-validation.json",
+    "stored_bytes": 1582,
+    "stored_sha256": "8dadc019897c16d414defa31686166effc1322134819e61454610a797b5d07f5",
+    "compression": null
+  },
+  "capture-staged-checkpoints.json": {
+    "bytes": 28792,
+    "sha256": "682954abe70eb147f766608a99e85665defe6951a97b119aec969373e7bc9f7b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-returns/return-n-twopass-a02/staged-checkpoints.json",
+    "stored_name": "capture-staged-checkpoints.json",
+    "stored_bytes": 28792,
+    "stored_sha256": "682954abe70eb147f766608a99e85665defe6951a97b119aec969373e7bc9f7b",
+    "compression": null
+  }
+}

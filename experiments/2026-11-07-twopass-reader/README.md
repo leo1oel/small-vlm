@@ -27,7 +27,7 @@ jobs:
   - {"id": "986e54cf8bd6a664", "arm": "n-twopass-sep", "kind": "train", "state": "COMPLETED"}
   - {"id": "7618453e069f587c", "arm": "n-twopass", "kind": "eval", "state": "COMPLETED"}
   - {"id": "6f3f2fbc6d59e610", "arm": "n-twopass-sep", "kind": "eval", "state": "COMPLETED"}
-  - {"id": "f6f1c02b2c02221d", "arm": "n-twopass", "kind": "checkpoint-return"}
+  - {"id": "f6f1c02b2c02221d", "arm": "n-twopass", "kind": "checkpoint-return", "state": "COMPLETED"}
   - {"id": "5bfb9f3d1f3cc76b", "arm": "n-twopass-sep", "kind": "checkpoint-return"}
   - {"id": "0e746a87544d54dc", "arm": "n-twopass-s42-twopass", "kind": "judge"}
   - {"id": "7e6e4bda2a4400a9", "arm": "n-twopass-sep-s42-twopass", "kind": "judge"}
@@ -42,7 +42,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm held-out evaluation and final paired conclusions remain pending."
   needs_decision:
-  progress: "Both formal arms and their final base evaluations passed. Both prescribed three-pass CAPEval jobs are judging. The P checkpoint-1000 milestone evaluation is submitted once; seven milestone evaluations, two single-pass diagnostics, inference cost, paired comparison and W&B synchronization remain pending. Both model-only Azure returns are in progress; scientific acceptance awaits the complete readout."
+  progress: "Both formal arms and their final base evaluations passed. Both prescribed three-pass CAPEval jobs are judging. The P checkpoint-1000 milestone evaluation is running; seven milestone evaluations, two single-pass diagnostics, inference cost, paired comparison and W&B synchronization remain pending. Both five-checkpoint model-only Azure returns passed and their public byte/SHA records were captured; scientific acceptance awaits the complete readout."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -630,3 +630,5 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-10 (2026-11-10T04:15:54.512659+00:00): submitted once the following prescribed closeout jobs: `judge-n-twopass-sep-s42-twopass-a02 / 7e6e4bda2a4400a9`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/second-final-judge-20261110/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
 
 - 2026-11-10 (2026-11-10T04:23:47.486923+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-milestone-1000-a02 / 8c4d0505a1d46ea2`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/first-milestone-eval-20261110/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-10 (2026-11-10T04:38:48.983757+00:00): All five prescribed model-only Azure checkpoint returns for `n-twopass-s42` passed. Native job `f6f1c02b2c02221d` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/p-azure-return-complete-20261110/collection.json); [collected results](results/n-twopass-s42/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
