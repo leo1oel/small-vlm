@@ -1,0 +1,8 @@
+{
+  "job_id": "dd94d88c0d18d85d",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a08-cost/jobs/inference-cost-a02",
+  "completion_sha256": "773bdf72f39e91e9f984c3e796bf9e91626d2f7aa40b1f225dc566311d96334d",
+  "phase": "inference-cost",
+  "error_class": "OSError",
+  "exception_sha256": "844d834f139814d999525b5bd79f442f7cfadc75d1edab0134283a1729bc63db"
+}

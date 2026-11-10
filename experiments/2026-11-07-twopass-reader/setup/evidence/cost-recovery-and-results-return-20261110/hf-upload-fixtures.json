@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T06:30:08.842688+00:00",
+  "tests": 5,
+  "actual_sdk": "huggingface-hub==1.30.0",
+  "real_hf_writes": 0,
+  "scheduler_calls": 0,
+  "scope": "five distinct LFS gzip objects plus five regular manifests; full readback, uncertain commit no retry, equal files reuse, same-size corruption and consumed-control rejection",
+  "files": {
+    "metadata_sdk_commit.py": "730b3594bf83670d6e3d1dc528191879f3cda3a2727165cf92adfc085e9847f8",
+    "test_metadata_sdk_commit.py": "f11f3a8ce2f44a440e2d302c202ee3c14596b404588684bb4ba0cf680660da6f",
+    "publish_metadata.py": "e94fab9711886e333471c0e00f715d4428115faceb1b2a1280ea97fff2669edb"
+  }
+}

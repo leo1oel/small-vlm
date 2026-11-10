@@ -1,0 +1,17 @@
+{
+  "status": "native-terminal",
+  "job_id": "c9bcc92db62fcc4c",
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a11-compare-single/jobs/compare-a05",
+  "native": {
+    "status": 5,
+    "arnold_trial_status": "failed",
+    "arnold_trial_id": "304405923"
+  },
+  "observed_at": "2026-11-10T06:24:28.126604+00:00",
+  "submission_sha256": "b051eb2194a589c58e9aa6b7d10feea8e6dbdb4a58b891985fcb8a6f3641ec0d",
+  "observation_sha256": "d8579f08efca6514ea8ee65f4f8c8e55bc4584a58049eb674ff416f4041791ab",
+  "worker_completion_present": false,
+  "worker_start_observed": false,
+  "worker_failure_cause": "unknown",
+  "native_requery": false
+}

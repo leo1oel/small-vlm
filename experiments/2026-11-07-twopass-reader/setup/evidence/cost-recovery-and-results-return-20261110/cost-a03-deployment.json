@@ -1,0 +1,105 @@
+{
+  "at": "2026-11-10T06:27:25.965978+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a12-cost-recovery",
+  "jobs_submitted": 0,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1035,
+      "sha256": "6b1110ea43152734655d7a39393ae94476bed012b25ef30b07adb6116f2edebd"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "name": "contract_eval.py",
+      "bytes": 2049,
+      "sha256": "a45e2bd900cf5d8220e5b89dde0699deae261a93673ac3d7c0123e4711664783"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+    },
+    {
+      "name": "offline_config_preflight.py",
+      "bytes": 1755,
+      "sha256": "c6d692f7cbf4992ffc7e81c2dcd4cd45e9d4d5409325bcecc7cf9477e511d245"
+    },
+    {
+      "name": "prior-failure.json",
+      "bytes": 409,
+      "sha256": "12774672481dfdf22f34518908a71a770937670fc949deb2be23436ebed3a967"
+    },
+    {
+      "name": "processor_contract.py",
+      "bytes": 1150,
+      "sha256": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83"
+    },
+    {
+      "name": "public_python_observer.py",
+      "bytes": 1834,
+      "sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2184,
+      "sha256": "cb3150e2a41aef221535480aef540d867c287005cde81ac7809ee55c1b97b305"
+    },
+    {
+      "name": "test_cost.py",
+      "bytes": 1815,
+      "sha256": "d265039f15b71a439e53ff128ad9b98956b4a354921e3987f0e1b304e2cbf2c3"
+    },
+    {
+      "name": "test_environment.py",
+      "bytes": 1861,
+      "sha256": "3729b52ee4118032837ba9c775fd72a856253790036ae4b99dd6dbdc5a9ed814"
+    },
+    {
+      "name": "test_runtime_cap.py",
+      "bytes": 1721,
+      "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b"
+    },
+    {
+      "name": "validate_cost.py",
+      "bytes": 969,
+      "sha256": "fb3eb4df90015286a93eca9712e3f53389c794db59eb45abbf9579ad8ea3b1d6"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 7616,
+      "sha256": "220de824fefb3e9ea28c160879810390b1eb3eb1ea472a2b1eede90f94cd2f77"
+    }
+  ]
+}

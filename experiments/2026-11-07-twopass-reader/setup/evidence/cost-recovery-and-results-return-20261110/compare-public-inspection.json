@@ -1,0 +1,16 @@
+{
+  "python": "3.11.2",
+  "control_exists": true,
+  "worker_exists": false,
+  "public_files": [],
+  "sources_match": true,
+  "sources_missing": [],
+  "compilation": {
+    "worker.py": "passed",
+    "contract.py": "passed",
+    "copy_inputs.py": "passed",
+    "ranged_copy.py": "passed"
+  },
+  "output_exists": false,
+  "partial_exists": false
+}

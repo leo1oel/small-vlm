@@ -1,0 +1,57 @@
+{
+  "cost-package-a03-identity.json": {
+    "bytes": 10576,
+    "sha256": "72c82c50fa9c1be21533ed5b5d0c282a693c465b3508d387c05545f462095fdb"
+  },
+  "inference-cost-a03-submission.json": {
+    "bytes": 751,
+    "sha256": "7ab0336e2f5013c271d22d0355dcb7d773b6215d8a04ff6a8182f2f6f72326ff",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/submissions/cost-a03/inference-cost-a03/submission.json",
+    "stored_name": "inference-cost-a03-submission.json",
+    "stored_bytes": 751,
+    "stored_sha256": "7ab0336e2f5013c271d22d0355dcb7d773b6215d8a04ff6a8182f2f6f72326ff",
+    "compression": null
+  },
+  "inference-cost-a03-nas-budget-release.json": {
+    "bytes": 18310,
+    "sha256": "2ae4ddb77bbc1dad3db30316aee74ab82dd32fb1ef1a2fb5544658aa18913378",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/submissions/cost-a03/inference-cost-a03/nas-budget-release.json",
+    "stored_name": "inference-cost-a03-nas-budget-release.json",
+    "stored_bytes": 18310,
+    "stored_sha256": "2ae4ddb77bbc1dad3db30316aee74ab82dd32fb1ef1a2fb5544658aa18913378",
+    "compression": null
+  },
+  "cost-a03-deployment.json": {
+    "bytes": 3174,
+    "sha256": "0c7ab1aea5b33df67c8052f00b032ace3b29d5904540fcf6b6258c43325b817d",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/deployment-cost-a03.json",
+    "stored_name": "cost-a03-deployment.json",
+    "stored_bytes": 3174,
+    "stored_sha256": "0c7ab1aea5b33df67c8052f00b032ace3b29d5904540fcf6b6258c43325b817d",
+    "compression": null
+  },
+  "hf-results-delivery.json": {
+    "bytes": 5400,
+    "sha256": "52a71ad9335dc31b2f883002f355d869c0afa5c547743b97c61e215d9653e760"
+  },
+  "hf-prior-attempt-reconciliation.json": {
+    "bytes": 5238,
+    "sha256": "19f620bbcd966f18dd7ec3111a096fe4e4eff812b6f950c10f3a9786d55aed92"
+  },
+  "hf-upload-fixtures.json": {
+    "bytes": 673,
+    "sha256": "2dd6ed50a22b08b4063503237b1db6bc7ea78fde4915019a869a42b93e4cbc79"
+  },
+  "compare-native-terminal.json": {
+    "bytes": 685,
+    "sha256": "c8b7046ed621acde69d20f2a18aca925a5199ac5274b6b78da3a5c28a5ede11e"
+  },
+  "compare-public-inspection.json": {
+    "bytes": 345,
+    "sha256": "685c49b18337bd12f8e173eb1da547ba04f6ebe575613491c7dbeca1a0b428e2"
+  },
+  "cost-recovery-fixtures.json": {
+    "bytes": 2024,
+    "sha256": "5e9d33bead9afeb8358d590580eaae20eb255b34a7d0859f6a045d079852011c"
+  }
+}

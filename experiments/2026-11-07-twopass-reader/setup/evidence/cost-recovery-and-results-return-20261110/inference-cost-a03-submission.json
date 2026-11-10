@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T06:31:02.188271+00:00",
+    "job_id": "70ad7d5e174e3283",
+    "cli_exit_code": 0,
+    "config_sha256": "f80871723da7b3410e70c4a3c5069c9ed134c7b9e985dd42416eb6315cbcae0d",
+    "manifest_sha256": "46e965fbadb1a422e1a35e5940267bbcf7df8b335255d28691e08762c3c8d434",
+    "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "arm": "inference-cost",
+    "kind": "inference-cost",
+    "gpus": 1,
+    "cpus": 8
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304406558"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a12-cost-recovery/jobs/inference-cost-a03",
+  "completion": null
+}
