@@ -1,7 +1,0 @@
-{
-  "artifact": "all-inputs.json.gz",
-  "raw_bytes": 5609421,
-  "raw_sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
-  "encoding": "gzip",
-  "remote_filename": "all-inputs.json"
-}

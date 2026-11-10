@@ -1,0 +1,168 @@
+{
+  "status": "superseded-documentation-copy-indexed",
+  "original_commit": "ae2273b65376d834a70ad93eff5fc38347ca32e0",
+  "original_directory": "experiments/2026-11-07-twopass-reader/setup/merlin-a01",
+  "original_directory_url": "https://github.com/leo1oel/small-vlm/tree/ae2273b65376d834a70ad93eff5fc38347ca32e0/experiments/2026-11-07-twopass-reader/setup/merlin-a01",
+  "files": {
+    "OPERATIONAL-NOTES.md": {
+      "bytes": 355,
+      "sha256": "5347eb220a18a6c0b151081e7a89f7daa26fa5cfab8e47114a70c14a94f967d4"
+    },
+    "README.md": {
+      "bytes": 1764,
+      "sha256": "67cb17475523f107acff3228372685be693f0e3e961506d820708fc2a9f1aaa2"
+    },
+    "all-inputs.json.gz": {
+      "bytes": 833118,
+      "sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691"
+    },
+    "all-inputs.json.reference.json": {
+      "bytes": 209,
+      "sha256": "738810b5c98efeb066dfd28549655fd9734083c9bb1840190c8b678083aeac31"
+    },
+    "approval.json": {
+      "bytes": 38277,
+      "sha256": "7a26729c5de1b5436f84be66335c939af7a555bf7b7e1e1f574a760601ee99a5"
+    },
+    "cache_stage.py": {
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    "checkpoint_stage.py": {
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    "compose-p.json": {
+      "bytes": 47756,
+      "sha256": "996f56fa9a863013486769162c31abb46bdc84bc3694b512953a647bba10a60f"
+    },
+    "compose-pr.json": {
+      "bytes": 47834,
+      "sha256": "7b5e6031b2484fe063cbad9f61fc1ab6e07094edaf5577622aa9209a82544e43"
+    },
+    "compose_validate.py": {
+      "bytes": 2797,
+      "sha256": "918bf2a752e77a53ce492b3fbed277db97ddaa1eb45742bc2627fa3ceca8bc59"
+    },
+    "configs/smoke-n-twopass-a01.json": {
+      "bytes": 6234,
+      "sha256": "af7aa9568e9bdbfb346e7480549729914caef2a85ecfef5b4f4461a927cf6e75"
+    },
+    "configs/smoke-n-twopass-sep-a01.json": {
+      "bytes": 6056,
+      "sha256": "38ef9f63ec3ef31987af188533c422575c131f0f7db60d8af20a965ba8e6f586"
+    },
+    "contract.py": {
+      "bytes": 4028,
+      "sha256": "c8df9508b62c2cc941fdab25df2f17339c473e85ab44c1a8b98d0e366cf60301"
+    },
+    "eval_gate.py": {
+      "bytes": 3083,
+      "sha256": "3cbdbb926096b34c2a59c4514e0670daca7fca97a829c0f1eae3db5f8b5ae432"
+    },
+    "evidence/deploy-transport.json": {
+      "bytes": 102,
+      "sha256": "e3a3161db6116dbef362d462aa40e6f508ea8cdb3ee75935a6b095dd623dfa10"
+    },
+    "evidence/deployment.json": {
+      "bytes": 5596,
+      "sha256": "2dfca33326f85366c6d0532ed67cb428f47240d50277e08e86d0e676cb9681a5"
+    },
+    "evidence/feedback-pr101-launch.json": {
+      "bytes": 38277,
+      "sha256": "dbea0ad9a2d8daa3f3cd8adaaf9516c0fcbefc7192ad683a823140a5ffc59d7d"
+    },
+    "evidence/finish-metadata-transport.json": {
+      "bytes": 102,
+      "sha256": "30c8480d2bef65b46135e633632aff8437fb60c00b0930e291bbf301f0336943"
+    },
+    "evidence/initial-observation.json": {
+      "bytes": 799,
+      "sha256": "53b6086bb13eedd0b18bc40ab4aa6a369af5b8cf5217a28fdc80a8daf1bbe437"
+    },
+    "evidence/smoke-submissions.json": {
+      "bytes": 1083,
+      "sha256": "b199e50d70e5dfe74ebe48f4535585e36e07ab4bca9c05b76786f7cd1bb9c9fd"
+    },
+    "hardware.py": {
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    "input_cache.py": {
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    "judge-inputs.json": {
+      "bytes": 128319,
+      "sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7"
+    },
+    "manifests/smoke-n-twopass-a01.yaml": {
+      "bytes": 2107,
+      "sha256": "d5bc9291d3cd9160b9ab38568fd9e44ff3a74a5fe99c5e5d9d391033475752b1"
+    },
+    "manifests/smoke-n-twopass-sep-a01.yaml": {
+      "bytes": 2113,
+      "sha256": "871c8de9299d7b3dba1b241c3fd412c3980cf8b2b7349b36d23e0bd83156fb04"
+    },
+    "metric_guard.py": {
+      "bytes": 7228,
+      "sha256": "1168b2a96f94db6bf5c75f99b6da0a5f40d86b06cade687f56430f37889006dd"
+    },
+    "models-eval-inputs.json.gz": {
+      "bytes": 87371,
+      "sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0"
+    },
+    "models-eval-inputs.json.reference.json": {
+      "bytes": 224,
+      "sha256": "d53b77949ba29fb0ecd5a2eb59d9111babdd4a9feacdbe55cd7f96a1bc94712c"
+    },
+    "protocol_fixture.py": {
+      "bytes": 1400,
+      "sha256": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58"
+    },
+    "ranged_copy.py": {
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    "runtime_stage.py": {
+      "bytes": 11379,
+      "sha256": "5011d5984a996489aa70013404b1b04213da7d2699cd1551e7c3514adb0d5ec2"
+    },
+    "scores-inputs.json.gz": {
+      "bytes": 378470,
+      "sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d"
+    },
+    "scores-inputs.json.reference.json": {
+      "bytes": 215,
+      "sha256": "c8b7b9fe0027dd5d230cd190d7f323dca42edd94efe2dfc1c8093b6a55d3ae22"
+    },
+    "shared_cache.py": {
+      "bytes": 6262,
+      "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+    },
+    "source-reuse.json": {
+      "bytes": 1509,
+      "sha256": "7b3c31d9e1f8b0578b3599b6ba82e8797cc85419996ab4344b18636d6b0b3327"
+    },
+    "submit.py": {
+      "bytes": 3217,
+      "sha256": "2dab9796784a9e8002cdd4600d92864521d9a52938de719936d4a3094a550aac"
+    },
+    "test_guard.py": {
+      "bytes": 2917,
+      "sha256": "a1c72840291e6b267018b10df8fe4a6e84e8e2bc508743fbb5d28ba6e6b18004"
+    },
+    "validation.json": {
+      "bytes": 279,
+      "sha256": "c2eff02fe0dd544a38089d4808308547ea7000bd3ae115c36189c32aeb0d950a"
+    },
+    "worker.py": {
+      "bytes": 17060,
+      "sha256": "cac37bc00d6a077ff68c5c7ea22a6e6830336bf33887dd9aa60de7abe39d80e2"
+    }
+  },
+  "original_stored_bytes": 1707273,
+  "original_bytes_verified_against_git": true,
+  "remote_launch_changes": 0,
+  "scientific_outputs_removed": 0
+}
