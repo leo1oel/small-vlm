@@ -28,7 +28,8 @@ jobs:
   - {"id": "44ee1ce30f6eadf7", "arm": "n-twopass-rsep", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "c0703ecf1734baa1", "arm": "n-reader-joint", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "47ba81e519d463b1", "arm": "n-none-twopass", "kind": "smoke", "state": "COMPLETED"}
-  - {"id": "3a1b12f306e25daa", "arm": "n-twopass-rsep", "kind": "smoke-eval"}
+  - {"id": "3a1b12f306e25daa", "arm": "n-twopass-rsep", "kind": "smoke-eval", "state": "COMPLETED"}
+  - {"id": "5ae0e7b2eca94d47", "arm": "n-reader-joint", "kind": "smoke-eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -36,10 +37,10 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The paper's thesis is that the tower beats the same distilled layers inside the native model through two properties that need no encoder parameters, running the image through the stack before text reads it (two passes) and a read of the image that does not compete with text in one softmax (R-SEP); do the two add up when combined properly, is R-SEP's gain the separate normalization or its new output map, and does the second pass help without the visual prior?
-  answer: Not yet; no new control has completed training or held-out evaluation.
+  answer: "All three new-arm training-only smokes passed. No new control has completed formal training; scientific results remain pending."
   meaning: The prescribed launch checks are in progress; scientific conclusions require the completed comparisons.
   needs_decision:
-  progress: "Both prescribed anchors and all three new-arm four-step training smokes passed. Step-1 losses: P+SEP 3.4751718044281006, R-JOINT 4.4895477294921875, P-none 9.765935897827148; all four steps finite with positive gradients and peak memory below 80 GiB. The P+SEP twenty-item smoke evaluation is submitted; the other two evaluation configurations are prepared. All three prescribed evaluations and one-pass judges remain required before any formal job; no formal has been submitted."
+  progress: "Both prescribed anchors and all three four-step training smokes passed. P+SEP twenty-item smoke evaluation passed; its one-pass judge remains required. R-JOINT evaluation job 5ae0e7b2eca94d47 was submitted once; P-none evaluation is prepared but unsubmitted. All three complete smoke/evaluation/judge gates remain required before any formal run."
   eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -604,3 +605,5 @@ Filled at the results stage.
 - 2026-11-10 (2026-11-10T04:48:52.832499+00:00): submitted once the following prescribed smoke evaluation/judge jobs: `smoke-eval-n-twopass-rsep-a03 / 3a1b12f306e25daa`. Exact native receipts, resource requests, dependency SHA identities and frozen source pins are in [this batch](setup/evidence/first-smoke-evaluation-20261110/collection.json). GPU smoke evaluations use the original checkpoint-4 and twenty items, with the approved per-arm inference path; the CPU judge uses those same twenty captions for one pass. These submissions do not rerun training. Both anchors and all three full training/evaluation/judge gates are required before any formal run. At most two bulk preparation pools and sixteen source readers are reserved; queued preparations count. Scientific code, settings, arms and seed remain unchanged. Submission is not a passed gate.
 
 - 2026-11-10: R-JOINT and P-none four-step training-only smokes completed successfully, jobs `c0703ecf1734baa1` and `47ba81e519d463b1`. Step-1 losses are `4.4895477294921875` and `9.765935897827148`, maximum allocated peaks `34.966957569122314` and `39.15292024612427` GiB. All four losses and positive gradients were finite; both training-only gates retain `formal_allowed: false`. [Full public terminal and training-gate evidence](setup/evidence/first-smoke-evaluation-20261110/collection.json). These terminal jobs are retired from native polling; their original checkpoints remain unchanged. Complete twenty-item evaluations and one-pass judges for all three new arms are still required before formal release.
+
+- 2026-11-10 (2026-11-10T05:24:45.757493+00:00): submitted once the following prescribed smoke evaluation/judge jobs: `smoke-eval-n-reader-joint-a03 / 5ae0e7b2eca94d47`. Exact native receipts, resource requests, dependency SHA identities and frozen source pins are in [this batch](setup/evidence/second-smoke-evaluation-20261110/collection.json). GPU smoke evaluations use the original checkpoint-4 and twenty items, with the approved per-arm inference path; the CPU judge uses those same twenty captions for one pass. These submissions do not rerun training. Both anchors and all three full training/evaluation/judge gates are required before any formal run. At most two bulk preparation pools and sixteen source readers are reserved; queued preparations count. Scientific code, settings, arms and seed remain unchanged. Submission is not a passed gate.
