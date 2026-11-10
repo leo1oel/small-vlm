@@ -56,7 +56,7 @@ shift 2
 case "$task" in
   fit)
     "$VLM_VENV/bin/python" -u devtools/extra_passes_fit.py "$CK" "$OUT/maps" \
-      --schedule e --schedule t "${LIMIT_ARGS[@]}"
+      --schedule e --schedule t --schedule tt "${LIMIT_ARGS[@]}"
     ;;
   coco)
     for cond in "$@"; do
