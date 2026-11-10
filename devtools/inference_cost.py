@@ -171,7 +171,7 @@ def measure(
     # The COCO-1000 scorer's layout: the image, then the caption (reference_inputs).
     conversation_lib.default_conversation = conversation_lib.conv_templates[mode]
     set_self_distill_eval_path(model, path)
-    passes = ExtraPasses(model, extra).install() if extra else None
+    probe = ExtraPasses(model, extra).install() if extra else None
     params = parameter_groups(model, path)
     prefill_ms, decode_ms, score_ms, rows, flops, head_flops = [], [], [], [], [], []
     passes = first_image_rows = 0
@@ -272,9 +272,9 @@ def measure(
         "images_timed": len(prefill_ms),
         "peak_memory_gib": torch.cuda.max_memory_allocated() / 2**30,
     }
-    if passes is not None:
-        result["extra_passes"] = passes.describe()
-        passes.remove()
+    if probe is not None:
+        result["extra_passes"] = probe.describe()
+        probe.remove()
     return result
 
 
