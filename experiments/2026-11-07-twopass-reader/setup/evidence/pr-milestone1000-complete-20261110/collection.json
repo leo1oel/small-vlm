@@ -1,0 +1,42 @@
+{
+  "result-files.json": {
+    "bytes": 1949,
+    "sha256": "01861a225229f30f596a726f50af01dc2ac9d507a8b1a7d620d96d2796655810"
+  },
+  "capture-collection.json": {
+    "bytes": 3077,
+    "sha256": "d77d955bd299a72fdb145e67773185a16e8169aba9a83f9e43ea73e7302747f6",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-milestone-1000-a02/collection.json",
+    "stored_name": "capture-collection.json",
+    "stored_bytes": 3077,
+    "stored_sha256": "d77d955bd299a72fdb145e67773185a16e8169aba9a83f9e43ea73e7302747f6",
+    "compression": null
+  },
+  "capture-completion.json": {
+    "bytes": 318,
+    "sha256": "4931da3b38185598324de86c3dd24f2e9062d41e2403a38863937e0a11b3e52c",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-milestone-1000-a02/completion.json",
+    "stored_name": "capture-completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "4931da3b38185598324de86c3dd24f2e9062d41e2403a38863937e0a11b3e52c",
+    "compression": null
+  },
+  "capture-evaluation-validation.json": {
+    "bytes": 1639,
+    "sha256": "4076470eac64916477d521dcedf2bd2f803fe09a43880181b82b7c3ac25a5963",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-milestone-1000-a02/evaluation-validation.json",
+    "stored_name": "capture-evaluation-validation.json",
+    "stored_bytes": 1639,
+    "stored_sha256": "4076470eac64916477d521dcedf2bd2f803fe09a43880181b82b7c3ac25a5963",
+    "compression": null
+  },
+  "capture-processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-milestone-1000-a02/processor-validation.json",
+    "stored_name": "capture-processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  }
+}
