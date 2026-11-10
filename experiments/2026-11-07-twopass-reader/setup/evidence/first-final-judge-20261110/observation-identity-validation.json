@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-10T03:40:13.862018+00:00",
+  "status": "passed",
+  "scope": "observation and GitHub record schema only",
+  "fixtures_passed": 23,
+  "scientific_or_frozen_package_changes": 0,
+  "scheduler_calls": 0,
+  "files": {
+    "/tmp/small-vlm-hf-delivery-20261108/closeout_identity.py": {
+      "bytes": 2003,
+      "sha256": "3b9d65e5e01b9103ea66b29ea2d4e6f6da6a755f9de9ff0fd4aac012e07325a4"
+    },
+    "/tmp/small-vlm-hf-delivery-20261108/test_closeout_identity.py": {
+      "bytes": 2171,
+      "sha256": "c6d289f47c9b71256926e122f63500315d0625bd471cdf0a6b9c5542302e3663"
+    },
+    "/tmp/small-vlm-hf-delivery-20261108/observe_closeout_current.py": {
+      "bytes": 12484,
+      "sha256": "dea2cb3601893e6faf7a15f31aa602bc34059dd847ef06a0d2d01fcac3d841ff"
+    },
+    "/tmp/small-vlm-sma65-20261108/a01/prepare_closeout_records_once.py": {
+      "bytes": 9239,
+      "sha256": "2fbeb4b638363a96e17b1ea224d7e2ca8fa2eb092603688e3e5368072923a938"
+    }
+  },
+  "public_alias_added": "judge-exceptions.jsonl"
+}

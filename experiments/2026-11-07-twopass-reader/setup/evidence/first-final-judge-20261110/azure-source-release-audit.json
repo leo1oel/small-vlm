@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "jobs": [
+    {
+      "arm": "n-twopass",
+      "job_id": "f6f1c02b2c02221d",
+      "checkpoints": 5,
+      "files": 50,
+      "bytes": 15587526551,
+      "full_sha_verified": true,
+      "staged_receipt_sha256": "682954abe70eb147f766608a99e85665defe6951a97b119aec969373e7bc9f7b"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "job_id": "5bfb9f3d1f3cc76b",
+      "checkpoints": 5,
+      "files": 50,
+      "bytes": 16761950981,
+      "full_sha_verified": true,
+      "staged_receipt_sha256": "9f1d940e38440dcd83975cef3c86ca40d31db42a86d112210335e25d2e63fb8d"
+    }
+  ]
+}

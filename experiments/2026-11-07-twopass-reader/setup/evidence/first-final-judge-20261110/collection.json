@@ -1,0 +1,87 @@
+{
+  "final-judge-package-a02-identity.json": {
+    "bytes": 7903,
+    "sha256": "ebcf603ae9985b4c68f9bf5a35f459d8f9c863061c1ba6e471a94b0f5d891b79"
+  },
+  "judge-n-twopass-s42-twopass-a02-submission.json": {
+    "bytes": 763,
+    "sha256": "0dce69cd1105b311264bb8f44f9cf64a69d13b455eb60de389342643ee274c64",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/final-judge-a02/judge-n-twopass-s42-twopass-a02/submission.json",
+    "stored_name": "judge-n-twopass-s42-twopass-a02-submission.json",
+    "stored_bytes": 763,
+    "stored_sha256": "0dce69cd1105b311264bb8f44f9cf64a69d13b455eb60de389342643ee274c64",
+    "compression": null
+  },
+  "judge-n-twopass-s42-twopass-a02-nas-budget-release.json": {
+    "bytes": 15671,
+    "sha256": "4578fbb03ea13f70b88ea29c8d051b51f605831d514fdfb50edc229e0512faf2",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/final-judge-a02/judge-n-twopass-s42-twopass-a02/nas-budget-release.json",
+    "stored_name": "judge-n-twopass-s42-twopass-a02-nas-budget-release.json",
+    "stored_bytes": 15671,
+    "stored_sha256": "4578fbb03ea13f70b88ea29c8d051b51f605831d514fdfb50edc229e0512faf2",
+    "compression": null
+  },
+  "final-judge-a02-deployment.json": {
+    "bytes": 2544,
+    "sha256": "23b3884dd63c40c99416a70403e6595855bf61cefac310954bec31d649680ddc",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-final-judge-a02.json",
+    "stored_name": "final-judge-a02-deployment.json",
+    "stored_bytes": 2544,
+    "stored_sha256": "23b3884dd63c40c99416a70403e6595855bf61cefac310954bec31d649680ddc",
+    "compression": null
+  },
+  "observation-identity-validation.json": {
+    "bytes": 1017,
+    "sha256": "414ae3341e13f9c4cef134f3cfbc13ddb7a5282b875875d8ffb078a49c231110",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/judge-observation-identity-fix-a01/validation.json",
+    "stored_name": "observation-identity-validation.json",
+    "stored_bytes": 1017,
+    "stored_sha256": "414ae3341e13f9c4cef134f3cfbc13ddb7a5282b875875d8ffb078a49c231110",
+    "compression": null
+  },
+  "closeout_identity.py": {
+    "bytes": 2003,
+    "sha256": "3b9d65e5e01b9103ea66b29ea2d4e6f6da6a755f9de9ff0fd4aac012e07325a4",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/closeout_identity.py",
+    "stored_name": "closeout_identity.py",
+    "stored_bytes": 2003,
+    "stored_sha256": "3b9d65e5e01b9103ea66b29ea2d4e6f6da6a755f9de9ff0fd4aac012e07325a4",
+    "compression": null
+  },
+  "test_closeout_identity.py": {
+    "bytes": 2171,
+    "sha256": "c6d289f47c9b71256926e122f63500315d0625bd471cdf0a6b9c5542302e3663",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/test_closeout_identity.py",
+    "stored_name": "test_closeout_identity.py",
+    "stored_bytes": 2171,
+    "stored_sha256": "c6d289f47c9b71256926e122f63500315d0625bd471cdf0a6b9c5542302e3663",
+    "compression": null
+  },
+  "azure-source-release-audit.json": {
+    "bytes": 599,
+    "sha256": "de94120f5f0aa49edd97cdd5465583bfe4cfed79d598c5f36244041fdc95210e",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-source-release-local-audit-20261110.json",
+    "stored_name": "azure-source-release-audit.json",
+    "stored_bytes": 599,
+    "stored_sha256": "de94120f5f0aa49edd97cdd5465583bfe4cfed79d598c5f36244041fdc95210e",
+    "compression": null
+  },
+  "preparation_budget.py": {
+    "bytes": 9082,
+    "sha256": "542e05263450f579bc5aa94e94e7aef583daa44a5d80e9f9dc3100b4f93a80b6",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/preparation_budget.py",
+    "stored_name": "preparation_budget.py",
+    "stored_bytes": 9082,
+    "stored_sha256": "542e05263450f579bc5aa94e94e7aef583daa44a5d80e9f9dc3100b4f93a80b6",
+    "compression": null
+  },
+  "test_azure_budget_proof.py": {
+    "bytes": 3667,
+    "sha256": "724f178e876b99cc80ec8607683fbefb7ce68140b3eb92b12be30d245ec48a61",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/test_azure_budget_proof.py",
+    "stored_name": "test_azure_budget_proof.py",
+    "stored_bytes": 3667,
+    "stored_sha256": "724f178e876b99cc80ec8607683fbefb7ce68140b3eb92b12be30d245ec48a61",
+    "compression": null
+  }
+}
