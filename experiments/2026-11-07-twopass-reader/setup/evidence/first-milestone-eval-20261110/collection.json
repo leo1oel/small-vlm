@@ -1,0 +1,33 @@
+{
+  "posteval-package-a02-identity.json": {
+    "bytes": 24022,
+    "sha256": "dafe08e17ebf89039e90b9f5d8f6eb955f74ddb5d4d7d102b64489efe41e93ce"
+  },
+  "eval-n-twopass-milestone-1000-a02-submission.json": {
+    "bytes": 752,
+    "sha256": "68fbd831b684e21af103ab5ddc8a1d34b3d518d38f813b49bff291b9c7a0257d",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-milestone-1000-a02/submission.json",
+    "stored_name": "eval-n-twopass-milestone-1000-a02-submission.json",
+    "stored_bytes": 752,
+    "stored_sha256": "68fbd831b684e21af103ab5ddc8a1d34b3d518d38f813b49bff291b9c7a0257d",
+    "compression": null
+  },
+  "eval-n-twopass-milestone-1000-a02-nas-budget-release.json": {
+    "bytes": 17752,
+    "sha256": "bbd94dd60205a919173e01a1bc3a5af764a3885fdd350a28a09b1f5ba1495958",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-milestone-1000-a02/nas-budget-release.json",
+    "stored_name": "eval-n-twopass-milestone-1000-a02-nas-budget-release.json",
+    "stored_bytes": 17752,
+    "stored_sha256": "bbd94dd60205a919173e01a1bc3a5af764a3885fdd350a28a09b1f5ba1495958",
+    "compression": null
+  },
+  "posteval-a02-deployment.json": {
+    "bytes": 3320,
+    "sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-posteval-a02.json",
+    "stored_name": "posteval-a02-deployment.json",
+    "stored_bytes": 3320,
+    "stored_sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "compression": null
+  }
+}
