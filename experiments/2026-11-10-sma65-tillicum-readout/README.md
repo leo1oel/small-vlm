@@ -183,7 +183,7 @@ What SMA-65's pre-registered outcomes say on these benchmarks:
     No CAPEval result can undo a counted deficit on another benchmark of B, so this outcome stands whatever the judges find.
     The reader also costs P+R its COCO-1000 likelihood: +0.537 nats content-token, so P+R sits 0.215 nats above even N-dist (4.8892 against 4.6743), while its ReCap-256 NLL is the lowest of every arm (−0.008 against P).
     Seed's own record gives P+R the same COCO numbers to the last digit (Anchors), so this is the checkpoint and not the Tillicum harness.
-    P+R scores better on the long ReCap captions and much worse on the short COCO ones, so the reader may have pushed the model toward the long recaption style of its training data; nothing here tests that.
+    It is a real model effect and not a scorer bug: almost all of it sits on the third caption token of COCO's short references, where P+R falls back on the openings of its training captions ([P+R's COCO-1000 deficit](#prs-coco-1000-deficit)).
 1. **P+R does not match X-dist.**
     It is worse on SugarCrepe (−0.029) and ImageNet-100 (−0.034 period-free), unresolved on POPE image-only, and worse on COCO by +0.555 nats.
 1. **The single-pass terms cost the two-pass path.**
@@ -225,6 +225,27 @@ All 18 measurements in `readout.md` are sub-additive, the no-period and committe
 The reader is better than N-dist on all four benchmarks of B in one pass, and in two passes it is worse on two of them and unresolved on the other two, so the interaction is larger than the one-pass effect itself: the separate image softmax does not just overlap with the second pass, it reverses sign in it.
 This is P+R, the reader added beside the plain read; SMA-66's P+SEP, which removes the mixed read in the second pass, is not scored here.
 
+### P+R's COCO-1000 deficit
+
+P+R's COCO-1000 NLL is worse than N-dist's while its ReCap-256 NLL is the best of every arm, so four checks separate a scorer fault from the model (`diagnose_coco.py`, jobs 444307-444308, and `diagnose_positions.py`, jobs 444330 and 444345, all on the first 200 or 100 COCO-1000 images and the first 100 ReCap-256 images; outputs in `results/diagnosis/`):
+
+1. **The scorer equals the model's own forward.**
+    On the first image the batched scorer and the full `model(input_ids, labels)` loss of the two-pass path agree, 5.150164 against 5.150165 nats for P+R and 4.507314 against 4.507314 for P (`coco1000.json.gz`, `first_image_full_forward_validation`), and seed's cluster gives the same COCO-1000 numbers to every digit (Anchors).
+1. **Precision is not it.**
+    In fp32, P+R's content-token NLL on 200 images moves from 4.787 to 4.762, and P's from 4.317 to 4.312, so the 0.47-nat gap stays at 0.45.
+    ReCap-256 scored in bf16 keeps P+R ahead of P (1.3563 against 1.3644), as in fp32.
+1. **The reader's message at inference is not it.**
+    With every reader W_O set to zero, which leaves exactly P+R's plain read, P+R's correct-image content-token NLL is 4.767 against 4.762 with the reader on.
+    The deficit is in the weights the reader trained with, not in what it adds at test time.
+    The reader's message does hurt on the blank image (content-token NLL 7.200 with it, 6.207 without), where P is at 5.041.
+1. **It is one position, and only on COCO-style openings.**
+    By target position (fp32, 200 images), P+R's excess over P is 0.01 nats at the first caption token, 0.18 at the second, **3.59 at the third**, then 0.43, 0.34 and 0.11; the third token alone carries 719 of the gap's 986 nats (73%), and the first six 94%.
+    There P+R's top predictions are its training captions' openings (" is", ",", " photograph", " outdoor", "-l", "ly") where P predicts the reference's continuation ("A z" -> "ebra" at 0.0 nats for P and 8.1 for P+R; "A stop" -> " sign", 0.6 against 9.6; "There are" -> P+R puts 0.64 on " is").
+    On ReCap-256, whose captions open the way the training captions do, the third token costs P+R 1.08 nats against P's 0.96, with no spike.
+
+So the scorer is not at fault: P+R's weights commit to the recaption openings of the training data at the start of a caption, more than P's do, and a COCO reference that departs from them pays for it at its third token.
+Whether the reader's training dynamics or something else in P+R's run caused that is not tested here.
+
 ### Anchors
 
 **Comparators against their committed rows.**
@@ -257,3 +278,4 @@ COCO-1000 took 2.4-4.7 minutes per arm, ReCap-256 8-12 minutes, and POPE plus Su
 - 2026-11-10: both final checkpoints downloaded from the login node and verified (20 files, sha256 against the return records); `hyakstorage` showed 32.8T of the 100T scrubbed quota in use.
 - 2026-11-10: commit `3cf5c8b4` adds `score.sh`; scoring jobs 443515-443522 submitted on `gpu-h200-mig` under `normal` QoS, all ending before the 2026-11-10T09:00Z maintenance reservation.
 - 2026-11-10: readout job 444178 failed because the seed validation records are on the SMA-65 branch, not in this tree; `readout.py` now takes them with `--seed-evidence`, and 444203 completed in 8 minutes.
+- 2026-11-10: firstmate asked whether P+R's COCO-1000 deficit is a scorer bug; diagnostics 444307-444308 (precision and zeroed reader, `diagnose_coco.py` at `33d7eece`), 444330 and 444345 (first positions on COCO-1000 and ReCap-256, `diagnose_positions.py`, run from the working tree while the group fileset was full and committed unchanged, sha256 `cc6dbdba`) say it is the model (P+R's COCO-1000 deficit).
