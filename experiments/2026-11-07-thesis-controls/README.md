@@ -27,6 +27,7 @@ jobs:
   - {"id": "b7521a129ec47aa1", "arm": "n-reader-sep", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "44ee1ce30f6eadf7", "arm": "n-twopass-rsep", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "c0703ecf1734baa1", "arm": "n-reader-joint", "kind": "smoke"}
+  - {"id": "47ba81e519d463b1", "arm": "n-none-twopass", "kind": "smoke"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -37,7 +38,7 @@ tldr:
   answer: Not yet; no new control has completed training or held-out evaluation.
   meaning: The prescribed launch checks are in progress; scientific conclusions require the completed comparisons.
   needs_decision:
-  progress: "Both anchors and the P+SEP four-step training smoke passed. R-JOINT training smoke is submitted; P-none and all three twenty-item evaluation/judge gates remain outstanding. The P+SEP evaluation config is prepared, not submitted. No formal run is released until the complete prescribed smoke gate passes."
+  progress: "Both prescribed anchors and the P+SEP four-step training smoke passed. R-JOINT training smoke is running; P-none training smoke is submitted once. The P+SEP twenty-item evaluation config is prepared but not submitted. All three full training/evaluation/judge smoke gates remain required; no formal run has been submitted."
   eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -596,3 +597,5 @@ Filled at the results stage.
     P+SEP training-only smoke completed at 2026-11-10 04:18:51 UTC with four finite rows, positive gradients and maximum allocated memory 44.25625705718994 GiB. Step-1 native loss is 3.4751718044281006; this becomes its formal anchor at the original 1e-4 tolerance. World4, GA2, 8,000 tokens per rank, seed42, the 22,667-step horizon and fp32-master/bf16 default profile were verified; all 60.9M teacher parameters are trainable and flex attention is applied. The checkpoint objective is two-pass CE only, with single-pass CE and KL disabled. Native Trainer loss and token-pooled CE are recorded separately; the formal anchor uses native loss. [Complete training validation](setup/evidence/second-new-smoke-20261110/psep-n-twopass-rsep-training-verification.json). The worker reused the fully verified shared corpus, copying zero corpus bytes; local free space was 2,938,510,548,992 bytes after preparation. This completes only training smoke, not the twenty-item evaluation or judge gate.
 
     Corrected a stale local configuration-preparer dependency name (`recap_likelihood.py`) to the existing approved `read_shock_score.py`, and pinned the existing geometry entry point. The original launcher already calls these approved files; no scientific code or frozen worker changed. The first attempt stopped locally before its invocation marker, remote writes or scheduler call. All three future source lists matched the exact approved Git objects, and the fresh P+SEP evaluation config then validated. [Diagnosis](setup/evidence/second-new-smoke-20261110/eval-preparer-diagnosis.json), [source audit](setup/evidence/second-new-smoke-20261110/eval-preparer-validation.json).
+
+- 2026-11-10 (2026-11-10T04:33:20.538692+00:00): submitted once the following new-arm four-step training smokes: `smoke-n-none-twopass-a02 / 47ba81e519d463b1`. The native receipts and exact config/manifest identities are in [this batch](setup/evidence/third-new-smoke-20261110/collection.json). Each uses four H100 GPUs, seed 42, the default throughput profile, the full 22,667-step schedule and the original 64k-token global batch. Both accepted anchor receipts are pinned. The twenty-item evaluation and one-pass judge gates still follow each training smoke; the original complete gate remains required before any formal run. Training inputs reuse the verified shared corpus. At most two preparations and sixteen source readers are reserved across SMA-65/66 and artifact delivery, with one preparation lane for each experiment while both have eligible work. Submission is not worker start or a smoke pass. No scientific changes or duplicate jobs.
