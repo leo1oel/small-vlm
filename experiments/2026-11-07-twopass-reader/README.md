@@ -29,7 +29,7 @@ jobs:
   - {"id": "6f3f2fbc6d59e610", "arm": "n-twopass-sep", "kind": "eval", "state": "COMPLETED"}
   - {"id": "f6f1c02b2c02221d", "arm": "n-twopass", "kind": "checkpoint-return", "state": "COMPLETED"}
   - {"id": "5bfb9f3d1f3cc76b", "arm": "n-twopass-sep", "kind": "checkpoint-return", "state": "COMPLETED"}
-  - {"id": "0e746a87544d54dc", "arm": "n-twopass-s42-twopass", "kind": "judge"}
+  - {"id": "0e746a87544d54dc", "arm": "n-twopass-s42-twopass", "kind": "judge", "state": "COMPLETED"}
   - {"id": "7e6e4bda2a4400a9", "arm": "n-twopass-sep-s42-twopass", "kind": "judge"}
   - {"id": "8c4d0505a1d46ea2", "arm": "n-twopass", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
@@ -42,7 +42,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm held-out evaluation and final paired conclusions remain pending."
   needs_decision:
-  progress: "Both formal arms and their final base evaluations passed. Both prescribed three-pass CAPEval jobs are judging. The P checkpoint-1000 milestone evaluation is running; seven milestone evaluations, two single-pass diagnostics, inference cost, paired comparison and W&B synchronization remain pending. Both five-checkpoint model-only Azure returns passed and their public byte/SHA records were captured; scientific acceptance awaits the complete readout."
+  progress: "Both formal trainings and both final base evaluations passed. P also passed all three CAPEval judge rounds and its complete twenty-five-file final readout was captured; the P+R judge is still running. Both checkpoint-1000 evaluations are submitted once. Six further milestone evaluations, two single-pass diagnostics, inference cost, paired comparison and W&B synchronization remain pending. Both model-only Azure returns passed; scientific acceptance awaits the complete paired readout."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -636,3 +636,7 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-10 (2026-11-10T04:40:03.133562+00:00): All five prescribed model-only Azure checkpoint returns for `n-twopass-sep-s42` passed. Native job `5bfb9f3d1f3cc76b` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/both-azure-returns-complete-20261110/collection.json); [collected results](results/n-twopass-sep-s42/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
 
 - 2026-11-10: preserved the consumed `merlin-a01` and `merlin-a02` operational documentation copies in their [immutable published Git version](https://github.com/leo1oel/small-vlm/tree/ae2273b65376d834a70ad93eff5fc38347ca32e0/experiments/2026-11-07-twopass-reader/setup), and replaced only the duplicate current-tree copies with per-file byte/SHA indexes and direct links. Every original byte was checked against that Git version and backed up locally before indexing. This reserves the 25 MiB experiment budget for the prescribed scientific outputs. No scientific output, checkpoint, source package or remote launch file changed.
+
+- 2026-11-10 (2026-11-10T04:46:30.009880+00:00): The complete final held-out evaluation and all three CAPEval judge passes for `n-twopass-s42-twopass` passed. Native job `0e746a87544d54dc` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/p-final-evaluation-complete-20261110/collection.json); [collected results](results/n-twopass-s42-twopass/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
+
+- 2026-11-10: the documentation-index publication audit initially stopped before commit because Git inferred an R052 rename between an old deployment receipt and its new index. The reconciled audit used exact deletion/addition paths with `--no-renames`, verified all 77 original files against the published parent and local backup, and completed without any worker or scientific change.

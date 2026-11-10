@@ -1,0 +1,230 @@
+{
+  "result_dir": "results/n-twopass-s42-twopass",
+  "files": {
+    "capeval-caption-stats.json": {
+      "bytes": 268,
+      "sha256": "e014b4726020d981de34e0cf8947c576a546b860f0341c0b7be61835328bff4f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/capeval-caption-stats.json",
+      "stored_name": "capeval-caption-stats.json",
+      "stored_bytes": 268,
+      "stored_sha256": "e014b4726020d981de34e0cf8947c576a546b860f0341c0b7be61835328bff4f",
+      "compression": null
+    },
+    "capeval-captions.json": {
+      "bytes": 1200437,
+      "sha256": "6767639c172863aa20c165d9768cd1965da26cfa6afa6900fe8ec686404b1d20",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/capeval-captions.json",
+      "stored_name": "capeval-captions.json.gz",
+      "stored_bytes": 292711,
+      "stored_sha256": "03d785d520d9f22448422d7d35f86b4dd1a4b8ee0e8dab7915d5dac3736e0433",
+      "compression": "gzip"
+    },
+    "capeval-captions.metadata.json": {
+      "bytes": 1334,
+      "sha256": "42666bcd94b4222a787eef55736899ec7d0ce3ffc02f227dbe379f5e4c44726e",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/capeval-captions.metadata.json",
+      "stored_name": "capeval-captions.metadata.json",
+      "stored_bytes": 1334,
+      "stored_sha256": "42666bcd94b4222a787eef55736899ec7d0ce3ffc02f227dbe379f5e4c44726e",
+      "compression": null
+    },
+    "coco1000.json": {
+      "bytes": 673769,
+      "sha256": "d47c7bb0f966b4f2d00ebef6f38c4ee6ffb7f0391e0aaf9601221b2d084f88dd",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/coco1000.json",
+      "stored_name": "coco1000.json.gz",
+      "stored_bytes": 136607,
+      "stored_sha256": "7b088f1c5727a11b9267e1905c71204f5aa5a991ad0ed886a3464fdf457440f3",
+      "compression": "gzip"
+    },
+    "judge/pass-1/judge_errors.json": {
+      "bytes": 180,
+      "sha256": "7a0033c434bbf7c38cdf1a4bdd576276ede52b88b59bd98a1a6ec6c238e20b6d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-1/judge_errors.json",
+      "stored_name": "judge_errors.json",
+      "stored_bytes": 180,
+      "stored_sha256": "7a0033c434bbf7c38cdf1a4bdd576276ede52b88b59bd98a1a6ec6c238e20b6d",
+      "compression": null
+    },
+    "judge/pass-1/judge_metadata.json": {
+      "bytes": 677,
+      "sha256": "f212250b98b709a820dd264d242050b107bb523ea2e454b21ff37a0884fa794b",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-1/judge_metadata.json",
+      "stored_name": "judge_metadata.json",
+      "stored_bytes": 677,
+      "stored_sha256": "f212250b98b709a820dd264d242050b107bb523ea2e454b21ff37a0884fa794b",
+      "compression": null
+    },
+    "judge/pass-1/metrics.json": {
+      "bytes": 7658,
+      "sha256": "4d33a7ba9049806e0326ebc637fd70e631a9e5ade97aff3e68cae2c735e3ded6",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-1/metrics.json",
+      "stored_name": "metrics.json",
+      "stored_bytes": 7658,
+      "stored_sha256": "4d33a7ba9049806e0326ebc637fd70e631a9e5ade97aff3e68cae2c735e3ded6",
+      "compression": null
+    },
+    "judge/pass-1/verdicts.jsonl": {
+      "bytes": 54669,
+      "sha256": "7f4fbd83506cb74dc244799759d4f11552aa5c00d9b3d2faa75c31047579bf27",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-1/verdicts.jsonl",
+      "stored_name": "verdicts.jsonl",
+      "stored_bytes": 54669,
+      "stored_sha256": "7f4fbd83506cb74dc244799759d4f11552aa5c00d9b3d2faa75c31047579bf27",
+      "compression": null
+    },
+    "judge/pass-2/judge_errors.json": {
+      "bytes": 180,
+      "sha256": "7a0033c434bbf7c38cdf1a4bdd576276ede52b88b59bd98a1a6ec6c238e20b6d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-2/judge_errors.json",
+      "stored_name": "judge_errors.json",
+      "stored_bytes": 180,
+      "stored_sha256": "7a0033c434bbf7c38cdf1a4bdd576276ede52b88b59bd98a1a6ec6c238e20b6d",
+      "compression": null
+    },
+    "judge/pass-2/judge_metadata.json": {
+      "bytes": 677,
+      "sha256": "f212250b98b709a820dd264d242050b107bb523ea2e454b21ff37a0884fa794b",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-2/judge_metadata.json",
+      "stored_name": "judge_metadata.json",
+      "stored_bytes": 677,
+      "stored_sha256": "f212250b98b709a820dd264d242050b107bb523ea2e454b21ff37a0884fa794b",
+      "compression": null
+    },
+    "judge/pass-2/metrics.json": {
+      "bytes": 7656,
+      "sha256": "e6d12a3ef475c4db1b3db646285b0b8a59fbbfe1708309460dbee0ebc2abd760",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-2/metrics.json",
+      "stored_name": "metrics.json",
+      "stored_bytes": 7656,
+      "stored_sha256": "e6d12a3ef475c4db1b3db646285b0b8a59fbbfe1708309460dbee0ebc2abd760",
+      "compression": null
+    },
+    "judge/pass-2/verdicts.jsonl": {
+      "bytes": 54681,
+      "sha256": "6615b22a7d2f53b3bbe59a919b48bd1ce05283dc8163d13bcac2e7b82be78c58",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-2/verdicts.jsonl",
+      "stored_name": "verdicts.jsonl",
+      "stored_bytes": 54681,
+      "stored_sha256": "6615b22a7d2f53b3bbe59a919b48bd1ce05283dc8163d13bcac2e7b82be78c58",
+      "compression": null
+    },
+    "judge/pass-3/judge_errors.json": {
+      "bytes": 180,
+      "sha256": "7a0033c434bbf7c38cdf1a4bdd576276ede52b88b59bd98a1a6ec6c238e20b6d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-3/judge_errors.json",
+      "stored_name": "judge_errors.json",
+      "stored_bytes": 180,
+      "stored_sha256": "7a0033c434bbf7c38cdf1a4bdd576276ede52b88b59bd98a1a6ec6c238e20b6d",
+      "compression": null
+    },
+    "judge/pass-3/judge_metadata.json": {
+      "bytes": 677,
+      "sha256": "f212250b98b709a820dd264d242050b107bb523ea2e454b21ff37a0884fa794b",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-3/judge_metadata.json",
+      "stored_name": "judge_metadata.json",
+      "stored_bytes": 677,
+      "stored_sha256": "f212250b98b709a820dd264d242050b107bb523ea2e454b21ff37a0884fa794b",
+      "compression": null
+    },
+    "judge/pass-3/metrics.json": {
+      "bytes": 7657,
+      "sha256": "23571d0e0fad82b81baceb6515627ca127a29ea3f0ae568184be01c59e644744",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-3/metrics.json",
+      "stored_name": "metrics.json",
+      "stored_bytes": 7657,
+      "stored_sha256": "23571d0e0fad82b81baceb6515627ca127a29ea3f0ae568184be01c59e644744",
+      "compression": null
+    },
+    "judge/pass-3/verdicts.jsonl": {
+      "bytes": 54671,
+      "sha256": "70c27d176a11b4bceece086c0847b03a1feb096132051ec9350e134e3a4af45e",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/judge/pass-3/verdicts.jsonl",
+      "stored_name": "verdicts.jsonl",
+      "stored_bytes": 54671,
+      "stored_sha256": "70c27d176a11b4bceece086c0847b03a1feb096132051ec9350e134e3a4af45e",
+      "compression": null
+    },
+    "likelihood/imagenet100_zeroshot.json": {
+      "bytes": 1307,
+      "sha256": "dbf3ed9d2e93721db3b212191e48254ce3f70c0c93d53c6c006da67a3f73b33c",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/likelihood/imagenet100_zeroshot.json",
+      "stored_name": "imagenet100_zeroshot.json",
+      "stored_bytes": 1307,
+      "stored_sha256": "dbf3ed9d2e93721db3b212191e48254ce3f70c0c93d53c6c006da67a3f73b33c",
+      "compression": null
+    },
+    "likelihood/imagenet100_zeroshot.jsonl": {
+      "bytes": 209017,
+      "sha256": "b0b46ed350756ca149fdc5753375a2da3b5cd42d36140a54d1d0b998207fe96a",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/likelihood/imagenet100_zeroshot.jsonl",
+      "stored_name": "imagenet100_zeroshot.jsonl",
+      "stored_bytes": 209017,
+      "stored_sha256": "b0b46ed350756ca149fdc5753375a2da3b5cd42d36140a54d1d0b998207fe96a",
+      "compression": null
+    },
+    "likelihood/pope.json": {
+      "bytes": 3584,
+      "sha256": "6d675c72a59ef30dd5461cc39a2a86d7c6ed4c89ed672e482c5b23d30e2b218f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/likelihood/pope.json",
+      "stored_name": "pope.json",
+      "stored_bytes": 3584,
+      "stored_sha256": "6d675c72a59ef30dd5461cc39a2a86d7c6ed4c89ed672e482c5b23d30e2b218f",
+      "compression": null
+    },
+    "likelihood/pope.jsonl": {
+      "bytes": 3153648,
+      "sha256": "eaebe69c93de431aada56a56abfc67e73051be19bd392e6fb695a5d993984151",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/likelihood/pope.jsonl",
+      "stored_name": "pope.jsonl.gz",
+      "stored_bytes": 374284,
+      "stored_sha256": "505fe29d2b7e251f092e6c4dc3454533f736da7997d3fb1cd5a36dad15c1c6e3",
+      "compression": "gzip"
+    },
+    "likelihood/sugarcrepe.json": {
+      "bytes": 5446,
+      "sha256": "ede7d6543660815a5697f7b99d0a18a2f4fa7e97374d96fc490522ffe8123fd2",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/likelihood/sugarcrepe.json",
+      "stored_name": "sugarcrepe.json",
+      "stored_bytes": 5446,
+      "stored_sha256": "ede7d6543660815a5697f7b99d0a18a2f4fa7e97374d96fc490522ffe8123fd2",
+      "compression": null
+    },
+    "likelihood/sugarcrepe.jsonl": {
+      "bytes": 3430200,
+      "sha256": "e30bf25c8c1121f729bc1c2a2a67b681233a0ca48aeb9819cf9cbaf4a69a8abe",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/likelihood/sugarcrepe.jsonl",
+      "stored_name": "sugarcrepe.jsonl.gz",
+      "stored_bytes": 669047,
+      "stored_sha256": "ff061d1b8c3c205138e110b3498e80923ab21b2f9b4d70401f28ea75a6d3c7b4",
+      "compression": "gzip"
+    },
+    "recap256.header.json": {
+      "bytes": 452,
+      "sha256": "1962862adea43d882c4beae02604952352a1a97202d587cb52e2ce9ffbdbba9a",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/recap256.header.json",
+      "stored_name": "recap256.header.json",
+      "stored_bytes": 452,
+      "stored_sha256": "1962862adea43d882c4beae02604952352a1a97202d587cb52e2ce9ffbdbba9a",
+      "compression": null
+    },
+    "recap256.jsonl": {
+      "bytes": 81530,
+      "sha256": "e19376730e31af85e2d4dacd010d5dfecaa9f339e5198fdf93f45a386ddbe0fa",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/recap256.jsonl",
+      "stored_name": "recap256.jsonl",
+      "stored_bytes": 81530,
+      "stored_sha256": "e19376730e31af85e2d4dacd010d5dfecaa9f339e5198fdf93f45a386ddbe0fa",
+      "compression": null
+    },
+    "tier_a.json": {
+      "bytes": 11211,
+      "sha256": "6eed70358160d44860ffc7c40dc02a97af9995d6c0e5b03ae28edb0b011c2aca",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02/outputs/tier_a.json",
+      "stored_name": "tier_a.json",
+      "stored_bytes": 11211,
+      "stored_sha256": "6eed70358160d44860ffc7c40dc02a97af9995d6c0e5b03ae28edb0b011c2aca",
+      "compression": null
+    }
+  }
+}
