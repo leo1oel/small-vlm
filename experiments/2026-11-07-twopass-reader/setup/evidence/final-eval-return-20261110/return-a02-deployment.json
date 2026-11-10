@@ -1,0 +1,75 @@
+{
+  "at": "2026-11-08T17:18:35.695708+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a08-return",
+  "jobs_submitted": 0,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1598,
+      "sha256": "f8c28ded2264e4102d5133d3793cbc63424b63c214239343d9b3de5cd3e2736f"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "name": "contract.py",
+      "bytes": 2087,
+      "sha256": "1fb95cb33c3c1ad26fcc5fa3bcad97b641f12fd033f3055282a33242986be205"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2118,
+      "sha256": "44ec9a4104a9e175a8744daf762d7e1577761303b1926f3dfe969b9986c8dda9"
+    },
+    {
+      "name": "test_return.py",
+      "bytes": 3798,
+      "sha256": "a2d9b7b57202d7156d3ca42eb8e6e6feecdf88c9335d5f0f1b420707dd9ad607"
+    },
+    {
+      "name": "test_runtime_cap.py",
+      "bytes": 1721,
+      "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b"
+    },
+    {
+      "name": "upload_from_cache.py",
+      "bytes": 2564,
+      "sha256": "33f09a5f5bbf3916ea54011808d0fefd2826320dc8c6a39dd65a8addb7c765ed"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 1201,
+      "sha256": "e9e12a2e83fd088b85b2459d58a2f890113de9456b2eefb0688c03a987abeb02"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 4616,
+      "sha256": "bd877c87960d1c91ed745908a9932e334a8837a328aa49d05e6c99821a4c1f4a"
+    }
+  ]
+}

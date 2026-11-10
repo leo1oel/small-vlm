@@ -1,0 +1,95 @@
+{
+  "return-package-a02-identity.json": {
+    "bytes": 11315,
+    "sha256": "069b7ed573efdb005294b146bc2bb04daef582c3939f50be9fddd33472a8734f"
+  },
+  "return-n-twopass-a02-submission.json": {
+    "bytes": 746,
+    "sha256": "9f32ac9f993fa3785d96e953888380ea22912114013befeb9d74a584e96c043d",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/submissions/return-a02/return-n-twopass-a02/submission.json",
+    "stored_name": "return-n-twopass-a02-submission.json",
+    "stored_bytes": 746,
+    "stored_sha256": "9f32ac9f993fa3785d96e953888380ea22912114013befeb9d74a584e96c043d",
+    "compression": null
+  },
+  "return-n-twopass-a02-nas-budget-release.json": {
+    "bytes": 10895,
+    "sha256": "23a44838f21ef0a98096a959a17dbe4615b1ca8e24b8d9e678144eef5950b6e7",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/submissions/return-a02/return-n-twopass-a02/nas-budget-release.json",
+    "stored_name": "return-n-twopass-a02-nas-budget-release.json",
+    "stored_bytes": 10895,
+    "stored_sha256": "23a44838f21ef0a98096a959a17dbe4615b1ca8e24b8d9e678144eef5950b6e7",
+    "compression": null
+  },
+  "return-a02-deployment.json": {
+    "bytes": 2230,
+    "sha256": "0937d2ebfa50465ac82630162409ea5f8732d80453a8f448983b513eb227b7f4",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/deployment-return-a02.json",
+    "stored_name": "return-a02-deployment.json",
+    "stored_bytes": 2230,
+    "stored_sha256": "0937d2ebfa50465ac82630162409ea5f8732d80453a8f448983b513eb227b7f4",
+    "compression": null
+  },
+  "return-n-twopass-sep-a02-submission.json": {
+    "bytes": 754,
+    "sha256": "329468866fb014a9f07f530f4e60c5c86933070d15008b1a255f47169dc12462",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/submissions/return-a02/return-n-twopass-sep-a02/submission.json",
+    "stored_name": "return-n-twopass-sep-a02-submission.json",
+    "stored_bytes": 754,
+    "stored_sha256": "329468866fb014a9f07f530f4e60c5c86933070d15008b1a255f47169dc12462",
+    "compression": null
+  },
+  "return-n-twopass-sep-a02-nas-budget-release.json": {
+    "bytes": 11353,
+    "sha256": "c0515fe035f7c6449a70a70b3431aa71a68be93dc95fe775107833bad7c6381b",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/submissions/return-a02/return-n-twopass-sep-a02/nas-budget-release.json",
+    "stored_name": "return-n-twopass-sep-a02-nas-budget-release.json",
+    "stored_bytes": 11353,
+    "stored_sha256": "c0515fe035f7c6449a70a70b3431aa71a68be93dc95fe775107833bad7c6381b",
+    "compression": null
+  },
+  "n-twopass-collection.json": {
+    "bytes": 8544,
+    "sha256": "69fa7398ffb7879ea662692b0c9c4eacea97b304aed5f3e8ef59c601e6df2743"
+  },
+  "n-twopass-completion.json": {
+    "bytes": 314,
+    "sha256": "bef448e43c8b8a46b954e95ec18fb3928872a044102df8661e60114dab15713f"
+  },
+  "n-twopass-evaluation-validation.json": {
+    "bytes": 4163,
+    "sha256": "513d61076d3d9f73b6c4b212137e55545935da66f86fb700f61e97447a239b1e"
+  },
+  "n-twopass-processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+  },
+  "n-twopass-sep-collection.json": {
+    "bytes": 8600,
+    "sha256": "39c3e3dd0430a7af2025b8154157a9463658b53746915c425e6d66905029aa12"
+  },
+  "n-twopass-sep-completion.json": {
+    "bytes": 317,
+    "sha256": "2278fa22097aff8570f5dabc2d7eef5103fb871663ca2f403ca5aa09c532e6c5"
+  },
+  "n-twopass-sep-evaluation-validation.json": {
+    "bytes": 4219,
+    "sha256": "6269cbdea525c1e5ffae711b53fd39bd86955eec74d3da43932e319951ce9b95"
+  },
+  "n-twopass-sep-processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+  },
+  "collect_completed_judge_once.py": {
+    "bytes": 8293,
+    "sha256": "4469a952a282b36da10fbd4351c50e0dabd8da2a48e099cb54b204386f80463f"
+  },
+  "test_completed_judge_capture.py": {
+    "bytes": 3606,
+    "sha256": "9bc8014f5ee68c2ed1d35e45febbf5e5320bc9ecd1174c3ba12ed898b48d6eaa"
+  },
+  "observation-selector-validation.json": {
+    "bytes": 277,
+    "sha256": "0897abf37f49e9d705beca81d173138c94d3751ba2ae7f7bbb2aa6df5f054491"
+  }
+}

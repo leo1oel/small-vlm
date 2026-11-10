@@ -25,8 +25,10 @@ gpu_budget: 2 jobs x 4 GPUs x about 5.3-6.1 h, about 46 GPU-h for training (one 
 jobs:
   - {"id": "954b22233fd0d32b", "arm": "n-twopass", "kind": "train", "state": "COMPLETED"}
   - {"id": "986e54cf8bd6a664", "arm": "n-twopass-sep", "kind": "train", "state": "COMPLETED"}
-  - {"id": "7618453e069f587c", "arm": "n-twopass", "kind": "eval"}
-  - {"id": "6f3f2fbc6d59e610", "arm": "n-twopass-sep", "kind": "eval"}
+  - {"id": "7618453e069f587c", "arm": "n-twopass", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "6f3f2fbc6d59e610", "arm": "n-twopass-sep", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "f6f1c02b2c02221d", "arm": "n-twopass", "kind": "checkpoint-return"}
+  - {"id": "5bfb9f3d1f3cc76b", "arm": "n-twopass-sep", "kind": "checkpoint-return"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -37,7 +39,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm held-out evaluation and final paired conclusions remain pending."
   needs_decision:
-  progress: "Both formal arms completed 22,667 steps and passed their anchors and gradient checks. Latest receipt-backed closeout submissions: eval. Submission alone does not establish completed held-out metrics, model returns, W&B synchronization or comparisons; scientific conclusions require the complete prescribed result set."
+  progress: "Both formal arms and their final base evaluations passed. Each final evaluation still requires three CAPEval judge passes. The two model-only Azure return jobs are submitted once; milestones, single-pass diagnostics, cost, paired comparison and W&B synchronization remain pending. Scientific acceptance awaits the complete readout."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -611,3 +613,9 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-09 (2026-11-09T11:34:26.290532+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-sep-final-22667-a02 / 6f3f2fbc6d59e610`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/pr-final-eval-20261109/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
 
 - 2026-11-09: corrected the read-only observer to recognize the worker's public `models-eval-inputs-cache.json`, `scores-inputs-cache.json` and matching progress filenames. The previous aliases omitted staging detail without changing any job. [Seventeen CPU fixtures](setup/evidence/pr-final-eval-20261109/observer-staging-names-validation.json) passed, including complete transfer hashes, private-log exclusion and terminal native-query suppression. No deployed worker, input, checkpoint or scientific setting changed.
+
+- 2026-11-10 (2026-11-10T03:28:11.085218+00:00): submitted once the following prescribed closeout jobs: `return-n-twopass-a02 / f6f1c02b2c02221d`; `return-n-twopass-sep-a02 / 5bfb9f3d1f3cc76b`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/final-eval-return-20261110/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-10: accepted both final base evaluations from their successful public completion and validation receipts: P completed at 2026-11-09 12:01:50 UTC and P+R at 17:04:14 UTC. Each includes COCO-1000, ReCap-256, 300 captions and all prescribed likelihood rows; original processor parameters match. All 26 public output files were transferred and reopened with complete byte/SHA256 checks before any judge mutation. [P capture](setup/evidence/final-eval-return-20261110/n-twopass-collection.json), [P+R capture](setup/evidence/final-eval-return-20261110/n-twopass-sep-collection.json). The three judge passes per arm are still pending, so these are base-evaluation completions, not the full scientific result. Their stale preparation reservations were removed. The two return submissions above each preserve all five checkpoints and ten model/config files per checkpoint, including `preprocessor_config.json`, excluding optimizer state.
+
+    Corrected a local caller to use the closed registry's full task stem; the rejected bare-arm selection made zero scheduler calls. The final-judge capture helper uses the same exact stem mapping. [Fifteen CPU fixtures](setup/evidence/final-eval-return-20261110/observation-selector-validation.json) passed. No frozen worker, scientific setting or completed result changed.

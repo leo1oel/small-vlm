@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "cpu_fixtures": 15,
+  "actual_judge_collection_invoked": false,
+  "fixed": "Closed registry consumes complete judge task stems; local return selection rejected a bare arm before any scheduler call. Corrected caller only; frozen packages unchanged."
+}

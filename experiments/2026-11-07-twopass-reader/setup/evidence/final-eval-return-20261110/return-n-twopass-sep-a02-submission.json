@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T03:25:24.786070+00:00",
+    "job_id": "5bfb9f3d1f3cc76b",
+    "cli_exit_code": 0,
+    "config_sha256": "c7fc69d013438d735015d819054b9ea538ef3d072345f0ab95d4e19d55be5172",
+    "manifest_sha256": "adc8de5ee76788bf5263a7beda8477f7afbde1574dbccbed95eef57ce45208c8",
+    "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "arm": "n-twopass-sep",
+    "kind": "checkpoint-return",
+    "gpus": 0,
+    "cpus": 4
+  },
+  "native": {
+    "status": 2,
+    "arnold_trial_status": "disabled",
+    "arnold_trial_id": "304401196"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a08-return/jobs/return-n-twopass-sep-a02",
+  "completion": null
+}
