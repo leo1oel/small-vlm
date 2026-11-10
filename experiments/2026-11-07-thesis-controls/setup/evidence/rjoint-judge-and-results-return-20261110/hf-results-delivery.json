@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "repo": "funnyhappy2/small-vlm-results",
+  "private": true,
+  "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+  "files": [
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA65-Azure-return-receipts/MANIFEST.json",
+      "bytes": 3792,
+      "sha256": "373e7aa863ad7d150566acc12b958a27b78bcb8574a0ac002ce313df7d3d951f",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA65-Azure-return-receipts/evidence.tar.gz",
+      "bytes": 4730,
+      "sha256": "d04a2f746c1a30ce07f2e481ca96f4a2e73f62272fb3be8f198b8856f1268f38",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA65-base-and-milestones/MANIFEST.json",
+      "bytes": 17975,
+      "sha256": "566763984263b83cd9981957fa6115b7bc48e5b48e01cb8ca6f24341c990ad88",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA65-base-and-milestones/evidence.tar.gz",
+      "bytes": 3460644,
+      "sha256": "916715309d9600f2485fa40f7dce6c660b83dace5ce5c05d35045d037e999768",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA65-original-three-pass-archive/MANIFEST.json",
+      "bytes": 20109,
+      "sha256": "3e3fda25320aec484a2e51d5adefcb48b8531bd0201a2a0ad7814dfa53bbb4ee",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA65-original-three-pass-archive/evidence.tar.gz",
+      "bytes": 3201810,
+      "sha256": "8cec82f0222cb82777d3de983752f3574340b896bd319dbea8f371d7512dd04d",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA66-anchors-training-evidence/MANIFEST.json",
+      "bytes": 39449,
+      "sha256": "a34fbab23aaffe80466ab5df0d059313d5fb129032ad5f831028168fce62e6f1",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA66-anchors-training-evidence/evidence.tar.gz",
+      "bytes": 63526,
+      "sha256": "cd1f9ef6fefd245e6a5b1548a1084dd920ca49ac4ed0551535f723665157d4c7",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA66-completed-smoke-results/MANIFEST.json",
+      "bytes": 14679,
+      "sha256": "3dbcc66ad02517ed8a9151234c9b22d1f96a3340a066669b7a73b4c915097828",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a02/SMA66-completed-smoke-results/evidence.tar.gz",
+      "bytes": 90406,
+      "sha256": "4e0f0857ce3db793564e6d735c17258ab98a370db3773b48d5384a10ccf357a5",
+      "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+      "full_remote_readback": true
+    }
+  ],
+  "full_fixed_revision_byte_sha_readback": true,
+  "source_large_bytes_read": 0,
+  "quota_at_commit": {
+    "private_limit_bytes": 1000000000000,
+    "used_bytes": 841045674221
+  },
+  "at": "2026-11-10T06:30:30.093821+00:00",
+  "scope": {
+    "scientific_commits": {
+      "SMA65": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "SMA66": "9acf895ea5568ef2976b2d59b98e28cb93f0d538"
+    },
+    "SMA65": "Both complete final/base evaluations, original completed three-pass judge archives, both checkpoint-1000 evaluations, ten verified Azure model-return receipts. No model payload upload.",
+    "SMA66": "Both anchors, all three four-step training-smoke records, P+SEP and R-JOINT completed smoke evaluations and P+SEP single-pass smoke judge. No formal training result.",
+    "primary_capeval": "Only existing pass-1 is primary per owner comments 6759855315 and 6759855593. New paired/single-pass summary is not yet completed; three-pass summaries are archived history.",
+    "excluded": "No optimizer, model checkpoint bytes, private logs or credentials. No FreeMorph repository. No repeat inference or judging. No claim of scientific acceptance.",
+    "source_large_bytes_read": 0
+  },
+  "archive_member_files": 261,
+  "archive_reopen_full_bytes_sha256_verified": true,
+  "new_gpu_jobs": 0,
+  "prior_snapshot_preserved": {
+    "revision": "c4d60f63cbf05677cc5ec5a953e2bc29fc68f05f",
+    "repo_files": 18,
+    "all_file_identities_unchanged": true
+  },
+  "recovery": {
+    "prior_http_status": 400,
+    "protocol_mismatch": "small gzip requires LFS; prior adapter encoded a regular Git file",
+    "classification_sha256": "19f620bbcd966f18dd7ec3111a096fe4e4eff812b6f950c10f3a9786d55aed92",
+    "sdk": "huggingface-hub==1.30.0",
+    "upload_file_threads": 1,
+    "new_objects": 10,
+    "model_objects_reuploaded": 0,
+    "science_runs": 0
+  }
+}
