@@ -26,8 +26,9 @@ jobs:
   - {"id": "2ecf91352bf318e4", "arm": "n-twopass", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "b7521a129ec47aa1", "arm": "n-reader-sep", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "44ee1ce30f6eadf7", "arm": "n-twopass-rsep", "kind": "smoke", "state": "COMPLETED"}
-  - {"id": "c0703ecf1734baa1", "arm": "n-reader-joint", "kind": "smoke"}
-  - {"id": "47ba81e519d463b1", "arm": "n-none-twopass", "kind": "smoke"}
+  - {"id": "c0703ecf1734baa1", "arm": "n-reader-joint", "kind": "smoke", "state": "COMPLETED"}
+  - {"id": "47ba81e519d463b1", "arm": "n-none-twopass", "kind": "smoke", "state": "COMPLETED"}
+  - {"id": "3a1b12f306e25daa", "arm": "n-twopass-rsep", "kind": "smoke-eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -38,7 +39,7 @@ tldr:
   answer: Not yet; no new control has completed training or held-out evaluation.
   meaning: The prescribed launch checks are in progress; scientific conclusions require the completed comparisons.
   needs_decision:
-  progress: "Both prescribed anchors and the P+SEP four-step training smoke passed. R-JOINT training smoke is running; P-none training smoke is submitted once. The P+SEP twenty-item evaluation config is prepared but not submitted. All three full training/evaluation/judge smoke gates remain required; no formal run has been submitted."
+  progress: "Both prescribed anchors and all three new-arm four-step training smokes passed. Step-1 losses: P+SEP 3.4751718044281006, R-JOINT 4.4895477294921875, P-none 9.765935897827148; all four steps finite with positive gradients and peak memory below 80 GiB. The P+SEP twenty-item smoke evaluation is submitted; the other two evaluation configurations are prepared. All three prescribed evaluations and one-pass judges remain required before any formal job; no formal has been submitted."
   eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -599,3 +600,7 @@ Filled at the results stage.
     Corrected a stale local configuration-preparer dependency name (`recap_likelihood.py`) to the existing approved `read_shock_score.py`, and pinned the existing geometry entry point. The original launcher already calls these approved files; no scientific code or frozen worker changed. The first attempt stopped locally before its invocation marker, remote writes or scheduler call. All three future source lists matched the exact approved Git objects, and the fresh P+SEP evaluation config then validated. [Diagnosis](setup/evidence/second-new-smoke-20261110/eval-preparer-diagnosis.json), [source audit](setup/evidence/second-new-smoke-20261110/eval-preparer-validation.json).
 
 - 2026-11-10 (2026-11-10T04:33:20.538692+00:00): submitted once the following new-arm four-step training smokes: `smoke-n-none-twopass-a02 / 47ba81e519d463b1`. The native receipts and exact config/manifest identities are in [this batch](setup/evidence/third-new-smoke-20261110/collection.json). Each uses four H100 GPUs, seed 42, the default throughput profile, the full 22,667-step schedule and the original 64k-token global batch. Both accepted anchor receipts are pinned. The twenty-item evaluation and one-pass judge gates still follow each training smoke; the original complete gate remains required before any formal run. Training inputs reuse the verified shared corpus. At most two preparations and sixteen source readers are reserved across SMA-65/66 and artifact delivery, with one preparation lane for each experiment while both have eligible work. Submission is not worker start or a smoke pass. No scientific changes or duplicate jobs.
+
+- 2026-11-10 (2026-11-10T04:48:52.832499+00:00): submitted once the following prescribed smoke evaluation/judge jobs: `smoke-eval-n-twopass-rsep-a03 / 3a1b12f306e25daa`. Exact native receipts, resource requests, dependency SHA identities and frozen source pins are in [this batch](setup/evidence/first-smoke-evaluation-20261110/collection.json). GPU smoke evaluations use the original checkpoint-4 and twenty items, with the approved per-arm inference path; the CPU judge uses those same twenty captions for one pass. These submissions do not rerun training. Both anchors and all three full training/evaluation/judge gates are required before any formal run. At most two bulk preparation pools and sixteen source readers are reserved; queued preparations count. Scientific code, settings, arms and seed remain unchanged. Submission is not a passed gate.
+
+- 2026-11-10: R-JOINT and P-none four-step training-only smokes completed successfully, jobs `c0703ecf1734baa1` and `47ba81e519d463b1`. Step-1 losses are `4.4895477294921875` and `9.765935897827148`, maximum allocated peaks `34.966957569122314` and `39.15292024612427` GiB. All four losses and positive gradients were finite; both training-only gates retain `formal_allowed: false`. [Full public terminal and training-gate evidence](setup/evidence/first-smoke-evaluation-20261110/collection.json). These terminal jobs are retired from native polling; their original checkpoints remain unchanged. Complete twenty-item evaluations and one-pass judges for all three new arms are still required before formal release.
