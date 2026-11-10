@@ -1,0 +1,194 @@
+{
+  "at": "2026-11-10T07:32:16.431509+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "compare",
+  "kind": "compare",
+  "job_id": "bf4b10b3cee5d821",
+  "files": [
+    {
+      "name": "n-twopass-s42-twopass-vs-n-dist-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/n-twopass-s42-twopass-vs-n-dist-s42.json",
+      "bytes": 4924,
+      "sha256": "bbdb288caa8ea21e6bf02a407e976733edf57b2cfa0d64c2043aff0aba1487af",
+      "source_stat": [
+        10485933,
+        5348026374262139,
+        4924,
+        1794295699024050000,
+        1794295699100023945,
+        33152
+      ],
+      "transport_bytes": 1355,
+      "transport_sha256": "6f397bca4a382d85c2815fe307940318db94cec9852176dcb7d7978316e1ca32"
+    },
+    {
+      "name": "n-twopass-s42-twopass-vs-n-selfdistill-own-s42-twopass.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/n-twopass-s42-twopass-vs-n-selfdistill-own-s42-twopass.json",
+      "bytes": 4974,
+      "sha256": "8d15fe8ef7070e7caf205a3a8596fe1c1200fd82d8398c9a459d0785f5ebb6ae",
+      "source_stat": [
+        10485933,
+        5348026374258322,
+        4974,
+        1794295544589016000,
+        1794295544681540218,
+        33152
+      ],
+      "transport_bytes": 1407,
+      "transport_sha256": "7608cf342cc06746df7499080379f1c0f47776097df4badf45a6d1eaa62f4cc4"
+    },
+    {
+      "name": "n-twopass-s42-twopass-vs-x-dist-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/n-twopass-s42-twopass-vs-x-dist-s42.json",
+      "bytes": 4999,
+      "sha256": "3e83d6d02c0dfe4cea34819e9bac454fcff221e86a5bcdc7145f186dc3602ccf",
+      "source_stat": [
+        10485933,
+        5348026374256082,
+        4999,
+        1794295467569478000,
+        1794295467650656880,
+        33152
+      ],
+      "transport_bytes": 1406,
+      "transport_sha256": "b96db784693f68b49c5d238b15955019dcbb4e989f2eaf85610d5722c593ec25"
+    },
+    {
+      "name": "n-twopass-sep-s42-twopass-vs-n-reader-sep-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/n-twopass-sep-s42-twopass-vs-n-reader-sep-s42.json",
+      "bytes": 4924,
+      "sha256": "d28a3b661382a0354eeb9a571028c6c76fff8de0f4c9108e80f2f48ab5a7e9c4",
+      "source_stat": [
+        10485933,
+        5348026374260775,
+        4924,
+        1794295622216903000,
+        1794295622269080682,
+        33152
+      ],
+      "transport_bytes": 1343,
+      "transport_sha256": "f1367c13e06987522c433dbcbc396f34b2a3ec4426fac3a393166220f270005a"
+    },
+    {
+      "name": "n-twopass-sep-s42-twopass-vs-n-twopass-s42-twopass.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/n-twopass-sep-s42-twopass-vs-n-twopass-s42-twopass.json",
+      "bytes": 4947,
+      "sha256": "b23f86f6065187fe33c1ee563db08af6edfe84ca70b3ee1dc526a3c3592e4afa",
+      "source_stat": [
+        10485933,
+        5348026374251030,
+        4947,
+        1794295311892238000,
+        1794295311940419512,
+        33152
+      ],
+      "transport_bytes": 1362,
+      "transport_sha256": "e2c66b18bf58d0911da4d3febfdc7fa830a1a6a502d38f0bb56011397d209120"
+    },
+    {
+      "name": "n-twopass-sep-s42-twopass-vs-x-dist-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/n-twopass-sep-s42-twopass-vs-x-dist-s42.json",
+      "bytes": 4945,
+      "sha256": "5062f37811673f6e88f0fcac8f684154df78a6b4dff8edf2b1d8dd7c72d80fa4",
+      "source_stat": [
+        10485933,
+        5348026374253474,
+        4945,
+        1794295390672378000,
+        1794295390730780746,
+        33152
+      ],
+      "transport_bytes": 1360,
+      "transport_sha256": "246c0e8211bc8a8bd6db7b475169ee21079c320429295038728902c766b8ef52"
+    },
+    {
+      "name": "readout.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/readout.json",
+      "bytes": 33351,
+      "sha256": "6cd1d124e8431a10be5df50d73a151aae3b9af1a822200c7c7ff36e938d96618",
+      "source_stat": [
+        10485933,
+        5348026374263934,
+        33351,
+        1794295776984141000,
+        1794295776984141000,
+        33152
+      ],
+      "transport_bytes": 5446,
+      "transport_sha256": "dc508f92561902b8460bbe43bda4c7df5ec05e5e89a7e5cbeafb939f0b9c98ea"
+    },
+    {
+      "name": "readout.md",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/readout.md",
+      "bytes": 4295,
+      "sha256": "9c23e8fb03f4a11ea64651eb8eef66bc9e28eb9a95648138944101b1cafb5a11",
+      "source_stat": [
+        10485933,
+        5348026374263926,
+        4295,
+        1794295777112427000,
+        1794295777112427000,
+        33152
+      ],
+      "transport_bytes": 1685,
+      "transport_sha256": "7830afae3ae4c7da59a16e549b1aba231da47e4950bfd48f2cfb095c34705fe9"
+    },
+    {
+      "name": "single-pass-provenance.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/single-pass-provenance.json",
+      "bytes": 6340,
+      "sha256": "932d07be2ec2b21d106ad992e43550c09c00aa7c6d1f1ec137c7416bb780c71d",
+      "source_stat": [
+        10485933,
+        5348026374264003,
+        6340,
+        1794295779803682000,
+        1794295779803682000,
+        33152
+      ],
+      "transport_bytes": 1806,
+      "transport_sha256": "d0cf92d4803d43e1f5a650721010a512c6e25e0e59123a886ac687f979acd0e4"
+    },
+    {
+      "name": "single-pass-summaries.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/single-pass-summaries.json",
+      "bytes": 96891,
+      "sha256": "c962ca7bdd0d4a9501e1ca676798e4270777bc32043a4fbc5b24f40b5439208d",
+      "source_stat": [
+        10485933,
+        5348026374263999,
+        96891,
+        1794295779712884000,
+        1794295779712884000,
+        33152
+      ],
+      "transport_bytes": 20120,
+      "transport_sha256": "39a0e23810cd3b47ed7c5bc1246c0a9e46349934faff33bf859a54fef7080bfd"
+    },
+    {
+      "name": "x-dist-s42-vs-n-dist-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/comparisons/x-dist-s42-vs-n-dist-s42.json",
+      "bytes": 4918,
+      "sha256": "cdb928d8ffab554dfc0affbcc0c057cff11e5ad77d3ca38899607a265b037c4a",
+      "source_stat": [
+        10485933,
+        5348026374263923,
+        4918,
+        1794295776311079000,
+        1794295776340658958,
+        33152
+      ],
+      "transport_bytes": 1353,
+      "transport_sha256": "6e39ac577c14be925a92df9ece52d54a06aa2763d24255f868b4d424e4af654d"
+    }
+  ],
+  "evidence_sha256": {
+    "completion.json": "b869c78b34474655e3a6e36f002ec3e3f61a7431aff390cad2055a8b3a4a570a",
+    "compare-validation.json": "9bf98b854c82361e501e2b84d070b048ffa4ddbf954cd3cc27320e6d7015bdbc"
+  },
+  "native_queries": 0,
+  "scheduler_mutations": 0,
+  "worker_mutations": 0,
+  "scientific_acceptance": false
+}

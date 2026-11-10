@@ -36,7 +36,7 @@ jobs:
   - {"id": "dd94d88c0d18d85d", "arm": "inference-cost", "kind": "inference-cost", "state": "FAILED"}
   - {"id": "c9bcc92db62fcc4c", "arm": "compare", "kind": "compare", "state": "FAILED"}
   - {"id": "70ad7d5e174e3283", "arm": "inference-cost", "kind": "inference-cost", "state": "COMPLETED"}
-  - {"id": "bf4b10b3cee5d821", "arm": "compare", "kind": "compare"}
+  - {"id": "bf4b10b3cee5d821", "arm": "compare", "kind": "compare", "state": "COMPLETED"}
   - {"id": "4da4b64226566258", "arm": "n-twopass", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -45,10 +45,10 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
-  answer: "Both complete final held-out result sets are available. Existing three-pass CAPEval archives are preserved; saved pass-1 is the owner-approved primary protocol. Scientific conclusions await the prescribed paired readout and remaining diagnostics."
-  meaning: "The completed final measurements and five-path inference-cost report support the registered comparisons; the paired uncertainty, remaining learning curves and single-pass diagnostics are still pending."
-  needs_decision:
-  progress: "Both formal arms, final held-out sets, checkpoint-1000 evaluations, all ten model-only Azure returns and the five-path inference-cost measurement are complete. The paired comparison and the first checkpoint-2500 evaluation are running. Remaining milestones, single-pass diagnostics and W&B synchronization are still required."
+  answer: "The registered rule recommends dropping the second-pass reader: CAPEval P falls 3.13 pp [95% CI -5.78, -0.39] and SugarCrepe falls 3.33 pp [-4.07, -2.56] versus the plain two-pass model. The plain two-pass objective improves COCO NLL over S-own by 0.0856 nats [0.0718, 0.0993]."
+  meaning: "The reader adds measured inference cost and worsens two primary benchmarks. Training only the two-pass objective helps against S-own, but a remaining ImageNet deficit prevents an all-benchmark tower-quality conclusion. Results use one training seed and the approved saved judge pass 1."
+  needs_decision: "Captain confirmation of the registered reader-drop and two-pass-only objective recommendations. Remaining prescribed diagnostics and artifact closeout continue; no follow-on experiments are launched."
+  progress: "Both formal arms, final held-out sets, both checkpoint-1000 evaluations, all ten model-only Azure returns, five-path inference cost and seven paired comparisons are complete. Checkpoint-2500 evaluation is active; remaining learning curves, two single-pass diagnostics and W&B synchronization are pending."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -454,7 +454,29 @@ P − X-dist is reported per benchmark with its verdict; it says how much of SMA
 
 ## Results
 
-The S-own two-pass comparator is complete on Merlin at the approved code. The new-arm scientific comparison remains pending; no new-arm verdict is made.
+### Final-checkpoint readout; remaining closeout pending
+
+The final-checkpoint comparison is technically complete: seven contrasts and fourteen metrics, with [full paired 95% intervals and registered verdicts](results/comparisons/readout.md). CAPEval uses the owner-approved saved pass 1 for all six paths; the original three-pass archives remain unchanged and no new judge calls were made. Seed 42 is the only training seed. The intervals describe evaluated items, not variation across training seeds or judge reruns. CAPEval values are percentage points; accuracy and AUROC are fractions. ImageNet uses the approved SMA-65 period-inclusive scorer.
+
+| Path | COCO caption NLL | COCO content NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image AUROC | SugarCrepe pooled | ImageNet top-1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| P two-pass | 4.5731 | 4.3527 | 1.3638 | 44.4103 | 48.9317 | 0.6627 | 0.7972 | 0.1850 |
+| P+R two-pass | 5.0548 | 4.8892 | 1.3558 | 47.0631 | 45.8043 | 0.6569 | 0.7639 | 0.1830 |
+| S-own two-pass | 4.6587 | 4.4223 | 1.3768 | 45.3525 | 42.5519 | 0.6703 | 0.7898 | 0.1760 |
+| N-dist | 4.8627 | 4.6743 | 1.3944 | 41.1694 | 40.2694 | 0.6644 | 0.7568 | 0.1700 |
+| X-dist | 4.5656 | 4.3339 | 1.3642 | 45.2188 | 47.1996 | 0.6652 | 0.7920 | 0.2110 |
+| R-SEP | 4.8105 | 4.5941 | 1.3727 | 42.8466 | 44.6663 | 0.6773 | 0.7786 | 0.2370 |
+
+- **Reader decision:** P+R minus P is worse on CAPEval P, -3.13 pp [-5.78, -0.39], and SugarCrepe, -3.33 pp [-4.07, -2.56], despite better CAPEval C, +2.65 pp [0.21, 5.13]. The registered rule recommends dropping this second-pass reader. COCO caption NLL also rises by 0.4817 [0.4481, 0.5153] nats.
+- **Objective decision:** P minus S-own two-pass improves COCO caption NLL by -0.0856 [-0.0993, -0.0718] nats and CAPEval P by +6.38 pp [3.50, 9.23], with no registered worse verdict in benchmark set B. The registered outcome is that the single-pass loss terms cost the two-pass path; unresolved entries are not claimed as matches.
+- **Tower comparison:** P remains worse than X-dist on ImageNet-100, -2.60 pp [-4.20, -1.00]; its COCO caption-NLL contrast is unresolved, +0.0075 [-0.0033, 0.0181] nats. P+R is also worse than X-dist on SugarCrepe and ImageNet. Tower-quality across B is not established.
+- **Cost:** P+R/P measured median ratios are 1.192 for prefill, 1.572 for decode steps and 1.206 for scoring; see [the five-path report](results/inference-cost.json).
+
+Captain confirmation of these registered recommendations is requested. Remaining checkpoint learning curves, the two single-pass diagnostics and W&B synchronization continue under the existing plan. This is not final closeout or authorization for follow-on experiments. Existing comparator anchor qualifications and accepted post-hoc audits remain in force.
+
+### Original comparator archives
+
+The following original S-own three-pass archive is preserved. The saved-pass-1 primary readout above supersedes its aggregate for the new-arm comparison.
 
 | Comparator      |         CAPEval C (95% CI) |         CAPEval P (95% CI) | Images x judge passes | Failed images |
 | --------------- | -------------------------: | -------------------------: | --------------------: | ------------: |
@@ -483,11 +505,11 @@ The guard evaluated max gradient norm over steps 681-880 against ten times the m
 
 ![Reported cumulative training runtime and cumulative peak CUDA allocation](figures/training-resources.png)
 
-[Full-precision source identities and guard values](setup/evidence/training-diagnostics-20261109/preparation.json), [plotting source](setup/evidence/training-diagnostics-20261109/render-source.py) and [rendering environment](setup/evidence/training-diagnostics-20261109/plot-requirements.txt) make the figures traceable to the accepted public records. The original metrics and checkpoints remain retained. W&B synchronization is still pending; no unverified run link is presented. New-arm held-out scores, learning curves, paired comparisons and inference-cost results remain pending.
+[Full-precision source identities and guard values](setup/evidence/training-diagnostics-20261109/preparation.json), [plotting source](setup/evidence/training-diagnostics-20261109/render-source.py) and [rendering environment](setup/evidence/training-diagnostics-20261109/plot-requirements.txt) make the figures traceable to the accepted public records. The original metrics and checkpoints remain retained. W&B synchronization is still pending; no unverified run link is presented. Final held-out scores, paired comparisons and inference cost are complete; the remaining checkpoint learning curves and single-pass diagnostics are pending.
 
 ### Single-pass comparator records
 
-The three single-pass comparators below retain the labelled post-hoc CPU audits described in the Log. Their original GPU scoring outputs and reused three-pass judges are now collected here; no inference or judging was repeated. The original wrapper failures remain recorded. These are comparator measurements, with no verdict about P or P+R.
+The three single-pass comparators below retain the labelled post-hoc CPU audits described in the Log. Their original GPU scoring outputs and reused three-pass judges are now collected here; no inference or judging was repeated. The original wrapper failures remain recorded. These are archived comparator measurements; the saved-pass-1 primary comparison is reported above.
 
 | Comparator                                    | COCO caption NLL | COCO content NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image-only AUROC | SugarCrepe pooled | ImageNet-100 top-1 |
 | --------------------------------------------- | ---------------: | ---------------: | --------: | --------: | --------: | --------------------: | ----------------: | -----------------: |
@@ -682,3 +704,7 @@ The five-path cost job completed on one H100 with 100 measured images, five warm
 | P two-pass | 73.47 | 28.24 | 67.60 |
 | P+R two-pass | 87.57 | 44.40 | 81.55 |
 | R-SEP | 58.59 | 44.62 | 52.80 |
+
+- 2026-11-10 (2026-11-10T07:33:08.613472+00:00): The seven prescribed paired comparisons and decision-rule readout for `comparisons` passed. Native job `bf4b10b3cee5d821` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/paired-readout-completed-20261110/collection.json); [collected results](results/comparisons/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
+
+- 2026-11-10: the paired readout above applies the registered rules under the owner-approved saved-pass-1 protocol (comment 6759855315). Reader-drop and two-pass-only objective recommendations await captain confirmation. Remaining prescribed closeout continues without extra arms, seeds or judge calls.

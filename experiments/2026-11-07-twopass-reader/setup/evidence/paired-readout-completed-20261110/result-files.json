@@ -1,0 +1,104 @@
+{
+  "result_dir": "results/comparisons",
+  "files": {
+    "n-twopass-s42-twopass-vs-n-dist-s42.json": {
+      "bytes": 4924,
+      "sha256": "bbdb288caa8ea21e6bf02a407e976733edf57b2cfa0d64c2043aff0aba1487af",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-s42-twopass-vs-n-dist-s42.json",
+      "stored_name": "n-twopass-s42-twopass-vs-n-dist-s42.json",
+      "stored_bytes": 4924,
+      "stored_sha256": "bbdb288caa8ea21e6bf02a407e976733edf57b2cfa0d64c2043aff0aba1487af",
+      "compression": null
+    },
+    "n-twopass-s42-twopass-vs-n-selfdistill-own-s42-twopass.json": {
+      "bytes": 4974,
+      "sha256": "8d15fe8ef7070e7caf205a3a8596fe1c1200fd82d8398c9a459d0785f5ebb6ae",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-s42-twopass-vs-n-selfdistill-own-s42-twopass.json",
+      "stored_name": "n-twopass-s42-twopass-vs-n-selfdistill-own-s42-twopass.json",
+      "stored_bytes": 4974,
+      "stored_sha256": "8d15fe8ef7070e7caf205a3a8596fe1c1200fd82d8398c9a459d0785f5ebb6ae",
+      "compression": null
+    },
+    "n-twopass-s42-twopass-vs-x-dist-s42.json": {
+      "bytes": 4999,
+      "sha256": "3e83d6d02c0dfe4cea34819e9bac454fcff221e86a5bcdc7145f186dc3602ccf",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-s42-twopass-vs-x-dist-s42.json",
+      "stored_name": "n-twopass-s42-twopass-vs-x-dist-s42.json",
+      "stored_bytes": 4999,
+      "stored_sha256": "3e83d6d02c0dfe4cea34819e9bac454fcff221e86a5bcdc7145f186dc3602ccf",
+      "compression": null
+    },
+    "n-twopass-sep-s42-twopass-vs-n-reader-sep-s42.json": {
+      "bytes": 4924,
+      "sha256": "d28a3b661382a0354eeb9a571028c6c76fff8de0f4c9108e80f2f48ab5a7e9c4",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-sep-s42-twopass-vs-n-reader-sep-s42.json",
+      "stored_name": "n-twopass-sep-s42-twopass-vs-n-reader-sep-s42.json",
+      "stored_bytes": 4924,
+      "stored_sha256": "d28a3b661382a0354eeb9a571028c6c76fff8de0f4c9108e80f2f48ab5a7e9c4",
+      "compression": null
+    },
+    "n-twopass-sep-s42-twopass-vs-n-twopass-s42-twopass.json": {
+      "bytes": 4947,
+      "sha256": "b23f86f6065187fe33c1ee563db08af6edfe84ca70b3ee1dc526a3c3592e4afa",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-sep-s42-twopass-vs-n-twopass-s42-twopass.json",
+      "stored_name": "n-twopass-sep-s42-twopass-vs-n-twopass-s42-twopass.json",
+      "stored_bytes": 4947,
+      "stored_sha256": "b23f86f6065187fe33c1ee563db08af6edfe84ca70b3ee1dc526a3c3592e4afa",
+      "compression": null
+    },
+    "n-twopass-sep-s42-twopass-vs-x-dist-s42.json": {
+      "bytes": 4945,
+      "sha256": "5062f37811673f6e88f0fcac8f684154df78a6b4dff8edf2b1d8dd7c72d80fa4",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-sep-s42-twopass-vs-x-dist-s42.json",
+      "stored_name": "n-twopass-sep-s42-twopass-vs-x-dist-s42.json",
+      "stored_bytes": 4945,
+      "stored_sha256": "5062f37811673f6e88f0fcac8f684154df78a6b4dff8edf2b1d8dd7c72d80fa4",
+      "compression": null
+    },
+    "readout.json": {
+      "bytes": 33351,
+      "sha256": "6cd1d124e8431a10be5df50d73a151aae3b9af1a822200c7c7ff36e938d96618",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/readout.json",
+      "stored_name": "readout.json",
+      "stored_bytes": 33351,
+      "stored_sha256": "6cd1d124e8431a10be5df50d73a151aae3b9af1a822200c7c7ff36e938d96618",
+      "compression": null
+    },
+    "readout.md": {
+      "bytes": 4295,
+      "sha256": "9c23e8fb03f4a11ea64651eb8eef66bc9e28eb9a95648138944101b1cafb5a11",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/readout.md",
+      "stored_name": "readout.md",
+      "stored_bytes": 4295,
+      "stored_sha256": "9c23e8fb03f4a11ea64651eb8eef66bc9e28eb9a95648138944101b1cafb5a11",
+      "compression": null
+    },
+    "single-pass-provenance.json": {
+      "bytes": 6340,
+      "sha256": "932d07be2ec2b21d106ad992e43550c09c00aa7c6d1f1ec137c7416bb780c71d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/single-pass-provenance.json",
+      "stored_name": "single-pass-provenance.json",
+      "stored_bytes": 6340,
+      "stored_sha256": "932d07be2ec2b21d106ad992e43550c09c00aa7c6d1f1ec137c7416bb780c71d",
+      "compression": null
+    },
+    "single-pass-summaries.json": {
+      "bytes": 96891,
+      "sha256": "c962ca7bdd0d4a9501e1ca676798e4270777bc32043a4fbc5b24f40b5439208d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/single-pass-summaries.json",
+      "stored_name": "single-pass-summaries.json",
+      "stored_bytes": 96891,
+      "stored_sha256": "c962ca7bdd0d4a9501e1ca676798e4270777bc32043a4fbc5b24f40b5439208d",
+      "compression": null
+    },
+    "x-dist-s42-vs-n-dist-s42.json": {
+      "bytes": 4918,
+      "sha256": "cdb928d8ffab554dfc0affbcc0c057cff11e5ad77d3ca38899607a265b037c4a",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/x-dist-s42-vs-n-dist-s42.json",
+      "stored_name": "x-dist-s42-vs-n-dist-s42.json",
+      "stored_bytes": 4918,
+      "stored_sha256": "cdb928d8ffab554dfc0affbcc0c057cff11e5ad77d3ca38899607a265b037c4a",
+      "compression": null
+    }
+  }
+}
