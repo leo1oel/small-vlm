@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T17:18:09.399007+00:00",
+  "tests": 11,
+  "real_jobs": 0,
+  "sources": {
+    "worker.py": "cd99795bba2469922b2bf69dbabf70d04587190bdca082236154047e70d32192",
+    "submit.py": "cb3150e2a41aef221535480aef540d867c287005cde81ac7809ee55c1b97b305",
+    "public_python_observer.py": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "contract_eval.py": "57b16ddc2fdbbfbc13bc02c02ed46b0abed8180aea20fc4a08ee0d8fea67a809",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "README.md": "234bad547be489ca1ca3db56277c13d135f4e5b6c325ccf001aee029e682a4b0",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "test_runtime_cap.py": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "validate_cost.py": "fb3eb4df90015286a93eca9712e3f53389c794db59eb45abbf9579ad8ea3b1d6",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "processor_contract.py": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+    "test_cost.py": "8034ec437d73e9acfb1f1af8ab4f5a4f0a6f378e5239777378a61f8dbaec529a"
+  }
+}

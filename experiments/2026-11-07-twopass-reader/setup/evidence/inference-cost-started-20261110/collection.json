@@ -1,0 +1,33 @@
+{
+  "cost-package-a02-identity.json": {
+    "bytes": 9531,
+    "sha256": "aec88fbb1c3eae89d0054914201eafc0ab8fc21c72901d78441657047ae20476"
+  },
+  "inference-cost-a02-submission.json": {
+    "bytes": 742,
+    "sha256": "a30a4ef3a9d054dc3e545d5d04c6c885cabd359627c31b806194b22a2e49cf7c",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/cost-a02/inference-cost-a02/submission.json",
+    "stored_name": "inference-cost-a02-submission.json",
+    "stored_bytes": 742,
+    "stored_sha256": "a30a4ef3a9d054dc3e545d5d04c6c885cabd359627c31b806194b22a2e49cf7c",
+    "compression": null
+  },
+  "inference-cost-a02-nas-budget-release.json": {
+    "bytes": 15798,
+    "sha256": "e7773273684fe2d49d9d589cf61418da07d9781bba2a9242a42b1f29151610fc",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/cost-a02/inference-cost-a02/nas-budget-release.json",
+    "stored_name": "inference-cost-a02-nas-budget-release.json",
+    "stored_bytes": 15798,
+    "stored_sha256": "e7773273684fe2d49d9d589cf61418da07d9781bba2a9242a42b1f29151610fc",
+    "compression": null
+  },
+  "cost-a02-deployment.json": {
+    "bytes": 2846,
+    "sha256": "ed2a36ee0fffd4f46f33b8a8eb47a39e68c78b068f4c5d27ec79640e9add6fad",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-cost-a02.json",
+    "stored_name": "cost-a02-deployment.json",
+    "stored_bytes": 2846,
+    "stored_sha256": "ed2a36ee0fffd4f46f33b8a8eb47a39e68c78b068f4c5d27ec79640e9add6fad",
+    "compression": null
+  }
+}
