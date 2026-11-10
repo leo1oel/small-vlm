@@ -1,0 +1,257 @@
+{
+  "gpu": "NVIDIA H200 MIG 1g.18gb",
+  "torch": "2.14.1+cu130",
+  "sdpa_backend": "math",
+  "dtype": "bf16",
+  "images": 100,
+  "warmup": 5,
+  "decode_tokens": 32,
+  "arms": {
+    "two-pass": {
+      "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667",
+      "self_distill_path": "two_pass",
+      "parameters": {
+        "by_group": {
+          "embeddings_and_head": 155582464,
+          "lm_text_weights": 440467456,
+          "lm_visual_experts": 176160768,
+          "two_pass_teacher": 2164736,
+          "stem_or_connector": 787456
+        },
+        "total": 775162880,
+        "inference": 775162880,
+        "tied_embeddings": true,
+        "lm_layers": 28,
+        "external_tower_layers": null
+      },
+      "prefill_flops_first_image": {
+        "total": 628410934528,
+        "lm_head": 76857737216,
+        "without_lm_head": 551553197312,
+        "image_rows": 247,
+        "backbone_passes": 2,
+        "without_lm_head_per_image_row": 2233008896.0
+      },
+      "minimal_flops_first_image": {
+        "encode": 231552548864,
+        "read": 224583876608,
+        "stem_and_connectors": 1424490496,
+        "total": 457560915968
+      },
+      "median_ms": {
+        "prefill": 61.03659956716001,
+        "decode_step": 18.573351320810616,
+        "score_forward": 65.33141760155559
+      },
+      "mean_image_rows": 250.46,
+      "images_timed": 100,
+      "peak_memory_gib": 1.6581411361694336
+    },
+    "e": {
+      "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667",
+      "self_distill_path": "two_pass",
+      "parameters": {
+        "by_group": {
+          "embeddings_and_head": 155582464,
+          "lm_text_weights": 440467456,
+          "lm_visual_experts": 176160768,
+          "two_pass_teacher": 2164736,
+          "stem_or_connector": 787456
+        },
+        "total": 775162880,
+        "inference": 775162880,
+        "tied_embeddings": true,
+        "lm_layers": 28,
+        "external_tower_layers": null
+      },
+      "prefill_flops_first_image": {
+        "total": 946986997632,
+        "lm_head": 76857737216,
+        "without_lm_head": 870129260416,
+        "image_rows": 247,
+        "backbone_passes": 3,
+        "without_lm_head_per_image_row": 3522790528.0
+      },
+      "minimal_flops_first_image": {
+        "encode": 231552548864,
+        "read": 224583876608,
+        "stem_and_connectors": 1424490496,
+        "total": 689113464832,
+        "extra_passes": {
+          "schedule": "e",
+          "per_step": [
+            231552548864
+          ]
+        }
+      },
+      "median_ms": {
+        "prefill": 91.57324908301234,
+        "decode_step": 18.48748334305128,
+        "score_forward": 99.596829386428
+      },
+      "mean_image_rows": 250.46,
+      "images_timed": 100,
+      "peak_memory_gib": 1.6581416130065918,
+      "extra_passes": {
+        "schedule": "e",
+        "passes": 3,
+        "map": "raw"
+      }
+    },
+    "t": {
+      "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667",
+      "self_distill_path": "two_pass",
+      "parameters": {
+        "by_group": {
+          "embeddings_and_head": 155582464,
+          "lm_text_weights": 440467456,
+          "lm_visual_experts": 176160768,
+          "two_pass_teacher": 2164736,
+          "stem_or_connector": 787456
+        },
+        "total": 775162880,
+        "inference": 775162880,
+        "tied_embeddings": true,
+        "lm_layers": 28,
+        "external_tower_layers": null
+      },
+      "prefill_flops_first_image": {
+        "total": 860999571328,
+        "lm_head": 76857737216,
+        "without_lm_head": 784141834112,
+        "image_rows": 247,
+        "backbone_passes": 3,
+        "without_lm_head_per_image_row": 3174663296.0
+      },
+      "minimal_flops_first_image": {
+        "encode": 231552548864,
+        "read": 224583876608,
+        "stem_and_connectors": 1424490496,
+        "total": 683180785664,
+        "extra_passes": {
+          "schedule": "t",
+          "per_step": [
+            225619869696
+          ]
+        }
+      },
+      "median_ms": {
+        "prefill": 88.2519488222897,
+        "decode_step": 18.631338978593703,
+        "score_forward": 96.28029051236808
+      },
+      "mean_image_rows": 250.46,
+      "images_timed": 100,
+      "peak_memory_gib": 2.1607532501220703,
+      "extra_passes": {
+        "schedule": "t",
+        "passes": 3,
+        "map": "raw"
+      }
+    },
+    "ee": {
+      "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667",
+      "self_distill_path": "two_pass",
+      "parameters": {
+        "by_group": {
+          "embeddings_and_head": 155582464,
+          "lm_text_weights": 440467456,
+          "lm_visual_experts": 176160768,
+          "two_pass_teacher": 2164736,
+          "stem_or_connector": 787456
+        },
+        "total": 775162880,
+        "inference": 775162880,
+        "tied_embeddings": true,
+        "lm_layers": 28,
+        "external_tower_layers": null
+      },
+      "prefill_flops_first_image": {
+        "total": 1265563060736,
+        "lm_head": 76857737216,
+        "without_lm_head": 1188705323520,
+        "image_rows": 247,
+        "backbone_passes": 4,
+        "without_lm_head_per_image_row": 4812572160.0
+      },
+      "minimal_flops_first_image": {
+        "encode": 231552548864,
+        "read": 224583876608,
+        "stem_and_connectors": 1424490496,
+        "total": 920666013696,
+        "extra_passes": {
+          "schedule": "ee",
+          "per_step": [
+            231552548864,
+            231552548864
+          ]
+        }
+      },
+      "median_ms": {
+        "prefill": 121.23563094064593,
+        "decode_step": 18.578010713099502,
+        "score_forward": 132.71736353635788
+      },
+      "mean_image_rows": 250.46,
+      "images_timed": 100,
+      "peak_memory_gib": 2.31439208984375,
+      "extra_passes": {
+        "schedule": "ee",
+        "passes": 4,
+        "map": "raw"
+      }
+    },
+    "tt": {
+      "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667",
+      "self_distill_path": "two_pass",
+      "parameters": {
+        "by_group": {
+          "embeddings_and_head": 155582464,
+          "lm_text_weights": 440467456,
+          "lm_visual_experts": 176160768,
+          "two_pass_teacher": 2164736,
+          "stem_or_connector": 787456
+        },
+        "total": 775162880,
+        "inference": 775162880,
+        "tied_embeddings": true,
+        "lm_layers": 28,
+        "external_tower_layers": null
+      },
+      "prefill_flops_first_image": {
+        "total": 1093588208128,
+        "lm_head": 76857737216,
+        "without_lm_head": 1016730470912,
+        "image_rows": 247,
+        "backbone_passes": 4,
+        "without_lm_head_per_image_row": 4116317696.0
+      },
+      "minimal_flops_first_image": {
+        "encode": 231552548864,
+        "read": 224583876608,
+        "stem_and_connectors": 1424490496,
+        "total": 908800655360,
+        "extra_passes": {
+          "schedule": "tt",
+          "per_step": [
+            225619869696,
+            225619869696
+          ]
+        }
+      },
+      "median_ms": {
+        "prefill": 114.73362101241946,
+        "decode_step": 18.50740501686232,
+        "score_forward": 125.85429311729968
+      },
+      "mean_image_rows": 250.46,
+      "images_timed": 100,
+      "peak_memory_gib": 1.6581416130065918,
+      "extra_passes": {
+        "schedule": "tt",
+        "passes": 4,
+        "map": "raw"
+      }
+    }
+  }
+}
