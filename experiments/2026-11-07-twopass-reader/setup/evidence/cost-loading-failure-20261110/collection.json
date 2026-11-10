@@ -1,0 +1,74 @@
+{
+  "completion.json": {
+    "bytes": 324,
+    "sha256": "773bdf72f39e91e9f984c3e796bf9e91626d2f7aa40b1f225dc566311d96334d",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261110T060605Z/dd94d88c0d18d85d/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 324,
+    "stored_sha256": "773bdf72f39e91e9f984c3e796bf9e91626d2f7aa40b1f225dc566311d96334d",
+    "compression": null
+  },
+  "error-public.json": {
+    "bytes": 298,
+    "sha256": "13afb4c9e416d71e7815cbb696aeaa961682d2a28bd616938abe877fcdccb6aa",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261110T060605Z/dd94d88c0d18d85d/error-public.json",
+    "stored_name": "error-public.json",
+    "stored_bytes": 298,
+    "stored_sha256": "13afb4c9e416d71e7815cbb696aeaa961682d2a28bd616938abe877fcdccb6aa",
+    "compression": null
+  },
+  "phases.jsonl": {
+    "bytes": 2020,
+    "sha256": "d74bf8726fda7e41285d1157a7ac207973ab5dbbf857057183e1c433781fcf94",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261110T060605Z/dd94d88c0d18d85d/phases.jsonl",
+    "stored_name": "phases.jsonl",
+    "stored_bytes": 2020,
+    "stored_sha256": "d74bf8726fda7e41285d1157a7ac207973ab5dbbf857057183e1c433781fcf94",
+    "compression": null
+  },
+  "cost-exceptions.jsonl": {
+    "bytes": 1310,
+    "sha256": "844d834f139814d999525b5bd79f442f7cfadc75d1edab0134283a1729bc63db",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/cost-a02-failure-diagnosis/cost-exceptions.jsonl",
+    "stored_name": "cost-exceptions.jsonl",
+    "stored_bytes": 1310,
+    "stored_sha256": "844d834f139814d999525b5bd79f442f7cfadc75d1edab0134283a1729bc63db",
+    "compression": null
+  },
+  "exception-collection.json": {
+    "bytes": 100,
+    "sha256": "2ad3e1ac4c2b7f9fa5ab21442c1d77af775b73075958abb4b939a68deeb29e05",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/cost-a02-failure-diagnosis/exception-collection.json",
+    "stored_name": "exception-collection.json",
+    "stored_bytes": 100,
+    "stored_sha256": "2ad3e1ac4c2b7f9fa5ab21442c1d77af775b73075958abb4b939a68deeb29e05",
+    "compression": null
+  },
+  "public-inspection.json": {
+    "bytes": 3690,
+    "sha256": "9c83bb322255a69cb27bf06dfc3bb93e4029b577d5e492d4a484854c6a0f7aad",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/cost-a02-failure-diagnosis/public-inspection.json",
+    "stored_name": "public-inspection.json",
+    "stored_bytes": 3690,
+    "stored_sha256": "9c83bb322255a69cb27bf06dfc3bb93e4029b577d5e492d4a484854c6a0f7aad",
+    "compression": null
+  },
+  "diagnosis.json": {
+    "bytes": 788,
+    "sha256": "3b5fec85cf9ba6ff46c4c6df120cc9d885f99aae0864fc591611bbba58096ec4",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/cost-a02-failure-diagnosis/diagnosis.json",
+    "stored_name": "diagnosis.json",
+    "stored_bytes": 788,
+    "stored_sha256": "3b5fec85cf9ba6ff46c4c6df120cc9d885f99aae0864fc591611bbba58096ec4",
+    "compression": null
+  },
+  "checkpoint-config-public.json": {
+    "bytes": 233,
+    "sha256": "608f922c9610c6c7f167aff8e022d3de4c1542d75fa17b10edb64c26fd1e8a99",
+    "source": "/private/tmp/small-vlm-sma65-20261108/a01/cost-a02-failure-diagnosis/checkpoint-config-identity.json",
+    "stored_name": "checkpoint-config-public.json",
+    "stored_bytes": 233,
+    "stored_sha256": "608f922c9610c6c7f167aff8e022d3de4c1542d75fa17b10edb64c26fd1e8a99",
+    "compression": null
+  }
+}

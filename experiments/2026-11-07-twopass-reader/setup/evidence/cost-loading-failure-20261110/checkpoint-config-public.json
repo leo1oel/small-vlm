@@ -1,0 +1,11 @@
+{
+  "bytes": 16362,
+  "sha256": "cc802aae944ee9235e9ecfe53767347df143780618f67bb5afb7fce40ae0699d",
+  "identity": {
+    "architectures": [
+      "VLMForCausalLM"
+    ],
+    "hf_name": "Qwen/Qwen3-0.6B",
+    "model_type": "vlm"
+  }
+}

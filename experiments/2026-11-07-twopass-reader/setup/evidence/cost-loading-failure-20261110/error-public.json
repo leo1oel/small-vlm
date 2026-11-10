@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-10T06:02:02.835596+00:00",
+  "phase": "inference-cost",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "worker.py",
+      "line": 86,
+      "function": "<module>"
+    },
+    {
+      "file": "worker.py",
+      "line": 44,
+      "function": "run"
+    }
+  ]
+}

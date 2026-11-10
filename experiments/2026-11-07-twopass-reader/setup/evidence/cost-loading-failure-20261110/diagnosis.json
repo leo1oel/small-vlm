@@ -1,0 +1,15 @@
+{
+  "status": "diagnosed-runner-cache-binding",
+  "failed_job": "dd94d88c0d18d85d",
+  "completion_sha256": "773bdf72f39e91e9f984c3e796bf9e91626d2f7aa40b1f225dc566311d96334d",
+  "exception_class": "OSError",
+  "exception_location": "inference_cost.py:153 -> load_model -> AutoConfig.from_pretrained",
+  "checkpoint_hf_name": "Qwen/Qwen3-0.6B",
+  "adapter_omission": "Direct Python invocation sets VLM_HF_HOME but does not export HF_HOME; approved shell evaluation exports HF_HOME=VLM_HF_HOME",
+  "model_cache_verified": true,
+  "cost_result_exists": false,
+  "private_logs_read": false,
+  "training_affected": false,
+  "recovery": "Fresh operational cache environment binding and config-only offline preflight. Preserve frozen worker and terminal output.",
+  "recovery_submitted": false
+}

@@ -1,0 +1,141 @@
+{
+  "cost-exceptions.jsonl": {
+    "sha256": "844d834f139814d999525b5bd79f442f7cfadc75d1edab0134283a1729bc63db",
+    "bytes": 1310,
+    "value": [
+      {
+        "at": "2026-11-10T06:02:01.369814+00:00",
+        "error_class": "OSError",
+        "nested_error_classes": [],
+        "frames": [
+          {
+            "file": "public_python_observer.py",
+            "line": 31,
+            "function": "main"
+          },
+          {
+            "file": "<frozen runpy>",
+            "line": 294,
+            "function": "run_path"
+          },
+          {
+            "file": "<frozen runpy>",
+            "line": 98,
+            "function": "_run_module_code"
+          },
+          {
+            "file": "<frozen runpy>",
+            "line": 88,
+            "function": "_run_code"
+          },
+          {
+            "file": "inference_cost.py",
+            "line": 306,
+            "function": "<module>"
+          },
+          {
+            "file": "inference_cost.py",
+            "line": 286,
+            "function": "main"
+          },
+          {
+            "file": "_contextlib.py",
+            "line": 124,
+            "function": "decorate_context"
+          },
+          {
+            "file": "inference_cost.py",
+            "line": 153,
+            "function": "measure"
+          },
+          {
+            "file": "eval.py",
+            "line": 251,
+            "function": "load_model"
+          },
+          {
+            "file": "modeling_vlm.py",
+            "line": 14904,
+            "function": "get_dynamic_vlm"
+          },
+          {
+            "file": "modeling_vlm.py",
+            "line": 2723,
+            "function": "get_dynamic_vlm_class"
+          },
+          {
+            "file": "modeling_vlm.py",
+            "line": 2718,
+            "function": "get_dynamic_vlm_class"
+          },
+          {
+            "file": "configuration_auto.py",
+            "line": 397,
+            "function": "from_pretrained"
+          },
+          {
+            "file": "configuration_utils.py",
+            "line": 792,
+            "function": "get_config_dict"
+          },
+          {
+            "file": "configuration_utils.py",
+            "line": 844,
+            "function": "_get_config_dict"
+          },
+          {
+            "file": "hub.py",
+            "line": 370,
+            "function": "cached_file"
+          },
+          {
+            "file": "hub.py",
+            "line": 620,
+            "function": "cached_files"
+          }
+        ]
+      }
+    ]
+  },
+  "completion.json": {
+    "sha256": "773bdf72f39e91e9f984c3e796bf9e91626d2f7aa40b1f225dc566311d96334d",
+    "bytes": 324,
+    "value": {
+      "at": "2026-11-10T06:02:02.895941+00:00",
+      "status": "failed",
+      "phase": "inference-cost",
+      "exit_code": 2,
+      "child_exit_code": 1,
+      "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+      "arm": "inference-cost",
+      "kind": "inference-cost",
+      "elapsed_seconds": 2187.5407482497394,
+      "scientific_acceptance": false
+    }
+  },
+  "error-public.json": {
+    "sha256": "13afb4c9e416d71e7815cbb696aeaa961682d2a28bd616938abe877fcdccb6aa",
+    "bytes": 298,
+    "value": {
+      "at": "2026-11-10T06:02:02.835596+00:00",
+      "phase": "inference-cost",
+      "error_class": "AssertionError",
+      "frames": [
+        {
+          "file": "worker.py",
+          "line": 86,
+          "function": "<module>"
+        },
+        {
+          "file": "worker.py",
+          "line": 44,
+          "function": "run"
+        }
+      ]
+    }
+  },
+  "output": {
+    "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/cost/inference-cost.json",
+    "exists": false
+  }
+}

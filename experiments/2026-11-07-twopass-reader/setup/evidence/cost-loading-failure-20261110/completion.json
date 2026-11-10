@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-10T06:02:02.895941+00:00",
+  "status": "failed",
+  "phase": "inference-cost",
+  "exit_code": 2,
+  "child_exit_code": 1,
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "inference-cost",
+  "kind": "inference-cost",
+  "elapsed_seconds": 2187.5407482497394,
+  "scientific_acceptance": false
+}

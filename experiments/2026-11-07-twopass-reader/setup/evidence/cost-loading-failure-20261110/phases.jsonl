@@ -1,0 +1,20 @@
+{"at": "2026-11-10T05:25:53.878787+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-10T05:28:09.710483+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T05:28:09.828247+00:00", "phase": "models-eval-inputs", "event": "start"}
+{"at": "2026-11-10T05:30:53.236475+00:00", "phase": "models-eval-inputs", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T05:30:53.421391+00:00", "phase": "checkpoint-cache-x-dist", "event": "start"}
+{"at": "2026-11-10T05:37:56.351064+00:00", "phase": "checkpoint-cache-x-dist", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T05:37:56.454599+00:00", "phase": "checkpoint-cache-s-own-two-pass", "event": "start"}
+{"at": "2026-11-10T05:43:59.635686+00:00", "phase": "checkpoint-cache-s-own-two-pass", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T05:44:00.068717+00:00", "phase": "checkpoint-cache-p-two-pass", "event": "start"}
+{"at": "2026-11-10T05:49:26.835415+00:00", "phase": "checkpoint-cache-p-two-pass", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T05:49:26.937151+00:00", "phase": "checkpoint-cache-p+r-two-pass", "event": "start"}
+{"at": "2026-11-10T05:55:31.757866+00:00", "phase": "checkpoint-cache-p+r-two-pass", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T05:55:31.872080+00:00", "phase": "checkpoint-cache-r-sep", "event": "start"}
+{"at": "2026-11-10T06:01:32.029593+00:00", "phase": "checkpoint-cache-r-sep", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T06:01:32.101756+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-10T06:01:33.605644+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T06:01:33.659704+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-10T06:01:40.817193+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-10T06:01:40.942435+00:00", "phase": "inference-cost", "event": "start"}
+{"at": "2026-11-10T06:02:02.787695+00:00", "phase": "inference-cost", "event": "exit", "exit_code": 1}
