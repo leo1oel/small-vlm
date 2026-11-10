@@ -32,6 +32,7 @@ jobs:
   - {"id": "0e746a87544d54dc", "arm": "n-twopass-s42-twopass", "kind": "judge", "state": "COMPLETED"}
   - {"id": "7e6e4bda2a4400a9", "arm": "n-twopass-sep-s42-twopass", "kind": "judge"}
   - {"id": "8c4d0505a1d46ea2", "arm": "n-twopass", "kind": "eval"}
+  - {"id": "05bcc66fc407736c", "arm": "n-twopass-sep", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -640,3 +641,5 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-10 (2026-11-10T04:46:30.009880+00:00): The complete final held-out evaluation and all three CAPEval judge passes for `n-twopass-s42-twopass` passed. Native job `0e746a87544d54dc` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/p-final-evaluation-complete-20261110/collection.json); [collected results](results/n-twopass-s42-twopass/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
 
 - 2026-11-10: the documentation-index publication audit initially stopped before commit because Git inferred an R052 rename between an old deployment receipt and its new index. The reconciled audit used exact deletion/addition paths with `--no-renames`, verified all 77 original files against the published parent and local backup, and completed without any worker or scientific change.
+
+- 2026-11-10 (2026-11-10T04:47:46.946219+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-sep-milestone-1000-a02 / 05bcc66fc407736c`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/second-milestone-eval-20261110/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
