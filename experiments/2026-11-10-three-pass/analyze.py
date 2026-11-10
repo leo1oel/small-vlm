@@ -170,7 +170,7 @@ def main() -> None:
             entry["maps"] = c1.load_json(maps)
         analysis["models"][model] = entry
     (results / "analysis.json").write_text(json.dumps(analysis, indent=1) + "\n")
-    for model, entry in analysis["models"].items():
+    for entry in analysis["models"].values():
         print(f"\n== {entry['label']}  anchor {json.dumps(entry['anchor'])}")
         for task in ("coco", "recap"):
             for metric, m in entry[task]["metrics"].items():

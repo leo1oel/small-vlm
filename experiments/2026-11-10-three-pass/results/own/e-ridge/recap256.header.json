@@ -1,0 +1,24 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667",
+  "saved_gate": 1.0,
+  "base_gate": 1.0,
+  "dtype": "fp32",
+  "conditions": [
+    "image",
+    "shuffled"
+  ],
+  "gates": [],
+  "max_caption_tokens": 0,
+  "self_distill_path": "two_pass",
+  "extra_passes": {
+    "schedule": "e",
+    "passes": 3,
+    "map": "ridge",
+    "maps": "/gpfs/scrubbed/jiawei/svlm-three-pass/run/own/maps/e.pt"
+  },
+  "validation": {
+    "key": "000003369564",
+    "model_loss": 1.7168657779693604,
+    "scorer": 1.7168659055833335
+  }
+}
