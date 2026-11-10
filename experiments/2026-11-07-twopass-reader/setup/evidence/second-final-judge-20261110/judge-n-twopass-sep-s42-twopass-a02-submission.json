@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T04:15:28.582606+00:00",
+    "job_id": "7e6e4bda2a4400a9",
+    "cli_exit_code": 0,
+    "config_sha256": "ec55e65749c40cf6249658dfd020061bf3c81f250407061a2685794349be051e",
+    "manifest_sha256": "43a3738e3552a0550f05c9f3521e9dbdb76d818bd6fe534edd55d75e3e18296f",
+    "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "kind": "tier-a-judge",
+    "arm": "n-twopass-sep-s42-twopass",
+    "gpus": 0,
+    "cpus": 4
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304402756"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a08-judge/jobs/judge-n-twopass-sep-s42-twopass-a02",
+  "completion": null
+}

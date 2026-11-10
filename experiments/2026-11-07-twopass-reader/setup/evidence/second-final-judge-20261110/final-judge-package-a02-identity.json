@@ -1,0 +1,173 @@
+{
+  "README.md": {
+    "bytes": 629,
+    "sha256": "8ed6ea7621678b038de5763013ce508d058296c52919c6356f4933892f086fb5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/README.md",
+    "stored_name": "README.md",
+    "stored_bytes": 629,
+    "stored_sha256": "8ed6ea7621678b038de5763013ce508d058296c52919c6356f4933892f086fb5",
+    "compression": null
+  },
+  "cache_stage.py": {
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/cache_stage.py",
+    "stored_name": "cache_stage.py",
+    "stored_bytes": 722,
+    "stored_sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "compression": null
+  },
+  "configs/judge-n-twopass-s42-twopass-a02.json": {
+    "bytes": 5904,
+    "sha256": "a8d77cb20adfe419fb30642641abe47f3f31030904fbf72e11b43583c0d87eda",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/configs/judge-n-twopass-s42-twopass-a02.json",
+    "stored_name": "judge-n-twopass-s42-twopass-a02.json",
+    "stored_bytes": 5904,
+    "stored_sha256": "a8d77cb20adfe419fb30642641abe47f3f31030904fbf72e11b43583c0d87eda",
+    "compression": null
+  },
+  "configs/judge-n-twopass-sep-s42-twopass-a02.json": {
+    "bytes": 5944,
+    "sha256": "ec55e65749c40cf6249658dfd020061bf3c81f250407061a2685794349be051e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/configs/judge-n-twopass-sep-s42-twopass-a02.json",
+    "stored_name": "judge-n-twopass-sep-s42-twopass-a02.json",
+    "stored_bytes": 5944,
+    "stored_sha256": "ec55e65749c40cf6249658dfd020061bf3c81f250407061a2685794349be051e",
+    "compression": null
+  },
+  "input_cache.py": {
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/input_cache.py",
+    "stored_name": "input_cache.py",
+    "stored_bytes": 6201,
+    "stored_sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "compression": null
+  },
+  "judge-inputs.json": {
+    "bytes": 128319,
+    "sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/judge-inputs.json",
+    "stored_name": "judge-inputs.json",
+    "stored_bytes": 128319,
+    "stored_sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+    "compression": null
+  },
+  "manifests/judge-n-twopass-s42-twopass-a02.yaml": {
+    "bytes": 2102,
+    "sha256": "80f6103e7ef0d826848b072da0e20bc28dd7e50ba155c39fbbb3775d1f683c6d",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/manifests/judge-n-twopass-s42-twopass-a02.yaml",
+    "stored_name": "judge-n-twopass-s42-twopass-a02.yaml",
+    "stored_bytes": 2102,
+    "stored_sha256": "80f6103e7ef0d826848b072da0e20bc28dd7e50ba155c39fbbb3775d1f683c6d",
+    "compression": null
+  },
+  "manifests/judge-n-twopass-sep-s42-twopass-a02.yaml": {
+    "bytes": 2108,
+    "sha256": "43a3738e3552a0550f05c9f3521e9dbdb76d818bd6fe534edd55d75e3e18296f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/manifests/judge-n-twopass-sep-s42-twopass-a02.yaml",
+    "stored_name": "judge-n-twopass-sep-s42-twopass-a02.yaml",
+    "stored_bytes": 2108,
+    "stored_sha256": "43a3738e3552a0550f05c9f3521e9dbdb76d818bd6fe534edd55d75e3e18296f",
+    "compression": null
+  },
+  "observe_python.sh": {
+    "bytes": 180,
+    "sha256": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/observe_python.sh",
+    "stored_name": "observe_python.sh",
+    "stored_bytes": 180,
+    "stored_sha256": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+    "compression": null
+  },
+  "public_python_observer.py": {
+    "bytes": 1834,
+    "sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/public_python_observer.py",
+    "stored_name": "public_python_observer.py",
+    "stored_bytes": 1834,
+    "stored_sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "compression": null
+  },
+  "ranged_copy.py": {
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/ranged_copy.py",
+    "stored_name": "ranged_copy.py",
+    "stored_bytes": 7347,
+    "stored_sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "compression": null
+  },
+  "runtime_stage.py": {
+    "bytes": 11377,
+    "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/runtime_stage.py",
+    "stored_name": "runtime_stage.py",
+    "stored_bytes": 11377,
+    "stored_sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "compression": null
+  },
+  "submit.py": {
+    "bytes": 3203,
+    "sha256": "940ec4c8cd0a919c3e3fc111aaf6630617c71228a652b63b3446eb076889eff0",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/submit.py",
+    "stored_name": "submit.py",
+    "stored_bytes": 3203,
+    "stored_sha256": "940ec4c8cd0a919c3e3fc111aaf6630617c71228a652b63b3446eb076889eff0",
+    "compression": null
+  },
+  "test_runtime_cap.py": {
+    "bytes": 1721,
+    "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/test_runtime_cap.py",
+    "stored_name": "test_runtime_cap.py",
+    "stored_bytes": 1721,
+    "stored_sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "compression": null
+  },
+  "test_submit.py": {
+    "bytes": 3348,
+    "sha256": "cce62099ea571d8c5716ddb027b006a0ddb669a8b9312c75553bbda1d6fa551c",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/test_submit.py",
+    "stored_name": "test_submit.py",
+    "stored_bytes": 3348,
+    "stored_sha256": "cce62099ea571d8c5716ddb027b006a0ddb669a8b9312c75553bbda1d6fa551c",
+    "compression": null
+  },
+  "test_validation.py": {
+    "bytes": 1818,
+    "sha256": "426d8f0f1de42ff497a2c1e0855960e1e2a6845af908264c943cb06278c7fb95",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/test_validation.py",
+    "stored_name": "test_validation.py",
+    "stored_bytes": 1818,
+    "stored_sha256": "426d8f0f1de42ff497a2c1e0855960e1e2a6845af908264c943cb06278c7fb95",
+    "compression": null
+  },
+  "validate_judges.py": {
+    "bytes": 1657,
+    "sha256": "338f0fa50a79df192bfb6597a1efc00ccf5565105f0c0255f8b2df800d3f8a92",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/validate_judges.py",
+    "stored_name": "validate_judges.py",
+    "stored_bytes": 1657,
+    "stored_sha256": "338f0fa50a79df192bfb6597a1efc00ccf5565105f0c0255f8b2df800d3f8a92",
+    "compression": null
+  },
+  "validation.json": {
+    "bytes": 1535,
+    "sha256": "9eed1041513cfef2423f64cb363d9c4c0f02b86d8b2f8d28c15000147e865b22",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/validation.json",
+    "stored_name": "validation.json",
+    "stored_bytes": 1535,
+    "stored_sha256": "9eed1041513cfef2423f64cb363d9c4c0f02b86d8b2f8d28c15000147e865b22",
+    "compression": null
+  },
+  "worker.py": {
+    "bytes": 5861,
+    "sha256": "74633736d6b6b1c3a768b98284071953404b2b74ab593f02882f1880ade1d163",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/final-judge-package-a02/worker.py",
+    "stored_name": "worker.py",
+    "stored_bytes": 5861,
+    "stored_sha256": "74633736d6b6b1c3a768b98284071953404b2b74ab593f02882f1880ade1d163",
+    "compression": null
+  }
+}

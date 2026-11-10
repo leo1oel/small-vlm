@@ -1,0 +1,33 @@
+{
+  "final-judge-package-a02-identity.json": {
+    "bytes": 7903,
+    "sha256": "ebcf603ae9985b4c68f9bf5a35f459d8f9c863061c1ba6e471a94b0f5d891b79"
+  },
+  "judge-n-twopass-sep-s42-twopass-a02-submission.json": {
+    "bytes": 769,
+    "sha256": "7e8eceb95fbbc8afd6411974054d645e1dde87151cb4885183f626695265621d",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/final-judge-a02/judge-n-twopass-sep-s42-twopass-a02/submission.json",
+    "stored_name": "judge-n-twopass-sep-s42-twopass-a02-submission.json",
+    "stored_bytes": 769,
+    "stored_sha256": "7e8eceb95fbbc8afd6411974054d645e1dde87151cb4885183f626695265621d",
+    "compression": null
+  },
+  "judge-n-twopass-sep-s42-twopass-a02-nas-budget-release.json": {
+    "bytes": 16582,
+    "sha256": "fbd238dc3d431dc06b9995da5a22d49c11d31ed2a4be66da6d0e1530d33837eb",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/final-judge-a02/judge-n-twopass-sep-s42-twopass-a02/nas-budget-release.json",
+    "stored_name": "judge-n-twopass-sep-s42-twopass-a02-nas-budget-release.json",
+    "stored_bytes": 16582,
+    "stored_sha256": "fbd238dc3d431dc06b9995da5a22d49c11d31ed2a4be66da6d0e1530d33837eb",
+    "compression": null
+  },
+  "final-judge-a02-deployment.json": {
+    "bytes": 2544,
+    "sha256": "23b3884dd63c40c99416a70403e6595855bf61cefac310954bec31d649680ddc",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-final-judge-a02.json",
+    "stored_name": "final-judge-a02-deployment.json",
+    "stored_bytes": 2544,
+    "stored_sha256": "23b3884dd63c40c99416a70403e6595855bf61cefac310954bec31d649680ddc",
+    "compression": null
+  }
+}
