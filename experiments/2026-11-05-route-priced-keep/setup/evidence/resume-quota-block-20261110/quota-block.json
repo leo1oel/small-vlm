@@ -1,0 +1,47 @@
+{
+  "status": "blocked-live-quota",
+  "at": "2026-11-10T03:42:49.559594+00:00",
+  "quota_observed_at": "2026-11-10T03:41:38.127421+00:00",
+  "quota_receipt_sha256": "dab98868d283ee064e99671004aedb897ff3b4267f54635ed483d5931d2fd41c",
+  "remote_submission_reconciliation": {
+    "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/resume-upload-a01/jobs/upload-resume-a01",
+    "exists": false,
+    "submission_exists": false,
+    "unknown_exists": false,
+    "invoked_exists": false
+  },
+  "local_invocation_exists": false,
+  "targets": [
+    {
+      "repo": "leo66666/small-vlm-resume-states",
+      "private": true,
+      "revision_matches_frozen_plan": true,
+      "checkpoints": 17,
+      "files": 187,
+      "payload_bytes": 99990902330,
+      "free_bytes": 100000000000,
+      "safety_bytes": 0,
+      "metadata_bytes": 8388608,
+      "required_bytes": 99999290938,
+      "deficit_bytes": 0
+    },
+    {
+      "repo": "funnyhappy2/small-vlm-results",
+      "private": true,
+      "revision_matches_frozen_plan": true,
+      "checkpoints": 48,
+      "files": 528,
+      "payload_bytes": 283673327620,
+      "free_bytes": 158974070425,
+      "safety_bytes": 20000000000,
+      "metadata_bytes": 8388608,
+      "required_bytes": 303681716228,
+      "deficit_bytes": 144707645803
+    }
+  ],
+  "optimizer_resume_payload_bytes": 383664229950,
+  "new_job_submitted": false,
+  "original_files_preserved": true,
+  "freemorph_repository_destinations": 0,
+  "other_work_may_continue": true
+}
