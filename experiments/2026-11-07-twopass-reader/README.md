@@ -28,7 +28,7 @@ jobs:
   - {"id": "7618453e069f587c", "arm": "n-twopass", "kind": "eval", "state": "COMPLETED"}
   - {"id": "6f3f2fbc6d59e610", "arm": "n-twopass-sep", "kind": "eval", "state": "COMPLETED"}
   - {"id": "f6f1c02b2c02221d", "arm": "n-twopass", "kind": "checkpoint-return", "state": "COMPLETED"}
-  - {"id": "5bfb9f3d1f3cc76b", "arm": "n-twopass-sep", "kind": "checkpoint-return"}
+  - {"id": "5bfb9f3d1f3cc76b", "arm": "n-twopass-sep", "kind": "checkpoint-return", "state": "COMPLETED"}
   - {"id": "0e746a87544d54dc", "arm": "n-twopass-s42-twopass", "kind": "judge"}
   - {"id": "7e6e4bda2a4400a9", "arm": "n-twopass-sep-s42-twopass", "kind": "judge"}
   - {"id": "8c4d0505a1d46ea2", "arm": "n-twopass", "kind": "eval"}
@@ -632,3 +632,5 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-10 (2026-11-10T04:23:47.486923+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-milestone-1000-a02 / 8c4d0505a1d46ea2`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/first-milestone-eval-20261110/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
 
 - 2026-11-10 (2026-11-10T04:38:48.983757+00:00): All five prescribed model-only Azure checkpoint returns for `n-twopass-s42` passed. Native job `f6f1c02b2c02221d` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/p-azure-return-complete-20261110/collection.json); [collected results](results/n-twopass-s42/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
+
+- 2026-11-10 (2026-11-10T04:40:03.133562+00:00): All five prescribed model-only Azure checkpoint returns for `n-twopass-sep-s42` passed. Native job `5bfb9f3d1f3cc76b` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/both-azure-returns-complete-20261110/collection.json); [collected results](results/n-twopass-sep-s42/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.

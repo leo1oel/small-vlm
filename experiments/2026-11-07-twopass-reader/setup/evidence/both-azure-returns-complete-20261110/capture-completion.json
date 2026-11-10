@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-10T04:37:36.790100+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "phase": "completed",
+  "child_exit_code": 0,
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-twopass-sep",
+  "kind": "checkpoint-return",
+  "elapsed_seconds": 4080.8833413799293
+}
