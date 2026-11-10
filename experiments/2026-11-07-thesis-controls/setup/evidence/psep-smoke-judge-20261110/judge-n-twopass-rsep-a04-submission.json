@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T05:46:24.509805+00:00",
+    "job_id": "30115a0dc4f7992d",
+    "cli_exit_code": 0,
+    "config_sha256": "e038d9431f256e11a5487a1618792b120da185b5b28b212bbe28a82df0e87697",
+    "manifest_sha256": "191b6fd54bd4321bf86027e343f4a616e6e5f90b509a7b9ed0dcf0732aa416de",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "smoke-judge",
+    "arm": "n-twopass-rsep",
+    "gpus": 0,
+    "cpus": 4
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304405452"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a04-smoke-judge/jobs/judge-n-twopass-rsep-a04",
+  "completion": null
+}

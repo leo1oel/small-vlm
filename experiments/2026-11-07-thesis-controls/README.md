@@ -30,6 +30,7 @@ jobs:
   - {"id": "47ba81e519d463b1", "arm": "n-none-twopass", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "3a1b12f306e25daa", "arm": "n-twopass-rsep", "kind": "smoke-eval", "state": "COMPLETED"}
   - {"id": "5ae0e7b2eca94d47", "arm": "n-reader-joint", "kind": "smoke-eval"}
+  - {"id": "30115a0dc4f7992d", "arm": "n-twopass-rsep", "kind": "smoke-judge"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -40,7 +41,7 @@ tldr:
   answer: "All three new-arm training-only smokes passed. No new control has completed formal training; scientific results remain pending."
   meaning: The prescribed launch checks are in progress; scientific conclusions require the completed comparisons.
   needs_decision:
-  progress: "Both prescribed anchors and all three four-step training smokes passed. P+SEP twenty-item smoke evaluation passed; its one-pass judge remains required. R-JOINT evaluation job 5ae0e7b2eca94d47 was submitted once; P-none evaluation is prepared but unsubmitted. All three complete smoke/evaluation/judge gates remain required before any formal run."
+  progress: "Both prescribed anchors passed. New-arm training and twenty-item evaluation/judge gates are progressing. The complete three-arm gate remains required before any formal run; no formal job is claimed by these submissions."
   eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -609,3 +610,5 @@ Filled at the results stage.
 - 2026-11-10 (2026-11-10T05:24:45.757493+00:00): submitted once the following prescribed smoke evaluation/judge jobs: `smoke-eval-n-reader-joint-a03 / 5ae0e7b2eca94d47`. Exact native receipts, resource requests, dependency SHA identities and frozen source pins are in [this batch](setup/evidence/second-smoke-evaluation-20261110/collection.json). GPU smoke evaluations use the original checkpoint-4 and twenty items, with the approved per-arm inference path; the CPU judge uses those same twenty captions for one pass. These submissions do not rerun training. Both anchors and all three full training/evaluation/judge gates are required before any formal run. At most two bulk preparation pools and sixteen source readers are reserved; queued preparations count. Scientific code, settings, arms and seed remain unchanged. Submission is not a passed gate.
 
 - 2026-11-10 (2026-11-10T05:35:17.755824+00:00): latest firstmate owner instruction [PR comment](https://github.com/leo1oel/small-vlm/pull/102#issuecomment-6759855593) changes CAPEval to **one saved judge pass per arm** for the primary C/P summaries and paired intervals; all other approved settings remain unchanged. The three prescribed smoke judges already use one pass and can continue unchanged. No formal three-pass judge was submitted; the old final-judge-a09 package is held and will be replaced with a fresh one-pass package and compatible comparison receipts. Existing GPU work is unchanged; both anchors and all three full smoke gates still control formal release. [Decision receipt](setup/evidence/single-judge-owner-update-20261110/owner-decision.json).
+
+- 2026-11-10 (2026-11-10T05:49:07.792832+00:00): submitted once the following prescribed smoke evaluation/judge jobs: `judge-n-twopass-rsep-a04 / 30115a0dc4f7992d`. Exact native receipts, resource requests, dependency SHA identities and frozen source pins are in [this batch](setup/evidence/psep-smoke-judge-20261110/collection.json). GPU smoke evaluations use the original checkpoint-4 and twenty items, with the approved per-arm inference path; the CPU judge uses those same twenty captions for one pass. These submissions do not rerun training. Both anchors and all three full training/evaluation/judge gates are required before any formal run. At most two bulk preparation pools and sixteen source readers are reserved; queued preparations count. Scientific code, settings, arms and seed remain unchanged. Submission is not a passed gate.
