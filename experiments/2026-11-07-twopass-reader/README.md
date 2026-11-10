@@ -30,8 +30,8 @@ jobs:
   - {"id": "f6f1c02b2c02221d", "arm": "n-twopass", "kind": "checkpoint-return", "state": "COMPLETED"}
   - {"id": "5bfb9f3d1f3cc76b", "arm": "n-twopass-sep", "kind": "checkpoint-return", "state": "COMPLETED"}
   - {"id": "0e746a87544d54dc", "arm": "n-twopass-s42-twopass", "kind": "judge", "state": "COMPLETED"}
-  - {"id": "7e6e4bda2a4400a9", "arm": "n-twopass-sep-s42-twopass", "kind": "judge"}
-  - {"id": "8c4d0505a1d46ea2", "arm": "n-twopass", "kind": "eval"}
+  - {"id": "7e6e4bda2a4400a9", "arm": "n-twopass-sep-s42-twopass", "kind": "judge", "state": "COMPLETED"}
+  - {"id": "8c4d0505a1d46ea2", "arm": "n-twopass", "kind": "eval", "state": "COMPLETED"}
   - {"id": "05bcc66fc407736c", "arm": "n-twopass-sep", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -43,7 +43,7 @@ tldr:
   answer: "No new-arm result yet. The S-own two-pass comparator is complete: CAPEval C 44.9449 and P 42.6953, with its prescribed CAPEval anchor passed."
   meaning: "The completed comparator provides the within-Merlin objective control. New-arm held-out evaluation and final paired conclusions remain pending."
   needs_decision:
-  progress: "Both formal trainings and both final base evaluations passed. P also passed all three CAPEval judge rounds and its complete twenty-five-file final readout was captured; the P+R judge is still running. Both checkpoint-1000 evaluations are submitted once. Six further milestone evaluations, two single-pass diagnostics, inference cost, paired comparison and W&B synchronization remain pending. Both model-only Azure returns passed; scientific acceptance awaits the complete paired readout."
+  progress: "Both 22,667-step formals and both complete final tier-A evaluations passed, including three CAPEval judge passes per arm and 25 full-SHA collected public files each. P checkpoint-1000 evaluation passed; P+R checkpoint-1000 evaluation is submitted. Six further milestone evaluations, two single-pass diagnostics, inference cost, paired compare/readout and W&B synchronization remain. Both five-checkpoint model-only Azure returns passed with downloaded SHA/byte readback. Scientific acceptance awaits the complete prescribed readout and owner review."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -643,3 +643,7 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-10: the documentation-index publication audit initially stopped before commit because Git inferred an R052 rename between an old deployment receipt and its new index. The reconciled audit used exact deletion/addition paths with `--no-renames`, verified all 77 original files against the published parent and local backup, and completed without any worker or scientific change.
 
 - 2026-11-10 (2026-11-10T04:47:46.946219+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-sep-milestone-1000-a02 / 05bcc66fc407736c`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/second-milestone-eval-20261110/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-10 (2026-11-10T04:54:05.856173+00:00): The complete final held-out evaluation and all three CAPEval judge passes for `n-twopass-sep-s42-twopass` passed. Native job `7e6e4bda2a4400a9` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/pr-final-evaluation-complete-20261110/collection.json); [collected results](results/n-twopass-sep-s42-twopass/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
+
+- 2026-11-10: P checkpoint-1000 evaluation `8c4d0505a1d46ea2` completed and all four approved outputs were fully SHA/byte collected. The future local documentation validator now uses the collector's exact filename set (including `tier_a.json`) rather than an incomplete count; seven CPU cases passed, including missing-file and tamper rejection. No evaluation changed or was repeated. The first paired-compare configuration preparation stopped before creating any remote config or native job because its adapter still referenced the three historical failed comparator wrappers; the accepted post-hoc comparator audits and original results remain intact. [Reconciliation and schema-fix evidence](setup/evidence/pr-final-evaluation-complete-20261110/collection.json). The future comparison adapter will bind those accepted audit identities without rescoring or changing the scientific comparison.

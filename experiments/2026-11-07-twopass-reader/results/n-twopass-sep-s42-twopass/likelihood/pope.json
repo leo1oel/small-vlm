@@ -1,0 +1,144 @@
+{
+  "task": "pope",
+  "template": "The image shows {article} {object}.",
+  "primary": "auroc_llr per split (adversarial is the hardest)",
+  "co_primary": "auroc_logp_image and auroc_llr_text (no gray reference) per split",
+  "set": {
+    "dir": "/tmp/small-vlm-inputs/82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee/benchmarks/pope-statements",
+    "manifest_sha256": "93c84216ea9a38a5aa072c74ae7cbf2ca65fbef2d21ef268db2a63ea47576a7c"
+  },
+  "n_items": 9000,
+  "summary": {
+    "adversarial": {
+      "auroc_llr": {
+        "value": 0.5585586666666666,
+        "ci95": [
+          0.5444277333333334,
+          0.5723934111111111
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.594116,
+        "ci95": [
+          0.5806038222222223,
+          0.6073041333333333
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.6450371111111111,
+        "ci95": [
+          0.6304899611111111,
+          0.6597306611111111
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "popular": {
+      "auroc_llr": {
+        "value": 0.7088828888888888,
+        "ci95": [
+          0.6914675666666666,
+          0.7258757777777778
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6570226666666666,
+        "ci95": [
+          0.6405039555555555,
+          0.6745083
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.7686348888888889,
+        "ci95": [
+          0.7529559,
+          0.7841136666666667
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "random": {
+      "auroc_llr": {
+        "value": 0.6542573333333334,
+        "ci95": [
+          0.6377793111111111,
+          0.670807511111111
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.7195693333333333,
+        "ci95": [
+          0.7057196111111111,
+          0.7341671444444445
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.7213506666666667,
+        "ci95": [
+          0.7070801222222222,
+          0.7358507555555556
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "all": {
+      "auroc_llr": {
+        "value": 0.6405662962962962,
+        "ci95": [
+          0.6279179537037037,
+          0.65324035
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6569026666666666,
+        "ci95": [
+          0.6448335814814814,
+          0.669313674074074
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.7116742222222222,
+        "ci95": [
+          0.6993046296296297,
+          0.724143862962963
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      }
+    }
+  },
+  "scorer": {
+    "checkpoint": "/tmp/small-vlm-checkpoints/95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76",
+    "config_sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "self_distill_path": "two_pass",
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.69087553024292,
+      "scorer_mean_nll": 4.6908753712972
+    }
+  },
+  "limit": 0,
+  "seconds": 175.9
+}

@@ -1,0 +1,6 @@
+{
+  "at": "2026-11-10T04:53:31.516639+00:00",
+  "before_sha256": "fb2499e10dfddec16a991554d221702c1b128612338eedd571710807ef48f842",
+  "after_sha256": "04a916446fd54898a89abf110c3fb9cc097ba16ef5654c9db7df48fd3e8844bf",
+  "reason": "Local documentation validator omitted tier_a.json from milestone/single result inventories; bind exact approved collector names instead. No job, worker, model, metric or output changed."
+}

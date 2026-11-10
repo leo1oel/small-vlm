@@ -1,0 +1,96 @@
+{
+  "result-files.json": {
+    "bytes": 14550,
+    "sha256": "3dcecad1ea28b9cc3492e3da2c070777e028101aaa8e7a4bc86bfd069a38a710"
+  },
+  "capture-collection.json": {
+    "bytes": 16006,
+    "sha256": "2ab5d0a61b18910c6e245b85d1db54ba4d0bd5d27ac04aa8e0649ea4538c30a1",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-sep-s42-twopass-a02/collection.json",
+    "stored_name": "capture-collection.json",
+    "stored_bytes": 16006,
+    "stored_sha256": "2ab5d0a61b18910c6e245b85d1db54ba4d0bd5d27ac04aa8e0649ea4538c30a1",
+    "compression": null
+  },
+  "capture-completion.json": {
+    "bytes": 230,
+    "sha256": "aa41aa09da59c472fa234b314e70502b8eea64ac563d9e6e4df28f3e46087022",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-sep-s42-twopass-a02/completion.json",
+    "stored_name": "capture-completion.json",
+    "stored_bytes": 230,
+    "stored_sha256": "aa41aa09da59c472fa234b314e70502b8eea64ac563d9e6e4df28f3e46087022",
+    "compression": null
+  },
+  "capture-judge-validation.json": {
+    "bytes": 4449,
+    "sha256": "8c5bd3953e3c0b88cfa52e84ec93472dfa697ddaa5bc1991a9da2d02940d66ee",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-sep-s42-twopass-a02/judge-validation.json",
+    "stored_name": "capture-judge-validation.json",
+    "stored_bytes": 4449,
+    "stored_sha256": "8c5bd3953e3c0b88cfa52e84ec93472dfa697ddaa5bc1991a9da2d02940d66ee",
+    "compression": null
+  },
+  "milestone-1000/collection.json": {
+    "bytes": 3057,
+    "sha256": "0f5fc3babd75422de7c759077e5337d823e4bf302decbc1d6f0829a9076d9bab",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-1000-a02/collection.json",
+    "stored_name": "collection.json",
+    "stored_bytes": 3057,
+    "stored_sha256": "0f5fc3babd75422de7c759077e5337d823e4bf302decbc1d6f0829a9076d9bab",
+    "compression": null
+  },
+  "milestone-1000/completion.json": {
+    "bytes": 314,
+    "sha256": "079ab519a6294757ae4f783d35c52b2385db4a5472cecd35bfd3a1b5a1e7789f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-1000-a02/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 314,
+    "stored_sha256": "079ab519a6294757ae4f783d35c52b2385db4a5472cecd35bfd3a1b5a1e7789f",
+    "compression": null
+  },
+  "milestone-1000/evaluation-validation.json": {
+    "bytes": 1620,
+    "sha256": "a8ac7f97d6051327f6f6689135be7e89e4d9a6c9f9eb172f397acb97ab032322",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-1000-a02/evaluation-validation.json",
+    "stored_name": "evaluation-validation.json",
+    "stored_bytes": 1620,
+    "stored_sha256": "a8ac7f97d6051327f6f6689135be7e89e4d9a6c9f9eb172f397acb97ab032322",
+    "compression": null
+  },
+  "milestone-1000/processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-1000-a02/processor-validation.json",
+    "stored_name": "processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  },
+  "result-record-schema-fix/change.json": {
+    "bytes": 421,
+    "sha256": "e4fbf8d2c11a900294bdcbd9cd722a3b19c94d873171c844028739cb5f169d2a",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/result-record-schema-fix-a01/change.json",
+    "stored_name": "change.json",
+    "stored_bytes": 421,
+    "stored_sha256": "e4fbf8d2c11a900294bdcbd9cd722a3b19c94d873171c844028739cb5f169d2a",
+    "compression": null
+  },
+  "result-record-schema-fix/validation.json": {
+    "bytes": 341,
+    "sha256": "4ea95291a34cc9b96a32b47280c56b8b538339492cd0c6a2c443330b46779870",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/result-record-schema-fix-a01/validation.json",
+    "stored_name": "validation.json",
+    "stored_bytes": 341,
+    "stored_sha256": "4ea95291a34cc9b96a32b47280c56b8b538339492cd0c6a2c443330b46779870",
+    "compression": null
+  },
+  "compare-preparation-reconciliation.json": {
+    "bytes": 5585,
+    "sha256": "635ac9cdd96dbb45c577b145f8a387745c8242b7fad56c7605b3aff89a3159f4",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/compare-a03-preparation-reconciliation.json",
+    "stored_name": "compare-preparation-reconciliation.json",
+    "stored_bytes": 5585,
+    "stored_sha256": "635ac9cdd96dbb45c577b145f8a387745c8242b7fad56c7605b3aff89a3159f4",
+    "compression": null
+  }
+}

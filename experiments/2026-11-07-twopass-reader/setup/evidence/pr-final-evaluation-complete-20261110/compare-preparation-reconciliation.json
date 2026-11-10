@@ -1,0 +1,184 @@
+{
+  "missing": [
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-dist-s42-a02/worker/evaluation-validation.json",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-x-dist-s42-a02/worker/evaluation-validation.json",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a02-comparator/jobs/comparator-n-reader-sep-s42-a02/worker/evaluation-validation.json"
+  ],
+  "dependencies": {
+    "n-twopass-s42-twopass": [
+      {
+        "completion.json": {
+          "status": "passed",
+          "exit_code": 0,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "evaluation-validation.json": {
+          "status": "passed",
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "self_distill_path": "two_pass",
+          "coco_images": 1000,
+          "recap_images": 256,
+          "likelihood_items": {
+            "pope": 9000,
+            "sugarcrepe": 7511,
+            "imagenet100_zeroshot": 1000
+          }
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "7618453e069f587c"
+        }
+      },
+      {
+        "completion.json": {
+          "status": "passed",
+          "exit_code": 0,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "judge-validation.json": {
+          "status": "passed",
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "samples": 300,
+          "passes": 3
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "0e746a87544d54dc"
+        }
+      }
+    ],
+    "n-twopass-sep-s42-twopass": [
+      {
+        "completion.json": {
+          "status": "passed",
+          "exit_code": 0,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "evaluation-validation.json": {
+          "status": "passed",
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "self_distill_path": "two_pass",
+          "coco_images": 1000,
+          "recap_images": 256,
+          "likelihood_items": {
+            "pope": 9000,
+            "sugarcrepe": 7511,
+            "imagenet100_zeroshot": 1000
+          }
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "6f3f2fbc6d59e610"
+        }
+      },
+      {
+        "completion.json": {
+          "status": "passed",
+          "exit_code": 0,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "judge-validation.json": {
+          "status": "passed",
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "samples": 300,
+          "passes": 3
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "7e6e4bda2a4400a9"
+        }
+      }
+    ],
+    "n-selfdistill-own-s42-twopass": [
+      {
+        "completion.json": {
+          "status": "passed",
+          "exit_code": 0,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "evaluation-validation.json": {
+          "status": "passed",
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "self_distill_path": "two_pass",
+          "coco_images": 1000,
+          "recap_images": 256,
+          "likelihood_items": {
+            "pope": 9000,
+            "sugarcrepe": 7511,
+            "imagenet100_zeroshot": 1000
+          }
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "55632b888406b5d7"
+        }
+      },
+      {
+        "completion.json": {
+          "status": "passed",
+          "exit_code": 0,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "judge-validation.json": {
+          "status": "passed",
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "samples": 300,
+          "passes": 3
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "7199fd3d6a9d1db8"
+        }
+      }
+    ],
+    "n-dist-s42": [
+      {
+        "completion.json": {
+          "status": "failed",
+          "exit_code": 2,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "2aecfb6aedae763e"
+        }
+      }
+    ],
+    "x-dist-s42": [
+      {
+        "completion.json": {
+          "status": "failed",
+          "exit_code": 2,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "6d68103ddbed4555"
+        }
+      }
+    ],
+    "n-reader-sep-s42": [
+      {
+        "completion.json": {
+          "status": "failed",
+          "exit_code": 2,
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+        },
+        "submission.json": {
+          "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+          "job_id": "fcca6c0f224d301a"
+        }
+      }
+    ]
+  },
+  "validation": {
+    "error_class": "AssertionError",
+    "message": ""
+  },
+  "existing": {
+    "inputs/evaluations.json": false,
+    "configs/compare-a03.json": false,
+    "manifests/compare-a03.yaml": false,
+    "jobs/compare-a03": false
+  }
+}

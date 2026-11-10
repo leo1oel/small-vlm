@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "cases": [
+    "real_milestone_passed",
+    "reject_missing_tier_a.json",
+    "reject_missing_coco1000.json",
+    "reject_missing_recap256.jsonl",
+    "reject_missing_recap256.header.json",
+    "single_diagnostic_exact_files_passed",
+    "reject_tampered_bytes"
+  ],
+  "scheduler_calls": 0,
+  "worker_changes": 0
+}

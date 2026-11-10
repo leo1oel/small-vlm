@@ -1,0 +1,85 @@
+{
+  "at": "2026-11-10T04:52:32.906637+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-twopass",
+  "profile": "milestone",
+  "step": 1000,
+  "job_id": "8c4d0505a1d46ea2",
+  "files": [
+    {
+      "name": "coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-twopass-s42-twopass-1000/coco1000.json",
+      "bytes": 674480,
+      "sha256": "ecfde45668bea42892134eccc3c7c1715ce3d61107259d5d2df79d3505d23506",
+      "source_stat": [
+        10485933,
+        5348026373934373,
+        674480,
+        1794286003510377000,
+        1794286003510377000,
+        33152
+      ],
+      "transport_bytes": 187120,
+      "transport_sha256": "ae70dd7854760087c1c6555405e6c05fffac167db3d284832456a6b184f57a70"
+    },
+    {
+      "name": "recap256.header.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-twopass-s42-twopass-1000/recap256.header.json",
+      "bytes": 452,
+      "sha256": "3c93144cd2e427d7fb897e642c9ecd2f35da84b0c130cbb78e50010b0b6fb93f",
+      "source_stat": [
+        10485933,
+        5348026373934821,
+        452,
+        1794286045567790000,
+        1794286045567790000,
+        33152
+      ],
+      "transport_bytes": 300,
+      "transport_sha256": "a22892b7279b8502a5e74489c91cbf849164167ef2dbdd61bebbaba0ae21124a"
+    },
+    {
+      "name": "recap256.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-twopass-s42-twopass-1000/recap256.jsonl",
+      "bytes": 81193,
+      "sha256": "3ff080f6f098ec8e86fc5e14fdb0a55a4c1f455a162bae6e81e51d454387e994",
+      "source_stat": [
+        10485933,
+        5348026373934824,
+        81193,
+        1794286103725164000,
+        1794286103725164000,
+        33152
+      ],
+      "transport_bytes": 23302,
+      "transport_sha256": "0e71d97c50e0a42fb74c45936c221b6d9bacf3ace8363b52db2daeb0b15578d6"
+    },
+    {
+      "name": "tier_a.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-twopass-s42-twopass-1000/tier_a.json",
+      "bytes": 2371,
+      "sha256": "185c5a2caf846dbdcc77a7f1006a767d8f3ce642c74a9d474b372094df381ac5",
+      "source_stat": [
+        10485933,
+        5348026373936149,
+        2371,
+        1794286111605762000,
+        1794286111627145665,
+        33152
+      ],
+      "transport_bytes": 961,
+      "transport_sha256": "3f2481d07602362a906bf7f9a69e6ecb57e63268a93a520daf8f3e29947ae7f0"
+    }
+  ],
+  "evidence_sha256": {
+    "completion.json": "079ab519a6294757ae4f783d35c52b2385db4a5472cecd35bfd3a1b5a1e7789f",
+    "evaluation-validation.json": "a8ac7f97d6051327f6f6689135be7e89e4d9a6c9f9eb172f397acb97ab032322",
+    "processor-validation.json": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+  },
+  "native_queries": 0,
+  "scheduler_mutations": 0,
+  "worker_mutations": 0,
+  "scientific_acceptance": false,
+  "pending_judge_passes": 0
+}
