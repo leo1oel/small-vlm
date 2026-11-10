@@ -1,7 +1,8 @@
 """Per-image inference cost and parameter counts of checkpoints, on one GPU in one job.
 
-For each --arm NAME=CHECKPOINT[@PATH] (PATH single or two_pass, the self-distill path of
-vlm.inference.eval.set_self_distill_eval_path), on the first --images COCO-1000 images:
+For each --arm NAME=CHECKPOINT[@PATH[+SCHEDULE]] (PATH single or two_pass, the self-distill
+path of vlm.inference.eval.set_self_distill_eval_path; SCHEDULE, two_pass only, the extra
+e / t passes of devtools/extra_passes.py), on the first --images COCO-1000 images:
 
   parameters   every parameter by group: the LM's text weights, its visual experts, the
                embeddings and head, an external tower and connector, a two-pass teacher;
@@ -35,6 +36,7 @@ from typing import Any
 
 import torch
 from caption_gradient_geometry import reference_inputs
+from extra_passes import SCHEDULE, ExtraPasses
 from PIL import Image
 from torch.utils.flop_counter import FlopCounterMode
 
@@ -79,7 +81,7 @@ def parameter_groups(model: Any, path: str) -> dict[str, Any]:
     }
 
 
-def analytic_flops(model: Any, rows: int, path: str) -> dict[str, int]:
+def analytic_flops(model: Any, rows: int, path: str, extra: str = "") -> dict[str, int]:
     """Minimal FLOPs (2 per multiply-add) of one image's R rows, without the LM head.
 
     A layer costs each row its Q/K/V/O projections and FFN, plus 4 * heads * head_dim
@@ -88,6 +90,8 @@ def analytic_flops(model: Any, rows: int, path: str) -> dict[str, int]:
     runs them again as plain causal tokens (the two-pass second pass, X-dist's LM). The
     stem, a tower's readout and connector, and a two-pass teacher connector add one
     matrix product per row each. Text rows cost every arm the same and are left out.
+    Each extra pass (``extra``, devtools/extra_passes.py) costs an e step one more
+    encoding and a t step one more reading, plus the teacher connector it splices with.
     """
     config = model.config
     hidden, inner = int(config.hidden_size), int(config.intermediate_size)
@@ -101,24 +105,32 @@ def analytic_flops(model: Any, rows: int, path: str) -> dict[str, int]:
     encode_layers = layers if tower is None else int(getattr(tower, "num_layers", layers))
     encode = encode_layers * (rows * per_row + 4 * width * rows * rows)
     read = layers * (rows * per_row + 2 * width * rows * (rows + 1))
-    extra = 0
+    stem = teacher = 0
     for name, module in model.named_modules():
         is_stem = name.endswith("patch_projection") or name.endswith("distill_projection")
         is_connector = "mm_projector" in name or "connector" in name
         if (is_stem or is_connector) and isinstance(module, torch.nn.Linear):
-            if "self_distill_teacher" in name and path != "two_pass":
-                continue
-            extra += 2 * rows * module.in_features * module.out_features
+            flops = 2 * rows * module.in_features * module.out_features
+            if "self_distill_teacher" in name:
+                teacher += flops
+            else:
+                stem += flops
+    connectors = stem + (teacher if path == "two_pass" else 0)
     if tower is None:
         backbone = encode + (read if path == "two_pass" else 0)
     else:
         backbone = encode + read
-    return {
+    result = {
         "encode": encode,
         "read": backbone - encode,
-        "stem_and_connectors": extra,
-        "total": backbone + extra,
+        "stem_and_connectors": connectors,
+        "total": backbone + connectors,
     }
+    if extra:
+        steps = {"e": encode, "t": read + teacher}
+        result["extra_passes"] = {"schedule": extra, "per_step": [steps[s] for s in extra]}
+        result["total"] += sum(result["extra_passes"]["per_step"])
+    return result
 
 
 def backbone_lengths(model: Any) -> tuple[list[int], Any]:
@@ -149,6 +161,7 @@ def measure(
     eval_dir: Path,
     decode_tokens: int,
     warmup: int,
+    extra: str = "",
 ) -> dict[str, Any]:
     model, processor, _ = load_model(str(checkpoint), bf16=True)
     model.eval()
@@ -158,6 +171,7 @@ def measure(
     # The COCO-1000 scorer's layout: the image, then the caption (reference_inputs).
     conversation_lib.default_conversation = conversation_lib.conv_templates[mode]
     set_self_distill_eval_path(model, path)
+    passes = ExtraPasses(model, extra).install() if extra else None
     params = parameter_groups(model, path)
     prefill_ms, decode_ms, score_ms, rows, flops, head_flops = [], [], [], [], [], []
     passes = first_image_rows = 0
@@ -248,7 +262,7 @@ def measure(
             if not first_rows
             else (total_flops - head) / first_rows,
         },
-        "minimal_flops_first_image": analytic_flops(model, first_rows, path),
+        "minimal_flops_first_image": analytic_flops(model, first_rows, path, extra),
         "median_ms": {
             "prefill": statistics.median(prefill_ms),
             "decode_step": statistics.median(decode_ms),
@@ -258,6 +272,9 @@ def measure(
         "images_timed": len(prefill_ms),
         "peak_memory_gib": torch.cuda.max_memory_allocated() / 2**30,
     }
+    if passes is not None:
+        result["extra_passes"] = passes.describe()
+        passes.remove()
     return result
 
 
@@ -265,7 +282,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--arm", action="append", required=True, help="NAME=CHECKPOINT[@PATH]")
+    parser.add_argument(
+        "--arm", action="append", required=True, help="NAME=CHECKPOINT[@PATH[+SCHEDULE]]"
+    )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--images", type=int, default=100)
     parser.add_argument("--warmup", type=int, default=5)
@@ -280,11 +299,13 @@ def main() -> None:
     for spec in args.arm:
         name, _, rest = spec.partition("=")
         checkpoint, _, path = rest.partition("@")
-        path = path or "single"
+        path, _, extra = (path or "single").partition("+")
         if path not in SELF_DISTILL_PATHS:
             raise ValueError(f"{spec}: path must be one of {SELF_DISTILL_PATHS}")
+        if extra and (path != "two_pass" or not SCHEDULE.fullmatch(extra)):
+            raise ValueError(f"{spec}: extra passes are e / t steps on the two_pass path")
         arms[name] = measure(
-            Path(checkpoint), path, samples, eval_dir, args.decode_tokens, args.warmup
+            Path(checkpoint), path, samples, eval_dir, args.decode_tokens, args.warmup, extra
         )
         torch.cuda.empty_cache()  # the arm's model is gone once measure() returns
         print(json.dumps({name: arms[name]}, indent=2), flush=True)

@@ -2,7 +2,8 @@
 
 --workers runs that many scorer processes on the GPU (eval_workers.ItemPool); each sample
 is still scored alone, so its numbers do not depend on it. --two-pass-split NAME scores one
-of C1's second-pass conditions of the two-pass path (devtools/two_pass_split.py).
+of C1's second-pass conditions of the two-pass path (devtools/two_pass_split.py), and
+--extra-passes SCHEDULE runs extra passes before its reading pass (devtools/extra_passes.py).
 """
 
 from __future__ import annotations
@@ -18,6 +19,8 @@ import torch
 from caption_gradient_geometry import reference_inputs
 from caption_visual_credit_map import score_condition, sha256
 from eval_workers import ItemPool, default_workers
+from extra_passes import add_arguments as add_extra_pass_arguments
+from extra_passes import install_from_args as install_extra_passes
 from paper_heldout_eval import aggregate, checkpoint_reader_scalars, scored_row
 from PIL import Image
 from two_pass_split import add_arguments as add_split_arguments
@@ -50,6 +53,7 @@ def setup_scorer(
     checkpoint: Path,
     self_distill_path: str,
     split: tuple[str, int, Path | None] | None = None,
+    extra: tuple[str, Path | None] | None = None,
 ) -> dict[str, Any]:
     model, processor, info = load_model(str(checkpoint), bf16=True)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
@@ -61,6 +65,9 @@ def setup_scorer(
     probe = None if split is None else install_split(model, *split)
     if probe is not None:
         info = {**info, "two_pass_split": probe.describe()}
+    passes = None if extra is None else install_extra_passes(model, *extra)
+    if passes is not None:
+        info = {**info, "extra_passes": passes.describe()}
     # Image-row router (routed X-dist): record its keep decisions on the correct images.
     router = getattr(model.model, "image_depth_router", None)
     return {"model": model, "processor": processor, "info": info, "router": router}
@@ -131,8 +138,8 @@ def router_summary(state: dict[str, Any], record: dict[str, list[int]]) -> dict[
     return router.summary()
 
 
-def split_header(info: dict[str, Any], maps: Path | None) -> dict[str, Any]:
-    header = dict(info["two_pass_split"])
+def probe_header(described: dict[str, Any], maps: Path | None) -> dict[str, Any]:
+    header = dict(described)
     if maps is not None:
         header["maps"] = str(maps.resolve())
         header["maps_sha256"] = sha256(maps)
@@ -157,6 +164,7 @@ def main() -> None:
         help="score a self-distilled model's single pass (inference) or two-pass path",
     )
     add_split_arguments(parser)
+    add_extra_pass_arguments(parser)
     parser.add_argument(
         "--workers",
         type=int,
@@ -185,9 +193,13 @@ def main() -> None:
     forward_validation = None
     router_record: dict[str, list[int]] | None = None
     setup: tuple[Any, ...] = (args.checkpoint, args.self_distill_path)
+    split = None
     if args.two_pass_split is not None:
         split = (args.two_pass_split, args.two_pass_split_boundary, args.two_pass_split_maps)
         setup = (*setup, split)
+    if args.extra_passes is not None:
+        setup = (args.checkpoint, args.self_distill_path, split)
+        setup = (*setup, (args.extra_passes, args.extra_passes_maps))
     with ItemPool(setup_scorer, setup, args.workers) as pool:
         ((_, (info, eos_token_id)),) = pool.map(scorer_info, [None])
         results = pool.map(score_sample, work, load_sample)
@@ -229,7 +241,18 @@ def main() -> None:
                 **(
                     {}
                     if args.two_pass_split is None
-                    else {"two_pass_split": split_header(info, args.two_pass_split_maps)}
+                    else {
+                        "two_pass_split": probe_header(
+                            info["two_pass_split"], args.two_pass_split_maps
+                        )
+                    }
+                ),
+                **(
+                    {}
+                    if args.extra_passes is None
+                    else {
+                        "extra_passes": probe_header(info["extra_passes"], args.extra_passes_maps)
+                    }
                 ),
                 "image_depth_router": router,
                 "aggregate": aggregate(rows, 10000, 20261002),
