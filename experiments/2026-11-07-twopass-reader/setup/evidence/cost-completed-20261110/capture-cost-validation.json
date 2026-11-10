@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-10T07:24:23.097494+00:00",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "status": "passed",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "images": 100,
+  "paths": [
+    "x-dist",
+    "s-own-two-pass",
+    "p-two-pass",
+    "p+r-two-pass",
+    "r-sep"
+  ],
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/cost-a03/inference-cost.json",
+  "sha256": "4cd06956ceeffc334176dee7483e9cd4e35fed4a59c77b4473494139f37b3f42",
+  "scientific_acceptance": false
+}

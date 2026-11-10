@@ -1,0 +1,33 @@
+{
+  "result-files.json": {
+    "bytes": 497,
+    "sha256": "a5f8c68d8d6103407a0bf3c1ce0304b582f135349cb555aafff5e8da907e79e4"
+  },
+  "capture-collection.json": {
+    "bytes": 1126,
+    "sha256": "212783803f31ff5e079e20bf4b1bbcd7cea833c496635094d59258b4ae0a71dd",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/inference-cost-a03/collection.json",
+    "stored_name": "capture-collection.json",
+    "stored_bytes": 1126,
+    "stored_sha256": "212783803f31ff5e079e20bf4b1bbcd7cea833c496635094d59258b4ae0a71dd",
+    "compression": null
+  },
+  "capture-completion.json": {
+    "bytes": 319,
+    "sha256": "6e52f2fa842fb1bf8f559096e410f3e64eb9e4150872c6aa9a5929c2d91387a0",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/inference-cost-a03/completion.json",
+    "stored_name": "capture-completion.json",
+    "stored_bytes": 319,
+    "stored_sha256": "6e52f2fa842fb1bf8f559096e410f3e64eb9e4150872c6aa9a5929c2d91387a0",
+    "compression": null
+  },
+  "capture-cost-validation.json": {
+    "bytes": 522,
+    "sha256": "03421ca0703f6e9b7a0aab44639c6649172f25e3b3463faeea8a1c1bb95f6c76",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/inference-cost-a03/cost-validation.json",
+    "stored_name": "capture-cost-validation.json",
+    "stored_bytes": 522,
+    "stored_sha256": "03421ca0703f6e9b7a0aab44639c6649172f25e3b3463faeea8a1c1bb95f6c76",
+    "compression": null
+  }
+}

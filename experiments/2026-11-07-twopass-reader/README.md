@@ -35,7 +35,7 @@ jobs:
   - {"id": "05bcc66fc407736c", "arm": "n-twopass-sep", "kind": "eval", "state": "COMPLETED"}
   - {"id": "dd94d88c0d18d85d", "arm": "inference-cost", "kind": "inference-cost", "state": "FAILED"}
   - {"id": "c9bcc92db62fcc4c", "arm": "compare", "kind": "compare", "state": "FAILED"}
-  - {"id": "70ad7d5e174e3283", "arm": "inference-cost", "kind": "inference-cost"}
+  - {"id": "70ad7d5e174e3283", "arm": "inference-cost", "kind": "inference-cost", "state": "COMPLETED"}
   - {"id": "bf4b10b3cee5d821", "arm": "compare", "kind": "compare"}
   - {"id": "4da4b64226566258", "arm": "n-twopass", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
@@ -46,9 +46,9 @@ result: # one line, filled at the results stage
 tldr:
   question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
   answer: "Both complete final held-out result sets are available. Existing three-pass CAPEval archives are preserved; saved pass-1 is the owner-approved primary protocol. Scientific conclusions await the prescribed paired readout and remaining diagnostics."
-  meaning: "The completed new-arm measurements now support the registered comparisons; the remaining learning curves, single-pass diagnostics, cost measurement and paired uncertainty are required for the scientific conclusion."
+  meaning: "The completed final measurements and five-path inference-cost report support the registered comparisons; the paired uncertainty, remaining learning curves and single-pass diagnostics are still pending."
   needs_decision:
-  progress: "Both formal arms completed 22,667 steps and passed their anchors and gradient checks. Latest receipt-backed closeout submissions: eval. Submission alone does not establish completed held-out metrics, model returns, W&B synchronization or comparisons; scientific conclusions require the complete prescribed result set."
+  progress: "Both formal arms, final held-out sets, checkpoint-1000 evaluations, all ten model-only Azure returns and the five-path inference-cost measurement are complete. The paired comparison and the first checkpoint-2500 evaluation are running. Remaining milestones, single-pass diagnostics and W&B synchronization are still required."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -670,3 +670,15 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 - 2026-11-10 (2026-11-10T07:14:27.284533+00:00): submitted once the following prescribed closeout jobs: `compare-a06 / bf4b10b3cee5d821`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/paired-compare-recovery-20261110/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
 
 - 2026-11-10 (2026-11-10T07:23:52.281527+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-milestone-2500-a02 / 4da4b64226566258`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/p-milestone2500-submitted-20261110/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-10 (2026-11-10T07:30:02.687800+00:00): The prescribed five-path inference-cost measurement passed. Native job `70ad7d5e174e3283` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/cost-completed-20261110/collection.json); [collected results](results/inference-cost.json). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
+
+The five-path cost job completed on one H100 with 100 measured images, five warmup images, 32 decode tokens and bf16/MATH. P+R/P median ratios are 1.192 prefill, 1.572 decode step and 1.206 scoring. These are the measured implementation timings; the scorer's raw X-dist parameter field counts the 952.6M stored weights, including the 176.2M unused tower text-attention weights already documented in SMA-64 (776.5M used). Original result bytes are preserved; no estimator or scientific code was changed.
+
+| Path | Median prefill ms | Median decode-step ms | Median score ms |
+| --- | ---: | ---: | ---: |
+| X-dist | 72.19 | 26.68 | 68.06 |
+| S-own two-pass | 74.40 | 28.54 | 68.83 |
+| P two-pass | 73.47 | 28.24 | 67.60 |
+| P+R two-pass | 87.57 | 44.40 | 81.55 |
+| R-SEP | 58.59 | 44.62 | 52.80 |
