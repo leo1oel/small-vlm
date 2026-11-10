@@ -1,0 +1,22 @@
+{
+  "audit_files": {
+    "validate_eval_v2.py": "4979a67e18256f27d2529006eeddb1ac4d24fbc11807769c5624c5527f3f59af",
+    "test_observation_schema.py": "eaaa3b95562212f937b5516c87da7293f56dacaed5467430ae9ebad16eecc47d",
+    "schema-validation.json": "94bbd3ace6216eb116235306bf218a6eea629b29f927ed2638466aeca782ed58",
+    "collection.json": "448b85d04518ff5aad772d9e6ba2b4fedb96512cb0bff0d3689923057001fd04",
+    "audit-summary.json": "f1688a8c15b2813dfd37006b03065b40a5115a298cfc720a461e6f0fa23103ac",
+    "n-dist-s42-posthoc-audit.json": "d210bbd238eeea6400348f2c591acc2e0a0ada9f7917f82abe3d66526edeacea",
+    "n-reader-sep-s42-posthoc-audit.json": "5216e7b59b0a0744c01e1fa57dcba27188c22be351cf2f8cad4e0e72dfaa3066",
+    "x-dist-s42-posthoc-audit.json": "22788367ebea37f5301b449c227250e1af82d734a7ac153369f2aa76c595c67e"
+  },
+  "original_completions": {
+    "n-dist-s42": "343af0ac9f6744e2c64a3701b539a019d85c2ebc2a76976ba9db544048496c77",
+    "x-dist-s42": "4d4246afb27fab4bbab31deb2edeeb02f0fc6484b05312f7ad2a9f3fe6cc627e",
+    "n-reader-sep-s42": "56897a55110bdbab01e42ac00661aceb7e770149c830f84917a8c1e2d02ef4c1"
+  },
+  "native_jobs": {
+    "n-dist-s42": "2aecfb6aedae763e",
+    "x-dist-s42": "6d68103ddbed4555",
+    "n-reader-sep-s42": "fcca6c0f224d301a"
+  }
+}

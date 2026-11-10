@@ -1,0 +1,23 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T07:07:12.596434+00:00",
+    "job_id": "009a9f2f9c26a93f",
+    "cli_exit_code": 0,
+    "config_sha256": "125cc534d81bd031ec7633a9f691e0771a998d2ae6fffbefece729ac383f95f6",
+    "manifest_sha256": "b751b9acac851ccb96a0ad7e98569c3078303b66c3b7364869103b2fef320ff4",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "train",
+    "arm": "n-reader-joint",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304407695"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-reader-joint-a05",
+  "completion": null
+}

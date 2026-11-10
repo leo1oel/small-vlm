@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T06:53:56.977464+00:00",
+  "tests": 37,
+  "failures": 0,
+  "errors": 0,
+  "modules": [
+    "test_dependencies",
+    "test_environment",
+    "test_preserve_eval",
+    "test_runtime_cap"
+  ],
+  "gpu_jobs": 0,
+  "scheduler_calls": 0,
+  "scientific_head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "files": {
+    "README.md": "9b4088030bb555d712138a322d2754628aa38af0eea5380e4a8fd1e49abea7c5",
+    "accepted-comparator-audits.json": "2dcfd362112066cdccb2665755a01aa2ab20dfde3639ad5bbfc7b20b1cee9b52",
+    "accepted65.py": "2e35375062e99e8ead414adf6a0b02b2b36bdf95953756e67f14af5cbf29e9da",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "contract_eval.py": "c0a25a2ccd13f2b6b0b7a93a42b0313a8bdbb6bbb51da5b455e262be1a96c476",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "offline_config_preflight.py": "28e0721ba514b6b46df91bbea7a86a135709866e1d52c34c7cb27ec6aaea7444",
+    "preserve_eval.py": "c26c77f74225f74af15092bc33beab88e765219f6db933bdb2ed8eb49d68be76",
+    "processor_contract.py": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+    "public_python_observer.py": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "scores-inputs.json": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "submit.py": "16182a663e226c117df35c15580c1f16428177f12e7d5bc08f1754f0c06718bd",
+    "test_dependencies.py": "8749860ab3d016e7a8b10ee6cec8504314d69c0111a371d953424506766446a1",
+    "test_environment.py": "851122b7fe63058611c9a383c54255b6ab6c6b485d34be8d43494ef3e308ec05",
+    "test_preserve_eval.py": "a91c1a1b4bdc84b8d980145c89c2a5bbf7d50c1239f608ea2d85c1775d071429",
+    "test_runtime_cap.py": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "worker.py": "12c34e29f716af2cc0665c49d6813c1b61a7b641eb821183e1db3ef9d65f76e0"
+  }
+}
