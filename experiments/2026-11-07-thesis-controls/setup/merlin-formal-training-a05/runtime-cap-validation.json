@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "tests": 5,
+  "source_sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+  "test_sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+  "worker_limit": 8,
+  "actual_read_concurrency_fixture": true,
+  "scheduler_calls": 0
+}
