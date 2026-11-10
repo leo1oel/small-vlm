@@ -1,0 +1,11 @@
+{
+  "hf-results-delivery.json": {
+    "bytes": 2036,
+    "sha256": "0f375f7e0ac0fe57d0814c1ea05f74b97347e19416c06690ad113aa6f8c0095e",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/public-results-increment-a05-delivery.json",
+    "stored_name": "hf-results-delivery.json",
+    "stored_bytes": 2036,
+    "stored_sha256": "0f375f7e0ac0fe57d0814c1ea05f74b97347e19416c06690ad113aa6f8c0095e",
+    "compression": null
+  }
+}
