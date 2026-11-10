@@ -2,7 +2,7 @@
 id: 2026-11-07-thesis-controls
 title: 'Controls for the two-pass and separate-softmax thesis at 0.6B: R-SEP proper in the second pass, R-SEP with the joint softmax mass, and N-none run twice'
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-thesis-arms)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -29,14 +29,15 @@ jobs:
   - {"id": "c0703ecf1734baa1", "arm": "n-reader-joint", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "47ba81e519d463b1", "arm": "n-none-twopass", "kind": "smoke", "state": "COMPLETED"}
   - {"id": "3a1b12f306e25daa", "arm": "n-twopass-rsep", "kind": "smoke-eval", "state": "COMPLETED"}
-  - {"id": "5ae0e7b2eca94d47", "arm": "n-reader-joint", "kind": "smoke-eval"}
-  - {"id": "30115a0dc4f7992d", "arm": "n-twopass-rsep", "kind": "smoke-judge"}
-  - {"id": "2200bce09be3f531", "arm": "n-none-twopass", "kind": "smoke-eval"}
-  - {"id": "8335a77bc11fbe80", "arm": "n-reader-joint", "kind": "smoke-judge"}
-  - {"id": "969145a88863270e", "arm": "n-none-twopass", "kind": "smoke-judge"}
+  - {"id": "5ae0e7b2eca94d47", "arm": "n-reader-joint", "kind": "smoke-eval", "state": "COMPLETED"}
+  - {"id": "30115a0dc4f7992d", "arm": "n-twopass-rsep", "kind": "smoke-judge", "state": "COMPLETED"}
+  - {"id": "2200bce09be3f531", "arm": "n-none-twopass", "kind": "smoke-eval", "state": "COMPLETED"}
+  - {"id": "8335a77bc11fbe80", "arm": "n-reader-joint", "kind": "smoke-judge", "state": "COMPLETED"}
+  - {"id": "969145a88863270e", "arm": "n-none-twopass", "kind": "smoke-judge", "state": "COMPLETED"}
   - {"id": "74962fe4d3b7caed", "arm": "n-twopass-rsep", "kind": "train"}
   - {"id": "009a9f2f9c26a93f", "arm": "n-reader-joint", "kind": "train"}
   - {"id": "0fc42bc741299b61", "arm": "n-none-twopass", "kind": "train"}
+  - {"id": "d7ba3e4c108e5523", "arm": "n-reader-s42", "kind": "comparator-eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -47,7 +48,7 @@ tldr:
   answer: "Both anchors and all three complete smokes passed. All three formal jobs have been submitted; no new control has completed formal training and scientific results remain pending."
   meaning: "The approved launch gates are satisfied. The scientific hypotheses still require the completed formal runs and paired comparisons."
   needs_decision:
-  progress: "Both anchor smokes and all three complete arm smokes passed. All three approved four-H100 formal runs have now been submitted once, using seed 42 and 22667 steps with the original guards. The preceding formal jobs entered training before the final preparation allocation. Formal completion, held-out results, paired comparisons and scientific acceptance remain pending."
+  progress: "All three prescribed full smoke gates passed and all three 22,667-step formal jobs are submitted. The prescribed comparator and period-free ImageNet evaluations are progressing; their scientific outputs are not yet accepted."
   eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -634,3 +635,7 @@ Filled at the results stage.
 - 2026-11-10 (2026-11-10T07:08:37.654514+00:00): the next eligible formal arm was submitted once after the preceding SMA-66 job entered training and released its preparation lane. Actual new jobs: `train-n-reader-joint-a05 / 009a9f2f9c26a93f`. [Native submissions and preparation-budget receipts](setup/evidence/second-formal-and-closeout-adapters-20261110/collection.json). All use the previously accepted full smoke gate, four H100 GPUs, seed 42, 22667 steps, default throughput and unchanged step-1/non-finite/post-warmup guards. The two-pool/sixteen-reader limit is unchanged. Future cost a16, period-free ImageNet a17 and paired comparison a18 packages are deployed but unsubmitted. These observation-only adapters bind all offline Hugging Face cache variables to the verified local cache, retain accepted post-hoc comparator receipts, and read the native per-image CAPEval arrays with saved pass-1 as primary. Their 23/37/44 CPU checks passed. Earlier unsubmitted a11/a12/a14 packages remain preserved and superseded. Scientific code, checkpoints, settings, output definitions and tolerances are unchanged. The remaining smoke outputs and full release gate were delivered to the dedicated private small-vlm results repository at revision 76c6c8cbdeaf3cb9c3f48eeeed304ebd9665889f: 34 archive members, two objects, 54486 bytes, fixed-revision byte/SHA readback passed and all 28 prior file identities preserved.
 
 - 2026-11-10 (2026-11-10T07:24:55.794123+00:00): the final approved formal arm was submitted once after R-JOINT entered training and released its preparation lane: `train-n-none-twopass-a05 / 0fc42bc741299b61`. All three formal jobs are now submitted. [Native submissions and preparation-budget receipts](setup/evidence/all-formals-submitted-20261110/collection.json). The full accepted smoke gate, four H100 GPUs per arm, seed 42, 22667 steps, default throughput and original step-1/non-finite/post-warmup guards are unchanged. At most two preparation pools and sixteen source readers remain allowed. Submission is not training completion or scientific acceptance.
+
+- 2026-11-10 (2026-11-10T07:44:26.460064+00:00): submitted once the following prescribed existing-checkpoint evaluation jobs: `comparator-n-reader-s42-a07 / d7ba3e4c108e5523`. Exact native receipts, resource requests, dependency SHA identities and frozen source pins are in [this batch](setup/evidence/first-comparator-20261110/collection.json). Comparator score jobs use the existing final checkpoints and preserve the accepted captions and judge archives. The separate ImageNet job, when listed, changes only the prescribed period-free ImageNet result for the five SMA65 paths; all other accepted metrics remain unchanged. No training or judge pass is rerun by these jobs. At most two bulk preparation pools and sixteen source readers are reserved; queued preparations count. Scientific code, settings, arms and seed remain unchanged. Submission is not a completed evaluation.
+
+- 2026-11-10: the off-Slurm spec state is now `running`, with all three actual formal submissions recorded. The remaining completed smoke-evaluation/judge rows are marked `COMPLETED` from their preserved public zero-exit terminal receipts. This changes records only; the approved scientific commit, labels and live workers are untouched.
