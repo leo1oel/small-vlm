@@ -7,7 +7,7 @@ owner: firstmate (svlm-sma65-tillicum-score)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: On Tillicum, with the committed scorers at main, how do SMA-65's two final checkpoints (P and P+R, on their two-pass path) compare with N-dist, X-dist, R-SEP and S-own two-pass on every benchmark but CAPEval, and does Tillicum reproduce the seed runner's scores?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/110
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-sma65-tillicum-score
