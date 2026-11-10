@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T05:48:32.560204+00:00",
+  "cpu_tests": 16,
+  "real_accepted_input_pairing": {
+    "coco": 1000,
+    "recap": 256,
+    "pope": 9000,
+    "sugarcrepe": 7511,
+    "imagenet100_zeroshot": 1000,
+    "judge": 300
+  },
+  "selected_input_files": 98,
+  "single_pass_summaries": 6,
+  "extra_pass_rejected": true,
+  "scientific_changes": false,
+  "judge_calls": 0,
+  "scheduler_calls": 0,
+  "files": {
+    "copy_inputs.py": "e4e954151e8e955a437a8a9061a32cf2db74b4f729ba02427d8e3e4dd8060b2b",
+    "worker.py": "2eb220ea2b62d1f0186d6d19934edef564a1db0982a9e265623f33cdf991bd87",
+    "submit.py": "39553fb4c687677917149a0307f764b8b8dff026f7d5ffd9f452715b2dbfb131",
+    "accepted-comparator-audits.json": "2dcfd362112066cdccb2665755a01aa2ab20dfde3639ad5bbfc7b20b1cee9b52",
+    "accepted-s-own-tier-a.json": "efd5a7ea7bc73f10b619e4f10f152dd7ea8b865609071c0407c2be3c81e76ea3",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "test_posthoc.py": "e19b80ba7f97b3373fec4a09368632056da0e12a604fe677eead92fbf2626ac9",
+    "validate_compare.py": "558b9609fbf200d0c3f7b3e1445d29d9e1be2a7b678a6479bcc73863486e1183",
+    "README.md": "17f6518b521f71105bf4f11e11e4de8b369594d8783306ee4b40ca5965336a11",
+    "owner-single-judge.json": "7caa6c71a30318327c519720afd4427214b63b72fbf0a0b6bc4e9fc961c4d1f5",
+    "test_staging_lock.py": "6c2b8ebd3acf9f0f84773ace297974f9437767be708bd037f9f361213ea2262a",
+    "test_compare.py": "8db06ee33790ae6c6e112f774f91b7d0c89edcfe7e5f3a8385300f9a93ead8eb",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "single_judge_summary.py": "4d104ee23c413fa1de2e8a2f1b35d0364af3468c785397791fb8eef591ef7083",
+    "contract.py": "bc1c0f377369b5358e512a3c2707fe2182610d504cc0e69fb02a92a95ee1aa4d"
+  }
+}
