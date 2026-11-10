@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T06:35:00.144110+00:00",
+  "cpu_tests": 21,
+  "real_accepted_input_validation_reused_sha256": "374b90eb65e188762096a5c547643efdfc19e5a5890250d0a17dd229af9547f6",
+  "original_worker_unchanged_sha256": "2eb220ea2b62d1f0186d6d19934edef564a1db0982a9e265623f33cdf991bd87",
+  "scientific_changes": false,
+  "scheduler_calls": 0,
+  "platform_failure_cause": "unknown; new public bootstrap covers pre-worker exceptions only",
+  "no_further_retry_if_same_preworker_failure": true,
+  "files": {
+    "bootstrap.py": "c5b19a0755e7fee0955f68a4334667387e682c4ef59c39f49d28bb906060cfc2",
+    "copy_inputs.py": "e4e954151e8e955a437a8a9061a32cf2db74b4f729ba02427d8e3e4dd8060b2b",
+    "worker.py": "2eb220ea2b62d1f0186d6d19934edef564a1db0982a9e265623f33cdf991bd87",
+    "submit.py": "662ab97657000e0ac0fbb5d8ef4f71e87827bd53cc9d9d8ed223b6233981bb78",
+    "prior-native-terminal.json": "c8b7046ed621acde69d20f2a18aca925a5199ac5274b6b78da3a5c28a5ede11e",
+    "accepted-comparator-audits.json": "2dcfd362112066cdccb2665755a01aa2ab20dfde3639ad5bbfc7b20b1cee9b52",
+    "accepted-s-own-tier-a.json": "efd5a7ea7bc73f10b619e4f10f152dd7ea8b865609071c0407c2be3c81e76ea3",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "test_posthoc.py": "e19b80ba7f97b3373fec4a09368632056da0e12a604fe677eead92fbf2626ac9",
+    "validate_compare.py": "558b9609fbf200d0c3f7b3e1445d29d9e1be2a7b678a6479bcc73863486e1183",
+    "README.md": "b079bcf5b404eed12c7be674cb26f453418d1d13653ad179572e47db9fe65a3a",
+    "owner-single-judge.json": "7caa6c71a30318327c519720afd4427214b63b72fbf0a0b6bc4e9fc961c4d1f5",
+    "test_bootstrap.py": "1cbb7be1dabd3dbd0bbfe648b788580aced78cc268babe570657f5812d996df6",
+    "test_staging_lock.py": "6c2b8ebd3acf9f0f84773ace297974f9437767be708bd037f9f361213ea2262a",
+    "test_compare.py": "8db06ee33790ae6c6e112f774f91b7d0c89edcfe7e5f3a8385300f9a93ead8eb",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "single_judge_summary.py": "4d104ee23c413fa1de2e8a2f1b35d0364af3468c785397791fb8eef591ef7083",
+    "contract.py": "ab6416839b5cd89ecdb7432eb95685b1a5b30befa7abb84ff68c4174b0d8f081"
+  }
+}

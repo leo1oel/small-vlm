@@ -1,0 +1,33 @@
+{
+  "compare-package-a06-identity.json": {
+    "bytes": 8827,
+    "sha256": "340303135d6b6ca3a9f19c9290c74d65e72ed1e4242e36af073e8e5ab0b08547"
+  },
+  "compare-a06-submission.json": {
+    "bytes": 741,
+    "sha256": "000068c3274af43a039f803b9a87fe6dc8ed5dace19aed396056105a7d186a41",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/compare-a06/compare-a06/submission.json",
+    "stored_name": "compare-a06-submission.json",
+    "stored_bytes": 741,
+    "stored_sha256": "000068c3274af43a039f803b9a87fe6dc8ed5dace19aed396056105a7d186a41",
+    "compression": null
+  },
+  "compare-a06-nas-budget-release.json": {
+    "bytes": 21079,
+    "sha256": "f8b6f72479fdd0648acd2f599723d9c861848bbe7b83bc8d7236e9986bf18ba5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/compare-a06/compare-a06/nas-budget-release.json",
+    "stored_name": "compare-a06-nas-budget-release.json",
+    "stored_bytes": 21079,
+    "stored_sha256": "f8b6f72479fdd0648acd2f599723d9c861848bbe7b83bc8d7236e9986bf18ba5",
+    "compression": null
+  },
+  "compare-a06-deployment.json": {
+    "bytes": 3198,
+    "sha256": "14c86655f0d03b2c194d9ee10e66c1aac408162ea821affd87ab1d09bf7f99a8",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-compare-a06.json",
+    "stored_name": "compare-a06-deployment.json",
+    "stored_bytes": 3198,
+    "stored_sha256": "14c86655f0d03b2c194d9ee10e66c1aac408162ea821affd87ab1d09bf7f99a8",
+    "compression": null
+  }
+}

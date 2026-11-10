@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T07:13:26.161143+00:00",
+    "job_id": "bf4b10b3cee5d821",
+    "cli_exit_code": 0,
+    "config_sha256": "8f086dc3e0e927aa333625d181d54d932d99cd96eb515097ae37d6fce3f5013f",
+    "manifest_sha256": "0b23dbca92f58908d51c9ed3b77780e5c6df349e480a2189d8bac4b43ed71866",
+    "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "arm": "compare",
+    "kind": "compare",
+    "gpus": 0,
+    "cpus": 8
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304407880"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a13-compare-startup-recovery/jobs/compare-a06",
+  "completion": null
+}

@@ -1,0 +1,105 @@
+{
+  "at": "2026-11-10T06:35:36.682125+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a13-compare-startup-recovery",
+  "jobs_submitted": 0,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 817,
+      "sha256": "b079bcf5b404eed12c7be674cb26f453418d1d13653ad179572e47db9fe65a3a"
+    },
+    {
+      "name": "accepted-comparator-audits.json",
+      "bytes": 1266,
+      "sha256": "2dcfd362112066cdccb2665755a01aa2ab20dfde3639ad5bbfc7b20b1cee9b52"
+    },
+    {
+      "name": "accepted-s-own-tier-a.json",
+      "bytes": 10695,
+      "sha256": "efd5a7ea7bc73f10b619e4f10f152dd7ea8b865609071c0407c2be3c81e76ea3"
+    },
+    {
+      "name": "bootstrap.py",
+      "bytes": 2077,
+      "sha256": "c5b19a0755e7fee0955f68a4334667387e682c4ef59c39f49d28bb906060cfc2"
+    },
+    {
+      "name": "contract.py",
+      "bytes": 6224,
+      "sha256": "ab6416839b5cd89ecdb7432eb95685b1a5b30befa7abb84ff68c4174b0d8f081"
+    },
+    {
+      "name": "copy_inputs.py",
+      "bytes": 1478,
+      "sha256": "e4e954151e8e955a437a8a9061a32cf2db74b4f729ba02427d8e3e4dd8060b2b"
+    },
+    {
+      "name": "owner-single-judge.json",
+      "bytes": 1874,
+      "sha256": "7caa6c71a30318327c519720afd4427214b63b72fbf0a0b6bc4e9fc961c4d1f5"
+    },
+    {
+      "name": "prior-native-terminal.json",
+      "bytes": 685,
+      "sha256": "c8b7046ed621acde69d20f2a18aca925a5199ac5274b6b78da3a5c28a5ede11e"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "name": "single_judge_summary.py",
+      "bytes": 2623,
+      "sha256": "4d104ee23c413fa1de2e8a2f1b35d0364af3468c785397791fb8eef591ef7083"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2151,
+      "sha256": "662ab97657000e0ac0fbb5d8ef4f71e87827bd53cc9d9d8ed223b6233981bb78"
+    },
+    {
+      "name": "test_bootstrap.py",
+      "bytes": 1793,
+      "sha256": "1cbb7be1dabd3dbd0bbfe648b788580aced78cc268babe570657f5812d996df6"
+    },
+    {
+      "name": "test_compare.py",
+      "bytes": 2578,
+      "sha256": "8db06ee33790ae6c6e112f774f91b7d0c89edcfe7e5f3a8385300f9a93ead8eb"
+    },
+    {
+      "name": "test_posthoc.py",
+      "bytes": 5421,
+      "sha256": "e19b80ba7f97b3373fec4a09368632056da0e12a604fe677eead92fbf2626ac9"
+    },
+    {
+      "name": "test_staging_lock.py",
+      "bytes": 934,
+      "sha256": "6c2b8ebd3acf9f0f84773ace297974f9437767be708bd037f9f361213ea2262a"
+    },
+    {
+      "name": "validate_compare.py",
+      "bytes": 2857,
+      "sha256": "558b9609fbf200d0c3f7b3e1445d29d9e1be2a7b678a6479bcc73863486e1183"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 2210,
+      "sha256": "28b619bb8f7cad7743d013992b96327aa7530ef3157ffee6d6a78dd440085b01"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 5719,
+      "sha256": "2eb220ea2b62d1f0186d6d19934edef564a1db0982a9e265623f33cdf991bd87"
+    }
+  ]
+}
