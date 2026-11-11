@@ -7,7 +7,7 @@ owner: firstmate (svlm-p-mechanism)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Do the eval-only mechanism results measured on S-own (C1's split, the pass-1 depth dose-response, the image-message DLA) hold on P, the two-pass model the paper reports, and at which layer does each model's image rows become word level relative to where text reads them?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/111
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-p-mechanism
