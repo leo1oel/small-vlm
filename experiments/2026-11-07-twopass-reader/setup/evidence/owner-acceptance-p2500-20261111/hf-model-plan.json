@@ -1,0 +1,1644 @@
+{
+  "at": "2026-11-11T05:07:53.496578+00:00",
+  "status": "prepared-not-submitted",
+  "experiment": "SMA-65",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "target": {
+    "repo": "funnyhappy2/small-vlm-checkpoints",
+    "repo_type": "model",
+    "private": true
+  },
+  "files": [
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370321821,
+        4168,
+        1794157004789492000,
+        1794157004789492000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370321949,
+        38,
+        1794157015403101000,
+        1794157015424511576,
+        33152
+      ],
+      "bytes": 38,
+      "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/config.json",
+      "source_stat": [
+        10485933,
+        5348026370321721,
+        17537,
+        1794156996271903000,
+        1794156996271903000,
+        33152
+      ],
+      "bytes": 17537,
+      "sha256": "11c631e25e447f8c6b8c0552931252a2830881341aa8c7fdb34c9f93db04ba67",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370321723,
+        214,
+        1794156996314848000,
+        1794156996314848000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/generation_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370321751,
+        3100715080,
+        1794157004368259000,
+        1794157004368259000,
+        33152
+      ],
+      "bytes": 3100715080,
+      "sha256": "ac7c5c8825da1218172629f810e648c7d2b2507ea00fc751fb535294b062cc09",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/model.safetensors"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370321829,
+        341,
+        1794157005383523000,
+        1794157005383523000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370321828,
+        437,
+        1794157005347333000,
+        1794157005347333000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/processor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370321825,
+        11422650,
+        1794157005021409000,
+        1794157005021409000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370321822,
+        754,
+        1794157004817407000,
+        1794157004817407000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-1000/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370321945,
+        644128,
+        1794157015198580000,
+        1794157015198580000,
+        33152
+      ],
+      "bytes": 644128,
+      "sha256": "8ba19614ed1adcdb7ccd46f995dc7d9a2ee3b3ed49b9264bbedeeb4630cbd251",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-1000/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370338700,
+        4168,
+        1794158195144478000,
+        1794158195144478000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370339108,
+        38,
+        1794158205016410000,
+        1794158205038226469,
+        33152
+      ],
+      "bytes": 38,
+      "sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/config.json",
+      "source_stat": [
+        10485933,
+        5348026370338447,
+        17537,
+        1794158185265803000,
+        1794158185265803000,
+        33152
+      ],
+      "bytes": 17537,
+      "sha256": "11c631e25e447f8c6b8c0552931252a2830881341aa8c7fdb34c9f93db04ba67",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370338493,
+        214,
+        1794158186818770000,
+        1794158186818770000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/generation_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370338530,
+        3100715080,
+        1794158194871805000,
+        1794158194871805000,
+        33152
+      ],
+      "bytes": 3100715080,
+      "sha256": "0e90c433eedf0c4530949840d1f6c76c75143a6802ab3c46d4611f45af82fca4",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/model.safetensors"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370338711,
+        341,
+        1794158195493556000,
+        1794158195493556000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370338708,
+        437,
+        1794158195392936000,
+        1794158195392936000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/processor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370338704,
+        11422650,
+        1794158195321942000,
+        1794158195321942000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370338701,
+        754,
+        1794158195171294000,
+        1794158195171294000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-2500/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370339104,
+        1615666,
+        1794158204882998000,
+        1794158204882998000,
+        33152
+      ],
+      "bytes": 1615666,
+      "sha256": "47f9df8fe992d313ca3db63c115f8698669c8f04d4009944f68d25c93e0f445e",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-2500/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370368694,
+        4168,
+        1794160207893002000,
+        1794160207893002000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370368893,
+        38,
+        1794160219608069000,
+        1794160219630850193,
+        33152
+      ],
+      "bytes": 38,
+      "sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/config.json",
+      "source_stat": [
+        10485933,
+        5348026370368498,
+        17537,
+        1794160200158004000,
+        1794160200158004000,
+        33152
+      ],
+      "bytes": 17537,
+      "sha256": "11c631e25e447f8c6b8c0552931252a2830881341aa8c7fdb34c9f93db04ba67",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370368501,
+        214,
+        1794160200204260000,
+        1794160200204260000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/generation_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370368529,
+        3100715080,
+        1794160207581398000,
+        1794160207581398000,
+        33152
+      ],
+      "bytes": 3100715080,
+      "sha256": "8a089189b985200fbfe4e48572892be46b906c28875248a75d058afeb8f18f37",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/model.safetensors"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370368706,
+        341,
+        1794160208222562000,
+        1794160208222562000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370368705,
+        437,
+        1794160208187917000,
+        1794160208187917000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/processor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370368702,
+        11422650,
+        1794160208123027000,
+        1794160208123027000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370368695,
+        754,
+        1794160207976276000,
+        1794160207976276000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-5000/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370368889,
+        3238178,
+        1794160219466591000,
+        1794160219466591000,
+        33152
+      ],
+      "bytes": 3238178,
+      "sha256": "517a6f858982b8d773e47f05c329c7bc372a0e315bcb455c056c0982e87c8631",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-5000/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370453591,
+        4168,
+        1794164139385487000,
+        1794164139385487000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370453934,
+        39,
+        1794164150929840000,
+        1794164150950655280,
+        33152
+      ],
+      "bytes": 39,
+      "sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/config.json",
+      "source_stat": [
+        10485933,
+        5348026370453398,
+        17537,
+        1794164130790400000,
+        1794164130790400000,
+        33152
+      ],
+      "bytes": 17537,
+      "sha256": "11c631e25e447f8c6b8c0552931252a2830881341aa8c7fdb34c9f93db04ba67",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370453406,
+        214,
+        1794164130851573000,
+        1794164130851573000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/generation_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370453489,
+        3100715080,
+        1794164139026620000,
+        1794164139026620000,
+        33152
+      ],
+      "bytes": 3100715080,
+      "sha256": "fef6c1dbe2c907a0ec079c8b322e2848e301b31ce9bf5559defe2e38d0849668",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/model.safetensors"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370453603,
+        341,
+        1794164139789851000,
+        1794164139789851000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370453600,
+        437,
+        1794164139756397000,
+        1794164139756397000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/processor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370453595,
+        11422650,
+        1794164139647379000,
+        1794164139647379000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370453592,
+        754,
+        1794164139415639000,
+        1794164139415639000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-10000/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370453929,
+        6485260,
+        1794164150785740000,
+        1794164150785740000,
+        33152
+      ],
+      "bytes": 6485260,
+      "sha256": "5deae5aa2b53e5abb223fe8093c8354f5744c512d44eb40b9d5761828c4f468d",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-10000/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370679836,
+        4168,
+        1794174107387231000,
+        1794174107387231000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370680070,
+        39,
+        1794174119105579000,
+        1794174119153569425,
+        33152
+      ],
+      "bytes": 39,
+      "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/config.json",
+      "source_stat": [
+        10485933,
+        5348026370679648,
+        17537,
+        1794174099100459000,
+        1794174099100459000,
+        33152
+      ],
+      "bytes": 17537,
+      "sha256": "11c631e25e447f8c6b8c0552931252a2830881341aa8c7fdb34c9f93db04ba67",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370679652,
+        214,
+        1794174099161269000,
+        1794174099161269000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/generation_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370679705,
+        3100715080,
+        1794174106934021000,
+        1794174106934021000,
+        33152
+      ],
+      "bytes": 3100715080,
+      "sha256": "dcf0e890384e4f278dfff72c8e6d288477de4736bc2f7aca49710eb272b9ac76",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/model.safetensors"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370679844,
+        341,
+        1794174107727892000,
+        1794174107727892000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370679843,
+        437,
+        1794174107691613000,
+        1794174107691613000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/processor_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370679841,
+        11422650,
+        1794174107577711000,
+        1794174107577711000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370679838,
+        754,
+        1794174107416154000,
+        1794174107416154000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/checkpoint-22667/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370680064,
+        14737222,
+        1794174118895815000,
+        1794174118895815000,
+        33152
+      ],
+      "bytes": 14737222,
+      "sha256": "e4a6abcbad84738045188fa05d11d7faa7c621222456a7144d84b0cbef94109a",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-s42/checkpoint-22667/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370723951,
+        4168,
+        1794176273195148000,
+        1794176273195148000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370724203,
+        38,
+        1794176285991738000,
+        1794176286655167767,
+        33152
+      ],
+      "bytes": 38,
+      "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/config.json",
+      "source_stat": [
+        10485933,
+        5348026370723586,
+        17536,
+        1794176254206699000,
+        1794176254206699000,
+        33152
+      ],
+      "bytes": 17536,
+      "sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370723589,
+        214,
+        1794176254284306000,
+        1794176254284306000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/generation_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370723639,
+        3335599536,
+        1794176271874074000,
+        1794176271874074000,
+        33152
+      ],
+      "bytes": 3335599536,
+      "sha256": "1e51cfe8ee81d6c8745e0a09baf764c2f8e5f20047455da1142b84a62a8bcbfa",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/model.safetensors"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370723962,
+        341,
+        1794176273844595000,
+        1794176273844595000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370723960,
+        437,
+        1794176273767986000,
+        1794176273767986000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/processor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370723954,
+        11422650,
+        1794176273386396000,
+        1794176273386396000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370723953,
+        754,
+        1794176273246904000,
+        1794176273246904000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-1000/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370724199,
+        644161,
+        1794176285820956000,
+        1794176285820956000,
+        33152
+      ],
+      "bytes": 644161,
+      "sha256": "cb8f1ae1a3d9d6f32f5e3c3c68408047e801bc779ac6c56429ca90fb9cc20084",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-1000/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370756113,
+        4168,
+        1794177762929394000,
+        1794177762929394000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370756316,
+        38,
+        1794177772789008000,
+        1794177772808185500,
+        33152
+      ],
+      "bytes": 38,
+      "sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/config.json",
+      "source_stat": [
+        10485933,
+        5348026370755918,
+        17536,
+        1794177753781594000,
+        1794177753781594000,
+        33152
+      ],
+      "bytes": 17536,
+      "sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370755921,
+        214,
+        1794177753826566000,
+        1794177753826566000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/generation_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370755962,
+        3335599536,
+        1794177762374558000,
+        1794177762374558000,
+        33152
+      ],
+      "bytes": 3335599536,
+      "sha256": "9670520acf27515ea90ce4977ab62bf293a3ebdc4070f7622c08061373a6bdda",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/model.safetensors"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370756123,
+        341,
+        1794177763310347000,
+        1794177763310347000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370756120,
+        437,
+        1794177763178548000,
+        1794177763178548000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/processor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370756119,
+        11422650,
+        1794177763103268000,
+        1794177763103268000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370756116,
+        754,
+        1794177762954853000,
+        1794177762954853000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-2500/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370756308,
+        1615813,
+        1794177772616984000,
+        1794177772616984000,
+        33152
+      ],
+      "bytes": 1615813,
+      "sha256": "c518edc510d365f965eb0683b8bef4cc3d1faeea75939ab5adffee1637f2fa9a",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-2500/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370805826,
+        4168,
+        1794180233178416000,
+        1794180233178416000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370806363,
+        38,
+        1794180260887007000,
+        1794180260904112151,
+        33152
+      ],
+      "bytes": 38,
+      "sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/config.json",
+      "source_stat": [
+        10485933,
+        5348026370805491,
+        17536,
+        1794180217138756000,
+        1794180217138756000,
+        33152
+      ],
+      "bytes": 17536,
+      "sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370805497,
+        214,
+        1794180217264609000,
+        1794180217264609000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/generation_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370805548,
+        3335599536,
+        1794180231655613000,
+        1794180231655613000,
+        33152
+      ],
+      "bytes": 3335599536,
+      "sha256": "ce87cb87ebfea6720284c9368a9991b1c3cb24fb2e7705175b60abd9f5535ffa",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/model.safetensors"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370805850,
+        341,
+        1794180234326600000,
+        1794180234326600000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370805849,
+        437,
+        1794180234291153000,
+        1794180234291153000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/processor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370805841,
+        11422650,
+        1794180234019835000,
+        1794180234019835000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370805837,
+        754,
+        1794180233695930000,
+        1794180233695930000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-5000/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370806349,
+        3238341,
+        1794180259878528000,
+        1794180259878528000,
+        33152
+      ],
+      "bytes": 3238341,
+      "sha256": "e1e71fb31ae09dd50a8d6641b6de0cbe236581e13119e538c25e89a9f37b680f",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-5000/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026370906354,
+        4168,
+        1794185160157846000,
+        1794185160157846000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026370906560,
+        39,
+        1794185170494920000,
+        1794185170513274108,
+        33152
+      ],
+      "bytes": 39,
+      "sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/config.json",
+      "source_stat": [
+        10485933,
+        5348026370906188,
+        17536,
+        1794185151709118000,
+        1794185151709118000,
+        33152
+      ],
+      "bytes": 17536,
+      "sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026370906191,
+        214,
+        1794185151763103000,
+        1794185151763103000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/generation_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026370906233,
+        3335599536,
+        1794185159871594000,
+        1794185159871594000,
+        33152
+      ],
+      "bytes": 3335599536,
+      "sha256": "a955d407b32567b38657fe29f43bdfa7b4d2a83ba35d0b0732fa6669fadbe919",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/model.safetensors"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370906362,
+        341,
+        1794185160457443000,
+        1794185160457443000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026370906360,
+        437,
+        1794185160423692000,
+        1794185160423692000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/processor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026370906356,
+        11422650,
+        1794185160338999000,
+        1794185160338999000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026370906355,
+        754,
+        1794185160183395000,
+        1794185160183395000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-10000/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026370906555,
+        6485391,
+        1794185170301371000,
+        1794185170301371000,
+        33152
+      ],
+      "bytes": 6485391,
+      "sha256": "45a6af10c8c7ad1ed6db3229c7b04d586b2ffe7a1db88e144f8434990448a7a6",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-10000/trainer_state.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/chat_template.jinja",
+      "source_stat": [
+        10485933,
+        5348026371210117,
+        4168,
+        1794197733476493000,
+        1794197733476493000,
+        33152
+      ],
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/chat_template.jinja"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/checkpoint_complete.json",
+      "source_stat": [
+        10485933,
+        5348026371211889,
+        39,
+        1794197760389784000,
+        1794197761012618976,
+        33152
+      ],
+      "bytes": 39,
+      "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/checkpoint_complete.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/config.json",
+      "source_stat": [
+        10485933,
+        5348026371208718,
+        17536,
+        1794197719119093000,
+        1794197719119093000,
+        33152
+      ],
+      "bytes": 17536,
+      "sha256": "12d81ea80040d274854452a70c7d917acde0cb6111de51a75a63a1b69aa64082",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/generation_config.json",
+      "source_stat": [
+        10485933,
+        5348026371208723,
+        214,
+        1794197719163887000,
+        1794197719163887000,
+        33152
+      ],
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/generation_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/model.safetensors",
+      "source_stat": [
+        10485933,
+        5348026371208977,
+        3335599536,
+        1794197732946263000,
+        1794197732946263000,
+        33152
+      ],
+      "bytes": 3335599536,
+      "sha256": "bd54789a871e12c4b2ccd3a29fdd1caa7e545784d97bdff92418e85d87f9b185",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/model.safetensors"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/preprocessor_config.json",
+      "source_stat": [
+        10485933,
+        5348026371210205,
+        341,
+        1794197734608548000,
+        1794197734608548000,
+        33152
+      ],
+      "bytes": 341,
+      "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/preprocessor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/processor_config.json",
+      "source_stat": [
+        10485933,
+        5348026371210170,
+        437,
+        1794197734257370000,
+        1794197734257370000,
+        33152
+      ],
+      "bytes": 437,
+      "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/processor_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/tokenizer.json",
+      "source_stat": [
+        10485933,
+        5348026371210128,
+        11422650,
+        1794197733753043000,
+        1794197733753043000,
+        33152
+      ],
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/tokenizer.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/tokenizer_config.json",
+      "source_stat": [
+        10485933,
+        5348026371210120,
+        754,
+        1794197733555690000,
+        1794197733555690000,
+        33152
+      ],
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/tokenizer_config.json"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/checkpoint-22667/trainer_state.json",
+      "source_stat": [
+        10485933,
+        5348026371211862,
+        14738903,
+        1794197760141453000,
+        1794197760141453000,
+        33152
+      ],
+      "bytes": 14738903,
+      "sha256": "8dd6758118d12559ab48dd7f4708fac90a17a609fa23d4d74bc00404d7739c4a",
+      "path": "delivery-20261108-a01/SMA-65/n-twopass-sep-s42/checkpoint-22667/trainer_state.json"
+    }
+  ],
+  "checkpoints": 10,
+  "bytes": 32349477532,
+  "optimizer": false,
+  "return_receipt_bindings": {
+    "n-twopass": {
+      "collection.json": "8ff2640e0892096c79c553da567b383f84dafeb05e52f552b04b9a06a2d1e2a1",
+      "checkpoints.json": "40f32bd18e02ff41c642d8e54288fe230f6d8b255b134716b691859e243aeb03",
+      "staged-checkpoints.json": "682954abe70eb147f766608a99e85665defe6951a97b119aec969373e7bc9f7b",
+      "completion.json": "f0e5c15434231d1abce001bba051e5bee656114de0ce7d87fc2e41164300a72d"
+    },
+    "n-twopass-sep": {
+      "collection.json": "07efefe6105ed9837b47270051fb588c43ed3d9b773a503cb4ef7837dbf869d3",
+      "checkpoints.json": "e0d8345eb42121c18d9c81ed33a3976712c9742642486f3ea75596d29b8a7e23",
+      "staged-checkpoints.json": "9f1d940e38440dcd83975cef3c86ca40d31db42a86d112210335e25d2e63fb8d",
+      "completion.json": "7275e8f6aeae243232dc097b9a3caf4970b8eff63e2de01defa3fc4a40e039a9"
+    }
+  },
+  "source_audit_sha256": "89dfdeb5bfff74a1206b84d7c79fcff2e814dabf986a125c59e544c4e28ec7d3",
+  "quota_receipt_sha256": "f1bb612a69a489b8b4d8be9f2860ba892d9a2bf7b695e086d5135d3ca75a37da",
+  "quota": {
+    "free_bytes": 51247046486,
+    "safety_bytes": 20000000000,
+    "metadata_bytes": 8388608,
+    "required_bytes": 52357866140,
+    "deficit_bytes": 1110819654
+  },
+  "upload_allowed": false,
+  "required_worker_protocol": "CPU-only; bounded local staging with full SHA; immutable HF revision full-byte SHA readback",
+  "azure_input_downloads": 0,
+  "freemorph_targets": 0,
+  "jobs_submitted": 0
+}

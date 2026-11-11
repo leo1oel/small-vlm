@@ -1,0 +1,41 @@
+{
+  "result_dir": "results/n-twopass-s42-twopass-2500",
+  "files": {
+    "coco1000.json": {
+      "bytes": 673794,
+      "sha256": "d6e5f23e2258e0dd1592ece8cb69d3f287923cfb17472cb0a9c4cd4173d31245",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-2500-a02/outputs/coco1000.json",
+      "stored_name": "coco1000.json.gz",
+      "stored_bytes": 135984,
+      "stored_sha256": "a5c56f3076c4a211659d5b1c44565e4641dd155be8db364daca31677b4131fa5",
+      "compression": "gzip"
+    },
+    "recap256.header.json": {
+      "bytes": 451,
+      "sha256": "732bbd52e128392a5b29f52644f3cb23d57aafc4ec2446cab2ac91c07d0f6c81",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-2500-a02/outputs/recap256.header.json",
+      "stored_name": "recap256.header.json",
+      "stored_bytes": 451,
+      "stored_sha256": "732bbd52e128392a5b29f52644f3cb23d57aafc4ec2446cab2ac91c07d0f6c81",
+      "compression": null
+    },
+    "recap256.jsonl": {
+      "bytes": 81290,
+      "sha256": "fcc0fa31c1c07492b98da620b08db6e8483f953e5f919b68414d3c199cf85845",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-2500-a02/outputs/recap256.jsonl",
+      "stored_name": "recap256.jsonl",
+      "stored_bytes": 81290,
+      "stored_sha256": "fcc0fa31c1c07492b98da620b08db6e8483f953e5f919b68414d3c199cf85845",
+      "compression": null
+    },
+    "tier_a.json": {
+      "bytes": 2376,
+      "sha256": "a2a51b4b9bcbb074b463be02d24b47d0a367336f0da25d99fd89c8c21ed66023",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-2500-a02/outputs/tier_a.json",
+      "stored_name": "tier_a.json",
+      "stored_bytes": 2376,
+      "stored_sha256": "a2a51b4b9bcbb074b463be02d24b47d0a367336f0da25d99fd89c8c21ed66023",
+      "compression": null
+    }
+  }
+}
