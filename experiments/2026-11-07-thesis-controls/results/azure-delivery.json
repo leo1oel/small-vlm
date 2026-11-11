@@ -1,6 +1,6 @@
 {
   "status": "partial-closeout",
-  "at": "2026-11-11T09:07:08.672288+00:00",
+  "at": "2026-11-11T09:14:32.830611+00:00",
   "experiment": "2026-11-07-thesis-controls",
   "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
   "account_url": "https://vigstandard.blob.core.windows.net",
@@ -40,7 +40,7 @@
         "bytes": 7945017,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/rjoint-final-complete-azure-20261111/azure-comparator-n-none-a01-return-validation.json"
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-n-none-a01-return-validation.json"
     },
     {
       "part": "comparator-r-ce-a01",
@@ -73,7 +73,40 @@
         "bytes": 7741296,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/rjoint-final-complete-azure-20261111/azure-comparator-r-ce-a01-return-validation.json"
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-r-ce-a01-return-validation.json"
+    },
+    {
+      "part": "comparator-x-none-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819",
+      "manifest_sha256": "17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819/evidence.tar.gz",
+          "bytes": 1317782,
+          "sha256": "6d02edb8eae91f7ae372b4821b2415b8d3adc8b1999ff1e67b61ba09d1c28df0",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD426A5953B\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819/MANIFEST.json",
+          "bytes": 11446,
+          "sha256": "17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD4271407AA\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 32,
+        "bytes": 7896659,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-x-none-a01-return-validation.json"
     },
     {
       "part": "final-psep-a01",
@@ -106,7 +139,7 @@
         "bytes": 8895836,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/rjoint-final-complete-azure-20261111/azure-final-psep-a01-return-validation.json"
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-final-psep-a01-return-validation.json"
     },
     {
       "part": "final-rjoint-a01",
@@ -139,7 +172,7 @@
         "bytes": 8954377,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/rjoint-final-complete-azure-20261111/azure-final-rjoint-a01-return-validation.json"
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-final-rjoint-a01-return-validation.json"
     },
     {
       "part": "formal-n-none-twopass-a02",
@@ -172,7 +205,7 @@
         "bytes": 13272350,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/rjoint-final-complete-azure-20261111/azure-formal-n-none-twopass-a02-return-validation.json"
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-none-twopass-a02-return-validation.json"
     },
     {
       "part": "formal-n-reader-joint-a02",
@@ -205,7 +238,7 @@
         "bytes": 11554406,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/rjoint-final-complete-azure-20261111/azure-formal-n-reader-joint-a02-return-validation.json"
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-reader-joint-a02-return-validation.json"
     },
     {
       "part": "formal-n-twopass-rsep-a02",
@@ -238,7 +271,7 @@
         "bytes": 13274305,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/rjoint-final-complete-azure-20261111/azure-formal-n-twopass-rsep-a02-return-validation.json"
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-twopass-rsep-a02-return-validation.json"
     }
   ],
   "all_experiment_closeout_complete": false,
