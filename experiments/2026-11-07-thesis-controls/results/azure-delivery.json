@@ -1,6 +1,6 @@
 {
   "status": "partial-closeout",
-  "at": "2026-11-11T09:14:32.830611+00:00",
+  "at": "2026-11-11T09:26:17.536052+00:00",
   "experiment": "2026-11-07-thesis-controls",
   "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
   "account_url": "https://vigstandard.blob.core.windows.net",
@@ -40,7 +40,7 @@
         "bytes": 7945017,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-n-none-a01-return-validation.json"
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-comparator-n-none-a01-return-validation.json"
     },
     {
       "part": "comparator-r-ce-a01",
@@ -73,7 +73,7 @@
         "bytes": 7741296,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-r-ce-a01-return-validation.json"
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-comparator-r-ce-a01-return-validation.json"
     },
     {
       "part": "comparator-x-none-a01",
@@ -106,7 +106,40 @@
         "bytes": 7896659,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-x-none-a01-return-validation.json"
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-comparator-x-none-a01-return-validation.json"
+    },
+    {
+      "part": "final-pnone-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225",
+      "manifest_sha256": "e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225/evidence.tar.gz",
+          "bytes": 1519580,
+          "sha256": "99d5a2bff426c46e25266435b3399a46b58c3911fb14c5b5719c2931564abef2",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD52E570F78\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225/MANIFEST.json",
+          "bytes": 7905,
+          "sha256": "e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD52EEF4931\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 21,
+        "bytes": 8629535,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-final-pnone-a01-return-validation.json"
     },
     {
       "part": "final-psep-a01",
@@ -139,7 +172,7 @@
         "bytes": 8895836,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-final-psep-a01-return-validation.json"
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-final-psep-a01-return-validation.json"
     },
     {
       "part": "final-rjoint-a01",
@@ -172,7 +205,40 @@
         "bytes": 8954377,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-final-rjoint-a01-return-validation.json"
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-final-rjoint-a01-return-validation.json"
+    },
+    {
+      "part": "operational-manifests-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211",
+      "manifest_sha256": "b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211/evidence.tar.gz",
+          "bytes": 1326585,
+          "sha256": "7981392b485689ca9d70dbc1e9f5e7f57bc96e768a02039ee9332e15301457f5",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD5477D9CE8\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211/MANIFEST.json",
+          "bytes": 2345,
+          "sha256": "b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD547FB701E\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 5,
+        "bytes": 9216423,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-operational-manifests-a01-return-validation.json"
     },
     {
       "part": "formal-n-none-twopass-a02",
@@ -205,7 +271,7 @@
         "bytes": 13272350,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-none-twopass-a02-return-validation.json"
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-formal-n-none-twopass-a02-return-validation.json"
     },
     {
       "part": "formal-n-reader-joint-a02",
@@ -238,7 +304,7 @@
         "bytes": 11554406,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-reader-joint-a02-return-validation.json"
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-formal-n-reader-joint-a02-return-validation.json"
     },
     {
       "part": "formal-n-twopass-rsep-a02",
@@ -271,9 +337,26 @@
         "bytes": 13274305,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-twopass-rsep-a02-return-validation.json"
+      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-formal-n-twopass-rsep-a02-return-validation.json"
     }
   ],
   "all_experiment_closeout_complete": false,
-  "scientific_acceptance": "Pending prescribed paired results and owner review"
+  "scientific_acceptance": "Pending prescribed paired results and owner review",
+  "models": {
+    "status": "pending",
+    "checkpoints": 0,
+    "files": 0,
+    "bytes": 0,
+    "required_checkpoints": 15,
+    "required_files": 150,
+    "checkpoint_steps": [
+      1000,
+      2500,
+      5000,
+      10000,
+      22667
+    ],
+    "optimizer": false,
+    "deliveries": []
+  }
 }

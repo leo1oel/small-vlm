@@ -45,7 +45,7 @@ jobs:
   - {"id": "dca6c3929ff62892", "arm": "n-none-twopass", "kind": "eval", "state": "COMPLETED"}
   - {"id": "0080b78f132af0fb", "arm": "x-none-s42", "kind": "comparator-eval", "state": "COMPLETED"}
   - {"id": "e62f8a430ffdb77f", "arm": "n-reader-joint-s42", "kind": "judge", "state": "COMPLETED"}
-  - {"id": "551b2066976e2b75", "arm": "n-none-twopass-s42-twopass", "kind": "judge"}
+  - {"id": "551b2066976e2b75", "arm": "n-none-twopass-s42-twopass", "kind": "judge", "state": "COMPLETED"}
   - {"id": "dfdcbf1263f83a67", "arm": "imagenet65", "kind": "period-free-imagenet"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -54,10 +54,10 @@ result: # one line, filled at the results stage
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The paper's thesis is that the tower beats the same distilled layers inside the native model through two properties that need no encoder parameters, running the image through the stack before text reads it (two passes) and a read of the image that does not compete with text in one softmax (R-SEP); do the two add up when combined properly, is R-SEP's gain the separate normalization or its new output map, and does the second pass help without the visual prior?
-  answer: "All three prescribed controls completed 22,667 steps with exact step-1 anchors and passed post-warmup guards. The scientific hypotheses await their held-out evaluations and paired comparisons."
-  meaning: "Training is technically complete; the new controls are not scientifically accepted yet. Existing R-CE scores passed a separately labelled post-hoc observer audit without inference or judge repeats."
+  answer: "All three controls completed training and final Tier A. Content-token COCO NLL is 4.5788 for P+SEP, 4.6276 for R-JOINT and 4.8972 for P-none; the pre-registered paired readout is still pending."
+  meaning: "The final measurements are technically complete and archived on Azure. Interpretation of additivity, normalization and the visual prior awaits the registered paired comparisons and owner review."
   needs_decision:
-  progress: "All three formal arms and final GPU evaluations passed. P+SEP and R-JOINT final judges are fully captured; P-none judging is running. All three existing-checkpoint comparators are captured; the five-path period-free ImageNet job is in flight. Eight public evaluation/training archives are verified on Azure. Remaining prescribed milestones, single-pass diagnostics, cost, paired comparison, W&B and model-only returns continue within the two-pool preparation limit."
+  progress: "Three formal runs, all three final GPU evaluations and all three approved single-pass final judges passed. All three existing-checkpoint comparators are captured; the five-path period-free ImageNet job is in flight. Ten public-result/training/manifest archives are verified on Azure. Prescribed milestones, single-pass diagnostics, cost, paired comparison, W&B and model-only returns remain within the two-pool preparation limit."
   eta: Remaining completion depends on native queueing and prescribed evaluation jobs.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -581,7 +581,19 @@ P − P-none against X-dist − X-none, and their interaction, are reported with
 
 ## Results
 
-Filled at the results stage.
+### Final Tier A collected; paired readout pending
+
+All three arms completed 22,667 steps and the prescribed final GPU evaluation and approved one-pass CAPEval judging (300 images each). The following are descriptive point values; linked records contain item intervals and full per-item artifacts. This is a technical collection milestone, not scientific acceptance.
+
+| Model | COCO content NLL | COCO caption NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image AUROC | SugarCrepe pooled | ImageNet-100 period-free |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [P+SEP](results/n-twopass-rsep-s42-twopass/tier_a.json) | 4.5788 | 4.8081 | 1.3592 | 44.7444 | 45.1912 | 0.6612 | 0.7789 | 0.2520 |
+| [R-JOINT](results/n-reader-joint-s42/tier_a.json) | 4.6276 | 4.8316 | 1.3747 | 42.1383 | 44.4656 | 0.6741 | 0.7633 | 0.2430 |
+| [P-none](results/n-none-twopass-s42-twopass/tier_a.json) | 4.8972 | 5.0576 | 1.4552 | 30.2573 | 24.2933 | 0.5971 | 0.7369 | 0.0440 |
+
+One training seed (42) per arm; CAPEval uses the owner-approved first judge pass as primary. Image intervals do not include training-seed variance or a measured judge-pass variance. COCO overlap remains explicitly `UNPROVEN`; no train-exclusion claim is made. The registered 13 contrasts and three interactions will supply the scientific readout after the five existing SMA-65 paths finish their period-free ImageNet rescore. No new arms, seeds or repeat judging were added.
+
+The [Azure delivery index](results/azure-delivery.json) lists ten fully verified public-result/training/manifest archives under `https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Model-only checkpoint returns, twelve milestones, two single-pass diagnostics, inference cost and W&B delivery remain outstanding. Original checkpoints and all accepted outputs are preserved.
 
 ## Log
 
@@ -706,3 +718,9 @@ Filled at the results stage.
 - 2026-11-11 (2026-11-11T09:14:32.830611+00:00): delivered 8 bounded public-result/training-record archives to the dedicated small-vlm Azure account `https://vigstandard.blob.core.windows.net`, container `data`, prefix `yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Each object passed full remote byte/SHA readback and every archive member was reopened and SHA-verified. The [delivery index](results/azure-delivery.json) records credential-free paths, manifest identities, byte counts and the remaining-closeout boundary. Existing model deliveries are reused; no optimizer state or FreeMorph destination is included. This is partial delivery while prescribed technical items remain.
 
 - 2026-11-11: corrected an observation-only records assumption before publication: X-none has 27 original public files and N-none has 39 because their retained judge archives differ. Both complete file sets now revalidate against the pinned per-arm archive, original output validation and full SHA identities; scientific settings and files are unchanged.
+
+- 2026-11-11 (2026-11-11T09:21:06.702474+00:00): The complete final held-out evaluation and owner-approved single CAPEval judge pass for `n-none-twopass-s42-twopass` passed. Native job `551b2066976e2b75` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/all-final-tier-a-complete-20261111/collection.json); [collected results](results/n-none-twopass-s42-twopass/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
+
+- 2026-11-11: archived three unique operational input manifests and their 18 original Git-path identities to dedicated small-vlm Azure with full remote SHA and reopened-member verification. Replaced 15 duplicate compressed metadata copies in this status branch with verified locators, retaining one exact full copy per identity in Git and all original frozen NAS/local packages unchanged. The archival proof is in [this closeout batch](setup/evidence/all-final-tier-a-complete-20261111/documentation-archive.json); scientific source and inputs are unchanged.
+
+- 2026-11-11 (2026-11-11T09:26:17.536052+00:00): delivered 10 bounded public-result/training-record archives to the dedicated small-vlm Azure account `https://vigstandard.blob.core.windows.net`, container `data`, prefix `yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Each object passed full remote byte/SHA readback and every archive member was reopened and SHA-verified. The [delivery index](results/azure-delivery.json) records credential-free paths, manifest identities, byte counts and the remaining-closeout boundary. Existing model deliveries are reused; no optimizer state or FreeMorph destination is included. This is partial delivery while prescribed technical items remain.

@@ -1,0 +1,53 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "operational-manifests-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "32ab03a4f980e81024ee735f8cc27c1c53a55b60",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Every unique original operational input manifest and exact duplicate Git-path map. Original scientific code, frozen workers, source manifests and data remain untouched.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T09:20:07.003942+00:00"
+  },
+  "file_count": 5,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 731,
+      "sha256": "9be29df819cd756d32a49326257e685a62559af2ab84dbd7cb86656bf5e87dc4",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/input-manifests/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "source": "Git HEAD:experiments/2026-11-07-thesis-controls/setup/merlin-anchor-a01/models-eval-inputs.json.gz"
+    },
+    {
+      "path": "receipts/input-manifests/82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee.json",
+      "bytes": 3036367,
+      "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+      "source": "Git HEAD:experiments/2026-11-07-thesis-controls/setup/merlin-anchor-a01/scores-inputs.json.gz"
+    },
+    {
+      "path": "receipts/input-manifests/9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315.json",
+      "bytes": 5609421,
+      "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "source": "Git HEAD:experiments/2026-11-07-thesis-controls/setup/merlin-anchor-a01/all-inputs.json.gz"
+    },
+    {
+      "path": "receipts/original-paths.json",
+      "bytes": 7977,
+      "sha256": "9ff60edca580647f390348e92d6f389e388579f50cbbc3c9865bd4dbee265b5c",
+      "source": "validated Git source paths"
+    }
+  ],
+  "archive": {
+    "bytes": 1326585,
+    "sha256": "7981392b485689ca9d70dbc1e9f5e7f57bc96e768a02039ee9332e15301457f5"
+  }
+}
