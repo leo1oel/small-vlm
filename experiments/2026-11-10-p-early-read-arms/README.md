@@ -14,7 +14,7 @@ branch: fm/svlm-p-early-read-arms
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit: 3805b47457f705670f96f5b5abf69e5a982389d6
 config: exp-campaign-n-twopass-cut14 (A), exp-campaign-n-twopass-insert14 (M)
-launcher: devtools/campaign.py submit <n-twopass-cut14|n-twopass-insert14> --size 0.6b --seed 42 --no-eval, then experiments/2026-11-10-sma65-tillicum-readout/score.sh, devtools/eval_capeval_caption.py and devtools/eval_capeval_judge.slurm per final checkpoint, then readout.py
+launcher: devtools/campaign.py submit <n-twopass-cut14|n-twopass-insert14> --size 0.6b --seed 42 --no-eval, then SELF_DISTILL_PATH=two_pass PASSES=1 devtools/eval_tier_a.sh per final checkpoint, experiments/2026-11-10-p-early-read-arms/sink_check.sh, and readout.py
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -26,6 +26,14 @@ jobs:
   - {id: 448286, arm: n-twopass-s42-twopass, kind: smoke}
   - {id: 448506, arm: n-twopass-cut14, kind: train}
   - {id: 448507, arm: n-twopass-insert14, kind: train}
+  - {id: 448589, arm: n-twopass-cut14, kind: eval}
+  - {id: 448590, arm: n-twopass-cut14, kind: eval}
+  - {id: 448591, arm: n-twopass-cut14, kind: judge}
+  - {id: 448592, arm: n-twopass-cut14, kind: eval}
+  - {id: 448593, arm: n-twopass-insert14, kind: eval}
+  - {id: 448594, arm: n-twopass-insert14, kind: eval}
+  - {id: 448595, arm: n-twopass-insert14, kind: judge}
+  - {id: 448596, arm: n-twopass-insert14, kind: eval}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -209,8 +217,11 @@ The sink check ran on P's final checkpoint as its harness test and reference (jo
 
 Both final checkpoints (step 22,667) are scored on their two-pass path, the path they train and run, with the committed scorers at `commit`:
 
-- `experiments/2026-11-10-sma65-tillicum-readout/score.sh <arm> <checkpoint> two_pass <sha256> coco,recap,imagenet` and `... pope_sc` on MIG slices: COCO-1000 caption-token and content-token NLL with the shuffled gap, ReCap-256 NLL, POPE and SugarCrepe by caption likelihood with and without the closing period, ImageNet-100 zero-shot period-free (and the committed form).
-- CAPEval: `devtools/eval_capeval_caption.py --self-distill-path two_pass` captions (greedy, as SMA-64), then one judge pass each (`eval_capeval_judge.slurm`, `PASSES=1`).
+- `SELF_DISTILL_PATH=two_pass PASSES=1 devtools/eval_tier_a.sh <checkpoint> <eval dir> --name <id>-<arm> --after <training job>`, the committed tier-A command, which submits the scores job (COCO-1000 caption-token and content-token NLL with the shuffled and blank conditions, ReCap-256 NLL and gap, and the likelihood suite: POPE and SugarCrepe with and without the closing period, ImageNet-100 zero-shot period-free and in its committed form), the CAPEval captions job, one judge pass, and the summary.
+    One judge pass instead of three, since the comparators' three passes already carry the pass spread that the two-level bootstrap folds into every interval.
+    `--after` chains each arm's evaluation to its training job, so the jobs are queued now and nothing waits on the runner; a self-requeued training job keeps its id, so the dependency still holds.
+- `devtools/experiments.py collect 2026-11-10-p-early-read-arms <arm> <eval dir>` copies the rows into `results/<arm>/`, where `readout.py` reads them (`<arm>` is `n-twopass-cut14-s42-twopass` and `n-twopass-insert14-s42-twopass`, as the SMA-65 readout names its two-pass arms).
+- `sink_check.sh` per arm on a MIG slice ([The sink check](#the-sink-check)).
 
 The comparators are the committed Tillicum rows of `experiments/2026-11-10-sma65-tillicum-readout/results/` for P (`n-twopass-s42-twopass`), N-dist and X-dist (COCO-1000, ImageNet-100; POPE and SugarCrepe for P), with N-dist's and X-dist's POPE and SugarCrepe from paper-smallchecks and ReCap-256 from SMA-64, as that readout sources them.
 CAPEval compares against P's seed-runner captions and judge passes (SMA-65 branch) and N-dist's and X-dist's SMA-64 Tillicum judge passes, with the judge-pass noise folded in.
@@ -244,4 +255,5 @@ Filled at the results stage.
 - 2026-11-10: smoke 448242 failed in 3 s before training: the submitting shell had no Lmod `MODULEPATH`, so the job could not load `gcc/13.4.0 cuda/13.0.0`; resubmitted from a login shell as 448282, which completed (Run).
 - 2026-11-10: sink check on P's final checkpoint, job 448286 (Run).
 - 2026-11-11: proposed on <https://github.com/leo1oel/small-vlm/pull/112>.
+- 2026-11-11: each arm's tier-A evaluation, CAPEval judge pass and summary queued behind its training job (448589-448592 for A, 448593-448596 for M), so no step waits on the runner. Slurm's backfill estimate puts the training starts at 2026-11-14 behind 408 pending jobs on `gpu-h200`.
 - 2026-11-11: both full runs submitted from the frozen checkout at `3805b474` (jobs 448506 Arm A, 448507 Arm M), 4 H200 each under `normal` QoS with an 8 h limit; the approval to train both arms is the captain's, quoted above and relayed by firstmate.
