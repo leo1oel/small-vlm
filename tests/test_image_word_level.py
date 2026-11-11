@@ -117,11 +117,12 @@ def test_nomap_readout_needs_the_same_space_and_zscores_both_sides():
         feats[part] = (rows + 5.0) * scale
     table = words * scale
     table[:, 0] = rng.normal(size=CLASSES) * scale[0]
-    (same,) = nomap_readout(feats, label, [table])
+    val_labels = np.repeat(np.arange(CLASSES), 10)
+    (same,) = nomap_readout(feats, val_labels, [table])
     assert same["hit"].mean() > 0.9
     rotation = np.linalg.qr(rng.normal(size=(DIM, DIM)))[0]
     rotated = {part: v @ rotation for part, v in feats.items()}
-    (other,) = nomap_readout(rotated, label, [table])
+    (other,) = nomap_readout(rotated, val_labels, [table])
     assert other["hit"].mean() < 0.1
 
 
