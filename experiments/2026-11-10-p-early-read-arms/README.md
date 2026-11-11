@@ -7,7 +7,7 @@ owner: firstmate (svlm-p-early-read-arms)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Trained exactly as P, does the native two-pass model keep P's gain over N-dist when its second-pass text cannot read the image in layers 1-14 (A), and when the image rows also skip those layers and enter at layer 15 (M), and so which row of the owner's reading table holds?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/112
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-p-early-read-arms
@@ -240,3 +240,4 @@ Filled at the results stage.
 - 2026-11-10: spec, the two options, their tests and configs (`tests/test_twopass_early_read.py` and the affected two-pass, split, campaign and inference files: 389 passed, 7 CUDA-only skipped, CPU job 448228; with the decode-step cut removed, the cached-generation test fails in all four cases, job 448238).
 - 2026-11-10: smoke 448242 failed in 3 s before training: the submitting shell had no Lmod `MODULEPATH`, so the job could not load `gcc/13.4.0 cuda/13.0.0`; resubmitted from a login shell as 448282, which completed (Run).
 - 2026-11-10: sink check on P's final checkpoint, job 448286 (Run).
+- 2026-11-11: proposed on <https://github.com/leo1oel/small-vlm/pull/112>; waiting for approval before the two full runs.
