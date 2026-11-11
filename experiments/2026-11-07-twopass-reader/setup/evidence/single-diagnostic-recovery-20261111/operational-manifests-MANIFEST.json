@@ -1,0 +1,53 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-twopass-reader",
+    "kind": "final-results",
+    "part": "operational-manifests-a01",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "8027b17148ea594db43f744c50c71fc056bcc013",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact public input-manifest metadata deduplicated from the prior committed setup mirrors; no training corpus, model, optimizer, credentials or private logs.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T08:51:31.662961+00:00"
+  },
+  "file_count": 5,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 724,
+      "sha256": "e3dced155c34d2ccc534edf916642b90258bf276e39bfac85a9f74f8246fa614",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/operational-manifests/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "source": "git:8027b17148ea594db43f744c50c71fc056bcc013:experiments/2026-11-07-twopass-reader/setup/merlin-a02-comparator/models-eval-inputs.json.gz"
+    },
+    {
+      "path": "receipts/operational-manifests/82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee.json",
+      "bytes": 3036367,
+      "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+      "source": "git:8027b17148ea594db43f744c50c71fc056bcc013:experiments/2026-11-07-twopass-reader/setup/merlin-a02-comparator/scores-inputs.json.gz"
+    },
+    {
+      "path": "receipts/operational-manifests/9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315.json",
+      "bytes": 5609421,
+      "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "source": "git:8027b17148ea594db43f744c50c71fc056bcc013:experiments/2026-11-07-twopass-reader/setup/merlin-formal-package-a06/all-inputs.json.gz"
+    },
+    {
+      "path": "receipts/original-paths.json",
+      "bytes": 8523,
+      "sha256": "1917ffc6bb918be6a3ff25d5446d32f92226a20324b657441d1563dd77219a77",
+      "source": "exact original Git identities"
+    }
+  ],
+  "archive": {
+    "bytes": 1326439,
+    "sha256": "56ce1eaea51bd4273db221a400b187a6c501509b901c924e6a1e34163d8ee7b4"
+  }
+}

@@ -1,0 +1,120 @@
+"""CPU-only boundary checks; no scheduler, model, network or credential access."""
+import copy
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+H=Path(__file__).parent
+D65=Path('/tmp/small-vlm-sma65-20261108/a01')
+D66=Path('/tmp/small-vlm-sma66-20261109/a01')
+FAIL=D65/'current-closeout-observations/20261111T083117Z/a86d6f2e46ffeba2'
+
+def module(name,path):
+    s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+
+class Protocol(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.p=D65/'single-diagnostic-a03'
+        cls.m=module('diagnostic_protocol_test',cls.p/'diagnostic_protocol.py')
+        cls.done=json.loads((FAIL/'completion.json').read_text())
+        cls.errors=[json.loads(x) for x in (FAIL/'scoring-exceptions.jsonl').read_text().splitlines()]
+
+    def test_actual_terminal_diagnosis(self):
+        self.m.prior_failure(self.done,self.errors)
+
+    def test_no_unknown_or_different_failure(self):
+        for key,value in [('status','passed'),('phase','checkpoint-cache'),('head','0'*40),('child_exit_code',0)]:
+            d=copy.deepcopy(self.done);d[key]=value
+            with self.assertRaises(AssertionError):self.m.prior_failure(d,self.errors)
+        e=copy.deepcopy(self.errors);e[0]['frames'][-1]['line']=160
+        with self.assertRaises(AssertionError):self.m.prior_failure(self.done,e)
+
+    def test_actual_accepted_reference(self):
+        self.m.result(json.loads((D65/'completed-evaluations/eval-n-twopass-final-22667-a02/outputs/coco1000.json').read_text()))
+
+    def test_wrong_manifest_and_false_disjoint_claim(self):
+        v=dict(manifest_sha256=self.m.MANIFEST_SHA,caption_train_exclusion_proven=False,overlap_audit={'status':'UNPROVEN'})
+        for key,value in [('manifest_sha256','0'*64),('caption_train_exclusion_proven',True),('overlap_audit',{'status':'PROVEN'})]:
+            x=copy.deepcopy(v);x[key]=value
+            with self.assertRaises(AssertionError):self.m.result(x)
+
+    def test_local_manifest_full_sha_and_size(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'manifest.json';p.write_text('{}')
+            with self.assertRaises(AssertionError):self.m.local_manifest(p)
+            p.write_bytes(b' '*self.m.MANIFEST_BYTES)
+            with self.assertRaises(AssertionError):self.m.local_manifest(p)
+
+    def test_manifest_metadata_unique_1000(self):
+        value=dict(caption_train_exclusion_proven=False,overlap_audit={'status':'UNPROVEN'},samples=[{'key':str(i)} for i in range(1000)])
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'manifest.json'
+            for mode in ('correct','duplicate','less','proven'):
+                x=copy.deepcopy(value)
+                if mode=='duplicate':x['samples'][-1]['key']='0'
+                if mode=='less':x['samples'].pop()
+                if mode=='proven':x['caption_train_exclusion_proven']=True
+                raw=json.dumps(x).encode();p.write_bytes(raw+b' '*(self.m.MANIFEST_BYTES-len(raw)))
+                with patch.object(self.m,'sha',return_value=self.m.MANIFEST_SHA):
+                    if mode=='correct':self.assertEqual(self.m.local_manifest(p)['overlap_status'],'UNPROVEN')
+                    else:
+                        with self.assertRaises(AssertionError):self.m.local_manifest(p)
+
+    def test_four_configs_only_operational_changes(self):
+        for d,old,new,suffix in [(D65,'posteval-package-a02','single-diagnostic-a03','a03'),(D66,'posteval-a20','single-diagnostic-a24','a24')]:
+            contract=module('contract_'+suffix,d/new/'contract_eval.py')
+            files=list((d/new/'configs').glob('*.json'));self.assertEqual(len(files),2)
+            for p in files:
+                c=json.loads(p.read_text());original=json.loads((d/old/'configs'/(p.stem.rsplit('-',1)[0]+('-a02.json' if d==D65 else '-a20.json'))).read_text())
+                self.assertEqual({k for k in c if c.get(k)!=original.get(k)},{'control','eval_dir','sources','protocol_evidence','single_diagnostic_protocol'})
+                self.assertTrue(contract.shape(c).endswith('-'+suffix))
+                self.assertEqual((c['gpus'],c['cpus'],c['memory_mib'],c['timeout_seconds'],c['seed']),(1,8,128000,18000,42))
+                self.assertEqual(c['sources']['diagnostic_protocol.py'],contract.sha(d/new/'diagnostic_protocol.py'))
+
+    def test_no_final_or_milestone_replay(self):
+        for d,new in [(D65,'single-diagnostic-a03'),(D66,'single-diagnostic-a24')]:
+            contract=module('no_replay_'+new,d/new/'contract_eval.py')
+            c=json.loads(next((d/new/'configs').glob('*.json')).read_text())
+            for profile in ('final','milestone'):
+                x=copy.deepcopy(c);x['profile']=profile
+                with self.assertRaises(AssertionError):contract.shape(x)
+
+    def test_no_old_output_or_other_path(self):
+        contract=module('contract_paths',self.p/'contract_eval.py')
+        c=json.loads(next((self.p/'configs').glob('*.json')).read_text())
+        for key,val in [('eval_dir',c['eval_dir'].removesuffix('-a03')),('self_distill_path','two_pass'),('step',10000),('gpus',4)]:
+            x=copy.deepcopy(c);x[key]=val
+            with self.assertRaises(AssertionError):contract.shape(x)
+
+    def test_staging_and_science_sources_unchanged(self):
+        for d,old,new in [(D65,'posteval-package-a02','single-diagnostic-a03'),(D66,'posteval-a20','single-diagnostic-a24')]:
+            for n in ['runtime_stage.py','ranged_copy.py','input_cache.py','cache_stage.py','checkpoint_stage.py','hardware.py','public_python_observer.py','submit.py']:
+                self.assertEqual((d/old/n).read_bytes(),(d/new/n).read_bytes())
+            for cpath in (d/new/'configs').glob('*.json'):
+                c=json.loads(cpath.read_text())
+                for n,digest in c['sources'].items():self.assertEqual(self.m.sha(d/new/n),digest)
+
+    def test_exact_approved_entrypoint_receives_optin_and_single(self):
+        source=D65/'approved/devtools/paper_heldout_eval.slurm'
+        self.assertEqual(self.m.sha(source),self.m.ENTRY_SHA)
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t);(p/'devtools').mkdir();(p/'venv/bin').mkdir(parents=True)
+            entry=p/'devtools/paper_heldout_eval.slurm';entry.write_bytes(source.read_bytes())
+            (p/'devtools/cluster_env.sh').write_text(':\n');(p/'venv/bin/activate').write_text(':\n')
+            fake=p/'venv/bin/python';fake.write_text('#!'+sys.executable+'\nimport json,os,sys\nopen(os.environ["ARGV_OUT"],"x").write(json.dumps(sys.argv[1:]))\n');fake.chmod(0o700)
+            env={'PATH':str(fake.parent)+':/usr/bin:/bin','REPO':str(p),'VLM_VENV':str(p/'venv'),'VLM_HF_HOME':str(p/'hf'),'CHECKPOINT':'/fixture/checkpoint','EVAL_DIR':'/fixture/coco','OUTPUT':'/fixture/results.json','SELF_DISTILL_PATH':'single'}
+            for optin in (False,True):
+                output=p/('args-'+str(optin)+'.json');env['ARGV_OUT']=str(output)
+                env['ALLOW_UNVERIFIED_OVERLAP']='1' if optin else '0'
+                subprocess.run(['bash',str(entry)],env=env,check=True,capture_output=True)
+                argv=json.loads(output.read_text());self.assertEqual('--allow-unverified-overlap' in argv,optin)
+                self.assertEqual(argv[-2:],['--self-distill-path','single']);self.assertNotIn('--limit',argv)
+
+if __name__=='__main__':unittest.main()

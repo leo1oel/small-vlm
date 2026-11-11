@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-11T08:29:00.986219+00:00",
+  "phase": "single-coco1000",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "worker.py",
+      "line": 89,
+      "function": "<module>"
+    },
+    {
+      "file": "worker.py",
+      "line": 44,
+      "function": "run"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "status": "prepared-not-deployed",
+  "at": "2026-11-11T08:43:08.769040+00:00",
+  "jobs_submitted": 0,
+  "packages": [
+    {
+      "experiment": "65",
+      "package": "/tmp/small-vlm-sma65-20261108/a01/single-diagnostic-a03",
+      "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a11-single-diagnostic",
+      "configs": [
+        {
+          "stem": "eval-n-twopass-single-diagnostic-22667-a03",
+          "config_sha256": "d393839ed57f69f48ff60106b3897d369b8faf337034063bd5321da065ab0ecc",
+          "manifest_sha256": "9e2ff5e0c88e650d507f4052b9912e8ee5c000211094276a0ac1f1581fdf306e",
+          "changed_fields": [
+            "control",
+            "eval_dir",
+            "protocol_evidence",
+            "single_diagnostic_protocol",
+            "sources"
+          ]
+        },
+        {
+          "stem": "eval-n-twopass-sep-single-diagnostic-22667-a03",
+          "config_sha256": "90b68584ab1b410f3dfbfe1bf8fc4d72a71be5c15d52326f6268212af1b68935",
+          "manifest_sha256": "221ed7f39009186594e5a408d382289ce596cfead30dd09552dbd30ecbba3bc1",
+          "changed_fields": [
+            "control",
+            "eval_dir",
+            "protocol_evidence",
+            "single_diagnostic_protocol",
+            "sources"
+          ]
+        }
+      ],
+      "files": {
+        "worker.py": "ff0f21ac6be4c4ee40bac51ea774b844fe3039eae9112d9a2a3c8ed194408102",
+        "submit.py": "8a7762a2620e03e635c4889776afa639f886296961920eafea8cb6ca86fcbcdb",
+        "public_python_observer.py": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+        "observe_python.sh": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+        "contract_eval.py": "887e7d5dce136003e97bc166d2c71dfb56a00df208640900dc5e1b9d95536be3",
+        "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+        "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+        "README.md": "4dc24ac11d90a1760ae36480c112a42723f87be3fd2062987c21ac9fb91cb466",
+        "scores-inputs.json": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+        "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+        "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+        "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+        "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+        "validate_eval.py": "0408b225d0971fda048c23df33ac2500656a58df17d64e426d6f406ad5f9f0c7",
+        "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+        "diagnostic_protocol.py": "667ac1c869a9e736a7743e08e0a333ac8ef5438151332dfafa8948bd178687f7",
+        "processor_contract.py": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+        "configs/eval-n-twopass-sep-single-diagnostic-22667-a03.json": "90b68584ab1b410f3dfbfe1bf8fc4d72a71be5c15d52326f6268212af1b68935",
+        "configs/eval-n-twopass-single-diagnostic-22667-a03.json": "d393839ed57f69f48ff60106b3897d369b8faf337034063bd5321da065ab0ecc",
+        "manifests/eval-n-twopass-sep-single-diagnostic-22667-a03.yaml": "221ed7f39009186594e5a408d382289ce596cfead30dd09552dbd30ecbba3bc1",
+        "manifests/eval-n-twopass-single-diagnostic-22667-a03.yaml": "9e2ff5e0c88e650d507f4052b9912e8ee5c000211094276a0ac1f1581fdf306e",
+        "inputs/n-twopass-sep-22667.json": "95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76",
+        "inputs/n-twopass-22667.json": "234917470c49a6f3bc9fcdeef4f3c492296c4ec57ddabda590cfa9dcd07f5e8c"
+      }
+    },
+    {
+      "experiment": "66",
+      "package": "/tmp/small-vlm-sma66-20261109/a01/single-diagnostic-a24",
+      "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a24-single-diagnostic",
+      "configs": [
+        {
+          "stem": "eval-n-twopass-rsep-single-diagnostic-22667-a24",
+          "config_sha256": "f120cc561e3b2a2afc32ba1076be8f47ea2b0c07049cc3253b633466b4f15aae",
+          "manifest_sha256": "4f1c932a9df20bfb88b8ba7ab86c65b579a36fac92123f5a3469c91003da17f0",
+          "changed_fields": [
+            "control",
+            "eval_dir",
+            "protocol_evidence",
+            "single_diagnostic_protocol",
+            "sources"
+          ]
+        },
+        {
+          "stem": "eval-n-none-twopass-single-diagnostic-22667-a24",
+          "config_sha256": "4f7965f5c0db8efa85d96539d413d596ed45af44cacc1defe3af54cf6f20ee10",
+          "manifest_sha256": "e1562f921d11ff8fd7b89c90ff2fab042077136c779a50afcaa7020a94f031d0",
+          "changed_fields": [
+            "control",
+            "eval_dir",
+            "protocol_evidence",
+            "single_diagnostic_protocol",
+            "sources"
+          ]
+        }
+      ],
+      "files": {
+        "worker.py": "c873ffb0b1f867c7501015720e4107f4baa75af8bec94be11bad85b828ab86a8",
+        "submit.py": "91b892c44b17f94bd991b9ce3e601ed372073d5ce86c89d3445ea7abb103c614",
+        "header_judge_contract.py": "a90476e0223988293a3e6b32b42df11199433d7c6260fbc9aa4c2340c0af0ce5",
+        "public_python_observer.py": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+        "observe_python.sh": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+        "contract_eval.py": "bbda44cb8dda50ce627072ea4af1f615bb20beeb30d38c9b8339bb89bbd8bfc7",
+        "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+        "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+        "README.md": "4dc24ac11d90a1760ae36480c112a42723f87be3fd2062987c21ac9fb91cb466",
+        "scores-inputs.json": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+        "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+        "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+        "formal_contract.py": "2b85af7e9ac49a7e93a3aea35e75a740c45295550a4c53ca94ad0a2374960bb0",
+        "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+        "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+        "centroid-train-inputs.json": "3164cdf133ebace599d4134fed8c1501fa0ebfb89b6efeb1d58a82d6e1a91cbb",
+        "validate_eval.py": "769a543118332cf1e7bf8dc39c935845e2052acc06b71214ea051dc6fcf63305",
+        "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+        "diagnostic_protocol.py": "667ac1c869a9e736a7743e08e0a333ac8ef5438151332dfafa8948bd178687f7",
+        "processor_contract.py": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+        "configs/eval-n-none-twopass-single-diagnostic-22667-a24.json": "4f7965f5c0db8efa85d96539d413d596ed45af44cacc1defe3af54cf6f20ee10",
+        "configs/eval-n-twopass-rsep-single-diagnostic-22667-a24.json": "f120cc561e3b2a2afc32ba1076be8f47ea2b0c07049cc3253b633466b4f15aae",
+        "manifests/eval-n-none-twopass-single-diagnostic-22667-a24.yaml": "e1562f921d11ff8fd7b89c90ff2fab042077136c779a50afcaa7020a94f031d0",
+        "manifests/eval-n-twopass-rsep-single-diagnostic-22667-a24.yaml": "4f1c932a9df20bfb88b8ba7ab86c65b579a36fac92123f5a3469c91003da17f0",
+        "inputs/n-twopass-rsep-22667.json": "4160dc61c7b878436e970cc6d2d970e0ee84fa3ad88fa2fcfda944ee46e0ad26",
+        "inputs/n-none-twopass-22667.json": "e21d052b785a221c06a76306a22bd140a07a7cd75761e330d43e66c0bd501dfc"
+      }
+    }
+  ]
+}

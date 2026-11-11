@@ -1,0 +1,17 @@
+{
+  "storage": "azure-archive-member",
+  "original_bytes": 561927,
+  "original_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+  "member": "receipts/operational-manifests/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f.json",
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/operational-manifests-a01/f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538",
+  "archive_url": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/operational-manifests-a01/f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538/evidence.tar.gz",
+  "manifest_sha256": "f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538",
+  "full_remote_byte_sha_readback": true,
+  "complete_archive_reopen_verified": true,
+  "source_git_commit": "8027b17148ea594db43f744c50c71fc056bcc013",
+  "original_git_path": "experiments/2026-11-07-twopass-reader/setup/merlin-cost-package-a03/models-eval-inputs.json.gz",
+  "originals_preserved": "NAS frozen packages, local package files, earlier Git commit and local backup",
+  "receipt": "experiments/2026-11-07-twopass-reader/setup/evidence/single-diagnostic-recovery-20261111/operational-manifests-return-validation.json"
+}
