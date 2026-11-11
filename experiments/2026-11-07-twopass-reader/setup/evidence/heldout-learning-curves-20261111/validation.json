@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "checkpoints": 10,
+  "milestones": 8,
+  "final_checkpoints": 2,
+  "no_new_evaluations": true,
+  "no_new_statistics": true,
+  "no_checkpoint_selection": true,
+  "files": {
+    "learning-curves.json": {
+      "bytes": 9744,
+      "sha256": "8b4a518fd70d990cf125af018f29dc59f5c3633ab4790196fc169108fd636b10"
+    },
+    "heldout-learning-curves.png": {
+      "bytes": 129994,
+      "sha256": "98d93b103dd434bd74a5eac1a59a3dcef7394f151860812c94b22e09edb3c348"
+    },
+    "render.py": {
+      "bytes": 4576,
+      "sha256": "dbb70687876690bea9a33236bad84f2e7382b0f1375fc3a0fa04028c8d9c9f79"
+    }
+  }
+}

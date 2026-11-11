@@ -1,0 +1,86 @@
+"""Plot the prescribed held-out checkpoints from fully verified captures only."""
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+D = Path(__file__).resolve().parent.parent
+OUT = Path(__file__).resolve().parent
+HEAD = '16c9545e2cf2d8aaddb06c108df1efe47bf97608'
+STEPS = (1000, 2500, 5000, 10000, 22667)
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+
+
+def load(arm, step):
+    capture = D / ('completed-judges/judge-' + arm + '-s42-twopass-a02' if step == 22667
+                   else 'completed-evaluations/eval-' + arm + '-milestone-' + str(step) + '-a02')
+    raw = (capture / 'collection.json').read_bytes()
+    receipt = json.loads(raw)
+    assert receipt['status'] == 'passed' and receipt['head'] == HEAD
+    for row in receipt['files']:
+        path = capture / 'outputs' / row['name']
+        assert path.resolve().is_relative_to((capture / 'outputs').resolve()) and not path.is_symlink()
+        payload = path.read_bytes()
+        assert len(payload) == row['bytes'] and sha(payload) == row['sha256']
+    item = next(row for row in receipt['files'] if row['name'] == 'tier_a.json')
+    tier = json.loads((capture / 'outputs/tier_a.json').read_text())
+    assert tier['coco1000']['n_images'] == 1000 and tier['recap256']['n_images'] == 256
+    values = {}
+    for key in ('caption_token', 'content_token'):
+        metric = tier['coco1000'][key]
+        values['coco_' + key] = dict(value=metric['nll_correct'], ci95=metric['nll_correct_ci95'])
+    values['recap_image'] = tier['recap256']['nll_image']
+    for metric in values.values():
+        low, high = metric['ci95']
+        assert all(math.isfinite(v) for v in (low, metric['value'], high)) and low <= metric['value'] <= high
+    return dict(arm=arm, step=step, metrics=values, source_job=receipt['job_id'],
+                collection_sha256=sha(raw), tier_a_sha256=item['sha256'],
+                capture=str(capture.relative_to(D)), all_capture_files_verified=len(receipt['files']))
+
+
+def main():
+    rows = [load(arm, step) for arm in ('n-twopass', 'n-twopass-sep') for step in STEPS]
+    dataset = dict(scientific_commit=HEAD, seed=42, inference_path='two_pass',
+                   source='prescribed fixed checkpoints; held-out per-image intervals',
+                   checkpoint_selection=False, intervals_recomputed=False, rows=rows)
+    (OUT / 'learning-curves.json').write_text(json.dumps(dataset, indent=2) + '\n')
+    plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
+    fig, axes = plt.subplots(1, 3, figsize=(12.4, 3.8), layout='constrained')
+    panels = [('coco_caption_token', 'COCO-1000 caption-token NLL'),
+              ('coco_content_token', 'COCO-1000 content-token NLL'),
+              ('recap_image', 'ReCap-256 image-conditioned NLL')]
+    for ax, (key, title) in zip(axes, panels):
+        for arm, label, color, marker in [('n-twopass', 'P', '#1769aa', 'o'),
+                                           ('n-twopass-sep', 'P+R', '#c66b19', 's')]:
+            group = [r for r in rows if r['arm'] == arm]
+            x = [r['step'] / 1000 for r in group]
+            y = [r['metrics'][key]['value'] for r in group]
+            low = [r['metrics'][key]['ci95'][0] for r in group]
+            high = [r['metrics'][key]['ci95'][1] for r in group]
+            ax.plot(x, y, marker=marker, color=color, label=label, linewidth=1.8, markersize=4)
+            ax.fill_between(x, low, high, alpha=.13, color=color, linewidth=0)
+        ax.set_title(title, fontsize=10.5)
+        ax.set_xlabel('Training step (thousands)')
+        ax.set_ylabel('NLL (lower is better)')
+        ax.set_xticks([1, 5, 10, 22.667], ['1', '5', '10', '22.667'])
+        ax.grid(alpha=.17)
+    axes[0].legend(frameon=False)
+    fig.suptitle('SMA-65 · Two-pass held-out learning curves · Seed 42', fontsize=12)
+    fig.savefig(OUT / 'heldout-learning-curves.png', dpi=180)
+    plt.close(fig)
+    files = {name: dict(bytes=len(raw), sha256=sha(raw)) for name in
+             ('learning-curves.json', 'heldout-learning-curves.png', 'render.py')
+             for raw in [(OUT / name).read_bytes()]}
+    report = dict(status='passed', scientific_commit=HEAD, checkpoints=10, milestones=8,
+                  final_checkpoints=2, no_new_evaluations=True, no_new_statistics=True,
+                  no_checkpoint_selection=True, files=files)
+    (OUT / 'validation.json').write_text(json.dumps(report, indent=2) + '\n')
+    print(json.dumps(report))
+
+
+if __name__ == '__main__':
+    main()

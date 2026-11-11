@@ -478,7 +478,7 @@ The owner [accepted the registered conclusions on 2026-11-11](https://github.com
 - **Tower comparison:** P remains worse than X-dist on ImageNet-100, -2.60 pp [-4.20, -1.00]; its COCO caption-NLL contrast is unresolved, +0.0075 [-0.0033, 0.0181] nats. P+R is also worse than X-dist on SugarCrepe and ImageNet. Tower-quality across B is not established.
 - **Cost:** P+R/P measured median ratios are 1.192 for prefill, 1.572 for decode steps and 1.206 for scoring; see [the five-path report](results/inference-cost.json).
 
-Captain confirmation of these registered recommendations is requested. Remaining checkpoint learning curves, the two single-pass diagnostics and W&B synchronization continue under the existing plan. This is not final closeout or authorization for follow-on experiments. Existing comparator anchor qualifications and accepted post-hoc audits remain in force.
+The owner has accepted these registered conclusions. All eight prescribed milestone evaluations and the final checkpoints are included in the learning curves below. The two single-pass diagnostics and W&B synchronization continue under the existing plan. This is not final closeout or authorization for follow-on experiments. Existing comparator anchor qualifications and accepted post-hoc audits remain in force.
 
 ### Original comparator archives
 
@@ -511,7 +511,15 @@ The guard evaluated max gradient norm over steps 681-880 against ten times the m
 
 ![Reported cumulative training runtime and cumulative peak CUDA allocation](figures/training-resources.png)
 
-[Full-precision source identities and guard values](setup/evidence/training-diagnostics-20261109/preparation.json), [plotting source](setup/evidence/training-diagnostics-20261109/render-source.py) and [rendering environment](setup/evidence/training-diagnostics-20261109/plot-requirements.txt) make the figures traceable to the accepted public records. The original metrics and checkpoints remain retained. W&B synchronization is still pending; no unverified run link is presented. Final held-out scores, paired comparisons and inference cost are complete; the remaining checkpoint learning curves and single-pass diagnostics are pending.
+[Full-precision source identities and guard values](setup/evidence/training-diagnostics-20261109/preparation.json), [plotting source](setup/evidence/training-diagnostics-20261109/render-source.py) and [rendering environment](setup/evidence/training-diagnostics-20261109/plot-requirements.txt) make the figures traceable to the accepted public records. The original metrics and checkpoints remain retained. W&B synchronization is still pending; no unverified run link is presented. Final held-out scores, paired comparisons, inference cost and checkpoint learning curves are complete; the single-pass diagnostics remain pending.
+
+### Held-out learning curves
+
+The prescribed two-pass measurements at steps 1,000, 2,500, 5,000, 10,000 and 22,667 are complete for both arms. Shading shows the existing per-image 95% intervals from each accepted evaluation. These fixed-checkpoint curves are diagnostic; no checkpoint is selected or retrained from them. COCO caption-token and content-token NLL remain higher for P+R than P at all five checkpoints, while ReCap NLL declines for both arms.
+
+![Held-out two-pass learning curves for P and P+R at all prescribed checkpoints](figures/heldout-learning-curves.png)
+
+[Full-precision values and source identities](results/learning-curves.json) · [Validated plot inputs and rendering source](setup/evidence/heldout-learning-curves-20261111/collection.json).
 
 ### Single-pass comparator records
 
@@ -744,3 +752,5 @@ The five-path cost job completed on one H100 with 100 measured images, five warm
 - 2026-11-11 (2026-11-11T08:04:02.028990+00:00): submitted once the following prescribed closeout jobs: `eval-n-twopass-single-diagnostic-22667-a02 / a86d6f2e46ffeba2`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/psingle-and-final-milestone-20261111/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `16c9545e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. Any W&B synchronization is limited to the two completed formal training records, with the original run IDs and public readbacks; it performs no training or evaluation. Observation-only reporting correction: final Tier A captures are excluded from the single-pass diagnostic count; no training or evaluation output changed. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
 
 - 2026-11-11 (2026-11-11T08:04:50.455133+00:00): the prescribed evaluation for `n-twopass-sep-s42-twopass-10000` completed and passed full-file byte/SHA capture (4 files). Job `6d6d976f3272e96f` is terminal and retired from native polling. The owner has already accepted SMA-65 scientific conclusions; this completes a prescribed technical item. The approved scientific head, retained checkpoint and settings are unchanged. [Validated capture](setup/evidence/psingle-and-final-milestone-20261111/collection.json); [collected results](results/n-twopass-sep-s42-twopass-10000/).
+
+- 2026-11-11 (2026-11-11T08:25:42.230680+00:00): All eight prescribed milestone evaluations and both final checkpoints are plotted in the held-out learning curves. [Full values and source SHA identities](results/learning-curves.json). All captured inputs passed full byte/SHA verification; existing confidence intervals were retained without new statistics, inference or checkpoint selection. The stale request for scientific confirmation was aligned with the already accepted owner decision; technical diagnostics and delivery remain in progress.

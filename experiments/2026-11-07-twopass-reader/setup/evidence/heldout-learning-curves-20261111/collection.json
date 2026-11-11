@@ -1,0 +1,18 @@
+{
+  "render-source.py.txt": {
+    "bytes": 4576,
+    "sha256": "dbb70687876690bea9a33236bad84f2e7382b0f1375fc3a0fa04028c8d9c9f79"
+  },
+  "validation.json": {
+    "bytes": 690,
+    "sha256": "db9f1fc0c6b5fc54e14672fbaa6854b305729933bddba26f200114bad0527f01"
+  },
+  "learning-curves-artifacts.json": {
+    "bytes": 294,
+    "sha256": "4fbd02689d72082883c113a824b8bbb71768bf3fe19e731ce5e4c98279033a5d"
+  },
+  "result-files.json": {
+    "bytes": 188,
+    "sha256": "9fd0f0525495e2eb7695d4c28377a4cec3a65afab30981dd95b9e4172ebfff6f"
+  }
+}

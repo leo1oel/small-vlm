@@ -1,0 +1,10 @@
+{
+  "results/learning-curves.json": {
+    "bytes": 9744,
+    "sha256": "8b4a518fd70d990cf125af018f29dc59f5c3633ab4790196fc169108fd636b10"
+  },
+  "figures/heldout-learning-curves.png": {
+    "bytes": 129994,
+    "sha256": "98d93b103dd434bd74a5eac1a59a3dcef7394f151860812c94b22e09edb3c348"
+  }
+}

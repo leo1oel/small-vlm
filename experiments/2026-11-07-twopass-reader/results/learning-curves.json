@@ -1,0 +1,330 @@
+{
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "seed": 42,
+  "inference_path": "two_pass",
+  "source": "prescribed fixed checkpoints; held-out per-image intervals",
+  "checkpoint_selection": false,
+  "intervals_recomputed": false,
+  "rows": [
+    {
+      "arm": "n-twopass",
+      "step": 1000,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 4.567737820679479,
+          "ci95": [
+            4.509820734502419,
+            4.626207356821366
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.4696014749768205,
+          "ci95": [
+            4.406082233858622,
+            4.53407332619527
+          ]
+        },
+        "recap_image": {
+          "value": 1.9010849534313101,
+          "ci95": [
+            1.868472194160704,
+            1.9328282564890717
+          ]
+        }
+      },
+      "source_job": "8c4d0505a1d46ea2",
+      "collection_sha256": "0f5fc3babd75422de7c759077e5337d823e4bf302decbc1d6f0829a9076d9bab",
+      "tier_a_sha256": "185c5a2caf846dbdcc77a7f1006a767d8f3ce642c74a9d474b372094df381ac5",
+      "capture": "completed-evaluations/eval-n-twopass-milestone-1000-a02",
+      "all_capture_files_verified": 4
+    },
+    {
+      "arm": "n-twopass",
+      "step": 2500,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 4.416496803858309,
+          "ci95": [
+            4.356361267303422,
+            4.4774814256895805
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.298180310505158,
+          "ci95": [
+            4.232209126933288,
+            4.365433136279664
+          ]
+        },
+        "recap_image": {
+          "value": 1.6837205269471778,
+          "ci95": [
+            1.6510347662683464,
+            1.7163305853419741
+          ]
+        }
+      },
+      "source_job": "4da4b64226566258",
+      "collection_sha256": "ebba639344f86b7485f09b63f38e9c853ae7c3de91518ebc986a174a80df0384",
+      "tier_a_sha256": "a2a51b4b9bcbb074b463be02d24b47d0a367336f0da25d99fd89c8c21ed66023",
+      "capture": "completed-evaluations/eval-n-twopass-milestone-2500-a02",
+      "all_capture_files_verified": 4
+    },
+    {
+      "arm": "n-twopass",
+      "step": 5000,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 4.438261190395642,
+          "ci95": [
+            4.375531671025863,
+            4.501314463860144
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.2834436544584875,
+          "ci95": [
+            4.214622026581988,
+            4.352500138661621
+          ]
+        },
+        "recap_image": {
+          "value": 1.5583250609127148,
+          "ci95": [
+            1.5249921058113485,
+            1.5915840033772095
+          ]
+        }
+      },
+      "source_job": "5514d1e9c9fa8ca6",
+      "collection_sha256": "402fd2d83af4fda7c52f15afbf5b0dc6e8c53fdfa0352a6e17ee9308f7f1774c",
+      "tier_a_sha256": "fdd56ad126d7682dc7606068c3b4efc771d93060ae1b2cc78f3dfea49415caf8",
+      "capture": "completed-evaluations/eval-n-twopass-milestone-5000-a02",
+      "all_capture_files_verified": 4
+    },
+    {
+      "arm": "n-twopass",
+      "step": 10000,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 4.510791323753228,
+          "ci95": [
+            4.447515581456909,
+            4.573415551188175
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.318356265404057,
+          "ci95": [
+            4.247885034743826,
+            4.387749938414207
+          ]
+        },
+        "recap_image": {
+          "value": 1.4479022163248336,
+          "ci95": [
+            1.4140252057386855,
+            1.481626997105673
+          ]
+        }
+      },
+      "source_job": "0bb8261d0dc0dfc2",
+      "collection_sha256": "b4ec6ad2517ebd5ccf56f4a8c3795caa9557c03d7132429e3832b859848eaf69",
+      "tier_a_sha256": "69fa21f0e563360678cfaee82c2899c6ec702e75a6eb01791fdc9ca9abcf925b",
+      "capture": "completed-evaluations/eval-n-twopass-milestone-10000-a02",
+      "all_capture_files_verified": 4
+    },
+    {
+      "arm": "n-twopass",
+      "step": 22667,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 4.573053384400127,
+          "ci95": [
+            4.508490147044448,
+            4.637819446236786
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.352684714416521,
+          "ci95": [
+            4.280668094823837,
+            4.4241342024926125
+          ]
+        },
+        "recap_image": {
+          "value": 1.3637910674112903,
+          "ci95": [
+            1.330256358034807,
+            1.3979607483462146
+          ]
+        }
+      },
+      "source_job": "0e746a87544d54dc",
+      "collection_sha256": "cb40246b6e8bfc8eeb6090e43c5ee52122f08427c3dba9ad5a191b4ea1f2be22",
+      "tier_a_sha256": "6eed70358160d44860ffc7c40dc02a97af9995d6c0e5b03ae28edb0b011c2aca",
+      "capture": "completed-judges/judge-n-twopass-s42-twopass-a02",
+      "all_capture_files_verified": 25
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 1000,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 5.281864005073663,
+          "ci95": [
+            5.215932207985443,
+            5.349506931492583
+          ]
+        },
+        "coco_content_token": {
+          "value": 5.252730442573467,
+          "ci95": [
+            5.179732717597636,
+            5.328288945478791
+          ]
+        },
+        "recap_image": {
+          "value": 1.8996257152503306,
+          "ci95": [
+            1.8670551339587147,
+            1.9311904164382796
+          ]
+        }
+      },
+      "source_job": "05bcc66fc407736c",
+      "collection_sha256": "d77d955bd299a72fdb145e67773185a16e8169aba9a83f9e43ea73e7302747f6",
+      "tier_a_sha256": "a21f6fd9aa9cd74ae3c76e3082ff3dcc881a11238b2330f709cd9ef4255e7a0a",
+      "capture": "completed-evaluations/eval-n-twopass-sep-milestone-1000-a02",
+      "all_capture_files_verified": 4
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 2500,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 5.0318575282751565,
+          "ci95": [
+            4.966073230765378,
+            5.098137407536911
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.972068708394491,
+          "ci95": [
+            4.899446654232902,
+            5.046173341178671
+          ]
+        },
+        "recap_image": {
+          "value": 1.6802432768729862,
+          "ci95": [
+            1.6471501024033868,
+            1.7128855161274041
+          ]
+        }
+      },
+      "source_job": "fc75d57eb4cdba5c",
+      "collection_sha256": "c2eaf9172571e9f58afb602402227981777aa48fc157c28f4e815f20e833970b",
+      "tier_a_sha256": "7b8ba8b0d30fe6089ddd6ea043f3a51504274e57199b39f2132d236900d5099f",
+      "capture": "completed-evaluations/eval-n-twopass-sep-milestone-2500-a02",
+      "all_capture_files_verified": 4
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 5000,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 5.039932731781628,
+          "ci95": [
+            4.970636792499327,
+            5.109847199263997
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.951793402436161,
+          "ci95": [
+            4.875320436140377,
+            5.030635281776046
+          ]
+        },
+        "recap_image": {
+          "value": 1.5549746457183302,
+          "ci95": [
+            1.5215277792879072,
+            1.5884164936720415
+          ]
+        }
+      },
+      "source_job": "f1c80ae82c4870e6",
+      "collection_sha256": "47b0010a68e8ecb3aebc4b778d8e3f71d0b7cff015d3bd32b5b328f310fcc605",
+      "tier_a_sha256": "cc1ec61264e06b211d1ead1801611c313ce7be7bee19b5cc658864048d06c5a6",
+      "capture": "completed-evaluations/eval-n-twopass-sep-milestone-5000-a02",
+      "all_capture_files_verified": 4
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 10000,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 4.98169216340797,
+          "ci95": [
+            4.911268830636755,
+            5.052868817188563
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.865567408477905,
+          "ci95": [
+            4.786919722316037,
+            4.945519595925084
+          ]
+        },
+        "recap_image": {
+          "value": 1.4437140059682445,
+          "ci95": [
+            1.409887102700146,
+            1.477497173916506
+          ]
+        }
+      },
+      "source_job": "6d6d976f3272e96f",
+      "collection_sha256": "4bc1dab4ef81a2653a8040a77e2f1e670c6d5d260594269253a7143ddf6b2858",
+      "tier_a_sha256": "b5f2e7633353be8babdb2f597c335167bde9237e36daa4daf3089c2bf8f1ad91",
+      "capture": "completed-evaluations/eval-n-twopass-sep-milestone-10000-a02",
+      "all_capture_files_verified": 4
+    },
+    {
+      "arm": "n-twopass-sep",
+      "step": 22667,
+      "metrics": {
+        "coco_caption_token": {
+          "value": 5.054761363116369,
+          "ci95": [
+            4.981760742072249,
+            5.127813805125182
+          ]
+        },
+        "coco_content_token": {
+          "value": 4.889190635157282,
+          "ci95": [
+            4.807456642967803,
+            4.972661758995133
+          ]
+        },
+        "recap_image": {
+          "value": 1.3558250651245736,
+          "ci95": [
+            1.3221422692181595,
+            1.3899006034979164
+          ]
+        }
+      },
+      "source_job": "7e6e4bda2a4400a9",
+      "collection_sha256": "2ab5d0a61b18910c6e245b85d1db54ba4d0bd5d27ac04aa8e0649ea4538c30a1",
+      "tier_a_sha256": "67543df647d7a9c7bb14938a95d9866d1e9d60f4f7718db69e985ab5571c98bd",
+      "capture": "completed-judges/judge-n-twopass-sep-s42-twopass-a02",
+      "all_capture_files_verified": 25
+    }
+  ]
+}
