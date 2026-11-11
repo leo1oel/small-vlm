@@ -40,10 +40,11 @@ jobs:
   - {"id": "d7ba3e4c108e5523", "arm": "n-reader-s42", "kind": "comparator-eval", "state": "FAILED"}
   - {"id": "b349ec616c9bcc12", "arm": "n-none-s42", "kind": "comparator-eval", "state": "COMPLETED"}
   - {"id": "0f39d3c59429c60b", "arm": "n-twopass-rsep", "kind": "eval", "state": "COMPLETED"}
-  - {"id": "ef802c6dab3055d2", "arm": "n-reader-joint", "kind": "eval"}
+  - {"id": "ef802c6dab3055d2", "arm": "n-reader-joint", "kind": "eval", "state": "COMPLETED"}
   - {"id": "561758a660741c3c", "arm": "n-twopass-rsep-s42-twopass", "kind": "judge", "state": "COMPLETED"}
   - {"id": "dca6c3929ff62892", "arm": "n-none-twopass", "kind": "eval"}
   - {"id": "0080b78f132af0fb", "arm": "x-none-s42", "kind": "comparator-eval"}
+  - {"id": "e62f8a430ffdb77f", "arm": "n-reader-joint-s42", "kind": "judge"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -54,7 +55,7 @@ tldr:
   answer: "All three prescribed controls completed 22,667 steps with exact step-1 anchors and passed post-warmup guards. The scientific hypotheses await their held-out evaluations and paired comparisons."
   meaning: "Training is technically complete; the new controls are not scientifically accepted yet. Existing R-CE scores passed a separately labelled post-hoc observer audit without inference or judge repeats."
   needs_decision:
-  progress: "All three formal arms completed 22,667 steps with exact anchors and passed post-warmup guards. R-CE existing outputs passed the labelled post-hoc audit without inference or judge repeats. The remaining prescribed comparator scores, final/milestone evaluations, cost, comparison and returns continue."
+  progress: "All three formal arms completed 22,667 steps with passed anchors and post-warmup guards. Existing R-CE scores passed the labelled post-hoc audit; its original wrapper failure stays recorded. Prescribed final and milestone evaluations, comparator scoring, cost, comparison and model-only returns are being released as their preparation lanes become available. Scientific conclusions await the held-out comparisons."
   eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -683,3 +684,7 @@ Filled at the results stage.
 - 2026-11-11 (2026-11-11T08:26:18.881134+00:00): submitted once the following prescribed existing-checkpoint evaluation jobs: `comparator-x-none-s42-a19 / 0080b78f132af0fb`. Exact native receipts, resource requests, dependency SHA identities and frozen source pins are in [this batch](setup/evidence/xnone-comparator-started-20261111/collection.json). Comparator score jobs use the existing final checkpoints and preserve the accepted captions and judge archives. The separate ImageNet job, when listed, changes only the prescribed period-free ImageNet result for the five SMA65 paths; all other accepted metrics remain unchanged. No training or judge pass is rerun by these jobs. At most two bulk preparation pools and sixteen source readers are reserved; queued preparations count. The fresh a19 observer recognizes the native omitted single-path ReCap header and native judge archive shape; eight CPU rejection/acceptance fixtures passed. R-CE has no config in a19 and cannot be resubmitted by it. Original checkpoints, scientific code, settings, arms and seed remain unchanged. No Azure input download occurs; retained verified inputs are reused. Submission is not a completed evaluation.
 
 - 2026-11-11: An initial local status-record call used the post-evaluation registry, which excludes comparator-a19, and stopped before writing records. The existing auxiliary recorder recorded the already submitted X-none job; no scheduler submission or worker operation was repeated. [Public correction receipt](setup/evidence/xnone-comparator-started-20261111/record-route-correction.json).
+
+- 2026-11-11 (2026-11-11T08:41:03.051487+00:00): submitted once the following prescribed closeout jobs: `judge-n-reader-joint-s42-a15 / e62f8a430ffdb77f`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/rjoint-final-gpu-and-judge-20261111/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `9acf895e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. New final CAPEval judges, when listed, use the owner-approved single saved pass. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-11 (2026-11-11T08:41:22.782712+00:00): the prescribed evaluation for `n-reader-joint-s42` completed and passed full-file byte/SHA capture (15 files). Job `ef802c6dab3055d2` is terminal and retired from native polling. SMA-66 scientific conclusions still await the complete prescribed paired comparisons. The approved scientific head, retained checkpoint and settings are unchanged. [Validated capture](setup/evidence/rjoint-final-gpu-and-judge-20261111/collection.json); [collected results](results/n-reader-joint-s42/).
