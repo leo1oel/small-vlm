@@ -1,0 +1,25 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-sma65-tillicum-score/ckpt/n-twopass-s42/checkpoint-22667",
+  "saved_gate": 1.0,
+  "base_gate": 1.0,
+  "dtype": "fp32",
+  "conditions": [
+    "image",
+    "shuffled"
+  ],
+  "gates": [],
+  "max_caption_tokens": 0,
+  "self_distill_path": "two_pass",
+  "extra_passes": {
+    "schedule": "d14",
+    "passes": 2,
+    "map": "ridge",
+    "pass1_depth": 14,
+    "maps": "/gpfs/scrubbed/jiawei/svlm-p-mechanism/run/maps/depth/d14.pt"
+  },
+  "validation": {
+    "key": "000003369564",
+    "model_loss": 1.6720200777053833,
+    "scorer": 1.672020242797385
+  }
+}

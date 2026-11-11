@@ -170,7 +170,9 @@ def seen_readout(
     select, val = ridge.coefficients(z["select"]), ridge.coefficients(z["val"])
     out = []
     for table in tables:
-        scores = [per_image(centred_scores(c @ table, table), labels["select"])[1].mean() for c in select]
+        scores = [
+            per_image(centred_scores(c @ table, table), labels["select"])[1].mean() for c in select
+        ]
         best = int(np.argmax(scores))
         hit, cos = per_image(centred_scores(val[best] @ table, table), labels["val"])
         out.append({"alpha": ALPHAS[best], "hit": hit, "cos": cos})
@@ -592,8 +594,7 @@ def analyze(args: argparse.Namespace) -> None:
     for name, data in loaded.items():
         info = json.loads(str(data["meta"]))
         meta[name] = {
-            k: info.get(k)
-            for k in ("checkpoint", "self_distill_path", "image_rows", "random_init")
+            k: info.get(k) for k in ("checkpoint", "self_distill_path", "image_rows", "random_init")
         }
         for stream in info["streams"]:
             label = name if stream == "single" else f"{name}/{stream}"
