@@ -1,0 +1,42 @@
+{
+  "result-files.json": {
+    "bytes": 1917,
+    "sha256": "4b0b4262dfa7bbe6e9c7cc7abafffa637350bb1537fbbe01bbe38cebe026ebc7"
+  },
+  "capture-collection.json": {
+    "bytes": 3077,
+    "sha256": "c2eaf9172571e9f58afb602402227981777aa48fc157c28f4e815f20e833970b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-milestone-2500-a02/collection.json",
+    "stored_name": "capture-collection.json",
+    "stored_bytes": 3077,
+    "stored_sha256": "c2eaf9172571e9f58afb602402227981777aa48fc157c28f4e815f20e833970b",
+    "compression": null
+  },
+  "capture-completion.json": {
+    "bytes": 318,
+    "sha256": "ca449ace0c2dfbdbbe7afd63011965bd860c8c5f50aca44577c70f5b606b686b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-milestone-2500-a02/completion.json",
+    "stored_name": "capture-completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "ca449ace0c2dfbdbbe7afd63011965bd860c8c5f50aca44577c70f5b606b686b",
+    "compression": null
+  },
+  "capture-evaluation-validation.json": {
+    "bytes": 1640,
+    "sha256": "dfc7b130c211c3f4615ccdc4783d0433632db26946fd6ae0112716c0263802ec",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-milestone-2500-a02/evaluation-validation.json",
+    "stored_name": "capture-evaluation-validation.json",
+    "stored_bytes": 1640,
+    "stored_sha256": "dfc7b130c211c3f4615ccdc4783d0433632db26946fd6ae0112716c0263802ec",
+    "compression": null
+  },
+  "capture-processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-milestone-2500-a02/processor-validation.json",
+    "stored_name": "capture-processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  }
+}
