@@ -7,7 +7,7 @@ owner: firstmate (svlm-midswitch-arm)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: In a single native pass, does running the image rows of layers 15-28 on the language weights (text Q/K/V/O instead of the image-specific ones) recover most of the two-pass model's share of the COCO-1000 content-token gap G, or does it stay near the native baseline?
-pr: # full https:// URL once the PR is open
+pr: https://github.com/leo1oel/small-vlm/pull/113
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-midswitch-arm
