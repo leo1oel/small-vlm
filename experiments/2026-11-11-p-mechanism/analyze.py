@@ -201,9 +201,7 @@ def summarize(tables: dict[str, dict], metrics: list[str], n_items: int) -> dict
 def anchor(committed: dict[str, Any], scored: dict[str, Any], metrics: list[str]) -> float:
     if committed["keys"] != scored["keys"]:
         raise ValueError("anchor image sets differ")
-    return max(
-        float(np.abs(committed[m][i] - scored[m][i]).max()) for m in metrics for i in (0, 1)
-    )
+    return max(float(np.abs(committed[m][i] - scored[m][i]).max()) for m in metrics for i in (0, 1))
 
 
 def main() -> None:
@@ -233,7 +231,9 @@ def main() -> None:
     for tables in (coco, recap):
         first = next(iter(tables.values()))["keys"]
         if any(t["keys"] != first for t in tables.values()):
-            raise ValueError(f"image sets differ: { {n: len(t['keys']) for n, t in tables.items()} }")
+            raise ValueError(
+                f"image sets differ: { {n: len(t['keys']) for n, t in tables.items()} }"
+            )
     committed = READOUT / "n-twopass-s42-twopass"
     analysis = {
         "anchor": {
@@ -264,7 +264,9 @@ def main() -> None:
             print(f"\n{task} {metric}: G {m['G']:.4f} {m['G_ci']}")
             for name, value in m["value"].items():
                 lo, hi = m["share_of_G_ci"][name]
-                print(f"  {name:16s} {value:.4f}  share {m['share_of_G'][name]:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+                print(
+                    f"  {name:16s} {value:.4f}  share {m['share_of_G'][name]:+.3f} [{lo:+.3f}, {hi:+.3f}]"
+                )
         for name, c in analysis[task]["c1_p_minus_own"].items():
             for metric, v in c.items():
                 lo, hi = v["difference_ci"]
@@ -273,7 +275,9 @@ def main() -> None:
                     f"{v['own_share_lost']:+.3f} diff {v['difference']:+.3f} [{lo:+.3f}, {hi:+.3f}]"
                 )
         for metric, d in analysis[task]["dose"].items():
-            print(f"  dose {metric}: {d['order']} {[round(s, 3) for s in d['share']]} monotone draws {d['monotone_fraction_of_draws']:.3f}")
+            print(
+                f"  dose {metric}: {d['order']} {[round(s, 3) for s in d['share']]} monotone draws {d['monotone_fraction_of_draws']:.3f}"
+            )
 
 
 if __name__ == "__main__":
