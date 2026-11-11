@@ -36,8 +36,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress:
-  eta:
+  progress: "smoke passed; the one training run is queued on a full partition; comparators and the cross-cluster anchor are scored"
+  eta: "about 2.5 h once the run starts"
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
     Model: Qwen3-0.6B, native ARM-E, fully trainable, the same ImageNet-distilled Stage-1 transplant as the baseline
@@ -211,7 +211,21 @@ The readings in Question and hypothesis decide the answer; the other measurement
 
 ## Results
 
-Filled at the results stage.
+M's own results are filled when its run finishes.
+The two parts that do not depend on M are below; both come from the readout dry run (job 448237, `results/` rows at `a145b40c`), and the final `readout.json` recomputes them on the same draws.
+
+### The cross-cluster anchor passes on every measurement
+
+M trains on Tillicum and N-dist, X-dist, R-SEP and P trained on merlin, so the comparison needs a matched anchor first (docs/experiment-workflow.md#results-and-figures).
+SMA-56's Tillicum N-dist run, the same recipe and seed on 4 x H200, matches merlin's `n-dist-s42` on all 18 measurements of the readout at their own margins: COCO-1000 content-token NLL −0.0016 [−0.0051, +0.0017] and caption-token NLL −0.0003 [−0.0034, +0.0027] nats (margin 0.012, reproducing SMA-56's own check), ReCap-256 NLL +0.0001 [−0.0001, +0.0003] (0.003), the six POPE AUROCs between −0.0064 and −0.0009 (0.01), the four SugarCrepe accuracies between −0.0025 and +0.0023 (0.01), and ImageNet-100 −0.0050 [−0.0110, +0.0000] period-free and +0.0000 [−0.0090, +0.0090] in the committed form (0.02).
+In shares of G the anchor sits at 0.005 [−0.005, 0.015] on content-token NLL, so the cluster contributes about half a percent of G where the cells of the 2x2 differ by tens of percent.
+Two POPE AUROCs have CIs that exclude zero while staying inside the margin (image-only −0.0039 and gray-referenced −0.0064), and on gray-referenced POPE G itself is only 0.029, so that one measurement's shares of G carry a cluster term of about 0.2; POPE gray-referenced is read on the raw contrast there rather than as a share.
+Every arm is therefore compared with both N-dists, and the primary reading uses merlin's N-dist as the zero point with the Tillicum anchor's share reported beside it.
+
+### The read-depth cell of the 2x2
+
+SMA-56's learned read depth, the cell where text reads a fully encoded image but the image rows keep the image-specific weights, closes 0.047 [0.008, 0.087] of G on COCO-1000 content-token NLL (0.041 [−0.002, 0.084] caption-token, the paper's 4%), against P's 0.945 [0.913, 0.977].
+Its image dependence is lower than N-dist's, so it closes −0.121 [−0.179, −0.069] of the content-token shuffled gap: reading the encoded image through learned depth weights lowers caption NLL a little and uses the image less, as SMA-56 found.
 
 ## Log
 
@@ -227,3 +241,4 @@ Filled at the results stage.
 - 2026-11-10: the CAPEval anchor check (447967) regenerated the anchor's first 20 CAPEval captions at `a145b40c`, and all 20 equal the committed SMA-56 captions character for character (`results/capeval-anchor-check/comparison.json`), so M's captions at this commit compare with the anchor's committed ones.
 - 2026-11-10: a readout dry run (448237, `readout.py --m n-dist-tillicum-s42 --no-capeval` into scratch, plus `capeval()` with the anchor's judge passes standing in for M's) ran every measurement end to end.
     It already gives the cross-cluster check: the Tillicum N-dist anchor closes 0.005 [−0.005, 0.015] of G on content-token NLL against merlin's N-dist, and SMA-56's read depth closes 0.047 [0.008, 0.087].
+- 2026-11-10: the cross-cluster anchor passes on all 18 measurements (Results), so M can be read against the merlin-trained cells of the 2x2.
