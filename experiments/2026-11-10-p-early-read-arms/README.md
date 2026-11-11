@@ -2,38 +2,31 @@
 id: 2026-11-10-p-early-read-arms
 title: "P's early-read split, trained: Arm A (no second-pass text->image reads in layers 1-14) and Arm M (second-pass image rows inserted at layer 15)"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
-owner: firstmate (svlm-p-early-read-arms)
+status: proposed
+owner: firstmate (svlm-p-early-read-arms); runner seed launches it
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
-runner: tillicum
+runner: seed
 question: Trained exactly as P, does the native two-pass model keep P's gain over N-dist when its second-pass text cannot read the image in layers 1-14 (A), and when the image rows also skip those layers and enter at layer 15 (M), and so which row of the owner's reading table holds?
 pr: https://github.com/leo1oel/small-vlm/pull/112
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
-linear:
-branch: fm/svlm-p-early-read-arms
+linear: SMA-67
+# Empty on purpose: this record lives on the firstmate task branch fm/svlm-p-early-read-arms,
+# which cannot carry the Linear key, so the issue and the PR are linked by `linear:` and `pr:`.
+branch:
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit: 3805b47457f705670f96f5b5abf69e5a982389d6
+# The code seed runs is complete at 3805b474 (the arms, their configs and tests); `sync`
+# records the approved PR head here, and it must equal 3805b474 outside experiments/.
+commit:
 config: exp-campaign-n-twopass-cut14 (A), exp-campaign-n-twopass-insert14 (M)
-launcher: devtools/campaign.py submit <n-twopass-cut14|n-twopass-insert14> --size 0.6b --seed 42 --no-eval, then SELF_DISTILL_PATH=two_pass PASSES=1 devtools/eval_tier_a.sh per final checkpoint, experiments/2026-11-10-p-early-read-arms/sink_check.sh, and readout.py
+launcher: devtools/campaign.py submit <n-twopass-cut14|n-twopass-insert14> --size 0.6b --seed 42 --no-eval, then SELF_DISTILL_PATH=two_pass PASSES=1 devtools/eval_tier_a.sh per final checkpoint; on Tillicum afterwards, experiments/2026-11-10-p-early-read-arms/sink_check.sh and readout.py on the returned checkpoints
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster: tillicum
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: /gpfs/scrubbed/jiawei/svlm-p-early-read-arms/2026-11-10-p-early-read-arms
-gpu_budget: 2 jobs x 4 H200 x about 4.5 h, about 36 GPU-h for training (one seed per arm; 0.60 s per step measured at the per-GPU shape), plus 0.2 H200-hours of smoke and about 1.5 full-H200 hours of MIG-slice scoring, captioning and the sink check, and 2 CAPEval judge passes as CPU jobs
+output_root: $VLM_RUNS_ROOT/2026-11-10-p-early-read-arms
+gpu_budget: 2 jobs x 4 GPUs x about 5-6 h on seed, about 40-48 GPU-h for training (one seed per arm; P's own merlin step time was 0.84 s), plus seed's smoke and two tier-A evaluations (about 3-5 GPU-h) and 2 CAPEval judge passes as CPU jobs; on Tillicum afterwards about 1.5 full-H200 hours of MIG-slice scoring and the sink check. Tillicum already spent 0.2 H200-hours of smoke and 0.06 H200-hours of sink-check harness time.
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs:
-  - {id: 448282, arm: all, kind: smoke}
-  - {id: 448286, arm: n-twopass-s42-twopass, kind: smoke}
-  - {id: 448506, arm: n-twopass-cut14, kind: train}
-  - {id: 448507, arm: n-twopass-insert14, kind: train}
-  - {id: 448589, arm: n-twopass-cut14, kind: eval}
-  - {id: 448590, arm: n-twopass-cut14, kind: eval}
-  - {id: 448591, arm: n-twopass-cut14, kind: judge}
-  - {id: 448592, arm: n-twopass-cut14, kind: eval}
-  - {id: 448593, arm: n-twopass-insert14, kind: eval}
-  - {id: 448594, arm: n-twopass-insert14, kind: eval}
-  - {id: 448595, arm: n-twopass-insert14, kind: judge}
-  - {id: 448596, arm: n-twopass-insert14, kind: eval}
+# Seed fills these at launch; Tillicum's smoke and cancelled jobs are in the Log.
+jobs: []
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -54,9 +47,9 @@ tldr:
     LR schedule: 2e-5 for every group, 3% warmup, cosine to 0
     Precision: fp32 master weights, bf16 autocast
     Seeds: 42 (one run per arm)
-    Compute: Tillicum, 4 H200 per run, about 36 GPU-h training; P and the comparators trained on merlin (4 H100)
+    Compute: seed cluster (merlin), 4 GPUs per run, about 40-48 GPU-h training, the cluster P and every comparator trained on; scoring of the returned checkpoints on Tillicum
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
-return_checkpoints: {steps: [], optimizer: false}
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
 wandb:
   runs: {}
@@ -68,7 +61,7 @@ wandb:
 P is SMA-65's `n-twopass` (<https://github.com/leo1oel/small-vlm/pull/101>): S-own's two passes over the same native weights, trained on the two-pass caption CE alone.
 On Tillicum it closes 0.945 [0.913, 0.977] of G, the N-dist to X-dist gap in COCO-1000 content-token NLL (`experiments/2026-11-10-sma65-tillicum-readout`).
 This experiment trains two controls of P that remove one of the two things its second pass does below the middle of the stack, to say which one the gain needs.
-It is a firstmate task opened as a direct PR with no Linear issue.
+Runner `seed` trains both arms on merlin, where P and every comparator trained; Tillicum wrote the code and scores the returned checkpoints.
 The captain approved training both arms together in the words relayed by firstmate's brief: "他的实验建议我同意，尤其是训练 A 版本。... A 版本和"第 14 层插入"一起开训。上面那张表要两个结果都有才能读，各约 20 GPU-h。" ("I agree with his proposed experiments, especially training version A. ... Train version A and 'insert at layer 14' together. The table above can only be read with both results; about 20 GPU-h each.")
 
 ## Question and hypothesis
@@ -148,12 +141,12 @@ Everything is P's (`experiments/2026-11-07-twopass-reader/README.md`, Settings s
 | Steps and tokens       | 22,667 optimizer steps, 64k tokens per step (4 GPUs x GA 2 x 8,000 tokens), about 1.28M image-caption samples                                                  |
 | Optimizer and schedule | AdamW (0.9, 0.999), weight decay 0, grad clip 1.0, LR 2e-5 for every group including the second pass's norms and connector, 3% warmup (680 steps), cosine to 0 |
 | Precision              | fp32 master weights, bf16 autocast; default throughput profile, `compile_decoder_layers` off                                                                   |
-| Data and order         | encoder-recap-clean-v1 (Tillicum's local copy), seed 42 (`stream_seed_offset` 0), P's sample order                                                             |
+| Data and order         | encoder-recap-clean-v1, seed 42 (`stream_seed_offset` 0), P's sample order                                                                                     |
 | Visual prior           | the ImageNet-distilled ARM-E Stage-1 `campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520`, transplanted into the LM                        |
 | Second pass            | S-own's: its own RMSNorm gains and the residual GELU connector on the spliced rows (2.2M parameters)                                                           |
 | Loss                   | the two-pass caption CE alone (`single_pass_ce: false`, `kl_weight: 0`)                                                                                        |
-| Checkpoints            | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, kept in place on Tillicum scratch                                                                            |
-| Environment            | cluster `tillicum`, the `small-vlm-t214` venv (torch 2.14.1, transformers 5.19.0), 4 H200 141 GB on one node per run                                           |
+| Checkpoints            | milestones at 1k, 2.5k, 5k, 10k and 22,667 steps, all returned to Azure without optimizer state                                                                |
+| Environment            | cluster `merlin` (runner seed), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB on one node per run, as P and every comparator     |
 
 | Arm | Launcher arm / config                                    | Differs from                                                    | Parameters   |
 | --- | -------------------------------------------------------- | --------------------------------------------------------------- | ------------ |
@@ -165,34 +158,45 @@ One seed per arm, two new training runs.
 
 ### Confounds
 
-- **Cluster.**
-    P, N-dist and X-dist trained on merlin (4 H100 80 GB); A and M train on Tillicum (4 H200).
-    All six final checkpoints are scored on Tillicum with the same scorers, and the arms' off path is P's code bit for bit at the same lock, data order and slice, but the workflow's fairness rule asks for a matched anchor run (P retrained on Tillicum, about 20 GPU-h), which this experiment does not include.
-    A − P and M − P therefore carry hardware nondeterminism as well as single-seed variation; [the decision rule](#decision-rule) says when that matters.
-- **No step-1 anchor.**
-    A and M change the forward from step 1, so their step-1 losses cannot be checked against P's merlin value; the smoke's P reference run on the same Tillicum slice is the in-cluster comparison for their first steps.
+- **Cluster: matched by construction.**
+    A and M train on merlin, the cluster and slice shape P, N-dist, X-dist and every comparator trained on, under the same lock, data order and 4-GPU slice, so A − P and M − P carry no hardware difference and need no anchor run.
+    This is why the experiment moved off Tillicum (Log, 2026-11-11): the first plan trained the arms on H200s against merlin-trained comparators, which the fairness rule would have made us anchor with a retrained P.
+    Scoring then happens in one place too: seed returns the final checkpoints through Azure and Tillicum scores them against its committed comparator rows ([Evaluation plan](#evaluation-plan)).
+- **No step-1 anchor for the arms.**
+    A and M change the forward from step 1, so neither step-1 loss can be checked against P's merlin value (12.357720375061035); seed's smoke of P's own arm (`n-twopass`, 4 steps) reproduces it instead, which is the environment check the campaign's free anchor gives.
 - **The sink row** is readable by text in layers 1-14 in both arms ([The sink check](#the-sink-check)).
 - **One seed per arm**, as every comparator.
 
 ## Run
 
-Environment: cluster `tillicum` ([docs/clusters/tillicum.md](../../docs/clusters/tillicum.md)), venv `small-vlm-t214` (torch 2.14.1, transformers 5.19.0), 4 H200 141 GB per training run; scoring on H200 MIG 1g.18gb slices.
-Every job runs a frozen copy of `commit` (`git archive` into `/gpfs/scrubbed/jiawei/svlm-p-early-read-arms/code-<sha>`, `.venv` linked to the shared venv, `COMMIT` holding the SHA), so edits to the branch never reach a running or requeued job.
+Environment: cluster `merlin` ([docs/clusters/merlin.md](../../docs/clusters/merlin.md)), the `small-vlm-t214` lock (torch 2.14.1, transformers 5.19.0), 4 H100 80 GB per training run.
+Runner `seed` launches both arms once the captain approves, following the runbook ([onboarding-external-agent.md](../../docs/onboarding-external-agent.md#11-wait-for-approval-then-launch)): from a checkout at `commit` that stays untouched until the last job, including resubmissions, has started, since jobs import the code when they start.
 
 ```bash
-S=/gpfs/scrubbed/jiawei/svlm-p-early-read-arms; C=$S/code-<sha>; ID=2026-11-10-p-early-read-arms
-# smoke: P (reference), A and M, 300 steps each on one H200 under debug QoS, one allocation
-REPO=$C VLM_RUNS_ROOT=$S VLM_EXPERIMENT=$ID devtools/submit.sh slice --gpus=h200:1 --cpus-per-task=8 \
-  --mem=120G --qos=debug --time=00:59:00 --job-name=p-early-read-smoke experiments/$ID/smoke.sh 300
-# training, from $C at `commit`; a run past its wall time saves, stops and requeues itself
+ID=2026-11-10-p-early-read-arms; ROOT=$VLM_RUNS_ROOT/$ID
+export VLM_EXPERIMENT=$ID VLM_LOG_DIR=$ROOT/logs
+# smoke before approval: 4 steps per arm on the 4-GPU slice, with P's arm as the environment check
+for ARM in n-twopass n-twopass-cut14 n-twopass-insert14; do
+  VLM_ARM=$ARM uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 \
+    --mode smoke --no-eval
+done
+# the two formal runs, after approval, each with its tier-A evaluation chained behind it
 for ARM in n-twopass-cut14 n-twopass-insert14; do
-  REPO=$C VLM_RUNS_ROOT=$S VLM_EXPERIMENT=$ID VLM_ARM=$ARM VLM_GIT_COMMIT=<sha> \
-    uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b --seed 42 --no-eval \
-    --sbatch=--time=08:00:00 --sbatch=--job-name=p-early-read-$ARM
+  TRAIN=$(VLM_ARM=$ARM uv run --no-sync python devtools/campaign.py submit $ARM --size 0.6b \
+    --seed 42 --no-eval | sed -n 's/.*Submitted batch job //p')
+  SELF_DISTILL_PATH=two_pass PASSES=1 devtools/eval_tier_a.sh \
+    "$ROOT/$ARM/0.6b/s42/cosine/checkpoint-22667" "$ROOT/eval/$ARM" --name $ID-$ARM --after $TRAIN
+done
+# once both runs have finished: return the checkpoints and commit the evaluation rows
+for ARM in n-twopass-cut14 n-twopass-insert14; do
+  uv run --no-sync python devtools/checkpoint_return.py upload $ID $ARM "$ROOT/$ARM/0.6b/s42/cosine"
+  uv run --no-sync python devtools/experiments.py collect $ID $ARM "$ROOT/eval/$ARM"
 done
 ```
 
-Smoke check before approval: job 448282 (one H200 under debug QoS, code `22a628e6`, 10 min 44 s) trained P, A and M for 300 steps each through `devtools/train_campaign.slurm` at the one-GPU smoke slice (GA 2 x 8,000 tokens, the full runs' per-GPU work), on the same sample order, the Stage-1 transplant and the full schedule horizon, and saved `checkpoint-300`.
+`campaign.py` sets the slice (4 GPUs x GA 2 x 8,000 tokens), the schedule, the seed and the run directory, so the arm name is the only per-arm argument; the GPU count must stay 4, since the effective batch is part of the experiment.
+
+Smoke evidence from Tillicum (the first plan's cluster), kept because it shows the arms train and what they cost: job 448282 (one H200 under debug QoS, code `22a628e6`, 10 min 44 s) trained P, A and M for 300 steps each through `devtools/train_campaign.slurm` at the one-GPU smoke slice (GA 2 x 8,000 tokens, the full runs' per-GPU work), on the same sample order, the Stage-1 transplant and the full schedule horizon, and saved `checkpoint-300`.
 The saved `config.json` carries `self_distill_second_pass_text_image_cut_layers: 14` for A and M and `self_distill_second_pass_image_insert_layer: 14` for M.
 Mean caption two-pass CE per 50-step window (step 1 first):
 
@@ -203,29 +207,35 @@ Mean caption two-pass CE per 50-step window (step 1 first):
 | M   |  8.476 |  7.275 |  3.325 |   2.676 |   2.537 |   2.424 |   2.381 |   0.604 s |    37.8 GiB |
 
 Both arms start below P's two-pass read shock (step-1 CE 8.9 and 8.5 against 11.9), since text no longer reads the freshly spliced image rows in the lower layers, and train at P's step time and memory.
-At 0.60 s per step for the per-GPU work, a full run's 22,667 steps take about 4 h on 4 H200 before all-reduce, checkpoints and startup.
+At 0.60 s per step for the per-GPU work on an H200, a full run's 22,667 steps take about 4 h there; on merlin's H100s, scaled by P's own measured 0.84 s per step, about 5.3 h and about 21 GPU-h per arm.
 The sink check ran on P's final checkpoint as its harness test and reference (job 448286, 221 s on a MIG slice): swapping the sink row moves P's content-token NLL from 4.3527 to 4.3529, and the untouched shuffled condition reproduces the committed rows exactly.
 
 ## Expected outputs
 
 - Checkpoints: `<output_root>/<arm>/0.6b/s42/cosine/checkpoint-{1000,2500,5000,10000,22667}`.
-- Logs: `/gpfs/scrubbed/jiawei/svlm-p-early-read-arms/logs/%x-%j.out`.
+- Logs: `<output_root>/logs/%x-%j.out` on seed.
+- Returned checkpoints: Azure `data/yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/<arm>/`, recorded in `results/<arm>/checkpoints.json`.
 - Evaluation outputs: `<output_root>/eval/<arm>/`, collected into `results/<arm>/` next to this file.
 - `results/readout.json` and `results/readout.md`: every score, contrast, share of G and verdict.
+- Already in the record: `results/n-twopass-s42-twopass/sink/`, P's Tillicum sink-check reference.
 
 ## Evaluation plan
 
-Both final checkpoints (step 22,667) are scored on their two-pass path, the path they train and run, with the committed scorers at `commit`:
+Both final checkpoints (step 22,667) are scored on their two-pass path, the path they train and run, with the committed scorers at `commit`.
+The work splits over the two clusters, because every comparator row this experiment reads is Tillicum's:
 
-- `SELF_DISTILL_PATH=two_pass PASSES=1 devtools/eval_tier_a.sh <checkpoint> <eval dir> --name <id>-<arm> --after <training job>`, the committed tier-A command, which submits the scores job (COCO-1000 caption-token and content-token NLL with the shuffled and blank conditions, ReCap-256 NLL and gap, and the likelihood suite: POPE and SugarCrepe with and without the closing period, ImageNet-100 zero-shot period-free and in its committed form), the CAPEval captions job, one judge pass, and the summary.
-    One judge pass instead of three, since the comparators' three passes already carry the pass spread that the two-level bootstrap folds into every interval.
-    `--after` chains each arm's evaluation to its training job, so the jobs are queued now and nothing waits on the runner; a self-requeued training job keeps its id, so the dependency still holds.
-- `devtools/experiments.py collect 2026-11-10-p-early-read-arms <arm> <eval dir>` copies the rows into `results/<arm>/`, where `readout.py` reads them (`<arm>` is `n-twopass-cut14-s42-twopass` and `n-twopass-insert14-s42-twopass`, as the SMA-65 readout names its two-pass arms).
-- `sink_check.sh` per arm on a MIG slice ([The sink check](#the-sink-check)).
+**On seed, chained behind each training run.**
+`SELF_DISTILL_PATH=two_pass PASSES=1 devtools/eval_tier_a.sh <checkpoint> <eval dir> --name <id>-<arm> --after <training job>` submits the scores job (COCO-1000 caption-token and content-token NLL with the shuffled and blank conditions, ReCap-256 NLL and gap, and the likelihood suite: POPE and SugarCrepe with and without the closing period, ImageNet-100 zero-shot period-free and in its committed form), the CAPEval captions job, one judge pass, and the summary.
+One judge pass rather than three, since the comparators' three passes already carry the pass spread that the two-level bootstrap folds into every interval.
+`devtools/experiments.py collect <id> <arm> <eval dir>` then commits those rows under `results/<arm>/` (`<arm>` is `n-twopass-cut14-s42-twopass` and `n-twopass-insert14-s42-twopass`, as the SMA-65 readout names its two-pass arms), which gives a within-merlin read of both arms against P's own merlin record while the checkpoints travel.
+
+**On Tillicum, after seed returns the checkpoints.**
+`checkpoint_return.py fetch` brings both finals back (sha256-verified), and this directory's `readout.py` and `sink_check.sh` score them on MIG slices against the committed Tillicum rows; that is the comparison the reading table is read from.
+Keeping the comparison inside one cluster is what the fairness rule asks ([experiment-workflow.md](../../docs/experiment-workflow.md#results-and-figures)), and the SMA-65 readout already measured that Tillicum reproduces merlin's P scores to every digit on COCO-1000, so the two reads should agree; a disagreement beyond SMA-64's anchor tolerances (0.001 on the scoring benchmarks, 2.0 pp on CAPEval) is reported rather than averaged away.
 
 The comparators are the committed Tillicum rows of `experiments/2026-11-10-sma65-tillicum-readout/results/` for P (`n-twopass-s42-twopass`), N-dist and X-dist (COCO-1000, ImageNet-100; POPE and SugarCrepe for P), with N-dist's and X-dist's POPE and SugarCrepe from paper-smallchecks and ReCap-256 from SMA-64, as that readout sources them.
 CAPEval compares against P's seed-runner captions and judge passes (SMA-65 branch) and N-dist's and X-dist's SMA-64 Tillicum judge passes, with the judge-pass noise folded in.
-`readout.py` (this directory, adapted from the SMA-65 readout's) draws one set of paired bootstrap resamples per measurement over the items every arm shares (10,000 over COCO images, ReCap images, SugarCrepe pairs or ImageNet images; 2,000 over POPE's 500 image clusters; seed 20261014), so every contrast and share of G is on the same draws.
+`readout.py` (this directory, built on the SMA-65 readout's loaders and bootstrap) draws one set of paired resamples per measurement over the items every arm shares (10,000 over COCO images, ReCap images, SugarCrepe pairs or ImageNet images; 2,000 over POPE's 500 image clusters; seed 20261014), so every contrast and share of G is on the same draws, and it fills the reading table itself.
 
 ### Decision rule
 
@@ -241,9 +251,9 @@ Each arm's contrast with P gets SMA-64's verdict: better or worse when the CI ex
 
 ### The sink check
 
-`sink_check.py` (run by `sink_check.sh` on a MIG slice) rescores COCO-1000 with the "correct" condition's second-pass input sink row replaced by the one the shuffled condition's donor image gives (the donor is resized to the image, so the layouts match), so the sink still works but carries another image; everything else is `paper_heldout_score.py` unchanged.
+On Tillicum, after the checkpoints come back, `sink_check.py` (run by `sink_check.sh` on a MIG slice) rescores COCO-1000 with the "correct" condition's second-pass input sink row replaced by the one the shuffled condition's donor image gives (the donor is resized to the image, so the layouts match), so the sink still works but carries another image; everything else is `paper_heldout_score.py` unchanged.
 The change in content-token NLL against the arm's own committed rows measures the image information that reaches text through the sink.
-P's is +0.0002 nats (Run); if A's or M's is much larger, the sink became a channel in training and the "no early reading" reading is weakened by that much, which the Results say.
+P's is +0.0002 nats, measured on Tillicum and committed as `results/n-twopass-s42-twopass/sink/` so the later comparison does not have to recompute it; if A's or M's is much larger, the sink became a channel in training and the "no early reading" reading is weakened by that much, which the Results say.
 
 ## Results
 
@@ -255,5 +265,6 @@ Filled at the results stage.
 - 2026-11-10: smoke 448242 failed in 3 s before training: the submitting shell had no Lmod `MODULEPATH`, so the job could not load `gcc/13.4.0 cuda/13.0.0`; resubmitted from a login shell as 448282, which completed (Run).
 - 2026-11-10: sink check on P's final checkpoint, job 448286 (Run).
 - 2026-11-11: proposed on <https://github.com/leo1oel/small-vlm/pull/112>.
-- 2026-11-11: each arm's tier-A evaluation, CAPEval judge pass and summary queued behind its training job (448589-448592 for A, 448593-448596 for M), so no step waits on the runner. Slurm's backfill estimate puts the training starts at 2026-11-14 behind 408 pending jobs on `gpu-h200`.
-- 2026-11-11: both full runs submitted from the frozen checkout at `3805b474` (jobs 448506 Arm A, 448507 Arm M), 4 H200 each under `normal` QoS with an 8 h limit; the approval to train both arms is the captain's, quoted above and relayed by firstmate.
+- 2026-11-11: both arms were first submitted on Tillicum from a frozen checkout at `3805b474` (448506 Arm A, 448507 Arm M, 4 H200 each), with their tier-A evaluations, judge passes and summaries chained behind them (448589-448596). The owner asked for urgent QoS to beat the queue; the `video` account grants only `debug`, `interactive` and `normal`, so urgent was refused by both `scontrol update` and a test submit, and the jobs stayed on `normal`.
+- 2026-11-11: with Slurm's backfill estimate for those jobs at 2026-11-14, the owner redirected the trainings to the seed cluster ("有点晚, 可以交给 seed 也行" — "a bit late, handing it to seed is fine"). All ten Tillicum jobs were cancelled at 00:00:00 elapsed, so none of them billed, and this spec now names runner `seed` on cluster `merlin`. That also removes the cluster confound the Tillicum plan carried, since merlin is where P, N-dist and X-dist trained (Confounds).
+- 2026-11-11: Tillicum keeps the code, the smoke evidence, the sink-check harness and `readout.py`, and scores seed's returned checkpoints when they arrive (Evaluation plan).
