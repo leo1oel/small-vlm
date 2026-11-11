@@ -39,8 +39,9 @@ jobs:
   - {"id": "0fc42bc741299b61", "arm": "n-none-twopass", "kind": "train", "state": "COMPLETED"}
   - {"id": "d7ba3e4c108e5523", "arm": "n-reader-s42", "kind": "comparator-eval", "state": "FAILED"}
   - {"id": "b349ec616c9bcc12", "arm": "n-none-s42", "kind": "comparator-eval", "state": "COMPLETED"}
-  - {"id": "0f39d3c59429c60b", "arm": "n-twopass-rsep", "kind": "eval"}
+  - {"id": "0f39d3c59429c60b", "arm": "n-twopass-rsep", "kind": "eval", "state": "COMPLETED"}
   - {"id": "ef802c6dab3055d2", "arm": "n-reader-joint", "kind": "eval"}
+  - {"id": "561758a660741c3c", "arm": "n-twopass-rsep-s42-twopass", "kind": "judge"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -666,3 +667,7 @@ Filled at the results stage.
 - 2026-11-11: the result-record check reached the 25 MiB experiment-directory cap. Two older Git copies of input manifests are now stored as lossless gzip files; their decompressed bytes and original source SHA values are unchanged, and the original launch files and local raw copies remain preserved. This changes documentation storage only and does not touch any worker, output or scientific setting. [Storage identities](setup/evidence/rjoint-final-and-nnone-results-20261111/documentation-storage.json).
 
 - 2026-11-11: the spelling hook incorrectly treated the suffix of native job `3a1b12f306e25daa` as an English typo. The original identifier was restored before publication, and an experiment-local exception now protects that exact identifier; other spelling checks remain enabled. No scheduler record or result changed.
+
+- 2026-11-11 (2026-11-11T07:48:41.314551+00:00): submitted once the following prescribed closeout jobs: `judge-n-twopass-rsep-s42-twopass-a15 / 561758a660741c3c`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/psep-final-and-judge-20261111/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `9acf895e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. New final CAPEval judges, when listed, use the owner-approved single saved pass. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-11 (2026-11-11T07:49:58.703086+00:00): the prescribed evaluation for `n-twopass-rsep-s42-twopass` completed and passed full-file byte/SHA capture (13 files). Job `0f39d3c59429c60b` is terminal and retired from native polling. SMA-66 scientific conclusions still await the complete prescribed paired comparisons. The approved scientific head, retained checkpoint and settings are unchanged. [Validated capture](setup/evidence/psep-final-and-judge-20261111/collection.json); [collected results](results/n-twopass-rsep-s42-twopass/).
