@@ -40,12 +40,24 @@ Readouts per stream, layer and target (analyze), on the 1,000 validation images:
   unseen  the same map fitted on 80 classes and read on the other 20 (5 folds, classes by
           label mod 5), retrieval among the 20 held-out names: only a map that carries the
           image rows into word geometry, not one that memorises 100 class codes, transfers
-  nomap   no map: the centred mean image row (val-image mean subtracted) against the
-          centred targets, by cosine, among all 100 (meaningful for text, same space)
+  nomap   no map: the val mean image rows and the targets z-scored with the fit images'
+          per-dimension moments (one transform for both, as they share the residual
+          space), each centred on its own mean, then cosine among all 100
+
+Every readout z-scores the features per dimension with the fit images' moments first.
+
+Baselines.  Shuffled names: the same pipeline with the target table's rows permuted across
+classes (5 permutations without fixed points, shared by every stream and layer), so class
+c is paired with another class's name; "excess" is real minus the shuffled mean, per image.
+A layer counts as word level only when the excess's 95% interval lies above 0. Because the
+seen map is a class probe, it scores about as well on shuffled names as on real ones; the
+unseen and nomap readouts are the ones that can separate word geometry from class identity.
+Random network (collect --random-init SEED): the trained model's word targets, image rows
+from the same architecture with every weight drawn afresh.
 
 Chance is 0.01 for seen and nomap, 0.05 for unseen. Intervals are 95% percentile intervals
 over 2,000 bootstrap draws of validation images (seed 20261111), the same draws for every
-stream, layer and threshold layer.
+stream, layer and threshold layer; threshold layers are computed on the excess.
 
   PYTHONPATH=$PWD/src:$PWD/devtools python devtools/image_word_level.py collect \\
       <checkpoint> <out.npz> [--self-distill-path two_pass] [--limit N]
@@ -102,6 +114,29 @@ def apply_map(x: np.ndarray, weight: np.ndarray) -> np.ndarray:
     return x @ weight[:-1] + weight[-1]
 
 
+class ClassRidge:
+    """The ridge maps of ``ridge_maps`` from z-scored features to a class-constant target,
+    y_i = T[label_i], for any target table T, through the class-score form: with the
+    centred one-hot O of the fit labels, W(alpha) = V diag(1 / (s + alpha n)) V' Xc' O T,
+    so a prediction is (coef(alpha) + class frequencies) T, and every table (the real
+    names and each shuffled one) reuses the same eigendecomposition."""
+
+    def __init__(self, x: np.ndarray, labels: np.ndarray, classes: int) -> None:
+        self.n = x.shape[0]
+        self.mean = x.mean(0)
+        xc = x - self.mean
+        self.values, self.vectors = np.linalg.eigh(xc.T @ xc)
+        onehot = np.zeros((self.n, classes))
+        onehot[np.arange(self.n), labels] = 1.0
+        self.freq = onehot.mean(0)
+        self.m = self.vectors.T @ (xc.T @ (onehot - self.freq))
+
+    def coefficients(self, x: np.ndarray) -> list[np.ndarray]:
+        """Per alpha, the (n, classes) weights whose product with T is the prediction."""
+        a = (x - self.mean) @ self.vectors
+        return [(a / (self.values + alpha * self.n)) @ self.m + self.freq for alpha in ALPHAS]
+
+
 def centred_scores(pred: np.ndarray, targets: np.ndarray) -> np.ndarray:
     """Cosine of every prediction (n, H) to every target (C, H), both centred on the
     targets' mean."""
@@ -119,67 +154,94 @@ def per_image(scores: np.ndarray, labels: np.ndarray) -> tuple[np.ndarray, np.nd
     return scores.argmax(1) == labels, own
 
 
+def _zscored(feats: dict[str, np.ndarray], rows: dict[str, np.ndarray] | None = None):
+    rows = rows or {part: np.ones(len(v), dtype=bool) for part, v in feats.items()}
+    mean, std = zscore_moments(feats["fit"][rows["fit"]])
+    return {part: (feats[part][rows[part]] - mean) / std for part in PARTS}
+
+
 def seen_readout(
-    feats: dict[str, np.ndarray],
-    labels: dict[str, np.ndarray],
-    targets: np.ndarray,
-) -> dict[str, Any]:
-    """Ridge on all 100 classes; penalty by the selection images' mean centred cosine."""
-    mean, std = zscore_moments(feats["fit"])
-    z = {part: (feats[part] - mean) / std for part in PARTS}
-    maps = ridge_maps(z["fit"], targets[labels["fit"]], ALPHAS)
-    select = [
-        per_image(centred_scores(apply_map(z["select"], w), targets), labels["select"])[1].mean()
-        for w in maps
-    ]
-    best = int(np.argmax(select))
-    hit, cos = per_image(centred_scores(apply_map(z["val"], maps[best]), targets), labels["val"])
-    return {"alpha": ALPHAS[best], "hit": hit, "cos": cos}
+    feats: dict[str, np.ndarray], labels: dict[str, np.ndarray], tables: list[np.ndarray]
+) -> list[dict[str, Any]]:
+    """Per target table: the ridge on all 100 classes, penalty by the selection images'
+    mean centred cosine; val top-1 among the table's 100 rows and cosine to the true row."""
+    z = _zscored(feats)
+    ridge = ClassRidge(z["fit"], labels["fit"], tables[0].shape[0])
+    select, val = ridge.coefficients(z["select"]), ridge.coefficients(z["val"])
+    out = []
+    for table in tables:
+        scores = [per_image(centred_scores(c @ table, table), labels["select"])[1].mean() for c in select]
+        best = int(np.argmax(scores))
+        hit, cos = per_image(centred_scores(val[best] @ table, table), labels["val"])
+        out.append({"alpha": ALPHAS[best], "hit": hit, "cos": cos})
+    return out
 
 
 def unseen_readout(
-    feats: dict[str, np.ndarray],
-    labels: dict[str, np.ndarray],
-    targets: np.ndarray,
-) -> dict[str, Any]:
-    """Per fold: ridge on 80 classes (penalty on their selection images), read on the
-    held-out 20 classes' validation images among the 20 held-out targets."""
+    feats: dict[str, np.ndarray], labels: dict[str, np.ndarray], tables: list[np.ndarray]
+) -> list[dict[str, Any]]:
+    """Per table and fold: the ridge on 80 classes (penalty on their selection images),
+    read on the held-out 20 classes' validation images among their 20 table rows."""
+    classes = tables[0].shape[0]
     n_val = len(labels["val"])
-    hit = np.zeros(n_val, dtype=bool)
-    cos = np.zeros(n_val)
-    alphas = []
+    out = [
+        {"alpha": [], "hit": np.zeros(n_val, dtype=bool), "cos": np.zeros(n_val)} for _ in tables
+    ]
     for fold in range(FOLDS):
-        held = np.arange(targets.shape[0]) % FOLDS == fold
-        keep = {part: ~held[labels[part]] for part in ("fit", "select")}
-        mean, std = zscore_moments(feats["fit"][keep["fit"]])
-        z = {part: (feats[part] - mean) / std for part in PARTS}
-        seen_targets = targets[~held]
-        remap = np.cumsum(~held) - 1
-        maps = ridge_maps(z["fit"][keep["fit"]], targets[labels["fit"][keep["fit"]]], ALPHAS)
-        select_labels = remap[labels["select"][keep["select"]]]
-        select = [
-            per_image(
-                centred_scores(apply_map(z["select"][keep["select"]], w), seen_targets),
-                select_labels,
-            )[1].mean()
-            for w in maps
-        ]
-        best = int(np.argmax(select))
-        alphas.append(ALPHAS[best])
-        rows = held[labels["val"]]
+        held = np.arange(classes) % FOLDS == fold
+        rows = {part: ~held[labels[part]] for part in ("fit", "select")}
+        rows["val"] = held[labels["val"]]
+        z = _zscored(feats, rows)
+        seen_index = np.cumsum(~held) - 1
         held_index = np.cumsum(held) - 1
-        h, c = per_image(
-            centred_scores(apply_map(z["val"][rows], maps[best]), targets[held]),
-            held_index[labels["val"][rows]],
-        )
-        hit[rows], cos[rows] = h, c
-    return {"alpha": alphas, "hit": hit, "cos": cos}
+        ridge = ClassRidge(z["fit"], seen_index[labels["fit"][rows["fit"]]], int((~held).sum()))
+        select = ridge.coefficients(z["select"])
+        val = ridge.coefficients(z["val"])
+        select_labels = seen_index[labels["select"][rows["select"]]]
+        val_labels = held_index[labels["val"][rows["val"]]]
+        for slot, table in zip(out, tables, strict=True):
+            seen, unseen = table[~held], table[held]
+            scores = [
+                per_image(centred_scores(c @ seen, seen), select_labels)[1].mean() for c in select
+            ]
+            best = int(np.argmax(scores))
+            hit, cos = per_image(centred_scores(val[best] @ seen, unseen), val_labels)
+            slot["alpha"].append(ALPHAS[best])
+            slot["hit"][rows["val"]], slot["cos"][rows["val"]] = hit, cos
+    return out
 
 
-def nomap_readout(val: np.ndarray, labels: np.ndarray, targets: np.ndarray) -> dict[str, Any]:
-    centred = val - val.mean(0) + targets.mean(0)
-    hit, cos = per_image(centred_scores(centred, targets), labels)
-    return {"hit": hit, "cos": cos}
+def nomap_readout(
+    feats: dict[str, np.ndarray], labels: np.ndarray, tables: list[np.ndarray]
+) -> list[dict[str, Any]]:
+    """No map: the val image rows and the table rows z-scored with the fit images' moments
+    (the same transform for both, as they share the residual space), the image rows
+    centred on their own val mean and the table on its own, then cosine among 100."""
+    mean, std = zscore_moments(feats["fit"])
+    val = (feats["val"] - mean) / std
+    out = []
+    for table in tables:
+        z = (table - mean) / std
+        hit, cos = per_image(centred_scores(val - val.mean(0) + z.mean(0), z), labels)
+        out.append({"hit": hit, "cos": cos})
+    return out
+
+
+def shuffled_tables(table: np.ndarray, permutations: np.ndarray) -> list[np.ndarray]:
+    """The real table, then one table per permutation: class c gets row perm[c]."""
+    return [table, *(table[p] for p in permutations)]
+
+
+def class_permutations(classes: int, count: int, seed: int) -> np.ndarray:
+    """``count`` permutations of the classes with no fixed point (each class gets another
+    class's name), shared by every stream and layer."""
+    rng = np.random.default_rng(seed)
+    out = []
+    while len(out) < count:
+        p = rng.permutation(classes)
+        if not np.any(p == np.arange(classes)):
+            out.append(p)
+    return np.stack(out)
 
 
 def first_layer_at(curve: np.ndarray, level: np.ndarray) -> np.ndarray:
@@ -193,12 +255,20 @@ def interval(values: np.ndarray) -> list[float]:
     return [float(np.percentile(values, 2.5)), float(np.percentile(values, 97.5))]
 
 
-def layer_interval(values: np.ndarray) -> list[float | None]:
-    """Percentile interval of threshold layers; draws that never reach count as D + 1."""
-    finite = values.astype(float)
-    finite[values < 0] = np.inf
-    lo, hi = np.percentile(finite, 2.5), np.percentile(finite, 97.5)
-    return [None if not np.isfinite(lo) else float(lo), None if not np.isfinite(hi) else float(hi)]
+def layer_interval(values: np.ndarray) -> list[int | None]:
+    """Percentile interval of threshold layers (nearest draw, so whole layers); None marks
+    an end beyond the stack, from draws that never reach the level."""
+    ordered = np.sort(np.where(values < 0, np.iinfo(np.int64).max, values))
+    lo, hi = (ordered[int(round(q * (len(ordered) - 1)))] for q in (0.025, 0.975))
+    unreached = np.iinfo(np.int64).max
+    return [None if lo == unreached else int(lo), None if hi == unreached else int(hi)]
+
+
+def layer_text(layer: int, ci: list[int | None]) -> str:
+    def one(value: int | None) -> str:
+        return "never" if value is None or value < 0 else str(value)
+
+    return f"{one(layer)} [{one(ci[0])}, {one(ci[1])}]"
 
 
 # ---------------------------------------------------------------------------
@@ -295,6 +365,28 @@ def word_targets(model: Any, tokenizer: Any, classes: list[dict]) -> tuple[Any, 
     return torch.stack(emb), torch.stack(text)
 
 
+def randomize_weights(model: Any, seed: int) -> dict[str, Any]:
+    """Every parameter drawn afresh: matrices and convolutions N(0, initializer_range),
+    biases 0, other vectors (norm gains, scales) 1."""
+    import torch
+
+    torch.manual_seed(seed)
+    std = float(getattr(model.config, "initializer_range", 0.02))
+    counts = {"normal": 0, "zeros": 0, "ones": 0}
+    with torch.no_grad():
+        for name, param in model.named_parameters():
+            if param.dim() >= 2:
+                param.normal_(0.0, std)
+                counts["normal"] += 1
+            elif name.endswith("bias"):
+                param.zero_()
+                counts["zeros"] += 1
+            else:
+                param.fill_(1.0)
+                counts["ones"] += 1
+    return {"std": std, "tensors": counts}
+
+
 def collect(args: argparse.Namespace) -> None:
     import torch
     from attention_bridge_common import prepare_backbone_batch, run_prepared_backbone
@@ -335,6 +427,11 @@ def collect(args: argparse.Namespace) -> None:
         work = [w for part in PARTS for w in [x for x in work if x[1] == part][: args.limit]]
     with torch.inference_mode():
         emb, text = word_targets(model, processor.tokenizer, classes)
+    reinitialized = None
+    if args.random_init is not None:
+        # The random-network baseline: the trained model's word targets (computed above),
+        # image rows from the same architecture with every weight drawn afresh.
+        reinitialized = randomize_weights(model, args.random_init)
     capture = CallCapture(model)
     input_ids, labels, data_args = reference_inputs(model, processor, REFERENCE)
     feats: dict[str, list[Any]] = {s: [] for s in streams}
@@ -381,6 +478,9 @@ def collect(args: argparse.Namespace) -> None:
         "image_rows": sorted(set(image_rows)),
         "sink_excluded": True,
         "class_names": [c["name"] for c in classes],
+        "random_init": None
+        if args.random_init is None
+        else {"seed": args.random_init, **(reinitialized or {})},
     }
     np.savez(
         args.output,
@@ -399,48 +499,84 @@ def collect(args: argparse.Namespace) -> None:
 # Analyze (CPU)
 # ---------------------------------------------------------------------------
 
+KEYS = ("emb/seen", "emb/unseen", "emb/nomap", "text/seen", "text/unseen", "text/nomap")
 
-def stream_curves(data: Any, stream: str, n_draws: int, draws: np.ndarray) -> dict[str, Any]:
+
+def stream_curves(data: Any, stream: str, draws: np.ndarray, permutations: np.ndarray) -> dict:
+    """Per readout key: (n_val, D + 1) real and shuffled-mean hits and cosines, alphas."""
     parts = data["part"]
     labels_all = data["label"]
     rows = data[f"rows_{stream}"]  # (N, D + 1, H)
-    depth = rows.shape[1]
     labels = {p: labels_all[parts == p] for p in PARTS}
     emb, text = data["emb"].astype(np.float64), data["text"].astype(np.float64)
-    out: dict[str, Any] = {}
-    for target in ("emb", "text"):
-        for readout in ("seen", "unseen", "nomap"):
-            out[f"{target}/{readout}"] = {"hit": [], "cos": [], "alpha": []}
-    for layer in range(depth):
+    slots: dict[str, dict[str, list]] = {
+        k: {"hit": [], "cos": [], "hit_shuf": [], "cos_shuf": [], "alpha": []} for k in KEYS
+    }
+    for layer in range(rows.shape[1]):
         feats = {p: rows[parts == p, layer].astype(np.float64) for p in PARTS}
-        for target, targets in (("emb", emb), ("text", text[:, layer])):
-            for readout, run in (
-                ("seen", lambda: seen_readout(feats, labels, targets)),
-                ("unseen", lambda: unseen_readout(feats, labels, targets)),
-                ("nomap", lambda: nomap_readout(feats["val"], labels["val"], targets)),
+        for target, table in (("emb", emb), ("text", text[:, layer])):
+            tables = shuffled_tables(table, permutations)
+            for readout, results in (
+                ("seen", seen_readout(feats, labels, tables)),
+                ("unseen", unseen_readout(feats, labels, tables)),
+                ("nomap", nomap_readout(feats, labels["val"], tables)),
             ):
-                result = run()
-                slot = out[f"{target}/{readout}"]
-                slot["hit"].append(result["hit"])
-                slot["cos"].append(result["cos"])
-                slot["alpha"].append(result.get("alpha"))
+                slot = slots[f"{target}/{readout}"]
+                real, shuffled = results[0], results[1:]
+                slot["hit"].append(real["hit"].astype(np.float64))
+                slot["cos"].append(real["cos"])
+                slot["hit_shuf"].append(np.mean([r["hit"] for r in shuffled], 0))
+                slot["cos_shuf"].append(np.mean([r["cos"] for r in shuffled], 0))
+                slot["alpha"].append(real.get("alpha"))
     curves = {}
-    for key, slot in out.items():
-        hit = np.stack(slot["hit"], 1).astype(np.float64)  # (n_val, D + 1)
-        cos = np.stack(slot["cos"], 1)
-        curves[key] = {
-            "top1": hit.mean(0),
-            "cos": cos.mean(0),
-            "top1_draws": np.stack([hit[d].mean(0) for d in draws]) if n_draws else None,
-            "cos_draws": np.stack([cos[d].mean(0) for d in draws]) if n_draws else None,
-            "alpha": slot["alpha"],
-        }
+    for key, slot in slots.items():
+        arrays = {name: np.stack(slot[name], 1) for name in ("hit", "cos", "hit_shuf", "cos_shuf")}
+        arrays["excess"] = arrays["hit"] - arrays["hit_shuf"]
+        curve: dict[str, Any] = {"alpha": slot["alpha"]}
+        for name, per_image_values in arrays.items():
+            curve[name] = per_image_values.mean(0)
+            curve[f"{name}_draws"] = np.stack([per_image_values[d].mean(0) for d in draws])
+        curves[key] = curve
     return curves
+
+
+def summarize_curve(curve: dict[str, Any], tower: dict[str, Any] | None) -> dict[str, Any]:
+    row: dict[str, Any] = {"alpha": curve["alpha"]}
+    for metric in ("hit", "cos", "hit_shuf", "excess"):
+        values, boot = curve[metric], curve[f"{metric}_draws"]
+        row[metric] = [float(v) for v in values]
+        row[f"{metric}_ci"] = [interval(boot[:, layer]) for layer in range(len(values))]
+    excess_boot = curve["excess_draws"]
+    lower = np.percentile(excess_boot, 2.5, axis=0)
+    clears = np.flatnonzero(lower > 0)
+    # Word level, conservatively: the excess over shuffled names has a 95% interval above 0.
+    row["above_shuffled_layers"] = [int(v) for v in clears]
+    row["first_above_shuffled"] = int(clears[0]) if len(clears) else -1
+    for metric in ("hit", "excess"):
+        values, boot = curve[metric], curve[f"{metric}_draws"]
+        peak_layer = int(np.argmax(values))
+        peak_boot = boot.max(1)
+        row[f"{metric}_peak"] = {
+            "layer": peak_layer,
+            "value": float(values[peak_layer]),
+            "ci": interval(peak_boot),
+        }
+        row[f"{metric}_own90"] = {
+            "layer": int(first_layer_at(values[None], THRESHOLD * values.max(keepdims=True))[0]),
+            "ci": layer_interval(first_layer_at(boot, THRESHOLD * peak_boot)),
+        }
+        if tower is not None:
+            level, level_boot = tower[metric][0], tower[f"{metric}_draws"][:, 0]
+            row[f"{metric}_tower90"] = {
+                "tower_level": float(level),
+                "layer": int(first_layer_at(values[None], np.asarray([THRESHOLD * level]))[0]),
+                "ci": layer_interval(first_layer_at(boot, THRESHOLD * level_boot)),
+            }
+    return row
 
 
 def analyze(args: argparse.Namespace) -> None:
     runs = dict(item.split("=", 1) for item in args.run)
-    rng = np.random.default_rng(args.seed)
     loaded = {name: np.load(path) for name, path in runs.items()}
     reference = next(iter(loaded.values()))
     for name, data in loaded.items():
@@ -448,60 +584,39 @@ def analyze(args: argparse.Namespace) -> None:
             if not np.array_equal(data[field], reference[field]):
                 raise ValueError(f"{name}: {field} differs from the first run's")
     n_val = int((reference["part"] == "val").sum())
-    draws = rng.integers(0, n_val, size=(args.draws, n_val))
+    draws = np.random.default_rng(args.seed).integers(0, n_val, size=(args.draws, n_val))
+    classes = int(reference["emb"].shape[0])
+    permutations = class_permutations(classes, args.shuffles, args.seed + 1)
     curves: dict[str, dict[str, Any]] = {}
     meta = {}
     for name, data in loaded.items():
         info = json.loads(str(data["meta"]))
-        meta[name] = {k: info[k] for k in ("checkpoint", "self_distill_path", "image_rows")}
+        meta[name] = {
+            k: info.get(k)
+            for k in ("checkpoint", "self_distill_path", "image_rows", "random_init")
+        }
         for stream in info["streams"]:
             label = name if stream == "single" else f"{name}/{stream}"
             print(f"[analyze] {label}", flush=True)
-            curves[label] = stream_curves(data, stream, args.draws, draws)
-    tower_label = args.tower
+            curves[label] = stream_curves(data, stream, draws, permutations)
     report: dict[str, Any] = {
         "runs": meta,
         "draws": args.draws,
         "seed": args.seed,
+        "shuffles": args.shuffles,
         "threshold": THRESHOLD,
         "alphas": list(ALPHAS),
-        "tower": tower_label,
-        "streams": {},
+        "tower": args.tower,
+        "streams": {
+            label: {
+                key: summarize_curve(
+                    curve, curves[args.tower][key] if args.tower in curves else None
+                )
+                for key, curve in by_key.items()
+            }
+            for label, by_key in curves.items()
+        },
     }
-    for label, by_key in curves.items():
-        entry: dict[str, Any] = {}
-        for key, curve in by_key.items():
-            row: dict[str, Any] = {"alpha": curve["alpha"]}
-            for metric in ("top1", "cos"):
-                values, boot = curve[metric], curve[f"{metric}_draws"]
-                row[metric] = [float(v) for v in values]
-                row[f"{metric}_ci"] = [interval(boot[:, layer]) for layer in range(len(values))]
-                peak_layer = int(np.argmax(values))
-                peak_boot = boot.max(1)
-                row[f"{metric}_peak"] = {
-                    "layer": peak_layer,
-                    "value": float(values[peak_layer]),
-                    "ci": interval(peak_boot),
-                }
-                own = first_layer_at(boot, THRESHOLD * peak_boot)
-                row[f"{metric}_own90"] = {
-                    "layer": int(
-                        first_layer_at(values[None], THRESHOLD * values.max(keepdims=True))[0]
-                    ),
-                    "ci": layer_interval(own),
-                }
-                if tower_label is not None and tower_label in curves:
-                    tower = curves[tower_label][key]
-                    level, level_boot = tower[metric][0], tower[f"{metric}_draws"][:, 0]
-                    row[f"{metric}_tower90"] = {
-                        "tower_level": float(level),
-                        "layer": int(
-                            first_layer_at(values[None], np.asarray([THRESHOLD * level]))[0]
-                        ),
-                        "ci": layer_interval(first_layer_at(boot, THRESHOLD * level_boot)),
-                    }
-            entry[key] = row
-        report["streams"][label] = entry
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "word-level.json").write_text(json.dumps(report, indent=1) + "\n")
     (args.output_dir / "word-level.md").write_text(markdown(report))
@@ -513,41 +628,49 @@ def markdown(report: dict[str, Any]) -> str:
         "# Word level of the image rows (ImageNet-100, 1,000 validation images)",
         "",
         f"Threshold {report['threshold']}; {report['draws']} image bootstrap draws; "
-        f"tower reference: {report['tower']} (its layer-0 rows).",
+        f"{report['shuffles']} shuffled-name tables; tower reference: {report['tower']} "
+        "(its layer-0 rows). Top-1 is the real names' retrieval, shuffled the mean over "
+        "shuffled names, excess the difference; a layer is above shuffled when the excess's "
+        "95% interval lies above 0.",
         "",
     ]
-    for key in ("emb/seen", "emb/unseen", "text/seen", "text/unseen", "text/nomap"):
+    for key in KEYS:
         lines += [
             f"## {key}",
             "",
-            "| Stream | Layer 0 top-1 | Peak top-1 (layer) | 90% of own peak at layer | "
-            "90% of tower level at layer | Peak centred cosine (layer) |",
-            "| --- | --- | --- | --- | --- | --- |",
+            "| Stream | Layer 0 top-1 (shuffled) | Peak top-1 (layer) | Peak excess (layer) | "
+            "First layer above shuffled | Excess: 90% of own peak at layer | "
+            "Excess: 90% of tower level at layer |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
         ]
         for label, entry in report["streams"].items():
             row = entry[key]
-            peak, own = row["top1_peak"], row["top1_own90"]
-            tower = row.get("top1_tower90")
-            ci = own["ci"]
-            tower_text = "-"
-            if tower is not None:
-                tower_text = f"{tower['layer']} [{tower['ci'][0]}, {tower['ci'][1]}]"
+            peak, excess = row["hit_peak"], row["excess_peak"]
+            tower = row.get("excess_tower90")
+            tower_text = "-" if tower is None else layer_text(tower["layer"], tower["ci"])
+            first = row["first_above_shuffled"]
             lines.append(
-                f"| {label} | {row['top1'][0]:.3f} | {peak['value']:.3f} "
-                f"[{peak['ci'][0]:.3f}, {peak['ci'][1]:.3f}] ({peak['layer']}) | "
-                f"{own['layer']} [{ci[0]}, {ci[1]}] | {tower_text} | "
-                f"{row['cos_peak']['value']:.3f} ({row['cos_peak']['layer']}) |"
+                f"| {label} | {row['hit'][0]:.3f} ({row['hit_shuf'][0]:.3f}) | "
+                f"{peak['value']:.3f} [{peak['ci'][0]:.3f}, {peak['ci'][1]:.3f}] ({peak['layer']}) | "
+                f"{excess['value']:+.3f} [{excess['ci'][0]:+.3f}, {excess['ci'][1]:+.3f}] "
+                f"({excess['layer']}) | {'never' if first < 0 else first} | "
+                f"{layer_text(row['excess_own90']['layer'], row['excess_own90']['ci'])} | "
+                f"{tower_text} |"
             )
-        lines += ["", "Per layer top-1:", ""]
+        lines += ["", "Per layer, top-1 / shuffled:", ""]
         labels = list(report["streams"])
         lines.append("| Layer | " + " | ".join(labels) + " |")
         lines.append("| --- |" + " --- |" * len(labels))
-        depth = max(len(report["streams"][label][key]["top1"]) for label in labels)
+        depth = max(len(report["streams"][label][key]["hit"]) for label in labels)
         for layer in range(depth):
             cells = []
             for label in labels:
-                values = report["streams"][label][key]["top1"]
-                cells.append(f"{values[layer]:.3f}" if layer < len(values) else "")
+                row = report["streams"][label][key]
+                cells.append(
+                    f"{row['hit'][layer]:.3f} / {row['hit_shuf'][layer]:.3f}"
+                    if layer < len(row["hit"])
+                    else ""
+                )
             lines.append(f"| {layer} | " + " | ".join(cells) + " |")
         lines.append("")
     return "\n".join(lines) + "\n"
@@ -566,11 +689,19 @@ def main() -> None:
     c.add_argument("--select-per-class", type=int, default=6)
     c.add_argument("--val-per-class", type=int, default=10)
     c.add_argument("--limit", type=int, default=0, help="images per partition (smoke)")
+    c.add_argument(
+        "--random-init",
+        type=int,
+        default=None,
+        metavar="SEED",
+        help="baseline: the trained model's word targets, image rows from re-drawn weights",
+    )
     a = sub.add_parser("analyze")
     a.add_argument("output_dir", type=Path)
     a.add_argument("--run", action="append", required=True, help="NAME=collected .npz")
     a.add_argument("--tower", default=None, help="stream whose layer-0 level is the reference")
     a.add_argument("--draws", type=int, default=2000)
+    a.add_argument("--shuffles", type=int, default=5, help="shuffled-name tables")
     a.add_argument("--seed", type=int, default=20261111)
     args = parser.parse_args()
     if args.command == "collect":

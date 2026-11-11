@@ -16,7 +16,8 @@
 #                          map into pass 1's final-row space or raw (devtools/extra_passes.py)
 # dla scores the image-message DLA (devtools/caption_image_message_dla.py) under a C1 split.
 # words collects the word-level rows (devtools/image_word_level.py) of n-dist, p, s-own or
-# x-dist; every checkpoint's sha256 is checked first.
+# x-dist, or n-dist-random (N-dist's word targets, its image rows from re-drawn weights,
+# seed 0); every checkpoint's sha256 is checked first.
 # LIMIT=N scores only the first N pairs (and fits / collects N images per partition); OUT
 # overrides the output root.
 set -euo pipefail
@@ -106,9 +107,13 @@ case "$task" in
     ;;
   words)
     for model in "$@"; do
+      extra=()
       case "$model" in
         n-dist) ck=$SEED/2026-10-24-route-selfdistill/n-dist-s42/checkpoint-22667
           sha=c0367b7a0ba3b1aa3da02e2ad860a3f4db29045b28a26cc3af011ed368c84d5c path=single ;;
+        n-dist-random) ck=$SEED/2026-10-24-route-selfdistill/n-dist-s42/checkpoint-22667
+          sha=c0367b7a0ba3b1aa3da02e2ad860a3f4db29045b28a26cc3af011ed368c84d5c path=single
+          extra=(--random-init 0) ;;
         x-dist) ck=/gpfs/scrubbed/jiawei/svlm-twopass-bench/xdist-tillicum/checkpoint-22667
           sha=bfae4cf9de5574ffa69bdbaaf266e31d7c0fe5e911db009e37cf0318851f3f48 path=single ;;
         s-own) ck=$SEED/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667
@@ -119,7 +124,7 @@ case "$task" in
       check "$ck" "$sha"
       start=$SECONDS
       "$VLM_VENV/bin/python" -u devtools/image_word_level.py collect "$ck" \
-        "$OUT/words/$model.npz" --self-distill-path "$path" "${LIMIT_ARGS[@]}"
+        "$OUT/words/$model.npz" --self-distill-path "$path" "${LIMIT_ARGS[@]}" "${extra[@]}"
       echo "[p-mech] words $model done in $((SECONDS - start)) s"
     done
     ;;
