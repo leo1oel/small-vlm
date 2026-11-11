@@ -41,7 +41,7 @@ jobs:
   - {"id": "b349ec616c9bcc12", "arm": "n-none-s42", "kind": "comparator-eval", "state": "COMPLETED"}
   - {"id": "0f39d3c59429c60b", "arm": "n-twopass-rsep", "kind": "eval", "state": "COMPLETED"}
   - {"id": "ef802c6dab3055d2", "arm": "n-reader-joint", "kind": "eval"}
-  - {"id": "561758a660741c3c", "arm": "n-twopass-rsep-s42-twopass", "kind": "judge"}
+  - {"id": "561758a660741c3c", "arm": "n-twopass-rsep-s42-twopass", "kind": "judge", "state": "COMPLETED"}
   - {"id": "dca6c3929ff62892", "arm": "n-none-twopass", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
@@ -676,3 +676,5 @@ Filled at the results stage.
 - 2026-11-11: returned all three full public formal metric streams and terminal gates to dedicated small-vlm Azure, in three content-addressed archives. Each archive and manifest passed full remote bytes/SHA readback and every archive member was reopened and verified. [Azure manifests, credential-free paths and readback receipts](setup/evidence/azure-formal-archives-and-pnone-final-20261111/collection.json). Only the three bulky Git documentation log copies are replaced by explicit archive-member locators to keep this experiment below its 25 MiB documentation cap; original NAS/local/HF copies and earlier Git commits remain. The original collection manifest is retained in the delivery evidence. The first transfer entrypoint stopped before credentials or Azure writes because its completion path omitted `worker/`; a fresh configuration binds the verified original worker completion SHA and succeeded. Scientific sources, results and settings were unchanged.
 
 - 2026-11-11: submitted once the prescribed P-none final held-out evaluation `eval-n-none-twopass-final-22667-a20 / dca6c3929ff62892` at approved `9acf895e`, from the retained checkpoint. [Native submission and preparation-budget receipt](setup/evidence/azure-formal-archives-and-pnone-final-20261111/collection.json). This is submission, not completion; the two-pool/sixteen-reader bound remains in force. Model-only checkpoint returns and the remaining prescribed comparisons are still pending; this archive delivery is not scientific acceptance.
+
+- 2026-11-11 (2026-11-11T08:11:55.298912+00:00): The complete final held-out evaluation and owner-approved single CAPEval judge pass for `n-twopass-rsep-s42-twopass` passed. Native job `561758a660741c3c` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/psep-final-judge-complete-20261111/collection.json); [collected results](results/n-twopass-rsep-s42-twopass/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
