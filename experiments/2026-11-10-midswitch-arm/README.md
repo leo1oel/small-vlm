@@ -2,7 +2,7 @@
 id: 2026-11-10-midswitch-arm
 title: "Mid-switch arm: N-dist whose image rows run on the language weights after layer 14, the missing cell of the section 6 2x2"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-midswitch-arm)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -12,7 +12,7 @@ pr: # full https:// URL once the PR is open
 linear:
 branch: fm/svlm-midswitch-arm
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: a145b40c5ca4b7eef792934689e6f767e3032bb8
 config: exp-campaign-n-midswitch (exp-campaign-n-dist with model.visual_expert.layers = 0-13)
 launcher: uv run --no-sync python devtools/campaign.py submit n-midswitch --size 0.6b --seed 42 --root /gpfs/scrubbed/jiawei/svlm-midswitch-arm/run; experiments/2026-11-10-midswitch-arm/score.sh per arm; readout.py
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -21,8 +21,14 @@ cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/svlm-midswitch-arm
 gpu_budget: 1 job x 4 GPUs x about 2.5 h (the Tillicum N-dist anchor took 2 h 26 min), about 10 H200-hours; plus a smoke of two 400-step runs on one H200 (debug QoS) and about 5-7 MIG slice-hours of scoring and CAPEval captions, and one CAPEval judge pass on CPU
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
-#  - {id: 123456, arm: baseline, kind: train}
+jobs:
+  - {id: 447935, arm: n-dist-smoke, kind: smoke}
+  - {id: 447936, arm: n-midswitch-smoke, kind: smoke}
+  - {id: 447963, arm: n-midswitch, kind: train}
+  - {id: 447964, arm: n-dist-tillicum-s42, kind: eval}
+  - {id: 447965, arm: n-dist-tillicum-s42, kind: eval}
+  - {id: 447966, arm: n-readdepth-tillicum-s42, kind: eval}
+  - {id: 447967, arm: capeval-anchor-check, kind: eval}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
@@ -214,3 +220,4 @@ Filled at the results stage.
     The new and campaign tests pass on a MIG slice (job 447918 caught a reload test that built the checkpoint without `sdpa_xmodal`, fixed in the test).
     The full suite (job 447928) had 1,894 passed and 5 failed: three CUDA tests failed to load a cuDNN sub-library because the test job had loaded the `cuda/13.0.0` module, and two read this spec while it was still the template; all five pass in job 447949 without the module and with the spec filled. The lint gate passes (job 447951).
 - 2026-11-10: the first smoke submissions (447932, 447933) failed in 3 s because the submitting shell had no `MODULEPATH`; resubmitted from a login shell as 447935 and 447936 (Smoke).
+- 2026-11-10: launched at `a145b40c` from the task worktree (clean, and later commits touch only `experiments/`): training 447963 on 4 x H200 under `normal` QoS with an 8 h limit; on MIG slices, the Tillicum N-dist anchor's rescoring (447964 COCO-1000, ReCap-256 and ImageNet-100; 447965 POPE and SugarCrepe), SMA-56's read depth on COCO-1000 (447966), and 20 of the anchor's CAPEval captions regenerated at this commit (447967) to check that its committed captions are comparable with M's.
