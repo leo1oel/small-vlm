@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/wandb/offline-run-20261108_220000-4rhx16di",
+  "files": [
+    {
+      "name": "run-4rhx16di.wandb",
+      "bytes": 67417929,
+      "identity": [
+        5348026370702529,
+        67417929,
+        1794197784274718000,
+        1794197784274718000,
+        33152
+      ]
+    }
+  ]
+}

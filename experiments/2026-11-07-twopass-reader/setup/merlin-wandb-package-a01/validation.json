@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-09T09:27:11.639132+00:00",
+  "status": "passed",
+  "tests": 19,
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_wandb_sync_driver",
+    "test_package"
+  ],
+  "verified_output": "Ran 19 tests in 0.114s; OK",
+  "source_files": {
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "contract.py": "4d08beef3b6ba13544e076d6228237be914e8035919c24ab3a8825976ad8d074",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "submit.py": "b26c6ab7cee7a1f17a608a11a8c7eb50999aefcd86bd8ad6d9eca0d9b5ff0664",
+    "sync_entry.py": "0af78450ec876aa82dd9d1024cb2417162dcdeae8e60046fcedee9811273636a",
+    "test_package.py": "1e1ff1185e7e4289eec27601ed1a15351206ca75430b34ffbe2100f7d436ba83",
+    "test_wandb_sync_driver.py": "bc8d0505b28cff19f7aebf3b68132de93341a0b300f4fd33b1e41a4efef87d25",
+    "wandb_sync_driver.py": "65e91c5d5f126888c483d943ae44773380c8a4d7545773a2bdcbd15b79808b9a",
+    "worker.py": "41df6812790a2b2f1fa2de76c5f649159ab23b3eae8448053a793434ee2cae96"
+  },
+  "fixtures_only": true,
+  "native_scheduler_calls": 0,
+  "real_upload_calls": 0,
+  "credential_reads": 0,
+  "scope": "closed arms/head/resources; unknown-versus-absent API state; exact readback; native private-output exclusion; full-SHA opaque copy and strict cache reuse; corruption/partial preservation; one-shot submission and unknown reconciliation"
+}

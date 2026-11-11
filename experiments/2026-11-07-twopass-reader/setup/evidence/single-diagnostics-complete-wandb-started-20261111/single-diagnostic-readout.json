@@ -1,0 +1,116 @@
+{
+  "at": "2026-11-11T09:51:37.605539+00:00",
+  "status": "passed",
+  "experiment": "2026-11-07-twopass-reader",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "images": 1000,
+  "manifest_sha256": "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67",
+  "overlap_status": "UNPROVEN",
+  "rows": [
+    {
+      "arm": "n-twopass",
+      "label": "P",
+      "job_id": "0b076c06d6757036",
+      "single": {
+        "correct": {
+          "caption_token_nll": 10.679438707003966,
+          "content_token_nll": 11.096187432267797
+        },
+        "shuffled": {
+          "caption_token_nll": 10.76708753758622,
+          "content_token_nll": 11.183593617970486
+        },
+        "blank": {
+          "caption_token_nll": 7.932717647983291,
+          "content_token_nll": 8.299979192290067
+        }
+      },
+      "two_pass_correct": {
+        "caption_token_nll": 4.573053384400127,
+        "content_token_nll": 4.352684714416521
+      },
+      "single_minus_sown_caption_nll": 5.8705663267234245,
+      "collection_sha256": "e0e371826d90a45b08b764ff28546d3b8d15c03cd6d9635090c8dc031918bca7",
+      "final_collection_sha256": "cb40246b6e8bfc8eeb6090e43c5ee52122f08427c3dba9ad5a191b4ea1f2be22"
+    },
+    {
+      "arm": "n-twopass-sep",
+      "label": "P+R",
+      "job_id": "12793aef384a3fa9",
+      "single": {
+        "correct": {
+          "caption_token_nll": 11.995007762299982,
+          "content_token_nll": 12.358701227192888
+        },
+        "shuffled": {
+          "caption_token_nll": 12.130924362515598,
+          "content_token_nll": 12.487403750696153
+        },
+        "blank": {
+          "caption_token_nll": 8.16619676748844,
+          "content_token_nll": 8.51574258520263
+        }
+      },
+      "two_pass_correct": {
+        "caption_token_nll": 5.054761363116369,
+        "content_token_nll": 4.889190635157282
+      },
+      "single_minus_sown_caption_nll": 7.186135382019441,
+      "collection_sha256": "a9b87325c059196c1001fb606ffc07cdfeabd7a739d7cb6979db82ecb7d10ed0",
+      "final_collection_sha256": "2ab5d0a61b18910c6e245b85d1db54ba4d0bd5d27ac04aa8e0649ea4538c30a1"
+    }
+  ],
+  "historical_sown_reference": {
+    "at": "2026-11-11T09:47:44.070726+00:00",
+    "status": "passed",
+    "source_pr": 89,
+    "source_commit": "6985122ae4c0049ae80762f3f2a73879fa33d093",
+    "source_comment": "https://github.com/leo1oel/small-vlm/pull/89#issuecomment-6669655569",
+    "source_path": "experiments/2026-10-31-selfdistill-own-teacher/results/n-selfdistill-own-s42/coco1000.json.gz",
+    "source_gzip_sha256": "366945449e6af7546c73811e82b118df7904371ded9153ca604f6fac2a29e21c",
+    "collection_sha256": "7c06e3c5a1b7a533b660446546643d1e9dedb78857ccc7d0afea579ccfea6ae4",
+    "images": 1000,
+    "target_tokens": 12777,
+    "caption_tokens": 11777,
+    "self_distill_path": "single",
+    "sdpa_backend": "math",
+    "manifest_sha256": "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67",
+    "checkpoint_config_sha256": "bc7f6abbff14f90a4820f20f39ec7e8360708c8ae843f81255353f3de4a5a0fd",
+    "weight_files_sha256": {
+      "model.safetensors": "b07b2d169638e7ed4c5c2b6d49471c4d9594bdb096dab9bc729a4e7ed687b688"
+    },
+    "original_overlap_status": "UNPROVEN",
+    "caption_train_exclusion_proven": false,
+    "original_full_forward_validation": {
+      "key": "139",
+      "full_vlm_ce": 4.5510663986206055,
+      "scorer_ce": 4.5510663986206055
+    },
+    "caption_token_nll": {
+      "correct": 4.808872380280541,
+      "shuffled": 5.64107753830267,
+      "blank": 5.952880986429004
+    },
+    "correct_caption_nll_ci95": [
+      4.738446318820216,
+      4.8789054221232275
+    ],
+    "paired_keys_donors_targets_match_sma65_p": true,
+    "sma65_p_reference_sha256": "6e6400c916391851d85de69822afc47a38b698f8f91ff24f7a737938ece6ec40",
+    "content_token_nll": null,
+    "content_token_reason": "The accepted SMA59 scorer did not save final-caption-token or content-token sums; do not invent content-token NLL from caption-token NLL.",
+    "usage": "Existing single-pass diagnostic reference only; original accepted results remain unchanged.",
+    "new_inference_jobs": 0,
+    "new_judge_calls": 0,
+    "scientific_parameters_changed": false
+  },
+  "statistical_scope": "Descriptive prescribed single-path diagnostic; no new contrast, bootstrap, seed or arm.",
+  "interpretation": "Both models are trained for two-pass use. Single-path diagnostics do not replace the owner-accepted two-pass primary results.",
+  "source_captures": [
+    "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-single-diagnostic-22667-a03",
+    "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-s42-twopass-a02",
+    "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-single-diagnostic-22667-a03",
+    "/tmp/small-vlm-sma65-20261108/a01/completed-judges/judge-n-twopass-sep-s42-twopass-a02"
+  ],
+  "training_or_inference_replayed": false
+}

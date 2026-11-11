@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-11T09:51:18.879719+00:00",
+  "status": "passed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "arm": "n-twopass-sep",
+  "profile": "single-diagnostic",
+  "step": 22667,
+  "job_id": "12793aef384a3fa9",
+  "files": [
+    {
+      "name": "coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-twopass-sep-s42-single-a03/coco1000.json",
+      "bytes": 676067,
+      "sha256": "7e96959eb0f50d420603f38deb5b37e1984404d3b8bfa9ad017ea043aa53f6fa",
+      "source_stat": [
+        10485933,
+        5348026377578216,
+        676067,
+        1794390597342580000,
+        1794390597342580000,
+        33152
+      ],
+      "transport_bytes": 185925,
+      "transport_sha256": "b336ccb696b1a948fec04dc3582e26954929f7fb79079b1a068666d8abca2c4c"
+    },
+    {
+      "name": "tier_a.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-twopass-sep-s42-single-a03/tier_a.json",
+      "bytes": 1777,
+      "sha256": "e18b4c30ad73ee103b5396091a0f370280cebf1e285d9b100b178b6e09e80284",
+      "source_stat": [
+        10485933,
+        5348026377578266,
+        1777,
+        1794390601963156000,
+        1794390601983115529,
+        33152
+      ],
+      "transport_bytes": 743,
+      "transport_sha256": "5c12ebc79da90c0c7329caa204c7b0cb1d4eae7b615fdd8c2e7affd7d301b4f0"
+    }
+  ],
+  "evidence_sha256": {
+    "completion.json": "304512d4c23e02554f43e303457424ad1ffbbf99b18070d38132f7a2bc7c6054",
+    "evaluation-validation.json": "44c5dfa80275987f996556849b55acb37e0636308981ed436b095b988d69889f",
+    "processor-validation.json": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "diagnostic-protocol.json": "adce49ffd6a782b8beca30970c2a21635aa51a57e6578291cf9fe563b3ff8b8f"
+  },
+  "native_queries": 0,
+  "scheduler_mutations": 0,
+  "worker_mutations": 0,
+  "scientific_acceptance": false,
+  "pending_judge_passes": 0
+}

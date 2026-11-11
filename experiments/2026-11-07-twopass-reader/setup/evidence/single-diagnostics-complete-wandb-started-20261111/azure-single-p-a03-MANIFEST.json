@@ -1,0 +1,74 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-twopass-reader",
+    "kind": "final-results",
+    "part": "single-p-a03",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "ad2a6df353a099ed59808972f525609a58f5bf63",
+    "native_jobs": [
+      "0b076c06d6757036"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T09:12:51.694793+00:00"
+  },
+  "file_count": 8,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 687,
+      "sha256": "6a3dadbad09fcefc9080942508551e67d7fc5a6b1445dbdfd593e14f05d4b414",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/eval-n-twopass-single-diagnostic-22667-a03/collection.json",
+      "bytes": 1974,
+      "sha256": "e0e371826d90a45b08b764ff28546d3b8d15c03cd6d9635090c8dc031918bca7",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-single-diagnostic-22667-a03/collection.json"
+    },
+    {
+      "path": "receipts/eval-n-twopass-single-diagnostic-22667-a03/completion.json",
+      "bytes": 314,
+      "sha256": "78643cb542ab90da2c5efe3c0a0c8cd67b7ded8215112cfaec311ed289e1f4c7",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-single-diagnostic-22667-a03/completion.json"
+    },
+    {
+      "path": "receipts/eval-n-twopass-single-diagnostic-22667-a03/diagnostic-protocol.json",
+      "bytes": 354,
+      "sha256": "adce49ffd6a782b8beca30970c2a21635aa51a57e6578291cf9fe563b3ff8b8f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-single-diagnostic-22667-a03/diagnostic-protocol.json"
+    },
+    {
+      "path": "receipts/eval-n-twopass-single-diagnostic-22667-a03/evaluation-validation.json",
+      "bytes": 1082,
+      "sha256": "1ee5a91161013062ef342338f8f6c4f96b99c91f4c8d99a579e9f9e7c6c58420",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-single-diagnostic-22667-a03/evaluation-validation.json"
+    },
+    {
+      "path": "receipts/eval-n-twopass-single-diagnostic-22667-a03/processor-validation.json",
+      "bytes": 276,
+      "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-single-diagnostic-22667-a03/processor-validation.json"
+    },
+    {
+      "path": "results/eval-n-twopass-single-diagnostic-22667-a03/coco1000.json",
+      "bytes": 676278,
+      "sha256": "6e6400c916391851d85de69822afc47a38b698f8f91ff24f7a737938ece6ec40",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-single-diagnostic-22667-a03/outputs/coco1000.json"
+    },
+    {
+      "path": "results/eval-n-twopass-single-diagnostic-22667-a03/tier_a.json",
+      "bytes": 1776,
+      "sha256": "21c059d9a809f66df26fc8df5927d4f02cf987c023a1e78a891cd969e4604f58",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-single-diagnostic-22667-a03/outputs/tier_a.json"
+    }
+  ],
+  "archive": {
+    "bytes": 141468,
+    "sha256": "1e05c6174cee8d12e5015fcb781e00d55153513d0d2eed61a1d88926c39a8960"
+  }
+}

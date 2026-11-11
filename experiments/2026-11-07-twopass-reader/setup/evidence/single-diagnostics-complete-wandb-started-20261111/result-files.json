@@ -1,0 +1,23 @@
+{
+  "result_dir": "results/n-twopass-sep-s42-single-a03",
+  "files": {
+    "coco1000.json": {
+      "bytes": 676067,
+      "sha256": "7e96959eb0f50d420603f38deb5b37e1984404d3b8bfa9ad017ea043aa53f6fa",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-single-diagnostic-22667-a03/outputs/coco1000.json",
+      "stored_name": "coco1000.json.gz",
+      "stored_bytes": 134171,
+      "stored_sha256": "7e748fb37b3eda15ed62a8cc759bdc40ef74a3be733d8203d23c8dc63d3308d7",
+      "compression": "gzip"
+    },
+    "tier_a.json": {
+      "bytes": 1777,
+      "sha256": "e18b4c30ad73ee103b5396091a0f370280cebf1e285d9b100b178b6e09e80284",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-sep-single-diagnostic-22667-a03/outputs/tier_a.json",
+      "stored_name": "tier_a.json",
+      "stored_bytes": 1777,
+      "stored_sha256": "e18b4c30ad73ee103b5396091a0f370280cebf1e285d9b100b178b6e09e80284",
+      "compression": null
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-11T09:52:05.054979+00:00",
+    "job_id": "5354baaa3a0ee633",
+    "cli_exit_code": 0,
+    "config_sha256": "b4e118d26653dd325d63eddf4b8c2f7b832e5b59e1c40fe1d61676f664e21865",
+    "manifest_sha256": "691b53a95296bbefb69b55a2ac2faffee61a867c59b36ff38ab3f69531e238be",
+    "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "arm": "completed-formals",
+    "kind": "wandb-upload",
+    "gpus": 0,
+    "cpus": 4
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304452054"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a10-wandb/jobs/upload-completed-formals-a01",
+  "completion": null
+}

@@ -1,6 +1,6 @@
 {
   "status": "partial-closeout",
-  "at": "2026-11-11T09:14:32.367546+00:00",
+  "at": "2026-11-11T09:53:41.599209+00:00",
   "experiment": "2026-11-07-twopass-reader",
   "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
   "account_url": "https://vigstandard.blob.core.windows.net",
@@ -40,7 +40,7 @@
         "bytes": 7858874,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-comparator-n-dist-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-comparator-n-dist-a01-return-validation.json"
     },
     {
       "part": "comparator-r-sep-a01",
@@ -73,7 +73,7 @@
         "bytes": 7711960,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-comparator-r-sep-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-comparator-r-sep-a01-return-validation.json"
     },
     {
       "part": "comparator-s-own-a01",
@@ -106,7 +106,7 @@
         "bytes": 8963489,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-comparator-s-own-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-comparator-s-own-a01-return-validation.json"
     },
     {
       "part": "comparator-x-dist-a01",
@@ -139,7 +139,7 @@
         "bytes": 7843449,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-comparator-x-dist-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-comparator-x-dist-a01-return-validation.json"
     },
     {
       "part": "figures-a01",
@@ -172,7 +172,7 @@
         "bytes": 550726,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-figures-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-figures-a01-return-validation.json"
     },
     {
       "part": "final-p-a01",
@@ -205,7 +205,7 @@
         "bytes": 8982977,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-final-p-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-final-p-a01-return-validation.json"
     },
     {
       "part": "final-pr-a01",
@@ -238,7 +238,7 @@
         "bytes": 8974888,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-final-pr-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-final-pr-a01-return-validation.json"
     },
     {
       "part": "formal-n-twopass-a01",
@@ -271,7 +271,7 @@
         "bytes": 13272225,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-formal-n-twopass-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-formal-n-twopass-a01-return-validation.json"
     },
     {
       "part": "formal-n-twopass-sep-a01",
@@ -304,7 +304,7 @@
         "bytes": 13273943,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-formal-n-twopass-sep-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-formal-n-twopass-sep-a01-return-validation.json"
     },
     {
       "part": "milestones-a01",
@@ -337,7 +337,7 @@
         "bytes": 6109930,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-milestones-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-milestones-a01-return-validation.json"
     },
     {
       "part": "operational-manifests-a01",
@@ -370,7 +370,7 @@
         "bytes": 9216962,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-operational-manifests-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-operational-manifests-a01-return-validation.json"
     },
     {
       "part": "paired-analysis-a01",
@@ -403,7 +403,40 @@
         "bytes": 195501,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-paired-analysis-a01-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-paired-analysis-a01-return-validation.json"
+    },
+    {
+      "part": "single-diagnostics-complete-a03",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+      "manifest_sha256": "79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/evidence.tar.gz",
+          "bytes": 390420,
+          "sha256": "105d7792aff8b3422c82ae94e1175bfa716621893ccf21e9ed8ed45685cf5ef5",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD97FB0BE65\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/MANIFEST.json",
+          "bytes": 9092,
+          "sha256": "79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD980119514\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 25,
+        "bytes": 1566295,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-single-diagnostics-complete-a03-return-validation.json"
     },
     {
       "part": "single-p-a03",
@@ -436,7 +469,7 @@
         "bytes": 682741,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/single-p-complete-pr-started-20261111/azure-single-p-a03-return-validation.json"
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-single-p-a03-return-validation.json"
     }
   ],
   "all_experiment_closeout_complete": false,

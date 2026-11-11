@@ -1,0 +1,77 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-twopass-reader",
+    "kind": "formal-public-records",
+    "part": "formal-n-twopass-a01",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "ad2a6df353a099ed59808972f525609a58f5bf63",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+    "all_experiment_closeout_complete": false,
+    "included": "Full original public formal metrics, anchor/post-warmup guards, checkpoint inventory and terminal receipts for n-twopass / 954b22233fd0d32b. No training rerun, checkpoint payload or optimizer state.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T09:00:08.199970+00:00"
+  },
+  "file_count": 9,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 769,
+      "sha256": "8462a5a9b3b185fabf62186dd1e0032ac0df6698e7859e05964738e53e01c358",
+      "source": "scope"
+    },
+    {
+      "path": "formal/n-twopass/checkpoint-inventory.json",
+      "bytes": 1441,
+      "sha256": "1eb573c0f5cc3b3258aaa33b558eeac44c42d6fb5827d3f9b978624647e75893",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261109T041656Z/n-twopass/checkpoint-inventory.json"
+    },
+    {
+      "path": "formal/n-twopass/completion.json",
+      "bytes": 313,
+      "sha256": "01a272796dac6da53b90ea23026190ba9bf667caa1852db3da1695d16b618f03",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261109T041656Z/n-twopass/completion.json"
+    },
+    {
+      "path": "formal/n-twopass/n-twopass-training-verification.json",
+      "bytes": 4749,
+      "sha256": "f552858bb67a5e4fb329d953701217d5198a0d9f15605b1f9524b37cfb87f812",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261109T041656Z/n-twopass/n-twopass-training-verification.json"
+    },
+    {
+      "path": "formal/n-twopass/start.json",
+      "bytes": 265,
+      "sha256": "bacb9a227eeedc77964809489ea0428c5a957b2443fee25f7d893960e623a5a3",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261109T041656Z/n-twopass/start.json"
+    },
+    {
+      "path": "formal/n-twopass/train-n-twopass-metrics.jsonl",
+      "bytes": 13263076,
+      "sha256": "977274e887028523d8ee2314b30dfc752ec8c15c930f65adee586aa528ce98f5",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261109T041656Z/n-twopass/train-n-twopass-metrics.jsonl"
+    },
+    {
+      "path": "formal/n-twopass/train-n-twopass-post-warmup-gate.json",
+      "bytes": 290,
+      "sha256": "4ea150e585ebc2e3c25470a825b7dd1b87b9541ed3c85bd0e0e97afa0686464e",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261109T041656Z/n-twopass/train-n-twopass-post-warmup-gate.json"
+    },
+    {
+      "path": "formal/n-twopass/train-n-twopass-step1.json",
+      "bytes": 855,
+      "sha256": "41582d2fa8003b1fb326ff5bea46ebaa40690d9971a98895d0c934948f3fdb5f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261109T041656Z/n-twopass/train-n-twopass-step1.json"
+    },
+    {
+      "path": "formal/n-twopass/training-complete.json",
+      "bytes": 467,
+      "sha256": "4822c2d13699a23253ab844bc32b780c70a748affce74cb0aeb731a75ac0fe33",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/current-formal-observations/20261109T041656Z/n-twopass/training-complete.json"
+    }
+  ],
+  "archive": {
+    "bytes": 2922620,
+    "sha256": "125ab81f798e2323df29e0fa8fd97f8a3a776af796ad21c2fdee67400ed03bba"
+  }
+}

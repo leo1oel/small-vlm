@@ -1,0 +1,141 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-twopass-reader",
+    "kind": "final-results",
+    "part": "paired-analysis-a01",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "8027b17148ea594db43f744c50c71fc056bcc013",
+    "native_jobs": [
+      "bf4b10b3cee5d821",
+      "70ad7d5e174e3283"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T08:28:49.876024+00:00"
+  },
+  "file_count": 19,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 718,
+      "sha256": "2352d45f07e3332ebf000c8d2ceb9611e868807320ce99b1f62e170d2de123b5",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/compare-a06/collection.json",
+      "bytes": 7269,
+      "sha256": "a61e0b53cb0e6def987d54f946890f7f2e3c8b721d7c73574ca8c102903c97b5",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/collection.json"
+    },
+    {
+      "path": "receipts/compare-a06/compare-validation.json",
+      "bytes": 3187,
+      "sha256": "9bf98b854c82361e501e2b84d070b048ffa4ddbf954cd3cc27320e6d7015bdbc",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/compare-validation.json"
+    },
+    {
+      "path": "receipts/compare-a06/completion.json",
+      "bytes": 250,
+      "sha256": "b869c78b34474655e3a6e36f002ec3e3f61a7431aff390cad2055a8b3a4a570a",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/completion.json"
+    },
+    {
+      "path": "receipts/inference-cost-a03/collection.json",
+      "bytes": 1126,
+      "sha256": "212783803f31ff5e079e20bf4b1bbcd7cea833c496635094d59258b4ae0a71dd",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/inference-cost-a03/collection.json"
+    },
+    {
+      "path": "receipts/inference-cost-a03/completion.json",
+      "bytes": 319,
+      "sha256": "6e52f2fa842fb1bf8f559096e410f3e64eb9e4150872c6aa9a5929c2d91387a0",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/inference-cost-a03/completion.json"
+    },
+    {
+      "path": "receipts/inference-cost-a03/cost-validation.json",
+      "bytes": 522,
+      "sha256": "03421ca0703f6e9b7a0aab44639c6649172f25e3b3463faeea8a1c1bb95f6c76",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/inference-cost-a03/cost-validation.json"
+    },
+    {
+      "path": "results/compare-a06/n-twopass-s42-twopass-vs-n-dist-s42.json",
+      "bytes": 4924,
+      "sha256": "bbdb288caa8ea21e6bf02a407e976733edf57b2cfa0d64c2043aff0aba1487af",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-s42-twopass-vs-n-dist-s42.json"
+    },
+    {
+      "path": "results/compare-a06/n-twopass-s42-twopass-vs-n-selfdistill-own-s42-twopass.json",
+      "bytes": 4974,
+      "sha256": "8d15fe8ef7070e7caf205a3a8596fe1c1200fd82d8398c9a459d0785f5ebb6ae",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-s42-twopass-vs-n-selfdistill-own-s42-twopass.json"
+    },
+    {
+      "path": "results/compare-a06/n-twopass-s42-twopass-vs-x-dist-s42.json",
+      "bytes": 4999,
+      "sha256": "3e83d6d02c0dfe4cea34819e9bac454fcff221e86a5bcdc7145f186dc3602ccf",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-s42-twopass-vs-x-dist-s42.json"
+    },
+    {
+      "path": "results/compare-a06/n-twopass-sep-s42-twopass-vs-n-reader-sep-s42.json",
+      "bytes": 4924,
+      "sha256": "d28a3b661382a0354eeb9a571028c6c76fff8de0f4c9108e80f2f48ab5a7e9c4",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-sep-s42-twopass-vs-n-reader-sep-s42.json"
+    },
+    {
+      "path": "results/compare-a06/n-twopass-sep-s42-twopass-vs-n-twopass-s42-twopass.json",
+      "bytes": 4947,
+      "sha256": "b23f86f6065187fe33c1ee563db08af6edfe84ca70b3ee1dc526a3c3592e4afa",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-sep-s42-twopass-vs-n-twopass-s42-twopass.json"
+    },
+    {
+      "path": "results/compare-a06/n-twopass-sep-s42-twopass-vs-x-dist-s42.json",
+      "bytes": 4945,
+      "sha256": "5062f37811673f6e88f0fcac8f684154df78a6b4dff8edf2b1d8dd7c72d80fa4",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/n-twopass-sep-s42-twopass-vs-x-dist-s42.json"
+    },
+    {
+      "path": "results/compare-a06/readout.json",
+      "bytes": 33351,
+      "sha256": "6cd1d124e8431a10be5df50d73a151aae3b9af1a822200c7c7ff36e938d96618",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/readout.json"
+    },
+    {
+      "path": "results/compare-a06/readout.md",
+      "bytes": 4295,
+      "sha256": "9c23e8fb03f4a11ea64651eb8eef66bc9e28eb9a95648138944101b1cafb5a11",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/readout.md"
+    },
+    {
+      "path": "results/compare-a06/single-pass-provenance.json",
+      "bytes": 6340,
+      "sha256": "932d07be2ec2b21d106ad992e43550c09c00aa7c6d1f1ec137c7416bb780c71d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/single-pass-provenance.json"
+    },
+    {
+      "path": "results/compare-a06/single-pass-summaries.json",
+      "bytes": 96891,
+      "sha256": "c962ca7bdd0d4a9501e1ca676798e4270777bc32043a4fbc5b24f40b5439208d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/single-pass-summaries.json"
+    },
+    {
+      "path": "results/compare-a06/x-dist-s42-vs-n-dist-s42.json",
+      "bytes": 4918,
+      "sha256": "cdb928d8ffab554dfc0affbcc0c057cff11e5ad77d3ca38899607a265b037c4a",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/compare-a06/outputs/x-dist-s42-vs-n-dist-s42.json"
+    },
+    {
+      "path": "results/inference-cost-a03/inference-cost.json",
+      "bytes": 6602,
+      "sha256": "4cd06956ceeffc334176dee7483e9cd4e35fed4a59c77b4473494139f37b3f42",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/completed-analysis/inference-cost-a03/outputs/inference-cost.json"
+    }
+  ],
+  "archive": {
+    "bytes": 33133,
+    "sha256": "e4b0742e7e624333d42beed59fff8672431a9f216a9097ba9d7ae0192b962fee"
+  }
+}

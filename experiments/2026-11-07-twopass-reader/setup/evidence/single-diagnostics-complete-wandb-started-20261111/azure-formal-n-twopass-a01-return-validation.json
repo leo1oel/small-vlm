@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T09:05:30.373804+00:00",
+  "experiment": "2026-11-07-twopass-reader",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "source_commit": "ad2a6df353a099ed59808972f525609a58f5bf63",
+  "scope": {
+    "experiment": "2026-11-07-twopass-reader",
+    "kind": "formal-public-records",
+    "part": "formal-n-twopass-a01",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "ad2a6df353a099ed59808972f525609a58f5bf63",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+    "all_experiment_closeout_complete": false,
+    "included": "Full original public formal metrics, anchor/post-warmup guards, checkpoint inventory and terminal receipts for n-twopass / 954b22233fd0d32b. No training rerun, checkpoint payload or optimizer state.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T09:00:08.199970+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14",
+  "manifest_sha256": "33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14/evidence.tar.gz",
+      "bytes": 2922620,
+      "sha256": "125ab81f798e2323df29e0fa8fd97f8a3a776af796ad21c2fdee67400ed03bba",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF3FD2EEB489D6\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14/MANIFEST.json",
+      "bytes": 3625,
+      "sha256": "33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF3FD2EF3A70FE\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 9,
+    "bytes": 13272225,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+  "all_experiment_closeout_complete": false
+}

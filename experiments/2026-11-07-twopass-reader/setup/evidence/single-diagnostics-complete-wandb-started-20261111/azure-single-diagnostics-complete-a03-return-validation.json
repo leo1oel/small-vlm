@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T09:52:30.158966+00:00",
+  "experiment": "2026-11-07-twopass-reader",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "source_commit": "aaae97288aa3226240be8cbd28c7e29582b28b73",
+  "scope": {
+    "experiment": "2026-11-07-twopass-reader",
+    "kind": "final-results",
+    "part": "single-diagnostics-complete-a03",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "aaae97288aa3226240be8cbd28c7e29582b28b73",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+    "all_experiment_closeout_complete": false,
+    "included": "Both prescribed SMA65 single-pass COCO-1000 diagnostics, final-checkpoint two-pass values for context, and the immutable accepted SMA59 S-own single-pass reference. Full sample/token identity matched. Historical S-own content-token NLL unavailable and explicitly labelled. No new inference for the reference; owner-accepted primary conclusions unchanged.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T09:52:07.855531+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+  "manifest_sha256": "79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/evidence.tar.gz",
+      "bytes": 390420,
+      "sha256": "105d7792aff8b3422c82ae94e1175bfa716621893ccf21e9ed8ed45685cf5ef5",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF3FD97FB0BE65\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/MANIFEST.json",
+      "bytes": 9092,
+      "sha256": "79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF3FD980119514\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 25,
+    "bytes": 1566295,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+  "all_experiment_closeout_complete": false
+}
