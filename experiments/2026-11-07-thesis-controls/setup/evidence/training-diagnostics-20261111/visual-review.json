@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "figures": [
+    "training-loss.png",
+    "post-warmup-gradient-check.png",
+    "training-resources.png"
+  ],
+  "review": "All axes, labels, legends and provenance notes inspected; three curves and original gradient thresholds readable. No crop, overlap or clipped caption observed.",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538"
+}

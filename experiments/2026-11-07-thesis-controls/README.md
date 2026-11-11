@@ -595,6 +595,24 @@ One training seed (42) per arm; CAPEval uses the owner-approved first judge pass
 
 The [Azure delivery index](results/azure-delivery.json) lists ten fully verified public-result/training/manifest archives under `https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Model-only checkpoint returns, twelve milestones, two single-pass diagnostics, inference cost and W&B delivery remain outstanding. Original checkpoints and all accepted outputs are preserved.
 
+### Training diagnostics
+
+All 22,667 public full-precision rows per arm were matched to their accepted byte/SHA identities. The original step-880 guard values were recomputed exactly; all three passed. Training loss is distinct from held-out NLL.
+
+| Model | Mean reported step (s) | Median step (s) | Peak CUDA (GiB) | Reported training GPU-h |
+| --- | ---: | ---: | ---: | ---: |
+| P+SEP | 1.002 | 0.944 | 45.961 | 25.315 |
+| R-JOINT | 0.767 | 0.719 | 35.988 | 19.379 |
+| P-none | 0.824 | 0.771 | 40.848 | 20.853 |
+
+Reported training GPU-hours use four GPUs times the final logged training runtime; they exclude separate staging/evaluation allocations. [Full precision and source identities](results/training-diagnostics.json).
+
+![Reported training loss for all three controls](figures/training-loss.png)
+
+![Original post-warmup gradient checks](figures/post-warmup-gradient-check.png)
+
+![Reported training resource use](figures/training-resources.png)
+
 ## Log
 
 - 2026-11-07: proposed by firstmate (svlm-thesis-arms) as SMA-66, from the literature check's training controls (`svlm-thesis-litcheck`, Section 5.2, items 2, 3 and 6), to run alongside SMA-65 on seed.
@@ -724,3 +742,7 @@ The [Azure delivery index](results/azure-delivery.json) lists ten fully verified
 - 2026-11-11: archived three unique operational input manifests and their 18 original Git-path identities to dedicated small-vlm Azure with full remote SHA and reopened-member verification. Replaced 15 duplicate compressed metadata copies in this status branch with verified locators, retaining one exact full copy per identity in Git and all original frozen NAS/local packages unchanged. The archival proof is in [this closeout batch](setup/evidence/all-final-tier-a-complete-20261111/documentation-archive.json); scientific source and inputs are unchanged.
 
 - 2026-11-11 (2026-11-11T09:26:17.536052+00:00): delivered 10 bounded public-result/training-record archives to the dedicated small-vlm Azure account `https://vigstandard.blob.core.windows.net`, container `data`, prefix `yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Each object passed full remote byte/SHA readback and every archive member was reopened and SHA-verified. The [delivery index](results/azure-delivery.json) records credential-free paths, manifest identities, byte counts and the remaining-closeout boundary. Existing model deliveries are reused; no optimizer state or FreeMorph destination is included. This is partial delivery while prescribed technical items remain.
+
+- 2026-11-11 (2026-11-11T09:32:26.504433+00:00): recorded the three accepted training diagnostic curves and exact source identities, with the original gradient checks recomputed from all public metrics. A local archive preparation schema mismatch (dependency list versus dict) was fixed before any upload or source mutation; no job or scientific behavior changed. [Rendering and validation](setup/evidence/training-diagnostics-20261111/collection.json).
+
+- 2026-11-11 (2026-11-11T09:32:48.213366+00:00): delivered 11 bounded public-result/training-record archives to the dedicated small-vlm Azure account `https://vigstandard.blob.core.windows.net`, container `data`, prefix `yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Each object passed full remote byte/SHA readback and every archive member was reopened and SHA-verified. The [delivery index](results/azure-delivery.json) records credential-free paths, manifest identities, byte counts and the remaining-closeout boundary. Existing model deliveries are reused; no optimizer state or FreeMorph destination is included. This is partial delivery while prescribed technical items remain.

@@ -1,6 +1,6 @@
 {
   "status": "partial-closeout",
-  "at": "2026-11-11T09:26:17.536052+00:00",
+  "at": "2026-11-11T09:32:48.213366+00:00",
   "experiment": "2026-11-07-thesis-controls",
   "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
   "account_url": "https://vigstandard.blob.core.windows.net",
@@ -40,7 +40,7 @@
         "bytes": 7945017,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-comparator-n-none-a01-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-comparator-n-none-a01-return-validation.json"
     },
     {
       "part": "comparator-r-ce-a01",
@@ -73,7 +73,7 @@
         "bytes": 7741296,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-comparator-r-ce-a01-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-comparator-r-ce-a01-return-validation.json"
     },
     {
       "part": "comparator-x-none-a01",
@@ -106,7 +106,7 @@
         "bytes": 7896659,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-comparator-x-none-a01-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-comparator-x-none-a01-return-validation.json"
     },
     {
       "part": "final-pnone-a01",
@@ -139,7 +139,7 @@
         "bytes": 8629535,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-final-pnone-a01-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-final-pnone-a01-return-validation.json"
     },
     {
       "part": "final-psep-a01",
@@ -172,7 +172,7 @@
         "bytes": 8895836,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-final-psep-a01-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-final-psep-a01-return-validation.json"
     },
     {
       "part": "final-rjoint-a01",
@@ -205,7 +205,7 @@
         "bytes": 8954377,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-final-rjoint-a01-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-final-rjoint-a01-return-validation.json"
     },
     {
       "part": "operational-manifests-a01",
@@ -238,7 +238,40 @@
         "bytes": 9216423,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-operational-manifests-a01-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-operational-manifests-a01-return-validation.json"
+    },
+    {
+      "part": "training-figures-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/training-figures-a01/a409e41be81c352313df074278909d7e35712b0a96c04ef8bf8fc2b02456e834",
+      "manifest_sha256": "a409e41be81c352313df074278909d7e35712b0a96c04ef8bf8fc2b02456e834",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/training-figures-a01/a409e41be81c352313df074278909d7e35712b0a96c04ef8bf8fc2b02456e834/evidence.tar.gz",
+          "bytes": 424150,
+          "sha256": "3c8880fef0af917239fc50e7caa4dfec95d88dfc97a3a77dc42258af6d0f28f4",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/training-figures-a01/a409e41be81c352313df074278909d7e35712b0a96c04ef8bf8fc2b02456e834/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD69CA7E95D\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/training-figures-a01/a409e41be81c352313df074278909d7e35712b0a96c04ef8bf8fc2b02456e834/MANIFEST.json",
+          "bytes": 3569,
+          "sha256": "a409e41be81c352313df074278909d7e35712b0a96c04ef8bf8fc2b02456e834",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/training-figures-a01/a409e41be81c352313df074278909d7e35712b0a96c04ef8bf8fc2b02456e834/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD69D18E79C\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 10,
+        "bytes": 459882,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-training-figures-a01-return-validation.json"
     },
     {
       "part": "formal-n-none-twopass-a02",
@@ -271,7 +304,7 @@
         "bytes": 13272350,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-formal-n-none-twopass-a02-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-formal-n-none-twopass-a02-return-validation.json"
     },
     {
       "part": "formal-n-reader-joint-a02",
@@ -304,7 +337,7 @@
         "bytes": 11554406,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-formal-n-reader-joint-a02-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-formal-n-reader-joint-a02-return-validation.json"
     },
     {
       "part": "formal-n-twopass-rsep-a02",
@@ -337,7 +370,7 @@
         "bytes": 13274305,
         "per_member_sha256_verified": true
       },
-      "validation_file": "setup/evidence/all-final-tier-a-complete-20261111/azure-formal-n-twopass-rsep-a02-return-validation.json"
+      "validation_file": "setup/evidence/training-diagnostics-20261111/azure-formal-n-twopass-rsep-a02-return-validation.json"
     }
   ],
   "all_experiment_closeout_complete": false,

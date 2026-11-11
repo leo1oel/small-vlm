@@ -1,0 +1,14 @@
+{
+  "training-loss.png": {
+    "bytes": 174161,
+    "sha256": "211fb257b5901f1a10f131891cd34f765301350c13d77c84b4469f0dcd313833"
+  },
+  "post-warmup-gradient-check.png": {
+    "bytes": 153361,
+    "sha256": "d559799b5aedca4e9b1736957dc9d629a4ec884855977cda73be80f0f1c6b7f4"
+  },
+  "training-resources.png": {
+    "bytes": 108632,
+    "sha256": "cf39e7766eddd8f6a9c4bd42f1e6402b101f4826cfa3eb07e225044abb5cecad"
+  }
+}

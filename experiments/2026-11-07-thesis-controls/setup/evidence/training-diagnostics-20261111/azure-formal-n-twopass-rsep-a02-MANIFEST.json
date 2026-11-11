@@ -1,0 +1,79 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "formal-public-records",
+    "part": "formal-n-twopass-rsep-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "f4dbfe5d7e61f10f08f77470255abafcba992ffe",
+    "arm": "n-twopass-rsep",
+    "job_id": "74962fe4d3b7caed",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed held-out comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Original full public training metrics, terminal receipt and gates; no inference or training rerun.",
+    "retained": "Original NAS, local and existing HF archives remain preserved.",
+    "at": "2026-11-11T07:57:14.970270+00:00"
+  },
+  "file_count": 9,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 732,
+      "sha256": "25d0d4d088908c0eadafbb127710bb1ebc15d0421d986eab68f33ad3a3b945ed",
+      "source": "scope"
+    },
+    {
+      "path": "formal/n-twopass-rsep/checkpoint-inventory.json",
+      "bytes": 1471,
+      "sha256": "d8f0352ee1b95d80e110e78bcbbcd7437a6b0952165051cd2659b80c87f71b52",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/checkpoint-inventory.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/completion.json",
+      "bytes": 319,
+      "sha256": "774ff1d8e307a500342fc99d17d1b066627aeb1ccd92c269d1b97df5a4783c92",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/completion.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/n-twopass-rsep-training-verification.json",
+      "bytes": 4667,
+      "sha256": "0bab4327ba44637ce55a2da838f71236dfa5581caf7858849aad623b8bca759b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/n-twopass-rsep-training-verification.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/submission.json",
+      "bytes": 418,
+      "sha256": "688d8c2b805ceb394d1c26c01fe1bc5b674890789959c3b9d23c167aecfb95f7",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/submission.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/train-n-twopass-rsep-metrics.jsonl",
+      "bytes": 13264833,
+      "sha256": "ab9ce136e3e99671d6e78635886d91e9c3c1726991ba7ef37e30ebaf2497e480",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-metrics.jsonl"
+    },
+    {
+      "path": "formal/n-twopass-rsep/train-n-twopass-rsep-post-warmup-gate.json",
+      "bytes": 288,
+      "sha256": "0dbb47efec4c5b8507217126d0e39fbe13422fdae6488cfe7f5f7fd2e76c34cc",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-post-warmup-gate.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/train-n-twopass-rsep-step1.json",
+      "bytes": 671,
+      "sha256": "06a50d1157f74f11eb63cc97a29023f4f2ffb6e0b20e4920b1752cabda0bbd43",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-step1.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/training-complete.json",
+      "bytes": 906,
+      "sha256": "c03e203f5f0d91837cf7e3e0b9027da62108834039ebefc862d9c79af422813f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/training-complete.json"
+    }
+  ],
+  "archive": {
+    "bytes": 2936192,
+    "sha256": "731053fdfa84f2581c55fce7f3258e17ca0f7b3be28f4e2148416b97484db350"
+  }
+}
