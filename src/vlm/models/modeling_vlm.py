@@ -6495,6 +6495,201 @@ def self_distill_two_pass_embeds(
     return inputs_embeds.masked_scatter(rows.unsqueeze(-1), spliced.to(inputs_embeds.dtype))
 
 
+def self_distill_early_read_layers(config: Any) -> tuple[int, int]:
+    """The second pass's (text->image cut depth, image insertion layer); (0, 0) is off.
+
+    ``self_distill_second_pass_text_image_cut_layers`` = n: in the second pass's
+    first n layers, text queries read no image key but each sample's first image
+    row, which holds the attention sink (Arm A at n = 14). The image rows still run
+    every layer. ``self_distill_second_pass_image_insert_layer`` = n (requires the
+    cut at the same n): the second pass's image rows but that first one skip its
+    first n layers, entering layer n + 1 as their second-pass inputs rescaled to the
+    RMS of the rows they replace (Arm M at n = 14). Both are behavior, no parameters.
+    """
+    cut = int(getattr(config, "self_distill_second_pass_text_image_cut_layers", 0) or 0)
+    insert = int(getattr(config, "self_distill_second_pass_image_insert_layer", 0) or 0)
+    return cut, insert
+
+
+def _second_pass_sink(image: Tensor) -> Tensor:
+    """Each sample's first image row, as a [B, L] bool (none for a sample without one).
+
+    Under the caption template the image opens the sequence, so its first row is the
+    sequence's first token, the attention sink C1 kept readable (cutting it is a
+    second change: the sink stops working). Taking the first image row rather than
+    position 0 keeps that row under left padding, as in batched generation.
+    """
+    first = image.int().argmax(dim=1)
+    rows = torch.arange(image.shape[0], device=image.device)
+    sink = torch.zeros_like(image)
+    sink[rows, first] = image[rows, first]
+    return sink
+
+
+def _batch_expand(mask: Tensor, batch: int, what: str) -> Tensor:
+    """Repeat a per-prompt record to a beam or num_return_sequences batch."""
+    if mask.shape[0] == batch:
+        return mask
+    if batch % mask.shape[0]:
+        raise ValueError(f"{what} batch {mask.shape[0]} does not divide the call's {batch}")
+    return mask.repeat_interleave(batch // mask.shape[0], dim=0)
+
+
+def _second_pass_cut_hook(model: Any, image: Tensor | None) -> Any:
+    """Attention pre-hook of one cut layer: remove text-query -> cut-image-key edges.
+
+    ``image`` is the pass's image rows ([B, L] bool), or None for a pass without
+    any (text-only rows and two-pass decode steps). A call with image rows cuts the
+    edges from its text rows to ``model._self_distill_cut_record``, the image rows
+    but each sample's first, which the scope sets at entry; a cached decode call has
+    text queries only and cuts the same prompt keys, the record padded with the
+    decoded text keys; a text-only call without a cache is left alone. The mask the
+    call receives (the base 4D mask, or None where SDPA runs causal) becomes a 4D
+    bool mask with those edges removed.
+    """
+
+    def hook(module: Any, args: tuple, kwargs: dict) -> tuple[tuple, dict] | None:
+        hidden = kwargs.get("hidden_states", args[0] if args else None)
+        if hidden is None:
+            raise RuntimeError("second-pass cut hook saw an attention call without hidden states")
+        batch, query_length = int(hidden.shape[0]), int(hidden.shape[1])
+        cache = kwargs.get("past_key_values")
+        past = 0 if cache is None else int(cache.get_seq_length(module.layer_idx))
+        key_length = past + query_length
+        record = getattr(model, "_self_distill_cut_record", None)
+        if image is not None:
+            if past:
+                raise RuntimeError("second-pass image rows on a call with a filled KV cache")
+            text_queries = ~_batch_expand(image, batch, "second-pass image rows")
+            cut_keys = _batch_expand(record, batch, "second-pass cut record")
+        elif past and record is not None:
+            if record.shape[1] > key_length:
+                raise ValueError("second-pass cut record is longer than the KV cache")
+            text_queries = torch.ones(batch, query_length, dtype=torch.bool, device=hidden.device)
+            cut_keys = nn.functional.pad(
+                _batch_expand(record, batch, "second-pass cut record"),
+                (0, key_length - record.shape[1]),
+            )
+        else:
+            return None
+        if "attention_mask" in kwargs or len(args) < 3:
+            mask = kwargs.get("attention_mask")
+        else:
+            mask = args[2]
+        allowed = _self_distill_reader_allowed(
+            mask, query_length=query_length, key_length=key_length, device=hidden.device
+        )
+        edges = (
+            text_queries.to(hidden.device)[:, None, :, None]
+            & cut_keys.to(hidden.device)[:, None, None, :]
+        )
+        cut = allowed & ~edges
+        if "attention_mask" in kwargs or len(args) < 3:
+            kwargs["attention_mask"] = cut
+        else:
+            args = (*args[:2], cut, *args[3:])
+        return args, kwargs
+
+    return hook
+
+
+def _second_pass_rms(rows: Tensor) -> Tensor:
+    return rows.square().mean(-1, keepdim=True).clamp_min(1e-12).sqrt()
+
+
+def _second_pass_source_hook(store: dict[str, Tensor], replace: Tensor) -> Any:
+    """Decoder-layer-1 pre-hook: keep the inserted rows' second-pass inputs."""
+
+    def hook(_module: Any, args: tuple, kwargs: dict) -> None:
+        hidden = args[0] if args else kwargs["hidden_states"]
+        store["source"] = hidden[replace.to(hidden.device)]
+
+    return hook
+
+
+def _second_pass_insert_hook(store: dict[str, Tensor], replace: Tensor) -> Any:
+    """Insertion-layer pre-hook: the replaced rows become their second-pass inputs,
+    each rescaled to the RMS of the row it replaces. That RMS is detached, so no
+    gradient reaches the skipped layers' processing of these rows, whose outputs no
+    later row reads."""
+
+    def hook(_module: Any, args: tuple, kwargs: dict) -> tuple[tuple, dict]:
+        hidden = args[0] if args else kwargs["hidden_states"]
+        rows = replace.to(hidden.device)
+        source = store.pop("source").float()
+        target = hidden[rows].detach().float()
+        inserted = source * (_second_pass_rms(target) / _second_pass_rms(source))
+        hidden = hidden.masked_scatter(rows.unsqueeze(-1), inserted.to(hidden.dtype))
+        if args:
+            return (hidden, *args[1:]), kwargs
+        kwargs["hidden_states"] = hidden
+        return args, kwargs
+
+    return hook
+
+
+@contextlib.contextmanager
+def second_pass_early_read(model: Any, image_block_ids: Tensor | None) -> Any:
+    """Arms A and M of the P early-read split, inside ``plain_reader_pass``; off is a no-op.
+
+    With a cut depth n (``self_distill_early_read_layers``), layers 1..n of the
+    second pass get an attention pre-hook that removes every text-query edge to an
+    image key but each sample's first image row (``_second_pass_cut_hook``), so text
+    reads the image from layer n + 1 on, as in C1's A, and the pass's cut keys are
+    kept on the model for the decode steps of two-pass generation (cleared by
+    ``generate``). With the insertion layer n as well, the cut image rows' inputs to
+    layer 1 are kept and put in place of those rows entering layer n + 1, each
+    rescaled to the RMS of the row it replaces (C1's B0 with the spliced rows, the
+    second pass's own inputs, as the source), so no layer below n + 1 processes them
+    for any later row: text cannot read them there, later image rows that did are
+    replaced too, and the first image row is the sink A keeps.
+    """
+    cut, insert = self_distill_early_read_layers(model.config)
+    if cut <= 0 and insert <= 0:
+        yield
+        return
+    layers = model.model.layers
+    if not 0 < cut < len(layers):
+        raise ValueError(
+            f"second-pass cut depth {cut} must lie inside the {len(layers)}-layer stack"
+        )
+    if insert not in (0, cut):
+        raise ValueError(f"second-pass image insertion at layer {insert} needs the cut at {insert}")
+    if self_distill_reader_attentions(model):
+        raise ValueError("the second-pass early-read split does not stack with the image reader")
+    image = None if image_block_ids is None else image_block_ids.ge(0)
+    if image is not None and not bool(image.any()):
+        image = None
+    replace = None
+    if image is not None:
+        replace = image & ~_second_pass_sink(image)
+        model._self_distill_cut_record = replace.detach()
+    handles = []
+    try:
+        for layer in layers[:cut]:
+            handles.append(
+                layer.self_attn.register_forward_pre_hook(
+                    _second_pass_cut_hook(model, image), with_kwargs=True, prepend=True
+                )
+            )
+        if insert and replace is not None:
+            store: dict[str, Tensor] = {}
+            handles.append(
+                layers[0].register_forward_pre_hook(
+                    _second_pass_source_hook(store, replace), with_kwargs=True, prepend=True
+                )
+            )
+            handles.append(
+                layers[insert].register_forward_pre_hook(
+                    _second_pass_insert_hook(store, replace), with_kwargs=True, prepend=True
+                )
+            )
+        yield
+    finally:
+        for handle in handles:
+            handle.remove()
+
+
 @contextlib.contextmanager
 def plain_reader_pass(model: Any, image_block_ids: Tensor | None = None) -> Any:
     """Scope a backbone pass to the plain causal text path (Arm S's second pass).
@@ -6506,6 +6701,10 @@ def plain_reader_pass(model: Any, image_block_ids: Tensor | None = None) -> Any:
     and one with the second-pass image reader arms it, its image rows the pass's
     ``image_block_ids >= 0`` (None: every row of the pass is text, as in text-only
     rows and two-pass decode steps, which read the image rows their cache holds).
+
+    A model trained with the early-read split (Arms A and M,
+    ``self_distill_early_read_layers``) runs it here, in training, scoring and
+    generation alike (``second_pass_early_read``); off, nothing changes.
 
     Evaluation probes can set ``model._second_pass_intervention``, a context-manager
     factory called with ``(model, image_block_ids)`` and entered once this scope is
@@ -6545,11 +6744,12 @@ def plain_reader_pass(model: Any, image_block_ids: Tensor | None = None) -> Any:
             reader._self_distill_reader_armed = True
             reader._self_distill_reader_rows = reader_rows
         intervention = getattr(model, "_second_pass_intervention", None)
-        if intervention is None:
-            yield
-        else:
-            with intervention(model, image_block_ids):
+        with second_pass_early_read(model, image_block_ids):
+            if intervention is None:
                 yield
+            else:
+                with intervention(model, image_block_ids):
+                    yield
     finally:
         for reader, state in zip(readers, saved_readers, strict=True):
             for name, value in state.items():
@@ -13632,6 +13832,7 @@ def create_dynamic_causal_vlm_class(
             self._self_distill_gen_image_rows = None
             for reader in self_distill_reader_attentions(self):
                 reader._self_distill_reader_cached_keys = None
+            self._self_distill_cut_record = None
             image_router = getattr(self.model, "image_depth_router", None)
             if image_router is not None:
                 image_router.begin(None)
