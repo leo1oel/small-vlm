@@ -1,0 +1,105 @@
+{
+  "wandb-package-a02-identity.json": {
+    "bytes": 11948,
+    "sha256": "b605a86afa4da9f9cf1a96e56d3bc3f68571b3b8dd8f27b61f0d677a6d8a3fae"
+  },
+  "deployment-wandb-a02.json": {
+    "bytes": 5164,
+    "sha256": "9055fb771d6a2e7ee7c161a667a364188ed47019257f9f752bcf3f29023cab4e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-wandb-a02.json",
+    "stored_name": "deployment-wandb-a02.json",
+    "stored_bytes": 5164,
+    "stored_sha256": "9055fb771d6a2e7ee7c161a667a364188ed47019257f9f752bcf3f29023cab4e",
+    "compression": null
+  },
+  "wandb-package-a02-preparation.json": {
+    "bytes": 5118,
+    "sha256": "6bd502c7149fe247e6c498c497a9f047ab538a790f51b719cce11b58ce619b4e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02-preparation.json",
+    "stored_name": "wandb-package-a02-preparation.json",
+    "stored_bytes": 5118,
+    "stored_sha256": "6bd502c7149fe247e6c498c497a9f047ab538a790f51b719cce11b58ce619b4e",
+    "compression": null
+  },
+  "entrypoint-validation.json": {
+    "bytes": 831,
+    "sha256": "3fa60a8629e1101e5d7a81976f64c9c82b2ecf2afb2de884da8084ecd91448df",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-a02-observation-entrypoints/validation.json",
+    "stored_name": "entrypoint-validation.json",
+    "stored_bytes": 831,
+    "stored_sha256": "3fa60a8629e1101e5d7a81976f64c9c82b2ecf2afb2de884da8084ecd91448df",
+    "compression": null
+  },
+  "sma65-wandb-readback-20261111T100755Z.json": {
+    "bytes": 691,
+    "sha256": "276c43c8a417056b84a98ea2e831f6c401fcdbc06594aaec72bea8c47e227773",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/sma65-wandb-readback-20261111T100755Z.json",
+    "stored_name": "sma65-wandb-readback-20261111T100755Z.json",
+    "stored_bytes": 691,
+    "stored_sha256": "276c43c8a417056b84a98ea2e831f6c401fcdbc06594aaec72bea8c47e227773",
+    "compression": null
+  },
+  "sma65-wandb-readback-20261111T101913Z.json": {
+    "bytes": 691,
+    "sha256": "6fcae0579e1c50586216ff7fd8d691260558ace4c1eb89ad66451257fb70d4a5",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/sma65-wandb-readback-20261111T101913Z.json",
+    "stored_name": "sma65-wandb-readback-20261111T101913Z.json",
+    "stored_bytes": 691,
+    "stored_sha256": "6fcae0579e1c50586216ff7fd8d691260558ace4c1eb89ad66451257fb70d4a5",
+    "compression": null
+  },
+  "failed-completion.json": {
+    "bytes": 288,
+    "sha256": "080e8653ae34251f614b7861f2862055daafdf93cb9b26a47629879174014e0b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261111T100515Z/5354baaa3a0ee633/completion.json",
+    "stored_name": "failed-completion.json",
+    "stored_bytes": 288,
+    "stored_sha256": "080e8653ae34251f614b7861f2862055daafdf93cb9b26a47629879174014e0b",
+    "compression": null
+  },
+  "failed-error-public.json": {
+    "bytes": 297,
+    "sha256": "8589856debfec1993127208cdca06bb84b59b41e7fc2b3abddaad3b5faec1c10",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261111T100515Z/5354baaa3a0ee633/error-public.json",
+    "stored_name": "failed-error-public.json",
+    "stored_bytes": 297,
+    "stored_sha256": "8589856debfec1993127208cdca06bb84b59b41e7fc2b3abddaad3b5faec1c10",
+    "compression": null
+  },
+  "failed-wandb-error-public.json": {
+    "bytes": 420,
+    "sha256": "da875143a99ccf7243fc7c4a019421ce204add22fd2f59c2e89d5efbe52e1b05",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261111T100515Z/5354baaa3a0ee633/wandb-error-public.json",
+    "stored_name": "failed-wandb-error-public.json",
+    "stored_bytes": 420,
+    "stored_sha256": "da875143a99ccf7243fc7c4a019421ce204add22fd2f59c2e89d5efbe52e1b05",
+    "compression": null
+  },
+  "failed-staged-records.json": {
+    "bytes": 2313,
+    "sha256": "ad264aa4f9b0ca6ffe7c9f229f49da3093ec715a9d00dc5e420ae59c6e9ef679",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261111T100515Z/5354baaa3a0ee633/staged-records.json",
+    "stored_name": "failed-staged-records.json",
+    "stored_bytes": 2313,
+    "stored_sha256": "ad264aa4f9b0ca6ffe7c9f229f49da3093ec715a9d00dc5e420ae59c6e9ef679",
+    "compression": null
+  },
+  "failed-n-twopass-sync-invoked.json": {
+    "bytes": 206,
+    "sha256": "e41762154ba3ce42e3c69b65b78be6244ec6b9628e3ef07f69526a13eb76d28f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261111T100515Z/5354baaa3a0ee633/n-twopass-sync-invoked.json",
+    "stored_name": "failed-n-twopass-sync-invoked.json",
+    "stored_bytes": 206,
+    "stored_sha256": "e41762154ba3ce42e3c69b65b78be6244ec6b9628e3ef07f69526a13eb76d28f",
+    "compression": null
+  },
+  "failed-native-uploader-compatibility.json": {
+    "bytes": 155,
+    "sha256": "4f73ea3bb59f7c3d293d717ad2f8ff34b9659fe5bf341f63feca26bb8bd2dbf1",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/current-closeout-observations/20261111T100515Z/5354baaa3a0ee633/native-uploader-compatibility.json",
+    "stored_name": "failed-native-uploader-compatibility.json",
+    "stored_bytes": 155,
+    "stored_sha256": "4f73ea3bb59f7c3d293d717ad2f8ff34b9659fe5bf341f63feca26bb8bd2dbf1",
+    "compression": null
+  }
+}

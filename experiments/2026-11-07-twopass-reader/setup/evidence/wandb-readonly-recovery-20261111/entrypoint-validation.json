@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-11T10:23:35.603863+00:00",
+  "status": "passed",
+  "changes": [
+    {
+      "path": "/tmp/small-vlm-sma65-20261108/a01/closeout_selection.py",
+      "before_sha256": "370e68446ca040625dd580b972a67ce91a8cd204073056f138eeb38474114ade",
+      "after_sha256": "215a61491993fba2a18b4e49364ddd83a18996b50aec2e8b09b3a272c4f2ef25"
+    },
+    {
+      "path": "/tmp/small-vlm-hf-delivery-20261108/observe_closeout_current.py",
+      "before_sha256": "ecf96475bb4f7c15b52dc9d5dc4602f4c5b4a4cde5318d1aa188e48a1b4f46db",
+      "after_sha256": "c3e3adea91555121341a5565bc4e29863f24959dc4f0322fee66a46b5d94fbdc"
+    }
+  ],
+  "new_config_scope": "wandb-a02 / upload-completed-formals-a02",
+  "terminal_job_remains_retired": "5354baaa3a0ee633",
+  "native_queries": 0,
+  "scheduler_calls": 0,
+  "frozen_workers_modified": false
+}

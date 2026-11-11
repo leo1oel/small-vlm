@@ -1,0 +1,22 @@
+{
+  "error_class": "ObservationUnknown",
+  "private_logs_read": false,
+  "frames": [
+    {
+      "file": "sync_entry.py",
+      "line": 76,
+      "function": "<module>"
+    },
+    {
+      "file": "sync_entry.py",
+      "line": 64,
+      "function": "main"
+    },
+    {
+      "file": "wandb_sync_driver.py",
+      "line": 164,
+      "function": "sync_one"
+    }
+  ],
+  "observation_reason": "upload result not visible"
+}

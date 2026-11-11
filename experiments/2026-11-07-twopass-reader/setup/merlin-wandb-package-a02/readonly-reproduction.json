@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "scope": "local synthetic fixture, not a worker replay",
+  "wandb_version": "0.28.1",
+  "original_cli_exit_code": 0,
+  "background_error_classes": [
+    "PermissionError"
+  ],
+  "staged_file_mode": "0444",
+  "native_scan_open_mode": "r+b",
+  "read_only_scan_passed": true,
+  "strict_file_identity_preserved": true,
+  "directory_basename_is_not_cause": true,
+  "real_opaque_records_read": false,
+  "private_logs_read": false,
+  "authentication_reads": 0,
+  "network_calls": 0,
+  "scheduler_calls": 0,
+  "worker_cause_boundary": "Consistent with observed immutable staging and hidden native-thread error; original private traceback remains unread."
+}

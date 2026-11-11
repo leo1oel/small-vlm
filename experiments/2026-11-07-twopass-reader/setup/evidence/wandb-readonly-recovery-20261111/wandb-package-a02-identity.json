@@ -1,0 +1,263 @@
+{
+  "README.md": {
+    "bytes": 3196,
+    "sha256": "1e417a70c6ced5010f9869b10104c71b741a38e7258d00ec12ab6a45c7f465b6",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/README.md",
+    "stored_name": "README.md",
+    "stored_bytes": 3196,
+    "stored_sha256": "1e417a70c6ced5010f9869b10104c71b741a38e7258d00ec12ab6a45c7f465b6",
+    "compression": null
+  },
+  "cache_stage.py": {
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/cache_stage.py",
+    "stored_name": "cache_stage.py",
+    "stored_bytes": 722,
+    "stored_sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "compression": null
+  },
+  "checkpoint_stage.py": {
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/checkpoint_stage.py",
+    "stored_name": "checkpoint_stage.py",
+    "stored_bytes": 4478,
+    "stored_sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "compression": null
+  },
+  "configs/upload-completed-formals-a02.json": {
+    "bytes": 11445,
+    "sha256": "4862c34fcb7b57cb2bf1bf273a22394976234ff1011434abeabe6f1fd3385484",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/configs/upload-completed-formals-a02.json",
+    "stored_name": "upload-completed-formals-a02.json",
+    "stored_bytes": 11445,
+    "stored_sha256": "4862c34fcb7b57cb2bf1bf273a22394976234ff1011434abeabe6f1fd3385484",
+    "compression": null
+  },
+  "contract.py": {
+    "bytes": 3773,
+    "sha256": "9bac280345aaa87a19ba75023fe65142f9e065a2e4214e98bd919004720f634c",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/contract.py",
+    "stored_name": "contract.py",
+    "stored_bytes": 3773,
+    "stored_sha256": "9bac280345aaa87a19ba75023fe65142f9e065a2e4214e98bd919004720f634c",
+    "compression": null
+  },
+  "input_cache.py": {
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/input_cache.py",
+    "stored_name": "input_cache.py",
+    "stored_bytes": 6201,
+    "stored_sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "compression": null
+  },
+  "inputs/n-twopass-sep.json": {
+    "bytes": 500,
+    "sha256": "46a05e210166a184b3180d0148a4c97867f7ee23fb0d7e304e0299f185688be8",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/inputs/n-twopass-sep.json",
+    "stored_name": "n-twopass-sep.json",
+    "stored_bytes": 500,
+    "stored_sha256": "46a05e210166a184b3180d0148a4c97867f7ee23fb0d7e304e0299f185688be8",
+    "compression": null
+  },
+  "inputs/n-twopass.json": {
+    "bytes": 496,
+    "sha256": "7cdccedc1134643aaf098bd66226df767fc2d53ba8ce0b02d41c0dd492a20034",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/inputs/n-twopass.json",
+    "stored_name": "n-twopass.json",
+    "stored_bytes": 496,
+    "stored_sha256": "7cdccedc1134643aaf098bd66226df767fc2d53ba8ce0b02d41c0dd492a20034",
+    "compression": null
+  },
+  "manifests/upload-completed-formals-a02.yaml": {
+    "bytes": 2115,
+    "sha256": "9d39ee92707191f32479a64441b09f98c8fa5a1661365b0d7315797f4a6e3fc8",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/manifests/upload-completed-formals-a02.yaml",
+    "stored_name": "upload-completed-formals-a02.yaml",
+    "stored_bytes": 2115,
+    "stored_sha256": "9d39ee92707191f32479a64441b09f98c8fa5a1661365b0d7315797f4a6e3fc8",
+    "compression": null
+  },
+  "native_sync_readonly.py": {
+    "bytes": 4484,
+    "sha256": "0c2ddb32ce2073a2a4cc581d7f99ea22b07352fe4c5293fe6c093a925619a303",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/native_sync_readonly.py",
+    "stored_name": "native_sync_readonly.py",
+    "stored_bytes": 4484,
+    "stored_sha256": "0c2ddb32ce2073a2a4cc581d7f99ea22b07352fe4c5293fe6c093a925619a303",
+    "compression": null
+  },
+  "prior-public-failure/completion.json": {
+    "bytes": 288,
+    "sha256": "080e8653ae34251f614b7861f2862055daafdf93cb9b26a47629879174014e0b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/prior-public-failure/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 288,
+    "stored_sha256": "080e8653ae34251f614b7861f2862055daafdf93cb9b26a47629879174014e0b",
+    "compression": null
+  },
+  "prior-public-failure/error-public.json": {
+    "bytes": 297,
+    "sha256": "8589856debfec1993127208cdca06bb84b59b41e7fc2b3abddaad3b5faec1c10",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/prior-public-failure/error-public.json",
+    "stored_name": "error-public.json",
+    "stored_bytes": 297,
+    "stored_sha256": "8589856debfec1993127208cdca06bb84b59b41e7fc2b3abddaad3b5faec1c10",
+    "compression": null
+  },
+  "prior-public-failure/n-twopass-sync-invoked.json": {
+    "bytes": 206,
+    "sha256": "e41762154ba3ce42e3c69b65b78be6244ec6b9628e3ef07f69526a13eb76d28f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/prior-public-failure/n-twopass-sync-invoked.json",
+    "stored_name": "n-twopass-sync-invoked.json",
+    "stored_bytes": 206,
+    "stored_sha256": "e41762154ba3ce42e3c69b65b78be6244ec6b9628e3ef07f69526a13eb76d28f",
+    "compression": null
+  },
+  "prior-public-failure/staged-records.json": {
+    "bytes": 2313,
+    "sha256": "ad264aa4f9b0ca6ffe7c9f229f49da3093ec715a9d00dc5e420ae59c6e9ef679",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/prior-public-failure/staged-records.json",
+    "stored_name": "staged-records.json",
+    "stored_bytes": 2313,
+    "stored_sha256": "ad264aa4f9b0ca6ffe7c9f229f49da3093ec715a9d00dc5e420ae59c6e9ef679",
+    "compression": null
+  },
+  "prior-public-failure/wandb-error-public.json": {
+    "bytes": 420,
+    "sha256": "da875143a99ccf7243fc7c4a019421ce204add22fd2f59c2e89d5efbe52e1b05",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/prior-public-failure/wandb-error-public.json",
+    "stored_name": "wandb-error-public.json",
+    "stored_bytes": 420,
+    "stored_sha256": "da875143a99ccf7243fc7c4a019421ce204add22fd2f59c2e89d5efbe52e1b05",
+    "compression": null
+  },
+  "prior-run-reconciliation.json": {
+    "bytes": 691,
+    "sha256": "6fcae0579e1c50586216ff7fd8d691260558ace4c1eb89ad66451257fb70d4a5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/prior-run-reconciliation.json",
+    "stored_name": "prior-run-reconciliation.json",
+    "stored_bytes": 691,
+    "stored_sha256": "6fcae0579e1c50586216ff7fd8d691260558ace4c1eb89ad66451257fb70d4a5",
+    "compression": null
+  },
+  "ranged_copy.py": {
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/ranged_copy.py",
+    "stored_name": "ranged_copy.py",
+    "stored_bytes": 7347,
+    "stored_sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "compression": null
+  },
+  "readonly-reproduction.json": {
+    "bytes": 675,
+    "sha256": "e6951dd40cd1e48723ad3bfdf6653d7dd9a020bb6e77673a05061a9fdd11499a",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/readonly-reproduction.json",
+    "stored_name": "readonly-reproduction.json",
+    "stored_bytes": 675,
+    "stored_sha256": "e6951dd40cd1e48723ad3bfdf6653d7dd9a020bb6e77673a05061a9fdd11499a",
+    "compression": null
+  },
+  "reproduce_readonly_sync.py": {
+    "bytes": 3890,
+    "sha256": "bf75bac5535f897980a63e061935496992d19e382bffc0fad7258c5efa961322",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/reproduce_readonly_sync.py",
+    "stored_name": "reproduce_readonly_sync.py",
+    "stored_bytes": 3890,
+    "stored_sha256": "bf75bac5535f897980a63e061935496992d19e382bffc0fad7258c5efa961322",
+    "compression": null
+  },
+  "runtime_stage.py": {
+    "bytes": 11377,
+    "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/runtime_stage.py",
+    "stored_name": "runtime_stage.py",
+    "stored_bytes": 11377,
+    "stored_sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "compression": null
+  },
+  "source-reuse.json": {
+    "bytes": 1126,
+    "sha256": "1421ddd3255f7d131672676f69f939bd7b1bbd5f08cd70e5ca01ab46efefe9a3",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/source-reuse.json",
+    "stored_name": "source-reuse.json",
+    "stored_bytes": 1126,
+    "stored_sha256": "1421ddd3255f7d131672676f69f939bd7b1bbd5f08cd70e5ca01ab46efefe9a3",
+    "compression": null
+  },
+  "submit.py": {
+    "bytes": 2835,
+    "sha256": "b26c6ab7cee7a1f17a608a11a8c7eb50999aefcd86bd8ad6d9eca0d9b5ff0664",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/submit.py",
+    "stored_name": "submit.py",
+    "stored_bytes": 2835,
+    "stored_sha256": "b26c6ab7cee7a1f17a608a11a8c7eb50999aefcd86bd8ad6d9eca0d9b5ff0664",
+    "compression": null
+  },
+  "sync_entry.py": {
+    "bytes": 4854,
+    "sha256": "f901bd39764f85b5ded2e089505945baeb657a63830f2f8a5b9fff185eb68f82",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/sync_entry.py",
+    "stored_name": "sync_entry.py",
+    "stored_bytes": 4854,
+    "stored_sha256": "f901bd39764f85b5ded2e089505945baeb657a63830f2f8a5b9fff185eb68f82",
+    "compression": null
+  },
+  "test_native_sync_readonly.py": {
+    "bytes": 3690,
+    "sha256": "d640e95aa199a19ed54c4ecbe7a8a6636eee0cc7afb1ffb8717c9e791f6e3e5e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/test_native_sync_readonly.py",
+    "stored_name": "test_native_sync_readonly.py",
+    "stored_bytes": 3690,
+    "stored_sha256": "d640e95aa199a19ed54c4ecbe7a8a6636eee0cc7afb1ffb8717c9e791f6e3e5e",
+    "compression": null
+  },
+  "test_package.py": {
+    "bytes": 8177,
+    "sha256": "8b8f88f0c72309f7f630c17cce409f681ba6807f9e6234e773940f4086b8ebc1",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/test_package.py",
+    "stored_name": "test_package.py",
+    "stored_bytes": 8177,
+    "stored_sha256": "8b8f88f0c72309f7f630c17cce409f681ba6807f9e6234e773940f4086b8ebc1",
+    "compression": null
+  },
+  "test_wandb_sync_driver.py": {
+    "bytes": 7666,
+    "sha256": "dbda8c2b1b65d24d64277ea82bb0183bc13069700a02f45928e479c30f87f4dd",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/test_wandb_sync_driver.py",
+    "stored_name": "test_wandb_sync_driver.py",
+    "stored_bytes": 7666,
+    "stored_sha256": "dbda8c2b1b65d24d64277ea82bb0183bc13069700a02f45928e479c30f87f4dd",
+    "compression": null
+  },
+  "validation.json": {
+    "bytes": 561,
+    "sha256": "20be99792cf7fd21f8810ebc25e3e2fd34759cf7dacfdbe3a9967fa25b8655ea",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/validation.json",
+    "stored_name": "validation.json",
+    "stored_bytes": 561,
+    "stored_sha256": "20be99792cf7fd21f8810ebc25e3e2fd34759cf7dacfdbe3a9967fa25b8655ea",
+    "compression": null
+  },
+  "wandb_sync_driver.py": {
+    "bytes": 8863,
+    "sha256": "c8c5161d420c1c879f6211a361b2ac6e95b721eae5ebefda71ad85212af88c8e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/wandb_sync_driver.py",
+    "stored_name": "wandb_sync_driver.py",
+    "stored_bytes": 8863,
+    "stored_sha256": "c8c5161d420c1c879f6211a361b2ac6e95b721eae5ebefda71ad85212af88c8e",
+    "compression": null
+  },
+  "worker.py": {
+    "bytes": 5275,
+    "sha256": "41df6812790a2b2f1fa2de76c5f649159ab23b3eae8448053a793434ee2cae96",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/wandb-package-a02/worker.py",
+    "stored_name": "worker.py",
+    "stored_bytes": 5275,
+    "stored_sha256": "41df6812790a2b2f1fa2de76c5f649159ab23b3eae8448053a793434ee2cae96",
+    "compression": null
+  }
+}

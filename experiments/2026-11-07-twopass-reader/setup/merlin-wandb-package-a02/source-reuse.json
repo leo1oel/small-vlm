@@ -1,0 +1,26 @@
+{
+  "unchanged_helpers": {
+    "runtime_stage.py": {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/return-package-a02/runtime_stage.py",
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    "ranged_copy.py": {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/return-package-a02/ranged_copy.py",
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    "checkpoint_stage.py": {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/return-package-a02/checkpoint_stage.py",
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    "cache_stage.py": {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/return-package-a02/cache_stage.py",
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    "input_cache.py": {
+      "source": "/tmp/small-vlm-sma65-20261108/a01/return-package-a02/input_cache.py",
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    }
+  },
+  "maximum_source_readers": 8,
+  "opaque_record_readers_after_runtime": 1
+}

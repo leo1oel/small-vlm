@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-11T10:05:14.580631+00:00",
+  "status": "failed",
+  "exit_code": 2,
+  "phase": "wandb-upload",
+  "child_exit_code": 2,
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "kind": "wandb-upload",
+  "arm": "completed-formals",
+  "elapsed_seconds": 521.6180749246851
+}

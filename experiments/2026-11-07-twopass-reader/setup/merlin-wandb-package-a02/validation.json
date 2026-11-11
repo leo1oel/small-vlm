@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-11T10:21:33.489110+00:00",
+  "status": "passed",
+  "tests": 24,
+  "subtests": 21,
+  "command": "python -m pytest -q test_package.py test_wandb_sync_driver.py test_native_sync_readonly.py",
+  "runtime": "isolated local Python 3.13.16 / wandb 0.28.1",
+  "scheduler_calls": 0,
+  "real_upload_calls": 0,
+  "credential_reads": 0,
+  "private_logs_read": false,
+  "opaque_real_records_read": false,
+  "synthetic_cli_exit_zero_background_PermissionError_reproduced": true,
+  "readonly_native_adapter_preserves_full_bytes_and_strict_identity": true
+}

@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-11T10:05:14.538248+00:00",
+  "phase": "wandb-upload",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "worker.py",
+      "line": 110,
+      "function": "<module>"
+    },
+    {
+      "file": "worker.py",
+      "line": 68,
+      "function": "run"
+    }
+  ]
+}

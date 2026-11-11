@@ -1,0 +1,157 @@
+{
+  "at": "2026-11-11T10:21:33.489110+00:00",
+  "status": "validated-not-deployed",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a11-wandb-readonly",
+  "config_sha256": "4862c34fcb7b57cb2bf1bf273a22394976234ff1011434abeabe6f1fd3385484",
+  "manifest_sha256": "9d39ee92707191f32479a64441b09f98c8fa5a1661365b0d7315797f4a6e3fc8",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 3196,
+      "sha256": "1e417a70c6ced5010f9869b10104c71b741a38e7258d00ec12ab6a45c7f465b6"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "name": "configs/upload-completed-formals-a02.json",
+      "bytes": 11445,
+      "sha256": "4862c34fcb7b57cb2bf1bf273a22394976234ff1011434abeabe6f1fd3385484"
+    },
+    {
+      "name": "contract.py",
+      "bytes": 3773,
+      "sha256": "9bac280345aaa87a19ba75023fe65142f9e065a2e4214e98bd919004720f634c"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "inputs/n-twopass-sep.json",
+      "bytes": 500,
+      "sha256": "46a05e210166a184b3180d0148a4c97867f7ee23fb0d7e304e0299f185688be8"
+    },
+    {
+      "name": "inputs/n-twopass.json",
+      "bytes": 496,
+      "sha256": "7cdccedc1134643aaf098bd66226df767fc2d53ba8ce0b02d41c0dd492a20034"
+    },
+    {
+      "name": "manifests/upload-completed-formals-a02.yaml",
+      "bytes": 2115,
+      "sha256": "9d39ee92707191f32479a64441b09f98c8fa5a1661365b0d7315797f4a6e3fc8"
+    },
+    {
+      "name": "native_sync_readonly.py",
+      "bytes": 4484,
+      "sha256": "0c2ddb32ce2073a2a4cc581d7f99ea22b07352fe4c5293fe6c093a925619a303"
+    },
+    {
+      "name": "prior-public-failure/completion.json",
+      "bytes": 288,
+      "sha256": "080e8653ae34251f614b7861f2862055daafdf93cb9b26a47629879174014e0b"
+    },
+    {
+      "name": "prior-public-failure/error-public.json",
+      "bytes": 297,
+      "sha256": "8589856debfec1993127208cdca06bb84b59b41e7fc2b3abddaad3b5faec1c10"
+    },
+    {
+      "name": "prior-public-failure/n-twopass-sync-invoked.json",
+      "bytes": 206,
+      "sha256": "e41762154ba3ce42e3c69b65b78be6244ec6b9628e3ef07f69526a13eb76d28f"
+    },
+    {
+      "name": "prior-public-failure/staged-records.json",
+      "bytes": 2313,
+      "sha256": "ad264aa4f9b0ca6ffe7c9f229f49da3093ec715a9d00dc5e420ae59c6e9ef679"
+    },
+    {
+      "name": "prior-public-failure/wandb-error-public.json",
+      "bytes": 420,
+      "sha256": "da875143a99ccf7243fc7c4a019421ce204add22fd2f59c2e89d5efbe52e1b05"
+    },
+    {
+      "name": "prior-run-reconciliation.json",
+      "bytes": 691,
+      "sha256": "6fcae0579e1c50586216ff7fd8d691260558ace4c1eb89ad66451257fb70d4a5"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "readonly-reproduction.json",
+      "bytes": 675,
+      "sha256": "e6951dd40cd1e48723ad3bfdf6653d7dd9a020bb6e77673a05061a9fdd11499a"
+    },
+    {
+      "name": "reproduce_readonly_sync.py",
+      "bytes": 3890,
+      "sha256": "bf75bac5535f897980a63e061935496992d19e382bffc0fad7258c5efa961322"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "name": "source-reuse.json",
+      "bytes": 1126,
+      "sha256": "1421ddd3255f7d131672676f69f939bd7b1bbd5f08cd70e5ca01ab46efefe9a3"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2835,
+      "sha256": "b26c6ab7cee7a1f17a608a11a8c7eb50999aefcd86bd8ad6d9eca0d9b5ff0664"
+    },
+    {
+      "name": "sync_entry.py",
+      "bytes": 4854,
+      "sha256": "f901bd39764f85b5ded2e089505945baeb657a63830f2f8a5b9fff185eb68f82"
+    },
+    {
+      "name": "test_native_sync_readonly.py",
+      "bytes": 3690,
+      "sha256": "d640e95aa199a19ed54c4ecbe7a8a6636eee0cc7afb1ffb8717c9e791f6e3e5e"
+    },
+    {
+      "name": "test_package.py",
+      "bytes": 8177,
+      "sha256": "8b8f88f0c72309f7f630c17cce409f681ba6807f9e6234e773940f4086b8ebc1"
+    },
+    {
+      "name": "test_wandb_sync_driver.py",
+      "bytes": 7666,
+      "sha256": "dbda8c2b1b65d24d64277ea82bb0183bc13069700a02f45928e479c30f87f4dd"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 561,
+      "sha256": "20be99792cf7fd21f8810ebc25e3e2fd34759cf7dacfdbe3a9967fa25b8655ea"
+    },
+    {
+      "name": "wandb_sync_driver.py",
+      "bytes": 8863,
+      "sha256": "c8c5161d420c1c879f6211a361b2ac6e95b721eae5ebefda71ad85212af88c8e"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 5275,
+      "sha256": "41df6812790a2b2f1fa2de76c5f649159ab23b3eae8448053a793434ee2cae96"
+    }
+  ],
+  "prior_terminal_job": "5354baaa3a0ee633",
+  "native_invocations": 0
+}

@@ -1,0 +1,78 @@
+{
+  "n-twopass": {
+    "bytes": 66289993,
+    "files": [
+      {
+        "bytes": 66289993,
+        "local_stat": [
+          2097340,
+          173300789,
+          66289993,
+          1794391461246056980,
+          1794391461449060083,
+          33060
+        ],
+        "name": "run-7doy3ddl.wandb",
+        "sha256": "e17c55f603418a3e2454e06944ff80df95fa5ef415d2efabf67974ba5c0548a2",
+        "source_stat": [
+          2097251,
+          5348026370308438,
+          66289993,
+          1794174130271828000,
+          1794174130271828000,
+          33152
+        ]
+      }
+    ],
+    "filesystem": {
+      "fstype": "overlay",
+      "source": "overlay",
+      "target": "/"
+    },
+    "full_sha256_verified": true,
+    "host": "n124-173-150",
+    "local_root": "/tmp/small-vlm-wandb-closeout/5354baaa3a0ee633/n-twopass",
+    "manifest_sha256": "f19a60ef424a903ea28b3e1ecc95d748f427b15a1768c228ac475b1800ae1461",
+    "seconds": 15.858077492564917,
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass/0.6b/s42/cosine/wandb/offline-run-20261108_164203-7doy3ddl",
+    "status": "passed"
+  },
+  "n-twopass-sep": {
+    "bytes": 67417929,
+    "files": [
+      {
+        "bytes": 67417929,
+        "local_stat": [
+          2097340,
+          173300792,
+          67417929,
+          1794391481672369192,
+          1794391481904372738,
+          33060
+        ],
+        "name": "run-4rhx16di.wandb",
+        "sha256": "4fbfb999a72c076e8f3334261d0b7fc978006da599acc738139b4d6edacba533",
+        "source_stat": [
+          2097251,
+          5348026370702529,
+          67417929,
+          1794197784274718000,
+          1794197784274718000,
+          33152
+        ]
+      }
+    ],
+    "filesystem": {
+      "fstype": "overlay",
+      "source": "overlay",
+      "target": "/"
+    },
+    "full_sha256_verified": true,
+    "host": "n124-173-150",
+    "local_root": "/tmp/small-vlm-wandb-closeout/5354baaa3a0ee633/n-twopass-sep",
+    "manifest_sha256": "b8f5d230a470a9890b3e91b4131bc9d10a00522de6048066d2f4df8057d86f82",
+    "seconds": 20.171176464296877,
+    "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/n-twopass-sep/0.6b/s42/cosine/wandb/offline-run-20261108_220000-4rhx16di",
+    "status": "passed"
+  }
+}

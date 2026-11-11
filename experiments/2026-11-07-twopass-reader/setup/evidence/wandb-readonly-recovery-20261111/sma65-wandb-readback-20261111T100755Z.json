@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-11T10:07:55.437293+00:00",
+  "status": "readback-complete",
+  "job_id": "5354baaa3a0ee633",
+  "completion_sha256": "080e8653ae34251f614b7861f2862055daafdf93cb9b26a47629879174014e0b",
+  "records": [
+    {
+      "arm": "n-twopass",
+      "run_id": "7doy3ddl",
+      "present": false,
+      "sync_claim_present": true,
+      "annotation_claim_present": false
+    },
+    {
+      "arm": "n-twopass-sep",
+      "run_id": "4rhx16di",
+      "present": false,
+      "sync_claim_present": false,
+      "annotation_claim_present": false
+    }
+  ],
+  "api_mutations": 0,
+  "native_queries": 0,
+  "upload_invocations": 0,
+  "private_logs_read": false,
+  "opaque_records_read": false
+}
