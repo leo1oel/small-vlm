@@ -7,10 +7,10 @@ owner: firstmate (svlm-midswitch-arm)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
 question: In a single native pass, does running the image rows of layers 15-28 on the language weights (text Q/K/V/O instead of the image-specific ones) recover most of the two-pass model's share of the COCO-1000 content-token gap G, or does it stay near the native baseline?
-pr: https://github.com/leo1oel/small-vlm/pull/113
+pr: https://github.com/leo1oel/small-vlm/pull/114
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-68
-branch:
+branch: exp/sma-68-2026-11-10-midswitch-arm
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-campaign-n-midswitch (exp-campaign-n-dist with model.visual_expert.layers = 0-13)
@@ -263,3 +263,5 @@ Its image dependence is lower than N-dist's, so it closes −0.121 [−0.179, �
     What seed does: steps 10 to 12 of the runbook, its own smoke, the one 4-GPU training job, tier A with `PASSES=1`, the checkpoint return, then `collect`.
 - 2026-11-11: `branch:` is empty because this PR is firstmate's task branch `fm/svlm-midswitch-arm`, which the Linear identifier cannot be added to once the PR exists; `check` accepts an empty branch (as SMA-6 to SMA-9 have), and the issue links through the PR title instead. If the captain or firstmate would rather have the usual `exp/sma-<n>-<id>` branch, the PR has to be reopened from a renamed branch, which firstmate arranges.
 - 2026-11-11: `readout.py` gained `--m-judge`, since M's rows now come from the Tillicum rescoring (`results/n-midswitch-s42/`) while its CAPEval judge pass comes from seed's evaluation (`results/n-midswitch/judge`); the defaults are exactly those two directories.
+- 2026-11-11: the PR moved to the convention branch `exp/sma-68-2026-11-10-midswitch-arm`, which is where seed looks and what lets Linear link the issue (`experiments.py branch_name`).
+    GitHub cannot retarget an open PR's head, so <https://github.com/leo1oel/small-vlm/pull/114> replaces <https://github.com/leo1oel/small-vlm/pull/113> with the same commits on the new branch, nothing rebased, and 113 is closed pointing at it.
