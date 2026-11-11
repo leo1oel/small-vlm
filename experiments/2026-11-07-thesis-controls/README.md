@@ -42,9 +42,10 @@ jobs:
   - {"id": "0f39d3c59429c60b", "arm": "n-twopass-rsep", "kind": "eval", "state": "COMPLETED"}
   - {"id": "ef802c6dab3055d2", "arm": "n-reader-joint", "kind": "eval", "state": "COMPLETED"}
   - {"id": "561758a660741c3c", "arm": "n-twopass-rsep-s42-twopass", "kind": "judge", "state": "COMPLETED"}
-  - {"id": "dca6c3929ff62892", "arm": "n-none-twopass", "kind": "eval"}
+  - {"id": "dca6c3929ff62892", "arm": "n-none-twopass", "kind": "eval", "state": "COMPLETED"}
   - {"id": "0080b78f132af0fb", "arm": "x-none-s42", "kind": "comparator-eval"}
   - {"id": "e62f8a430ffdb77f", "arm": "n-reader-joint-s42", "kind": "judge"}
+  - {"id": "551b2066976e2b75", "arm": "n-none-twopass-s42-twopass", "kind": "judge"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -688,3 +689,7 @@ Filled at the results stage.
 - 2026-11-11 (2026-11-11T08:41:03.051487+00:00): submitted once the following prescribed closeout jobs: `judge-n-reader-joint-s42-a15 / e62f8a430ffdb77f`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/rjoint-final-gpu-and-judge-20261111/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `9acf895e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. New final CAPEval judges, when listed, use the owner-approved single saved pass. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
 
 - 2026-11-11 (2026-11-11T08:41:22.782712+00:00): the prescribed evaluation for `n-reader-joint-s42` completed and passed full-file byte/SHA capture (15 files). Job `ef802c6dab3055d2` is terminal and retired from native polling. SMA-66 scientific conclusions still await the complete prescribed paired comparisons. The approved scientific head, retained checkpoint and settings are unchanged. [Validated capture](setup/evidence/rjoint-final-gpu-and-judge-20261111/collection.json); [collected results](results/n-reader-joint-s42/).
+
+- 2026-11-11 (2026-11-11T08:59:19.317318+00:00): submitted once the following prescribed closeout jobs: `judge-n-none-twopass-s42-twopass-a15 / 551b2066976e2b75`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/pnone-final-gpu-and-judge-20261111/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `9acf895e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. New final CAPEval judges, when listed, use the owner-approved single saved pass. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
+
+- 2026-11-11 (2026-11-11T09:00:07.101353+00:00): the prescribed evaluation for `n-none-twopass-s42-twopass` completed and passed full-file byte/SHA capture (13 files). Job `dca6c3929ff62892` is terminal and retired from native polling. SMA-66 scientific conclusions still await the complete prescribed paired comparisons. The approved scientific head, retained checkpoint and settings are unchanged. [Validated capture](setup/evidence/pnone-final-gpu-and-judge-20261111/collection.json); [collected results](results/n-none-twopass-s42-twopass/).
