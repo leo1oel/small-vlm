@@ -2,7 +2,8 @@
 
 Per schedule (e, t, ...): source is the last extra pass's final-norm image rows, target
 pass 1's final-norm image rows, which the committed splice reads; the map takes the extra
-passes' output back into the space the reading pass was trained on. Every image row is
+passes' output back into the space the reading pass was trained on. For a d<k> schedule the
+source is pass 1's depth-k rows through the final norm (the dose-response maps). Every image row is
 used, the sink (sequence position 0) included, as the extra passes replace every one.
 
 The images and the fit / selection / held-out split are C1's (devtools/two_pass_split_fit.py):
@@ -31,7 +32,7 @@ from typing import Any
 import torch
 from attention_bridge_common import prepare_backbone_batch, run_prepared_backbone
 from caption_gradient_geometry import reference_inputs
-from extra_passes import SCHEDULE, ExtraPasses
+from extra_passes import ExtraPasses, valid_schedule
 from likelihood_suite import imagenet100_classes, imagenet100_train, imagenet100_val
 from PIL import Image
 from two_pass_split_fit import ALPHAS, PARTS, Moments, solve
@@ -87,8 +88,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0, help="images per partition (smoke)")
     args = parser.parse_args()
     for schedule in args.schedule:
-        if not SCHEDULE.fullmatch(schedule):
-            raise ValueError(f"schedule {schedule!r} must be a string of e and t steps")
+        if not valid_schedule(schedule):
+            raise ValueError(f"schedule {schedule!r} must be a string of e and t steps or d<k>")
     root = Path(os.environ.get("VLM_IMAGENET", "/gpfs/datasets/imagenet"))
     torch.backends.cuda.matmul.allow_tf32 = False
     model, processor, info = load_model(str(args.checkpoint), bf16=True)
