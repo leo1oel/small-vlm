@@ -2,33 +2,26 @@
 id: 2026-11-10-midswitch-arm
 title: "Mid-switch arm: N-dist whose image rows run on the language weights after layer 14, the missing cell of the section 6 2x2"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: proposed
 owner: firstmate (svlm-midswitch-arm)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
-runner: tillicum
+runner: seed
 question: In a single native pass, does running the image rows of layers 15-28 on the language weights (text Q/K/V/O instead of the image-specific ones) recover most of the two-pass model's share of the COCO-1000 content-token gap G, or does it stay near the native baseline?
 pr: https://github.com/leo1oel/small-vlm/pull/113
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
-linear:
-branch: fm/svlm-midswitch-arm
+linear: SMA-68
+branch:
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit: a145b40c5ca4b7eef792934689e6f767e3032bb8
+commit:
 config: exp-campaign-n-midswitch (exp-campaign-n-dist with model.visual_expert.layers = 0-13)
-launcher: uv run --no-sync python devtools/campaign.py submit n-midswitch --size 0.6b --seed 42 --root /gpfs/scrubbed/jiawei/svlm-midswitch-arm/run; experiments/2026-11-10-midswitch-arm/score.sh per arm; readout.py
+launcher: uv run --no-sync python devtools/campaign.py submit n-midswitch --size 0.6b --seed 42, then devtools/eval_tier_a.sh with PASSES=1; the Tillicum rescoring of the returned checkpoint uses experiments/2026-11-10-midswitch-arm/score.sh and readout.py
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster: tillicum
+cluster:
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
-output_root: /gpfs/scrubbed/jiawei/svlm-midswitch-arm
-gpu_budget: 1 job x 4 GPUs x about 2.5 h (the Tillicum N-dist anchor took 2 h 26 min), about 10 H200-hours; plus a smoke of two 400-step runs on one H200 (debug QoS) and about 5-7 MIG slice-hours of scoring and CAPEval captions, and one CAPEval judge pass on CPU
+output_root: $VLM_RUNS_ROOT/2026-11-10-midswitch-arm on seed's cluster; the Tillicum rescoring writes /gpfs/scrubbed/jiawei/svlm-midswitch-arm
+gpu_budget: 1 job x 4 GPUs x 2.5-3.5 h on seed's cluster (about 10-14 GPU-h; merlin's E1.1 N-dist took about 11), plus its smoke and tier-A evaluation (about 1-2 GPU-h) and one CAPEval judge pass; already spent on Tillicum, two 400-step smokes on one H200 and 2.3 MIG slice-hours of comparator scoring
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs:
-  - {id: 447935, arm: n-dist-smoke, kind: smoke}
-  - {id: 447936, arm: n-midswitch-smoke, kind: smoke}
-  - {id: 447963, arm: n-midswitch, kind: train}
-  - {id: 447964, arm: n-dist-tillicum-s42, kind: eval}
-  - {id: 447965, arm: n-dist-tillicum-s42, kind: eval}
-  - {id: 448039, arm: n-readdepth-tillicum-s42, kind: eval}
-  - {id: 447967, arm: capeval-anchor-check, kind: eval}
+jobs: []
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
@@ -36,8 +29,8 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "smoke passed; the one training run is queued on a full partition; comparators and the cross-cluster anchor are scored"
-  eta: "about 2.5 h once the run starts"
+  progress: "the arm, its tests, the paired smoke and the comparator rows are ready; seed launches once approved"
+  eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
     Model: Qwen3-0.6B, native ARM-E, fully trainable, the same ImageNet-distilled Stage-1 transplant as the baseline
@@ -46,8 +39,8 @@ tldr:
     LR schedule: AdamW 2e-5, 3% warmup, cosine to 0, weight decay 0, clip 1.0
     Precision: fp32 master weights, bf16 autocast
     Seeds: "42"
-    Compute: Tillicum, 4 x H200 for about 2.5 h; scoring on H200 MIG slices
-return_checkpoints: {steps: [], optimizer: false}
+    Compute: seed's cluster, 4 GPUs for about 3 h; the returned checkpoint rescored on Tillicum H200 MIG slices
+return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 wandb:
   runs: {}
   report:
@@ -55,13 +48,12 @@ wandb:
 
 # Mid-switch arm: N-dist whose image rows run on the language weights after layer 14
 
-The paper's section 6 is being framed as a 2x2 over how the image reaches the text.
-This experiment trains the one missing cell on Tillicum, which the owner approved as a one-time exception to training on the seed cluster.
-It is a firstmate task opened as a direct PR with no Linear issue, like the SMA-65 Tillicum readout.
+The paper's section 6 is being framed as a 2x2 over how the image reaches the text, and this experiment trains the one missing cell: runner `seed` trains it on its cluster and evaluates it there, and the returned checkpoint is rescored on Tillicum against the committed comparator rows in `results/`.
 
 ## Question and hypothesis
 
-The captain's request, verbatim: "可以, 我们来做一下对照实验, 你来直接在 tillicum 上跑吧" ("OK, let's run the controlled experiment; run it directly on Tillicum").
+The captain's request, verbatim: "可以, 我们来做一下对照实验, 你来直接在 tillicum 上跑吧" ("OK, let's run the controlled experiment; run it directly on Tillicum"), then, when Tillicum's queue put the run four days out, "有点晚, 可以交给 seed 也行" ("a bit late; giving it to seed is fine").
+So the run goes to `seed`, which is also where N-dist, X-dist, R-SEP and P trained, and the Tillicum work already done (the arm, its tests, the smoke, the comparator rows and the readout) carries over.
 
 The 2x2 has two differences.
 Difference A is whether text reads a fully encoded image (the separate tower, the two-pass model) or a half-encoded one (the native single pass, where text at layer l reads image rows at layer l).
@@ -139,38 +131,54 @@ The composed config was also diffed against the recorded Hydra config of SMA-56'
 | N-dist Tillicum anchor     | SMA-56's `n-dist` (job 376915), sha256 `1c6f5853…`      | Tillicum, 4 x H200 | rescored here at this commit; CAPEval from SMA-56 (`results/n-dist/`, three judge passes)                                             |
 | SMA-56 learned read depth  | SMA-56's `n-readdepth` (job 376928), sha256 `9ce46a36…` | Tillicum           | COCO-1000 rescored here, for its cell of the 2x2 on content-token NLL                                                                 |
 
-M trains on Tillicum and the committed comparators on merlin, so the cross-cluster rule applies (docs/experiment-workflow.md#results-and-figures).
-The matched anchor is SMA-56's N-dist run on Tillicum, the same recipe at seed 42 on 4 x H200, which passed SMA-56's cross-cluster check against merlin's N-dist (COCO-1000 caption-token NLL −0.0003 [−0.0034, +0.0027] nats).
-The readout reports that anchor against merlin's N-dist again on every measurement, and M against the Tillicum anchor next to M against merlin's N-dist.
+M now trains where every comparator trained, which is why the run moved to `seed`: all five models come off the same cluster, and every row in the readout is scored on Tillicum from a returned checkpoint, as the SMA-65 readout did for P.
+So the comparison has no cross-cluster term in either training or scoring, and the cross-cluster rule (docs/experiment-workflow.md#results-and-figures) is satisfied by construction rather than by an anchor.
+The two Tillicum-trained rows stay in the readout as secondary context: SMA-56's N-dist anchor bounds how much the training cluster alone can move a score (Results), and SMA-56's read depth fills the fourth cell of the 2x2, which only exists as a Tillicum run.
+Their cluster term is small where it matters: the anchor sits 0.005 [−0.005, 0.015] of G from merlin's N-dist on the primary measurement.
 
 ## Run
 
-Environment: cluster `tillicum` ([`docs/clusters/tillicum.md`](../../docs/clusters/tillicum.md)), the shared `small-vlm-t214` venv (torch 2.14.1, CUDA 13.0, transformers 5.19.0), training on 4 x H200 (`gpu-h200`, account `video`, QoS `normal`, 32 CPUs and 500 GB, the profile's 8 CPUs and 125 GB per GPU within the partition's 64 CPUs and 2 TB per 8-GPU node), scoring on H200 MIG 1g.18gb slices.
-The submit shell must be a login shell (`bash -l`), since the jobs inherit its `MODULEPATH`.
+Runner `seed` on its own cluster (`merlin` for every earlier run of this line, `docs/clusters/merlin.md`), 4 GPUs on one node for the training job, following [onboarding-external-agent.md](../../docs/onboarding-external-agent.md) steps 10 to 12.
+One arm, one seed, so the whole experiment is one training job and its evaluation; `VLM_RUNNER` and `VLM_CLUSTER` must be exported in the submitting shell.
 
 ```bash
-# from a checkout at `commit`; VLM_EXPERIMENT and VLM_ARM name the W&B run <id>/<arm>
-R=/gpfs/scrubbed/jiawei/svlm-midswitch-arm
-VLM_EXPERIMENT=2026-11-10-midswitch-arm VLM_ARM=n-midswitch VLM_LOG_DIR=$R/logs \
-  uv run --no-sync python devtools/campaign.py submit n-midswitch --size 0.6b --seed 42 --root $R/run --no-eval
-# the job saves and requeues itself 30 minutes before the 24 h wall and resumes from that checkpoint
-# MIG scoring of the final checkpoint and the two Tillicum comparators (score.sh checks each sha256)
-S=experiments/2026-11-10-midswitch-arm/score.sh
-devtools/submit.sh eval --time=02:00:00 $S n-midswitch-s42 $R/run/n-midswitch/0.6b/s42/cosine/checkpoint-22667 <sha> coco,recap,imagenet
+# seed, from a launch checkout at `commit` (recorded by `sync` at approval)
+ID=2026-11-10-midswitch-arm; ROOT=$VLM_RUNS_ROOT/$ID; export VLM_EXPERIMENT=$ID VLM_LOG_DIR=$ROOT/logs
+# smoke first (four steps on the full horizon; one GPU is enough for the smoke modes)
+VLM_ARM=n-midswitch-smoke uv run --no-sync python devtools/campaign.py submit n-midswitch \
+  --size 0.6b --seed 42 --mode smoke --root $ROOT-smoke --gpus 1 --sbatch=--time=00:45:00
+# the formal run: exactly the 4-GPU slice (4 x GA 2 x 8,000 tokens = 64k per step), no other slice allowed
+TRAIN=$(VLM_ARM=n-midswitch uv run --no-sync python devtools/campaign.py submit n-midswitch \
+  --size 0.6b --seed 42 --root $ROOT --no-eval --sbatch=--parsable)
+# tier A of the final checkpoint, with ONE judge pass (the owner's rule for this experiment)
+PASSES=1 devtools/eval_tier_a.sh $ROOT/n-midswitch/0.6b/s42/cosine/checkpoint-22667 \
+  $ROOT/eval/n-midswitch --name $ID-n-midswitch --after $TRAIN
+# return the final checkpoint and the four milestones (return_checkpoints) for the Tillicum rescoring
+REPO=$PWD bash -c 'source devtools/cluster_env.sh && vlm_load_secrets AZURE_SAS_TOKEN &&
+  uv run --no-sync python devtools/checkpoint_return.py upload '"$ID"' n-midswitch '"$ROOT"'/n-midswitch/0.6b/s42/cosine'
+uv run --no-sync python devtools/experiments.py collect $ID n-midswitch $ROOT/eval/n-midswitch
+uv run --no-sync python devtools/experiments.py collect $ID n-midswitch $ROOT/n-midswitch/0.6b/s42/cosine --into train
+```
+
+The campaign launcher fixes everything a comparison depends on, so `submit n-midswitch --size 0.6b --seed 42` is the whole recipe: `exp-campaign-n-midswitch`, the ImageNet-distilled Stage-1 transplant of that size (`--stage1` only if seed's copy sits elsewhere), encoder-recap-clean-v1 in seed 42's order, 22,667 steps at 64k tokens, AdamW 2e-5 with 3% warmup and cosine to 0, fp32 master weights under bf16 autocast, the default throughput levers, and milestones at 0, 1k, 2.5k, 5k, 10k and 22,667 steps.
+Seed changes none of it; if its Stage-1 checkpoint's `model.safetensors` sha256 is not `ba1b52de6da1da86579bd18886d5c2f44a435e4ade37c0f83bde449326446fc0` (merlin's E1.1 and SMA-56 both transplanted that file), say so on the PR before launching, since the transplant is what the arm inherits.
+
+Then, on Tillicum, the returned checkpoint is rescored against the committed comparator rows at the same commit (`score.sh` verifies the sha256 first):
+
+```bash
+S=experiments/2026-11-10-midswitch-arm/score.sh; R=/gpfs/scrubbed/jiawei/svlm-midswitch-arm
+uv run --no-sync python devtools/checkpoint_return.py fetch 2026-11-10-midswitch-arm
+devtools/submit.sh eval --time=02:00:00 $S n-midswitch-s42 <fetched checkpoint-22667> <sha> coco,recap,imagenet
 devtools/submit.sh eval --time=02:00:00 $S n-midswitch-s42 <same> <sha> pope_sc
-devtools/submit.sh eval --time=02:30:00 $S n-midswitch-s42 <same> <sha> capeval
-CAPTIONS=$R/eval/n-midswitch-s42/capeval-captions.json MODEL_NAME=2026-11-10-midswitch-arm-n-midswitch \
-  OUTPUT_DIR=$R/eval/n-midswitch-s42/judge PASSES=1 devtools/submit.sh api devtools/eval_capeval_judge.slurm
-devtools/submit.sh eval --time=02:00:00 $S n-dist-tillicum-s42 <anchor checkpoint-22667> 1c6f5853... coco,recap,imagenet,pope_sc
-devtools/submit.sh eval --time=00:30:00 $S n-readdepth-tillicum-s42 <read-depth checkpoint-22667> 9ce46a36... coco
-experiments/2026-11-10-midswitch-arm/collect.sh   # rows into results/<arm>/
+uv run --no-sync python devtools/experiments.py collect 2026-11-10-midswitch-arm n-midswitch-s42 $R/eval/n-midswitch-s42
 devtools/submit.sh api --qos=debug --time=00:45:00 --cpus-per-task=2 --mem=16G --wrap \
   "PYTHONPATH=$PWD/src:$PWD/devtools uv run --no-sync python -u experiments/2026-11-10-midswitch-arm/readout.py"
 ```
 
-### Smoke
+### Smoke on Tillicum, before the redirect
 
-Before the full run, N-dist and M each trained 400 steps on one H200 under debug QoS at commit `4b32fc24` (jobs 447935 and 447936: `campaign.py submit <arm> --size 0.6b --seed 42 --mode smoke --steps 400 --gpus 1`, the full schedule horizon, the same seed and therefore the same samples at every step, 16k tokens per step on the one GPU).
+Seed runs its own smoke (step 10 of the runbook) on its cluster; this is the Tillicum smoke that proved the launch and the arm's numerics before the owner moved the run, and it is the evidence on the PR.
+N-dist and M each trained 400 steps on one H200 under debug QoS at commit `4b32fc24` (jobs 447935 and 447936: `campaign.py submit <arm> --size 0.6b --seed 42 --mode smoke --steps 400 --gpus 1`, the full schedule horizon, the same seed and therefore the same samples at every step, 16k tokens per step on the one GPU).
 `curve_compare.py` compares the two logged curves step by step (`results/smoke/curve-compare.json`):
 
 | 400-step smoke on one H200                  | N-dist            | M                 |
@@ -189,24 +197,29 @@ The run log confirms the structure: visual experts installed on 14 of 28 layers 
 
 ## Expected outputs
 
-- Checkpoints: `<output_root>/run/n-midswitch/0.6b/s42/cosine/checkpoint-*` (milestones 0, 1k, 2.5k, 5k, 10k and 22,667, outside rotation), kept on Tillicum.
-- Logs: `<output_root>/logs/<job name>-<job id>.out`; W&B group `2026-11-10-midswitch-arm`.
-- Evaluation outputs: `<output_root>/eval/<arm>/`, collected into `results/<arm>/` (COCO-1000, ReCap-256, POPE, SugarCrepe and ImageNet-100 rows; CAPEval captions and the judge pass).
+- Checkpoints on seed's cluster: `<output_root>/n-midswitch/0.6b/s42/cosine/checkpoint-*` (milestones 0, 1k, 2.5k, 5k, 10k and 22,667, outside rotation).
+- Returned to Azure `data/yiming/small-vlm/runs/seed/2026-11-10-midswitch-arm/n-midswitch/`: the final checkpoint and the four milestones `return_checkpoints` names, recorded with their sha256 in `results/n-midswitch/checkpoints.json`.
+- Logs: `<output_root>/logs/<job name>-<job id>.out`; W&B group `2026-11-10-midswitch-arm`, run `2026-11-10-midswitch-arm/n-midswitch`.
+- Seed's evaluation: `<output_root>/eval/n-midswitch/` with `tier_a.json`, collected into `results/n-midswitch/`, and the training provenance into `results/n-midswitch/train/`.
+- Tillicum's rescoring of the returned checkpoint: `results/n-midswitch-s42/` (COCO-1000, ReCap-256, POPE, SugarCrepe and ImageNet-100 rows), beside the comparator rows already committed.
 - `results/readout.json` and `results/readout.md`: every score with its CI, the contrasts with verdicts, the shares of G and the 2x2.
 
 ## Evaluation plan
 
-Measurements on M's final checkpoint, with the committed scorers at this commit (the SMA-65 readout's set):
+Seed evaluates its final checkpoint with the campaign's tier-A suite (`eval_tier_a.sh`, one judge pass), which gives the run its own record and the first look at the answer.
+The readout that answers the question then runs on Tillicum from the returned checkpoint, so M's rows come off the same scorers, the same GPU type and the same commit as every comparator row in `results/`.
+Both score the same set:
 
 - COCO-1000 content-token NLL (primary) and caption-token NLL, each with the shuffled-image gap (`paper_heldout_score.py`);
 - ReCap-256 NLL and shuffled gap, in fp32 (`read_shock_score.py`);
 - POPE AUROC (image-only, gray- and text-referenced) and SugarCrepe pooled accuracy, with and without the closing period (`likelihood_suite.py --tasks pope,sugarcrepe --period-free`);
 - ImageNet-100 zero-shot top-1, period-free and the committed form (`likelihood_suite.py --tasks imagenet100_zeroshot`);
-- CAPEval C and P from 300 captions at 2,048 tokens and one judge pass (the owner's rule), against the Tillicum anchor's first judge pass and its three-pass mean, with E1.1's merlin N-dist and X-dist (three passes) as context; one pass moves C and P by about 1-2 points on identical captions, so a CAPEval difference counts only beyond that.
+- CAPEval C and P from 300 captions at 2,048 tokens and one judge pass (the owner's rule), compared with E1.1's merlin N-dist and X-dist and with the Tillicum anchor, each pass by pass as well as on its mean; one pass moves C and P by about 1-2 points on identical captions, so a CAPEval difference counts only beyond SMA-64's 2.0 pp margin.
+    Seed's judge pass is the one the comparison uses; the captions regenerate identically at this commit (Log), so a second pass is only needed if the captain asks for one.
 
 Statistics follow the SMA-65 readout (`experiments/2026-11-10-sma65-tillicum-readout/readout.py`, whose loading, bootstrap and verdict code `readout.py` here imports): per measurement, one set of paired bootstrap draws over the items every arm shares (10,000 over images or pairs, 2,000 over POPE's 500 image clusters, seed 20261014), so every arm's statistic and every contrast use the same draws; CAPEval uses `eval_stats.py`'s image bootstrap on the judged checklist counts.
 Verdicts use SMA-64's rule at the SMA-64/65/66 margins: 0.012 nats for COCO-1000 NLLs and gaps, 0.003 for ReCap-256, 0.01 for POPE AUROC and SugarCrepe, 0.02 for ImageNet-100.
-The share of G closed is (arm − N-dist) / (X-dist − N-dist) with a CI on the same draws, reported for M, P, R-SEP, the Tillicum anchor and, on COCO-1000, the read-depth arm; for M it is also given with the Tillicum anchor as the zero point, and M's share relative to P's (share(M) / share(P)) gets its own CI.
+The share of G closed is (arm − N-dist) / (X-dist − N-dist) with a CI on the same draws, reported for M, P, R-SEP, the Tillicum anchor and, on COCO-1000, the read-depth arm; M's share relative to P's (share(M) / share(P)) gets its own CI, and M is also reported against the Tillicum anchor as the zero point so the cluster term is visible.
 The readings in Question and hypothesis decide the answer; the other measurements say whether it holds beyond caption likelihood.
 
 ## Results
@@ -214,13 +227,13 @@ The readings in Question and hypothesis decide the answer; the other measurement
 M's own results are filled when its run finishes.
 The two parts that do not depend on M are below; both come from the readout dry run (job 448237, `results/` rows at `a145b40c`), and the final `readout.json` recomputes them on the same draws.
 
-### The cross-cluster anchor passes on every measurement
+### The cluster term is small, measured on both N-dists
 
-M trains on Tillicum and N-dist, X-dist, R-SEP and P trained on merlin, so the comparison needs a matched anchor first (docs/experiment-workflow.md#results-and-figures).
+M now trains on seed's cluster with its comparators, so this is no longer the load-bearing check it was when M was going to train on Tillicum; it stays because it bounds the cluster term for the two Tillicum rows the readout still uses (the anchor and the read-depth cell).
 SMA-56's Tillicum N-dist run, the same recipe and seed on 4 x H200, matches merlin's `n-dist-s42` on all 18 measurements of the readout at their own margins: COCO-1000 content-token NLL −0.0016 [−0.0051, +0.0017] and caption-token NLL −0.0003 [−0.0034, +0.0027] nats (margin 0.012, reproducing SMA-56's own check), ReCap-256 NLL +0.0001 [−0.0001, +0.0003] (0.003), the six POPE AUROCs between −0.0064 and −0.0009 (0.01), the four SugarCrepe accuracies between −0.0025 and +0.0023 (0.01), and ImageNet-100 −0.0050 [−0.0110, +0.0000] period-free and +0.0000 [−0.0090, +0.0090] in the committed form (0.02).
 In shares of G the anchor sits at 0.005 [−0.005, 0.015] on content-token NLL, so the cluster contributes about half a percent of G where the cells of the 2x2 differ by tens of percent.
 Two POPE AUROCs have CIs that exclude zero while staying inside the margin (image-only −0.0039 and gray-referenced −0.0064), and on gray-referenced POPE G itself is only 0.029, so that one measurement's shares of G carry a cluster term of about 0.2; POPE gray-referenced is read on the raw contrast there rather than as a share.
-Every arm is therefore compared with both N-dists, and the primary reading uses merlin's N-dist as the zero point with the Tillicum anchor's share reported beside it.
+Every arm is compared with both N-dists, and the primary reading uses merlin's N-dist as the zero point, which is now also M's training cluster.
 
 ### The read-depth cell of the 2x2
 
@@ -242,3 +255,10 @@ Its image dependence is lower than N-dist's, so it closes −0.121 [−0.179, �
 - 2026-11-10: a readout dry run (448237, `readout.py --m n-dist-tillicum-s42 --no-capeval` into scratch, plus `capeval()` with the anchor's judge passes standing in for M's) ran every measurement end to end.
     It already gives the cross-cluster check: the Tillicum N-dist anchor closes 0.005 [−0.005, 0.015] of G on content-token NLL against merlin's N-dist, and SMA-56's read depth closes 0.047 [0.008, 0.087].
 - 2026-11-10: the cross-cluster anchor passes on all 18 measurements (Results), so M can be read against the merlin-trained cells of the 2x2.
+- 2026-11-11: **the run moved to `seed`.** Tillicum's `gpu-h200` queue put the 4-GPU job four days out (estimate 2026-11-14), the owner said that is too late and that seed may take it ("有点晚, 可以交给 seed 也行"), and firstmate relayed that with `urgent` QoS declined for this arm (2x billing, and the arm carries the "B plus part of A" confound).
+    Job 447963 was cancelled before it started, so it billed nothing; nothing else was queued, since it was submitted with `--no-eval`.
+    The spec moved back to `proposed` with `runner: seed`, `commit:` and `cluster:` cleared and `jobs:` emptied for seed's own ids, and `return_checkpoints` now asks for the four milestones so the returned checkpoints can be rescored here.
+    The redirect improves the comparison: N-dist, X-dist, R-SEP and P all trained on merlin, so M trained there too removes the training-cluster term the Tillicum plan had to bound with an anchor.
+- 2026-11-11: what carries over to seed, all on this PR: the arm (`exp-campaign-n-midswitch`, the campaign entry `n-midswitch`), its tests, the 400-step paired smoke, the Tillicum comparator rows under `results/`, `score.sh` and `readout.py` for rescoring the returned checkpoint, and the readings set before any training ran.
+    What seed does: steps 10 to 12 of the runbook, its own smoke, the one 4-GPU training job, tier A with `PASSES=1`, the checkpoint return, then `collect`.
+- 2026-11-11: `branch:` is empty because this PR is firstmate's task branch `fm/svlm-midswitch-arm`, which the Linear identifier cannot be added to once the PR exists; `check` accepts an empty branch (as SMA-6 to SMA-9 have), and the issue links through the PR title instead. If the captain or firstmate would rather have the usual `exp/sma-<n>-<id>` branch, the PR has to be reopened from a renamed branch, which firstmate arranges.
