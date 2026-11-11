@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "repo": "funnyhappy2/small-vlm-results",
+  "private": true,
+  "revision": "3ce8d38c084d6c4c3de9c3f9c3be79518d536860",
+  "files": [
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261111-a06/SMA65-owner-acceptance-and-P2500/MANIFEST.json",
+      "bytes": 5178,
+      "sha256": "f8050835cecb5eea30a1a2f07e6c5eb26a3b47edcf8664e9870af9156920e7c7",
+      "revision": "3ce8d38c084d6c4c3de9c3f9c3be79518d536860",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261111-a06/SMA65-owner-acceptance-and-P2500/evidence.tar.gz",
+      "bytes": 224501,
+      "sha256": "f0c3a01d9236986ceaf836947ff0c73dc690e8b0324c21b8445a1080528393d7",
+      "revision": "3ce8d38c084d6c4c3de9c3f9c3be79518d536860",
+      "full_remote_readback": true
+    }
+  ],
+  "full_fixed_revision_byte_sha_readback": true,
+  "source_large_bytes_read": 0,
+  "quota_at_commit": {
+    "private_limit_bytes": 1000000000000,
+    "used_bytes": 948752953514
+  },
+  "at": "2026-11-11T05:13:26.898907+00:00",
+  "scope": {
+    "experiment": "SMA65",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "included": "Completed P checkpoint-2500 outputs, owner acceptance, current experiment record and exact missing-model delivery inventory.",
+    "prior_delivery": "8028f52f928a1b5305db7347dac372c875e9f3ad",
+    "excluded": "No model weights, optimizer, private logs, credentials or FreeMorph repository. Scientific conclusions are owner-accepted; remaining diagnostics, W&B and model delivery are pending.",
+    "source_large_bytes_read": 0,
+    "new_gpu_jobs": 0
+  },
+  "archive_member_files": 14,
+  "archive_reopen_full_bytes_sha256_verified": true,
+  "new_gpu_jobs": 0,
+  "prior_snapshot_preserved": {
+    "revision": "8028f52f928a1b5305db7347dac372c875e9f3ad",
+    "repo_files": 32,
+    "all_file_identities_unchanged": true
+  },
+  "delivery": {
+    "sdk": "huggingface-hub==1.30.0",
+    "upload_file_threads": 1,
+    "new_objects": 2,
+    "model_objects_reuploaded": 0,
+    "science_runs": 0
+  }
+}

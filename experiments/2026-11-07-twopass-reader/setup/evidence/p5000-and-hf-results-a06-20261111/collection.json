@@ -1,0 +1,51 @@
+{
+  "posteval-package-a02-identity.json": {
+    "bytes": 24022,
+    "sha256": "dafe08e17ebf89039e90b9f5d8f6eb955f74ddb5d4d7d102b64489efe41e93ce"
+  },
+  "eval-n-twopass-milestone-5000-a02-submission.json": {
+    "bytes": 752,
+    "sha256": "59c08bec6b0cf5d68d0601a6f90b782494adc75b4f02435d029512f152f0e96b",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-milestone-5000-a02/submission.json",
+    "stored_name": "eval-n-twopass-milestone-5000-a02-submission.json",
+    "stored_bytes": 752,
+    "stored_sha256": "59c08bec6b0cf5d68d0601a6f90b782494adc75b4f02435d029512f152f0e96b",
+    "compression": null
+  },
+  "eval-n-twopass-milestone-5000-a02-nas-budget-release.json": {
+    "bytes": 23699,
+    "sha256": "e3e83d402fd18b1c090373d69e725c85daf9a75f912c85b3ff763468f18225d4",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-milestone-5000-a02/nas-budget-release.json",
+    "stored_name": "eval-n-twopass-milestone-5000-a02-nas-budget-release.json",
+    "stored_bytes": 23699,
+    "stored_sha256": "e3e83d402fd18b1c090373d69e725c85daf9a75f912c85b3ff763468f18225d4",
+    "compression": null
+  },
+  "posteval-a02-deployment.json": {
+    "bytes": 3320,
+    "sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-posteval-a02.json",
+    "stored_name": "posteval-a02-deployment.json",
+    "stored_bytes": 3320,
+    "stored_sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "compression": null
+  },
+  "public-results-increment-a06-delivery.json": {
+    "bytes": 2086,
+    "sha256": "c7b99530dd1929a59445bf1a388677c08505846504fea5c7c366ee288fc85f38",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/public-results-increment-a06-delivery.json",
+    "stored_name": "public-results-increment-a06-delivery.json",
+    "stored_bytes": 2086,
+    "stored_sha256": "c7b99530dd1929a59445bf1a388677c08505846504fea5c7c366ee288fc85f38",
+    "compression": null
+  },
+  "public-results-increment-a06-entrypoint-reconciliation.json": {
+    "bytes": 436,
+    "sha256": "1d03fb20b2b4d97ba061b8296af06efacfcad6009de8638a956ab755b217b7b4",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/public-results-increment-a06-entrypoint-reconciliation.json",
+    "stored_name": "public-results-increment-a06-entrypoint-reconciliation.json",
+    "stored_bytes": 436,
+    "stored_sha256": "1d03fb20b2b4d97ba061b8296af06efacfcad6009de8638a956ab755b217b7b4",
+    "compression": null
+  }
+}

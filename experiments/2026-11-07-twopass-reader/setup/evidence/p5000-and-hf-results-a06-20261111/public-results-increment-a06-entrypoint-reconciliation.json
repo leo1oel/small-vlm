@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T05:13:08.759959+00:00",
+  "cause": "Local new-entrypoint filename retained the historical a05 name; exclusive create refused overwrite after a06 payload and tests were prepared.",
+  "recovery": "Created only the fresh a06 entrypoint; existing a05 untouched. Reverified every prepared file and five passed localhost tests.",
+  "remote_mutations": 0,
+  "hf_writes": 0,
+  "scheduler_calls": 0
+}
