@@ -106,6 +106,11 @@ def group_params_by_prefix(model: Any):
         if name.startswith("model.self_distill_teacher."):
             grouped_params["self_distill_teacher"].append((name, param))
             continue
+        # Arm L's looped encoder (the inter-iteration connectors and iteration
+        # embeddings): fresh, trained at the LM LR like the teacher beside it.
+        if name.startswith("model.recursive_encoder."):
+            grouped_params["recursive_encoder"].append((name, param))
+            continue
         if name.endswith(".cross_modal_value_log_gate"):
             grouped_params["cross_modal_value_gate"].append((name, param))
             continue
@@ -264,6 +269,9 @@ def set_trainable_params(model: Any, config: dict[str, bool]):
         param.requires_grad = True
     # The two-pass teacher's own parameters are what the Arm S variant learns.
     for _, param in grouped_params.get("self_distill_teacher", []):
+        param.requires_grad = True
+    # The looped encoder's own parameters are what Arm L exists to learn.
+    for _, param in grouped_params.get("recursive_encoder", []):
         param.requires_grad = True
     # nepacap F3: the CapPa [MASK] token is the fresh param the parallel-decoding
     # objective trains; force it on so a frozen-LM S1 never inherits the frozen flag.

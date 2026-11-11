@@ -55,6 +55,7 @@ from vlm.inference.eval import (
     load_model,
     prepare_media_inputs,
     resolve_conv_mode,
+    set_recursive_encode_iterations,
     set_self_distill_eval_path,
 )
 from vlm.utils import conversation as conversation_lib
@@ -84,6 +85,13 @@ def parse_args() -> argparse.Namespace:
     )
     add_split_arguments(parser)
     add_extra_pass_arguments(parser)
+    parser.add_argument(
+        "--recursive-iterations",
+        type=int,
+        default=0,
+        help="score a looped-encoder (Arm L) checkpoint at this encoding depth "
+        "(vlm.inference.eval.set_recursive_encode_iterations); 0 keeps its trained depth",
+    )
     parser.add_argument(
         "--workers",
         type=int,
@@ -143,11 +151,14 @@ def setup_scorer(
     self_distill_path: str = "single",
     split: tuple[str, int, Path | None] | None = None,
     extra: tuple[str, Path | None] | None = None,
+    recursive_iterations: int = 0,
 ) -> dict[str, Any]:
     """One process's model and the conditions and gates it can score."""
     model, processor, _ = load_model(str(checkpoint), bf16=bf16)
     model.eval()
     set_self_distill_eval_path(model, self_distill_path)
+    if recursive_iterations:
+        set_recursive_encode_iterations(model, recursive_iterations)
     probe = None if split is None else install_split(model, *split)
     passes = None if extra is None else install_extra_passes(model, *extra)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
@@ -319,8 +330,13 @@ def main() -> None:
         args.self_distill_path,
         split,
     )
-    if args.extra_passes is not None:
-        setup = (*setup, (args.extra_passes, args.extra_passes_maps))
+    if args.extra_passes is not None or args.recursive_iterations:
+        extra = (
+            (args.extra_passes, args.extra_passes_maps) if args.extra_passes is not None else None
+        )
+        setup = (*setup, extra)
+    if args.recursive_iterations:
+        setup = (*setup, args.recursive_iterations)
     with ItemPool(setup_scorer, setup, args.workers) as pool:
         ((_, plan),) = pool.map(scorer_plan, [None])
         if plan["dropped"]:
@@ -339,6 +355,8 @@ def main() -> None:
         }
         if args.self_distill_path != "single":
             header["self_distill_path"] = args.self_distill_path
+        if args.recursive_iterations:
+            header["recursive_iterations"] = args.recursive_iterations
         if plan["two_pass_split"] is not None:
             header["two_pass_split"] = plan["two_pass_split"]
             if args.two_pass_split_maps is not None:

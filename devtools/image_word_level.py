@@ -400,6 +400,7 @@ def collect(args: argparse.Namespace) -> None:
         load_model,
         prepare_media_inputs,
         resolve_conv_mode,
+        set_recursive_encode_iterations,
         set_self_distill_eval_path,
     )
     from vlm.utils import conversation as conversation_lib
@@ -416,6 +417,11 @@ def collect(args: argparse.Namespace) -> None:
         set_self_distill_eval_path(model, args.self_distill_path)
     elif two_pass:
         raise ValueError("--self-distill-path two_pass needs a self-distilled checkpoint")
+    if args.recursive_iterations:
+        # Arm L: pass1 becomes the K-th encoding iteration's final image rows, so
+        # running K = 1, 2, 3 measures what each iteration added to the encoding.
+        set_recursive_encode_iterations(model, args.recursive_iterations)
+        info = {**info, "recursive_iterations": args.recursive_iterations}
     streams = ("pass1", "pass2") if two_pass else ("single",)
     classes = imagenet100_classes(root)
     train = imagenet100_train(root, classes, args.train_per_class)
@@ -686,6 +692,13 @@ def main() -> None:
     c.add_argument("checkpoint", type=Path)
     c.add_argument("output", type=Path)
     c.add_argument("--self-distill-path", choices=("single", "two_pass"), default="single")
+    c.add_argument(
+        "--recursive-iterations",
+        type=int,
+        default=0,
+        help="read a looped-encoder (Arm L) checkpoint's image rows at this encoding "
+        "depth; 0 keeps its trained depth",
+    )
     c.add_argument("--train-per-class", type=int, default=30)
     c.add_argument("--select-per-class", type=int, default=6)
     c.add_argument("--val-per-class", type=int, default=10)

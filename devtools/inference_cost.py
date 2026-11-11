@@ -45,6 +45,7 @@ from vlm.inference.eval import (
     load_model,
     prepare_media_inputs,
     resolve_conv_mode,
+    set_recursive_encode_iterations,
     set_self_distill_eval_path,
 )
 from vlm.utils import conversation as conversation_lib
@@ -81,7 +82,9 @@ def parameter_groups(model: Any, path: str) -> dict[str, Any]:
     }
 
 
-def analytic_flops(model: Any, rows: int, path: str, extra: str = "") -> dict[str, int]:
+def analytic_flops(
+    model: Any, rows: int, path: str, extra: str = "", iterations: int = 0
+) -> dict[str, int]:
     """Minimal FLOPs (2 per multiply-add) of one image's R rows, without the LM head.
 
     A layer costs each row its Q/K/V/O projections and FFN, plus 4 * heads * head_dim
@@ -92,6 +95,9 @@ def analytic_flops(model: Any, rows: int, path: str, extra: str = "") -> dict[st
     matrix product per row each. Text rows cost every arm the same and are left out.
     Each extra pass (``extra``, devtools/extra_passes.py) costs an e step one more
     encoding and a t step one more reading, plus the teacher connector it splices with.
+    ``iterations`` is Arm L's looped encoding pass: K encodings instead of one, and
+    K-1 inter-iteration steps each running every fuse layer's connector over the image
+    rows (the last layer's being the teacher connector the splice already uses).
     """
     config = model.config
     hidden, inner = int(config.hidden_size), int(config.intermediate_size)
@@ -105,7 +111,7 @@ def analytic_flops(model: Any, rows: int, path: str, extra: str = "") -> dict[st
     encode_layers = layers if tower is None else int(getattr(tower, "num_layers", layers))
     encode = encode_layers * (rows * per_row + 4 * width * rows * rows)
     read = layers * (rows * per_row + 2 * width * rows * (rows + 1))
-    stem = teacher = 0
+    stem = teacher = loop = 0
     for name, module in model.named_modules():
         is_stem = name.endswith("patch_projection") or name.endswith("distill_projection")
         is_connector = "mm_projector" in name or "connector" in name
@@ -113,6 +119,10 @@ def analytic_flops(model: Any, rows: int, path: str, extra: str = "") -> dict[st
             flops = 2 * rows * module.in_features * module.out_features
             if "self_distill_teacher" in name:
                 teacher += flops
+            elif "recursive_encoder" in name:
+                # Arm L's inter-iteration connectors run only between iterations, so
+                # they must not land in the stem every arm pays once.
+                loop += flops
             else:
                 stem += flops
     connectors = stem + (teacher if path == "two_pass" else 0)
@@ -120,12 +130,16 @@ def analytic_flops(model: Any, rows: int, path: str, extra: str = "") -> dict[st
         backbone = encode + (read if path == "two_pass" else 0)
     else:
         backbone = encode + read
+    loops = max(int(iterations), 1)
+    between = (loops - 1) * (loop + teacher)
     result = {
-        "encode": encode,
+        "encode": encode * loops,
         "read": backbone - encode,
-        "stem_and_connectors": connectors,
-        "total": backbone + connectors,
+        "stem_and_connectors": connectors + between,
+        "total": backbone + connectors + (loops - 1) * encode + between,
     }
+    if loops > 1:
+        result["recursive_encode"] = {"iterations": loops, "between_iterations": between}
     if extra:
         steps = {"e": encode, "t": read + teacher}
         result["extra_passes"] = {"schedule": extra, "per_step": [steps[s] for s in extra]}
@@ -162,6 +176,7 @@ def measure(
     decode_tokens: int,
     warmup: int,
     extra: str = "",
+    iterations: int = 0,
 ) -> dict[str, Any]:
     model, processor, _ = load_model(str(checkpoint), bf16=True)
     model.eval()
@@ -171,6 +186,8 @@ def measure(
     # The COCO-1000 scorer's layout: the image, then the caption (reference_inputs).
     conversation_lib.default_conversation = conversation_lib.conv_templates[mode]
     set_self_distill_eval_path(model, path)
+    if iterations:
+        set_recursive_encode_iterations(model, iterations)
     probe = ExtraPasses(model, extra).install() if extra else None
     params = parameter_groups(model, path)
     prefill_ms, decode_ms, score_ms, rows, flops, head_flops = [], [], [], [], [], []
@@ -262,7 +279,7 @@ def measure(
             if not first_rows
             else (total_flops - head) / first_rows,
         },
-        "minimal_flops_first_image": analytic_flops(model, first_rows, path, extra),
+        "minimal_flops_first_image": analytic_flops(model, first_rows, path, extra, iterations),
         "median_ms": {
             "prefill": statistics.median(prefill_ms),
             "decode_step": statistics.median(decode_ms),
@@ -283,7 +300,10 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "--arm", action="append", required=True, help="NAME=CHECKPOINT[@PATH[+SCHEDULE]]"
+        "--arm",
+        action="append",
+        required=True,
+        help="NAME=CHECKPOINT[@PATH[:ITERATIONS][+SCHEDULE]]; :K is Arm L's encoding depth",
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--images", type=int, default=100)
@@ -300,12 +320,20 @@ def main() -> None:
         name, _, rest = spec.partition("=")
         checkpoint, _, path = rest.partition("@")
         path, _, extra = (path or "single").partition("+")
+        path, _, iterations = path.partition(":")
         if path not in SELF_DISTILL_PATHS:
             raise ValueError(f"{spec}: path must be one of {SELF_DISTILL_PATHS}")
         if extra and (path != "two_pass" or not SCHEDULE.fullmatch(extra)):
             raise ValueError(f"{spec}: extra passes are e / t steps on the two_pass path")
         arms[name] = measure(
-            Path(checkpoint), path, samples, eval_dir, args.decode_tokens, args.warmup, extra
+            Path(checkpoint),
+            path,
+            samples,
+            eval_dir,
+            args.decode_tokens,
+            args.warmup,
+            extra,
+            int(iterations or 0),
         )
         torch.cuda.empty_cache()  # the arm's model is gone once measure() returns
         print(json.dumps({name: arms[name]}, indent=2), flush=True)

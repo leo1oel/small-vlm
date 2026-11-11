@@ -338,6 +338,25 @@ def set_self_distill_eval_path(model: Any, path: str) -> None:
     model.config.self_distill_eval_path = path
 
 
+def set_recursive_encode_iterations(model: Any, iterations: int) -> None:
+    """Score a looped-encoder (Arm L) checkpoint at another encoding depth.
+
+    0 keeps the trained depth. Any other K runs the encoding pass K times before the
+    unchanged reading pass, which is the arm's pre-registered discriminator: a real
+    recursion improves to its trained depth and degrades gracefully past it, while a
+    three-stage pipeline collapses the moment it runs a stage it never trained. Past
+    the trained depth the last iteration embedding repeats (LoopViT's identity
+    extrapolation), so K beyond K_train measures the loop, not a missing embedding.
+    """
+    if iterations < 0:
+        raise ValueError(f"recursive encoding iterations must be >= 0, got {iterations}")
+    if iterations and not bool(getattr(model.config, "recursive_encode", False)):
+        raise ValueError(
+            "only a looped-encoder checkpoint (model.recursive_encode) has an encoding depth"
+        )
+    model.config.recursive_encode_eval_iterations = int(iterations)
+
+
 def ensure_placeholders(query: str, n_images: int, n_audios: int, data_args: DataArguments) -> str:
     """Reconcile media placeholders in the query with the media actually
     passed — single-string mirror of the training-side
