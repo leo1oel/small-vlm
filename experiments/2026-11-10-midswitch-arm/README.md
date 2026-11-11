@@ -27,7 +27,7 @@ jobs:
   - {id: 447963, arm: n-midswitch, kind: train}
   - {id: 447964, arm: n-dist-tillicum-s42, kind: eval}
   - {id: 447965, arm: n-dist-tillicum-s42, kind: eval}
-  - {id: 447966, arm: n-readdepth-tillicum-s42, kind: eval}
+  - {id: 448039, arm: n-readdepth-tillicum-s42, kind: eval}
   - {id: 447967, arm: capeval-anchor-check, kind: eval}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -221,3 +221,9 @@ Filled at the results stage.
     The full suite (job 447928) had 1,894 passed and 5 failed: three CUDA tests failed to load a cuDNN sub-library because the test job had loaded the `cuda/13.0.0` module, and two read this spec while it was still the template; all five pass in job 447949 without the module and with the spec filled. The lint gate passes (job 447951).
 - 2026-11-10: the first smoke submissions (447932, 447933) failed in 3 s because the submitting shell had no `MODULEPATH`; resubmitted from a login shell as 447935 and 447936 (Smoke).
 - 2026-11-10: launched at `a145b40c` from the task worktree (clean, and later commits touch only `experiments/`): training 447963 on 4 x H200 under `normal` QoS with an 8 h limit; on MIG slices, the Tillicum N-dist anchor's rescoring (447964 COCO-1000, ReCap-256 and ImageNet-100; 447965 POPE and SugarCrepe), SMA-56's read depth on COCO-1000 (447966), and 20 of the anchor's CAPEval captions regenerated at this commit (447967) to check that its committed captions are comparable with M's.
+- 2026-11-10: the read-depth rescoring 447966 stopped at `score.sh`'s sha256 check because the hash was mistyped in the submission; resubmitted with the recorded `9ce46a364f38…` as 448039, which completed.
+- 2026-11-10: training 447963 waits in a full `gpu-h200` queue (scheduler estimate 2026-11-14); its limit was lowered from 8 h to 4 h so it can backfill (the anchor ran 2 h 26 min, and the launcher still saves and requeues 30 minutes before the wall).
+    The worktree went back to the branch rather than hold `a145b40c` for days, so the job's provenance will name a later commit; every commit after `a145b40c` touches only `experiments/`.
+- 2026-11-10: the CAPEval anchor check (447967) regenerated the anchor's first 20 CAPEval captions at `a145b40c`, and all 20 equal the committed SMA-56 captions character for character (`results/capeval-anchor-check/comparison.json`), so M's captions at this commit compare with the anchor's committed ones.
+- 2026-11-10: a readout dry run (448237, `readout.py --m n-dist-tillicum-s42 --no-capeval` into scratch, plus `capeval()` with the anchor's judge passes standing in for M's) ran every measurement end to end.
+    It already gives the cross-cluster check: the Tillicum N-dist anchor closes 0.005 [−0.005, 0.015] of G on content-token NLL against merlin's N-dist, and SMA-56's read depth closes 0.047 [0.008, 0.087].

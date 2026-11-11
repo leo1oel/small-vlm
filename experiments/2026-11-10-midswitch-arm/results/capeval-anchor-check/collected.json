@@ -1,0 +1,35 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-midswitch-arm/eval-capeval-check/n-dist-tillicum-s42",
+  "host": "tillicum-login01",
+  "collected": "2026-11-11T05:28:50+00:00",
+  "files": {
+    "capeval-caption-stats.json": {
+      "sha256": "99e5c3c11cbcae73ab4a2279e96771307e58c6e2d87af3d59cd4d88c2b7f6e87",
+      "bytes": 242
+    },
+    "capeval-captions.json": {
+      "sha256": "6ef9448dc481528caf952c4f260cd9f9b545334d4af35e3f437430623fec2627",
+      "bytes": 100725
+    },
+    "capeval-captions.metadata.json": {
+      "sha256": "a0f8aa54223adfbd99ce276973ddb61ccca94819e935706e62280b2c5f3443eb",
+      "bytes": 1219
+    },
+    "capeval-captions.provenance.json": {
+      "sha256": "52698e3a6a3616b5c085543980f0208aea52a2ce14a127530b6538dde859f8de",
+      "bytes": 919
+    },
+    "checkpoint-447967.txt": {
+      "sha256": "23b7e276b31be98586046c4bb5129bfadb955ef15121fee222ad0a216ee8f50e",
+      "bytes": 294
+    },
+    "comparison.json": {
+      "sha256": "967c5c7824cd88ffdddca3be7e47601e7e271e6e4bc0ccfa2b5ee3d649928361",
+      "bytes": 703
+    },
+    "timings.tsv": {
+      "sha256": "660ad9e80b0df4d0159cdf4eb6f9ec96a5f53df5691c67e2426c49abf933359e",
+      "bytes": 51
+    }
+  }
+}

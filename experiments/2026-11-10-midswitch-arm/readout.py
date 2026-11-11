@@ -303,7 +303,17 @@ def main() -> None:
         default=Path("/gpfs/scrubbed/jiawei/benchmarks/sugarcrepe/manifest.json"),
     )
     parser.add_argument("--no-capeval", action="store_true", help="before M's judge pass exists")
+    parser.add_argument(
+        "--m",
+        default="n-midswitch-s42",
+        help="results/<dir> holding M's rows (a dry run points it at another arm's)",
+    )
+    parser.add_argument(
+        "--out", type=Path, default=REPO / RES, help="where readout.json and readout.md go"
+    )
     args = parser.parse_args()
+    ARMS["m"] = {"label": "M (mid-switch)", **scored_here(args.m)}
+    CAPEVAL["m"] = RES / args.m / "judge"
     both = S65.period_kinds(args.sugarcrepe_manifest)
     measures = {}
     for name, source, field, sign, margin, in_b in S65.MEASURES:
@@ -317,9 +327,11 @@ def main() -> None:
     }
     if not args.no_capeval:
         result["capeval"] = capeval()
-    write_json(REPO / RES / "readout.json", result)
+    result["m_rows"] = str(RES / args.m)
+    args.out.mkdir(parents=True, exist_ok=True)
+    write_json(args.out / "readout.json", result)
     text = markdown(result)
-    (REPO / RES / "readout.md").write_text(text)
+    (args.out / "readout.md").write_text(text)
     print(text)
 
 
