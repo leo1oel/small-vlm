@@ -1,0 +1,33 @@
+{
+  "checkpoint-return-a10-identity.json": {
+    "bytes": 14406,
+    "sha256": "1ba4f604b550be79ccc1b4a146eb9381317fe28e5be12acaff0b8f316f717c36"
+  },
+  "return-n-twopass-rsep-a10-submission.json": {
+    "bytes": 755,
+    "sha256": "e3ff59dc8324879d3bdefdacf60a476e85a9ec47fabdfe3b12148f14c2655fd1",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/checkpoint-return-a10/return-n-twopass-rsep-a10/submission.json",
+    "stored_name": "return-n-twopass-rsep-a10-submission.json",
+    "stored_bytes": 755,
+    "stored_sha256": "e3ff59dc8324879d3bdefdacf60a476e85a9ec47fabdfe3b12148f14c2655fd1",
+    "compression": null
+  },
+  "return-n-twopass-rsep-a10-nas-budget-release.json": {
+    "bytes": 31267,
+    "sha256": "064ccbf4854f69c3bd17ce359e2ea84db22a7dbcd747456362c3bafa57b794bb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/checkpoint-return-a10/return-n-twopass-rsep-a10/nas-budget-release.json",
+    "stored_name": "return-n-twopass-rsep-a10-nas-budget-release.json",
+    "stored_bytes": 31267,
+    "stored_sha256": "064ccbf4854f69c3bd17ce359e2ea84db22a7dbcd747456362c3bafa57b794bb",
+    "compression": null
+  },
+  "checkpoint-return-a10-deployment.json": {
+    "bytes": 2230,
+    "sha256": "4e4bb39908a455c92b443749598b056722630ee28e02d519ee2ac032f514f8d7",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-return-a10.json",
+    "stored_name": "checkpoint-return-a10-deployment.json",
+    "stored_bytes": 2230,
+    "stored_sha256": "4e4bb39908a455c92b443749598b056722630ee28e02d519ee2ac032f514f8d7",
+    "compression": null
+  }
+}

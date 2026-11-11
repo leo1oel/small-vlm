@@ -47,6 +47,7 @@ jobs:
   - {"id": "e62f8a430ffdb77f", "arm": "n-reader-joint-s42", "kind": "judge", "state": "COMPLETED"}
   - {"id": "551b2066976e2b75", "arm": "n-none-twopass-s42-twopass", "kind": "judge", "state": "COMPLETED"}
   - {"id": "dfdcbf1263f83a67", "arm": "imagenet65", "kind": "period-free-imagenet"}
+  - {"id": "713332cf2057c1a0", "arm": "n-twopass-rsep", "kind": "checkpoint-return"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -57,7 +58,7 @@ tldr:
   answer: "All three controls completed training and final Tier A. Content-token COCO NLL is 4.5788 for P+SEP, 4.6276 for R-JOINT and 4.8972 for P-none; the pre-registered paired readout is still pending."
   meaning: "The final measurements are technically complete and archived on Azure. Interpretation of additivity, normalization and the visual prior awaits the registered paired comparisons and owner review."
   needs_decision:
-  progress: "Three formal runs, all three final GPU evaluations and all three approved single-pass final judges passed. All three existing-checkpoint comparators are captured; the five-path period-free ImageNet job is in flight. Ten public-result/training/manifest archives are verified on Azure. Prescribed milestones, single-pass diagnostics, cost, paired comparison, W&B and model-only returns remain within the two-pool preparation limit."
+  progress: "All three formal trainings, final Tier A and the three comparator evaluations are complete. Eleven public archives are verified on Azure. The five existing SMA-65 paths are being rescored for period-free ImageNet; the first five model-only checkpoint returns are submitted. Twelve milestone evaluations, two single-pass diagnostics, inference cost, the paired readout, W&B and the remaining ten model returns are still pending."
   eta: Remaining completion depends on native queueing and prescribed evaluation jobs.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -585,25 +586,25 @@ P − P-none against X-dist − X-none, and their interaction, are reported with
 
 All three arms completed 22,667 steps and the prescribed final GPU evaluation and approved one-pass CAPEval judging (300 images each). The following are descriptive point values; linked records contain item intervals and full per-item artifacts. This is a technical collection milestone, not scientific acceptance.
 
-| Model | COCO content NLL | COCO caption NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image AUROC | SugarCrepe pooled | ImageNet-100 period-free |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [P+SEP](results/n-twopass-rsep-s42-twopass/tier_a.json) | 4.5788 | 4.8081 | 1.3592 | 44.7444 | 45.1912 | 0.6612 | 0.7789 | 0.2520 |
-| [R-JOINT](results/n-reader-joint-s42/tier_a.json) | 4.6276 | 4.8316 | 1.3747 | 42.1383 | 44.4656 | 0.6741 | 0.7633 | 0.2430 |
-| [P-none](results/n-none-twopass-s42-twopass/tier_a.json) | 4.8972 | 5.0576 | 1.4552 | 30.2573 | 24.2933 | 0.5971 | 0.7369 | 0.0440 |
+| Model                                                    | COCO content NLL | COCO caption NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image AUROC | SugarCrepe pooled | ImageNet-100 period-free |
+| -------------------------------------------------------- | ---------------: | ---------------: | --------: | --------: | --------: | ---------------: | ----------------: | -----------------------: |
+| [P+SEP](results/n-twopass-rsep-s42-twopass/tier_a.json)  |           4.5788 |           4.8081 |    1.3592 |   44.7444 |   45.1912 |           0.6612 |            0.7789 |                   0.2520 |
+| [R-JOINT](results/n-reader-joint-s42/tier_a.json)        |           4.6276 |           4.8316 |    1.3747 |   42.1383 |   44.4656 |           0.6741 |            0.7633 |                   0.2430 |
+| [P-none](results/n-none-twopass-s42-twopass/tier_a.json) |           4.8972 |           5.0576 |    1.4552 |   30.2573 |   24.2933 |           0.5971 |            0.7369 |                   0.0440 |
 
 One training seed (42) per arm; CAPEval uses the owner-approved first judge pass as primary. Image intervals do not include training-seed variance or a measured judge-pass variance. COCO overlap remains explicitly `UNPROVEN`; no train-exclusion claim is made. The registered 13 contrasts and three interactions will supply the scientific readout after the five existing SMA-65 paths finish their period-free ImageNet rescore. No new arms, seeds or repeat judging were added.
 
-The [Azure delivery index](results/azure-delivery.json) lists ten fully verified public-result/training/manifest archives under `https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Model-only checkpoint returns, twelve milestones, two single-pass diagnostics, inference cost and W&B delivery remain outstanding. Original checkpoints and all accepted outputs are preserved.
+The [Azure delivery index](results/azure-delivery.json) lists eleven fully verified public-result/training/manifest archives under `https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Model-only checkpoint returns, twelve milestones, two single-pass diagnostics, inference cost and W&B delivery remain outstanding. Original checkpoints and all accepted outputs are preserved.
 
 ### Training diagnostics
 
 All 22,667 public full-precision rows per arm were matched to their accepted byte/SHA identities. The original step-880 guard values were recomputed exactly; all three passed. Training loss is distinct from held-out NLL.
 
-| Model | Mean reported step (s) | Median step (s) | Peak CUDA (GiB) | Reported training GPU-h |
-| --- | ---: | ---: | ---: | ---: |
-| P+SEP | 1.002 | 0.944 | 45.961 | 25.315 |
-| R-JOINT | 0.767 | 0.719 | 35.988 | 19.379 |
-| P-none | 0.824 | 0.771 | 40.848 | 20.853 |
+| Model   | Mean reported step (s) | Median step (s) | Peak CUDA (GiB) | Reported training GPU-h |
+| ------- | ---------------------: | --------------: | --------------: | ----------------------: |
+| P+SEP   |                  1.002 |           0.944 |          45.961 |                  25.315 |
+| R-JOINT |                  0.767 |           0.719 |          35.988 |                  19.379 |
+| P-none  |                  0.824 |           0.771 |          40.848 |                  20.853 |
 
 Reported training GPU-hours use four GPUs times the final logged training runtime; they exclude separate staging/evaluation allocations. [Full precision and source identities](results/training-diagnostics.json).
 
@@ -746,3 +747,5 @@ Reported training GPU-hours use four GPUs times the final logged training runtim
 - 2026-11-11 (2026-11-11T09:32:26.504433+00:00): recorded the three accepted training diagnostic curves and exact source identities, with the original gradient checks recomputed from all public metrics. A local archive preparation schema mismatch (dependency list versus dict) was fixed before any upload or source mutation; no job or scientific behavior changed. [Rendering and validation](setup/evidence/training-diagnostics-20261111/collection.json).
 
 - 2026-11-11 (2026-11-11T09:32:48.213366+00:00): delivered 11 bounded public-result/training-record archives to the dedicated small-vlm Azure account `https://vigstandard.blob.core.windows.net`, container `data`, prefix `yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Each object passed full remote byte/SHA readback and every archive member was reopened and SHA-verified. The [delivery index](results/azure-delivery.json) records credential-free paths, manifest identities, byte counts and the remaining-closeout boundary. Existing model deliveries are reused; no optimizer state or FreeMorph destination is included. This is partial delivery while prescribed technical items remain.
+
+- 2026-11-11 (2026-11-11T10:12:32.058241+00:00): submitted once the following prescribed closeout jobs: `return-n-twopass-rsep-a10 / 713332cf2057c1a0`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/psep-model-return-started-20261111/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `9acf895e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. New final CAPEval judges, when listed, use the owner-approved single saved pass. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
