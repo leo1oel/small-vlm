@@ -1,0 +1,179 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-twopass-reader",
+    "kind": "final-results",
+    "part": "comparator-x-dist-a01",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "ad2a6df353a099ed59808972f525609a58f5bf63",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+    "all_experiment_closeout_complete": false,
+    "included": "Accepted labelled post-hoc comparator audit and exact per-item files. The original wrapper completion remains failed; retained judge files and documented anchor qualifications are preserved. No rerun or scientific relabelling.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T08:59:39.308750+00:00"
+  },
+  "file_count": 26,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 790,
+      "sha256": "4b2147ebcdef6eeb41ee2fadc7c5f916fee3fc458921dcf499d9faf9f6bf757a",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/x-dist-s42/config.json",
+      "bytes": 11267,
+      "sha256": "dfd0fcc4a9687ee6c9420e5ae2b3c878096942d6b3b0ccc852b675c6403860a3",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/configs/x-dist-s42.json"
+    },
+    {
+      "path": "receipts/x-dist-s42/original-failed-completion.json",
+      "bytes": 310,
+      "sha256": "4d4246afb27fab4bbab31deb2edeeb02f0fc6484b05312f7ad2a9f3fe6cc627e",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-observations/20261108T054153Z/x-dist-s42/completion.json"
+    },
+    {
+      "path": "receipts/x-dist-s42/posthoc-audit.json",
+      "bytes": 8608,
+      "sha256": "22788367ebea37f5301b449c227250e1af82d734a7ac153369f2aa76c595c67e",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/x-dist-s42-posthoc-audit.json"
+    },
+    {
+      "path": "receipts/x-dist/collection.json",
+      "bytes": 23649,
+      "sha256": "448b85d04518ff5aad772d9e6ba2b4fedb96512cb0bff0d3689923057001fd04",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/collection.json"
+    },
+    {
+      "path": "results/x-dist-s42/centroid_probe.json",
+      "bytes": 1753,
+      "sha256": "abc10591c866a4e9051f9584bc0615a1396539fd0a9772a1b55fd08cca0c99c9",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/centroid_probe.json"
+    },
+    {
+      "path": "results/x-dist-s42/coco1000.json",
+      "bytes": 673733,
+      "sha256": "7c587c607b46c84ab73a792b151521ba1d7884583cab3c199e5000861421e4d8",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/coco1000.json"
+    },
+    {
+      "path": "results/x-dist-s42/geometry.json",
+      "bytes": 62235,
+      "sha256": "c854210c5bd362a3707c01637c6af3f12c3c453dea7028f61075b756df81af9f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/geometry.json"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-1/judge_errors.json",
+      "bytes": 168,
+      "sha256": "1858ffc5850000f76db6f4076e9b51bb1d27d523a1c7c9de6ded13079fb286db",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-1/judge_errors.json"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-1/judge_metadata.json",
+      "bytes": 682,
+      "sha256": "8b2e27887916b81974140990eadabfb4621fcb3daeca59271b8c326a0eb799d6",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-1/judge_metadata.json"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-1/verdicts.jsonl",
+      "bytes": 54666,
+      "sha256": "03d78da1a164c58597a77c12e1799687b87fd606002bf4574af1be31cc88398a",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-1/verdicts.jsonl"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-2/judge_errors.json",
+      "bytes": 168,
+      "sha256": "1858ffc5850000f76db6f4076e9b51bb1d27d523a1c7c9de6ded13079fb286db",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-2/judge_errors.json"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-2/judge_metadata.json",
+      "bytes": 682,
+      "sha256": "8b2e27887916b81974140990eadabfb4621fcb3daeca59271b8c326a0eb799d6",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-2/judge_metadata.json"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-2/verdicts.jsonl",
+      "bytes": 54659,
+      "sha256": "ad80846850d3f3f72865783c78a0bb5ca1e038980e5a344b4d327e441b96850a",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-2/verdicts.jsonl"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-3/judge_errors.json",
+      "bytes": 168,
+      "sha256": "1858ffc5850000f76db6f4076e9b51bb1d27d523a1c7c9de6ded13079fb286db",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-3/judge_errors.json"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-3/judge_metadata.json",
+      "bytes": 682,
+      "sha256": "8b2e27887916b81974140990eadabfb4621fcb3daeca59271b8c326a0eb799d6",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-3/judge_metadata.json"
+    },
+    {
+      "path": "results/x-dist-s42/judge/pass-3/verdicts.jsonl",
+      "bytes": 54664,
+      "sha256": "9dbd2e5d3aeef03afc0d2583d7dbd7a35b6b0207070d53d30562693cb34e18b1",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/judge/pass-3/verdicts.jsonl"
+    },
+    {
+      "path": "results/x-dist-s42/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1306,
+      "sha256": "efd2517329233fa99d1c12eb5f65398001b6027bed5abdca4fa5ca050166db5c",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/likelihood/imagenet100_zeroshot.json"
+    },
+    {
+      "path": "results/x-dist-s42/likelihood/imagenet100_zeroshot.jsonl",
+      "bytes": 208703,
+      "sha256": "42593ab65b413a6a59a5db6d0bb92df57bdc0e05826e190cf483c31b8ed7f3d2",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/likelihood/imagenet100_zeroshot.jsonl"
+    },
+    {
+      "path": "results/x-dist-s42/likelihood/pope.json",
+      "bytes": 3611,
+      "sha256": "e86caff004808ca2d9f1c56eb2cc28cf717cf03a9fb2d345e520c8d0122751ab",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/likelihood/pope.json"
+    },
+    {
+      "path": "results/x-dist-s42/likelihood/pope.jsonl",
+      "bytes": 3147519,
+      "sha256": "fa711e05da43288e134b8846176b66da0cd0abf4783599afa64206af29617916",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/likelihood/pope.jsonl"
+    },
+    {
+      "path": "results/x-dist-s42/likelihood/sugarcrepe.json",
+      "bytes": 5433,
+      "sha256": "b707023a12664780289cc62c9d4ba9d3d1169890d2a3dba5e8bfccd0ba5e3711",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/likelihood/sugarcrepe.json"
+    },
+    {
+      "path": "results/x-dist-s42/likelihood/sugarcrepe.jsonl",
+      "bytes": 3430060,
+      "sha256": "f950510eaa4dffc59b8c06aee040f2f1bce5c6b136ad8b8846310712cba7ed9f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/likelihood/sugarcrepe.jsonl"
+    },
+    {
+      "path": "results/x-dist-s42/recap256.header.json",
+      "bytes": 415,
+      "sha256": "6e00d93b9ef49c2f9bd13d974f04724df3c9114e1be15c613550845028b51519",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/recap256.header.json"
+    },
+    {
+      "path": "results/x-dist-s42/recap256.jsonl",
+      "bytes": 81452,
+      "sha256": "9c8bc9e08a4063bd59e250f2464ff1f9f74dfb7a4ccac85205892a4e51b3627f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/recap256.jsonl"
+    },
+    {
+      "path": "results/x-dist-s42/tier_a.json",
+      "bytes": 16066,
+      "sha256": "77a6429ba1b7dafd065c9800bb430a8e62a081c3a1e360b9e595ef27a307143d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/comparator-audit-a03/outputs/x-dist-s42/tier_a.json"
+    }
+  ],
+  "archive": {
+    "bytes": 1324689,
+    "sha256": "151ef1d3537d5b1eed9d790f137bef2afbfe9f7fea1b2e4e58a47a960e82df0c"
+  }
+}

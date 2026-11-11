@@ -1,0 +1,131 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-twopass-reader",
+    "kind": "final-results",
+    "part": "figures-a01",
+    "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+    "record_commit": "ad2a6df353a099ed59808972f525609a58f5bf63",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "owner accepted final comparisons on PR101 comment6786941638",
+    "all_experiment_closeout_complete": false,
+    "included": "Already committed training curves, original post-warmup guard and resource plots, all 10 fixed-checkpoint learning curves, full-precision plotted values and rendering/provenance files. No new statistics, inference or checkpoint selection.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T09:12:14.733090+00:00"
+  },
+  "file_count": 18,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 792,
+      "sha256": "5aec5935e3e2d766bf1d04d3cd187f181550428034d15b539ef40f2400de32b8",
+      "source": "scope"
+    },
+    {
+      "path": "figures/heldout-learning-curves.png",
+      "bytes": 129994,
+      "sha256": "98d93b103dd434bd74a5eac1a59a3dcef7394f151860812c94b22e09edb3c348",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/figures/heldout-learning-curves.png"
+    },
+    {
+      "path": "figures/post-warmup-gradient-check.png",
+      "bytes": 154439,
+      "sha256": "a4d74d8480498f05b56e0e7eaceafab531e268da01c514d7be52a6d6f5a29860",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/figures/post-warmup-gradient-check.png"
+    },
+    {
+      "path": "figures/training-loss.png",
+      "bytes": 139408,
+      "sha256": "788f290dbb2281bf01057d0a9d4e90640215f9c368df4f1c51e97ce8fd2ee0f5",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/figures/training-loss.png"
+    },
+    {
+      "path": "figures/training-resources.png",
+      "bytes": 93214,
+      "sha256": "179af6e57a109bfd94bc39f1bf5050a93f8fa90ac534f1345e92a56710557b4e",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/figures/training-resources.png"
+    },
+    {
+      "path": "receipts/heldout-learning-curves-20261111/collection.json",
+      "bytes": 534,
+      "sha256": "c8e923145121fbd03ace0337249c2f38f7f062d14a910a072de68fc2a4de3e8f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/heldout-learning-curves-20261111/collection.json"
+    },
+    {
+      "path": "receipts/heldout-learning-curves-20261111/learning-curves-artifacts.json",
+      "bytes": 294,
+      "sha256": "4fbd02689d72082883c113a824b8bbb71768bf3fe19e731ce5e4c98279033a5d",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/heldout-learning-curves-20261111/learning-curves-artifacts.json"
+    },
+    {
+      "path": "receipts/heldout-learning-curves-20261111/render-source.py.txt",
+      "bytes": 4576,
+      "sha256": "dbb70687876690bea9a33236bad84f2e7382b0f1375fc3a0fa04028c8d9c9f79",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/heldout-learning-curves-20261111/render-source.py.txt"
+    },
+    {
+      "path": "receipts/heldout-learning-curves-20261111/result-files.json",
+      "bytes": 188,
+      "sha256": "9fd0f0525495e2eb7695d4c28377a4cec3a65afab30981dd95b9e4172ebfff6f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/heldout-learning-curves-20261111/result-files.json"
+    },
+    {
+      "path": "receipts/heldout-learning-curves-20261111/validation.json",
+      "bytes": 690,
+      "sha256": "db9f1fc0c6b5fc54e14672fbaa6854b305729933bddba26f200114bad0527f01",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/heldout-learning-curves-20261111/validation.json"
+    },
+    {
+      "path": "receipts/packaging-correction.json",
+      "bytes": 289,
+      "sha256": "5d515f15f60fbceb612a72d17852011b48b8a3853e047f925344706d0928c810",
+      "source": "local packaging validation"
+    },
+    {
+      "path": "receipts/training-diagnostics-20261109/README.md",
+      "bytes": 1137,
+      "sha256": "8959acdf75b96eff5e62b46d14267e90f1822f9b7259610d4d0388d9d2a006d3",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/training-diagnostics-20261109/README.md"
+    },
+    {
+      "path": "receipts/training-diagnostics-20261109/collection.json",
+      "bytes": 994,
+      "sha256": "ace7620045e4e3024ec3e883cbbedc3872e8fc42f6220cfa216afecab0af7cc1",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/training-diagnostics-20261109/collection.json"
+    },
+    {
+      "path": "receipts/training-diagnostics-20261109/figures.json",
+      "bytes": 728,
+      "sha256": "483f175d6b95f848ece32f81d0d19b97ba0ec67e9529c1b7aaa141f71768c5ca",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/training-diagnostics-20261109/figures.json"
+    },
+    {
+      "path": "receipts/training-diagnostics-20261109/plot-requirements.txt",
+      "bytes": 186,
+      "sha256": "0c008fa401973b3947d0dcd208832189d9c3903cbc38fad524f507507c69065f",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/training-diagnostics-20261109/plot-requirements.txt"
+    },
+    {
+      "path": "receipts/training-diagnostics-20261109/preparation.json",
+      "bytes": 3652,
+      "sha256": "18bfaaebaebf7733258859af82f25af7daa1bcb8ae211c7e6f5c8cbe81b0c6fc",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/training-diagnostics-20261109/preparation.json"
+    },
+    {
+      "path": "receipts/training-diagnostics-20261109/render-source.py.txt",
+      "bytes": 9867,
+      "sha256": "7d0a5eaf9dc4018edd151bc4c0b24b2665ee074bd4d97589896c1728a39cb317",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/setup/evidence/training-diagnostics-20261109/render-source.py"
+    },
+    {
+      "path": "results/learning-curves.json",
+      "bytes": 9744,
+      "sha256": "8b4a518fd70d990cf125af018f29dc59f5c3633ab4790196fc169108fd636b10",
+      "source": "/tmp/small-vlm-sma65-20261108/a01/pr-101/experiments/2026-11-07-twopass-reader/results/learning-curves.json"
+    }
+  ],
+  "archive": {
+    "bytes": 502255,
+    "sha256": "31ba2033cc25a1e8b37a66e14396524f60d131a201d85bf586c6d9ce2c1cd9d6"
+  }
+}

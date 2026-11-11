@@ -1,0 +1,67 @@
+{
+  "eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-twopass-reader/eval/n-twopass-s42-single-a03",
+  "measurements": [
+    "coco1000"
+  ],
+  "coco1000": {
+    "n_images": 1000,
+    "caption_token": {
+      "nll_correct": 10.679438707003966,
+      "nll_shuffled": 10.76708753758622,
+      "nll_blank": 7.932717647983291,
+      "nll_correct_ci95": [
+        10.582527919188955,
+        10.77323420238463
+      ],
+      "gap_shuffled": 0.08764883058225197,
+      "gap_shuffled_ci95": [
+        -0.015472605880227723,
+        0.19125174497448552
+      ],
+      "gap_blank": -2.746721059020675,
+      "gap_blank_ci95": [
+        -2.8549448213689343,
+        -2.639342239853631
+      ]
+    },
+    "content_token": {
+      "nll_correct": 11.096187432267797,
+      "nll_shuffled": 11.183593617970486,
+      "nll_blank": 8.299979192290067,
+      "nll_correct_ci95": [
+        10.993711298493112,
+        11.196403709659908
+      ],
+      "gap_shuffled": 0.08740618570268824,
+      "gap_shuffled_ci95": [
+        -0.02050991810030412,
+        0.1959999296816987
+      ],
+      "gap_blank": -2.7962082399777293,
+      "gap_blank_ci95": [
+        -2.910714746499072,
+        -2.6815993302952825
+      ]
+    },
+    "with_eos": {
+      "nll_correct": 10.929792738710947,
+      "nll_shuffled": 11.014081955702453,
+      "nll_blank": 8.20576837561617,
+      "nll_correct_ci95": [
+        10.836332168643379,
+        11.019312056395188
+      ],
+      "gap_shuffled": 0.08428921699150727,
+      "gap_shuffled_ci95": [
+        -0.015895554703406898,
+        0.1841525331630483
+      ],
+      "gap_blank": -2.724024363094777,
+      "gap_blank_ci95": [
+        -2.8340809564659812,
+        -2.613959968327517
+      ]
+    },
+    "primary": "caption_token"
+  }
+}

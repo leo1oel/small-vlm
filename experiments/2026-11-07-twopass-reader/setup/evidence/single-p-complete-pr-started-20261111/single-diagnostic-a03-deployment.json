@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T08:45:58.862849+00:00",
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-twopass-reader/a11-single-diagnostic",
+  "head": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "clean": true,
+  "jobs_submitted": 0,
+  "configs_validated": 2,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 915,
+      "sha256": "4dc24ac11d90a1760ae36480c112a42723f87be3fd2062987c21ac9fb91cb466"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "name": "configs/eval-n-twopass-sep-single-diagnostic-22667-a03.json",
+      "bytes": 7594,
+      "sha256": "90b68584ab1b410f3dfbfe1bf8fc4d72a71be5c15d52326f6268212af1b68935"
+    },
+    {
+      "name": "configs/eval-n-twopass-single-diagnostic-22667-a03.json",
+      "bytes": 7534,
+      "sha256": "d393839ed57f69f48ff60106b3897d369b8faf337034063bd5321da065ab0ecc"
+    },
+    {
+      "name": "contract_eval.py",
+      "bytes": 3722,
+      "sha256": "887e7d5dce136003e97bc166d2c71dfb56a00df208640900dc5e1b9d95536be3"
+    },
+    {
+      "name": "diagnostic_protocol.py",
+      "bytes": 2972,
+      "sha256": "667ac1c869a9e736a7743e08e0a333ac8ef5438151332dfafa8948bd178687f7"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "inputs/n-twopass-22667.json",
+      "bytes": 2465,
+      "sha256": "234917470c49a6f3bc9fcdeef4f3c492296c4ec57ddabda590cfa9dcd07f5e8c"
+    },
+    {
+      "name": "inputs/n-twopass-sep-22667.json",
+      "bytes": 2469,
+      "sha256": "95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76"
+    },
+    {
+      "name": "manifests/eval-n-twopass-sep-single-diagnostic-22667-a03.yaml",
+      "bytes": 2201,
+      "sha256": "221ed7f39009186594e5a408d382289ce596cfead30dd09552dbd30ecbba3bc1"
+    },
+    {
+      "name": "manifests/eval-n-twopass-single-diagnostic-22667-a03.yaml",
+      "bytes": 2189,
+      "sha256": "9e2ff5e0c88e650d507f4052b9912e8ee5c000211094276a0ac1f1581fdf306e"
+    },
+    {
+      "name": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+    },
+    {
+      "name": "observe_python.sh",
+      "bytes": 180,
+      "sha256": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e"
+    },
+    {
+      "name": "processor_contract.py",
+      "bytes": 1150,
+      "sha256": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83"
+    },
+    {
+      "name": "public_python_observer.py",
+      "bytes": 1834,
+      "sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "name": "scores-inputs.json",
+      "bytes": 3036367,
+      "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2212,
+      "sha256": "8a7762a2620e03e635c4889776afa639f886296961920eafea8cb6ca86fcbcdb"
+    },
+    {
+      "name": "validate_eval.py",
+      "bytes": 3605,
+      "sha256": "0408b225d0971fda048c23df33ac2500656a58df17d64e426d6f406ad5f9f0c7"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 8118,
+      "sha256": "ff0f21ac6be4c4ee40bac51ea774b844fe3039eae9112d9a2a3c8ed194408102"
+    }
+  ],
+  "cpu_validation": {
+    "status": "passed",
+    "cpu_tests": 11,
+    "gpu_tests": 0,
+    "scheduler_calls": 0,
+    "command": "prep-venv/bin/python -m unittest test_single_diagnostic_recovery -v",
+    "test_sha256": "f0f330e9cade78b8d1c7677dfdff3ea00954ae9fed031cfb97a742d468e61adb",
+    "package_files": {
+      "worker.py": "ff0f21ac6be4c4ee40bac51ea774b844fe3039eae9112d9a2a3c8ed194408102",
+      "submit.py": "8a7762a2620e03e635c4889776afa639f886296961920eafea8cb6ca86fcbcdb",
+      "public_python_observer.py": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+      "observe_python.sh": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+      "contract_eval.py": "887e7d5dce136003e97bc166d2c71dfb56a00df208640900dc5e1b9d95536be3",
+      "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+      "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+      "README.md": "4dc24ac11d90a1760ae36480c112a42723f87be3fd2062987c21ac9fb91cb466",
+      "scores-inputs.json": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+      "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+      "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+      "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+      "validate_eval.py": "0408b225d0971fda048c23df33ac2500656a58df17d64e426d6f406ad5f9f0c7",
+      "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+      "diagnostic_protocol.py": "667ac1c869a9e736a7743e08e0a333ac8ef5438151332dfafa8948bd178687f7",
+      "processor_contract.py": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+      "configs/eval-n-twopass-sep-single-diagnostic-22667-a03.json": "90b68584ab1b410f3dfbfe1bf8fc4d72a71be5c15d52326f6268212af1b68935",
+      "configs/eval-n-twopass-single-diagnostic-22667-a03.json": "d393839ed57f69f48ff60106b3897d369b8faf337034063bd5321da065ab0ecc",
+      "manifests/eval-n-twopass-sep-single-diagnostic-22667-a03.yaml": "221ed7f39009186594e5a408d382289ce596cfead30dd09552dbd30ecbba3bc1",
+      "manifests/eval-n-twopass-single-diagnostic-22667-a03.yaml": "9e2ff5e0c88e650d507f4052b9912e8ee5c000211094276a0ac1f1581fdf306e",
+      "inputs/n-twopass-sep-22667.json": "95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76",
+      "inputs/n-twopass-22667.json": "234917470c49a6f3bc9fcdeef4f3c492296c4ec57ddabda590cfa9dcd07f5e8c"
+    },
+    "at": "2026-11-11T08:45:19.074066+00:00"
+  }
+}
