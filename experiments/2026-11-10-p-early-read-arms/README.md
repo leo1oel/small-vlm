@@ -10,9 +10,9 @@ question: Trained exactly as P, does the native two-pass model keep P's gain ove
 pr: https://github.com/leo1oel/small-vlm/pull/112
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear: SMA-67
-# Empty on purpose: this record lives on the firstmate task branch fm/svlm-p-early-read-arms,
-# which cannot carry the Linear key, so the issue and the PR are linked by `linear:` and `pr:`.
-branch:
+# The convention branch (devtools/experiments.py branch_name), which is what links the PR to
+# the Linear issue and where runner seed checks the experiment out.
+branch: exp/sma-67-2026-11-10-p-early-read-arms
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 # The code seed runs is complete at 3805b474 (the arms, their configs and tests); `sync`
 # records the approved PR head here, and it must equal 3805b474 outside experiments/.
