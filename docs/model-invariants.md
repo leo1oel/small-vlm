@@ -219,6 +219,13 @@ Armed, the forward recomputes the class forward's plain read with the same opera
 Every second-pass call site passes the pass's image rows; text-only calls pass none, and cached decode steps read the prompt's image keys from a per-layer boolean record kept from the prefill, which `generate` clears.
 Pinned by `tests/test_twopass_reader.py`.
 
+Two more options split the second pass at a layer n, behavior only, saved in `config.json` so scoring and generation run what training ran (the P early-read arms, `experiments/2026-11-10-p-early-read-arms`).
+`self_distill.second_pass_text_image_cut_layers: n` (Arm A) gives layers 1..n an attention pre-hook, installed by `second_pass_early_read` inside `plain_reader_pass`, that removes every text-query edge to an image key except each sample's first image row, the attention sink; it edits the mask the call carries, or builds the causal one where SDPA would run causal.
+The prefill keeps the cut keys on the model (`_self_distill_cut_record`), cached decode steps cut the same prompt keys, and `generate` clears the record.
+`self_distill.second_pass_image_insert_layer: n` (Arm M, which requires the cut at the same n) keeps layer 1's input rows for the image rows but the sink and puts them in place of those rows entering layer n + 1, each rescaled to the RMS of the row it replaces (detached), so nothing reads what layers 1..n made of them.
+Both are refused with the second-pass image reader, and C1's evaluation splits (`devtools/two_pass_split.py`) refuse a model that runs either.
+Pinned by `tests/test_twopass_early_read.py`.
+
 ## Self-describing checkpoint fields
 
 Inference rebuilds prompts and masks from the saved `config.json`, so any field that records how the model was trained must be correct on both the fresh-build and reload paths of `load_model`.
