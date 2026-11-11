@@ -2,7 +2,7 @@
 id: 2026-11-10-p-early-read-arms
 title: "P's early-read split, trained: Arm A (no second-pass text->image reads in layers 1-14) and Arm M (second-pass image rows inserted at layer 15)"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: running
 owner: firstmate (svlm-p-early-read-arms)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -12,7 +12,7 @@ pr: https://github.com/leo1oel/small-vlm/pull/112
 linear:
 branch: fm/svlm-p-early-read-arms
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 3805b47457f705670f96f5b5abf69e5a982389d6
 config: exp-campaign-n-twopass-cut14 (A), exp-campaign-n-twopass-insert14 (M)
 launcher: devtools/campaign.py submit <n-twopass-cut14|n-twopass-insert14> --size 0.6b --seed 42 --no-eval, then experiments/2026-11-10-sma65-tillicum-readout/score.sh, devtools/eval_capeval_caption.py and devtools/eval_capeval_judge.slurm per final checkpoint, then readout.py
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -21,8 +21,11 @@ cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/svlm-p-early-read-arms/2026-11-10-p-early-read-arms
 gpu_budget: 2 jobs x 4 H200 x about 4.5 h, about 36 GPU-h for training (one seed per arm; 0.60 s per step measured at the per-GPU shape), plus 0.2 H200-hours of smoke and about 1.5 full-H200 hours of MIG-slice scoring, captioning and the sink check, and 2 CAPEval judge passes as CPU jobs
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
-#  - {id: 123456, arm: baseline, kind: train}
+jobs:
+  - {id: 448282, arm: all, kind: smoke}
+  - {id: 448286, arm: n-twopass-s42-twopass, kind: smoke}
+  - {id: 448506, arm: n-twopass-cut14, kind: train}
+  - {id: 448507, arm: n-twopass-insert14, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -240,4 +243,5 @@ Filled at the results stage.
 - 2026-11-10: spec, the two options, their tests and configs (`tests/test_twopass_early_read.py` and the affected two-pass, split, campaign and inference files: 389 passed, 7 CUDA-only skipped, CPU job 448228; with the decode-step cut removed, the cached-generation test fails in all four cases, job 448238).
 - 2026-11-10: smoke 448242 failed in 3 s before training: the submitting shell had no Lmod `MODULEPATH`, so the job could not load `gcc/13.4.0 cuda/13.0.0`; resubmitted from a login shell as 448282, which completed (Run).
 - 2026-11-10: sink check on P's final checkpoint, job 448286 (Run).
-- 2026-11-11: proposed on <https://github.com/leo1oel/small-vlm/pull/112>; waiting for approval before the two full runs.
+- 2026-11-11: proposed on <https://github.com/leo1oel/small-vlm/pull/112>.
+- 2026-11-11: both full runs submitted from the frozen checkout at `3805b474` (jobs 448506 Arm A, 448507 Arm M), 4 H200 each under `normal` QoS with an 8 h limit; the approval to train both arms is the captain's, quoted above and relayed by firstmate.
