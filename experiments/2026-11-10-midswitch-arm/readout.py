@@ -309,11 +309,17 @@ def main() -> None:
         help="results/<dir> holding M's rows (a dry run points it at another arm's)",
     )
     parser.add_argument(
+        "--m-judge",
+        default="n-midswitch",
+        help="results/<dir> holding M's CAPEval judge pass; seed's evaluation writes it, while "
+        "--m holds the Tillicum rescoring of the returned checkpoint",
+    )
+    parser.add_argument(
         "--out", type=Path, default=REPO / RES, help="where readout.json and readout.md go"
     )
     args = parser.parse_args()
     ARMS["m"] = {"label": "M (mid-switch)", **scored_here(args.m)}
-    CAPEVAL["m"] = RES / args.m / "judge"
+    CAPEVAL["m"] = RES / args.m_judge / "judge"
     both = S65.period_kinds(args.sugarcrepe_manifest)
     measures = {}
     for name, source, field, sign, margin, in_b in S65.MEASURES:
