@@ -39,7 +39,8 @@ jobs:
   - {"id": "bf4b10b3cee5d821", "arm": "compare", "kind": "compare", "state": "COMPLETED"}
   - {"id": "4da4b64226566258", "arm": "n-twopass", "kind": "eval", "state": "COMPLETED"}
   - {"id": "fc75d57eb4cdba5c", "arm": "n-twopass-sep", "kind": "eval", "state": "COMPLETED"}
-  - {"id": "5514d1e9c9fa8ca6", "arm": "n-twopass", "kind": "eval"}
+  - {"id": "5514d1e9c9fa8ca6", "arm": "n-twopass", "kind": "eval", "state": "COMPLETED"}
+  - {"id": "f1c80ae82c4870e6", "arm": "n-twopass-sep", "kind": "eval"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: "Owner accepted dropping the second-pass reader and preferring two-pass CE alone; P remains 2.60 pp below X-dist on ImageNet-100. Technical closeout continues."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -48,9 +49,9 @@ result: "Owner accepted dropping the second-pass reader and preferring two-pass 
 tldr:
   question: The native model run twice (encode the image with its own single pass, then read the encoded rows again as plain tokens) matches the separate-tower model on compositional matching but not on ImageNet zero-shot, while a reader that gives text a separate softmax over the image is the best single-pass reader on ImageNet; does putting that reader into the second pass, in a model trained only for its two-pass use, get both?
   answer: "Owner-accepted: drop the second-pass reader (CAPEval P -3.13 pp [-5.78, -0.39], SugarCrepe -3.33 pp [-4.07, -2.56] versus P); prefer two-pass CE alone over S-own. P still trails X-dist on ImageNet-100 by 2.60 pp [1.00, 4.20]."
-  meaning: "The owner accepted the three registered conclusions on 2026-11-11. Scientific acceptance is complete; remaining prescribed diagnostics, W&B and immutable HF model delivery are separate technical closeout. One training seed and saved judge pass 1; no follow-on arms or seeds."
-  needs_decision: "Storage only: the 10 SMA-65 model-only checkpoints total 32.35 GB. Fresh dedicated HF quota is 51.25 GB free; preserving the existing 20 GB reserve plus metadata leaves a 1.11 GB deficit. Capacity/reserve choice is pending; original NAS and Azure outputs remain intact. No scientific decision is pending."
-  progress: "Owner accepted the scientific conclusions. Final held-out results, seven paired contrasts, inference cost and both checkpoint-1000 and checkpoint-2500 evaluations passed. P checkpoint-5000 is submitted; three further milestones, two single-pass diagnostics and W&B remain. All ten Azure model returns passed. Dedicated HF results are delivered; the ten new model checkpoints await the storage choice."
+  meaning: "The owner accepted the three registered conclusions on 2026-11-11. Scientific acceptance is complete; remaining prescribed diagnostics and W&B are separate technical closeout. The owner selected Azure as the final destination for all ten model-only checkpoints, whose returned bytes and SHA identities are verified. One training seed and saved judge pass 1; no follow-on arms or seeds."
+  needs_decision: ""
+  progress: "Owner accepted the scientific conclusions. Final held-out results, seven paired contrasts, inference cost, both checkpoint-1000/2500 evaluations and P checkpoint-5000 passed. P+R checkpoint-5000 is submitted; both checkpoint-10000 evaluations, two single-pass diagnostics and W&B remain. All ten model-only checkpoints are delivered to the owner-selected Azure destination; live checks matched all 100 files to their full-SHA return receipts. Dedicated HF public results remain delivered."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -460,14 +461,14 @@ P − X-dist is reported per benchmark with its verdict; it says how much of SMA
 
 The owner [accepted the registered conclusions on 2026-11-11](https://github.com/leo1oel/small-vlm/pull/101#issuecomment-6786941638): drop the second-pass reader, prefer two-pass CE alone, and retain the ImageNet-100 deficit against X-dist. This scientific acceptance is separate from the remaining prescribed diagnostics and artifact delivery. The final-checkpoint comparison is technically complete: seven contrasts and fourteen metrics, with [full paired 95% intervals and registered verdicts](results/comparisons/readout.md). CAPEval uses the owner-approved saved pass 1 for all six paths; the original three-pass archives remain unchanged and no new judge calls were made. Seed 42 is the only training seed. The intervals describe evaluated items, not variation across training seeds or judge reruns. CAPEval values are percentage points; accuracy and AUROC are fractions. ImageNet uses the approved SMA-65 period-inclusive scorer.
 
-| Path | COCO caption NLL | COCO content NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image AUROC | SugarCrepe pooled | ImageNet top-1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| P two-pass | 4.5731 | 4.3527 | 1.3638 | 44.4103 | 48.9317 | 0.6627 | 0.7972 | 0.1850 |
-| P+R two-pass | 5.0548 | 4.8892 | 1.3558 | 47.0631 | 45.8043 | 0.6569 | 0.7639 | 0.1830 |
-| S-own two-pass | 4.6587 | 4.4223 | 1.3768 | 45.3525 | 42.5519 | 0.6703 | 0.7898 | 0.1760 |
-| N-dist | 4.8627 | 4.6743 | 1.3944 | 41.1694 | 40.2694 | 0.6644 | 0.7568 | 0.1700 |
-| X-dist | 4.5656 | 4.3339 | 1.3642 | 45.2188 | 47.1996 | 0.6652 | 0.7920 | 0.2110 |
-| R-SEP | 4.8105 | 4.5941 | 1.3727 | 42.8466 | 44.6663 | 0.6773 | 0.7786 | 0.2370 |
+| Path           | COCO caption NLL | COCO content NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image AUROC | SugarCrepe pooled | ImageNet top-1 |
+| -------------- | ---------------: | ---------------: | --------: | --------: | --------: | ---------------: | ----------------: | -------------: |
+| P two-pass     |           4.5731 |           4.3527 |    1.3638 |   44.4103 |   48.9317 |           0.6627 |            0.7972 |         0.1850 |
+| P+R two-pass   |           5.0548 |           4.8892 |    1.3558 |   47.0631 |   45.8043 |           0.6569 |            0.7639 |         0.1830 |
+| S-own two-pass |           4.6587 |           4.4223 |    1.3768 |   45.3525 |   42.5519 |           0.6703 |            0.7898 |         0.1760 |
+| N-dist         |           4.8627 |           4.6743 |    1.3944 |   41.1694 |   40.2694 |           0.6644 |            0.7568 |         0.1700 |
+| X-dist         |           4.5656 |           4.3339 |    1.3642 |   45.2188 |   47.1996 |           0.6652 |            0.7920 |         0.2110 |
+| R-SEP          |           4.8105 |           4.5941 |    1.3727 |   42.8466 |   44.6663 |           0.6773 |            0.7786 |         0.2370 |
 
 - **Reader decision:** P+R minus P is worse on CAPEval P, -3.13 pp [-5.78, -0.39], and SugarCrepe, -3.33 pp [-4.07, -2.56], despite better CAPEval C, +2.65 pp [0.21, 5.13]. The registered rule recommends dropping this second-pass reader. COCO caption NLL also rises by 0.4817 [0.4481, 0.5153] nats.
 - **Objective decision:** P minus S-own two-pass improves COCO caption NLL by -0.0856 [-0.0993, -0.0718] nats and CAPEval P by +6.38 pp [3.50, 9.23], with no registered worse verdict in benchmark set B. The registered outcome is that the single-pass loss terms cost the two-pass path; unresolved entries are not claimed as matches.
@@ -699,13 +700,13 @@ At 16:44UTC P had 47 finite public metric rows; its step-1 loss relative error i
 
 The five-path cost job completed on one H100 with 100 measured images, five warmup images, 32 decode tokens and bf16/MATH. P+R/P median ratios are 1.192 prefill, 1.572 decode step and 1.206 scoring. These are the measured implementation timings; the scorer's raw X-dist parameter field counts the 952.6M stored weights, including the 176.2M unused tower text-attention weights already documented in SMA-64 (776.5M used). Original result bytes are preserved; no estimator or scientific code was changed.
 
-| Path | Median prefill ms | Median decode-step ms | Median score ms |
-| --- | ---: | ---: | ---: |
-| X-dist | 72.19 | 26.68 | 68.06 |
-| S-own two-pass | 74.40 | 28.54 | 68.83 |
-| P two-pass | 73.47 | 28.24 | 67.60 |
-| P+R two-pass | 87.57 | 44.40 | 81.55 |
-| R-SEP | 58.59 | 44.62 | 52.80 |
+| Path           | Median prefill ms | Median decode-step ms | Median score ms |
+| -------------- | ----------------: | --------------------: | --------------: |
+| X-dist         |             72.19 |                 26.68 |           68.06 |
+| S-own two-pass |             74.40 |                 28.54 |           68.83 |
+| P two-pass     |             73.47 |                 28.24 |           67.60 |
+| P+R two-pass   |             87.57 |                 44.40 |           81.55 |
+| R-SEP          |             58.59 |                 44.62 |           52.80 |
 
 - 2026-11-10 (2026-11-10T07:33:08.613472+00:00): The seven prescribed paired comparisons and decision-rule readout for `comparisons` passed. Native job `bf4b10b3cee5d821` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/paired-readout-completed-20261110/collection.json); [collected results](results/comparisons/). Only fully validated outputs are accepted. Scientific acceptance still requires the remaining prescribed metrics, comparisons and owner review; the approved code, retained checkpoints and settings are unchanged.
 
@@ -724,3 +725,7 @@ The five-path cost job completed on one H100 with 100 measured images, five warm
 - 2026-11-11: delivered the owner-acceptance record and the complete P checkpoint-2500 result files to the dedicated private small-vlm results repository at immutable revision `3ce8d38c084d6c4c3de9c3f9c3be79518d536860`. Both increment objects (229,679 bytes, fourteen archive members) passed fixed-revision full-byte/SHA readback and archive-member verification; all thirty-two prior object identities were preserved. [Delivery receipt](setup/evidence/p5000-and-hf-results-a06-20261111/public-results-increment-a06-delivery.json). This is small result metadata only; no checkpoint payload or FreeMorph repository is involved. The ten new SMA-65 model checkpoints still require the separately pending capacity/reserve choice. A local entrypoint-name collision stopped before any upload, retained the old consumed script, and was resolved by a fresh a06 entrypoint with complete prepared-byte and fixture revalidation; the upload was invoked once.
 
 - 2026-11-11 (2026-11-11T05:40:25.348380+00:00): The prescribed checkpoint evaluation for `n-twopass-sep-s42-twopass-2500` passed. Native job `fc75d57eb4cdba5c` is terminal and retired from polling. [Complete public capture and byte/SHA identities](setup/evidence/pr2500-complete-20261111/collection.json); [collected results](results/n-twopass-sep-s42-twopass-2500/). Only fully validated outputs are accepted. The owner has already accepted the scientific conclusions; this completes another prescribed technical item. The approved code, retained checkpoints and settings are unchanged.
+
+- 2026-11-11 (2026-11-11T06:14:06.501684+00:00): the owner selected Azure as the final model destination for all ten SMA-65 checkpoints. The existing return jobs had already completed full downloaded-SHA verification. A read-only live check matched all 100 blob byte counts and `verified_sha256` metadata to those receipts (32,349,477,532 bytes); no payload was uploaded again or redownloaded. The account is `https://vigstandard.blob.core.windows.net`, container `data`, under `yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/{n-twopass,n-twopass-sep}-s42/checkpoint-{1000,2500,5000,10000,22667}/`. Returns exclude optimizer state. The HF model-capacity decision is cleared; existing HF public-result deliveries and original NAS outputs are retained. [Owner decision and live properties](setup/evidence/azure-final-delivery-and-p5000-20261111/collection.json).
+
+- 2026-11-11 (2026-11-11T06:14:06.501684+00:00): P checkpoint-5000 evaluation `5514d1e9c9fa8ca6` passed (four fully verified public files); [collected results](results/n-twopass-s42-twopass-5000/). It is terminal and retired from polling. P+R checkpoint-5000 evaluation `f1c80ae82c4870e6` was submitted once with the approved checkpoint, settings and preparation budget. Submission is recorded separately from worker start. Science stays at `16c9545e`; the owner has already accepted the scientific conclusions. [Completion, submission and unchanged launch identities](setup/evidence/azure-final-delivery-and-p5000-20261111/collection.json).

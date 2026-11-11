@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-11T06:14:06.501684+00:00",
+  "source": "Owner direct response to the ten SMA65 checkpoint storage question",
+  "decision": "Use Azure as the final destination for all ten SMA65 model-only checkpoints; provide the paths.",
+  "scope": "SMA65, two arms, five checkpoints per arm, seed 42, optimizer false",
+  "storage_decision_resolved": true,
+  "hf_model_uploads_required": false,
+  "existing_hf_public_results_preserved": true,
+  "original_nas_outputs_preserved": true,
+  "storage_account": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefixes": [
+    "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/n-twopass-s42",
+    "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/n-twopass-sep-s42"
+  ],
+  "checkpoint_steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "payload_bytes": 32349477532,
+  "original_return_record_sha256": [
+    "40f32bd18e02ff41c642d8e54288fe230f6d8b255b134716b691859e243aeb03",
+    "e0d8345eb42121c18d9c81ed33a3976712c9742642486f3ea75596d29b8a7e23"
+  ],
+  "live_presence_sha256": "94ea7c6e6576822766a5dfa66e9afbbf7dc04b7cea572ef5c6f59ed04f5f7de5",
+  "verification": "Live HEAD byte counts and verified_sha256 metadata matched full-download SHA return receipts; no payload redownload.",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608"
+}

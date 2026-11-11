@@ -1,0 +1,119 @@
+{
+  "azure-presence.json": {
+    "bytes": 71677,
+    "sha256": "94ea7c6e6576822766a5dfa66e9afbbf7dc04b7cea572ef5c6f59ed04f5f7de5",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/azure-final-delivery-20261111/azure-presence.json",
+    "stored_name": "azure-presence.json",
+    "stored_bytes": 71677,
+    "stored_sha256": "94ea7c6e6576822766a5dfa66e9afbbf7dc04b7cea572ef5c6f59ed04f5f7de5",
+    "compression": null
+  },
+  "azure-properties-readonly.py": {
+    "bytes": 28839,
+    "sha256": "b7a62b08e5a9b79291d97404972b9f3da0b149c852793852e0e7af726bdd3799",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/azure-final-delivery-20261111/probe.py",
+    "stored_name": "azure-properties-readonly.py",
+    "stored_bytes": 28839,
+    "stored_sha256": "b7a62b08e5a9b79291d97404972b9f3da0b149c852793852e0e7af726bdd3799",
+    "compression": null
+  },
+  "pr5000-submission.json": {
+    "bytes": 762,
+    "sha256": "7139ed31a909319378dab3d49ebf58d685b62f29b38a1a6d40bc80c4721c375a",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-sep-milestone-5000-a02/submission.json",
+    "stored_name": "pr5000-submission.json",
+    "stored_bytes": 762,
+    "stored_sha256": "7139ed31a909319378dab3d49ebf58d685b62f29b38a1a6d40bc80c4721c375a",
+    "compression": null
+  },
+  "pr5000-nas-budget-release.json": {
+    "bytes": 24673,
+    "sha256": "8dd5dab65d9fdb6d9e7f3b6467c471558dcb1b1957bece496bee3bb4164964fc",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/submissions/posteval-a02/eval-n-twopass-sep-milestone-5000-a02/nas-budget-release.json",
+    "stored_name": "pr5000-nas-budget-release.json",
+    "stored_bytes": 24673,
+    "stored_sha256": "8dd5dab65d9fdb6d9e7f3b6467c471558dcb1b1957bece496bee3bb4164964fc",
+    "compression": null
+  },
+  "pr5000-config.json": {
+    "bytes": 7284,
+    "sha256": "7567c114b1f3a1abde36c0fe3928fa139e76d5db0c018753c53e995c3f90ed48",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/configs/eval-n-twopass-sep-milestone-5000-a02.json",
+    "stored_name": "pr5000-config.json",
+    "stored_bytes": 7284,
+    "stored_sha256": "7567c114b1f3a1abde36c0fe3928fa139e76d5db0c018753c53e995c3f90ed48",
+    "compression": null
+  },
+  "pr5000-manifest.yaml": {
+    "bytes": 2144,
+    "sha256": "e4ba99cb208ef4b831c5e429989ffa64935ecf13924b95f597fe6600daec38d8",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/posteval-package-a02/manifests/eval-n-twopass-sep-milestone-5000-a02.yaml",
+    "stored_name": "pr5000-manifest.yaml",
+    "stored_bytes": 2144,
+    "stored_sha256": "e4ba99cb208ef4b831c5e429989ffa64935ecf13924b95f597fe6600daec38d8",
+    "compression": null
+  },
+  "posteval-deployment.json": {
+    "bytes": 3320,
+    "sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/deployment-posteval-a02.json",
+    "stored_name": "posteval-deployment.json",
+    "stored_bytes": 3320,
+    "stored_sha256": "8111fe328e4f5bc22fda8d33f07e5c1d41709f4c143323039c03fb268438b59e",
+    "compression": null
+  },
+  "p5000-collection.json": {
+    "bytes": 3057,
+    "sha256": "402fd2d83af4fda7c52f15afbf5b0dc6e8c53fdfa0352a6e17ee9308f7f1774c",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-5000-a02/collection.json",
+    "stored_name": "p5000-collection.json",
+    "stored_bytes": 3057,
+    "stored_sha256": "402fd2d83af4fda7c52f15afbf5b0dc6e8c53fdfa0352a6e17ee9308f7f1774c",
+    "compression": null
+  },
+  "p5000-completion.json": {
+    "bytes": 314,
+    "sha256": "ca34c492241f41474555e3c8b5a24624e2d610f69f49f95162eb85401ace1631",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-5000-a02/completion.json",
+    "stored_name": "p5000-completion.json",
+    "stored_bytes": 314,
+    "stored_sha256": "ca34c492241f41474555e3c8b5a24624e2d610f69f49f95162eb85401ace1631",
+    "compression": null
+  },
+  "p5000-evaluation-validation.json": {
+    "bytes": 1620,
+    "sha256": "fe42e0d4957e32e1d74b1c5fb19e972231f5fdb26eb14a53a05646c01745f13f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-5000-a02/evaluation-validation.json",
+    "stored_name": "p5000-evaluation-validation.json",
+    "stored_bytes": 1620,
+    "stored_sha256": "fe42e0d4957e32e1d74b1c5fb19e972231f5fdb26eb14a53a05646c01745f13f",
+    "compression": null
+  },
+  "p5000-processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/completed-evaluations/eval-n-twopass-milestone-5000-a02/processor-validation.json",
+    "stored_name": "p5000-processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  },
+  "result-files.json": {
+    "bytes": 1897,
+    "sha256": "3ae7214ac7bba3df1909024a5bda563cef922a3b93670bc870a456ab3b2de405",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/closeout-records/azure-final-delivery-and-p5000-20261111/result-files.json",
+    "stored_name": "result-files.json",
+    "stored_bytes": 1897,
+    "stored_sha256": "3ae7214ac7bba3df1909024a5bda563cef922a3b93670bc870a456ab3b2de405",
+    "compression": null
+  },
+  "owner-storage-decision.json": {
+    "bytes": 1346,
+    "sha256": "7beb8905d0f4a72af22e20527936636d300836ae084fdc321e57bf85cd3fb78f",
+    "source": "/tmp/small-vlm-sma65-20261108/a01/closeout-records/azure-final-delivery-and-p5000-20261111/owner-storage-decision.json",
+    "stored_name": "owner-storage-decision.json",
+    "stored_bytes": 1346,
+    "stored_sha256": "7beb8905d0f4a72af22e20527936636d300836ae084fdc321e57bf85cd3fb78f",
+    "compression": null
+  }
+}
