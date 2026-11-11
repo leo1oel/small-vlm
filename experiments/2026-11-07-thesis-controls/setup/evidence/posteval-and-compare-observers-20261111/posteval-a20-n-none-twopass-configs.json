@@ -1,0 +1,92 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "n-none-twopass",
+  "jobs": 6,
+  "files": [
+    {
+      "name": "inputs/n-none-twopass-1000.json",
+      "bytes": 2466,
+      "sha256": "d471f7dabb4068c3f35a090467a1deeb401e9c2ce4212cfababea2455917117f"
+    },
+    {
+      "name": "inputs/n-none-twopass-2500.json",
+      "bytes": 2468,
+      "sha256": "98e662dd73d7b780c2ec4ddc82d4a51bf210befe89781e3ba0bcbb6c0c0c5988"
+    },
+    {
+      "name": "inputs/n-none-twopass-5000.json",
+      "bytes": 2468,
+      "sha256": "c3fa8eeaaa69d0b6ab1a8c575299994a893f1630f765221e8b69fa6c8961dcf4"
+    },
+    {
+      "name": "inputs/n-none-twopass-10000.json",
+      "bytes": 2469,
+      "sha256": "c3a5edfcc757eb1a7ceee190335288beb2f2c23b3a4fa93173375e6de39cf95a"
+    },
+    {
+      "name": "inputs/n-none-twopass-22667.json",
+      "bytes": 2471,
+      "sha256": "e21d052b785a221c06a76306a22bd140a07a7cd75761e330d43e66c0bd501dfc"
+    },
+    {
+      "name": "configs/eval-n-none-twopass-final-22667-a20.json",
+      "bytes": 8819,
+      "sha256": "fd7409868d756560df3511990abebe53c8593810d09d64e2fae545f1b57f8b9a"
+    },
+    {
+      "name": "manifests/eval-n-none-twopass-final-22667-a20.yaml",
+      "bytes": 2162,
+      "sha256": "1c62ffcecf8c32ff8ad93b7e89250619f7d1dfb63cd9af2de2a3c3ddc203dea6"
+    },
+    {
+      "name": "configs/eval-n-none-twopass-milestone-1000-a20.json",
+      "bytes": 8816,
+      "sha256": "4e43b2ba93fe5a61092eab60337d86d5912dc6ef2382dbfc81f48203bf451326"
+    },
+    {
+      "name": "manifests/eval-n-none-twopass-milestone-1000-a20.yaml",
+      "bytes": 2163,
+      "sha256": "408e92f59e953715732f754584a2f0ef527dd3905fb29abc0a796cd11d4d4498"
+    },
+    {
+      "name": "configs/eval-n-none-twopass-milestone-2500-a20.json",
+      "bytes": 8816,
+      "sha256": "c1ba762fb048b5afa710963f5db62b8e7919a4f5201a5e8da9640269693210c0"
+    },
+    {
+      "name": "manifests/eval-n-none-twopass-milestone-2500-a20.yaml",
+      "bytes": 2163,
+      "sha256": "d0c6e3ffe8cc2cc46bc048464baf0df4a1cd01616b6bb9b5a0168828ae530e52"
+    },
+    {
+      "name": "configs/eval-n-none-twopass-milestone-5000-a20.json",
+      "bytes": 8816,
+      "sha256": "add8383bfdec7e2b59e58a37f586e678481b330b38035ca8fa0087d75d5592e6"
+    },
+    {
+      "name": "manifests/eval-n-none-twopass-milestone-5000-a20.yaml",
+      "bytes": 2163,
+      "sha256": "ed0d773c2c037e98e0b6ac1dfe152caa8350b3b0371d614b0b0c0d46778554f8"
+    },
+    {
+      "name": "configs/eval-n-none-twopass-milestone-10000-a20.json",
+      "bytes": 8820,
+      "sha256": "163414151ade2b9e44848ab7e381a1de83ee9a7871a3220039f9d43efd404d43"
+    },
+    {
+      "name": "manifests/eval-n-none-twopass-milestone-10000-a20.yaml",
+      "bytes": 2166,
+      "sha256": "bfd5fc18e399a256af23b4d1a2fa934b431658a57afab6cc8ec163cca037be29"
+    },
+    {
+      "name": "configs/eval-n-none-twopass-single-diagnostic-22667-a20.json",
+      "bytes": 8808,
+      "sha256": "6f8939f6f22cb33c6aa026f893e22fc88d33d772b18e9422104be4efe3fc79ba"
+    },
+    {
+      "name": "manifests/eval-n-none-twopass-single-diagnostic-22667-a20.yaml",
+      "bytes": 2174,
+      "sha256": "da6ec8185555443135e2d15c4d7a4976578db7d15a1c3d7d065737ac2279ab1a"
+    }
+  ]
+}
