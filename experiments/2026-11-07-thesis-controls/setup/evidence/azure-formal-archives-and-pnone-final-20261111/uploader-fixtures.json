@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "tests": 6,
+  "real_azure_calls": 0,
+  "output_sha256": "bb14c8bd87fb9ef8c8ffed73ada6041e338be14f949db95cfbd7a80f35bb1bb2",
+  "uploader_sha256": "37010a5a65d6f8adccb0f6c9b1e44efc38d2a9b026be0445270cde52e0ebbabf",
+  "fixture_sha256": "cf532484a7974bd3e0e2c8fb01f6dda343b1db2b2fec57cdb0106b601a401f6c"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "failed-or-unknown",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "<string>",
+      "line": 19,
+      "function": "<module>"
+    }
+  ],
+  "public_error_present": false,
+  "return_receipt_present": false,
+  "action": "reconcile public receipts and exact Azure objects; never replay"
+}

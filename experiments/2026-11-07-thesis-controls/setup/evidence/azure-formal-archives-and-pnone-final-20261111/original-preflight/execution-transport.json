@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "3a2d1732059de4e3f8a82e1ae32a45a269787b518b1bbfa69e1cfec05162a12d",
+  "native_jobs_submitted": 0,
+  "large_source_bytes_read": 0
+}
