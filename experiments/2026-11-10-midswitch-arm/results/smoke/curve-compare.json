@@ -1,0 +1,217 @@
+{
+  "reference": "/gpfs/scrubbed/jiawei/svlm-midswitch-arm/run/n-dist/0.6b/s42/cosine-smoke/checkpoint-400/trainer_state.json",
+  "arm": "/gpfs/scrubbed/jiawei/svlm-midswitch-arm/run/n-midswitch/0.6b/s42/cosine-smoke/checkpoint-400/trainer_state.json",
+  "steps": 400,
+  "reference_summary": {
+    "step1_loss": 11.469539642333984,
+    "step1_grad_norm": 243.14466857910156,
+    "all_finite": true,
+    "max_grad_norm": 322.1158142089844,
+    "loss_ma50_at_end": 2.3447850942611694,
+    "windows": [
+      {
+        "steps": [
+          1,
+          50
+        ],
+        "mean_loss": 9.49688105583191,
+        "mean_grad_norm": 165.08692333221435
+      },
+      {
+        "steps": [
+          51,
+          100
+        ],
+        "mean_loss": 4.733755512237549,
+        "mean_grad_norm": 18.12736557006836
+      },
+      {
+        "steps": [
+          101,
+          150
+        ],
+        "mean_loss": 3.079001784324646,
+        "mean_grad_norm": 7.114139547348023
+      },
+      {
+        "steps": [
+          151,
+          200
+        ],
+        "mean_loss": 2.7061863946914673,
+        "mean_grad_norm": 4.672480168342591
+      },
+      {
+        "steps": [
+          201,
+          250
+        ],
+        "mean_loss": 2.5246319484710695,
+        "mean_grad_norm": 4.356106443405151
+      },
+      {
+        "steps": [
+          251,
+          300
+        ],
+        "mean_loss": 2.4554753208160403,
+        "mean_grad_norm": 4.500676417350769
+      },
+      {
+        "steps": [
+          301,
+          350
+        ],
+        "mean_loss": 2.3945726108551026,
+        "mean_grad_norm": 4.323319129943847
+      },
+      {
+        "steps": [
+          351,
+          400
+        ],
+        "mean_loss": 2.3447850942611694,
+        "mean_grad_norm": 4.197841010093689
+      }
+    ],
+    "median_step_time_s_after_20": 0.3262256090019946,
+    "peak_memory_allocated_gib": 27.377169609069824
+  },
+  "arm_summary": {
+    "step1_loss": 10.895184516906738,
+    "step1_grad_norm": 324.69195556640625,
+    "all_finite": true,
+    "max_grad_norm": 366.3724670410156,
+    "loss_ma50_at_end": 2.3445349979400634,
+    "windows": [
+      {
+        "steps": [
+          1,
+          50
+        ],
+        "mean_loss": 8.984918918609619,
+        "mean_grad_norm": 186.0117483139038
+      },
+      {
+        "steps": [
+          51,
+          100
+        ],
+        "mean_loss": 4.6852080392837525,
+        "mean_grad_norm": 18.808901653289794
+      },
+      {
+        "steps": [
+          101,
+          150
+        ],
+        "mean_loss": 3.061720814704895,
+        "mean_grad_norm": 7.030022268295288
+      },
+      {
+        "steps": [
+          151,
+          200
+        ],
+        "mean_loss": 2.7028352880477904,
+        "mean_grad_norm": 4.64368305683136
+      },
+      {
+        "steps": [
+          201,
+          250
+        ],
+        "mean_loss": 2.5231267261505126,
+        "mean_grad_norm": 4.364903211593628
+      },
+      {
+        "steps": [
+          251,
+          300
+        ],
+        "mean_loss": 2.4544926118850707,
+        "mean_grad_norm": 4.4020175361633305
+      },
+      {
+        "steps": [
+          301,
+          350
+        ],
+        "mean_loss": 2.3941659116744995,
+        "mean_grad_norm": 4.286084856986999
+      },
+      {
+        "steps": [
+          351,
+          400
+        ],
+        "mean_loss": 2.3445349979400634,
+        "mean_grad_norm": 4.185925869941712
+      }
+    ],
+    "median_step_time_s_after_20": 0.3120590489997994,
+    "peak_memory_allocated_gib": 25.900580406188965
+  },
+  "paired_loss_difference": {
+    "step1": -0.5743551254272461,
+    "windows": [
+      {
+        "steps": [
+          1,
+          50
+        ],
+        "mean": -0.51196213722229
+      },
+      {
+        "steps": [
+          51,
+          100
+        ],
+        "mean": -0.04854747295379638
+      },
+      {
+        "steps": [
+          101,
+          150
+        ],
+        "mean": -0.017280969619750976
+      },
+      {
+        "steps": [
+          151,
+          200
+        ],
+        "mean": -0.0033511066436767577
+      },
+      {
+        "steps": [
+          201,
+          250
+        ],
+        "mean": -0.0015052223205566405
+      },
+      {
+        "steps": [
+          251,
+          300
+        ],
+        "mean": -0.0009827089309692382
+      },
+      {
+        "steps": [
+          301,
+          350
+        ],
+        "mean": -0.00040669918060302733
+      },
+      {
+        "steps": [
+          351,
+          400
+        ],
+        "mean": -0.00025009632110595704
+      }
+    ],
+    "ma50_at_end": -0.00025009632110595704
+  }
+}
