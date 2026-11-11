@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "the arm, its tests, the paired smoke and the comparator rows are ready; seed launches once approved"
+  progress: "approved; the arm, its tests, the paired smoke and the comparator rows are ready, and seed launches on its cluster"
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -265,3 +265,6 @@ Its image dependence is lower than N-dist's, so it closes −0.121 [−0.179, �
 - 2026-11-11: `readout.py` gained `--m-judge`, since M's rows now come from the Tillicum rescoring (`results/n-midswitch-s42/`) while its CAPEval judge pass comes from seed's evaluation (`results/n-midswitch/judge`); the defaults are exactly those two directories.
 - 2026-11-11: the PR moved to the convention branch `exp/sma-68-2026-11-10-midswitch-arm`, which is where seed looks and what lets Linear link the issue (`experiments.py branch_name`).
     GitHub cannot retarget an open PR's head, so <https://github.com/leo1oel/small-vlm/pull/114> replaces <https://github.com/leo1oel/small-vlm/pull/113> with the same commits on the new branch, nothing rebased, and 113 is closed pointing at it.
+- 2026-11-11: the captain moved SMA-68 to **Approved** at 07:55Z, while PR 113 was still open; `sync` copied the approval onto PR 114 as `exp:approved`.
+    The head approved there (`23623f6b`) and PR 114's head differ only under `experiments/`, so the approval stands: `git diff --name-only 23623f6b <head> -- . ':!experiments'` prints nothing.
+    Runner `seed` records `commit:` with its own `sync --no-linear` and launches; nothing is launched from Tillicum.
