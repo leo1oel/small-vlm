@@ -34,10 +34,10 @@ jobs:
   - {"id": "2200bce09be3f531", "arm": "n-none-twopass", "kind": "smoke-eval", "state": "COMPLETED"}
   - {"id": "8335a77bc11fbe80", "arm": "n-reader-joint", "kind": "smoke-judge", "state": "COMPLETED"}
   - {"id": "969145a88863270e", "arm": "n-none-twopass", "kind": "smoke-judge", "state": "COMPLETED"}
-  - {"id": "74962fe4d3b7caed", "arm": "n-twopass-rsep", "kind": "train"}
-  - {"id": "009a9f2f9c26a93f", "arm": "n-reader-joint", "kind": "train"}
-  - {"id": "0fc42bc741299b61", "arm": "n-none-twopass", "kind": "train"}
-  - {"id": "d7ba3e4c108e5523", "arm": "n-reader-s42", "kind": "comparator-eval"}
+  - {"id": "74962fe4d3b7caed", "arm": "n-twopass-rsep", "kind": "train", "state": "COMPLETED"}
+  - {"id": "009a9f2f9c26a93f", "arm": "n-reader-joint", "kind": "train", "state": "COMPLETED"}
+  - {"id": "0fc42bc741299b61", "arm": "n-none-twopass", "kind": "train", "state": "COMPLETED"}
+  - {"id": "d7ba3e4c108e5523", "arm": "n-reader-s42", "kind": "comparator-eval", "state": "FAILED"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -48,7 +48,7 @@ tldr:
   answer: "Both anchors and all three complete smokes passed. All three formal jobs have been submitted; no new control has completed formal training and scientific results remain pending."
   meaning: "The approved launch gates are satisfied. The scientific hypotheses still require the completed formal runs and paired comparisons."
   needs_decision:
-  progress: "All three prescribed full smoke gates passed and all three 22,667-step formal jobs are submitted. The prescribed comparator and period-free ImageNet evaluations are progressing; their scientific outputs are not yet accepted."
+  progress: "All three prescribed formal arms completed 22,667 steps at seed 42 with exact step-1 anchors, finite logged losses/gradients and passed post-warmup guards. Final and milestone evaluations and checkpoint returns remain. R-CE scoring completed but its wrapper failed in an observation-only header check; a separate audit of existing outputs is being prepared without inference or judge reruns."
   eta: Queue time is not yet known.
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -639,3 +639,7 @@ Filled at the results stage.
 - 2026-11-10 (2026-11-10T07:44:26.460064+00:00): submitted once the following prescribed existing-checkpoint evaluation jobs: `comparator-n-reader-s42-a07 / d7ba3e4c108e5523`. Exact native receipts, resource requests, dependency SHA identities and frozen source pins are in [this batch](setup/evidence/first-comparator-20261110/collection.json). Comparator score jobs use the existing final checkpoints and preserve the accepted captions and judge archives. The separate ImageNet job, when listed, changes only the prescribed period-free ImageNet result for the five SMA65 paths; all other accepted metrics remain unchanged. No training or judge pass is rerun by these jobs. At most two bulk preparation pools and sixteen source readers are reserved; queued preparations count. Scientific code, settings, arms and seed remain unchanged. Submission is not a completed evaluation.
 
 - 2026-11-10: the off-Slurm spec state is now `running`, with all three actual formal submissions recorded. The remaining completed smoke-evaluation/judge rows are marked `COMPLETED` from their preserved public zero-exit terminal receipts. This changes records only; the approved scientific commit, labels and live workers are untouched.
+
+- 2026-11-11: verified all three formal completions and recorded native jobs `74962fe4d3b7caed`, `009a9f2f9c26a93f`, `0fc42bc741299b61` as COMPLETED. Each has 22,667 finite full-precision metric rows, an exact step-1 anchor, passed post-warmup guard and five complete model checkpoints. [Terminal receipts and full public metric records](setup/evidence/formals-completed-rce-observer-20261111/collection.json). Formal training completion is not held-out/scientific acceptance; prescribed evaluation, comparison and model returns continue.
+
+- 2026-11-11: R-CE comparator `d7ba3e4c108e5523` is terminal FAILED at validation after scoring and summary phases exited zero. The public traceback is `KeyError: self_distill_path` in the ReCap header check; approved `read_shock_score.py` deliberately omits that header field for its default single path. The observer also assumes the old judge-loader return shape, whereas the approved loader returns images/counts arrays. A fresh post-hoc observer audit will use the native contracts, preserve the failed completion and every existing output, and run no inference or judge calls. Frozen scientific commit and worker sources are unchanged.

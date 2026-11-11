@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-10T08:30:39.161123+00:00",
+  "phase": "validate",
+  "error_class": "AssertionError",
+  "frames": [
+    {
+      "file": "worker.py",
+      "line": 98,
+      "function": "<module>"
+    },
+    {
+      "file": "worker.py",
+      "line": 44,
+      "function": "run"
+    }
+  ]
+}

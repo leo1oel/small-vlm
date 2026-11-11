@@ -1,0 +1,144 @@
+{
+  "anchor": {
+    "loss": {
+      "actual": 9.765935897827148,
+      "reference": 9.765935897827148,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    }
+  },
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-none-twopass/0.6b/s42/cosine/checkpoint-22667",
+  "metrics_rows": 22667,
+  "plan": {
+    "argv": [
+      "n-none-twopass",
+      "--size",
+      "0.6b",
+      "--seed",
+      "42",
+      "--mode",
+      "full",
+      "--root",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls"
+    ],
+    "arm": "n-none-twopass",
+    "config": "exp-campaign-n-none-twopass",
+    "deepspeed": null,
+    "grad_accum": 2,
+    "hub_online": false,
+    "max_steps": 22667,
+    "mode": "full",
+    "nproc": 4,
+    "out": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-none-twopass/0.6b/s42/cosine",
+    "overrides": [
+      "model=qwen3-0.6b-native-arm-e-text-init",
+      "trainer.milestone_save_steps=[0,1000,2500,5000,10000,22667]",
+      "dataset.batch_token_budget=8000",
+      "trainer.gradient_accumulation_steps=2",
+      "trainer.deepspeed=null",
+      "trainer.max_steps=22667",
+      "trainer.seed=42",
+      "dataset.stream_seed_offset=0",
+      "trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-none-twopass/0.6b/s42/cosine",
+      "trainer.run_name=n-none-twopass-0p6b-s42-cosine",
+      "hydra.run.dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-none-twopass/0.6b/s42/cosine/hydra"
+    ],
+    "pass_steps": null,
+    "passes": 1,
+    "run": "n-none-twopass-0p6b-s42-cosine",
+    "schedule": "cosine",
+    "seed": 42,
+    "segment_steps": null,
+    "size": "0.6b",
+    "throughput": "default",
+    "token_budget": 8000,
+    "world": 4
+  },
+  "precision": {
+    "compute": "bf16 autocast",
+    "master_weights": "fp32 parameters",
+    "promoted_elements": 774375424,
+    "trainable_elements_by_dtype": {
+      "torch.float32": 775162880
+    }
+  },
+  "rows": [
+    {
+      "caption_two_pass_ce": 9.76402759552002,
+      "caption_valid_tokens": 35142.0,
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 445.33880615234375,
+      "learning_rate": 0.0,
+      "loss": 9.765935897827148,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 33.91776371002197,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 152974403829760.0,
+      "train_runtime": 84.6027,
+      "train_tokens_per_second": 416.086
+    },
+    {
+      "caption_two_pass_ce": 1.4218367338180542,
+      "caption_valid_tokens": 36383.0,
+      "epoch": 0.02573461792601709,
+      "grad_norm": 1.7053442001342773,
+      "learning_rate": 1.0208861311866714e-13,
+      "loss": 1.4218887090682983,
+      "num_input_tokens_seen": 783757445,
+      "peak_memory_allocated_gib": 40.3114800453186,
+      "samples_seen": 1279113.0,
+      "samples_seen_session": 1279113.0,
+      "step": 22667,
+      "step_time_s": 0.7858082259772345,
+      "tflops_per_gpu": 45.76263506174293,
+      "total_flos": 3.4200221557089894e+18,
+      "train_runtime": 18767.2527,
+      "train_tokens_per_second": 41761.97
+    }
+  ],
+  "self_distill_config": {
+    "self_distill": true,
+    "self_distill_kl_weight": 0.0,
+    "self_distill_second_pass_image_reader": false,
+    "self_distill_second_pass_separate_sources": false,
+    "self_distill_single_pass_ce": false,
+    "self_distill_teacher_connector": true,
+    "self_distill_teacher_norms": true,
+    "self_distill_two_pass_ce_weight": 1.0
+  },
+  "startup": [
+    {
+      "component": "visual_expert",
+      "count": "176.2M (100.0% of 176.2M)",
+      "kind": "parameters",
+      "state": "trainable"
+    },
+    {
+      "component": "self_distill_teacher",
+      "count": "2.2M (100.0% of 2.2M)",
+      "kind": "parameters",
+      "state": "trainable"
+    },
+    {
+      "flex_applied": true,
+      "kind": "throughput",
+      "source_reader_sdpa": false
+    },
+    {
+      "group": "model",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    },
+    {
+      "group": "connector",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    }
+  ],
+  "status": "passed",
+  "trainer_state_sha256": "e12f0449a2a41d782e7029b8b64e21abc8b9d9b5a85f9aef8a7a19ad3d556361"
+}
