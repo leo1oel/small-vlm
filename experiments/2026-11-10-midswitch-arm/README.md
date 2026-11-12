@@ -290,3 +290,7 @@ Its image dependence is lower than N-dist's, so it closes −0.121 [−0.179, �
 ## Seed HDFS input route (2026-11-12)
 
 The owner requested direct HDFS training-data reads without a standalone GPU benchmark. The [deployed a03 operational route](setup/merlin-hdfs-direct-a03/README.md) keeps the scientific commit and complete original dataset identity unchanged. The CPU mirror and subsequent training remain gated; current a02 worker copies are preserved. This record does not mark training or Azure delivery complete.
+
+## Seed HDFS mount recovery (2026-11-12)
+
+The old a02 jobs ended during staging, and the first CPU HDFS mirror failed at its mount-type check before copying data. The [isolated a04 recovery](setup/merlin-hdfs-direct-a04/README.md) records actual mount metadata and verifies the HDFS namespace through independent CLI readback. A fresh CPU-only production mirror is submitted. HDFS-backed GPU training and artifact delivery remain outstanding.
