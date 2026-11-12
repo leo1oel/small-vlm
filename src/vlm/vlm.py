@@ -1201,6 +1201,22 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             "invalid self_distill config: second_pass_image_reader and single_pass_ce=false "
             "require enabled=true"
         )
+    if model_cfg.recursive_encode.enabled:
+        # Arm L: the loop IS the two-pass path's encoding pass, and its last fuse layer's
+        # connector is the teacher's own, so it is meaningless without self-distillation.
+        # Checked on the config here, not in install_recursive_encoder: that runs during
+        # construction, where only the structural fields of the config are set yet.
+        recursive_errors = []
+        if not self_distill.enabled:
+            recursive_errors.append("requires self_distill.enabled")
+        if int(model_cfg.recursive_encode.iterations) < 1:
+            recursive_errors.append("iterations must be at least 1")
+        if not 0.0 < float(model_cfg.recursive_encode.loss_decay) <= 1.0:
+            recursive_errors.append("loss_decay must lie in (0, 1]")
+        if recursive_errors:
+            raise ValueError(
+                "invalid recursive_encode config: " + "; ".join(recursive_errors)
+            )
     if reverse_native.enabled:
         reverse_errors = []
         # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.

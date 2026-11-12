@@ -6123,11 +6123,14 @@ class RecursiveEncoder(nn.Module):
 
 
 def install_recursive_encoder(model: Any, config: Any) -> None:
-    """Build Arm L's inter-iteration state, when configured (structural)."""
+    """Build Arm L's inter-iteration state, when configured (structural).
+
+    Only the structural fields are readable here: ``self_distill`` itself is set on the
+    config AFTER construction (vlm.load_model), so the loop's requirement that the two-pass
+    path be on is checked there instead, beside the structure check of a reload.
+    """
     if not bool(getattr(config, "recursive_encode", False)):
         return
-    if not bool(getattr(config, "self_distill", False)):
-        raise ValueError("recursive_encode loops the two-pass path's encoding pass; set self_distill")
     depth = len(model.layers)
     fuse_layers = [int(layer) for layer in getattr(config, "recursive_encode_fuse_layers", [depth])]
     if depth in fuse_layers and not bool(getattr(config, "self_distill_teacher_connector", False)):
@@ -6637,8 +6640,10 @@ def _recursive_encode_loss(
     and ``recursive_state_change`` their mean relative write onto the stem rows.
     """
     depth = 1 if iterates is None else len(iterates)
-    if iterates is not None and depth > 1 and not bool(
-        getattr(model.config, "recursive_encode_sample_depth", True)
+    if (
+        iterates is not None
+        and depth > 1
+        and not bool(getattr(model.config, "recursive_encode_sample_depth", True))
     ):
         weights = recursive_encode_weights(
             depth, float(getattr(model.config, "recursive_encode_loss_decay", 0.6))
@@ -13318,7 +13323,10 @@ class VLMForCausalLM({{ causal_parent_class }}):
         # (identically on every rank); evaluation uses the trained or swept depth.
         recursive_iterates: list[Tensor] | None = None
         recursive_change: Tensor | None = None
-        if getattr(self.model, "recursive_encoder", None) is not None and image_block_ids is not None:
+        if (
+            getattr(self.model, "recursive_encoder", None) is not None
+            and image_block_ids is not None
+        ):
             recursive_iterates, recursive_change = recursive_encode_image_rows(
                 self,
                 mrope_positions=mrope_positions,

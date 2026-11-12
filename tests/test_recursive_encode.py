@@ -282,6 +282,43 @@ def test_evaluation_depth_beyond_the_trained_one_repeats_the_last_embedding():
         assert encoder.embedding(step) is encoder.iteration_embeddings[1]
 
 
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
+        (
+            # The loop without the two-pass path at all: every other self-distillation
+            # option has to go with it, or its own guard fires first.
+            [
+                "model.self_distill.enabled=false",
+                "model.self_distill.teacher_norms=false",
+                "model.self_distill.teacher_connector=false",
+                "model.self_distill.single_pass_ce=true",
+                "model.recursive_encode.fuse_layers=[14,24]",
+            ],
+            "requires self_distill.enabled",
+        ),
+        (["model.recursive_encode.iterations=0"], "iterations must be at least 1"),
+        (["model.recursive_encode.loss_decay=0"], "loss_decay must lie in"),
+    ],
+)
+def test_load_model_refuses_a_loop_it_cannot_train(overrides, message):
+    """The config-level contract, checked before a model is ever built.
+
+    ``install_recursive_encoder`` cannot see ``self_distill`` (it is set on the config only
+    after construction), so the arm's requirements live in ``load_model``'s early validation,
+    where they cost nothing and fail before the run reads a checkpoint.
+    """
+    from hydra import compose, initialize_config_dir
+
+    from vlm.vlm import CONFIG_PATH, load_model
+
+    with initialize_config_dir(version_base=None, config_dir=str(CONFIG_PATH)):
+        cfg = compose(config_name="exp-campaign-n-loop", overrides=overrides)
+    assert cfg.model.recursive_encode.enabled
+    with pytest.raises(ValueError, match=message):
+        load_model(cfg.model, cfg.trainer)
+
+
 def _training_args():
     """The optimizer fixture the sibling arm tests use, with a distinct LM lr."""
     return types.SimpleNamespace(

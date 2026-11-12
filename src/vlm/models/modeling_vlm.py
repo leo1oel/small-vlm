@@ -6371,13 +6371,14 @@ class RecursiveEncoder(nn.Module):
 
 
 def install_recursive_encoder(model: Any, config: Any) -> None:
-    """Build Arm L's inter-iteration state, when configured (structural)."""
+    """Build Arm L's inter-iteration state, when configured (structural).
+
+    Only the structural fields are readable here: ``self_distill`` itself is set on the
+    config AFTER construction (vlm.load_model), so the loop's requirement that the two-pass
+    path be on is checked there instead, beside the structure check of a reload.
+    """
     if not bool(getattr(config, "recursive_encode", False)):
         return
-    if not bool(getattr(config, "self_distill", False)):
-        raise ValueError(
-            "recursive_encode loops the two-pass path's encoding pass; set self_distill"
-        )
     depth = len(model.layers)
     fuse_layers = [int(layer) for layer in getattr(config, "recursive_encode_fuse_layers", [depth])]
     if depth in fuse_layers and not bool(getattr(config, "self_distill_teacher_connector", False)):
