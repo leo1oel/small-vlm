@@ -139,7 +139,7 @@ VLM_EXPERIMENT=2026-11-11-recursive-encoder VLM_ARM=n-loop VLM_RUNS_ROOT=/gpfs/s
 
 `devtools/train_campaign.slurm` saves a full checkpoint 30 minutes before the wall limit, stops and requeues itself, and the requeued job resumes from it, so the run survives a wall-clock boundary; `--time` is sized from the smoke's measured step time with margin.
 
-Smoke check before the full run (job id and what it showed): see the Log.
+Smoke check before the full run: job 458820, one H200 under `--qos=debug` with `--mode smoke --gpus 1`, four steps; the eval-side checks are 459158. What they showed is in the Log.
 
 ## Expected outputs
 
@@ -191,3 +191,9 @@ Filled at the results stage.
 ## Log
 
 - 2026-11-11: proposed; code, tests and launcher written.
+- 2026-11-12: smoke and pre-launch validation on Tillicum.
+    Every module load in a batch job had been failing (the scheduler's `BASH_ENV` points lmod at the admin module tree, not the cluster's), which killed the first attempt three seconds in; `vlm_load_modules` now retries after sourcing the system profile.
+    Smoke 458820 (1 x H200, `--mode smoke`, 4 steps) runs the loop: `recursive_encoder: 4.2M (100.0% of 4.2M) [trainable]`, exactly the +4.20M the design predicts, the two connectors for layers 14 and 24 with layer 28 sharing the teacher's, and the per-step log carries `recursive_depth` 3, 1, 2, 1 — AdaLoop's draw from (0.184, 0.306, 0.510) — with `recursive_state_change` exactly 0 at the first step, which is the zero start being real.
+    `install_recursive_encoder` had refused every run because it read `config.self_distill`, which `load_model` sets only after construction; the requirement now lives in `load_model`'s early config validation.
+    Job 459158 scored the smoke checkpoint at `K = 1` and against a loop-less view of the same weights: the rows agree **to the last bit** on every field of all 8 images, so the anchor holds on trained weights and not only at init.
+    `tests/test_recursive_encode.py` is 18 passing tests; the full suite is 1911 passing.
