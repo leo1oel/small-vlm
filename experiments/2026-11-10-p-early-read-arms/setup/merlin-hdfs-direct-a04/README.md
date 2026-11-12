@@ -1,0 +1,11 @@
+# HDFS mount-route recovery
+
+The old a02 smoke jobs terminated during input preparation without any model step. SMA-67 was killed by the platform; its pinned native-terminal receipt releases only its stale eight-reader reservation. The complete original dataset and approved science are unchanged.
+
+The first CPU mirror, `4e2891147fcf4faa`, entered its worker and failed before copying any data at a combined `findmnt` target/filesystem-name assertion. The platform accepted the explicit HDFS volume configuration, but the failed worker did not save the actual filesystem metadata before the assertion. The exact mount-side cause is therefore unknown; this failure does not establish that HDFS streaming training is unsupported.
+
+The fresh production CPU mirror `97d9b1e8b8a11c8a` records the initial mount view, allows bounded mount initialization, and can invoke the documented `mlx hdfs mount` command once if no mount is visible. Before any corpus transfer, a small write through the configured POSIX path must read back byte-for-byte through the independent HDFS CLI at the exact configured namespace. A local shadow directory and a wrong namespace fail this check. The source retains the original 2,116-file manifest, conditional Azure reads, complete SHA256 verification, HDFS readback and atomic completion. No full training corpus is staged on GPU local disk.
+
+The a04 GPU adapters verify that namespace receipt and the complete immutable dataset before runtime/model preparation. They no longer infer remote-store identity from a particular guest filesystem type string. The original numeric smoke gates, four-GPU shape, seed, scientific commits and training/evaluation loop remain unchanged. No standalone GPU mount/throughput benchmark is scheduled.
+
+Fifteen CPU validation cases and eight approved arm/mode configuration compositions passed. The recovered CPU job is submitted, not accepted as a completed dataset or a successful GPU training run. See the [bound snapshot](index.json) for the actual native state and public mount evidence. Existing source data, failed attempts and public evidence are retained. The queue continues the 16 remaining old closeout entries under the original two-pool/sixteen-reader limit.
