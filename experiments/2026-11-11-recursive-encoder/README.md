@@ -12,7 +12,7 @@ pr: https://github.com/leo1oel/small-vlm/pull/117
 linear:
 branch: fm/svlm-true-recursive-arm-l
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit: f6e0b61128f9301fcd77370b0e2a3dd8391a9e8d
+commit: 21e55c7e04fff6c07778218621d43d634598684d
 config: exp-campaign-n-loop
 launcher: VLM_EXPERIMENT=2026-11-11-recursive-encoder VLM_RUNS_ROOT=/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l devtools/campaign.py submit n-loop --size 0.6b --seed 42
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -211,3 +211,5 @@ Filled at the results stage.
     The loop now runs in that helper too, through the same shared functions; the new test scores the tapped route at `K = 1..4` and fails without the fix.
     Job 459295 then measured the real thing on the smoke checkpoint: `K = 1` agrees with the loop-less view to the last bit, `K = 2, 3, 4, 5` each move the scored rows, and the self-check passes at all five depths.
     `tests/test_recursive_encode.py` is 19 passing tests; the full suite is 1911 passing.
+    `commit:` is re-recorded as `21e55c7e`, which carries the prek fixes the hooks wanted on the new files (`readout.py` unformatted and importing `json` unused, the design's formula block with no language); its only training-relevant difference from `f6e0b611` is a `ruff format` line-join inside one error message, so the queued jobs were left alone.
+    The launchers run `REPO=$PWD` against this worktree at job start rather than a frozen copy, so the commit worth recording is the one whose tree the jobs will read; later commits touch only `experiments/`.
