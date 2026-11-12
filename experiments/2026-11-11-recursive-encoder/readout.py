@@ -30,7 +30,6 @@ trained depth's full tier A: coco, recap, likelihood/).
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 from typing import Any
 
@@ -219,9 +218,7 @@ def verdict(entry: dict[str, Any], sign: int, margin: float) -> str:
     return "matches" if low >= -margin else "unresolved"
 
 
-def gap_share(
-    points: dict[str, float], sampled: dict[str, np.ndarray], arm: str
-) -> dict[str, Any]:
+def gap_share(points: dict[str, float], sampled: dict[str, np.ndarray], arm: str) -> dict[str, Any]:
     """The share of G = X-dist - N-dist that ``arm`` closes, on the shared draws."""
     numerator = points[arm] - points["n-dist"]
     denominator = points["x-dist"] - points["n-dist"]
@@ -271,9 +268,7 @@ def anchor(results: Path) -> dict[str, Any]:
             difference = a[f"{prefix}_nll"] - b[f"{prefix}_nll"]
             out[prefix] = {
                 "max_abs_nll_sum_difference": float(np.abs(difference).max()),
-                "tokens_equal": bool(
-                    np.array_equal(a[f"{prefix}_tokens"], b[f"{prefix}_tokens"])
-                ),
+                "tokens_equal": bool(np.array_equal(a[f"{prefix}_tokens"], b[f"{prefix}_tokens"])),
             }
     out["bit_identical"] = all(
         out[prefix]["max_abs_nll_sum_difference"] == 0.0 and out[prefix]["tokens_equal"]
@@ -380,9 +375,7 @@ def main() -> None:
     }
     for name, source, field, sign, margin, in_set in MEASURES:
         tables = {
-            arm: load(source, field, spec[source])
-            for arm, spec in arms.items()
-            if source in spec
+            arm: load(source, field, spec[source]) for arm, spec in arms.items() if source in spec
         }
         if len(tables) < 2:
             continue
@@ -490,7 +483,13 @@ def markdown(results: dict[str, Any]) -> str:
             f"| {depth} | {'-' if coco is None else f'{coco:.4f}'} "
             f"| {'-' if recap is None else f'{recap:.4f}'} |"
         )
-    lines += ["", "## Against P", "", "| Measurement | Arm L - P | CI95 | verdict |", "| - | - | - | - |"]
+    lines += [
+        "",
+        "## Against P",
+        "",
+        "| Measurement | Arm L - P | CI95 | verdict |",
+        "| - | - | - | - |",
+    ]
     for name, *_ in MEASURES:
         measure = results["measurements"].get(name)
         if measure is None:

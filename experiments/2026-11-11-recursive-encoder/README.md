@@ -78,10 +78,10 @@ The honest counter-evidence is recorded in **Adverse prior** at the end; it is t
 
 ## Design
 
-| Arm      | What differs                                                        | Command or overrides                                      |
-| -------- | ------------------------------------------------------------------- | --------------------------------------------------------- |
+| Arm      | What differs                                                                       | Command or overrides                                       |
+| -------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | `n-loop` | `model.recursive_encode.{enabled: true, iterations: 3, fuse_layers: [14, 24, 28]}` | `devtools/campaign.py submit n-loop --size 0.6b --seed 42` |
-| P        | nothing; the committed comparator rows are reused, not rerun         | `experiments/2026-11-10-sma65-tillicum-readout/results/`   |
+| P        | nothing; the committed comparator rows are reused, not rerun                       | `experiments/2026-11-10-sma65-tillicum-readout/results/`   |
 
 Everything not in that table is P's E1.1 recipe: the same Stage-1 transplant, data, 22,667 steps at 64k tokens, 2e-5 cosine with 0.03 warmup, seed 42, `sdpa_xmodal`.
 `exp-campaign-n-loop` inherits `exp-campaign-n-twopass` and adds exactly those three lines.
@@ -90,7 +90,7 @@ Everything not in that table is P's E1.1 recipe: the same Stage-1 transplant, da
 
 Write `V^(1)` for the image rows' stem embeddings and `F` for the 28-layer decoder under pass 1's own machinery (the visual experts' Q/K/V/O, the `image_encoder` mask, the 2D image MRoPE).
 
-```
+```text
 H^(k)   = F(V^(k))                                  # pass 1, unchanged, image rows only
 V^(k+1) = V^(1) + scale * (sum_l A_l(H_l^(k)) + e_k)   # l in {14, 24, 28}
 A_l(h)  = MLP_l(h / rms(h))                         # two-layer GELU, output layer zero-init
@@ -100,9 +100,9 @@ A_l(h)  = MLP_l(h / rms(h))                         # two-layer GELU, output lay
 Four properties carry the design:
 
 1. **The residual is written onto the stem, never over it.** This is RecursiveVLM's Eq. 11-13 and also our own known fix: the B0 and E2-raw conditions that *replaced* the rows collapsed.
-2. **The fuse layers come from our dose-response, not from a paper.** 14 is C1's split boundary, where the reading pass stops re-encoding image rows near-linearly (its ridge map holds R² = 0.794); 24 is the dose-response maximum; 28 is the layer the splice reads, and its connector *is* P's existing `self_distill.teacher_connector`, so it costs no new parameters.
-3. **Only image rows loop.** Text never enters the encoding pass, so no text compute is repeated and no later text attends a changed image KV cache.
-4. **The reading pass is untouched and still runs once**, so the reading-side inference cost is exactly P's.
+1. **The fuse layers come from our dose-response, not from a paper.** 14 is C1's split boundary, where the reading pass stops re-encoding image rows near-linearly (its ridge map holds R² = 0.794); 24 is the dose-response maximum; 28 is the layer the splice reads, and its connector *is* P's existing `self_distill.teacher_connector`, so it costs no new parameters.
+1. **Only image rows loop.** Text never enters the encoding pass, so no text compute is repeated and no later text attends a changed image KV cache.
+1. **The reading pass is untouched and still runs once**, so the reading-side inference cost is exactly P's.
 
 ### Loss
 
@@ -114,13 +114,13 @@ The draw is seeded by the step, so every rank runs the same graph.
 
 ### Parameters
 
-| Item                            | Count         |
-| ------------------------------- | ------------: |
-| connector at layer 14           |     2,099,200 |
-| connector at layer 24           |     2,099,200 |
-| connector at layer 28           |             0 (P's `teacher_connector`) |
-| iteration embeddings (K-1 x 1,024) |         2,048 |
-| **net, against P**              | **4,200,448 (+0.54%)** |
+| Item                               |                       Count |
+| ---------------------------------- | --------------------------: |
+| connector at layer 14              |                   2,099,200 |
+| connector at layer 24              |                   2,099,200 |
+| connector at layer 28              | 0 (P's `teacher_connector`) |
+| iteration embeddings (K-1 x 1,024) |                       2,048 |
+| **net, against P**                 |      **4,200,448 (+0.54%)** |
 
 For scale, P+R's separate image reader added 58.7M (+7.6%) and was dropped.
 Every connector output layer and every embedding starts at zero, so a fresh Arm L is bit-identical to P and `iterations: 1` stays bit-identical after training (`tests/test_recursive_encode.py`).
@@ -179,10 +179,10 @@ Arm L must beat P on COCO-1000 content NLL by more than the 0.012-nat margin (cl
 Any one of these five drops the line:
 
 1. Arm L is not better than P on COCO content NLL (the interval does not exclude zero) — 1.67x the training cost and 2.0x the prefill bought nothing.
-2. `K = 4` collapses (more than 0.05 nats worse than `K = 3`) — it is a three-stage pipeline, not a recursion.
-3. `K = 1` is clearly worse than P (outside 0.012 nats of 4.3527, e.g. back near S-own's 4.4223) — the prefix argument is wrong and the per-iteration supervision has re-created S-own's conflict; the repair to evaluate next would be supervising only the last iteration.
-4. Content NLL improves but image dependence falls below P's 1.1942 — the gain is a language prior, as the depth-24 pattern is, not vision.
-5. Any counted deficit on the benchmark set above — the rule SMA-65 used to drop P+R.
+1. `K = 4` collapses (more than 0.05 nats worse than `K = 3`) — it is a three-stage pipeline, not a recursion.
+1. `K = 1` is clearly worse than P (outside 0.012 nats of 4.3527, e.g. back near S-own's 4.4223) — the prefix argument is wrong and the per-iteration supervision has re-created S-own's conflict; the repair to evaluate next would be supervising only the last iteration.
+1. Content NLL improves but image dependence falls below P's 1.1942 — the gain is a language prior, as the depth-24 pattern is, not vision.
+1. Any counted deficit on the benchmark set above — the rule SMA-65 used to drop P+R.
 
 Supporting, not go/no-go: per-iteration word-level top-1 should be monotone non-decreasing and `H^(3)` above P's 0.34, and the logged state change `‖V^(k+1) − V^(k)‖/‖V^(k)‖` should shrink with k, because a recursion's state contracts while a pipeline's next stage has no reason to.
 
