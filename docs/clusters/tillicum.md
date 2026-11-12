@@ -22,6 +22,7 @@ This page holds the Tillicum-specific setup that [running-experiments.md](../run
 | `VLM_VENV`         | `/gpfs/scrubbed/jiawei/venvs/small-vlm-t214`                                                                                   |
 | `VLM_MODULES`      | `gcc/13.4.0 cuda/13.0.0`; DeepSpeed's import probes `nvcc` even with `trainer.deepspeed=null`                                  |
 | `VLM_MODULE_INIT`  | `/opt/ohpc/admin/lmod/lmod/init/bash` (`$LMOD_PKG/init/bash`; login shells already pass it as `BASH_ENV`)                      |
+| `VLM_MODULE_PATH_INIT` | `/etc/profile.d/modules.sh`, which sets `MODULEPATH`: `VLM_MODULE_INIT` defines `module` but not the tree it searches, so a job submitted from a shell that never ran `/etc/profile.d` (an agent's) would otherwise reach lmod with an empty `MODULEPATH` and find every module unknown |
 | `VLM_WANDB_MODE`   | `online`: the W&B probe of `devtools/check_egress.slurm` reached api.wandb.ai from `gpu-h200` and `gpu-h200-mig` on 2026-10-11 |
 | `VLM_SBATCH_TRAIN` | `--account=video --qos=normal --partition=gpu-h200 --gpus=h200:4 --cpus-per-task=32 --mem=500G`                                |
 | `VLM_SBATCH_EVAL`  | `--account=video --qos=normal --partition=gpu-h200-mig --gpus=1 --cpus-per-task=1 --mem=30G`                                   |
